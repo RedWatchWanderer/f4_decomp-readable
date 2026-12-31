@@ -5666,10 +5666,10 @@ public:
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void flushRemainingEvents();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual void freeAllRemainingAllocations();
 };
 
 class hknpWorld
@@ -5723,7 +5723,7 @@ void hknpWorldEx::postSolve(hknpSolverData* solverData)
         hkMonitorStream& timerStream = hkMonitorStream::getInstance();
         timerStream.timerCommand("TtDispatchCommands");
         simulationContext->dispatchCommands(m_commandDispatcher);
-        m_eventDispatcher_m_pntr->vf6();
+        m_eventDispatcher_m_pntr->flushRemainingEvents();
         timerStream.timerCommand("Et");
     }
 
@@ -5760,7 +5760,7 @@ void hknpWorldEx::postSolve(hknpSolverData* solverData)
         timerStream.timerCommand("Et");
     }
 
-    m_stepLocalStreamAllocator->vf9();
+    m_stepLocalStreamAllocator->freeAllRemainingAllocations();
 
     hkMonitorStream::getInstance().timerCommand("EtPostSolve");
 }
@@ -5960,7 +5960,7 @@ public:
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual bool unknown028(int kind, bool flag, Message* first, Message* second);
+    virtual bool isCollisionEnabled(int kind, bool flag, Message* first, Message* second);
 };
 
 struct Sender
@@ -5979,7 +5979,7 @@ bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_hknpWorld(const MessageData
     {
         Message first(key, data, extra);
         Message second(otherKey, otherData, otherExtra);
-        if (!target->unknown028(2, !flag, &first, &second))
+        if (!target->isCollisionEnabled(2, !flag, &first, &second))
             return false;
     }
     return true;
@@ -6062,7 +6062,7 @@ public:
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
-	virtual unsigned char V5(unsigned int, unsigned char, void*, void*);
+	virtual bool isCollisionEnabled(unsigned int, unsigned char, void*, void*);
 };
 
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_hknpWorld(Object* query, Arg1* queryShapeInfo, unsigned __int64 targetShape, Arg3* targetShapeFilterData, Arg4* targetShapeInfo, unsigned char queryAndTargetSwapped)
@@ -6087,7 +6087,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_hknpWorld(Object* quer
 	shapeFilterInputB.u20 = targetShapeInfo->u10;
 	shapeFilterInputB.u28 = targetShapeInfo->u18;
 	shapeFilterInputB.u30 = targetShape;
-	unsigned char r0 = v0->V5(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
+	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
 	if (!(unsigned char)r0)
 	{
 	return (unsigned char)r0;
@@ -8370,7 +8370,7 @@ extern const void* hkSignal2_MemberSlot_vftable_hknpWorldEx[];
 struct hkMemoryAllocator
 {
     virtual void Release();
-    virtual void* Allocate(size_t bytes);
+    virtual void* blockAlloc(size_t bytes);
 };
 
 struct ThreadData
@@ -8434,7 +8434,7 @@ inline EventSlot::EventSlot(EventSignal& signal, hknpWorldEx* receiver, EventCal
 EventSlot* EventSignal::hkSignal2_subscribe_hknpWorldEx(hknpWorldEx* object, EventCallback method)
 {
     ThreadData* thread = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* storage = thread->allocator->Allocate(sizeof(EventSlot));
+    void* storage = thread->allocator->blockAlloc(sizeof(EventSlot));
     return storage ? new (storage) EventSlot(*this, object, method) : 0;
 }
 }   // namespace ns_hkSignal2_subscribe_hknpWorldEx
@@ -12622,7 +12622,7 @@ struct RefObject {
     virtual void unk00() {}
     virtual void unk08() {}
     virtual void unk10() {}
-    virtual void release() {}
+    virtual void deleteThisReferencedObject() {}
     union {
         volatile long refCount;
         struct {
@@ -12653,7 +12653,7 @@ void hkRefPtr_hknpMaterialLibrary_dtor(PointerHolder* holder)
     } while (_InterlockedCompareExchange(&object->refCount, newCount, oldCount) != oldCount);
 
     if ((newCount & 0xFFFFL) == 0)
-        object->release();
+        object->deleteThisReferencedObject();
     holder->object = nullptr;
 }
 
@@ -13627,7 +13627,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 struct hkMemoryAllocator {
     virtual void Unknown00();
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct hknpDefaultModifierSet_operator_new_ThreadData {
@@ -13641,7 +13641,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 void hknpDefaultModifierSet_operator_new(uint64_t nbytes)
 {
     hknpDefaultModifierSet_operator_new_ThreadData* data = (hknpDefaultModifierSet_operator_new_ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    data->handler->Handle((uint32_t)nbytes);
+    data->handler->blockAlloc((uint32_t)nbytes);
 }
 }   // namespace ns_hknpDefaultModifierSet_operator_new
 
@@ -14079,7 +14079,7 @@ struct hkMemoryAllocator
 {
     virtual void Reserved0();
     virtual void Reserved1();
-    virtual void Free(void* memory, size_t size);
+    virtual void blockFree(void* memory, size_t size);
 };
 
 struct ThreadData
@@ -14096,7 +14096,7 @@ void hkSignal1_MemberSlot_operator_delete_hknpMaterialId(void* p)
     if (p)
     {
         ThreadData* thread = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        thread->allocator->Free(p, 0x20);
+        thread->allocator->blockFree(p, 0x20);
     }
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_delete_hknpMaterialId
@@ -14323,7 +14323,7 @@ class hkMemoryAllocator
 public:
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void BlockFree(void* a_block, int a_bytes);
+    virtual void blockFree(void* a_block, int a_bytes);
 };
 
 struct HavokMemoryRouter
@@ -14345,7 +14345,7 @@ void hknpApiCommandProcessor_operator_delete(hkReferencedObject* p, uint64_t nby
     if (p->memSizeAndFlags != 0xffff) {
         size = p->memSizeAndFlags;
     }
-    static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(p, size);
+    static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->blockFree(p, size);
 }
 }   // namespace ns_hknpApiCommandProcessor_operator_delete
 
@@ -15219,7 +15219,7 @@ class hkMemoryAllocator
 public:
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Free(void* block, uint32_t size);
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 struct ThreadData
@@ -15239,7 +15239,7 @@ void hknpTriggerModifier_operator_delete(void* p)
     }
 
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    data->heap->Free(p, 8);
+    data->heap->blockFree(p, 8);
 }
 }   // namespace ns_hknpTriggerModifier_operator_delete
 
@@ -16035,7 +16035,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16049,7 +16049,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16064,7 +16064,7 @@ extern "C" void hkPrimaryCommandDispatcher_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16076,7 +16076,7 @@ void* target(void* self, uint32_t flags) {
     hkPrimaryCommandDispatcher_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x38);
+        tls->alloc58->blockFree(self, 0x38);
     }
     return self;
 }
@@ -16091,7 +16091,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16105,7 +16105,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16120,7 +16120,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16134,7 +16134,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16171,7 +16171,7 @@ extern "C" void hknpCollisionCacheManager_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16183,7 +16183,7 @@ void* target(void* self, uint32_t flags) {
     hknpCollisionCacheManager_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0xc40);
+        tls->alloc58->blockFree(self, 0xc40);
     }
     return self;
 }
@@ -16362,7 +16362,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16376,7 +16376,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16461,7 +16461,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16475,7 +16475,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16490,7 +16490,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16504,7 +16504,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16791,7 +16791,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16805,7 +16805,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16890,7 +16890,7 @@ extern "C" void hknpModifierManager_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16902,7 +16902,7 @@ void* target(void* self, uint32_t flags) {
     hknpModifierManager_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x618);
+        tls->alloc58->blockFree(self, 0x618);
     }
     return self;
 }
@@ -16936,7 +16936,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16950,7 +16950,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -16984,7 +16984,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -16998,7 +16998,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x20 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -17013,7 +17013,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -17027,7 +17027,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x20 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -17162,7 +17162,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* object, uint32_t kind);
+    virtual void blockFree(void* object, uint32_t kind);
 };
 
 struct TLS
@@ -17187,7 +17187,7 @@ void* hknpSimulationContext_scalar_deleting_dtor(void* object, uint32_t flags)
     if ((flags & 1) != 0 && object != 0)
     {
         TLS* tls = (TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->manager->unk10(object, 0x2fb0);
+        tls->manager->blockFree(object, 0x2fb0);
     }
     return object;
 }
@@ -17256,7 +17256,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -17270,7 +17270,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -17285,7 +17285,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -17299,7 +17299,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -17406,7 +17406,7 @@ extern "C" void hknpWorld_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -17420,7 +17420,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x6d0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -20278,7 +20278,7 @@ public:
     virtual void fn1();
     virtual void fn2();
     virtual void fn3();
-    virtual void deallocate(void* memory, int bytes);
+    virtual void bufFree(void* memory, int bytes);
     virtual void fn5();
 };
 
@@ -20302,7 +20302,7 @@ void hkArray_hkTaskGraph_TaskInfo_hkContainerHeapAllocator_clearAndDeallocate(hk
     array->m_size = 0;
     if (array->m_capacityAndFlags >= 0) {
         hkContainerHeapAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.deallocate(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
+        allocator.bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
     }
     array->m_data = 0;
     array->m_capacityAndFlags = static_cast<int>(0x80000000u);
@@ -20319,7 +20319,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -20351,7 +20351,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20379,7 +20379,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -20426,7 +20426,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerTempAllocator& alloc = hkContainerTempAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20444,7 +20444,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -20472,7 +20472,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20491,7 +20491,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -20524,7 +20524,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20538,7 +20538,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20557,7 +20557,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -20587,7 +20587,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20601,7 +20601,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20620,7 +20620,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -20650,7 +20650,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -20664,7 +20664,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;

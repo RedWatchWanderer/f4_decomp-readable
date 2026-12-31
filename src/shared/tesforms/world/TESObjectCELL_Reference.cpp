@@ -962,7 +962,7 @@ struct NiObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual void* v4();
+    virtual void* IsNode();
 };
 
 struct TESObjectCELL {
@@ -990,7 +990,7 @@ void TESObjectCELL::AddAnimatedRef(TESObjectREFR* apRef)
             animatedRef.extra = 0;
             animatedRef.value = handle;
             NiObject* other = (NiObject*)apRef->Get3D();
-            void* obj = other->v4();
+            void* obj = other->IsNode();
             if (obj) {
                 AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(pLoadedData + 0xf0, &animatedRef);
             }
@@ -2774,7 +2774,7 @@ public:
     virtual void Function137();
     virtual void Function138();
     virtual void Function139();
-    virtual ActorProcess* GetProcess();
+    virtual ActorProcess* Get3D();
 
     RefHandle TESObjectREFR_GetHandle();
 };
@@ -2811,7 +2811,7 @@ void QueuedNodeAttaches::QueuedNodeAttaches_QueueAttach(Actor* aChildRef, bool a
     if (Find_QueuedAttachData(&actors, aChildRef->TESObjectREFR_GetHandle(), QueuedNodeAttaches_FindAttachData_address) == -1)
     {
         QueuedAttachData entry(aChildRef, aRunMultiboundTest);
-        ActorProcess* process = aChildRef->GetProcess();
+        ActorProcess* process = aChildRef->Get3D();
         if (process->middleHigh)
         {
             LockChildAccess(process->middleHigh);
@@ -3458,7 +3458,7 @@ extern "C" bool QueuedCellAttachManager_FindAttachList(void** self, void** other
     }
     bool equal = (*other == acquired);
     if (acquired != nullptr) {
-        reinterpret_cast<NiNode*>(acquired)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(acquired)->DecRefCount();
     }
     return equal;
 }

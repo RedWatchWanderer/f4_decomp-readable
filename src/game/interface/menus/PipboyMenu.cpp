@@ -823,7 +823,7 @@ public:
     virtual void DeviceSlot08();
     virtual void DeviceSlot09();
     virtual void DeviceSlot10();
-    virtual bool IsEnabled() const;
+    virtual bool IsRemoteController() const;
 };
 
 BSGamepadDevice* BSInputDeviceManager_QGamepad(BSInputDeviceManager* manager);
@@ -1103,7 +1103,7 @@ void PipboyMenu::HandleEvent(const ThumbstickEvent* apEvent)
 {
     if (apEvent->idCode == ThumbstickEvent::kRightStick &&
         CurrPage == kInventoryPage && BSTSingletonSDMBase_pinstanceS_PipboyManager->examineMode == 0 &&
-        BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsEnabled())
+        BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsRemoteController())
     {
         InventoryMenuObj.ExamineCurrentItem(-1);
     }

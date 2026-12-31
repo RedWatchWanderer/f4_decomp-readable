@@ -940,7 +940,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void Free(void* block);
+    virtual void unk60(void* block);
 };
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
@@ -976,7 +976,7 @@ struct TableRef
                 if (table->entries[index].key != -2)
                     table->entries[index].key = -2;
             }
-            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(table);
+            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(table);
             table = 0;
         }
     }

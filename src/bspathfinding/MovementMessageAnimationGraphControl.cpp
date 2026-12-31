@@ -116,7 +116,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_43 {
 public:

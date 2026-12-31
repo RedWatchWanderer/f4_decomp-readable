@@ -532,7 +532,7 @@ public:
     virtual bool WriteSigned16(short) = 0;
     virtual bool WriteUnsigned8(unsigned char) = 0;
     virtual bool WriteSigned8(char) = 0;
-    virtual bool DoWrite(bool) = 0;
+    virtual bool WriteBool(bool) = 0;
 };
 
 
@@ -686,9 +686,9 @@ void BSPathingRequest::Write(BSPathingStreamWrite& arStream) const
     arStream.WriteUnsigned32(inumOptionalStarts);
     for (unsigned int index = 0; index < inumOptionalStarts; ++index)
         optionalStarts[index].Write(arStream);
-    arStream.DoWrite(useStartIdleCorrection);
-    arStream.DoWrite(straightLinePath);
-    arStream.DoWrite(useEndSpeed);
+    arStream.WriteBool(useStartIdleCorrection);
+    arStream.WriteBool(straightLinePath);
+    arStream.WriteBool(useEndSpeed);
 }
 }   // namespace ns_BSPathingRequest_Write
 
@@ -1575,7 +1575,7 @@ void BSTArray_BSPathingStart_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* s
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct BSPathingLockData {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSPathingLockData();
     long uiRefCount;  // 08
 };
 
@@ -1600,7 +1600,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingRequest(con
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -1609,7 +1609,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingRequest(con
 
 // @f4 0x1424c34a0  bspathfinding/BSPathingActorAttributes.h:124
 struct SharedRefCount {
-    virtual void unk00(int flags);
+    virtual ~SharedRefCount();
 
     long refCount;
 };
@@ -1640,7 +1640,7 @@ ValueRecord* BSPathingActorAttributes_operator_assign(ValueRecord* dest, ValueRe
         *(SharedRefCount**)&dest->unk10_pad = incoming;
         if (current != 0) {
             if (_InterlockedDecrement(&current->refCount) == 0) {
-                current->unk00(1);
+                delete current;
             }
         }
     }

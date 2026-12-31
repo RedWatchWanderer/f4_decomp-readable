@@ -603,13 +603,13 @@ public:
     virtual void unknownVirtual010();
     virtual void unknownVirtual018();
     virtual void unknownVirtual020();
-    virtual bool unknown028(Actor* pActor);
+    virtual bool IsRefAt(Actor* pActor);
     virtual float GetOrientation() const;
-    virtual NiPoint3* unknown038() const;
-    virtual void* unknown040() const;
+    virtual NiPoint3* GetLocationCoord() const;
+    virtual void* GetParentCell() const;
     virtual void* GetWorldSpace() const;
     virtual void unknownVirtual050();
-    virtual float GetRadius() const;
+    virtual float unknown058() const;
     virtual void unknownVirtual060();
     virtual bool GetPathingShouldOrientAtEnd() const;
     virtual void unknownVirtual070();
@@ -1098,15 +1098,15 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     {
                         if (plocation)
                         {
-                            if (plocation->unknown028(this))
+                            if (plocation->IsRefAt(this))
                             {
-                                dest = *plocation->unknown038();
-                                void* pA = plocation->unknown040();
+                                dest = *plocation->GetLocationCoord();
+                                void* pA = plocation->GetParentCell();
                                 void* pB = plocation->GetWorldSpace();
                                 bVisitFlag = initActorLocationVisitor.bPreferredTrisOnly;
                                 if (pA || pB)
                                 {
-                                    float fResultDistance = plocation->GetRadius();
+                                    float fResultDistance = plocation->unknown058();
                                     fVisitDistance = fResultDistance > 5000.0f ? 5000.0f : fResultDistance;
                                 }
                             }

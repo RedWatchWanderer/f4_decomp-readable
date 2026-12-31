@@ -205,7 +205,7 @@ extern const void* IMovementQueryState_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentActorState's vtable); the function's name is not known. Keeps the registry at
@@ -375,14 +375,14 @@ extern const float DefaultRotationSpeedMultS_z_MovementAgentActorState;  // a fl
 
 struct MovementAgentActorState {
     virtual void Unused0();
-    virtual void Update(void* context, float first, float second);
+    virtual void SetFaceTarget(void* context, float first, float second);
 };
 
 // src: RTTI (slot 2 of MovementAgentActorState's vtable); the function's name is not known. Calls the object's second
 // virtual function with the context it is given, DefaultRotationSpeedMultS_z_MovementAgentActorState and real_3f800000.
 void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void* arNewFaceTargetC)
 {
-    object->Update(arNewFaceTargetC, DefaultRotationSpeedMultS_z_MovementAgentActorState, real_3f800000);
+    object->SetFaceTarget(arNewFaceTargetC, DefaultRotationSpeedMultS_z_MovementAgentActorState, real_3f800000);
 }
 }   // namespace ns_MovementAgentActorState_SetFaceTarget
 

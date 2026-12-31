@@ -679,7 +679,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Slot050();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
 
     char pad08[0x18];
 };
@@ -754,7 +754,7 @@ void BGSLocation::UnloadLocation()
         for (uint32_t& uiFormID : PersistentRefs)
         {
             TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
-            if (pForm && pForm->AsReference())
+            if (pForm && pForm->IsReference())
                 BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference((TESObjectREFR*)pForm, this, false);
         }
         for (TESQuest*& pQuest : BSTSingletonSDMBase_pinstanceS_TESDataHandler->QuestArray)

@@ -9,7 +9,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(uint32_t value);
 };
 
 void BSNavmeshTriangleEdgePortal_Write(void* member, BSPathingStreamWrite* stream);
@@ -28,7 +28,7 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(uint32_t* value);
 };
 
 void BSNavmeshTriangleEdgePortal_Read(void* member, BSPathingStreamRead* stream);

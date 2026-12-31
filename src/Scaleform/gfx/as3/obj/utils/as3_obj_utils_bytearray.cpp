@@ -12919,7 +12919,7 @@ public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char IsActive();
+    virtual bool IsActive();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();

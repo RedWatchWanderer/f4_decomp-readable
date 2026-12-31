@@ -7,7 +7,7 @@
 #include "Setting.h"
 #include "fields/BSRenderPass.h"
 #include "types/BSLight.h"
-#include "types/NVFlex_DebrisInstanceGroupPass.h"
+#include "NiRefObject.h"
 
 // @f4 0x14287d2a0  bsshader/BSRenderPass.cpp:142
 namespace ns_BSRenderPass_ctor {
@@ -151,7 +151,7 @@ void BSRenderPass_dtor(uint8_t* self)
     t3 = *(uint64_t *)&((fields::BSRenderPass *)self)->pDebrisInstanceGroupPass_m_pObject;
     *(uint64_t*)(self) = (uint64_t)0;
     if ((t3 != (uint64_t)0)) {
-        ((NVFlex::DebrisInstanceGroupPass *)t3)->DecRefCount();
+        ((NiRefObject *)t3)->DecRefCount();
     }
 }
 }   // namespace ns_BSRenderPass_dtor

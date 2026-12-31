@@ -790,7 +790,7 @@ public:
     virtual void Cancel();
     virtual void Process();
     virtual void PostProcess();
-    virtual void SetPriority(IO_TASK_PRIORITY priority);
+    virtual void Requeue(IO_TASK_PRIORITY priority);
     unsigned __int64 iKey;
     IOTask *pLeft, *pRight, **ppRoot;
     unsigned __int64 uiParentAndBlack;
@@ -899,7 +899,7 @@ void IOManager::RequeuePrioritiesToNewPriority(IO_TASK_PRIORITY aeOldPriority, I
     TaskPtr sptask;
     GetFirstGreaterEqual(sptask, key);
     while (sptask.ptr && static_cast<int>(sptask.ptr->iKey >> 56) <= aeOldPriority) {
-        sptask.ptr->SetPriority(aeNewPriority);
+        sptask.ptr->Requeue(aeNewPriority);
         TaskPtr previous = sptask;
         GetFirstGreaterEqual(sptask, key);
         if (sptask.ptr == previous.ptr) {

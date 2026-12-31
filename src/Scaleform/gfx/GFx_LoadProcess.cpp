@@ -2722,7 +2722,7 @@ bool LoadProcess::BeginSWFLoading(void* pfile)
 // @f4 0x142202520  Scaleform/gfx/GFx_LoadProcess.cpp:136
 struct Inner {
     virtual void unk00();
-    virtual void unk08(void* a, void* b);
+    virtual void BuildURL(void* a, void* b);
 };
 
 struct Holder {
@@ -2744,7 +2744,7 @@ void Scaleform_GFx_LoadStates_BuildURL(Holder* holder, void* a, void* b)
     if (inner == 0) {
         Scaleform_GFx_URLBuilder_DefaultBuildURL(a, b);
     } else {
-        inner->unk08(a, b);
+        inner->BuildURL(a, b);
     }
 }
 

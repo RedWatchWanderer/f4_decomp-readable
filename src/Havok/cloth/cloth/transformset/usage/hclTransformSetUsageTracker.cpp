@@ -513,7 +513,7 @@ class hkMemoryAllocator
 public:
     virtual void Slot00();
     virtual void blockAlloc();
-    virtual void BlockFree(void* memory, int size);
+    virtual void blockFree(void* memory, int size);
 };
 
 struct MemoryRouter
@@ -538,7 +538,7 @@ struct ComponentTransformTrackers
         if (memory)
         {
             MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-            router->heap->BlockFree(memory, static_cast<int>(size));
+            router->heap->blockFree(memory, static_cast<int>(size));
         }
     }
 

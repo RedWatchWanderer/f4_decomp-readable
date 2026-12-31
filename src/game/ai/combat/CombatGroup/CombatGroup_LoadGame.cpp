@@ -95,7 +95,7 @@ class BSPathingLOSGridMap {
 public:
   BSPathingLOSGridMap();
   virtual ~BSPathingLOSGridMap();
-  virtual void LoadGame(PathingStreamLoadGame &stream);
+  virtual void Read(PathingStreamLoadGame &stream);
   char pad[0x80 - 8];
   volatile long refCount;
   static void *operator new(size_t size) {
@@ -322,7 +322,7 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
         }
       }
       PathingStreamLoadGame loadGameStream(apLoadGameBuffer);
-      spPathingLOSGridMap->LoadGame(loadGameStream);
+      spPathingLOSGridMap->Read(loadGameStream);
     }
   }
 

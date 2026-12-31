@@ -73,7 +73,7 @@ class BSISoundOutputModel {
 public:
     virtual ~BSISoundOutputModel();
     virtual bool DoGetUsesHRTF() const = 0;
-    virtual bool Is2DRadius() const = 0;
+    virtual bool DoGetHasSpeakerBias() const = 0;
     virtual bool Is2D() const = 0;
     virtual bool DoGetAttenuatesWithDistance() const = 0;
     virtual bool UsesSpeakerBias() const = 0;
@@ -114,7 +114,7 @@ public:
     bool Is2DRadiusSound() const {
         bool is2DRadius = static_cast<uint8_t>(soundFlags >> 2) & 1;
         if (outputModel)
-            is2DRadius = outputModel->DoGetAttenuatesWithDistance() && outputModel->Is2DRadius();
+            is2DRadius = outputModel->DoGetAttenuatesWithDistance() && outputModel->DoGetHasSpeakerBias();
         return is2DRadius;
     }
 
@@ -713,7 +713,7 @@ public:
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void PauseImpl() = 0;
 };
 
 void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
@@ -724,7 +724,7 @@ void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
             return;
         }
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        reinterpret_cast<DispatchInterface_1e*>(self)->Invoke();
+        reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) | 0x80000);
@@ -732,7 +732,7 @@ void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
     if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_1e*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
     return;
 }
 
@@ -757,7 +757,7 @@ public:
     virtual void ReservedSlot15() = 0;
     virtual void ReservedSlot16() = 0;
     virtual void ReservedSlot17() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void PlayImpl() = 0;
 };
 class DispatchInterface_3e {
 public:
@@ -769,7 +769,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual bool CategoryPaused() = 0;
 };
 
 void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
@@ -783,13 +783,13 @@ void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
             const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x70);
             if (value501 == 0) {
                 const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
-                reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
+                reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
             } else {
                 const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
-                const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->Invoke();
+                const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
                 if (!(static_cast<uint8_t>(callResult621) != 0)) {
                     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
-                    reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
+                    reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 }
             }
         } else {
@@ -797,13 +797,13 @@ void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
                 const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x70);
                 if (value501 == 0) {
                     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
-                    reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
+                    reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 } else {
                     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
-                    const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->Invoke();
+                    const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
                     if (!(static_cast<uint8_t>(callResult621) != 0)) {
                         const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
-                        reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
+                        reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                     }
                 }
             }
@@ -1433,9 +1433,9 @@ namespace BSAudioUtil {
 class BSIAttenuationCharacteristics {
 public:
     virtual void v0();
-    virtual float GetMax();                 // 0x08
+    virtual float GetMaxDistance();                 // 0x08
     virtual void GetAttenCurve();
-    virtual float Evaluate(float distance); // 0x18
+    virtual float GetVolumeFromDistance(float distance); // 0x18
 };
 
 class BSISoundOutputModel {
@@ -1444,12 +1444,12 @@ public:
     virtual void DoGetUsesHRTF();
     virtual void DoGetHasSpeakerBias();
     virtual void DoGetSpeakerBias();
-    virtual bool HasAttenuation() const;    // 0x20
+    virtual bool DoGetAttenuatesWithDistance() const;    // 0x20
     virtual void DoGetUseDoppler();
     virtual void DoGetUseSoSDelay();
     virtual void DoGetAudibility();
     virtual void DoGetSupportedInputChannels();
-    virtual BSIAttenuationCharacteristics* GetCurve() const; // 0x48
+    virtual BSIAttenuationCharacteristics* DoGetAttenuation() const; // 0x48
 };
 
 class BSGameSound {
@@ -1468,10 +1468,10 @@ unsigned short BSGameSound::Calc2DAttenuation() const
 {
     float maxDistance = real_7f7fffff;
     float fcurrVol = real_3727c5ac;
-    if (pOutputModel && pOutputModel->HasAttenuation())
-        maxDistance = pOutputModel->GetCurve()->GetMax();
-    if (maxDistance > fDistanceToListener && pOutputModel && pOutputModel->HasAttenuation())
-        fcurrVol = pOutputModel->GetCurve()->Evaluate(fDistanceToListener);
+    if (pOutputModel && pOutputModel->DoGetAttenuatesWithDistance())
+        maxDistance = pOutputModel->DoGetAttenuation()->GetMaxDistance();
+    if (maxDistance > fDistanceToListener && pOutputModel && pOutputModel->DoGetAttenuatesWithDistance())
+        fcurrVol = pOutputModel->DoGetAttenuation()->GetVolumeFromDistance(fDistanceToListener);
     return -BSAudioUtil::AmplitudeToMillibels(fcurrVol);
 }
 }   // namespace ns_BSGameSound_Calc2DAttenuation
@@ -1632,7 +1632,7 @@ struct BSISoundOutputModel {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void DoGetAttenuatesWithDistance();
+    virtual bool DoGetAttenuatesWithDistance();
 };
 
 
@@ -1725,7 +1725,7 @@ struct BSISoundOutputModel {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void DoGetStaticAttenuation();
+    virtual unsigned short DoGetStaticAttenuation();
 };
 
 
@@ -1741,7 +1741,7 @@ void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 namespace ns_BSISoundOutputModel_GetUsesHRTF {
 struct BSISoundOutputModel {
     virtual void s0();
-    virtual void DoGetUsesHRTF();
+    virtual bool DoGetUsesHRTF();
 };
 
 

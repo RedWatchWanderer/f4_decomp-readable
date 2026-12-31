@@ -82,7 +82,7 @@ public:
     virtual void SaveUserData();
     virtual void LoadUserData();
     virtual void CallPlatformSpecificUI();
-    virtual void Execute();
+    virtual void WarnMinimumDiskSpaceNotMet();
 };
 
 struct Task {
@@ -99,7 +99,7 @@ struct TaskQueue {
     virtual void Push();
     virtual void TryPush();
     virtual void Pop();
-    virtual bool GetTask(Task* task);
+    virtual bool TryPop(Task* task);
 };
 
 struct BGSSaveLoadThread {
@@ -116,7 +116,7 @@ void BGSSaveLoadThread::ExecuteTask()
 
     Task request;
 
-    while (queue.GetTask(&request)) {
+    while (queue.TryPop(&request)) {
         uint32_t op = request.op;
         bool closed = false;
         bool deleteFile = false;
@@ -137,7 +137,7 @@ void BGSSaveLoadThread::ExecuteTask()
             pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->DisplayPlayerID);
             closed = true;
         } else if (op & 8) {
-            BSSaveDataSystemUtility::QInstance().Execute();
+            BSSaveDataSystemUtility::QInstance().WarnMinimumDiskSpaceNotMet();
         }
 
         if (closed) {
@@ -189,7 +189,7 @@ public:
     virtual void vslot02();
     virtual void vslot03();
     virtual void vslot04();
-    virtual uint32_t vslot05(const char* apName, uint64_t a2, uint64_t a3);
+    virtual uint32_t GetSaveDataEntries(const char* apName, uint64_t a2, uint64_t a3);
 
     static BSSaveDataSystemUtility& QInstance();
 
@@ -275,7 +275,7 @@ void BGSSaveLoadManager::Create() {
 
     pSaveLoadManager->bHasSaveData =
         (BSSaveDataSystemUtility_GetCanSave(&BSSaveDataSystemUtility::QInstance()) &&
-         BSSaveDataSystemUtility::QInstance().vslot05("-SAVE-", 0, 0) != 0) ? true : false;
+         BSSaveDataSystemUtility::QInstance().GetSaveDataEntries("-SAVE-", 0, 0) != 0) ? true : false;
 
     BSSaveDataSystemUtility::QInstance().pSysUtilDeleteCompleteCallback =
         &BGSSaveLoadManager::SysUtilDeleteCompleteCallback;
@@ -752,13 +752,13 @@ public:
     virtual void FillPlayerIDNameMap();
     virtual void CreateUtilFile();
     virtual void GetSaveDataEntries();
-    virtual void FindSaveData(const char* apPattern, SaveDataEntry& arEntry, uint32_t auiFlags);
+    virtual bool GetMostRecentSaveDataEntry(const char* apPattern, SaveDataEntry& arEntry, uint32_t auiFlags);
     virtual void FormatSaveDataName();
     virtual void SaveData();
-    virtual void LoadSaveFile(BSSaveDataSystemUtilityFile* apFile);
+    virtual void LoadData(BSSaveDataSystemUtilityFile* apFile);
     virtual void DeleteData();
     virtual void AutoSaveData();
-    virtual void LoadAutoSaveFile(BSSaveDataSystemUtilityFile* apFile);
+    virtual void AutoLoadData(BSSaveDataSystemUtilityFile* apFile);
 
     uint8_t aBaseData[0x250];        // +0x008
     RESULT eLastResult;              // +0x258
@@ -843,18 +843,18 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
         if (abMostRecentlyAccessed)
         {
             if (!BSSystemUtility::QInstance().GetSaveDataSystemUtility().GetMostRecentlyAccessedSaveDataEntry(entry))
-                BSSystemUtility::QInstance().GetSaveDataSystemUtility().FindSaveData("-SAVE-", entry, 0);
+                BSSystemUtility::QInstance().GetSaveDataSystemUtility().GetMostRecentSaveDataEntry("-SAVE-", entry, 0);
         }
         else
         {
-            BSSystemUtility::QInstance().GetSaveDataSystemUtility().FindSaveData("-SAVE-", entry, 0);
+            BSSystemUtility::QInstance().GetSaveDataSystemUtility().GetMostRecentSaveDataEntry("-SAVE-", entry, 0);
         }
 
         if (strlen(entry.cFileName) != 0)
         {
             strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), entry.cFileName);
             psysUtilFile->bAutoLoad = true;
-            BSSystemUtility::QInstance().GetSaveDataSystemUtility().LoadAutoSaveFile(pFile->pSysUtilFile);
+            BSSystemUtility::QInstance().GetSaveDataSystemUtility().AutoLoadData(pFile->pSysUtilFile);
         }
         else
         {
@@ -864,7 +864,7 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
     else
     {
         strcpy_s(psysUtilFile->cFileName, sizeof(psysUtilFile->cFileName), "-SAVE-");
-        BSSystemUtility::QInstance().GetSaveDataSystemUtility().LoadSaveFile(pFile->pSysUtilFile);
+        BSSystemUtility::QInstance().GetSaveDataSystemUtility().LoadData(pFile->pSysUtilFile);
     }
 
     if (bResult)
@@ -1023,7 +1023,7 @@ public:
     virtual void Unk08();
     virtual void LoadData();
     virtual void DeleteData();
-    virtual void SaveData(class BSSaveDataSystemUtilityFile* apFile);
+    virtual void AutoSaveData(class BSSaveDataSystemUtilityFile* apFile);
 
     uint64_t pSaveDataEventCallback;
     char eState;
@@ -1071,7 +1071,7 @@ public:
     static BSMsgDialogSystemUtility& QInstance();
     virtual void Unk00();
     virtual void RunDialog();
-    virtual void ShowMessage(const char* apMessage, unsigned int auiMilliseconds);
+    virtual void DisplayMessage(const char* apMessage, unsigned int auiMilliseconds);
 };
 
 class BSSystemUtility
@@ -1195,7 +1195,7 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         char cmessage[0x104];
                         FormatTextBuffer(cmessage, 0x104, "Copying the save game file to the target...\n\n");
                         strcat_s(cmessage, 0x104, cfileName);
-                        BSSystemUtility::QInstance().GetMsgDialog().ShowMessage(cmessage, 1000);
+                        BSSystemUtility::QInstance().GetMsgDialog().DisplayMessage(cmessage, 1000);
 
                         BGSSaveLoadFileEntry entry(cfileName, 0);
                         BGSSaveLoadHeader::LoadHeaderData(psaveFile, entry);
@@ -1215,7 +1215,7 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
                         pFile->kBackgroundImage = SaveDataBackgroundImage;
                         pFile->pCompleteCallback = SysUtilSaveCompleteCallback;
                         this->pSaveLoadFile = psaveFile;
-                        BSSystemUtility::QInstance().GetSaveData().SaveData(pFile);
+                        BSSystemUtility::QInstance().GetSaveData().AutoSaveData(pFile);
                         while (BSSystemUtility::QInstance().GetSaveData().eState == 1)
                             Sleep(10);
                     }

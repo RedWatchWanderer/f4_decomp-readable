@@ -81,7 +81,7 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void DoWritePathingRequest(void* event);
+    virtual bool DoWritePathingRequest(void* event);
 };
 
 // src: RTTI (slot 3 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
@@ -110,7 +110,7 @@ struct BSPathingStreamRead {
     virtual void Unused10();
     virtual void Unused11();
     virtual void Unused12();
-    virtual void DoReadPathingRequest(void* event);
+    virtual bool DoReadPathingRequest(void* event);
 };
 
 // src: RTTI (slot 4 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
@@ -167,8 +167,8 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void DoWritePathingRequest(void* path);
-    virtual void DoWritePathingSolution(void* data);
+    virtual bool DoWritePathingRequest(void* path);
+    virtual bool DoWritePathingSolution(void* data);
 };
 
 // src: RTTI (slot 3 of the vtables of MovementMessageNewPath and MovementMessageUpdateRequestImmediate); the
@@ -189,8 +189,8 @@ struct BSPathingStreamRead
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12();
-    virtual void DoReadPathingRequest(void* field);    // slot 13 (0x68)
-    virtual void DoReadPathingSolution(void* field);    // slot 14 (0x70)
+    virtual bool DoReadPathingRequest(void* field);    // slot 13 (0x68)
+    virtual bool DoReadPathingSolution(void* field);    // slot 14 (0x70)
 };
 
 class MovementMessageNewPath
@@ -399,7 +399,7 @@ void MemoryManager_Deallocate(void* pool, void* block, unsigned int flags) throw
 class BSPathingRequest
 {
 public:
-    virtual void DeleteThis(unsigned int flags) throw() = 0;
+    virtual ~BSPathingRequest();
 
     volatile long refCount;  // 08
 };
@@ -429,7 +429,7 @@ public:
     {
         BSPathingRequest* object = ptr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
 
     BSPathingRequest* ptr;
@@ -506,7 +506,7 @@ void MemoryManager_Deallocate(void* pool, void* block, unsigned int flags) throw
 class BSPathingRequest
 {
 public: // members
-    virtual void DeleteThis(unsigned int flags) throw() = 0;
+    virtual ~BSPathingRequest();
 
     volatile long refCount;  // 08
 };
@@ -536,7 +536,7 @@ public: // members
     {
         BSPathingRequest* object = ptr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
 
     BSPathingRequest* ptr;

@@ -3534,7 +3534,6 @@ void* Scaleform_ArrayDataDH_ctor_MovieDataDef(Object* apArg1, Object2* a)
 }   // namespace ns_Scaleform_ArrayDataDH_ctor_MovieDataDef
 
 // @f4 0x1421f05f0  Scaleform/kernel/sf_hash.h:1147
-typedef void (*Callback1V)(uint64_t);
 
 uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(uint64_t *self,uint64_t *src)
 {
@@ -3543,7 +3542,7 @@ uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(uint64_t *self,uint64_t *src)
   *self = *src;
   value1 = src[1];
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 8)))((uint64_t)(value1 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value1 + 0x10))->AddRef();
   }
   self[1] = src[1];
   return self;
@@ -7094,7 +7093,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Object5
@@ -7144,7 +7143,7 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(BindTaskData* apArg1)
         cur = (Object3*)((uint8_t*)cur - 0x8);
         cur2 = cur2 - 1;
     }
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->mc0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->mc0);
     Scaleform_Lock_dtor(&apArg1->m98);
     void* value14 = (uint8_t*)apArg1->m80 + (apArg1->m88 - 1) * 8;
     unsigned __int64 value15 = apArg1->m88;
@@ -7159,7 +7158,7 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(BindTaskData* apArg1)
         cur3 = (Object5*)((uint8_t*)cur3 - 0x8);
         cur4 = cur4 - 1;
     }
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m80);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->m80);
     Scaleform_GFx_ResourceBinding_dtor(&apArg1->m30);
     if (apArg1->m18 != 0)
     {
@@ -7712,7 +7711,7 @@ uint64_t * Scaleform_HashNode_operator_assign_GFx_MovieDef(uint64_t *self,uint64
   *self = *argument2;
   value1 = argument2[1];
   if (value1 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 8)))((uint64_t)(value1 + 0x10));
+    ((Scaleform::Render::MeshProvider *)(value1 + 0x10))->AddRef();
   }
   value1 = self[1];
   if (value1 != 0) {
@@ -15417,7 +15416,7 @@ struct MovieDataDef
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void GetFrameCount();
+    virtual unsigned int GetFrameCount();
 };
 
 

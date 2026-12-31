@@ -8832,8 +8832,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_CombatInventoryItem_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatInventoryItem*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -8860,8 +8860,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatEquippedItem_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatInventoryItem*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

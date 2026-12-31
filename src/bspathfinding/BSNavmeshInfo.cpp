@@ -114,7 +114,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
 // src: modding community (NiRefObject: reference count at 0x08)
 struct BSPathingCell
 {
-    virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
+    virtual ~BSPathingCell(); // slot 0, deleting destructor
 
     volatile long refCount; // 0x08
 };
@@ -165,7 +165,7 @@ void BSNavmeshInfo::BSNavmeshInfo_dtor()
     BSPathingCell* reference = spCell;
     if (reference && _InterlockedDecrement(&reference->refCount) == 0)
     {
-        reference->DeleteThis(1);
+        delete reference;
     }
     items.Destroy();
 }
@@ -234,7 +234,7 @@ void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor)
 
 // @f4 0x14250edb0  bspathfinding/BSNavmeshInfo.cpp:97
 struct Counted {
-    virtual void DeletingDestructor(uint32_t flags);
+    virtual ~Counted();
     volatile long refCount;
 };
 
@@ -252,7 +252,7 @@ bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const char* object, Counted** out)
         held = old;
     }
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
-        held->DeletingDestructor(1);
+        delete held;
     }
     return *out != 0;
 }
@@ -630,14 +630,14 @@ struct Stream_140250f390 {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void DoWrite(uint32_t count);
+    virtual bool DoWrite(uint32_t count);
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual void DoWriteNumericID(uint32_t value);
+    virtual bool DoWriteNumericID(uint32_t value);
 };
 
 bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(Stream_140250f390* stream, Source_140250f390* source)

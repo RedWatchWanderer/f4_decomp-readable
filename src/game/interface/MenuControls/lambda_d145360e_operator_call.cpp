@@ -29,7 +29,7 @@ struct IAnimationGraphManagerHolder {
     virtual void unk90();
     virtual void unk98();
     virtual void unkA0();
-    virtual bool unkA8(const BSFixedString* name, bool* found);
+    virtual bool GetGraphVariableImpl(const BSFixedString* name, bool* found);
 };
 
 struct Holder {
@@ -62,5 +62,5 @@ bool MenuControls_lambda_d145360e_operator_call(void* unused)
         new (&blockPipboy) BSFixedString("bBlockPipboy");
         atexit_atonexit(&atexit_lambda_d145360e_operator_blockPipboy);
     }
-    return pPlayer_2->iface.unkA8(&blockPipboy, &bblockPipboy) && bblockPipboy;
+    return pPlayer_2->iface.GetGraphVariableImpl(&blockPipboy, &bblockPipboy) && bblockPipboy;
 }

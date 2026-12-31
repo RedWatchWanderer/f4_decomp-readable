@@ -1981,7 +1981,7 @@ struct hkReferencedObject {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t flags;
@@ -2023,7 +2023,7 @@ void hkRefPtr_hknpPhysicsSystemData_operator_assign_bhkPhysicsSystem(RefPtr* sel
     hkReferencedObject* old = self->object;
     if (old && old->flags) {
         if (DecRef(old) == 0) {
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
         }
     }
     self->object = rp->object;

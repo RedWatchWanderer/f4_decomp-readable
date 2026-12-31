@@ -1353,7 +1353,7 @@ GotRecord258* BSTSingletonImplicit_ActorValue_QInstance(void* source);  // the r
 class Actor {
 public:
     virtual void V00();
-    virtual float Evaluate(void* subject);  // 08
+    virtual float GetActorValue(void* subject);  // 08
 };
 
 // src: reasoned name. The view of the manager used here.
@@ -1368,7 +1368,7 @@ bool HUDRolloverModel_lambda_f2190dfd_operator_call(void* source)
 {
     TaskManagerEvaluatorView* manager = (TaskManagerEvaluatorView*)pPlayer_2;
     void* field = BSTSingletonImplicit_ActorValue_QInstance(source)->field;
-    return manager->evaluator.Evaluate(field) > 0.0f;
+    return manager->evaluator.GetActorValue(field) > 0.0f;
 }
 }   // namespace ns_HUDRolloverModel_lambda_f2190dfd_operator_call
 
@@ -1389,7 +1389,7 @@ GotRecord258* BSTSingletonImplicit_ActorValue_QInstance(void* source);  // the r
 class Actor {
 public:
     virtual void V00();
-    virtual float Evaluate(void* subject);  // 08
+    virtual float GetActorValue(void* subject);  // 08
 };
 
 // src: reasoned name. The view of the manager used here.
@@ -1404,7 +1404,7 @@ bool HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl(void* source)
 {
     TaskManagerEvaluatorView* manager = (TaskManagerEvaluatorView*)pPlayer_2;
     void* field = BSTSingletonImplicit_ActorValue_QInstance(source)->field;
-    return manager->evaluator.Evaluate(field) > 0.0f;
+    return manager->evaluator.GetActorValue(field) > 0.0f;
 }
 }   // namespace ns_HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl
 

@@ -205,7 +205,7 @@ void NiMultiTargetTransformController_RegisterStreamables(void)
 
 // @f4 0x141c1c350  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:355
 namespace ns_NiMultiTargetTransformController_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -214,7 +214,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t bytesDone;  // 08
 };
@@ -238,7 +238,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    output->bytesDone += output->DoWrite(&value, sizeof(T));
 }
 
 
@@ -277,7 +277,7 @@ void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
 {
     NiInterpController_SaveBinary(controller, kStream);
     NiBinaryStream* output = kStream.output;
-    output->bytesDone += output->Write(&controller->targetCount, sizeof(controller->targetCount));
+    output->bytesDone += output->DoWrite(&controller->targetCount, sizeof(controller->targetCount));
     for (unsigned short us = 0; us < controller->targetCount; ++us) {
         kStream.SaveLinkID(controller->m_ppkTargets[us]);
     }

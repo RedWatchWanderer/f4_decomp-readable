@@ -149,12 +149,12 @@ bool BSMagicShaderParticles::QReady()
 
 struct Object {
     virtual void unk00() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
     virtual void unk28() = 0;
-    virtual void* unk30() = 0;
+    virtual void* IsFadeNode() = 0;
 
     long refCount;
     uint8_t unk0c[0xfc];
@@ -315,13 +315,13 @@ void BSMagicShaderParticles::Apply(TESObjectREFR* provider, uint32_t auiBoneDept
         Object* current = provider->Get3D();
         void* value;
         if (((uint8_t)(current->flags >> 14) & 1) != 0)
-            value = current->unk30();
+            value = current->IsFadeNode();
         else
             value = 0;
         BSMagicShaderParticles_Apply_NiNode(this, value, auiBoneDepth);
         long count0 = _InterlockedDecrement(&object->refCount);
         if (count0 == 0)
-            object->Release();
+            object->DeleteThis();
     }
 }
 
@@ -478,7 +478,7 @@ struct NiNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void vf60();
-    virtual void* vf61(NodeBase*);
+    virtual void DetachChild(NodeBase*);
 };
 
 struct StopFlag
@@ -509,7 +509,7 @@ void BSMagicShaderParticles::Remove()
             {
                 _InterlockedIncrement((long*)&result3->m_uiRefCount);
             }
-            value3->vf61(spParticlesRoot_m_pObject);
+            value3->DetachChild(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 result3->m108 &= -0x40000001;

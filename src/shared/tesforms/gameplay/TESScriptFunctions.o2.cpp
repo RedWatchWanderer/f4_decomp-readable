@@ -930,6 +930,7 @@ bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, Stri
 
 // @f4 0x140503da0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13464
 namespace ns_Script_SetIgnoreFriendlyHitsFunction {
+typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void TESForm_SetIgnoreFriendlyHits(uint64_t, uint8_t);
 
@@ -948,7 +949,7 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
   }
   if (iindex[0] != 0xffffffff) {
     TESForm_SetIgnoreFriendlyHits((uint64_t)(apRefObject),(uint8_t)(iindex[0] != 0));
-    reinterpret_cast<TESObjectREFR*>(apRefObject)->AddChange(1);
+    (*reinterpret_cast<const StoredCallback1*>((*apRefObject + 0x68)))((uint64_t)(apRefObject), (uint64_t)(1));
   }
   return 1;
 }
@@ -7063,7 +7064,7 @@ extern PlayerCharacter* pPlayer_2;  // the player
 // deleting destructor.
 class BSAnimationGraphManager {
 public:
-    virtual void DeleteThis(uint32_t flags);  // 0
+    virtual ~BSAnimationGraphManager();  // 0
 
     volatile long refCount;  // 08
 };
@@ -7106,7 +7107,7 @@ bool Cmd_RecvAnimEvent_Execute(const SCRIPT_PARAMETER* apParameters, const char*
         }
         BSAnimationGraphManager* held = spgraphManager;
         if (held && _InterlockedExchangeAdd(&held->refCount, -1) - 1 == 0) {
-            held->DeleteThis(1);
+            delete held;
         }
     }
     return parsed;
@@ -8671,10 +8672,10 @@ public:
     virtual void PotentiallyFixRagdollState();
     virtual void UpdateNonRenderSafe();
     virtual void ShouldHandleEquipNow();
-    virtual void SetCrimeGold(TESFaction* faction, bool violent, uint32_t amount);  // 214
+    virtual void SetCrimeGoldValue(TESFaction* faction, bool violent, uint32_t amount);  // 214
     virtual void ModCrimeGold(TESFaction* faction, bool violent, int32_t amount);   // 215
     virtual void RemoveCrimeGoldValue();
-    virtual uint32_t GetCrimeGold(TESFaction* faction);                             // 217
+    virtual uint32_t GetCrimeGoldValue(TESFaction* faction);                             // 217
 };
 
 // A form's full-name component; slot 8 (vtable offset 0x40) returns the name.
@@ -8693,7 +8694,7 @@ public:
 
 TESFaction* Actor_GetCrimeTrackingFaction(Actor* actor);  // the actor's crime faction
 
-// src: STRING "SetCrimeGold" in the console command table (its execute slot points here); named the way the modding
+// src: STRING "SetCrimeGoldValue" in the console command table (its execute slot points here); named the way the modding
 // community names command handlers (Cmd_<command>_Execute).
 // Sets the player's (non-violent) crime gold with the given faction, or with the calling actor's crime faction, and
 // reports the new amount when console echo is on.
@@ -8714,11 +8715,11 @@ bool Cmd_SetCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                         return true;
                     }
                 }
-                reinterpret_cast<PlayerCharacter*>(pPlayer_2)->SetCrimeGold(pfaction, false, gold);
+                reinterpret_cast<PlayerCharacter*>(pPlayer_2)->SetCrimeGoldValue(pfaction, false, gold);
                 if (Script_m_bSystemOutput) {
                     TESFullName* name = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(pfaction) + 0x20);
                     ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer_2)->GetCrimeGold(pfaction);
+                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer_2)->GetCrimeGoldValue(pfaction);
                     console->PrintLine("Actor Crime Gold for faction %s has been set to %u ", name->GetFullName(), current);
                     return true;
                 }
@@ -8977,9 +8978,9 @@ public:
     virtual void UpdateNonRenderSafe();
     virtual void ShouldHandleEquipNow();
     virtual void SetCrimeGold(TESFaction* faction, bool violent, uint32_t amount);  // 214
-    virtual void ModCrimeGold(TESFaction* faction, bool violent, int32_t amount);   // 215
+    virtual unsigned int ModCrimeGoldValue(TESFaction* faction, bool violent, int32_t amount);   // 215
     virtual void RemoveCrimeGoldValue();
-    virtual uint32_t GetCrimeGold(TESFaction* faction);                             // 217
+    virtual uint32_t GetCrimeGoldValue(TESFaction* faction);                             // 217
 };
 
 // A form's full-name component; slot 8 (vtable offset 0x40) returns the name.
@@ -8998,7 +8999,7 @@ public:
 
 TESFaction* Actor_GetCrimeTrackingFaction(Actor* actor);  // the actor's crime faction
 
-// src: STRING "ModCrimeGold" in the console command table (its execute slot points here); named the way the modding
+// src: STRING "ModCrimeGoldValue" in the console command table (its execute slot points here); named the way the modding
 // community names command handlers (Cmd_<command>_Execute).
 // Changes the player's crime gold (violent when the second argument is positive) with the given faction, or with the
 // calling actor's crime faction, and reports the new amount when console echo is on.
@@ -9024,11 +9025,11 @@ bool Cmd_ModCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                 if (violent > 0) {
                     isViolent = true;
                 }
-                reinterpret_cast<PlayerCharacter*>(pPlayer_2)->ModCrimeGold(pfaction, isViolent, icount);
+                reinterpret_cast<PlayerCharacter*>(pPlayer_2)->ModCrimeGoldValue(pfaction, isViolent, icount);
                 if (Script_m_bSystemOutput) {
                     TESFullName* name = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(pfaction) + 0x20);
                     ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer_2)->GetCrimeGold(pfaction);
+                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer_2)->GetCrimeGoldValue(pfaction);
                     console->PrintLine("Actor Crime Gold for faction %s has been modified to %u ", name->GetFullName(), current);
                     return true;
                 }
@@ -14176,7 +14177,7 @@ struct TESForm {
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
 };
 
 void* ExtraDataList_GetInstanceData(void*) throw();
@@ -14189,7 +14190,7 @@ int TESScriptFunctions_lambda_37e87303_operator_call(Context* ctx, Param aSlotIn
     TESForm* form = BGSEquipType_GetEquipSlot_uint(&BGSObjectInstance_ctor_TESForm(ptr, ExtraDataList_GetInstanceData(item)), aSlotIndex.value);
     if (form) {
         strcat_s(ctx->buf, 0x104, " - Worn: ");
-        strcat_s(ctx->buf, 0x104, form->GetName());
+        strcat_s(ctx->buf, 0x104, form->GetFormEditorID());
     } else {
         strcat_s(ctx->buf, 0x104, " - Worn");
     }

@@ -27,19 +27,21 @@ public:
     virtual bool SetupSearch(CombatNavmeshSearch *);
     virtual bool StartSearch(CombatNavmeshSearch *);
     virtual bool FinishSearch(CombatNavmeshSearch *);
-    virtual void FinishedPath();
+    virtual void FinishedPath(void *);   // const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> &
     virtual void FinishedSearch(CombatNavmeshSearch *);
     virtual void FinishedBuilding(CombatPathBuilder *);
     virtual unsigned int GetBuilderType() const;
-    virtual void CreateBuilder();
+    virtual CombatPathBuilder *CreateBuilder(void *);   // const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> &
     virtual void SaveGame(BGSSaveGameBuffer *) const;
     virtual void LoadGame(BGSLoadGameBuffer *);
-    bool QFlag(int) const;
     virtual bool UpdateRequest();
+    virtual void CopyTo(BSPathingRequest *) const;
+    virtual void Write(BSPathingStreamWrite &) const;
+    virtual void Read(BSPathingStreamRead &);
+    bool QFlag(int) const;
     void SetSearchType(int);
     void AddAvoidNode(const BSPathingAvoidNode &);
     float GetSpeed() const;
-    virtual void CopyTo(BSPathingRequest *) const;
     bool CheckLocationBlocked(const NiPoint3 &, float) const;
     bool CheckGoalLocation(const NiPoint3 &, float) const;
     bool CheckLocationPreferred(const NiPoint3 &) const;
@@ -48,8 +50,6 @@ public:
     void RemoveSearchAreas(unsigned short);
     void SetSearchArea(CombatPathingSearchArea *);
     const NiPointer<CombatPathingSearchArea> &QSearchArea() const;
-    virtual void Write(BSPathingStreamWrite &) const;
-    virtual void Read(BSPathingStreamRead &);
 
     __declspec(align(4)) uint8_t hActor[0x4];   // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 0x140
     __declspec(align(4)) uint8_t Flags[0x4];   // CombatFlagsT<int>, 0x144

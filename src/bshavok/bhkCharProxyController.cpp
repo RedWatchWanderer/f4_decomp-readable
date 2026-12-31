@@ -3151,7 +3151,7 @@ void hknpCharacterProxyListener_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_NiPointer_bhkCharProxyController_operator_assign {
 struct NiRefObject {
     virtual void Unused0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -3173,7 +3173,7 @@ Counted** NiPointer_bhkCharProxyController_operator_assign(Counted** holder, Cou
         if (ptmp) {
             NiRefObject* counter = &ptmp->counter;
             if (_InterlockedDecrement(&counter->refCount) == 0) {
-                counter->Destroy();
+                counter->DeleteThis();
             }
         }
     }

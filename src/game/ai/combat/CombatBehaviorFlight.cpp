@@ -67,7 +67,6 @@
 #include "types/CombatBehaviorPerchAttack.h"
 #include "enums/BSContainer.h"
 #include "types/CombatBehaviorThread.h"
-#include "types/CombatPath.h"
 
 // @f4 0x14114e930  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -7547,8 +7546,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatBehaviorDiveBomb_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -7915,8 +7914,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatBehaviorOrbit_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -7943,8 +7942,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatBehaviorOrbitDistant_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

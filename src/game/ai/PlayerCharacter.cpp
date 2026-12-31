@@ -121,6 +121,7 @@
 #include "enums/WARNING_TYPES.h"
 #include "types/BGSEntryPoint.h"
 #include "types/BGSRelationship.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x140e958a0  VC/time.inl:132
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
@@ -2083,8 +2084,7 @@ extern "C" void PlayerCharacter_CreateJunkContainer(PlayerCharacter* self)
     self->pWeaponAmmoRef = obj;
     reinterpret_cast<TESObjectREFR*>(obj)->SetFormID(0x295, true);
     void* p = self->pWeaponAmmoRef;
-    void** vtbl2 = *reinterpret_cast<void***>(p);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xaa])(p, pDefLootBag);
+    reinterpret_cast<TESObjectREFR*>(p)->SetObjectReference(reinterpret_cast<TESBoundObject*>(pDefLootBag));
     TESForm_SetTemporary(self->pWeaponAmmoRef);
     TESObjectREFR_MakeInventoryChanges(self->pWeaponAmmoRef);
 }
@@ -5167,7 +5167,7 @@ public:
 	virtual void Unk003();
 	virtual void Unk004();
 	virtual void IsSwitchNode();
-	virtual NiAVObject* GetAsFadeNode();
+	virtual NiAVObject* IsFadeNode();
 	virtual void IsMultiBoundNode();
 	virtual void IsGeometry();
 	virtual void IsTriStrips();
@@ -5543,11 +5543,11 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 		if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bQuitGame)
 		{
 			if (sp1stPerson3D)
-				ShadowSceneNode_RemoveObject(BSShaderManager_St, sp1stPerson3D->IsFadeNodeFlagSet() ? sp1stPerson3D->GetAsFadeNode() : 0, true, true);
+				ShadowSceneNode_RemoveObject(BSShaderManager_St, sp1stPerson3D->IsFadeNodeFlagSet() ? sp1stPerson3D->IsFadeNode() : 0, true, true);
 			if (Get3D(false))
 			{
 				NiAVObject* p3D = Get3D(false);
-				ShadowSceneNode_RemoveObject(BSShaderManager_St, p3D->IsFadeNodeFlagSet() ? p3D->GetAsFadeNode() : 0, true, true);
+				ShadowSceneNode_RemoveObject(BSShaderManager_St, p3D->IsFadeNodeFlagSet() ? p3D->IsFadeNode() : 0, true, true);
 			}
 		}
 
@@ -6126,7 +6126,7 @@ extern "C" void PlayerCharacter_GetCurrentBiped(void* self)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(self);
     void** vtable = *reinterpret_cast<void***>(obj);
-    bool result = reinterpret_cast<TESObjectREFR*>(obj)->Is3rdPersonVisible();
+    bool result = (bool)reinterpret_cast<TESObjectREFR*>(obj)->Is3rdPersonVisible();
     typedef void (*Func508)(void*, uint8_t);
     reinterpret_cast<Func508>(vtable[0x508 / 8])(obj, result ? 0 : 1);
 }
@@ -11201,11 +11201,11 @@ float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t level) throw();
 class ActorValueOwner {
 public:
     virtual void Slot00() throw();
-    virtual float GetValue(ActorValueInfo* info) throw();
+    virtual float GetActorValue(ActorValueInfo* info) throw();
     virtual void GetPermanentActorValue() throw();
     virtual void GetBaseActorValue() throw();
     virtual void SetBaseActorValue() throw();
-    virtual void ModValue(ActorValueInfo* info, float amount) throw();
+    virtual void ModBaseActorValue(ActorValueInfo* info, float amount) throw();
 };
 
 struct Actor;
@@ -11236,13 +11236,13 @@ void Actor::PlayerCharacter_SynchronizePlayerLevelAndExperience() throw()
     float needed = GamePlayFormulas_GetRequiredExperiencePoints(level);
     float next = GamePlayFormulas_GetRequiredExperiencePoints(level + 1);
     ActorValueInfo* experienceInfo = BSTSingletonImplicit_ActorValue_QInstance()->experience;
-    float experience = valueOwner.GetValue(experienceInfo);
+    float experience = valueOwner.GetActorValue(experienceInfo);
     if (!(experience >= needed)) {
         ActorValueInfo* info = BSTSingletonImplicit_ActorValue_QInstance()->experience;
-        valueOwner.ModValue(info, needed - experience + 1.0f);
+        valueOwner.ModBaseActorValue(info, needed - experience + 1.0f);
     } else if (experience >= next) {
         ActorValueInfo* info = BSTSingletonImplicit_ActorValue_QInstance()->experience;
-        valueOwner.ModValue(info, 1.0f);
+        valueOwner.ModBaseActorValue(info, 1.0f);
     }
 }
 }   // namespace ns_PlayerCharacter_SynchronizePlayerLevelAndExperience
@@ -13107,8 +13107,7 @@ public:
     }
 
     bool SkipLightTranslation() {
-        typedef bool (*Query)(PlayerCharacter*);
-        return (*reinterpret_cast<Query**>(this))[142](this);
+        return reinterpret_cast<TESObjectREFR*>(this)->Is3rdPersonVisible();
     }
 };
 
@@ -13178,7 +13177,7 @@ extern "C" void PlayerCharacter_SetLightPointer(PlayerCharacter* self, RefCounte
         self->sp3rdPersonLight = apLight;
     }
     if (old != nullptr) {
-        reinterpret_cast<BSLight*>(old)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(old)->DecRefCount();
     }
 }
 }   // namespace ns_PlayerCharacter_SetLightPointer
@@ -25838,8 +25837,7 @@ extern "C" void PlayerCharacter_CreateMovementController(PlayerCharacter* self)
             rdi = nullptr;
         }
         void* obj = *reinterpret_cast<void**>(Actor_QMovementControllerNPC(self));
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[1])(obj, &IMovementPlayerControlsFilter_TypeString, rdi);
+        reinterpret_cast<MovementControllerNPC*>(obj)->RegisterInterface(*reinterpret_cast<const BSFixedString*>(&IMovementPlayerControlsFilter_TypeString), *reinterpret_cast<IMovementInterface*>(rdi));
     }
 }
 }   // namespace ns_PlayerCharacter_CreateMovementController

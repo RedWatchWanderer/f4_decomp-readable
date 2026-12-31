@@ -18,7 +18,7 @@ struct Renderer2D
 
 struct Renderer2DImpl
 {
-    virtual void vf0(int);
+    virtual ~Renderer2DImpl();
 };
 
 extern unsigned char Scaleform_Render_Renderer2D_vftable[];
@@ -29,7 +29,7 @@ void Scaleform_Render_Renderer2D_dtor(Renderer2D* apArg1)
     apArg1->m0 = Scaleform_Render_Renderer2D_vftable;
     if (apArg1->pImpl != 0)
     {
-        apArg1->pImpl->vf0(1);
+        delete apArg1->pImpl;
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }

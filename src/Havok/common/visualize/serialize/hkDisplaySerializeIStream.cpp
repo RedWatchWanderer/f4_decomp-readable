@@ -289,7 +289,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -301,7 +301,7 @@ struct ThreadData
 void hkDisplayAABB_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayAABB_operator_new
 
@@ -319,7 +319,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -331,7 +331,7 @@ struct ThreadData
 void hkDisplayBox_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayBox_operator_new
 
@@ -349,7 +349,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -361,7 +361,7 @@ struct ThreadData
 void hkDisplayCone_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayCone_operator_new
 
@@ -379,7 +379,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -391,7 +391,7 @@ struct ThreadData
 void hkDisplayCylinder_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayCylinder_operator_new
 
@@ -409,7 +409,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -421,7 +421,7 @@ struct ThreadData
 void hkDisplayMesh_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayMesh_operator_new
 
@@ -439,7 +439,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -451,7 +451,7 @@ struct ThreadData
 void hkDisplayPlane_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayPlane_operator_new
 
@@ -469,7 +469,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -481,7 +481,7 @@ struct ThreadData
 void hkDisplaySemiCircle_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplaySemiCircle_operator_new
 
@@ -499,7 +499,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -511,7 +511,7 @@ struct ThreadData
 void hkDisplayTaperedCapsule_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkDisplayTaperedCapsule_operator_new
 
@@ -547,7 +547,7 @@ class hkMemoryAllocator
 public:
     virtual void* Allocate(unsigned int size);              // 0x00
     virtual void* Reallocate(void* p, unsigned int size);   // 0x08
-    virtual void  Free(void* p, unsigned int size);         // 0x10
+    virtual void  blockFree(void* p, unsigned int size);         // 0x10
 };
 
 class hkThreadMemory
@@ -590,7 +590,7 @@ void* hkDisplaySerializeIStream_scalar_deleting_dtor(hkDisplaySerializeIStream* 
         unsigned int size = (self->m_sizeHint == 0xffff)
             ? (unsigned int)sizeof(hkDisplaySerializeIStream)
             : (unsigned int)self->m_sizeHint;
-        hkThreadMemory::GetThreadHeap()->Free(self, size);
+        hkThreadMemory::GetThreadHeap()->blockFree(self, size);
     }
     return self;
 }

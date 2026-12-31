@@ -22,8 +22,8 @@ struct RegSettingCollection
     virtual void LocalUnk10();
     virtual void LocalUnk18();
     virtual void LocalUnk20();
-    virtual void Open(bool open);
-    virtual void Close();
+    virtual bool Open(bool open);
+    virtual bool Close();
 
     uint64_t unk08;
     uint64_t unk10;

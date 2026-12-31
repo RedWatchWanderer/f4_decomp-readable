@@ -2626,7 +2626,7 @@ class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Release() = 0;
+    virtual unsigned long Release() = 0;
 };
 
 void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)

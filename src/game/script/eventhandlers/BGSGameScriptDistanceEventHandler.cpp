@@ -28,6 +28,7 @@
 #include "BSFixedString.h"
 #include "shared/FixedString.h"
 #include "enums/BSContainer.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x14147a360  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -3190,7 +3191,7 @@ DistanceEventHandler* Destroy(DistanceEventHandler* self, unsigned int flags)
     RefCounted* p = self->ref;
     if (p) {
         if (_InterlockedDecrement(&p->refs) == 0) {
-            ((void(*)(RefCounted*, int))p->vtbl[0])(p, 1);
+            delete (BSScript::IVirtualMachine *)p;
         }
     }
 

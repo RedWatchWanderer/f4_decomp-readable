@@ -2258,7 +2258,7 @@ public:
 
 class Source {
 public:
-    virtual void Get(void* apArg, NiPointer<NiRefObject>& arResult);
+    virtual bool ProcessItemImpl(void* apArg, NiPointer<NiRefObject>& arResult);
 };
 
 struct ContextGuard {
@@ -2277,7 +2277,7 @@ void CleanupQueue_CleanupNow_TempEffectQueuePolicy(Owner* apOwner, void* aItem)
 {
     ContextGuard guard(0x56);
     NiPointer<NiRefObject> aprocessedItem;
-    apOwner->source.Get(aItem, aprocessedItem);
+    apOwner->source.ProcessItemImpl(aItem, aprocessedItem);
 }
 }   // namespace ns_CleanupQueue_CleanupNow_TempEffectQueuePolicy
 

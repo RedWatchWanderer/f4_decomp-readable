@@ -8,13 +8,14 @@
 class BSFixedString;
 class NiBinaryStream;
 
+namespace AnimationSpeedInformationTypes { struct GraphSpeedInput; struct RequestedSpeed; }
 class AnimationSpeedContour : public BSIntrusiveRefCounted
 {
 public:
     virtual ~AnimationSpeedContour();
-    virtual void GetGraphSpeedForRequestedSpeedAndDirectionImpl();
-    virtual void GetOptimalSpeedsForDirectionImpl();
-    virtual void CreateDirectionalMinAndMaxArraysImpl();
+    virtual int GetGraphSpeedForRequestedSpeedAndDirectionImpl(const AnimationSpeedInformationTypes::RequestedSpeed &, const float, void *, AnimationSpeedInformationTypes::GraphSpeedInput &, void *) const;   // const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> &; BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> &
+    virtual bool GetOptimalSpeedsForDirectionImpl(const float, void *) const;   // BSScrapArray<AnimationSpeedInformationTypes::RequestedSpeed> &
+    virtual bool CreateDirectionalMinAndMaxArraysImpl(void *, void *) const;   // BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator> &; BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator> &
     virtual const BSFixedString &GetContourTypeImpl() const;
     virtual void LoadBinaryImpl(NiBinaryStream &, const unsigned int);
     bool AreDirectionsCloseEnoughToUseAsBin(const float, const float) const;

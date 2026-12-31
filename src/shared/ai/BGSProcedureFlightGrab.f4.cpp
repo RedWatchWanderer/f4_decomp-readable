@@ -555,7 +555,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v08b();
-    virtual void* Get3D();
+    virtual void* GetCombatGroup();
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -664,7 +664,7 @@ public:
     virtual void EndDialogue();
     virtual void SetUpTalkingActivatorActor();
     virtual void InitiateFlee();
-    virtual void InitiateGetUpPackage();
+    virtual void StopFlying();
     BSPointerHandle<TESObjectREFR> GetHandle();
     TESWorldSpace* GetWorldspace();
     TESObjectCELL* GetParentCell() const { return parentCell; }
@@ -801,7 +801,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
     if (sptarget) {
         if (actor->DoesFly()) {
 
-    if (state.bStartFlight && actor->Get3D()) {
+    if (state.bStartFlight && actor->GetCombatGroup()) {
         state.bStartFlight = false;
         actor->StartFlight((FLY_STATE)2);
         state.spRequest.reset();
@@ -815,7 +815,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
     } else {
         uint32_t flyState = actor->GetFlyState();
         if (flyState == 0 || flyState == 5) {
-            actor->InitiateGetUpPackage();
+            actor->StopFlying();
         } else if (NeedsNewRequest(actor, state)) {
             MemoryContextScope context(0x4a);
             BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();

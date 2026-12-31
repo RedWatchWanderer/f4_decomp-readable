@@ -24,6 +24,7 @@
 #include "types/CompanionMenuEnabled.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/GetEventReceivedAction.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140ac7a10  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_8d2ff190_operator_call {
@@ -501,9 +502,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_9ea4cd3c_operator_call(Cls* self)
     if (self->flag1 == 0) {
         void* p = BSTCachedCalculation_lambda_074410dc_operator_call(self->ptr08);
         void* obj = *static_cast<void**>(p);
-        void** vtbl = *static_cast<void***>(obj);
-        typedef uint8_t (*Fn)(void*);
-        uint8_t result = reinterpret_cast<Fn>(vtbl[0x188 / 8])(obj);
+        uint8_t result = reinterpret_cast<TESObjectREFR*>(obj)->IsWater();
         self->flag0 = result;
         if (self->flag1 == 0) {
             self->flag1 = 1;
@@ -2257,7 +2256,7 @@ namespace ns_BSTCachedCalculation_lambda_f2190dfd_operator_call {
 class Actor {
 public:
     virtual void v00();
-    virtual float GetValue(void* key);
+    virtual float GetActorValue(void* key);
 };
 
 struct PlayerData {
@@ -2286,7 +2285,7 @@ CachedFlag* CachedFlag::BSTCachedCalculation_lambda_f2190dfd_operator_call() {
     if (!initialized) {
         PlayerData* player = pPlayer_2;
         void* key = BSTSingletonImplicit_ActorValue_QInstance()->key;
-        value = player->source.GetValue(key) > 0.0f;
+        value = player->source.GetActorValue(key) > 0.0f;
         if (!initialized) {
             initialized = true;
         }

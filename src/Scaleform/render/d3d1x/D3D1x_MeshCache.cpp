@@ -547,9 +547,7 @@ extern "C" Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffe
 {
     void* obj = self->unk40;
     if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        typedef void (*FUN_VTBL_10)(void*);
-        reinterpret_cast<FUN_VTBL_10>(vtbl[2])(obj);
+        reinterpret_cast<ID3D11Buffer*>(obj)->Release();
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
@@ -691,9 +689,7 @@ extern "C" IndexBuffer* Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor(
 {
     void* obj = self->unk40;
     if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        typedef void (*FUN_VTBL_10)(void*);
-        reinterpret_cast<FUN_VTBL_10>(vtbl[2])(obj);
+        reinterpret_cast<ID3D11Buffer*>(obj)->Release();
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
@@ -795,9 +791,7 @@ extern "C" VertexBuffer* Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dto
 {
     void* obj = self->unk40;
     if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        typedef void (*FUN_VTBL_10)(void*);
-        reinterpret_cast<FUN_VTBL_10>(vtbl[2])(obj);
+        reinterpret_cast<ID3D11Buffer*>(obj)->Release();
     }
     self->vtable = &Scaleform_Render_MeshBuffer_vftable;
     if ((flags & 1) != 0) {
@@ -1650,7 +1644,7 @@ uint64_t Scaleform_AllocAddr_RemoveSegment(uint64_t, uint64_t, uint64_t, uint64_
 class MeshBuffer {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~MeshBuffer();
 };
 
 void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t pbuffer, uint8_t deleteBuffer, uint64_t arg4)
@@ -1665,7 +1659,7 @@ void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t 
     *reinterpret_cast<uint64_t*>(value7 + (value6 * 8)) = 0;
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) == 0)) {
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(pbuffer);
-        reinterpret_cast<MeshBuffer*>(pbuffer)->Invoke(1);
+        delete reinterpret_cast<MeshBuffer*>(pbuffer);
         return;
     }
     return;

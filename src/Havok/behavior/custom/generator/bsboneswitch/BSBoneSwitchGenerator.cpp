@@ -191,7 +191,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void isValid(unsigned __int64, void*);
+	virtual bool isValid(unsigned __int64, void*);
 };
 
 struct Arg1
@@ -526,7 +526,7 @@ class hkMemoryAllocator
 public:
     virtual void Unk_00();
     virtual void blockAlloc();
-    virtual void BlockFree(void* a_block, int a_bytes);
+    virtual void blockFree(void* a_block, int a_bytes);
 };
 
 struct HavokMemoryRouter
@@ -555,7 +555,7 @@ BSBoneSwitchGenerator* BSBoneSwitchGenerator::BSBoneSwitchGenerator_scalar_delet
         if (memSizeAndFlags != 0xffff) {
             size = memSizeAndFlags;
         }
-        static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(this, size);
+        static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->blockFree(this, size);
     }
     return this;
 }

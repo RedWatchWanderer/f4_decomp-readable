@@ -1398,7 +1398,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -1419,7 +1419,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;

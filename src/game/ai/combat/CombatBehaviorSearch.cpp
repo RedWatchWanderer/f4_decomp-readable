@@ -126,7 +126,6 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
-#include "types/CombatPath.h"
 
 // @f4 0x141195f20  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorSearch_lambda_3763db3e_ctor {
@@ -1153,7 +1152,6 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
     uint8_t* v4;
     uint8_t* combatObjectSaveLoadManager;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint8_t* combatObjectSaveLoadManager2;
     uint64_t t4;
     uint8_t* combatObjectSaveLoadManager3;
@@ -1173,10 +1171,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
         }
         *(uint64_t*)(self) = (uint64_t)v0;
         if ((t1 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((CombatPath *)t1)->DeleteThis();
-            }
+            ((NiRefObject *)t1)->DecRefCount();
         }
     }
     combatObjectSaveLoadManager2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -6009,7 +6004,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicySearch_GetClassType_local_static_guard;
@@ -6026,7 +6021,7 @@ void WriteCombatPathingGoalPolicySearchType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicySearch", nullptr, nullptr);
         CombatPathingGoalPolicySearch_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicySearch_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicySearch_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearch
 
@@ -6043,7 +6038,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicySearchWander_GetClassType_local_static_guard;
@@ -6060,7 +6055,7 @@ void WriteCombatPathingGoalPolicySearchWanderType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicySearchWander", nullptr, nullptr);
         CombatPathingGoalPolicySearchWander_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicySearchWander_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicySearchWander_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicySearchWander
 
@@ -14782,7 +14777,7 @@ struct ChildLink {
     virtual void GetObjectSize() = 0;
     virtual void Slot2() = 0;
     virtual void Slot3() = 0;
-    virtual void DestroyObject(void* target) = 0;
+    virtual void Visit(void* target) = 0;
 
     uint64_t Name_pData;
     uint32_t offset;
@@ -14795,7 +14790,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextSearch(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[index];
-            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
+            pmember->Visit(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -14991,7 +14986,7 @@ void BSTArrayHeapAllocator_dtor(void* array);
 
 struct BSPathingLOSGridMap
 {
-    virtual void unk00(int flags);
+    virtual ~BSPathingLOSGridMap();
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -15051,7 +15046,7 @@ void CombatPathingGoalPolicySearch_dtor(CombatPathingGoalPolicySearch* holder)
     if (ref80 != 0)
     {
         if (_InterlockedDecrement(&ref80->iRefCount) == 0)
-            ref80->unk00(1);
+            delete ref80;
     }
 }
 }   // namespace ns_CombatPathingGoalPolicySearch_dtor

@@ -168,7 +168,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetID() const;
+    virtual uint32_t QNavmeshID() const;
 
     void IncRef() { _InterlockedIncrement(&refCount); }
     void DecRef()
@@ -207,7 +207,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-inline uint32_t MakeNodeKey(const BSFastNavmeshTriHandle& handle) { const uint16_t triangle = handle.usTriangle; return (handle.pNavMesh->GetID() << 16) | triangle; }
+inline uint32_t MakeNodeKey(const BSFastNavmeshTriHandle& handle) { const uint16_t triangle = handle.usTriangle; return (handle.pNavMesh->QNavmeshID() << 16) | triangle; }
 
 
 namespace BSRandom {

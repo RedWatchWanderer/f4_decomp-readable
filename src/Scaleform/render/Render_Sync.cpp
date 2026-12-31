@@ -341,7 +341,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void Free(void* data);
+    virtual void unk60(void* data);
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -410,7 +410,7 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
 
     Scaleform_ConstructorMov_DestructArray_Fence(fences->data, fences->count);
     MemoryHeap* recycler = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
-    return recycler->Free(fences->data);
+    return recycler->unk60(fences->data);
 }
 }   // namespace ns_Scaleform_Render_FenceFrame_dtor
 

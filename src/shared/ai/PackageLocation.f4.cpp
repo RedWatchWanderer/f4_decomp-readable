@@ -685,7 +685,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetEditorID();
+    virtual const char* GetFormEditorID();
     char pad08[0x12];
     unsigned char formType;
     char pad1b[5];
@@ -805,14 +805,14 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         SmartPtr spref(&hRef);
         TESObjectCELL* cell = spref.p ? spref.p->parentCell : 0;
         const char* refName = "(none)";
-        const char* cellName = cell ? cell->GetEditorID() : refName;
+        const char* cellName = cell ? cell->GetFormEditorID() : refName;
         if (spref.p)
-            refName = spref.p->GetEditorID();
+            refName = spref.p->GetFormEditorID();
         FormatBSString(&aString, "'%s' in '%s' radius %u", refName, cellName, GetRadius());
         break;
     }
     case 1: {
-        const char* cellName = (eLocType == 1 && pCell) ? pCell->GetEditorID() : "(none)";
+        const char* cellName = (eLocType == 1 && pCell) ? pCell->GetFormEditorID() : "(none)";
         FormatBSString(&aString, "In cell '%s'", cellName);
         break;
     }
@@ -830,7 +830,7 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         break;
     case 6: {
         const char* none = "";
-        const char* keywordName = (eLocType == 6 && pLocForm) ? pLocForm->GetEditorID() : none;
+        const char* keywordName = (eLocType == 6 && pLocForm) ? pLocForm->GetFormEditorID() : none;
         TESForm* keyword = eLocType == 6 ? pLocForm : 0;
         unsigned radius = GetRadius();
         const char* sep = keyword ? ", keyword " : none;

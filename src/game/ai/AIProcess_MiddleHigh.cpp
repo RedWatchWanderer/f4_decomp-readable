@@ -54,7 +54,6 @@
 #include "enums/SIT_SLEEP_STATE.h"
 #include "types/BSAnimationGraphManager.h"
 #include "IAnimationGraphManagerHolder.h"
-#include "types/BSLightingShaderProperty.h"
 
 // @f4 0x140e6e770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -1795,7 +1794,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;  // slot 162
+    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;  // slot 162
 
     void InitDefaultWorn(bool abForce, bool abFirstPerson);
 
@@ -1886,7 +1885,7 @@ void AIProcess::ProcessRemoveWorn(Actor* apActor, bool abInterateIndex)
             pData->usUpdateFlags |= 1;
         }
     } else {
-        ((TESNPC*)pBase)->InitParts(apActor, apActor->GetBiped(), true);
+        ((TESNPC*)pBase)->InitParts(apActor, apActor->GetCurrentBiped(), true);
     }
     if (abInterateIndex) {
         AddToProcedureIndexRunning(apActor, 1);
@@ -2037,7 +2036,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t auiCount)
@@ -2058,7 +2057,7 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
         } else {
             const uint64_t value511 = spequippedWeaponData;
             const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
+            const uint64_t callResult591 = reinterpret_cast<NiRefObject*>(value511)->Invoke();
             return callResult591;
         }
     }
@@ -2380,7 +2379,7 @@ inline long AtomicDecrement(volatile long* v)
 class IOTask
 {
 public:
-	virtual void DeleteThis(int flag);
+	virtual ~IOTask();
 	char pad[0x28];
 	volatile long refCount;         // 0x30 (object at 0x00)
 };
@@ -2420,7 +2419,7 @@ void AIProcess::AIProcess_RemoveAllQueuedItems()
 		o->pListItemstoEquipUnequip = pitem->pNext;
 		IOTask* ref = (IOTask*)pitem->spQueuedFiles;
 		if (ref && AtomicDecrement(&ref->refCount) == 0)
-			ref->DeleteThis(1);
+			delete ref;
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(pitem, false);
@@ -2813,7 +2812,7 @@ namespace ns_AIProcess_SetAnimationEventResponse {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct Object
 {
-    virtual void DeleteThis(uint32_t free); // slot 0
+    virtual ~Object(); // slot 0
 
     volatile long refCount; // 0x08
 };
@@ -2848,7 +2847,7 @@ bool AIProcess::AIProcess_SetAnimationEventResponse(Object* const* arspAnimRespo
                 _InterlockedIncrement(&created->refCount);
             t->spAnimResponse = created;
             if (old && _InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0)
-                old->DeleteThis(1);
+                delete old;
         }
         return true;
     }
@@ -2920,7 +2919,7 @@ struct MiddleHighProcessData
 
 struct BSAnimationGraphManager
 {
-    virtual void* vf0(int);
+    virtual ~BSAnimationGraphManager();
     int uiRefCount; // +0x8
 };
 
@@ -2972,7 +2971,7 @@ bool AIProcess::SetAnimationGraphManager(Object4* aspAnimGraphMgr)
                 long result = _InterlockedExchangeAdd((long*)&value8->uiRefCount, -1);
                 if ((result - 1) == 0)
                 {
-                    value8->vf0(1);
+                    delete value8;
                 }
             }
         }
@@ -2993,7 +2992,7 @@ bool AIProcess::SetAnimationGraphManager(Object4* aspAnimGraphMgr)
         {
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
-                value2->vf0(1);
+                delete value2;
             }
         }
         return true;
@@ -3847,7 +3846,7 @@ bool AIProcess::ApplyLoadedButToBeReplacedRootData(const Actor &arActor, const B
 // @f4 0x140e724a0  game/ai/AIProcess_MiddleHigh.cpp:2176
 namespace ns_AIProcess_SetupSubgraphData {
 struct IAnimationStanceData {
-    virtual void unk00(uint32_t freeMemory);
+    virtual ~IAnimationStanceData();
     uint32_t uiRefCount;
 };
 
@@ -3887,7 +3886,7 @@ void AIProcess::SetupSubgraphData(void* arActor, IAnimationStanceData** arIdenti
                 _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
             current->spStanceData = incoming;
             if (previous != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0)
-                previous->unk00(1);
+                delete previous;
         }
     }
     else
@@ -3898,7 +3897,7 @@ void AIProcess::SetupSubgraphData(void* arActor, IAnimationStanceData** arIdenti
         {
             current->spStanceData = 0;
             if (_InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0)
-                previous->unk00(1);
+                delete previous;
         }
     }
 
@@ -3906,11 +3905,11 @@ void AIProcess::SetupSubgraphData(void* arActor, IAnimationStanceData** arIdenti
         AIProcess_GenerateStanceData(this, arActor);
 
     if (original != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&original->uiRefCount)) == 0)
-        original->unk00(1);
+        delete original;
 
     IAnimationStanceData* local = spstanceData;
     if (local != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&local->uiRefCount)) == 0)
-        local->unk00(1);
+        delete local;
 }
 }   // namespace ns_AIProcess_SetupSubgraphData
 
@@ -4479,7 +4478,7 @@ struct Actor
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -4546,7 +4545,7 @@ struct NiAVObject
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
-    virtual void* vf45(unsigned char);
+    virtual void SetAppCulled(unsigned char);
 };
 
 extern unsigned char FixedStrings_strLightOn[];
@@ -4581,14 +4580,14 @@ void AIProcess::ForceWeaponDrawnSheathed(Object3* aspBiped, Actor* apActor)
         rootNode = aspBiped->m0;
         if (rootNode == 0)
         {
-            rootNode = (BipedAnim*)apActor->vf140();
+            rootNode = (BipedAnim*)apActor->Get3D();
         }
         else
         {
             rootNode = (BipedAnim*)rootNode->pRoot;
             if (rootNode == 0)
             {
-                rootNode = (BipedAnim*)apActor->vf140();
+                rootNode = (BipedAnim*)apActor->Get3D();
             }
         }
         if (weaponNode != 0 && rootNode != 0)
@@ -4604,12 +4603,12 @@ void AIProcess::ForceWeaponDrawnSheathed(Object3* aspBiped, Actor* apActor)
                 {
                     value = false;
                 }
-                result2->vf45(value);
+                result2->SetAppCulled(value);
             }
             result2 = BSUtilities_GetObjectByName(rootNode, FixedStrings_strLightOn, 1, true);
             if (result2 != 0)
             {
-                result2->vf45(1);
+                result2->SetAppCulled(1);
             }
         }
     }
@@ -4968,7 +4967,7 @@ void AIProcess::SetCharController(Object3* apControl)
 namespace ns_AIProcess_SetRagdollPenetrationUtil {
 struct bhkRagdollPenetrationUtil
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~bhkRagdollPenetrationUtil();
 
     long uiRefCount;
 };
@@ -5004,7 +5003,7 @@ void AIProcess::SetRagdollPenetrationUtil(bhkRagdollPenetrationUtil** arRagdollP
     container->item = incoming;
 
     if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-        previous->unk00(1);
+        delete previous;
 }
 }   // namespace ns_AIProcess_SetRagdollPenetrationUtil
 
@@ -8463,7 +8462,7 @@ extern "C" void AIProcess_SetLightingShaderProperty(AIProcess* self, BSLightingS
     }
     *reinterpret_cast<BSLightingShaderProperty**>(obj + 0x218) = apProp;
     if (old != nullptr) {
-        reinterpret_cast< ::BSLightingShaderProperty*>(old)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(old)->DecRefCount();
     }
 }
 }   // namespace ns_AIProcess_SetLightingShaderProperty
@@ -9197,7 +9196,7 @@ public:
 	virtual void V33();
 	virtual void V34();
 	virtual void V35();
-	virtual unsigned int V36();
+	virtual unsigned int DoGetSitSleepState();
 };
 
 struct Actor
@@ -9215,7 +9214,7 @@ void AIProcess::SetFurniture(Actor& arActor, Arg2* ahRef)
 	{
 	if (ahRef->u0 != BSUntypedPointerHandle_21_5_hNull)
 	{
-	unsigned int r0 = arActor.k128.V36();
+	unsigned int r0 = arActor.k128.DoGetSitSleepState();
 	if ((unsigned int)r0 != 9)
 	{
 	unsigned int v0 = ahRef->u0;
@@ -10914,7 +10913,7 @@ uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint64_t, uint64_t, uint64_t)
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t ahSound, uint64_t arg4)
@@ -12976,7 +12975,7 @@ public:
     virtual void VSlot24(); virtual void VSlot25(); virtual void VSlot26(); virtual void VSlot27();
     virtual void VSlot28(); virtual void VSlot29(); virtual void VSlot30(); virtual void VSlot31();
     virtual void VSlot32(); virtual void VSlot33(); virtual void VSlot34(); virtual void VSlot35();
-    virtual int GetKnockState();   // slot 36 (+0x120)  // src: reasoned
+    virtual int DoGetSitSleepState();   // slot 36 (+0x120)  // src: reasoned
 };
 
 class Actor {
@@ -13066,7 +13065,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
                 pController->SetPosition(pos);
             }
 
-            if (pactor && pactor->state.GetKnockState() == 0)
+            if (pactor && pactor->state.DoGetSitSleepState() == 0)
                 pactor->SetChaseBip(false);
 
             apLoadGameBuffer->LoadDataEndian(pController->unk160, 16, 4);
@@ -13100,7 +13099,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             pController->SetBumperEnabled(btemp);
 
             if (pactor) {
-                int knock = pactor->state.GetKnockState();
+                int knock = pactor->state.DoGetSitSleepState();
                 if (knock == 3 || knock == 7) {
                     pController->SetTrueState((hknpCharacterState::hknpCharacterStateType)(((Actor_V*)pactor)->DoesFloat() ? 6 : 0));
                     pController->SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
@@ -16435,14 +16434,14 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8;
 };
 
@@ -16466,7 +16465,7 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
                 long count0 = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    ptr->vf1();
+                    ptr->DeleteThis();
                 }
             }
             if (cur->m8 != 0)
@@ -16474,7 +16473,7 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
                 Object4* ptr2 = cur->m8;
                 if (_InterlockedDecrement((long*)&ptr2->m8) == 0)
                 {
-                    ptr2->vf1();
+                    ptr2->DeleteThis();
                 }
             }
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -17672,7 +17671,7 @@ public:
 	virtual void V45();
 	virtual void V46();
 	virtual void V47();
-	virtual void SetCollisionFilterInfo(unsigned int);
+	virtual bool SetCollisionFilterInfo(unsigned int);
 };
 
 void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject*, void*);

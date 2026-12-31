@@ -37,7 +37,6 @@
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "shared/GridArray.h"
-#include "types/NiNode.h"
 
 // @f4 0x1400f52e0  shared/fileio/TES.cpp:942
 namespace ns_TES_InitVars {
@@ -4078,8 +4077,7 @@ void TES::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
                 {
                     BGSSaveLoadGame_ClearFormID(pSaveLoadGame, icellID);
                     BSPreCulledObjects_ChangeVisibilityCallBackID(pCell->iFormID, icellID);
-                    void** vtable = (void**)pCell->vtable;
-                    ((void(__fastcall*)(GridCell*, unsigned int, bool))vtable[0x208 / 8])(pCell, icellID, true);
+                    ((TESForm *)pCell)->SetFormID(icellID, true);
                 }
             }
         }
@@ -4409,7 +4407,7 @@ struct InterlockedWord4At30 {
 class IOTask {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~IOTask();
 };
 
 void TES_UnloadDefaultModels(uint64_t self)
@@ -4420,7 +4418,7 @@ void TES_UnloadDefaultModels(uint64_t self)
         const uint32_t atomicValue361 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value131)->value));
         if (!(atomicValue361 != 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<IOTask*>(value131)->Invoke(1);
+            delete reinterpret_cast<IOTask*>(value131);
         }
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
@@ -4569,7 +4567,7 @@ void TES::SetupTemporaryParticleCache()
     RefObject* particle = found;
     if (particle)
     {
-        ((::NiNode *)particle)->DecRefCount();
+        ((NiRefObject *)particle)->DecRefCount();
     }
 
     etMemContextS = saved.v;

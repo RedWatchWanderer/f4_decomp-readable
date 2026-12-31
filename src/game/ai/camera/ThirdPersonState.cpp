@@ -30,6 +30,8 @@
 #include "fields/ThirdPersonState.h"
 #include "types/NiNode.h"
 #include "enums/BSContainer.h"
+#include "NiRefObject.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x1412509a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1349,7 +1351,7 @@ void ThirdPersonState_Revert(__int64 a0)
     if (bone)
     {
         *(uint64_t*)(self + 0xe0) = zero;
-        ((NiAVObject *)bone)->DecRefCount();
+        ((NiRefObject *)bone)->DecRefCount();
     }
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -1596,9 +1598,7 @@ bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* apO
     void* pparent = reinterpret_cast<ThirdPersonState*>(apObj)->ptr28;
     if (pparent != nullptr) {
         void* p = pPlayer_2;
-        void* r = reinterpret_cast<void* (*)(void*)>(
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(
-                *reinterpret_cast<void**>(p)) + 0x460))(p);
+        void* r = reinterpret_cast<PlayerCharacter*>(p)->Get3D();
         if (apObj != r) {
             ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<NiAVObject*>(pparent));
         }

@@ -96,10 +96,10 @@ void NiTCBPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int 
 // @f4 0x141c53000  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:283
 struct BinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual __int64 Read(void* dst, unsigned __int64 size);
+    virtual __int64 DoRead(void* dst, unsigned __int64 size);
     __int64 position;
 };
-inline void ReadValue(BinaryStream* s, void* dst) { s->position += s->Read(dst, 4); }
+inline void ReadValue(BinaryStream* s, void* dst) { s->position += s->DoRead(dst, 4); }
 struct NiStream { char pad[0x398]; BinaryStream* input; };
 struct Obj {
     char pad[0x10]; float a; float b; float c;

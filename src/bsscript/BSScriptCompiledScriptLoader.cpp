@@ -38,6 +38,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 #include "enums/BSScript_Internal.h"
+#include "types/BSScript_IStore.h"
 
 // @f4 0x14271d990  bsscript/BSScriptCompiledScriptLoader.cpp:34
 namespace ns_BSScript_CompiledScriptLoader_ctor {
@@ -100,7 +101,7 @@ namespace BSScript {
 namespace ns_BSScript_CompiledScriptLoader_SetScriptStore {
 struct IStore
 {
-    virtual void Release(int flags) = 0;
+    virtual ~IStore();
 
     long uiRefCount;
 };
@@ -125,7 +126,7 @@ void BSScript_CompiledScriptLoader_SetScriptStore(CompiledScriptLoader* holder, 
         holder->pScriptStore = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-            previous->Release(1);
+            delete previous;
     }
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_SetScriptStore
@@ -6785,7 +6786,6 @@ struct SmartPtr
     IStore* pPtr; // 0
 };
 
-typedef void(__fastcall* DestroyFn)(IStore*, __int64);
 
 SmartPtr* BSTSmartPointer_operator_assign_IStore(SmartPtr* thisPtr, const SmartPtr* aRhs)
 {
@@ -6797,7 +6797,7 @@ SmartPtr* BSTSmartPointer_operator_assign_IStore(SmartPtr* thisPtr, const SmartP
             _InterlockedIncrement(&pPtr->refCount);
         thisPtr->pPtr = pPtr;
         if (previous != nullptr && _InterlockedDecrement(&previous->refCount) == 0)
-            ((DestroyFn*)previous->vtable)[0](previous, 1);
+            delete (BSScript::IStore *)previous;
     }
     return thisPtr;
 }

@@ -84,7 +84,7 @@ struct IAnimationGraphManagerHolder {
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void vf80();
-    virtual bool GetGraphVariableBool(unsigned, bool*);
+    virtual bool GetGraphVariableImpl(unsigned, bool*);
 };
 
 struct IKeywordFormBase {
@@ -94,12 +94,12 @@ struct IKeywordFormBase {
 
 struct ActorValueOwner {
     virtual void vf00();
-    virtual float GetValue(void*);
+    virtual float GetActorValue(void*);
     virtual void GetPermanentActorValue();
-    virtual float GetPermanentValue(void*);
+    virtual float GetBaseActorValue(void*);
     virtual void SetBaseActorValue();
     virtual void ModBaseActorValue();
-    virtual void ModValue(unsigned, void*, float);
+    virtual void ModActorValue(unsigned, void*, float);
 };
 
 struct ActorState {
@@ -112,9 +112,9 @@ struct ActorState {
     virtual void DoCanRotate(); virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll();
     virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation(); virtual void DoGetSprinting();
     virtual void DoIsHovering();
-    virtual void SetMode(unsigned);
+    virtual bool SetWeaponMagicDrawn(unsigned);
     virtual void SetWeaponState(); virtual void DoSetSitSleepState();
-    virtual unsigned ReadState();
+    virtual unsigned DoGetSitSleepState();
     unsigned int uiStateFlags1;
     unsigned int uiStateFlags2;
 };
@@ -132,7 +132,7 @@ struct ActionObject {
     virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void SetSceneGraphObject(); virtual void UpdateWorldData(); virtual void Initialize(); virtual void Convert();
     virtual void LockMotionImpl(); virtual void CreateInstance(); virtual void AddToWorld();
-    virtual void Stop();
+    virtual void RemoveFromWorld();
 };
 
 class CFilter {
@@ -665,13 +665,13 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             unsigned life = (State() >> 17) & 15;
             if ((life == 3 || life == 6) && !HasBit(Member<unsigned>(this, 0x440), 0x100u)) {
                 void* stat = Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8);
-                float perm = AVOwner()->GetPermanentValue(stat);
+                float perm = AVOwner()->GetBaseActorValue(stat);
                 float pct = fEssentialHealthPercentReGain.Float();
                 float desired = pct * perm;
                 void* stat2 = Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8);
-                float actual = AVOwner()->GetValue(stat2);
+                float actual = AVOwner()->GetActorValue(stat2);
                 void* stat3 = Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8);
-                AVOwner()->ModValue(2, stat3, desired - actual);
+                AVOwner()->ModActorValue(2, stat3, desired - actual);
                 return;
             }
             void* ppack = Actor_GetCurrentEditorPackage(this);
@@ -685,7 +685,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(furnitureHandle, &target);
                 Actor* furniture = target;
                 if (furniture) TESObjectREFR_SetMarkerUsed(furniture, AIProcess_GetFurnitureIndex(CurrentProcess()), this, 0, true);
-                if (pState->ReadState()) {
+                if (pState->DoGetSitSleepState()) {
                     life = (State() >> 17) & 15;
                     if (life != 6 && life != 3 && !playerVictim) Actor_StopInteractingQuick(this, false, false, true);
                 }
@@ -696,7 +696,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
     } else {
         if (CurrentProcess()) {
             ActionObject* deathAnimAction = AIProcess_GetPoseBound(CurrentProcess());
-            if (deathAnimAction) deathAnimAction->Stop();
+            if (deathAnimAction) deathAnimAction->RemoveFromWorld();
         }
         if (playerAttacker) TESNPC_MakeFriendIntoEnemyofPlayer(Member<void*>(this, 0xe0));
         void* attached = GetObject();
@@ -744,9 +744,9 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 unsigned* source = TESObjectREFR_GetHandle(originalAttacker, &sourceHandle);
                 if (BGSSynchronizedAnimationManager_AreReferencesInSameScene(syncMgr, TESObjectREFR_GetHandle(this, &victimHandle), source)) {
                     void* stat = Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8);
-                    damage += AVOwner()->GetValue(stat);
+                    damage += AVOwner()->GetActorValue(stat);
                 }
-                if (proxy || (damage > 0 && GamePlayFormulas_ShouldRewardExperienceForKill(damage, AVOwner()->GetPermanentValue(Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8))))) {
+                if (proxy || (damage > 0 && GamePlayFormulas_ShouldRewardExperienceForKill(damage, AVOwner()->GetBaseActorValue(Member<void*>(BSTSingletonImplicit_ActorValue_QInstance(), 0xd8))))) {
                     short level = TESNPC_GetXPValue(Member<void*>(this, 0xe0), ExtraDataList_GetInstanceData(Member<void*>(this, 0x100)));
                     float freward = GamePlayFormulas_GetExperienceReward(GamePlayFormulas::EA_KILL_NPC, PlayerCharacter_GetDifficultyLevel(pPlayer_2), static_cast<float>(level));
                     if (originalAttacker == TESObjectREFR_pPlayerRefr) {
@@ -874,7 +874,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 BSRandom_UnsignedInt_uint(~0u) % 100 < iDeathDropWeaponChance_uValue_str)) Actor_DropAddOnObjects(this);
         }
         ActorState* state = GetActorState();
-        state->SetMode(0);
+        state->SetWeaponMagicDrawn(0);
         void* left = Member<void*>(this, 0x3e8);
         void* equipMgr1 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
         ActorEquipManager_UnequipSpell_BGSEquipSlot(equipMgr1, this, left, Actor_GetMagicEquipSlot(this, MagicSystem::LEFT_HAND));
@@ -916,7 +916,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                 if (animationTime > delay && !hasRagdollFunct) delay = animationTime;
             }
             AIProcess_SetDyingTimer(CurrentProcess(), delay);
-            if (state->ReadState()) {
+            if (state->DoGetSitSleepState()) {
                 void* cell = Member<void*>(this, 0xb8);
                 GraphWorld setWorldFunc(cell ? TESObjectCELL_GetbhkWorld(cell) : 0, false);
                 Counted* graphManager = 0;
@@ -1023,7 +1023,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                     AIProcess_SetSitSleepState(CurrentProcess(), this, false);
             }
             bool enabled = false;
-            if (GraphHolder()->GetGraphVariableBool(0x21, &enabled) && enabled && hasRagdollFunct) {
+            if (GraphHolder()->GetGraphVariableImpl(0x21, &enabled) && enabled && hasRagdollFunct) {
                 if (CurrentProcess() && CurrentProcess()->GetCharController()) {
                     bhkCharacterController* body = CurrentProcess() ? CurrentProcess()->GetCharController() : 0;
                     body->SetPosition(&Member<NiPoint3>(this, 0x158), true);

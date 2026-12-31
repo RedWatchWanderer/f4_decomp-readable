@@ -709,10 +709,7 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
     uint64_t t0;
     uint16_t t1;
     uint64_t t2;
-    int32_t interlockedDecrement;
-    int32_t interlockedDecrement2;
     uint64_t t5;
-    int32_t interlockedDecrement3;
     *(uint64_t*)(l30) = (uint64_t)0;
     NiObject_CreateDeepCopy(self, ((uint8_t*)l30));
     t0 = *(uint64_t*)(l30);
@@ -747,30 +744,21 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
         }
         *(uint64_t*)(aspTransformData) = v1;
         if ((t2 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))(t2);
-            }
+            ((NiRefObject *)t2)->DecRefCount();
         }
         v2 = v1;
     } else {
         v2 = v0;
     }
     if ((v2 != (uint64_t)0)) {
-        interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)v2 + 0x8));
-        if ((interlockedDecrement2 == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v2) + 0x8))(v2);
-        }
+        ((NiRefObject *)v2)->DecRefCount();
         v3 = v2;
     } else {
         v3 = (uint64_t)0;
     }
     t5 = *(uint64_t*)(l30);
     if ((t5 != (uint64_t)0)) {
-        interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
-        if ((interlockedDecrement3 == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5) + 0x8))(t5);
-        }
+        ((NiRefObject *)t5)->DecRefCount();
         v4 = t5;
     } else {
         v4 = (uint64_t)0;

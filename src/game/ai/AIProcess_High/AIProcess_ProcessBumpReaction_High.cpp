@@ -585,7 +585,7 @@ public:
     virtual void unused0();
     virtual void unused1();
     virtual void unused2();
-    virtual void* QueryInterface(const void* apTypeString);   // +0x18
+    virtual void* GetInterface(const void* apTypeString);   // +0x18
 };
 
 extern unsigned char IMovementQueryPathFollowing_TypeString[];   // IMovementQueryPathFollowing's type string
@@ -784,7 +784,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
             {
                 float fMaxMoveDist = fBumpReactionMaxMoveDist.uValue.f;
                 IMovementQueryPathFollowing* pPathFollowing = apActor->QMovementControllerNPC().pPtr
-                    ? static_cast<IMovementQueryPathFollowing*>(apActor->QMovementControllerNPC().pPtr->QueryInterface(IMovementQueryPathFollowing_TypeString)) : 0;
+                    ? static_cast<IMovementQueryPathFollowing*>(apActor->QMovementControllerNPC().pPtr->GetInterface(IMovementQueryPathFollowing_TypeString)) : 0;
                 BSTSmartPointer<BSPathingSolution> sppathingSolution;
                 if (pPathFollowing && pPathFollowing->GetPathingSolution(sppathingSolution) && sppathingSolution->IsValid())
                 {

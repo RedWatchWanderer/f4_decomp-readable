@@ -189,7 +189,7 @@ public:
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
+    virtual void ResetAllWaterRefData();
 };
 
 class Node : public BGSWaterUpdateI
@@ -211,7 +211,7 @@ void BGSWaterCollisionManager_SetAllEnabled(bool abEnabled)
         if (!abEnabled)
         {
             node->unknown00c |= 1;
-            node->unknown028();
+            node->ResetAllWaterRefData();
         }
         else
             node->unknown00c &= 0xfffffffe;
@@ -812,7 +812,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual bool IsEnabled() = 0;
 };
 class DispatchInterface_25 {
 public:
@@ -832,7 +832,7 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater()
         uint64_t loopValue1 = value61;
         for (;;) {
             const uint64_t value181 = *reinterpret_cast<const uint64_t*>(loopValue1);
-            const uint64_t callResult241 = reinterpret_cast<BGSWaterUpdateI*>(loopValue1)->Invoke();
+            const uint64_t callResult241 = reinterpret_cast<BGSWaterUpdateI*>(loopValue1)->IsEnabled();
             if (!(static_cast<uint8_t>(callResult241) == 0)) {
                 const uint64_t value311 = *reinterpret_cast<const uint64_t*>(loopValue1);
                 reinterpret_cast<DispatchInterface_25*>(loopValue1)->RefreshCameraInWater();
@@ -2060,7 +2060,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 struct hkMemoryAllocator
 {
     virtual ~hkMemoryAllocator();
-    virtual void* Allocate(int32_t bytes);
+    virtual void* blockAlloc(int32_t bytes);
 };
 
 struct MemoryRouter
@@ -2127,7 +2127,7 @@ WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, Waterfa
                             const MemberCallback& method)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    WaterfallSlot* slot = static_cast<WaterfallSlot*>(router->heap->Allocate(sizeof(WaterfallSlot)));
+    WaterfallSlot* slot = static_cast<WaterfallSlot*>(router->heap->blockAlloc(sizeof(WaterfallSlot)));
     return slot ? new (slot) WaterfallSlot(signal, object,
         _mm_loadu_ps(reinterpret_cast<const float*>(&method))) : 0;
 }
@@ -2362,7 +2362,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 struct hkMemoryAllocator
 {
     virtual ~hkMemoryAllocator();
-    virtual void* Allocate(int32_t size);
+    virtual void* blockAlloc(int32_t size);
 };
 
 struct MemoryRouter
@@ -2377,7 +2377,7 @@ void* hkSignal2_MemberSlot_operator_new_AutoWater()
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int32_t allocationSize = 0x28;
-    return router->heap->Allocate(allocationSize);
+    return router->heap->blockAlloc(allocationSize);
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_AutoWater
 

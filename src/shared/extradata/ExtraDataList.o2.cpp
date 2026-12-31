@@ -66,6 +66,8 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/TBO_InstanceData.h"
 #include "shared/IOTask.h"
+#include "types/BGSWaterCollisionManager_BGSWaterUpdateI.h"
+#include "types/RefrInteraction.h"
 
 // @f4 0x140099e90  shared/extradata/ExtraDataList.cpp:16538
 namespace ns_ExtraDataList_GetWater {
@@ -2373,7 +2375,7 @@ void ExtraPrimitive::ExtraPrimitive_dtor()
 }   // namespace ns_ExtraPrimitive_dtor
 
 // @f4 0x1400a2160  shared/extradata/ExtraInitActions.h:136
-struct I { virtual void f0() = 0; virtual void OnInit(void*) = 0; };
+struct I { virtual void f0() = 0; virtual unsigned int OnInit(void*) = 0; };
 
 bool ExtraDataList_lambda_5b49e429_operator_call(void** a, I* arAction)
 {
@@ -2391,7 +2393,7 @@ struct InitActionI
 {
 	virtual void Unk00();
 	virtual void OnInit();
-	virtual void OnDetach(VisitTarget* a_target);
+	virtual unsigned int OnDetach(VisitTarget* a_target);
 };
 
 // A functor holding one target: hands it to the visitor and carries on.
@@ -10909,8 +10911,7 @@ Holder* BSTSmartPointer_operator_assign_BGSWaterUpdateI(Holder* self, Counted* a
     if (apRhs) _InterlockedIncrement(&apRhs->refs);
     self->ptr = apRhs;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete (BGSWaterCollisionManager::BGSWaterUpdateI *)o;
     }
     return self;
 }
@@ -11013,8 +11014,7 @@ Holder* BSTSmartPointer_operator_assign_RefrInteraction_ExtraDataList(Holder* se
     if (n) _InterlockedIncrement(&n->refs);
     self->ptr = n;
     if (o && _InterlockedDecrement(&o->refs) == 0) {
-        void** vt = (void**)o->vtbl;
-        ((void(*)(Counted*, int))vt[0])(o, 1);
+        delete (RefrInteraction *)o;
     }
     return self;
 }

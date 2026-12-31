@@ -1100,7 +1100,7 @@ public:
     // src: reasoned (creator slot 1)
     virtual T* CreateImpl() const = 0;
     // src: reasoned (creator slot 2)
-    virtual void DestroyImpl(T* object) const = 0;
+    virtual void Destroy(T* object) const = 0;
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -1139,7 +1139,7 @@ void BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3>::Destroy(uin
 {
     IBSTCreator<BSIAudioEffectParameters>* factory = BSTSingletonImplicit<BSIAudioEffectParametersFactoryManager>::BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->BSTFactoryManager_GetFactory_BSIAudioEffectParameters(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(apCreatedObject);
+        factory->Destroy(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Destroy

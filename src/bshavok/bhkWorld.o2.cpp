@@ -791,7 +791,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);  // slot 4
+    virtual void bufFree(void* block, uint32_t size);  // slot 4
 };
 struct Element {
     char data[0x40];
@@ -814,7 +814,7 @@ void atexit_BSClothJobs_ClothJobA()
     Capacity capacity = BSClothJobs_ClothJobA_m_capacityAndFlags;
     BSClothJobs_ClothJobA_m_size = 0;
     if (capacity.raw >= 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(BSClothJobs_ClothJobA, capacity.bits.count * sizeof(Element));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(BSClothJobs_ClothJobA, capacity.bits.count * sizeof(Element));
     }
     BSClothJobs_ClothJobA = 0;
     BSClothJobs_ClothJobA_m_capacityAndFlags.raw = static_cast<int32_t>(0x80000000);

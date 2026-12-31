@@ -546,7 +546,7 @@ struct hkbGeneratorSyncInfo;
 
 struct hkMemoryAllocator {
     virtual void* Reserved() = 0;
-    virtual void* Allocate(unsigned int size) = 0;
+    virtual void* blockAlloc(unsigned int size) = 0;
 };
 
 struct hkbThreadContext {
@@ -570,7 +570,7 @@ hkbGeneratorSyncInfo& hkbBehaviorGraph_accessSyncInfo_1(void* self, hkbGenerator
     (void)self;
     if (gen->m_syncInfo == nullptr) {
         hkbThreadContext* ctx = (hkbThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* mem = ctx->allocator->Allocate(0xa8);
+        void* mem = ctx->allocator->blockAlloc(0xa8);
         gen->m_syncInfo = (mem != nullptr) ? hkbGeneratorSyncInfo_ctor(mem) : nullptr;
     }
     return *gen->m_syncInfo;
@@ -1061,7 +1061,7 @@ extern "C" void hkbGenerator_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1075,7 +1075,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x88 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1090,7 +1090,7 @@ extern "C" void hkbNode_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1104,7 +1104,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x50 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1189,7 +1189,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1203,7 +1203,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

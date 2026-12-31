@@ -235,7 +235,7 @@ public:
     virtual void Unused40();
     virtual void Unused48();
     virtual void Unused50();
-    virtual float GetRadius();
+    virtual float DoGetMovementRadius();
 };
 
 class Actor : public TESForm, public BSHandleRefObject
@@ -311,7 +311,7 @@ bool Pathing::AddAvoidNodesForActorFunctor::operator()(BSPointerHandle<Actor, BS
             kDelta.y = ThisActorLocation.y - pActor->kLocation.y;
             kDelta.z = ThisActorLocation.z - pActor->kLocation.z;
             const float fDistance = kDelta.SqrLength();
-            const float fRadius = pActor->kRadiusSource.GetRadius();
+            const float fRadius = pActor->kRadiusSource.DoGetMovementRadius();
 
             if (fDistance < (fRadius + fMaxDistance) * (fRadius + fMaxDistance))
                 rOutArray.Add<const NiPoint3&, float, float>(pActor->kLocation, fRadius + fThisActorRadius, fRadius);

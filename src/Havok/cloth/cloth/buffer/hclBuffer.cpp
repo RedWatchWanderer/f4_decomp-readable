@@ -133,7 +133,7 @@ struct hkMemoryAllocator
 {
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t size);
-    virtual void BlockFree(void* memory, int32_t size);
+    virtual void blockFree(void* memory, int32_t size);
 };
 
 struct HavokMemoryRouter
@@ -169,7 +169,7 @@ hclBuffer* hclBuffer::hclBuffer_scalar_deleting_dtor(uint32_t flags)
         if (storedSize != 0xffff)
             size = storedSize;
         HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->objectAllocator->BlockFree(this, size);
+        router->objectAllocator->blockFree(this, size);
     }
     return this;
 }

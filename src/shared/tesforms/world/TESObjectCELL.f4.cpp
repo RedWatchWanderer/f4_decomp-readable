@@ -8333,7 +8333,7 @@ public:
     virtual void IsMagicItem();
     virtual bool IsWater() const;
     virtual void Unk050();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
     bool IsInitiallyDisabled() const { return (iFormFlags >> 11) & 1; }
     uint64_t SourceFiles_pArray;
@@ -8730,7 +8730,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
     {
         TESForm* pParent = TESForm::GetFormByNumericID(pList->iParentID);
         TESObjectREFR* pParentRef;
-        if (pParent && (pParentRef = pParent->AsReference()) != 0)
+        if (pParent && (pParentRef = pParent->IsReference()) != 0)
         {
             ExtraDataList* pParentList = pParentRef->pExtraList;
             pParentList->AddEnableStateChild(arspRef->GetHandle());
@@ -8740,7 +8740,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
         {
             TESForm* pChild = TESForm::GetFormByNumericID(((pList->uiFlags & 0x80000000) ? &pList->kLocal : pList->pHeap)[i].iFormID);
             TESObjectREFR* pChildRef;
-            if (pChild && (pChildRef = pChild->AsReference()) != 0)
+            if (pChild && (pChildRef = pChild->IsReference()) != 0)
                 pChildRef->pExtraList->AddActivateRefChild(arspRef);
         }
     }
@@ -9600,7 +9600,7 @@ public:
     virtual void UpdateRigidDownwardPass();
     virtual void UpdateWorldBound();
     virtual void UpdateWorldData();
-    virtual void UpdateParticlesAndMorphs(NiUpdateData& arData);
+    virtual void UpdateTransformAndBounds(NiUpdateData& arData);
     char pad08[0x108 - 8];
     uint64_t uiFlags;
     bool GetBit14() const { return ((uiFlags >> 14) & 1) != 0; }
@@ -9703,7 +9703,7 @@ namespace CELLJobs
                 pNode->uiFlags &= ~0x40000000ull;
                 if (arData.uiFlags & 0x10000)
                 {
-                    pNode->UpdateParticlesAndMorphs(arUpdateData);
+                    pNode->UpdateTransformAndBounds(arUpdateData);
                     SmartPtr kTmp;
                     ResolveHandle(&arData.hRef.kHandle.uiHandle, kTmp);
                     RefPtr spref(kTmp.pObject);

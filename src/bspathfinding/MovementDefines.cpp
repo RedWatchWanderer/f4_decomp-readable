@@ -13,7 +13,7 @@
 class FloatSink {
 public:
     virtual void unk00();
-    virtual void DoWrite(float value);
+    virtual bool DoWrite(float value);
 };
 
 void Movement_MaxSpeeds_Write(const float* values, FloatSink* arStream)
@@ -33,7 +33,7 @@ class Source
 {
 public:
     virtual void unk00();
-    virtual void DoRead(void* dest);
+    virtual bool DoRead(void* dest);
 };
 
 void Movement_MaxSpeeds_Read(void* dest, Source* arStream)
@@ -151,7 +151,7 @@ extern "C" void IdleThresholds_Write(IdleThresholds* self, IdleThresholds_Write_
 // @f4 0x14255adb0  bspathfinding/MovementDefines.cpp:141
 struct Stream {
     virtual void Unused0();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // Passes the record's three 32-bit values through the stream's second virtual function, one after the other.
@@ -169,7 +169,7 @@ void IdleThresholds_Read(uint32_t* values, Stream* arStream)
 class ElementVisitor {
 public:
     virtual void v00();
-    virtual void DoRead(int* element);
+    virtual bool DoRead(int* element);
 };
 
 // Walks seven groups of four consecutive 32-bit elements and offers each

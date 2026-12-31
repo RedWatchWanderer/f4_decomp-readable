@@ -1655,7 +1655,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void OnReleased(struct Member* member);  // src: reasoned
+    virtual void OnEvict(struct Member* member);  // src: reasoned
 };
 
 // A list of groups that keeps up to two entries in place.  src: reasoned
@@ -1808,7 +1808,7 @@ void Group::Release(Member* pskipMesh, bool freeMemory)
                     }
                 }
                 if (member->groups.size == 0 && member->owner == 0 && member->listener)
-                    member->listener->OnReleased(member);
+                    member->listener->OnEvict(member);
             }
         }
         for (uint32_t i = 0; i < group->memberCount; ++i) {
@@ -1821,7 +1821,7 @@ void Group::Release(Member* pskipMesh, bool freeMemory)
         if (member != pskipMesh) {
             member->activeGroup = 0;
             if (member->listener)
-                member->listener->OnReleased(member);
+                member->listener->OnEvict(member);
         }
     }
 
@@ -3182,7 +3182,7 @@ struct MeshProvider
     virtual void OnSubscribe(Mesh* source);
     virtual void OnActivate(Mesh* source);
     virtual void OnDeactivate(Mesh* source);
-    virtual void OnEmpty(Mesh* source);
+    virtual void OnEvict(Mesh* source);
 };
 
 void Scaleform_Render_ArrayReserveLH_Mov_Remove(SubscriptionList* list, Subscription* const& subscription);
@@ -3203,7 +3203,7 @@ void Mesh::Scaleform_Render_Mesh_RemoveMeshCacheItem(Subscription* p)
 {
     Scaleform_Render_ArrayReserveLH_Mov_Remove(&pendingSubscriptions, p);
     if (!pendingSubscriptions.count && !activeSubscriptions.count && owner)
-        owner->OnEmpty(this);
+        owner->OnEvict(this);
 }
 }   // namespace ns_Scaleform_Render_Mesh_RemoveMeshCacheItem
 
@@ -3470,7 +3470,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual bool AreBuffersLocked() = 0;
 };
 
 void Scaleform_Render_MeshCache_SetRQCacheInterface(uint64_t self, uint64_t rqCaches)
@@ -3486,7 +3486,7 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(uint64_t self, uint64_t rqCa
         }
         *reinterpret_cast<uint64_t*>(rqCaches) = self;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->Invoke();
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->AreBuffersLocked();
         if (static_cast<uint8_t>(callResult1) == 0) {
             return;
         }
@@ -3502,7 +3502,7 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(uint64_t self, uint64_t rqCa
         return;
     }
     *reinterpret_cast<uint64_t*>(rqCaches) = self;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->AreBuffersLocked();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }

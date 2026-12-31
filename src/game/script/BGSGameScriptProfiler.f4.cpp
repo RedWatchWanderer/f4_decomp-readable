@@ -1462,7 +1462,7 @@ void GameScript::Profiler::HandleObjectMove(unsigned __int64 holdHandle, unsigne
 // @f4 0x141343c50  game/script/BGSGameScriptProfiler.cpp:424
 namespace ns_GameScript_Profiler_StackFramePushQueued {
 struct IFuncCallQuery {
-    virtual void Release(int a);
+    virtual ~IFuncCallQuery();
     volatile long refCount;
 };
 
@@ -1476,7 +1476,7 @@ struct RefPtr1343c50 {
     ~RefPtr1343c50() {
         IFuncCallQuery* cur = p;
         if (cur && _InterlockedDecrement(&cur->refCount) == 0) {
-            cur->Release(1);
+            delete cur;
         }
     }
 };
@@ -2027,7 +2027,7 @@ namespace GameScript
         class IProfileCallQuery
         {
         public:
-            virtual void GetSelf(BSScript::Variable& arSelf) const = 0;
+            virtual void GetSelfVariable(BSScript::Variable& arSelf) const = 0;
             virtual const BSFixedString& GetScriptName() const = 0;
         };
     }
@@ -2098,7 +2098,7 @@ namespace GameScript
             BSScript::VMPointer spvm(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
             unsigned __int64 uiEmptyHandle = spvm->GetObjectHandlePolicy().EmptyHandle();
             BSScript::Variable kSelfVar;
-            aQuery.GetSelf(kSelfVar);
+            aQuery.GetSelfVariable(kSelfVar);
             BSTSmartPointer<BSScript::Object> self(kSelfVar.AsObjectReference());
             unsigned __int64 uiSelfHandle = self.pObject ? self.pObject->GetHandle() : uiEmptyHandle;
             MatchRootFunctor kFunctor = { scriptName, uiEmptyHandle, uiSelfHandle, retVal };

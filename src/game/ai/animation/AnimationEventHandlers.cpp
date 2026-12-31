@@ -3295,7 +3295,7 @@ struct BSPointerHandle {
 
 struct NiRefObject {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3563,7 +3563,7 @@ bool PlayerFurnitureExitHandler::executeHandler(Actor& actor, const BSFixedStrin
         NiRefObject* ref = &refr.p->refObj;
         long decrementedCount = _InterlockedDecrement(&ref->m_uiRefCount);
         if ((decrementedCount & 0x3ff) == 0)
-            ref->Release();
+            ref->DeleteThis();
     }
     return result;
 }
@@ -4304,7 +4304,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
+    virtual const BSTSmartPointer<BipedAnim>& Actor_GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
     virtual void VirtualSlot163();
     virtual void VirtualSlot164();
     virtual void VirtualSlot165();
@@ -4398,7 +4398,7 @@ bool ArrowAttachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 {
     BGSEquipIndex equipIndex = arPayload.QLength() == 0 ? arActor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0))
                                                         : BGSEquipIndex(atoi(arPayload.QString()));
-    arActor.AttachArrow(arActor.GetBiped(), equipIndex);
+    arActor.AttachArrow(arActor.Actor_GetBiped(), equipIndex);
     arActor.SetAttackState(equipIndex, ATTACK_STATE_BOW_ATTACHED);
     return true;
 }
@@ -4661,7 +4661,7 @@ public:
     virtual void VirtualSlot159();
     virtual void VirtualSlot160();
     virtual void VirtualSlot161();
-    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
+    virtual const BSTSmartPointer<BipedAnim>& Actor_GetBiped() const; // slot 162: the biped (TESObjectREFR has an empty one)
     virtual void VirtualSlot163();
     virtual void VirtualSlot164();
     virtual void VirtualSlot165();
@@ -4759,7 +4759,7 @@ bool ArrowDetachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
                                                         : BGSEquipIndex(atoi(arPayload.QString()));
     if (arActor.GetAttackState(equipIndex) >= ATTACK_STATE_BOW_ATTACHED)
     {
-        arActor.DetachArrow(arActor.GetBiped(), equipIndex);
+        arActor.DetachArrow(arActor.Actor_GetBiped(), equipIndex);
         arActor.SetAttackState(equipIndex, ATTACK_STATE_NONE);
     }
     return true;
@@ -6863,7 +6863,7 @@ public:
     virtual void v8b();
     virtual void v8c();
     virtual void GetFullyLoaded3D();
-    virtual bool IsInCombatState();
+    virtual bool Is3rdPersonVisible();
 
     uint8_t unk08[0xdfa];
     uint8_t playerFlags;
@@ -6884,7 +6884,7 @@ struct PlayerSightedStateChangeHandler {
 // Adds the form unless the player is in the special state and it is the current form.
 bool PlayerSightedStateChangeHandler::PlayerSightedStateChangeHandler_executeHandler(TargetList* arActor, TESForm** arPayload) {
     PlayerCharacter* player = pPlayer_2;
-    if (!(player->playerFlags & 2) || player->IsInCombatState() || *arPayload != *BSAnimationGraphEventUtils_QStateExitPayload()) {
+    if (!(player->playerFlags & 2) || player->Is3rdPersonVisible() || *arPayload != *BSAnimationGraphEventUtils_QStateExitPayload()) {
         HandleSightedStageChangeEvent(arActor, arPayload);
     }
     return true;
@@ -8144,7 +8144,7 @@ bool BGSSynchronizedAnimationManager_FindSceneCharacters(BGSSynchronizedAnimatio
 
 struct NiRefObject {
     virtual void unk00() {}
-    virtual void release() {}
+    virtual void DeleteThis() {}
     long m_uiRefCount;
 };
 
@@ -8201,7 +8201,7 @@ bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* sel
             NiRefObject* refObj = &target->refObj;
             greeter = (target->cFormType == 0x41) ? target : 0;
             if ((_InterlockedDecrement(&refObj->m_uiRefCount) & 0x3ff) == 0)
-                refObj->release();
+                refObj->DeleteThis();
         }
     }
 
@@ -8842,7 +8842,7 @@ class NiAVObject;
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class FastEquipRefCounted {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~FastEquipRefCounted();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
     uint8_t unk0C[0x3c];
@@ -9030,7 +9030,7 @@ bool ExecuteHandler(PlayerFastEquipSoundHandler* handler, Actor& arActor, const 
     }
     FastEquipRefCounted* owner = weapon.owner;
     if (owner && _InterlockedDecrement(&owner->refCount) == 0) {
-        owner->DeletingDestructor(1);
+        delete owner;
     }
     return true;
 }
@@ -9066,7 +9066,7 @@ class UpdateSightedHandler;
 
 extern BSFixedString FixedStrings_strSyncSightedState;  // the animation-graph variable this handler reads
 
-// src: modding community (IAnimationGraphManagerHolder: GetGraphVariableImplBool is vtable slot 21)
+// src: modding community (IAnimationGraphManagerHolder: GetGraphVariableImpl is vtable slot 21)
 class IAnimationGraphManagerHolder {
 public:
     virtual void Slot00();
@@ -10822,7 +10822,7 @@ class TESObjectREFR
 {
 public:
     virtual void vf00();
-    NiAVObject* Get3D() const { return (*(NiAVObject* (**)(const TESObjectREFR*))((*(char**)this) + 0x460))(this); }
+    NiAVObject* Get3D() const { return ((Actor *)this)->Get3D(); }
     char pad08[0xd0 - 0x8];
     char kPosition[0xc];         // +0xd0
 };

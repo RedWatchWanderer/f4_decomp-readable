@@ -1310,7 +1310,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -1332,7 +1332,7 @@ bool mem_Actor_AddSpell(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot add a None spell to the actor"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot add a None spell to the actor"), auiStackID, BSScript::Severity_Error);
     }
     return bretVal;
 }
@@ -1880,7 +1880,7 @@ public:
     virtual void VUnk057();
     virtual void VUnk058();
     virtual void VUnk059();
-    virtual void PostError(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
 };
 }
 
@@ -2072,7 +2072,7 @@ void mem_Actor_EquipItem(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
             LogFormError(arg1, "has no 3d and cannot be equipped", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
     } else {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_equip_a_None_item), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_equip_a_None_item), auiStackID, BSScript::ErrorLogger::kError);
     }
 }
 }
@@ -5521,7 +5521,7 @@ public:
     virtual void Unk39();
     virtual void Unk3a();
     virtual void Unk3b();
-    virtual void PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>& err, uint32_t stackID, int severity);
+    virtual void PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>& err, uint32_t stackID, int severity);
 };
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -5577,7 +5577,7 @@ void GameScript_mem_Actor_StartCombat(IVirtualMachine* apVM, uint32_t auiStackID
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> err("Cannot start combat with a None actor");
-        apVM->PostError(err, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(err, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_Actor_StartCombat
@@ -6859,7 +6859,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
 };
 
 } // namespace BSScript
@@ -6914,7 +6914,7 @@ void mem_Actor_UnequipItem(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot unequip a None item"), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot unequip a None item"), auiStackID, BSScript::ErrorLogger::kError);
     }
 }
 } // namespace GameScript

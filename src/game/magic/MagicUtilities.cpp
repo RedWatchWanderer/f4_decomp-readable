@@ -502,7 +502,7 @@ class NiRefObject
 {
 public:
     virtual void Unused();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -691,7 +691,7 @@ void Actor::MagicUtilities_SendSwitchRaceComplete()
             NiRefObject* part = &spthis.ptr->part;
             uint32_t n = (uint32_t)_InterlockedExchangeAdd((long*)&part->m_uiRefCount, -1) - 1;
             if ((n & 0x3ff) == 0)
-                part->Destroy();
+                part->DeleteThis();
         }
     }
 }

@@ -111,7 +111,7 @@ public:
     virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
     virtual void V48(); virtual void V49(); virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53();
     virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59();
-    virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity); // slot 60
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity); // slot 60
 };
 
 }
@@ -135,7 +135,7 @@ void mem_Faction_SendAssaultAlarm(BSScript::IVirtualMachine* apVM, unsigned int 
     }
     else
     {
-        apVM->TraceStack(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_No_nearby_NPC_found_to_sound_alarm_alarm), auiStackID, BSScript::ErrorLogger::kWarning);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_No_nearby_NPC_found_to_sound_alarm_alarm), auiStackID, BSScript::ErrorLogger::kWarning);
     }
 }
 } }

@@ -72,7 +72,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
 struct BGSModelMaterialSwap {
-    virtual void Release(uint32_t amount) = 0;
+    virtual ~BGSModelMaterialSwap();
     virtual void GetFormComponentType() = 0;
     virtual void InitializeDataComponent() = 0;
     virtual void ClearDataComponent() = 0;
@@ -110,7 +110,7 @@ void DestructibleObjectStage::Copy(DestructibleObjectStage* apCopy)
     iDebrisCount = apCopy->iDebrisCount;
 
     if (pReplacementModel) {
-        pReplacementModel->Release(1);
+        delete pReplacementModel;
         pReplacementModel = nullptr;
     }
 
@@ -138,7 +138,7 @@ int BSFixedString_QLength(const void* holder);
 class BGSModelMaterialSwap
 {
 public:
-    virtual void Release(int mode);
+    virtual ~BGSModelMaterialSwap();
     BSFixedString cModel;
 };
 
@@ -163,7 +163,7 @@ void DestructibleObjectStage::CheckReplacementModel()
     if (BSFixedString_QLength(&pReplacementModel->cModel) != 0)
         return;
     if (pReplacementModel)
-        pReplacementModel->Release(1);
+        delete pReplacementModel;
     pReplacementModel = 0;
 }
 }   // namespace ns_DestructibleObjectStage_CheckReplacementModel
@@ -2728,7 +2728,7 @@ struct DestructibleObjectStage
 
 struct BGSModelMaterialSwap
 {
-    virtual void* vf0(int);
+    virtual ~BGSModelMaterialSwap();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2741,7 +2741,7 @@ void* DestructibleObjectStage_scalar_deleting_dtor(DestructibleObjectStage* apAr
 {
     if (apArg1->pReplacementModel != 0)
     {
-        apArg1->pReplacementModel->vf0(1);
+        delete apArg1->pReplacementModel;
     }
     BSFixedString_dtor(&apArg1->m28);
     if ((apArg2 & 1) != 0)

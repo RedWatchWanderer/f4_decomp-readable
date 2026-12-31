@@ -499,7 +499,7 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void Unk10();
-    virtual bool GetGraphVariableBool(uint32_t id, bool& value);
+    virtual bool GetGraphVariableImpl(uint32_t id, bool& value);
 };
 
 struct Actor {
@@ -527,7 +527,7 @@ extern FrameTimer* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 void PlayerControllerYSumChannel_Actor_float_operator_call(float* value, void*, void*, Actor* arActorC, float* arfVariableToSet)
 {
     bool active = false;
-    arActorC->GetGraphHolder()->GetGraphVariableBool(0xF, active);
+    arActorC->GetGraphHolder()->GetGraphVariableImpl(0xF, active);
     if (active) {
         float rate = appTimer_fDelta * fControllerYSpeedSC_uValue_str * fPitchSpeedRatioSC_uValue_str;
         if (arActorC->GetState() == 6 || arActorC->GetState() == 8)

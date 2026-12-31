@@ -346,7 +346,7 @@ extern void* TESRegionDataLandscape_vftable[]; // ??_7TESRegionDataLandscape@@6B
 class TESTexture
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~TESTexture();
 };
 
 // src: RTTI
@@ -366,7 +366,7 @@ TESRegionDataLandscape* TESRegionDataLandscape::TESRegionDataLandscape_scalar_de
 {
     vtable = TESRegionDataLandscape_vftable;
     if (data)
-        data->DeleteThis(1);
+        delete data;
     TESRegionData_dtor();
     if (flags & 1)
         MemoryManager::GetSingleton().Deallocate(this, false);

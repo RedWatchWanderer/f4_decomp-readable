@@ -362,7 +362,7 @@ class PackageLocation
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~PackageLocation();
 };
 
 struct Member8_Type2_50
@@ -389,7 +389,7 @@ void TESFaction_ClearData(TESFaction* apThis)
 	PackageLocation* pb82 = apThis->pb8;
 	if (pb82)
 	{
-	pb82->V0(1);
+	delete pb82;
 	}
 	unsigned __int64 uc02 = apThis->uc0;
 	if (uc02)

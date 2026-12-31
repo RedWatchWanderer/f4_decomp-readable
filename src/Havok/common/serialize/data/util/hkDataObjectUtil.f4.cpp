@@ -287,7 +287,7 @@ public:
     virtual void member25() = 0;
     virtual void member26() = 0;
     virtual void member27() = 0;
-    virtual void destroyMembers() = 0;
+    virtual void destroy() = 0;
 };
 class hkDataObject {
 public:
@@ -392,7 +392,7 @@ hkVariant Copier::deepCopyToNative(const hkDataObject& topObj) {
         }
         infoOut.m_allocations.clear();
         infoOut.m_patches.clear();
-        if (m_destroyOnCopy) dataObj.m_impl->destroyMembers();
+        if (m_destroyOnCopy) dataObj.m_impl->destroy();
     }
     return contents;
 }

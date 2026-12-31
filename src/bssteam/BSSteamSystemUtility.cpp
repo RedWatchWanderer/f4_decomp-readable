@@ -390,7 +390,7 @@ public:
     virtual bool BIsVACBanned() = 0;
     virtual const char* GetCurrentGameLanguage() = 0;
     virtual const char* GetAvailableGameLanguages() = 0;
-    virtual bool BIsSubscribedApp(unsigned int appID) = 0;
+    virtual bool BIsDlcInstalled(unsigned int appID) = 0;
     virtual unsigned int GetEarliestPurchaseUnixTime(unsigned int appID) = 0;
     virtual bool BIsSubscribedFromFreeWeekend() = 0;
     virtual int GetDLCCount() = 0;
@@ -421,7 +421,7 @@ bool BSSteamSystemUtility::DoGetAdditionalContentIsOwned(unsigned int aDLCIndex)
         char szname[260];
         memset(szname, 0, sizeof(szname));
         papps->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
-        owned = papps->BIsSubscribedApp(appID);
+        owned = papps->BIsDlcInstalled(appID);
     }
     return owned;
 }

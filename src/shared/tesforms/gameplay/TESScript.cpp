@@ -1161,7 +1161,7 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
     } else {
         needsUpdate = Script_NeedsUpdate(self, apCompileData);
         if (((uint8_t)needsUpdate != (uint8_t)0x0)) {
-            ((void (*)(uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1d8))(self, ((*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString != (uint64_t)0) ? *(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString : (uint64_t)str_empty));
+            ((Script *)self)->SetFormEditorID((const char *)((*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString != (uint64_t)0) ? *(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString : (uint64_t)str_empty));
             *(uint64_t*)(self + 0x20) = *(uint64_t*)(apCompileData + 0x3c);
             *(uint64_t*)(self + 0x28) = *(uint64_t*)(apCompileData + 0x44);
             *(uint32_t*)(self + 0x30) = *(uint32_t*)(apCompileData + 0x4c);

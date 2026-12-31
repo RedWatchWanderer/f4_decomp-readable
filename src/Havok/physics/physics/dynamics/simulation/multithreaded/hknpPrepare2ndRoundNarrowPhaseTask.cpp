@@ -222,7 +222,7 @@ class hkMemoryAllocator
 public:
     virtual void Unused00();
     virtual void Unused01();
-    virtual void Free(void* pData, int numBytes);
+    virtual void blockFree(void* pData, int numBytes);
 };
 
 // The thread-local memory state; the thread's allocator sits at offset 0x58.
@@ -258,7 +258,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::operator delete(void* p, size_t nbytes)
         size = storedSize;
 
     HkThreadMemory* pThreadMemory = static_cast<HkThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    pThreadMemory->m_allocator->Free(p, static_cast<int>(size));
+    pThreadMemory->m_allocator->blockFree(p, static_cast<int>(size));
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_operator_delete
 
@@ -271,7 +271,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -285,7 +285,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x60 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

@@ -12,6 +12,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
+#include "types/BGSEquipType.h"
 
 // @f4 0x14013f3b0  shared/formcomponents/BGSEquipType.cpp:36
 extern void* BGSEquipType_vftable[];
@@ -226,7 +227,7 @@ struct TBO_InstanceData
     virtual void GetBlockBashData();
     virtual void DeleteBlockBashData();
     virtual void CreateBlockBashData();
-    virtual void* GetEnchantmentArray(void* arg);
+    virtual void* GetEquipSlot(void* arg);
 };
 
 void* BGSEquipType_GetFormAsEquipType(void* owner);
@@ -238,7 +239,7 @@ void* BGSEquipType_GetEquipSlot_uint(const BGSObjectInstance& arObject, uint32_t
     TBO_InstanceData* node = (TBO_InstanceData*)BGSEquipType_GetFormAsEquipType(arObject.pObject);
     if (node)
     {
-        void* target = node->GetEnchantmentArray(arg);
+        void* target = node->GetEquipSlot(arg);
         if (target)
             return BGSEquipSlot_GetBaseSlot(target, auiSlotIndex);
     }
@@ -248,7 +249,6 @@ void* BGSEquipType_GetEquipSlot_uint(const BGSObjectInstance& arObject, uint32_t
 
 // @f4 0x14013f710  shared/formcomponents/BGSEquipType.cpp:237
 namespace ns_BGSEquipType_GetEquipSlotIndex {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t BGSEquipType_GetFormAsEquipType(uint64_t);
 extern uint64_t BGSEquipSlot_GetBaseSlotIndex(uint64_t, uint64_t);
 
@@ -261,7 +261,7 @@ uint64_t BGSEquipType_GetEquipSlotIndex(uint64_t *arObject,int64_t apEquipSlot)
   value3 = arObject[1];
   formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(*arObject));
   if (formAsEquipType != (int64_t *)0x0) {
-    value2 = ((Callback2R)(*(uint64_t *)(*formAsEquipType + 0x38)))((uint64_t)(formAsEquipType), (uint64_t)(value3));
+    value2 = (uint64_t)((BGSEquipType *)formAsEquipType)->GetEquipSlot((const TBO_InstanceData *)value3);
     if ((value2 != 0) && (value2 != apEquipSlot)) {
       value3 = BGSEquipSlot_GetBaseSlotIndex((uint64_t)(value2), (uint64_t)(apEquipSlot));
       return value3;

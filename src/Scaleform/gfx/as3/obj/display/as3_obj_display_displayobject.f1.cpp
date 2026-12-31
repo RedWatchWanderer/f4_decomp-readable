@@ -2847,7 +2847,7 @@ struct ImageBase
     virtual void GetImageType();
     virtual void GetFormat();
     virtual void GetSize();
-    virtual Scaleform_GFx_ImageSize* GetImageSize(void* out);
+    virtual Scaleform_GFx_ImageSize* GetRect(void* out);
 };
 
 namespace Scaleform
@@ -2889,7 +2889,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::widthGet(long& resu
     uint8_t local[16];
     if (pImageResource != nullptr)
     {
-        Scaleform_GFx_ImageSize* size = pImageResource->GetImageSize(local);
+        Scaleform_GFx_ImageSize* size = pImageResource->GetRect(local);
         result = static_cast<long>(size->right - size->left);
     }
     else

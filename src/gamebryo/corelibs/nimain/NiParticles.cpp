@@ -109,7 +109,7 @@ struct Object_141bb6ac0;
 
 struct RefObject_141bb6ac0 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
@@ -148,7 +148,7 @@ struct RefObject_141bb6ac0 {
     virtual void unk128() = 0;
     virtual void unk130() = 0;
     virtual void unk138() = 0;
-    virtual void unk140(Object_141bb6ac0* object) = 0;
+    virtual void SetSceneGraphObject(Object_141bb6ac0* object) = 0;
     uint32_t refCount;
     Object_141bb6ac0* owner;
 };
@@ -159,7 +159,7 @@ struct Stream_141bb6ac0 {
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual uint64_t unk28(void* destination, size_t count) = 0;
+    virtual uint64_t DoRead(void* destination, size_t count) = 0;
     uint64_t position;
 };
 
@@ -221,13 +221,13 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
             if (previous) {
                 long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
                 if (remaining == 0)
-                    previous->unk08();
+                    previous->DeleteThis();
             }
         }
 
         RefObject_141bb6ac0* current = object->unk100;
         if (current && current->owner != object)
-            current->unk140(object);
+            current->SetSceneGraphObject(object);
 
         object->unk108 = temp.sub.unkF8;
         NiGeometry_dtor(&temp);
@@ -237,13 +237,13 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 
     if (data->version >= 0x49) {
         Stream_141bb6ac0* stream = data->stream;
-        stream->position += stream->unk28(&object->unk168, 2);
+        stream->position += stream->DoRead(&object->unk168, 2);
         stream = data->stream;
-        stream->position += stream->unk28(&object->unk16a, 2);
+        stream->position += stream->DoRead(&object->unk16a, 2);
         stream = data->stream;
-        stream->position += stream->unk28(&object->unk16c, 2);
+        stream->position += stream->DoRead(&object->unk16c, 2);
         stream = data->stream;
-        stream->position += stream->unk28(&object->unk16e, 2);
+        stream->position += stream->DoRead(&object->unk16e, 2);
     }
 
     if (data->version >= 0x65)
@@ -696,7 +696,7 @@ public:
 class NiParticlesData {
 public:
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -724,7 +724,7 @@ void NiParticles_dtor(NiParticles* object)
     }
     NiParticlesData* shared = object->m_spModelData;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
-        shared->Destroy();
+        shared->DeleteThis();
     }
     BSGeometry_dtor(object);
 }

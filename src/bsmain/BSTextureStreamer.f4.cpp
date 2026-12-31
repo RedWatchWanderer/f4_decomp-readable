@@ -590,26 +590,26 @@ class StreamDetailI {
 public:
     StreamDetailI() : active(true) {}
     virtual ~StreamDetailI();
-    virtual void SetAllocator(void* (*)(void*,unsigned,unsigned),void (*)(void*,void*)) = 0;
+    virtual void SetAllocators(void* (*)(void*,unsigned,unsigned),void (*)(void*,void*)) = 0;
     virtual void Initialize(void*) = 0;
     virtual void Start() = 0;
     virtual void Stop() = 0;
     virtual void Reset() = 0;
     virtual void Finish() = 0;
-    virtual bool IsReady() = 0;
+    virtual bool InitStream() = 0;
 };
 class zlibStreamDetail : public StreamDetailI {
     unsigned char stream[88];
 public:
     zlibStreamDetail() {}
     virtual ~zlibStreamDetail();
-    virtual void SetAllocator(void* (*)(void*,unsigned,unsigned),void (*)(void*,void*));
+    virtual void SetAllocators(void* (*)(void*,unsigned,unsigned),void (*)(void*,void*));
     virtual void Initialize(void*);
     virtual void Start();
     virtual void Stop();
     virtual void Reset();
     virtual void Finish();
-    virtual bool IsReady();
+    virtual bool InitStream();
     static void* operator new(size_t size) { return Allocate(size); }
 };
 struct RequestQueueType {
@@ -668,10 +668,10 @@ Manager::Manager() : pThreadShadowBuffer(0), HasWork(false), AnyTextureComplete(
     BSTextureStreamer_HasAManager = true;
     MemoryContext context(42);
     pThreadZStream.reset(new zlibStreamDetail);
-    pThreadZStream->SetAllocator(simpleMalloc, simpleFree);
+    pThreadZStream->SetAllocators(simpleMalloc, simpleFree);
     pThreadZStream->Initialize(0);
     pThreadShadowBuffer = Allocate(0x80000);
-    if (pThreadZStream->IsReady()) {
+    if (pThreadZStream->InitStream()) {
         BSResource_RegisterNameFoundEventSink(static_cast<NameSink*>(this));
         BSResource_RegisterArchive2RegisteredEvent(static_cast<RegisteredSink*>(this));
         BSResource_RegisterClearArchiveRegistryEventSink(static_cast<ClearSink*>(this));

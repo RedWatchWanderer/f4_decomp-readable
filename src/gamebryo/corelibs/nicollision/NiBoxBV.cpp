@@ -278,7 +278,7 @@ public:
     virtual ~NiBoundingVolume();
     virtual void unknownVirtual008();
     virtual void unknownVirtual010();
-    virtual int unknownVirtual018() const;   // the volume's type
+    virtual int Type() const;   // the volume's type
 };
 
 // src: RTTI (NiBoxBV)
@@ -292,7 +292,7 @@ public:
 
 bool NiBoxBV::NiBoxBV_operator_eq(const NiBoundingVolume& kABV) const
 {
-    return kABV.unknownVirtual018() == kBoxBV && static_cast<const NiBoxBV&>(kABV).box.NiBox_operator_eq(box);
+    return kABV.Type() == kBoxBV && static_cast<const NiBoxBV&>(kABV).box.NiBox_operator_eq(box);
 }
 }   // namespace ns_NiBoxBV_operator_eq
 

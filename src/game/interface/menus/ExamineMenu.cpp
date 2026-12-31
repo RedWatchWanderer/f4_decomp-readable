@@ -7260,7 +7260,7 @@ public:
     virtual void VirtualSlot62();
     virtual void VirtualSlot63();
     virtual void VirtualSlot64();
-    virtual bool VirtualSlot65();
+    virtual bool QIgnoreRank();
 };
 
 // The lambda that reads the mod rank of the first stack that has one (inlined; its type name is not in the
@@ -7285,7 +7285,7 @@ struct _lambda_18a51ba4d60e1b4678f8a22f326531a1_ {
         item.ForEachStack(getRank);
         return item.object->formType == kMISC && static_cast<TESObjectMISC*>(item.object)->IsLooseMod() &&
                choice.mod == static_cast<TESObjectMISC*>(item.object)->GetDefaultMod() &&
-               (menu->VirtualSlot65() || choice.rank == rank);
+               (menu->QIgnoreRank() || choice.rank == rank);
     }
 };
 
@@ -14321,7 +14321,8 @@ void ExitCallback_OnAccept(char* self)
 void ModConfirmCallback_OnAccept(char* self)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    reinterpret_cast<ExamineMenu*>(v1)->BuildConfirmed(false);
+    char* v2 = *reinterpret_cast<char**>(v1);
+    (*reinterpret_cast<void (***)(char*, uint32_t)>(v1))[23](v1, 0);
 }
 
 // @f4 0x140b30f00  game/interface/menus/ExamineMenu.cpp:373

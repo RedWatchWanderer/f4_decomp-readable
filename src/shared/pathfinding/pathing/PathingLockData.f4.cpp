@@ -225,7 +225,7 @@ class ActorState
 public:
     virtual ~ActorState();                  // 00
     // src: reasoned name (virtual slot 1: the 32-bit id that identifies the actor in a saved pathing stream)
-    virtual uint32_t DoGetFormID() const;   // 01
+    virtual uint32_t DoGetNumericID() const;   // 01
 
     uint32_t uiFlags08;         // 08
     uint32_t uiFlags0C;         // 0c
@@ -291,9 +291,9 @@ public:
     virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
     virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
     // src: reasoned name (virtual slot 0a: writes one bool)
-    virtual bool WriteBool(bool abValue);               // 0a
+    virtual bool DoWrite(bool abValue);               // 0a
     // src: reasoned name (virtual slot 0b: writes one 32-bit value)
-    virtual bool WriteUInt32(uint32_t auiValue);        // 0b
+    virtual bool DoWriteNumericID(uint32_t auiValue);        // 0b
 };
 
 // src: PC_PDB_2019 (BSPathingLockData, the base of PathingLockData at 0)
@@ -329,13 +329,13 @@ void PathingLockData::Write(BSPathingStreamWrite& arStream) const
 
     // Whether an actor follows, then the actor's id and whether the minimum use is respected.
     bool bHasActor = spactor != 0;
-    arStream.WriteBool(bHasActor);
+    arStream.DoWrite(bHasActor);
     if (bHasActor) {
         // Q14: the id is kept in a local; passing the call straight as the argument loads the stream's virtual
         // table before the id is fetched.
-        uint32_t uiFormID = spactor->DoGetFormID();
-        arStream.WriteUInt32(uiFormID);
-        arStream.WriteBool(bRespectMinUse);
+        uint32_t uiFormID = spactor->DoGetNumericID();
+        arStream.DoWriteNumericID(uiFormID);
+        arStream.DoWrite(bRespectMinUse);
     }
 }
 }   // namespace ns_PathingLockData_Write

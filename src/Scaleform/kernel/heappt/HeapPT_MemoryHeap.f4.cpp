@@ -2081,7 +2081,7 @@ struct MemoryHeap {
     virtual void Release(); virtual void v09(); virtual void v10(); virtual void Realloc(); virtual void Free(); virtual void v13(); virtual void v14(); virtual void GetAllocHeap();
     virtual void GetUsableSize(); virtual void AllocSysDirect(); virtual void FreeSysDirect(); virtual void GetStats(); virtual void GetFootprint(); virtual void GetTotalFootprint(); virtual void GetUsedSpace(); virtual void GetTotalUsedSpace();
     virtual void GetRootStats(); virtual void VisitMem(); virtual void VisitRootSegments(); virtual void VisitHeapSegments(); virtual void SetTracer(); virtual void destroyItself(); virtual void ultimateCheck(); virtual void v31();
-    virtual void v32(); virtual void Update();
+    virtual void v32(); virtual void checkIntegrity();
 };
 struct ItemBase { void* vt; ListNode node; };
 struct Timer { char pad[0x28]; void* arg; char pad2[8]; char clock[8]; void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*); };
@@ -2099,7 +2099,7 @@ void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*, void*);
 void MemoryHeapPT::Scaleform_MemoryHeapPT_checkIntegrity() {
     Locker lock(&cs);
     Scaleform_HeapPT_FreeBin_CheckIntegrity(timer->clock, timer->arg);
-    for (MemoryHeap* p = (MemoryHeap*)root.next; p != ToItem(&root); p = (MemoryHeap*)((ItemBase*)p)->node.next) p->Update();
+    for (MemoryHeap* p = (MemoryHeap*)root.next; p != ToItem(&root); p = (MemoryHeap*)((ItemBase*)p)->node.next) p->checkIntegrity();
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_checkIntegrity
 

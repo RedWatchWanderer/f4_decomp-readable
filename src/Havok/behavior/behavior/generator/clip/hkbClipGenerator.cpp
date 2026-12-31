@@ -33,6 +33,7 @@
 #include "types/hkbCustomIdSelector.h"
 #include "types/hkbCondition.h"
 #include "types/hkaAnimationControl.h"
+#include "types/hkbUnloadedAnimationListener.h"
 
 // @f4 0x1418aa030  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1864
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
@@ -2659,7 +2660,7 @@ void* getDefaultAnimation(void* context, void* clipGen)
         void* r = ((void**)q)[36];
         if (r != 0)
         {
-            result = ((void* (*)(void*, void*, void*))(*(void***)r)[4])(r, context, clipGen);
+            result = ((hkbUnloadedAnimationListener *)r)->getAnimationBinding((const hkbContext *)context, (const hkbClipGenerator *)clipGen);
             if (result != 0)
             {
                 return result;
@@ -2667,7 +2668,7 @@ void* getDefaultAnimation(void* context, void* clipGen)
         }
     }
     void** heap = (void **)(((void**)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))[11]);
-    void* mem = ((void* (*)(void*, unsigned __int64))(*(void***)heap)[1])(heap, 0x30);
+    void* mem = ((hkMemoryAllocator *)heap)->blockAlloc(0x30);
     void* binding;
     if (mem != 0)
     {
@@ -2678,7 +2679,7 @@ void* getDefaultAnimation(void* context, void* clipGen)
         binding = 0;
     }
     void** heap2 = (void **)(((void**)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))[11]);
-    void* str = ((void* (*)(void*, unsigned __int64))(*(void***)heap2)[1])(heap2, 0x58);
+    void* str = ((hkMemoryAllocator *)heap2)->blockAlloc(0x58);
     if (str != 0)
     {
         *(unsigned __int32*)((char*)str + 8) = 0xffff0001;
@@ -2708,7 +2709,7 @@ void* getDefaultAnimation(void* context, void* clipGen)
     ((void**)binding)[2] = str;
     hkaAnimationBinding_setIdentity(str);
     void** heap3 = (void **)(((void**)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))[11]);
-    void* mem3 = ((void* (*)(void*, unsigned __int64))(*(void***)heap3)[1])(heap3, 0x40);
+    void* mem3 = ((hkMemoryAllocator *)heap3)->blockAlloc(0x40);
     void* anim = 0;
     if (mem3 != 0)
     {
@@ -3025,7 +3026,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -3078,7 +3079,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -3280,7 +3281,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -3292,7 +3293,7 @@ struct ThreadData
 void hkaAnimationBinding_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaAnimationBinding_operator_new
 
@@ -3310,7 +3311,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -3322,7 +3323,7 @@ struct ThreadData
 void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaDefaultAnimationControlMapperData_operator_new
 
@@ -3340,7 +3341,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -3352,7 +3353,7 @@ struct ThreadData
 void hkaReferencePoseAnimation_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkaReferencePoseAnimation_operator_new_hkbClipGenerator
 
@@ -3370,7 +3371,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -3382,7 +3383,7 @@ struct ThreadData
 void hkbClipGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbClipGenerator_operator_new
 
@@ -3400,7 +3401,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -3412,7 +3413,7 @@ struct ThreadData
 void hkbClipTriggerArray_operator_new_hkbClipGenerator(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbClipTriggerArray_operator_new_hkbClipGenerator
 
@@ -3430,7 +3431,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void blockAlloc();
-    virtual void dispatch(void* object, uint32_t size);
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkaAnimationSampleOnlyJob_AnimationData_operator_delete(void* p)
@@ -3440,7 +3441,7 @@ void hkaAnimationSampleOnlyJob_AnimationData_operator_delete(void* p)
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* threadContext = (ThreadContext*)tls;
         hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)threadContext->context;
-        dispatcher->dispatch(p, 0xf0);
+        dispatcher->blockFree(p, 0xf0);
     }
 }
 }   // namespace ns_hkaAnimationSampleOnlyJob_AnimationData_operator_delete
@@ -3791,7 +3792,7 @@ extern "C" void hkbClipGenerator_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -3805,7 +3806,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x160 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

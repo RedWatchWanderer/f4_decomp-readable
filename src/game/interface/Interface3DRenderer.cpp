@@ -1759,7 +1759,7 @@ namespace ns_Interface3D_Renderer_dtor {
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -1817,7 +1817,7 @@ static inline void DecRef(NiRefObject* p)
         long count = _InterlockedDecrement((long*)&p->m_uiRefCount);
         if (count == 0)
         {
-            p->vf1();
+            p->DeleteThis();
         }
     }
 }
@@ -1930,14 +1930,14 @@ struct NiAVObject
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8;
 };
 
@@ -2038,7 +2038,7 @@ void Renderer::Reset()
         long count17 = _InterlockedDecrement((long*)&value17->m_uiRefCount);
         if (count17 == 0)
         {
-            value17->vf1();
+            value17->DeleteThis();
         }
     }
     if (thisPtr->m88 != 0)
@@ -2048,7 +2048,7 @@ void Renderer::Reset()
         long count19 = _InterlockedDecrement((long*)&value19->m8);
         if (count19 == 0)
         {
-            value19->vf1();
+            value19->DeleteThis();
         }
     }
 
@@ -3873,13 +3873,13 @@ public:
     virtual void Unk2A();
     virtual void Unk2B();
     virtual void Unk2C();
-    virtual void SetAppCulled(uint32_t value);  // 2D (reasoned name)
+    virtual void Call(uint32_t value);  // 2D (reasoned name)
 };
 
 // src: reasoned name. Calls virtual slot 45 with 0 and returns 0.
 uint32_t Interface3DRenderer_lambda_4866592b_helper_func_cdecl(Slot45Target* target)
 {
-    target->SetAppCulled(0);
+    target->Call(0);
     return 0;
 }
 

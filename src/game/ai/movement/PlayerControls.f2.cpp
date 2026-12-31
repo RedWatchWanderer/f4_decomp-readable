@@ -339,7 +339,7 @@ public:
     virtual void DoGetNumericID();
     virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
-    virtual void GetTargetAngle(NiPoint3A& aOut) const;
+    virtual void DoGetEulerAngles(NiPoint3A& aOut) const;
 
     bool CanStrafe() const;
 };
@@ -475,7 +475,7 @@ void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerC
     arNormalizedOutputData.speed = !Data.bForceWalk ? Data.lookInputY : 0.0f;
     arNormalizedOutputData.strafe = 0.0f;
 
-    arActor.movementState.GetTargetAngle(arNormalizedOutputData.TargetAngle_WS);
+    arActor.movementState.DoGetEulerAngles(arNormalizedOutputData.TargetAngle_WS);
     const float yawScale = DEG_180_PlayerControls;
     const float pitchScale = DEG_90_PlayerControls;
     arNormalizedOutputData.TargetAngle_WS.z += yawScale * Data.lookInputX;
@@ -790,7 +790,7 @@ public:
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
-    virtual bool GetMaxSpeeds(Movement::MaxSpeeds &) const;
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds &) const;
     void GetMaxRotationSpeed(const Movement::MaxSpeeds &, NiPoint3 &) const;
 };
 class PlayerCharacter {
@@ -843,7 +843,7 @@ void ProcessLookControls(PlayerControlsData &arData)
     BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(arData.lookInput, &arData.lookNormalized);
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         Movement::MaxSpeeds maxSpeeds;
-        pPlayer_2->movementState.GetMaxSpeeds(maxSpeeds);
+        pPlayer_2->movementState.DoGetCurrentMaxSpeeds(maxSpeeds);
         NiPoint3 rotationSpeeds;
         pPlayer_2->movementState.GetMaxRotationSpeed(maxSpeeds, rotationSpeeds);
         if (rotationSpeeds.x > 0.0f && rotationSpeeds.z > 0.0f) {
@@ -1828,7 +1828,7 @@ struct WeaponObject {
 };
 
 struct TBO_InstanceData {
-    virtual void Release(uint32_t flags) = 0;
+    virtual ~TBO_InstanceData();
     long uiRefCount;
 };
 
@@ -1841,7 +1841,7 @@ class ActorValueInfo;
 
 struct PowerArmorComponent {
     virtual void Unk00();
-    virtual float SetValue(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct Actor {
@@ -1987,7 +1987,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
             {
                 Actor* p1 = pPlayer_2;
                 ActorValue* av = BSTSingletonImplicit_ActorValue_QInstance();
-                if (p1->powerArmor.SetValue(av->pPOWER_ARMOR_BATTERY) > 0.0f && PowerArmor_GetFusionCoreLaunchPerk())
+                if (p1->powerArmor.GetActorValue(av->pPOWER_ARMOR_BATTERY) > 0.0f && PowerArmor_GetFusionCoreLaunchPerk())
                 {
                     Actor* p2 = pPlayer_2;
                     if (Actor_GetPerkRank(p2, PowerArmor_GetFusionCoreLaunchPerk()))
@@ -2007,7 +2007,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
 
         TBO_InstanceData* ref = thrownWeapon.refCounted;
         if (ref && _InterlockedDecrement(&ref->uiRefCount) == 0)
-            ref->Release(1);
+            delete ref;
     }
 
     if (0.0f == apEvent->fValue && 0.0f <= apEvent->fHeldDownSecs)
@@ -2530,7 +2530,7 @@ struct ActorState
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual int GetSitSleepState();
+    virtual int DoGetSitSleepState();
 };
 
 struct PlayerCharacter
@@ -2605,7 +2605,7 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
     if (self->bPressRegistered && userEventEnabled && self->NearbyWorkshop
         && apEvent->fValue != 0.0f && fEnterWorkshopDelay_uValue_str <= apEvent->fHeldDownSecs)
     {
-        if (((PlayerCharacter*)pPlayer_2)->actorState.GetSitSleepState() == 0)
+        if (((PlayerCharacter*)pPlayer_2)->actorState.DoGetSitSleepState() == 0)
         {
             DialogueMenuUtils_CloseMenu();
             PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);

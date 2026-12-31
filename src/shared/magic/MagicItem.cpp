@@ -1240,7 +1240,7 @@ void QueuedFile_QueueMe(void* aFile);
 }
 
 struct QueuedFile {
-    virtual void Release(int) = 0;   // vtable slot 0
+    virtual ~QueuedFile();   // vtable slot 0
     unsigned char pad08[7];
     unsigned char priority;          // 0x0f
     unsigned char pad10[0x20];
@@ -1318,7 +1318,7 @@ void MagicItem::Preload()
                 {
                     long remaining = _InterlockedDecrement(&previous->iRefCount);
                     if (remaining == 0)
-                        previous->Release(1);
+                        delete previous;
                 }
             }
 
@@ -1335,7 +1335,7 @@ void MagicItem::Preload()
                 {
                     long remaining = _InterlockedDecrement(&released->iRefCount);
                     if (remaining == 0)
-                        released->Release(1);
+                        delete released;
                 }
             }
 
@@ -1370,7 +1370,7 @@ struct InterlockedWord4At30 {
 class DispatchInterface_65 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_65();
 };
 uint64_t IOManager_CancelTask(uint64_t, uint64_t, uint32_t);
 
@@ -1401,7 +1401,7 @@ void MagicItem_Unload(ObservedLayout1* typed1)
                     const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value641)->value));
                     if (!(atomicValue871 != 0)) {
                         const uint64_t value931 = *reinterpret_cast<const uint64_t*>(value641);
-                        reinterpret_cast<DispatchInterface_65*>(value641)->Invoke(1);
+                        delete reinterpret_cast<DispatchInterface_65*>(value641);
                     }
                 }
             }
@@ -3425,7 +3425,7 @@ CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(Count
 // @f4 0x14007a4f0  bssystem/BSTSmartPointer.h:175
 struct RefObject
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~RefObject();
     uint8_t unknown008[0x28];
     long refCount;
 };
@@ -3446,7 +3446,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils(RefPointerS
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->refCount) == 0)
-                previous->unknown000(1);
+                delete previous;
         }
     }
     return self;

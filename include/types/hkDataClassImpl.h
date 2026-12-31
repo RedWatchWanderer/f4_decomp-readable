@@ -23,5 +23,5 @@ public:
     virtual int getNumMembers() const;
     virtual void getMemberInfo(int, hkDataClass_MemberInfo &) const;
     virtual int getMemberIndexByName(const char *) const;
-    virtual void getAllMemberInfo();
+    virtual void getAllMemberInfo(void *) const;   // hkArrayBase<hkDataClass_MemberInfo> &
 };   // 0x10

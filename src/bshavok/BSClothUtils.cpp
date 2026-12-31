@@ -321,7 +321,7 @@ void BSClothUtils_BSInstantiationUtil_instantiate(void* apArg1)
 namespace ns_BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer {
 struct hkMemoryAllocator {
     virtual void s0();
-    virtual __int64 s1(int);
+    virtual __int64 blockAlloc(int);
 };
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -436,7 +436,7 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
     v1112 = (unsigned int)((int)320);
     v1113 = (__int64)(*(__int64*)((char*)v1103 + 88));
     v1114 = (__int64)(*(__int64*)(v1113));
-    v1119 = (__int64)((hkMemoryAllocator*)(v1113))->s1((int)((int)(v1112)));
+    v1119 = (__int64)((hkMemoryAllocator*)(v1113))->blockAlloc((int)((int)(v1112)));
     if (v1119 != (__int64)0) {
         v1128 = (__int64)(v1006);
         v1129 = (__int64)(v1097);
@@ -1781,7 +1781,7 @@ public:
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
     virtual void* GetSegmentData();          // slot 0x1d8
-    virtual void SetSkinData(void* data); // slot 0x1e0
+    virtual void SetSegmentData(void* data); // slot 0x1e0
 
     void* name;                     // +0x10
     uint64_t unk18[2];
@@ -1946,7 +1946,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
         ((void (*)(BSGeometry*, void*))VCall(shape, 0x150))(shape, apTriShape->unk130);
         BSGeometry_AttachProperty_NiShadeProperty(shape, apTriShape->shader);
         shape->shader->SetFlag(1, false);
-        shape->SetSkinData(apTriShape->GetSegmentData());
+        shape->SetSegmentData(apTriShape->GetSegmentData());
         if (_InterlockedDecrement(&apTriShape->refCount) == 0)
             apTriShape->DeleteThis();
     }

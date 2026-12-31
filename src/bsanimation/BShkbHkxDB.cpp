@@ -3757,7 +3757,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -3784,7 +3784,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -3840,7 +3840,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -3867,7 +3867,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -3880,9 +3880,9 @@ namespace ns_BShkbHkxDB_StreamAdaptor_dtor {
 // carry the access lock.  src: modding community (Havok)
 struct Stream
 {
-    virtual void DeleteThis(int flag);
+    virtual ~Stream();
     virtual void Lock();
-    virtual void Unlock();
+    virtual void DoClose();
 
     uint32_t m_uFlags08;          // 0x08
     volatile long m_iRefCount;    // 0x0C
@@ -3908,7 +3908,7 @@ struct HkRefPtr
             } while ((oldValue = _InterlockedCompareExchange(&object->m_iRefCount, newValue, oldValue)) != expected);
 
             if ((newValue & 0xfffff000) == 0)
-                object->DeleteThis(1);
+                delete object;
         }
     }
 };
@@ -3950,7 +3950,7 @@ StreamAdaptor::~StreamAdaptor() throw()
         oldValue = object->m_iRefCount;
     } while (_InterlockedCompareExchange(&object->m_iRefCount, oldValue & 0xfffffff1, oldValue) != oldValue);
 
-    object->Unlock();
+    object->DoClose();
 }
 }   // namespace ns_BShkbHkxDB_StreamAdaptor_dtor
 
@@ -4762,7 +4762,7 @@ class BSAnimationDBData;
 struct BSFixedString;
 namespace BSResource { class Stream {
 public:
-    virtual void Release(unsigned int) throw() = 0;
+    virtual ~Stream();
     virtual void V1() throw() = 0;
     virtual void V2() throw() = 0;
     virtual void V3() throw() = 0;
@@ -4777,7 +4777,7 @@ public:
     virtual void V12() throw() = 0;
     virtual void V13() throw() = 0;
     virtual void V14() throw() = 0;
-    virtual bool GetName(BSFixedString*) throw() = 0;
+    virtual bool DoGetName(BSFixedString*) throw() = 0;
     char pad[4]; long refCount;
 }; }
 struct BSFixedString {
@@ -4803,7 +4803,7 @@ public:
                 oldVal = _InterlockedCompareExchange(&p->refCount, newVal, expected);
             } while (oldVal != expected);
             if ((newVal & 0xfffff000) == 0)
-                p->Release(1);
+                delete p;
         }
     }
 };
@@ -4861,7 +4861,7 @@ BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkx
         char const* pcurr = apNameText;
         if (!apNameText || !apNameText[0])
         {
-            if (spStream.ptr->GetName(&streamName))
+            if (spStream.ptr->DoGetName(&streamName))
                 pcurr = streamName.QString();
         }
         BShkbHkxDB_DBTraits_Create(&spStream, (void*)pcurr, (void*)&arUserArgs, (void*)&apEntry->data, (void*)&apEntry->flags);
@@ -4885,7 +4885,7 @@ public:
     // src: reasoned (creator slot 1)
     virtual T* CreateImpl() const = 0;
     // src: reasoned (creator slot 2)
-    virtual void DestroyImpl(T* object) const = 0;
+    virtual void Destroy(T* object) const = 0;
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -4924,7 +4924,7 @@ void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFi
 {
     IBSTCreator<BSAnimationDBData>* factory = BSTSingletonImplicit<BSAnimationDBDataFactoryManager>::QInstance()->GetFactory(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(apCreatedObject);
+        factory->Destroy(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_BSAnimationDBData_32_Destroy

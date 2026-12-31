@@ -1473,11 +1473,7 @@ extern "C" bool ActiveEffect_IsCaster(void* self, void* other)
     bool same = (obj == other);
     if (obj != nullptr) {
         RefCountBase* base = &obj->base;
-        long prev = _InterlockedExchangeAdd(&base->refCount, -1);
-        if (((prev - 1) & 0x3FF) == 0) {
-            void** vtbl = base->vtable;
-            reinterpret_cast<void(*)(RefCountBase*)>(vtbl[1])(base);
-        }
+        reinterpret_cast<BSHandleRefObject*>(base)->DecRefCount();
     }
     return same;
 }

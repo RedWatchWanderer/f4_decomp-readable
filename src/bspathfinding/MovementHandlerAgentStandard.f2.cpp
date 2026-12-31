@@ -28,7 +28,7 @@ public:
     virtual void PlayIdle();
     virtual void StopIdle();
     virtual void Cancel();
-    virtual bool IsWaitingForIdle();
+    virtual bool IsDone();
 };
 
 class IMovementControllerRegisterInterface
@@ -37,7 +37,7 @@ public:
     virtual void Unk00();
     virtual void RegisterInterface();
     virtual void Unk10();
-    virtual IMovementSelectIdle* QueryState(const void* apType);
+    virtual IMovementSelectIdle* GetInterface(const void* apType);
 };
 
 struct MovementHandlerUpdateDataSmallDelta
@@ -124,7 +124,7 @@ public:
 
     __forceinline void CancelController()
     {
-        IMovementSelectIdle* pActive = pRegisterInterface ? pRegisterInterface->QueryState(&IMovementSelectIdle_TypeString) : 0;
+        IMovementSelectIdle* pActive = pRegisterInterface ? pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString) : 0;
         if (pActive)
             pActive->Cancel();
     }
@@ -141,10 +141,10 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
     bool bCancelController = false;
     if (State.eState == kControllerActive)
     {
-        IMovementSelectIdle* pselectIdle = pRegisterInterface ? pRegisterInterface->QueryState(&IMovementSelectIdle_TypeString) : 0;
+        IMovementSelectIdle* pselectIdle = pRegisterInterface ? pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString) : 0;
         if (pselectIdle)
         {
-            if (!pselectIdle->IsWaitingForIdle())
+            if (!pselectIdle->IsDone())
             {
                 if (abMotionDrivenC)
                 {
@@ -341,7 +341,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Slot10();
-    virtual IMovementQueryState* Slot18(const unsigned int& arType);
+    virtual IMovementQueryState* GetInterface(const unsigned int& arType);
 };
 
 class MovementAgent
@@ -455,7 +455,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
     bool bDampenOrientation = true;
     bool bUpdateOrientation = true;
     bool bDampenMovement = true;
-    IMovementQueryState* pqueryState = pRegisterInterface ? pRegisterInterface->Slot18(IMovementQueryState_TypeString) : 0;
+    IMovementQueryState* pqueryState = pRegisterInterface ? pRegisterInterface->GetInterface(IMovementQueryState_TypeString) : 0;
     const bool bInterfaceControlled = pqueryState && (!pqueryState->CanIgnoreFaceTarget() || !pController->DoCanRotate());
 
     // Q14: the branch without the interface is written first

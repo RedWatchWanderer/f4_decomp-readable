@@ -69,6 +69,7 @@
 #include "types/BSShaderMaterial.h"
 #include "enums/BSVisit.h"
 #include "TESObjectREFR.h"
+#include "types/BSCullingProcess.h"
 
 // @f4 0x1407db450  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -393,34 +394,26 @@ uint64_t TESWaterReflections_dtor(uint8_t* self)
     uint64_t t0;
     int32_t interlockedDecrement;
     uint64_t t2;
-    int32_t interlockedDecrement2;
     uint64_t t4;
-    int32_t interlockedDecrement3;
     *(uint64_t*)(self) = (uint64_t)TESWaterReflections_vftable;
     if ((*(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess != (uint64_t)0)) {
-        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess) + 0xc0))(*(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess, 1);
+        delete (BSCullingProcess *)(*(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess);
         *(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess = (uint64_t)0;
     }
     t0 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spWaterMaterial_pPtr;
     if ((t0 != (uint64_t)0)) {
         interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
         if ((interlockedDecrement == 0)) {
-            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0)))(t0, 1);
+            delete (BSWaterShaderMaterial *)t0;
         }
     }
     t2 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spSorter_m_pObject;
     if ((t2 != (uint64_t)0)) {
-        interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-        if ((interlockedDecrement2 == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))(t2);
-        }
+        ((NiRefObject *)t2)->DecRefCount();
     }
     t4 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spCubeMapCamera_m_pObject;
     if ((t4 != (uint64_t)0)) {
-        interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
-        if ((interlockedDecrement3 == 0)) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))(t4);
-        }
+        ((NiRefObject *)t4)->DecRefCount();
     }
     *(uint64_t*)(self) = (uint64_t)NiRefObject_vftable;
     _InterlockedDecrement((long*)NiRefObject_ms_uiObjects);
@@ -520,7 +513,7 @@ struct NiNode
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -550,7 +543,7 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
         long count0 = _InterlockedDecrement((long*)&value2->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (apArg1->spDisplacementGeometry != 0)
@@ -558,7 +551,7 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
         NiAVObject* value4 = apArg1->spDisplacementGeometry;
         if (_InterlockedDecrement((long*)&apArg1->spDisplacementGeometry->m_uiRefCount) == 0)
         {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     if (apArg1->spWaterMaterial != 0)
@@ -2218,7 +2211,7 @@ struct TESObjectACTI : VTableBase
     virtual void unk240() = 0;
     virtual void unk248() = 0;
     virtual void unk250() = 0;
-    virtual void* getValue() = 0;
+    virtual void* GetWaterType() = 0;
 };
 
 Handler* TESWorldSpace_GetLODWaterType(TESWorldSpace* target);
@@ -2261,7 +2254,7 @@ void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, 
     }
 
     TESObjectACTI* value = TESWaterForm_GetPlaceableLODWater(TESWorldSpace_GetLODWaterType(apWorldSpace));
-    void* result = value->getValue();
+    void* result = value->GetWaterType();
 
     if (abLODWaterHeight != (uint8_t)zero)
     {
@@ -2662,7 +2655,9 @@ extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
         do {
             void* pdisplacement = self->WaterDisplacements_pBuffer[i];
             void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
-            reinterpret_cast<NiAVObject*>(obj)->SetAppCulled(true);
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            typedef void (*Fn)(void*, uint8_t);
+            reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
             reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
             ++i;
         } while (i < self->WaterDisplacements_iSize);
@@ -4129,7 +4124,7 @@ class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t GetRTTI() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 extern unsigned char BSWaterShaderProperty_ms_RTTI[];
@@ -4139,7 +4134,7 @@ uint8_t MovePlane(uint64_t apGeometry, uint64_t arPos)
     const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
     if (!(pprop == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
-        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
+        const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->Invoke();
         if (!(callResult1 != reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI))) {
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
@@ -6764,7 +6759,7 @@ struct TreeNode {
 
 struct FreeNodeList {
     virtual void unk00();
-    virtual void* KeyToHashIndex(uint32_t* key);
+    virtual unsigned int KeyToHashIndex(uint32_t* key);
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();

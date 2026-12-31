@@ -82,7 +82,7 @@ void NiLight::CopyMembers(Object2* pDest)
 
 // @f4 0x141bb58b0  gamebryo/corelibs/nimain/NiLight.cpp:80
 namespace ns_NiLight_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -163,7 +163,7 @@ void NiLight_RegisterStreamables(void)
 
 // @f4 0x141bb5950  gamebryo/corelibs/nimain/NiLight.cpp:107
 namespace ns_NiLight_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();

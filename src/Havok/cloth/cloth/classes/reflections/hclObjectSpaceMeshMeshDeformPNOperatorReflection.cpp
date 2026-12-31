@@ -550,7 +550,7 @@ struct BlockAllocator
     virtual void* AllocateBuffer(uint32_t& bytes);
     virtual void Free(void* block, uint32_t bytes);
     virtual void* Resize(void* block, uint32_t oldBytes, uint32_t newBytes);
-    virtual void FreeBuffer(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 struct ArrayStorage
@@ -567,7 +567,7 @@ void ArrayStorage::hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAlloc
     const int32_t capacity = capacityAndFlags;
     length = 0;
     if (capacity >= 0)
-        allocator->FreeBuffer(entries, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 0xe0u);
+        allocator->bufFree(entries, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 0xe0u);
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }

@@ -534,8 +534,7 @@ public:
         T* p = pointer;
         if (p && _InterlockedDecrement((long*)((uint8_t*)p + 8)) == 0)
         {
-            void** vtable = *(void***)p;
-            ((void (__cdecl*)(T*, int))vtable[0])(p, 1);
+            delete (BSNavmesh *)p;
         }
     }
 
@@ -606,7 +605,7 @@ struct Object
 
 struct BSNavmesh
 {
-    virtual void* vf0(int);
+    virtual ~BSNavmesh();
     int uiRefCount; // +0x8
 };
 
@@ -627,7 +626,7 @@ int BSPathing_CheckArc_BSTSmartPointer(BSPathing* apArg1, Object* aspMesh, void*
     {
         if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            delete value2;
         }
     }
     return result;
@@ -1916,7 +1915,7 @@ struct FindMatchingEdgeFunctorKeepSmartPointers {
 class CheckLineOfSightFilter {
 public:
     virtual ~CheckLineOfSightFilter();
-    virtual bool CanCross(BSFastNavmeshEdgeLocation& arFrom, BSFastNavmeshEdgeHandle& arTo) = 0;
+    virtual bool CanCrossEdge(BSFastNavmeshEdgeLocation& arFrom, BSFastNavmeshEdgeHandle& arTo) = 0;
 };
 
 namespace {
@@ -1924,7 +1923,7 @@ class CheckLineOfSightFilterAdapter {
 public:
     bool operator()(BSFastNavmeshEdgeLocation& arFrom, BSFastNavmeshEdgeHandle& arTo, EDGE_EXTRA_INFO_TYPE aeType)
     {
-        bool bResult = !pFilter || pFilter->CanCross(arFrom, arTo);
+        bool bResult = !pFilter || pFilter->CanCrossEdge(arFrom, arTo);
         if (bResult) {
             bResult = aeType != 1;
         }
@@ -4073,7 +4072,7 @@ static inline void Release(MovementMessage* obj)
     {
         if (_InterlockedDecrement((long*)((uint8_t*)obj + 8)) == 0)
         {
-            ((void(*)(MovementMessage*, int))obj->vtbl[0])(obj, 1);
+            delete (::MovementMessage *)obj;
         }
     }
 }

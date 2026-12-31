@@ -2077,7 +2077,7 @@ namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_dtor {
 extern "C" void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(void* self);
 
 struct NavMesh {
-    virtual void FUN_0000(int flags);
+    virtual ~NavMesh();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
@@ -2095,13 +2095,13 @@ extern "C" void DynamicNavmesh_BuildThread_NavmeshReplacementRecord_dtor(Navmesh
     NavMesh* p10 = self->spOriginalNavmesh;
     if (p10 != nullptr) {
         if (_InterlockedDecrement(&p10->refCount) == 0) {
-            p10->FUN_0000(1);
+            delete p10;
         }
     }
     NavMesh* p08 = self->spNewNavmesh;
     if (p08 != nullptr) {
         if (_InterlockedDecrement(&p08->refCount) == 0) {
-            p08->FUN_0000(1);
+            delete p08;
         }
     }
 }
@@ -2112,7 +2112,7 @@ namespace ns_DynamicNavmesh_OperationRecord_dtor {
 extern "C" void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(void* self);
 
 struct NavMesh {
-    virtual void Release(uint32_t flags);
+    virtual ~NavMesh();
     uint32_t unk08[10];
     volatile long refCount;
 };
@@ -2132,7 +2132,7 @@ extern "C" void DynamicNavmesh_OperationRecord_dtor(OperationRecord* self)
     NavMesh* obj = self->spNavmeshToInject;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
-            obj->Release(1);
+            delete obj;
         }
     }
 }

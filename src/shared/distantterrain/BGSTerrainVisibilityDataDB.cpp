@@ -4091,7 +4091,7 @@ struct StreamBase {
     virtual void slot_0();
     virtual void DoOpen();
     virtual void DoClose();
-    virtual uint64_t Query();
+    virtual uint64_t DoGetKey();
 };
 
 // Holder of an optional provider at +0x10.
@@ -4152,7 +4152,7 @@ bool BSResource_Streamer_Request_BGSTerrainVisibilityData(Registry* registry, Bi
         BSFixedString_ctor_2(&element->name, &arArgs->name);
     }
     uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&registry->counter), 1)) + 1;
-    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->Query() : 0;
+    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->DoGetKey() : 0;
     uint64_t key = (static_cast<uint64_t>(aPriority) << 32) | (result >> 32);
     uint64_t value = ((result & 0xffffffff) << 32) | serial;
     entry->binding = apEntry;

@@ -11,7 +11,7 @@
 #include "types/BSGrabIKNote.h"
 
 // @f4 0x141c483f0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:88
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
     virtual void Slot00();
@@ -98,7 +98,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void Slot5();
-    virtual size_t DoRead(void* buffer, size_t bytes);
+    virtual size_t DoWrite(void* buffer, size_t bytes);
 
     uint64_t absoluteCurrentPos;
 };
@@ -122,11 +122,11 @@ void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream& arStream)
 {
     BSAnimNote_SaveBinary(object, &arStream);
     NiBinaryStream* input = arStream.m_pkOstr;
-    input->absoluteCurrentPos += input->DoRead(&object->values[0], 4);
+    input->absoluteCurrentPos += input->DoWrite(&object->values[0], 4);
     input = arStream.m_pkOstr;
-    input->absoluteCurrentPos += input->DoRead(&object->values[1], 4);
+    input->absoluteCurrentPos += input->DoWrite(&object->values[1], 4);
     input = arStream.m_pkOstr;
-    input->absoluteCurrentPos += input->DoRead(&object->values[2], 4);
+    input->absoluteCurrentPos += input->DoWrite(&object->values[2], 4);
 }
 }   // namespace ns_BSGrabIKNote_SaveBinary
 

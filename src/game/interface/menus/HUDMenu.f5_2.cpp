@@ -881,7 +881,7 @@ public:
     virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
 
-    virtual void SetDisable(bool a_disable);                             // 0x168
+    virtual void SetAppCulled(bool a_disable);                             // 0x168
     virtual NiAVObject* GetObjectByName(const BSFixedString& a_name);    // 0x170
 
     void* unk08_; void* unk10_; void* unk18_; void* unk20_; void* unk28_;
@@ -1082,9 +1082,9 @@ void PowerArmorGeometry::InitializePAHUDGeom()
     NiUpdateData data;
     ProcessForwardableRequest(pDashDials, &data);
 
-    pPADashLightSpot->SetDisable(pPlayer_2->IsPipboyLightOn());
-    pPADashLightScope->SetDisable(true);
-    pPADashLightAux->SetDisable(true);
+    pPADashLightSpot->SetAppCulled(pPlayer_2->IsPipboyLightOn());
+    pPADashLightScope->SetAppCulled(true);
+    pPADashLightAux->SetAppCulled(true);
 
     renderer->Offscreen_AddLight(NiPoint3(0, 0, 0),
                                  NiColor(fInventoryLightDiffuseColorR_uValue_str, fInventoryLightDiffuseColorG_uValue_str, fInventoryLightDiffuseColorB_uValue_str),
@@ -1109,16 +1109,16 @@ void PowerArmorGeometry::InitializePAHUDGeom()
 
     NiAVObject* pmarker = spPADashDials->GetObjectByName(BSFixedString("LocMarker"));
     if (pmarker)
-        pmarker->SetDisable(true);
+        pmarker->SetAppCulled(true);
     pmarker = spPADashDials->GetObjectByName(BSFixedString("LocMarkerDiscovered"));
     if (pmarker)
-        pmarker->SetDisable(true);
+        pmarker->SetAppCulled(true);
     pmarker = spPADashDials->GetObjectByName(BSFixedString("QuestMarker"));
     if (pmarker)
-        pmarker->SetDisable(true);
+        pmarker->SetAppCulled(true);
     pmarker = spPADashDials->GetObjectByName(BSFixedString("EnemyMarker"));
     if (pmarker)
-        pmarker->SetDisable(true);
+        pmarker->SetAppCulled(true);
 }
 }   // namespace ns_PowerArmorGeometry_InitializePAHUDGeom
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

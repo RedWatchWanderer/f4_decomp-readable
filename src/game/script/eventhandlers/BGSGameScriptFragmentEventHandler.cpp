@@ -1005,7 +1005,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetName();
+    virtual const char* GetFormEditorID();
 };
 
 struct SceneAction
@@ -1023,7 +1023,7 @@ void BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call(SceneAction
     FormatBuffer buffer;
     buffer.pString = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_scene_s_08X_action_u, !form ? str_null : form->GetName(), (*data)->formID, (*data)->action);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_scene_s_08X_action_u, !form ? str_null : form->GetFormEditorID(), (*data)->formID, (*data)->action);
     *aSourceName = buffer.pString ? buffer.pString : str_empty;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call

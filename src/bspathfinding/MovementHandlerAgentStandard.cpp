@@ -300,7 +300,7 @@ public:
     virtual void V07();
     virtual void V08();
     virtual void V09();
-    virtual void GetActive(bool* active);
+    virtual bool DoRead(bool* active);
 };
 
 class IMovementSelectIdle
@@ -311,8 +311,8 @@ public:
     virtual void RetrieveIdleData();
     virtual void PlayIdle();
     virtual void StopIdle();
-    virtual void FlushIdle();
-    virtual bool IsWaitingForIdle();
+    virtual void Activate();
+    virtual bool IsReady();
 };
 
 class IMovementControllerRegisterInterface
@@ -321,7 +321,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void V02();
-    virtual IMovementSelectIdle* QueryInterface(const void* id);
+    virtual IMovementSelectIdle* GetInterface(const void* id);
 };
 
 class IMovementState
@@ -332,10 +332,10 @@ public:
     virtual void V02();
     virtual void V03();
     virtual void V04();
-    virtual float GetSpeed();
+    virtual float DoGetMovementSpeed();
     virtual void V06();
     virtual void V07();
-    virtual void Apply(void* data);
+    virtual void DoGetRotationSpeed(void* data);
 };
 
 class MovementHandlerAgentStandard
@@ -366,14 +366,14 @@ public:
 void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
 {
     bool bmotionDriven = true;
-    arInitStream.GetActive(&bmotionDriven);
+    arInitStream.DoRead(&bmotionDriven);
     if (state == 2 || state == 3) {
         IMovementSelectIdle* pselectIdle;
-        if (provider && (pselectIdle = provider->QueryInterface(&IMovementSelectIdle_TypeString)) != 0) {
-            if (state == 3 && !pselectIdle->IsWaitingForIdle())
+        if (provider && (pselectIdle = provider->GetInterface(&IMovementSelectIdle_TypeString)) != 0) {
+            if (state == 3 && !pselectIdle->IsReady())
                 state = 2;
             if (state == 2 && bmotionDriven)
-                pselectIdle->FlushIdle();
+                pselectIdle->Activate();
         } else {
             state = 0;
         }
@@ -383,8 +383,8 @@ void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
         state = 4;
     }
     unk74 = false;
-    if (controller->GetSpeed() >= 5.0f)
-        controller->Apply(&unk60);
+    if (controller->DoGetMovementSpeed() >= 5.0f)
+        controller->DoGetRotationSpeed(&unk60);
 }
 }   // namespace ns_MovementHandlerAgentStandard_Init
 
@@ -955,14 +955,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

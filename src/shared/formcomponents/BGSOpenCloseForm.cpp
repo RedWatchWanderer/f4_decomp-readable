@@ -231,7 +231,7 @@ public:
     virtual void HandleOpenStart(void* actor, ItemForm* item, bool instant);      // +0x08
     virtual void HandleCloseStart(void* actor, ItemForm* item, bool instant);   // +0x10
     virtual void HandleOpenFinish(void* actor, ItemForm* item);                // +0x18
-    virtual void OnSheatheDone(void* actor, ItemForm* item);             // +0x20
+    virtual void HandleCloseFinish(void* actor, ItemForm* item);             // +0x20
 };
 
 class TESObjectREFR
@@ -375,7 +375,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
                 if (draw)
                     pocform->HandleOpenFinish(this, apActionRef);
                 else
-                    pocform->OnSheatheDone(this, apActionRef);
+                    pocform->HandleCloseFinish(this, apActionRef);
             }
             return;
         }
@@ -420,7 +420,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
         if (draw)
             pocform->HandleOpenFinish(this, apActionRef);
         else
-            pocform->OnSheatheDone(this, apActionRef);
+            pocform->HandleCloseFinish(this, apActionRef);
     }
 }
 }   // namespace ns_BGSOpenCloseForm_HandleActivate
@@ -1514,7 +1514,7 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unknown00();
-    virtual bool Contains(const void* entry);
+    virtual bool NotifyAnimationGraphImpl(const void* entry);
 };
 
 struct QueryOwner {
@@ -1539,9 +1539,9 @@ bool AttemptOpenCloseAnimation(QueryOwner* arItemActivated, bool abOpen)
         if (abOpen) {
             excluded = FixedStrings_strOpenString;
         }
-        if (arItemActivated->query.Contains(excluded)) {
+        if (arItemActivated->query.NotifyAnimationGraphImpl(excluded)) {
             bresult = false;
-        } else if (arItemActivated->query.Contains(abOpen ? sStartOpenEvent : sStartCloseEvent)) {
+        } else if (arItemActivated->query.NotifyAnimationGraphImpl(abOpen ? sStartOpenEvent : sStartCloseEvent)) {
             bresult = true;
         }
     }

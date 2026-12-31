@@ -2727,7 +2727,7 @@ public:
     virtual void NotifyAnimationGraphImpl();   // +0x08
     virtual void EventSuccessfullyProcessed();   // +0x10
     virtual void ModifyInitialAnimationStateImpl();   // +0x18
-    virtual bool GetResult(BSAnimationGraphManager** ppResult);  // +0x20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** ppResult);  // +0x20
 };
 
 // The step object: the query at +0x48.  src: reasoned name
@@ -2752,7 +2752,7 @@ bool BuildABot_InitializeAnimation(Actor& pOwner)
 
     BSAnimationGraphManager* pResult = NULL;
     LookupContext* hkbgraphVisitor = &moveRegisterFunctor;
-    if (pOwner.m_kQuery.GetResult(&pResult))
+    if (pOwner.m_kQuery.GetAnimationGraphManagerImpl(&pResult))
         BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(pResult, &hkbgraphVisitor);
 
     ReleaseResult(pResult);
@@ -8587,8 +8587,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t *self,ui
     do {
         auto t1 = *(uint16_t*)(*r15 + (uint64_t)i * 2);
         uint64_t typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, t1);
-        uint64_t rdx = *(uint64_t*)typedKeywordByIndex;
-        uint64_t rax = ((uint64_t(*)(uint64_t))(*(uint64_t*)(rdx + 0x1d0)))(typedKeywordByIndex);
+        uint64_t rax = (uint64_t)((BGSKeyword *)typedKeywordByIndex)->GetFormEditorID();
         int64_t bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((int64_t)(strrchr((char*)rax, 0x5f)), (char*)(*rdi));
         if (bGSModelMaterialSwap) {
             uint64_t rax2 = *(uint64_t*)(rdi + 2);

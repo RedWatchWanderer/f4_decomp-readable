@@ -141,7 +141,7 @@ extern "C" void* CellLoaderTask_vftable;
 extern "C" void IOTask_dtor(void* self);
 
 struct QueuedFile {
-    virtual void Release(uint32_t flags);
+    virtual ~QueuedFile();
     uint64_t unk08[5];
     uint32_t iRefCount;
 };
@@ -158,7 +158,7 @@ extern "C" void CellLoaderTask_dtor(CellLoaderTask* self)
     QueuedFile* ref = self->spAuxLoadTask_m_pObject;
     if (ref != nullptr) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->iRefCount)) == 0) {
-            ref->Release(1);
+            delete ref;
         }
     }
     IOTask_dtor(self);
@@ -1041,7 +1041,7 @@ void ExteriorCellLoader::TryCancelInterior(unsigned int key)
         _InterlockedCompareExchange(&task->state, 6, 0);
         Task* t = task;
         if (t && _InterlockedDecrement(&t->refCount) == 0)
-            ((void (*)(Task*, int))t->vtbl[0])(t, 1);
+            delete (CellLoaderTask *)t;
     }
     if (this) BSReadWriteLock_UnlockWrite(this);
 }

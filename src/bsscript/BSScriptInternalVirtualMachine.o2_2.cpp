@@ -1211,7 +1211,7 @@ struct Inner {
     virtual void RegisterObjectType();
     virtual void v08();
     virtual bool Check(void* ctx, uint32_t n);
-    virtual bool Run(void* a, void* b, int c, bool d);
+    virtual bool InitObjectProperties(void* a, void* b, int c, bool d);
 };
 
 struct Info {
@@ -1234,7 +1234,7 @@ bool BSScript_Internal_VirtualMachine_CreateObject_BSTScrapHashMap(VirtualMachin
     }
     bool result;
     Inner* in = &obj->inner;
-    if (in->Check(asObjectTypeName, akProperties->hi - akProperties->lo) && in->Run(arNewObj, akProperties, 0, true)) {
+    if (in->Check(asObjectTypeName, akProperties->hi - akProperties->lo) && in->InitObjectProperties(arNewObj, akProperties, 0, true)) {
         result = true;
     } else {
         result = false;
@@ -1358,13 +1358,13 @@ public:
     virtual void Unk25();
     virtual void Unk26();
     virtual void Unk27();
-    virtual void* SetCallableFromTasklets(void* a, void* none, void* b, bool flag);  // slot 28
+    virtual void* Call(void* a, void* none, void* b, bool flag);  // slot 28
 };
 
 // Forwards to slot 28 with a null second argument.
 void* BSScript_Internal_VirtualMachine_SetCallableFromTasklets(VirtualMachine* object, void* asObjectName, void* asFunctionName, bool abTaskletCallable)
 {
-    return object->SetCallableFromTasklets(asObjectName, 0, asFunctionName, abTaskletCallable);
+    return object->Call(asObjectName, 0, asFunctionName, abTaskletCallable);
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetCallableFromTasklets_BSScriptInternalVirtualMachine
 
@@ -3401,7 +3401,7 @@ bool VirtualMachine::GetProperty(const BSTSmartPointer<ObjectTypeInfo>& apObjTyp
 namespace ns_BSScript_Internal_VirtualMachine_GetMethod {
 struct ObjectTypeInfo
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~ObjectTypeInfo();
     long uiRefCount;
     uint64_t unk10;
     ObjectTypeInfo* unk18;
@@ -3416,7 +3416,7 @@ static inline void AddRef(ObjectTypeInfo* node)
 static inline void ReleaseRef(ObjectTypeInfo* node)
 {
     if (node && _InterlockedDecrement(&node->uiRefCount) == 0)
-        node->unk00(1);
+        delete node;
 }
 
 extern ObjectTypeInfo* sEmptyStateNameC_BSScriptInternalVirtualMachine;
@@ -4780,7 +4780,7 @@ struct IVirtualMachine
     virtual void v58();
     virtual void v59();
     virtual void v60();
-    virtual void v61(void* message, int severity);
+    virtual void PostCachedErrorToLogger(void* message, int severity);
     uint8_t pad18[0x10];
 };
 
@@ -4877,7 +4877,7 @@ static __forceinline bool DoSave(VirtualMachine* vm, BSStorage* storage)
         message.vptr = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = "Failed to write queued unbind array to save game";
         BSFixedString_ctor(&fixedString);
-        vm->v61(&message, 2);
+        vm->PostCachedErrorToLogger(&message, 2);
         BSFixedString_dtor(&fixedString);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -8288,7 +8288,7 @@ class ObjectBindPolicy
 {
 public:
     virtual void v00();
-    virtual void Visit(void* item);
+    virtual void EnsureBaseDataLoaded(void* item);
 };
 
 struct VirtualMachine
@@ -8341,7 +8341,7 @@ void Tree::BSTScrapSet_unsigned_int64_ForEach_lambda_51394d9e(Holder* arFunctor)
     {
         if (*child && BSTBTreePolicy_IterateNode_lambda_51394d9e(*child, &walker) != 1)
             return;
-        walker.holder->target->visitor->Visit(*item);
+        walker.holder->target->visitor->EnsureBaseDataLoaded(*item);
         ++child;
         ++item;
     } while (--count);
@@ -11264,7 +11264,7 @@ extern "C" {
 struct IHandleReaderWriter {
     virtual void pad0();
     virtual void pad1();
-    virtual bool WriteKey(void* stream, uint64_t key);
+    virtual bool WriteHandle(void* stream, uint64_t key);
 };
 
 struct Visitor {
@@ -11322,7 +11322,7 @@ void IterTable::ForEach(Visitor* aFunctor) {
     IterEntry* endPtr = entries ? entries + capacity : 0;
     int32_t cont = 1;
     while (it.cur != endPtr && cont == 1) {
-        aFunctor->ok = aFunctor->ok && aFunctor->visited->WriteKey(aFunctor->f00, it.cur->key);
+        aFunctor->ok = aFunctor->ok && aFunctor->visited->WriteHandle(aFunctor->f00, it.cur->key);
         aFunctor->ok = aFunctor->ok && BSScript_Internal_EventRelay_Save(it.cur->val, aFunctor->f00, aFunctor->m_state);
         cont = aFunctor->ok ? 1 : 0;
         it.Advance();

@@ -130,7 +130,6 @@
 #include "enums/PROCESS_TYPE.h"
 #include "enums/RACE_SIZE.h"
 #include "types/hknpCharacterState.h"
-#include "types/IMovementQueryStaticAvoider.h"
 #include "types/MovementControllerNPC.h"
 
 // @f4 0x140da6680  game/ai/Actor.cpp:34087
@@ -181,7 +180,7 @@ struct Guard {
 struct Holder {
     virtual void v000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void v005();
     virtual void v006();
-    virtual struct Guard* Get();
+    virtual struct Guard* GetActiveEffectList();
 };
 
 struct Source {
@@ -243,10 +242,10 @@ void Actor::Actor_ResetCachedValuesForPerk()
     if (this == TESObjectREFR_pPlayerRefr && !pSaveLoadGame->IsFlag1Set()) {
         Queue* queue = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (queue->count > 0 && !queue->UI_GetMenuOpen_BSFixedString(InterfaceStrings_QConsole())) {
-            Guard* pactiveEffectList = holder.Get();
+            Guard* pactiveEffectList = holder.GetActiveEffectList();
             if (pactiveEffectList && !(pactiveEffectList->useCount > 0)) {
                 Actor_UpdateMagic(0.0f);
-                Guard* used = holder.Get();
+                Guard* used = holder.GetActiveEffectList();
                 if (used) {
                     uint32_t result;
                     ++used->useCount;
@@ -3882,8 +3881,8 @@ struct NamedThing {
 };
 
 struct BSPathingRequest {
-    virtual void DeleteThis(int) throw();
-    virtual int GetId() throw();
+    virtual ~BSPathingRequest();
+    virtual int GetType() throw();
     volatile long m_refCount;
     char pad0c[0x134];
     uint32_t hRef;
@@ -3900,7 +3899,7 @@ struct ReqPtr {
     __forceinline ReqPtr() throw() : p(0) {}
     __forceinline ~ReqPtr() throw() {
         BSPathingRequest* q = p;
-        if (q && _InterlockedDecrement(&q->m_refCount) == 0) q->DeleteThis(1);
+        if (q && _InterlockedDecrement(&q->m_refCount) == 0) delete q;
     }
 };
 
@@ -3969,7 +3968,7 @@ void Actor::StartFlightAction() throw()
 {
     ReqPtr sprequest;
     ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(this), &sprequest);
-    if (sprequest.p && sprequest.p->GetId() == PathingRequestFlyAction_GetClassType()) {
+    if (sprequest.p && sprequest.p->GetType() == PathingRequestFlyAction_GetClassType()) {
         BSPathingRequest* req = sprequest.p;
         RefPtr spref;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&req->hRef, &spref);
@@ -4099,7 +4098,7 @@ void Actor::SetFlying(bool flying)
 class PathObject
 {
 public:
-    virtual void Delete(uint32_t uiFree);   // +0x00
+    virtual ~PathObject();   // +0x00
     virtual uint32_t GetType();             // +0x08
 
     long m_iRefCount;                       // +0x08
@@ -4120,7 +4119,7 @@ extern "C" uint32_t PathingRequestFlyLand_GetClassType(void);
 inline void ReleasePathObject(PathObject* pObject)
 {
     if (pObject != NULL && _InterlockedDecrement(&pObject->m_iRefCount) == 0)
-        pObject->Delete(1);
+        delete pObject;
 }
 
 // Returns the fly-land request id when the context resolves to one, else 0.
@@ -5167,13 +5166,13 @@ extern char IMovementSetGoal_TypeString;
 struct IMovementSetGoal
 {
     virtual void v0(); virtual void SetGoal(); virtual void SetRequestRestrictions(); virtual void SetPath(); virtual void ClearGoal();
-    virtual void ForceRepath();     // slot 5 (0x28)
+    virtual void Notify();     // slot 5 (0x28)
 };
 
 struct MovementControllerNPC
 {
     virtual void v0(); virtual void RegisterInterface(); virtual void v2();
-    virtual IMovementSetGoal* Find(void* key);    // slot 3 (0x18)
+    virtual IMovementSetGoal* GetInterface(void* key);    // slot 3 (0x18)
 };
 
 struct Target
@@ -5197,9 +5196,9 @@ void Actor::Actor_ForceRepath()
     Target* t = Actor_GetCurrentActorMover();
     if (t->ActorMover_IsPathValid() && !t->ActorMover_IsStopping())
     {
-        IMovementSetGoal* psetGoal = provider->Find(&IMovementSetGoal_TypeString);
+        IMovementSetGoal* psetGoal = provider->GetInterface(&IMovementSetGoal_TypeString);
         if (psetGoal)
-            psetGoal->ForceRepath();
+            psetGoal->Notify();
     }
 }
 }   // namespace ns_Actor_ForceRepath
@@ -5418,7 +5417,7 @@ bool Actor_CalculatePredictedPathLocation(uint8_t* self, float afLookAheadTime, 
         t2 = *(uint64_t *)&((fields::Actor *)self)->spMovementController_pPtr;
         if ((t2 != (uint64_t)0)) {
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-            r4 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x18))(t2, IMovementQueryPathFollowing_TypeString);
+            r4 = (uint64_t)((MovementControllerNPC *)t2)->GetInterface(*(const BSFixedString *)IMovementQueryPathFollowing_TypeString);
             t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x18);
             if ((r4 != (uint64_t)0)) {
                 t6 = *(uint64_t*)((uint8_t*)(uint8_t*)r4);
@@ -6016,7 +6015,7 @@ struct MovementControllerNPC
     virtual void unk00();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementQueryState* find(uint8_t* key);
+    virtual IMovementQueryState* GetInterface(uint8_t* key);
 };
 
 struct Actor
@@ -6038,7 +6037,7 @@ bool Actor_GetLookAtTarget(const Actor* self, NiPoint3& arPoint)
     bool result = false;
     if (component != 0)
     {
-        IMovementQueryState* source = component->find(&IMovementQueryState_TypeString);
+        IMovementQueryState* source = component->GetInterface(&IMovementQueryState_TypeString);
         if (source != 0)
         {
             Result* value = source->resolve();
@@ -6185,7 +6184,7 @@ struct IAnimationGraphManagerHolder
     virtual void Load();
     virtual void Save();
     virtual void Reset();
-    virtual bool GetInventory(BSAnimationGraphManager** inventory);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** inventory);
 };
 struct Actor
 {
@@ -6206,7 +6205,7 @@ bool Actor::GetAnimationMovementState(const void* arState)
     bool found = false;
     BSAnimationGraphManager* spgraphManager = 0;
     IAnimationGraphManagerHolder* source = &inventorySource;
-    if (source->GetInventory(&spgraphManager))
+    if (source->GetAnimationGraphManagerImpl(&spgraphManager))
     {
         ItemQuery motionStateFunctor = { arState, false };
         BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(spgraphManager, &motionStateFunctor);
@@ -6528,7 +6527,7 @@ public:
     virtual void DoGetPathingLocation() const;
     virtual void DoGetLocation() const;
     virtual void DoGetEulerAngles() const;
-    virtual float GetMovementSpeed() const;
+    virtual float DoGetMovementSpeed() const;
 };
 
 class Actor {
@@ -6556,7 +6555,7 @@ bool Actor::ComputePathLookAtPoint(float afMinDist, float afMaxDist, float afTim
         static_cast<const IMovementQueryPathFollowing*>(movementController->GetInterface(IMovementQueryPathFollowing_TypeString)) : nullptr;
     bool bret = ppathFollowing != nullptr;
     if (bret) {
-        float fdistance = actorState.GetMovementSpeed() * afTimeAhead;
+        float fdistance = actorState.DoGetMovementSpeed() * afTimeAhead;
         if (fdistance > afMaxDist)
             fdistance = afMaxDist;
         else if (!(fdistance >= afMinDist))
@@ -7054,8 +7053,7 @@ extern "C" void* IMovementSetWarp_TypeString;
 extern "C" void Actor_SetAllowWarpOnFailureInDialogue(Actor* self, bool aValue)
 {
     void* inner = self->spMovementController.pPtr;
-    void** vt = *reinterpret_cast<void***>(inner);
-    void* result = reinterpret_cast<void* (*)(void*, void*)>(vt[3])(inner, &IMovementSetWarp_TypeString);
+    void* result = reinterpret_cast<MovementControllerNPC*>(inner)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
     if (result != nullptr) {
         void** rvt = *reinterpret_cast<void***>(result);
         reinterpret_cast<void (*)(void*, uint8_t)>(rvt[5])(result, aValue);
@@ -7226,7 +7224,7 @@ public:
     virtual void SetCorrection(const MovementCorrection&);
     virtual void SetMotionDriven();
     virtual void Start();
-    virtual bool IsActive() const;
+    virtual bool GetMotionDriven() const;
 };
 class IMovementSelectIdle {
 public:
@@ -7239,7 +7237,7 @@ public:
     virtual ~MovementControllerAI();
     virtual void RegisterInterface();
     virtual void slot2();
-    virtual void* QueryInterface(const BSFixedString&);
+    virtual void* GetInterface(const BSFixedString&);
     char movementComponents[0x120];
 };
 class MovementControllerNPC : public MovementControllerAI, public IMovementMotionDrivenControl {};
@@ -7323,15 +7321,15 @@ BSContainer::ForEachResult Actor::OnPlayIdle(const MovementMessagePlayIdle& arPl
     }
     bool bsuccess = BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(*this, actionData, arPlayIdleMessage.DynamicAnimationFilename);
     IMovementMotionDrivenControl* motion = spMovementController ?
-        static_cast<IMovementMotionDrivenControl*>(spMovementController->QueryInterface(IMovementSetTweener_TypeString)) : 0;
+        static_cast<IMovementMotionDrivenControl*>(spMovementController->GetInterface(IMovementSetTweener_TypeString)) : 0;
     if (bsuccess && motion) {
         motion->SetCorrection(arPlayIdleMessage.Correction);
-        if (!spMovementController->IsActive()) motion->Start();
+        if (!spMovementController->GetMotionDriven()) motion->Start();
     }
     if (arPlayIdleMessage.spRequester)
         arPlayIdleMessage.spRequester->OnPlayIdleResult(arPlayIdleMessage.IdleFormID, bsuccess);
     IMovementSelectIdle* select = spMovementController ?
-        static_cast<IMovementSelectIdle*>(spMovementController->QueryInterface(IMovementSelectIdle_TypeString)) : 0;
+        static_cast<IMovementSelectIdle*>(spMovementController->GetInterface(IMovementSelectIdle_TypeString)) : 0;
     if (!bsuccess && select) select->IdleFailed();
     return BSContainer::Continue;
 }
@@ -7369,9 +7367,7 @@ struct MovementMessagePathFailed {
 extern "C" uint32_t Actor_OnPathFailed(Actor* self, MovementMessagePathFailed* arPathFailedMessage)
 {
     void* obj = self->spMovementController;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    typedef void* (__fastcall *Fn18)(void*, void*);
-    void* result = reinterpret_cast<Fn18>(vtbl[3])(obj, &IMovementSetWarp_TypeString);
+    void* result = reinterpret_cast< ::MovementControllerNPC*>(obj)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetWarp_TypeString));
     if (result != nullptr) {
         void** vtbl2 = *reinterpret_cast<void***>(result);
         typedef void (__fastcall *Fn8)(void*, void*, void*);
@@ -7423,7 +7419,7 @@ struct MovementMessageApproachingDoor
 
 struct BSPathingDoor
 {
-    virtual void vf0(int);
+    virtual ~BSPathingDoor();
     virtual void GetType();
     virtual void GetNumericID();
     virtual void Write();
@@ -7473,7 +7469,7 @@ int Actor::OnApproachDoor(MovementMessageApproachingDoor* arApproachingDoor)
             }
             if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
             {
-                value->vf0(1);
+                delete value;
             }
         }
         value2 = value;
@@ -8311,7 +8307,7 @@ struct Data
 struct Evaluator
 {
     virtual void  unk00();
-    virtual float Evaluate(void* key); // slot 1
+    virtual float GetActorValue(void* key); // slot 1
 };
 
 struct Actor;
@@ -8332,7 +8328,7 @@ bool Actor::Actor_IsInvisible()
     if (ucFlags & 2)
     {
         Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
-        if (evaluator.Evaluate(data->key) >= real_42c80000)
+        if (evaluator.GetActorValue(data->key) >= real_42c80000)
         {
             return true;
         }
@@ -10379,7 +10375,7 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void Unk10();
-    virtual bool GetGraphVariableBool(uint32_t variable, bool& value);
+    virtual bool GetGraphVariableImpl(uint32_t variable, bool& value);
 };
 
 class Actor {
@@ -10394,8 +10390,8 @@ public:
 bool Actor::Actor_IsAimModifierActive() {
     bool baimActive = false;
     bool baimEnabled = true;
-    graph.GetGraphVariableBool(0x1f, baimActive);
-    graph.GetGraphVariableBool(0x20, baimEnabled);
+    graph.GetGraphVariableImpl(0x1f, baimActive);
+    graph.GetGraphVariableImpl(0x20, baimEnabled);
     return baimActive && baimEnabled;
 }
 }   // namespace ns_Actor_IsAimModifierActive
@@ -10448,7 +10444,7 @@ public:
     virtual void PostChangeAnimationManager();
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
-    virtual bool GetGraphVariableImplFloat(unsigned int auiVariable, float& arValue) const;
+    virtual bool GetGraphVariableImpl(unsigned int auiVariable, float& arValue) const;
 };
 
 enum
@@ -10835,8 +10831,8 @@ void Actor::GetAimVector(NiPoint3& arAimVector) const
         faimHeading = 0.0f;
         faimLooking = GetLooking();
     }
-    else if (animationGraphHolder.GetGraphVariableImplFloat(AnimationGraphVariable_AimPitch, faimHeading) &&
-             animationGraphHolder.GetGraphVariableImplFloat(AnimationGraphVariable_AimHeading, faimLooking))
+    else if (animationGraphHolder.GetGraphVariableImpl(AnimationGraphVariable_AimPitch, faimHeading) &&
+             animationGraphHolder.GetGraphVariableImpl(AnimationGraphVariable_AimHeading, faimLooking))
     {
         faimHeading = -faimHeading;
         faimLooking = -faimLooking;
@@ -11432,7 +11428,7 @@ struct MovementControllerNPC {
     virtual ~MovementControllerNPC() {}
     virtual void RegisterInterface() {}
     virtual void Slot2() {}
-    virtual IMovementSetTweener* QueryTarget(const void* typeId);
+    virtual IMovementSetTweener* GetInterface(const void* typeId);
     long refCount;
 };
 
@@ -11456,7 +11452,7 @@ public:
 void Actor::InitTweeningCorrection() {
     SmartPtr<MovementControllerNPC> controller(spMovementController);
     if (controller.ptr) {
-        IMovementSetTweener* r = controller.ptr->QueryTarget(&IMovementSetTweener_TypeString);
+        IMovementSetTweener* r = controller.ptr->GetInterface(&IMovementSetTweener_TypeString);
         if (r) r->Release();
         if (_InterlockedDecrement(&controller.ptr->refCount) == 0) delete controller.ptr;
     }
@@ -11478,10 +11474,10 @@ struct Actor
 
 struct MovementControllerNPC
 {
-    virtual void vf0(int);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementQueryTweener* vf3(void*);
+    virtual IMovementQueryTweener* GetInterface(void*);
     int uiRefCount;
 };
 
@@ -11506,14 +11502,14 @@ uint8_t Actor::IsTweenerActive()
         _InterlockedIncrement((long*)&value->uiRefCount);
         if (value != 0)
         {
-            IMovementQueryTweener* result = value->vf3(IMovementQueryTweener_TypeString);
+            IMovementQueryTweener* result = value->GetInterface(IMovementQueryTweener_TypeString);
             if (result != 0)
             {
                 bresult = result->GetTweenerActive();
             }
             if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
             {
-                value->vf0(1);
+                delete value;
             }
         }
     }
@@ -11535,10 +11531,10 @@ struct Actor
 
 struct MovementControllerNPC
 {
-    virtual void vf0(int);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementQueryTweener* vf3(void*);
+    virtual IMovementQueryTweener* GetInterface(void*);
     int uiRefCount; // +0x8
 };
 
@@ -11564,14 +11560,14 @@ float Actor::GetTweenerTimeRemaining()
         _InterlockedIncrement((long*)&value->uiRefCount);
         if (value != 0)
         {
-            IMovementQueryTweener* pqueryTweener = value->vf3(IMovementQueryTweener_TypeString);
+            IMovementQueryTweener* pqueryTweener = value->GetInterface(IMovementQueryTweener_TypeString);
             if (pqueryTweener != 0)
             {
                 result = pqueryTweener->GetTweenerTimeRemaining();
             }
             if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
             {
-                value->vf0(1);
+                delete value;
             }
         }
     }
@@ -11876,7 +11872,7 @@ public:
     virtual void GetGraphVariableCacheSize();
     virtual void unknown080();
     virtual void unknown088();
-    virtual void unknown090(int count, int* result);
+    virtual bool GetGraphVariableImpl(int count, int* result);
 };
 
 struct Actor
@@ -11889,7 +11885,7 @@ struct Actor
 bool Actor::GetWantSprinting()
 {
     int iwantSprint = 0;
-    unknown048.unknown090(14, &iwantSprint);
+    unknown048.GetGraphVariableImpl(14, &iwantSprint);
     return iwantSprint > 0;
 }
 }   // namespace ns_Actor_GetWantSprinting
@@ -12051,7 +12047,7 @@ struct IMovementQueryDeltas {
 struct StandInTurnState { char pad[8]; float turn; };
 struct MovementControllerAI {
     virtual void V0(); virtual void RegisterInterface(); virtual void V2();
-    virtual IMovementQueryDeltas* GetMovement(const void* key);   // vtable +0x18
+    virtual IMovementQueryDeltas* GetInterface(const void* key);   // vtable +0x18
 };
     struct Actor { char pad[0x318]; MovementControllerAI* pHolder;
     bool GetTurning() const;
@@ -12065,7 +12061,7 @@ bool Actor::GetTurning() const {
     bool result = false;
     MovementControllerAI* holder = pHolder;
     if (holder) {
-        IMovementQueryDeltas* m = holder->GetMovement(&IMovementQueryDeltas_TypeString);
+        IMovementQueryDeltas* m = holder->GetInterface(&IMovementQueryDeltas_TypeString);
         if (m) {
             float t = m->GetState()->turn;
             float a = (t < 0.0f) ? -t : t;
@@ -12094,7 +12090,9 @@ extern "C" bool Actor_GetHadTimeToFindPathErrors(const Actor* self)
         typedef void* (__fastcall *Fn0)(void*, void*);
         void* pqueryStaticAvoider = reinterpret_cast<Fn0>(vt[3])(p, &IMovementQueryStaticAvoider_TypeString);
         if (pqueryStaticAvoider != nullptr) {
-            if (reinterpret_cast<IMovementQueryStaticAvoider*>(pqueryStaticAvoider)->GetHadTimeToFindErrors()) {
+            void** vt2 = *reinterpret_cast<void***>(pqueryStaticAvoider);
+            typedef bool (__fastcall *Fn1)(void*);
+            if (reinterpret_cast<Fn1>(vt2[3])(pqueryStaticAvoider)) {
                 return true;
             }
         }
@@ -13552,8 +13550,7 @@ extern "C" bool Actor_HasKeywordHelper(Actor* self, void* apKeyword, void* apDat
         void* p = self->pRace;
         if (p != nullptr) {
             void* obj = reinterpret_cast<uint8_t*>(p) + 0x80;
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            bool r = reinterpret_cast<bool(*)(void*, void*, void*)>(vtbl[1])(obj, apKeyword, pdata);
+            bool r = reinterpret_cast<IKeywordFormBase*>(obj)->HasKeyword(reinterpret_cast<const BGSKeyword*>(apKeyword), reinterpret_cast<const TBO_InstanceData*>(pdata));
             if (r) {
                 bretval = true;
             }
@@ -13639,7 +13636,7 @@ namespace ns_Actor_PostCreateAnimationGraphManager {
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class ActorPackageRefCounted {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~ActorPackageRefCounted();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -13972,7 +13969,7 @@ void Actor_PostCreateAnimationGraphManager(Actor* sink, void** argument)
         }
         ActorPackageRefCounted* released = result.object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 }
@@ -16210,7 +16207,7 @@ class ActorMover
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~ActorMover();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -16223,7 +16220,7 @@ void Actor_CreateActorMover(Actor* apThis)
 	ActorMover* p3082 = apThis->pActorMover;
 	if (p3082)
 	{
-	p3082->V0(1);
+	delete p3082;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -16322,7 +16319,6 @@ public:
 extern const BSPointerHandle<TESObjectREFR> hPlayer_2;
 extern "C" void AIProcess_EndBumpTimer(AIProcess*);
 
-typedef bool  (__fastcall* PFN_VirtBool)(const void*);
 
 // src: PC_PDB_2019 0x140dc2850
 bool Actor::ShouldRespondToActorCollision(const MovementMessageActorCollision&,
@@ -16353,7 +16349,7 @@ bool Actor::ShouldRespondToActorCollision(const MovementMessageActorCollision&,
         goto fail;
     {
         const char* pState = (const char*)aspOtherActor.m_pObject + 0x128;
-        if (((PFN_VirtBool)(*(void***)pState)[0xf8 / 8])(pState))
+        if (((ActorState *)pState)->DoGetSprinting())
             return true;
         if (!GetMoving())
             return true;
@@ -16997,7 +16993,7 @@ extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 
 struct IMovementParameters
 {
-    virtual void Release(int);
+    virtual ~IMovementParameters();
     long uiRefCount;
 };
 
@@ -17066,7 +17062,7 @@ bool Actor::DoMakeDefaultMovementParameters(SmartPtr& aspParameters)
         {
             if (_InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0)
             {
-                ((IMovementParameters*)old)->Release(1);
+                delete ((IMovementParameters*)old);
             }
         }
     }
@@ -17399,7 +17395,7 @@ struct MovementControllerNPC {
     virtual void Unk00();
     virtual void RegisterInterface();
     virtual void Unk10();
-    virtual IMovementMotionDrivenControl* QueryInterface(const void* pID) const;
+    virtual IMovementMotionDrivenControl* GetInterface(const void* pID) const;
 };
 
 extern const char IMovementMotionDrivenControl_TypeString;
@@ -17425,7 +17421,7 @@ bool Actor::DoCanRotate() const
     unsigned int blocked =
         (IsFlag4Set() || (((uiFlags1 >> 21) & 0xf) != 0 && ((uiFlags1 >> 21) & 0xf) != 7)) &&
         (!spMovementController ||
-         !(pIface = spMovementController->QueryInterface(&IMovementMotionDrivenControl_TypeString)) ||
+         !(pIface = spMovementController->GetInterface(&IMovementMotionDrivenControl_TypeString)) ||
          pIface->IsRotationBlocked());
 
     return (blocked & 0xff) == 0;
@@ -21671,7 +21667,7 @@ struct bhkCharacterController
     virtual void getCurrentCollisionsImpl() = 0;       // 45
     virtual bool HasPhysicsStepSubscriptionsImpl() = 0;// 46 (0x230)
     virtual void addPhysicsStepSubscriptionsImpl() = 0;// 47
-    virtual void RemovePhysicsStepSubscriptionsImpl()= 0;// 48 (0x240)
+    virtual bool RemovePhysicsStepSubscriptionsImpl()= 0;// 48 (0x240)
 };
 
 // `anonymous namespace'::UnsubscribeControllerFromWorld: unsubscribes a character controller from the

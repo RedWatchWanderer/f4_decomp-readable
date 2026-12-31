@@ -122,7 +122,7 @@ struct NiNode
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual Object4* vf4();
+    virtual Object4* IsNode();
 };
 
 struct Object4
@@ -172,7 +172,7 @@ extern "C" void NiAVObject_Update(Object4*, void*);
 void HUDScreenModel::InitModel()
 {
     StackObj20 data;
-    Object4* result = hModel_pEntry->m20->vf4();
+    Object4* result = hModel_pEntry->m20->IsNode();
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);

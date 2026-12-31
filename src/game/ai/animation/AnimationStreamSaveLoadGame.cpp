@@ -298,7 +298,7 @@ public:
     virtual void Slot11();
     virtual void Slot12();
     virtual void Slot13();
-    virtual void ReadImpl(void** value);
+    virtual bool ReadImpl(void** value);
 };
 
 extern SubgraphIdentifier* SubgraphIdentifier_ctor_uint64(SubgraphIdentifier* handle, void* value);
@@ -750,7 +750,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t WriteImpl(uint64_t) = 0;
+    virtual bool WriteImpl(uint64_t) = 0;
 };
 
 uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, uint64_t arIdentifierC)

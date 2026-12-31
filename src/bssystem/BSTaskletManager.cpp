@@ -136,7 +136,7 @@ class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Cancel() = 0;
+    virtual void Cancel() = 0;
 };
 class DispatchInterface_48 {
 public:
@@ -148,12 +148,12 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t DestroyTaskGroupData(uint64_t) = 0;
+    virtual void DestroyTaskGroupData(uint64_t) = 0;
 };
 class DispatchInterface_3c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t WaitForCompletion(uint32_t) = 0;
+    virtual void WaitForCompletion(uint32_t) = 0;
 };
 
 void BSTaskletManager_DestroyTaskGroup(uint64_t self, uint64_t aGroup, uint8_t abPoll)

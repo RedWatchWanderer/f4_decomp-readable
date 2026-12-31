@@ -276,7 +276,7 @@ public:
     virtual void Slot37();
     virtual void Slot38();
     virtual void Slot39();
-    virtual void Slot40();
+    virtual void QType();
 };
 
 struct Object {
@@ -287,7 +287,7 @@ struct Object {
 // src: reasoned; vtable slot 40 of the object target, returning 0 (a visitor). Name unknown.
 int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* object)
 {
-    object->target->Slot40();
+    object->target->QType();
     return 0;
 }
 

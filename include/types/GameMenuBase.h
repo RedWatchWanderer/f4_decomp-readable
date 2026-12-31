@@ -19,18 +19,18 @@ class GameMenuBase : public IMenu
 {
 public:
     virtual ~GameMenuBase();
-    virtual void AppendShaderFXInfos();
-    void SetUpButtonBar(BSGFxShaderFXTarget &, const char *, int);
-    void SetMenuHUDMode(const HUDModeType &);
-    void ClearMenuHUDMode();
+    virtual void AppendShaderFXInfos(void *, void *) const;   // BSTArray<UIShaderFXInfo,BSTAlignedHeapArrayAllocator<16>::Allocator> &; BSTArray<UIShaderFXInfo,BSTAlignedHeapArrayAllocator<16>::Allocator> &
     virtual bool CacheShaderFXQuadsForRenderer_Impl();
     virtual void TransferCachedShaderFXQuadsForRenderer(const BSFixedString &);
     virtual void SetViewportRect(const NiRect<float> &);
     virtual void SetIsTopButtonBar(bool);
     virtual void OnMenuDisplayStateChanged();
-    void UpdateButtonBarVisibility();
     virtual void OnAddedToMenuStack();
     virtual void OnRemovedFromMenuStack();
+    void SetUpButtonBar(BSGFxShaderFXTarget &, const char *, int);
+    void SetMenuHUDMode(const HUDModeType &);
+    void ClearMenuHUDMode();
+    void UpdateButtonBarVisibility();
 
     BSTArray<BSGFxShaderFXTarget *,BSTArrayHeapAllocator> ShaderFXObjectsA;   // 0x70
     __declspec(align(8)) uint8_t pFilterHolder[0x8];   // std::unique_ptr<BSGFxShaderFXTarget,std::default_delete<BSGFxShaderFXTarget> >, 0x88

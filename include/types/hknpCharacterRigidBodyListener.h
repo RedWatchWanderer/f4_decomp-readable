@@ -6,11 +6,12 @@
 
 class hknpCharacterRigidBody;
 
+class hknpSolverData;
 class hknpCharacterRigidBodyListener : public hkReferencedObject
 {
 public:
     virtual ~hknpCharacterRigidBodyListener();
-    virtual void filterContactPoint();
-    virtual void onPostCollide();
+    virtual unsigned int filterContactPoint(hknpCharacterRigidBody *, void *);   // hknpCharacterRigidBody::ContactPointInfo &
+    virtual void onPostCollide(hknpCharacterRigidBody *, hknpSolverData &, void *);   // hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator> &
     virtual void onPostSolve(hknpCharacterRigidBody *);
 };   // 0x10

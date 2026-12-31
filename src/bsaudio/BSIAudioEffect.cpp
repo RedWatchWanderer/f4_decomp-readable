@@ -306,7 +306,7 @@ public:
 	virtual void v3();
 	virtual void v4();
 	virtual void v5();
-	virtual void Serialize(BSCounterStorage* storage);
+	virtual bool Serialize(BSCounterStorage* storage);
 };
 
 uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();
@@ -700,7 +700,7 @@ public:
 	virtual void v3();
 	virtual void v4();
 	virtual void v5();
-	virtual void Serialize(BSCounterStorage* storage);
+	virtual bool Serialize(BSCounterStorage* storage);
 };
 
 uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();

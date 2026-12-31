@@ -16,7 +16,7 @@ class IAITarget : public IPackageDataAIWorldLocationHandle
 {
 public:
     virtual ~IAITarget();
-    virtual void GetRefOrContainer();
+    virtual void *GetRefOrContainer(void *, AITargetContext &) const;   // returns BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >
     virtual TESBoundObject *GetObjectA(AITargetContext &) const;
     virtual unsigned int GetAcquireType() const;
     virtual bool IsValidTarget(AITargetContext &, const TESObjectREFR &) const;

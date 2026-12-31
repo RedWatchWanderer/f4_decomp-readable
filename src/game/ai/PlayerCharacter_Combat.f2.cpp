@@ -100,7 +100,7 @@ public:
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16();
-    virtual bool GetVar(unsigned id, bool *out);
+    virtual bool GetGraphVariableImpl(unsigned id, bool *out);
 };
 
 struct ActorStateFlags2 {
@@ -398,7 +398,7 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
     bool bgunDown = false;
     const ActorStateFlags2 &st = state2;
     if (st.nGunState != 6 && st.nGunState != 8) {
-        if (holder.GetVar(0x18, &bgunDown) && CoverData.gunBlocked != bgunDown) {
+        if (holder.GetGraphVariableImpl(0x18, &bgunDown) && CoverData.gunBlocked != bgunDown) {
             float thresh = CoverData.gunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
             if (CoverData.blockedTimer >= thresh || afUpdateTime == 0.0f) {
                 Actor_ChangeGunState(this, CoverData.gunBlocked ? 2 : 0);

@@ -4307,7 +4307,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingVideoG
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4318,7 +4318,7 @@ extern const char str_The_method_class_Capabilities_hasStreami[];
 
 void Capabilities::hasStreamingVideoGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_hasStreami);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_hasStreami);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingVideoGet
 
@@ -4327,7 +4327,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasTLSGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4338,7 +4338,7 @@ extern const char str_The_method_class_Capabilities_hasTLSGet[];
 
 void Capabilities::hasTLSGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_hasTLSGet);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_hasTLSGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasTLSGet
 
@@ -4347,7 +4347,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasVideoEncoderGet
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4358,7 +4358,7 @@ extern const char str_The_method_class_Capabilities_hasVideoEn[];
 
 void Capabilities::hasVideoEncoderGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_hasVideoEn);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_hasVideoEn);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasVideoEncoderGet
 
@@ -4367,7 +4367,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_imeGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4378,7 +4378,7 @@ extern const char str_The_method_class_System_imeGet_is_not_im[];
 
 void System::imeGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_System_imeGet_is_not_im);
+    runtime->services->log->Output(2, str_The_method_class_System_imeGet_is_not_im);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_imeGet
 
@@ -4393,7 +4393,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4404,7 +4404,7 @@ extern const char str_The_method_class_Capabilities_languageGe[];
 
 void Capabilities::languageGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_languageGe);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_languageGe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet
 
@@ -4530,7 +4530,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_pause {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4541,7 +4541,7 @@ extern const char str_The_method_class_System_pause_is_not_imp[];
 
 void System::pause() const
 {
-    runtime->services->log->Write(2, str_The_method_class_System_pause_is_not_imp);
+    runtime->services->log->Output(2, str_The_method_class_System_pause_is_not_imp);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_pause
 
@@ -4550,7 +4550,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_pixelAspectRatioGe
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4561,7 +4561,7 @@ extern const char str_The_method_class_Capabilities_pixelAspec[];
 
 void Capabilities::pixelAspectRatioGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_pixelAspec);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_pixelAspec);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_pixelAspectRatioGet
 
@@ -4613,7 +4613,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_resume {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4624,7 +4624,7 @@ extern const char str_The_method_class_System_resume_is_not_im[];
 
 void System::resume() const
 {
-    runtime->services->log->Write(2, str_The_method_class_System_resume_is_not_im);
+    runtime->services->log->Output(2, str_The_method_class_System_resume_is_not_im);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_resume
 
@@ -4633,7 +4633,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenColorGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4644,7 +4644,7 @@ extern const char str_The_method_class_Capabilities_screenColo[];
 
 void Capabilities::screenColorGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenColo);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenColo);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenColorGet
 
@@ -4653,7 +4653,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenDPIGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4664,7 +4664,7 @@ extern const char str_The_method_class_Capabilities_screenDPIG[];
 
 void Capabilities::screenDPIGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenDPIG);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenDPIG);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenDPIGet
 
@@ -4673,7 +4673,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionXG
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4684,7 +4684,7 @@ extern const char str_The_method_class_Capabilities_screenReso[];
 
 void Capabilities::screenResolutionXGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenReso);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenReso);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionXGet
 
@@ -4693,7 +4693,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionYG
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4704,7 +4704,7 @@ extern const char str_The_method_class_Capabilities_screenReso_2[];
 
 void Capabilities::screenResolutionYGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenReso_2);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_screenReso_2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionYGet
 
@@ -4713,7 +4713,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_serverStringGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4724,7 +4724,7 @@ extern const char str_The_method_class_Capabilities_serverStri[];
 
 void Capabilities::serverStringGet() const
 {
-    runtime->services->log->Write(2, str_The_method_class_Capabilities_serverStri);
+    runtime->services->log->Output(2, str_The_method_class_Capabilities_serverStri);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_serverStringGet
 
@@ -4733,7 +4733,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_setClipboard {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4744,7 +4744,7 @@ extern const char str_The_method_class_System_setClipboard_is[];
 
 void System::setClipboard() const
 {
-    runtime->services->log->Write(2, str_The_method_class_System_setClipboard_is);
+    runtime->services->log->Output(2, str_The_method_class_System_setClipboard_is);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_setClipboard
 
@@ -4753,7 +4753,7 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_system_IME_setCompositionString {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4764,7 +4764,7 @@ extern const char str_The_method_class_IME_setCompositionStrin[];
 
 void IME::setCompositionString() const
 {
-    runtime->services->log->Write(2, str_The_method_class_IME_setCompositionStrin);
+    runtime->services->log->Output(2, str_The_method_class_IME_setCompositionStrin);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_IME_setCompositionString
 

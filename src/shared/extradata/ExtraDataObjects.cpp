@@ -101,6 +101,7 @@
 #include "enums/LOCK_LEVEL.h"
 #include "enums/LeveledListAllBelowForce.h"
 #include "types/TBO_InstanceData.h"
+#include "types/TESFullName.h"
 
 // @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -260,7 +261,7 @@ bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arRetu
 namespace ns_ExtraAnimGraphManager_SetAnimationGraphManager {
 struct BSAnimationGraphManager
 {
-    virtual void Release(int flags) = 0;
+    virtual ~BSAnimationGraphManager();
 
     long uiRefCount;
 };
@@ -287,7 +288,7 @@ void ExtraAnimGraphManager::SetAnimationGraphManager(BSAnimationGraphManager** a
         spAnimGraphMgr = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-            previous->Release(1);
+            delete previous;
     }
 }
 }   // namespace ns_ExtraAnimGraphManager_SetAnimationGraphManager
@@ -3703,7 +3704,7 @@ public:
     virtual void Func40(); virtual void Func41(); virtual void Func42(); virtual void Func43(); virtual void Func44();
     virtual void Func45(); virtual void Func46(); virtual void Func47(); virtual void Func48(); virtual void Func49();
     virtual void Func50();
-    virtual TESObjectREFR* AsReference();   // 0x198
+    virtual TESObjectREFR* IsReference();   // 0x198
 };
 class BGSKeyword : public TESForm {};
 
@@ -3758,7 +3759,7 @@ protected:
         {
             TESForm* pForm = TESForm::GetFormByNumericID(arData.uiFormID);
             if (pForm)
-                pRef = pForm->AsReference();
+                pRef = pForm->IsReference();
         }
         return pRef;
     }
@@ -4134,7 +4135,7 @@ public:
     virtual void Slot48();
     virtual void Slot49();
     virtual void Slot50();
-    virtual Result* GetResult();  // slot 51
+    virtual Result* IsReference();  // slot 51
 };
 
 extern TESForm* WorkshopStackedItemParentObject_pForm;
@@ -4178,7 +4179,7 @@ Result* ExtraLinkedRef::ExtraLinkedRef_GetReferenceFromData(const LinkedRef* arD
     {
         TESForm* form = TESForm_GetFormByNumericID(formID);
         if (form)
-            return form->GetResult();
+            return form->IsReference();
     }
     return 0;
 }
@@ -7434,7 +7435,7 @@ void ExtraPrimitive::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 // @f4 0x1400bdbb0  shared/extradata/ExtraDataObjects.cpp:3299
 namespace ns_ExtraPrimitive_LoadGame {
 struct BGSPrimitive {
-    virtual void Destroy(uint32_t flags);
+    virtual ~BGSPrimitive();
 };
 
 class BSExtraData;
@@ -7459,7 +7460,7 @@ BGSPrimitive* BGSPrimitive_CreateAbstract(uint32_t type, Vector3* firstVector, N
 void ExtraPrimitive_LoadGame(ExtraPrimitive* holder, Reader* apLoadGameBuffer)
 {
     if (holder->pPrimitive) {
-        holder->pPrimitive->Destroy(1);
+        delete holder->pPrimitive;
     }
     holder->pPrimitive = 0;
     uint32_t type;
@@ -10480,7 +10481,6 @@ void ExtraTextDisplayData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x1400c1310  shared/extradata/ExtraDataObjects.cpp:4642
 namespace ns_ExtraTextDisplayData_BuildDisplayName {
-typedef __int64 (*Callback)(__int64);
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 __int64 DynamicMemoryManagementPol_char_1_Allocate(__int64, int, __int64);
@@ -10544,7 +10544,7 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, 
     }
     ptr2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
     if (ptr2 != 0) {
-        value7 = ((Callback)*(__int64*)((char*)*(__int64*)(ptr2 + 0x20) + 0x40))(ptr2 + 32);
+        value7 = (__int64)((TESFullName *)(ptr2 + 32))->GetFullName();
         BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, value7, 0);
         if (apBaseObject == 0) goto done2;
         ptr3 = TESFullName_GetFullName_TESForm(apBaseObject);
@@ -13142,7 +13142,7 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
 namespace ns_ExtraScriptedAnimDependence_FinishLoadGame {
 struct BSAnimationGraphManager
 {
-    virtual void unk00(int flags);
+    virtual ~BSAnimationGraphManager();
     long uiRefCount;
 };
 
@@ -13152,13 +13152,13 @@ struct IAnimationGraphManagerHolder
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual bool unk20(BSAnimationGraphManager*& manager);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager*& manager);
 };
 
 struct NiRefObject
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -13196,7 +13196,7 @@ bool BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* self, 
 static inline void ReleaseManager(BSAnimationGraphManager* manager)
 {
     if (manager != 0 && _InterlockedDecrement(&manager->uiRefCount) == 0)
-        manager->unk00(1);
+        delete manager;
 }
 
 // src: PC_PDB_2019 0x1400c4860
@@ -13206,7 +13206,7 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
     BSAnimationGraphManager* spselfManager = 0;
     BSAnimationGraphManager* dependentManager = 0;
 
-    if (holder.provider.unk20(spselfManager))
+    if (holder.provider.GetAnimationGraphManagerImpl(spselfManager))
     {
         uint32_t index = 0;
         if (index < DependentManagerA_iSize)
@@ -13218,7 +13218,7 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
                 ReferenceObject* refr = spdependentRefr.pointer;
                 if (refr != 0)
                 {
-                    if (refr->provider.unk20(dependentManager))
+                    if (refr->provider.GetAnimationGraphManagerImpl(dependentManager))
                         BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
 
                     NiRefObject* handleRef = &refr->handleRef;
@@ -13228,7 +13228,7 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
                     }
                     else
                     {
-                        handleRef->unk08();
+                        handleRef->DeleteThis();
                     }
                 }
                 ++index;

@@ -93,7 +93,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -115,7 +115,7 @@ struct hkReferencedObject {
     virtual void unk00();
     virtual void unk08();
     virtual void getClassType();
-    virtual void release();
+    virtual void deleteThisReferencedObject();
     TokenState state;
 };
 
@@ -153,7 +153,7 @@ hkbAttachmentManager::~hkbAttachmentManager()
                 next = current ^ (((current - 1) ^ current) & 0xFFFF);
             } while (_InterlockedCompareExchange(&tok->state.value, next, current) != current);
             if ((uint16_t)next == 0)
-                tok->release();
+                tok->deleteThisReferencedObject();
         }
     }
     (&token)[0] = 0;
@@ -161,7 +161,7 @@ hkbAttachmentManager::~hkbAttachmentManager()
     int cap = (int)capacity;
     (&size)[0] = 0;
     if (cap >= 0)
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 8);
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (cap & 0x3fffffff) * 8);
     data = 0;
     capacity = 0x80000000;
 }

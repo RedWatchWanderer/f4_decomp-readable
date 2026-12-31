@@ -35,6 +35,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/ContainerObject.h"
 #include "enums/BSContainer.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140379940  bsmain/BSModelDB.h:365
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -1069,7 +1070,7 @@ public:
     virtual void v0();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual float Query(void* key);
+    virtual float GetBaseActorValue(void* key);
 };
 
 class TESObjectREFR : public Base
@@ -1084,7 +1085,7 @@ namespace PowerUtils { bool ItemCanBePowered(const TESObjectREFR& r); }
 
 bool IsPoweredItem(TESObjectREFR* arReference)
 {
-    auto has = [](Sub* s, void* key) { return s->Query(key) > 0.0f; };
+    auto has = [](Sub* s, void* key) { return s->GetBaseActorValue(key) > 0.0f; };
     if (PowerUtils::ItemCanBePowered(*arReference) || arReference->IsSpline())
         return true;
     if (has(&arReference->sub58, BSTSingletonImplicit<ActorValue>::QInstance().a340)
@@ -2450,7 +2451,7 @@ extern "C" ObjectData* FindObjectIterator_ObjectData_scalar_deleting_dtor(Object
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->vtable[0];
-            reinterpret_cast<void(*)(TBO_InstanceData*, int)>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast< ::TBO_InstanceData*>(ref);
         }
     }
     if (flags & 1) {

@@ -69,7 +69,7 @@ struct IObjectHandlePolicy
 {
 	virtual void v00(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
 	virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-	virtual void* Query(unsigned int a_kind, void* a_name);
+	virtual void* GetHandleForObject(unsigned int a_kind, void* a_name);
 };
 
 struct IVirtualMachine
@@ -108,7 +108,7 @@ void IVirtualMachine::GameScript_mem_Alias_StartObjectProfiling(unsigned int aui
 {
 	void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (pprofiler) {
-		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetTarget()->Query(0xA0, apSelf));
+		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetTarget()->GetHandleForObject(0xA0, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
@@ -137,7 +137,7 @@ struct IObjectHandlePolicy
 {
 	virtual void v00(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
 	virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-	virtual void* Query(unsigned int a_kind, void* a_name);
+	virtual void* GetHandleForObject(unsigned int a_kind, void* a_name);
 };
 
 struct IVirtualMachine
@@ -176,7 +176,7 @@ void IVirtualMachine::GameScript_mem_Alias_StopObjectProfiling(unsigned int auiS
 {
 	void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (pprofiler) {
-		GameScript_Profiler_UnregisterObjectForProfile(pprofiler, GetTarget()->Query(0xA0, apSelf));
+		GameScript_Profiler_UnregisterObjectForProfile(pprofiler, GetTarget()->GetHandleForObject(0xA0, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
@@ -1127,7 +1127,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

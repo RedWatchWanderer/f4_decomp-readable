@@ -111,6 +111,7 @@
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 #include "enums/PackageNS.h"
 #include "types/BGSHeadPart.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x140e34e60  game/ai/AIProcess_High.cpp:11206
 namespace ns_AIProcess_MoveToMiddleHigh {
@@ -4727,8 +4728,7 @@ public:
     return (*reinterpret_cast<Query **>(this))[140](this);
   }
   NiAVObject *GetPlayer3D() {
-    typedef NiAVObject *(*Query)(Actor *);
-    return (*reinterpret_cast<Query **>(this))[178](this);
+    return reinterpret_cast<NiAVObject*>(reinterpret_cast<PlayerCharacter*>(this)->GetCurrent3D());
   }
 };
 template <class T> class NiPointer {
@@ -6952,7 +6952,7 @@ public:
         virtual void v7();
         virtual void v8();
         virtual void v9();
-        virtual bool IsLoaded();
+        virtual bool QLoaded();
     };
     ~BSPathingLocation();
     bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter& arFilter);
@@ -6980,14 +6980,14 @@ public:
     virtual void IsInSameSpaceAs();
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
-    virtual float GetRadius() const;
+    virtual float GetOrientation() const;
     virtual void GetLocationCoord();
     virtual void GetParentCell();
     virtual void GetWorldSpace();
     virtual void GetOuterBoundRadius();
     virtual void v11();
     virtual void IsMobile();
-    virtual bool HasRadius() const;
+    virtual bool GetPathingShouldOrientAtEnd() const;
     virtual void GetPreferSoftPathing();
     virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation();
@@ -7007,7 +7007,7 @@ struct AIWorldLocationContext {
 class PackageLocation {
 public:
     virtual void v0();
-    virtual IAIWorldLocation* CreateWorldLocation(const AIWorldLocationContext& arContext) const;
+    virtual IAIWorldLocation* AllocateLocation(const AIWorldLocationContext& arContext) const;
 };
 
 // src: PC_PDB_2019 (TESPackage)
@@ -7039,7 +7039,7 @@ struct MovementControllerNPC {
     virtual void v0();
     virtual void RegisterInterface();
     virtual void v2();
-    virtual IMovementQueryPathingState* QueryInterface(const void* apType);
+    virtual IMovementQueryPathingState* GetInterface(const void* apType);
     long refCount;
 };
 
@@ -7116,18 +7116,18 @@ void AIProcess::ProcessLand_High(Actor* apActor)
     } else if (apActor->QFlyState() == 2) {
         BSTSmartPointer<BSPathingRequest> spcurRequest;
         Actor_GetCurrentPathingRequest(apActor, &spcurRequest);
-        IMovementQueryPathingState* pFlyLand = Actor_QMovementControllerNPC(apActor) ? Actor_QMovementControllerNPC(apActor)->QueryInterface(IMovementQueryPathingState_TypeString) : 0;
+        IMovementQueryPathingState* pFlyLand = Actor_QMovementControllerNPC(apActor) ? Actor_QMovementControllerNPC(apActor)->GetInterface(IMovementQueryPathingState_TypeString) : 0;
         bool bLanding = spcurRequest && spcurRequest->GetType() == PathingRequestFlyLand_GetClassType() && pFlyLand
             && pFlyLand->QueryRequestState(spcurRequest) == 0;
         if (pPackage->TestFlag(15) && bLanding) {
             AIWorldLocationContext locContext(apActor, AIProcess_GetInstanceDataThatIsRunning(this), pPackage);
-            IAIWorldLocation* pLoc = pPackage->pLocation->CreateWorldLocation(locContext);
+            IAIWorldLocation* pLoc = pPackage->pLocation->AllocateLocation(locContext);
 
 
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetRef());
             if (spref) {
                 BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spref.m_pObject);
-                if (location.pSpace && location.pSpace->IsLoaded()) {
+                if (location.pSpace && location.pSpace->QLoaded()) {
                     NiPoint3A pos = apActor->Location - spref->Location;
                     if (!(pos.XYLength() >= fFlightLandingSearchStartDist_uValue_str)) {
                         FindTriangleForLocationFilterCheckDeltaZ filter;
@@ -7189,7 +7189,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
                 Actor_BuildRequest_TESObjectCELL(apActor, spRequest, locationCoord, pCell, pWorld, -1.0f, 0, false);
                 if (bHasLocation) {
                     AIWorldLocationContext locContext(apActor, AIProcess_GetInstanceDataThatIsRunning(this), pPackage);
-                    IAIWorldLocation* pLoc = pPackage->pLocation->CreateWorldLocation(locContext);
+                    IAIWorldLocation* pLoc = pPackage->pLocation->AllocateLocation(locContext);
 
 
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetRef());
@@ -7199,8 +7199,8 @@ void AIProcess::ProcessLand_High(Actor* apActor)
                         spRequest->eLandType = TESObjectREFR_IsDragonCrashMarker(spref) ? 2 : 0;
                         spRequest->hLandTarget = spref->GetHandle();
                     } else {
-                        if (pLoc->HasRadius())
-                            spRequest->SetGoalRadius(pLoc->GetRadius());
+                        if (pLoc->GetPathingShouldOrientAtEnd())
+                            spRequest->SetGoalRadius(pLoc->GetOrientation());
                         spRequest->eLandType = 0;
                     }
                     BGSAIWorldLocationFactory_DestroySafe(pLoc);
@@ -7538,7 +7538,7 @@ public:
   virtual void v0();
   virtual void RegisterInterface();
   virtual void v2();
-  virtual IMovementMessageInterface *QueryInterface(const void *apType);
+  virtual IMovementMessageInterface *GetInterface(const void *apType);
 };
 class ActorState {
 public:
@@ -7546,7 +7546,7 @@ public:
   virtual void s1();
   virtual void s2();
   virtual void s3();
-  virtual void GetAngles(NiPoint3 &arAngles);
+  virtual void DoGetEulerAngles(NiPoint3 &arAngles);
   bool IsSwimming() const { return DoGetMoveModeBits(0x400); }
 
 protected:
@@ -7622,7 +7622,7 @@ void AIProcess::ProcessSurface_High(Actor *apActor) {
         surfacepos = playerPos + vectToPlayer * 200.0f;
       } else if (apActor->QMovementControllerNPC().pPtr) {
         IMovementMessageInterface *pWarper =
-            apActor->QMovementControllerNPC().pPtr->QueryInterface(IMovementMessageInterface_TypeString);
+            apActor->QMovementControllerNPC().pPtr->GetInterface(IMovementMessageInterface_TypeString);
         if (pWarper) {
           NiPoint3A actorRot(NiPoint3_ZERO);
           pPlayer_2->GetActorRotation(actorRot);
@@ -7634,7 +7634,7 @@ void AIProcess::ProcessSurface_High(Actor *apActor) {
           pPlayer_2->GetCachedPathingLocation(playerLoc);
           BSPathingLocation warpLoc(playerPos - offsetVector * 200.0f, playerLoc);
           NiPoint3 angles;
-          apActor->State.GetAngles(angles);
+          apActor->State.DoGetEulerAngles(angles);
           pWarper->Warp(warpLoc, angles);
           ClearRunOncePackage(*apActor);
           apActor->StopMoving(1.0f);
@@ -8175,7 +8175,7 @@ public:
     virtual void unresolved_vfunc_33();   // slot 33 (+0x108)
     virtual void unresolved_vfunc_34();   // slot 34 (+0x110)
     virtual void unresolved_vfunc_35();   // slot 35 (+0x118)
-    virtual SIT_SLEEP_STATE GetSitSleepState() const;   // slot 36 (+0x120)
+    virtual SIT_SLEEP_STATE DoGetSitSleepState() const;   // slot 36 (+0x120)
 };
 
 // The actor's virtual slots past TESForm's.  src: PC_PDB_2019 (Actor vtable)
@@ -8185,7 +8185,7 @@ public:
 
     SIT_SLEEP_STATE GetSitSleepState() const
     {
-        return reinterpret_cast<const ActorStateReader*>(reinterpret_cast<const char*>(this) + 0x128)->GetSitSleepState();
+        return reinterpret_cast<const ActorStateReader*>(reinterpret_cast<const char*>(this) + 0x128)->DoGetSitSleepState();
     }
 };
 
@@ -9164,8 +9164,7 @@ public:
     return (*reinterpret_cast<Query **>(this))[140](this);
   }
   NiAVObject *GetPlayer3D() {
-    typedef NiAVObject *(*Query)(Actor *);
-    return (*reinterpret_cast<Query **>(this))[178](this);
+    return reinterpret_cast<NiAVObject*>(reinterpret_cast<PlayerCharacter*>(this)->GetCurrent3D());
   }
 };
 template <class T> class NiPointer {
@@ -9350,7 +9349,7 @@ class NiRefObject
 {
 public:
     virtual void Dummy0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -9373,7 +9372,7 @@ struct TargetPtr
         {
             NiRefObject* r = &sp->inner;
             if ((_InterlockedDecrement(&r->refCount) & 0x3ff) == 0)
-                r->Destroy();
+                r->DeleteThis();
         }
     }
 };

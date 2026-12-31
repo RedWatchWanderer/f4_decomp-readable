@@ -525,7 +525,7 @@ public:
     virtual void RemoveAllEventRelays();
     virtual void SendEvent();
     virtual void DispatchStaticCall();
-    virtual void Process(Element* element, void* a, void* b, void* c);   // 0x168
+    virtual bool DispatchMethodCall(Element* element, void* a, void* b, void* c);   // 0x168
 };
 
 struct Context
@@ -553,7 +553,7 @@ int List::BSTArray_ForEach_lambda_0f4e478a(Context* functor)
     for (Element* it = begin(), *last = end(); it != last; ++it)
     {
         ScopedMemoryContext scope(0x12);
-        functor->handler->Process(it, functor->a, functor->b, functor->c);
+        functor->handler->DispatchMethodCall(it, functor->a, functor->b, functor->c);
     }
     return BSContainer::Continue;
 }

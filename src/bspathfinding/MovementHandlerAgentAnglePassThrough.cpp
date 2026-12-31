@@ -85,7 +85,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void GetAngles(AnglePassPoint3& angles);  // slot 4
+    virtual void DoGetEulerAngles(AnglePassPoint3& angles);  // slot 4
 };
 
 // src: reasoned layout from this function: the movement parameters (limits at +0xA0, +0xA8, +0xC4)
@@ -126,7 +126,7 @@ void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AngleP
 {
     AnglePassThroughView* view = reinterpret_cast<AnglePassThroughView*>(static_cast<char*>(handler) - 8);
     AnglePassPoint3 eulerAngles;
-    view->owner->GetAngles(eulerAngles);
+    view->owner->DoGetEulerAngles(eulerAngles);
     arUpdateData->output->z = MovementUtils_ComputeRotationFromDelta(eulerAngles.z, arUpdateData->parameters->limitZ, arUpdateData->parameters->unkC4);
     arUpdateData->output->x = MovementUtils_ComputeRotationFromDelta(eulerAngles.x, arUpdateData->parameters->limitX, arUpdateData->parameters->unkC4);
 }

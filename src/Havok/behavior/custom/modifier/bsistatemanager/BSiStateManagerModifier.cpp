@@ -337,7 +337,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BufFree(void* buffer, int32_t bytes);
+    virtual void bufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -362,7 +362,7 @@ void HavokArray::hkArray_dtor_BSIStateManagerModifier()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(BSiStateData)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(BSiStateData)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

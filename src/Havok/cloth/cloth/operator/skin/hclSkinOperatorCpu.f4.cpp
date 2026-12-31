@@ -10,8 +10,8 @@
 // @f4 0x141e36b10  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:33
 namespace ns_hclSkinOperator_dtor {
 // src: checked FO4 array-release reference. Destructor identities follow RTTI hclSkinOperator, hclOperator, hkBaseObject; field offsets and element strides recovered from target.
-struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void Free(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.Free(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}~Array(){Clear(hkContainerHeapAllocator_s_alloc);}};
+struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.bufFree(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}~Array(){Clear(hkContainerHeapAllocator_s_alloc);}};
 struct Record64{float field0,field4,field8,fieldc,field10,field14,field18,field1c,field20,field24,field28,field2c,field30,field34,field38,field3c;};struct String{const char* value;void hkStringPtr_dtor();~String(){hkStringPtr_dtor();}};
 struct hclOperator:hkBaseObject{unsigned short field8,fielda;unsigned fieldc;String name;unsigned field18,field1c;virtual ~hclOperator(){}};
 struct hclSkinOperator:hclOperator{Array<unsigned short> array20,array30;Array<Record64> array40;Array<unsigned short> array50;virtual ~hclSkinOperator();};hclSkinOperator::~hclSkinOperator(){}

@@ -189,7 +189,7 @@ struct BShkNonTransformController
 struct Resolver
 {
     virtual void unk00() = 0;
-    virtual BShkNonTransformController* resolve() = 0;
+    virtual BShkNonTransformController* Create() = 0;
 };
 
 LocalBSFixedString* BSFixedString_ctor_char(LocalBSFixedString* string, const char* text);
@@ -204,7 +204,7 @@ BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(C
     BShkNonTransformController* handler = 0;
     Resolver* resolver = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BShkNonTransformController(), namePtr);
     if (resolver != 0)
-        handler = resolver->resolve();
+        handler = resolver->Create();
     BSFixedString_dtor(&name);
     if (handler != 0)
     {

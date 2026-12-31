@@ -594,7 +594,7 @@ struct ShapeArray;
 struct NiCollisionObject
 {
     virtual void LocalUnk00();
-    virtual void LocalUnk08();
+    virtual void DeleteThis();
     virtual void LocalUnk10();
     virtual void LocalUnk18();
     virtual void unk20();
@@ -678,7 +678,7 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apT
         from->m_spCollisionObject = 0;
         long count0 = _InterlockedDecrement(&previous->m_uiRefCount);
         if (count0 == 0)
-            previous->LocalUnk08();
+            previous->DeleteThis();
     }
 
     NiCollisionObject* current = from->m_spCollisionObject;
@@ -690,7 +690,7 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apT
     {
         apTo->m_spCollisionObject = 0;
         if (_InterlockedDecrement(&previousTo->m_uiRefCount) == 0)
-            previousTo->LocalUnk08();
+            previousTo->DeleteThis();
     }
 
     NiCollisionObject* currentTo = apTo->m_spCollisionObject;
@@ -719,7 +719,7 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apT
     }
 
     if (saved && _InterlockedDecrement(&saved->m_uiRefCount) == 0)
-        saved->LocalUnk08();
+        saved->DeleteThis();
 }
 }   // namespace ns_bhkUtilFunctions_MoveCollisionToNewObject
 
@@ -2240,7 +2240,7 @@ public:
     virtual void CreateInstance();
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void SetCollisionFilterInfo(PackedFlags flags);
+    virtual bool SetCollisionFilterInfo(PackedFlags flags);
 };
 
 void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* target, PackedFlags* flags);
@@ -5920,7 +5920,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -5934,7 +5934,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x18 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

@@ -5,7 +5,6 @@
 #include <stddef.h>
 #include "BaseFormComponent.h"
 #include "TESForm.h"
-#include "types/TESObjectARMO.h"
 
 // @f4 0x1401471d0  shared/formcomponents/BGSSkinForm.cpp:25
 extern void* BGSSkinForm_vftable[];
@@ -98,7 +97,9 @@ extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* apForm)
     if (pskinform != nullptr) {
         void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pskinform) + 8);
         if (inner != nullptr) {
-            return (void *)((TESObjectARMO *)inner)->GetFormEditorID();
+            void** vtable = *reinterpret_cast<void***>(inner);
+            typedef void* (*Func)(void*);
+            return reinterpret_cast<Func>(vtable[0x1D0 / 8])(inner);
         }
     }
     return &str_empty;

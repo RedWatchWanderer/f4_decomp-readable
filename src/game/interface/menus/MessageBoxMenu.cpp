@@ -1211,7 +1211,7 @@ extern void MemoryManager_Deallocate(void* buffer, void* ptr, bool zero);       
 extern void UIMessage_dtor(void* thisPtr);                                    // UIMessage::~UIMessage  // src: PDB 1.10.155
 
 struct IMessageBoxCallback {
-    virtual void Destroy(unsigned int flags);
+    virtual ~IMessageBoxCallback();
     volatile long refCount;
 };
 
@@ -1241,7 +1241,7 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 {
     IMessageBoxCallback* callback = thisPtr->pCallback.pPtr;
     if (callback != nullptr && _InterlockedDecrement(&callback->refCount) == 0) {
-        callback->Destroy(1);
+        delete callback;
     }
 
     BSTArray_dtor_CreationClubMenu(&thisPtr->kButtonText);
@@ -1272,7 +1272,7 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 // @f4 0x1412af590  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -1297,7 +1297,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

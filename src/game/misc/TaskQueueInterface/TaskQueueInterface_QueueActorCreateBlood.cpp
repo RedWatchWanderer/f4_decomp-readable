@@ -49,7 +49,7 @@ struct BSPackedTask {
 class BSPackedTaskQueue {
 public:
     virtual ~BSPackedTaskQueue();
-    virtual bool Enqueue(const BSPackedTask& task);
+    virtual bool Push(const BSPackedTask& task);
 };
 
 class TaskQueueInterface {
@@ -81,7 +81,7 @@ void TaskQueueInterface::QueueHitData(TESObjectREFR* apTarget, const HitData& ar
         unsigned long mainThread = TaskQueueInterface_ThreadID;
         if (mainThread != GetCurrentThreadId()) {
             ActiveQueueLock.Lock();
-            bool ok = m_queue->Enqueue(task);
+            bool ok = m_queue->Push(task);
             ActiveQueueLock.Unlock();
             if (ok) {
                 return;

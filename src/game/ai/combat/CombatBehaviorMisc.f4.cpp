@@ -3958,7 +3958,7 @@ struct NodePtr {
 };
 
 struct BSPathingRequest {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -3970,7 +3970,7 @@ struct RefPtr {
     ~RefPtr() {
         BSPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
-            p->DeleteThis(1);
+            delete p;
         }
     }
 };

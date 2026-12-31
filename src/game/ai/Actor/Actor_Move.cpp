@@ -201,7 +201,7 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 #define P10(n) P1(n##0) P1(n##1) P1(n##2) P1(n##3) P1(n##4) P1(n##5) P1(n##6) P1(n##7) P1(n##8) P1(n##9)
 struct ActorVirt {
     P10(ActorVirt_0) P10(ActorVirt_1) P10(ActorVirt_2) P10(ActorVirt_3) P10(ActorVirt_4) P10(ActorVirt_5) P10(ActorVirt_6) P10(ActorVirt_7) P10(ActorVirt_8)
-    virtual bool IsInFaction90();   // +0x2d0
+    virtual bool DoesFloat();   // +0x2d0
     P1(ActorVirt_s91) P1(ActorVirt_s92) P1(ActorVirt_s93) P1(ActorVirt_s94) P1(ActorVirt_s95) P1(ActorVirt_s96) P1(ActorVirt_s97) P1(ActorVirt_s98) P1(ActorVirt_s99) P10(ActorVirt_10) P10(ActorVirt_11) P10(ActorVirt_12) P10(ActorVirt_13)
     virtual NiAVObject* Get3D();   // +0x460
     P1(ActorVirt_s141) P1(ActorVirt_s142) P1(ActorVirt_s143) P1(ActorVirt_s144) P1(ActorVirt_s145) P1(ActorVirt_s146) P1(ActorVirt_s147) P1(ActorVirt_s148) P1(ActorVirt_s149) P10(ActorVirt_15) P10(ActorVirt_16) P10(ActorVirt_17) P10(ActorVirt_18) P1(ActorVirt_s190) P1(ActorVirt_s191)
@@ -227,14 +227,14 @@ struct NiObject {
 };
 struct ActorStateVirt {
     P10(ActorStateVirt_0) P10(ActorStateVirt_1) P10(ActorStateVirt_2) P1(ActorStateVirt_s30) P1(ActorStateVirt_s31) P1(ActorStateVirt_s32) P1(ActorStateVirt_s33) P1(ActorStateVirt_s34) P1(ActorStateVirt_s35)
-    virtual int GetSitSleepState();   // +0x120
+    virtual int DoGetSitSleepState();   // +0x120
 };
 // The holder calls use slots 4 and 14. The latter returns a byte for the movement test.
 struct HolderVirt {
     P1(HolderVirt_s0) P1(HolderVirt_s1) P1(HolderVirt_s2) P1(HolderVirt_s3)
     virtual bool GetAnimationGraphManagerImpl(GraphManagerPtr& arOut) const;   // +0x20
     P1(HolderVirt_s5) P1(HolderVirt_s6) P1(HolderVirt_s7) P1(HolderVirt_s8) P1(HolderVirt_s9) P1(HolderVirt_s10) P1(HolderVirt_s11) P1(HolderVirt_s12) P1(HolderVirt_s13)
-    virtual bool RemoveChange();   // +0x70
+    virtual bool ShouldUpdateAnimation();   // +0x70
 };
 struct SinkVirt {
     P1(SinkVirt_s0)
@@ -337,11 +337,11 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
         TESObjectREFR_SetAngleOnReference(self, NiPoint3::ZERO);
     bool bImmobile = self->pRace ? self->pRace->GetImmobile() : false;
     bool bPlayer = self == TESObjectREFR_pPlayerRefr;
-    int eSitState = reinterpret_cast<ActorStateVirt*>(&state)->GetSitSleepState();
+    int eSitState = reinterpret_cast<ActorStateVirt*>(&state)->DoGetSitSleepState();
     Actor_ProcessDamageImpacts(self);
     int eResult = 1;
     BSTEventSource<bhkCharacterMoveFinishEvent>* pSource = 0;
-    if (!bImmobile && reinterpret_cast<HolderVirt*>(&holder)->RemoveChange() &&
+    if (!bImmobile && reinterpret_cast<HolderVirt*>(&holder)->ShouldUpdateAnimation() &&
         self != TESObjectREFR_pPlayerRefr && !ActorState_DoGetMoveModeBits(&state, 0x400) &&
         !(self->pParentCell && self->pParentCell->GetBit13()) && eSitState == 0) {
         Actor* pTarget = 0;
@@ -451,7 +451,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 hkVector4f hkpos;
                 GetHkPosition(pController, hkpos.m_quad);
                 _mm_store_ps(&pos.x, _mm_mul_ps(hkpos.m_quad, vHk2BSScaleSC_Actor));
-                if ((state.nFlyState == 0 || state.nFlyState == 5) && !AV(self)->IsInFaction90()) {
+                if ((state.nFlyState == 0 || state.nFlyState == 5) && !AV(self)->DoesFloat()) {
                     if ((pController->flags & 1) && !bImmobile)
                         Actor_SetHeading_float(self, md.angle.z);
                     bool bhit = false;

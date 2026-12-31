@@ -381,7 +381,7 @@ public:
     virtual ~BSPathingCell();
     virtual void GetType(); virtual void Write(); virtual void Read(); virtual void FixupNumericID();
     virtual void IsEqual(); virtual void GetSpace(); virtual void GetBhkWorld(); virtual void QValid();
-    virtual bool HasDoors() const;
+    virtual bool QAttached() const;
     long uiRefCount;
 };
 class BSNavmesh { public: virtual ~BSNavmesh(); long uiRefCount; };
@@ -417,7 +417,7 @@ public:
 class IMovementState {
 public:
     virtual void Slot00(); virtual void DoGetNumericID();
-    virtual void GetLocation(BSPathingLocation&) const;
+    virtual void DoGetPathingLocation(BSPathingLocation&) const;
     void GetDirectionVector(NiPoint3&, bool) const;
 };
 class BSPathingSolution {
@@ -447,10 +447,10 @@ bool MovementPathManagerAgentAvoidBox::DoMinimalDoorUpdate()
 {
     bool returnValue = false;
     BSPathingLocation currentLocation;
-    pMovementState->GetLocation(currentLocation);
+    pMovementState->DoGetPathingLocation(currentLocation);
     BSTSmartPointer<BSPathingCell> spCell = currentLocation.GetCell();
     BSTSmartPointer<BSNavmesh> spnavmesh;
-    if (spCell.ptr && spCell.ptr->HasDoors() && currentLocation.GetNavMesh(spnavmesh) && CurrentlyMoving(pMovementState)) {
+    if (spCell.ptr && spCell.ptr->QAttached() && currentLocation.GetNavMesh(spnavmesh) && CurrentlyMoving(pMovementState)) {
         NiPoint3A currentPoint(currentLocation.Location);
         if (spPathingSolution && spPathingSolution->IsValid()) {
             float fdistanceToStop = fMaxDistanceToOpenDoor_uValue_str;

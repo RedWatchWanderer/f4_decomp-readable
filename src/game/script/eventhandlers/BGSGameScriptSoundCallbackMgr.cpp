@@ -1244,7 +1244,7 @@ void* GameScript_SoundMgrInternal_WaitingOnSoundScripts_scalar_deleting_dtor(voi
 
 struct EntryObject
 {
-    virtual void DeleteThis(unsigned int a_flags) throw();
+    virtual ~EntryObject();
 
     long refCount;
 };
@@ -1269,7 +1269,7 @@ struct EntryObjectPtr
     {
         EntryObject* held = ptr;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
-            held->DeleteThis(1);
+            delete held;
         }
     }
 
@@ -1317,7 +1317,7 @@ void KeyedEntryList::GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitin
         }
     }
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis(1);
+        delete a_object;
     }
 }
 

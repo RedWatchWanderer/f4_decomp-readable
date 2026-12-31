@@ -215,7 +215,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -249,7 +249,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system(ApplicationDomain* 
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         ApplicationDomain* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -284,7 +284,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -318,7 +318,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Array(Array* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Array* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -353,7 +353,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -387,7 +387,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean(Boolean* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Boolean* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -422,7 +422,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -456,7 +456,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass(ClassClass* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         ClassClass* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -491,7 +491,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -525,7 +525,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Function(Function* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Function* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -560,7 +560,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -594,7 +594,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace(Namespace* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Namespace* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -629,7 +629,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -663,7 +663,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Object(Object* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Object* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -698,7 +698,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -732,7 +732,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_QName(QName* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         QName* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -767,7 +767,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -801,7 +801,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_String(String* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         String* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -836,7 +836,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -870,7 +870,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector(Vector* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Vector* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -905,7 +905,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -939,7 +939,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double(Vector_double* 
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Vector_double* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -974,7 +974,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -1008,7 +1008,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int(Vector_int* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         Vector_int* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -1043,7 +1043,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -1077,7 +1077,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XML(XML* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         XML* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -1112,7 +1112,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -1146,7 +1146,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList(XMLList* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         XMLList* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -1181,7 +1181,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -1215,7 +1215,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_int(int_* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         int_* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -1250,7 +1250,7 @@ struct Traits {
     virtual void slot_1();
     virtual void slot_2();
     virtual void slot_3();
-    virtual void* Lookup(CountedRef* ref);
+    virtual void* GetName(CountedRef* ref);
     uint8_t pad_008[0xc0];
     void* field_0c8;
 };
@@ -1284,7 +1284,7 @@ Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_uint(uint* p)
     void* value = source->field_0c8;
     {
         CountedRef ref;
-        void* key = source->Lookup(&ref);
+        void* key = source->GetName(&ref);
         uint* subjectRef = p;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
@@ -3291,7 +3291,7 @@ namespace Scaleform
             virtual void vf1f8();
             virtual void vf200();
             virtual void vf208();
-            virtual SwfInfo* GetSwfInfo() const;
+            virtual SwfInfo* GetResourceMovieDef() const;
         };
 
         struct MovieLink2
@@ -3377,7 +3377,7 @@ namespace Scaleform
                 bool stripped = false;
                 MovieDataSource* pdata = pMovieImpl->pLink->pLink->pData;
                 if (pdata)
-                    stripped = ((pdata->GetSwfInfo()->GetSWFFlags() >> 4) & 1) != 0;
+                    stripped = ((pdata->GetResourceMovieDef()->GetSWFFlags() >> 4) & 1) != 0;
                 pPreloadTask = *new MoviePreloadTask(pMovieImpl, pqueueEntry->URL, stripped, pqueueEntry->QuietOpen);
                 pMovieImpl->GetTaskManager()->AddTask(pPreloadTask);
             }

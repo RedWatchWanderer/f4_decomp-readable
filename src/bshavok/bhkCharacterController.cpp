@@ -502,7 +502,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
@@ -1610,21 +1610,21 @@ struct bhkCharacterController
 struct bhkNPCollisionObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -1637,7 +1637,7 @@ void bhkCharacterController::ClearPreviousStepCachedData()
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (spBumpedCharCollisionObject != 0)
@@ -1646,7 +1646,7 @@ void bhkCharacterController::ClearPreviousStepCachedData()
         spBumpedCharCollisionObject = 0;
         if (_InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (spSupportBody != 0)
@@ -1655,7 +1655,7 @@ void bhkCharacterController::ClearPreviousStepCachedData()
         spSupportBody = 0;
         if (_InterlockedDecrement((long*)&value3->m8) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     vf54();
@@ -1761,7 +1761,7 @@ public:
     virtual void VirtualSlot09();
     virtual void VirtualSlot10();
     virtual void VirtualSlot11();
-    virtual void SetWorld(bhkWorld* apWorld);
+    virtual void SetWorldImpl(bhkWorld* apWorld);
 };
 
 // src: PC_PDB_2019 (bhkCharacterController, reduced)
@@ -1863,7 +1863,7 @@ void bhkCharacterController::SetWorld(bhkWorld* apWorld)
             pWorldNP->clearAllPropertiesFromBody(bodyId);
         }
     }
-    pOrientationCtrl->SetWorld(apWorld);
+    pOrientationCtrl->SetWorldImpl(apWorld);
     SetWorldImpl(apWorld);
     if (bWasRegistered && GetWorldImpl())
     {
@@ -7203,7 +7203,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void Unk01();
-    virtual void Handle(IndexedObject* object, uint32_t index);
+    virtual void blockFree(IndexedObject* object, uint32_t index);
 };
 
 struct ThreadBlock
@@ -7238,7 +7238,7 @@ void IndexedObject::hknpCharacterState_operator_delete(size_t nbytes)
     if (index != 0xFFFF)
         used = index;
     ThreadBlock* block = static_cast<ThreadBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    block->handler->Handle(this, static_cast<uint32_t>(used));
+    block->handler->blockFree(this, static_cast<uint32_t>(used));
 }
 }   // namespace ns_hknpCharacterState_operator_delete
 
@@ -7473,7 +7473,7 @@ public:
     virtual void V01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual unsigned int getType() const;
+    virtual unsigned int GetShapeType() const;
 
     unsigned __int64 m_pad08;
     unsigned __int64 m_pad10;
@@ -7518,8 +7518,8 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
         return BSVisit::BSVC_Continue;
     }
 
-    if (ptestShape->getType() == 3 ||
-        (ptestShape->getType() == 11 && ptestShape->pChild && ptestShape->pChild->getType() == 3))
+    if (ptestShape->GetShapeType() == 3 ||
+        (ptestShape->GetShapeType() == 11 && ptestShape->pChild && ptestShape->pChild->GetShapeType() == 3))
     {
         if (spFoundObject.pObject)
             bFoundMultiple = true;
@@ -7563,7 +7563,7 @@ extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool align
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
-// A reference counted object whose Release is the second virtual.
+// A reference counted object whose DeleteThis is the second virtual.
 // src: reasoned name
 struct NiRefObject {
     virtual void Destroy(uint32_t flags);  // slot 0
@@ -7815,7 +7815,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -7829,7 +7829,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

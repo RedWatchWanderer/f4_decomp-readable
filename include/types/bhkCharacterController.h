@@ -73,7 +73,7 @@ public:
     virtual const hknpBody *GetBodyImpl() const;
     virtual bool SetShapeImpl(hknpShape *, const hkVector4f &);
     virtual float GetVDBAlpha() const;
-    virtual void GetCurrentCollisionsImpl();
+    virtual bool GetCurrentCollisionsImpl(void *);   // BSScrapArray<hknpBody const *> &
     virtual bool HasPhysicsStepSubscriptionsImpl() const;
     virtual bool AddPhysicsStepSubscriptionsImpl();
     virtual bool RemovePhysicsStepSubscriptionsImpl();

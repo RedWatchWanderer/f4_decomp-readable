@@ -123,7 +123,7 @@ struct StateOutput {
 };
 struct IStateTransitionCallback {
     virtual ~IStateTransitionCallback();
-    virtual void OnTransition();
+    virtual void OnStateExit();
 };
 class BaseCamera {
     StateOutput CurrentStateData, PrevStateData;
@@ -139,7 +139,7 @@ public:
 void BaseCamera::VATSCamera_BaseCamera_SetCurrentState(BaseState* apState, float afTransitionSec) {
     if (pCurrentState) {
         PrevStateData = CurrentStateData;
-        if (pStateTransitionCallback) pStateTransitionCallback->OnTransition();
+        if (pStateTransitionCallback) pStateTransitionCallback->OnStateExit();
     }
     fTransitionDurationSec = afTransitionSec;
     fTransitionElapsedSec = 0;

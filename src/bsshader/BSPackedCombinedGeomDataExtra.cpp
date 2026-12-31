@@ -68,7 +68,7 @@ namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary {
 class NiBinaryStream {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
-    virtual unsigned __int64 Write(const void* p, unsigned __int64 n);
+    virtual unsigned __int64 DoWrite(const void* p, unsigned __int64 n);
     unsigned __int64 m_pos;
 };
 class NiStream {
@@ -98,7 +98,7 @@ extern "C" void BSTScatterTableBase_ForEachImpl_lambda_989cd099(void* map, void*
 __forceinline static void StreamWrite(NiStream& s, const void* p, unsigned __int64 n)
 {
     NiBinaryStream* f = s.m_pkFile;
-    f->m_pos += f->Write(p, n);
+    f->m_pos += f->DoWrite(p, n);
 }
 
 struct SaveClosure {

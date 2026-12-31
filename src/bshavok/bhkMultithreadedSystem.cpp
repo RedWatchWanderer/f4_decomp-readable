@@ -18,7 +18,7 @@ class DispatchInterface_36 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Remove(uint64_t) = 0;
 };
 uint64_t Setting_dtor(uint64_t);
 
@@ -34,7 +34,7 @@ uint64_t bhkMultithreadedSystem_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(SettingT_INISettingCollection_vftable);
     SettingT_INISettingCollection_InitCollection();
     const uint64_t value6 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_36*>(value6)->Invoke(self + 0x8);
+    reinterpret_cast<DispatchInterface_36*>(value6)->Remove(self + 0x8);
     const uint64_t callResult5 = Setting_dtor(self + 0x8);
     BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem = 0;
     return callResult5;

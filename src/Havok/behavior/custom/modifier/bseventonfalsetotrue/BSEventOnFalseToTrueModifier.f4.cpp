@@ -12,7 +12,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
     union {
         uint32_t memSizeAndRefCount;  // +0x08
         struct {
@@ -44,7 +44,7 @@ static inline void RemoveReference(hkReferencedObject* obj)
             next = ((old - 1) ^ old) & 0xffff ^ old;
         } while ((uint32_t)_InterlockedCompareExchange((long*)&obj->memSizeAndRefCount, next, old) != old);
         if ((uint16_t)next == 0)
-            obj->DeleteThisReferencedObject();
+            obj->deleteThisReferencedObject();
     }
 }
 

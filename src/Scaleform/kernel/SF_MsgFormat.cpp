@@ -4212,7 +4212,7 @@ struct MsgFormat {
 struct LocaleProvider {
     virtual void unk00();
     virtual void unk08();
-    virtual void* unk10();
+    virtual void* GetLocale();
 };
 
 struct DoubleFormatter {
@@ -4238,7 +4238,7 @@ void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
         LocaleProvider* inner = (LocaleProvider*)source->unk20;
         if (inner != 0)
         {
-            uint8_t* info = (uint8_t*)inner->unk10();
+            uint8_t* info = (uint8_t*)inner->GetLocale();
             if (negative)
             {
                 ValueStr = Scaleform_AppendCharLeft((char*)&unk48, ValueStr, *(uint32_t*)(info + 0x24));
@@ -4272,7 +4272,7 @@ namespace ns_Scaleform_LongFormatter_AppendSignCharLeft {
 struct LocaleProvider {
     virtual void unk00();
     virtual void unk08();
-    virtual void* unk10();
+    virtual void* GetLocale();
 };
 
 struct Inner {
@@ -4314,7 +4314,7 @@ void LongFormatter::AppendSignCharLeft(bool negative)
         LocaleProvider* source = inner->source;
         if (source != 0)
         {
-            Value* value = (Value*)source->unk10();
+            Value* value = (Value*)source->GetLocale();
             if (negative)
             {
                 cursor = Scaleform_AppendCharLeft(reinterpret_cast<char*>(&buffer), cursor, value->unk24);

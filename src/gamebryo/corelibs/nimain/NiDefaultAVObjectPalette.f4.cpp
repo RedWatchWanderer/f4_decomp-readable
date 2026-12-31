@@ -176,7 +176,7 @@ public:
     virtual void Unused2();
     virtual void Unused3();
     virtual void Unused4();
-    virtual size_t Read(void* apDestination, size_t auiSize);
+    virtual size_t DoRead(void* apDestination, size_t auiSize);
 
 private:
     size_t m_uiAbsoluteCurrentPos;
@@ -235,7 +235,7 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& stream)
 
     unsigned int uiCount = 0;
     NiBinaryStream* pReader = stream.GetReader();
-    size_t uiRead = pReader->Read(&uiCount, sizeof(uiCount));
+    size_t uiRead = pReader->DoRead(&uiCount, sizeof(uiCount));
     *reinterpret_cast<size_t*>(reinterpret_cast<unsigned char*>(pReader) + sizeof(void*)) += uiRead;
 
     while (uiCount != 0)

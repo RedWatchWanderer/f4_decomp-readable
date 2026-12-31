@@ -794,7 +794,7 @@ struct TESForm {
     virtual void unk34() = 0;
     virtual void unk35() = 0;
     virtual void unk36() = 0;
-    virtual bool matchesGroup(FORM* group, bool allow, bool currentOnly) = 0;
+    virtual bool BelongsInGroup(FORM* group, bool allow, bool currentOnly) = 0;
 };
 
 struct TESObjectCELL {
@@ -846,7 +846,7 @@ bool TESObjectCELL_BelongsInGroup(TESObjectCELL* cell, FORM* apGroupFORM, bool a
             if (cellFlag)
                 result = TESForm_BelongsInGroup(cell, apGroupFORM, abAllowParentGroups, abCurrentOnly);
             else
-                result = related->matchesGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
+                result = related->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
             break;
         case 1:
             if (cellFlag)
@@ -6630,7 +6630,7 @@ uint64_t NiObjectGarbage_Add(uint64_t);
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void TESObjectCELL_FreeCellHfCollision(uint64_t self)
@@ -6647,7 +6647,7 @@ void TESObjectCELL_FreeCellHfCollision(uint64_t self)
             const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
             if (!(atomicValue471 != 0)) {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value371);
-                reinterpret_cast<NiRefObject*>(value371)->Invoke();
+                reinterpret_cast<NiRefObject*>(value371)->DeleteThis();
             }
         }
     }
@@ -9509,7 +9509,7 @@ void TouchThreadMemoryContext() { etMemContextS = etMemContextS; }
 // @f4 0x1403b8d40  shared/tesforms/world/TESObjectCELL.cpp:14189
 namespace ns_TESObjectCELL_RemoveWaterObject {
 struct BGSWaterUpdateI {
-    virtual void unk00(uint32_t flags);
+    virtual ~BGSWaterUpdateI();
     long uiRefCount;
 };
 
@@ -9547,7 +9547,7 @@ void TESObjectCELL::RemoveWaterObject(BGSWaterUpdateI& arWater)
     AlwaysMatch functor;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSWaterCollisionManager(set, set->pEntries, crc, &spwater, &functor);
     if (water && _InterlockedDecrement(&water->uiRefCount) == 0) {
-        water->unk00(1);
+        delete water;
     }
 }
 }   // namespace ns_TESObjectCELL_RemoveWaterObject
@@ -9556,7 +9556,7 @@ void TESObjectCELL::RemoveWaterObject(BGSWaterUpdateI& arWater)
 namespace ns_TESObjectCELL_SetAutoWater {
 struct AutoWater
 {
-    virtual void Release(int flags) = 0;
+    virtual ~AutoWater();
 
     long uiRefCount;
 };
@@ -9579,7 +9579,7 @@ void TESObjectCELL::SetAutoWater(AutoWater* apWater)
         spAutoWater = apWater;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-            previous->Release(1);
+            delete previous;
     }
 }
 }   // namespace ns_TESObjectCELL_SetAutoWater
@@ -10842,9 +10842,9 @@ struct BoundaryNode {RegionBoundary* item;BoundaryNode* next;RegionBoundary* Get
 struct DataList {RegionData* TESRegionDataList_Find(int);};
 struct RegionEntry{unsigned char prefix[0x10];unsigned flags;unsigned char pad[12];DataList* data;BoundaryNode* boundary;bool IsDisabled(){return (flags>>5)&1;}DataList* GetData(){return data;}BoundaryNode* GetBoundaries(){return boundary;}};
 struct RegionNode{RegionEntry* item;RegionNode* next;RegionEntry* GetItem(){return item;}RegionNode* GetNext(){return next;}};
-struct RegionData{virtual void v0();virtual void v1();virtual void v2();virtual int GetType();virtual void v4();virtual void v5();virtual void v6();virtual bool IsValid();bool overrideFlag;unsigned char unk,priority,last;bool IsOverride(){return overrideFlag;}unsigned char GetPriority(){return priority;}};
+struct RegionData{virtual void v0();virtual void v1();virtual void v2();virtual int GetID();virtual void v4();virtual void v5();virtual void v6();virtual bool Validate();bool overrideFlag;unsigned char unk,priority,last;bool IsOverride(){return overrideFlag;}unsigned char GetPriority(){return priority;}};
 struct RegionQueryForm{unsigned char prefix[0x14];unsigned id;unsigned GetId(){return id;}};
-struct RegionQuery{virtual void v0();virtual int GetType();virtual RegionQueryForm* GetForm();virtual RegionQueryForm* GetSecondary();};
+struct RegionQuery{virtual void v0();virtual int GetID();virtual RegionQueryForm* GetObjectA();virtual RegionQueryForm* GetSecondary();};
 struct QueryHandler{bool TESRegionObjectList_IsInListTOL(RegionQuery*,bool,bool);};struct PairHandler{void* TESRegionGrassObjectList_Find(unsigned,unsigned);};
 struct RegionDataRecord{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual PairHandler* GetPairs();virtual QueryHandler* GetQueries();};
 struct RegionDataManager{virtual void v0();virtual void v1();virtual void v2();virtual RegionDataRecord* GetRecord2(RegionData*);virtual void v4();virtual void v5();virtual void v6();virtual RegionDataRecord* GetRecord6(RegionData*);};
@@ -10876,7 +10876,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         }
         s = 0.0f;
         pdata = pcurrent->GetItem()->GetData()->TESRegionDataList_Find(kind);
-        if (!pdata || !pdata->IsValid())
+        if (!pdata || !pdata->Validate())
         {
             pcurrent = pcurrent->GetNext();
             continue;
@@ -10915,7 +10915,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             f = 3.402823466e+38F;
             eb = pdata->GetPriority();
         }
-        if (pdata->GetType() == 2 && query && query->GetForm() && query->GetType() == 0)
+        if (pdata->GetID() == 2 && query && query->GetObjectA() && query->GetID() == 0)
         {
             pdataObjects = (BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord2(pdata);
             if (!pdataObjects->GetQueries()->TESRegionObjectList_IsInListTOL(query, true, false))
@@ -10924,11 +10924,11 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
                 continue;
             }
         }
-        else if (pdata->GetType() == 6 && query && query->GetForm() && query->GetType() == 1)
+        else if (pdata->GetID() == 6 && query && query->GetObjectA() && query->GetID() == 1)
         {
             pdataGrass = (BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord6(pdata);
             q = query;
-            if (!pdataGrass->GetPairs()->TESRegionGrassObjectList_Find(q->GetForm()->GetId(), q->GetSecondary() ? q->GetSecondary()->GetId() : -1))
+            if (!pdataGrass->GetPairs()->TESRegionGrassObjectList_Find(q->GetObjectA()->GetId(), q->GetSecondary() ? q->GetSecondary()->GetId() : -1))
             {
                 pcurrent = pcurrent->GetNext();
                 continue;
@@ -11208,7 +11208,7 @@ public:
 	virtual void V38();
 	virtual void V39();
 	virtual void V40();
-	virtual unsigned int SetAltered(unsigned char);
+	virtual unsigned int V41(unsigned char);
 };
 
 void TESForm_SetAltered();
@@ -11226,7 +11226,7 @@ unsigned int TESObjectCELL_SetAltered(TESObjectCELL* apThis)
 	TESWorldSpace* pWorld = apThis->pWorldSpace;
 	if (pWorld)
 	{
-	return pWorld->SetAltered(1);
+	return pWorld->V41(1);
 
 	}
 	}
@@ -12040,7 +12040,7 @@ struct Data
     virtual void unk03();
     virtual void unk04();
     virtual void unk05();
-    virtual Target* GetTarget(); // slot 6
+    virtual Target* IsFadeNode(); // slot 6
 
     uint8_t  unk008[0x100];
     uint64_t flags; // 0x108
@@ -12061,7 +12061,7 @@ void TESObjectCELL::TESObjectCELL_LoadedVisibleDistantRef(TESObjectREFR* apRef)
     Data* data = apRef->GetData();
     if ((uint8_t)(data->flags >> 14) & 1)
     {
-        Target* target = data->GetTarget();
+        Target* target = data->IsFadeNode();
         if (target)
         {
             target->unk1B8 = 0;
@@ -18885,7 +18885,7 @@ extern "C" int TESObjectCELL_lambda_6fc55f35_operator_call(void** self, RefCount
     }
     RefCounted* p = *aspNode;
     if (p != nullptr) {
-        reinterpret_cast<NiNode*>(p)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(p)->DecRefCount();
     }
     return BSContainer::Continue;
 }
@@ -18911,7 +18911,7 @@ extern "C" int TESObjectCELL_lambda_f046df7c_operator_call(void** self, RefCount
     }
     RefCounted* p = *aspNode;
     if (p != nullptr) {
-        reinterpret_cast<NiNode*>(p)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(p)->DecRefCount();
     }
     return BSContainer::Continue;
 }
@@ -19461,7 +19461,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -19480,7 +19480,7 @@ int TESObjectCELL_lambda_2d4453cd_operator_call(Object2* apArg1, void* apObjRoot
         long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
-            sub->unk8();
+            sub->DeleteThis();
         }
     }
     return BSContainer::Continue;

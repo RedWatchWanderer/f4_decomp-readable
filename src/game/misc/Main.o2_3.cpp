@@ -22,6 +22,8 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/JobListManager.h"
 #include "enums/PluginsFile.h"
+#include "NiRefObject.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x140d360a0  game/misc/Main.cpp:9316
 namespace ns_Main_StartUp {
@@ -234,13 +236,13 @@ struct BSGameStreamUtility {
     virtual void Setup(bool flag, void* a, void* b, int c, int d, bool e, bool f);
     virtual void doDestroy();
     virtual void doGetInstallProgress();
-    virtual bool IsReady();
+    virtual bool doGetAllGameDataAvailable();
 };
 
 struct BSGameDataSystemUtility {
     virtual void v00();
     virtual void DoMessage();
-    virtual void Enable(bool flag);
+    virtual void FindAndRegisterDLC(bool flag);
 };
 
 struct BSSystemUtility {
@@ -463,7 +465,7 @@ bool Main_StartUp()
     }
     LoadINIsFromPluginFile();
     BSSystemUtility_QInstance();
-    BSGameDataSystemUtility_QInstance()->Enable(bAutoloadDLC_uValue_str);
+    BSGameDataSystemUtility_QInstance()->FindAndRegisterDLC(bAutoloadDLC_uValue_str);
     BSResource_SetAllowRuntimeStreamCreation(bInvalidateOlderFiles_uValue_str);
     int jobs = iMaxJobThreads_uValue_str;
     TESModelDB_InitSDM();
@@ -683,7 +685,7 @@ bool Main_StartUp()
     appMain->bOnIdle = true;
     bool windowed = bSkipStreamInstall_uValue_str;
     BSGameStreamUtility_QInstance()->Setup(windowed, 0, 0, 0, 0, false, false);
-    bool ready = BSGameStreamUtility_QInstance()->IsReady();
+    bool ready = BSGameStreamUtility_QInstance()->doGetAllGameDataAvailable();
     pMoviePlayer->StreamingInstallComplete = ready;
     if (!Main_bGameDataLoaded && ready) {
         InitGameDataThread_Start();
@@ -1606,8 +1608,7 @@ extern "C" void Main_LaunchVisibilityQueries() {
     {
         void* obj = pPlayer_2;
         if (!obj) return;
-        void** vtable = *(void***)obj;
-        void* result = ((void* (*)(void*))vtable[0x460 / 8])(obj);
+        void* result = ((PlayerCharacter *)obj)->Get3D();
         if (!result) return;
 
         if (bPauseMenuDrawOptimization_uValue_str == 0) goto L83;
@@ -2238,10 +2239,7 @@ extern "C" void Main_CreateMenuRootNode()
         Main_spMenuRoot = obj;
         if (old != nullptr) {
             RefCounted* rc = static_cast<RefCounted*>(old);
-            if (_InterlockedDecrement(&rc->refCount) == 0) {
-                void** vtbl = rc->vtbl;
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-            }
+            reinterpret_cast<NiRefObject*>(rc)->DecRefCount();
         }
     }
 }

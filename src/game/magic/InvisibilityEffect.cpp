@@ -163,8 +163,6 @@ public:
 };
 
 // Actor virtual slots not yet declared in Actor.h: SetAlpha (slot 252, +0x7e0) and SetRefraction (slot 232, +0x740).
-typedef void (*ActorSetAlphaFn)(Actor*, float);
-typedef void (*ActorSetRefractionFn)(Actor*, bool, float);
 
 // Q14: separate min/max inline helpers with !(afValue >= afMin) so the lower clamp keeps `comiss xmm7, xmm6; jae` under both /O2 and /O2 /fp:fast
 static inline float ClampUpperFloat(float afValue, float afMax)
@@ -182,7 +180,7 @@ void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Actor* pActor = apLoadGameBuffer->GetActor();
     ActiveEffect::FinishLoadGame(apLoadGameBuffer);
-    (*(ActorSetAlphaFn**)pActor)[252](pActor, 1.0f);
+    pActor->SetAlpha(1.0f);
 
     ActorValueInfo* pInvisibility = ActorValue::QInstance().pINVISIBILITY;
     float fInvisibility = pActor->GetActorValue(*pInvisibility) * 0.01f;
@@ -196,7 +194,7 @@ void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         fRefraction = (fMaxRefraction - fMinRefraction) * (1.0f - fInvisibility) + fMinRefraction;
     }
 
-    (*(ActorSetRefractionFn**)pActor)[232](pActor, true, fRefraction);
+    pActor->SetRefraction(true, fRefraction);
 }
 }   // namespace ns_InvisibilityEffect_FinishLoadGame
 

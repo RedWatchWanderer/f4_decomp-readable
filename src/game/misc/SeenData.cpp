@@ -353,7 +353,7 @@ struct IntSeenData
 
 struct Object2
 {
-    virtual void* vf0(int);
+    virtual ~Object2();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -368,7 +368,7 @@ void* IntSeenData_scalar_deleting_dtor(IntSeenData* apArg1, int apArg2)
     apArg1->m0 = IntSeenData_vftable;
     if (apArg1->pNextSection != 0)
     {
-        apArg1->pNextSection->vf0(1);
+        delete apArg1->pNextSection;
     }
     apArg1->m0 = SeenData_vftable;
     if ((apArg2 & 1) != 0)

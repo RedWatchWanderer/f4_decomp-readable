@@ -636,7 +636,7 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
 struct IOTask {
-    virtual void DeleteThis(uint32_t freeMem);
+    virtual ~IOTask();
     uint8_t pad08[0x28];
     volatile long refCount;
 };
@@ -667,7 +667,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     }
     IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        block->DeleteThis(1);
+        delete block;
     }
     if (flags & 1) {
         MemoryManager_Deallocate(GetMemMgr(), this, false);

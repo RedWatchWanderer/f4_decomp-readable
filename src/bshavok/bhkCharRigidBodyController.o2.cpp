@@ -130,7 +130,7 @@ public:
     virtual void v00();
     virtual void SetSizeImpl();
     virtual void UpdateSupportQueryLocationsImpl();
-    virtual void OnStepContact(const hknpCharacterProxy::Contact& arContact);   // 18
+    virtual void AddToClosestSupportImpl(const hknpCharacterProxy::Contact& arContact);   // 18
 };
 
 class hknpCharacterRigidBodyListener
@@ -293,7 +293,7 @@ unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBo
                 if (IsStep(proxyContact))
                 {
                     pCharRB->m_stepContacts.pushBack(arContactInOut);
-                    pStepListener->OnStepContact(proxyContact);
+                    pStepListener->AddToClosestSupportImpl(proxyContact);
                     bkeepContact = false;
                 }
             }

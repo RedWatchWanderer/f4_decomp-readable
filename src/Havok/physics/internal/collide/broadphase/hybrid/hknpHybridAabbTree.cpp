@@ -500,7 +500,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, int size);
+    virtual void bufFree(void* p, int size);
 };
 
 class InplaceArray {
@@ -514,7 +514,7 @@ void hkInplaceArray_dtor_hknpHybridAabbTree(InplaceArray* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->Free(self->m_data,
+        allocator->bufFree(self->m_data,
             (self->m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(void*)));
         self->m_data = 0;
         self->m_capacityAndFlags = 0x80000000;

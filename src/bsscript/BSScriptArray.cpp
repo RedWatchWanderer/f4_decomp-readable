@@ -537,7 +537,7 @@ public:
     virtual void GetSaveHandleForStruct();
     virtual void SetSaveHandleForStruct();
     virtual void GetStructBySaveHandle();
-    virtual const char* GetSaveHandleForArray(void* argument);  // vtable slot 0x78
+    virtual unsigned __int64 GetSaveHandleForArray(void* argument);  // vtable slot 0x78
 
     uint8_t m_pad08[8];
 };

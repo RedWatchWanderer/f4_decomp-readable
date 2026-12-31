@@ -1396,7 +1396,7 @@ struct ObjectA
 
 struct ObjectB
 {
-    virtual void unknown000(int value);
+    virtual ~ObjectB();
 };
 
 void std_locale_dtor(ObjectA** objectPtr)
@@ -1406,7 +1406,7 @@ void std_locale_dtor(ObjectA** objectPtr)
     {
         ObjectB* result = object->_Decref();
         if (result != NULL)
-            result->unknown000(1);
+            delete result;
     }
 }
 

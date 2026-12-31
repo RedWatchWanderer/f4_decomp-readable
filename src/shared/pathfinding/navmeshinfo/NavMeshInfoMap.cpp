@@ -430,7 +430,7 @@ class NavMeshInfoMap {
 public:
     virtual void unknown00();
     virtual void GetFormComponentType();
-    virtual void* Acquire(int32_t type);  // 0x10
+    virtual void* GetNavmeshInfo(int32_t type);  // 0x10
 };
 
 // The owner: a sub-object at 0x20 and a collection at 0x80.
@@ -446,7 +446,7 @@ struct Owner {
 // src: reasoned name
 void Owner_AcquireAndRegister(Owner* self, int32_t auiNavMeshID)
 {
-    void* value = self->sub.Acquire(auiNavMeshID);
+    void* value = self->sub.GetNavmeshInfo(auiNavMeshID);
     if (value != NULL) {
         NavMeshInfoMap_RemoveNavMeshInfo(self, auiNavMeshID);
         AddUnique_BSNavmeshInfo_BSTArrayHeapAllocator(self->set80, &value);
@@ -595,7 +595,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t ForEach(uint64_t) = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
 };
 
 extern unsigned char ClearPrecomputedPathFlag_vftable[];
@@ -604,7 +604,7 @@ uint64_t NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
-    const uint64_t callResult1 = reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->ForEach(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_NavMeshInfoMap_ClearAllPrecomputedPathFlags

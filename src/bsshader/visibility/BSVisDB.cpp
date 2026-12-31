@@ -1979,7 +1979,7 @@ struct StreamBase {
     virtual void Unknown00();
     virtual void DoOpen();
     virtual void DoClose();
-    virtual void* Get() = 0;  // vtable +0x18
+    virtual void* DoGetKey() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -1993,7 +1993,7 @@ struct Owner {
 // The part's value, or null when there is no part.
 void* Owner::BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility()
 {
-    return part ? part->Get() : 0;
+    return part ? part->DoGetKey() : 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility
 
@@ -4603,7 +4603,7 @@ struct StreamBase {
     virtual void slot_0();
     virtual void DoOpen();
     virtual void DoClose();
-    virtual uint64_t Query();
+    virtual uint64_t DoGetKey();
 };
 
 // Holder of an optional provider at +0x10.
@@ -4664,7 +4664,7 @@ bool BSResource_Streamer_Request_BSPrecomputedVisibility(Registry* registry, Bin
         BSFixedString_ctor_2(&element->name, &arArgs->name);
     }
     uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(&registry->counter, 1)) + 1;
-    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->Query() : 0;
+    uint64_t result = apEntry->provider != nullptr ? apEntry->provider->DoGetKey() : 0;
     uint64_t key = (static_cast<uint64_t>(aPriority) << 32) | (result >> 32);
     uint64_t value = ((result & 0xffffffff) << 32) | serial;
     entry->binding = apEntry;

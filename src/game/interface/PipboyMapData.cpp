@@ -50,6 +50,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "types/MapMarker.h"
+#include "types/TESFullName.h"
 
 // @f4 0x140c233f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
@@ -1556,10 +1557,8 @@ __int64 PipboyMapData::CreatePlayerMarker(__int64 arParent, float value)
 
 // @f4 0x140c25a50  game/interface/PipboyMapData.cpp:368
 namespace ns_PipboyMapData_UpdateCurrLocationNames {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t);
 typedef void (*StoredCallback3)(uint64_t);
-typedef uint64_t (*StoredCallback4)(uint64_t);
 typedef void (*StoredCallback5)(uint64_t);
 extern uint8_t str_empty[];
 extern uint8_t PipboyMapData_CurrWorldspaceNameKeySC[];
@@ -1587,7 +1586,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
 
   value1 = WorldCameraMode_DetermineMapWorld();
   if (value1 != 0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(value1 + 0x20) + 0x40)))((uint64_t)(value1 + 0x20));
+    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
     value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC)));
     if (value4[3] != *value3) {
@@ -1610,7 +1609,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
   }
   value1 = *(int64_t *)(pPlayer_2 + 0xb8);
   if (value1 != 0) {
-    value2 = (*reinterpret_cast<const StoredCallback4*>((*(int64_t *)(value1 + 0x20) + 0x40)))((uint64_t)(value1 + 0x20));
+    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
     value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC)));
     if (value4[3] != *value3) {
@@ -5495,7 +5494,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -5514,7 +5513,7 @@ void std_Func_class_dtor_bool_float(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -5528,7 +5527,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -5547,7 +5546,7 @@ void std_Func_class_dtor_bool(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -5858,7 +5857,7 @@ struct Impl
 {
     virtual void _Copy();
     virtual void _Move();
-    virtual void DoCall(char& a2, char& a3);
+    virtual bool _Do_call(char& a2, char& a3);
 };
 
 struct Func
@@ -5872,7 +5871,7 @@ void std_Func_class_operator_call_bool_uchar(Func* self, char _Vx0, char _Vx1)
     Impl* p = self->m_pImpl;
     if (!p)
         std::_Xbad_function_call();
-    p->DoCall(_Vx0, _Vx1);
+    p->_Do_call(_Vx0, _Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_bool_uchar
 
@@ -5922,7 +5921,7 @@ void std_Func_class_operator_call_bool_float(Self* self, float _Vx0, float _Vx1)
 struct ByteCallbackTarget {
     virtual void* Clone(void*) = 0;
     virtual void* Relocate(void*) = 0;
-    virtual void Invoke(uint8_t&, uint8_t&) = 0;
+    virtual bool _Do_call(uint8_t&, uint8_t&) = 0;
 };
 
 class ByteEventCallback {
@@ -5938,7 +5937,7 @@ void ByteEventCallback::Dispatch(uint8_t first, uint8_t second) const
 {
     if (!target)
         std::_Xbad_function_call();
-    target->Invoke(first, second);
+    target->_Do_call(first, second);
 }
 
 // @f4 0x140c2d5e0
@@ -9537,7 +9536,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -9556,7 +9555,7 @@ void std_Func_class_Tidy_bool_uchar(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -9570,7 +9569,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -9589,7 +9588,7 @@ void std_Func_class_Tidy_bool_float(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -9603,7 +9602,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -9622,7 +9621,7 @@ void std_Func_class_Tidy_bool(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

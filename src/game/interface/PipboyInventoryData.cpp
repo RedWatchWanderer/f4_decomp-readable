@@ -67,6 +67,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/EffectArchetypes.h"
+#include "types/BGSPerkEntry.h"
 
 // @f4 0x140c0a670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyInventoryData_lambda_3917b636_operator_call {
@@ -1377,8 +1378,7 @@ uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char
     if (value2 == value1) {
         char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
         if (value3 != 0) {
-            char* value4 = *reinterpret_cast<char**>(value3);
-            uint32_t result5 = (*reinterpret_cast<uint32_t (***)(char*)>(value3))[4](value3);
+            uint32_t result5 = reinterpret_cast<BGSPerkEntry*>(value3)->GetType();
             if (result5 != 1) {
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), WEAP_ID);
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ARMO_ID);
@@ -4041,7 +4041,7 @@ int PipboyInventoryData_lambda_e2ac6d63_operator_call(Context* context, SecondAr
 namespace ns_PipboyInventoryData_lambda_c82a2352_operator_call {
 struct TBO_InstanceData
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 
@@ -4051,7 +4051,7 @@ struct Handle
     {
         TBO_InstanceData* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
-            p->Destroy(1);
+            delete p;
     }
     void* pad00;
     TBO_InstanceData* object;

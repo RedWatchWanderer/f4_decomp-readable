@@ -7272,7 +7272,7 @@ namespace ns_BSTSmartPointer_operator_assign_BSResponse_Actor {
 class RefCounted
 {
 public:
-    virtual void* Destroy(uint32_t flags);
+    virtual ~RefCounted();
     uint32_t refCount;              // 0x08
 };
 
@@ -7293,7 +7293,7 @@ SmartPtr_BSTSmartPointer_operator_assign_BSResponse_Actor* SmartPtr_BSTSmartPoin
             _InterlockedIncrement((long*)&newObj->refCount);
         object = newObj;
         if (old && _InterlockedDecrement((long*)&old->refCount) == 0)
-            old->Destroy(1);
+            delete old;
     }
     return this;
 }
@@ -7303,7 +7303,7 @@ SmartPtr_BSTSmartPointer_operator_assign_BSResponse_Actor* SmartPtr_BSTSmartPoin
 namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -7328,7 +7328,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IHandlerFunctor_Acto
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -9146,9 +9146,7 @@ extern "C" bool LoadGameMagicCasterVisitor_operator_call(Cls* self, uint32_t aeC
         // Actor::GetMagicCaster takes the casting source in EDX.
         void* r = reinterpret_cast<TESObjectREFR*>(p)->GetMagicCaster(aeCastingSource);
         void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
-        void** vt2 = *reinterpret_cast<void***>(r);
-        typedef void (__fastcall *Fnd0)(void*, void*);
-        reinterpret_cast<Fnd0>(vt2[0xd0 / 8])(r, arg);
+        reinterpret_cast<MagicCaster*>(r)->LoadGame(reinterpret_cast<BGSLoadFormBuffer*>(arg));
     }
     return true;
 }
@@ -9236,8 +9234,7 @@ extern "C" uint8_t SaveGameMagicCasterVisitor_operator_call(Cls* self, int aeCas
     }
     void* rax = Actor_GetMagicCasterAt(self->unk08, aeCastingSource);
     void* rdx = self->unk18;
-    void** vtbl = *reinterpret_cast<void***>(rax);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0x19])(rax, rdx);
+    reinterpret_cast<MagicCaster*>(rax)->SaveGame(reinterpret_cast<BGSSaveFormBuffer*>(rdx));
     return 1;
 }
 }   // namespace ns_SaveGameMagicCasterVisitor_operator_call

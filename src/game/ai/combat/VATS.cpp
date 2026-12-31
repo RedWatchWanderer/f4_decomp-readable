@@ -448,7 +448,7 @@ extern "C" void VATSCommand_dtor(VATSCommand* self)
     HitData_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
     RefCounted* ref = self->spAimAtObj;
     if (ref != nullptr) {
-        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
 }
 }   // namespace ns_VATSCommand_dtor

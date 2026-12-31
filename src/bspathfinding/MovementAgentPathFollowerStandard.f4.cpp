@@ -1164,7 +1164,7 @@ struct IMovementState {
     virtual void DoGetEulerAngles();
     virtual void DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
-    virtual float GetSpeed();
+    virtual float DoGetCurrentSpeed();
 };
 
 struct PathingData {
@@ -1190,7 +1190,7 @@ bool LocalFn(const PathingOwner* self, float afTime, void* arRetPoint, void* arR
     uint32_t s = self->state180;
     if ((s == 1 || s == 2 || s == 3 || s == 4 || s == 6 || s == 7 || s == 8 || s == 13 || s == 15 || s == 16 || s == 17)
         && self->path190 && self->path190->sizeA0) {
-        float d = self->GetSpeedProvider()->GetSpeed() * afTime;
+        float d = self->GetSpeedProvider()->DoGetCurrentSpeed() * afTime;
         float fnewParameter = self->dist168;
         BSPathingSolution_ComputeApproxLocationForDistance(self->path190, fnewParameter, d, fnewParameter, arRetPoint);
         res = BSPathingSolution_FindTangentOnPath(self->path190, fnewParameter, arRetDirection);
@@ -1907,7 +1907,7 @@ private:
 class IMovementParameters {
 public:
     virtual ~IMovementParameters();
-    virtual float GetPathParameter() const = 0;
+    virtual float GetMaxSpeed() const = 0;
 };
 
 struct BSPathingRequest {
@@ -1983,7 +1983,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const Pat
     }
 
     endParameter = fhalfwayParameter;
-    followPath.Init(data, data.movementData ? data.movementData->spDefaultParameters->GetPathParameter() : 0.0f,
+    followPath.Init(data, data.movementData ? data.movementData->spDefaultParameters->GetMaxSpeed() : 0.0f,
         true, fhalfwayParameter, halfwayEndCheck, false);
     shortcut.Init(data);
     activeState = &followPath;
@@ -2224,7 +2224,7 @@ public:
 class IMovementParameters {
 public:
     virtual ~IMovementParameters();
-    virtual float GetNormalizedSpeed() const;
+    virtual float GetMaxSpeed() const;
 };
 
 class BSPathingRequest {
@@ -2288,7 +2288,7 @@ void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerSt
                 actionSpeed = speed;
                 return;
             }
-            actionSpeed = request->speedParameters->GetNormalizedSpeed();
+            actionSpeed = request->speedParameters->GetMaxSpeed();
             return;
         }
     }

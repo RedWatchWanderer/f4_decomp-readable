@@ -1018,7 +1018,7 @@ struct IAIWorldLocation {
 struct TargetEntry {
     virtual void e0();
     virtual void e1();
-    virtual void Remove(IAIWorldLocation* target);
+    virtual void Destroy(IAIWorldLocation* target);
 };
 
 // The manager singleton and its table lookup.  src: traced callees
@@ -1045,7 +1045,7 @@ void BGSProcedureEscortExecState::ClearTarget()
         void* mgr = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         TargetEntry* entry = static_cast<TargetEntry*>(BSTFactoryManager_GetFactory_IAIWorldLocation(mgr, name));
         if (entry)
-            entry->Remove(t);
+            entry->Destroy(t);
     }
     target = NULL;
 }
@@ -1183,7 +1183,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -1294,7 +1294,7 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     apSaveGameBuffer->Write(fStartStopDelay);
     WaitEventTime.SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->Write(bWaitingForEscortedActors);
@@ -1519,7 +1519,7 @@ public:
     virtual void vf0b();
     virtual void vf0c();
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoReadPathingRequest(BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -1596,7 +1596,7 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
     PathingStreamLoadGame stream;
     stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest;
-    stream.Stream().ReadRequest(sprequest);
+    stream.Stream().DoReadPathingRequest(sprequest);
     spPathRequest = sprequest;
     apLoadGameBuffer->LoadDataEndian(&fStartStopDelay, sizeof(fStartStopDelay), sizeof(fStartStopDelay));
     WaitEventTime.LoadGame(apLoadGameBuffer);
@@ -2197,7 +2197,7 @@ BGSProcedureEscort::BGSProcedureEscort()
 // @f4 0x1406d1360  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -2222,7 +2222,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSm
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

@@ -18,7 +18,7 @@
 class RefObject
 {
 public:
-    virtual void* Delete(uint32_t flags);
+    virtual ~RefObject();
     volatile long refCount;         // 0x08 (low dword at +8)
 };
 
@@ -112,7 +112,7 @@ Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
                 _InterlockedIncrement(&newRef->refCount);
             ref = newRef;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->Delete(1);
+                delete old;
         }
     }
     return this;
@@ -144,7 +144,7 @@ BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_c
 
 // @f4 0x1402f7c20  shared/tesforms/objects/BGSObjectInstance.cpp:44
 struct SharedCounted {
-    virtual void unk00(int flags) = 0;
+    virtual ~SharedCounted();
 
     long refCount;
     uint32_t unkPad;
@@ -167,7 +167,7 @@ SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair
         }
         dest->owner = incoming;
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
-            previous->unk00(1);
+            delete previous;
         }
     }
     return dest;

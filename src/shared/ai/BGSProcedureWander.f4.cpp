@@ -193,11 +193,11 @@ extern bool Actor_GetCurrentPathingRequest(const Actor *self,
 class IAIWorldLocation {
   public:
     virtual ~IAIWorldLocation();
-    VF1(1) VF1(2) virtual bool IsWithin(Actor *apActor) const;
+    VF1(1) VF1(2) virtual bool IsInSameSpaceAs(Actor *apActor) const;
     VF1(4) VF1(5) VF1(6) virtual const NiPoint3 &GetLocation() const;
-    virtual TESObjectCELL *GetCell() const;
+    virtual TESObjectCELL *GetParentCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
-    virtual float GetMaxRadius() const;
+    virtual float GetOuterBoundRadius() const;
     virtual float GetRadius() const;
     VF1(12) VF1(13) VF1(14) VF1(15) VF1(16) VF1(17) VF1(18) virtual bool IsValid() const;
 };
@@ -312,14 +312,14 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
         return;
     }
     if (!bPathing) {
-        if (!pLocation->IsWithin(ractor)) {
+        if (!pLocation->IsInSameSpaceAs(ractor)) {
             if (BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
                 return;
             ScopedMemoryTag tag;
             spPathRequest = new PathingRequest;
             {
                 BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> request(spPathRequest);
-                Actor_BuildRequest_TESObjectCELL(ractor, request, pLocation->GetLocation(), pLocation->GetCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, request, pLocation->GetLocation(), pLocation->GetParentCell(),
                               pLocation->GetWorldSpace(), pLocation->GetRadius(), 0, false);
             }
             spPathRequest->SetRadiusMode(false);
@@ -389,7 +389,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
             BSPathingLocation_operator_assign(&spRequest->MinDistLoc, *Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &location, ractor));
             BSPathingLocation_dtor(&location);
         }
-        spRequest->fMaxDistance = pLocation->GetMaxRadius();
+        spRequest->fMaxDistance = pLocation->GetOuterBoundRadius();
         if (FramesWaitedForSuccess > iFramesBetweenClosePointRequests_uValue_str) {
             if (Actor_AvoidsRoads(ractor)) {
                 spRequest->bPreferredTrisOnly = false;

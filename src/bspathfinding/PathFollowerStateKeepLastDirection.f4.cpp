@@ -119,7 +119,7 @@ struct PathFollowerStateUpdateData {
 struct MovementTweenerAgentOutputData;
 struct ICheckEndReachedFunctor {
     virtual ~ICheckEndReachedFunctor();
-    virtual bool UnknownVirtual08(const PathFollowerStateUpdateData&) const;
+    virtual bool IsEndReached(const PathFollowerStateUpdateData&) const;
 };
 
 class MovementVector {
@@ -198,7 +198,7 @@ IPathFollowerState::PATH_FOLLOWER_STATE_RESULT PathFollowerStateKeepLastDirectio
         };
         arReturnPlannerData.spParameters = parameters;
     }
-    return pCheckEndReachedFunctor && pCheckEndReachedFunctor->UnknownVirtual08(arData)
+    return pCheckEndReachedFunctor && pCheckEndReachedFunctor->IsEndReached(arData)
         ? static_cast<PATH_FOLLOWER_STATE_RESULT>(1)
         : static_cast<PATH_FOLLOWER_STATE_RESULT>(0);
 }

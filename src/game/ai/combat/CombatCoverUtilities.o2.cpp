@@ -2395,7 +2395,7 @@ unsigned int CombatCoverSearchData::QVeryLowCoverHeight() {
 // @f4 0x141020c40  game/ai/combat/CombatPath.inl:112
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover {
 struct BSPathingRequest {
-    virtual void Destroy(int);
+    virtual ~BSPathingRequest();
     volatile long refCount;
 };
 struct SmartPtr {
@@ -2406,7 +2406,7 @@ struct SmartPtr {
     ~SmartPtr() {
         BSPathingRequest* r = ptr;
         if (r && _InterlockedDecrement(&r->refCount) == 0) {
-            r->Destroy(1);
+            delete r;
         }
     }
 };
@@ -2682,7 +2682,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, uint64_
 // @f4 0x141020fb0  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover {
 struct CombatPathingRequest {
-    virtual void* DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -2717,7 +2717,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -3644,10 +3644,7 @@ extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyF
                 }
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pgoalPolicy) + 8) = nw;
                 if (old != nullptr) {
-                    if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(old)->refCount) == 0) {
-                        void** vtbl = *reinterpret_cast<void***>(old);
-                        reinterpret_cast<void(*)(void*)>(vtbl[1])(old);
-                    }
+                    reinterpret_cast<NiRefObject*>(old)->DecRefCount();
                 }
             }
         }
@@ -3743,7 +3740,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Check(void* owner);  // 0x48
+    virtual bool StartSearch(void* owner);  // 0x48
 };
 
 struct Owner
@@ -3762,7 +3759,7 @@ struct Owner
 bool Owner::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel()
 {
     bool result = flagged != 0;
-    if (!result && checker->Check(this))
+    if (!result && checker->StartSearch(this))
     {
         CombatCoverSearchResult* s = inner->pCoverSearchResult;
         if (s)
@@ -3818,7 +3815,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Check(void* owner);  // 0x48
+    virtual bool StartSearch(void* owner);  // 0x48
 };
 
 struct Owner
@@ -3838,7 +3835,7 @@ struct Owner
 bool Owner::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard()
 {
     bool result = flagged != 0;
-    if (!result && checker->Check(this))
+    if (!result && checker->StartSearch(this))
     {
         CombatCoverSearchResult* s = inner->pCoverSearchResult;
         if (s)
@@ -4077,7 +4074,7 @@ struct BSPathingStreamWrite {
     virtual void vf18();
     virtual void vf20();
     virtual void vf28();
-    virtual void DoWrite(uint16_t value);
+    virtual bool DoWrite(uint16_t value);
     virtual void vf38();
     virtual void vf40();
     virtual void vf48();

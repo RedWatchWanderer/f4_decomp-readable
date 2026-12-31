@@ -335,7 +335,7 @@ struct BSPathingStreamRead {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // Passes the record's three 16-bit values through the stream's seventh virtual function, one after the other.
@@ -2435,7 +2435,7 @@ struct BSPathingStreamRead {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // Passes the three 16-bit values through the stream's seventh virtual function; answers true.
@@ -2597,7 +2597,7 @@ struct BSPathingStreamWrite {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void DoWrite(uint16_t value);
+    virtual bool DoWrite(uint16_t value);
 };
 
 // Sends each of the three 16-bit values through the stream's seventh virtual function; answers true.

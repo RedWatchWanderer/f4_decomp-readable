@@ -151,7 +151,7 @@ public:
   virtual ~IMovementControllerRegisterInterface();
   virtual void RegisterInterface();
   virtual void UnregisterInterface();
-  virtual IMovementQueryState *GetInterfaceByName(const BSFixedString &name);
+  virtual IMovementQueryState *GetInterface(const BSFixedString &name);
 };
 extern const BSFixedString IMovementQueryState_TypeString;
 
@@ -216,7 +216,7 @@ PathFollowerStateTurnToAngle::Update(const PathFollowerStateUpdateData &arData,
                                      MovementTweenerAgentOutputData &) {
   PATH_FOLLOWER_STATE_RESULT result = PFSR_CONTINUE;
   IMovementQueryState *pInterface = arData.pRegisterInterface
-      ? arData.pRegisterInterface->GetInterfaceByName(IMovementQueryState_TypeString) : 0;
+      ? arData.pRegisterInterface->GetInterface(IMovementQueryState_TypeString) : 0;
   if ((pInterface && !pInterface->IsFaceTargetDone()) || FaceTarget.IsWithinTolerance(arData.rMovementState))
     result = PFSR_FINISHED;
   else {

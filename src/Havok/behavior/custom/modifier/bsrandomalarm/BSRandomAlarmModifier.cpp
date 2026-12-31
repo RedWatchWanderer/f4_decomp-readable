@@ -360,7 +360,7 @@ public:
     virtual void Unknown00();   // +0x00
     virtual void Unknown08();   // +0x08
     virtual void getClassType();   // +0x10
-    virtual void Destroy();     // +0x18 releases the object when the last reference goes
+    virtual void deleteThisReferencedObject();     // +0x18 releases the object when the last reference goes
 
     union RefCountWord {
         uint32_t value;                 // +0x08 the whole word the atomics compare and swap
@@ -397,7 +397,7 @@ void BSRandomAlarmModifier_dtor(BSRandomAlarmModifier* owner)
             } while (_InterlockedCompareExchange((long*)&child->refCount.value,
                                                  (long)newValue, (long)oldValue) != (long)oldValue);
             if ((uint16_t)newValue == 0)
-                child->Destroy();
+                child->deleteThisReferencedObject();
         }
     }
     owner->m_alarmEvent_m_payload = nullptr;

@@ -159,7 +159,7 @@ struct MovementControllerAI {
     virtual void unk00();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementSetGoal* GetEvent(const BSFixedString* name);
+    virtual IMovementSetGoal* GetInterface(const BSFixedString* name);
 };
 
 struct PlayerCharacterAccess {
@@ -246,7 +246,6 @@ bool Actor::InitiateProceduralFlightCrashLanding()
         TESObjectCELL_GetWorldXandY(pcurrentCell, dest.x, dest.y);
     TES_GetLandHeight(tes_2, dest, dest.z);
 
-    typedef void (*ActorV7D0Fn)(Actor*, TESPackage_Access*, bool, bool, bool);
     reinterpret_cast<Actor*>(this)->StopCombat();
     AIProcess_SetIgnoringCombat(pprocess, true);
 
@@ -266,7 +265,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
                 TESPackage_SetMaxSpeed(package, iFlyLandingPreferredSpeed_uValue_str);
                 package->unkC0 = 0x2f;
                 AIProcess_ComputeLastTimeProcessed(reinterpret_cast<AIProcess_Access*>(pCurrentProcess));
-                reinterpret_cast<ActorV7D0Fn>((*reinterpret_cast<void***>(this))[0x7d0 / 8])(this, package, true, true, false);
+                reinterpret_cast<Actor*>(this)->PutCreatedPackage(reinterpret_cast< ::TESPackage*>(package), true, true, false);
                 SmartPtrRef<BSPathingRequest> currReq;
                 ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(this), &currReq);
                 if (currReq.pPtr && currReq.pPtr->GetKind() == PathingRequestFlyLand_GetClassType())
@@ -342,7 +341,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
     pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc4, locDest), NiPoint3::ZERO);
 
     MovementControllerAI* evSrc = reinterpret_cast<MovementControllerAI*>(spMovementController.pPtr);
-    IMovementSetGoal* ev = evSrc->GetEvent(&IMovementSetGoal_TypeString);
+    IMovementSetGoal* ev = evSrc->GetInterface(&IMovementSetGoal_TypeString);
     if (ev)
         ev->SetPath(&sppath, &sprequest);
 

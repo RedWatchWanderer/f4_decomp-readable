@@ -1629,8 +1629,8 @@ struct HUDActionPointData : HUDDataBase {
 class ActorValueInfo;
 struct ActorValueOwner {
   virtual ~ActorValueOwner();
-  virtual float current(const ActorValueInfo &);
-  virtual float maximum(const ActorValueInfo &);
+  virtual float GetActorValue(const ActorValueInfo &);
+  virtual float GetPermanentActorValue(const ActorValueInfo &);
 };
 class Actor {
 public:
@@ -1682,9 +1682,9 @@ void VatsMenuObj::RefreshActionPointMeter() {
   HUDActionPointData *phudData = storage ? new (storage) HUDActionPointData : 0;
   HUDActionPointData *message = phudData;
   Actor *player = pPlayer_2;
-  float maxAP = player->values.maximum(Actor_GetActionCostActorValue(player));
+  float maxAP = player->values.GetPermanentActorValue(Actor_GetActionCostActorValue(player));
   player = pPlayer_2;
-  float ap = player->values.current(Actor_GetActionCostActorValue(player));
+  float ap = player->values.GetActorValue(Actor_GetActionCostActorValue(player));
   if (maxAP > 0) {
     if (eStateIndex != 5) {
       for (unsigned i = 0; i < QueuedActions.count.size; ++i) {

@@ -820,7 +820,7 @@ bool AnimationSystemUtils::GetRootBehaviorFilenameFromProject(const char* apRoot
 namespace ns_AnimationSystemUtils_IsActiveGraphInTransition {
 struct BSAnimationGraphManager
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~BSAnimationGraphManager();
     volatile long refCount;     // 0x08
 };
 
@@ -831,7 +831,7 @@ struct Ref
     {
         BSAnimationGraphManager* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
-            p->Destroy(1);
+            delete p;
     }
 
     BSAnimationGraphManager* ptr;
@@ -851,7 +851,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(BSAnimationGraphManager** out);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** out);
 };
 
 class TESObjectREFR
@@ -867,7 +867,7 @@ uint8_t TESObjectREFR::AnimationSystemUtils_IsActiveGraphInTransition()
 {
     uint8_t result = 0;
     Ref spmanager;
-    if (source.Get(&spmanager.ptr))
+    if (source.GetAnimationGraphManagerImpl(&spmanager.ptr))
     {
         Functor myhkbVisitor;
         uint8_t flag = result;

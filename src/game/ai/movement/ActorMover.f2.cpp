@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "types/ActorMover.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x140f1f0d0  game/ai/movement/ActorMover.cpp:175
 struct Object2;
@@ -18,10 +19,10 @@ struct Object2
 
 struct Object3
 {
-    virtual void Release(int flag);
+    virtual ~Object3();
     virtual void unk1();
     virtual void unk2();
-    virtual Object4* GetPath(void* request);
+    virtual Object4* GetInterface(void* request);
     int32_t refCount;
 };
 
@@ -101,14 +102,14 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
         _InterlockedIncrement((long*)&controller->ptr->refCount);
         if (movement2 != 0)
         {
-            Object4* pathObj = movement->GetPath(&IMovementSetGoal_TypeString);
+            Object4* pathObj = movement->GetInterface(&IMovementSetGoal_TypeString);
             if (pathObj != 0)
             {
                 result = pathObj->SetGoal(&sprequest);
             }
             if (_InterlockedDecrement((long*)&movement->refCount) == 0)
             {
-                movement->Release(1);
+                delete movement;
             }
         }
     }
@@ -253,8 +254,7 @@ void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> controller(pActor->QMovementControllerNPC());
     if (controller.ptr)
     {
-        void** vt = *(void***)controller.ptr;
-        void* result = ((void* (*)(void*, const void*))vt[3])(controller.ptr, IMovementSetState_TypeString);
+        void* result = ((::MovementControllerNPC *)controller.ptr)->GetInterface(*(const BSFixedString *)IMovementSetState_TypeString);
         if (result)
         {
             LookAtTargetParams params = {

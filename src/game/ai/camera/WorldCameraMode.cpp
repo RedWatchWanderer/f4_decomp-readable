@@ -1062,7 +1062,7 @@ void BGSTerrainManager_RestoreCullState(BGSTerrainManager*);
 
 static inline void CullNode(void* node)
 {
-    ((NiAVObject *)node)->SetAppCulled(false);
+    (*(void (__fastcall **)(void*, int))(*(uintptr_t*)node + 0x168))(node, 0);
 }
 
 void WorldCameraMode::ReturnWorldToNormal()

@@ -774,7 +774,7 @@ public:
     virtual void RestoreDirectionRepeatRates();
     virtual void SetDeviceLight();
     virtual void ResetDeviceLight();
-    virtual bool IsEnabled() const;
+    virtual bool IsRemoteController() const;
 };
 
 
@@ -797,7 +797,7 @@ void atexit_UserEvents_QZoomIn_ZoomInStr();
 // src: PC_PDB_2019 0x140b94eb0
 void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
 {
-    bool bIsRemoteControl = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsEnabled();
+    bool bIsRemoteControl = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsRemoteController();
     if (!(UserEvents_QSelect_local_static_guard & 1))
     {
         UserEvents_QSelect_local_static_guard |= 1;

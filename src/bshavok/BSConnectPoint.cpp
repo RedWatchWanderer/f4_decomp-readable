@@ -737,7 +737,7 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
 namespace ns_BSConnectPoint_Parent_LoadBinary {
 struct NiBinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual __int64 Read(void* dst, unsigned __int64 size);
+    virtual __int64 DoRead(void* dst, unsigned __int64 size);
     __int64 m_uiAbsoluteCurrentPos;
 };
 struct NiStream {
@@ -758,7 +758,7 @@ void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
         NiBinaryStream* in = arStream.input;
-        in->m_uiAbsoluteCurrentPos += in->Read(&value, 4);
+        in->m_uiAbsoluteCurrentPos += in->DoRead(&value, 4);
         arStream.LoadCStringAsFixedString(&link1);
     } else {
         arStream.LoadCStringAsFixedString(&link1);
@@ -766,7 +766,7 @@ void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& arStream) {
         a.NiQuaternion_LoadBinary(&arStream);
         b.NiPoint3_LoadBinary(&arStream);
         NiBinaryStream* in = arStream.input;
-        in->m_uiAbsoluteCurrentPos += in->Read(&value, 4);
+        in->m_uiAbsoluteCurrentPos += in->DoRead(&value, 4);
     }
 }
 }   // namespace ns_BSConnectPoint_Parent_LoadBinary
@@ -2687,7 +2687,7 @@ struct Object7
 struct NiCollisionObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -2726,7 +2726,7 @@ struct NiCollisionObject
     virtual void vf37();
     virtual void vf38();
     virtual void vf39();
-    virtual void vf40(void*);
+    virtual void SetSceneGraphObject(void*);
     int m_uiRefCount;
     uint8_t padc[0x4];
     void* m_pkSceneObject;
@@ -2770,14 +2770,14 @@ int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, Object3* apColO
                 long count0 = _InterlockedDecrement((long*)((uint8_t*)value8 + 8));
                 if (count0 == 0)
                 {
-                    value8->vf1();
+                    value8->DeleteThis();
                 }
             }
             value10 = value7;
         }
         if (value10->m100 != 0 && value10->m100->m_pkSceneObject != value10)
         {
-            value10->m100->vf40(value10);
+            value10->m100->SetSceneGraphObject(value10);
         }
         ++apArg1->m8->m0;
     }
@@ -3083,7 +3083,7 @@ public:
     virtual void vfn_28();
     virtual void vfn_30();
     virtual void vfn_38();
-    virtual NiNode* IsGeometry();
+    virtual NiNode* GetAsNiNode();
 };
 
 template <class T>
@@ -3122,7 +3122,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(void const*) const
     for (unsigned int uicurChild = 0; res == BSContainer::CONTINUE && uicurChild < m_kChildren.m_usESize; ++uicurChild) {
         NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
         if (pchild) {
-            if (pchild->IsGeometry()) {
+            if (pchild->GetAsNiNode()) {
                 pchild->RemoveExtraData(BSConnectPoint_ChildOrigin_TagS);
             }
         }
@@ -5424,7 +5424,7 @@ uint64_t BSTScatterTableBase_dtor_BSFlattenedBoneRef(uint64_t);
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
@@ -5517,7 +5517,7 @@ struct NiAVObject
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -5544,7 +5544,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(Object* apArg
         NiRefObject* value2 = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

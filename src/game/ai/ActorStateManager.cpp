@@ -102,7 +102,7 @@ public:
 	virtual void V32();
 	virtual void V33();
 	virtual void V34();
-	virtual void V35(unsigned int);
+	virtual bool DoSetSitSleepState(unsigned int);
 	char data[0x1d0];
 };
 
@@ -130,7 +130,7 @@ void ActorStateManger_SetSitSleepState(Object* apThis, unsigned int auiArg1)
 	return;
 	}
 	}
-	apThis->k128.V35((unsigned int)auiArg1);
+	apThis->k128.DoSetSitSleepState((unsigned int)auiArg1);
 	}
 }
 
@@ -601,7 +601,7 @@ namespace ns_ActorStateManager_lambda_90ece5ea_operator_call {
 class TBO_InstanceData
 {
 public:
-    virtual void DeleteThis(uint32_t flags);  // 00
+    virtual ~TBO_InstanceData();  // 00
 
     long uiRefCount;                       // 08
 };
@@ -709,7 +709,7 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
             *self->result = allowed > args->limit->amount;
             TBO_InstanceData* object = ammoInstance.spInstanceData;
             if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-                object->DeleteThis(1);
+                delete object;
         }
     }
     else

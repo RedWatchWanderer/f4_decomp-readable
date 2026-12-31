@@ -92,19 +92,19 @@ class IMovementMotionDrivenControl {
 public:
     virtual void V0(); virtual void SetAnimationDriven(); virtual void SetMotionDriven(); virtual void SetAnimationDrivenAllowRotation();
     virtual void GetMotionDriven(); virtual void GetAnimationDriven(); virtual void GetAllowRotation(); virtual void GetGraphDriven();
-    virtual void SetAnimationDrivenMotionFeedbackAllowed(uint32_t arg);
+    virtual void Reset(uint32_t arg);
 };
 
 class IMovementControllerRegisterInterface {
 public:
     virtual void V0(); virtual void RegisterInterface(); virtual void V2();
-    virtual IMovementMotionDrivenControl* Find(void* key);
+    virtual IMovementMotionDrivenControl* GetInterface(void* key);
 };
 
 class IMovementState {
 public:
     virtual void V0();
-    virtual uint32_t GetFormID();
+    virtual uint32_t DoGetNumericID();
 };
 
 extern "C" char IMovementMotionDrivenControl_TypeString[];
@@ -123,13 +123,13 @@ struct MovementHandlerAgentGraphDrivenAnimationDriven {
 void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(MovementHandlerAgentGraphDrivenAnimationDriven* self) {
     self->state20 = 0;
     if (self->container28) {
-        IMovementMotionDrivenControl* pmotionControl = self->container28->Find(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* pmotionControl = self->container28->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
-            pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(0);
+            pmotionControl->Reset(0);
             self->state20 = 1;
         }
     }
-    uint32_t formId = self->provider->GetFormID();
+    uint32_t formId = self->provider->DoGetNumericID();
     TESForm* prefrForm = TESForm::GetFormByNumericID(formId);
     TESObjectREFR* prefr = nullptr;
     self->handle30 = (prefrForm && (prefr = prefrForm->IsReference()) != nullptr)
@@ -153,7 +153,7 @@ public:
     virtual void GetAnimationDriven();
     virtual void GetAllowRotation();
     virtual void GetGraphDriven();
-    virtual void SetAnimationDrivenMotionFeedbackAllowed(bool active);
+    virtual void SetActive(bool active);
 };
 
 class IMovementControllerRegisterInterface {
@@ -161,7 +161,7 @@ public:
     virtual void Slot0();
     virtual void RegisterInterface();
     virtual void Slot2();
-    virtual IMovementMotionDrivenControl* FindControl(const AnimationEventName* name);
+    virtual IMovementMotionDrivenControl* GetInterface(const AnimationEventName* name);
 };
 
 struct MovementHandlerAgentGraphDrivenAnimationDriven {
@@ -174,9 +174,9 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(MovementHandlerAg
 {
     if (handler->mode == 1) {
         if (handler->graph) {
-            IMovementMotionDrivenControl* pmotionControl = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
+            IMovementMotionDrivenControl* pmotionControl = handler->graph->GetInterface(&IMovementMotionDrivenControl_TypeString);
             if (pmotionControl)
-                pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
+                pmotionControl->SetActive(true);
         }
     }
     handler->mode = 0;
@@ -311,7 +311,7 @@ public:
     virtual void GetAnimationDriven();
     virtual void GetAllowRotation();
     virtual void GetGraphDriven();
-    virtual void SetAnimationDrivenMotionFeedbackAllowed(bool abEnabled);
+    virtual void SetEnabled(bool abEnabled);
 };
 
 // Where a movement agent registers with its controller.  src: RTTI (IMovementControllerRegisterInterface)
@@ -320,7 +320,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unknown10();
-    virtual IMovementMotionDrivenControl* QueryInterface(const Unknown_InterfaceID& arID);
+    virtual IMovementMotionDrivenControl* GetInterface(const Unknown_InterfaceID& arID);
 };
 
 
@@ -374,9 +374,9 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::LoadGame(BSPathingStreamRea
 {
     State.Read(arStream);
     if (State.eTransitionState != 1 && pRegisterInterface) {
-        IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
-            pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
+            pmotionControl->SetEnabled(true);
         }
     }
 }
@@ -484,14 +484,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

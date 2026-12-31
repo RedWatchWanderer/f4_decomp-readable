@@ -1115,7 +1115,7 @@ namespace ns_WorkbenchMenuBase_SendAlchemyTutorialEvent {
 class WorkbenchCondition {
 public:
     virtual void UnusedVirtual();
-    virtual bool Matches(TESForm* apForm, TBO_InstanceData* apInstanceData);
+    virtual bool HasKeyword(TESForm* apForm, TBO_InstanceData* apInstanceData);
 };
 
 class TESObjectREFR {
@@ -1183,7 +1183,7 @@ static bool HasWorkbenchKeyword(WorkbenchMenuBase* apMenu, TESForm* apForm)
     TESObjectREFR* ref = apMenu->spWorkbenchRef;
     WorkbenchCondition* cond = &ref->condition;
     TBO_InstanceData* data = ref->extraDataList->GetInstanceData();
-    return cond->Matches(apForm, data);
+    return cond->HasKeyword(apForm, data);
 }
 
 void WorkbenchMenuBase::SendAlchemyTutorialEvent(bool abEntering)

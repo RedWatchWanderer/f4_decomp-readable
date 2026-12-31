@@ -43,7 +43,7 @@ public:
     virtual void blockAlloc();
     virtual void slot10();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int numBytes);
+    virtual void bufFree(void* p, int numBytes);
 };
 
 // The allocator object itself, declared as raw storage and viewed as an allocator interface.
@@ -63,7 +63,7 @@ void cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel(MinMaxLevelArray* p)
     if (p->m_capacityAndFlags >= 0)
     {
         hkMemoryAllocator& allocator = *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        allocator.blockFree(p->m_data, (p->m_capacityAndFlags & 0x3fffffff) * 4);
+        allocator.bufFree(p->m_data, (p->m_capacityAndFlags & 0x3fffffff) * 4);
     }
     p->m_data = 0;
     p->m_capacityAndFlags = (int)0x80000000;
@@ -151,7 +151,7 @@ extern "C" void hknpMinMaxQuadTree_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -163,7 +163,7 @@ void* target(void* self, uint32_t flags) {
     hknpMinMaxQuadTree_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x30);
+        tls->alloc58->blockFree(self, 0x30);
     }
     return self;
 }

@@ -813,7 +813,7 @@ struct DrawingContext
 struct PackedShape
 {
     virtual void vf0();
-    virtual unsigned char IsEmpty();
+    virtual bool IsEmpty();
     virtual void vf2();
     virtual int GetStrokeStyleCount();
     uint8_t pad8[0x8];
@@ -2268,7 +2268,7 @@ namespace ns_Scaleform_GFx_DrawingContext_IsEmpty {
 struct PackedShape
 {
     virtual void unknown000() = 0;
-    virtual bool unknown008() = 0;
+    virtual bool IsEmpty() = 0;
 };
 
 struct DrawingContext
@@ -2283,7 +2283,7 @@ bool DrawingContext::IsEmpty() const
     PackedShape* iface = unknown038;
     if (iface != NULL)
     {
-        if (!iface->unknown008())
+        if (!iface->IsEmpty())
             return false;
     }
     return true;

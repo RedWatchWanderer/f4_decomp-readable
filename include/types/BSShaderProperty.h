@@ -125,7 +125,7 @@ public:
     virtual void SetMaterialAlpha(float);
     virtual float QMaterialAlpha() const;
     virtual const BSFixedString &GetRootName() const;
-    virtual void ForEachTexture();
+    virtual int ForEachTexture(void *);   // BSShaderProperty::ForEachVisitor &
     virtual int QShader() const;
     virtual void ClearUnusedMaterialValues();
     virtual BSShaderProperty *ClarifyShader(BSGeometry *, bool, bool);
@@ -138,8 +138,6 @@ public:
     virtual void DoClearRenderPasses();
     virtual const NiRTTI *GetRTTI() const;
     virtual NiObject *CreateClone(NiCloningProcess &);
-    void CopyMembers(BSShaderProperty *, NiCloningProcess &);
-    void LoadBinary(NiStream &, BSShaderMaterial *);
     virtual void LoadBinary(NiStream &);
     virtual void LinkObject(NiStream &);
     virtual bool RegisterStreamables(NiStream &);
@@ -147,6 +145,8 @@ public:
     virtual bool IsEqual(NiObject *);
     virtual void PostLinkObject(NiStream &);
     virtual bool SetupGeometry(BSGeometry *);
+    void CopyMembers(BSShaderProperty *, NiCloningProcess &);
+    void LoadBinary(NiStream &, BSShaderMaterial *);
     void *GetDebugRenderPasses(BSGeometry *, unsigned int);
     bool GetFlag(unsigned int) const;
     void SetFlag(unsigned int, bool);

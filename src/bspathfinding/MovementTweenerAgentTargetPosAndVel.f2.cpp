@@ -49,21 +49,21 @@ struct MovementStateQueries {
     virtual ~MovementStateQueries();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual void GetLocation(NiPoint3 &arLocation) const;
-    virtual void GetEulerAngles(NiPoint3 &arAngles) const;
+    virtual void DoGetLocation(NiPoint3 &arLocation) const;
+    virtual void DoGetEulerAngles(NiPoint3 &arAngles) const;
 };
 class IMovementQueryState {
   public:
     virtual void unresolved_vfunc_0();
-    virtual const BSPathingFaceTarget *QFaceTarget() const;
-    virtual bool CanIgnoreFaceTarget() const;
+    virtual const BSPathingFaceTarget *GetFaceTarget() const;
+    virtual bool IsFaceTargetDone() const;
 };
 class IMovementControllerRegisterInterface {
   public:
     virtual void unresolved_vfunc_0();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual IMovementQueryState *QueryInterface(const void *apID) const;
+    virtual IMovementQueryState *GetInterface(const void *apID) const;
 };
 struct MovementHandlerOutputDataSmallDelta {
     NiPoint3 translation, rotation, velocity, angularVelocity;
@@ -122,14 +122,14 @@ void MovementTweenerAgentTargetPosAndVel::Update(
     NiPoint3 worldOutVel(NiPoint3::ZERO);
     NiPoint3 worldOutRotVel(NiPoint3::ZERO);
     NiPoint3 currentLocation;
-    reinterpret_cast<const MovementStateQueries *>(pMovementState)->GetLocation(currentLocation);
+    reinterpret_cast<const MovementStateQueries *>(pMovementState)->DoGetLocation(currentLocation);
     NiPoint3 currentEuler;
-    reinterpret_cast<const MovementStateQueries *>(pMovementState)->GetEulerAngles(currentEuler);
+    reinterpret_cast<const MovementStateQueries *>(pMovementState)->DoGetEulerAngles(currentEuler);
     if (UpdateToFaceTarget && pRegisterInterface) {
         IMovementQueryState *pqueryState =
-            pRegisterInterface->QueryInterface(IMovementQueryState_TypeString);
-        if (pqueryState && !pqueryState->CanIgnoreFaceTarget()) {
-            const BSPathingFaceTarget *faceTarget = pqueryState->QFaceTarget();
+            pRegisterInterface->GetInterface(IMovementQueryState_TypeString);
+        if (pqueryState && !pqueryState->IsFaceTargetDone()) {
+            const BSPathingFaceTarget *faceTarget = pqueryState->GetFaceTarget();
             faceTarget->ComputeTargetAngle(*pMovementState, GoalRotation);
         }
     }

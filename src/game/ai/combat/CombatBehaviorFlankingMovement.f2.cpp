@@ -6972,8 +6972,8 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool BeginSearch(FlankTunnelSearch*);
-    virtual bool AcceptResult(FlankTunnelSearch*);
+    virtual bool StartSearch(FlankTunnelSearch*);
+    virtual bool FinishSearch(FlankTunnelSearch*);
 
     uint64_t : 64, : 64, : 64, : 64, : 64, : 64;
     uint16_t : 16;
@@ -7063,7 +7063,7 @@ SearchResult FlankTunnelSearch::UpdatePath()
         CombatNavmeshSearch_SetupSearch(this);
         bool hasSearch = activeSearch != nullptr;
         if (!hasSearch)
-            hasSearch = policy->BeginSearch(this);
+            hasSearch = policy->StartSearch(this);
         if (hasSearch)
         {
             bool collected = AStarSearch_Search_CombatNavmeshSearchNode(this, route, routeLinks, (policy->searchFlags & 1) != 0);
@@ -7135,7 +7135,7 @@ SearchResult FlankTunnelSearch::UpdatePath()
 
     if (result != SearchPending)
     {
-        if (!policy->AcceptResult(this))
+        if (!policy->FinishSearch(this))
             result = SearchFailed;
         CombatPathingRequest* nextPolicy = nextSearch->policy;
         nextPolicy->Start_Location_uiClientData &= 0xfc;
@@ -7282,8 +7282,8 @@ public:
     virtual void vfn30();                      // +0x30
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
-    virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
-    virtual bool CheckSearchCompleted(CombatNavmeshSearch* search); // +0x50
+    virtual bool StartSearch(CombatNavmeshSearch* search);   // +0x48
+    virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
@@ -7380,7 +7380,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlan
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
-            bStarted = spRequest->CheckSearchStarted(this);
+            bStarted = spRequest->StartSearch(this);
         }
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
@@ -7420,7 +7420,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlan
     }
 
     if (eState != STATE_SEARCHING) {
-        if (!spRequest->CheckSearchCompleted(this)) {
+        if (!spRequest->FinishSearch(this)) {
             eState = STATE_FAILED;
         }
         DistractStateData* pState = this->pHelper->pState;

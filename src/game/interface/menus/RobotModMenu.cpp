@@ -56,6 +56,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/Inventory3DManager.h"
 #include "types/RobotModMenu.h"
 
 // @f4 0x140ba9f90  bsmain/BSQueuedResourceCollection.h:216
@@ -561,7 +562,7 @@ class RobotModMenu;
 class NiRefObject {
 public:
     virtual ~NiRefObject();
-    virtual void Free();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -579,7 +580,7 @@ inline void ReleaseRefLite(TESObjectREFR* ref) {
     NiRefObject* h = &ref->refHeader;
     long old = _InterlockedExchangeAdd(&h->m_uiRefCount, -1);
     if (((old - 1) & 0x3ff) == 0) {
-        h->Free();
+        h->DeleteThis();
     }
 }
 
@@ -835,7 +836,7 @@ void RobotModMenu_HandleEvent(char* self, void* apEvent)
 {
     BuildABot_InputHandler_HandleEvent(BuildABot_inputHandler_at_10);
     char* value2 = *reinterpret_cast<char**>((self + 0x100));
-    (*reinterpret_cast<void (***)(char*, void*)>((self + 0x100)))[6]((self + 0x100), apEvent);
+    reinterpret_cast<Inventory3DManager*>(self + 0x100)->HandleEvent(reinterpret_cast<const ::MouseMoveEvent*>(apEvent));
 }
 
 // @f4 0x140badac0  game/interface/menus/RobotModMenu.cpp:616
@@ -2521,7 +2522,7 @@ struct RobotModMenu {
     virtual void s66();
     virtual void s67();
     virtual void s68();
-    virtual unsigned char ShouldShowModSlot(__int64);
+    virtual bool ShouldShowModSlot(__int64);
 };
 
 __int64 BGSKeyword_GetDisplayName(__int64);

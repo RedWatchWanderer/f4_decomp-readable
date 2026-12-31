@@ -69,7 +69,7 @@ class ImageSpaceEffectParam
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~ImageSpaceEffectParam();
 };
 
 class Type3_8
@@ -88,7 +88,7 @@ void ImageSpaceEffectBlurCS_dtor(ImageSpaceEffectBlurCS* apThis)
 	ImageSpaceEffectParam* v0 = apThis->pEffectParamList_m_pBase->p0;
 	if (v0)
 	{
-	v0->V0(1);
+	delete v0;
 	if (0 >= apThis->pEffectParamList_m_usSize)
 	{
 	apThis->pEffectParamList_m_usSize = 1;

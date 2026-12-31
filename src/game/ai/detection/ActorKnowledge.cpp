@@ -23,7 +23,6 @@
 #include "AITimeStamp.h"
 #include "types/ActorKnowledge.h"
 #include "enums/BSContainer.h"
-#include "types/DetectionState.h"
 
 // @f4 0x140f5d120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
@@ -1031,7 +1030,7 @@ extern "C" void ActorKnowledge_dtor(ActorKnowledge* self)
     BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(self) + 0x30);
     NiRefObject* ref = self->spDetectionState;
     if (ref != nullptr) {
-        reinterpret_cast<DetectionState*>(ref)->DecRefCount();
+        reinterpret_cast< ::NiRefObject*>(ref)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1092,7 +1091,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_ActorKnowledge_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<ActorKnowledge*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -1120,7 +1119,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_DetectionListener_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<DetectionListener*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

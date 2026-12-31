@@ -459,7 +459,7 @@ public:
         if (pPtr)
         {
             if (!_InterlockedDecrement(&pPtr->iRefCount))
-                pPtr->DeleteThis(1);
+                delete pPtr;
         }
     }
     T* get() const { return pPtr; }
@@ -473,7 +473,7 @@ public:
                 _InterlockedIncrement(&pobject->iRefCount);
             pPtr = pobject;
             if (pprevious && !_InterlockedDecrement(&pprevious->iRefCount))
-                pprevious->DeleteThis(1);
+                delete pprevious;
         }
         return *this;
     }
@@ -485,7 +485,7 @@ public:
 class ActiveEffect
 {
 public:
-    virtual void* DeleteThis(unsigned int auiFlags);   // Q14: slot 0, the deleting destructor called by address
+    virtual ~ActiveEffect();   // Q14: slot 0, the deleting destructor called by address
 
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     void DecRef()
@@ -1125,7 +1125,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk32();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
 };
 
 class ObjectRefHandle
@@ -1238,7 +1238,7 @@ void GameScript::HandlePolicy::GetInventoryObjOrFormFromHandle(uint64_t ahCObj, 
     {
         uint16_t index = static_cast<uint16_t>(ahCObj >> 32);
         TESForm* found = TESForm_GetFormByNumericID(static_cast<uint32_t>(ahCObj));
-        TESObjectREFR* reference = found ? found->AsReference() : 0;
+        TESObjectREFR* reference = found ? found->IsReference() : 0;
         arpContainer = reference;
         if (reference)
             arusUniqueID = index;
@@ -1246,7 +1246,7 @@ void GameScript::HandlePolicy::GetInventoryObjOrFormFromHandle(uint64_t ahCObj, 
     }
     TESForm* handleObject = GetObjectForHandle(0, ahCObj);
     arpForm = handleObject;
-    TESObjectREFR* reference = handleObject ? handleObject->AsReference() : 0;
+    TESObjectREFR* reference = handleObject ? handleObject->IsReference() : 0;
     ObjectRefHandle ownerHandle = reference ? ObjectRefHandle(reference->extraList->GetContainerReferenceHandle()) : BSUntypedPointerHandle_21_5_hNull;
     ReferencePointer spcontainer(ResolveHandle(ownerHandle));
     if (spcontainer.object && reference)

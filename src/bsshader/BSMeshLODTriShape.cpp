@@ -37,7 +37,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t size);  // slot 5
+    virtual size_t DoRead(void* buffer, size_t size);  // slot 5
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 struct NiStream {
@@ -55,7 +55,7 @@ void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream& kStream)
 {
     BSTriShape_LoadBinary(object, &kStream);
     NiBinaryStream* stream = kStream.m_pkIstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(object->header, 0xC);
+    stream->m_uiAbsoluteCurrentPos += stream->DoRead(object->header, 0xC);
 }
 }   // namespace ns_BSMeshLODTriShape_LoadBinary
 

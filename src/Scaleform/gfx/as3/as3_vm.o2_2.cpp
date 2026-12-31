@@ -16,6 +16,7 @@
 #include "shared/HandleManager.h"
 #include "shared/WeakProxy.h"
 #include "shared/Extra.h"
+#include "types/Scaleform_GFx_AS3_InstanceTraits_Traits.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_MeshProvider.h"
 
@@ -12439,7 +12440,7 @@ struct MemContext
 
 struct ASVM
 {
-    virtual void Destroy(unsigned int flags);
+    virtual ~ASVM();
 };
 
 struct FlashUI
@@ -12539,7 +12540,7 @@ bool Scaleform::GFx::AS3::MovieRoot::CheckAvm()
             if (previous != nullptr && self.root->owner)
             {
                 self.root->owner = false;
-                previous->Destroy(1);
+                delete previous;
             }
             self.root->pAvm = holder.vm;
         }
@@ -16653,7 +16654,7 @@ public:
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
-    virtual TraitsOwner* GetOwner();        // 0x38
+    virtual TraitsOwner* GetFilePtr();        // 0x38
 };
 
 class Value
@@ -16733,7 +16734,7 @@ bool IntervalTimer::ClearFor(MovieImpl* proot, MovieDefImpl* defimpl)
     if (!Function.IsNullObject())
     {
         Traits& traits = proot->pASMovieRoot->pVM->GetValueTraits(Function);
-        TraitsOwner* owner = traits.GetOwner();
+        TraitsOwner* owner = traits.GetFilePtr();
         if (owner && owner->IsFor(defimpl))
         {
             Clear();
@@ -16742,7 +16743,7 @@ bool IntervalTimer::ClearFor(MovieImpl* proot, MovieDefImpl* defimpl)
     }
     if (TimerObj)
     {
-        TraitsOwner* owner = TimerObj->pTraits->GetOwner();
+        TraitsOwner* owner = TimerObj->pTraits->GetFilePtr();
         if (owner && owner->IsFor(defimpl))
         {
             Clear();
@@ -18881,7 +18882,6 @@ CheckResult Value::Convert2PrimitiveValueUnsafeHintNumber(Value& result) const
 }   // namespace ns_Scaleform_GFx_AS3_Value_Convert2PrimitiveValueUnsafeHintNumber
 
 // @f4 0x1420885d0  Scaleform/gfx/as3/as3_object.cpp:2073
-typedef void (*Callback1V)(uint64_t);
 extern uint64_t Scaleform_GFx_AS3_Classes_Function_MakeCheckTypeInstance(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Value_PickUnsafe_ThunkFunction(uint64_t, uint64_t);
 
@@ -18896,7 +18896,7 @@ uint32_t * Scaleform_GFx_AS3_Class_ConvertCheckType(int64_t argument1,uint32_t *
   value2 = *(int64_t **)
             (*(int64_t *)(*(int64_t *)(*(int64_t *)(argument1 + 0x28) + 0x80) + 0x1e8) + 200);
   if (value2[0x11] == 0) {
-    ((Callback1V)(*(uint64_t *)(*value2 + 0x50)))((uint64_t)(value2));
+    ((Scaleform::GFx::AS3::InstanceTraits::Traits *)value2)->InitOnDemand();
   }
   makeCheckTypeInstance = (uint64_t *)Scaleform_GFx_AS3_Classes_Function_MakeCheckTypeInstance((uint64_t)(value2[0x11]), (uint64_t)(buffer8), (uint64_t)(argument1), (uint64_t)(value1));
   value1 = *makeCheckTypeInstance;

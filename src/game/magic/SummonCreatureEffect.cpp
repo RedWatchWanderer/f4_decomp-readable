@@ -1500,7 +1500,7 @@ public:
     virtual void GetGoryVisuals() throw() {}
     virtual void RemoveHitEffect() throw() {}
     virtual void GetTargetReference() throw() {}
-    virtual BaseObject* GetBaseObject() throw();
+    virtual BaseObject* GetHitEffectArt() throw();
 };
 
 namespace BSResource {
@@ -1619,7 +1619,7 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
     LoadedDataSubBuffer.LoadGame(apLoadGameBuffer);
 
     if (target != 0) {
-        BaseObject* phitEffectArt = target->GetBaseObject();
+        BaseObject* phitEffectArt = target->GetHitEffectArt();
         if (phitEffectArt != 0) {
             if (phitEffectArt->model.GetModel() != 0) {
                 BSModelDB::HandleType handle;

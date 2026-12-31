@@ -200,7 +200,7 @@ public:
     virtual ~hknpBroadPhase();
     virtual void addBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
     virtual void removeBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
-    virtual void updateBodyLayers(const hknpBodyId* ids, int numIds);   // src: reasoned name
+    virtual void markBodiesDirty(const hknpBodyId* ids, int numIds);   // src: reasoned name
     virtual void update(); virtual void optimize(); virtual void buildTaskGraph(); virtual void getExtents(); virtual void findAllPairs(); virtual void findNewPairs();
     virtual void queryAabb(const AabbQuery& query, hkArray<hknpBodyId>& hitsOut) const;
 };
@@ -462,7 +462,7 @@ void hknpWorld::updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId 
             body.m_aabb = newAabb;
             if (body.isAddedToWorld())
             {
-                m_broadPhase->updateBodyLayers(&bodyId, 1);
+                m_broadPhase->markBodiesDirty(&bodyId, 1);
                 if (activationBehavior != hknpActivationBehavior::DO_NOT_ACTIVATE)
                 {
                     // wake up the bodies the body left

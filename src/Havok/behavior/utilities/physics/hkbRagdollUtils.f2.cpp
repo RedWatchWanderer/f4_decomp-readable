@@ -79,7 +79,7 @@ public:
 	virtual void setRagdollPose( const hkQsTransformf* poseIn ) = 0;
 	virtual void getRagdollVelocities( hkVector4* linearOut, hkVector4* angularOut ) const = 0;
 	virtual bool isRagdollActive() const = 0;
-	virtual void scaleBy( hkReal scale ) = 0;	// vtable offset 0x30
+	virtual void scaleRagdoll( hkReal scale ) = 0;	// vtable offset 0x30
 };
 
 class hkbCharacterSetup : public hkReferencedObject
@@ -138,7 +138,7 @@ void hkbRagdollUtils::scaleCharacter( hkbCharacterSetup& setup, hkbRagdollInterf
 	}
 
 	hkaSampleAndCombineUtils::scaleTranslations( scaleFactor, ragdollSkeleton->m_referencePose.m_data, ragdollSkeleton->m_referencePose.m_size );
-	ragdollInterface->scaleBy( scaleFactor );
+	ragdollInterface->scaleRagdoll( scaleFactor );
 
 	hkaSkeletonMapper* const ragdollToAnimationSkeletonMapper = setup.m_ragdollToAnimationSkeletonMapper;
 	hkaSkeletonMapper* const animationToRagdollSkeletonMapper = setup.m_animationToRagdollSkeletonMapper;

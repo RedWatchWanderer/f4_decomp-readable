@@ -48319,7 +48319,7 @@ struct MovieImpl : public RefCountNTSImpl {
     virtual void v1f8();
     virtual void v200();
     virtual void v208();
-    virtual MovieDef* GetMovieDef() const; // +0x210
+    virtual MovieDef* GetResourceMovieDef() const; // +0x210
 };
 
 struct DisplayObj {
@@ -48345,7 +48345,7 @@ struct Stage {
 void Stage::frameRateGet(double& result) {
     if (pDispObj) {
         MovieImpl* pmovie = GetMovieImpl();
-        result = pmovie->GetMovieDef()->GetFrameRate();
+        result = pmovie->GetResourceMovieDef()->GetFrameRate();
     } else {
         result = 0.0;
     }
@@ -54878,7 +54878,7 @@ struct DisplayObj : RefCountNTSImpl {
     virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
     virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
     virtual void v200(); virtual void v208();
-    virtual MovieDef* GetMovieDef() const; // +0x210
+    virtual MovieDef* GetResourceMovieDef() const; // +0x210
 };
 
 struct Ptr {
@@ -54931,7 +54931,7 @@ struct LoaderInfo {
 void LoaderInfo::urlGet(ASString& result) {
     if (pContent) {
         DisplayObj* d = pContent ? static_cast<DisplayObj*>(pContent->GetDispObj()) : 0;
-        MovieDef* md = d->GetMovieDef();
+        MovieDef* md = d->GetResourceMovieDef();
         StrMgrHolder* h = pTraits->pVM->pHolder;
         result = h->pStrMgr->CreateString(md->GetFileURL());
         return;

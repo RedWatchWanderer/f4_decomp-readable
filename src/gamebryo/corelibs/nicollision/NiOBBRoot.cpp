@@ -262,6 +262,6 @@ void* NiOBBRoot_FindIntersections_Forwarder::NiOBBRoot_FindIntersections(void* o
 namespace ns_NiOBBRoot_scalar_deleting_dtor {
 // src: FNV NiOBBRoot ownership reference; target vtable and child offset.
 extern const unsigned char NiOBBRoot_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);struct NiOBBNode{virtual void Delete(unsigned);};
-struct NiOBBRoot{const void* vptr;void* field8;NiOBBNode* child;NiOBBRoot* NiOBBRoot_scalar_deleting_dtor(unsigned);};NiOBBRoot* NiOBBRoot::NiOBBRoot_scalar_deleting_dtor(unsigned flags){vptr=NiOBBRoot_vftable;if(child)child->Delete(1);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);struct NiOBBNode{virtual ~NiOBBNode();};
+struct NiOBBRoot{const void* vptr;void* field8;NiOBBNode* child;NiOBBRoot* NiOBBRoot_scalar_deleting_dtor(unsigned);};NiOBBRoot* NiOBBRoot::NiOBBRoot_scalar_deleting_dtor(unsigned flags){vptr=NiOBBRoot_vftable;if(child)delete child;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_NiOBBRoot_scalar_deleting_dtor

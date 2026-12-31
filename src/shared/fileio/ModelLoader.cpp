@@ -316,7 +316,7 @@ void* QueuedReference_ctor(QueuedReference* apArg1, Object2* ahRef, int32_t aePr
 namespace ns_QueuedReference_dtor {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc1 {
     virtual void s0();
@@ -419,7 +419,7 @@ void QueuedReference_dtor(__int64 self)
                     t15 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                     if (t15 == (unsigned int)0) {
                         v1064 = (__int64)(*(__int64*)((char*)(v1060)));
-                        ((NiRefObject*)(v1060))->s1();
+                        ((NiRefObject*)(v1060))->DeleteThis();
                     }
                 }
                 v1078 = (__int64)((__int64)&animloaderTask);
@@ -486,7 +486,7 @@ struct NiObject
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
-    virtual FadeNode* AsFadeNode();
+    virtual FadeNode* IsFadeNode();
 
     uint64_t GetFlags() const
     {
@@ -605,7 +605,7 @@ void QueuedReference::UseDistant3D()
               NiObject* clone = NiObject_Clone((&spnode.pObject)[0]);
               if (static_cast<uint8_t>(clone->GetFlags() >> 14) & 1)
               {
-                  FadeNode* pfn = clone->AsFadeNode();
+                  FadeNode* pfn = clone->IsFadeNode();
                   if (pfn != 0)
                       BSFadeNode_SetLODMultType(pfn, LOD_MULT_DISTANTLOD);
               }
@@ -869,7 +869,7 @@ struct Object6
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -942,7 +942,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
         value21 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, value21) - 1;
         if ((value21 & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
     }
 }
@@ -7743,7 +7743,7 @@ PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_Que
 namespace ns_BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles {
 struct IOTask
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~IOTask();
     uint8_t unknown008[0x28];
     long iRefCount;
 };
@@ -7764,7 +7764,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles(RefPoi
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->iRefCount) == 0)
-                previous->unknown000(1);
+                delete previous;
         }
     }
     return self;
@@ -7775,7 +7775,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles(RefPoi
 namespace ns_BSTSmartPointer_operator_assign_QueuedHandlesWithCallback {
 struct IOTask
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~IOTask();
     uint8_t unknown008[0x28];
     long iRefCount;
 };
@@ -7796,7 +7796,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_QueuedHandlesWithCallback(RefPoi
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->iRefCount) == 0)
-                previous->unknown000(1);
+                delete previous;
         }
     }
     return self;
@@ -7830,7 +7830,7 @@ IOTask** NiPointer_AttachDistant3DTask_operator_assign(IOTask** apThis, IOTask* 
 // @f4 0x1400eb000  gamebryo/corelibs/nimain/nismartpointer.h:143
 struct SharedEffect
 {
-    virtual void Destroy(uint32_t flags);
+    virtual ~SharedEffect();
 
     unsigned char effectState[0x28];
     volatile long referenceCount;
@@ -7853,7 +7853,7 @@ EffectPointer& EffectPointer::NiPointer_QueuedHead_operator_assign(const EffectP
             _InterlockedIncrement(&replacement->referenceCount);
         effect = replacement;
         if (previous && !_InterlockedDecrement(&previous->referenceCount))
-            previous->Destroy(1);
+            delete previous;
     }
     return *this;
 }
@@ -8241,7 +8241,7 @@ struct Object2
 
 struct IOTask
 {
-    virtual void* vf0(int);
+    virtual ~IOTask();
     uint8_t pad8[0x28];
     int iRefCount; // +0x30
 };
@@ -8293,7 +8293,7 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(Object* apArg1)
                 long count0 = _InterlockedDecrement((long*)&value7->iRefCount);
                 if (count0 == 0)
                 {
-                    value7->vf0(1);
+                    delete value7;
                 }
             }
         }
@@ -8685,7 +8685,7 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
 struct IOTask {
-    virtual void DeleteThis(uint32_t freeMem);
+    virtual ~IOTask();
     uint8_t pad08[0x28];
     volatile long refCount;
 };
@@ -8716,7 +8716,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     }
     IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        block->DeleteThis(1);
+        delete block;
     }
     if (flags & 1) {
         MemoryManager_Deallocate(GetMemMgr(), this, false);
@@ -8736,7 +8736,7 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
 struct IOTask {
-    virtual void DeleteThis(uint32_t freeMem);
+    virtual ~IOTask();
     uint8_t pad08[0x28];
     volatile long refCount;
 };
@@ -8767,7 +8767,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     }
     IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        block->DeleteThis(1);
+        delete block;
     }
     if (flags & 1) {
         MemoryManager_Deallocate(GetMemMgr(), this, false);
@@ -8787,7 +8787,7 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
 struct IOTask {
-    virtual void DeleteThis(uint32_t freeMem);
+    virtual ~IOTask();
     uint8_t pad08[0x28];
     volatile long refCount;
 };
@@ -8818,7 +8818,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     }
     IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        block->DeleteThis(1);
+        delete block;
     }
     if (flags & 1) {
         MemoryManager_Deallocate(GetMemMgr(), this, false);
@@ -11010,7 +11010,7 @@ class NiRefObject
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void DeleteThis();
 	volatile long u8;
 };
 
@@ -11028,7 +11028,7 @@ void BSResource_REntryCache_Destroy_NiNode(void*, Arg1* apEntry)
 	{
 	if (!_InterlockedDecrement(&p202->u8))
 	{
-	p202->V1();
+	p202->DeleteThis();
 	}
 	}
 	BSResource_EntryBase_dtor(apEntry);
@@ -11596,7 +11596,7 @@ BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return (BSFaceGenNiNode*)
 namespace ns_BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator {
 class QueuedReference {
 public:
-    virtual void Release(int deleteFlags);
+    virtual ~QueuedReference();
     uint64_t queueData[5];
     volatile long referenceCount;
 };
@@ -11632,7 +11632,7 @@ void QueueMap::BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTabl
     }
     aValue = incoming;
     if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-        previous->Release(1);
+        delete previous;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator
@@ -12923,7 +12923,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
 class DispatchInterface_83 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 uint64_t TESObjectREFR_Get3D(uint64_t);
 uint64_t TESObjectREFR_Set3DSimple(uint64_t, uint64_t, uint8_t);
@@ -12955,7 +12955,7 @@ void AttachDistant3DTask_PostProcess(uint64_t self)
             const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue5 != 0)) {
                 const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
-                reinterpret_cast<DispatchInterface_83*>(value3)->Invoke();
+                reinterpret_cast<DispatchInterface_83*>(value3)->DeleteThis();
                 return;
             }
             return;
@@ -12968,7 +12968,7 @@ void AttachDistant3DTask_PostProcess(uint64_t self)
         const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue4 != 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
-            reinterpret_cast<DispatchInterface_83*>(value2)->Invoke();
+            reinterpret_cast<DispatchInterface_83*>(value2)->DeleteThis();
             return;
         }
         return;

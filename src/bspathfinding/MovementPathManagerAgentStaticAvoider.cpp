@@ -237,7 +237,7 @@ class MovementPathManagerAgentStaticAvoider_Init_Interface
 {
 public:
     virtual void Unk00();
-    virtual void Run(); // 0x08
+    virtual void ResetErrorTracker(); // 0x08
 };
 
 // Reasoned: forwards to the interface member at 0x28.
@@ -251,7 +251,7 @@ struct MovementPathManagerAgentStaticAvoider_Init_Owner
 
 void MovementPathManagerAgentStaticAvoider_Init_Owner::MovementPathManagerAgentStaticAvoider_Init()
 {
-    part.Run();
+    part.ResetErrorTracker();
 }
 
 // @f4 0x14252e480  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:135
@@ -263,7 +263,7 @@ extern const void* IMovementSetStaticAvoider_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Keeps the
@@ -335,7 +335,7 @@ public:
 class IMovementParameters {
 public:
   virtual ~IMovementParameters();
-  virtual float GetMaxSpeed() const;
+  virtual float GetDefaultSpeed() const;
   virtual float GetAcceleration() const;
   virtual float GetDeceleration() const;
 };
@@ -371,19 +371,19 @@ public:
   virtual void DoGetPathingLocation();
   virtual void DoGetLocation();
   virtual void DoGetEulerAngles();
-  virtual float GetCurrentSpeed() const;
+  virtual float DoGetMovementSpeed() const;
   virtual void DoGetAnimationSpeed();
   virtual void DoGetCurrentSpeed();
   virtual void DoGetRotationSpeed();
   virtual void DoGetMovementRotation();
-  virtual void GetMaxSpeeds(Movement::MaxSpeeds &arMaxSpeeds) const;
+  virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds &arMaxSpeeds) const;
   virtual void DoGetMovementRadius();
   virtual void DoGetMovementWidth();
   virtual void DoGetMovementLength();
   virtual void DoGetMovementHeight();
   virtual void DoGetMovementPitch();
   virtual void DoGetLookingHeight();
-  virtual float GetScale() const;
+  virtual float DoGetPathingRadius() const;
 };
 
 extern const float fTotalDisplacementThresholdRadiusMultC_uValue_str;
@@ -432,18 +432,18 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
     const BSTSmartPointer<BSPathingRequest> &aspRequest,
     const BSTSmartPointer<BSPathingSolution> &) {
   spRequest = aspRequest;
-  float fScale = pMovementController->GetScale();
+  float fScale = pMovementController->DoGetPathingRadius();
   float fMinDistance = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
   IMovementParameters *pparams =
       spRequest.pObject ? spRequest.pObject->pMovementParameters : 0;
   Movement::MaxSpeeds maxSpeeds;
-  pMovementController->GetMaxSpeeds(maxSpeeds);
+  pMovementController->DoGetCurrentMaxSpeeds(maxSpeeds);
   if (pparams) {
-    float ftargetSpeed = MovementUtils::DenormalizeSpeed(pparams->GetMaxSpeed(), maxSpeeds, false);
+    float ftargetSpeed = MovementUtils::DenormalizeSpeed(pparams->GetDefaultSpeed(), maxSpeeds, false);
     float facceleration = MovementUtils::DenormalizeAcceleration(pparams->GetAcceleration(), maxSpeeds);
     float fdeceleration = MovementUtils::DenormalizeAcceleration(pparams->GetDeceleration(), maxSpeeds);
     if (facceleration > 0.0f && fdeceleration > 0.0f) {
-      MovementUtils::EstimateTransitionDistance(pMovementController->GetCurrentSpeed(), ftargetSpeed,
+      MovementUtils::EstimateTransitionDistance(pMovementController->DoGetMovementSpeed(), ftargetSpeed,
                                                 facceleration, fdeceleration,
                                                 fErrorDistanceThreshold, fErrorTimeThreshold);
       if (fMinDistance > fErrorDistanceThreshold)
@@ -465,7 +465,7 @@ namespace ns_MovementPathManagerAgentStaticAvoider_ClearPath {
 // src: modding community (a reference-counted object, deleting destructor in slot 0)
 struct BSPathingRequest
 {
-    virtual void DeleteThis(uint32_t free); // slot 0
+    virtual ~BSPathingRequest(); // slot 0
 
     volatile long refCount; // 0x08
 };
@@ -488,7 +488,7 @@ void MovementPathManagerAgentStaticAvoider::ClearPath()
     {
         path = NULL;
         if (_InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis(1);
+            delete old;
     }
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_ClearPath
@@ -1331,7 +1331,7 @@ struct BSPathingStreamRead
     virtual void ReadFloat(float* value);
     virtual void ReadFlags(uint32_t* value);
     virtual void ReadIndex(uint32_t* value);
-    virtual void DoRead(uint32_t* count);
+    virtual bool DoRead(uint32_t* count);
 };
 
 struct Sample

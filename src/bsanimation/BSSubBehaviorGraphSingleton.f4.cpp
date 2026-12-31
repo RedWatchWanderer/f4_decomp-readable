@@ -1118,7 +1118,7 @@ struct hkbAnimationBindingWithTriggers {
     virtual ~hkbAnimationBindingWithTriggers();
     virtual void vf1();
     virtual void getClassType();
-    virtual void OnZeroRef();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t refCount;
@@ -1141,7 +1141,7 @@ struct HkPtr {
                 nextVal = prev ^ ((prev ^ (prev - 1)) & 0xFFFF);
             } while (_InterlockedCompareExchange(&p->memAndRef, nextVal, prev) != prev);
             if ((uint16_t)nextVal == 0) {
-                p->OnZeroRef();
+                p->deleteThisReferencedObject();
             }
         }
     }

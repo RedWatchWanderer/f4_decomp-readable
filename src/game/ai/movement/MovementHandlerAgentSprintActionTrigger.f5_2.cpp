@@ -78,7 +78,7 @@ public:
     virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters(); virtual void DoGetFlightAngleGain();
     virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate(); virtual void DoUpdatePathingRequest();
     virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
-    virtual bool IsHeadtrackMarker() const;   // slot 31
+    virtual bool DoGetSprinting() const;   // slot 31
 };
 
 class Actor : public ActorFormPart, public ActorReferencePart, public ActorMovementState {
@@ -146,15 +146,15 @@ class IMovementState {
 public:
     virtual ~IMovementState();
     virtual void DoGetNumericID(); virtual void DoGetPathingLocation();
-    virtual void GetPosition(NiPoint3A& arPosition) const;                 // 0x18
-    virtual void GetAngle(NiPoint3A& arAngle) const;                        // 0x20
+    virtual void DoGetLocation(NiPoint3A& arPosition) const;                 // 0x18
+    virtual void DoGetEulerAngles(NiPoint3A& arAngle) const;                        // 0x20
     virtual void DoGetMovementSpeed(); virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed();
-    virtual void GetRotationSpeed(NiPoint3& arSpeed) const;                // 0x40
+    virtual void DoGetRotationSpeed(NiPoint3& arSpeed) const;                // 0x40
     virtual void DoGetMovementRotation();
-    virtual bool GetMaxSpeeds(MovementMaxSpeeds& arSpeeds) const;          // 0x50
+    virtual bool DoGetCurrentMaxSpeeds(MovementMaxSpeeds& arSpeeds) const;          // 0x50
     virtual void DoGetMovementRadius(); virtual void DoGetMovementWidth(); virtual void DoGetMovementLength(); virtual void DoGetMovementHeight(); virtual void DoGetMovementPitch();
     virtual void DoGetLookingHeight();
-    virtual float GetWidth() const;                                        // 0x88
+    virtual float DoGetPathingRadius() const;                                        // 0x88
 };
 
 class IMovementMotionDrivenControl {
@@ -181,7 +181,7 @@ class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface(); virtual void V02();
-    virtual void* QueryInterface(const void* apID);                        // 0x18
+    virtual void* GetInterface(const void* apID);                        // 0x18
 };
 
 struct MovementHandlerUpdateDataSmallDelta {
@@ -291,7 +291,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
         const bool bCanSprint = bWantSprinting && !bCrippled;
-        const bool bSprinting = spactor && spactor->IsHeadtrackMarker();
+        const bool bSprinting = spactor && spactor->DoGetSprinting();
         if (spactor && (bSprinting || bWantSprinting)) {
             const bool bCanRun = bCanSprint && spactor->CanRun();
             if (bSprinting && !bCanRun) {
@@ -299,17 +299,17 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
             } else {
                 bool bStart = false;
                 MovementMaxSpeeds maxSpeeds;
-                if (pMovementController->GetMaxSpeeds(maxSpeeds) && pThis->pRegisterInterface) {
+                if (pMovementController->DoGetCurrentMaxSpeeds(maxSpeeds) && pThis->pRegisterInterface) {
                     IMovementMotionDrivenControl* pActive =
-                        static_cast<IMovementMotionDrivenControl*>(pThis->pRegisterInterface->QueryInterface(&IMovementMotionDrivenControl_TypeString));
+                        static_cast<IMovementMotionDrivenControl*>(pThis->pRegisterInterface->GetInterface(&IMovementMotionDrivenControl_TypeString));
                     if (pActive && pActive->IsActive()) {
                         IMovementQueryPathFollowing* pQuery =
-                            static_cast<IMovementQueryPathFollowing*>(pThis->pRegisterInterface->QueryInterface(&IMovementQueryPathFollowing_TypeString));
+                            static_cast<IMovementQueryPathFollowing*>(pThis->pRegisterInterface->GetInterface(&IMovementQueryPathFollowing_TypeString));
                         if (pQuery) {
                             if (!bSprinting) {
                                 NiPoint3 currentRotationSpeed;
                                 float fsprintSpeed = 0.0f;
-                                pMovementController->GetRotationSpeed(currentRotationSpeed);
+                                pMovementController->DoGetRotationSpeed(currentRotationSpeed);
                                 if (pQuery->GetSprintSpeed(maxSpeeds.fSpeeds[2][3], currentRotationSpeed.z,
                                                            arUpdateData.rUpdateData.fSpeedDC, arUpdateData.rUpdateData.fMaxDeceleration,
                                                            maxSpeeds.fSpeeds[6][3], arUpdateData.rUpdateData.fPredictedGoalPathingDistance, fsprintSpeed) &&
@@ -318,14 +318,14 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                     NiPoint3A location;
                                     NiPoint3 tangentOnPath;
                                     NiPoint3A euler;
-                                    pMovementController->GetPosition(location);
-                                    pMovementController->GetAngle(euler);
+                                    pMovementController->DoGetLocation(location);
+                                    pMovementController->DoGetEulerAngles(euler);
                                     pointOnPath = location;
                                     tangentOnPath = NiPoint3::ZERO;
                                     float fDistance = 0.0f;
                                     if (pQuery->GetPointOnPath(location, fDistance, pointOnPath, tangentOnPath)) {
                                         const float fDistSq = SqrLength(pointOnPath - location);
-                                        float fdistToPathThresholdSqr = pMovementController->GetWidth() * fSprintDistToPathThresholdRadiusMultSC.uValue.f;
+                                        float fdistToPathThresholdSqr = pMovementController->DoGetPathingRadius() * fSprintDistToPathThresholdRadiusMultSC.uValue.f;
                                         fdistToPathThresholdSqr *= fdistToPathThresholdSqr;
                                         if (tangentOnPath.x == 0.0f && tangentOnPath.y == 0.0f) {
                                             bStart = true;

@@ -1997,7 +1997,7 @@ void* CombatPathingRequestMultiGoal_ctor(void*);
 
 struct CombatPathingRequest
 {
-    virtual void Release(int);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -2030,7 +2030,7 @@ void* CombatPathRequest_CombatPathingRequestMultiGoal_CreateRequest(Object* apAr
         {
             if (_InterlockedDecrement(&old->uiRefCount) == 0)
             {
-                old->Release(1);
+                delete old;
             }
             return apArg1->m0;
         }
@@ -2205,7 +2205,7 @@ struct Object
 
 struct CombatPathingRequest
 {
-    virtual void* vf0(int);
+    virtual ~CombatPathingRequest();
     int uiRefCount;
 };
 
@@ -2258,7 +2258,7 @@ void* CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest(Object* apA
         {
             if (_InterlockedDecrement((long*)&oldPtr->uiRefCount) == 0)
             {
-                oldPtr->vf0(1);
+                delete oldPtr;
             }
             return apArg1->m0;
         }
@@ -2376,7 +2376,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -2392,7 +2392,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }
@@ -4486,14 +4486,14 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlight_CombatPathDest
 struct CleanupContext;
 struct ManagedObject
 {
-    virtual void Delete(uint32_t flags);
+    virtual ~ManagedObject();
 };
 
 void BSTDerivedCreator_Destroy_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone(CleanupContext*, ManagedObject* apCreatedObject)
 {
     if (apCreatedObject)
     {
-        apCreatedObject->Delete(1);
+        delete apCreatedObject;
     }
 }
 

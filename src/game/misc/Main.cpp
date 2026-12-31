@@ -1395,7 +1395,7 @@ namespace ns_BGSTerrainManager_DeallocateStaticNodes {
 // src: reasoned name (??_7NiRefObject@@6B@: deleting destructor, DeleteThis)
 struct NiRefObject {
     virtual void Unknown0();
-    virtual void Release();
+    virtual void DeleteThis();
     long refCount;  // 0x08
 };
 
@@ -1413,7 +1413,7 @@ static inline void ReleaseSlot(NiRefObject*& slot)
         slot = NULL;
         long count = _InterlockedDecrement(&object->refCount);
         if (count == 0)
-            object->Release();
+            object->DeleteThis();
     }
 }
 

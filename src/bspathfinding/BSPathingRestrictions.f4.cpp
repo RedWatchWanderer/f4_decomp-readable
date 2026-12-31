@@ -41,7 +41,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void DoRead(uint32_t& value);
+    virtual bool DoRead(uint32_t& value);
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019

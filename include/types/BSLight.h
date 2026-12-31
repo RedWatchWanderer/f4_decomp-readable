@@ -30,6 +30,7 @@ class NiTexture;
 
 class NiMatrix3;
 class NiPoint3A;
+namespace DirectX { struct XMFLOAT4X4A; }
 class BSLight : public NiRefObject
 {
 public:
@@ -48,7 +49,7 @@ public:
     virtual ~BSLight();
     virtual void SetLight(NiLight *);
     virtual bool GetIsShadowLight() const;
-    virtual void GetProjection();
+    virtual void GetProjection(unsigned int, DirectX::XMFLOAT4X4A &) const;
     unsigned int TestFrustumCull(NiCullingProcess &);
     void AddLightToRoomAndPortals(BSPortalGraphEntry *, BSMultiBoundRoom *, bool);
     void RemoveLightFromRoomAndPortals(BSPortalGraphEntry *, BSMultiBoundRoom *);

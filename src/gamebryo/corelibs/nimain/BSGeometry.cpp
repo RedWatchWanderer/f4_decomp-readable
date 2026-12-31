@@ -387,7 +387,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141bb0b20_41 {
 public:
@@ -402,7 +402,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141bb0b20_51 {
 public:
@@ -417,7 +417,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141bb0b20_6e {
 public:
@@ -1505,12 +1505,12 @@ uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t
     t0 = ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f;
     if ((t0 != (uint64_t)0)) {
         ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
-        ((NiProperty *)t0)->DecRefCount();
+        ((NiRefObject *)t0)->DecRefCount();
     }
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130);
     if ((t2 != (uint64_t)0)) {
         *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
-        ((NiProperty *)t2)->DecRefCount();
+        ((NiRefObject *)t2)->DecRefCount();
     }
     return self;
 }

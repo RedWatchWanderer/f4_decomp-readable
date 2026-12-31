@@ -81,7 +81,7 @@ struct MovementPathManagerAgentReturnData {
 struct IMovementState {
     virtual ~IMovementState();
     virtual void GetPosition(NiPoint3&) const = 0;
-    virtual void GetPathingLocation(BSPathingLocation&) const throw() = 0;
+    virtual void DoGetPathingLocation(BSPathingLocation&) const throw() = 0;
 
     void GetDirectionVector(NiPoint3&, bool) const throw();
     float DenormalizeSpeed(float) const throw();
@@ -233,7 +233,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
         pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString));
     if (pathingState && pathingState->IsPathing()) {
         BSPathingLocation currentLoc;
-        pMovementState->GetPathingLocation(currentLoc);
+        pMovementState->DoGetPathingLocation(currentLoc);
         const float fdesiredSpeed = pMovementState->DenormalizeSpeed(fNormalizedPathSpeed);
         const float fdeceleration = pMovementState->DenormalizeAcceleration(fNormalizedDeceleration);
 

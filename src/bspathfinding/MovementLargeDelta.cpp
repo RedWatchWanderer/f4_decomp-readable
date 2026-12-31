@@ -129,7 +129,7 @@ struct Stream {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(uint32_t value);
 };
 
 // Writes the record's four 32-bit values to the stream (its fifth virtual function), one after the other.
@@ -148,7 +148,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_2f {
 public:
@@ -156,7 +156,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_44 {
 public:
@@ -164,7 +164,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_59 {
 public:
@@ -172,7 +172,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 
 uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t self, uint64_t arStream)

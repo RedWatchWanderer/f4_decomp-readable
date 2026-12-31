@@ -139,7 +139,7 @@ namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_ctor {
 struct Object
 {
     virtual void unknown000();
-    virtual void AddRef();
+    virtual unsigned long AddRef();
 };
 
 
@@ -2147,7 +2147,7 @@ struct RenderBuffer
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void Release();
+    virtual void unk10();
 };
 
 struct BlendStackEntry
@@ -2163,11 +2163,11 @@ void Scaleform_Render_HAL_BlendStackEntry_dtor(BlendStackEntry* holder)
 {
     RenderBuffer* first = holder->unk10;
     if (first)
-        first->Release();
+        first->unk10();
 
     RenderBuffer* second = holder->unk08;
     if (second)
-        second->Release();
+        second->unk10();
 
     RenderBuffer* third = holder->unk00;
     if (third)
@@ -2189,7 +2189,7 @@ struct DepthStencilBuffer
 
 struct RenderTargetData
 {
-    virtual void vf0(int);
+    virtual ~RenderTargetData();
 };
 
 extern unsigned char Scaleform_Render_RenderBuffer_vftable[];
@@ -2200,7 +2200,7 @@ void Scaleform_Render_DepthStencilBuffer_dtor(DepthStencilBuffer* apArg1)
     apArg1->m0 = Scaleform_Render_RenderBuffer_vftable;
     if (apArg1->pRenderTargetData != 0)
     {
-        apArg1->pRenderTargetData->vf0(1);
+        delete apArg1->pRenderTargetData;
         apArg1->pRenderTargetData = 0;
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
@@ -2526,7 +2526,7 @@ struct RenderBuffer
 
 struct RenderTargetData
 {
-    virtual void vf0(int);
+    virtual ~RenderTargetData();
 };
 
 extern unsigned char Scaleform_Render_RenderBuffer_vftable[];
@@ -2537,7 +2537,7 @@ void Scaleform_Render_RenderBuffer_dtor(RenderBuffer* apArg1)
     apArg1->m0 = Scaleform_Render_RenderBuffer_vftable;
     if (apArg1->m20 != 0)
     {
-        apArg1->m20->vf0(1);
+        delete apArg1->m20;
         apArg1->m20 = 0;
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
@@ -2602,7 +2602,7 @@ struct RenderTarget
 
 struct RenderTargetData
 {
-    virtual void vf0(int);
+    virtual ~RenderTargetData();
 };
 
 extern unsigned char Scaleform_Render_RenderBuffer_vftable[];
@@ -2613,7 +2613,7 @@ void Scaleform_Render_RenderTarget_dtor(RenderTarget* apArg1)
     apArg1->m0 = Scaleform_Render_RenderBuffer_vftable;
     if (apArg1->m20 != 0)
     {
-        apArg1->m20->vf0(1);
+        delete apArg1->m20;
         apArg1->m20 = 0;
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
@@ -5017,7 +5017,7 @@ struct Object {
 struct ID3D11View {
     virtual void LocalUnk00();
     virtual void LocalUnk08();
-    virtual void LocalRelease();
+    virtual unsigned long Release();
 };
 
 struct Resource {
@@ -5193,7 +5193,7 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
     }
 
     if (prtView != 0)
-        prtView->LocalRelease();
+        prtView->Release();
 
     return result;
 }
@@ -12162,7 +12162,7 @@ struct HAL
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char shutdownHAL();
+    virtual bool shutdownHAL();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
@@ -12186,7 +12186,7 @@ struct HAL
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
-    virtual void* destroyRenderBuffers();
+    virtual void destroyRenderBuffers();
     uint8_t pad8[0x8];
     unsigned char m10;
     uint8_t pad11[0x8f];
@@ -12827,7 +12827,7 @@ struct RenderBuffer
 
 struct RenderTargetData
 {
-    virtual void vf0(int);
+    virtual ~RenderTargetData();
 };
 
 
@@ -12835,7 +12835,7 @@ void RenderBuffer::destroyRenderTargetData()
 {
     if (pRenderTargetData != 0)
     {
-        pRenderTargetData->vf0(1);
+        delete pRenderTargetData;
         pRenderTargetData = 0;
     }
 }
@@ -12983,7 +12983,7 @@ public:
     virtual void unknown088();
     virtual void unknown090();
     virtual void unknown098();
-    virtual void unknown0a0(unsigned int indexCount, unsigned int instanceCount, unsigned int startIndexLocation, int baseVertexLocation, unsigned int startInstanceLocation);
+    virtual void DrawIndexedInstanced(unsigned int indexCount, unsigned int instanceCount, unsigned int startIndexLocation, int baseVertexLocation, unsigned int startInstanceLocation);
 };
 
 class ScaleformRenderD3D1xHAL
@@ -12997,7 +12997,7 @@ public:
 
 void ScaleformRenderD3D1xHAL::Scaleform_Render_D3D1x_HAL_drawIndexedInstanced(unsigned int indexCount, unsigned int vertexCount, unsigned int meshCount, unsigned __int64 indexPtr, unsigned __int64 vertexOffset)
 {
-    pDeviceContext->unknown0a0(indexCount, meshCount, (unsigned int)indexPtr, (int)vertexOffset, 0);
+    pDeviceContext->DrawIndexedInstanced(indexCount, meshCount, (unsigned int)indexPtr, (int)vertexOffset, 0);
 }
 
 // @f4 0x1421544a0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:991

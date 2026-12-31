@@ -71,13 +71,13 @@ public:
     virtual bool IsDead(bool abIgnoreLocked);
     virtual void R193(); virtual void R194(); virtual void R195(); virtual void R196(); virtual void R197(); virtual void R198(); virtual void R199(); virtual void R200(); virtual void R201(); virtual void R202();
     virtual void R203(); virtual void R204();
-    virtual void PutActorInChairBedQuick(TESObjectREFR* apFurniture, unsigned int auiMarker);
+    virtual bool PutActorInChairBedQuick(TESObjectREFR* apFurniture, unsigned int auiMarker);
     virtual void R206(); virtual void R207(); virtual void R208(); virtual void R209(); virtual void R210(); virtual void R211(); virtual void R212(); virtual void R213(); virtual void R214(); virtual void R215();
     virtual void R216(); virtual void R217(); virtual void R218(); virtual void R219(); virtual void R220(); virtual void R221(); virtual void R222(); virtual void R223(); virtual void R224(); virtual void R225();
     virtual void R226(); virtual void R227(); virtual void R228(); virtual void R229(); virtual void R230(); virtual void R231(); virtual void R232(); virtual void R233(); virtual void R234(); virtual void R235();
     virtual void R236(); virtual void R237(); virtual void R238(); virtual void R239(); virtual void R240(); virtual void R241(); virtual void R242(); virtual void R243(); virtual void R244(); virtual void R245();
     virtual void R246(); virtual void R247(); virtual void R248();
-    virtual void InterruptSitSleep();
+    virtual void InitiateGetUpPackage();
     virtual void R250(); virtual void R251(); virtual void R252(); virtual void R253();
     virtual bool IsInCombat();
     uint64_t SourceFiles_pArray;
@@ -145,7 +145,7 @@ public:
     virtual void S010(); virtual void S011(); virtual void S012(); virtual void S013(); virtual void S014(); virtual void S015(); virtual void S016(); virtual void S017(); virtual void S018(); virtual void S019();
     virtual void S020(); virtual void S021(); virtual void S022(); virtual void S023(); virtual void S024(); virtual void S025(); virtual void S026(); virtual void S027(); virtual void S028(); virtual void S029();
     virtual void S030(); virtual void S031(); virtual void S032(); virtual void S033(); virtual void S034();
-    virtual void SetSitSleepState(uint32_t aeState);
+    virtual bool DoSetSitSleepState(uint32_t aeState);
     virtual uint32_t GetSitSleepState();
     uint32_t uiFlags;   // 0x130 in the actor
     uint32_t unk0c;
@@ -346,11 +346,11 @@ public:
     virtual void T02();
     virtual void T03();
     virtual RefrHandle GetTarget(BGSProcedureTargetContext& arContext);
-    virtual TESBoundObject* GetObject(BGSProcedureTargetContext& arContext);
-    virtual uint32_t GetTargetType();
-    virtual bool Accepts(BGSProcedureTargetContext& arContext, TESObjectREFR* apRef);
-    virtual bool HasNextTarget();
-    virtual void AdvanceTarget();
+    virtual TESBoundObject* GetObjectA(BGSProcedureTargetContext& arContext);
+    virtual uint32_t GetAcquireType();
+    virtual bool IsValidTarget(BGSProcedureTargetContext& arContext, TESObjectREFR* apRef);
+    virtual bool GetHasFurtherTargets();
+    virtual void AdvanceToNextTarget();
 };
 
 class IAIWorldLocation
@@ -359,17 +359,17 @@ public:
     virtual void L00();
     virtual void L01();
     virtual void L02();
-    virtual bool IsWithinLocation(Actor* apActor) const;
+    virtual bool IsInSameSpaceAs(Actor* apActor) const;
     virtual void L04();
     virtual void L05();
-    virtual float GetAngle() const;
+    virtual float GetOrientation() const;
     virtual const NiPoint3& GetPosition() const;
-    virtual TESObjectCELL* GetCell() const;
+    virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual void L10();
     virtual float GetRadius() const;
     virtual void L12();
-    virtual bool HasAngle() const;
+    virtual bool GetPathingShouldOrientAtEnd() const;
 };
 
 extern __m128 DirectX_g_XMInfinity;
@@ -453,7 +453,7 @@ class BSPathingRequest
 {
 public:
     virtual ~BSPathingRequest();
-    virtual uint32_t GetClassType() const;
+    virtual uint32_t GetType() const;
     long uiRefCount;   // 0x8
     uint32_t unk0c;
     BSPathingLocation Start;   // 0x10
@@ -594,7 +594,7 @@ public:
     virtual void C00();
     virtual void C01();
     virtual void C02();
-    virtual IMovementInterface* QueryInterface(char* apType);
+    virtual IMovementInterface* GetInterface(char* apType);
 };
 
 struct BSTSmartPointerMovementController
@@ -966,9 +966,9 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
       uint32_t uiSitSleep = pactor->actorState.GetSitSleepState();
       RefrSmartPointer spcurrentFurniture(pprocess->GetOccupiedFurniture());
       if (Actor_GetProcessLevel(pactor) == 1 && uiSitSleep != 0 && spcurrentFurniture &&
-        (sptarget != spcurrentFurniture || !pActivateItem->Accepts(targContext, spcurrentFurniture)))
+        (sptarget != spcurrentFurniture || !pActivateItem->IsValidTarget(targContext, spcurrentFurniture)))
       {
-        pactor->InterruptSitSleep();
+        pactor->InitiateGetUpPackage();
         return;
       }
 
@@ -996,7 +996,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         bool bFailedPath = Actor_DidPathingFail(pactor);
         bool bRecalcLoc = false;
         bool bTargetLoaded = (sptarget->pLoadedData != 0);
-        if (!bLocationIsExactForFurniture && Actor_GetCurrentProcessType(pactor) == 0 && pLocation->IsWithinLocation(pactor) && bTargetLoaded) {
+        if (!bLocationIsExactForFurniture && Actor_GetCurrentProcessType(pactor) == 0 && pLocation->IsInSameSpaceAs(pactor) && bTargetLoaded) {
           spRequest = 0;
           bRecalcLoc = true;
         }
@@ -1036,10 +1036,10 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             float fLocRad = (flyState == 0 || flyState == 5) ? fAIMarkerDestinationRadius_uValue_str : (fAIMarkerDestinationRadius_uValue_str * 10.0f);
             pLocation = BGSAIWorldLocationRefRadius_Allocate(sptarget, fLocRad);
             if (bFailedPath || bRecalcLoc) {
-              if (pActivateItem->HasNextTarget()) {
+              if (pActivateItem->GetHasFurtherTargets()) {
                 BGSProcedureTargetContext targContext2(pactor, arContext.rParams.pPackage);
-                pActivateItem->AdvanceTarget();
-                pActivateObject = pActivateItem->GetObject(targContext2);
+                pActivateItem->AdvanceToNextTarget();
+                pActivateObject = pActivateItem->GetObjectA(targContext2);
                 AIProcess_SetTarget(pprocess, pactor, pActivateItem->GetTarget(targContext2));
                 SetLocationFromTarget(arContext);
               } else {
@@ -1052,7 +1052,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             if ((pactor->actorState.uiFlags & 0x1c000) == 0x8000) {
               pactor->InitiateLandingPackage(sptarget, false, false, false, false);
             } else {
-              pactor->InterruptSitSleep();
+              pactor->InitiateGetUpPackage();
             }
             return;
           }
@@ -1061,7 +1061,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
             const IAIWorldLocation* plocation = pLocation;
             TESWorldSpace* pws = plocation->GetWorldSpace();
-            TESObjectCELL* pcell = plocation->GetCell();
+            TESObjectCELL* pcell = plocation->GetParentCell();
             const NiPoint3& pos = plocation->GetPosition();
             Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
             spRequest->goal.SetGoalType(1);
@@ -1071,9 +1071,9 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               spRequest->goal.SetGoalType(2);
               bFailedPathingToFurniture = false;
             }
-            if (pLocation->HasAngle()) {
+            if (pLocation->GetPathingShouldOrientAtEnd()) {
               float fTol = DEG_TO_RAD_BGSProcedureActivate * fFurnitureMarkerAngleTolerance_uValue_str;
-              spRequest->goal.SetGoalAngle(pLocation->GetAngle(), fTol, FLT_MIN);
+              spRequest->goal.SetGoalAngle(pLocation->GetOrientation(), fTol, FLT_MIN);
             }
             if (AIProcess_GetFurnitureEntryFootstepDeltaTarget(pprocess) >= 0.0f) {
               float fMaxSpeed = Actor_GetNormalizedSpeedFromMoveMode(pactor, false, false);
@@ -1090,14 +1090,14 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
       bool bNeedNewPath = true;
       bool bIsPathing = Actor_IsPathing(pactor);
       BGSProcedureTargetContext targContext2(pactor, arContext.rParams.pPackage);
-      bool bCurFurnAccepted = (spcurrentFurniture && pActivateItem->Accepts(targContext2, spcurrentFurniture));
+      bool bCurFurnAccepted = (spcurrentFurniture && pActivateItem->IsValidTarget(targContext2, spcurrentFurniture));
       if (bAtTarget && bCurFurnAccepted) {
         bIsPathing = false;
       } else {
         BSTSmartPointerPathingRequest spactorCurrentRequest;
         Actor_GetCurrentPathingRequest(pactor, spactorCurrentRequest);
         if ((spRequest.ptr && spRequest.ptr == spactorCurrentRequest.ptr) ||
-          (spactorCurrentRequest.ptr && spactorCurrentRequest.ptr->GetClassType() == PathingRequestFlyLand_GetClassType())) {
+          (spactorCurrentRequest.ptr && spactorCurrentRequest.ptr->GetType() == PathingRequestFlyLand_GetClassType())) {
           bPathFailed = Actor_DidPathingFail(pactor);
           bNeedNewPath = Actor_IsPathingComplete(pactor);
           if (bNeedNewPath && !bPathFailed) {
@@ -1116,7 +1116,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         if (bNeedNewPath || fDist > ((fAIMoveDistanceToRecalcFollowPath_uValue_str < fRadius * 0.75f) ? fAIMoveDistanceToRecalcFollowPath_uValue_str : (fRadius * 0.75f))) {
           if (TESObjectREFR_IsFurniture(sptarget)) {
             AIProcess_SetFurniture(pprocess, *pactor, GetRefHandle(sptarget));
-            bool bInLoc = (!bLocationIsExactForFurniture && pprocess->ucProcessLevel == 0 && pLocation->IsWithinLocation(pactor));
+            bool bInLoc = (!bLocationIsExactForFurniture && pprocess->ucProcessLevel == 0 && pLocation->IsInSameSpaceAs(pactor));
             if (pprocess->ucProcessLevel == 0 && (AIProcess_GetFurnitureIndex(pprocess) == ~0u || bInLoc)) {
               bLocationIsExactForFurniture = AIProcess_CalculateFurnitureEntryPointandAnimation(pprocess, *pactor, bWalkingEnterFailed);
               if (bLocationIsExactForFurniture) {
@@ -1136,7 +1136,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               if ((pactor->actorState.uiFlags & 0x1c000) == 0x8000) {
                 pactor->InitiateLandingPackage(sptarget, false, false, false, false);
               } else {
-                pactor->InterruptSitSleep();
+                pactor->InitiateGetUpPackage();
               }
               return;
             }
@@ -1145,12 +1145,12 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spRequest, new PathingRequest);
               const IAIWorldLocation* plocation = pLocation;
               TESWorldSpace* pws = plocation->GetWorldSpace();
-              TESObjectCELL* pcell = plocation->GetCell();
+              TESObjectCELL* pcell = plocation->GetParentCell();
               const NiPoint3& pos = plocation->GetPosition();
               Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
-              if (pLocation->HasAngle()) {
+              if (pLocation->GetPathingShouldOrientAtEnd()) {
                 float fTol = DEG_TO_RAD_BGSProcedureActivate * fFurnitureMarkerAngleTolerance_uValue_str;
-                spRequest->goal.SetGoalAngle(pLocation->GetAngle(), fTol, FLT_MIN);
+                spRequest->goal.SetGoalAngle(pLocation->GetOrientation(), fTol, FLT_MIN);
               }
               spRequest->usFlags &= 0xfffe;
               spRequest->goal.bFlag4 = 1;
@@ -1216,7 +1216,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         }
         if (TESObjectREFR_IsFurniture(sptarget) && !bCheckedIfCanMaintainSpeedAtGoal) {
           const BSTSmartPointerMovementController& spmc = Actor_QMovementControllerNPC(pactor);
-          IMovementInterface* piface = spmc.ptr->QueryInterface(IMovementQueryPathingState_TypeString);
+          IMovementInterface* piface = spmc.ptr->GetInterface(IMovementQueryPathingState_TypeString);
           BSTSmartPointerPathingSolution sppathSolution;
           if (piface) {
             if (piface->GetPathingSolution(sppathSolution) && sppathSolution.ptr->uiNumNodes > 1) {
@@ -1273,7 +1273,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                     AIProcess_SetActionHeadTrackTarget(pprocess, pactor, sptarget);
                   } else if (pActivateObject) {
                     if (sptarget) {
-                      bool bSkipAct = (pactor == sptarget && pActivateItem->GetTargetType() == 0);
+                      bool bSkipAct = (pactor == sptarget && pActivateItem->GetAcquireType() == 0);
                       int iAmount = GetAmountToTake(sptarget, pActivateObject, iNumToActivate);
                       if (!bSkipAct) {
                         TESObjectREFR_ActivateRef(sptarget, pactor, pActivateObject, iAmount, false, false, false);
@@ -1303,8 +1303,8 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                   }
                   Actor_BuildRequest_BSPathingLocation(pactor, spRequest, refPathingLocation, fUseRad, 0, false);
                   spRequest->goal.SetGoalTypeDynamic(bsoftRadius);
-                  if (pLocation->HasAngle()) {
-                    spRequest->goal.SetGoalAngle(pLocation->GetAngle());
+                  if (pLocation->GetPathingShouldOrientAtEnd()) {
+                    spRequest->goal.SetGoalAngle(pLocation->GetOrientation());
                   }
                   spRequest->usFlags |= 1;
                   spRequest->uiFlags &= 0xfffffbff;
@@ -1315,12 +1315,12 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 const IAIWorldLocation* plocation = pLocation;
                 float fLocRad = plocation->GetRadius();
                 TESWorldSpace* pws = plocation->GetWorldSpace();
-                TESObjectCELL* pcell = plocation->GetCell();
+                TESObjectCELL* pcell = plocation->GetParentCell();
                 const NiPoint3& pos = plocation->GetPosition();
                 Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fLocRad, 0, false);
                 spRequest->goal.SetGoalType(1);
-                if (pLocation->HasAngle()) {
-                  spRequest->goal.SetGoalAngle(pLocation->GetAngle());
+                if (pLocation->GetPathingShouldOrientAtEnd()) {
+                  spRequest->goal.SetGoalAngle(pLocation->GetOrientation());
                 }
                 spRequest->usFlags |= 1;
                 spRequest->SetStartHeading(IMovementState_GetMovementHeading(&pactor->actorState));
@@ -1373,7 +1373,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                   } else {
                     uiMarker = TESObjectREFR_SetFirstFreeMarkerUsed(sptarget, *arContext.GetActor(), true);
                   }
-                  pactor->actorState.SetSitSleepState(0);
+                  pactor->actorState.DoSetSitSleepState(0);
                   AIProcess_SetFurniture(pprocess, *pactor, htarget);
                   AIProcess_SetTarget(pprocess, pactor, htarget);
                   pactor->PutActorInChairBedQuick(sptarget, uiMarker);
@@ -1392,7 +1392,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               }
             } else {
               Actor* ptgtActor = AsActor(sptarget);
-              if (pactor == ptgtActor && pActivateItem->GetTargetType() == 0) {
+              if (pactor == ptgtActor && pActivateItem->GetAcquireType() == 0) {
                 --iNumToActivate;
                 AIProcess_SetTargetActivated(pprocess, true);
                 BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete(this, arContext);

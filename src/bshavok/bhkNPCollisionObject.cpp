@@ -15,6 +15,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkPhysicsSystem.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x141d80350  bshavok/bhkNPCollisionObject.cpp:774
 namespace ns_bhkNPCollisionObject_SetTransform {
@@ -531,9 +532,7 @@ bool bhkNPCollisionObject::IsBodyConstrained()
                 uint32_t k = uiSystemBodyIdx;
                 if (constraintCinfo->a == k || constraintCinfo->b == k)
                 {
-                    typedef int (*Fn)(void*);
-                    void** vt = (void**)*constraintCinfo->obj;
-                    if (((Fn)vt[4])(constraintCinfo->obj) != 11)
+                    if (((hkpConstraintData *)constraintCinfo->obj)->getType() != 11)
                         return true;
                 }
                 ui++;

@@ -432,7 +432,7 @@ public:
     virtual void     Seek();
     virtual void     GetPosition();
     virtual void     GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint64_t size); // 0x28
+    virtual uint64_t DoRead(void* buffer, uint64_t size); // 0x28
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
@@ -447,7 +447,7 @@ struct NiStream
     void ReadBytes(void* buffer, uint64_t size)
     {
         NiBinaryStream* r = m_pkIstr;
-        r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
+        r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
     }
 };
 
@@ -470,7 +470,7 @@ void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream& kStream, uint32_t
 
 // @f4 0x141c3fd80  gamebryo/corelibs/nianimation/NiMorphData.cpp:65
 namespace ns_NiMorphData_MorphTarget_SaveBinary {
-// Binary input stream; Read returns the number of bytes read.
+// Binary input stream; DoWrite returns the number of bytes read.
 class NiBinaryStream
 {
 public:
@@ -480,7 +480,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual size_t Read(void* buffer, size_t size);   // 0x30
+    virtual size_t DoWrite(void* buffer, size_t size);   // 0x30
 
     uint64_t m_uiAbsoluteCurrentPos;                                // 0x08
 };
@@ -493,7 +493,7 @@ struct NiStream
     void ReadArray(void* buffer, uint32_t size)
     {
         NiBinaryStream* stream = m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->Read(buffer, size);
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(buffer, size);
     }
 };
 

@@ -12,7 +12,7 @@ void BSPathingLocation_Write(void* object, void* target);
 
 struct BSPathingStreamWrite {
     virtual void Unused0();
-    virtual void DoWrite(float value);
+    virtual bool DoWrite(float value);
 };
 
 // Writes the object's common part (BSPathingLocation_Write), then its three floats at +0x30, +0x34 and +0x38 to the stream.
@@ -29,7 +29,7 @@ void BSPathingLocation_Read(void* object, void* target);
 
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // Passes the object's common part (BSPathingLocation_Read), then its three 32-bit values at +0x30, +0x34 and +0x38, through

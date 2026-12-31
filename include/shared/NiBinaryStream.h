@@ -6,8 +6,8 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual operator bool() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
+    virtual void Seek(__int64);
+    virtual unsigned __int64 GetPosition() const;
     virtual void GetBufferInfo(void* info);
     virtual uint64_t DoRead(void* buffer, uint64_t bytes);
     virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);

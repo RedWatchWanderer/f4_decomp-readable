@@ -69,7 +69,7 @@ public:
   virtual void endFrame();
   virtual void getRigidBodyCenterOfMassImpl();
   virtual void setRigidBodyTransformImpl();
-  virtual void getRigidBodyTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
+  virtual void getRigidBodyTransformImpl(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
 };
 
 class hkaSkeleton : public hkReferencedObject {
@@ -175,7 +175,7 @@ void hkbRagdollDriver::updateRagdollPoseWS(const hkbContext &context, float time
     if (rigidBody) {
       hkbPhysicsInterface *physicsInterface = context.getPhysicsInterface();
       if (physicsInterface) {
-        physicsInterface->getRigidBodyTransform(rigidBody, ragdollWorldFromModel);
+        physicsInterface->getRigidBodyTransformImpl(rigidBody, ragdollWorldFromModel);
         hkaSkeletonUtils::getModelSpaceScale(*m_ragdollInterface->getSkeleton(),
                                              m_ragdollInterface->getSkeleton()->m_referencePose.begin(), 0,
                                              ragdollWorldFromModel.m_scale);

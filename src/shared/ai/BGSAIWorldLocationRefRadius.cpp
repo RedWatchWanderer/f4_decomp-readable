@@ -501,7 +501,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 // 32-bit reference count at +0x08; releasing the last count calls slot 1.
 struct NiRefObject {
     virtual void slot0() {}
-    virtual void releaseHook() {}
+    virtual void DeleteThis() {}
     long m_uiRefCount;   // +0x08
 };
 
@@ -571,7 +571,7 @@ extern "C" float BGSAIWorldLocationRefRadius_GetOrientation(BGSAIWorldLocationRe
         float radius = ref->radius;
         long oldCount = _InterlockedExchangeAdd(&counter->m_uiRefCount, -1);
         if (((oldCount - 1) & 0x3ff) == 0) {
-            counter->releaseHook();
+            counter->DeleteThis();
         }
         return radius;
     }
@@ -588,7 +588,7 @@ extern uint8_t NiPoint3_INFINITY_POINT3;
 class ReferenceState {
 public:
     virtual void Slot0() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
 
     long count;
 };
@@ -604,7 +604,7 @@ void* ResolveReferencedValue(void* self)
         void* value = base + 0xd0;
         ReferenceState* reference = reinterpret_cast<ReferenceState*>(base + 0x20);
         if ((_InterlockedDecrement(&reference->count) & 0x3ff) == 0)
-            reference->Release();
+            reference->DeleteThis();
         return value;
     }
 
@@ -629,12 +629,7 @@ extern "C" void* BGSAIWorldLocationRefRadius_GetParentCell(Cls* self)
     if (ptr != nullptr) {
         void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return rbx;
     }
     return nullptr;

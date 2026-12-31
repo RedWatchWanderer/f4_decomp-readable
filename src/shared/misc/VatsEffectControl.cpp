@@ -1797,11 +1797,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot3();
-    virtual NiNode* IsNode();
+    virtual NiNode* AsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
+    virtual BSGeometry* AsGeometry();
     virtual ~NiAVObject();
 };
 
@@ -1914,9 +1914,9 @@ unsigned int GetMaxSubSegmentCount(VatsEffectTarget& arTarget, unsigned int auiS
         if (pobject) {
             SubSegmentCounter counter = { &uiSegment, &uiLocalMax };
             VisitControl bDone = kContinue;
-            if (BSGeometry* pGeometry = pobject->IsGeometry()) {
+            if (BSGeometry* pGeometry = pobject->AsGeometry()) {
                 bDone = counter(pGeometry);
-            } else if (NiNode* pNode = pobject->IsNode()) {
+            } else if (NiNode* pNode = pobject->AsNode()) {
                 const unsigned int uiChildren = pNode->usChildCount;
                 for (unsigned int j = 0; j < uiChildren && bDone != kStop; ++j)
                     bDone = BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(pNode->GetAt(j), counter);
@@ -3074,7 +3074,7 @@ public:
     virtual void g38();
     virtual void g39();
     virtual void g3a();
-    virtual Prop* GetSegmentData();
+    virtual Prop* GetProp();
 };
 
 class NiNode : public NiAVObject
@@ -3104,7 +3104,7 @@ struct VatsLambda
 
     BSVisit::BSVisitControl operator()(NiGeometry* apGeom) const
     {
-        Prop* pProp = apGeom->GetSegmentData();
+        Prop* pProp = apGeom->GetProp();
         if (pProp)
         {
             unsigned int uiValue = 1;

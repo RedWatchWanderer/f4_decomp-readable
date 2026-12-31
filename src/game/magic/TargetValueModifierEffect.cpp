@@ -1532,7 +1532,7 @@ struct Object2
 struct Object3
 {
     virtual void unk0();
-    virtual void* unk8();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -1559,7 +1559,7 @@ bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
         long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
         if (((result3 - 1) & 0x3ff) == 0)
         {
-            sub->unk8();
+            sub->DeleteThis();
         }
         value8 = value4;
     }

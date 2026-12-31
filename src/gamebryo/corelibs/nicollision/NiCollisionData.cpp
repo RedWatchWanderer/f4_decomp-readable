@@ -49,7 +49,7 @@ uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkD
 
 // @f4 0x141be0000  gamebryo/corelibs/nicollision/NiCollisionData.cpp:750
 namespace ns_NiCollisionData_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
@@ -225,7 +225,7 @@ struct CollisionData
 {
     virtual void unk00();
     virtual void unk04();
-    virtual TypeInfo* unk08();
+    virtual TypeInfo* GetRTTI();
     virtual int Type();
     unsigned char baseReserved[8];
     int m_04;
@@ -245,7 +245,7 @@ struct CollisionData
 
 static CollisionData* AsCollisionData(CollisionData* other) {
  if(!other)return 0;
- TypeInfo* node=other->unk08();
+ TypeInfo* node=other->GetRTTI();
  while(node){if(node==(TypeInfo*)&NiCollisionData_ms_RTTI)return other;node=node->m_04;}
  return 0;
 }
@@ -760,7 +760,7 @@ void NiCollisionData_CreateOBB()
 namespace ns_NiCollisionData_DestroyOBB {
 class NiOBBRoot {
 public:
-    virtual void DeletingDestructor(unsigned int flags);
+    virtual ~NiOBBRoot();
 };
 
 struct NiCollisionData {
@@ -773,7 +773,7 @@ struct NiCollisionData {
 void NiCollisionData::DestroyOBB()
 {
     if (m_pkOBBRoot) {
-        m_pkOBBRoot->DeletingDestructor(1);
+        delete m_pkOBBRoot;
     }
     m_pkOBBRoot = 0;
 }
@@ -785,7 +785,7 @@ namespace ns_NiCollisionData_TestOBBCollisions {
 struct NiOBBRoot
 {
     virtual void v00();
-    virtual void TestCollision(NiOBBRoot* other, void* p3, void* xform, uint32_t a, uint32_t b);
+    virtual bool TestCollision(NiOBBRoot* other, void* p3, void* xform, uint32_t a, uint32_t b);
     float m_fDeltaTime;                      // 0x08
     char pad0c[0x10];
     NiPoint3 dir;              // 0x1c
@@ -843,7 +843,7 @@ class Collector {
 public:
     virtual void v00();
     virtual void TestCollision();
-    virtual void FindCollisions(NiOBBRoot* other, void* c, void* d, void* e, NiAVObject* f, uint32_t g, uint32_t h, void* i);
+    virtual int FindCollisions(NiOBBRoot* other, void* c, void* d, void* e, NiAVObject* f, uint32_t g, uint32_t h, void* i);
 };
 
 struct NiCollisionData {

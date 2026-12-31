@@ -164,9 +164,8 @@ Bundle::~Bundle() {
     count = 0;
     if ((int32_t)cap >= 0) {
         void* mgr = hkContainerHeapAllocator_s_alloc;
-        void** fn = *(void***)mgr;
         uint32_t bytes = (cap & 0x3fffffff) * 8;
-        ((void (*)(void*, void*, uint32_t))fn[4])(mgr, strings, bytes);
+        ((hkMemoryAllocator *)mgr)->bufFree((void *)strings, bytes);
     }
     strings = nullptr;
     capacity = 0x80000000;
@@ -218,7 +217,7 @@ extern "C" void hkbAssetBundle_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -232,7 +231,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -247,7 +246,7 @@ extern "C" void hkbAssetBundleStringData_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -259,7 +258,7 @@ void* target(void* self, uint32_t flags) {
     hkbAssetBundleStringData_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x18);
+        tls->alloc58->blockFree(self, 0x18);
     }
     return self;
 }

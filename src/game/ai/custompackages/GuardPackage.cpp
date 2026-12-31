@@ -199,21 +199,21 @@ class IAIWorldLocation
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~IAIWorldLocation();
 };
 
 class Type2_18
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type2_18();
 };
 
 class Type3_28
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type3_28();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -240,19 +240,19 @@ void GuardActorPackageData_dtor(GuardActorPackageData* apThis)
 	apThis->pSuspiciousOf = 0;
 	if (p202)
 	{
-	p202->V0(1);
+	delete p202;
 	}
 	Type2_18* p182 = apThis->pWarnOnlyArea;
 	apThis->pWarnFromLoc = 0;
 	if (p182)
 	{
-	p182->V0(1);
+	delete p182;
 	}
 	Type3_28* p282 = apThis->pAttackImmediatelyArea;
 	apThis->pWarnFromLoc = 0;
 	if (p282)
 	{
-	p282->V0(1);
+	delete p282;
 	}
 	apThis->pWarnFromLoc = 0;
 	ActorPackageData_dtor(apThis);
@@ -499,7 +499,7 @@ void StoreQwordArgumentsAt18And20And28(uint64_t* fields, uint64_t apWarnOnlyArea
 class Cloneable
 {
 public:
-    virtual void* Destroy(uint32_t flags);      // 0x00: scalar deleting destructor
+    virtual ~Cloneable();      // 0x00: scalar deleting destructor
     virtual Cloneable* Clone();       // 0x08
 };
 
@@ -515,7 +515,7 @@ void Owner::GuardActorPackageData_SetWarnFromLoc(Cloneable* apWarnFromLoc)
 {
     if (object)
     {
-        object->Destroy(1);
+        delete object;
         object = 0;
     }
     if (apWarnFromLoc)

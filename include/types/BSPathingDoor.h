@@ -28,7 +28,7 @@ public:
     virtual bool GetOtherSideHeading(float &) const;
     virtual float GetApproachDistance() const;
     virtual float GetAdditionalPathingCost() const;
-    virtual void GetOtherSideDoor();
-    virtual void IsEqual();
+    virtual bool GetOtherSideDoor(void *) const;   // BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount> &
+    virtual bool IsEqual(void *) const;   // const BSTSmartPointer<BSPathingDoor const ,BSTSmartPointerIntrusiveRefCount> &
     virtual void PrintDebugText(char *, int) const;
 };   // 0x10

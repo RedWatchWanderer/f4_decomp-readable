@@ -31,7 +31,6 @@
 #include "NiPointer.h"
 #include "BSTSingletonSDM.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
-#include "types/BSTextureArray_MasterTexture.h"
 #include "types/BSTextureArray_Texture.h"
 
 // @f4 0x141ce5bd0  bsmain/BSTextureArray.cpp:1186
@@ -2117,7 +2116,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_BSTextureArray_MasterTexture_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<BSTextureArray::MasterTexture*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

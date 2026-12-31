@@ -744,10 +744,10 @@ void BSTEventSource_BSTransformDeltaEvent_UnregisterSink(BSTEventSource<BSTransf
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraph(const BSFixedString& arEventName);  // +0x08
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString& arEventName);  // +0x08
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& arOut) const;  // +0x20
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arOut) const;  // +0x20
 };
 
 class Actor {
@@ -803,7 +803,7 @@ protected:
 
     __forceinline bool GetActiveGraphEventSource(BSTEventSource<BSAnimationGraphEvent>*& arOut) {
         BSTSmartPointer<BSAnimationGraphManager> spMgr;
-        kGraphHolder.GetAnimationGraphManager(spMgr);
+        kGraphHolder.GetAnimationGraphManagerImpl(spMgr);
         uint32_t uiActive = spMgr ? spMgr->uiActiveGraph : 0;
         bool bFound = false;
         BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*> kSources(2);
@@ -820,7 +820,7 @@ protected:
 
     __forceinline bool GetActiveGraphEventSource(BSTEventSource<BSMovementDataChangedEvent>*& arOut) {
         BSTSmartPointer<BSAnimationGraphManager> spMgr;
-        kGraphHolder.GetAnimationGraphManager(spMgr);
+        kGraphHolder.GetAnimationGraphManagerImpl(spMgr);
         uint32_t uiActive = spMgr ? spMgr->uiActiveGraph : 0;
         bool bFound = false;
         BSScrapArray<BSTEventSource<BSMovementDataChangedEvent>*> kSources(2);
@@ -837,7 +837,7 @@ protected:
 
     __forceinline bool GetActiveGraphEventSource(BSTEventSource<BSTransformDeltaEvent>*& arOut) {
         BSTSmartPointer<BSAnimationGraphManager> spMgr;
-        kGraphHolder.GetAnimationGraphManager(spMgr);
+        kGraphHolder.GetAnimationGraphManagerImpl(spMgr);
         uint32_t uiActive = spMgr ? spMgr->uiActiveGraph : 0;
         bool bFound = false;
         BSScrapArray<BSTEventSource<BSTransformDeltaEvent>*> kSources(2);
@@ -857,7 +857,7 @@ protected:
 void PlayerCharacter::SwitchBehaviorGraph()
 {
     BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-    if (!kGraphHolder.GetAnimationGraphManager(spgraphManager) || spgraphManager->uiGraphCount != 2) {
+    if (!kGraphHolder.GetAnimationGraphManagerImpl(spgraphManager) || spgraphManager->uiGraphCount != 2) {
         return;
     }
 
@@ -913,10 +913,10 @@ void PlayerCharacter::SwitchBehaviorGraph()
             BSFixedString_ctor_char(&SnapHeadTrack, "SnapToLookAtTarget");
             atexit(atexit_PlayerCharacter_SwitchBehaviorGraph_SnapHeadTrack);
         }
-        kGraphHolder.NotifyAnimationGraph(SnapHeadTrack);
+        kGraphHolder.NotifyAnimationGraphImpl(SnapHeadTrack);
     }
 
-    kGraphHolder.NotifyAnimationGraph(FixedStrings_strSnapToDirectAtTarget);
+    kGraphHolder.NotifyAnimationGraphImpl(FixedStrings_strSnapToDirectAtTarget);
 }
 }   // namespace ns_PlayerCharacter_SwitchBehaviorGraph
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

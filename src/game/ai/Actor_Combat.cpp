@@ -1978,7 +1978,7 @@ namespace ns_Actor_GetArmorRating {
 // The object at +0x58: its second virtual function receives one pointer.
 struct Receiver {
     virtual void unk00();
-    virtual float GetFormComponentType(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct Actor {
@@ -2003,7 +2003,7 @@ char* BSTSingletonImplicit_ActorValue_QInstance(Actor* self);
 float Actor::GetArmorRating()
 {
     char* source = BSTSingletonImplicit_ActorValue_QInstance(this);
-    return receiver.GetFormComponentType(*(void**)(source + 0xa8));
+    return receiver.GetActorValue(*(void**)(source + 0xa8));
 }
 }   // namespace ns_Actor_GetArmorRating
 
@@ -2875,7 +2875,7 @@ bool AIProcess_GetEquippedWeapon(AIProcess* apProcess, int aEquipIndex, Equipped
 
 struct TBO_InstanceData
 {
-    virtual void vf0(int) throw();
+    virtual ~TBO_InstanceData();
     long uiRefCount;
 };
 
@@ -2945,7 +2945,7 @@ int Actor::GetAttackState(BGSEquipIndex aEquipIndex) const
         long m = _InterlockedDecrement(&inst->uiRefCount);
         if (m == 0)
         {
-            inst->vf0(1);
+            delete inst;
         }
     }
     return state;
@@ -2972,7 +2972,7 @@ struct ActorStandIn
 
 struct InstanceData
 {
-    virtual void Release(int flags) = 0;
+    virtual ~InstanceData();
     long refCount;
 };
 
@@ -3007,7 +3007,7 @@ static inline void ReleaseInstanceData(InstanceData* data)
     {
         uint32_t newCount = (uint32_t)_InterlockedDecrement(&data->refCount);
         if (newCount == 0)
-            data->Release(1);
+            delete data;
     }
 }
 
@@ -3679,7 +3679,7 @@ struct IAnimationGraphManagerHolder {
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void Slot16();
-    virtual void Query(uint32_t what, uint8_t* result);
+    virtual bool GetGraphVariableImpl(uint32_t what, uint8_t* result);
 };
 
 struct Actor {
@@ -3698,7 +3698,7 @@ uint8_t Actor::Actor_IsMidAction()
     uint8_t bresult = 0;
     if (Check_Actor_IsAttacking(BGSEquipIndex_INVALID) || ((uint32_t)flags & 0x3c000) == 0x10000 || Check_Actor_IsCasting(0) || (bool)(((uint32_t)flags >> 9) & 1))
         return true;
-    holder.Query(0x15, &bresult);
+    holder.GetGraphVariableImpl(0x15, &bresult);
     return bresult;
 }
 }   // namespace ns_Actor_IsMidAction
@@ -3904,7 +3904,7 @@ struct IAnimationGraphManagerHolder {
     virtual void v18();
     virtual void v19();
     virtual void v20();
-    virtual void GetBool(const void* key, bool* out);
+    virtual bool GetGraphVariableImpl(const void* key, bool* out);
 };
 
 struct Actor {
@@ -3925,12 +3925,12 @@ bool Actor::CanCast(uint32_t aeSource)
         switch (aeSource) {
         case MagicSystem::LEFT_HAND: {
             bool value = false;
-            sub.GetBool(&FixedStrings_strIsLeftCastReady, &value);
+            sub.GetGraphVariableImpl(&FixedStrings_strIsLeftCastReady, &value);
             return value;
         }
         case MagicSystem::RIGHT_HAND: {
             bool value = false;
-            sub.GetBool(&FixedStrings_strIsRightCastReady, &value);
+            sub.GetGraphVariableImpl(&FixedStrings_strIsRightCastReady, &value);
             return value;
         }
         case MagicSystem::INSTANT:
@@ -3963,7 +3963,7 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void v16();
-    virtual void v17(uint32_t query, bool* result);
+    virtual bool GetGraphVariableImpl(uint32_t query, bool* result);
 };
 
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
@@ -3977,7 +3977,7 @@ struct Actor {
 bool Actor::CanEquip()
 {
     bool result = true;
-    target.v17(0x14, &result);
+    target.GetGraphVariableImpl(0x14, &result);
     return result;
 }
 }   // namespace ns_Actor_CanEquip
@@ -5074,7 +5074,7 @@ public:
     virtual void v18();
     virtual void v19();
     virtual void v20();
-    virtual void v21(const void* key, bool* result);
+    virtual bool GetGraphVariableImpl(const void* key, bool* result);
 };
 
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
@@ -5090,7 +5090,7 @@ extern uint8_t FixedStrings_strIsLeftCastReady;   // the key
 bool Actor::IsLeftCastReady()
 {
     bool bcastReady = false;
-    target.v21(&FixedStrings_strIsLeftCastReady, &bcastReady);
+    target.GetGraphVariableImpl(&FixedStrings_strIsLeftCastReady, &bcastReady);
     return bcastReady;
 }
 }   // namespace ns_Actor_IsLeftCastReady
@@ -5121,7 +5121,7 @@ public:
     virtual void v18();
     virtual void v19();
     virtual void v20();
-    virtual void v21(const void* key, bool* result);
+    virtual bool GetGraphVariableImpl(const void* key, bool* result);
 };
 
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
@@ -5137,7 +5137,7 @@ extern uint8_t FixedStrings_strIsRightCastReady;   // the key
 bool Actor::IsRightCastReady()
 {
     bool bcastReady = false;
-    target.v21(&FixedStrings_strIsRightCastReady, &bcastReady);
+    target.GetGraphVariableImpl(&FixedStrings_strIsRightCastReady, &bcastReady);
     return bcastReady;
 }
 }   // namespace ns_Actor_IsRightCastReady
@@ -5164,7 +5164,7 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void v16();
-    virtual void v17(uint32_t query, bool* result);
+    virtual bool GetGraphVariableImpl(uint32_t query, bool* result);
 };
 
 // src: reasoned layout from this function: the owner (the queried object at +0x48)
@@ -5178,7 +5178,7 @@ struct Actor {
 bool Actor::IsEquipReady()
 {
     bool bequipReady = true;
-    target.v17(0x14, &bequipReady);
+    target.GetGraphVariableImpl(0x14, &bequipReady);
     return bequipReady;
 }
 }   // namespace ns_Actor_IsEquipReady
@@ -5423,7 +5423,7 @@ namespace ns_Actor_GetFireLocationVerticalOffset {
 
 
 struct TBO_InstanceData {
-    virtual void DeleteThis(unsigned int flags) throw();
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 
@@ -5433,7 +5433,7 @@ struct BGSObjectInstance {
         if (p) {
             uint32_t newCount = _InterlockedDecrement(&p->refCount);
             if (newCount == 0) {
-                p->DeleteThis(1);
+                delete p;
             }
         }
     }
@@ -5614,7 +5614,7 @@ public:
     virtual void DoGetMovementLength();
     virtual void DoGetMovementHeight();
     virtual void DoGetMovementPitch();
-    virtual float GetStanceLookingHeight() const;
+    virtual float DoGetLookingHeight() const;
 };
 
 class Actor
@@ -5642,7 +5642,7 @@ void Actor::GetStanceLookingLocation(const ActorStance& arStance, const NiPoint3
                           arLookingLocation))
         return;
 
-    const float fLookingHeight = m_state.GetStanceLookingHeight();
+    const float fLookingHeight = m_state.DoGetLookingHeight();
     NiPoint3 heightVector;
     heightVector.x = 0.0f;
     heightVector.y = 0.0f;

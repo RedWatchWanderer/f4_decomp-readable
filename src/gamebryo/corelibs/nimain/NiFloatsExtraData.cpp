@@ -49,7 +49,7 @@ void NiFloatsExtraData::CopyMembers(NiFloatsExtraData* pDest, NiCloningProcess& 
 
 // @f4 0x141bd1740  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:121
 namespace ns_NiFloatsExtraData_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -135,7 +135,7 @@ void NiFloatsExtraData_RegisterStreamables(void)
 
 // @f4 0x141bd1800  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:147
 namespace ns_NiFloatsExtraData_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -171,7 +171,7 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
     output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
-// src: modding community (NiStreamSaveBinary for an array, inlined: one Write of the whole block)
+// src: modding community (NiStreamSaveBinary for an array, inlined: one DoWrite of the whole block)
 template <class T>
 inline void PairSaveBinaryArray(NiStream& stream, const T* values, uint32_t count)
 {

@@ -410,7 +410,7 @@ bool HUDMeterBase_lambda_9a8e58ae_helper_func_cdecl(void* aHandle) {
 
 // @f4 0x140a4eb30  VC/Memory:1381
 struct Base {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~Base();
 };
 
 struct Ptr {
@@ -427,7 +427,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
         Base* cur = p;
         if (np != cur) {
             if (cur) {
-                cur->ScalarDtor(1);
+                delete cur;
             }
             p = np;
         }

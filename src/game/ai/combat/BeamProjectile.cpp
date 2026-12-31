@@ -45,6 +45,7 @@
 #include "types/CombatController.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BSVisit.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140fa4180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BeamProjectile_lambda_3917b636_operator_call {
@@ -1604,8 +1605,7 @@ extern "C" void BeamProjectile_dtor(BeamProjectile* self)
     TBO_InstanceData* p = self->LaunchData_FromWeapon_spInstanceData;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+            delete reinterpret_cast< ::TBO_InstanceData*>(p);
         }
     }
     self->vtable270 = &BSTEventSink_BSProceduralGeomEvent_vftable;

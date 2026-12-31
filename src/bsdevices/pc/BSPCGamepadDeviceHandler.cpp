@@ -198,7 +198,7 @@ void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_Shutdown(Arg* arg)
 // @f4 0x141b31cb0  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:173
 namespace ns_BSPCGamepadDeviceHandler_ClearInputState {
 // src: RTTI — BSPCGamepadDeviceHandler, virtual function slot 5.
-// The forwarded object's slot at vtable +0x28 is modelled as onDeviceChange.
+// The forwarded object's slot at vtable +0x28 is modelled as ClearInputState.
 class BSPCGamepadDeviceDelegate {
 public:
     virtual void Initialize() {}

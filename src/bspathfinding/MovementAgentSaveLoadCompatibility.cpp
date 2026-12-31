@@ -124,14 +124,14 @@ struct Self_14252fb10 {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual uint32_t DoRead(uint32_t* value);
+    virtual uint32_t Read(uint32_t* value);
 };
 
 // Reads one 32-bit value through the object's fifth virtual function and stores it into *areRetValue; returns what the read reports.
 uint32_t BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper(Self_14252fb10* object, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    uint32_t result = object->DoRead(&ivalue);
+    uint32_t result = object->Read(&ivalue);
     *areRetValue = ivalue;
     return result;
 }
@@ -143,14 +143,14 @@ struct Source14252fb30 {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoadScrapper(Source14252fb30* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -1181,7 +1181,7 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(uint32_t* value);
 };
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentLargeDeltaLoadScrapper's vtable); the function's

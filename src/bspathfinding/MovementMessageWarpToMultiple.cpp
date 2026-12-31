@@ -122,7 +122,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void WriteCount(uint32_t count);
+    virtual bool DoWrite(uint32_t count);
 };
 
 class MovementMessageWarpToLocation
@@ -161,7 +161,7 @@ public:
 void MovementMessageWarpToMultiple::Write(BSPathingStreamWrite& arStream)
 {
     uint32_t count = targetCount.size;
-    arStream.WriteCount(count);
+    arStream.DoWrite(count);
     for (uint32_t i = 0; i < count; ++i) {
         MovementMessageWarpToLocation& target = ((MovementMessageWarpToLocation*)targets.data)[i];
         target.Write(arStream);
@@ -700,7 +700,7 @@ void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(voi
 namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation {
 struct MovementMessageWarpToLocation
 {
-    virtual ~MovementMessageWarpToLocation();
+    virtual void unk00(int flags);
 
     uint8_t unk08[0x48];
 };
@@ -715,7 +715,7 @@ void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, u
     MovementMessageWarpToLocation* ploc = &array->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->~MovementMessageWarpToLocation();
+        ploc->unk00(0);
         ++ploc;
     }
 }

@@ -138,7 +138,7 @@ BSPathingLocation* BSPathingLocation_ctor_BSNavmeshTriLocation(BSPathingLocation
 namespace ns_BSPathingLocation_ctor_BSFastNavmeshTriLocation {
 struct BSPathingCell
 {
-    virtual void* Destroy(uint32_t flags);
+    virtual ~BSPathingCell();
 
     volatile long refCount;     // 0x08
 };
@@ -157,7 +157,7 @@ struct CountedPtr
                 _InterlockedIncrement(&other->refCount);
             object = other;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->Destroy(1);
+                delete old;
         }
         return *this;
     }
@@ -580,7 +580,7 @@ void BSPathingLocation_dtor(char* object)
 
 // @f4 0x1424891f0  bspathfinding/BSPathingLocation.cpp:119
 struct Object {
-    virtual void unk00(int flags) = 0;
+    virtual ~Object();
 
     long refCount;
     uint32_t unk0c;
@@ -616,7 +616,7 @@ CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const Co
             _InterlockedIncrement(&incoming->refCount);
         dest->object = incoming;
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->unk00(1);
+            delete previous;
     }
 
     dest->unk2b = src->unk2b;
@@ -662,7 +662,7 @@ namespace ns_BSPathingLocation_SetLocation {
 class BSPathingCell
 {
 public:
-    virtual void DeleteThis(uint32_t flags);   // 0x00
+    virtual ~BSPathingCell();   // 0x00
     volatile long refCount;                    // 0x08
 };
 
@@ -705,12 +705,12 @@ void Record::BSPathingLocation_SetLocation(const Record* arLocation)
             _InterlockedIncrement(&newObj->refCount);
         object = newObj;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis(1);
+            delete old;
         BSPathingLocation_SetupData_NiPoint3(this, arLocation, &object);
     }
     BSPathingCell* p = spnewCell;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        p->DeleteThis(1);
+        delete p;
 }
 }   // namespace ns_BSPathingLocation_SetLocation
 
@@ -1429,8 +1429,7 @@ public:
         p = v;
         if (old) {
             if (_InterlockedDecrement((long*)&old->refs) == 0) {
-                void** vt = *(void***)old;
-                ((void (__fastcall *)(T*, int))vt[0])(old, 1);
+                delete (::BSNavmesh *)old;
             }
         }
         return *this;
@@ -1779,8 +1778,7 @@ extern "C" void BSPathingLocation_Write(const BSPathingLocation* self, void* aSt
         void** wvtbl = *reinterpret_cast<void***>(aStream);
         reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[4])(aStream, n);
         void* p2 = self->spCell;
-        void** pvtbl2 = *reinterpret_cast<void***>(p2);
-        reinterpret_cast<void(*)(void*, void*)>(pvtbl2[2])(p2, aStream);
+        reinterpret_cast< ::BSPathingCell*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(aStream));
     } else {
         void** wvtbl = *reinterpret_cast<void***>(aStream);
         reinterpret_cast<void(*)(void*, uint32_t)>(wvtbl[4])(aStream, 0);

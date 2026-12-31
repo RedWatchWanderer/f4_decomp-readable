@@ -10,7 +10,7 @@ class BSPathingSpace : public BSIntrusiveRefCounted
 {
 public:
     virtual unsigned int GetType() const;
-    virtual void IsEqual();
+    virtual bool IsEqual(void *) const;   // const BSTSmartPointer<BSPathingSpace,BSTSmartPointerIntrusiveRefCount> &
     virtual bool GetFlightMaximumHeightAtPosition(const NiPoint3 &, float, float &) const;
     virtual ~BSPathingSpace();
 };   // 0x10

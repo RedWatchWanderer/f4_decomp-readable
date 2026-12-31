@@ -3173,7 +3173,7 @@ public:
     virtual void Unk50();
     virtual void Unk58();
     virtual void Unk60();
-    virtual void AddChange(int32_t mode);
+    virtual void Refresh(int32_t mode);
 
     uint32_t unk08;
     uint32_t unk0C;
@@ -3192,7 +3192,7 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool abVal)
             owner->unkBit26 = 1;
         else
             owner->unkBit26 = 0;
-        owner->AddChange(1);
+        owner->Refresh(1);
     }
 }
 
@@ -7967,7 +7967,7 @@ public:
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
-    virtual int GetType();
+    virtual int GetObjectType();
 };
 
 class ObjectVisitor
@@ -7989,7 +7989,7 @@ public:
 // src: reasoned name (filtering visitor forwarding to an inner visitor)
 int SkipTypeVisitor::Visit(VisitedObject* arFactory)
 {
-    if (arFactory->GetType() != 0x7e) {
+    if (arFactory->GetObjectType() != 0x7e) {
         return inner->Visit(arFactory);
     }
     return 1;

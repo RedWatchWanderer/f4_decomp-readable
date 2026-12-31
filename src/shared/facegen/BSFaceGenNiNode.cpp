@@ -828,7 +828,7 @@ public:
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual BSTriShape* IsTriShape();   // 0x50
+    virtual BSTriShape* AsTriShape();   // 0x50
 };
 
 class NiNode
@@ -853,7 +853,7 @@ void BSFaceGenNiNode::ApplyMorphToChildren(unsigned int aeWhich, float afModifie
     for (unsigned int i = 0; i < uiobjCount; i++) {
         NiAVObject* pobj = m_children[i];
         if (pobj) {
-            BSTriShape* ptri = pobj->IsTriShape();
+            BSTriShape* ptri = pobj->AsTriShape();
             if (ptri) {
                 BSFaceGenMorphDataHead* pmorphHead = BSFaceGenUtils::GetFaceGenMorphDataHead(ptri);
                 if (pmorphHead)

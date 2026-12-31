@@ -18,12 +18,12 @@ class hkDataWorld : public hkReferencedObject
 {
 public:
     virtual ~hkDataWorld();
-    virtual void newClass();
+    virtual hkDataClassImpl *newClass(void *);   // const hkDataClass::Cinfo &
     virtual hkDataObjectImpl *newObject(const hkDataClass &, bool) const;
     virtual hkDataArrayImpl *newArray(hkDataObject &, const _hkDataObject_MemberHandle *, const hkDataClass_MemberInfo &) const;
-    virtual void getType();
+    virtual void *getType(void *) const;   // returns hkEnum<enum hkDataWorld::DataWorldType,int>
     virtual hkDataObject getContents() const;
-    virtual void findAllClasses();
+    virtual void findAllClasses(void *) const;   // hkArray<hkDataClassImpl *,hkContainerTempAllocator> &
     virtual hkDataClassImpl *findClass(const char *) const;
     virtual hkDataObject findObject(const hkDataObject_Handle &) const;
     virtual hkTypeManager &getTypeManager();
@@ -35,8 +35,8 @@ public:
     virtual void setClassMemberDefault(hkDataClass &, const char *, const void *);
     virtual void renameClassMember(hkDataClass &, const char *, const char *);
     virtual void removeClassMember(hkDataClass &, const char *);
-    virtual void findObjectsByBaseClass();
-    virtual void findObjectsByExactClass();
+    virtual void findObjectsByBaseClass(const char *, void *) const;   // hkArray<hkDataObjectImpl *,hkContainerTempAllocator> &
+    virtual void findObjectsByExactClass(const char *, void *) const;   // hkArray<hkDataObjectImpl *,hkContainerTempAllocator> &
     virtual void castObject(hkDataObject &, const hkDataClass &);
     virtual hkDataClassImpl *copyClassFromWorld(const char *, const hkDataWorld &);
     void addClassMemberTypeExpression(hkDataClass &, const char *, const char *, const char *, const void *);

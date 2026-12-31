@@ -706,7 +706,7 @@ struct MemoryHeap {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void Free(void* arg) = 0;
+    virtual void unk60(void* arg) = 0;
 };
 
 struct TreeNode {
@@ -741,13 +741,13 @@ void Scaleform_GFx_DisplayObjectBase_dtor(DisplayObjectBase* obj)
     obj->unk18 = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
 
     if (first)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(first);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
 
     if (obj->unk58)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->unk58);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk58);
 
     if (obj->unk60)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->unk60);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk60);
 
     uint8_t index = obj->selector;
     if (index)

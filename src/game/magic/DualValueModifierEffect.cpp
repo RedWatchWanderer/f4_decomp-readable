@@ -141,7 +141,7 @@ class TBO_InstanceData
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~TBO_InstanceData();
 	volatile long u8;
 };
 
@@ -149,7 +149,7 @@ class Type4_8
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type4_8();
 	volatile long u8;
 };
 
@@ -183,7 +183,7 @@ void DualValueModifierEffect_AdjustForPerks(DualValueModifierEffect* apThis, uns
 	{
 	if (!_InterlockedDecrement(&v1->u8))
 	{
-	v1->V0(1);
+	delete v1;
 	}
 	}
 	Type4_8* v2 = spellInstance.p8;
@@ -191,7 +191,7 @@ void DualValueModifierEffect_AdjustForPerks(DualValueModifierEffect* apThis, uns
 	{
 	if (!_InterlockedDecrement(&v2->u8))
 	{
-	v2->V0(1);
+	delete v2;
 	}
 	}
 	}

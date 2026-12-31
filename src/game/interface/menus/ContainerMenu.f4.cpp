@@ -83,6 +83,7 @@
 #include "enums/AQUIRE_TYPE.h"
 #include "enums/ContainerMenuMode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x141263750  game/interface/menus/ContainerMenu.cpp:347
 namespace ns_ContainerMenu_ctor {
@@ -314,7 +315,7 @@ struct ReferencePtr {
 struct UIMessage {
     virtual void Unk00();
     virtual void Unk01();
-    virtual void* GetData();
+    virtual void* QData();
     void* Menu;
     uint32_t eType;
 };
@@ -500,7 +501,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             }
         }
         if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) && !menu->bMenuOpening) {
-            void* target = (*(void* (**)(PlayerObject*, bool))(*(uint8_t**)pPlayer_2 + 0x458))(pPlayer_2, true);
+            void* target = ((PlayerCharacter *)pPlayer_2)->Get3D(true);
             if (target) {
                 NiUpdateData params;
                 params.pCamera = 0;
@@ -514,7 +515,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         break;
 
     case UIMT_SHOW: {
-        OpenMessageData* data = (OpenMessageData*)message.GetData();
+        OpenMessageData* data = (OpenMessageData*)message.QData();
         uint32_t handle = data->handle;
         ContainerMenuBase_SetContainerRef(menu, &handle);
         ContainerMenuBase_SetContainerMenuMode(menu, data->mode);
@@ -586,16 +587,16 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     }
 
     case UIMT_USER_EVENT:
-        if (message.GetData()) {
-            ItemMessageData* data = (ItemMessageData*)message.GetData();
+        if (message.QData()) {
+            ItemMessageData* data = (ItemMessageData*)message.QData();
             if (data->item == strTakeAllTheThings)
                 ContainerMenu_TakeAllItems(menu);
         }
         break;
 
     case UIMT_INVENTORY_UPDATE:
-        if (message.GetData()) {
-            ItemMessageData* data = (ItemMessageData*)message.GetData();
+        if (message.QData()) {
+            ItemMessageData* data = (ItemMessageData*)message.QData();
             value = data->handle.id;
             if (value == hPlayer_2.id || value == menu->containerHandle.id) {
                 void* item = data->item;

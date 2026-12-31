@@ -198,7 +198,7 @@ struct NiStream {
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual void WriteInterpolatorData(const void* data);
+    virtual void SaveLinkID(const void* data);
 
     char unknown[0x398];
     NiBinaryStream* m_pkOstr;
@@ -221,7 +221,7 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
     NiKeyBasedInterpolator_SaveBinary(this, &kStream);
     NiBinaryStream* output = kStream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(value));
-    kStream.WriteInterpolatorData(keyframeData);
+    kStream.SaveLinkID(keyframeData);
 }
 }   // namespace ns_NiFloatInterpolator_SaveBinary
 

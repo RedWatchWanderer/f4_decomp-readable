@@ -65,7 +65,7 @@ class IMovementSetTweener
 {
 public:
     virtual ~IMovementSetTweener();
-    virtual bool SetupTweenerForNextAnim(const MovementCorrection& arCorrection);
+    virtual bool SetCorrection(const MovementCorrection& arCorrection);
 };
 
 class MovementControllerNPC
@@ -74,7 +74,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void VirtualSlot01();
     virtual void VirtualSlot02();
-    virtual IMovementSetTweener* QueryInterface(const void* apID);
+    virtual IMovementSetTweener* GetInterface(const void* apID);
 };
 
 class Actor
@@ -309,7 +309,7 @@ public:
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
-    virtual bool Process();
+    virtual bool DoIt();
     Actor* pSource;
     char cData[0x50];
 };
@@ -353,10 +353,10 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
     animData.fCorrectionDuration = fTime;
     animData.fDuration = fTime;
     correction.SetupCorrectionFixedDelta(animData, NiPoint3_ZERO, NiPoint3(0.0f, 0.0f, fDelta));
-    IMovementSetTweener* psetTweener = ActionData.pSource->QMovementControllerNPC()->QueryInterface(&IMovementSetTweener_TypeString);
-    if (psetTweener && psetTweener->SetupTweenerForNextAnim(correction))
+    IMovementSetTweener* psetTweener = ActionData.pSource->QMovementControllerNPC()->GetInterface(&IMovementSetTweener_TypeString);
+    if (psetTweener && psetTweener->SetCorrection(correction))
     {
-        bResult = ActionData.Process();
+        bResult = ActionData.DoIt();
         if (!bResult)
             ActionData.pSource->ClearTweenerData();
     }

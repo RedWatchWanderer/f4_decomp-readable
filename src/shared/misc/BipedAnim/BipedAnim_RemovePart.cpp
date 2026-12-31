@@ -214,7 +214,7 @@ public:
     virtual void PreLoadAnimationGraphManager();
     virtual void PostLoadAnimationGraphManager();
     virtual void SetManagerAsDependent();
-    virtual void RemoveFromParent(IAnimationGraphManagerHolder* apParent);
+    virtual void DetachWeaponManagerImpl(IAnimationGraphManagerHolder* apParent);
     uint64_t unk08;
     unsigned int uiRefCount;
 };
@@ -472,7 +472,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
 
             if (apObj->spObjectGraphManager.pPtr && spactorRef.m_pObject)
             {
-                apObj->spObjectGraphManager->RemoveFromParent(spactorRef.m_pObject);
+                apObj->spObjectGraphManager->DetachWeaponManagerImpl(spactorRef.m_pObject);
                 BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdeleting;
                 if (apObj->spObjectGraphManager->GetAnimationGraphManagerImpl(spdeleting))
                     DeferredDeleter_Add_BSAnimationGraphManager(&spdeleting);

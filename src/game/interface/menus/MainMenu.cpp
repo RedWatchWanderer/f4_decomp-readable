@@ -4508,7 +4508,7 @@ namespace ns_std_Func_class_Reset_Func_class {
 // An object whose first virtual entry produces the replacement value.  src: reasoned name
 class Object {
 public:
-    virtual void* Clone(void* owner);
+    virtual void* _Copy(void* owner);
 };
 
 // A holder of an object pointer through which a value is acquired.  src: reasoned name
@@ -4528,10 +4528,10 @@ void std_Func_class_Reset_Func_class(Holder* self, Holder* _Right)
         return;
     }
     if ((void*)object == _Right) {
-        self->object = (Object*)object->Clone(self);
+        self->object = (Object*)object->_Copy(self);
         return;
     }
-    self->object = (Object*)object->Clone(NULL);
+    self->object = (Object*)object->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_Func_class
 

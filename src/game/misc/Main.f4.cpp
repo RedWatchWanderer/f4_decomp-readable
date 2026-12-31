@@ -1513,7 +1513,7 @@ public:
 	SLOTS8(SlotF)
 	SLOTS8(SlotG)
 	SLOTS8(SlotH)
-	virtual bhkWorld* GetWorld();
+	virtual bhkWorld* GetWorldImpl();
 };
 
 class TESObjectCELL
@@ -1841,7 +1841,7 @@ class BSGameDataSystemUtility
 public:
 	virtual void Slot00();
 	virtual void DoMessage();
-	virtual void Reset(bool abFlag);
+	virtual void FindAndRegisterDLC(bool abFlag);
 
 	static BSGameDataSystemUtility& QInstance();
 };
@@ -1991,8 +1991,8 @@ void Main::PerformGameReset()
 	DetachPlayer3D(pPlayer_2->Get3D(true));
 	DetachPlayer3D(pPlayer_2->Get3D(false));
 	bhkCharacterController* pController = pPlayer_2->GetCharController();
-	if (pController && pController->GetWorld()) {
-		pController->GetWorld()->UnregisterCharacterForNextUpdate(*pController);
+	if (pController && pController->GetWorldImpl()) {
+		pController->GetWorldImpl()->UnregisterCharacterForNextUpdate(*pController);
 	}
 	tes_2->ClearAllCells(false, false);
 	tes_2->ClearTransitionCells();
@@ -2064,7 +2064,7 @@ void Main::PerformGameReset()
 		TES::ClearOptimizationData();
 		TESImageSpaceModifier::ClearCachedModifiers();
 		PlayerCharacter::ClearLowHealthIMod();
-		BSGameDataSystemUtility::QInstance().Reset(true);
+		BSGameDataSystemUtility::QInstance().FindAndRegisterDLC(true);
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddDownloadedContentToFileList();
 		BSResource::NotifyClearArchiveRegistry(BSResource::Archive2::ClearRegistryEvent());
 		BSResource_RegisterArchiveList(sResourceStartUpArchiveList_uValue_str, 0, 0);
@@ -3221,7 +3221,7 @@ struct Vec3
 
 struct Target
 {
-    virtual void Release(uint32_t flags) = 0;
+    virtual ~Target();
     virtual void unk08() = 0;
     virtual float GetAcceleration() = 0;
     virtual float GetDeceleration() = 0;
@@ -3249,7 +3249,7 @@ struct TargetRef
     ~TargetRef()
     {
         if (_InterlockedDecrement(&target->refCount) == 0)
-            target->Release(1);
+            delete target;
     }
     Target* target;
 };

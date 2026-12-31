@@ -524,7 +524,7 @@ public:
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void v60();
-    virtual void AddRemove(NiNode* apNode);     // 0x1e8
+    virtual void DetachChild(NiNode* apNode);     // 0x1e8
 };
 
 LODObjectRoot* BGSTerrainManager_GetLODObjectRootForLevel(uint32_t auiLevel);
@@ -561,7 +561,7 @@ void BGSDistantObjectBlock::Detach()
     if (spNode)
     {
         if (BGSTerrainManager_GetLODObjectRootForLevel((pNode->uiFlags >> 21) & 0x3fc))
-            BGSTerrainManager_GetLODObjectRootForLevel((pNode->uiFlags >> 21) & 0x3fc)->AddRemove(spNode);
+            BGSTerrainManager_GetLODObjectRootForLevel((pNode->uiFlags >> 21) & 0x3fc)->DetachChild(spNode);
     }
     RemoveInstanceGroups();
     bAttached = false;
@@ -2671,7 +2671,7 @@ public:
     virtual void UnknownVirtual00();
     virtual void UnknownVirtual08();
     virtual void UnknownVirtual10();
-    virtual unsigned long long GetSize();     // guess
+    virtual unsigned long long DoGetKey();     // guess
 };
 
 namespace BSResource {
@@ -2770,7 +2770,7 @@ bool BSResource::Streamer<BSResource::ObjectHandle, 512>::Request(Entry<BGSDista
         new (&CArgsA[static_cast<unsigned int>(pRequest - Queue.aEntries)]) CArgs(arArgs);
 
         unsigned int uiID = _InterlockedIncrement(&IDGen);
-        unsigned long long uiSize = apEntry->pStream ? apEntry->pStream->GetSize() : 0;
+        unsigned long long uiSize = apEntry->pStream ? apEntry->pStream->DoGetKey() : 0;
 
         pRequest->pEntry = apEntry;
         pRequest->uiUnknown30 = 0;

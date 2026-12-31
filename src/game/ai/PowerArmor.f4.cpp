@@ -4325,7 +4325,7 @@ public:
     virtual void UnknownVirtual18();
     virtual void UnknownVirtual20();
     virtual void UnknownVirtual28();
-    virtual float UnknownVirtual30();  // Actor reads it from its process
+    virtual float DoGetAnimationSpeed();  // Actor reads it from its process
 
     unsigned int uiUnknown08;  // meaning unknown
     unsigned int uiUnknown0C;  // state bits; meaning unknown
@@ -4447,7 +4447,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
     {
         arWearer.DrawWeaponMagicHands(false);
     }
-    else if (cState >= 3 && static_cast<ActorState&>(arWearer).UnknownVirtual30() > 5.0f)
+    else if (cState >= 3 && static_cast<ActorState&>(arWearer).DoGetAnimationSpeed() > 5.0f)
     {
         arWearer.StopMoving(1.0f);
     }

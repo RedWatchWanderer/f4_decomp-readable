@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "fields/PathFollowerStatePlayIdle.h"
 #include "types/PathFollowerStatePlayIdle.h"
+#include "types/BSPathingStreamWrite.h"
 
 // @f4 0x142567a40  bspathfinding/PathFollowerStatePlayIdle.cpp:31
 uint64_t MovementCorrection_Write(uint64_t);
@@ -16,7 +17,7 @@ uint64_t IdleResultMovementData_Write(uint64_t, uint64_t);
 class DispatchInterface142567a40_36 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface142567a40_46 {
 public:
@@ -30,7 +31,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 class DispatchInterface142567a40_60 {
 public:
@@ -192,7 +193,7 @@ public:
     virtual void Slot03();
     virtual void Slot04();
     virtual void Slot05();
-    virtual bool IsWaitingForIdle();  // slot 6
+    virtual bool IsPlaying();  // slot 6
 };
 
 extern char IMovementSelectIdle_TypeString;  // the identifier of the interface asked for
@@ -227,7 +228,7 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
     case 3:
         if (context->pRegisterInterface) {
             PlayIdleInterface* pselectIdle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
-            if (pselectIdle && pselectIdle->IsWaitingForIdle()) {
+            if (pselectIdle && pselectIdle->IsPlaying()) {
                 return 0;
             }
         }
@@ -242,7 +243,6 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
 
 // @f4 0x142567eb0  bspathfinding/PathFollowerStatePlayIdle.cpp:174
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
 
 void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
@@ -257,7 +257,7 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
   if (bhasIdleData) {
 
-    (*reinterpret_cast<const StoredCallback2*>((*arStream + 0x58)))((uint64_t)(arStream), (uint64_t)(*(uint32_t *)(*(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr + 0x178)));
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWriteNumericID(*(uint32_t *)(*(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr + 0x178));
 
   }
 
@@ -343,14 +343,14 @@ struct Source142567fe0 {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567fe0* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

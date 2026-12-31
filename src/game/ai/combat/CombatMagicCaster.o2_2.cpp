@@ -4109,7 +4109,7 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 class TBO_InstanceData
 {
 public:
-    virtual void Destroy(uint32_t flags);
+    virtual ~TBO_InstanceData();
     volatile long refCount;         // 0x08
 };
 
@@ -4125,7 +4125,7 @@ void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterS
 {
     TBO_InstanceData* held = object->held;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
-        held->Destroy(1);
+        delete held;
     CombatObjectBase_dtor(object);
 }
 }   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript
@@ -4473,7 +4473,7 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // A reference-counted object: its first virtual method disposes of it and its
 // thread-safe count lives just after the vtable pointer.
 struct TBO_InstanceData {
-    virtual void Release(int freeMemory) = 0;
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 
@@ -4490,7 +4490,7 @@ void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRe
     TBO_InstanceData* object = owner->object;
     if (object != nullptr) {
         if (_InterlockedDecrement(&object->refCount) == 0)
-            object->Release(1);
+            delete object;
     }
     CombatObjectBase_dtor(owner);
 }
@@ -4580,7 +4580,7 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 class NiRefObject
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~NiRefObject();
 
     long refCount;  // 0x08
 };
@@ -4602,7 +4602,7 @@ void CountedHolder::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_Comb
 {
     NiRefObject* held = reference;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
-        held->DeleteThis(1);
+        delete held;
     CombatObjectBase_dtor(this);
 }
 }   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon
@@ -5250,7 +5250,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 class Sub {
 public:
     virtual void FUN_slot0();
-    virtual void FUN_Destroy();
+    virtual void DeleteThis();
     volatile long ref;
 };
 
@@ -5273,7 +5273,7 @@ Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Ho
         self->p = n;
         if (old) {
             Sub* s = &old->sub;
-            if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->FUN_Destroy();
+            if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->DeleteThis();
         }
     }
     self->q = other->q;

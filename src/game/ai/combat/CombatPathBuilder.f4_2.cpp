@@ -95,7 +95,7 @@ public:
     virtual void GetSpace();
     virtual void GetBhkWorld();
     virtual void QValid();
-    virtual bool IsLoaded() const;
+    virtual bool QAttached() const;
 };
 
 struct FindTriangleForLocationFilter
@@ -366,12 +366,12 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
             }
             if (bfound) {
                 const BSTSmartPointer<BSPathingCell>& spstartCell = StartLocation.GetCell();
-                if (spstartCell.pObject && spstartCell.pObject->IsLoaded()) {
+                if (spstartCell.pObject && spstartCell.pObject->QAttached()) {
                     uint32_t ulastIndex = pSolution->VirtualPathingNodes.size - 1;
                     for (uint32_t i = 1; i < pSolution->VirtualPathingNodes.size; ++i) {
                         BSVirtualPathingNode& rnode = pSolution->VirtualPathingNodes[i];
                         const BSTSmartPointer<BSPathingCell>& spcell = rnode.GetCell();
-                        if (!spcell.pObject || !spcell.pObject->IsLoaded() || rnode.IsVirtualTeleportDoorNode()) {
+                        if (!spcell.pObject || !spcell.pObject->QAttached() || rnode.IsVirtualTeleportDoorNode()) {
                             ulastIndex = i;
                             GoalLocation = rnode;
                             uint8_t uctraversalType = pRequest->ucTraversalType;

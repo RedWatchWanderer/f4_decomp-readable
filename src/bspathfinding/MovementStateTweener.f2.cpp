@@ -5,7 +5,6 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 #include "IMovementState.h"
-#include "types/IMovementQueryTweener.h"
 
 // @f4 0x14254ddb0  bspathfinding/MovementStateTweener.cpp:176
 __declspec(align(16)) struct NiPoint3A
@@ -57,7 +56,7 @@ float MovementStateFollowPath::MovementStateTweener_DoGetMovementSpeed() const
             tweenedSpeedVec.y = NiPoint3_ZERO_y;
             tweenedSpeedVec.z = NiPoint3_ZERO_z;
             float fdummy = 0.0f;
-            ((IMovementQueryTweener *)pqueryTweener)->GetSpeeds(tweenedSpeedVec, fdummy);
+            (*(void (**)(void*, NiPoint3*, float*))(*(uint64_t*)pqueryTweener + 0x18))(pqueryTweener, &tweenedSpeedVec, &fdummy);
             NiPoint3A velA;
             velA.x = tweenedSpeedVec.x;
             velA.y = tweenedSpeedVec.y;

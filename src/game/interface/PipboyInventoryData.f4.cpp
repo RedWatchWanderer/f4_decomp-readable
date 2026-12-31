@@ -3105,7 +3105,7 @@ void PipboyInventoryData::ClearAllItemsOnSection(ENUM_FORM_ID aiItemtypeID)
 namespace ns_PipboyInventoryData_lambda_fd9100b3_operator_call {
 // A reference-counted object released through a virtual call.
 struct TBO_InstanceData {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~TBO_InstanceData();
 
     long uiRefCount;
 };
@@ -3116,7 +3116,7 @@ struct ActorRef {
     {
         TBO_InstanceData* object = ref;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
-            object->DeleteThis(1);
+            delete object;
         }
     }
 
@@ -3360,7 +3360,7 @@ public:
   virtual void Serialize(void *);
   virtual void SerializeChanges(void *, bool);
   virtual unsigned char GetType();
-  virtual void ValueChanged();
+  virtual void OnValueChanged();
   unsigned id;
   bool dirtyGame, dirtyCompanion;
   PipboyValue *parent;
@@ -3524,7 +3524,7 @@ int lambda_7659d2c78939f22cee978fc47b83666e::operator()(
     unsigned total = *count * aCount + countValue->value;
     if (countValue->value != total) {
       countValue->value = total;
-      countValue->ValueChanged();
+      countValue->OnValueChanged();
     }
   } else {
     PipboyArray *array = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(self->root, PipboyInventoryData_InventoryComponentsKeySC);

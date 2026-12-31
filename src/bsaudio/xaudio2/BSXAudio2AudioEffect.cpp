@@ -1651,7 +1651,7 @@ struct BSStateVariableFilter_XAPO
 {
     virtual void s0();
     virtual int AddRef();
-    virtual void Release();
+    virtual unsigned long Release();
     virtual void s3();
     virtual void s4();
     virtual void s5();

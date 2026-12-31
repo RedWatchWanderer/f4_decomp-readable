@@ -111,7 +111,6 @@
 #include "enums/INTERACTION_EXIT.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/BGSHeadPart.h"
-#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -779,7 +778,7 @@ struct Interface {
     virtual void unk108();
     virtual void unk110();
     virtual void unk118();
-    virtual int unk120();
+    virtual int DoGetSitSleepState();
     virtual void unk128();
     virtual void unk130();
     virtual void unk138();
@@ -817,7 +816,7 @@ struct Interface {
     virtual void unk238();
     virtual void unk240();
     virtual void unk248();
-    virtual bool unk250(void* arg, int zero, float value, bool flag);
+    virtual bool IsActorAtLocation(void* arg, int zero, float value, bool flag);
 };
 
 struct Actor {
@@ -834,7 +833,7 @@ bool AIProcess_ProcessSleepOneHour_High(AIProcess* owner, Actor* apActor)
     Interface* obj = AIProcess_GetPackageThatIsRunning_2(owner, apActor);
     if (obj == 0)
         return false;
-    if (obj->unk250(apActor, 0, real_bf800000, false) || apActor->target.unk120() == 7)
+    if (obj->IsActorAtLocation(apActor, 0, real_bf800000, false) || apActor->target.DoGetSitSleepState() == 7)
     {
         AIProcess_SetCurrentActionComplete(owner, true);
         return false;
@@ -1764,7 +1763,7 @@ struct PlayerCharacter {
     virtual void s175();
     virtual void s176();
     virtual void s177();
-    virtual __int64 s178();
+    virtual __int64 GetCurrent3D();
 };
 struct TESObjectREFR {
     virtual void s0();
@@ -1918,7 +1917,7 @@ struct NiObject {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual __int64 s8();
+    virtual __int64 IsGeometry();
 };
 struct NiRefObject {
     virtual void s0();
@@ -1967,7 +1966,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
             v1037 = (__int64)((__int64)(*(__int64*)pPlayer_2));
             if (v1007 == v1037) {
                 (*(__int64*)((char*)(v1037)));
-                v1043 = (__int64)((PlayerCharacter*)(v1037))->s178();
+                v1043 = (__int64)((PlayerCharacter*)(v1037))->GetCurrent3D();
             } else {
                 (*(__int64*)((char*)(v1007)));
                 v1053 = (__int64)(v1007);
@@ -1980,7 +1979,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
                 (*(__int64*)((char*)(objectByName)));
                 v1083 = (__int64)(objectByName);
                 v1005 = (__int64)(objectByName);
-                v1088 = (__int64)((NiObject*)(v1083))->s8();
+                v1088 = (__int64)((NiObject*)(v1083))->IsGeometry();
                 goto LocalL;
             }
         }
@@ -2125,8 +2124,7 @@ void SetupEyeTrackingTarget(HighProcessData& arData, const Actor* apActor, NiAVO
     if (!pheadObject)
         return;
 
-    void** vt = *(void***)pheadObject;
-    NiNode* pheadBone = ((NiNode* (*)(NiAVObject*))vt[4])(pheadObject);
+    NiNode* pheadBone = (NiNode *)((::NiAVObject *)pheadObject)->IsNode();
     if (pheadBone)
     {
         NiPointer<BSFaceGenAnimationData> spfacegen(apFaceAnimData);
@@ -2777,7 +2775,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     uint64_t *spmanager;
 
     spmanager = (uint64_t *)0x0;
-    v2 = ((IAnimationGraphManagerHolder *)(arActorC + 0x48))->GetAnimationGraphManagerImpl(*(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> *)&spmanager);
+    v2 = (*(char (**)(int64_t, uint64_t * *))(*(int64_t *)(arActorC + 0x48) + 0x20))(arActorC + 0x48,&spmanager);
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {
@@ -2974,7 +2972,7 @@ struct BSTSmartPointerIntrusiveRefCount {};
 
 class BSAnimationGraphManager {
 public:
-    virtual void Release(int) = 0;
+    virtual ~BSAnimationGraphManager();
     virtual void ProcessEvent() = 0;
     virtual void Reserved2() = 0;
     virtual void Reserved3() = 0;
@@ -2990,7 +2988,7 @@ public:
     ~BSTSmartPointer() {
         BSAnimationGraphManager* p = ptr;
         if (p && _InterlockedDecrement((long*)&p->refCount) == 0)
-            p->Release(1);
+            delete p;
     }
 };
 
@@ -10292,7 +10290,7 @@ void BSTArray_DestructItems_AnimationSpeedInformationTypes(Owner* owner, uint32_
 
 // @f4 0x140e6c4b0  bscore/BSTArray.inl:1452
 struct Item_140e6c4b0 {
-    virtual ~Item_140e6c4b0();
+    virtual void unk00(int flags);
     uint8_t unk08[0x68 - 8];
 };
 
@@ -10306,7 +10304,7 @@ void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems(Owner_140
     Item_140e6c4b0* ploc = owner->items + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->~Item_140e6c4b0();
+        ploc->unk00(0);
         ++ploc;
     }
 }
@@ -10872,7 +10870,7 @@ struct BSPathingCell {
     virtual void GetBhkWorld();
     virtual void QValid();
     virtual void QAttached();
-    virtual bool Check() = 0;  // vtable +0x50
+    virtual bool QLoaded() = 0;  // vtable +0x50
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
@@ -10886,7 +10884,7 @@ struct BSPathingLocation {
 // True when there is a part and it says yes.
 bool BSPathingLocation::BSPathingLocation_IsLoaded() const
 {
-    return part && part->Check();
+    return part && part->QLoaded();
 }
 }   // namespace ns_BSPathingLocation_IsLoaded
 

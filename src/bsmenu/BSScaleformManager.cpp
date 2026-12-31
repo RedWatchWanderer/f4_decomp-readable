@@ -399,7 +399,7 @@ struct StreamInfo {
 class IStream {
 public:
     virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void Read();
-    virtual void GetInfo(StreamInfo* info);  // slot 4, 0x20
+    virtual void GetBufferInfo(StreamInfo* info);  // slot 4, 0x20
 };
 
 // src: reasoned
@@ -427,7 +427,7 @@ BSStreamParser<T>::BSStreamParser(BSStreamParserData* apParserData)
     IStream* s = pData->GetStream();
     if (s) {
         StreamInfo info = {0, 0, 0, 0, 0, 0};
-        s->GetInfo(&info);
+        s->GetBufferInfo(&info);
         StreamSizeInBytes = info.size;
     }
 }

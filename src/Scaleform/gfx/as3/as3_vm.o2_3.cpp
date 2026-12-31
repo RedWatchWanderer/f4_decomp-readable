@@ -3450,7 +3450,7 @@ struct Traits
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3();
+    virtual bool IsGlobal();
 };
 
 void Scaleform_GFx_AS3_Tracer_EmitGetAbsObject2(Tracer*, void*, void*);
@@ -3462,7 +3462,7 @@ bool Tracer::EmitGetAbsObject(void* st, Value* value, bool objOnStack)
     Traits* result = (Traits*)(Scaleform_GFx_AS3_VM_GetValueTraits(CF->m28->m28, value, value, objOnStack));
     if ((value->m0 & 0x1f) != 0xd)
     {
-        unsigned char result2 = result->vf3();
+        unsigned char result2 = result->IsGlobal();
         if (result2 == 0)
         {
             return 0;
@@ -4137,7 +4137,7 @@ struct Object5
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(Object4*);
+    virtual void Free(Object4*);
 };
 
 
@@ -4172,7 +4172,7 @@ void ThunkInfo::EmptyFunc(Object* ti, Object2* vm)
     long result8 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
     if ((result8 - 1) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
 }
 }
@@ -14050,7 +14050,7 @@ struct MovieRoot
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void CheckAvm();
+    virtual bool CheckAvm();
     uint8_t pad8[0x40];
     void* m48; // +0x48
 };
@@ -16704,7 +16704,7 @@ struct Traits
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void InitOnDemand();
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
@@ -16833,7 +16833,7 @@ void* VM::GetClassBoolean()
 {
     Traits* inner = middle1F0->ITraits;
     if (inner->pConstructor == 0)
-        inner->unk50();
+        inner->InitOnDemand();
     return inner->pConstructor;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetClassBoolean
@@ -16979,7 +16979,7 @@ struct Traits
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void InitOnDemand();
     uint64_t field08;
     uint64_t field10;
     uint64_t field18;
@@ -17101,7 +17101,7 @@ void* VM::GetClassFunction()
     Inner* inner = static_cast<Inner*>(unk1E8);
     Traits* obj = inner->unkC8;
     if (obj->pConstructor == 0)
-        obj->unk50();
+        obj->InitOnDemand();
     return obj->pConstructor;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetClassFunction
@@ -17120,7 +17120,7 @@ struct Traits
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void InitOnDemand();
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
@@ -17149,7 +17149,7 @@ void* VM::GetClassNumber()
 {
     Traits* inner = middle->ITraits;
     if (inner->unk108 == 0)
-        inner->unk50();
+        inner->InitOnDemand();
     return inner->unk108;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetClassNumber
@@ -18635,7 +18635,7 @@ struct Traits
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void InitOnDemand();
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
@@ -18776,7 +18776,7 @@ void* VM::GetClassVectorString()
 {
     Traits* inner = middle250->innerC8;
     if (inner->unk88 == 0)
-        inner->unk50();
+        inner->InitOnDemand();
     return inner->unk88;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetClassVectorString
@@ -18795,7 +18795,7 @@ struct Traits
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
+    virtual void InitOnDemand();
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
@@ -18934,7 +18934,7 @@ void* VM::GetClassVectorUInt()
 {
     Traits* inner = middle240->ITraits;
     if (inner->unk88 == 0)
-        inner->unk50();
+        inner->InitOnDemand();
     return inner->unk88;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetClassVectorUInt
@@ -21584,7 +21584,7 @@ public:
     virtual void unknown200();
     virtual void unknown208();
     virtual void unknown210();
-    virtual Scaleform::GFx::FontManager* unknown218();
+    virtual Scaleform::GFx::FontManager* GetFontManager();
 };
 
 class DisplayObjectBase
@@ -21600,7 +21600,7 @@ Scaleform::GFx::FontManager* Scaleform_GFx_DisplayObjectBase_GetFontManager(cons
 {
     Scaleform::GFx::InteractiveObject* parent = object->pParent;
     if (parent != nullptr)
-        return parent->unknown218();
+        return parent->GetFontManager();
     return nullptr;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetFontManager

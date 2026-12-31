@@ -275,7 +275,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_81 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
@@ -299,7 +299,7 @@ uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
             const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
             if (!(atomicValue1201 != 0)) {
                 const uint64_t value1261 = *reinterpret_cast<const uint64_t*>(value871);
-                const uint64_t callResult1291 = reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
+                const uint64_t callResult1291 = reinterpret_cast<DispatchInterface_81*>(value871)->Invoke();
                 return callResult1291;
             } else {
                 return callResult821;
@@ -4519,12 +4519,7 @@ static inline void Release(NiTexture* o)
 {
     if (o)
     {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(NiTexture*))vt[1])(o);
-        }
+        ((NiRefObject *)o)->DecRefCount();
     }
 }
 

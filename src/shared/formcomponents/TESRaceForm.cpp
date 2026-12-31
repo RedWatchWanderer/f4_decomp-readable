@@ -11,7 +11,6 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "TESForm.h"
-#include "types/TESRace.h"
 
 // @f4 0x140164c40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRaceForm_lambda_3917b636_operator_call {
@@ -133,7 +132,8 @@ extern "C" void* TESRaceForm_GetFormRaceEditorID(TESForm* apForm)
     if (praceform != nullptr) {
         void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(praceform) + 8);
         if (q != nullptr) {
-            return (void *)((TESRace *)q)->GetFormEditorID();
+            void** vtbl = *reinterpret_cast<void***>(q);
+            return reinterpret_cast<void*(*)(void*)>(vtbl[0x3a])(q);
         }
     }
     return &str_empty;

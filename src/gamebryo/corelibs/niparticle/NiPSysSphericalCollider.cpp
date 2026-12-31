@@ -670,10 +670,7 @@ extern "C" void NiPSysSphericalCollider_dtor(NiRefObject* self)
 {
     RefCounted* obj = static_cast<RefCounted*>(self->unk38);
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(obj);
-        }
+        reinterpret_cast< ::NiRefObject*>(obj)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

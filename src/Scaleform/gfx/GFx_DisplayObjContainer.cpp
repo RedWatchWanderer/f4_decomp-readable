@@ -2057,7 +2057,7 @@ public:
     virtual void Dummy85();
     virtual void Dummy86();
     virtual void Dummy87();
-    virtual bool CheckFlag();                   // 0x2c0
+    virtual bool IsFocusRectEnabled();                   // 0x2c0
 };
 
 struct MovieLink {
@@ -2208,7 +2208,7 @@ void DisplayObjContainer::OnInsertionAsLevel(int level)
         MovieNode* movie = pOwner->pLink->pMovie;
         if (movie)
         {
-            if (movie->CheckFlag())
+            if (movie->IsFocusRectEnabled())
             {
                 Flags |= 0x180;
             }
@@ -2976,7 +2976,7 @@ struct DisplayObjContainer {
     virtual void unk1c0();
     virtual void unk1c8();
     virtual void unk1d0();
-    virtual bool unk1d8();
+    virtual bool GetVisible();
     virtual void unk1e0();
     virtual void unk1e8();
     virtual void unk1f0();
@@ -3013,7 +3013,7 @@ struct DisplayObjContainer {
     virtual void unk2e8();
     virtual void unk2f0();
     virtual void unk2f8();
-    virtual void unk300(void* arg1, void* arg2);
+    virtual bool OnKeyEvent(void* arg1, void* arg2);
 
     long refCount;
     char unk0C[0xCC];
@@ -3025,10 +3025,10 @@ void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(DisplayObjContainer* se
     if (self)
         ++self->refCount;
 
-    if (self->unk1d8())
+    if (self->GetVisible())
     {
         Scaleform_GFx_DisplayList_PropagateKeyEvent(self->subD8, id, pkeyMask);
-        self->unk300(id, pkeyMask);
+        self->OnKeyEvent(id, pkeyMask);
     }
 
     Scaleform_RefCountNTSImpl_Release((CountedPtr*)self);
@@ -3140,7 +3140,7 @@ struct DisplayObjContainer
     virtual void unk1c0();
     virtual void unk1c8();
     virtual void unk1d0();
-    virtual bool shouldProcess();
+    virtual bool GetVisible();
 
     int32_t counter;
     uint8_t unk0c[0x14];
@@ -3167,7 +3167,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
             Scaleform_GFx_InteractiveObject_DoMouseDrag(object, static_cast<int>(id->ControllerIndex), sub);
     }
 
-    if (object->shouldProcess())
+    if (object->GetVisible())
     {
         Scaleform_GFx_DisplayList_PropagateMouseEvent(object->contextD8, id);
 

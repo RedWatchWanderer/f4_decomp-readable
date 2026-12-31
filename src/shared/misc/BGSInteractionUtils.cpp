@@ -4312,7 +4312,7 @@ extern "C" void hknpShape_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -4326,7 +4326,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x40 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -4341,7 +4341,7 @@ extern "C" void hknpShape_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -4355,7 +4355,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -4374,7 +4374,7 @@ class hkMemoryAllocator {
 public:
     virtual void Method0();
     virtual void blockAlloc();
-    virtual void Free(void* p, unsigned int size);
+    virtual void blockFree(void* p, unsigned int size);
 };
 
 class MemoryRouter {
@@ -4398,7 +4398,7 @@ void* hknpSphereShape_scalar_deleting_dtor(hknpSphereShape* self, unsigned int f
         if (stored != 0xffff)
             size = stored;
         MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->m_allocator->Free(self, static_cast<unsigned int>(size));
+        router->m_allocator->blockFree(self, static_cast<unsigned int>(size));
     }
     return self;
 }

@@ -390,7 +390,7 @@ extern "C" const char str_MAGShoutSlowTimeActiveLP[];
 
 struct TBO_InstanceData
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~TBO_InstanceData();
     long uiRefCount;
 };
 
@@ -460,7 +460,7 @@ void SlowTimeEffect_Start(SlowTimeEffect* state)
 
     TBO_InstanceData* handle = instance.spInstanceData;
     if (handle && _InterlockedDecrement(&handle->uiRefCount) == 0)
-        handle->unk00(1);
+        delete handle;
 }
 }   // namespace ns_SlowTimeEffect_Start
 

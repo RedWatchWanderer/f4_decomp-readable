@@ -18,7 +18,8 @@ class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<Apply
 {
 public:
     virtual ~BSGFxShaderFXTarget();
-    virtual void AppendShaderFXInfos();
+    virtual void AppendShaderFXInfos(void *, void *) const;   // BSTArray<UIShaderFXInfo,BSTAlignedHeapArrayAllocator<16>::Allocator> &; BSTArray<UIShaderFXInfo,BSTAlignedHeapArrayAllocator<16>::Allocator> &
+    virtual int ProcessEvent(const ApplyColorUpdateEvent &, BSTEventSource<ApplyColorUpdateEvent> *);
     void EnableShadedBackground(const NiColor &, float);
     void EnableShadedBackground(int, float);
     void EnableVerticalGradient();
@@ -29,7 +30,6 @@ public:
     void CreateAndSetFiltersToColor(const NiColor &, float);
     bool ShouldProvideQuads() const;
     static void SetGameColors(const GameColorData &);
-    virtual int ProcessEvent(const ApplyColorUpdateEvent &, BSTEventSource<ApplyColorUpdateEvent> *);
     NiRect<float> GetScreenSpaceBounds() const;
     void EnableColorMultipliers(const NiColor &, float);
     void ApplyBackgroundColorFromType();

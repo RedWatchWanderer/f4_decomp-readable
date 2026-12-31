@@ -17,10 +17,10 @@ public:
     virtual void v05();
     virtual void v06();
     virtual void v07();
-    virtual void DoWrite(bool value);
+    virtual void WriteBool(bool value);
     virtual void v09();
     virtual void v0a();
-    virtual void DoWriteNumericID(uint32_t flags);
+    virtual void EndBlock(uint32_t flags);
 };
 
 class BSPathingLockData {
@@ -51,7 +51,7 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     arStream.WriteFloat(fHeight);
     arStream.WriteFloat(fFloatHeight);
     arStream.WriteUInt32(uiData);
-    arStream.DoWrite(ucTraversalFlags);
+    arStream.WriteBool(ucTraversalFlags);
     if (attachment) {
         uint32_t type = attachment->GetType();
         arStream.WriteUInt32(type);
@@ -59,24 +59,24 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     } else {
         arStream.WriteUInt32(0);
     }
-    arStream.DoWriteNumericID(0);
+    arStream.EndBlock(0);
 }
 
 // @f4 0x1425621c0  bspathfinding/BSPathingActorAttributes.cpp:51
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_26 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_33 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_40 {
 public:
@@ -84,7 +84,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_4d {
 public:
@@ -96,7 +96,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 uint64_t BSTPathingFactoryManager_Read_BSPathingLockData(uint64_t, uint64_t);
 class DispatchInterface_6f {

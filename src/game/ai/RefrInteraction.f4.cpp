@@ -254,7 +254,7 @@ struct ReadGuard {
 
 class NiRefObject {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~NiRefObject();
     virtual void QueuedSync();
     virtual void GetTargetActorHandle();
     virtual void QInteractMethod();
@@ -269,7 +269,7 @@ public:
     virtual void LoadGameImpl();
     virtual void FinishLoadGameImpl();
     virtual void BeginInteractionFinalizeImpl();
-    virtual void Update();
+    virtual void EndInteractionFinalizeImpl();
 
     volatile long refCount;
 };
@@ -279,7 +279,7 @@ struct NiPointer {
     __forceinline ~NiPointer() {
         NiRefObject* current = object;
         if (current && !_InterlockedDecrement(&current->refCount)) {
-            current->DeleteThis(1);
+            delete current;
         }
     }
 
@@ -316,7 +316,7 @@ void TESObjectREFR::RefrInteraction_EndInteractionFinalize() {
     if (hasKeyword) {
         NiPointer linked;
         if (TESObjectREFR_GetInteraction(&linked)) {
-            linked.object->Update();
+            linked.object->EndInteractionFinalizeImpl();
         }
     }
 }

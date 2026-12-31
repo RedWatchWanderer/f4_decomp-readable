@@ -120,7 +120,7 @@ struct BSMultiStreamInstance {
     virtual void QMultiBoundRadius();
     virtual void vfunc_2a();
     virtual void vfunc_2b();
-    virtual bool WithinFrustum(NiFrustumPlanes& planes);
+    virtual bool IsVisible(NiFrustumPlanes& planes);
 
     uint8_t field_08[0x48];
     bool visible;
@@ -160,7 +160,7 @@ void BSMultiStreamInstanceTriShape_OnVisible(BSMultiStreamInstanceTriShape* shap
         if (pgroup) {
             if (!pgroup->culled) {
                 uint32_t activePlanes = planes.activePlanes;
-                bool bvisible = pgroup->WithinFrustum(planes);
+                bool bvisible = pgroup->IsVisible(planes);
                 pgroup->visible = bvisible;
                 planes.activePlanes = activePlanes;
                 uinumVisible += bvisible;

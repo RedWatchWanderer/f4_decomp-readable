@@ -485,7 +485,7 @@ struct Visitor
 {
     virtual void Unk00();
     virtual void Unk01();
-    virtual void OnDetach(void* object);
+    virtual unsigned int OnDetach(void* object);
 };
 
 struct ObjectHolder
@@ -1214,7 +1214,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -1241,7 +1241,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -1263,7 +1263,7 @@ struct ConveyorBelt
 
 struct InitActionI
 {
-    virtual void vf0(int);
+    virtual ~InitActionI();
 };
 
 extern unsigned char InitActionI_vftable[];
@@ -1300,7 +1300,7 @@ void BGSConveyorBelt_ConveyorBelt_dtor(ConveyorBelt* apArg1)
     (&apArg1->m0)[0] = InitActionI_vftable;
     if (apArg1->m8 != 0)
     {
-        apArg1->m8->vf0(1);
+        delete apArg1->m8;
         return;
     }
 }
@@ -1353,7 +1353,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -1365,7 +1365,7 @@ struct ThreadData
 void hknpLinearSurfaceVelocity_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpLinearSurfaceVelocity_operator_new_BGSConveyorBelt
 
@@ -2116,7 +2116,7 @@ struct TESObjectREFR {
 class ConveyorBelt {
 public:
     virtual void VFunc0();
-    virtual void OnInit(TESObjectREFR* target);
+    virtual unsigned int OnInit(TESObjectREFR* target);
 };
 
 static inline bool HasFlag(TESObjectREFR* target)

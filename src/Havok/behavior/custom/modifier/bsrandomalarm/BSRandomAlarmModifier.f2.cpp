@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkbContext.h"
+#include "types/hkbSymbolIdMap.h"
 
 // @f4 0x141f72790  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:80
 struct Object;
@@ -85,7 +86,7 @@ void BSRandomAlarmModifier::update(hkbContext const & context, float timestep)
         m_s38.f0[0] = v1;
         m_s38.f2 = self;
         if (v2 != (int64_t *)0x0) {
-            v3 = (*(uint64_t (**)(int64_t *, int))(*v2 + 0x20))(v2,v1);
+            v3 = ((hkbSymbolIdMap *)v2)->getExternal(v1);
             m_s38.f0[0] = (int)v3;
         }
         hkQueue_hkbEvent_enqueue(this_00,(uint8_t *)m_s38.f0);

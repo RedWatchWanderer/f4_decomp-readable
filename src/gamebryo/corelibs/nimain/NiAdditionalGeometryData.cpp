@@ -572,7 +572,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t DoRead(void*, size_t);
+    virtual size_t Read(void*, size_t);
     size_t m_uiAbsoluteCurrentPos;
 };
 
@@ -586,7 +586,7 @@ public:
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, size_t n) {
     NiBinaryStream* reader = stream.reader;
-    reader->m_uiAbsoluteCurrentPos += reader->DoRead(data, n);
+    reader->m_uiAbsoluteCurrentPos += reader->Read(data, n);
 }
 
 class NiAdditionalGeometryData : public NiObject {
@@ -670,7 +670,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary(NiStream& kStream,
         for (size_t k = 0; k < uiNumComps; ++k)
             uiTotalSize += auiCompArray[k];
 
-        reader->m_uiAbsoluteCurrentPos += reader->DoRead(pvBlockStart, uiTotalSize * usVertexCount);
+        reader->m_uiAbsoluteCurrentPos += reader->Read(pvBlockStart, uiTotalSize * usVertexCount);
     }
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary
@@ -869,13 +869,13 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiTFlags(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->Op(apValue, auiNumEls);
+	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags
 
@@ -889,13 +889,13 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual void DoRead();
-	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
+	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->Op(pValue, uiNumEls);
+	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags
 

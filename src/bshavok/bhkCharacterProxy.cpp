@@ -214,7 +214,7 @@ struct ProxyBase
 {
     virtual void v00();
     virtual void v01();
-    virtual void v02();
+    virtual void reset();
 };
 
 struct Proxy
@@ -228,7 +228,7 @@ void bhkCharacterProxy_CleanUp(Proxy* self)
 {
     int saved = etMemContextS[0];
     etMemContextS[0] = saved;
-    self->base.v02();
+    self->base.reset();
 }
 
 // @f4 0x141e1d0c0  bshavok/bhkCharacterProxy.cpp:147
@@ -400,7 +400,7 @@ extern "C" void hknpBSCharacterProxy_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -414,7 +414,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x140 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

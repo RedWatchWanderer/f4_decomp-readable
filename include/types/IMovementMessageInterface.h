@@ -14,7 +14,7 @@ class IMovementMessageInterface : public IMovementInterface
 public:
     virtual ~IMovementMessageInterface();
     virtual void PostWarpToMessage(const BSPathingLocation &, const NiPoint3 &);
-    virtual void PostMessageA();
+    virtual void PostMessageA(void *);   // const BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount> &
     virtual void SendMessageA(const MovementMessage &);
     static const BSFixedString &QClassType();
 };   // 0x8

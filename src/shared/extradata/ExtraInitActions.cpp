@@ -667,7 +667,7 @@ namespace ns_ExtraInitActions_lambda_0d0705f6_operator_call {
 // src: reasoned name
 class InitActionI {
 public:
-    virtual void Delete(uint32_t uiFlags);   // +0x00
+    virtual ~InitActionI();   // +0x00
     long m_iRefCount;                        // +0x08
 };
 
@@ -679,7 +679,7 @@ public:
     ~NiPointer() throw()
     {
         if (m_pObject != NULL)
-            m_pObject->Delete(1);
+            delete m_pObject;
     }
 
     NiPointer& operator=(NiPointer& other) throw()
@@ -692,7 +692,7 @@ public:
             if (pNew != pOld)
             {
                 if (pOld != NULL)
-                    pOld->Delete(1);
+                    delete pOld;
                 m_pObject = pNew;
             }
         }
@@ -1093,7 +1093,7 @@ void BSTScatterTableBase_dtor_InitActionI(Table* table)
 
 // @f4 0x140045b90  VC/Memory:1381
 namespace ns_std_unique_ptr_operator_assign_InitActionI_unique_ptr {
-struct InitActionI { virtual void vf0(uint32_t); };
+struct InitActionI { virtual ~InitActionI(); };
 struct S { InitActionI* ptr; };
 
 S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* _Right)
@@ -1104,7 +1104,7 @@ S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* _Right)
         InitActionI* q = self->ptr;
         if (p != q) {
             if (q)
-                q->vf0(1);
+                delete q;
             self->ptr = p;
         }
     }
@@ -1114,13 +1114,13 @@ S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* _Right)
 
 // @f4 0x140045be0  VC/Memory:1310
 namespace ns_std_unique_ptr_operator_assign_InitActionI_nullptr_t {
-struct InitActionI { virtual void vf0(uint32_t); };
+struct InitActionI { virtual ~InitActionI(); };
 struct S { InitActionI* obj; };
 
 S* std_unique_ptr_operator_assign_InitActionI_nullptr_t(S* self)
 {
     if (self->obj) {
-        self->obj->vf0(1);
+        delete self->obj;
         self->obj = nullptr;
     }
     return self;

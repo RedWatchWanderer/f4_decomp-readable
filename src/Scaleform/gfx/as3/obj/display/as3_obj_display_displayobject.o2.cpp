@@ -3037,7 +3037,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Release();
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_BitmapData_vftable[];
@@ -3053,7 +3053,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_dtor(BitmapData* apArg1)
     }
     if (apArg1->m48 != 0)
     {
-        apArg1->m48->vf2();
+        apArg1->m48->Release();
     }
     if (apArg1->m40 != 0)
     {
@@ -6705,7 +6705,7 @@ struct RefCountVImpl
 {
     virtual void first();
     virtual void second();
-    virtual void third();
+    virtual void Release();
 };
 
 struct GlobalVTable
@@ -6743,7 +6743,7 @@ void* BitmapData::destroy(unsigned int flags)
     if (m_50)
         Scaleform_GFx_Resource_Release(m_50);
     if (m_48)
-        ((RefCountVImpl*)m_48)->third();
+        ((RefCountVImpl*)m_48)->Release();
     if (m_40)
         Scaleform_GFx_Resource_Release(m_40);
     Scaleform_GFx_AS3_Instance_dtor(this);
@@ -11809,7 +11809,7 @@ public:
 struct CallbackObject {
     virtual void vfunc0() = 0;
     virtual void vfunc1() = 0;
-    virtual void Invoke() = 0;
+    virtual void InitEventCallback() = 0;
 };
 
 struct LoaderHost {
@@ -11832,7 +11832,7 @@ void ExecuteInitEventCFunc(ActionEntry* ae) {
         loaderInfo->ExecuteInitEvent(ae->displayObj);
     }
     if (ae->callback) {
-        ae->callback->Invoke();
+        ae->callback->InitEventCallback();
     }
 }
 
@@ -18570,7 +18570,7 @@ extern StringConst str_The_method_instance_DisplayObject_access;
 class ErrorHandler {
 public:
     virtual void v0();
-    virtual void ThrowError(int code, const StringConst* msg);   // src: reasoned
+    virtual void Output(int code, const StringConst* msg);   // src: reasoned
 };
 
 struct ErrorOwner {
@@ -18604,7 +18604,7 @@ SPtr<fl_accessibility::AccessibilityProperties> DisplayObject::accessibilityProp
 {
     SPtr<fl_accessibility::AccessibilityProperties> result;
     result.pObject = 0;
-    vm->owner->handler->ThrowError(2, &str_The_method_instance_DisplayObject_access);
+    vm->owner->handler->Output(2, &str_The_method_instance_DisplayObject_access);
     return result;
 }
 

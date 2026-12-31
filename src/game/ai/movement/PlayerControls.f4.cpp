@@ -44,7 +44,7 @@ class Part
 {
 public:
     virtual void Unused();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t refCount;
 };
 
@@ -68,7 +68,7 @@ public:
     virtual void Unused0E();
     virtual void Unused0F();
     virtual void Unused10();
-    virtual bool GetFlag(uint32_t id, uint8_t* value);
+    virtual bool GetGraphVariableImpl(uint32_t id, uint8_t* value);
 };
 
 class EntryBase
@@ -196,7 +196,7 @@ struct EntryRef
         if (ptr) {
             Part* part = &ptr->part;
             if (((uint32_t)_InterlockedExchangeAdd((long*)&part->refCount, -1) - 1 & 0x3ff) == 0)
-                part->Destroy();
+                part->DeleteThis();
         }
     }
     Entry* ptr;
@@ -213,7 +213,7 @@ bool PlayerControls::QAllowChangePOV() const
     if (PlayerCamera_GetCameraTarget(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &entry.ptr)) {
         if (!(((entry.ptr->flags >> 14) & 0xf) - 6 & 0xfffffffd))
             return false;
-        if (entry.ptr->GetFlag(0x12, &bblockChange) && bblockChange)
+        if (entry.ptr->GetGraphVariableImpl(0x12, &bblockChange) && bblockChange)
             return false;
     }
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->limit > 0)

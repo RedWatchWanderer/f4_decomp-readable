@@ -1018,7 +1018,7 @@ public:
     virtual void VisitRootSegments();
     virtual void VisitHeapSegments();
     virtual void SetTracer();
-    virtual void Release();
+    virtual void destroyItself();
 };
 
 class MemoryHeap : public NodeBase, public ListLink {
@@ -1042,7 +1042,7 @@ void MemoryHeapMH::Scaleform_MemoryHeapMH_destroyItself() {
     ListLink* sentinel = &nodes;
     while (node != static_cast<MemoryHeap*>(sentinel)) {
         MemoryHeap* next = node->next;
-        node->Release();
+        node->destroyItself();
         node = next;
     }
     Scaleform_HeapMH_RootMH_DestroyHeap(Scaleform_HeapMH_GlobalRootMH, this);

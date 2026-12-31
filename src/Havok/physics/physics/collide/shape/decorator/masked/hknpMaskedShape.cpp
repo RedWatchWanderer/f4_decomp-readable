@@ -129,7 +129,7 @@ hknpMaskedShape::hknpMaskedShape(hkFinishLoadedObjectFlag f)
 namespace ns_hknpMaskedShape_resetMask {
 struct hknpShapeKeyMask
 {
-    virtual void unk00(int flag);
+    virtual ~hknpShapeKeyMask();
 };
 
 struct hknpShape
@@ -208,7 +208,7 @@ void hknpMaskedShape_resetMask(hknpMaskedShape* object)
     hknpShapeKeyMask* current = object->m_mask;
     if (current != 0 && object->condition != 0)
     {
-        current->unk00(1);
+        delete current;
         object->m_mask = 0;
     }
 
@@ -224,7 +224,7 @@ struct Interface
     virtual uint8_t unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
-    virtual uint8_t unk18() = 0;
+    virtual bool commitChanges() = 0;
 };
 
 struct Container
@@ -248,7 +248,7 @@ void hkSignal1_unsigned_char_fire(void* data, uint8_t value);
 uint8_t hknpMaskedShape_commitChanges(Container* container)
 {
     Interface* interface = container->interface;
-    uint8_t result = interface->unk18();
+    uint8_t result = interface->commitChanges();
     hkSignal1_unsigned_char_fire(&container->data, 2);
     return result;
 }
@@ -1137,7 +1137,7 @@ extern "C" void hknpMaskedShape_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1151,7 +1151,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x70 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

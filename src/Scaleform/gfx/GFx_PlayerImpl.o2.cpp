@@ -6,6 +6,7 @@
 #include <math.h>
 #include <string.h>
 #include "types/Scaleform_GFx_ASMovieRootBase.h"
+#include "types/Scaleform_GFx_DisplayObjContainer.h"
 
 // @f4 0x1421088e0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf {
@@ -957,7 +958,7 @@ public:
     virtual ~StateBag();
     virtual void AddRef();
     virtual void GetRefCount();
-    virtual MultitouchInterface* GetInterface(int id);
+    virtual MultitouchInterface* GetStateAddRef(int id);
 };
 
 struct MmtCtx {
@@ -987,7 +988,7 @@ private:
 void MovieImpl::SetMultitouchInputMode(MultitouchInputMode mode)
 {
     MmtCtx ctx;
-    ctx.interface = _objectInterface.GetInterface(7);
+    ctx.interface = _objectInterface.GetStateAddRef(7);
     if (ctx.interface) {
         if (ctx.interface->SetMultitouchInputMode(mode))
             MultitouchMode = mode;
@@ -1874,9 +1875,7 @@ extern "C" void Scaleform_GFx_MovieImpl_SetViewMatrix3D(void* self, void* arg)
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     void* result = reinterpret_cast<Scaleform::GFx::ASMovieRootBase*>(obj)->GetRootMovie(nullptr);
     if (result != nullptr) {
-        void** rvtbl = *reinterpret_cast<void***>(result);
-        typedef void (__fastcall *Fn50)(void*, void*);
-        reinterpret_cast<Fn50>(rvtbl[0x0a])(result, arg);
+        reinterpret_cast<Scaleform::GFx::DisplayObjContainer*>(result)->SetViewMatrix3D(arg);
     }
 }
 

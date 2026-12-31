@@ -117,7 +117,7 @@ struct hkArrayVoid
 
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 
-// Reallocates an hkArrayVoid buffer to requestedCapacity, reusing inplaceMem when provided, otherwise calling BufRealloc on the allocator.
+// Reallocates an hkArrayVoid buffer to requestedCapacity, reusing inplaceMem when provided, otherwise calling bufRealloc on the allocator.
 // src: New Vegas hkArrayUtil reallocation reference.
 void __cdecl hkArrayUtil_reduce(hkMemoryAllocator& mem, void* array, int sizeElem, void* inplaceMem,
                           int requestedCapacity)

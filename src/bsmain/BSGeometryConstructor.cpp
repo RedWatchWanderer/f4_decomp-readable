@@ -21,6 +21,7 @@
 #include "types/BSNiTriShapeConstructor.h"
 #include "types/BSNiLinesConstructor.h"
 #include "types/BSGeometryConstructor.h"
+#include "NiRefObject.h"
 
 // @f4 0x141ce1f20  bsmain/BSGeometryConstructor.cpp:23
 uint64_t BSNiTriShapeConstructor_ctor();
@@ -872,7 +873,7 @@ struct Cls {
 static inline void DecRef(RefCounted* ptr)
 {
     if (ptr != nullptr) {
-        reinterpret_cast<NiNode*>(ptr)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ptr)->DecRefCount();
     }
 }
 

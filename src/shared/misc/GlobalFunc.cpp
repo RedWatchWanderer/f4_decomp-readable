@@ -2207,11 +2207,11 @@ struct NiAVObject
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void Unk03();
-	virtual SceneNode* AsNode();
+	virtual SceneNode* IsNode();
 	virtual void IsSwitchNode();
 	virtual void IsFadeNode();
 	virtual void IsMultiBoundNode();
-	virtual SceneGeometry* AsGeometry();
+	virtual SceneGeometry* IsGeometry();
 };
 
 struct SceneObjectArray
@@ -2271,14 +2271,14 @@ int BSVisit_TraverseScenegraphGeometries_BSGeometry(NiAVObject* apAVObject, Geom
 	int result = 0;
 	if (apAVObject)
 	{
-		SceneGeometry* pgeom = apAVObject->AsGeometry();
+		SceneGeometry* pgeom = apAVObject->IsGeometry();
 		if (pgeom)
 		{
 			result = visitor(pgeom);
 		}
 		else
 		{
-			SceneNode* node = apAVObject->AsNode();
+			SceneNode* node = apAVObject->IsNode();
 			if (node)
 			{
 				unsigned int icount = node->m_children.m_size;
@@ -2939,17 +2939,17 @@ struct InterlockedWord4At8 {
 class DispatchInterface_49 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 class DispatchInterface_1f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 struct ObservedLayout1 {
@@ -2966,7 +2966,7 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue221 != 0)) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_1f*>(value131)->Invoke();
+            reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
     const uint64_t value341 = typed1->field18;
@@ -2974,7 +2974,7 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
         if (!(atomicValue431 != 0)) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
-            reinterpret_cast<DispatchInterface_34*>(value341)->Invoke();
+            reinterpret_cast<DispatchInterface_34*>(value341)->DeleteThis();
         }
     }
     const uint64_t value551 = typed1->field10;
@@ -2982,7 +2982,7 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
         const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value551)->value));
         if (!(atomicValue641 != 0)) {
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value551);
-            reinterpret_cast<DispatchInterface_49*>(value551)->Invoke();
+            reinterpret_cast<DispatchInterface_49*>(value551)->DeleteThis();
         }
     }
 }

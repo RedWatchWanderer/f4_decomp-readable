@@ -31,7 +31,7 @@ void BSNavmeshVertex::BSNavmeshVertex_Write(BSPathingStreamWrite& arStream) cons
 // @f4 0x14255b010  bspathfinding/BSNavmeshVertex.cpp:36
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // Hands each of the record's three 32-bit values to the stream's second virtual function in turn.

@@ -141,7 +141,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void blockAlloc(uint32_t operation);
-    virtual void Submit(WorkItem* item, uint32_t queueIndex);
+    virtual void blockFree(WorkItem* item, uint32_t queueIndex);
 };
 
 struct ThreadContext
@@ -158,7 +158,7 @@ void hclBoneSpaceSkinPNOperator_operator_delete(WorkItem* p, uint64_t nbytes)
     if (index != UINT16_MAX)
         nbytes = index;
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->service->Submit(p, static_cast<uint32_t>(nbytes));
+    context->service->blockFree(p, static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hclBoneSpaceSkinPNOperator_operator_delete
 

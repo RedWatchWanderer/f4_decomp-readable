@@ -46,7 +46,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface141c1f7e0_52 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 uint64_t NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
@@ -65,7 +65,7 @@ uint64_t NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, ui
                 const uint32_t atomicValue731 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value461)->value));
                 if (!(atomicValue731 != 0)) {
                     const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value461);
-                    const uint64_t callResult821 = reinterpret_cast<DispatchInterface141c1f7e0_52*>(value461)->DeleteThis();
+                    const uint64_t callResult821 = reinterpret_cast<DispatchInterface141c1f7e0_52*>(value461)->Invoke();
                     return callResult821;
                 } else {
                     return callResult411;

@@ -1281,7 +1281,7 @@ public:
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual int GetFurnitureState() const; // +0x120
+    virtual int DoGetSitSleepState() const; // +0x120
     uint32_t uiStateFlags;
     uint32_t pad0c;
     unsigned int GetSitSleepState() const { return (uiStateFlags >> 14) & 7; }
@@ -1555,7 +1555,7 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
         ActorState& rState = *pActor;
         unsigned int uiState = rState.GetSitSleepState();
         if (uiState == 0 || uiState == 5) {
-            if (rState.GetFurnitureState() && rExecState.pPatrolData->GetCurrentReference() == pProcess->GetOccupiedFurniture()) {
+            if (rState.DoGetSitSleepState() && rExecState.pPatrolData->GetCurrentReference() == pProcess->GetOccupiedFurniture()) {
                 bAtRef = true;
             } else {
                 const BSPathingLocation& rGoal = rExecState.spPathRequest.get()->kGoal;
@@ -1781,7 +1781,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual IMovementInterface* QueryInterface(const BSFixedString& arName);
+    virtual IMovementInterface* GetInterface(const BSFixedString& arName);
 };
 
 enum FLY_STATE {
@@ -1942,7 +1942,7 @@ bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext,
         waiting = true;
     } else {
         waiting = false;
-        IMovementSetGoal* setGoal = static_cast<IMovementSetGoal*>(actor->QMovementControllerNPC()->QueryInterface(IMovementSetGoal_TypeString));
+        IMovementSetGoal* setGoal = static_cast<IMovementSetGoal*>(actor->QMovementControllerNPC()->GetInterface(IMovementSetGoal_TypeString));
         if (setGoal) {
             setGoal->SetPath(state->spQueuedSolution, state->spQueuedRequest.get());
         }

@@ -169,7 +169,7 @@ BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
 
 // @f4 0x141f71eb0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:86
 struct Visitor {
-    virtual void Visit(void* object);
+    virtual void collectBindable(void* object);
 };
 
 struct Listener {
@@ -184,7 +184,7 @@ struct Listener {
 // visit the modifier, then hands it to the modifier's listener (+0x68) when there is one.
 void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor* visitor)
 {
-    visitor->Visit(object);
+    visitor->collectBindable(object);
     Listener* listener = *reinterpret_cast<Listener**>(object + 0x68);
     if (listener) {
         listener->collectBindables(visitor);

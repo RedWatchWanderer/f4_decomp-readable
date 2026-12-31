@@ -49,6 +49,7 @@ struct hknpCollisionResult;
 class hknpShape;
 
 class BGSEquipIndex;
+namespace CELLJobs { struct AnimatedRefJobData; }
 class Projectile : public TESObjectREFR
 {
 public:
@@ -64,7 +65,7 @@ public:
     virtual void PostLoad3D(NiAVObject *);
     virtual void UpdateImpl(float);
     virtual bool ProcessImpacts();
-    virtual void Update3D();
+    virtual void Update3D(CELLJobs::AnimatedRefJobData &);
     virtual bool IsMine() const;
     virtual float GetPowerSpeedMult() const;
     virtual float GetWeaponSpeedMult() const;
@@ -83,28 +84,29 @@ public:
     virtual hknpShape *GetCollisionShape();
     virtual void InitializeImpl();
     virtual void Relaunch();
-    virtual void AddImpact();
+    virtual unsigned int AddImpact(void *);   // const Projectile::ImpactCreation &
     virtual bool HandleHits(const hknpAllHitsCollector &, const NiPoint3 &, const NiPoint3 &);
     virtual void OnEnterTrigger();
     virtual void AddInitialVelocity();
     virtual void Handle3DLoaded();
     virtual bool ShouldUseDesiredTarget();
+    virtual void InitHavok();
+    virtual NiAVObject *Load3D(bool);
+    virtual void Set3D(NiAVObject *, bool);
+    virtual void SaveGame(BGSSaveFormBuffer *);
+    virtual void LoadGame(BGSLoadFormBuffer *);
+    virtual void FinishLoadGame(BGSLoadFormBuffer *);
+    virtual void Revert(BGSLoadFormBuffer *);
+    virtual void SetActorCause(ActorCause *);
     static Projectile *SpawnProjectileInInventory(BGSProjectile *, TESObjectREFR *, TESObjectREFR *, const BGSObjectInstanceT<TESObjectWEAP> &);
     static bool SetOriginAndDirection(ProjectileLaunchData &);
     void Kill();
     void Initialize();
     void Init3D();
-    virtual void InitHavok();
-    virtual NiAVObject *Load3D(bool);
-    virtual void Set3D(NiAVObject *, bool);
     bool HavokDetached() const;
     void UpdateInstant();
     void UpdateInInventory();
     bool IsRune() const;
-    virtual void SaveGame(BGSSaveFormBuffer *);
-    virtual void LoadGame(BGSLoadFormBuffer *);
-    virtual void FinishLoadGame(BGSLoadFormBuffer *);
-    virtual void Revert(BGSLoadFormBuffer *);
     BGSProjectile *GetProjectileBase() const;
     void SetProjectileOrientation(const NiMatrix3 &);
     float GetDistanceDamageMult(TESObjectREFR *) const;
@@ -112,7 +114,6 @@ public:
     void GetDesiredTargetWorldLoc(Actor *, NiPoint3 &);
     float GetExplosionTimer() const;
     float GetSpeed() const;
-    virtual void SetActorCause(ActorCause *);
     void *GetImpactData() const;
     void *GetImpactData(TESObjectREFR *);
     bool IsFlagSet(unsigned __int64) const;

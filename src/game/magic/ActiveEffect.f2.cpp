@@ -56,7 +56,7 @@ struct EffectSetting
 
 struct TBO_InstanceData
 {
-    virtual void dtr(int flags) = 0;  // 0x00, slot 0
+    virtual ~TBO_InstanceData();  // 0x00, slot 0
     volatile long refCount;           // 0x08
 };
 
@@ -107,11 +107,11 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
 
     TBO_InstanceData* spellData = spellInstance.pInstanceData;
     if (spellData != nullptr && _InterlockedDecrement(&spellData->refCount) == 0)
-        spellData->dtr(1);
+        delete spellData;
 
     TBO_InstanceData* targetData = targetInstance.pInstanceData;
     if (targetData != nullptr && _InterlockedDecrement(&targetData->refCount) == 0)
-        targetData->dtr(1);
+        delete targetData;
 
     return result;
 }

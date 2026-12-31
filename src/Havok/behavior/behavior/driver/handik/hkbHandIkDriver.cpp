@@ -1007,7 +1007,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void blockAlloc();
-    virtual void dispatch(void* object, uint32_t size);
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hkbHandIkDriver_InternalHandData_operator_delete(void* p)
@@ -1017,7 +1017,7 @@ void hkbHandIkDriver_InternalHandData_operator_delete(void* p)
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadContext* threadContext = (ThreadContext*)tls;
         hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)threadContext->context;
-        dispatcher->dispatch(p, 0xf0);
+        dispatcher->blockFree(p, 0xf0);
     }
 }
 }   // namespace ns_hkbHandIkDriver_InternalHandData_operator_delete
@@ -1191,7 +1191,7 @@ extern "C" void hkbHandIkDriver_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1205,7 +1205,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1484,7 +1484,7 @@ public:
     virtual void bufRelease();
     virtual void* bufResize();
     virtual void* blockAllocate();
-    virtual void blockFree(void* block, int numBytes);
+    virtual void bufFree(void* block, int numBytes);
 };
 
 struct hkContainerHeapAllocator : public hkMemoryAllocator
@@ -1514,7 +1514,7 @@ void hkArray<T, Allocator>::clearAndDeallocate()
     if (this->m_capacityAndFlags >= 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.blockFree(this->m_data, (this->m_capacityAndFlags & 0x3fffffff) * sizeof(T));
+        allocator.bufFree(this->m_data, (this->m_capacityAndFlags & 0x3fffffff) * sizeof(T));
     }
     this->m_data = 0;
     this->m_capacityAndFlags = (int)0x80000000;

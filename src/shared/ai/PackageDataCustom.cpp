@@ -300,7 +300,7 @@ class IProcedureTreeItem
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~IProcedureTreeItem();
 };
 
 struct BGSPackageDataNameMap
@@ -324,7 +324,7 @@ void TESCustomPackageData_dtor(TESCustomPackageData* apThis)
 	IProcedureTreeItem* p202 = apThis->pProcedureTree;
 	if (p202)
 	{
-	p202->V0(1);
+	delete p202;
 	}
 	}
 	BGSPackageDataNameMap* p282 = apThis->spNameMap;
@@ -396,7 +396,7 @@ public:
     virtual void Validate();
     virtual void GetCanSucceed();
     virtual void GetAllowPreferredSpeed();
-    virtual void Visit(IProcedureTreeVisitor& arVisitor) const;
+    virtual void ReceiveVisitor(IProcedureTreeVisitor& arVisitor) const;
 };
 
 // src: RTTI
@@ -488,7 +488,7 @@ void TESCustomPackageData::InitItem(TESForm* apOwner)
     CustomUtils::HasForceGreetVisitor hasForceGreet;
     const IProcedureTreeItem* pTree = GetProcedureTree();
     if (pTree) {
-        pTree->Visit(hasForceGreet);
+        pTree->ReceiveVisitor(hasForceGreet);
         if (hasForceGreet.bHasForceGreet) bAlwaysRecheckConditions = true;
     }
     GetProcedureTree();

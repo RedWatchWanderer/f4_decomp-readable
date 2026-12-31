@@ -329,7 +329,7 @@ struct Actor;
 
 struct RefrInteraction
 {
-    virtual void Destroy(unsigned int flags) throw();
+    virtual ~RefrInteraction();
     virtual void QueuedSync() throw();
     virtual void GetTargetActorHandle() throw();
     virtual int GetType() const throw();
@@ -353,7 +353,7 @@ struct BSTSmartPointer
     {
         RefrInteraction* released = m_ptr;
         if (released && _InterlockedDecrement(&released->m_refCount) == 0)
-            released->Destroy(1);
+            delete released;
     }
     operator bool() const throw() { return m_ptr != 0; }
     RefrInteraction* operator->() const throw() { return m_ptr; }
@@ -409,7 +409,7 @@ extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull; // the null hand
 class Actor_GetInteractionHandle_RefObject
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~Actor_GetInteractionHandle_RefObject();
     volatile long refCount; // 0x08
     uint32_t      unk0C;
 };
@@ -423,7 +423,7 @@ struct LocalNiPointer
     {
         T* o = object;
         if (o && _InterlockedDecrement(&o->refCount) == 0)
-            o->DeleteThis(1);
+            delete o;
     }
     T* object;
 };
@@ -467,7 +467,7 @@ ObjectRefHandle Actor_GetInteractionHandle_Actor::Actor_GetInteractionHandle()
 namespace ns_Actor_SeatAvailableOnMount {
 struct TESObjectREFR {
     virtual void Vfunc0();
-    virtual bool Evaluate(void* subject, void* extra);
+    virtual bool HasKeyword(void* subject, void* extra);
 };
 
 struct Actor {
@@ -484,7 +484,7 @@ bool Actor_SeatAvailableOnMount(Handler* handler, Actor* apMount)
 {
     if (Actor_IsBeingRidden(apMount)) {
         void* subject = InteractionUtils_GetPassengerMountKeyword();
-        if (!apMount->condition.Evaluate(subject, 0) || !PassengerInteraction_SeatIsAvailable(handler, apMount, 0))
+        if (!apMount->condition.HasKeyword(subject, 0) || !PassengerInteraction_SeatIsAvailable(handler, apMount, 0))
             return false;
     }
     return true;

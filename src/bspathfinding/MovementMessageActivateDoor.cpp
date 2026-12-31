@@ -18,6 +18,7 @@
 #include "types/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "enums/BSCRC32.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x142534ac0  bspathfinding/MovementMessageActivateDoor.cpp:53
 namespace ns_MovementMessageDoor_dtor {
@@ -41,8 +42,7 @@ extern "C" void MovementMessageDoor_dtor(MovementMessageDoor* self)
     BSPathingDoor* p = self->spDoor;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+            delete reinterpret_cast< ::BSPathingDoor*>(p);
         }
     }
     MovementMessage_dtor(self);
@@ -65,13 +65,11 @@ extern "C" void MovementMessageDoor_Write(const MovementMessageDoor* self, void*
     if (flag) {
         void* p = self->spDoor;
         if (p != nullptr) {
-            void** pvtbl = *reinterpret_cast<void***>(p);
-            int r = reinterpret_cast<int(*)(void*)>(pvtbl[1])(p);
+            int r = (int)reinterpret_cast< ::BSPathingDoor*>(p)->GetType();
             void** avtbl = *reinterpret_cast<void***>(arStream);
             reinterpret_cast<void(*)(void*, int)>(avtbl[0x20 / 8])(arStream, r);
             void* q = self->spDoor;
-            void** qvtbl = *reinterpret_cast<void***>(q);
-            reinterpret_cast<void(*)(void*, void*)>(qvtbl[0x18 / 8])(q, arStream);
+            reinterpret_cast< ::BSPathingDoor*>(q)->Write(*reinterpret_cast<BSPathingStreamWrite*>(arStream));
         } else {
             void** avtbl = *reinterpret_cast<void***>(arStream);
             reinterpret_cast<void(*)(void*, int)>(avtbl[0x20 / 8])(arStream, 0);
@@ -94,7 +92,7 @@ struct DoorMessage {
     virtual void slot07() {}
     virtual void slot08() {}
     virtual void slot09() {}
-    virtual void DoRead(bool* out) {}
+    virtual bool DoRead(bool* out) {}
 };
 
 struct DoorState {
@@ -123,7 +121,7 @@ struct BSPathingDoor {
     virtual void GetNumericID();
     virtual void Write();
     virtual void Read();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x28
+    virtual void FixupNumericID(Arg* arg) = 0;  // vtable +0x28
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -138,7 +136,7 @@ struct MovementMessageDoor {
 void MovementMessageDoor::MovementMessageDoor_FixupNumericID(Arg* arVisitor)
 {
     if (part)
-        part->Handle(arVisitor);
+        part->FixupNumericID(arVisitor);
 }
 }   // namespace ns_MovementMessageDoor_FixupNumericID
 
@@ -229,8 +227,7 @@ extern "C" void MovementMessageApproachingDoor_dtor(MovementMessageApproachingDo
     BSPathingDoor* p = self->spDoor;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+            delete reinterpret_cast< ::BSPathingDoor*>(p);
         }
     }
     MovementMessage_dtor(self);
@@ -316,8 +313,7 @@ extern "C" void MovementMessageActivateDoor_dtor(MovementMessageActivateDoor* se
     self->vtable = &MovementMessageDoor_vftable;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(__fastcall*)(BSPathingDoor*, int)>(vt[0])(ref, 1);
+            delete reinterpret_cast< ::BSPathingDoor*>(ref);
         }
     }
     MovementMessage_dtor(self);
@@ -422,7 +418,7 @@ public:
 	virtual void GetOtherSideDoorLoc();
 	virtual void GetThisSideHeading();
 	virtual void GetOtherSideHeading();
-	virtual float GetSpeed();
+	virtual float GetApproachDistance();
 };
 
 // The door the message was sent for: the message part first, the path follower
@@ -457,7 +453,7 @@ bool MovementMessageActivateDoor::Init(const PathFollowerStateUpdateData& arUpda
 {
 	float fSpeed = 0.0f;
 	if (m_pMover)
-		fSpeed = m_pMover->GetSpeed();
+		fSpeed = m_pMover->GetApproachDistance();
 
 	bool bret = fSpeed > 0.0f;
 	if (bret)
@@ -522,7 +518,7 @@ struct IMovementControllerRegisterInterface {
     virtual void unk00() = 0;
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual IMovementMessageInterface* unk18(void* filter) = 0;
+    virtual IMovementMessageInterface* GetInterface(void* filter) = 0;
 };
 
 struct IMovementParameters {
@@ -556,7 +552,7 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
             IMovementControllerRegisterInterface* finder = arUpdateData.pRegisterInterface;
             if (finder)
             {
-                IMovementMessageInterface* found = finder->unk18(&IMovementMessageInterface_TypeString);
+                IMovementMessageInterface* found = finder->GetInterface(&IMovementMessageInterface_TypeString);
                 if (found)
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
@@ -907,10 +903,10 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
 namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern void* MovementMessageActivateDoor_vftable_IPathFollowerAction[];extern void* MovementMessageDoor_vftable[];
-struct BSPathingDoor{virtual void DeleteThis(unsigned);long count;};
+struct BSPathingDoor{virtual ~BSPathingDoor();long count;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};
 struct MovementMessageActivateDoor{void* vtable;void* field08;BSPathingDoor* ref;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
-MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=ref;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->count))p->DeleteThis(1);MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=ref;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->count))delete p;MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor
 
 // @f4 0x142535560
@@ -978,7 +974,7 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 // A reference counted object whose DeleteThis is the first virtual.
 // src: reasoned name
 struct BSPathingDoor {
-    virtual void DeleteThis(uint32_t flags);  // slot 0
+    virtual ~BSPathingDoor();  // slot 0
     volatile long refCount;                   // +0x08
 };
 
@@ -998,7 +994,7 @@ void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
     BSPathingDoor* payload = self->payload;
     if (payload != NULL) {
         if (_InterlockedDecrement(&payload->refCount) == 0)
-            payload->DeleteThis(1);
+            delete payload;
     }
     MovementMessage_dtor(self);
     if ((flags & 1) != 0) {

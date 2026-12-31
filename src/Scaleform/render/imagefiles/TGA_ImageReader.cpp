@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "shared/Member8_Object.h"
 #include "shared/RefCountedBlock.h"
+#include "types/Scaleform_File.h"
 
 // @f4 0x14241fad0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 struct Object;
@@ -916,7 +917,6 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 fi
 {
     __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
     unsigned char v1012;
     __int64 v1021;
@@ -942,9 +942,8 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 fi
     v1004 = (__int64)((__int64)(args));
     v1005 = (__int64)((__int64)(file));
     if ((__int64)(file) != (__int64)0) {
-        v1006 = (__int64)(*(__int64*)((char*)((__int64)(file))));
         v1007 = (__int64)((__int64)(file));
-        v1012 = (unsigned char)((unsigned char (*)(__int64))(*(__int64*)((char*)(v1006) + 16)))((__int64)(v1007));
+        v1012 = (unsigned char)((Scaleform::File *)v1007)->IsValid();
         if (v1012 != (unsigned char)0) {
             v1021 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
             v1022 = (unsigned int)((unsigned int)0);

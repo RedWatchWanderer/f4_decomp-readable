@@ -464,7 +464,7 @@ void BSShaderTextureSet_RegisterStreamables(void)
 
 // @f4 0x1427bd130  bsshader/BSShaderTextureSet.cpp:171
 namespace ns_BSShaderTextureSet_SaveBinary {
-// src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
+// src: modding community (NiBinaryStream: DoWrite is slot 6, the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();

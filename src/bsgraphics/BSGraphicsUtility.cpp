@@ -4088,7 +4088,7 @@ public:
     virtual void VirtualSlot14();
     virtual void VirtualSlot15();
     virtual void VirtualSlot16();
-    virtual NiParticleSystem* IsParticleSystem();
+    virtual NiParticleSystem* IsParticlesGeom();
 };
 
 // src: PC_PDB_2019 (NiNode; only the children)
@@ -4167,7 +4167,7 @@ namespace BSGraphics
 // Collects every geometry that a mesh emitter in this subtree emits from.
 void BSGraphics::Utility::FindSpecialGeometry(NiAVObject* apObject, EmitTarget* apEmitTargets, unsigned int& auiNumEmitTargets)
 {
-    if (apObject->IsParticleSystem())
+    if (apObject->IsParticlesGeom())
     {
         NiParticleSystem* pSystem = static_cast<NiParticleSystem*>(apObject);
         NiTListItem<NiPSysModifier*>* itr = pSystem->m_kModifierList.GetHeadPos();
@@ -4662,7 +4662,7 @@ public:
     virtual void SetFormEditorID();
     virtual void IsParentForm();
     virtual void IsParentFormTree();
-    virtual void* GetLinkedRef();
+    virtual void* IsBSCombinedTriShape();
 
     uint8_t unk08[0x100];
     uint8_t refFlags;
@@ -4695,7 +4695,7 @@ struct RefVisitor {
 // Adds unlinked, enabled references to the collector.
 uint32_t RefVisitor::BSGraphicsUtility_lambda_fc0c40fc_operator_call(NiObject* apGeometry) {
     TESObjectREFR* ref = apGeometry->IsTriShape();
-    if (ref && !ref->GetLinkedRef() && !(ref->refFlags & 1)) {
+    if (ref && !ref->IsBSCombinedTriShape() && !(ref->refFlags & 1)) {
         TESObjectREFR** slot = BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(collector);
         if (slot) {
             *slot = ref;
@@ -4752,7 +4752,7 @@ struct BSGeometry {
     virtual void i52(); virtual void i53(); virtual void i54(); virtual void i55();
     virtual void i56(); virtual void i57(); virtual void i58(); virtual void i59();
     virtual void i60(); virtual void i61();
-    virtual BSGeometry* GetAttach();
+    virtual BSGeometry* IsBSCombinedTriShape();
     uint8_t pad8[0x100];
     uint8_t flags;
     uint8_t pad109[0x2f];
@@ -4780,7 +4780,7 @@ static __forceinline uint32_t AddUninitialized(void* arr)
 void* BSGraphicsUtility_lambda_9468df09_operator_call(void* aArray, NiObject* apGeometry)
 {
     BSGeometry* item = apGeometry->IsTriShape();
-    if (item == 0 || item->GetAttach() != 0 || (item->flags & 1) != 0)
+    if (item == 0 || item->IsBSCombinedTriShape() != 0 || (item->flags & 1) != 0)
         return 0;
     BSShaderProperty* sub = item->sub;
     if (sub == 0 || sub->GetKind() != 8)

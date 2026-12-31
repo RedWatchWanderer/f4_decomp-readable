@@ -4538,7 +4538,7 @@ public:
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* block, int32_t numBytes);
     virtual void* BufAlloc(int32_t& numBytes);
-    virtual void BufFree(void* buffer, int32_t numBytes);
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // the allocator of container buffers
@@ -4574,7 +4574,7 @@ void hkArray::hkArray_hkAabb_hkContainerHeapAllocator_dtor()
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(hkAabb));
+        ContainerAllocator().bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(hkAabb));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
@@ -4667,7 +4667,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void FreeBuffer(void* buffer, int32_t size);
+    virtual void bufFree(void* buffer, int32_t size);
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter; // thread slot of the memory router
@@ -4704,7 +4704,7 @@ void LocalElementArray::hkLocalArray_hknpShapeInstance_dtor()
         elements[index].Release();
     size = 0;
     if (capacityAndFlags >= 0)
-        Heap()->FreeBuffer(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hknpShapeInstance)));
+        Heap()->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hknpShapeInstance)));
     data = 0;
     capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
@@ -4801,7 +4801,7 @@ struct hkReferencedObject {
 };
 
 // Releases a held reference: clears the pointer, and when the object is shared, drops one
-// from its reference count with an interlocked exchange; the object's Release runs once the
+// from its reference count with an interlocked exchange; the object's deleteThisReferencedObject runs once the
 // low word of the count reaches zero.
 void hkRefPtr_hknpShape_dtor(hkReferencedObject** pp) {
     hkReferencedObject* p = *pp;
@@ -4872,7 +4872,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -4899,7 +4899,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -8688,7 +8688,7 @@ extern "C" void hknpShape_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -8702,7 +8702,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x70 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -8717,7 +8717,7 @@ extern "C" void Workshop_hknpCheckShelterHitsCollector_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -8729,7 +8729,7 @@ void* target(void* self, uint32_t flags) {
     Workshop_hknpCheckShelterHitsCollector_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x410);
+        tls->alloc58->blockFree(self, 0x410);
     }
     return self;
 }
@@ -8809,7 +8809,7 @@ extern "C" void Workshop_hknpCountIntersectingRefsCollector_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -8821,7 +8821,7 @@ void* target(void* self, uint32_t flags) {
     Workshop_hknpCountIntersectingRefsCollector_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x400);
+        tls->alloc58->blockFree(self, 0x400);
     }
     return self;
 }
@@ -8946,7 +8946,7 @@ extern "C" void hknpUniqueBodyIdHitCollector_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -8958,7 +8958,7 @@ void* target(void* self, uint32_t flags) {
     hknpUniqueBodyIdHitCollector_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x400);
+        tls->alloc58->blockFree(self, 0x400);
     }
     return self;
 }

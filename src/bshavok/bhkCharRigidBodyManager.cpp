@@ -510,7 +510,7 @@ struct TlsAlloc {
     void* pad[11];
     struct Allocator {
         virtual void f0() {}
-        virtual void* Allocate(int32_t size) { return 0; }
+        virtual void* blockAlloc(int32_t size) { return 0; }
     }* alloc;
 };
 
@@ -599,7 +599,7 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
         Item* item = this->RigidBodyControllersA_pBuffer[i];
         if (item->subObj->flag != 0) {
             TlsAlloc* tlsAlloc = (TlsAlloc*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            void* mem = tlsAlloc->alloc->Allocate(0x30);
+            void* mem = tlsAlloc->alloc->blockAlloc(0x30);
             CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(item, apSolverData, &this->field58, this->pDeferredReleaseColObjs);
 
             if (apTaskGraphOut->m_tasks_m_size == (apTaskGraphOut->m_tasks_m_capacityAndFlags & 0x3fffffff)) {

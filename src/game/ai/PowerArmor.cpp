@@ -432,7 +432,7 @@ extern float real_42c80000;
 struct BGSKeywordForm
 {
     virtual void unk00();
-    virtual bool GetFormComponentType(void* a, void* b);
+    virtual bool HasKeyword(void* a, void* b);
 };
 
 struct ActorValueOwner
@@ -552,7 +552,7 @@ extern "C" void PowerArmor_HandleAddWornItem(Actor& arWearer, TESObjectARMO* arA
         return;
 
     BGSKeywordForm* inner = &arArmor->inner;
-    bool accepted = inner->GetFormComponentType(PowerArmor_GetArmorKeyword(), ExtraDataList_GetInstanceData(arExtra));
+    bool accepted = inner->HasKeyword(PowerArmor_GetArmorKeyword(), ExtraDataList_GetInstanceData(arExtra));
 
     float value2;
     if (accepted)
@@ -594,7 +594,7 @@ public:
 	virtual void ModActorValue();
 	virtual void GetModifier();
 	virtual void RestoreActorValue();
-	virtual void SetBaseActorValue(const ActorValueInfo* a_info, float a_value);  // 48
+	virtual void SetActorValue(const ActorValueInfo* a_info, float a_value);  // 48
 };
 
 class BGSKeywordForm
@@ -629,7 +629,7 @@ void Actor::PowerArmor_HandleUnequipArmor(TESObjectARMO* arArmor)
 		const ActorValueInfo* pconditionToModify = GetPowerArmorConditionProtectedByArmor(arArmor);
 		if (pconditionToModify) {
 			DeleteModifiers(*pconditionToModify);
-			valueOwner.SetBaseActorValue(pconditionToModify, 0.0f);
+			valueOwner.SetActorValue(pconditionToModify, 0.0f);
 		}
 	}
 }
@@ -3163,7 +3163,7 @@ inline Actor* AsActor(TESForm* form) { return form->formType == 0x41 ? static_ca
 class ConditionCheck {
 public:
     virtual void Unk00();
-    virtual bool Evaluate(void* context, void* unused);
+    virtual bool HasKeyword(void* context, void* unused);
 };
 
 struct TESObjectREFR {
@@ -3184,7 +3184,7 @@ void ExtraDataList_SetCanExitPowerArmor(void* extraList, void* unused);
 uint32_t PowerArmor_EventHandler_ProcessEvent(void* unused, TESTriggerEnterEvent* arEvent) {
     TESObjectREFR* owner = arEvent->hTrigger;
     if (owner && arEvent->hActionRef) {
-        if (owner->check.Evaluate(PowerArmor_GetPreventExitTriggerKeyword(), 0)) {
+        if (owner->check.HasKeyword(PowerArmor_GetPreventExitTriggerKeyword(), 0)) {
             if (AsActor(arEvent->hActionRef) && PowerArmor_QActorInPowerArmor(AsActor(arEvent->hActionRef))) {
                 ExtraDataList_SetCanExitPowerArmor(arEvent->hActionRef->extraList, 0);
             }
@@ -5608,7 +5608,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t FillsBipedSlot(uint32_t) = 0;
+    virtual bool FillsBipedSlot(uint32_t) = 0;
 };
 uint64_t BipedAnim_RemovePart_BIPED_OBJECT(uint64_t, uint32_t, uint8_t);
 
@@ -12423,7 +12423,7 @@ struct Embedded {
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void unk28();
-    virtual void unk30(int amount, Element* element, float value);
+    virtual void ModActorValue(int amount, Element* element, float value);
 };
 
 struct Actor {
@@ -12489,7 +12489,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, Context* arFunc)
         uint32_t position = *source->index;
         float value = source->holder->values[position];
         if (!(value > 0.0f))
-            source->target->sub58.unk30(2, element, value - 1.0f);
+            source->target->sub58.ModActorValue(2, element, value - 1.0f);
         ++*source->index;
     }
 }

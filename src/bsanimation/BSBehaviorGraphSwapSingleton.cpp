@@ -3820,7 +3820,7 @@ public:
     virtual void* BlockAlloc(int n);
     virtual void BlockFree(void* p, int n);
     virtual void* BufAlloc(int& n);
-    virtual void BufFree(void* p, int n);
+    virtual void bufFree(void* p, int n);
 };
 extern char hkContainerHeapAllocator_s_alloc[];
 
@@ -3833,7 +3833,7 @@ struct HkArray {
     {
         size = 0;
         if (capacityAndFlags >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         data = 0;
         capacityAndFlags = 0x80000000;
     }
@@ -7681,7 +7681,7 @@ public:
     virtual ~GlobalTransitionData();
     virtual void Unk_08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -7707,7 +7707,7 @@ void hkRefPtr_setAndDontIncrementRefCount(GlobalTransitionData** slot, GlobalTra
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
         } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
-            old->DeleteThis();
+            old->deleteThisReferencedObject();
     }
     *slot = e;
 }

@@ -712,7 +712,7 @@ public:
 class IMovementSetPlayerControls {
 public:
   virtual ~IMovementSetPlayerControls();
-  virtual void SetDampenAccelerationMultiplier(float) throw();
+  virtual void SetSpeed(float) throw();
 };
 class MovementControllerNPC {
 public:
@@ -813,7 +813,7 @@ void MountInteraction::BeginMountState() throw() {
       IMovementSetPlayerControls *psetPlayerControls =
           Actor_QMovementControllerNPC(spmount.ptr)->GetInterface(&IMovementSetPlayerControls_TypeString);
       if (psetPlayerControls)
-        psetPlayerControls->SetDampenAccelerationMultiplier(fHorseControlsDampenTimeMultiplierS_uValue_str);
+        psetPlayerControls->SetSpeed(fHorseControlsDampenTimeMultiplierS_uValue_str);
     }
   } else
     Actor_QMovementControllerNPC(spactor.ptr)->SetAIDriven();

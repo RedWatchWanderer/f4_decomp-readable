@@ -1026,7 +1026,7 @@ struct hkMemoryAllocator
 {
     virtual void* Allocate(int32_t size);
     virtual void* AllocateAligned(int32_t size);
-    virtual void Free(void* memory, int32_t size);
+    virtual void blockFree(void* memory, int32_t size);
 };
 
 struct HavokMemoryRouter
@@ -1061,7 +1061,7 @@ CharProxyBeforeWholePhysicsUpdateTask* CharProxyBeforeWholePhysicsUpdateTask::Ch
         if (allocation != 0xffff)
             size = allocation;
         HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->Free(this, size);
+        router->heap->blockFree(this, size);
     }
     return this;
 }

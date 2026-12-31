@@ -67,7 +67,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual void RegisterStreamables(void* value);  // slot 29
+    virtual bool RegisterStreamables(void* value);  // slot 29
 };
 struct NiCollisionObject {
     char pad00[0x10];
@@ -182,7 +182,7 @@ public:
 	virtual void GetGroup();
 	virtual void SetGroup();
 	virtual void IsNiControllerManager();
-	virtual void SetSceneObject(NiAVObject* a_sceneObject);  // 28
+	virtual void SetSceneGraphObject(NiAVObject* a_sceneObject);  // 28
 
 	long DecRefCount()
 	{
@@ -217,7 +217,7 @@ NiCollisionObject* NiCollisionObject::NiCollisionObject_ctor_NiAVObject(NiAVObje
 			}
 			NiCollisionObject* collision = pkSceneObject->m_collisionObject;
 			if (collision && collision->m_sceneObject != pkSceneObject) {
-				collision->SetSceneObject(pkSceneObject);
+				collision->SetSceneGraphObject(pkSceneObject);
 			}
 		}
 	}

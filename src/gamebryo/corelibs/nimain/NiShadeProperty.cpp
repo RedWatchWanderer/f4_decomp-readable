@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "shared/DispatchObject.h"
 #include "shared/Pointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141bcf340  gamebryo/corelibs/nimain/NiShadeProperty.cpp:27
 namespace ns_NiShadeProperty_CreateClone {
@@ -210,10 +211,7 @@ extern "C" void NiShadeProperty_SDMInit()
         }
         NiShadeProperty_ms_spDefault = obj;
         if (old != nullptr) {
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                void** vtbl = old->vtbl;
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(old);
-            }
+            reinterpret_cast<NiRefObject*>(old)->DecRefCount();
         }
     }
 }

@@ -1161,7 +1161,7 @@ public:
     virtual void VirtualSlot37(); virtual void VirtualSlot38(); virtual void VirtualSlot39(); virtual void VirtualSlot40();
     virtual void VirtualSlot41(); virtual void VirtualSlot42(); virtual void VirtualSlot43(); virtual void VirtualSlot44();
     virtual void VirtualSlot45(); virtual void VirtualSlot46(); virtual void VirtualSlot47(); virtual void VirtualSlot48();
-    virtual void FireTimer(uint32_t auiTimerID, BSScript::Variable& arResult);   // 49
+    virtual void ReturnFromLatent(uint32_t auiTimerID, BSScript::Variable& arResult);   // 49
 
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     void DecRef() { if (_InterlockedDecrement(&iRefCount) == 0) delete this; }
@@ -1239,7 +1239,7 @@ void BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(TimerQueueData
         }
         kLock.Unlock();
         if (bFire) {
-            topTimer.spTarget->FireTimer(topTimer.uiTimerID, noneVarValue);
+            topTimer.spTarget->ReturnFromLatent(topTimer.uiTimerID, noneVarValue);
         }
     } while (bFire);
 }
@@ -3182,7 +3182,7 @@ public:
     virtual void pad58();
     virtual void pad59();
     virtual void pad60();
-    virtual void Log(void* msg, uint32_t sev) throw();
+    virtual void PostCachedErrorToLogger(void* msg, uint32_t sev) throw();
 };
 
 struct TimerEventHandler {
@@ -3220,7 +3220,7 @@ int BSTArray_ForEach_lambda_0319b62d(PtrArray* arr, Param2* functor)
             msg.vtbl = &BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
             msg.func = &lam;
             BSFixedString_ctor(&msg.str);
-            logger->Log(&msg, 0);
+            logger->PostCachedErrorToLogger(&msg, 0);
             BSFixedString_dtor(&msg.str);
             BSScript_ICachedErrorMessage_dtor(&msg);
         }
@@ -3530,7 +3530,7 @@ public:
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void Log(void*, int) throw();
+    virtual void PostCachedErrorToLogger(void*, int) throw();
 };
 
 struct TimerEventHandler {
@@ -3571,7 +3571,7 @@ int BSTArray_ForEach_lambda_be1fd3be(PtrArray* arr, Functor* functor)
             msg.vtbl = vt;
             msg.lambda = &savedItem;
             BSFixedString_ctor(&msg.text);
-            logger->Log(&msg, 0);
+            logger->PostCachedErrorToLogger(&msg, 0);
             BSFixedString_dtor(&msg.text);
             BSScript_ICachedErrorMessage_dtor(&msg);
         }
@@ -5722,7 +5722,7 @@ RefPtr* BSTSmartPointer_operator_assign_GameScript_Internal_ScriptTimer_BGSGameS
 // @f4 0x1414728f0
 namespace ns_GameScript_TimerEventHandler_WaitingTimer_operator_assign {
 struct IVirtualMachine {
-    virtual void Release(uint32_t flags);
+    virtual ~IVirtualMachine();
     volatile long refCount;
 };
 
@@ -5745,7 +5745,7 @@ extern "C" Obj* GameScript_TimerEventHandler_WaitingTimer_operator_assign(Obj* s
         self->ptr8 = incoming;
         if (current != nullptr) {
             if (_InterlockedDecrement(&current->refCount) == 0) {
-                current->Release(1);
+                delete current;
             }
         }
     }
@@ -6329,7 +6329,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 struct IVirtualMachine
 {
-    virtual void DeleteThis(unsigned int a_flags);
+    virtual ~IVirtualMachine();
     long uiRefCount;
 };
 
@@ -6346,7 +6346,7 @@ WaitingTimer* GameScript_TimerEventHandler_WaitingTimer_scalar_deleting_dtor(Wai
 {
     IVirtualMachine* object = a_this->pVM;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-        object->DeleteThis(1);
+        delete object;
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7539,7 +7539,7 @@ unsigned int BSTBinaryHeap<TimerPtr, GameScript::TimerEventHandler::ScriptTimerC
 namespace ns_BSTPriorityQueue_Peek_WaitingTimer {
 struct IVirtualMachine
 {
-    virtual void Destroy(uint32_t flags);
+    virtual ~IVirtualMachine();
     volatile long refCount;
 };
 
@@ -7573,7 +7573,7 @@ bool BSTPriorityQueue_Peek_WaitingTimer(Array* self, WaitingTimer* arElement)
             _InterlockedIncrement(&newObj->refCount);
         arElement->pVM = newObj;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->Destroy(1);
+            delete old;
     }
     return true;
 }

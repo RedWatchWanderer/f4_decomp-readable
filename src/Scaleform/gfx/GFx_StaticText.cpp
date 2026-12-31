@@ -1476,7 +1476,7 @@ struct MovieImpl
     virtual void GetMouseState(); virtual void NotifyMouseState(); virtual void HitTest(); virtual void GetUserData();
     virtual void SetUserData(); virtual void IsMovieFocused(); virtual void GetDirtyFlag(); virtual void SetMouseCursorCount();
     virtual void GetMouseCursorCount(); virtual void SetControllerCount(); virtual void GetControllerCount(); virtual void GetStats();
-    virtual MemoryHeap* GetMovieHeap();
+    virtual MemoryHeap* GetHeap();
 };
 
 uint8_t* Scaleform_GFx_DisplayObjectBase_FindMovieImpl(uint8_t*);
@@ -1492,7 +1492,7 @@ struct StaticTextCharacter
 uint8_t* StaticTextCharacter::CreateTextHighlighter()
 {
     if (!pHighlight) {
-        MemoryHeap* heap = ((MovieImpl*)Scaleform_GFx_DisplayObjectBase_FindMovieImpl((uint8_t*)this))->GetMovieHeap();
+        MemoryHeap* heap = ((MovieImpl*)Scaleform_GFx_DisplayObjectBase_FindMovieImpl((uint8_t*)this))->GetHeap();
         uint8_t* mem = (uint8_t*)heap->Alloc(0x38, 0);
         uint8_t* p;
         if (mem) {

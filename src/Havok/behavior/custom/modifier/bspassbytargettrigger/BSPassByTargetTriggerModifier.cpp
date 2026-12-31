@@ -160,7 +160,7 @@ struct hkReferencedObject {
     virtual void vf0();
     virtual void vf1();
     virtual void getClassType();
-    virtual void releaseRef();
+    virtual void deleteThisReferencedObject();
     vu16 m_count;
     uint16_t m_flags;
 };
@@ -209,7 +209,7 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
             uint32_t newVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xffffu);
             if (_InterlockedCompareExchange((vlong*)&dst->m_count, (long)newVal, (long)oldVal) == (long)oldVal) {
                 if ((uint16_t)newVal == 0)
-                    dst->releaseRef();
+                    dst->deleteThisReferencedObject();
                 break;
             }
         }

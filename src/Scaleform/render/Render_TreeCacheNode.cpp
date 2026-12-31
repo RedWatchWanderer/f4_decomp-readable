@@ -126,7 +126,7 @@ class Callback
 {
 public:
     virtual void Unk00();
-    virtual void Retain(void* argument);
+    virtual void AddRef(void* argument);
 };
 
 struct CallbackRef
@@ -154,7 +154,7 @@ Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const CallbackR
     self->count = 0;
     self->callback = ref->callback;
     self->argument = ref->argument;
-    self->callback->Retain(self->argument);
+    self->callback->AddRef(self->argument);
     self->pending = 0;
     self->owner = owner;
     self->done = false;
@@ -165,7 +165,7 @@ Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const CallbackR
 class DispatchInterface_1a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void AddRef(uint64_t) = 0;
 };
 
 uint64_t Scaleform_Render_SortKey_ctor_Render_TreeCacheNode(uint64_t self, uint64_t src)
@@ -174,7 +174,7 @@ uint64_t Scaleform_Render_SortKey_ctor_Render_TreeCacheNode(uint64_t self, uint6
     *reinterpret_cast<uint64_t*>(self) = value1;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(src + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
-    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(value3);
+    reinterpret_cast<DispatchInterface_1a*>(value1)->AddRef(value3);
     return self;
 }
 
@@ -2441,7 +2441,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t HandleRemoveNode() = 0;
+    virtual void HandleRemoveNode() = 0;
 };
 
 void Scaleform_Render_TreeCacheNode_HandleRemoveNode(uint64_t self)
@@ -3185,7 +3185,7 @@ public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09();
-    virtual void Collect(Selection* out, int flags);   // 0x50
+    virtual bool GetPatternChain(Selection* out, int flags);   // 0x50
 };
 
 struct TreeCacheMeshBase
@@ -3207,7 +3207,7 @@ void TreeCacheMeshBase::Scaleform_Render_TreeCacheMeshBase_UpdateBundlePattern()
     {
         Options chain(optionsSource);
         Selection selection;
-        target->Collect(&selection, 0);
+        target->GetPatternChain(&selection, 0);
         if (handler)
             Scaleform_Render_CacheEffectChain_updateBundleChain(&handler, handler, &chain, &selection);
     }
@@ -3824,7 +3824,7 @@ struct TreeCacheNode
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual void Notify(uint32_t flags);
+    virtual void propagate3DFlag(uint32_t flags);
 
     Link link;
 
@@ -3851,7 +3851,7 @@ void TreeCacheContainer::Scaleform_Render_TreeCacheContainer_propagate3DFlag(uin
         return;
     parent3D |= bit;
     for (TreeCacheNode* n = head.next; n != TreeCacheNode::FromLink(&head); n = n->link.next)
-        n->Notify(parent3D);
+        n->propagate3DFlag(parent3D);
 }
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_propagate3DFlag
 
@@ -5244,7 +5244,7 @@ struct TreeNode {
     virtual void HandleChanges();
     virtual void UpdateChildSubtree();
     virtual void HandleRemoveNode();
-    virtual void Draw(NodeData* data, TransformArgs* state, uint32_t flags);
+    virtual void UpdateTransform(NodeData* data, TransformArgs* state, uint32_t flags);
 
     uint8_t unk08[0x18];
     PageEntry* entry;  // +0x20
@@ -5270,7 +5270,7 @@ void TreeCacheNode::Scaleform_Render_TreeCacheNode_updateMaskTransform(Transform
             t->Mat.Scaleform_Render_Matrix2x4_float_Prepend(data->m2);
         else
             t->Mat3D.Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(data->m3);
-        node->Draw(data, t, flags);
+        node->UpdateTransform(data, t, flags);
     }
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_updateMaskTransform

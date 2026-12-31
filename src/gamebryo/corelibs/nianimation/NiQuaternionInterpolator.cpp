@@ -727,7 +727,7 @@ void NiQuaternionInterpolator::SetQuaternionData(NiRotData* pkQuaternionData)
         m_spQuaternionData = pkQuaternionData;
 
         if (previous != 0) {
-            ((::NiRotData *)previous)->DecRefCount();
+            ((NiRefObject *)previous)->DecRefCount();
         }
     }
 }

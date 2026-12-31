@@ -350,12 +350,12 @@ public:
     virtual void vf04();
     virtual void vf05();
     virtual void vf06();
-    virtual uint64_t GetObjectHandle(uint32_t a_type, TESForm* a_form);
+    virtual uint64_t GetHandleForObject(uint32_t a_type, TESForm* a_form);
     virtual void vf08();
     virtual void vf09();
     virtual void vf10();
     virtual void vf11();
-    virtual TESForm* LookupForm(uint32_t a_type, uint64_t a_handle);
+    virtual TESForm* GetObjectForHandle(uint32_t a_type, uint64_t a_handle);
 };
 
 namespace BSScript {
@@ -409,7 +409,7 @@ void GameScript_ObjectBindPolicy_ResolveNPCTemplate(BSScript::ObjectBindPolicy* 
 
     IVirtualMachine* lookup = static_cast<IVirtualMachine*>(a_self->m_unk08);
     IObjectHandlePolicy* manager = lookup->GetObjectHandlePolicy();
-    TESForm* form = manager->LookupForm(0x2D, auiNPCHandle);
+    TESForm* form = manager->GetObjectForHandle(0x2D, auiNPCHandle);
     if (!form)
         return;
     if (form->IsCreated())
@@ -420,7 +420,7 @@ void GameScript_ObjectBindPolicy_ResolveNPCTemplate(BSScript::ObjectBindPolicy* 
     if (base == form)
         return;
 
-    uint64_t baseHandle = manager->GetObjectHandle(0x2D, base);
+    uint64_t baseHandle = manager->GetHandleForObject(0x2D, base);
     BoundScriptArray kboundInfo;
     a_self->GetBoundInfoDiff(baseHandle, kboundInfo);
     a_self->AddBoundInfo(auiNPCHandle, kboundInfo);
@@ -996,7 +996,7 @@ struct IVMObjectBindInterface
     virtual void slot38();
     virtual void slot40();
     virtual void slot48();
-    virtual void Resolve(void* object, PropertyMap* properties, uint32_t nonConvertedCount, bool initValues);
+    virtual bool InitObjectProperties(void* object, PropertyMap* properties, uint32_t nonConvertedCount, bool initValues);
 };
 
 struct ObjectBindPolicy
@@ -1043,7 +1043,7 @@ void GameScript_ObjectBindPolicy_ResolveProperties_BoundScript(ObjectBindPolicy*
 
     policy->ConvertProperties(auiCObjTarget, akBoundScript, abPostSaveConstOnly, &kproperties, &uinonConvertedProperties);
 
-    policy->scriptObject->Resolve(akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
+    policy->scriptObject->InitObjectProperties(akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
     BSTScatterTableBase_dtor_Variable(&kproperties.unk08);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveProperties_BoundScript
@@ -1469,9 +1469,8 @@ void FormatScriptArrayCreationBindingError(ScriptDiagnosticContext* context, voi
 {
     DiagnosticText attachedName;
     BSFixedString_ctor(&attachedName);
-    typedef void* (*GetDescriptionService)(void*);
     void* object = context->record->attachedObject;
-    void* service = ((GetDescriptionService)(*static_cast<void***>(object))[51])(object);
+    void* service = &reinterpret_cast<BSScript::IVirtualMachine*>(object)->GetObjectHandlePolicy();
     typedef void (*DescribeValue)(void*, void*, DiagnosticText*);
     ((DescribeValue)(*static_cast<void***>(service))[15])(
         service, context->record->value, &attachedName);
@@ -1586,7 +1585,7 @@ public:
     virtual void p48() throw();
     virtual void p49() throw();
     virtual void p50() throw();
-    virtual IObjectHandlePolicy* GetResolver() throw();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy() throw();
 };
 
 
@@ -1610,7 +1609,7 @@ void Owner::BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call(BSFixedS
 {
     Name_BSFixedString_dtor sobjAttachedToString;
     BSFixedString_ctor(&sobjAttachedToString);
-    IObjectHandlePolicy* resolver = entry->provider->GetResolver();
+    IObjectHandlePolicy* resolver = entry->provider->GetObjectHandlePolicy();
     resolver->Resolve(entry->key, &sobjAttachedToString);
     const char* a = BSFixedString_QString(&sobjAttachedToString);
     const char* b = BSFixedString_QString(entry->inner + 0x10);
@@ -1624,7 +1623,6 @@ void Owner::BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call(BSFixedS
 
 // @f4 0x141320820  game/script/BGSGameScriptObjectBindPolicy.cpp:378
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call {
-typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 extern uint8_t str_s_s_on_script_s_attached_to_s_cannot_be_2[];
 void BSFixedString_ctor(uint64_t);
 uint64_t BSFixedString_QString(uint64_t);
@@ -1643,7 +1641,7 @@ void BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call(uint64_t *self,
   uint8_t smsg [512];
 
   BSFixedString_ctor((uint64_t)(auStackX_8));
-  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)*self + 0x78)))((uint64_t)((int64_t *)*self), (uint64_t)(*(uint64_t *)self[1]), (uint64_t)(auStackX_8));
+  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString((uint64_t)(*(uint64_t *)self[1]), *reinterpret_cast<BSFixedString*>(auStackX_8));
   string = BSFixedString_QString((uint64_t)(self[4]));
   string2 = BSFixedString_QString((uint64_t)(auStackX_8));
   string3 = BSFixedString_QString((uint64_t)(*(int64_t *)(self[1] + 8) + 0x10));
@@ -1657,8 +1655,6 @@ void BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call(uint64_t *self,
 
 // @f4 0x141320940  game/script/BGSGameScriptObjectBindPolicy.cpp:395
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_d261d8e3_operator_call {
-typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 extern uint8_t str_s_s_on_script_s_attached_to_s_cannot_be_3[];
 void BSFixedString_ctor(uint64_t);
 uint64_t BSFixedString_QString(uint64_t);
@@ -1678,9 +1674,9 @@ void BGSGameScriptObjectBindPolicy_lambda_d261d8e3_operator_call(uint64_t *self,
   uint8_t smsg [512];
 
   BSFixedString_ctor((uint64_t)(sobjToBindString));
-  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)*self + 0x78)))((uint64_t)((int64_t *)*self), (uint64_t)(*(uint64_t *)self[1]), (uint64_t)(sobjToBindString));
+  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString((uint64_t)(*(uint64_t *)self[1]), *reinterpret_cast<BSFixedString*>(sobjToBindString));
   BSFixedString_ctor((uint64_t)(auStackX_8));
-  (*reinterpret_cast<const StoredCallback2*>((*(int64_t *)*self + 0x78)))((uint64_t)((int64_t *)*self), (uint64_t)(*(uint64_t *)self[2]), (uint64_t)(auStackX_8));
+  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString((uint64_t)(*(uint64_t *)self[2]), *reinterpret_cast<BSFixedString*>(auStackX_8));
   string = BSFixedString_QString((uint64_t)(sobjToBindString));
   string2 = BSFixedString_QString((uint64_t)(auStackX_8));
   string3 = BSFixedString_QString((uint64_t)(*(int64_t *)(self[2] + 8) + 0x10));
@@ -2565,7 +2561,7 @@ struct ObjectBindPolicy {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void invoke(void* context, QueuedObject* item, void** values, bool flag) = 0;
+    virtual void ResolveProperties(void* context, QueuedObject* item, void** values, bool flag) = 0;
 };
 
 struct ResolveQueuedObjectFunctor {
@@ -2588,7 +2584,7 @@ int BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor(ItemList* list, Resol
         if (item->unk00 != 0) {
             void** values = &item->unk08;
             if (values[0] != 0 || values[1] != 0)
-                arFunctor->unk08->invoke(arFunctor->unk00, item, values, false);
+                arFunctor->unk08->ResolveProperties(arFunctor->unk00, item, values, false);
         }
     }
     return BSContainer::Continue;
@@ -6062,7 +6058,7 @@ void BSScript_Struct_operator_delete(void* apMem)
 // @f4 0x141324010  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -6087,7 +6083,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSGameScriptObjectB
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

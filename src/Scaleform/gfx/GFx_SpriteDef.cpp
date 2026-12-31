@@ -954,7 +954,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern unsigned char Scaleform_GFx_Resource_vftable[];
@@ -967,7 +967,7 @@ uint64_t Scaleform_GFx_TimelineIODef_scalar_deleting_dtor(uint64_t arg1, uint64_
         return arg1;
     }
     const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value2)->Invoke(arg1);
+    reinterpret_cast<MemoryHeap*>(value2)->Free(arg1);
     return arg1;
 }
 }   // namespace ns_Scaleform_GFx_TimelineIODef_scalar_deleting_dtor
@@ -3730,14 +3730,14 @@ struct MovieDataDef {
     virtual void a14();
     virtual void a15();
     virtual void a16();
-    virtual void target();
+    virtual unsigned int GetSWFFlags();
 };
 struct SpriteDef {
     char m_pad[0x20];
     MovieDataDef* m_obj;
 };
 
-void Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { self->m_obj->target(); }
+void Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { self->m_obj->GetSWFFlags(); }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetSWFFlags
 
 // @f4 0x142316830  Scaleform/kernel/sf_array.h:451
@@ -4693,7 +4693,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t SetBackgroundColor(uint64_t) = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
 };
 
 uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t color)
@@ -4701,7 +4701,7 @@ uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint32_t*>(self + 0x2f80) = (*reinterpret_cast<const uint32_t*>(self + 0x2f80) | 0x20000);
     return callResult1;
 }

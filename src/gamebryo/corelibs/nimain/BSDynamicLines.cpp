@@ -121,7 +121,6 @@ void NiFree(void* ptr); // src: PDB 1.10.155 -- _NiAlignedFree
 void BSGeometry_SetRendererData(BSDynamicLines* obj, void* data); // BSGeometry::SetRendererData
 
 typedef void* (__fastcall* CreateLineShapeFn)(IRendererResourceManager*, NiStream&, uint64_t, uint32_t, uint32_t);
-typedef uint64_t (__fastcall* ReadFn)(NiBinaryStream*, void*, uint64_t);
 
 // src: PC_PDB_2019 0x1429769f0
 void BSDynamicLines::LoadBinary(NiStream& kStream)
@@ -129,7 +128,7 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
     BSGeometry::LoadBinary(kStream);
 
     NiBinaryStream* stream = kStream.inputStream;
-    uint64_t read = ((ReadFn)((void**)stream->vtable)[5])(stream, (void*)&uiDynamicDataSize, 4);
+    uint64_t read = ((::NiBinaryStream *)stream)->DoRead((void *)((void*)&uiDynamicDataSize), 4);
     stream->position += read;
 
     uint32_t size = uiDynamicDataSize;
@@ -143,7 +142,7 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
     uiDynamicDataSize = size;
 
     stream = kStream.inputStream;
-    read = ((ReadFn)((void**)stream->vtable)[5])(stream, data, size);
+    read = ((::NiBinaryStream *)stream)->DoRead(data, size);
     stream->position += read;
 
     IRendererResourceManager* manager = (IRendererResourceManager*)IRendererResourceManager_pInstance;

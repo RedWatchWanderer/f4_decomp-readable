@@ -12790,7 +12790,7 @@ struct MemoryHeap {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void Free(__int64);
+    virtual void s12(__int64);
 };
 
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
@@ -12826,7 +12826,7 @@ void Scaleform_RangeDataArray_SetRange_Ptr_Render_Text_TextFormat_ArrayLH_int64(
             Scaleform_Render_Text_TextFormat_dtor((__int64)(releasedPtr));
             manager = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
             releaseArg = (__int64)(oldPtr);
-            return ((MemoryHeap*)(manager))->Free((__int64)(releaseArg));
+            return ((MemoryHeap*)(manager))->s12((__int64)(releaseArg));
         }
     }
     return;

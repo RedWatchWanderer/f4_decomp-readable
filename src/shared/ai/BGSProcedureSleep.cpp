@@ -1098,7 +1098,7 @@ public:
     virtual void RecycleChildren();
     virtual void GetDialogueTopicSelection();
     virtual void GetHoldPositionLocation();
-    virtual const uint64_t& QType();  // slot 5
+    virtual const uint64_t& GetKey();  // slot 5
 };
 
 class KeyedHandler
@@ -1106,7 +1106,7 @@ class KeyedHandler
 public:
     virtual void Slot00();
     virtual void Create();
-    virtual void Release(BGSProcedureActivateExecState* object);  // slot 2
+    virtual void Destroy(BGSProcedureActivateExecState* object);  // slot 2
 };
 
 
@@ -1144,10 +1144,10 @@ void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAIT
     BGSProcedureActivateExecState* current = object;
     if (current)
     {
-        const uint64_t& key = current->QType();
+        const uint64_t& key = current->GetKey();
         KeyedHandler* handler = static_cast<KeyedHandler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key));
         if (handler)
-            handler->Release(current);
+            handler->Destroy(current);
     }
     owner = apFurniture;
     object = 0;

@@ -578,7 +578,7 @@ public:
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual void Write(void* handle, uint64_t size, void* result);   // slot 8
+    virtual void DoWrite(void* handle, uint64_t size, void* result);   // slot 8
 
     uint8_t pad08[4];
     uint32_t uiFlags;             // 0x0c
@@ -597,7 +597,7 @@ public:
             {
                 void* result = 0;
                 if (device->uiFlags & 1)
-                    device->Write(handle, end - begin, &result);
+                    device->DoWrite(handle, end - begin, &result);
             }
         }
     }
@@ -730,7 +730,7 @@ struct Stream_141b940d0
     virtual void S5();
     virtual void S6();
     virtual void S7();
-    virtual int Write(void* buffer, uint64_t size, uint64_t* written);
+    virtual int DoWrite(void* buffer, uint64_t size, uint64_t* written);
     uint32_t pad;
     uint32_t caps;
 };
@@ -759,7 +759,7 @@ int Obj_141b940d0::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTra
         uint64_t uiwrite = 0;
         uint64_t size = cur - lo;
         if (s->caps & 1)
-            return s->Write(buf, size, &uiwrite);
+            return s->DoWrite(buf, size, &uiwrite);
     }
     return 8;
 }

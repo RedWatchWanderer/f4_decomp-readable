@@ -587,7 +587,7 @@ public:
     virtual void Unk006();    virtual void* IsMultiBoundNode(); // 0x38
 };
 
-// Reasoned: Get of the object behind the handle at 0x128, or NULL.
+// Reasoned: IsMultiBoundNode of the object behind the handle at 0x128, or NULL.
 struct BSTreeNode_GetMultiBoundNode_Owner
 {
     void* BSTreeNode_GetMultiBoundNode();

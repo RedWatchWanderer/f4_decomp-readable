@@ -393,7 +393,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -408,7 +408,7 @@ struct hkShortArray
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
         {
             hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(uint16_t));
+            allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(uint16_t));
         }
         m_data = 0;
         m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -439,7 +439,7 @@ void ArrayHolder::hkArray_dtor_short()
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkShortArray));
+        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkShortArray));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -520,10 +520,10 @@ void SolverBuffer::hkLocalArray_hkQsTransformf_dtor()
 // @f4 0x141f69ff0
 namespace ns_BSLimbCycleModifier_dtor {
 // src: checked FO4 packed ownership release reference; target reverse inner-array destruction, four member refs and base binding recovered independently.
-struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void Free(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkReferencedObject{virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();union Count{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;}count;void RemoveReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
 struct RefPtr{hkReferencedObject* value;void Reset(){if(value)value->RemoveReference();value=0;}~RefPtr(){Reset();}};
-template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.Free(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}};
+template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.bufFree(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}};
 struct BSLimbCycleModifier{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;RefPtr reference58;void* field60;RefPtr reference68;void* field70;RefPtr reference78;void* field80;RefPtr reference88;Array<Array<unsigned short> > arrays;void hkbNode_dtor();void BSLimbCycleModifier_dtor();};
 void BSLimbCycleModifier::BSLimbCycleModifier_dtor(){Array<unsigned short>* data=arrays.data;for(int i=arrays.count-1;i>=0;--i)data[i].Clear(hkContainerHeapAllocator_s_alloc);arrays.Clear(hkContainerHeapAllocator_s_alloc);reference88.Reset();reference78.Reset();reference68.Reset();reference58.Reset();hkbNode_dtor();}
 }   // namespace ns_BSLimbCycleModifier_dtor
@@ -898,7 +898,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -913,7 +913,7 @@ struct hkShortArray
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
         {
             hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(uint16_t));
+            allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(uint16_t));
         }
         m_data = 0;
         m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -950,7 +950,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -980,7 +980,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -997,7 +997,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;

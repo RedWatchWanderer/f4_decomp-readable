@@ -105,7 +105,7 @@ struct BSPathSmootherPOV {
 
 struct IPathSmootherTracker {
     virtual ~IPathSmootherTracker();
-    virtual void AddPoint(const NiPoint3& arPoint);
+    virtual void AddPOV(const NiPoint3& arPoint);
 };
 
 static __forceinline BSPathSmootherPOV* NewPOV() {
@@ -225,7 +225,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             pov->Bound.fRadius *= 0.5f;
         }
         Add(AvoidNodePOVs, pov);
-        if (pTracker) pTracker->AddPoint(pov->Bound.Center);
+        if (pTracker) pTracker->AddPOV(pov->Bound.Center);
         AddHelper(pov, StartTriLocation.Location, GoalTriLocation.Location, 8, false);
         AddHelper(pov, GoalTriLocation.Location, StartTriLocation.Location, 9, true);
     }

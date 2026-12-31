@@ -122,7 +122,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual UnkHolder* Unk04();
+    virtual UnkHolder* IsNode();
 };
 
 NiObject* BSUtilities_GetObjectByName(void* root, void* key, bool flag, bool flag2);
@@ -132,7 +132,7 @@ void GetWeaponGripConnectParent(void* apWeaponBone, void* arWeapGripNameC, const
 {
     NiObject* object = BSUtilities_GetObjectByName(apWeaponBone, arWeapGripNameC, true, true);
     UnkHolder* pgripNode;
-    *arpGripObject = object && (pgripNode = object->Unk04()) != 0 && pgripNode->entryCount != 0 ? pgripNode->entries[0] : 0;
+    *arpGripObject = object && (pgripNode = object->IsNode()) != 0 && pgripNode->entryCount != 0 ? pgripNode->entries[0] : 0;
     if (*arpGripObject)
     {
         UnkTable* pconnectParentsC = NiObjectNET_GetExtraData(*arpGripObject, &BSConnectPoint_Parents_TagS);

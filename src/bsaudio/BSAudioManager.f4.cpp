@@ -583,7 +583,7 @@ public:
     virtual void V0();
     virtual void Init();
     virtual void Shutdown();
-    virtual BSGameSound* Create(const BSResource::ID& arFile);
+    virtual BSGameSound* GetGameSound(const BSResource::ID& arFile);
 };
 
 class SoundMessageList {
@@ -632,7 +632,7 @@ void BSAudioManager::GetSoundHandleByFile(BSSoundHandle& arHandle, const BSResou
     arHandle.bAssumeSuccess = false;
     arHandle.uiState = 0;
     uint32_t id = static_cast<uint32_t>(_InterlockedExchangeAdd(&uiNextID, 1) + 1);
-    BSGameSound* sound = tPlatformInstanceS->Create(arFile);
+    BSGameSound* sound = tPlatformInstanceS->GetGameSound(arFile);
     sound->ucPriority = aucPriority;
     sound->uiUsageFlags = auiUsageFlags;
     sound->uiID = id;
@@ -683,7 +683,7 @@ public:
     virtual void V0();
     virtual void Init();
     virtual void Shutdown();
-    virtual BSGameSound* Create(const BSResource::ID& arFile);
+    virtual BSGameSound* GetGameSound(const BSResource::ID& arFile);
 };
 
 class SoundMessageList {
@@ -733,7 +733,7 @@ void BSAudioManager::GetSyncedPlaybackSoundHandle(BSSoundHandle& arOutHandle, co
     arOutHandle.bAssumeSuccess = false;
     arOutHandle.uiState = 0;
     uint32_t id = static_cast<uint32_t>(_InterlockedExchangeAdd(&uiNextID, 1) + 1);
-    BSGameSound* sound = tPlatformInstanceS->Create(NullID);
+    BSGameSound* sound = tPlatformInstanceS->GetGameSound(NullID);
     sound->uiUsageFlags = auiUsageFlags;
     sound->uiID = id;
     BSSoundHandle tmp;
@@ -1676,8 +1676,8 @@ public:
     virtual ~BSAudio();
     virtual void Init();
     virtual void Shutdown();
-    virtual BSGameSound* CreateSound(const BSISoundDescriptor::Resolution& arResolution);   // slot 3
-    virtual void DestroySound(BSGameSound* apSound);                                       // slot 4
+    virtual BSGameSound* GetGameSound(const BSISoundDescriptor::Resolution& arResolution);   // slot 3
+    virtual void ReleaseGameSound(BSGameSound* apSound);                                       // slot 4
 };
 
 extern BSAudio* tPlatformInstanceS;   // BSAudio::_tPlatformInstanceS, the platform audio
@@ -1703,7 +1703,7 @@ void BSAudioManager::PrecacheDescriptor(const BSISoundDescriptor& arDescriptor, 
     if (arDescriptor.Resolve(res, afDistance, apData))
     {
         const unsigned int uiID = _InterlockedIncrement(&uiNextID);
-        BSGameSound* pSound = tPlatformInstanceS->CreateSound(res);
+        BSGameSound* pSound = tPlatformInstanceS->GetGameSound(res);
         if (pSound)
         {
             unsigned int uiFlags = res.uiFlags;
@@ -1715,7 +1715,7 @@ void BSAudioManager::PrecacheDescriptor(const BSISoundDescriptor& arDescriptor, 
             pSound->uiFlags = uiFlags | auiUsageFlags;
             ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor(pSound, res);
             if (!Precache(pSound))
-                tPlatformInstanceS->DestroySound(pSound);
+                tPlatformInstanceS->ReleaseGameSound(pSound);
         }
     }
 }
@@ -1835,7 +1835,7 @@ struct BSAudio {
   virtual void GetSystemName();
   virtual void ApplyReverbType();
   virtual void SetSpeedOfSound();
-  virtual void Update();
+  virtual void PostGameSoundUpdates();
   void *pListener;
 };
 extern BSAudio *tPlatformInstanceS;
@@ -2001,7 +2001,7 @@ void BSAudioManager::ProcessSoundUpdates() {
     }
   }
   StateMapRWLock.UnlockWrite();
-  tPlatformInstanceS->Update();
+  tPlatformInstanceS->PostGameSoundUpdates();
   if (forDeletionA.size) {
     for (KeyArena::Iterator i = forDeletionA.begin(), e = forDeletionA.end(); i.value != e.value;
          i.advance())
@@ -2053,7 +2053,7 @@ public:
     virtual void Init();
     virtual void Update();
     virtual void Shutdown();
-    virtual void Release(BSGameSound *);
+    virtual void ReleaseGameSound(BSGameSound *);
 };
 extern BSAudio *tPlatformInstanceS;
 template <class T> class NiPointer {
@@ -2269,7 +2269,7 @@ void BSAudioManager::DeleteSound(unsigned auiSoundKey) {
     if (list.head || list.tail)
         while (!list.IsEmpty())
             FreeMessage(list.RemoveHead());
-    tPlatformInstanceS->Release(plookup);
+    tPlatformInstanceS->ReleaseGameSound(plookup);
 }
 }   // namespace ns_BSAudioManager_DeleteSound
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3108,7 +3108,7 @@ public:
     virtual bool UnknownVirtual08() = 0;
     virtual void UnknownVirtual10() = 0;
     virtual BSGameSound* UnknownVirtual18(const BSResource::ID& arID) = 0;
-    virtual void UnknownVirtual20(BSGameSound* apSound) = 0;
+    virtual void ReleaseGameSound(BSGameSound* apSound) = 0;
 };
 
 extern BSAudio* tPlatformInstanceS;  // _tPlatformInstanceS
@@ -3224,7 +3224,7 @@ void BSAudioManager::ClearCache()
         node->pNext = 0;
         MemoryManager::GetSingleton().Deallocate(node, false);
         iter = BSTListIterator<BSGameSound*>(next);
-        tPlatformInstanceS->UnknownVirtual20(sound);
+        tPlatformInstanceS->ReleaseGameSound(sound);
     }
     uiCurrentCacheSize = 0;
 }
@@ -3664,7 +3664,7 @@ class BSAudioDataSrcBase
 {
 public:
     virtual ~BSAudioDataSrcBase();
-    virtual void GetStorageSize() throw();
+    virtual unsigned int GetStorageSize() throw();
 
     uint32_t uiRefCount;                    // 08
     uint32_t uiFlags;                       // 0C

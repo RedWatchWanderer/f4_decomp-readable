@@ -14,6 +14,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "types/BSUtilities.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x140ca67a0  game/misc/ActorUtils.cpp:736
 namespace ns_ActorUtils_ApplyActorRotation {
@@ -164,10 +165,9 @@ bool ActorUtils_ShouldFrenziedAttack(Aggressor& arAggressor, Target const& arTar
         if (&arTarget == TESObjectREFR_pPlayerRefr || ((uint8_t)(arTarget.flags >> 0x1a) & 1))
         {
             void* holder = BSTSingletonImplicit_ActorValue_QInstance();
-            void* vtable = *(void**)((char*)&arAggressor + 0x58);
             void* self = (char*)&arAggressor + 0x58;
             void* value = ((Holder*)holder)->value;
-            float f = ((float(__fastcall*)(void*, void*))(*(void**)((char*)vtable + 8)))(self, value);
+            float f = ((ActorValueOwner *)self)->GetActorValue(*(const ActorValueInfo *)value);
             if (f != 0.0f)
                 arAttack = false;
         }

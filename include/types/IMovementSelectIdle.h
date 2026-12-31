@@ -33,12 +33,12 @@ public:
     virtual ~IMovementSelectIdle();
     virtual bool SelectIdle(const IdleSelectionMovementData &, ISelectIdleFilter &, IdleResultMovementData &);
     virtual bool RetrieveIdleData(const unsigned int, const BSFixedString &, const int &, IdleMovementData &) const;
-    virtual void PlayIdle();
+    virtual void PlayIdle(const unsigned int, const BSFixedString &, const MovementCorrection &, void *);   // const BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> &
     virtual bool StopIdle(float) const;
     virtual void FlushIdle();
     virtual bool IsWaitingForIdle() const;
     virtual bool IsPlayingPathingInterruptibleIdle() const;
-    virtual void GetAdjustedSpeedForIdle();
+    virtual bool GetAdjustedSpeedForIdle(const float, const float, void *, float &) const;   // const float (&)[4]
     static const BSFixedString &QClassType();
     void PlayIdle(const unsigned int, const BSFixedString &, const MovementCorrection &);
 };   // 0x8

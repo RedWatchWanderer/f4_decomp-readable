@@ -8,6 +8,7 @@
 #include "shared/StringHandle.h"
 #include "shared/FixedString.h"
 #include "types/ScrapHeap.h"
+#include "types/BSResource_Stream.h"
 #include "types/BSScript_ObjectTypeInfo.h"
 #include "types/GameScript_Store.h"
 
@@ -48,8 +49,7 @@ extern "C" void GameScript_Store_dtor(Store* self)
             eax = prev;
         } while (eax != edx);
         if ((r8d & 0xfffff000) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+            delete reinterpret_cast<BSResource::Stream*>(rc);
         }
     }
     self->vtable = &BSScript_IStore_vftable;
@@ -119,7 +119,7 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t GetIsOpen() = 0;
+    virtual bool GetIsOpen() = 0;
 };
 class DispatchInterface_19 {
 public:
@@ -133,7 +133,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t GetIsGood() = 0;
+    virtual bool GetIsGood() = 0;
 };
 
 uint64_t GameScript_Store_GetPosition(uint64_t self)

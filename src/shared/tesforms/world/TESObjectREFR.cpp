@@ -803,7 +803,7 @@ public:
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
     virtual void V40();
-    virtual void SetAltered(bool value);
+    virtual void SetDelete(bool value);
     virtual void SaveObjectBound();
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
@@ -898,7 +898,7 @@ public:
     virtual void V133();
     virtual void V134();
     virtual void V135();
-    virtual void Set3D(void* a, bool b);
+    virtual void Unk136(void* a, bool b);
     virtual void V137();
     virtual void V138();
     virtual void V139();
@@ -952,7 +952,7 @@ public:
     virtual void V187();
     virtual void V188();
     virtual void V189();
-    virtual TESForm* GetSaveParentCell();
+    virtual TESForm* GetUnk190();
     virtual void SetObjectReference(TESForm* object);
     uint64_t unk08[3];
 };
@@ -1020,8 +1020,8 @@ TESObjectREFR* TESObjectREFR::CreateDuplicateForm(void* unused, void* apCopyMap)
         extraList->Add(multiBound);
 
     SetObjectReference(object);
-    pdupref->Set3D(0, true);
-    TESForm* cell = pdupref->GetSaveParentCell();
+    pdupref->Unk136(0, true);
+    TESForm* cell = pdupref->GetUnk190();
     TESForm_SetPersistentFlag(pdupref, 0);
     if (cell && TESObjectCELL_GetPersistentCell(cell)) {
         void* owner = 0;
@@ -1029,7 +1029,7 @@ TESObjectREFR* TESObjectREFR::CreateDuplicateForm(void* unused, void* apCopyMap)
         if (!(c->flags & 1))
             owner = c->unkc8;
         TESWorldSpace_RemovePersistentRef(owner, pdupref);
-        pdupref->SetAltered(true);
+        pdupref->SetDelete(true);
     }
     return pdupref;
 }
@@ -1095,7 +1095,7 @@ struct TESObjectREFR
     virtual void unk1a0();
     virtual void unk1a8();
     virtual void unk1b0();
-    virtual bool unk1b8(FORM* request, uint32_t first, uint32_t second);
+    virtual bool BelongsInGroup(FORM* request, uint32_t first, uint32_t second);
     virtual void unk1c0();
     virtual void unk1c8();
     virtual void unk1d0();
@@ -1274,7 +1274,7 @@ bool TESObjectREFR_BelongsInGroup(TESObjectREFR* object, FORM* apGroupFORM, bool
             break;
         default:
             if (abAllowParentGroups)
-                bretval = target->unk1b8(apGroupFORM, abAllowParentGroups, abCurrentOnly);
+                bretval = target->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
             break;
         }
     }
@@ -3125,7 +3125,7 @@ struct TESFormBase
 struct NiRefObject
 {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3191,7 +3191,7 @@ unsigned int TESObjectREFR::GetLightingObjectType(NiAVObject* ap3D)
             NiRefObject* handle = ref;
             long oldRefCount = _InterlockedExchangeAdd(&handle->m_uiRefCount, -1) - 1;
             if ((oldRefCount & 0x3ff) == 0)
-                handle->Release();
+                handle->DeleteThis();
         }
     }
     return result;
@@ -4293,7 +4293,7 @@ public:
     virtual void Unk1D();
     virtual void Unk1E();
     virtual void Unk1F();
-    virtual void GetDangerous();  // 100
+    virtual bool GetDangerous();  // 100
 };
 
 struct TESObjectREFR {
@@ -5759,7 +5759,7 @@ struct TESForm {
   virtual void IsBoundObject();
   virtual void IsObject();
   virtual void IsMagicItem();
-  virtual bool IsPersistentVirtual();
+  virtual bool IsWater();
   virtual void VFunc50();
   virtual void VFunc51();
   virtual void GetRefCount();
@@ -5845,7 +5845,7 @@ bool TESObjectREFR::MustRefPersist(bool abCheckUserList) {
             if (GetTeleport()) return true;
             break;
           case 0x1b:
-            if (base->IsPersistentVirtual()) return true;
+            if (base->IsWater()) return true;
             break;
           case 9:
             return true;
@@ -7395,7 +7395,7 @@ struct TESObjectREFR
     virtual void ReferenceVirtual137();
     virtual void ReferenceVirtual138();
     virtual void ReferenceVirtual139();
-    virtual ReferenceTarget* GetTarget();
+    virtual ReferenceTarget* Get3D();
 
     void* SourceFiles;
     uint32_t iFormFlags;
@@ -7493,7 +7493,7 @@ void TESObjectREFR_HavokActivateCallback(const uint32_t* ap3D)
         TESObjectREFR* actor = reference->cFormType == 0x41 ? reference : 0;
         if (!actor && reference->pParentCell)
         {
-            ReferenceTarget* target = reference->GetTarget();
+            ReferenceTarget* target = reference->Get3D();
             NiNode* attachments = TESObjectCELL_Get3D(reference->pParentCell);
             AttachedController* controller = 0;
             if (attachments && 4 < attachments->m_kChildren_m_usSize)
@@ -7657,7 +7657,7 @@ struct TESObjectREFR
     virtual void vf137();
     virtual void vf138();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
     uint8_t pad8[0x12];
     unsigned char cFormType; // +0x1a
     uint8_t pad1b[0x5];
@@ -7671,7 +7671,7 @@ struct TESObjectREFR
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -7688,7 +7688,7 @@ void TESObjectREFR_HavokDeactivateCallback()
         _InterlockedIncrement((long*)&result->m_uiRefCount);
         if ((result->cFormType == 0x41 ? result : 0) == 0 && result->pParentCell != (result->cFormType == 0x41 ? result : 0))
         {
-            void* result2 = result->vf140();
+            void* result2 = result->Get3D();
             unsigned char result3 = TESObjectREFR_IsHavokStillActive(result2);
             if (result3 == 0)
             {
@@ -7699,7 +7699,7 @@ void TESObjectREFR_HavokDeactivateCallback()
         long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
             return;
         }
     }
@@ -15589,7 +15589,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t AddChange(uint32_t) = 0;
+    virtual bool AddChange(uint32_t) = 0;
 };
 uint64_t BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(uint64_t, uint64_t);
 
@@ -17587,7 +17587,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual void* vf4();
+    virtual void* IsNode();
 };
 
 struct StackObj20
@@ -17639,7 +17639,7 @@ void TESObjectREFR::DetachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
             tmp3.m8 = &apWeapon;
             tmp3.m10 = this;
             tmp3.m18 = &apRef3D;
-            void* result7 = apRef3D->vf4();
+            void* result7 = apRef3D->IsNode();
             NiNode_ForEachChild_lambda_cbf364f3(result7, &tmp3);
         }
     }
@@ -17873,9 +17873,9 @@ public:
     char padE8[0x18];
     ExtraDataList* spExtraList;
 
-    void* Get3D() { return (*(void* (***)(TESObjectREFR*))this)[0x460 / 8](this); }
-    bool IsWaterRef() { return (*(bool (***)(TESObjectREFR*))this)[0x188 / 8](this); }
-    BGSDecalGroup* GetDecalGroup() { return (*(BGSDecalGroup* (***)(TESObjectREFR*))this)[0x618 / 8](this); }
+    void* Get3D() { return ((::TESObjectREFR *)this)->Get3D(); }
+    bool IsWaterRef() { return ((::TESObjectREFR *)this)->IsWater(); }
+    BGSDecalGroup* GetDecalGroup() { return ((::TESObjectREFR *)this)->GetDecalGroup(); }
     __forceinline RefHandle GetHandle()
     {
         if (!(uiHandleCount & 0x3ff))
@@ -18431,7 +18431,7 @@ public:
     virtual void Unk19();
     virtual void Unk1A();
     virtual void Unk1B();
-    virtual void GetRandomAnim();  // E0
+    virtual bool GetRandomAnim();  // E0
 };
 
 struct TESObjectREFR {
@@ -18610,7 +18610,7 @@ public:
     virtual void ReservedSlot34() = 0;
     virtual void ReservedSlot35() = 0;
     virtual void ReservedSlot36() = 0;
-    virtual uint64_t GetMustUpdate() = 0;
+    virtual bool GetMustUpdate() = 0;
 };
 
 uint8_t TESObjectREFR_GetHasMandatoryAnimUpdate(uint64_t self)
@@ -18826,7 +18826,7 @@ struct TESModel {
     virtual void b4();
     virtual void b5();
     virtual void b6();
-    virtual void* target();
+    virtual void* GetModel();
 };
 
 struct TESObjectREFR {
@@ -18981,7 +18981,7 @@ struct TESObjectREFR {
 void* TESObjectREFR::GetModel() {
     void* r = 0;
     TESModel* p = getB();
-    if (p) r = p->target();
+    if (p) r = p->GetModel();
     return r;
 }
 }   // namespace ns_TESObjectREFR_GetModel
@@ -19440,8 +19440,7 @@ extern "C" bool TESObjectREFR_ShouldAttachLightsFor3D()
     if (ptr != nullptr) {
         Cls* obj = static_cast<Cls*>(ptr);
         _InterlockedIncrement(&obj->refCount);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(obj);
+        void* r = reinterpret_cast<TESObjectREFR*>(obj)->Get3D();
         if (r != nullptr) {
             void* rdx = obj->unk_b8;
             if (rdx != nullptr) {
@@ -21109,7 +21108,7 @@ struct NiControllerSequence
     virtual void vf37();
     virtual void vf38();
     virtual void vf39();
-    virtual void* Deactivate(float, int);
+    virtual void* vf40(float, int);
 };
 
 struct StackObj20
@@ -21160,7 +21159,7 @@ void TESObjectREFR::TalkingSequenceStop()
             result3 = NiAVObject_UpdateSelected(value3, &updateData);
         }
         L_a2: ;
-        result4 = psayextra->m58->Deactivate(0.0f, 0);
+        result4 = psayextra->m58->vf40(0.0f, 0);
         psayextra->m58 = 0;
     }
 }
@@ -21907,7 +21906,7 @@ struct BGSPrimitive
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual Object3* vf4(void*);
+    virtual Object3* MakeMultiBoundShape(void*);
     int eType;
 };
 
@@ -21969,7 +21968,7 @@ struct Object3 : Object3Base
     virtual void vf37();
     virtual void vf38();
     virtual void vf39();
-    virtual int vf40();
+    virtual int QType();
     virtual void vf41();
     virtual void vf42();
     virtual void vf43();
@@ -21977,7 +21976,7 @@ struct Object3 : Object3Base
     virtual void vf45();
     virtual void vf46();
     virtual void vf47();
-    virtual void* vf48(void*);
+    virtual void SetCenter(void*);
     int m8;
     uint8_t padc[0x34];
     NiMatrix3 m40; // +0x40
@@ -22065,9 +22064,9 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
         if (result != 0 && pprim->eType != 2)
         {
             ExtraDataList_SetMultiBound(spExtraList_pPtr, 0);
-            Object3* shape = pprim->vf4((uint8_t*)this + 0xc0);
-            shape->vf48((uint8_t*)this + 0xd0);
-            int kind = shape->vf40();
+            Object3* shape = pprim->MakeMultiBoundShape((uint8_t*)this + 0xc0);
+            shape->SetCenter((uint8_t*)this + 0xd0);
+            int kind = shape->QType();
             if (kind == 2)
             {
                 NiMatrix3& orientation = *TESObjectREFR_GetOrientation(this, &rot);
@@ -22441,7 +22440,7 @@ struct TESObjectREFR_GetFormEditorID_Manager
 
 extern TESObjectREFR_GetFormEditorID_Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-// A form with a name (GetFullName is virtual 0x1d0).
+// A form with a name (GetFormEditorID is virtual 0x1d0).
 class TESBoundObject
 {
 public:
@@ -22503,7 +22502,7 @@ public:
     virtual void Unk037();
     virtual void Unk038();
     virtual void        Unk039();
-    virtual const char* GetFullName(); // 0x1d0
+    virtual const char* GetFormEditorID(); // 0x1d0
 };
 
 TESBoundObject* ExtraDataList_GetLevCreaOriginalBase(void* baseForm); // the base form as a named form
@@ -22585,12 +22584,12 @@ const char* TESObjectREFR::TESObjectREFR_GetFormEditorID()
 {
     if (IsUnavailable() == 0 && extraName && BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->disabled)
     {
-        const char* name = extraName->GetFullName();
+        const char* name = extraName->GetFormEditorID();
         if (!name || !*name)
         {
             TESBoundObject* base = ExtraDataList_GetLevCreaOriginalBase(spExtraList);
             if (base)
-                name = base->GetFullName();
+                name = base->GetFormEditorID();
         }
         return name;
     }
@@ -26098,8 +26097,7 @@ extern "C" void* TESObjectREFR_CullOrShowReferencesFunctor_operator_call(Cls* se
         if (result != nullptr) {
             void* result2 = reinterpret_cast<TESObjectREFR*>(apRef)->Get3D();
             bool flag = (*reinterpret_cast<uint8_t*>(self) == 0);
-            void** vtable3 = *reinterpret_cast<void***>(result2);
-            reinterpret_cast<void (__fastcall*)(void*, bool)>(vtable3[0x168 / 8])(result2, flag);
+            reinterpret_cast<NiAVObject*>(result2)->SetAppCulled(flag);
         }
     }
     return reinterpret_cast<void*>(1);
@@ -26572,17 +26570,13 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint64_t t3;
     uint8_t* sayToExtra;
     t0 = *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData;
     if ((t0 != (uint64_t)0)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
         if ((t1 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
-            }
+            ((NiRefObject *)t1)->DecRefCount();
         }
         BSModelDB_HandleListHead_Clear((uint8_t*)t0);
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
@@ -27271,7 +27265,7 @@ int TESObjectREFR_lambda_12ff0d54_helper_func_cdecl(BGSBaseAlias* apAlias)
 class TESObjectREFR_lambda_0f865b12_operator_call_Visitor
 {
 public:
-    virtual void Unk000();    virtual void OnInit(void* object); // 0x8
+    virtual void Unk000();    virtual unsigned int OnInit(void* object); // 0x8
 };
 
 // Reasoned: presents the held object to a visitor; returns true.
@@ -27293,7 +27287,7 @@ struct InitActionI
 {
     virtual void Unk00();
     virtual void Unk01();
-    virtual void OnDetach(void* object);
+    virtual unsigned int OnDetach(void* object);
 };
 
 struct ObjectHolder

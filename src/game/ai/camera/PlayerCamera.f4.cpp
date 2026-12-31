@@ -255,7 +255,7 @@ PlayerCamera::PlayerCamera()
 
 // @f4 0x141248c10  game/ai/camera/PlayerCamera.cpp:215
 namespace ns_PlayerCamera_dtor {
-struct TESCameraState{virtual void Delete(unsigned);virtual void ShouldHandleEvent();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void Begin();virtual void Stop();unsigned long long unk08;long refs;void Drop(){if(!_InterlockedDecrement(&refs))Delete(1);}};
+struct TESCameraState{virtual void Delete(unsigned);virtual void ShouldHandleEvent();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void Begin();virtual void End();unsigned long long unk08;long refs;void Drop(){if(!_InterlockedDecrement(&refs))Delete(1);}};
 struct Smart{TESCameraState* ptr;void reset(){TESCameraState* old=ptr;if(old){ptr=0;old->Drop();}}};
 struct hkReferencedObject{virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
 void Reset(hkReferencedObject*& p){if(p)p->Drop();p=0;}
@@ -271,7 +271,7 @@ void FreeCameraShake();extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 struct PlayerCamera{void** vtable;unsigned long long unk08,unk10,unk18,unk20;TESCameraState* current;unsigned long long unk30;void** receiver;unsigned long long unk40;void** idleSink;void** userSink;void** otherSink;unsigned singleton,target;SmallArray temp;Smart states[13];unsigned bodyId,unk14c;hkReferencedObject* shape;hkReferencedObject* world;void TESCamera_dtor();void PlayerCamera_dtor();};
 void PlayerCamera::PlayerCamera_dtor(){
  vtable=PlayerCamera_vftable_TESCamera;receiver=PlayerCamera_vftable_BSInputEventReceiver;idleSink=PlayerCamera_vftable_IdleInputEvent;userSink=PlayerCamera_vftable_UserEventEnabledEvent;otherSink=PlayerCamera_vftable_OtherEventEnabledEvent;
- if(current)current->Stop();for(unsigned i=0;i<13;++i)states[i].reset();
+ if(current)current->End();for(unsigned i=0;i<13;++i)states[i].reset();
  {MemoryContext memoryContext(0x36);Reset(shape);}
  temp.clear();if(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher->source.BSTEventSource_IdleInputEvent_UnregisterSink(&idleSink);if(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager){BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_UnregisterForUserEventEnabled(&userSink);BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_UnregisterForOtherEventEnabled(&otherSink);}FreeCameraShake();
  Reset(world);Reset(shape);Smart* last=states+13;for(int i=12;i>=0;--i){--last;if(last->ptr)last->ptr->Drop();}temp.BSTArray_dtor_TESCameraState();otherSink=BSTEventSink_OtherEventEnabledEvent_vftable;userSink=BSTEventSink_UserEventEnabledEvent_vftable;idleSink=BSTEventSink_IdleInputEvent_vftable;BSTSingletonSDMBase_pinstanceS_PlayerCamera=0;TESCamera_dtor();
@@ -3435,7 +3435,7 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void V80();
-    virtual bool Query(int what, uint8_t* out);
+    virtual bool GetGraphVariableImpl(int what, uint8_t* out);
 };
 
 struct TrackedObject {
@@ -3496,7 +3496,7 @@ bool HandleOwner::ShouldAdjust1stPersonFOVOnly()
     bool found = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spactor);
     ObjectRef held(spactor);
     bool result;
-    if (found && held.ptr->query.Query(0x10, &badjust1st) && badjust1st)
+    if (found && held.ptr->query.GetGraphVariableImpl(0x10, &badjust1st) && badjust1st)
         result = true;
     else
         result = false;

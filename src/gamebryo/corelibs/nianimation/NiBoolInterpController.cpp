@@ -9,6 +9,7 @@
 #include "types/NiSingleInterpController.h"
 #include "types/NiBoolInterpController.h"
 #include "types/NiRTTI.h"
+#include "types/NiInterpolator.h"
 
 // @f4 0x141c55660  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:79
 namespace ns_NiBoolInterpController_CopyMembers {
@@ -105,7 +106,6 @@ bool NiBoolInterpController::IsEqual(NiObject* pkObject)
 
 // @f4 0x141c55730  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:41
 namespace ns_NiBoolInterpController_SynchronizePoseInterpolator {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 extern uint8_t NiBoolInterpolator_ms_RTTI[];
 void NiBoolInterpolator_SetPoseValue(uint64_t, uint64_t);
 
@@ -121,7 +121,7 @@ void NiBoolInterpController_SynchronizePoseInterpolator(int64_t *self,int64_t *p
     value3 = (int64_t *)0x0;
   }
   else {
-    for (value2 = (*reinterpret_cast<const StoredCallback1*>((*pkInterp + 0x10)))((uint64_t)(pkInterp)); value2 != 0;
+    for (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiInterpolator*>(pkInterp)->GetRTTI()); value2 != 0;
         value2 = *(int64_t *)(value2 + 8)) {
       if (value2 == reinterpret_cast<uintptr_t>(NiBoolInterpolator_ms_RTTI)) {
         value1 = true;
@@ -229,7 +229,7 @@ public:
     virtual void Unk2B();
     virtual void Unk2C();
     virtual void Unk2D();
-    virtual void Unk2E();  // 170
+    virtual bool IsBoolValueSupported();  // 170
 };
 
 struct Object {
@@ -240,7 +240,7 @@ struct Object {
 
 void Object::NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->Unk2E();
+    a_object->IsBoolValueSupported();
 }
 
 // @f4 0x141c55870

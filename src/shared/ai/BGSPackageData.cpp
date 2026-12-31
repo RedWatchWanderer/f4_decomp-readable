@@ -562,9 +562,7 @@ extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
 {
     void* obj = TESForm_GetFormByNumericID(self->field10);
     if (obj != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void* (__fastcall *Fn)(void*);
-        void* pref = reinterpret_cast<Fn>(vtable[0x198 / 8])(obj);
+        void* pref = reinterpret_cast<TESForm*>(obj)->IsReference();
         if (pref != nullptr) {
             if ((*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pref) + 0x28) & 0x3FF) != 0) {
                 uint32_t out;
@@ -1014,7 +1012,7 @@ class PackageLocation
 public:
     virtual void Slot0();
     virtual void AllocateLocation();
-    virtual Inner* GetInner();
+    virtual Inner* GetAsPackageLocation();
 };
 
 class BGSPackageDataLocation
@@ -1030,7 +1028,7 @@ bool BGSPackageDataLocation::BGSPackageDataLocation_IsRefAtLocation(void* arUser
     bool result = false;
     if (provider)
     {
-        Inner* ploc = provider->GetInner();
+        Inner* ploc = provider->GetAsPackageLocation();
         if (ploc)
             result = ploc->IsRefAtLocation(arUser, apThatRef);
     }
@@ -1335,8 +1333,7 @@ void __fastcall BGSPackageDataLocationWrapper_Copy(BGSPackageDataLocationWrapper
 
         if (pLocation != nullptr)
         {
-            void** vtblLoc = pLocation->vtable;
-            void* typeName = ((void*(__fastcall*)(IAIWorldLocation*))vtblLoc[23])(pLocation);
+            void* typeName = (void *)(&((::IAIWorldLocation *)pLocation)->QType());
             void* manager = BSTSingletonImplicit_QInstance_IAIWorldLocation();
             void* factory = BSTFactoryManager_GetFactory_IAIWorldLocation(manager, typeName);
 

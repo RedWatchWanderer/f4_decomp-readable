@@ -593,7 +593,7 @@ public:
     virtual void ShapeUnk003();
     virtual void ShapeUnk004();
     virtual void ShapeUnk005();
-    virtual void CalcAabb(const hkTransformf& arTransform, hkAabb& arAabb) const;
+    virtual void calcAabb(const hkTransformf& arTransform, hkAabb& arAabb) const;
 };
 
 // src: PC_PDB_2019 bhkNPCollisionObject  (bshavok/bhknpcollisionobject.h)
@@ -710,7 +710,7 @@ public:
     virtual void PathUnk_004();
     virtual void Update();
     virtual void PathUnk_006();
-    virtual void Search();
+    virtual void Start();
     virtual void PathUnk_008();
     virtual void PathUnk_009();
     virtual void PathUnk_010();
@@ -1270,7 +1270,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
     if (pShape != 0)
     {
         pcol->GetTransform(hktransform);
-        pShape->CalcAabb(hkTransformf::getIdentity(), localAabb);
+        pShape->calcAabb(hkTransformf::getIdentity(), localAabb);
 
         const __m128& kMask3 = DirectX::g_XMMask3.v;
 
@@ -1412,7 +1412,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
                     NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, pPath);
                     spPath->GetRequest()->kGoal.SetPointToFace(rTargetLocation,
                                                                     DEG_1_CombatBehaviorChargingMovement * fCombatAngleTolerance_uValue_str);
-                    spPath->Search();
+                    spPath->Start();
                     spAimController = new CombatDisableAimController(
                         CombatBehaviorAccessors::GetActorContext(), CombatAimController::kPriorityFlip);
 

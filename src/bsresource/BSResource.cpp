@@ -727,7 +727,7 @@ struct Location {
     virtual void LocalUnk10();
     virtual void LocalUnk18();
     virtual void LocalUnk20();
-    virtual void visit(void* value, void* out);
+    virtual void DoTraversePrefix(void* value, void* out);
 };
 
 void BSResource_RegisterPrefix(void* apPrefixText, void* apPrefixSkip, void* apOptionalStart)
@@ -741,7 +741,7 @@ void BSResource_RegisterPrefix(void* apPrefixText, void* apPrefixSkip, void* apO
     BSResource_SDirectory2_GetWriter(&locs.child);
     locs.unk30 = apPrefixSkip;
     locs.unk38 = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
-    ((Location*)&locs)->visit(apPrefixText, &locs.unk20);
+    ((Location*)&locs)->DoTraversePrefix(apPrefixText, &locs.unk20);
     locs.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
     BSResource_SDirectory2_HandlePolicy_ReleaseWriter(locs.child);
     locs.unk20 = &BSResource_LocationTraverser_vftable;
@@ -2195,7 +2195,7 @@ struct BSResource_LocationTree_Traverse_AsyncStream_Args
     bool  flag;  // 0x18
 };
 
-// A handler (Handle is virtual 0x20; 0 means handled).
+// A handler (DoCreateAsyncStream is virtual 0x20; 0 means handled).
 class Location
 {
 public:
@@ -2405,7 +2405,7 @@ struct Guard
     BSSpinLock* lock;   // 0x00
 };
 
-// The handler the list nodes point at; Invoke is slot 0x40.  src: reasoned name
+// The handler the list nodes point at; DoDelete is slot 0x40.  src: reasoned name
 struct Location
 {
     virtual void unused00();
@@ -2624,7 +2624,7 @@ struct Location {
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual __int64 DoGetInfo(__int64, __int64, __int64);
+    virtual __int64 Unk_07(__int64, __int64, __int64);
 };
 struct VObject2 {
     virtual void Unk_00();
@@ -2634,7 +2634,7 @@ struct VObject2 {
     virtual void DoCreateAsyncStream();
     virtual void DoTraversePrefix();
     virtual void Unk_06();
-    virtual __int64 DoGetInfo(__int64, __int64, __int64);
+    virtual __int64 Unk_07(__int64, __int64, __int64);
 };
 
 __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, __int64 apPath, __int64 arFunctor)
@@ -2646,13 +2646,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->Unk_07(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
         value2 = *(__int64*)(arFunctor + 8);
-        result = ((VObject2*)ptr2)->DoGetInfo(apPath, *(__int64*)arFunctor, value2);
+        result = ((VObject2*)ptr2)->Unk_07(apPath, *(__int64*)arFunctor, value2);
     }
     return result;
 }
@@ -2822,7 +2822,7 @@ struct Location {
     virtual void Unk_03();
     virtual void Unk_04();
     virtual void Unk_05();
-    virtual __int64 DoGetInfo(__int64, __int64, __int64);
+    virtual __int64 Unk_06(__int64, __int64, __int64);
 };
 struct VObject2 {
     virtual void Unk_00();
@@ -2831,7 +2831,7 @@ struct VObject2 {
     virtual void DoCreateStream();
     virtual void DoCreateAsyncStream();
     virtual void DoTraversePrefix();
-    virtual __int64 DoGetInfo(__int64, __int64, __int64);
+    virtual __int64 Unk_06(__int64, __int64, __int64);
 };
 
 __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int64 obj, __int64 apPath, __int64 arFunctor)
@@ -2843,13 +2843,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->Unk_06(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
     if (ptr2 != 0) {
         value2 = *(__int64*)(arFunctor + 8);
-        result = ((VObject2*)ptr2)->DoGetInfo(apPath, *(__int64*)arFunctor, value2);
+        result = ((VObject2*)ptr2)->Unk_06(apPath, *(__int64*)arFunctor, value2);
     }
     return result;
 }

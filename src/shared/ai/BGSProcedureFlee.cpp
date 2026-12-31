@@ -1623,7 +1623,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -1666,7 +1666,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1734,7 +1734,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, Cu
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     bool btravelExecState = pTravelExecState != 0;
@@ -1759,7 +1759,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, Cu
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     BSPathingRequest* request = sprequest.m_pointer;
     if (request && _InterlockedDecrement(&request->m_refCount) == 0)
         delete request;
@@ -1984,7 +1984,7 @@ public:
     virtual void vf0b();
     virtual void vf0c();
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoReadPathingRequest(BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -2091,7 +2091,7 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, Cu
     apLoadGameBuffer->LoadDataEndian(&bUseDynamicGoalLocation, sizeof(bUseDynamicGoalLocation), sizeof(bUseDynamicGoalLocation));
     PathingStreamLoadGame stream;
     stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
-    stream.Stream().ReadRequest(spRequest);
+    stream.Stream().DoReadPathingRequest(spRequest);
     stream.PathingStreamLoadGame_dtor();
 }
 }   // namespace ns_BGSProcedureFleeExecState_LoadGame
@@ -3023,7 +3023,7 @@ extern "C" long _InterlockedDecrement(long* value);
 
 struct BSPathingRequest
 {
-    virtual void unknown000(int flag);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -3042,7 +3042,7 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
     if (oldObject)
     {
         if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
-            oldObject->unknown000(1);
+            delete oldObject;
     }
     return destination;
 }
@@ -3673,7 +3673,7 @@ struct vc0 {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void DoGetMovementRadius();
+    virtual float DoGetMovementRadius();
 };
 
 

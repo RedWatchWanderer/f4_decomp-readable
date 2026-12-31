@@ -405,7 +405,7 @@ namespace BSScript
         virtual void UnknownVirtual50();
         virtual void UnknownVirtual58();
         // name unknown: looks the script type name up in the type-id table
-        virtual bool UnknownVirtual60(const BSFixedString& asTypeName, unsigned int& auiTypeID) = 0;
+        virtual bool GetTypeIDForScriptObject(const BSFixedString& asTypeName, unsigned int& auiTypeID) = 0;
         virtual void UnknownVirtual68();   // slots 13-52: not used here
         virtual void UnknownVirtual70();
         virtual void UnknownVirtual78();
@@ -515,7 +515,7 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object>& apScriptOb
     {
         unsigned int uitargetTypeID = 0;
         BSTSmartPointer<BSScript::ObjectTypeInfo> spType(apScriptObj->pType);
-        if (arVM.UnknownVirtual60(spType->sName, uitargetTypeID))
+        if (arVM.GetTypeIDForScriptObject(spType->sName, uitargetTypeID))
         {
             HandlePolicy& rHandlePolicy = BSTSingletonSDMBase_pinstanceS_GameVM->kHandlePolicy;
             unsigned __int64 uiHandle = GameScript_HandlePolicy_GetHandleForInventoryID(aCObj.usUniqueID,

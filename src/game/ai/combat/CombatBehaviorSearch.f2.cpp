@@ -2767,7 +2767,7 @@ struct NiPoint3 {
 
 struct BSNavmesh {
     virtual void Unknown0();
-    virtual uint32_t GetNavmeshIndex();
+    virtual uint32_t QNavmeshID();
 };
 
 struct CombatNavmeshSearchNode {
@@ -2843,7 +2843,7 @@ PathingOpenNode* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearchWande
         stepCost = 0.0f;
     }
     float parentCost = apParentNode->cost;
-    uint32_t navmeshIndex = arNode->pNavMesh->GetNavmeshIndex();
+    uint32_t navmeshIndex = arNode->pNavMesh->QNavmeshID();
     uint32_t uikey = arNode->usTriangle | (navmeshIndex << 16);
     PathingOpenNode* pnode = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(search, uikey, arNode, parentCost + stepCost * afCostMult,
                                           (arNode->Location - search->goal).Length());

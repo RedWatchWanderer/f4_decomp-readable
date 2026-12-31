@@ -31,6 +31,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x140ca24c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MenuTopic_lambda_3917b636_operator_call {
@@ -399,7 +400,7 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
         return Continue;
 
     if (!arEvent->unk08 && arEvent->vtable == InterfaceStrings_QBarterMenu()->vtable)
-        ((TESObjectREFR *)found)->StopCurrentDialogue(false);
+        ((void (*)(MenuTopicTarget*, int))((void**)found->vtable)[97])(found, 0);
 
     if (arEvent->vtable != InterfaceStrings_QPauseMenu()->vtable)
     {
@@ -438,9 +439,7 @@ extern "C" int MenuTopicManager_ProcessEvent_PositionPlayerEvent(MenuTopicManage
 {
     if (self->b45 == 0 && *arEvent == 0) {
         void* p = pPlayer_2;
-        void** vtbl = *reinterpret_cast<void***>(p);
-        typedef void* (*Fn)(void*);
-        void* result = reinterpret_cast<Fn>(vtbl[0x2e0 / 8])(p);
+        void* result = reinterpret_cast<PlayerCharacter*>(p)->GetCurrentScene();
         MenuTopicManager_SpeakerShutMenu(reinterpret_cast<uint8_t*>(self) - 8, 0, result, true);
     }
     return Continue;
@@ -932,12 +931,7 @@ extern "C" void* MenuTopicManager_GetActorIsInDialogue(MenuTopicManager* self)
     void* ptr = result;
     if (ptr != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return result;
 }

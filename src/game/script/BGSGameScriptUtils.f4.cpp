@@ -1557,7 +1557,7 @@ struct Variable {
 class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy() throw();
-    virtual bool HandleIsLoaded(unsigned id, unsigned __int64 handle) throw();
+    virtual bool HandleIsType(unsigned id, unsigned __int64 handle) throw();
     virtual void pad2() throw();
     virtual void pad3() throw();
     virtual void pad4() throw();
@@ -1652,7 +1652,7 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
         } else {
             bResult = false;
             if (bisNativeType) {
-                if (arVM.GetObjectHandlePolicy()->HandleIsLoaded(uinativeTypeID, ahObjToConvert)
+                if (arVM.GetObjectHandlePolicy()->HandleIsType(uinativeTypeID, ahObjToConvert)
                     && arVM.CreateObject(apTargetType->name, pnewObj) && pnewObj.ptr) {
                     bResult = true;
                     BSScript_ObjectBindPolicy_BindObject(arVM.GetObjectBindPolicy(), pnewObj, ahObjToConvert);
@@ -1711,7 +1711,7 @@ struct IVirtualMachine {
     virtual void GetErrorLogger(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
     virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
     virtual void v60();
-    virtual void vfn1e8(void* msg, uint32_t level);
+    virtual void PostCachedErrorToLogger(void* msg, uint32_t level);
 };
 
 extern BSSpinLock GameScript_ConverterLock;
@@ -1756,18 +1756,18 @@ uint32_t LocalFn(IVirtualMachine* aVM) {
                     TESForm* s = n;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_vftable, &s);
-                    aVM->vfn1e8(&m, 0);
+                    aVM->PostCachedErrorToLogger(&m, 0);
                 } else {
                     TESForm* s = n;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_vftable, &s);
-                    aVM->vfn1e8(&m, 2);
+                    aVM->PostCachedErrorToLogger(&m, 2);
                 }
             } else {
                 const char* s = name;
                 Msg1 m;
                 m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_vftable, &s);
-                aVM->vfn1e8(&m, 2);
+                aVM->PostCachedErrorToLogger(&m, 2);
             }
         }
     }

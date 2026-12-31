@@ -224,7 +224,7 @@ struct BSSystemUtility {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void DoGetUserSignedIn();
+    virtual bool DoGetUserSignedIn();
 };
 
 

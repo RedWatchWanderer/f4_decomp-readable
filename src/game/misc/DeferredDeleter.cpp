@@ -31,11 +31,9 @@
 #include "types/PositionPlayerEvent.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "types/BSAnimationGraphManager.h"
-#include "NiAVObject.h"
 #include "shared/QueuedFile.h"
 #include "types/IDDQueueCollection.h"
 #include "types/TESBoundObject.h"
-#include "types/BSCloneReserver.h"
 
 // @f4 0x140d24120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -7165,7 +7163,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_BSCloneReserver_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<BSCloneReserver*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -8978,7 +8976,7 @@ struct DshRing;
 void* RingQueuePop(DshRing* ring);
 
 struct BSAnimationGraphManager {
-    virtual void unk00(int flags) = 0;
+    virtual ~BSAnimationGraphManager();
 
     long uiRefCount;
 };
@@ -9008,7 +9006,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(Conta
             _InterlockedIncrement(&incoming->uiRefCount);
         slot->obj = incoming;
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-            previous->unk00(1);
+            delete previous;
     }
 
     BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(&self->unk200, slot);
@@ -9240,7 +9238,7 @@ extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(Cls* se
         }
         *reinterpret_cast<void**>(pallocedObj) = nw;
         if (old != nullptr) {
-            reinterpret_cast<NiAVObject*>(old)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(old)->DecRefCount();
         }
     }
     BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(reinterpret_cast<uint8_t*>(self) + 0x200, pallocedObj);
@@ -9282,7 +9280,7 @@ struct QueuedFile
 
 struct IOTask
 {
-    virtual void* vf0(int);
+    virtual ~IOTask();
     uint8_t pad8[0x28];
     int iRefCount; // +0x30
 };
@@ -9316,7 +9314,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Ob
             long result2 = _InterlockedDecrement((long*)&value5->iRefCount);
             if ((result2) == 0)
             {
-                value5->vf0(1);
+                delete value5;
             }
         }
     }

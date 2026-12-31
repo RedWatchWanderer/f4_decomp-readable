@@ -1755,7 +1755,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1789,7 +1789,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -3122,7 +3122,7 @@ namespace ns_hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshD
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void *Allocate(int size);
+    virtual void *blockAlloc(int size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -3151,7 +3151,7 @@ PoolPage *PoolPageList::hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpI
 {
     hkMemoryAllocator &allocator = hkContainerHeapAllocator_s_alloc;
     PoolSlot *free = 0;
-    PoolPage *page = (PoolPage *)allocator.Allocate(sizeof(PoolPage));
+    PoolPage *page = (PoolPage *)allocator.blockAlloc(sizeof(PoolPage));
     if (page) {
         for (int index = 31; index >= 0; --index) {
             PoolSlot *slot = &page->slots[index];
@@ -3404,9 +3404,7 @@ void clearAndDeallocate(Arr* self)
     if (cap >= 0)
     {
         void* p = self->m_data;
-        void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
-        ((void (*)(void*, void*, unsigned int))vt[4])(hkContainerHeapAllocator_s_alloc, p,
-            (unsigned int)(cap & 0x3fffffff) * 16u);
+        ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree(p, (unsigned int)(cap & 0x3fffffff) * 16u);
     }
     self->m_data = 0;
     self->m_capacity = 0x80000000;

@@ -177,7 +177,7 @@ namespace ns_TESWorldSpace_InitializeData {
 // src: PC_PDB_2019 0x140490800 (stand-in layouts; offsets from PDB)
 struct NiRefObject { virtual void Slot0(); virtual void DeleteThis(); long refCount; void DecRefCount() { uint32_t n = _InterlockedDecrement(&refCount); if (n == 0) DeleteThis(); } }; // src: reasoned
 class FormBase { public: virtual void Slot0(); char pad[0x18]; };
-class TESTexture { public: virtual void Slot0(); virtual void GetFormComponentType(); virtual void Clear(); char pad[8]; }; // src: reasoned
+class TESTexture { public: virtual void Slot0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); char pad[8]; }; // src: reasoned
 
 struct PortalPtr {
     static void Reset(NiRefObject*& p) {
@@ -260,8 +260,8 @@ void TESWorldSpace::InitializeData()
     PortalPtr::Reset(spPortalGraph);
     pMultiboundRefMap = 0;
     pRefMultiboundMap = 0;
-    CanopyShadowTexture.Clear();
-    WaterEnvMap.Clear();
+    CanopyShadowTexture.InitializeDataComponent();
+    WaterEnvMap.InitializeDataComponent();
     fNorthRotation = 0;
     fDistantLODMult = 1.0f;
     pLvlDataCellA = 0;
@@ -3804,7 +3804,7 @@ class NiRefObject
 {
 public:
     virtual void v00();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     volatile long refCount;     // 0x08 (0x28 in the form)
 };
 
@@ -3839,7 +3839,7 @@ struct FormPtr
         {
             NiRefObject* c = &f->counted;
             if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
-                c->Destroy();
+                c->DeleteThis();
         }
     }
 

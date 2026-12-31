@@ -21143,7 +21143,7 @@ struct Debugger
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16(void*, int);
+    virtual void SendValidateBreakpoint(void*, int);
 };
 
 extern "C" int hkbInternal_hks_Breakpoint_containedInMethod(void*, void*);
@@ -21160,7 +21160,7 @@ int BreakpointList::ValidateContainedBreakpoints(bool setValidity, void* method)
             if (value2 != 0)
             {
                 ++value5->m424;
-                m_parent->vf16(value5, value2);
+                m_parent->SendValidateBreakpoint(value5, value2);
                 value6 = 1;
             }
             else
@@ -21175,7 +21175,7 @@ int BreakpointList::ValidateContainedBreakpoints(bool setValidity, void* method)
                 }
                 else
                 {
-                    m_parent->vf16(value5, 0);
+                    m_parent->SendValidateBreakpoint(value5, 0);
                     value6 = 1;
                 }
             }

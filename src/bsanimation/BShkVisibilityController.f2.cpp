@@ -51,7 +51,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(bool enabled);
+    virtual void SetEnabled(bool enabled);
 
     char data[0x100];
     bool enabled : 1;
@@ -71,7 +71,7 @@ void EnableOwner_Sync(EnableOwner* owner)
         bool enabled = ptarget->enabled;
         bool bdesired = fvalue == 0.0f;
         if (enabled != bdesired) {
-            ptarget->SetAppCulled(bdesired);
+            ptarget->SetEnabled(bdesired);
         }
     }
 }

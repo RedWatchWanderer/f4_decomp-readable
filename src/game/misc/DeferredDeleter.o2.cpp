@@ -13,11 +13,9 @@
 #include "shared/RefCounted.h"
 #include "types/BINKTEXTURESET.h"
 #include "enums/ProcessResult.h"
-#include "NiAVObject.h"
+#include "NiRefObject.h"
 #include "shared/QueuedFile.h"
 #include "types/BSAnimationGraphManager.h"
-#include "types/BSCloneReserver.h"
-#include "types/BSTempEffect.h"
 
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_DeferredDeleter {
@@ -914,7 +912,7 @@ extern "C" bool TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl(vo
         }
         *arProcessedItem = newPtr;
         if (oldPtr != nullptr) {
-            reinterpret_cast<BSTempEffect*>(oldPtr)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(oldPtr)->DecRefCount();
         }
     }
     return true;
@@ -1121,7 +1119,7 @@ uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, char* 
         }
         *reinterpret_cast<char**>(arProcessedItem) = value2;
         if (value1 != 0) {
-            reinterpret_cast<NiAVObject*>(value1)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
         }
     }
     return 0;
@@ -1171,7 +1169,7 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, 
         }
         *reinterpret_cast<char**>(arProcessedItem) = value2;
         if (value1 != 0) {
-            reinterpret_cast<BSCloneReserver*>(value1)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
         }
     }
     return 0;

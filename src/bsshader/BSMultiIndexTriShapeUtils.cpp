@@ -615,11 +615,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -637,9 +637,9 @@ int BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(NiAVObjec
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)
@@ -665,11 +665,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -687,9 +687,9 @@ int BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(NiAVObject* apA
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(visitor, pgeom);
-        } else if (Node* pnode = apAVObject->AsNode()) {
+        } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == 1)

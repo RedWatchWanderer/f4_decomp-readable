@@ -691,7 +691,7 @@ class BGSProcedureTreeProcedure_Process_Handler
 {
 public:
     virtual void Unk00();
-    virtual void Handle(void* value, void* item); // 0x08
+    virtual void Visit(void* value, void* item); // 0x08
 };
 
 struct BGSProcedureTreeProcedure_Process_Item
@@ -711,7 +711,7 @@ struct BGSProcedureTreeProcedure_Process_Visitor
 
 void BGSProcedureTreeProcedure_Process_Visitor::BGSProcedureTreeProcedure_Process(BGSProcedureTreeProcedure_Process_Item* const* item)
 {
-    (*item)->handler->Handle(value, (void*)item);
+    (*item)->handler->Visit(value, (void*)item);
 }
 
 // @f4 0x140705cd0  shared/ai/BGSProcedureTree.cpp:256
@@ -1758,18 +1758,18 @@ class Registry
 public:
     virtual void Unk00();
     virtual void Create();
-    virtual void Remove(IProcedureTreeExecState* listener);     // 0x10
+    virtual void Destroy(IProcedureTreeExecState* listener);     // 0x10
 };
 
 class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Detach(DetachInfo* info);       // 0x08
+    virtual void CleanUp(DetachInfo* info);       // 0x08
     virtual void RecycleChildren();
     virtual void GetDialogueTopicSelection();
     virtual void GetHoldPositionLocation();
-    virtual void* GetKey();                                // 0x28
+    virtual void* QType();                                // 0x28
 };
 
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
@@ -1792,13 +1792,13 @@ void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_SetChi
     {
         Context* source = *arContext;
         DetachInfo cleanUpContext = { source->first, source->second };
-        listener->Detach(&cleanUpContext);
+        listener->CleanUp(&cleanUpContext);
         IProcedureTreeExecState* old = listener;
         if (old)
         {
-            Registry* registry = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), old->GetKey());
+            Registry* registry = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), old->QType());
             if (registry)
-                registry->Remove(old);
+                registry->Destroy(old);
         }
     }
     listener = apChildState;
@@ -1860,7 +1860,7 @@ struct IProcedureTreeExecState {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x40
+    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0x40
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -1875,7 +1875,7 @@ struct BGSProcedureTreeOneChildExecState {
 void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(apLoadGameBuffer);
+        part->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_InitLoadGame
 
@@ -3611,7 +3611,7 @@ public:
 class IBSTCreatorExecState {
 public:
     virtual ~IBSTCreatorExecState();
-    virtual ProcedureTreeRandomExecState* CreateObject();
+    virtual ProcedureTreeRandomExecState* Create();
 };
 
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
@@ -3645,7 +3645,7 @@ IProcedureTreeExecState* BGSProcedureTreeRandom::CreateExecState() const
     ProcedureTreeRandomExecState* pState = nullptr;
     IBSTCreatorExecState* pCreator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), kType);
     if (pCreator) {
-        pState = pCreator->CreateObject();
+        pState = pCreator->Create();
     }
 
     BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(&pState->kOrder, uiChildCount);
@@ -4876,7 +4876,7 @@ struct BGSProcedureTreeProcedure
 
 struct IProcedure
 {
-    virtual void* vf0(int);
+    virtual ~IProcedure();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4893,7 +4893,7 @@ void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* 
     apArg1->m0 = BGSProcedureTreeProcedure_vftable;
     if (apArg1->pProcedure != 0)
     {
-        apArg1->pProcedure->vf0(1);
+        delete apArg1->pProcedure;
     }
     apArg1->m0 = BGSProcedureTreeConditionalItem_vftable;
     TESCondition_dtor(&apArg1->m8);

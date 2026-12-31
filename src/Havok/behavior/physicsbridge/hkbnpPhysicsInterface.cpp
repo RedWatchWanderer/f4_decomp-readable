@@ -1892,7 +1892,7 @@ struct hkbnpPhysicsInterface;
 struct hkbnpPhysicsInterface
 {
     virtual void vf0();
-    virtual void vf1(void*, void*, void*, int, void*, void*);
+    virtual void castRay(void*, void*, void*, int, void*, void*);
 };
 
 
@@ -1900,7 +1900,7 @@ struct hkbnpPhysicsInterface
 // already bound to another overload's address in the shared map, so the placeholder stays
 void* hkbnpPhysicsInterface_castRay(hkbnpPhysicsInterface* apArg1, void* apArg2, void* fromWS, void* toWS, void* hitFractionOut, void* normalWSOut)
 {
-    apArg1->vf1(apArg2, fromWS, toWS, 0, hitFractionOut, normalWSOut);
+    apArg1->castRay(apArg2, fromWS, toWS, 0, hitFractionOut, normalWSOut);
     return apArg2;
 }
 }   // namespace ns_hkbnpPhysicsInterface_castRay
@@ -2132,12 +2132,12 @@ struct hknpCollisionFilter
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void filterBodyPairs();
-    virtual unsigned char vf5(int, int, void*, void*);
+    virtual bool isCollisionEnabled(int, int, void*, void*);
 };
 
 struct hknpSphereShape
 {
-    virtual void* vf0(int);
+    virtual ~hknpSphereShape();
 };
 
 struct Object6
@@ -2190,10 +2190,10 @@ void* hkbnpPhysicsInterface_isCollisionEnabled(Object* apArg1, Object6* apArg2, 
         hkString_memSet(&cB, 0, 0x38);
         cB.m30 = result;
         cB.m4 = collisionFilterB;
-        unsigned char result4 = apArg1->m18->m150->m5e8->vf5(0, 0, &cA, &cB);
+        unsigned char result4 = apArg1->m18->m150->m5e8->isCollisionEnabled(0, 0, &cA, &cB);
         if (result != 0)
         {
-            result->vf0(1);
+            delete result;
         }
         apArg2->m0 = result4;
     }
@@ -2245,10 +2245,10 @@ struct LocalListener {
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void prepare(LocalContext* context, int mode);
+    virtual void processTaskQueue(LocalContext* context, int mode);
     virtual void unk30();
-    virtual void release();
-    virtual uint32_t getCount();
+    virtual void waitForCompletion();
+    virtual uint32_t getNumThreads();
 };
 
 struct Self {
@@ -2292,7 +2292,7 @@ void hkbnpPhysicsInterface_step(Self* self, float value)
         if (context->Flag() == 0)
             context->Flag() = static_cast<uint8_t>(cleanup);
         reinterpret_cast<LockFn>(imp_LeaveCriticalSection)(context->Section());
-        self->Listener()->prepare(self->Context(), 2);
+        self->Listener()->processTaskQueue(self->Context(), 2);
     } else {
         cleanup = 0;
     }
@@ -2305,7 +2305,7 @@ void hkbnpPhysicsInterface_step(Self* self, float value)
     if (cleanup) {
         LocalListener* listener = self->Listener();
         if (listener != 0) {
-            uint32_t workers = listener->getCount();
+            uint32_t workers = listener->getNumThreads();
             params.auxiliaryCount = 0;
             params.count = workers + 1;
         } else {
@@ -2322,7 +2322,7 @@ void hkbnpPhysicsInterface_step(Self* self, float value)
 
     if (cleanup) {
         hkTaskQueue_close(self->Context());
-        self->Listener()->release();
+        self->Listener()->waitForCompletion();
     }
 }
 
@@ -5668,7 +5668,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5680,7 +5680,7 @@ struct ThreadData
 void hkbnpRefCountedId_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRefCountedId_operator_new
 
@@ -5698,7 +5698,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5710,7 +5710,7 @@ struct ThreadData
 void hkbnpRefCountedId_hknpBodyId_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRefCountedId_hknpBodyId_operator_new
 
@@ -5728,7 +5728,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5740,7 +5740,7 @@ struct ThreadData
 void hkFixedBlockStreamAllocator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_operator_new
 
@@ -5758,7 +5758,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5770,7 +5770,7 @@ struct ThreadData
 void hkbnpCharacterProxyController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpCharacterProxyController_operator_new
 
@@ -5788,7 +5788,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5800,7 +5800,7 @@ struct ThreadData
 void hkbnpCharacterRigidBodyController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_operator_new
 
@@ -5818,7 +5818,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5830,7 +5830,7 @@ struct ThreadData
 void hkbnpRagdollPoweredConstraintController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_operator_new
 
@@ -5848,7 +5848,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5860,7 +5860,7 @@ struct ThreadData
 void hkbnpRagdollRigidBodyController_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbnpRagdollRigidBodyController_operator_new
 
@@ -5878,7 +5878,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5890,7 +5890,7 @@ struct ThreadData
 void hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface
 
@@ -5908,7 +5908,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -5920,7 +5920,7 @@ struct ThreadData
 void hknpWorld_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpWorld_operator_new
 
@@ -6397,7 +6397,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -6411,7 +6411,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -6495,7 +6495,7 @@ extern "C" void hkbnpPhysicsInterface_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -6509,7 +6509,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xa0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -6524,7 +6524,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -6538,7 +6538,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -6553,7 +6553,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -6567,7 +6567,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xa0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -6582,7 +6582,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -6596,7 +6596,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -6609,7 +6609,7 @@ struct HavokAllocator
     virtual void* BlockAllocate(int size);
     virtual void* BufferAllocate(int& size);
     virtual void BufferFree(void* buffer, int size);
-    virtual void BlockFree(void* block, int size);
+    virtual void bufFree(void* block, int size);
 };
 
 struct HavokPointerArray
@@ -6626,7 +6626,7 @@ void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAl
     const int32_t flags = capacityAndFlags;
     size = 0;
     if (flags >= 0)
-        allocator.BlockFree(data, (flags & 0x3fffffff) * sizeof(*data));
+        allocator.bufFree(data, (flags & 0x3fffffff) * sizeof(*data));
 
     data = 0;
     capacityAndFlags = INT32_MIN;

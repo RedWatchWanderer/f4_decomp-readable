@@ -139,25 +139,25 @@ bool DisableHeavyItemsFunc::IsItemTooHeavy(const BGSInventoryItem& arItem, unsig
 // @f4 0x140b0a090  game/interface/menus/ContainerMenuBase.cpp:640
 namespace ns_ContainerMenuBase_dtor {
 struct FXQuantityMenu {
-    virtual void Unk_00(int);
+    virtual ~FXQuantityMenu();
 };
 struct BSGFxShaderFXTarget {
-    virtual void Unk_00(int);
+    virtual ~BSGFxShaderFXTarget();
 };
 struct VObject3 {
-    virtual void Unk_00(int);
+    virtual ~VObject3();
 };
 struct VObject4 {
-    virtual void Unk_00(int);
+    virtual ~VObject4();
 };
 struct VObject5 {
-    virtual void Unk_00(int);
+    virtual ~VObject5();
 };
 struct VObject6 {
-    virtual void Unk_00(int);
+    virtual ~VObject6();
 };
 struct VObject7 {
-    virtual void Unk_00(int);
+    virtual ~VObject7();
 };
 
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
@@ -255,37 +255,37 @@ void ContainerMenuBase_dtor(__int64 obj)
     __int64 ptr = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pQuantityMenu_mc__Myptr;
     if (ptr != 0) {
         *(__int64*)ptr;
-        ((FXQuantityMenu*)ptr)->Unk_00(1);
+        delete ((FXQuantityMenu*)ptr);
     }
     __int64 ptr2 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pItemCard_mc__Myptr;
     if (ptr2 != 0) {
         *(__int64*)ptr2;
-        ((BSGFxShaderFXTarget*)ptr2)->Unk_00(1);
+        delete ((BSGFxShaderFXTarget*)ptr2);
     }
     __int64 ptr3 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pContainerInventory_mc__Myptr;
     if (ptr3 != 0) {
         *(__int64*)ptr3;
-        ((VObject3*)ptr3)->Unk_00(1);
+        delete ((VObject3*)ptr3);
     }
     __int64 ptr4 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pPlayerInventory_mc__Myptr;
     if (ptr4 != 0) {
         *(__int64*)ptr4;
-        ((VObject4*)ptr4)->Unk_00(1);
+        delete ((VObject4*)ptr4);
     }
     __int64 ptr5 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pContainerList_mc__Myptr;
     if (ptr5 != 0) {
         *(__int64*)ptr5;
-        ((VObject5*)ptr5)->Unk_00(1);
+        delete ((VObject5*)ptr5);
     }
     __int64 ptr6 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pContainerBracketBackground_mc__Myptr;
     if (ptr6 != 0) {
         *(__int64*)ptr6;
-        ((VObject6*)ptr6)->Unk_00(1);
+        delete ((VObject6*)ptr6);
     }
     __int64 ptr7 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pPlayerBracketBackground_mc__Myptr;
     if (ptr7 != 0) {
         *(__int64*)ptr7;
-        ((VObject7*)ptr7)->Unk_00(1);
+        delete ((VObject7*)ptr7);
     }
     *(__int64*)(obj + 0xe8) = (__int64)BSTEventSink_MenuOpenCloseEvent_vftable;
     *(__int64*)(obj + 0xe0) = (__int64)BSTEventSink_InvInterfaceStateChangeEvent_vftable;
@@ -3097,7 +3097,7 @@ void ContainerMenuBase_FXQuantityMenu_dtor(char* self) {
 
 // @f4 0x140b10360  VC/Memory:1381
 struct Base {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~Base();
 };
 
 struct Ptr {
@@ -3114,7 +3114,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
         Base* cur = p;
         if (np != cur) {
             if (cur) {
-                cur->ScalarDtor(1);
+                delete cur;
             }
             p = np;
         }
@@ -3575,7 +3575,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 // @f4 0x140b10b20  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_reset_ContainerMenuBase(Deletable** apThis, Deletable* apObject)
@@ -3583,7 +3583,7 @@ void std_unique_ptr_reset_ContainerMenuBase(Deletable** apThis, Deletable* apObj
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

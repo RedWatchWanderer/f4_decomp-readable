@@ -69,7 +69,7 @@ extern const void* IMovementQueryActorAvoidance_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentActorAvoider's vtable); the function's name is not known. Keeps the registry it is given at +0x38 and
@@ -145,7 +145,7 @@ public:
     virtual void GetMaxSpeed();
     virtual void GetAcceleration();
     virtual void GetDeceleration();
-    virtual void DoRead(uint32_t& handle) const;
+    virtual bool DoRead(uint32_t& handle) const;
 };
 
 // MovementAgent base first; the avoided actor's handle is kept at +0x68.
@@ -297,7 +297,7 @@ struct Owner {
 struct Avoider {
     virtual void Unused0();
     virtual void Unused1();
-    virtual void GetSphereObstacles(void* actor);
+    virtual bool GetSphereObstacles(void* actor);
 };
 
 // src: RTTI (slot 2 of MovementAgentActorAvoider's vtable); the function's name is not known. While the owner (the
@@ -406,14 +406,14 @@ public:
   virtual void SetMovementParametersArbitration();
   virtual void DoNotArbitrateNextFrame();
   virtual void GetArbitrateNextFrame();
-  virtual float GetTimeSinceLastUnblockedTranslation() const;
+  virtual float GetSpeed() const;
 };
 class IMovementControllerRegisterInterface {
 public:
   virtual void v0();
   virtual void RegisterInterface();
   virtual void v2();
-  virtual void *QueryInterface(const void *apID) const;
+  virtual void *GetInterface(const void *apID) const;
 };
 
 class IMovementState {
@@ -431,7 +431,7 @@ public:
   virtual void DoGetCurrentMaxSpeeds();
   virtual void DoGetMovementRadius();
   virtual float GetWidth() const;
-  virtual float GetLength() const;
+  virtual float DoGetMovementLength() const;
   virtual float GetHeight() const;
   virtual void DoGetMovementPitch();
   virtual void DoGetLookingHeight();
@@ -487,11 +487,11 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
       return;
     UpdateAvoidActors(arUpdateData.fTimeDelta);
     IMovementQueryPathFollowing *ppathFollowing =
-        pRegisterInterface ? static_cast<IMovementQueryPathFollowing *>(pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString)) : 0;
+        pRegisterInterface ? static_cast<IMovementQueryPathFollowing *>(pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString)) : 0;
     float fdistanceToStopingPoint = 0.0f;
     if (ppathFollowing)
       ppathFollowing->GetDistanceToStoppingPoint(fdistanceToStopingPoint);
-    if (fdistanceToStopingPoint > pMovementState->GetLength() * 0.5f) {
+    if (fdistanceToStopingPoint > pMovementState->DoGetMovementLength() * 0.5f) {
       for (unsigned i = 0; i < AvoidActorsA.size && arReturnData.eResult == MovementPathManagerAgentReturnData::CONTINUE_PATHING; ++i) {
         AvoidActorInfo &rinfo = AvoidActorsA.data[i];
         if (MovementActorAvoidanceParameters_ShouldAvoidActor(&BSPathingRequest_QActorAvoidanceParameters(spRequest), MyID, Priority, rinfo.iActorID, rinfo.Priority)) {
@@ -499,10 +499,10 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           } else if (pMovementState->IsMoving() && pRegisterInterface) {
             IMovementPlannerSetArbitration *psetArbitration =
-                static_cast<IMovementPlannerSetArbitration *>(pRegisterInterface->QueryInterface(IMovementPlannerSetArbitration_TypeString));
+                static_cast<IMovementPlannerSetArbitration *>(pRegisterInterface->GetInterface(IMovementPlannerSetArbitration_TypeString));
             if (psetArbitration) {
               float fMinSpeed = fMaxTimeBlockedByActorsSC_uValue_str;
-              if (psetArbitration->GetTimeSinceLastUnblockedTranslation() > fMinSpeed)
+              if (psetArbitration->GetSpeed() > fMinSpeed)
                 arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_FAIL;
             }
           }
@@ -880,7 +880,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
@@ -1833,7 +1833,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
@@ -2239,7 +2239,7 @@ public:
 	virtual void Unk01();
 	virtual void Unk02();
 	virtual void Unk03();
-	virtual void DoWrite(uint32_t a_count);  // slot 4
+	virtual bool DoWrite(uint32_t a_count);  // slot 4
 };
 
 struct SavedRecord

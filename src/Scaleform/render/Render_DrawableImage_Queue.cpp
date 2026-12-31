@@ -2053,14 +2053,14 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t ExecuteHW(uint64_t) = 0;
+    virtual void ExecuteHW(uint64_t) = 0;
 };
 class DispatchInterface_32 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t GetRenderCaps() = 0;
+    virtual unsigned int GetRenderCaps() = 0;
 };
 uint64_t Scaleform_Render_DrawableImage_addToGPUModifiedListRT(uint64_t);
 

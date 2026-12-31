@@ -69,7 +69,6 @@
 #include "types/CombatState.h"
 #include "enums/BSContainer.h"
 #include "enums/GUN_STATE.h"
-#include "types/CombatBehaviorResource.h"
 
 // @f4 0x14088e2e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2783,7 +2782,7 @@ void CombatBehaviorGunReloadBehindCover_Exit(uint8_t* self)
     }
     t3 = spresource;
     if ((t3 != (uint64_t)0)) {
-        ((CombatBehaviorResource *)t3)->DecRefCount();
+        ((NiRefObject *)t3)->DecRefCount();
     }
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_Exit
@@ -5420,7 +5419,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void CreateObject(void* part);  // 03 (reasoned name)
+    virtual void Construct(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -5453,7 +5452,7 @@ LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorContextGun(LayoutData40*
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;

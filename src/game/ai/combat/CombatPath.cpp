@@ -72,6 +72,7 @@
 #include "types/CombatPathDestinationFollowActor.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1661,8 +1662,7 @@ extern "C" void CombatPath_AddAvoidNode(CombatPath* self, void* arAvoidNode)
         _InterlockedIncrement(&p->refCount);
         CombatPathingRequest_AddAvoidNode(p, arAvoidNode);
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = static_cast<void**>(p->vtable);
-            reinterpret_cast<void (*)(RefObj*, int)>(vt[0])(p, 1);
+            delete reinterpret_cast<CombatPathingRequest*>(p);
         }
     }
 }
@@ -2377,7 +2377,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 uint64_t CombatPath_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -2401,7 +2401,7 @@ uint64_t CombatPath_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
             const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
             if (!(atomicValue1671 != 0)) {
                 const uint64_t value1731 = *reinterpret_cast<const uint64_t*>(value1401);
-                const uint64_t callResult1761 = reinterpret_cast<NiRefObject*>(value1401)->DeleteThis();
+                const uint64_t callResult1761 = reinterpret_cast<NiRefObject*>(value1401)->Invoke();
                 return callResult1761;
             } else {
                 return callResult1351;
@@ -2545,7 +2545,7 @@ struct BSIntrusiveRefCounted
 
 struct BSPathingRequest : BSIntrusiveRefCounted
 {
-	virtual void DeleteThis(int flags);
+	virtual ~BSPathingRequest();
 	BSPathingStart start;
 };
 
@@ -2776,7 +2776,7 @@ void CombatPath::RestartInterruptedPath()
 	}
 
 	if (pathingRequest && _InterlockedDecrement(&pathingRequest->uiRefCount) == 0)
-		pathingRequest->DeleteThis(1);
+		delete pathingRequest;
 }
 }   // namespace ns_CombatPath_RestartInterruptedPath
 
@@ -2867,7 +2867,7 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -2905,7 +2905,7 @@ void CombatPath::StopMoving(float afDecelerationMult)
         long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ffu) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value12 = ptr2;
     }
@@ -5467,7 +5467,7 @@ bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *apPath, uint8_t *arspReq
     v2 = spactor[0];
     if (spactor[0] != (uint8_t *)0x0) {
         movementControllerNPC = Actor_QMovementControllerNPC(spactor[0]);
-        v7 = (int64_t *)(*(uint64_t (**)(int64_t *, uint8_t *))(**(int64_t **)movementControllerNPC + 0x18))(*(int64_t **)movementControllerNPC,&IMovementSetGoal_TypeString);
+        v7 = (int64_t *)(*(MovementControllerNPC **)movementControllerNPC)->GetInterface(*(const BSFixedString *)&IMovementSetGoal_TypeString);
         if (v7 != (int64_t *)0x0) {
             ((BSPathingRequest *)(*(uint8_t **)arspRequest))->RemoveAvoidNodes((BSPathingAvoidNode::AVOID_NODE_TYPE)(2));
             (*(void (**)(int64_t *, uint8_t *))(*v7 + 0x10))(v7,arspRequest);
@@ -7129,7 +7129,7 @@ public:
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Update(uint64_t) = 0;
 };
 
 void CombatPath_ForEachPathController_lambda_dbde230e(uint64_t self, uint64_t arFunctor)
@@ -7143,7 +7143,7 @@ void CombatPath_ForEachPathController_lambda_dbde230e(uint64_t self, uint64_t ar
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
             const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arFunctor);
             const uint64_t pnextPathController = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x10);
-            reinterpret_cast<DispatchInterface_2a*>(loopValue1)->Invoke(value351);
+            reinterpret_cast<DispatchInterface_2a*>(loopValue1)->Update(value351);
             loopValue1 = pnextPathController;
             if (pnextPathController != 0) {
                 continue;
@@ -9301,7 +9301,7 @@ void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(const PathRootRef& s
 // @f4 0x1411e2170  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame {
 struct CombatPathingRequest {
-    virtual void* DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -9336,7 +9336,7 @@ void CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame(Holder* holder)
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     PathingStreamSaveGame_dtor(&stream);
 }

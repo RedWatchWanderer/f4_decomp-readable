@@ -20,9 +20,9 @@ public:
     virtual bool DoWrite(float);
     virtual bool DoWrite(const BSFixedString &);
     virtual bool DoWriteNumericID(unsigned int);
-    virtual void DoWritePathingRequest();
-    virtual void DoWritePathingSolution();
-    virtual void DoWritePlayIdleResult();
+    virtual bool DoWritePathingRequest(void *);   // const BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> &
+    virtual bool DoWritePathingSolution(void *);   // const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> &
+    virtual bool DoWritePlayIdleResult(void *);   // const BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> &
     virtual ~BSPathingStreamWrite();
     virtual unsigned int GetType() const;
     bool WriteNumericID(unsigned int);

@@ -7106,8 +7106,8 @@ static inline void HeapFree(void* ptr) {
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatThreat*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

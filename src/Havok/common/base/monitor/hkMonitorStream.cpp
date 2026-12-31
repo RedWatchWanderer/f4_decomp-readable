@@ -127,7 +127,7 @@ class MemoryAllocator
 {
 public:
     virtual ~MemoryAllocator();
-    virtual void* BlockAlloc(int32_t size);
+    virtual void* blockAlloc(int32_t size);
 };
 
 struct StackAllocator
@@ -167,7 +167,7 @@ extern unsigned long hkMonitorStream_m_instance;
 void hkMonitorStream::init()
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    ThreadDebugState* state = static_cast<ThreadDebugState*>(router->debug->BlockAlloc(sizeof(ThreadDebugState)));
+    ThreadDebugState* state = static_cast<ThreadDebugState*>(router->debug->blockAlloc(sizeof(ThreadDebugState)));
     TlsSetValue(hkMonitorStream_m_instance, state);
     state->enabled = false;
     state->activeScope = 0;

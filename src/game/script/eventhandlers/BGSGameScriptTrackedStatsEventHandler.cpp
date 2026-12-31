@@ -1245,7 +1245,7 @@ public:
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual BSStorageDefs::ErrorCode Write(size_t aLength, const void* apData);
+    virtual BSStorageDefs::ErrorCode WriteRaw(size_t aLength, const void* apData);
 
     template <class T>
     BSStorageDefs::ErrorCode Write(T aValue);
@@ -1286,7 +1286,7 @@ bool TrackedStatWriter::BGSGameScriptTrackedStatsEventHandler_lambda_da361e62_op
     } else {
         err = storage->Write<uint32_t>(length);
         if (err == BSStorageDefs::kError_None && length != 0) {
-            err = storage->Write(length, str);
+            err = storage->WriteRaw(length, str);
         }
     }
     return err == BSStorageDefs::kError_None;

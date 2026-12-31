@@ -5886,7 +5886,7 @@ class ErrorHandler {
 public:
   virtual ~ErrorHandler();
   virtual void report(const char *);
-  virtual void error(const char *, const CompilerToken &);
+  virtual void signalError(const char *, const CompilerToken &);
 };
 int stringToNumber(const char *, size_t, float &);
 class CompilerLexer {
@@ -5902,7 +5902,7 @@ protected:
   void error(const char *message, TokenType kind) {
     // Drop the trailing terminator before reporting the token.
     buffer.pop();
-    handler->error(message, CompilerToken(kind));
+    handler->signalError(message, CompilerToken(kind));
   }
   bool nextIs(char a, char b) const {
     if (!reader.hasMore())
@@ -8213,13 +8213,13 @@ struct CompilerParseAcceptor
     virtual void vf69();
     virtual void vf70();
     virtual void vf71();
-    virtual void vf72();
+    virtual void onBreak();
 };
 
 
 void Parser::parseBreak()
 {
-    m20->vf72();
+    m20->onBreak();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseBreak
 
@@ -8466,11 +8466,11 @@ public:
     virtual void vfunc_136();
     virtual void vfunc_137();
     virtual void vfunc_138();
-    virtual void beginDefstruct(InternString* name);
-    virtual void acceptProxytable();
-    virtual void acceptMeta(InternString* name);
-    virtual void acceptStructField(InternString* name, InternString* typeName);
-    virtual void endDefstruct();
+    virtual void onDefstruct(InternString* name);
+    virtual void onDefstructBacktable();
+    virtual void onDefstructMetaslot(InternString* name);
+    virtual void onDefstructDefSlot(InternString* name, InternString* typeName);
+    virtual void onDefstructEnd();
 };
 
 class Parser : public CompilerTokens, public BinOperatorEnum, public UnOperatorEnum {
@@ -8501,7 +8501,7 @@ protected:
 void hkbInternal::hks::Parser::parseDefstruct() {
     checkCurrentToken(TK_NAME);
     // Q14: getLexer() preserves the rdi/rbx register assignment at the opening acceptor call.
-    getAcceptor()->beginDefstruct(hkbInternal_hks_CompilerLexer_getCurrentToken(getLexer())->m_string);
+    getAcceptor()->onDefstruct(hkbInternal_hks_CompilerLexer_getCurrentToken(getLexer())->m_string);
     m_lexer->readToken();
 
     int seenField = 0;
@@ -8514,27 +8514,27 @@ void hkbInternal::hks::Parser::parseDefstruct() {
             if (seenField) {
                 signalError("proxytable/meta definition must be at the start of the struct.");
             }
-            getAcceptor()->acceptProxytable();
+            getAcceptor()->onDefstructBacktable();
         } else if (strcmp(name->m_data, "meta") == 0) {
             if (seenField) {
                 signalError("proxytable/meta definition must be at the start of the struct.");
             }
             checkExpectedToken(':');
             checkCurrentToken(TK_NAME);
-            getAcceptor()->acceptMeta(hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_string);
+            getAcceptor()->onDefstructMetaslot(hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_string);
             m_lexer->readToken();
         } else {
             seenField = 1;
             checkExpectedToken(':');
             checkCurrentToken(TK_NAME);
-            getAcceptor()->acceptStructField(name, hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_string);
+            getAcceptor()->onDefstructDefSlot(name, hkbInternal_hks_CompilerLexer_getCurrentToken(m_lexer)->m_string);
             m_lexer->readToken();
         }
 
         m_lexer->testNext(';');
     }
 
-    getAcceptor()->endDefstruct();
+    getAcceptor()->onDefstructEnd();
     m_lexer->readToken();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseDefstruct
@@ -8921,8 +8921,8 @@ public:
     virtual void onFunctionArgumentsStart();
     virtual void onFunctionArgumentsEnd(unsigned int line);
     virtual void onFunctionArgumentsEmpty();
-    virtual void onFunctionArgumentsTable();
-    virtual void onFunctionArgumentsLiteral(void* name);
+    virtual void s83();
+    virtual void s84(void* name);
     virtual void onFunctionArgumentsListStart();
     virtual void onFunctionArgumentsListEnd();
 };
@@ -8967,11 +8967,11 @@ void Parser::parseFunctionArguments()
         checkExectedClosing(0x28, 0x29, line);
         break;
     case 0x7b:
-        m_acceptor->onFunctionArgumentsTable();
+        m_acceptor->s83();
         parseConstructor();
         break;
     case 0x400023:
-        m_acceptor->onFunctionArgumentsLiteral(t->value);
+        m_acceptor->s84(t->value);
         m_lexer->readToken();
         break;
     default:
@@ -9120,11 +9120,11 @@ struct CompilerParseAcceptor {
     virtual void unk3c0();
     virtual void unk3c8();
     virtual void unk3d0();
-    virtual void unk3d8(uint32_t count);
-    virtual void unk3e0();
-    virtual void unk3e8();
-    virtual void unk3f0();
-    virtual void unk3f8(int value);
+    virtual void onAssignmentEnd(uint32_t count);
+    virtual void onAssignmentNextStart();
+    virtual void onAssignmentNextEnd();
+    virtual void onAssignmentBodyStart();
+    virtual void onAssignmentBodyEnd(int value);
 };
 
 struct Parser {
@@ -9146,20 +9146,20 @@ void Parser::parseAssignment(uint32_t numVarsSoFar)
     state->unk3d0();
     if (reinterpret_cast<Token*>(hkbInternal_hks_CompilerLexer_getCurrentToken(token))->type == 0x2c) {
         hkbInternal_hks_CompilerLexer_readToken(token);
-        state->unk3e0();
+        state->onAssignmentNextStart();
         Local isExpressionCallIgnored;
         hkbInternal_hks_Parser_parsePrimaryExpression(this, &isExpressionCallIgnored);
         if (varCount + numVarsSoFar > 0x80)
             hkbInternal_hks_Parser_signalError(this, "too many variables in an assignment");
-        state->unk3e8();
+        state->onAssignmentNextEnd();
         parseAssignment(numVarsSoFar + 1);
     } else {
-        state->unk3f0();
+        state->onAssignmentBodyStart();
         hkbInternal_hks_Parser_checkExpectedToken(this, 0x3d);
         int value = hkbInternal_hks_Parser_parseExpressionList(this);
-        state->unk3f8(value);
+        state->onAssignmentBodyEnd(value);
     }
-    state->unk3d8(numVarsSoFar);
+    state->onAssignmentEnd(numVarsSoFar);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseAssignment
 
@@ -9298,9 +9298,9 @@ public:
   virtual void VSlot127();
   virtual void VSlot128();
   virtual void VSlot129();
-  virtual void BeginStatementExpr();
+  virtual void onSimpleStatementStart();
   virtual int EndStatementExpr();
-  virtual void FunctionCallStatement();
+  virtual void onSimpleStatementFuncall();
 };
 struct Parser {
   char pad[8]; void* m_state; void* m_compilerState; void* m_lexer; CompilerParseAcceptor* m_acceptor;
@@ -9310,7 +9310,7 @@ void hkbInternal_hks_Parser_parsePrimaryExpression(Parser* p, int& isCall);
 void hkbInternal_hks_Parser_parseAssignment(Parser* p, unsigned int n);
 int Parser::parseSimpleStatement()
 {
-  m_acceptor->BeginStatementExpr();
+  m_acceptor->onSimpleStatementStart();
   bool isAssign;
   {
     int isExpressionCall = 0;
@@ -9321,7 +9321,7 @@ int Parser::parseSimpleStatement()
     hkbInternal_hks_Parser_parseAssignment(this, 1);
     return m_acceptor->EndStatementExpr();
   }
-  m_acceptor->FunctionCallStatement();
+  m_acceptor->onSimpleStatementFuncall();
   return m_acceptor->EndStatementExpr();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseSimpleStatement

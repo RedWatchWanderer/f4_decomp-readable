@@ -28,6 +28,8 @@
 #include "types/PathingRequestFly.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "types/BSPathingCell.h"
+#include "types/BSPathingSpace.h"
 
 // @f4 0x14079b400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
@@ -104,21 +106,17 @@ extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* ar
         _InterlockedIncrement(&rbx->refCount);
     }
     void* local = nullptr;
-    void** vtbl = *reinterpret_cast<void***>(rbx);
-    reinterpret_cast<void(*)(void*, void**)>(vtbl[6])(rbx, &local);
+    reinterpret_cast<BSPathingCell*>(rbx)->GetSpace(&local);
     void* rcx = local;
-    void** vtbl2 = *reinterpret_cast<void***>(rcx);
-    bool result = reinterpret_cast<bool(*)(void*, void*, float, void*)>(vtbl2[2])(rcx, arLocation, afRadius, afOutHeight);
+    bool result = reinterpret_cast<BSPathingSpace*>(rcx)->GetFlightMaximumHeightAtPosition(*reinterpret_cast<const NiPoint3*>(arLocation), afRadius, *reinterpret_cast<float*>(afOutHeight));
     RefCounted* rcx2 = static_cast<RefCounted*>(local);
     if (rcx2 != nullptr) {
         if (_InterlockedDecrement(&rcx2->refCount) == 0) {
-            void** vtbl3 = *reinterpret_cast<void***>(rcx2);
-            reinterpret_cast<void(*)(void*, int)>(vtbl3[3])(rcx2, 1);
+            delete reinterpret_cast<BSPathingSpace*>(rcx2);
         }
     }
     if (_InterlockedDecrement(&rbx->refCount) == 0) {
-        void** vtbl4 = *reinterpret_cast<void***>(rbx);
-        reinterpret_cast<void(*)(void*, int)>(vtbl4[0])(rbx, 1);
+        delete reinterpret_cast<BSPathingCell*>(rbx);
     }
     return result;
 }
@@ -221,7 +219,7 @@ struct Actor : TESObjectREFR {
 
 struct IMovementParameters {
     virtual ~IMovementParameters();
-    virtual float GetScale();
+    virtual float GetMaxSpeed();
 };
 
 struct PathingRequestFly {
@@ -254,7 +252,7 @@ void ActorQuery::PathBuilderFlight_GetMaxSpeeds(float& arfMaxSpeed, float& arfMa
         if (retained.object->cFormType == 0x41)
             actor = static_cast<Actor*>(retained.object);
         ShapeQuery* shape = &actor->shape;
-        const float actorHeight = settings ? IMovementState_DenormalizeSpeed(shape, settings->GetScale())
+        const float actorHeight = settings ? IMovementState_DenormalizeSpeed(shape, settings->GetMaxSpeed())
                                            : IMovementState_GetMaxSpeed(shape);
 
         QueryData maxSpeeds;

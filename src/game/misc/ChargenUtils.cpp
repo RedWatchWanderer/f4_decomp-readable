@@ -709,7 +709,7 @@ struct ControlledObject
 	virtual void Unk0A();
 	virtual void Unk0B();
 	virtual void Unk0C();
-	virtual void AddChange(uint32_t a_flags);  // 68
+	virtual bool AddChange(uint32_t a_flags);  // 68
 
 	void TESNPC_SetBodyMorphRegionValue();
 };
@@ -2050,7 +2050,7 @@ public:
   void SetFacialBoneRegionTransform(unsigned,
                                     const BGSCharacterMorph::Transform &);
   void AddChange(unsigned flags) {
-    (*(void (***)(TESNPC *, unsigned))this)[0x68 / 8](this, flags);
+    ((::TESNPC *)this)->AddChange(flags);
   }
 };
 class BGSChargenUtils {
@@ -4181,7 +4181,7 @@ public:
     virtual void resize10() = 0;
     virtual void resize11() = 0;
     virtual void resize12() = 0;
-    virtual void AddChange(unsigned int auiFlags) = 0;
+    virtual bool AddChange(unsigned int auiFlags) = 0;
 
     void SetTintingData(unsigned short auiID, float afValue, unsigned int auiExtra);
 
@@ -5304,7 +5304,7 @@ struct TintEntry
 struct Entry
 {
     virtual float unk00();
-    virtual float unk08();
+    virtual float GetDefaultValue();
 };
 
 struct TemplateEntry
@@ -5480,7 +5480,7 @@ float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEnt
                     {
                         Entry* raceEntry = TESRace_GetTintingTemplateEntryByID(race, entry->id);
                         if (raceEntry != 0)
-                            fret = raceEntry->unk08();
+                            fret = raceEntry->GetDefaultValue();
                     }
                 }
             }

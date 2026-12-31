@@ -1191,8 +1191,7 @@ Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
 {
     self->vtbl = &ExtraSeenData_vftable;
     if (self->ptr) {
-        void** vt = *(void***)self->ptr;
-        ((int(*)(void*, int))vt[0])(self->ptr, 1);
+        delete (SeenData *)self->ptr;
     }
     self->vtbl = &BSExtraData_vftable;
     if (b & 1) {

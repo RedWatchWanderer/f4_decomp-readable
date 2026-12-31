@@ -14,6 +14,7 @@
 #include "types/NiStream.h"
 #include "types/bhkNPCollisionObjectBase.h"
 #include "enums/BSContainer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d82040  bshavok/bhkNPCollisionObject.cpp:1185
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
@@ -583,7 +584,7 @@ void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject(ScatterTable* table, con
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0 {
 class NiNode;
 
-// Scene graph object; AsNode is its fifth virtual function.
+// Scene graph object; IsNode is its fifth virtual function.
 class NiAVObject
 {
 public:
@@ -1036,9 +1037,8 @@ static inline void HeapFree(void* ptr) {
 
 void* bhkNPCollisionProxyObject_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[4]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     NiCollisionObject_dtor(self);
     if (flags & 1) {

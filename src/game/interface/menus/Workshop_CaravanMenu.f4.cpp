@@ -602,7 +602,7 @@ public:
   virtual void v46();
   virtual void v47();
   virtual void v48();
-  virtual void ReturnLatentValue(uint32_t auiStackID, const Variable& arValue);
+  virtual void ReturnFromLatent(uint32_t auiStackID, const Variable& arValue);
 };
 }
 
@@ -689,7 +689,7 @@ void Workshop_CaravanMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
         TESObjectREFR_Events::SendWNPCTransferEvent(spscriptRef, pLocation, CurrData.pKeyword);
         BSScript::IVirtualMachine* pVM = CurrData.pVM.get();
         if (pVM) {
-          pVM->ReturnLatentValue(CurrData.uiStackID, ToVariable(pLocation, pVM));
+          pVM->ReturnFromLatent(CurrData.uiStackID, ToVariable(pLocation, pVM));
         }
         UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QWorkshop_CaravanMenu(), UIMSG_HIDE);
@@ -697,7 +697,7 @@ void Workshop_CaravanMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
       break;
     case 2: {
       if (CurrData.pVM)
-        CurrData.pVM->ReturnLatentValue(CurrData.uiStackID, BSScript::Variable::QNoneValue());
+        CurrData.pVM->ReturnFromLatent(CurrData.uiStackID, BSScript::Variable::QNoneValue());
       UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QWorkshop_CaravanMenu(), UIMSG_HIDE);
       break;

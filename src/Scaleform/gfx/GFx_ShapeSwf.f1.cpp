@@ -135,7 +135,7 @@ struct BoundsSource
     virtual void Unused2();
     virtual void Unused3();
     virtual void Unused4();
-    virtual void GetBounds(RectF* bounds) const;
+    virtual void GetIdentityBounds(RectF* bounds) const;
 };
 
 struct ShapeMeshProvider
@@ -166,7 +166,7 @@ struct ImageShapeCharacterDef
 bool ImageShapeCharacterDef::DefPointTestLocal(const PointF& pt, bool testShape, const DisplayObjectBase* pinst) const
 {
     RectF b;
-    pImage->bounds.GetBounds(&b);
+    pImage->bounds.GetIdentityBounds(&b);
     if (pt.x <= b.x2 && pt.x >= b.x1 && pt.y <= b.y2 && pt.y >= b.y1)
     {
         if (testShape)
@@ -204,7 +204,7 @@ public:
     virtual void vf040();
     virtual void vf048();
     virtual void vf050();
-    virtual void GetRectBoundsLocal(Render::Rect<float>* apRect) const;
+    virtual void GetBoundsLocal(Render::Rect<float>* apRect) const;
 };
 
 class BoundsProvider {
@@ -242,7 +242,7 @@ Render::Rect<float> SwfShapeCharacterDef::GetBoundsLocal(float) const
 {
     Render::Rect<float> temp;
     Render::Rect<float> bnd;
-    pShapeData->GetRectBoundsLocal(&bnd);
+    pShapeData->GetBoundsLocal(&bnd);
     const Render::Rect<float>* result;
     if (!bnd.IsNull()) {
         temp.x1 = bnd.x1;

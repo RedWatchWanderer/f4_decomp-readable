@@ -28,7 +28,6 @@
 #include "types/BSLightingShaderMaterial.h"
 #include "enums/BSCRC32.h"
 #include "types/BSTextureSet.h"
-#include "types/NiTexture.h"
 
 // @f4 0x142825a00  bsshader/shaders/BSLightingShaderMaterial.cpp:151
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -1376,11 +1375,11 @@ void BSLightingShaderMaterialEnvmap_SaveBinary(BSLightingShaderMaterialEnvmap* o
 
 // @f4 0x1428278b0  bsshader/shaders/BSLightingShaderMaterial.cpp:1219
 namespace ns_BSLightingShaderMaterialEnvmap_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);   // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -1398,7 +1397,7 @@ template <class T>
 inline void EnvmapLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 
@@ -2301,7 +2300,7 @@ int BSLightingShaderMaterialEye_GetFeature(void* self) { return 16; }
 
 // @f4 0x142828020  bsshader/shaders/BSLightingShaderMaterial.cpp:1519
 namespace ns_BSLightingShaderMaterialEye_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -2310,7 +2309,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -2334,7 +2333,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 
@@ -2390,7 +2389,7 @@ void SaveBinary(BSLightingShaderMaterialEye* material, NiStream& kStream)
 
 // @f4 0x142828090  bsshader/shaders/BSLightingShaderMaterial.cpp:1532
 namespace ns_BSLightingShaderMaterialEye_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -2398,7 +2397,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -2416,7 +2415,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>
@@ -5198,7 +5197,7 @@ int BSLightingShaderMaterialParallaxOcc_GetFeature(void* self) { return 7; }
 
 // @f4 0x142828cc0  bsshader/shaders/BSLightingShaderMaterial.cpp:2230
 namespace ns_BSLightingShaderMaterialParallaxOcc_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -5207,7 +5206,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -5231,7 +5230,7 @@ template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
@@ -5252,7 +5251,7 @@ void SaveBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& kStream)
 
 // @f4 0x142828d40  bsshader/shaders/BSLightingShaderMaterial.cpp:2242
 namespace ns_BSLightingShaderMaterialParallaxOcc_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -5260,7 +5259,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -5278,7 +5277,7 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>
@@ -7208,7 +7207,7 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* apTex
             }
             *(uint64_t *)&((fields::BSLightingShaderMaterialFace *)self)->spSmoothnessSpecMaskTexture_m_pObject = v0;
             if ((t0 != (uint64_t)0)) {
-                ((NiTexture *)t0)->DecRefCount();
+                ((NiRefObject *)t0)->DecRefCount();
             }
         }
     }

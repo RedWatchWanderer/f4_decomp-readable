@@ -136,7 +136,7 @@ void __fastcall GameScript_MenuEventHandler_dtor(void* thisptr)
     BSIntrusiveRefCounted* pVM = *(BSIntrusiveRefCounted**)((char*)thisptr + 0x20);
     if (pVM != nullptr) {
         if (_InterlockedDecrement(&pVM->refCount) == 0) {
-            ((void(__fastcall*)(BSIntrusiveRefCounted*, int))pVM->vtable[0])(pVM, 1);
+            delete (BSScript::IVirtualMachine *)pVM;
         }
     }
 

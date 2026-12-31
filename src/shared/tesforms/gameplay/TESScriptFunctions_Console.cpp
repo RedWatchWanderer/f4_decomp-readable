@@ -3116,7 +3116,7 @@ struct MovementControllerNPC {
   virtual ~MovementControllerNPC();
   virtual void RegisterInterface() = 0;
   virtual void reserved2() = 0;
-  virtual IMovementSetState *query(const void *) = 0;
+  virtual IMovementSetState *GetInterface(const void *) = 0;
   long uiRefCount;
 };
 struct MovementOwner {
@@ -3155,7 +3155,7 @@ bool SetFaceTarget_Execute(void *apParameters, void *apCompiledParams, FacingRef
       MovementOwner owned(*Actor_QMovementControllerNPC(self));
       MovementControllerNPC *controller = owned.get();
       if (controller) {
-        IMovementSetState *facing = controller->query(&IMovementSetState_TypeString);
+        IMovementSetState *facing = controller->GetInterface(&IMovementSetState_TypeString);
         if (facing) {
           if (pref) {
             FacingRequest request(self->isMoving() ? 3u : 2u, pref->position,
@@ -5105,11 +5105,11 @@ struct CommandBuffer
 
 struct Console
 {
-    virtual void SetExecuting(bool executing) = 0;
+    virtual void SetOn(bool executing) = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual void Execute(const char* text) = 0;
+    virtual bool ProcessCommand(const char* text) = 0;
 };
 
 extern Actor* pPlayer_2;
@@ -5145,12 +5145,12 @@ bool Script_CenterOnCellFunction(const ScriptCommand* apParameters, const uint8_
             BSStringT_char_512_FixedLengthMemoryManagementPol_Set(&cmd, "go(\"", 0);
             BSStringT_char_512_FixedLengthMemoryManagementPol_operator_add_assign(&cmd, cellName);
             BSStringT_char_512_FixedLengthMemoryManagementPol_operator_add_assign(&cmd, "\")");
-            console->SetExecuting(true);
+            console->SetOn(true);
             const char* commandText = "";
             if (cmd.text)
                 commandText = cmd.text;
-            console->Execute(commandText);
-            console->SetExecuting(false);
+            console->ProcessCommand(commandText);
+            console->SetOn(false);
         }
     }
     return true;
@@ -5896,6 +5896,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;             // g_con
 extern "C" void* pPlayer_2;             // pPlayer.m_pObject
 extern __declspec(thread) unsigned char Script_m_bSystemOutput;  // console output enabled
 
+typedef void (__fastcall* SetRefractionFn)(void* pObject, bool bOn, float amount);
 
 // Runtime helper behind dynamic_cast: object, vtable delta, source and target
 // type descriptors, reference flag.
@@ -5943,7 +5944,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
     void* pactor = RTDynamicCast(pObject, 0, TESObjectREFR_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
     if (pactor != nullptr)
     {
-        ((Actor *)pactor)->SetRefraction(benabled, famount[0]);
+        ((SetRefractionFn)(*(void***)pactor)[0x740 / 8])(pactor, benabled, famount[0]);
     }
     else if (pObject != nullptr)
     {
@@ -6751,7 +6752,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName(); // 1D0
+    virtual const char* GetFormEditorID(); // 1D0
 
     TESFileArray* sourceFiles;        // 08
     uint32_t flags;           // 10
@@ -6857,7 +6858,7 @@ bool Script_GetActorValueInfoFunction(void* apParameters, void* apCompiledParams
         if (actor) {
             float computedBase = actor->GetBaseActorValue(pinfo);
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(log, "GetValueInfo: %s on %s", pinfo->GetFullName(), TESObjectREFR_GetBaseFullName(actor));
+            ConsoleLog_PrintLine(log, "GetValueInfo: %s on %s", pinfo->GetFormEditorID(), TESObjectREFR_GetBaseFullName(actor));
             log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(log, "...Current Value: %.2f Computed Base: %.2f ", actor->GetActorValue(pinfo),
                           computedBase);
@@ -6886,7 +6887,7 @@ bool Script_GetActorValueInfoFunction(void* apParameters, void* apCompiledParams
             float computedBase = owner->GetBaseActorValue(pinfo);
             uint32_t formID = apRefObject->formID;
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            ConsoleLog_PrintLine(log, "GetValueInfo: %s on %s (%08x)", pinfo->GetFullName(), apRefObject->GetFullName(),
+            ConsoleLog_PrintLine(log, "GetValueInfo: %s on %s (%08x)", pinfo->GetFormEditorID(), apRefObject->GetFormEditorID(),
                           formID);
             log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(log, "...Current Value: %.2f Computed Base: %.2f ", owner->GetActorValue(pinfo),
@@ -7947,7 +7948,7 @@ public:
     virtual NiAVObject* Get3D(bool firstPerson);  // 139
     virtual void Unk140();
     virtual void GetFullyLoaded3D();
-    virtual bool IsInFirstPerson();                          // 142
+    virtual bool Is3rdPersonVisible();                          // 142
 };
 
 void PlayerCamera_Force1stPerson(PlayerCamera* camera);  // returns the camera to normal first person
@@ -7973,7 +7974,7 @@ bool Cmd_Show1stPerson_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    if (Player()->IsInFirstPerson()) {
+    if (Player()->Is3rdPersonVisible()) {
         if (IsCulled(Player()->Get3D(false))) {
             PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
             if (Script_m_bSystemOutput) {
@@ -8818,7 +8819,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk458();
-    virtual NiAVObject* Get3D();
+    virtual NiAVObject* Unk460();
 
     uint64_t unk20;
     uint64_t unk28;
@@ -8879,7 +8880,7 @@ public:
 bool Script::RenderTestHereFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (pPlayer_2->parentCell) {
-        NiPoint3 playerloc = pPlayer_2->Get3D()->m_kWorld.m_Translate;
+        NiPoint3 playerloc = pPlayer_2->Unk460()->m_kWorld.m_Translate;
         TESObjectCELL::RenderTestCell(pPlayer_2->parentCell, nullptr, &playerloc);
         ConsoleLog::GetSingleton()->PrintLine("RenderTestCell complete. Check warnings file for more info.");
     } else {
@@ -9687,8 +9688,6 @@ bool Script_ShowSPECIALMenu()
 
 // @f4 0x1405255e0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9928
 namespace ns_Script_ReloadCurrentClimate {
-typedef void (*StoredCallback1)(uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
 uint64_t Sky_GetInstance();
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESFile_GetThreadSafeFile(uint64_t, uint64_t);
@@ -9710,8 +9709,8 @@ uint8_t Script_ReloadCurrentClimate(void)
     value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
     TESFile_OpenTES((uint64_t)(value3),(uint64_t)(0),(uint64_t)(0));
     TESFile_FindForm((uint64_t)(value3),(uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x40)))((uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(value3));
+    reinterpret_cast<TESForm*>(value1)->ClearData();
+    reinterpret_cast<TESForm*>(value1)->Load(reinterpret_cast<TESFile*>(value3));
     value3 = Sky_GetInstance();
     Sky_SetCurrentClimate((uint64_t)(value3),(uint64_t)(value1),(uint8_t)(1));
   }
@@ -9721,8 +9720,6 @@ uint8_t Script_ReloadCurrentClimate(void)
 
 // @f4 0x140525670  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9950
 namespace ns_Script_ReloadCurrentWeather {
-typedef void (*StoredCallback1)(uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
 uint64_t Sky_GetInstance();
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESFile_GetThreadSafeFile(uint64_t, uint64_t);
@@ -9743,8 +9740,8 @@ uint8_t Script_ReloadCurrentWeather(void)
     threadSafeFile = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
     TESFile_OpenTES((uint64_t)(threadSafeFile),(uint64_t)(0),(uint64_t)(0));
     TESFile_FindForm((uint64_t)(threadSafeFile),(uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x40)))((uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(threadSafeFile));
+    reinterpret_cast<TESForm*>(value1)->ClearData();
+    reinterpret_cast<TESForm*>(value1)->Load(reinterpret_cast<TESFile*>(threadSafeFile));
   }
   return 1;
 }
@@ -11357,7 +11354,7 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct NiBinaryStream
 {
-    virtual void vf0(int);
+    virtual ~NiBinaryStream();
     virtual bool vf1();
 };
 
@@ -11439,7 +11436,7 @@ bool Script_RunConsoleBatch(void* apParameters, const char* apCompiledParams, vo
     {
         if (stream->vf1())
             goto process;
-        stream->vf0(1);
+        delete stream;
     }
     if (length.v > 4 && _strnicmp(fileName + length.v - 4, ".txt", 4) == 0)
         goto format;
@@ -11449,7 +11446,7 @@ bool Script_RunConsoleBatch(void* apParameters, const char* apCompiledParams, vo
     {
         if (stream->vf1())
             goto process;
-        stream->vf0(1);
+        delete stream;
     }
 format:
     BSsprintf_char_uint64(fileName2, sizeof(fileName2), "BatchFiles\\%s", fileName);
@@ -11482,7 +11479,7 @@ process:
     {
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Batch file could not be found/opened.");
         if (stream != 0)
-            stream->vf0(1);
+            delete stream;
     }
     tail_p2:
     return true;
@@ -14224,7 +14221,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void v10();
-    virtual IMovementInterface* QueryInterface(const void* id);
+    virtual IMovementInterface* GetInterface(const void* id);
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -14284,7 +14281,7 @@ bool Script::ForcePathFailureFunction(const SCRIPT_PARAMETER* apParameters, cons
     Actor* pActor = apRefObject->IsActor();
     if (pActor)
     {
-        IMovementInterface* pPath = pActor->QMovementControllerNPC()->QueryInterface(&IMovementSetGoal_TypeString);
+        IMovementInterface* pPath = pActor->QMovementControllerNPC()->GetInterface(&IMovementSetGoal_TypeString);
         if (pActor->IsPathing() && pPath)
         {
             pPath->ForceFail();

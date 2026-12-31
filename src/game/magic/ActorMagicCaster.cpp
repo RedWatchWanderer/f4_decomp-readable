@@ -1346,7 +1346,7 @@ class BGSArtObjectCloneTask
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BGSArtObjectCloneTask();
 	char pad08[0x28];
 	volatile long u30;
 };
@@ -1385,7 +1385,7 @@ void ActorMagicCaster::DetachCastingArt(bool abClearData)
 	pb0 = 0;
 	if (!_InterlockedDecrement(&pb03->u30))
 	{
-	pb03->V0(1);
+	delete pb03;
 	}
 	}
 }
@@ -3001,7 +3001,7 @@ struct NiNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void unk1e0();
-    virtual void* unk1e8(void*);
+    virtual void DetachChild(void*);
 };
 
 
@@ -3016,7 +3016,7 @@ void ActorMagicCaster::DetachLight()
         ShadowSceneNode_RemoveLight_NiPointer(BSShaderManager_St, sub);
         if (sub->m0->mb8 != 0 && sub->m0->mb8->m28 != 0)
         {
-            sub->m0->mb8->m28->unk1e8(sub->m0->mb8);
+            sub->m0->mb8->m28->DetachChild(sub->m0->mb8);
         }
         if (sub->m0 != 0)
         {
@@ -5592,7 +5592,7 @@ class MagicItem
 {
 public:
     // Slot 107.
-    MagicSystem::Delivery GetDelivery() const { return (*reinterpret_cast<MagicSystem::Delivery (***)(const MagicItem*)>(const_cast<MagicItem*>(this)))[107](this); }
+    MagicSystem::Delivery GetDelivery() const { return (MagicSystem :: Delivery)((::MagicItem *)this)->GetDelivery(); }
     bool UsesProjectile() const;
 };
 

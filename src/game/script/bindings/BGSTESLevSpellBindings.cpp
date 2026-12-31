@@ -32,7 +32,7 @@ struct TESLeveledList
     virtual void GetMultCalc();
     virtual void GetMaxLevelDifference();
     virtual void GetOverrideName();
-    virtual bool AcceptsFormType(uint8_t formType);
+    virtual bool GetCanContainFormsOfType(uint8_t formType);
 };
 
 struct TESLevSpell
@@ -70,7 +70,7 @@ namespace
 void mem_LeveledSpell_AddForm(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESLevSpell* apSelf, TESForm* arg1, unsigned int arg2)
 {
     if (arg1 != nullptr) {
-        if (apSelf->leveledList.AcceptsFormType(arg1->cFormType)) {
+        if (apSelf->leveledList.GetCanContainFormsOfType(arg1->cFormType)) {
             TESLeveledList_AddScriptAddedLeveledObject(&apSelf->leveledList, apSelf, static_cast<uint16_t>(arg2), 1, arg1);
         } else {
             GameScript_LogFormError_TESForm(arg1, &str_Cannot_add_invalid_form_to_leveled_spell, apVM, auiStackID, 2);
@@ -104,7 +104,7 @@ public:
 	virtual void Unk04();
 	virtual void Unk05();
 	virtual void Unk06();
-	virtual void RegisterObjectType(uint32_t a_formType, const char* a_name);  // slot 7
+	virtual bool RegisterObjectType(uint32_t a_formType, const char* a_name);  // slot 7
 };
 
 struct RegisterLeveledSpell
@@ -637,7 +637,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

@@ -760,7 +760,7 @@ public:
   virtual void BSFile8();
   virtual void BSFile9();
   virtual void BSFile10();
-  virtual unsigned GetSize();
+  virtual unsigned __int64 GetSize();
 };
 struct FILE_HEADER {
   float fVersion;

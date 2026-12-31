@@ -2660,8 +2660,8 @@ public:
     virtual void unused4();
     virtual void unused5();
     virtual void unused6();
-    virtual int Check();
-    virtual char const* GetName();
+    virtual int GetFullNameLength();
+    virtual char const* GetFullName();
 };
 
 class MagicItem {
@@ -2801,7 +2801,7 @@ void MagicTarget::ResultsCollector::ReportResults()
     if (!pSpell) return;
     if (pCaster != TESObjectREFR_pPlayerRefr) return;
 
-    if (!pSpell->ext.Check()) return;
+    if (!pSpell->ext.GetFullNameLength()) return;
     if (pSpell->GetSpellType() == 0) {
         if (pSpell->GetDelivery() == 1) return;
     }
@@ -2818,7 +2818,7 @@ void MagicTarget::ResultsCollector::ReportResults()
     MagicItem* spell = pSpell;
     SpellExt* ext = &spell->ext;
     char const* format = sMagicEffectNotApplied_uValue_str;
-    char const* spellName = ext->GetName();
+    char const* spellName = ext->GetFullName();
     char const* name = actor->GetBaseFullName();
     FormatTextBuffer(msg, 0x400, format, name, spellName);
     if (msg[0] == 0) return;
@@ -3555,7 +3555,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t MagicTargetIsActor() = 0;
+    virtual bool MagicTargetIsActor() = 0;
 };
 
 uint64_t MagicTarget_GetTargetAsActor(uint64_t self)
@@ -3983,8 +3983,6 @@ uint32_t MagicTarget_GetMagicTargetFormID(char* self)
 
 // @f4 0x140c6d2a0  game/magic/MagicTarget.cpp:1574
 namespace ns_MagicTarget_GetMagicTargetByNumericID {
-typedef uint64_t (*StoredCallback1)(uint64_t);
-typedef uint64_t (*StoredCallback2)(uint64_t);
 uint64_t TESForm_GetFormByNumericID();
 
 uint64_t MagicTarget_GetMagicTargetByNumericID(void)
@@ -3999,11 +3997,11 @@ uint64_t MagicTarget_GetMagicTargetByNumericID(void)
 
   if (value1 != (int64_t *)0x0) {
 
-    value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*value1 + 0x198)))((uint64_t)(value1));
+    value1 = (int64_t *)reinterpret_cast<TESForm*>(value1)->IsReference();
 
     if (value1 != (int64_t *)0x0) {
 
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 1000)))((uint64_t)(value1));
+      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(value1)->GetMagicTarget());
 
       return value2;
 
@@ -4540,14 +4538,14 @@ class MagicItem;
 class ActiveEffect
 {
 public:
-    virtual void DeleteThis(unsigned);
+    virtual ~ActiveEffect();
     volatile long refCount;
 };
 
 struct ActiveEffectPtr
 {
     ActiveEffect* p;
-    ~ActiveEffectPtr() { ActiveEffect* q = p; if (q && _InterlockedDecrement(&q->refCount) == 0) q->DeleteThis(1); }
+    ~ActiveEffectPtr() { ActiveEffect* q = p; if (q && _InterlockedDecrement(&q->refCount) == 0) delete q; }
 };
 
 class MagicTarget
@@ -5625,7 +5623,7 @@ public:
     virtual void unresolved_vfunc_100();
     virtual void unresolved_vfunc_101();
     virtual void unresolved_vfunc_102();
-    virtual int unresolved_vfunc_103();   // +0x338: the archetype of the effect
+    virtual int GetSpellType();   // +0x338: the archetype of the effect
     virtual void unresolved_vfunc_104();
     virtual void unresolved_vfunc_105();
     virtual void unresolved_vfunc_106();
@@ -5703,10 +5701,10 @@ ForEachResult MagicTarget_lambda_603a3462_operator_call(Visitor* apVisitor, cons
     if (peffect && !((bool)((peffect->uiFlags >> 0x12) & 1)))
     {
         MagicItem* pArchetype = peffect->GetMagicEffect();
-        MagicItem* pMatch = (pArchetype->unresolved_vfunc_103() == 7) ? peffect->GetMagicEffect() : 0;
+        MagicItem* pMatch = (pArchetype->GetSpellType() == 7) ? peffect->GetMagicEffect() : 0;
         const bool bpoisonPotion = pMatch ? pMatch->IsPoison() : false;
         const int iValue = *apVisitor->unk00;
-        if (peffect->GetMagicEffect()->unresolved_vfunc_103() == iValue || (bpoisonPotion && iValue == 5))
+        if (peffect->GetMagicEffect()->GetSpellType() == iValue || (bpoisonPotion && iValue == 5))
         {
             peffect->Dispel(true);
         }
@@ -6275,11 +6273,11 @@ void GetTargetObjectReference(char* arMagicTarget)
     uint8_t result2 = reinterpret_cast<MagicTarget*>(arMagicTarget)->MagicTargetIsActor();
     if (result2 != 0) {
         if ((arMagicTarget - 0x110) == 0) {
-            (*reinterpret_cast<void (***)(char*)>(arMagicTarget))[2](arMagicTarget);
+            reinterpret_cast<MagicTarget*>(arMagicTarget)->GetTargetStatsObject();
         }
         return;
     }
-    (*reinterpret_cast<void (***)(char*)>(arMagicTarget))[2](arMagicTarget);
+    reinterpret_cast<MagicTarget*>(arMagicTarget)->GetTargetStatsObject();
 }
 
 // @f4 0x140c6f150  game/magic/MagicTarget.cpp:1870
@@ -11580,7 +11578,7 @@ void BSTArray_dtor_ActiveEffect(RefCountedItemArray* array)
 namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct ActiveEffect {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~ActiveEffect();
     long uiRefCount;  // 08
 };
 
@@ -11605,7 +11603,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmar
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -12212,8 +12210,7 @@ extern "C" Holder* BSTSmartPointer_scalar_deleting_dtor_ActiveEffect(Holder* sel
     ActiveEffect* obj = self->object;
     if (obj) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** vt = obj->vtable;
-            ((void(__fastcall*)(ActiveEffect*, int))vt[0])(obj, 1);
+            delete (::ActiveEffect *)obj;
         }
     }
     if (flag & 1) {
@@ -12314,7 +12311,7 @@ extern "C" SpellDispelData* MagicTarget_SpellDispelData_scalar_deleting_dtor(Spe
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->vtable[0];
-            reinterpret_cast<void(*)(ActiveEffect*, int)>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast< ::ActiveEffect*>(ref);
         }
     }
     if (flags & 1) {

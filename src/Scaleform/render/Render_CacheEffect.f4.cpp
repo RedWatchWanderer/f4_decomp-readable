@@ -1076,7 +1076,7 @@ struct Ref {
 struct SortKeyInterface {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* handle);
+    virtual void Release(void* handle);
 };
 
 struct BundleEntry {
@@ -1094,7 +1094,7 @@ struct BundleEntry {
         }
         if (held != 0)
             Scaleform_RefCountNTSImpl_Release(held);
-        releaser->unk10(handle);
+        releaser->Release(handle);
     }
 };
 
@@ -1145,7 +1145,7 @@ struct Ref {
 struct SortKeyInterface {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* handle);
+    virtual void Release(void* handle);
 };
 
 struct BundleEntry {
@@ -1163,7 +1163,7 @@ struct BundleEntry {
         }
         if (held != 0)
             Scaleform_RefCountNTSImpl_Release((Counted*)held);
-        releaser->unk10(handle);
+        releaser->Release(handle);
     }
 };
 
@@ -1214,7 +1214,7 @@ struct Ref {
 struct SortKeyInterface {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* handle);
+    virtual void Release(void* handle);
 };
 
 struct BundleEntry {
@@ -1232,7 +1232,7 @@ struct BundleEntry {
         }
         if (held != 0)
             Scaleform_RefCountNTSImpl_Release((Counted*)held);
-        releaser->unk10(handle);
+        releaser->Release(handle);
     }
 };
 

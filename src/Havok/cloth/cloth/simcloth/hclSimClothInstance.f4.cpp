@@ -406,7 +406,7 @@ public:
     virtual void* BlockAlloc(int n);
     virtual void BlockFree(void* p, int n);
     virtual void* BufAlloc(int& n);
-    virtual void BufFree(void* p, int n);
+    virtual void bufFree(void* p, int n);
 };
 extern char hkContainerHeapAllocator_s_alloc[];
 
@@ -436,7 +436,7 @@ struct HkArray {
     {
         size = 0;
         if (capacityAndFlags >= 0)
-            ((MemoryAllocator*)hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            ((MemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
         data = 0;
         capacityAndFlags = 0x80000000;
     }

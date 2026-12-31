@@ -1055,7 +1055,7 @@ public:
     virtual void CreateInstance(void* owner);
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void SetCollisionFilterInfo(FilterInfo info);
+    virtual bool SetCollisionFilterInfo(FilterInfo info);
 
     FilterInfo bhkNPCollisionObject_GetCollisionFilterInfo();
 };
@@ -1355,7 +1355,7 @@ bool Actor_lambda_c3bf1d01_operator_call(char* self, char* areBipedObject, char*
 namespace ns_Actor_lambda_9a100de1_operator_call {
 struct RefrInteraction
 {
-    virtual void unknown000(int);
+    virtual ~RefrInteraction();
     virtual void QueuedSync();
     virtual void GetTargetActorHandle();
     virtual void QInteractMethod();
@@ -1375,7 +1375,7 @@ int Actor_lambda_9a100de1_operator_call(void* source, Holder* aspInteraction)
     object->InitHavok();
     object = aspInteraction->object;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
-        object->unknown000(1);
+        delete object;
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_9a100de1_operator_call
@@ -10084,7 +10084,7 @@ public:
     virtual void vfn44();
     virtual void vfn45();
     virtual void vfn46();
-    virtual int GetEffectType();
+    virtual int GetType();
 
     unsigned char pad08[0x118 - 8];
     unsigned int uiFlags;
@@ -10110,7 +10110,7 @@ struct FlagRestartMagicShaderForActorFunctor
         if (!apEffect)
             return BSContainer::Continue;
 
-        if (apEffect->GetEffectType() != 10)
+        if (apEffect->GetType() != 10)
             return BSContainer::Continue;
 
         if (static_cast<LocalReferenceEffect*>(apEffect)->GetTargetActor() != pEffectTarget)
@@ -11343,7 +11343,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SetRagdollInWorldCacheValue {
 // Reference-counted object; the count sits right after the vtable pointer.
 struct BSAnimationGraphManager {
-    virtual void Delete(int32_t flags);
+    virtual ~BSAnimationGraphManager();
     long uiRefCount;
 };
 
@@ -11368,7 +11368,7 @@ void IAnimationGraphManagerHolder::ForEachAnimationGraph(void* arFunctor)
     }
     BSAnimationGraphManager* held = spmanager;
     if (held != nullptr && _InterlockedDecrement(&held->uiRefCount) == 0) {
-        held->Delete(1);
+        delete held;
     }
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SetRagdollInWorldCacheValue
@@ -15022,7 +15022,7 @@ class Actor
 {
 public:
 	virtual void V00();
-	virtual void GetActorValue(TESForm* apForm);
+	virtual float GetActorValue(TESForm* apForm);
 };
 
 class VisitorOwner
@@ -16474,7 +16474,7 @@ struct MapTable {
 // src: reasoned name
 class RefCountedObject {
 public:
-    virtual void DeleteThis(uint32_t flags) = 0;
+    virtual ~RefCountedObject();
     volatile long refCount;  // 0x08
 };
 
@@ -16492,7 +16492,7 @@ static inline void AssignRef(RefPointer* slot, RefCountedObject* object)
             _InterlockedIncrement(&object->refCount);
         slot->object = object;
         if (old != NULL && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis(1);
+            delete old;
     }
 }
 

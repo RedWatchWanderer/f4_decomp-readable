@@ -1279,7 +1279,7 @@ public:
     virtual void VirtualFunction048();
     virtual void VirtualFunction049();
     virtual void VirtualFunction050();
-    virtual TESObjectREFR* AsReference();
+    virtual TESObjectREFR* IsReference();
 };
 
 class AIProcess {
@@ -1442,7 +1442,7 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE aeProcessLevel)
         if (oldLevel != aeProcessLevel) {
             if (oldLevel == PROCESS_TYPE_HIGH) {
                 if (currentProcess->GetCurrentRetrieveTarget()) {
-                    TESObjectREFR* target = currentProcess->GetCurrentRetrieveTarget()->AsReference();
+                    TESObjectREFR* target = currentProcess->GetCurrentRetrieveTarget()->IsReference();
                     if (target) {
                         target->extraList->SetExtraFlag(EXTRA_FLAG_2, false);
                     }

@@ -1472,7 +1472,7 @@ void QueuedReference::DoAttach3D()
                     }
                     if ((*(int64_t (**)(TESObjectREFR*))(*(int64_t*)spref.pObject + 0x460))(spref) != 0 && BGSLargeRefData::IsLargeRef(spref) && BGSLargeRefData::ShouldAttachLargeRef(spref)) {
                         int64_t* p3d = (int64_t*)(*(uint64_t (**)(TESObjectREFR*))(*(int64_t*)spref.pObject + 0x460))(spref);
-                        ((::TESObjectREFR *)p3d)->LoadPreviewTransform(nullptr);
+                        ((NiAVObject *)p3d)->SetAppCulled(false);
                     }
                     tes_2->AttachModel(spref, pcell, this, false, 0);
                     spref->PostAttach(bQueuedAnimations);
@@ -3864,7 +3864,7 @@ struct BSAutoWriteLock
 class QueuedReference
 {
 public:
-    virtual void Destroy(uint32_t a_flags);
+    virtual ~QueuedReference();
 
     uint64_t iKey;
     uint64_t pLeft;
@@ -3885,7 +3885,7 @@ struct ObjectPtr
     {
         QueuedReference* old = ptr;
         if (old && _InterlockedDecrement(&old->iRefCount) == 0)
-            old->Destroy(1);
+            delete old;
     }
 
     QueuedReference* ptr;

@@ -986,7 +986,7 @@ struct IVirtualMachine
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void* vf60(void*, int, int);
+    virtual void PostCachedErrorToLogger(void*, int, int);
 };
 
 struct IObjectHandlePolicy
@@ -1039,7 +1039,7 @@ void GameScript_st_Debug_StopStackRootProfiling(IVirtualMachine* apVM, int auiSt
         tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         tmp.m8 = "Script profiling is disabled - profiling request ignored";
         BSFixedString_ctor(tmp2);
-        apVM->vf60(&tmp, auiStackID, 1);
+        apVM->PostCachedErrorToLogger(&tmp, auiStackID, 1);
         BSFixedString_dtor(tmp2);
         BSScript_ICachedErrorMessage_dtor(&tmp);
     }
@@ -1273,7 +1273,7 @@ struct IVirtualMachine
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void* PostCachedErrorToLogger(void*, int, uint32_t);
+    virtual void PostCachedErrorToLogger(void*, int, uint32_t);
 };
 
 struct StackObj20
@@ -4578,7 +4578,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

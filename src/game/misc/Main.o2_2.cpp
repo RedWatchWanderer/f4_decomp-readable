@@ -59,6 +59,7 @@
 #include "enums/WARNING_TYPES.h"
 #include "types/BSSaveDataSystemUtility.h"
 #include "types/ImageSpaceManager.h"
+#include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "types/IMovementMotionDrivenControl.h"
 #include "types/SceneGraph.h"
@@ -262,7 +263,7 @@ struct NiObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
 };
 
 struct ProviderList {
@@ -377,7 +378,7 @@ void Main::InitTES(NiNode* pScene)
     SceneNode* node = (SceneNode*)list;
     if (node) {
         NiObject* child = list->count > 0 ? list->entries[0] : 0;
-        node = child ? (SceneNode*)child->unk20() : 0;
+        node = child ? (SceneNode*)child->IsNode() : 0;
     }
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2315,7 +2316,7 @@ class BSGameDataSystemUtility
 public:
     virtual void Unk000();
     virtual void DoMessage();
-    virtual void SetEnabled(bool enabled); // 0x10
+    virtual void FindAndRegisterDLC(bool enabled); // 0x10
 };
 
 struct Main_InstallNewDLC_Other;
@@ -2326,7 +2327,7 @@ void TESDataHandler_AddDownloadedContentToFileList(Main_InstallNewDLC_Other* oth
 // Reasoned: enables the manager, then refreshes the other singleton.
 void Main_InstallNewDLC()
 {
-    BSGameDataSystemUtility_QInstance()->SetEnabled(true);
+    BSGameDataSystemUtility_QInstance()->FindAndRegisterDLC(true);
     TESDataHandler_AddDownloadedContentToFileList(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 }
 }   // namespace ns_Main_InstallNewDLC
@@ -4168,12 +4169,7 @@ extern "C" void* BSTSingletonSDMOpStaticBuffer_Create_PlayerRegionState(Cls* aAr
     void* rcx = aArg1->unk00;
     if (rcx != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return rbx;
 }
@@ -5712,7 +5708,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Add(void* setting) = 0;
+    virtual void Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_RegSettingCollection_pCollection;
@@ -9652,7 +9648,7 @@ struct Object3
 {
     virtual void unk0();
     virtual void RegisterInterface();
-    virtual void* unk10();
+    virtual void SetMotionDriven();
 };
 
 struct NiRefObject
@@ -9690,7 +9686,7 @@ bool PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor
         {
             MovementControllerNPC_OnMoveToHigh(value4);
             Object3* sub = (Object3*)&value4->m128;
-            sub->unk10();
+            sub->SetMotionDriven();
             if (_InterlockedDecrement((long*)&value4->uiRefCount) == 0)
             {
                 value4->unk0(-1 + 2);

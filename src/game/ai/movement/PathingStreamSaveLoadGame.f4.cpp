@@ -166,7 +166,7 @@ class IMovementPlayIdleResult {
 public:
     virtual ~IMovementPlayIdleResult();
     virtual void GetResult() = 0;
-    virtual unsigned IncRef() = 0;
+    virtual void SelectIdleResultIncRef() = 0;
     virtual unsigned SelectIdleResultDecRef() = 0;
 };
 
@@ -177,7 +177,7 @@ class BSTSmartPointer {
 public:
     BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr) {
         if (other.pPtr)
-            other.pPtr->IncRef();
+            other.pPtr->SelectIdleResultIncRef();
     }
     ~BSTSmartPointer() {
         T* previous = pPtr;
@@ -769,7 +769,7 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void DoWrite(unsigned int auiValue);   // src: reasoned name (writes the 4-byte identifier of the object)
+    virtual bool DoWrite(unsigned int auiValue);   // src: reasoned name (writes the 4-byte identifier of the object)
 };
 
 template <class T, unsigned int N>
@@ -932,7 +932,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void DoWrite(uint32_t auiValue);    // slot 0x20 (name guessed)
+    virtual bool DoWrite(uint32_t auiValue);    // slot 0x20 (name guessed)
 };
 
 template <class T, class RefCount, int N>
@@ -1062,7 +1062,7 @@ public:
     virtual void v08();
     virtual void v10();
     virtual void v18();
-    virtual void DoWrite(uint32_t a);
+    virtual bool DoWrite(uint32_t a);
 };
 
 template <class K, class V>

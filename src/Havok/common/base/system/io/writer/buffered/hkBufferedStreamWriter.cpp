@@ -379,7 +379,7 @@ struct VirtualSource
     virtual void unk30() = 0;
     virtual void unk38() = 0;
     virtual void unk40() = 0;
-    virtual int32_t unk48() = 0;
+    virtual int32_t tell() = 0;
 };
 
 struct Owner
@@ -395,7 +395,7 @@ int32_t hkBufferedStreamWriter_tell(Owner* owner)
 {
     int32_t delta;
     if (owner->source != 0) {
-        delta = owner->source->unk48();
+        delta = owner->source->tell();
         if (delta < 0)
             return -1;
     } else {
@@ -478,7 +478,7 @@ extern "C" void hkBufferedStreamWriter_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -492,7 +492,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

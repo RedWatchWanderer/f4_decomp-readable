@@ -394,7 +394,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual bool CheckAim(const NiPoint3& arLocation);  // +0x48
+    virtual bool CheckLocation(const NiPoint3& arLocation);  // +0x48
 
     bool QFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
 
@@ -555,7 +555,7 @@ void CombatBehaviorContextFindAttackLocation::Enter()
             return;
         }
     }
-    if (!pcombatState->bAttackLocationFound && pactiveAimController->CheckAim(spattacker->GetPosition())) {
+    if (!pcombatState->bAttackLocationFound && pactiveAimController->CheckLocation(spattacker->GetPosition())) {
         pController->pCombatBlackboard->Set<AITimeStamp>(FindAttackLocationFailedTimeStampKey, AITimeStamp(AITimer_fTimer));
         Fail();
     }

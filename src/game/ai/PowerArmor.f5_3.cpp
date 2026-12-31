@@ -56,13 +56,13 @@ class ActorValueOwner {
     virtual void v0();
     virtual void GetActorValue();
     virtual void GetPermanentActorValue();
-    virtual float GetValue(const ActorValueInfo &arInfo);
+    virtual float GetBaseActorValue(const ActorValueInfo &arInfo);
     virtual void SetBaseActorValue();
     virtual void ModBaseActorValue();
-    virtual void ModifyValue(int aeModifier, const ActorValueInfo &arInfo, float afDelta);
+    virtual void ModActorValue(int aeModifier, const ActorValueInfo &arInfo, float afDelta);
     virtual void GetModifier();
     virtual void RestoreActorValue();
-    virtual void SetBaseValue(const ActorValueInfo &arInfo, float afValue);
+    virtual void SetActorValue(const ActorValueInfo &arInfo, float afValue);
 };
 
 template <unsigned Bytes> class BSTSmallArrayHeapAllocator {
@@ -268,7 +268,7 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
     if (!apActor)
         return;
     const ActorValueInfo &battery = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
-    float current = apActor->avOwner.GetValue(battery);
+    float current = apActor->avOwner.GetBaseActorValue(battery);
     bool bUpdate = false;
     float fbatteryVal = afOriginalValue + afDelta;
     if (afOriginalValue >= 0.0f && fbatteryVal <= 0.01f && current > 0.0f) {
@@ -287,11 +287,11 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
                 Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo);
                 float base = PowerArmor_fNewBatteryCapacity_uValue_str;
                 const ActorValueInfo &setInfo = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
-                apActor->avOwner.SetBaseValue(setInfo, base);
+                apActor->avOwner.SetActorValue(setInfo, base);
                 if (healthPerc >= 0.0f) {
                     float full = PowerArmor_fNewBatteryCapacity_uValue_str;
                     const ActorValueInfo &modInfo = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
-                    apActor->avOwner.ModifyValue(2, modInfo, full * healthPerc - full);
+                    apActor->avOwner.ModActorValue(2, modInfo, full * healthPerc - full);
                 }
                 if (apActor == TESObjectREFR_pPlayerRefr) {
                     PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(item->object), 0, 0, 2);

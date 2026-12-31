@@ -138,7 +138,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface_3e {
 public:

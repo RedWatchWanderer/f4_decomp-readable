@@ -2405,7 +2405,7 @@ namespace Scaleform
 			virtual void V35();
 			virtual void V36();
 			virtual void V37();
-			virtual void ProcessLoadBinary(LoadQueueEntry* pEntry, LoadStates* pls, const ArrayPOD<UByte>& data, UPInt fileLen,
+			virtual void ProcessLoadBinaryMT(LoadQueueEntry* pEntry, LoadStates* pls, const ArrayPOD<UByte>& data, UPInt fileLen,
 				bool succeeded);
 		};
 
@@ -2471,7 +2471,7 @@ namespace Scaleform
 				return true;
 			if (!btaskDone)
 				return false;
-			pMovieImpl->pASMovieRoot->ProcessLoadBinary(pQueueEntry, pLoadStates.pObject, data, fileLen, succeeded);
+			pMovieImpl->pASMovieRoot->ProcessLoadBinaryMT(pQueueEntry, pLoadStates.pObject, data, fileLen, succeeded);
 			return true;
 		}
 	}

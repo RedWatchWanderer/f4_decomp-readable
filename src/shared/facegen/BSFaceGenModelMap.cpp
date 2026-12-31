@@ -24,7 +24,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSReadWriteLock.h"
 #include "shared/RefObject.h"
-#include "types/BSFaceGenModel.h"
+#include "NiRefObject.h"
 
 // @f4 0x14067fe20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModelMap_lambda_3917b636_operator_call {
@@ -651,7 +651,7 @@ uint64_t BSFixedString_dtor(uint64_t);
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 uint64_t BSTScatterTableEntry_dtor_BSFaceGenModelMap(uint64_t self)
@@ -665,7 +665,7 @@ uint64_t BSTScatterTableEntry_dtor_BSFaceGenModelMap(uint64_t self)
     if (atomicValue3 != 0) {
         return BSFixedString_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value2)->Invoke();
+    reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     return BSFixedString_dtor(self);
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSFaceGenModelMap
@@ -699,7 +699,7 @@ struct NiPointer {
     {
         NiRefObject* old = object;
         if (old != 0) {
-            reinterpret_cast<BSFaceGenModel*>(old)->DecRefCount();
+            reinterpret_cast< ::NiRefObject*>(old)->DecRefCount();
         }
     }
 };

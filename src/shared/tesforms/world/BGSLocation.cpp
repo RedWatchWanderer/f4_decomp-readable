@@ -467,7 +467,7 @@ class Matcher
 {
 public:
     virtual ~Matcher();
-    virtual bool Matches(MatchKey* key, void* context);
+    virtual bool HasKeyword(MatchKey* key, void* context);
 };
 
 // Node of a singly linked chain of matchers.
@@ -487,7 +487,7 @@ MatcherNode* BGSLocation_FindLocationWithKeyword(MatcherNode* node, MatchKey* ke
         bool bfound = false;
         while (node && !bfound)
         {
-            if (!node->matcher.Matches(key, 0))
+            if (!node->matcher.HasKeyword(key, 0))
                 node = node->next;
             else
                 bfound = true;
@@ -3400,7 +3400,6 @@ bool Lambda::BGSLocation_lambda_05377137_operator_call(uint64_t apType)
 
 // @f4 0x140382860  shared/tesforms/world/BGSLocation.cpp:1045
 namespace ns_BGSLocation_lambda_6abf1cb5_operator_call {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern uint64_t pSaveLoadGame;
 uint64_t TESForm_GetFormByNumericID(uint64_t);
@@ -3421,7 +3420,7 @@ uint64_t BGSLocation_lambda_6abf1cb5_operator_call(int64_t *self,uint32_t auiRef
       return BSContainer::Continue;
     }
   }
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*formByNumericID + 0x198)))((uint64_t)(formByNumericID));
+  value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESForm*>(formByNumericID)->IsReference());
   if (value2 != 0) {
     BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(*(uint64_t *)(*self + 0x78)));
   }
@@ -5240,7 +5239,7 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual void* unk198();
+    virtual void* IsReference();
 };
 
 struct Holder
@@ -5271,7 +5270,7 @@ int BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_6abf1cb5(IdArray*
             if (object == 0)
                 continue;
         }
-        if (object->unk198() == 0)
+        if (object->IsReference() == 0)
             continue;
         BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, object, (*functor)->item);
     }

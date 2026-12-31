@@ -1733,7 +1733,7 @@ public:
     virtual void Unk079();
     virtual void Unk07A();
     virtual void Unk07B();
-    virtual void* GetValue(int32_t which); // 0x3e0
+    virtual void* GetMagicCaster(int32_t which); // 0x3e0
 };
 
 class MagicCaster_GetMagicCasterByNumericID_Holder
@@ -1803,7 +1803,7 @@ void* MagicCaster_GetMagicCasterByNumericID()
     {
         MagicCaster_GetMagicCasterByNumericID_Target* target = pform->IsReference();
         if (target)
-            return target->GetValue(4);
+            return target->GetMagicCaster(4);
     }
     return NULL;
 }
@@ -4887,7 +4887,7 @@ class MagicItem
 {
 public:
     // Slot 109.
-    float GetFixedCastDuration() const { return (*reinterpret_cast<float (***)(const MagicItem*)>(const_cast<MagicItem*>(this)))[109](this); }
+    float GetFixedCastDuration() const { return ((::MagicItem *)this)->GetFixedCastDuration(); }
     bool UsesFixedCastDuration(float* apfCastDurationOut) const;
 };
 

@@ -429,7 +429,7 @@ public:
     virtual void IsAirborne();
     virtual void GetHeight();
     virtual void SetRadius();
-    virtual void* GetHandlerKey();  // 23
+    virtual void* QType();  // 23
 };
 
 // An object handed back to the procedure handler registry: slot 5 (vtable offset 0x28) gives its key.
@@ -440,7 +440,7 @@ public:
     virtual void RecycleChildren();
     virtual void GetDialogueTopicSelection();
     virtual void GetHoldPositionLocation();
-    virtual void* GetHandlerKey();  // 5
+    virtual void* QType();  // 5
 };
 
 // A handler: slot 2 releases an object.
@@ -545,7 +545,7 @@ void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* 
     }
     IProcedureTreeExecState* procedureObject = state->pProcedureExecState;
     if (procedureObject) {
-        SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), procedureObject->GetHandlerKey());
+        SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), procedureObject->QType());
         if (handler) {
             handler->Release(procedureObject);
         }
@@ -553,7 +553,7 @@ void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* 
     IAIWorldLocation* object = state->pLocation;
     state->pProcedureExecState = NULL;
     if (object) {
-        SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->GetHandlerKey());
+        SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->QType());
         if (handler) {
             handler->Release(object);
         }
@@ -697,7 +697,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator();
     virtual T* CreateObject() const;
-    virtual void DestroyObject(T* apObject) const;
+    virtual void Destroy(T* apObject) const;
 };
 
 struct FactoryEntry
@@ -863,7 +863,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
             const BSFixedString& name = old->GetTypeName();
             IBSTCreator<IProcedureTreeExecState>* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
             if (creator)
-                creator->DestroyObject(old);
+                creator->Destroy(old);
         }
         pProcedureExecState = 0;
     }
@@ -1235,7 +1235,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -1456,7 +1456,7 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer,
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     apSaveGameBuffer->Write(fMinWanderDist);
     apSaveGameBuffer->Write(bReservationWasStolen);
     apSaveGameBuffer->Write(bSceneFiller);

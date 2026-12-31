@@ -772,7 +772,7 @@ struct MemoryHeap
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* value) = 0;
+    virtual void Free(void* value) = 0;
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
@@ -863,19 +863,19 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
                         --node->unk30;
                         void* value = element->unk00;
                         if (value)
-                            node->unk10->unk60(value);
+                            node->unk10->Free(value);
                         --element;
                     } while (node->unk30 != zero);
 
                     MemoryHeap* disposer = node->unk10;
                     --node->unk30;
-                    disposer->unk60(node->unk20);
+                    disposer->Free(node->unk20);
                 }
 
                 node->unk28 = zero;
                 node->unk20 = reinterpret_cast<Element*>(static_cast<uintptr_t>(zero));
                 node->unk30 = zero;
-                (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(node);
+                (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(node);
             } while (head->unk08 != head);
         }
     }
@@ -895,7 +895,7 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
                     nextLink->unk18 = node->unk18;
                 if (node->unk18)
                     node->unk18->unk20 = node->unk20;
-                (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(node);
+                (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(node);
             } while (head->unk08 != head);
         }
     }
@@ -5516,7 +5516,7 @@ struct EntryData
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void* Destroy();
+    virtual void Destroy();
 };
 
 struct MemoryHeap
@@ -5533,7 +5533,7 @@ struct MemoryHeap
     virtual void vf10();
     virtual void vf9();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Entry
@@ -5588,7 +5588,7 @@ Entry* Context::createEntryHelper(EntryData* pdata)
     if (!result)
     {
         pdata->Destroy();
-        Scaleform_Memory_pGlobalHeap->vf12(pdata);
+        Scaleform_Memory_pGlobalHeap->Free(pdata);
         return 0;
     }
     (&result->m0)[0] = (Scaleform_Render_ContextImpl_Snapshot_AddChangeItem((mc8), result, 0x80000000));

@@ -17,32 +17,32 @@
 class DispatchInterface142563220_1a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface142563220_28 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface142563220_36 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface142563220_44 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface142563220_52 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface142563220_60 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface142563220_78 {
 public:
@@ -72,32 +72,32 @@ uint64_t VelocityObstacle_MovingSphere_Write(uint64_t self, uint64_t arStream)
 class DispatchInterface1425632b0_19 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_26 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_33 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_40 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_4d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_5a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface1425632b0_71 {
 public:
@@ -698,7 +698,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(uint32_t value);
 };
 
 // Runs VelocityObstacle_Polygon_Write for the object and the target, then hands the object's 32-bit value at +0xA0 to the target's
@@ -716,7 +716,7 @@ struct Stream {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(uint32_t* value);
 };
 
 void VelocityObstacle_Polygon_Read(void* object, Stream* stream);
@@ -948,14 +948,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_VelocityObstacle_ObstaclePolygon_VO_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

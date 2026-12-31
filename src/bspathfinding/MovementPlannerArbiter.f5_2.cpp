@@ -206,7 +206,7 @@ public:
 class IMovementAgentDataTracker {
 public:
   virtual void vf0();
-  virtual void Track(IMovementPlannerAgent *apAgent,
+  virtual void TrackAgentData(IMovementPlannerAgent *apAgent,
                      MovementPlannerAgentReturnDataSmallDelta &arReturnData);
 };
 class IMovementQueryPathFollowing {
@@ -218,14 +218,14 @@ public:
   virtual void FindClosestPointOnPath(); virtual void GetDistanceToParameter(); virtual void GetDistanceToStoppingPoint(); virtual void GetStoppingPoint();
   virtual void GetNextAction(); virtual void GetNumNodesRemaining(); virtual void GetNextNode(); virtual void GetLastNode();
   virtual void GetLastNodeIndex(); virtual void IterateOverNextNodes();
-  virtual bool GetCurrentPathDirection(NiPoint3 &arTangent);
+  virtual bool GetPathTangent(NiPoint3 &arTangent);
 };
 struct InterfaceID { char id; };
 extern InterfaceID IMovementQueryPathFollowing_TypeString;
 class IMovementControllerRegisterInterface {
 public:
   virtual void vf0(); virtual void RegisterInterface(); virtual void vf2();
-  virtual IMovementQueryPathFollowing *QueryInterface(const InterfaceID &arID);
+  virtual IMovementQueryPathFollowing *GetInterface(const InterfaceID &arID);
 };
 
 // The three calls use slots 4, 19 and 22, whose argument types are absent from the interface.
@@ -286,7 +286,7 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       returnData.Add(arRetUpdateData);
       IMovementPlannerAgent *agent = static_cast<IMovementPlannerAgent **>(pAgentsA.data)[i];
       agent->UpdateSmallDelta(arUpdateData, returnData[i]);
-      pDataTracker->Track(agent, returnData[i]);
+      pDataTracker->TrackAgentData(agent, returnData[i]);
       const WeightedModifier<MovementVector> &translation = returnData[i].Translation;
       if (translation.fWeight != 0.0f) {
         NiPoint3 vec;
@@ -322,9 +322,9 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       if (Queries(pMovementState).IsPathFollowing(pMovementState)) {
         MovementVector pathVector = arRetUpdateData.Translation;
         if (pRegisterInterface) {
-          IMovementQueryPathFollowing *pqueryPath = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+          IMovementQueryPathFollowing *pqueryPath = pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
           NiPoint3A pathTangent;
-          if (pqueryPath && pqueryPath->GetCurrentPathDirection(pathTangent))
+          if (pqueryPath && pqueryPath->GetPathTangent(pathTangent))
             ComputeEulerAngles(pathTangent, pathVector.Angle);
         }
         ModifyTranslationForObstacles(arRetUpdateData, pathVector);

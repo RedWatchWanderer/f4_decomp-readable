@@ -389,7 +389,7 @@ public:
     virtual void Unk2B();
     virtual void Unk2C();
     virtual void Unk2D();
-    virtual void IsBoolValueSupported();  // 170
+    virtual bool IsBoolValueSupported();  // 170
 };
 
 struct Object_141c316a0 {

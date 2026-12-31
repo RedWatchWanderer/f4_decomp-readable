@@ -317,7 +317,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t t11;
     t0 = *(uint64_t*)(arAssignFrom + 0x10);
     if ((*(uint64_t*)(self + 0x10) != (uint64_t)0)) {
-        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10))))(*(uint64_t*)(self + 0x10), 1);
+        delete (BGSObjectInstanceExtra *)(*(uint64_t*)(self + 0x10));
         *(uint64_t*)(self + 0x10) = (uint64_t)0;
     }
     if ((t0 != (uint64_t)0)) {
@@ -342,7 +342,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         }
         *(uint64_t*)(self + 0x30) = v1;
         if ((t2 != (uint64_t)0)) {
-            ((NiAVObject *)t2)->DecRefCount();
+            ((NiRefObject *)t2)->DecRefCount();
         }
     }
     t5 = *(uint64_t*)(arAssignFrom + 0x40);
@@ -358,7 +358,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         if ((t6 != (uint64_t)0)) {
             interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x10));
             if ((interlockedDecrement2 == 0)) {
-                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t6)))(t6, 1);
+                delete (WeaponAnimationGraphManagerHolder *)t6;
             }
         }
     }
@@ -373,7 +373,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         }
         *(uint64_t*)(self + 0x48) = v3;
         if ((t8 != (uint64_t)0)) {
-            ((ModelReferenceEffect *)t8)->DecRefCount();
+            ((NiRefObject *)t8)->DecRefCount();
         }
     }
     *(uint8_t*)(self + 0x50) = (uint8_t)*(uint8_t*)(arAssignFrom + 0x50);
@@ -2955,7 +2955,7 @@ struct bhkNPCollisionObject {
     virtual void CreateInstance(void* value);   // +0x168
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void SetCollisionFilterInfo(uint32_t value);   // +0x180
+    virtual bool SetCollisionFilterInfo(uint32_t value);   // +0x180
 };
 
 struct Record {
@@ -5135,7 +5135,7 @@ void OwnedController_dtor(OwnedController* apThis)
 namespace ns_BSTSmartPointer_operator_assign_BipedAnim {
 struct WeaponAnimationGraphManagerHolder
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~WeaponAnimationGraphManagerHolder();
     uint8_t unknown008[0x8];
     long uiRefCount;
 };
@@ -5157,7 +5157,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BipedAnim(RefPointerSlot* target
         if (oldPointer != NULL)
         {
             if (_InterlockedDecrement(&oldPointer->uiRefCount) == 0)
-                oldPointer->unknown000(1);
+                delete oldPointer;
         }
     }
     return target;
@@ -5490,7 +5490,7 @@ static inline void HeapFree(void* ptr) {
 void* OwnedController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[3]);
     if (ref != nullptr) {
-        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     ReferenceEffectController_dtor(self);
     if (flags & 1) {

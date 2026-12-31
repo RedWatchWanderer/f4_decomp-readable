@@ -706,7 +706,7 @@ namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_LoadGame {
 struct BSPathingStreamRead
 {
     virtual void vf0();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -717,7 +717,7 @@ struct BSPathingStreamRead
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void DoReadNumericID(void* value);
+    virtual bool DoReadNumericID(void* value);
 };
 
 namespace

@@ -54,7 +54,7 @@ public:
     virtual void Unk09();
     virtual void Unk10();
     virtual void Unk11();
-    virtual SpellItem& GetObjectForHandle(int aeType, unsigned __int64 auiHandle) const;
+    virtual SpellItem& GetForm(int aeType, unsigned __int64 auiHandle) const;
 };
 
 template <class T>
@@ -108,7 +108,7 @@ SpellItem& BSScript::TypeTraits<SpellItem&>::ExtractFromVariable(BSScript::Varia
     unsigned __int64 uiHandle = pObject2->GetHandle();
     if (!BSScript_Object_pHandlePolicy->IsHandleLoaded(uiHandle)) goto fail1;
 
-    return BSScript_Object_pHandlePolicy->GetObjectForHandle(0x19, uiHandle);
+    return BSScript_Object_pHandlePolicy->GetForm(0x19, uiHandle);
 
 fail1:
     return BSScript_TypeTraits_SpellItem_ExtractFromVariable_kinvalidValue;

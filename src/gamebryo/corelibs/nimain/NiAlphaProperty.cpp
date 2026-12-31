@@ -133,7 +133,7 @@ public:
     uint8_t testRef;      // 2A
 };
 
-// src: modding community (NiBinaryStream: Read is slot 5 and returns the bytes read; the count read so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5 and returns the bytes read; the count read so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();

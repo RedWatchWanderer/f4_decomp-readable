@@ -1127,7 +1127,7 @@ namespace ns_FaderData_Init {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct IFadeDoneCallback
 {
-    virtual void DeleteThis(uint32_t free); // slot 0
+    virtual ~IFadeDoneCallback(); // slot 0
 
     volatile long refCount; // 0x08
 };
@@ -1157,7 +1157,7 @@ void FaderData::FaderData_Init()
     {
         spCallback = NULL;
         if (_InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis(1);
+            delete old;
     }
     unk20 = NULL;
     fFadeDurationSecs = 1.0f;

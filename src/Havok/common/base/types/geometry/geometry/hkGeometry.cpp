@@ -183,8 +183,8 @@ public:
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual void* unk18(uint32_t* size);
-    virtual void unk20(void* block, uint32_t size);
+    virtual void* bufAlloc(uint32_t* size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Item {
@@ -214,10 +214,10 @@ ItemList* hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_operator_assign(I
 
     if ((int)used < (int)source->size) {
         if ((int)capacity >= 0)
-            GlobalAllocator()->unk20(dest->data, used * 16);
+            GlobalAllocator()->bufFree(dest->data, used * 16);
 
         uint32_t allocSize = source->size * 16;
-        dest->data = (Item*)GlobalAllocator()->unk18(&allocSize);
+        dest->data = (Item*)GlobalAllocator()->bufAlloc(&allocSize);
         dest->capacity = (int)allocSize / 16;
     }
 

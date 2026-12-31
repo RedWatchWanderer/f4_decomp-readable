@@ -2156,7 +2156,7 @@ namespace Scaleform
             virtual void vf58();
             virtual void vf60();
             virtual void vf68();
-            virtual void ImageUpdated();
+            virtual bool Unmap();
         };
 
         enum ImageFormat
@@ -2306,7 +2306,7 @@ namespace Scaleform
                 Lock::Locker lock(&pQueue->QueueLock);
                 if ((DrawableImageState & (DIState_CPUDirty | DIState_GPUDirty)) && pTexture)
                 {
-                    pTexture->ImageUpdated();
+                    pTexture->Unmap();
                     DrawableImageState &= ~(DIState_CPUDirty | DIState_GPUDirty);
                 }
             }

@@ -9,7 +9,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "types/BSLightingShaderPropertyUShortController.h"
-#include "types/NiInterpolator.h"
+#include "NiRefObject.h"
 
 // @f4 0x1428c4ef0  bsshader/BSLightingShaderPropertyUShortController.cpp:23
 namespace ns_BSLightingShaderPropertyUShortController_CreateClone {
@@ -500,7 +500,7 @@ static inline void HeapFree(void* ptr) {
 void* BSLightingShaderPropertyUShortController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[9]);
     if (ref != nullptr) {
-        reinterpret_cast<NiInterpolator*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     NiTimeController_dtor(self);
     if (flags & 1) {

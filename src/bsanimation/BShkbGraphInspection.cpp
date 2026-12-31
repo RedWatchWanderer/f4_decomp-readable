@@ -330,15 +330,15 @@ public:
   virtual void slot1();
   virtual void getClassType();
   virtual void deleteThisReferencedObject();
-  virtual int internalToExternal(int) const;
-  virtual int externalToInternal(int) const;
+  virtual int getExternal(int) const;
+  virtual int getInternal(int) const;
   static __forceinline int translate(const hkbSymbolIdMap *from,
                                      const hkbSymbolIdMap *to,
                                      int index) throw() {
     if (from == to)
       return index;
-    int external = !from ? index : from->internalToExternal(index);
-    return !to ? external : to->externalToInternal(external);
+    int external = !from ? index : from->getExternal(index);
+    return !to ? external : to->getInternal(external);
   }
 };
 class hkbVariableInfo;

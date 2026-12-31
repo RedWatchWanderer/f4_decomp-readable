@@ -630,7 +630,7 @@ void PathingTable::BSTScatterTableBase_ForEachImpl_LatentPathingCallback<GameScr
 namespace ns_BSTScatterTableKernel_GetAt_LatentPathingCallback {
 struct IVirtualMachine
 {
-    virtual void Release(int flags) = 0;
+    virtual ~IVirtualMachine();
 
     long uiRefCount;
 };
@@ -695,7 +695,7 @@ bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* apTab
                 _InterlockedIncrement(&incoming->uiRefCount);
             aValue->object = incoming;
             if (previous != nullptr && _InterlockedDecrement(&previous->uiRefCount) == 0)
-                previous->Release(1);
+                delete previous;
         }
     }
     return result;

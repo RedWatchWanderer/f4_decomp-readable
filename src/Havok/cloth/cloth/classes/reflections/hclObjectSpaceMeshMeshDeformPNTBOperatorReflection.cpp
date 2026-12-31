@@ -133,7 +133,7 @@ class hkMemoryAllocator
 public:
     virtual void Slot00();
     virtual void blockAlloc();
-    virtual void Handle(Block* block, uint32_t tag);
+    virtual void blockFree(Block* block, uint32_t tag);
 };
 
 // Thread-local context: handler at 0x58.
@@ -156,7 +156,7 @@ void hclObjectSpaceMeshMeshDeformPNTBOperator_operator_delete(Block* p, uint64_t
     if (p->tag != 0xffff)
         nbytes = p->tag;
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->handler->Handle(p, static_cast<uint32_t>(nbytes));
+    context->handler->blockFree(p, static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_operator_delete
 

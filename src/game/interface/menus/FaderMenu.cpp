@@ -26,12 +26,12 @@ uint64_t GameMenuBase_dtor(uint64_t);
 class DispatchInterface_89 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_89();
 };
 class BSGFxShaderFXTarget {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSGFxShaderFXTarget();
 };
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -40,7 +40,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_5d {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_5d();
 };
 class IFadeDoneCallback {
 public:
@@ -73,18 +73,18 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
         const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value));
         if (!(atomicValue791 != 0)) {
             const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value671);
-            reinterpret_cast<DispatchInterface_5d*>(value671)->Invoke(1);
+            delete reinterpret_cast<DispatchInterface_5d*>(value671);
         }
     }
     const uint64_t value951 = typed1->LoadingIcon;
     if (!(value951 == 0)) {
         const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<BSGFxShaderFXTarget*>(value951)->Invoke(1);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value951);
     }
     const uint64_t value1171 = typed1->FadeRect_mc;
     if (!(value1171 == 0)) {
         const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(value1171);
-        reinterpret_cast<DispatchInterface_89*>(value1171)->Invoke(1);
+        delete reinterpret_cast<DispatchInterface_89*>(value1171);
     }
     return GameMenuBase_dtor(reinterpret_cast<uintptr_t>(typed1));
 }
@@ -672,7 +672,7 @@ EventSource::~EventSource()
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IFadeDoneCallback {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IFadeDoneCallback();
     long uiRefCount;  // 08
 };
 
@@ -697,7 +697,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const Smar
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

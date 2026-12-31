@@ -144,7 +144,7 @@ namespace ns_HandlerCreationMissPolicy_OnMiss {
 
 struct CreatedObject
 {
-    virtual void DeleteThis(unsigned int a_flags);
+    virtual ~CreatedObject();
 
     long refCount;
 };
@@ -160,7 +160,7 @@ struct CreatedPtr
             }
             ptr = a_rhs;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                old->DeleteThis(1);
+                delete old;
             }
         }
         return *this;
@@ -998,7 +998,7 @@ uint64_t BSFixedString_dtor(uint64_t);
 class DispatchInterface_20 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_20();
 };
 
 uint64_t BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor(uint64_t self)
@@ -1011,7 +1011,7 @@ uint64_t BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor(uint64_t self)
     if (atomicValue2 != 0) {
         return BSFixedString_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_20*>(value1)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_20*>(value1);
     return BSFixedString_dtor(self);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor
@@ -1022,7 +1022,7 @@ extern "C" long _InterlockedDecrement(long* value);
 
 struct RefCounted
 {
-    virtual void unknown000(int value);
+    virtual ~RefCounted();
     long refCount;
 };
 
@@ -1040,7 +1040,7 @@ void BSTScatterTableEntry_dtor_IHandlerFunctor(Owner* object)
     object->unknown010 = 0;
     RefCounted* refCounted = object->refCounted;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
-        refCounted->unknown000(1);
+        delete refCounted;
     BSFixedString_dtor(object);
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_IHandlerFunctor
@@ -1049,7 +1049,7 @@ void BSTScatterTableEntry_dtor_IHandlerFunctor(Owner* object)
 namespace ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem {
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -1062,7 +1062,7 @@ RefCounted** BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem(RefCoun
 			_InterlockedIncrement(&apRhs->iRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -1072,7 +1072,7 @@ RefCounted** BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem(RefCoun
 namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem {
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -1085,7 +1085,7 @@ RefCounted** BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem(Re
 			_InterlockedIncrement(&apRhs->iRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

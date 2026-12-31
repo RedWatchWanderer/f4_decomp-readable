@@ -2882,7 +2882,7 @@ public:
 class DispatchInterface_1f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void EquippedWeapon_dtor(uint64_t self)
@@ -2892,7 +2892,7 @@ void EquippedWeapon_dtor(uint64_t self)
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue221 != 0)) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_1f*>(value131)->Invoke();
+            reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x8);

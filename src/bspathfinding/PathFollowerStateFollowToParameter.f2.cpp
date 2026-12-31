@@ -97,7 +97,7 @@ struct IMovementControllerRegisterInterface {
   virtual void vf0();
   virtual void RegisterInterface();
   virtual void vf2();
-  virtual IMovementSelectIdle *Query(const void *apType);
+  virtual IMovementSelectIdle *GetInterface(const void *apType);
 };
 
 struct PathPoints {
@@ -314,7 +314,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       }
       status = PFSR_CONTINUE;
       if (spAnimationAtEndParameter && arData.pContext) {
-        IMovementSelectIdle *query = arData.pContext->Query(IMovementSelectIdle_TypeString);
+        IMovementSelectIdle *query = arData.pContext->GetInterface(IMovementSelectIdle_TypeString);
         if (query) {
           float speed = IMovementState_DenormalizeSpeed(arData.pState, fsyncSpeedSpeedC);
           union {

@@ -38,6 +38,7 @@
 #include "types/CombatGroup.h"
 #include "types/LOADED_REF_DATA.h"
 #include "enums/BUMP_TYPE.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x140e3bf70  game/ai/AIProcess_High.cpp:7154
 struct Node
@@ -1000,11 +1001,9 @@ extern "C" void CalcRandomIdleChatterTime(Cls* self)
     void* b = BSTSingletonImplicit_ActorValue_QInstance();
     void* maxInfo = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0xf0);
 
-    void** vtbl = *reinterpret_cast<void***>(self->unk58);
-    float xmm7 = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(self->unk58, rdi);
+    float xmm7 = reinterpret_cast<ActorValueOwner*>(self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(rdi));
 
-    void** vtbl2 = *reinterpret_cast<void***>(self->unk58);
-    float fmax = reinterpret_cast<float(*)(void*, void*)>(vtbl2[1])(self->unk58, maxInfo);
+    float fmax = reinterpret_cast<ActorValueOwner*>(self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(maxInfo));
 
     __m128 zero = _mm_setzero_ps();
 

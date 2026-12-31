@@ -2458,7 +2458,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -2471,7 +2471,7 @@ struct LocalArray {
 
     void FreeBuffer() {
         if (!(capacity & 0x80000000)) {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Deallocate(data, (capacity & 0x3fffffff) * 12);
+            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * 12);
         }
         data = 0;
         capacity = 0x80000000;

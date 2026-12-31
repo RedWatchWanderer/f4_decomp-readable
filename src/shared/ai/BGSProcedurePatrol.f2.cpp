@@ -241,7 +241,7 @@ public:
   virtual void Process();
   virtual void Save();
   virtual void Load();
-  virtual const BSFixedString &QType() const;
+  virtual const BSFixedString &GetName() const;
 };
 class StateFactory {
 public:
@@ -304,7 +304,7 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
     state.pIdleMarkerState->CleanUp(cleanUpContext);
     IProcedureTreeExecState *old = state.pIdleMarkerState;
     if (old) {
-      const BSFixedString &name = old->QType();
+      const BSFixedString &name = old->GetName();
       StateFactory *factory = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
       if (factory)
         factory->Destroy(old);

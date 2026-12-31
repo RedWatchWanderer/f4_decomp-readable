@@ -138,10 +138,8 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
     uint64_t r5;
     uint8_t* resolveLinkID;
     uint64_t t7;
-    int32_t interlockedDecrement;
     uint8_t* resolveLinkID2;
     uint64_t t10;
-    int32_t interlockedDecrement2;
     NiInterpolator_LoadBinary(self, kStream);
     t0 = *(uint64_t*)(kStream + 0x398);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
@@ -162,10 +160,7 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
         }
         *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject = (uint64_t)v0;
         if ((t7 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t7) + 0x8))();
-            }
+            ((NiRefObject *)t7)->DecRefCount();
         }
     }
     resolveLinkID2 = NiStream_ResolveLinkID(kStream);
@@ -179,10 +174,7 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
         }
         *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spBasisData_m_pObject = (uint64_t)v1;
         if ((t10 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
-            if ((interlockedDecrement2 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t10) + 0x8))();
-            }
+            ((NiRefObject *)t10)->DecRefCount();
         }
     }
 }
@@ -305,7 +297,7 @@ unsigned char NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator* a
 }   // namespace ns_NiBSplineInterpolator_RegisterStreamables
 
 // @f4 0x141c55af0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:168
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class SplineBinaryStream {
 public:
     virtual void Slot00();

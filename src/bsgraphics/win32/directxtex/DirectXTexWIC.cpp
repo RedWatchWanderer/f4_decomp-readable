@@ -1725,15 +1725,15 @@ struct WicObject
     virtual int32_t unk00() = 0;
     virtual int32_t unk08() = 0;
     virtual void Release() = 0;
-    virtual int32_t unk18(void* stream, uint32_t mode) = 0;
-    virtual int32_t unk20(uint32_t index, void* properties, void* values) = 0;
+    virtual int32_t Initialize(void* stream, uint32_t mode) = 0;
+    virtual int32_t Write(uint32_t index, void* properties, void* values) = 0;
     virtual int32_t unk28() = 0;
     virtual int32_t unk30() = 0;
     virtual int32_t unk38() = 0;
     virtual int32_t CreateEncoder(const uint64_t* guid, void* stream, WicObject** out) = 0;
     virtual int32_t unk48() = 0;
-    virtual int32_t unk50(WicObject** first, WicObject** second) = 0;
-    virtual int32_t unk58() = 0;
+    virtual int32_t CreateNewFrame(WicObject** first, WicObject** second) = 0;
+    virtual int32_t Commit() = 0;
 };
 
 WicObject* DirectX_GetWIC();
@@ -1804,13 +1804,13 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     if (failed(hr))
         return hr;
 
-    hr = encoder.object->unk18(stream, 2);
+    hr = encoder.object->Initialize(stream, 2);
     if (failed(hr))
         return hr;
 
     ClearingPtr<0> frame;
     ClearingPtr<1> props;
-    hr = encoder.object->unk50(&frame.object, &props.object);
+    hr = encoder.object->CreateNewFrame(&frame.object, &props.object);
     if (failed(hr))
         return hr;
 
@@ -1823,7 +1823,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
         option.unk10 = (uint64_t)&str_EnableV5Header32bppBGRA;
         varValue.unk00 = 11;
         varValue.unk08 = -1;
-        hr = props.object->unk20(1, &option, &varValue);
+        hr = props.object->Write(1, &option, &varValue);
         if (failed(hr))
             clear(props.object);
     }
@@ -1832,7 +1832,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     hr = DirectX_EncodeImage(image, flags, frame.object, props.object);
     if (failed(hr))
         return hr;
-    hr = encoder.object->unk58();
+    hr = encoder.object->Commit();
     if (failed(hr))
         return hr;
     hr = zero;

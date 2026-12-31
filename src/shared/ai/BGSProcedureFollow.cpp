@@ -984,7 +984,7 @@ class PathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~PathingRequest();
 	volatile long u8;
 };
 
@@ -997,7 +997,7 @@ class Type4_28
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type4_28();
 	volatile long u8;
 };
 
@@ -1032,7 +1032,7 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p382->u8))
 	{
-	p382->V0(1);
+	delete p382;
 	}
 	}
 	BSActorPathingMessageQueue* p302 = apThis->spTargetNotFollowingPathBuildingQueue;
@@ -1048,7 +1048,7 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p282->u8))
 	{
-	p282->V0(1);
+	delete p282;
 	}
 	}
 	apThis->pVtable = IProcedureTreeExecState_vftable;
@@ -1218,7 +1218,7 @@ class FollowExecHandler {
 public:
     virtual void Unk00();
     virtual void Create();
-    virtual void Release(IAIWorldLocation* object);  // 2
+    virtual void Destroy(IAIWorldLocation* object);  // 2
 };
 
 // The follow procedure's running state.
@@ -1246,7 +1246,7 @@ inline void FollowExecRelease(IAIWorldLocation* object)
     if (object) {
         FollowExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->QType());
         if (handler) {
-            handler->Release(object);
+            handler->Destroy(object);
         }
     }
 }
@@ -1747,9 +1747,9 @@ public:
     virtual void vf0b();
     virtual void vf0c();
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoReadPathingRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -1901,16 +1901,16 @@ void BGSProcedureFollowExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
     PathingStreamLoadGame stream;
     stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest;
-    stream.Stream().ReadRequest(sprequest);
+    stream.Stream().DoReadPathingRequest(sprequest);
     spRequest = sprequest;
     apLoadGameBuffer->LoadDataEndian(&bNeedLOS, sizeof(bNeedLOS), sizeof(bNeedLOS));
     apLoadGameBuffer->LoadDataEndian(&bAccompany, sizeof(bAccompany), sizeof(bAccompany));
     apLoadGameBuffer->LoadDataEndian(&bOnlyNeedLOS, sizeof(bOnlyNeedLOS), sizeof(bOnlyNeedLOS));
     apLoadGameBuffer->LoadDataEndian(&bWarnToLeave, sizeof(bWarnToLeave), sizeof(bWarnToLeave));
     apLoadGameBuffer->LoadDataEndian(&bProtectLeader, sizeof(bProtectLeader), sizeof(bProtectLeader));
-    stream.Stream().ReadRequest(sprequest);
+    stream.Stream().DoReadPathingRequest(sprequest);
     spTargetNotFollowingPathRequest = sprequest;
-    stream.Stream().ReadSolution(spTargetNotFollowingPathNextPath);
+    stream.Stream().DoReadPathingSolution(spTargetNotFollowingPathNextPath);
     apLoadGameBuffer->LoadDataEndian(&SpliceParameter, sizeof(SpliceParameter), sizeof(SpliceParameter));
     apLoadGameBuffer->LoadDataEndian(&TargetNotFollowingPath, sizeof(TargetNotFollowingPath), sizeof(TargetNotFollowingPath));
     SetTargetNotFollowingPath(TargetNotFollowingPath && bUseTargetNotFollowingPathBehaviorS_uValue_str);
@@ -2086,8 +2086,7 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSP
         self->spTargetNotFollowingPathRequest = nullptr;
         RefCounted8* rc = static_cast<RefCounted8*>(p38);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(p38);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p38, 1);
+            delete reinterpret_cast<BSPathingRequest*>(p38);
         }
     }
 
@@ -2141,8 +2140,7 @@ extern "C" void BGSProcedureFollowExecState_CheckForPlayerFollowerWarping(BGSPro
                     self->spRequest = nullptr;
                     RefCounted* rc = static_cast<RefCounted*>(ptr);
                     if (_InterlockedDecrement(&rc->refCount) == 0) {
-                        void** vtbl = *reinterpret_cast<void***>(rc);
-                        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+                        delete reinterpret_cast<BSPathingRequest*>(rc);
                     }
                 }
             }

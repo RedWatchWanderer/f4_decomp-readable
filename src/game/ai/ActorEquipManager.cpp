@@ -1405,7 +1405,7 @@ class TBO_InstanceData
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~TBO_InstanceData();
 	volatile long u8;
 };
 
@@ -1447,7 +1447,7 @@ void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, Arg2* aObject, A
 	{
 	if (!_InterlockedDecrement(&v2->u8))
 	{
-	v2->V0(1);
+	delete v2;
 	}
 	}
 }
@@ -2755,7 +2755,7 @@ struct Actor {
     virtual void AddWornItem() {}
     virtual void v112() {}
     virtual void v113() {}
-    virtual void Notify(void* key, uint8_t flag);
+    virtual void SetEquipStateLocked(void* key, uint8_t flag);
 };
 
 struct Ctx {
@@ -2784,7 +2784,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e
     for (; it != last; ++it) {
         int r = 1;
         if (it->key == *functor->match && HasIndexedStackActivity(it, 0)) {
-            (*functor->target)->Notify(*functor->match, *functor->flag);
+            (*functor->target)->SetEquipStateLocked(*functor->match, *functor->flag);
             r = 0;
         }
         result = r;

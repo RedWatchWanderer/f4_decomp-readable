@@ -171,7 +171,7 @@ class MovementControllerNPC : public BSIntrusiveRefCounted
 public:
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual IMovementPlannerAgent* QueryInterface(const void* apInterfaceID);
+    virtual IMovementPlannerAgent* GetInterface(const void* apInterfaceID);
 };
 
 extern const char IMovementSetGoal_TypeString;
@@ -225,7 +225,7 @@ inline bool SubmitRequest(Actor* apActor, const BSTSmartPointer<BSPathingRequest
     BSTSmartPointer<MovementControllerNPC> spcontroller(apActor->QMovementControllerNPC());
     if (spcontroller)
     {
-        IMovementPlannerAgent* pagent = spcontroller->QueryInterface(&IMovementSetGoal_TypeString);
+        IMovementPlannerAgent* pagent = spcontroller->GetInterface(&IMovementSetGoal_TypeString);
         if (pagent)
             bresult = pagent->SetPathingRequest(arspRequest);
     }
@@ -453,7 +453,7 @@ public:
     virtual void RegisterInterface();
     virtual void Unk10();
     // Returns the controller's interface registered under the given id, or null.  src: reasoned name
-    virtual IMovementQueryPathingState* QueryInterface(const UnkInterfaceID& id);
+    virtual IMovementQueryPathingState* GetInterface(const UnkInterfaceID& id);
 };
 
 // src: PC_PDB_2019 (class key)
@@ -480,7 +480,7 @@ bool ActorMover::IsRequestComplete(BSTSmartPointer<BSPathingRequest>& arRequest,
     bool success = true;
     BSTSmartPointer<MovementControllerNPC> controller(actor->QMovementControllerNPC());
     if (controller.pObject) {
-        IMovementQueryPathingState* pathing = controller.pObject->QueryInterface(IMovementQueryPathingState_TypeString);
+        IMovementQueryPathingState* pathing = controller.pObject->GetInterface(IMovementQueryPathingState_TypeString);
         if (pathing) {
             BSTSmartPointer<BSPathingRequest> sprequest;
             pathing->GetCurrentRequest(sprequest);
@@ -575,7 +575,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual IMovementQueryPathingState* QueryInterface(const void* apInterfaceID);
+    virtual IMovementQueryPathingState* GetInterface(const void* apInterfaceID);
 };
 
 extern const char IMovementQueryPathingState_TypeString[];   // the path-following interface id
@@ -605,7 +605,7 @@ bool ActorMover::GetCurrentGoal(NiPoint3& arRetLocation) const
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pqueryPathingState = spController->QueryInterface(IMovementQueryPathingState_TypeString);
+        IMovementQueryPathingState* pqueryPathingState = spController->GetInterface(IMovementQueryPathingState_TypeString);
         if (pqueryPathingState)
         {
             BSTSmartPointer<BSPathingRequest> sprequest;
@@ -713,7 +713,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual IMovementQueryPathingState* QueryInterface(const void* apInterfaceID);
+    virtual IMovementQueryPathingState* GetInterface(const void* apInterfaceID);
 };
 
 extern const char IMovementQueryPathingState_TypeString[];   // the path-following interface id
@@ -743,7 +743,7 @@ bool ActorMover::GetCurrentGoal(BSPathingLocation& arRetLocation) const
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pqueryPathingState = spController->QueryInterface(IMovementQueryPathingState_TypeString);
+        IMovementQueryPathingState* pqueryPathingState = spController->GetInterface(IMovementQueryPathingState_TypeString);
         if (pqueryPathingState)
         {
             BSTSmartPointer<BSPathingRequest> sprequest;
@@ -822,7 +822,7 @@ public:
     virtual void DeleteThis(unsigned int);
     virtual void RegisterInterface();
     virtual void Slot10();
-    virtual IMovementQueryPathingState* QueryInterface(void* apType);
+    virtual IMovementQueryPathingState* GetInterface(void* apType);
     volatile long uiRefCount;
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef()
@@ -855,7 +855,7 @@ bool ActorMover::GetCurrentRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPoi
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pqueryPathingStateC = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
+        IMovementQueryPathingState* pqueryPathingStateC = spController->GetInterface(&IMovementQueryPathingState_TypeString);
         if (pqueryPathingStateC)
         {
             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest;
@@ -938,7 +938,7 @@ class IMovementQueryPathingState
 public:
     virtual ~IMovementQueryPathingState();
     virtual bool unresolved_vfunc_1(void* apRequest) const;
-    virtual bool GetCurrentPath(BSTSmartPointer<BSPathingSolution>& arspPath) const;   // fills the current path
+    virtual bool unresolved_vfunc_2(BSTSmartPointer<BSPathingSolution>& arspPath) const;   // fills the current path
 };
 
 // src: PC_PDB_2019 (MovementControllerNPC; slot 3 looks an interface up by its id)
@@ -948,7 +948,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual IMovementQueryPathingState* unresolved_vfunc_3(const void* apInterfaceID);   // looks an interface up by its id
+    virtual IMovementQueryPathingState* GetInterface(const void* apInterfaceID);   // looks an interface up by its id
 };
 
 extern const char IMovementQueryPathingState_TypeString[];   // the path-following interface id
@@ -978,11 +978,11 @@ bool ActorMover::ComputeDistanceFromPathAndGoal(const BSPathingLocation& arLocat
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementQueryPathingState* pqueryPathingState = spController->unresolved_vfunc_3(IMovementQueryPathingState_TypeString);
+        IMovementQueryPathingState* pqueryPathingState = spController->GetInterface(IMovementQueryPathingState_TypeString);
         if (pqueryPathingState)
         {
             BSTSmartPointer<BSPathingSolution> sppath;
-            if (pqueryPathingState->GetCurrentPath(sppath))
+            if (pqueryPathingState->unresolved_vfunc_2(sppath))
                 bres = sppath->ComputeDistanceFromPathAndGoal(arLocation, arRetDistanceInfo);
         }
     }
@@ -1082,7 +1082,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unk10();
-    virtual IMovementQueryPathFollowing* FindInterface(const char* apInterfaceName);
+    virtual IMovementQueryPathFollowing* GetInterface(const char* apInterfaceName);
 
     volatile long refCount;
 };
@@ -1113,7 +1113,7 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(BSPointerHandle<TESObjectREFR, 
         if (src.pPtr)
             _InterlockedIncrement(&src.pPtr->refCount);
         if (controller) {
-            IMovementQueryPathFollowing* pinterface = controller->FindInterface(IMovementQueryPathFollowing_TypeString);
+            IMovementQueryPathFollowing* pinterface = controller->GetInterface(IMovementQueryPathFollowing_TypeString);
             if (pinterface) {
                 BSTSmartPointer<MovementMessage> spaction;
                 BSPathingLocation actionLocation;

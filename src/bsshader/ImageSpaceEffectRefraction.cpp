@@ -66,7 +66,7 @@ class ImageSpaceEffectParam
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~ImageSpaceEffectParam();
 };
 
 extern void* ImageSpaceEffectRefraction_vftable[];
@@ -81,7 +81,7 @@ void ImageSpaceEffectRefraction_dtor(ImageSpaceEffectRefraction* apThis)
 	ImageSpaceEffectParam* v0 = apThis->pEffectParamList_m_pBase->p0;
 	if (v0)
 	{
-	v0->V0(1);
+	delete v0;
 	if (0 >= apThis->pEffectParamList_m_usSize)
 	{
 	apThis->pEffectParamList_m_usSize = 1;

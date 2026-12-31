@@ -28,6 +28,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/NiNode.h"
 #include "enums/BSContainer.h"
+#include "types/NiCollisionTraversals_IFindIntersections.h"
 
 // @f4 0x141bdc230  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:102
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
@@ -3419,7 +3420,7 @@ void BSTArray_dtor_NiCollisionTraversals(ScrapObjectArray* self, void* unused)
 namespace ns_BSTSmartPointer_operator_assign_NiCollisionTraversals {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IFindIntersections {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IFindIntersections();
     long refCount;  // 08
 };
 
@@ -3444,7 +3445,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiCollisionTraversal
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -3511,8 +3512,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<NiCollisionTraversals::IFindIntersections*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);

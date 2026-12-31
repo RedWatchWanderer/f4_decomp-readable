@@ -694,7 +694,7 @@ struct hknpCollisionFilter
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void filterBodyPairs();
-    virtual bool unknown028(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB, const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
+    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB, const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
 
 struct hknpPairCollisionFilter
@@ -708,7 +708,7 @@ bool hknpPairCollisionFilter_isCollisionEnabled_bool(const hknpPairCollisionFilt
     const hknpCollisionFilter* child = object->childFilter;
     if (child != NULL)
     {
-        if (!child->unknown028(queryType, targetShapeIsB, shapeInputA, shapeInputB))
+        if (!child->isCollisionEnabled(queryType, targetShapeIsB, shapeInputA, shapeInputB))
             return false;
     }
     return true;
@@ -838,7 +838,7 @@ extern "C" void hknpPairCollisionFilter_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -852,7 +852,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

@@ -95,7 +95,7 @@ extern "C" void* PathSmootherRayCastUsePreferredTris_vftable;
 extern "C" void* IPathSmootherRayCast_vftable;
 
 struct BSPathingLockData {
-    virtual void Release(uint32_t flags);
+    virtual ~BSPathingLockData();
     volatile long refCount;
 };
 
@@ -111,7 +111,7 @@ extern "C" void PathSmootherRayCastUsePreferredTris_dtor(PathSmootherRayCastUseP
     BSPathingLockData* ref = self->ref;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            ref->Release(1);
+            delete ref;
         }
     }
     self->vtable = &IPathSmootherRayCast_vftable;

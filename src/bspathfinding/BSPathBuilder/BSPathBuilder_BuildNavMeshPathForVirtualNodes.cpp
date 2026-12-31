@@ -47,7 +47,7 @@ public:
   virtual void unresolved_vfunc_8();
   virtual void unresolved_vfunc_9();
   virtual void unresolved_vfunc_10();
-  virtual bool unresolved_vfunc_11(const BSTSmartPointer<BSPathingCell> &aspCell);
+  virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell> &aspCell);
 };
 
 // The location layout omits its lifetime operations. Both local copies need destruction on every exit.
@@ -306,7 +306,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
         GetLast(spSolution->CurrentPathingNodes)->SetActionAtNode(pEndNode->spActionAtNode);
       } else if (aiLastVirtualNodeIndex < spSolution->VirtualPathingNodes.uiSize - 1) {
         BSPathingCell *pCell = BSPathingLocation_GetCell(&pEndNode->Location).pPtr;
-        if (pCell->unresolved_vfunc_11(BSPathingLocation_GetCell(&spSolution->GetVirtualNode(last + 1)->Location))) {
+        if (pCell->IsInSameSpace(BSPathingLocation_GetCell(&spSolution->GetVirtualNode(last + 1)->Location))) {
           BSPathingSolution_AddPathingNode(spSolution.pPtr, spSolution->GetVirtualNode(last + 1)->Location, NiPoint3::ZERO);
           GetLast(spSolution->CurrentPathingNodes)->Location.uiClientData |= 4;
         }
@@ -351,7 +351,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
     } else if (aiLastVirtualNodeIndex < spSolution->VirtualPathingNodes.uiSize - 1) {
       BSPathingCell *pCell = BSPathingLocation_GetCell(&pEndNode->Location).pPtr;
       BSVirtualPathingNode *pNextNode = BSPathingSolution_GetVirtualNode(spSolution.pPtr, last + 1);
-      if (pCell->unresolved_vfunc_11(BSPathingLocation_GetCell(&pNextNode->Location))) {
+      if (pCell->IsInSameSpace(BSPathingLocation_GetCell(&pNextNode->Location))) {
         BSPathingSolution_AddPathingNode(spSolution.pPtr, BSPathingSolution_GetVirtualNode(spSolution.pPtr, last + 1)->Location, NiPoint3::ZERO);
         GetLast(spSolution->CurrentPathingNodes)->Location.uiClientData |= 4;
       }

@@ -159,12 +159,12 @@ bool BSRangeNode_RegisterStreamables()
 }
 
 // @f4 0x141cbfec0  bsmain/BSRangeNode.cpp:141
-// src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
+// src: modding community (NiBinaryStream: DoWrite is slot 6, the count so far at +8)
 class RangeNodeBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
     virtual void Slot05();
-    virtual size_t Write(const void* buffer, size_t bytes);   // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);   // slot 6
 
     uint64_t bytesDone;  // 08
 };
@@ -180,7 +180,7 @@ template <class T>
 inline void RangeNodeSaveBinary(RangeNodeStream& stream, const T& value)
 {
     RangeNodeBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    output->bytesDone += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSRangeNode@@, an NiNode); the fields this function saves

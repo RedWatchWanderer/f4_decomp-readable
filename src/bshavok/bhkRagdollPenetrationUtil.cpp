@@ -1516,7 +1516,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1554,7 +1554,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -1582,7 +1582,7 @@ struct hkMemoryAllocator {
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* p, int32_t numBytes);
     virtual void* BufAlloc(int32_t& reqNumBytes);
-    virtual void BufFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1614,7 +1614,7 @@ struct Output {
     {
         Clear();
         if ((m_penetrations_m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.BufFree(m_penetrations_m_data, GetCapacity() * (int32_t)sizeof(BonePenetration));
+            alloc.bufFree(m_penetrations_m_data, GetCapacity() * (int32_t)sizeof(BonePenetration));
         }
         m_penetrations_m_data = 0;
         m_penetrations_m_capacityAndFlags = 0x80000000;
@@ -3198,7 +3198,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -3236,7 +3236,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;

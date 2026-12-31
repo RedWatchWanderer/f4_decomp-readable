@@ -152,7 +152,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual NiNode* GetRootNode();
+    virtual NiNode* IsNode();
 };
 
 class TESObjectREFR {
@@ -330,7 +330,7 @@ void PowerArmorModMenu::HighlightWeaponPart()
     }
     NiObject* model = pPreview->Get3D();
     if (model) {
-        NiNode* root = model->GetRootNode();
+        NiNode* root = model->IsNode();
         if (root) {
             CollectModsFunctor functor = { &possibleObjectModsA };
             root->ForEachChild(functor);

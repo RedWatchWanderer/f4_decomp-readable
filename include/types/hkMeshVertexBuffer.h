@@ -22,11 +22,11 @@ public:
     virtual bool isSharable();
     virtual void getVertexFormat(hkVertexFormat &);
     virtual int getNumVertices();
-    virtual void lock();
-    virtual void partialLock();
-    virtual void getElementVectorArray();
-    virtual void setElementVectorArray();
-    virtual void getElementIntArray();
-    virtual void setElementIntArray();
-    virtual void unlock();
+    virtual int lock(void *, void *);   // const hkMeshVertexBuffer::LockInput &; hkMeshVertexBuffer::LockedVertices &
+    virtual int partialLock(void *, void *, void *);   // const hkMeshVertexBuffer::LockInput &; const hkMeshVertexBuffer::PartialLockInput &; hkMeshVertexBuffer::LockedVertices &
+    virtual void getElementVectorArray(void *, int, float *);   // const hkMeshVertexBuffer::LockedVertices &
+    virtual void setElementVectorArray(void *, int, const float *);   // const hkMeshVertexBuffer::LockedVertices &
+    virtual void getElementIntArray(void *, int, int *);   // const hkMeshVertexBuffer::LockedVertices &
+    virtual void setElementIntArray(void *, int, const int *);   // const hkMeshVertexBuffer::LockedVertices &
+    virtual void unlock(void *);   // const hkMeshVertexBuffer::LockedVertices &
 };   // 0x10

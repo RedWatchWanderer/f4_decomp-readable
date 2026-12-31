@@ -1198,7 +1198,7 @@ namespace {
         virtual void unk08() {}
         virtual void unk10() {}
         virtual void unk18() {}
-        virtual bool getGraph(GraphHandle& handle) { return false; }
+        virtual bool GetAnimationGraphManagerImpl(GraphHandle& handle) { return false; }
     };
 
     struct Actor
@@ -1288,7 +1288,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
         changeMotionFunc.unk04 = 0;
         GraphHandle motionGraph;
         motionGraph.object = 0;
-        if (actor->graphManager.getGraph(motionGraph))
+        if (actor->graphManager.GetAnimationGraphManagerImpl(motionGraph))
             BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(motionGraph.object, &changeMotionFunc);
     }
 
@@ -1298,7 +1298,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
         enanbleUnlockedConstraints.unk00 = 0;
         GraphHandle boneGraph;
         boneGraph.object = 0;
-        if (actor->graphManager.getGraph(boneGraph))
+        if (actor->graphManager.GetAnimationGraphManagerImpl(boneGraph))
             BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(boneGraph.object, &enanbleUnlockedConstraints);
     }
 
@@ -1325,7 +1325,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
         ragdollFunctor.unk00 = 0;
         GraphHandle ragdollGraph;
         ragdollGraph.object = 0;
-        if (actor->graphManager.getGraph(ragdollGraph))
+        if (actor->graphManager.GetAnimationGraphManagerImpl(ragdollGraph))
             BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(ragdollGraph.object, &ragdollFunctor);
     }
     actionData.vtable = &BGSActionData_vftable;
@@ -1524,7 +1524,7 @@ public:
     virtual void ReservedSlot1();
     virtual void ReservedSlot2();
     virtual void ReservedSlot3();
-    virtual bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& arManager) const;
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arManager) const;
 };
 
 class Actor
@@ -1543,7 +1543,7 @@ bool Actor::DoesStrafe()
     {
         BSTSmartPointer<BSAnimationGraphManager> spManager;
         DoesStrafeLambda functor = { &bresult };
-        if (animationGraphHolder.GetAnimationGraphManager(spManager))
+        if (animationGraphHolder.GetAnimationGraphManagerImpl(spManager))
             BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(spManager.pObject, functor);
     }
     return bresult;
@@ -7195,7 +7195,7 @@ public:
     virtual TESForm* GetParentCell() const;
     virtual void GetWorldSpace() const;
     virtual void GetOuterBoundRadius() const;
-    virtual float GetRadius() const;
+    virtual float GetLocationRadius() const;
     virtual void IsMobile() const;
     virtual void GetPathingShouldOrientAtEnd() const;
     virtual void GetPreferSoftPathing() const;
@@ -7599,9 +7599,9 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
             loc.SetLocReference(splocRef);
         else
             loc.SetLocObject(apWarnAndAttackLocation->GetParentCell());
-        loc.SetRadius((uint32_t)apWarnAndAttackLocation->GetRadius());
+        loc.SetRadius((uint32_t)apWarnAndAttackLocation->GetLocationRadius());
         PackageTarget* pPackTarg = pPackage->pPackTarg;
-        pPackTarg->SetTargValue((uint32_t)apWarnAndAttackLocation->GetRadius());
+        pPackTarg->SetTargValue((uint32_t)apWarnAndAttackLocation->GetLocationRadius());
     } else {
         loc.SetLocReference(this);
     }
@@ -11983,7 +11983,7 @@ struct Actor {
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void AddChange(uint32_t flags);
+    virtual bool AddChange(uint32_t flags);
     virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
     virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
@@ -20570,7 +20570,7 @@ public:
     virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles();
     virtual void DoGetLookingLocation(); virtual void DoGetSprinting(); virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual uint32_t GetSitSleepState();   // 0x120
+    virtual uint32_t DoGetSitSleepState();   // 0x120
 };
 
 struct Camera;
@@ -20614,7 +20614,7 @@ void Actor::Actor_SetLooking(float afAngle)
     }
     else if (!PlayerCamera_IsCameraDrivingLooking(BSTSingletonSDMBase_pinstanceS_PlayerCamera))
     {
-        uint32_t state = actorState.GetSitSleepState();
+        uint32_t state = actorState.DoGetSitSleepState();
         if (state >= 3 && state <= 4)
             maxDown = fSittingMaxLookingDown.uValue.f * DEG_1_Actor;
     }
@@ -21349,7 +21349,7 @@ public:
   virtual void CollisionMethod43();
   virtual void CollisionMethod44();
   virtual void CollisionMethod45();
-  virtual void SetWorld(bhkWorld *apWorld);
+  virtual void AddToWorld(bhkWorld *apWorld);
 };
 class ActiveEffectList {
 public:
@@ -21385,7 +21385,7 @@ public:
 struct IMovementPlayerControls {
   virtual void ControlsMethod0();
   virtual void ControlsMethod1();
-  virtual void OnProcessLevelChanged();
+  virtual void SetMotionDriven();
 };
 struct MovementControllerBase {
   virtual ~MovementControllerBase();
@@ -21921,7 +21921,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
       if (pWorld && pCurrentProcess) {
         bhkNPCollisionObject *pBound = pCurrentProcess->GetPoseBound();
         if (pBound)
-          pBound->SetWorld(pWorld);
+          pBound->AddToWorld(pWorld);
       }
     }
   }
@@ -22002,7 +22002,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
   RemoveChange(0x100000);
   if (spMovementController) {
     spMovementController->OnMoveToNotHigh();
-    spMovementController->OnProcessLevelChanged();
+    spMovementController->SetMotionDriven();
   }
   TESObjectCELL *pparentCell = pParentCell;
   if (eOldLevel <= 1 && pparentCell && pparentCell->GetFlag(13))
@@ -26341,8 +26341,8 @@ namespace ns_Actor_HasRequestedFlight {
 struct SmartPointer;
 
 struct PathRequest {
-    virtual void DeleteThis(int flag);
-    virtual int GetId();
+    virtual ~PathRequest();
+    virtual int GetType();
     virtual void vf2();
     virtual void vf3();
     virtual int CheckRequest(SmartPointer& request);
@@ -26355,7 +26355,7 @@ struct SmartPointer {
     static void Release(PathRequest* p) {
         if (p != nullptr) {
             if (_InterlockedDecrement(&p->m_refCount) == 0) {
-                p->DeleteThis(1);
+                delete p;
             }
         }
     }
@@ -26368,7 +26368,7 @@ struct MovementControllerNPC {
     virtual void vf0();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual PathRequest* GetCurrentPathingRequest(void* name);
+    virtual PathRequest* GetInterface(void* name);
 };
 
 struct Actor {
@@ -26389,10 +26389,10 @@ bool Actor::HasRequestedFlight()
 
     ActorMover_GetCurrentRequest((Actor_GetCurrentActorMover(this)), &sprequest);
 
-    PathRequest* pPath = (spMovementController != nullptr) ? spMovementController->GetCurrentPathingRequest(IMovementQueryPathingState_TypeString) : nullptr;
+    PathRequest* pPath = (spMovementController != nullptr) ? spMovementController->GetInterface(IMovementQueryPathingState_TypeString) : nullptr;
 
     bool result = (&sprequest.m_ptr)[0] != nullptr &&
-                  (&sprequest.m_ptr)[0]->GetId() == PathingRequestFlyTakeOff_GetClassType() &&
+                  (&sprequest.m_ptr)[0]->GetType() == PathingRequestFlyTakeOff_GetClassType() &&
                   pPath != nullptr &&
                   pPath->CheckRequest(sprequest) == 0;
     return result;
@@ -27068,7 +27068,7 @@ class StateListener {
 public:
     virtual void Unk00() throw();
     virtual void RegisterInterface() throw();
-    virtual void Start() throw();
+    virtual void SetMotionDriven() throw();
 };
 
 class MovementControllerNPC : public ProcedureExecState {
@@ -27086,7 +27086,7 @@ public:
     virtual void Unk03() throw();
     virtual void UnregisterInterface() throw();
     virtual void QCurrentState() throw();
-    virtual void Initialize() throw();
+    virtual void Init() throw();
 
     char pad10[0x128 - 0x10];
     StateListener listener;           // 0x128
@@ -27135,12 +27135,12 @@ void Actor::CreateMovementController() {
         return;
     ScopedMemoryContext context(0x4c);
     procedureState = new MovementControllerNPC(this);
-    procedureState->Initialize();
+    procedureState->Init();
     if (GetProcessLevel() == 0)
         StartProcedure(procedureState);
     else
         procedureState->RefreshState();
-    procedureState->listener.Start();
+    procedureState->listener.SetMotionDriven();
 }
 }   // namespace ns_Actor_CreateMovementController
 
@@ -29051,7 +29051,7 @@ class IMovementSetWarp
 public:
     virtual void Unk00();
     virtual void OnPathFailed();
-    virtual void OnNewPath(BSTSmartPointer<BSPathingRequest>& arRequest);
+    virtual void OnPathRequest(BSTSmartPointer<BSPathingRequest>& arRequest);
 };
 
 class MovementControllerNPC
@@ -29333,7 +29333,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
         if (spMovementController) {
             IMovementSetWarp* pfailSafeWarp = spMovementController->QueryInterface(&IMovementSetWarp_TypeString);
             if (pfailSafeWarp)
-                pfailSafeWarp->OnNewPath(sprequest);
+                pfailSafeWarp->OnPathRequest(sprequest);
         }
 
         if (pCurrentProcess && pCurrentProcess->cProcessLevel && (uiFormFlags & 0xc0000) == 0x80000 && sprequest->bFlag139
@@ -29360,12 +29360,12 @@ struct MovementControllerNPC
     virtual void unk00() = 0;
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual BSPathingRequest* unk18(void* key) = 0;
+    virtual BSPathingRequest* GetInterface(void* key) = 0;
 };
 
 struct BSPathingRequest
 {
-    virtual void unk00(uint32_t flags) = 0;
+    virtual ~BSPathingRequest();
     virtual uint32_t GetType() = 0;
     virtual void CopyTo() = 0;
     virtual void Write(BSPathingRequest** target) = 0;
@@ -29379,7 +29379,7 @@ struct Ref_140db1db0
     {
         BSPathingRequest* held = object;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0)
-            held->unk00(1);
+            delete held;
     }
     BSPathingRequest* object;
 };
@@ -29552,7 +29552,7 @@ int Actor::OnPathComplete(MovementMessagePathComplete* arPathCompleteMessage)
     }
 
     MovementControllerNPC* manager = spMovementController;
-    BSPathingRequest* found = manager->unk18(&IMovementSetWarp_TypeString);
+    BSPathingRequest* found = manager->GetInterface(&IMovementSetWarp_TypeString);
     if (found != 0)
         found->Write(&arPathCompleteMessage->spRequest);
 
@@ -31839,7 +31839,7 @@ public:
     virtual void GetPermanentActorValue();
     virtual void GetBaseActorValue();
     virtual void SetBaseActorValue();
-    virtual void ModActorValue(const ActorValueInfo& arInfo, float afDelta);
+    virtual void ModBaseActorValue(const ActorValueInfo& arInfo, float afDelta);
 
     float GetClampedActorValue(const ActorValueInfo& arInfo) const;
 };
@@ -31910,7 +31910,7 @@ void Actor::RewardExperience(float afAmount, bool abDirect, TESObjectREFR* apAct
             BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModExperience, this, &killWeaponInstance, &actionTargetInstance, &afAmount);
         }
         ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
-        kActorValueOwner.ModActorValue(*av.pExperience, afAmount);
+        kActorValueOwner.ModBaseActorValue(*av.pExperience, afAmount);
     }
 }
 }   // namespace ns_Actor_RewardExperience
@@ -35362,14 +35362,14 @@ public:
     virtual void v0();
     virtual void GetCurrentRequest();
     virtual void GetCurrentPath();
-    virtual int DidRequestComplete(const BSTSmartPointer<BSPathingRequest> &aspRequest);
+    virtual int GetPathingStatus(const BSTSmartPointer<BSPathingRequest> &aspRequest);
 };
 class MovementControllerNPC {
 public:
     virtual void v0();
     virtual void RegisterInterface();
     virtual void v2();
-    virtual IMovementQueryPathingState *QueryInterface(const void *apID);
+    virtual IMovementQueryPathingState *GetInterface(const void *apID);
 };
 extern char IMovementQueryPathingState_TypeString[];
 
@@ -35447,9 +35447,9 @@ void Actor::Repath(bool aSkipIfComplete) {
     if (sprequest) {
         if (aSkipIfComplete == true && spMovementController) {
             bool bcomplete = aSkipIfComplete;
-            IMovementQueryPathingState *pqueryPathingState = spMovementController->QueryInterface(IMovementQueryPathingState_TypeString);
+            IMovementQueryPathingState *pqueryPathingState = spMovementController->GetInterface(IMovementQueryPathingState_TypeString);
             if (pqueryPathingState)
-                bcomplete = pqueryPathingState->DidRequestComplete(sprequest) == 0;
+                bcomplete = pqueryPathingState->GetPathingStatus(sprequest) == 0;
             if (bcomplete != aSkipIfComplete)
                 return;
         }
@@ -35485,7 +35485,7 @@ class Actor;
 struct MovementSubInterface {
     virtual void VFunc00();
     virtual void RegisterInterface();
-    virtual void Update();
+    virtual void SetMotionDriven();
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -35498,7 +35498,7 @@ public:
     virtual void VFunc03();
     virtual void UnregisterInterface();
     virtual void QCurrentState();
-    virtual void InitializeController();
+    virtual void Init();
 
     void OnMoveToHigh();
     void OnMoveToNotHigh();
@@ -35588,7 +35588,7 @@ void Actor::ForceMovementControllerActive(bool abForceToHigh)
     bool bcreatedNewController = (spMovementController.m_pObject == nullptr);
     if (bcreatedNewController) {
         spMovementController = new MovementControllerNPC(this);
-        spMovementController->InitializeController();
+        spMovementController->Init();
     }
 
     bool bIsHigh = spMovementController->IsHigh();
@@ -35601,7 +35601,7 @@ void Actor::ForceMovementControllerActive(bool abForceToHigh)
     }
 
     SetFlying(IsFlying());
-    spMovementController->kSubInterface.Update();
+    spMovementController->kSubInterface.SetMotionDriven();
 }
 }   // namespace ns_Actor_ForceMovementControllerActive
 

@@ -5413,7 +5413,7 @@ struct IVirtualMachine {
     virtual void Pad0F();
     virtual void Pad10();
     virtual void Pad11();
-    virtual bool FindStack(uint32_t auiStackID, StackPtr& arOut);
+    virtual bool GetStackByID(uint32_t auiStackID, StackPtr& arOut);
 };
 
 namespace Internal {
@@ -5431,7 +5431,7 @@ bool VirtualMachine::StackExists(uint32_t auiStackID)
 {
     StackPtr ktemp;
     ktemp.pObject = 0;
-    bool bResult = kVM.FindStack(auiStackID, ktemp);
+    bool bResult = kVM.GetStackByID(auiStackID, ktemp);
     ktemp.Release();
     return bResult;
 }

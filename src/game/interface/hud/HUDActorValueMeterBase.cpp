@@ -334,7 +334,7 @@ struct HUDComponentBase {
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void CanBeVisible();
+    virtual bool CanBeVisible();
 };
 
 

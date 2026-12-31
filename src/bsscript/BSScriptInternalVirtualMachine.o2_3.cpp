@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "types/BSScript_LinkerProcessor.h"
+#include "types/BSScript_ObjectTypeInfo.h"
 
 // @f4 0x142741600  bsscript/BSScriptInternalVirtualMachine.cpp:5148
 namespace ns_BSScript_Internal_VirtualMachine_ForceFullGarbageCollection {
@@ -168,7 +169,7 @@ bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *a
         *(uint64_t *)arspObjectType = 0;
         v1 = (int *)(v2 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(void (**)(uint64_t *, uint64_t))*v2)(v2,1);
+            delete (BSScript::ObjectTypeInfo *)v2;
         }
     }
     BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), *(uint64_t *)aName, 0);
@@ -194,7 +195,7 @@ LAB:
             *(uint64_t *)arspObjectType = 0;
             v1 = (int *)(v2 + 1);
             if (_InterlockedDecrement((long *)&*v1) == 0) {
-                (*(void (**)(uint64_t *, uint64_t))*v2)(v2,1);
+                delete (BSScript::ObjectTypeInfo *)v2;
             }
         }
 }

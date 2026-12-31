@@ -2324,7 +2324,7 @@ void Writer::writeObjectReal(const hkDataObject& obj) {
 namespace ns_Writer_writeObjectTree {
 struct Entry { char pad[20]; int id; };          // 24-byte entries
 struct hkDataRefCounted {
-    virtual void Release(int);
+    virtual ~hkDataRefCounted();
     unsigned short uses;                          // +0x08
     short pad;
     int m_count;                                     // +0x0c
@@ -2333,9 +2333,9 @@ struct hkDataWorld {
     virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void newClass(); virtual void newObject(); virtual void newArray(); virtual void getType();
     virtual void getContents(); virtual void findAllClasses(); virtual void findClass();
-    virtual void Lookup(hkDataRefCounted** out, Entry* e);     // +0x58
+    virtual void findObject(hkDataRefCounted** out, Entry* e);     // +0x58
 };
-struct hkDataClassImpl { virtual void v0(); virtual hkDataWorld* GetTable(); };
+struct hkDataClassImpl { virtual void v0(); virtual hkDataWorld* getWorld(); };
 struct hkDataObjectImpl { virtual void v0(); virtual void getHandle(); virtual hkDataClassImpl* getClass(); };
 struct Owner { char pad[120]; Entry* entries; int count; };   // +0x78, +0x80
 
@@ -2346,20 +2346,20 @@ void Writer_writeObjectReal(Owner*, hkDataRefCounted**);
 
 int* Writer_writeObjectTree(Owner* self, int* result, hkDataObjectImpl** topObj)
 {
-    hkDataWorld* table = (*topObj)->getClass()->GetTable();
+    hkDataWorld* table = (*topObj)->getClass()->getWorld();
     Writer_writeHeader(self);
     Writer_scanObjectTree(self, table, topObj, 0);
     for (int i = 1; i < self->count; ++i) {
         Entry* e = &self->entries[i];
         if (e->id != -1) {
             hkDataRefCounted* ref;
-            table->Lookup(&ref, e);
+            table->findObject(&ref, e);
             Writer_writeObjectReal(self, &ref);
             hkDataRefCounted* r = ref;
             if (r) {
                 --r->uses;
                 if (--r->m_count == 0)
-                    r->Release(1);
+                    delete r;
             }
         }
     }

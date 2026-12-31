@@ -189,7 +189,7 @@ struct Actor : TESForm
 struct IMovementState
 {
     virtual void Release() = 0;
-    virtual uint32_t GetFormId() = 0;
+    virtual uint32_t DoGetNumericID() = 0;
 };
 
 struct ActorHandle
@@ -212,7 +212,7 @@ ActorHandle* Actor_GetActorHandle(Actor* actor, ActorHandle* handle);
 
 void MovementTweenerAgentNodeFollower_Activate(MovementTweenerAgentNodeFollower* binding)
 {
-    binding->MyID = binding->pMovementState->GetFormId();
+    binding->MyID = binding->pMovementState->DoGetNumericID();
     TESForm* form = TESForm_GetFormByNumericID(binding->MyID);
     if (form && form->cFormType == 0x41)
     {

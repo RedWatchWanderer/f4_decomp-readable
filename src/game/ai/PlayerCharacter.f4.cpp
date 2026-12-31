@@ -14807,7 +14807,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl(IndexedHandle& out);
+    virtual bool GetAnimationGraphManagerImpl(IndexedHandle& out);
 };
 
 class TESObjectREFR
@@ -14899,7 +14899,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl(IndexedHandle& out);
+    virtual bool GetAnimationGraphManagerImpl(IndexedHandle& out);
 };
 
 class TESObjectREFR

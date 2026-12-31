@@ -509,7 +509,7 @@ uint32_t Workshop_lambda_3425b214_operator_call(HandleVisitContext* context, voi
 namespace ns_Workshop_lambda_6cf27b34_operator_call {
 struct NiRefObject {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -562,7 +562,7 @@ int Workshop_lambda_6cf27b34_operator_call(Owner* self, void* arhItem)
         }
         NiRefObject* b = form;
         if (((_InterlockedExchangeAdd((long*)&b->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            b->Destroy();
+            b->DeleteThis();
     }
     return BSContainer::Continue;
 }
@@ -1366,11 +1366,7 @@ extern "C" uint32_t BSTObjectArena_Add_BSPointerHandleSmartPointer(Cls* self, vo
     void* obj = *aP0;
     if (obj != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(static_cast<uint8_t*>(obj) + 0x20);
-        long prev = _InterlockedExchangeAdd(&rc->refCount, -1);
-        if (((prev - 1) & 0x3FF) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return result;
 }
@@ -14680,7 +14676,7 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* IsbhkNPCollisionObject();     // slot 25
+    virtual void* IsNPCollisionObject();     // slot 25
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
@@ -14727,7 +14723,7 @@ template <class F> BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAV
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->spCollisionObject;
-        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
+        if (pcolObj && pcolObj->IsNPCollisionObject())
             econtrol = visitor(pcolObj);
         NiNode* pNode = apAVObject->IsNode();
         if (pNode)
@@ -16054,7 +16050,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void filterBodyPairs();
-    virtual bool unknown028(int kind, bool flag, Message* first, Message* second);
+    virtual bool isCollisionEnabled(int kind, bool flag, Message* first, Message* second);
 };
 
 struct Sender
@@ -16073,7 +16069,7 @@ bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_Workshop(const MessageData&
     {
         Message shapeFilterInputA(key, queryShapeInfo, extra);
         Message shapeFilterInputB(targetShapeFilterData, targetShapeInfo, targetShape);
-        if (!target->unknown028(2, !queryAndTargetSwapped, &shapeFilterInputA, &shapeFilterInputB))
+        if (!target->isCollisionEnabled(2, !queryAndTargetSwapped, &shapeFilterInputA, &shapeFilterInputB))
             return false;
     }
     return true;
@@ -16157,7 +16153,7 @@ public:
 	virtual void getClassType();
 	virtual void deleteThisReferencedObject();
 	virtual void filterBodyPairs();
-	virtual unsigned char V5(unsigned int, unsigned char, void*, void*);
+	virtual bool isCollisionEnabled(unsigned int, unsigned char, void*, void*);
 };
 
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(Object* query, Arg1* queryShapeInfo, unsigned __int64 targetShape, Arg3* targetShapeFilterData, Arg4* targetShapeInfo, unsigned char queryAndTargetSwapped)
@@ -16182,7 +16178,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(Object* query
 	shapeFilterInputB.u20 = targetShapeInfo->u10;
 	shapeFilterInputB.u28 = targetShapeInfo->u18;
 	shapeFilterInputB.u30 = targetShape;
-	unsigned char r0 = v0->V5(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
+	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
 	if (!(unsigned char)r0)
 	{
 	return (unsigned char)r0;

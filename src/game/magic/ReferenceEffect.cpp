@@ -1040,7 +1040,7 @@ void ReferenceEffect_HandleDeferredDeleteImpl(Owner* owner)
 
 // @f4 0x140c7c7f0  game/magic/ReferenceEffect.cpp:48
 struct ReferenceEffect_ClearController_Sub {
-    virtual void ReferenceEffect_ClearController_vt00(int flag);
+    virtual ~ReferenceEffect_ClearController_Sub();
     virtual void ReferenceEffect_ClearController_vt08();
     virtual void ReferenceEffect_ClearController_vt10();
     virtual void ReferenceEffect_ClearController_vt18();
@@ -1069,7 +1069,7 @@ extern "C" void ReferenceEffect_ClearController(ReferenceEffect_ClearController_
         if (self->unk41 != 0) {
             ReferenceEffect_ClearController_Sub* sub2 = self->unk30;
             if (sub2 != nullptr) {
-                sub2->ReferenceEffect_ClearController_vt00(1);
+                delete sub2;
             }
         }
     }

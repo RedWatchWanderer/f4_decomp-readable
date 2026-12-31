@@ -108,7 +108,6 @@
 #include "enums/BSContainer.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "types/CombatBehaviorThread.h"
-#include "types/CombatPath.h"
 
 // @f4 0x1411b9b50  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorUseCover_lambda_3763db3e_ctor {
@@ -1801,7 +1800,6 @@ void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBuffer)
     uint8_t* v4;
     uint8_t* combatObjectSaveLoadManager;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint8_t* combatObjectSaveLoadManager2;
     uint64_t t4;
     uint8_t* combatObjectSaveLoadManager3;
@@ -1821,10 +1819,7 @@ void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBuffer)
         }
         *(uint64_t*)(self) = (uint64_t)v0;
         if ((t1 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((CombatPath *)t1)->DeleteThis();
-            }
+            ((NiRefObject *)t1)->DecRefCount();
         }
     }
     combatObjectSaveLoadManager2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -6591,7 +6586,7 @@ struct CombatPathingSearchPolicyStandard
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -6641,7 +6636,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(void* apAct
     {
         if (_InterlockedDecrement((long*)&tmp.m10->m_uiRefCount) == 0)
         {
-            tmp.m10->vf1();
+            tmp.m10->DeleteThis();
         }
     }
     if (tmp.m0 != 0)
@@ -8534,7 +8529,7 @@ struct Object2
     virtual void vf189();
     virtual void vf190();
     virtual void vf191();
-    virtual unsigned char vf192(int);
+    virtual bool IsDead(int);
     uint8_t pad8[0x18];
     unsigned char m20;
     uint8_t pad21[0xaf];
@@ -8550,7 +8545,7 @@ struct Actor
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -8589,7 +8584,7 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Act
                 unsigned char result2 = Actor_IsInActiveCombat(spmember);
                 if (result2 != 0)
                 {
-                    unsigned char result3 = spmember->vf192(0);
+                    unsigned char result3 = spmember->IsDead(0);
                     if (result3 == 0 && spmember != apArg1)
                     {
                         void* hoist0 = apIgnoreMember->m0[1];
@@ -8604,7 +8599,7 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Act
                 long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                 if (((result5 - 1) & 0x3ff) == 0)
                 {
-                    sub->vf1();
+                    sub->DeleteThis();
                 }
             }
             ++i;
@@ -8916,7 +8911,7 @@ public:
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard;
@@ -8933,7 +8928,7 @@ void WriteCombatPathingGoalPolicyFindFlankCoverType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFindFlankCover", nullptr, nullptr);
         CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindFlankCover
 
@@ -12228,7 +12223,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void CreateObject(void* part);  // 03 (reasoned name)
+    virtual void Construct(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -12261,7 +12256,7 @@ LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorContextCover(LayoutData4
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -17351,14 +17346,14 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel
 

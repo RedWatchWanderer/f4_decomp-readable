@@ -332,7 +332,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void unknown010();
-    virtual IMovementQueryPathingState* unknown018(const void* apID);
+    virtual IMovementQueryPathingState* GetInterface(const void* apID);
 };
 
 extern const unsigned char IMovementQueryPathingState_TypeString[];
@@ -396,7 +396,7 @@ private:
 void MovementAgentActorAvoider::AddRestrictionsForRepath(
     const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest)
 {
-    IMovementQueryPathingState* pquery = pRegisterInterface ? pRegisterInterface->unknown018(IMovementQueryPathingState_TypeString) : 0;
+    IMovementQueryPathingState* pquery = pRegisterInterface ? pRegisterInterface->GetInterface(IMovementQueryPathingState_TypeString) : 0;
     if (!pquery || pquery->GetCurrentPathingState() != 2)
         UpdateAvoidActors(0.0f);
 
@@ -592,7 +592,7 @@ public:
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
     virtual void DoGetCurrentMaxSpeeds();
-    virtual float GetRadius() const;
+    virtual float DoGetMovementRadius() const;
 };
 
 
@@ -627,7 +627,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(BSTObjectArena<VelocityObstac
 {
     arMovingSphereObstacles.Clear(false);
     if (spRequest) {
-        float fRadius = pMovementController->GetRadius();
+        float fRadius = pMovementController->DoGetMovementRadius();
         for (uint32_t i = 0; i < AvoidActorsA.GetSize(); ++i) {
             if (spRequest->QActorAvoidanceParameters().ShouldAvoidActor(MyID, Priority, AvoidActorsA[i].uiID, AvoidActorsA[i].Priority)) {
                 VelocityObstacle::ObstacleMovingSphere robstacle;

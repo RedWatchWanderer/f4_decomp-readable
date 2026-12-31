@@ -59,7 +59,7 @@ void DynamicNavmesh_Shutdown(uint8_t* self)
             BSThread_Close((uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread);
         }
         if ((*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread != (uint64_t)0)) {
-            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread)))(*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread, 1);
+            delete (BSThread *)(*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread);
         }
         *(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread = (uint64_t)0;
     }
@@ -164,7 +164,7 @@ struct AxisAlignedBoundingBox {
 };
 
 struct NavMesh {
-    virtual void dtr_BaseFormComponent(__int64 flags) = 0;  // src: PDB 1.10.155
+    virtual ~NavMesh();  // src: PDB 1.10.155
     char pad[0x28];
     volatile long uiRefCount;
 };
@@ -249,7 +249,7 @@ OperationRecord* DynamicNavmesh_OperationRecord_operator_assign(OperationRecord*
         }
         thisPtr->spNavmeshToInject.pPtr = pPtr;
         if (oldPtr != nullptr && _InterlockedDecrement(&oldPtr->uiRefCount) == 0) {
-            oldPtr->dtr_BaseFormComponent(1);
+            delete oldPtr;
         }
     }
 
@@ -2412,7 +2412,7 @@ InjectedNavmeshRecord* DynamicNavmesh_BuildThread_InjectedNavmeshRecord_scalar_d
 // @f4 0x1424e4580
 namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-struct NavMesh{virtual void DeleteThis(unsigned);void* field08;void* field10;void* field18;void* field20;void* field28;long count;};struct Part{void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();};struct NavmeshReplacementRecord{void* field0;NavMesh* first;NavMesh* second;Part part;NavmeshReplacementRecord* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned);};NavmeshReplacementRecord* NavmeshReplacementRecord::DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned flags){part.BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();NavMesh* p=second;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis(1);p=first;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis(1);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct NavMesh{virtual ~NavMesh();void* field08;void* field10;void* field18;void* field20;void* field28;long count;};struct Part{void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();};struct NavmeshReplacementRecord{void* field0;NavMesh* first;NavMesh* second;Part part;NavmeshReplacementRecord* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned);};NavmeshReplacementRecord* NavmeshReplacementRecord::DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned flags){part.BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();NavMesh* p=second;if(p&&!_InterlockedDecrement(&p->count))delete p;p=first;if(p&&!_InterlockedDecrement(&p->count))delete p;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor
 
 // @f4 0x1424e4620

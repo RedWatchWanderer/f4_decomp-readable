@@ -368,14 +368,14 @@ struct BSFurnitureMarkerNode
 {
     virtual void*      Unknown0();
     virtual void*      DeleteThis() throw();
-    virtual RTTIEntry* GetList();
+    virtual RTTIEntry* GetRTTI();
 };
 
 BSFurnitureMarkerNode* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
 
 inline bool HasEntry(BSFurnitureMarkerNode* owner)
 {
-    RTTIEntry* entry = owner->GetList();
+    RTTIEntry* entry = owner->GetRTTI();
     if (entry != nullptr)
     {
         do

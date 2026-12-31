@@ -1275,7 +1275,7 @@ public:
     virtual void vf08();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual hkBool32 contactPointAddedCallback(const hknpCharacterRigidBody* characterRB,
+    virtual unsigned int filterContactPoint(const hknpCharacterRigidBody* characterRB,
         const hknpCharacterRigidBody::ContactPointInfo& point);
     virtual void onPostCollide(hknpCharacterRigidBody* characterRB, hknpSolverData* collideOut,
         hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>& newContactPoints);
@@ -1311,7 +1311,7 @@ void hknpCharacterRigidBody::onPostCollideSignal(hknpWorld* world, hknpSolverDat
         for (int i = 0; i < newContactPoints.getSize(); ++i)
         {
             const ContactPointInfo& point = newContactPoints[i];
-            if (m_listener && !m_listener->contactPointAddedCallback(this, point))
+            if (m_listener && !m_listener->filterContactPoint(this, point))
                 continue;
             m_manifold.pushBack(point);
 

@@ -25,7 +25,6 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/BSPrecisionTimeStamp.h"
 #include "types/BGSZoneTargetListener.h"
-#include "types/ZoneEntry.h"
 
 // @f4 0x14062f710  shared/havok/BGSZoneTargetListener.cpp:29
 namespace ns_ZoneEntry_ctor {
@@ -380,7 +379,7 @@ TargetEntry* ZoneEntry::AddTrapTarget(ObjectRefHandle ahTarget, hknpBodyId aBody
 // @f4 0x14062f9a0  shared/havok/BGSZoneTargetListener.cpp:110
 namespace ns_ZoneEntry_EmptyList {
 struct TargetEntry {
-    virtual ~TargetEntry();
+    virtual void Destroy(int arg) = 0;
     void* unk08;
     TargetEntry* pNext;
 };
@@ -399,7 +398,7 @@ void ZoneEntry::ZoneEntry_EmptyList() {
     TargetEntry* pa = pTargets;
     while (pa) {
         TargetEntry* next = pa->pNext;
-        delete pa;
+        pa->Destroy(1);
         pa = next;
     }
     pTargets = 0;
@@ -556,8 +555,9 @@ extern "C" void BGSZoneTargetListener_EmptyList(BGSZoneTargetListener* self)
     ZoneEntry* pt = self->pZones;
     if (pt != nullptr) {
         do {
+            void** vtbl = pt->vtable;
             ZoneEntry* pnext = pt->pNext;
-            delete reinterpret_cast< ::ZoneEntry*>(pt);
+            reinterpret_cast<void(__fastcall*)(ZoneEntry*, int)>(vtbl[0])(pt, 1);
             pt = pnext;
         } while (pt != nullptr);
     }

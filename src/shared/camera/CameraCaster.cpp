@@ -1697,7 +1697,7 @@ struct Handle {
 
 struct NiRefObject {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1759,7 +1759,7 @@ static inline void ReleaseRef(TESObjectREFR* ref)
 {
     NiRefObject* counter = &ref->counter;
     if ((_InterlockedDecrement(&counter->m_uiRefCount) & 0x3ff) == 0)
-        counter->Release();
+        counter->DeleteThis();
 }
 
 // src: PC_PDB_2019 0x140826440 (anonymous namespace)::IsValidCollision
@@ -2204,7 +2204,7 @@ struct EventHandler
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual bool Handle(uint32_t kind, bool enabled, const EventInfo& current, const EventInfo& previous);
+    virtual bool isCollisionEnabled(uint32_t kind, bool enabled, const EventInfo& current, const EventInfo& previous);
 };
 
 struct EventSender
@@ -2224,7 +2224,7 @@ bool EventSender::isCollisionEnabled_2_hknpShapeCastQuery_CameraCaster(const Eve
     {
         EventInfo current(key, data, target);
         EventInfo previous(otherKey, otherData, otherTarget);
-        if (!handler->Handle(2, !disabled, current, previous))
+        if (!handler->isCollisionEnabled(2, !disabled, current, previous))
             return false;
     }
     return true;
@@ -2306,7 +2306,7 @@ public:
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
-	virtual unsigned char V5(unsigned int, unsigned char, void*, void*);
+	virtual bool isCollisionEnabled(unsigned int, unsigned char, void*, void*);
 };
 
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned char auiArg5)
@@ -2331,7 +2331,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u20 = apArg4->u10;
 	kLocalm78.u28 = apArg4->u18;
 	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = v0->V5(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
+	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
 	if (!(unsigned char)r0)
 	{
 	return (unsigned char)r0;
@@ -5722,7 +5722,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // 03 (reasoned name)
+    virtual void deleteThisReferencedObject();  // 03 (reasoned name)
 
     union {
         volatile long countWord;  // 08
@@ -5752,7 +5752,7 @@ void bhkCollisionQueryRequest_dtor(HalfCountedHolder38* holder)
             updated = (old & 0xffff0000) | ((old - 1) & 0xffff);
         } while (_InterlockedCompareExchange(&object->countWord, updated, old) != old);
         if ((updated & 0xffff) == 0) {
-            object->DeleteThis();
+            object->deleteThisReferencedObject();
         }
     }
     holder->object = 0;
@@ -6280,7 +6280,7 @@ public:
     virtual void V2();
     virtual void V3();
     virtual void V4();
-    virtual bool Check(int mode, bool flag, const Info* a, const Info* b);
+    virtual bool isCollisionEnabled(int mode, bool flag, const Info* a, const Info* b);
 };
 
 struct Body
@@ -6313,7 +6313,7 @@ void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* queryCo
     {
         Info infoA(query->key, *queryShapeInfo, query->shape);
         Info infoB(*targetShapeFilterData, *targetShapeInfo, targetShape);
-        if (!query->filter->Check(2, !queryAndTargetSwapped, &infoA, &infoB))
+        if (!query->filter->isCollisionEnabled(2, !queryAndTargetSwapped, &infoA, &infoB))
             return;
     }
     int typeA = queryContext->typeIndex[(int)query->shape->GetType()];

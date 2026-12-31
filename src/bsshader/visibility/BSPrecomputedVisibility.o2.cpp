@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <windows.h>
+#include "shared/IOTask.h"
 
 // @f4 0x1427ad040  bsshader/visibility/BSPrecomputedVisibility.cpp:719
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_ClearData {
@@ -298,7 +299,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     if ((t9 != (uint64_t)0)) {
         interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t9 + 0x30));
         if ((interlockedDecrement3 == 0)) {
-            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t9)))(t9, 1);
+            delete (IOTask *)t9;
         }
     }
     BSTArray_dtor_MultiCellVisibilityData((uint8_t*)(self + (uint64_t)0xb8));

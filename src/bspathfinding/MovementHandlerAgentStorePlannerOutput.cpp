@@ -125,7 +125,7 @@ extern const void* IMovementQueryDesiredDeltas_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
@@ -397,7 +397,7 @@ namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame {
 class BSPathingStreamWrite {
 public:
     virtual void Entry00();
-    virtual void DoWrite(float value);
+    virtual bool DoWrite(float value);
 };
 
 struct MovementHandlerAgentStorePlannerOutput {
@@ -430,7 +430,7 @@ class Stream
 {
 public:
     virtual void v00();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 struct Output

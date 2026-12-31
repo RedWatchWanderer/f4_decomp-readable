@@ -21,6 +21,7 @@
 #include "fields/ActiveEffect.h"
 #include "MagicTarget.h"
 #include "types/ActiveEffect.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x141384750  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
@@ -136,7 +137,7 @@ struct IObjectHandlePolicy
 {
 	virtual void v00(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
 	virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-	virtual void* Query(unsigned int a_kind, void* a_name);
+	virtual void* GetHandleForObject(unsigned int a_kind, void* a_name);
 };
 
 struct IVirtualMachine
@@ -175,7 +176,7 @@ void IVirtualMachine::GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsi
 {
 	void* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (pprofiler) {
-		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetTarget()->Query(0xA3, apSelf));
+		GameScript_Profiler_RegisterObjectForProfile(pprofiler, GetTarget()->GetHandleForObject(0xA3, apSelf));
 	} else {
 		CachedErrorMessage message;
 		BSScript_ICachedErrorMessage_ctor(&message);
@@ -266,8 +267,7 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, 
 void GameScript_BindActiveEffectTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA3, "ActiveMagicEffect");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA3, "ActiveMagicEffect");
 }
 
 // @f4 0x141384a30  game/script/bindings/BGSActiveEffectBindings.cpp:101
@@ -869,8 +869,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 

@@ -363,14 +363,14 @@ namespace ns_MovementStateFollowPath_DoGetEulerAngles {
 extern BSFixedString IMovementQueryTweener_TypeString;
 
 
-// The wrapped state as this function reads it: IMovementState's slot 4 is GetEulerAngles (the shared header leaves it unnamed,
+// The wrapped state as this function reads it: IMovementState's slot 4 is DoGetEulerAngles (the shared header leaves it unnamed,
 // and without the NiPoint3& it takes).
 struct IMovementState {
     virtual void unk00();
     virtual void DoGetNumericID();
     virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
-    virtual void GetEulerAngles(NiPoint3& arEulerAngles) const = 0;
+    virtual void DoGetEulerAngles(NiPoint3& arEulerAngles) const = 0;
 };
 
 // The controller's registration interface: destructor, RegisterInterface, GetInterface, GetMutableInterface.
@@ -451,7 +451,7 @@ static inline NiMatrix3 MultiplyNiMatrix3(const NiMatrix3& arLhs, const NiMatrix
 void MovementStateFollowPath::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 {
     NiPoint3 baseEulerAngles;
-    pMovementState->GetEulerAngles(baseEulerAngles);
+    pMovementState->DoGetEulerAngles(baseEulerAngles);
 
     IMovementControllerRegisterInterface* pRegister = pRegisterInterface;
     if (pRegister)
@@ -489,7 +489,7 @@ public:
     virtual void Unk002();
     virtual void Unk003();
     virtual void Unk004();
-    virtual void Unk005();    virtual void Run();
+    virtual void Unk005();    virtual float DoGetAnimationSpeed();
 };
 
 // Reasoned: the record holding this part at 0x08; its target pointer is at 0x00.
@@ -505,7 +505,7 @@ struct MovementStateFollowPath_DoGetAnimationSpeed_Inner
 
 void MovementStateFollowPath_DoGetAnimationSpeed_Inner::MovementStateFollowPath_DoGetAnimationSpeed()
 {
-    reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->Run();
+    reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetAnimationSpeed();
 }
 
 // @f4 0x14254ee30  bspathfinding/MovementStateFollowPath.cpp:200
@@ -518,7 +518,7 @@ public:
     virtual void Unk003();
     virtual void Unk004();
     virtual void Unk005();
-    virtual void Unk006();    virtual void Run();
+    virtual void Unk006();    virtual float DoGetCurrentSpeed();
 };
 
 // Reasoned: the record holding this part at 0x08; its target pointer is at 0x00.
@@ -534,7 +534,7 @@ struct MovementStateFollowPath_DoGetCurrentSpeed_Inner
 
 void MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_DoGetCurrentSpeed()
 {
-    reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->Run();
+    reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetCurrentSpeed();
 }
 
 // @f4 0x14254ee50  bspathfinding/MovementStateFollowPath.cpp:208
@@ -553,7 +553,7 @@ public:
     virtual ~IMovementQueryTweener();
     virtual void GetTransform();
     virtual void GetCCTransform();
-    virtual void GetSpeeds(NiPoint3& arTranslation, float& arHeading) const = 0;
+    virtual void GetDelta(NiPoint3& arTranslation, float& arHeading) const = 0;
 };
 
 // src: PC_PDB_2019 (IMovementControllerRegisterInterface, reduced; slot 3 looks an interface up by its id)
@@ -563,7 +563,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unk_02();
-    virtual void* QueryInterface(const void* apID);
+    virtual void* GetInterface(const void* apID);
 };
 
 // src: PC_PDB_2019 (MovementStateTransformOverride; slot 8 is DoGetRotationSpeed)
@@ -607,12 +607,12 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
     arOutRotationSpeed = NiPoint3_ZERO;
     if (pRegisterInterface)
     {
-        IMovementQueryTweener* pqueryTweener = (IMovementQueryTweener*)pRegisterInterface->QueryInterface(IMovementQueryTweener_TypeString);
+        IMovementQueryTweener* pqueryTweener = (IMovementQueryTweener*)pRegisterInterface->GetInterface(IMovementQueryTweener_TypeString);
         if (pqueryTweener)
         {
             NiPoint3 dummy = NiPoint3_ZERO;
             float ftweenRotSpeed = 0.0f;
-            pqueryTweener->GetSpeeds(dummy, ftweenRotSpeed);
+            pqueryTweener->GetDelta(dummy, ftweenRotSpeed);
             NiPoint3 rotationSpeed;
             pBaseTransform->DoGetRotationSpeed(rotationSpeed);
             arOutRotationSpeed.x = rotationSpeed.x;
@@ -692,7 +692,7 @@ public:
   virtual ~IMovementControllerRegisterInterface();
   virtual void unresolved_vfunc_1();
   virtual void unresolved_vfunc_2();
-  virtual IMovementQueryTweener *QueryInterface(const void *) = 0;
+  virtual IMovementQueryTweener *GetInterface(const void *) = 0;
 };
 
 class MovementAgent {
@@ -720,7 +720,7 @@ void MovementStateFollowPath::DoGetMovementRotation(NiPoint3 &arRetMovementRotat
   NiPoint3 actorMovementRotEuler;
   reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
   if (pRegisterInterface) {
-    IMovementQueryTweener *pTweener = pRegisterInterface->QueryInterface(&IMovementQueryTweener_TypeString);
+    IMovementQueryTweener *pTweener = pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString);
     if (pTweener) {
       NiMatrix3 untweenedMovementRot;
       NiMatrix3 actorMovementRot;

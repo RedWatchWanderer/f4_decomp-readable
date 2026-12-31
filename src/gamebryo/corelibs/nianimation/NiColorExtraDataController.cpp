@@ -457,7 +457,7 @@ public:
     virtual void Unk2F();
     virtual void Unk30();
     virtual void Unk31();
-    virtual void Unk32();  // 190
+    virtual bool IsColorAValueSupported();  // 190
 };
 
 struct Object {
@@ -468,7 +468,7 @@ struct Object {
 
 void Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->Unk32();
+    a_object->IsColorAValueSupported();
 }
 
 // @f4 0x141c3a1e0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122

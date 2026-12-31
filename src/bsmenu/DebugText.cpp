@@ -252,7 +252,7 @@ struct DebugText_PrintX_DEBUGTEXT_LOCATION_object
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void VAPrintX(uint64_t first, uint64_t second, uint64_t third, uint64_t fourth, uint64_t* source, uint64_t reserved);
+    virtual int VAPrintX(uint64_t first, uint64_t second, uint64_t third, uint64_t fourth, uint64_t* source, uint64_t reserved);
 };
 
 void DebugText_PrintX_DEBUGTEXT_LOCATION(DebugText_PrintX_DEBUGTEXT_LOCATION_object* object, uint64_t aiX, uint64_t aeLocation, uint64_t aeJustify, uint64_t apFormatString, uint64_t source)
@@ -373,7 +373,7 @@ struct Callback
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void VAPrintX(uint64_t firstValue, uint32_t thirdValue, uint32_t fourthValue, uint64_t fifthValue, uint64_t* context, uint64_t secondValue);
+    virtual int VAPrintX(uint64_t firstValue, uint32_t thirdValue, uint32_t fourthValue, uint64_t fifthValue, uint64_t* context, uint64_t secondValue);
 };
 
 void DebugText_PrintXC_DEBUGTEXT_LOCATION(Callback* object, uint64_t aiX, uint64_t aColor, uint32_t aeLocation, uint32_t aeJustify, uint64_t apFormatString, uint64_t contextValue)

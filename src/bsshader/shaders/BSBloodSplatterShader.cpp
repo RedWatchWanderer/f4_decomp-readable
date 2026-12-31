@@ -90,10 +90,7 @@ extern "C" void BSBloodSplatterShader_dtor(BSBloodSplatterShader* self)
     BSBloodSplatterShader_pInstance = nullptr;
     if (p != nullptr) {
         BSBloodSplatterShader_spDefaultFlareTexture = nullptr;
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*)>(vt[1])(p);
-        }
+        reinterpret_cast<NiRefObject*>(p)->DecRefCount();
     }
     BSShader_dtor(self);
 }

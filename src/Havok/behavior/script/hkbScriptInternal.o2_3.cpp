@@ -12884,7 +12884,7 @@ struct CompilerParseAcceptor {
     VPAD25(3);
     VPAD25(4);
     VPAD1(125);
-    virtual void OnCallback(); // 0x3f0 = 126 * 8
+    virtual void onAssignmentBodyStart(); // 0x3f0 = 126 * 8
 };
 
 struct Prep {
@@ -12902,7 +12902,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x7d, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onAssignmentBodyStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentBodyStart
@@ -13232,7 +13232,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_122() {}
     virtual void v_pad_123() {}
     virtual void v_pad_124() {}
-    virtual void OnCallback();
+    virtual void onAssignmentNextEnd();
 };
 
 struct Prep {
@@ -13249,7 +13249,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x7c, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onAssignmentNextEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentNextEnd
@@ -13387,7 +13387,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_121() {}
     virtual void v_pad_122() {}
     virtual void v_pad_123() {}
-    virtual void OnCallback();
+    virtual void onAssignmentNextStart();
 };
 
 struct Prep {
@@ -13404,7 +13404,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x7b, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onAssignmentNextStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentNextStart
@@ -13677,7 +13677,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_69() {}
     virtual void v_pad_70() {}
     virtual void v_pad_71() {}
-    virtual void OnCallback();
+    virtual void onBreak();
 };
 
 struct Prep {
@@ -13694,7 +13694,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x47, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onBreak();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onBreak
@@ -13842,7 +13842,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_131() {}
     virtual void v_pad_132() {}
     virtual void v_pad_133() {}
-    virtual void OnCallback();
+    virtual void onConditionalEnd();
 };
 
 struct Prep {
@@ -13859,7 +13859,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x85, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onConditionalEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConditionalEnd
@@ -14006,7 +14006,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_130() {}
     virtual void v_pad_131() {}
     virtual void v_pad_132() {}
-    virtual void OnCallback();
+    virtual void onConditionalStart();
 };
 
 struct Prep {
@@ -14023,7 +14023,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x84, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onConditionalStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConditionalStart
@@ -14128,7 +14128,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_88() {}
     virtual void v_pad_89() {}
     virtual void v_pad_90() {}
-    virtual void OnCallback();
+    virtual void onConstructorEnd();
 };
 
 struct Prep {
@@ -14145,7 +14145,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x5a, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onConstructorEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorEnd
@@ -14253,7 +14253,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_91() {}
     virtual void v_pad_92() {}
     virtual void v_pad_93() {}
-    virtual void OnCallback();
+    virtual void onConstructorListFieldEnd();
 };
 
 struct Prep {
@@ -14270,7 +14270,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x5d, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onConstructorListFieldEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorListFieldEnd
@@ -14377,7 +14377,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_90() {}
     virtual void v_pad_91() {}
     virtual void v_pad_92() {}
-    virtual void OnCallback();
+    virtual void onConstructorListFieldStart();
 };
 
 struct Prep {
@@ -14394,7 +14394,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x5c, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onConstructorListFieldStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorListFieldStart
@@ -14500,7 +14500,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_89() {}
     virtual void v_pad_90() {}
     virtual void v_pad_91() {}
-    virtual void OnCallback();
+    virtual void onConstructorNextField();
 };
 
 struct Prep {
@@ -14517,7 +14517,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x5b, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onConstructorNextField();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorNextField
@@ -14621,7 +14621,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_87() {}
     virtual void v_pad_88() {}
     virtual void v_pad_89() {}
-    virtual void OnCallback();
+    virtual void onConstructorStart();
 };
 
 struct Prep {
@@ -14638,7 +14638,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x59, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onConstructorStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorStart
@@ -14996,7 +14996,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_137() {}
     virtual void v_pad_138() {}
     virtual void v_pad_139() {}
-    virtual void OnCallback();
+    virtual void onDefstructBacktable();
 };
 
 struct Prep {
@@ -15013,7 +15013,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x87, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onDefstructBacktable();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstructBacktable
@@ -15375,7 +15375,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_140() {}
     virtual void v_pad_141() {}
     virtual void v_pad_142() {}
-    virtual void OnCallback();
+    virtual void onDefstructEnd();
 };
 
 struct Prep {
@@ -15392,7 +15392,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x8a, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onDefstructEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstructEnd
@@ -16015,7 +16015,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_104() {}
     virtual void v_pad_105() {}
     virtual void v_pad_106() {}
-    virtual void OnCallback();
+    virtual void onExpressionDots();
 };
 
 struct Prep {
@@ -16032,7 +16032,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x6a, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionDots();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionDots
@@ -16146,7 +16146,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_97() {}
     virtual void v_pad_98() {}
     virtual void v_pad_99() {}
-    virtual void OnCallback();
+    virtual void onExpressionEnd();
 };
 
 struct Prep {
@@ -16163,7 +16163,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x63, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionEnd
@@ -16283,7 +16283,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_103() {}
     virtual void v_pad_104() {}
     virtual void v_pad_105() {}
-    virtual void OnCallback();
+    virtual void onExpressionFalse();
 };
 
 struct Prep {
@@ -16300,7 +16300,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x69, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionFalse();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionFalse
@@ -16432,7 +16432,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_115() {}
     virtual void v_pad_116() {}
     virtual void v_pad_117() {}
-    virtual void OnCallback();
+    virtual void onExpressionIndexEnd();
 };
 
 struct Prep {
@@ -16449,7 +16449,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x75, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionIndexEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionIndexEnd
@@ -16580,7 +16580,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_114() {}
     virtual void v_pad_115() {}
     virtual void v_pad_116() {}
-    virtual void OnCallback();
+    virtual void onExpressionIndexStart();
 };
 
 struct Prep {
@@ -16597,7 +16597,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x74, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionIndexStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionIndexStart
@@ -16891,7 +16891,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_105() {}
     virtual void v_pad_106() {}
     virtual void v_pad_107() {}
-    virtual void OnCallback();
+    virtual void onExpressionListNext();
 };
 
 struct Prep {
@@ -16908,7 +16908,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x6b, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionListNext();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionListNext
@@ -17026,7 +17026,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_101() {}
     virtual void v_pad_102() {}
     virtual void v_pad_103() {}
-    virtual void OnCallback();
+    virtual void onExpressionNil();
 };
 
 struct Prep {
@@ -17043,7 +17043,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x67, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionNil();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionNil
@@ -17154,7 +17154,7 @@ struct CompilerParseAcceptor {
     virtual void unk310() = 0;
     virtual void unk318() = 0;
     virtual void unk320() = 0;
-    virtual void unk328(float value) = 0;
+    virtual void onExpressionNumber(float value) = 0;
 };
 
 struct Action {
@@ -17179,7 +17179,7 @@ void hkbInternal_hks_Preprocessor_onExpressionNumber(Preprocessor* self, float a
     t.unk10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_initNumber(&t, 100, self->stateInterface, arg1);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t))
-        self->nextAcceptor->unk328(arg1);
+        self->nextAcceptor->onExpressionNumber(arg1);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionNumber
 
@@ -17291,7 +17291,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_96() {}
     virtual void v_pad_97() {}
     virtual void v_pad_98() {}
-    virtual void OnCallback();
+    virtual void onExpressionStart();
 };
 
 struct Prep {
@@ -17308,7 +17308,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x62, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionStart
@@ -17594,7 +17594,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_102() {}
     virtual void v_pad_103() {}
     virtual void v_pad_104() {}
-    virtual void OnCallback();
+    virtual void onExpressionTrue();
 };
 
 struct Prep {
@@ -17611,7 +17611,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x68, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onExpressionTrue();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionTrue
@@ -17843,7 +17843,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_73() {}
     virtual void v_pad_74() {}
     virtual void v_pad_75() {}
-    virtual void OnCallback();
+    virtual void onFieldSeparator();
 };
 
 struct Prep {
@@ -17860,7 +17860,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x4b, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFieldSeparator();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFieldSeparator
@@ -17895,7 +17895,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_18() {}
     virtual void v_pad_19() {}
     virtual void v_pad_20() {}
-    virtual void OnCallback();
+    virtual void onForBody();
 };
 
 struct Prep {
@@ -17912,7 +17912,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x14, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForBody();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForBody
@@ -17949,7 +17949,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_20() {}
     virtual void v_pad_21() {}
     virtual void v_pad_22() {}
-    virtual void OnCallback();
+    virtual void onForBodyEnd();
 };
 
 struct Prep {
@@ -17966,7 +17966,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x16, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForBodyEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForBodyEnd
@@ -18002,7 +18002,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_19() {}
     virtual void v_pad_20() {}
     virtual void v_pad_21() {}
-    virtual void OnCallback();
+    virtual void onForBodyStart();
 };
 
 struct Prep {
@@ -18019,7 +18019,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x15, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForBodyStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForBodyStart
@@ -18053,7 +18053,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_17() {}
     virtual void v_pad_18() {}
     virtual void v_pad_19() {}
-    virtual void OnCallback();
+    virtual void onForEnd();
 };
 
 struct Prep {
@@ -18070,7 +18070,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x13, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForEnd
@@ -18119,7 +18119,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_32() {}
     virtual void v_pad_33() {}
     virtual void v_pad_34() {}
-    virtual void OnCallback();
+    virtual void onForListEnd();
 };
 
 struct Prep {
@@ -18136,7 +18136,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x22, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForListEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListEnd
@@ -18294,7 +18294,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_36() {}
     virtual void v_pad_37() {}
     virtual void v_pad_38() {}
-    virtual void OnCallback();
+    virtual void onForListIterSourceStart();
 };
 
 struct Prep {
@@ -18311,7 +18311,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x26, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForListIterSourceStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIterSourceStart
@@ -18664,7 +18664,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_34() {}
     virtual void v_pad_35() {}
     virtual void v_pad_36() {}
-    virtual void OnCallback();
+    virtual void onForListIteratorsEnd();
 };
 
 struct Prep {
@@ -18681,7 +18681,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x24, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForListIteratorsEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorsEnd
@@ -18731,7 +18731,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_33() {}
     virtual void v_pad_34() {}
     virtual void v_pad_35() {}
-    virtual void OnCallback();
+    virtual void onForListIteratorsStart();
 };
 
 struct Prep {
@@ -18748,7 +18748,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x23, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForListIteratorsStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorsStart
@@ -18796,7 +18796,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_31() {}
     virtual void v_pad_32() {}
     virtual void v_pad_33() {}
-    virtual void OnCallback();
+    virtual void onForListStart();
 };
 
 struct Prep {
@@ -18813,7 +18813,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x21, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForListStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListStart
@@ -18860,7 +18860,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_30() {}
     virtual void v_pad_31() {}
     virtual void v_pad_32() {}
-    virtual void OnCallback();
+    virtual void onForNumericDefaultStep();
 };
 
 struct Prep {
@@ -18877,7 +18877,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x20, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericDefaultStep();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericDefaultStep
@@ -18916,7 +18916,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_22() {}
     virtual void v_pad_23() {}
     virtual void v_pad_24() {}
-    virtual void OnCallback();
+    virtual void onForNumericEnd();
 };
 
 struct Prep {
@@ -18933,7 +18933,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x18, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericEnd
@@ -18975,7 +18975,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_25() {}
     virtual void v_pad_26() {}
     virtual void v_pad_27() {}
-    virtual void OnCallback();
+    virtual void onForNumericInitValueEnd();
 };
 
 struct Prep {
@@ -18992,7 +18992,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x1b, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericInitValueEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericInitValueEnd
@@ -19033,7 +19033,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_24() {}
     virtual void v_pad_25() {}
     virtual void v_pad_26() {}
-    virtual void OnCallback();
+    virtual void onForNumericInitValueStart();
 };
 
 struct Prep {
@@ -19050,7 +19050,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x1a, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericInitValueStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericInitValueStart
@@ -19248,7 +19248,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_27() {}
     virtual void v_pad_28() {}
     virtual void v_pad_29() {}
-    virtual void OnCallback();
+    virtual void onForNumericLimitValueEnd();
 };
 
 struct Prep {
@@ -19265,7 +19265,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x1d, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericLimitValueEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericLimitValueEnd
@@ -19308,7 +19308,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_26() {}
     virtual void v_pad_27() {}
     virtual void v_pad_28() {}
-    virtual void OnCallback();
+    virtual void onForNumericLimitValueStart();
 };
 
 struct Prep {
@@ -19325,7 +19325,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x1c, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericLimitValueStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericLimitValueStart
@@ -19460,7 +19460,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_29() {}
     virtual void v_pad_30() {}
     virtual void v_pad_31() {}
-    virtual void OnCallback();
+    virtual void onForNumericStepValueEnd();
 };
 
 struct Prep {
@@ -19477,7 +19477,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x1f, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericStepValueEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericStepValueEnd
@@ -19522,7 +19522,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_28() {}
     virtual void v_pad_29() {}
     virtual void v_pad_30() {}
-    virtual void OnCallback();
+    virtual void onForNumericStepValueStart();
 };
 
 struct Prep {
@@ -19539,7 +19539,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x1e, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForNumericStepValueStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericStepValueStart
@@ -19572,7 +19572,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_16() {}
     virtual void v_pad_17() {}
     virtual void v_pad_18() {}
-    virtual void OnCallback();
+    virtual void onForStart();
 };
 
 struct Prep {
@@ -19589,7 +19589,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x12, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onForStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForStart
@@ -19659,7 +19659,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_53() {}
     virtual void v_pad_54() {}
     virtual void v_pad_55() {}
-    virtual void OnCallback();
+    virtual void onFunctionArglistEmpty();
 };
 
 struct Prep {
@@ -19676,7 +19676,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x37, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArglistEmpty();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistEmpty
@@ -19743,7 +19743,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_50() {}
     virtual void v_pad_51() {}
     virtual void v_pad_52() {}
-    virtual void OnCallback();
+    virtual void onFunctionArglistEnd();
 };
 
 struct Prep {
@@ -19760,7 +19760,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x34, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArglistEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistEnd
@@ -19826,7 +19826,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_49() {}
     virtual void v_pad_50() {}
     virtual void v_pad_51() {}
-    virtual void OnCallback();
+    virtual void onFunctionArglistStart();
 };
 
 struct Prep {
@@ -19843,7 +19843,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x33, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArglistStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistStart
@@ -19939,7 +19939,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_79() {}
     virtual void v_pad_80() {}
     virtual void v_pad_81() {}
-    virtual void OnCallback();
+    virtual void onFunctionArgumentsEmpty();
 };
 
 struct Prep {
@@ -19956,7 +19956,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x51, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArgumentsEmpty();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsEmpty
@@ -20202,7 +20202,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_83() {}
     virtual void v_pad_84() {}
     virtual void v_pad_85() {}
-    virtual void OnCallback();
+    virtual void onFunctionArgumentsListEnd();
 };
 
 struct Prep {
@@ -20219,7 +20219,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x55, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArgumentsListEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsListEnd
@@ -20318,7 +20318,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_82() {}
     virtual void v_pad_83() {}
     virtual void v_pad_84() {}
-    virtual void OnCallback();
+    virtual void onFunctionArgumentsListStart();
 };
 
 struct Prep {
@@ -20335,7 +20335,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x54, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArgumentsListStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsListStart
@@ -20578,7 +20578,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_77() {}
     virtual void v_pad_78() {}
     virtual void v_pad_79() {}
-    virtual void OnCallback();
+    virtual void onFunctionArgumentsStart();
 };
 
 struct Prep {
@@ -20595,7 +20595,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x4f, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArgumentsStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsStart
@@ -20692,7 +20692,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_80() {}
     virtual void v_pad_81() {}
     virtual void v_pad_82() {}
-    virtual void OnCallback();
+    virtual void onFunctionArgumentsTable();
 };
 
 struct Prep {
@@ -20709,7 +20709,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x52, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionArgumentsTable();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsTable
@@ -20781,7 +20781,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_55() {}
     virtual void v_pad_56() {}
     virtual void v_pad_57() {}
-    virtual void OnCallback();
+    virtual void onFunctionBodyEnd();
 };
 
 struct Prep {
@@ -20798,7 +20798,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x39, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionBodyEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodyEnd
@@ -20869,7 +20869,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_54() {}
     virtual void v_pad_55() {}
     virtual void v_pad_56() {}
-    virtual void OnCallback();
+    virtual void onFunctionBodyStart();
 };
 
 struct Prep {
@@ -20886,7 +20886,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x38, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionBodyStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodyStart
@@ -20988,7 +20988,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_85() {}
     virtual void v_pad_86() {}
     virtual void v_pad_87() {}
-    virtual void OnCallback();
+    virtual void onFunctionBodystatEnd();
 };
 
 struct Prep {
@@ -21005,7 +21005,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x57, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionBodystatEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodystatEnd
@@ -21112,7 +21112,7 @@ struct CompilerParseAcceptor
     virtual void unk2a0() = 0;
     virtual void unk2a8() = 0;
     virtual void unk2b0() = 0;
-    virtual void unk2b8(uint32_t arg2, uint32_t arg3) = 0;
+    virtual void onFunctionBodystatStart(uint32_t arg2, uint32_t arg3) = 0;
 };
 
 struct Preprocessor
@@ -21132,7 +21132,7 @@ void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, i
     t.unk10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_initBoolUint(&t, 0x56, owner->context, arg1, arg2);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(owner, t))
-        owner->callback->unk2b8(arg1, arg2);
+        owner->callback->onFunctionBodystatStart(arg1, arg2);
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodystatStart
 
@@ -21204,7 +21204,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_56() {}
     virtual void v_pad_57() {}
     virtual void v_pad_58() {}
-    virtual void OnCallback();
+    virtual void onFunctionCall();
 };
 
 struct Prep {
@@ -21221,7 +21221,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x3a, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionCall();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionCall
@@ -21666,7 +21666,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_86() {}
     virtual void v_pad_87() {}
     virtual void v_pad_88() {}
-    virtual void OnCallback();
+    virtual void onFunctionNameParsed();
 };
 
 struct Prep {
@@ -21683,7 +21683,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x58, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionNameParsed();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionNameParsed
@@ -22048,7 +22048,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_52() {}
     virtual void v_pad_53() {}
     virtual void v_pad_54() {}
-    virtual void OnCallback();
+    virtual void onFunctionParamVararg();
 };
 
 struct Prep {
@@ -22065,7 +22065,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x36, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionParamVararg();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionParamVararg
@@ -22126,7 +22126,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_44() {}
     virtual void v_pad_45() {}
     virtual void v_pad_46() {}
-    virtual void OnCallback();
+    virtual void onFunctionStart();
 };
 
 struct Prep {
@@ -22143,7 +22143,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x2e, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onFunctionStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionStart
@@ -22599,7 +22599,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_76() {}
     virtual void v_pad_77() {}
     virtual void v_pad_78() {}
-    virtual void OnCallback();
+    virtual void onIndexEnd();
 };
 
 struct Prep {
@@ -22616,7 +22616,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x4e, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onIndexEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIndexEnd
@@ -22708,7 +22708,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_75() {}
     virtual void v_pad_76() {}
     virtual void v_pad_77() {}
-    virtual void OnCallback();
+    virtual void onIndexStart();
 };
 
 struct Prep {
@@ -22725,7 +22725,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x4d, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onIndexStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIndexStart
@@ -23365,7 +23365,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_63() {}
     virtual void v_pad_64() {}
     virtual void v_pad_65() {}
-    virtual void OnCallback();
+    virtual void onLocalDefAssignmentStart();
 };
 
 struct Prep {
@@ -23382,7 +23382,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x41, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onLocalDefAssignmentStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefAssignmentStart
@@ -23460,7 +23460,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_61() {}
     virtual void v_pad_62() {}
     virtual void v_pad_63() {}
-    virtual void OnCallback();
+    virtual void onLocalDefEnd();
 };
 
 struct Prep {
@@ -23477,7 +23477,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x3f, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onLocalDefEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefEnd
@@ -23559,7 +23559,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_65() {}
     virtual void v_pad_66() {}
     virtual void v_pad_67() {}
-    virtual void OnCallback();
+    virtual void onLocalDefNoAssignment();
 };
 
 struct Prep {
@@ -23576,7 +23576,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x43, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onLocalDefNoAssignment();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefNoAssignment
@@ -23653,7 +23653,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_60() {}
     virtual void v_pad_61() {}
     virtual void v_pad_62() {}
-    virtual void OnCallback();
+    virtual void onLocalDefStart();
 };
 
 struct Prep {
@@ -23670,7 +23670,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x3e, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onLocalDefStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefStart
@@ -23937,7 +23937,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_59() {}
     virtual void v_pad_60() {}
     virtual void v_pad_61() {}
-    virtual void OnCallback();
+    virtual void onLocalFunctionEnd();
 };
 
 struct Prep {
@@ -23954,7 +23954,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x3d, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onLocalFunctionEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionEnd
@@ -24154,7 +24154,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_57() {}
     virtual void v_pad_58() {}
     virtual void v_pad_59() {}
-    virtual void OnCallback();
+    virtual void onLocalFunctionStart();
 };
 
 struct Prep {
@@ -24171,7 +24171,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x3b, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onLocalFunctionStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionStart
@@ -24330,7 +24330,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_142() {}
     virtual void v_pad_143() {}
     virtual void v_pad_144() {}
-    virtual void OnCallback();
+    virtual void onMkStructEnd();
 };
 
 struct Prep {
@@ -24347,7 +24347,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x8c, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onMkStructEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onMkStructEnd
@@ -24890,7 +24890,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_71() {}
     virtual void v_pad_72() {}
     virtual void v_pad_73() {}
-    virtual void OnCallback();
+    virtual void onPrefixSubExpressionEnd();
 };
 
 struct Prep {
@@ -24907,7 +24907,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x49, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onPrefixSubExpressionEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrefixSubExpressionEnd
@@ -25172,7 +25172,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_117() {}
     virtual void v_pad_118() {}
     virtual void v_pad_119() {}
-    virtual void OnCallback();
+    virtual void onPrimaryExpressionEnd();
 };
 
 struct Prep {
@@ -25189,7 +25189,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x77, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onPrimaryExpressionEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrimaryExpressionEnd
@@ -25322,7 +25322,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_116() {}
     virtual void v_pad_117() {}
     virtual void v_pad_118() {}
-    virtual void OnCallback();
+    virtual void onPrimaryExpressionStart();
 };
 
 struct Prep {
@@ -25339,7 +25339,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x76, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onPrimaryExpressionStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrimaryExpressionStart
@@ -25451,7 +25451,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_95() {}
     virtual void v_pad_96() {}
     virtual void v_pad_97() {}
-    virtual void OnCallback();
+    virtual void onRecordFieldAssignment();
 };
 
 struct Prep {
@@ -25468,7 +25468,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x61, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRecordFieldAssignment();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldAssignment
@@ -25578,7 +25578,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_93() {}
     virtual void v_pad_94() {}
     virtual void v_pad_95() {}
-    virtual void OnCallback();
+    virtual void onRecordFieldEnd();
 };
 
 struct Prep {
@@ -25595,7 +25595,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x5f, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRecordFieldEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldEnd
@@ -25866,7 +25866,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_92() {}
     virtual void v_pad_93() {}
     virtual void v_pad_94() {}
-    virtual void OnCallback();
+    virtual void onRecordFieldStart();
 };
 
 struct Prep {
@@ -25883,7 +25883,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x5e, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRecordFieldStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldStart
@@ -25941,7 +25941,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_41() {}
     virtual void v_pad_42() {}
     virtual void v_pad_43() {}
-    virtual void OnCallback();
+    virtual void onRepeatBodyEnd();
 };
 
 struct Prep {
@@ -25958,7 +25958,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x2b, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRepeatBodyEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatBodyEnd
@@ -26015,7 +26015,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_40() {}
     virtual void v_pad_41() {}
     virtual void v_pad_42() {}
-    virtual void OnCallback();
+    virtual void onRepeatBodyStart();
 };
 
 struct Prep {
@@ -26032,7 +26032,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x2a, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRepeatBodyStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatBodyStart
@@ -26092,7 +26092,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_43() {}
     virtual void v_pad_44() {}
     virtual void v_pad_45() {}
-    virtual void OnCallback();
+    virtual void onRepeatConditionalEnd();
 };
 
 struct Prep {
@@ -26109,7 +26109,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x2d, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRepeatConditionalEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatConditionalEnd
@@ -26168,7 +26168,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_42() {}
     virtual void v_pad_43() {}
     virtual void v_pad_44() {}
-    virtual void OnCallback();
+    virtual void onRepeatConditionalStart();
 };
 
 struct Prep {
@@ -26185,7 +26185,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x2c, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRepeatConditionalStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatConditionalStart
@@ -26241,7 +26241,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_39() {}
     virtual void v_pad_40() {}
     virtual void v_pad_41() {}
-    virtual void OnCallback();
+    virtual void onRepeatEnd();
 };
 
 struct Prep {
@@ -26258,7 +26258,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x29, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRepeatEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatEnd
@@ -26313,7 +26313,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_38() {}
     virtual void v_pad_39() {}
     virtual void v_pad_40() {}
-    virtual void OnCallback();
+    virtual void onRepeatStart();
 };
 
 struct Prep {
@@ -26330,7 +26330,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x28, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onRepeatStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatStart
@@ -26413,7 +26413,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_66() {}
     virtual void v_pad_67() {}
     virtual void v_pad_68() {}
-    virtual void OnCallback();
+    virtual void onReturnEmpty();
 };
 
 struct Prep {
@@ -26430,7 +26430,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x44, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onReturnEmpty();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onReturnEmpty
@@ -26650,7 +26650,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_67() {}
     virtual void v_pad_68() {}
     virtual void v_pad_69() {}
-    virtual void OnCallback();
+    virtual void onReturnListStart();
 };
 
 struct Prep {
@@ -26667,7 +26667,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x45, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onReturnListStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onReturnListStart
@@ -26998,7 +26998,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_128() {}
     virtual void v_pad_129() {}
     virtual void v_pad_130() {}
-    virtual void OnCallback();
+    virtual void onSimpleStatementEnd();
 };
 
 struct Prep {
@@ -27015,7 +27015,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x82, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onSimpleStatementEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementEnd
@@ -27161,7 +27161,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_129() {}
     virtual void v_pad_130() {}
     virtual void v_pad_131() {}
-    virtual void OnCallback();
+    virtual void onSimpleStatementFuncall();
 };
 
 struct Prep {
@@ -27178,7 +27178,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x83, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onSimpleStatementFuncall();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementFuncall
@@ -27322,7 +27322,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_127() {}
     virtual void v_pad_128() {}
     virtual void v_pad_129() {}
-    virtual void OnCallback();
+    virtual void onSimpleStatementStart();
 };
 
 struct Prep {
@@ -27339,7 +27339,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x81, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onSimpleStatementStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementStart
@@ -27463,7 +27463,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_107() {}
     virtual void v_pad_108() {}
     virtual void v_pad_109() {}
-    virtual void OnCallback();
+    virtual void onSingleExpressionEnd();
 };
 
 struct Prep {
@@ -27480,7 +27480,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x6d, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onSingleExpressionEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSingleExpressionEnd
@@ -27603,7 +27603,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_106() {}
     virtual void v_pad_107() {}
     virtual void v_pad_108() {}
-    virtual void OnCallback();
+    virtual void onSingleExpressionStart();
 };
 
 struct Prep {
@@ -27620,7 +27620,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x6c, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onSingleExpressionStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSingleExpressionStart
@@ -27763,7 +27763,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_126() {}
     virtual void v_pad_127() {}
     virtual void v_pad_128() {}
-    virtual void OnCallback();
+    virtual void onStatementEnd();
 };
 
 struct Prep {
@@ -27780,7 +27780,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x80, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onStatementEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onStatementEnd
@@ -27922,7 +27922,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_125() {}
     virtual void v_pad_126() {}
     virtual void v_pad_127() {}
-    virtual void OnCallback();
+    virtual void onStatementStart();
 };
 
 struct Prep {
@@ -27939,7 +27939,7 @@ void target(Prep* self) {
     t.m_token_m_id = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x7f, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onStatementStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onStatementStart
@@ -28069,7 +28069,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_113() {}
     virtual void v_pad_114() {}
     virtual void v_pad_115() {}
-    virtual void OnCallback();
+    virtual void onSubexpressionEnd();
 };
 
 struct Prep {
@@ -28086,7 +28086,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x73, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onSubexpressionEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSubexpressionEnd
@@ -28211,7 +28211,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_108() {}
     virtual void v_pad_109() {}
     virtual void v_pad_110() {}
-    virtual void OnCallback();
+    virtual void onSubexpressionStart();
 };
 
 struct Prep {
@@ -28228,7 +28228,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x6e, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onSubexpressionStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSubexpressionStart
@@ -28615,7 +28615,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_15() {}
     virtual void v_pad_16() {}
     virtual void v_pad_17() {}
-    virtual void OnCallback();
+    virtual void onWhileBodyEnd();
 };
 
 struct Prep {
@@ -28632,7 +28632,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x11, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onWhileBodyEnd();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onWhileBodyEnd
@@ -28663,7 +28663,7 @@ struct CompilerParseAcceptor {
     virtual void v_pad_14() {}
     virtual void v_pad_15() {}
     virtual void v_pad_16() {}
-    virtual void OnCallback();
+    virtual void onWhileBodyStart();
 };
 
 struct Prep {
@@ -28680,7 +28680,7 @@ void target(Prep* self) {
     t.val10 = 0x400024;
     hkbInternal_hks_Preprocessor_Action_init(&t, 0x10, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
-        self->obj18->OnCallback();
+        self->obj18->onWhileBodyStart();
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onWhileBodyStart

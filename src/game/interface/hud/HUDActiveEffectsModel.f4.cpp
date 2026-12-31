@@ -800,7 +800,7 @@ class EventSink
 {
 public:
     virtual void Dummy0();
-    virtual void Receive(const OptionalEvent& ev, void* source);
+    virtual void ProcessEvent(const OptionalEvent& ev, void* source);
 };
 
 // src: RTTI (BSTValueEventSource<PlayerActiveEffectIconsEvent>, virtual slot 1)
@@ -818,7 +818,7 @@ int ValueEventSource::BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEv
 {
     BSAutoLock guard(&lock);
     EventSink* rsink = *arEvent;
-    rsink->Receive(value.hasValue ? OptionalEvent(value) : OptionalEvent(), 0);
+    rsink->ProcessEvent(value.hasValue ? OptionalEvent(value) : OptionalEvent(), 0);
     return Continue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent

@@ -17,6 +17,7 @@
 #include "shared/TESCondition.h"
 #include "types/IDLE_DATA.h"
 #include "BSFixedString.h"
+#include "types/TESIdleForm.h"
 
 // @f4 0x1405a83a0  shared/tesforms/character/TESIdleForm.cpp:51
 namespace ns_TESIdleForm_ctor {
@@ -1017,8 +1018,7 @@ extern "C" void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void* a
 
 inline void DebugName(void* object, char* buffer, unsigned int size)
 {{
-    void** table = *(void***)object;
-    ((void (*)(void*, char*, unsigned int))table[0x1a])(object, buffer, size);
+    ((::TESIdleForm *)object)->GetFormDetailedString(buffer, size);
 }}
 
 bool TESIdleForm::CheckParents(NiFormArray* apParentArray)

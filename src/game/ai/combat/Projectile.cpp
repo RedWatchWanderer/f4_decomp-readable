@@ -69,7 +69,6 @@
 #include "types/hknpCollisionQueryType.h"
 #include "types/EnchantmentItem.h"
 #include "types/TBO_InstanceData.h"
-#include "types/bhkNPCollisionObject.h"
 
 // @f4 0x140fc80e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -295,12 +294,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_43 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 uint64_t bhkCollisionQuery_CancelQuery(uint64_t);
 
@@ -322,7 +321,7 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
         const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (!(atomicValue371 != 0)) {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value281);
-            reinterpret_cast<NiRefObject*>(value281)->Invoke();
+            reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
         }
     }
     const uint64_t value491 = typed1->field28;
@@ -330,7 +329,7 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
         if (!(atomicValue581 != 0)) {
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value491);
-            reinterpret_cast<DispatchInterface_43*>(value491)->Invoke();
+            reinterpret_cast<DispatchInterface_43*>(value491)->DeleteThis();
         }
     }
 }
@@ -1138,7 +1137,7 @@ bool Projectile_IsBarrierProjectile(const ArrowProjectile*)
 // @f4 0x140fcb600  game/ai/combat/Projectile.cpp:971
 namespace ns_Projectile_Kill {
 struct Node { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
-struct NiObject { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
+struct NiObject { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* IsNode(); };
 
 void BSSoundHandle_ClearFollowedObject(void* p);
 bool TESObjectREFR_HasAddonFlags(Node* n);
@@ -1370,7 +1369,7 @@ void Projectile::Kill()
         NiObject* inner = Get460();
         if (inner)
         {
-            Node* n = inner->Get20();
+            Node* n = inner->IsNode();
             if (n && TESObjectREFR_HasAddonFlags(n))
                 TESObjectREFR_RemoveMasterParticleAddonNodes(n);
         }
@@ -1716,7 +1715,7 @@ public:
 	virtual void V141();
 	virtual void V142();
 	virtual void V143();
-	virtual void V144();
+	virtual void GetTESModel();
 };
 
 void TESObjectREFR_GetTESModel(Projectile*);
@@ -1726,7 +1725,7 @@ void Projectile_GetTESModel(Projectile* apThis)
 	TESObjectREFR* p1782 = apThis->spDroppedRefr;
 	if (p1782)
 	{
-	p1782->V144();
+	p1782->GetTESModel();
 	return;
 	}
 	TESObjectREFR_GetTESModel(apThis);
@@ -3161,7 +3160,7 @@ uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 class DispatchInterface_46 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 extern uint64_t BSShaderManager_St;
@@ -3568,7 +3567,7 @@ struct NiNode
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual NiNode* unk20();
+    virtual NiNode* IsNode();
 };
 
 bool TESObjectREFR_HasAddonFlags(NiNode* object);
@@ -3580,7 +3579,7 @@ void Projectile::TurnOffParticles(bool abDetach)
     NiNode* outer = unk460();
     if (outer)
     {
-        NiNode* pnode = outer->unk20();
+        NiNode* pnode = outer->IsNode();
         if (pnode && TESObjectREFR_HasAddonFlags(pnode))
         {
             if (abDetach)
@@ -5672,7 +5671,7 @@ struct Projectile
 struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -5685,7 +5684,7 @@ struct Object4
 struct Object5
 {
     virtual void unk0();
-    virtual void* unk8();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -5725,7 +5724,7 @@ void Projectile::DropRef(Tag)
             long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result6 - 1) & 0x3ff) == 0)
             {
-                sub->unk8();
+                sub->DeleteThis();
             }
             value12 = (Object4*)spshooter;
         }
@@ -5736,7 +5735,7 @@ void Projectile::DropRef(Tag)
             long result8 = _InterlockedDecrement((long*)&sub2->m8);
             if (((result8) & 0x3ff) == 0)
             {
-                sub2->unk8();
+                sub2->DeleteThis();
             }
             value16 = result8;
         }
@@ -8916,7 +8915,7 @@ extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCount
             }
             *slot = apColObj;
             if (old != nullptr) {
-                reinterpret_cast<bhkNPCollisionObject*>(old)->DecRefCount();
+                reinterpret_cast<NiRefObject*>(old)->DecRefCount();
             }
         }
     }

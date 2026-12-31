@@ -475,7 +475,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk50();
-    virtual void* GetReference();  // 51
+    virtual void* IsReference();  // 51
 
     char unk08[0x12];        // 08
     uint8_t cFormType;        // 1A
@@ -529,7 +529,7 @@ void TESConditionItem::InitItem(BF40Loader* apOwner)
         TESGlobal* form = TESForm_GetFormByNumericID(itempint);
         void* reference;
         BF40Handle found;
-        const BF40Handle handle = form && (reference = form->GetReference()) != NULL
+        const BF40Handle handle = form && (reference = form->IsReference()) != NULL
                                       ? *reinterpret_cast<BF40Handle*>(
                                             TESObjectREFR_GetHandle(reference, reinterpret_cast<T93F0Handle*>(&found)))
                                       : BF40Handle(BSUntypedPointerHandle_21_5_hNull);

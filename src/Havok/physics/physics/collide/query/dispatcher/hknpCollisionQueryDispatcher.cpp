@@ -1754,7 +1754,7 @@ public:
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual bool unknown028(int kind, bool flag, Message* first, Message* second);
+    virtual bool isCollisionEnabled(int kind, bool flag, Message* first, Message* second);
 };
 
 struct Sender
@@ -1773,7 +1773,7 @@ bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_hknpCollisionQueryDispatche
     {
         Message first(key, data, extra);
         Message second(otherKey, otherData, otherExtra);
-        if (!target->unknown028(2, !flag, &first, &second))
+        if (!target->isCollisionEnabled(2, !flag, &first, &second))
             return false;
     }
     return true;

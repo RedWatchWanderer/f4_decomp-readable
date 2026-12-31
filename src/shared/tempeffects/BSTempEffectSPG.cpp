@@ -216,7 +216,7 @@ public:
     virtual void Unk039();
     virtual void Unk03A();
     virtual void Unk03B();
-    virtual void Unk03C();    virtual void Handle(void* data); // 0x1e8
+    virtual void Unk03C();    virtual void DetachChild(void* data); // 0x1e8
 };
 
 struct BSTempEffectSPG_Detach_Data
@@ -241,7 +241,7 @@ void BSTempEffectSPG_Detach_Object::BSTempEffectSPG_Detach()
     {
         BSTempEffectSPG_Detach_Handler* handler = d->handler;
         if (handler)
-            handler->Handle(d);
+            handler->DetachChild(d);
     }
 }
 

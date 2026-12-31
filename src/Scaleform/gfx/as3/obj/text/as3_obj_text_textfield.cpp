@@ -18167,7 +18167,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -18178,7 +18178,7 @@ extern const char str_The_method_instance_TextField_contextMen[];
 
 void TextField::contextMenuGet() const
 {
-    runtime->services->log->Write(2, str_The_method_instance_TextField_contextMen);
+    runtime->services->log->Output(2, str_The_method_instance_TextField_contextMen);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet
 

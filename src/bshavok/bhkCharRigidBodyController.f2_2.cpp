@@ -320,7 +320,7 @@ extern bhkCharacterCollisionHandler* BSTSingletonExplicit_pInstanceS_bhkCharacte
 struct bhkICharOrientationController {
     virtual ~bhkICharOrientationController();
     virtual void Reset();
-    virtual void Update(bhkCharacterController*);
+    virtual void UpdateSupportQueryLocationsImpl(bhkCharacterController*);
     virtual void GetOrientation();
     virtual void SetOrientation();
     virtual void GetUp();
@@ -329,7 +329,7 @@ struct bhkICharOrientationController {
     virtual void SetForward();
     virtual void GetRotation();
     virtual void SetRotation();
-    virtual void CheckSupport(bool&);
+    virtual void UpdateSupportedImpl(bool&);
 };
 class hknpCharacterState {
 public:
@@ -513,12 +513,12 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
     out.y = velocity.getComponent(1).getReal() * scale;
     out.z = velocity.getComponent(2).getReal() * scale;
     iFlags |= 0x10000;
-    pOrientationCtrl->Update(this);
+    pOrientationCtrl->UpdateSupportQueryLocationsImpl(this);
     CheckSupportImpl();
     iFlags &= ~0x10000;
     {
         bool bsupported = SurfaceInfo.m_supportedState.val() == hknpCharacterSurfaceInfo::Supported;
-        pOrientationCtrl->CheckSupport(bsupported);
+        pOrientationCtrl->UpdateSupportedImpl(bsupported);
         if (TestFlag(13)) {
             if (!bsupported || OutVelocity(2) <= 0.0f)
                 iFlags &= ~0x2000;

@@ -92,7 +92,7 @@ extern "C" long _InterlockedCompareExchange(long* destination, long exchange, lo
 
 struct Stream
 {
-    virtual void unknown000(int value);
+    virtual ~Stream();
     uint8_t unknown008[4];
     long refCount;
 };
@@ -118,7 +118,7 @@ void BSResource_EntryBase_dtor(EntryBase* object)
             value = _InterlockedCompareExchange(&refCounted->refCount, newRef, previous);
         } while (value != previous);
         if ((newRef & 0xfffff000) == 0)
-            refCounted->unknown000(1);
+            delete refCounted;
     }
 }
 }   // namespace ns_BSResource_EntryBase_dtor

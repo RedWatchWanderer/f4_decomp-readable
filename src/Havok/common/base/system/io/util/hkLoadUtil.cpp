@@ -222,7 +222,7 @@ struct hkArrayAllocator
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void* data, int size);
+    virtual void bufFree(void* data, int size);
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
@@ -260,7 +260,7 @@ bool hkLoadUtil::toString(hkStringPtr& buf)
     temp.m_size = 0;
     if (capacityAndFlags >= 0)
     {
-        ((hkArrayAllocator*)hkContainerTempAllocator_s_alloc)->vf4(temp.m_data, capacityAndFlags & 0x3fffffff);
+        ((hkArrayAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(temp.m_data, capacityAndFlags & 0x3fffffff);
     }
     return result;
 }

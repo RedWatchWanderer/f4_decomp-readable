@@ -83,7 +83,7 @@ extern "C" void hkbMessageLog_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -95,7 +95,7 @@ void* target(void* self, uint32_t flags) {
     hkbMessageLog_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x10);
+        tls->alloc58->blockFree(self, 0x10);
     }
     return self;
 }

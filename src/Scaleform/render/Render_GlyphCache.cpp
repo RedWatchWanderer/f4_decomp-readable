@@ -775,7 +775,7 @@ extern "C" Obj* Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache(Obj* self, O
 struct SharedReference
 {
     virtual void Release();
-    virtual void AddReference();
+    virtual void AddRef();
 };
 
 struct SharedValue
@@ -797,7 +797,7 @@ ValueBinding* Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrH
     binding->owner = owner;
     if (source)
     {
-        source->reference.AddReference();
+        source->reference.AddRef();
     }
     binding->sharedValue = source;
     return binding;
@@ -827,7 +827,7 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCa
 struct MeshProvider_RCImpl
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void AddRef();
 };
 
 struct VectorGlyphShape
@@ -844,7 +844,7 @@ struct Slot
 Slot* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_ctor_Render_GlyphCache_2(Slot* slot, VectorGlyphShape* pobj)
 {
     if (pobj != NULL)
-        pobj->object.unknown008();
+        pobj->object.AddRef();
     slot->object = pobj;
     return slot;
 }
@@ -1884,7 +1884,7 @@ class RefCountVImpl {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void Release() = 0;
 };
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 
@@ -1908,7 +1908,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
     const uint64_t value231 = typed1->field68;
     if (!(value231 == 0)) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<RefCountVImpl*>(value231)->Invoke();
+        reinterpret_cast<RefCountVImpl*>(value231)->Release();
     }
     const uint64_t value381 = typed1->field60;
     if (!(value381 == 0)) {
@@ -2051,8 +2051,8 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Ren
 struct MeshProvider_RCImpl
 {
     virtual void Dummy0();
-    virtual void IncRef();
-    virtual void DecRef();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct Holder
@@ -2070,10 +2070,10 @@ struct Target
 Holder* Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_operator_assign_Render_GlyphCache_2(Holder* self, Target* psrc)
 {
     if (psrc)
-        psrc->sub.IncRef();
+        psrc->sub.AddRef();
     Target* old = (Target*)self->object;
     if (old)
-        old->sub.DecRef();
+        old->sub.Release();
     self->object = (MeshProvider_RCImpl*)psrc;
     return self;
 }
@@ -2777,7 +2777,7 @@ public:
     virtual void Unk000();
     virtual void Unk001();
     virtual void Unk002();
-    virtual void Unk003();    virtual void SetSize(float x, float y); // 0x20
+    virtual void Unk003();    virtual void AddVertex(float x, float y); // 0x20
 };
 
 // Reasoned: stores the size (0x18) and passes it, scaled (0x10), to the child (0x08).
@@ -2797,7 +2797,7 @@ void Scaleform_Render_StrokeScaler_AddVertex_Object::Scaleform_Render_StrokeScal
 {
     x = newX;
     y = newY;
-    child->SetSize(newX * scaleX, newY * scaleY);
+    child->AddVertex(newX * scaleX, newY * scaleY);
 }
 
 // @f4 0x1424336c0  Scaleform/render/Render_GlyphCache.h:208
@@ -4924,7 +4924,7 @@ struct Header_142435480
 struct Log_142435480
 {
     virtual void unk00();
-    virtual void Write(const Header_142435480* header, const char* format, va_list args); // slot 1
+    virtual void LogMessageVarg(const Header_142435480* header, const char* format, va_list args); // slot 1
 };
 
 struct Object_142435480
@@ -4943,7 +4943,7 @@ void Object_142435480::Scaleform_Render_GlyphCache_LogError(const char* format, 
         va_start(args, format);
         Header_142435480 header;
         header.flags = 0x33000;
-        log->Write(&header, format, args);
+        log->LogMessageVarg(&header, format, args);
     }
 }
 
@@ -4958,7 +4958,7 @@ struct Header_1424354c0
 struct Log
 {
     virtual void unk00();
-    virtual void Write(const Header_1424354c0* header, const char* format, va_list args); // slot 1
+    virtual void LogMessageVarg(const Header_1424354c0* header, const char* format, va_list args); // slot 1
 };
 
 struct GlyphCache
@@ -4977,7 +4977,7 @@ void GlyphCache::Scaleform_Render_GlyphCache_LogWarning(const char* fmt, ...)
         va_start(args, fmt);
         Header_1424354c0 header;
         header.flags = 0x23000;
-        log->Write(&header, fmt, args);
+        log->LogMessageVarg(&header, fmt, args);
     }
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_LogWarning
@@ -8402,7 +8402,7 @@ struct Texture
     virtual void UpdateRenderTargetData();
     virtual void UpdateStagingData();
     virtual void unk88();
-    virtual bool unk90(void* data, uint32_t index, uint32_t flags);
+    virtual bool Update(void* data, uint32_t index, uint32_t flags);
 };
 
 struct Image
@@ -8448,7 +8448,7 @@ bool GlyphTextureMapper::Update(void* updates, uint32_t count)
         Texture* target = pTexImg->GetTexture(pTexMan);
         if (!target)
             return false;
-        return target->unk90(updates, count, 0);
+        return target->Update(updates, count, 0);
     }
     return false;
 }

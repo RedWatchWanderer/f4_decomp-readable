@@ -305,7 +305,7 @@ struct ChildTest
     virtual void Slot04() = 0;
     virtual void Slot08() = 0;
     virtual void Slot0c() = 0;
-    virtual int Test(void* a1, void* a2, void* a3, void* a4, void* a5, int a6) = 0;
+    virtual int FindIntersections(void* a1, void* a2, void* a3, void* a4, void* a5, int a6) = 0;
 };
 struct RayNode
 {
@@ -370,7 +370,7 @@ int RayNode::NiOBBNode_FindIntersections(void* origin, void* dir, void* pick, vo
 
     {
 
-        ret = m_0x80->Test(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
+        ret = m_0x80->FindIntersections(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
 
         if (ret >= 1)
 
@@ -382,7 +382,7 @@ int RayNode::NiOBBNode_FindIntersections(void* origin, void* dir, void* pick, vo
 
     {
 
-        ret = m_0x84->Test(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
+        ret = m_0x84->FindIntersections(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
 
         if (ret >= 1)
 

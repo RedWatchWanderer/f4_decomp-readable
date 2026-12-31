@@ -48,7 +48,7 @@ struct GeometrySource {
   virtual void query5();
   virtual void query6();
   virtual void query7();
-  virtual NiObject *getGeometry();
+  virtual NiObject *IsGeometry();
 };
 struct GeneratedMesh : NiObject {
   char sceneData[0x118];
@@ -122,7 +122,7 @@ BSDFLightShader *BSDFLightShader_ctor(BSDFLightShader *shader) {
       BSShaderUtil_GenerateSphere(1.22077f, NiColorA_BLACK, NiColorA_BLACK, 18, 18);
   if (mesh)
     mesh->retain();
-  shader->sphere = (*mesh->sources)->getGeometry();
+  shader->sphere = (*mesh->sources)->IsGeometry();
   mesh->release();
   shader->cone = BSShaderUtil_GenerateHemisphere(1.22077f, NiColorA_BLACK);
   shader->lightVolume = BSShaderUtil_GenerateUnscaledBox();

@@ -43,6 +43,7 @@
 #include "types/MovementParametersFixed.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x140f1ebd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -190,10 +191,10 @@ struct Object2
 
 struct MovementControllerNPC
 {
-    virtual void vf0(int);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementSetGoal* vf3(void*);
+    virtual IMovementSetGoal* GetInterface(void*);
     int32_t uiRefCount;
 };
 
@@ -217,14 +218,14 @@ uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* aspRequest)
         _InterlockedIncrement((long*)&result->m0->uiRefCount);
         if (value2 != 0)
         {
-            IMovementSetGoal* result2 = value2->vf3(IMovementSetGoal_TypeString);
+            IMovementSetGoal* result2 = value2->GetInterface(IMovementSetGoal_TypeString);
             if (result2 != 0)
             {
                 value8 = result2->SetGoal(aspRequest);
             }
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
-                value2->vf0(1);
+                delete value2;
             }
         }
         value9 = value2;
@@ -307,10 +308,10 @@ struct Object2
 
 struct MovementControllerNPC
 {
-    virtual void Release(int flag);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void unk2();
-    virtual IMovementSetGoal* GetPath(void* request);
+    virtual IMovementSetGoal* GetInterface(void* request);
     int32_t uiRefCount;
 };
 
@@ -336,7 +337,7 @@ uint8_t ActorMover_SetRequestAndPath(ActorMover* mover, void* aspRequest, void* 
         _InterlockedIncrement((long*)&controller->ptr->uiRefCount);
         if (movement2)
         {
-            IMovementSetGoal* pathObj = movement->GetPath(&IMovementSetGoal_TypeString);
+            IMovementSetGoal* pathObj = movement->GetInterface(&IMovementSetGoal_TypeString);
             if (pathObj)
             {
                 pathObj->SetRequestAndPath(aspPath, aspRequest);
@@ -344,7 +345,7 @@ uint8_t ActorMover_SetRequestAndPath(ActorMover* mover, void* aspRequest, void* 
             }
             if (_InterlockedDecrement((long*)&movement->uiRefCount) == 0)
             {
-                movement->Release(1);
+                delete movement;
             }
         }
     }
@@ -404,7 +405,7 @@ struct BSPathingRequestPtr
 class MovementControllerNPC
 {
 public:
-    virtual void DeletingDestructor(int aFlags) = 0;                      // 0x0
+    virtual ~MovementControllerNPC();                      // 0x0
     virtual bool RegisterInterface(const void* apName, void* apIface) = 0; // 0x8
     virtual const void* GetInterface(const void* apName) = 0;              // 0x10
     virtual void* GetInterface_2(const void* apName) = 0;                  // 0x18
@@ -588,7 +589,7 @@ void ActorMover::StopMoving(float afDecelerationMult)
 
 releaseController:
         if (_InterlockedDecrement(&pControllerRef->uiRefCount) == 0)
-            pControllerRef->DeletingDestructor(1);
+            delete pControllerRef;
     }
 }
 }   // namespace ns_ActorMover_StopMoving
@@ -609,7 +610,7 @@ struct ActorMover { // src: PDB 1.10.155
 
 // MovementControllerNPC vtable order. // src: PDB 1.10.155
 struct MovementControllerNPC {
-    virtual void DeletingDestructor(int flags) = 0;                    // +0x00
+    virtual ~MovementControllerNPC();                    // +0x00
     virtual bool RegisterInterface(const void* name, void* iface) = 0; // +0x08
     virtual const void* GetInterface(const void* name) = 0;            // +0x10
     virtual IMovementSetGoal* GetInterface_2(const void* name) = 0;    // +0x18
@@ -640,7 +641,7 @@ void ActorMover::ClearPath()
         if (pGoal != nullptr)
             pGoal->ClearGoal();
         if (_InterlockedDecrement(&pSecond->refCount) == 0)
-            pSecond->DeletingDestructor(1);
+            delete pSecond;
     }
 }
 }   // namespace ns_ActorMover_ClearPath
@@ -671,7 +672,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
         if (v1 != (int64_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v1 + 1));
             if (v1 > 0) {
-                v3 = (int64_t *)(*(uint64_t (**)(int64_t *, uint8_t *))(*v1 + 0x18))(v1,&IMovementSetState_TypeString);
+                v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(*(const BSFixedString *)&IMovementSetState_TypeString);
                 if (v3 != (int64_t *)0x0) {
                     struct { uint32_t f0; float f1; float f2; float f3; float f4; float f5; float f6; } ft;
                     ft.f1 = *(float *)a1;
@@ -685,7 +686,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
                 }
                 v3 = v1 + 1;
                 if (_InterlockedDecrement((long *)&*v3) == 0) {
-                    (*(void (**)(int64_t *, uint64_t))*v1)(v1,1);
+                    delete (MovementControllerNPC *)v1;
                 }
             }
         }
@@ -767,7 +768,7 @@ void ActorMover::ClearLookAtTarget()
     if (v1 != (int64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {
-            v3 = (int64_t *)(*(uint64_t (**)(int64_t *, uint8_t *))(*v1 + 0x18))(v1,&IMovementSetState_TypeString);
+            v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(*(const BSFixedString *)&IMovementSetState_TypeString);
             if (v3 != (int64_t *)0x0) {
                 struct { uint32_t f0; float f1; float f2; float f3; float f4; uint32_t f5; uint32_t f6; } none;
                 none.f0 = 0;
@@ -813,10 +814,10 @@ struct Object2
 
 struct MovementControllerNPC
 {
-    virtual void vf0(int);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementQueryPathingState* vf3(void*);
+    virtual IMovementQueryPathingState* GetInterface(void*);
     int uiRefCount;
 };
 
@@ -848,14 +849,14 @@ uint8_t ActorMover::DidPathingFail()
         _InterlockedIncrement((long*)&result->m0->uiRefCount);
         if (value2 != 0)
         {
-            IMovementQueryPathingState* result2 = value2->vf3(IMovementQueryPathingState_TypeString);
+            IMovementQueryPathingState* result2 = value2->GetInterface(IMovementQueryPathingState_TypeString);
             if (result2 != 0)
             {
                 bres = result2->DidPathingFail();
             }
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
-                value2->vf0(1);
+                delete value2;
             }
         }
     }
@@ -885,10 +886,10 @@ struct Object2
 
 struct MovementControllerNPC
 {
-    virtual void vf0(int);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementQueryPathingState* vf3(void*);
+    virtual IMovementQueryPathingState* GetInterface(void*);
     int32_t uiRefCount;
 };
 
@@ -921,14 +922,14 @@ uint8_t ActorMover::IsPathingComplete()
         _InterlockedIncrement((long*)&controller->m0->uiRefCount);
         if (pinned != 0)
         {
-            IMovementQueryPathingState* path = pinned->vf3(&IMovementQueryPathingState_TypeString[0]);
+            IMovementQueryPathingState* path = pinned->GetInterface(&IMovementQueryPathingState_TypeString[0]);
             if (path != 0)
             {
                 bres = path->IsPathingComplete();
             }
             if (_InterlockedDecrement((long*)&pinned->uiRefCount) == 0)
             {
-                pinned->vf0(1);
+                delete pinned;
             }
         }
     }
@@ -957,13 +958,13 @@ public:
 
 class MovementControllerAI : public RefObj {
 public:
-    virtual RefObj* find(void* key) = 0;
+    virtual RefObj* GetInterface(void* key) = 0;
 };
 
 class Entry : public RefObj {
 public:
-    virtual unsigned int DidRequestComplete(void** p) = 0;
-    virtual unsigned int DidRequestFail(void** p) = 0;
+    virtual unsigned int state(void** p) = 0;
+    virtual unsigned int check(void** p) = 0;
 };
 
 
@@ -1007,7 +1008,7 @@ bool ActorMover::IsRequestCompleteResend(BSTSmartPointer<BSPathingRequest, BSTSm
 
     if (manager)
     {
-        RefObj* pqueryPathingState = ((MovementControllerAI*)manager)->find(&IMovementQueryPathingState_TypeString);
+        RefObj* pqueryPathingState = ((MovementControllerAI*)manager)->GetInterface(&IMovementQueryPathingState_TypeString);
         if (pqueryPathingState)
         {
             void* sprequest = 0;
@@ -1015,14 +1016,14 @@ bool ActorMover::IsRequestCompleteResend(BSTSmartPointer<BSPathingRequest, BSTSm
 
             if (sprequest && arRequest.ptr == sprequest)
             {
-                result = ((Entry*)pqueryPathingState)->DidRequestComplete(&sprequest) == 1;
-                out = ((Entry*)pqueryPathingState)->DidRequestFail(&sprequest) == 1;
+                result = ((Entry*)pqueryPathingState)->state(&sprequest) == 1;
+                out = ((Entry*)pqueryPathingState)->check(&sprequest) == 1;
             }
             else
             {
                 result = false;
                 out = false;
-                RefObj* setter = ((MovementControllerAI*)manager)->find(&IMovementSetGoal_TypeString);
+                RefObj* setter = ((MovementControllerAI*)manager)->GetInterface(&IMovementSetGoal_TypeString);
                 if (setter)
                     setter->unk08(&arRequest);
             }
@@ -1146,7 +1147,7 @@ struct MovementControllerNPC
     virtual void* vf0(int);
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementQueryPathingState* vf3(void*);
+    virtual IMovementQueryPathingState* GetInterface(void*);
     int uiRefCount; // +0x8
 };
 
@@ -1189,7 +1190,7 @@ unsigned char ActorMover::IsPathing()
     unsigned char value6;
     if (value3 != 0)
     {
-        pqueryPathingState = value3->vf3(IMovementQueryPathingState_TypeString);
+        pqueryPathingState = value3->GetInterface(IMovementQueryPathingState_TypeString);
         if (pqueryPathingState == 0)
         {
             goto L_4c;
@@ -1363,10 +1364,10 @@ struct Object2
 
 struct MovementControllerNPC
 {
-    virtual void vf0(int);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementQueryPathingState* vf3(void*);
+    virtual IMovementQueryPathingState* GetInterface(void*);
     int uiRefCount;
 };
 
@@ -1401,14 +1402,14 @@ unsigned char ActorMover::ActorMover_IsPathValid()
         _InterlockedIncrement((long*)&result->m0->uiRefCount);
         if (value2 != 0)
         {
-            IMovementQueryPathingState* result2 = value2->vf3(IMovementQueryPathingState_TypeString);
+            IMovementQueryPathingState* result2 = value2->GetInterface(IMovementQueryPathingState_TypeString);
             if (result2 != 0)
             {
                 bres = result2->IsPathValid();
             }
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
-                value2->vf0(1);
+                delete value2;
             }
         }
     }
@@ -1447,7 +1448,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual IMovementQueryPathingState* FindInterface(const uint8_t&) = 0;
+    virtual IMovementQueryPathingState* GetInterface(const uint8_t&) = 0;
     volatile long refCount;
     void Release();
 };
@@ -1480,7 +1481,7 @@ bool ActorMover::GetCurrentSolution(BSTSmartPointer<BSPathingSolution>& arspRetP
         _InterlockedIncrement(&src.pPtr->refCount);
     if (controller) {
 
-    IMovementQueryPathingState* provider = controller->FindInterface(IMovementQueryPathingState_TypeString);
+    IMovementQueryPathingState* provider = controller->GetInterface(IMovementQueryPathingState_TypeString);
     if (provider)
     {
         BSTSmartPointer<BSPathingSolution> spsolution;
@@ -1533,7 +1534,7 @@ struct RefObject
     virtual void unk00(int flags) = 0;
     virtual bool unk08(RefObject** arg) = 0;
     virtual void unk10() = 0;
-    virtual RefObject* unk18(void* arg) = 0;
+    virtual RefObject* GetInterface(void* arg) = 0;
 
     long refCount;
 };
@@ -1574,7 +1575,7 @@ bool ActorMover::SetFlee(RefObject** aspRequest)
 
     if (current != 0)
     {
-        RefObject* other = current->unk18(&IMovementSetGoal_TypeString);
+        RefObject* other = current->GetInterface(&IMovementSetGoal_TypeString);
         if (other != 0)
             found = other->unk08(&held);
 
@@ -1596,7 +1597,7 @@ struct LocalRefObject
     virtual void unk00(int flags) = 0;
     virtual bool unk08(LocalRefObject** arg) = 0;
     virtual void unk10() = 0;
-    virtual LocalRefObject* unk18(void* arg) = 0;
+    virtual LocalRefObject* GetInterface(void* arg) = 0;
 
     long refCount;
 };
@@ -1638,7 +1639,7 @@ bool ActorMover::SetHide(LocalRefObject** aspRequest)
 
     if (current != 0)
     {
-        LocalRefObject* other = current->unk18(&IMovementSetGoal_TypeString);
+        LocalRefObject* other = current->GetInterface(&IMovementSetGoal_TypeString);
         if (other != 0)
             found = other->unk08(&held);
 
@@ -1754,8 +1755,7 @@ bool ActorMover::SetSafeStraightLine(const BSTSmartPointer<PathingRequestSafeStr
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> ctrl(pActor->QMovementControllerNPC());
     if (!!ctrl.ptr)
     {
-        void** vt = *(void***)ctrl.ptr;
-        void* result = ((void* (__fastcall *)(void*, const void*))vt[3])(ctrl.ptr, IMovementSetGoal_TypeString);
+        void* result = ((::MovementControllerNPC *)ctrl.ptr)->GetInterface(*(const BSFixedString *)IMovementSetGoal_TypeString);
         if (result)
         {
             void** rvt = *(void***)result;

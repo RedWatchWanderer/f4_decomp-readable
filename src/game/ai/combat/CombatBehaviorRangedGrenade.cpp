@@ -3748,7 +3748,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void CreateObject(void* part);  // 03 (reasoned name)
+    virtual void Construct(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -3781,7 +3781,7 @@ LayoutData30* CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade(LayoutDat
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -4151,7 +4151,7 @@ struct CombatProjectileAimController
 
 struct TBO_InstanceData
 {
-    virtual void Release(int flags) = 0;
+    virtual ~TBO_InstanceData();
     long uiRefCount; // +8  // src: PDB 1.10.155
 };
 
@@ -4216,7 +4216,7 @@ CombatBehaviorContextGrenade::~CombatBehaviorContextGrenade()
     {
         unsigned int newRefCount = _InterlockedDecrement(&instanceData->uiRefCount);
         if (newRefCount == 0)
-            instanceData->Release(1);
+            delete instanceData;
     }
 
     CombatProjectileAimController* aimController = spAimController;

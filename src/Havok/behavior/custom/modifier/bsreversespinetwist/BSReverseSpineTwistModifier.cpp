@@ -406,10 +406,10 @@ void BSReverseSpineTwistModifier_operator_delete(void* p, hk_size_t nbytes)
 // @f4 0x141f74460
 namespace ns_BSReverseSpineTwistModifier_scalar_deleting_dtor {
 // Reference: saved FNV hkawaveletcompressedanimationclass.cpp ClearAndNotify; sibling task-0850 TLS/callback binding reviewed read-only.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->bufFree(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void slot0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};
+struct Callback{virtual void slot0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};
 struct ThreadData{
 void* field0;
 void* field8;
@@ -454,5 +454,5 @@ void* fieldd0;
 void* fieldd8;
 void* fielde0;
 Array array;void hkbNode_dtor();BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_scalar_deleting_dtor(unsigned);};
-BSReverseSpineTwistModifier* BSReverseSpineTwistModifier::BSReverseSpineTwistModifier_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x100:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+BSReverseSpineTwistModifier* BSReverseSpineTwistModifier::BSReverseSpineTwistModifier_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x100:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_BSReverseSpineTwistModifier_scalar_deleting_dtor

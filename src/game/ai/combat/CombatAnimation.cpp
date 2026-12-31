@@ -108,7 +108,7 @@ struct vc0 {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void DoIt();
+    virtual bool DoIt();
 };
 
 

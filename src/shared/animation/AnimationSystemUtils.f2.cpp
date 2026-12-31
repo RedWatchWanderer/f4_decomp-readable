@@ -469,7 +469,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct Object
 {
-    virtual void DeleteThis(uint32_t free); // slot 0
+    virtual ~Object(); // slot 0
 
     volatile long refCount; // 0x08
 };
@@ -511,7 +511,7 @@ bool Source::AnimationSystemUtils_GetActiveSyncInfo(Item* item)
     Object* held = object;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
     {
-        held->DeleteThis(1);
+        delete held;
     }
     return positive;
 }

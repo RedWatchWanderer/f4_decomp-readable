@@ -81,7 +81,7 @@ class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int numBytes);
-    virtual void BlockFree(void* p, int numBytes);
+    virtual void blockFree(void* p, int numBytes);
 };
 
 struct hkMemoryRouter {
@@ -104,7 +104,7 @@ ProjectDBData* ProjectDBData::BShkbHkxDB_ProjectDBData_scalar_deleting_dtor(uint
     if (flags & 1) {
         int size = memSize == 0xffff ? 0x198 : memSize;
         hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->BlockFree(this, size);
+        router->heap->blockFree(this, size);
     }
     return this;
 }
@@ -206,7 +206,7 @@ class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void blockAlloc();
-    virtual void Free(void* block, unsigned int size);  // +0x10
+    virtual void blockFree(void* block, unsigned int size);  // +0x10
 };
 
 struct ThreadContext {
@@ -237,7 +237,7 @@ StreamAdaptor* BShkbHkxDB_StreamAdaptor_scalar_deleting_dtor(StreamAdaptor* self
         unsigned short stored = self->size;
         if (stored != 0xffff) size = stored;
         ThreadContext* ctx = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        ctx->manager->Free(self, size);
+        ctx->manager->blockFree(self, size);
     }
     return self;
 }
@@ -1136,7 +1136,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 struct hkMemoryAllocator
 {
     virtual void Release();
-    virtual void* Allocate(unsigned size);
+    virtual void* blockAlloc(unsigned size);
 };
 
 struct ProjectThreadContext
@@ -1175,7 +1175,7 @@ ProjectDBData* BShkbHkxDB_ProjectDBData_ctor(void* storage);
 AnimationDBData* BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Create()
 {
     ProjectThreadContext* thread = static_cast<ProjectThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* storage = thread->projectAllocator->Allocate(0x198);
+    void* storage = thread->projectAllocator->blockAlloc(0x198);
     ProjectDBData* project = storage ? BShkbHkxDB_ProjectDBData_ctor(storage) : 0;
     return project ? project->AsAnimationData() : 0;
 }

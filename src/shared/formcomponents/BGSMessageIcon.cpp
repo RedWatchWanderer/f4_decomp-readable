@@ -279,7 +279,7 @@ struct TESIcon
     virtual void T0();
     virtual void T1();
     virtual void T2();
-    virtual void Unload();
+    virtual void ClearDataComponent();
 };
 
 // A message icon: a vtable slot followed by the embedded texture.
@@ -294,7 +294,7 @@ struct BGSMessageIcon
 void* BGSMessageIcon_scalar_deleting_dtor(BGSMessageIcon* self, unsigned int flags)
 {
     self->m_pVtable = BGSMessageIcon_vftable;
-    self->Icon.Unload();
+    self->Icon.ClearDataComponent();
     TESTexture_dtor(&self->Icon);
     self->m_pVtable = BaseFormComponent_vftable;
 

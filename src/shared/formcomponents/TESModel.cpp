@@ -710,7 +710,7 @@ extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
 // src: reasoned name
 struct IOTask
 {
-    virtual void Destroy(int aFlag);  // vtable slot 0
+    virtual ~IOTask();  // vtable slot 0
     char pad08[0x28];
     volatile long m_refCount;  // +0x30
 };
@@ -768,7 +768,7 @@ void TESModel::QueueMaterials(BuildContext* arQueuedTask)
                 {
                     long count = _InterlockedDecrement(&old->m_refCount);
                     if (count == 0)
-                        old->Destroy(1);
+                        delete old;
                 }
             }
         }

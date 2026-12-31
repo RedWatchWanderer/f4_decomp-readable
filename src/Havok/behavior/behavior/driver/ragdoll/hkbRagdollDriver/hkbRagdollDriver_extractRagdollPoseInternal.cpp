@@ -28,7 +28,7 @@ struct BSIRagdollDriverSingleton
     virtual void slot0() = 0;
     virtual void TransformWorldSpacePoseToCharacterWorldSpaceImpl(const hkbContext& context, hkQsTransformf* pose, int numBones) = 0;
     virtual void TransformCharacterWorldSpacePoseToWorldSpaceImpl() = 0;
-    virtual hkInt16 GetRagdollBoneIndexImpl(const hkbContext& context, hkInt16 boneIndex) = 0;
+    virtual short GetRagdollBoneIndexImpl(const hkbContext& context, hkInt16 boneIndex) = 0;
 };
 
 extern "C" BSIRagdollDriverSingleton* BSIRagdollDriverSingleton_pInstanceS;

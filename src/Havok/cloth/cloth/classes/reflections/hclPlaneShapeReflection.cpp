@@ -134,7 +134,7 @@ struct hkMemoryAllocator
 {
     virtual void Unknown0();
     virtual void blockAlloc();
-    virtual void Free(void* object, uint32_t size);
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 struct MemoryRouter
@@ -154,7 +154,7 @@ hclPlaneShape* hclPlaneShape_scalar_deleting_dtor(hclPlaneShape* object, uint32_
         const uint16_t storedSize = object->allocationSize;
         const uint32_t size = storedSize == 0xffff ? sizeof(hclPlaneShape) : storedSize;
         MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->Free(object, size);
+        router->heap->blockFree(object, size);
     }
     return object;
 }

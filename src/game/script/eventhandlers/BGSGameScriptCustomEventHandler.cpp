@@ -50,7 +50,7 @@ extern void* volatile BSTSingletonSDMBase_pinstanceS_GameVM;
 // Refcounted game object: hidden vfptr at +0x00, refcount at +0x08.  src: RTTI
 struct IVirtualMachine {
     volatile long refCount; // +0x08
-    virtual void release(unsigned int flags);
+    virtual ~IVirtualMachine();
 };
 
 namespace GameScript {
@@ -109,7 +109,7 @@ CustomEventHandler::CustomEventHandler() {
         handler = next;
         if (prev) {
             if (_InterlockedDecrement(&prev->refCount) == 0)
-                prev->release(1);
+                delete prev;
         }
     }
 }

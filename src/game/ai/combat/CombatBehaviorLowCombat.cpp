@@ -20,7 +20,7 @@
 #include "shared/CombatState.h"
 #include "fields/CombatBehaviorThread.h"
 #include "enums/BSContainer.h"
-#include "types/CombatPath.h"
+#include "NiRefObject.h"
 
 // @f4 0x14115bbb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1582,8 +1582,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatBehaviorPursueTarget_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

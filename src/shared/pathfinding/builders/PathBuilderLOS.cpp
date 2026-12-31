@@ -182,7 +182,7 @@ struct StoredHeapFragment {
 
 class PathingRequestLOS {
 public:
-    virtual void* Delete(uint32_t) throw();
+    virtual ~PathingRequestLOS();
     virtual int GetType() throw();
     long uiRefCount;
 };
@@ -198,7 +198,7 @@ struct PathTargetRef {
     {
         PathingRequestLOS* v = value;
         if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
-            v->Delete(1);
+            delete v;
     }
 };
 

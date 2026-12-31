@@ -1059,7 +1059,7 @@ public:
     static BSSystemUtility& QInstance();
 
     virtual ~BSSystemUtility();
-    virtual void GetSteamAppTicket(uint8_t** ticket, uint64_t* ticketSize) = 0;
+    virtual void GetAuthenticationInfo(uint8_t** ticket, uint64_t* ticketSize) = 0;
 };
 
 namespace BSPlatform
@@ -1112,7 +1112,7 @@ namespace BSPlatform
         {
             uint8_t* pappTicket = nullptr;
             uint64_t uiappTicketSize = 0;
-            BSSystemUtility::QInstance().GetSteamAppTicket(&pappTicket, &uiappTicketSize);
+            BSSystemUtility::QInstance().GetAuthenticationInfo(&pappTicket, &uiappTicketSize);
             if (pappTicket && *pappTicket)
             {
                 // The overload takes ownership of the callback constructed in its argument storage.

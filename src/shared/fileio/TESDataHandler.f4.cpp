@@ -1996,7 +1996,7 @@ public:
 }
 
 struct NEW_REFR_DATA {
-    virtual void OnReferenceCreated(TESObjectREFR* reference);
+    virtual void HandlePre3D(TESObjectREFR* reference);
 
     NiPoint3 position;
     NiPoint3 rotation;
@@ -2233,7 +2233,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             reference->InitScripts();
         if (arData.initiallyDisabled)
             reference->SetDisabled(true);
-        arData.OnReferenceCreated(reference);
+        arData.HandlePre3D(reference);
 
         if (!cell) {
             reference->Set3D(nullptr, true);
@@ -3935,7 +3935,7 @@ class IFormFactory
 {
 public:
     virtual void Slot0();
-    virtual TESForm* CreateForm();
+    virtual TESForm* Create();
     static IFormFactory* GetFormFactory(unsigned char aType) throw();
 };
 
@@ -3953,7 +3953,7 @@ TESForm* TESDataHandler::CreateFormOfType(ENUM_FORM_ID aType)
     TESForm* result = 0;
     IFormFactory* factory = IFormFactory::GetFormFactory((unsigned char)aType);
     if (factory)
-        result = factory->CreateForm();
+        result = factory->Create();
     return result;
 }
 }   // namespace ns_TESDataHandler_CreateFormOfType

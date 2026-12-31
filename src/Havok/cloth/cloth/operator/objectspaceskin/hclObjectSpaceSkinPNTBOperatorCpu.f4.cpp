@@ -3,8 +3,8 @@
 
 // @f4 0x141e9e3f0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTBOperatorCpu.cpp:27
 // Reference: FNV hkxattributeholder.cpp and local matched array helper. This target releases 1024/512-byte element arrays then calls its base destructor.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.bufFree(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 // src: target vtable hclObjectSpaceSkinPNTBOperator and base destructor 0x141f89770, independently matched in local task-0828.
 struct hclObjectSpaceSkinOperator_dtor_ {virtual ~hclObjectSpaceSkinOperator_dtor_();
 void* field8;

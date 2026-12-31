@@ -41,7 +41,7 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/GUN_STATE.h"
 #include "types/ActionInput.h"
-#include "types/ImageSpaceModifierInstanceDOF.h"
+#include "NiRefObject.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -1488,7 +1488,7 @@ extern "C" void PlayerCharacter_StopIronSightsImageSpace(PlayerCharacter* self)
         p = self->spIronsightsDOFInstance;
         if (p != nullptr) {
             self->spIronsightsDOFInstance = nullptr;
-            reinterpret_cast<ImageSpaceModifierInstanceDOF*>(p)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(p)->DecRefCount();
         }
     }
 }
@@ -2980,7 +2980,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(BGSEquipSl
 namespace ns_CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 struct PairHolder
@@ -3033,7 +3033,7 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
                                 __int64 ref = spmember + 0x20;
                                 long n = _InterlockedDecrement((long*)(ref + 8));
                                 if ((n & 0x3ff) == 0) {
-                                    ((NiRefObject*)ref)->s1();
+                                    ((NiRefObject*)ref)->DeleteThis();
                                 }
                             }
                             j++;

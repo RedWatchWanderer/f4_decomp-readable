@@ -66,7 +66,7 @@ extern char GameScript_WaitEventHandler_vftable_TESWaitStopEvent[];
 
 struct IVirtualMachine
 {
-    virtual void Destroy(int) = 0;
+    virtual ~IVirtualMachine();
     long refCount;
 };
 
@@ -89,7 +89,7 @@ struct BSTSmartPointer
             {
                 if (_InterlockedDecrement(&old->refCount) == 0)
                 {
-                    old->Destroy(1);
+                    delete old;
                 }
             }
         }

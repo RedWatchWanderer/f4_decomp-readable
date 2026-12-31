@@ -250,7 +250,7 @@ public:
     virtual void vslot38();
     virtual void vslot39();
     virtual void vslot40();
-    virtual const char *GetTexturePath(unsigned int auiSlot) const; // +0x148
+    virtual const char *GetTextureFilename(unsigned int auiSlot) const; // +0x148
 };
 
 // src: PC_PDB_2019 BGSTextureSet (bgstextureset.h:55)
@@ -497,14 +497,14 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
         BSResource::TextureHandle htexturehandles[10];
 
         BSResource::ErrorCode eDiffuse = BSTextureDB::Request(
-            arDecalData.pTexSet->GetTexturePath(0), htexturehandles[0], true, false, 0, 0, false, true, true);
+            arDecalData.pTexSet->GetTextureFilename(0), htexturehandles[0], true, false, 0, 0, false, true, true);
         BSResource::ErrorCode eNormal = BSTextureDB::Request(
-            arDecalData.pTexSet->GetTexturePath(1), htexturehandles[1], true, false, 0, 0, false, false, true);
-        BSTextureDB::Request(arDecalData.pTexSet->GetTexturePath(7), htexturehandles[7], true, false, 0, 0,
+            arDecalData.pTexSet->GetTextureFilename(1), htexturehandles[1], true, false, 0, 0, false, false, true);
+        BSTextureDB::Request(arDecalData.pTexSet->GetTextureFilename(7), htexturehandles[7], true, false, 0, 0,
                              false, false, true);
-        BSTextureDB::Request(arDecalData.pTexSet->GetTexturePath(3), htexturehandles[3], true, false, 0, 0,
+        BSTextureDB::Request(arDecalData.pTexSet->GetTextureFilename(3), htexturehandles[3], true, false, 0, 0,
                              false, false, true);
-        BSTextureDB::Request(arDecalData.pTexSet->GetTexturePath(4), htexturehandles[4], true, false, 0, 0,
+        BSTextureDB::Request(arDecalData.pTexSet->GetTextureFilename(4), htexturehandles[4], true, false, 0, 0,
                              false, false, true);
 
         if (eDiffuse != BSResource::E_NOT_EXIST && eNormal != BSResource::E_NOT_EXIST) {

@@ -1113,7 +1113,7 @@ public:
 	virtual void IsAirborne();
 	virtual void GetHeight();
 	virtual void SetRadius();
-	virtual const uint64_t& QType();  // B8
+	virtual const uint64_t& GetKey();  // B8
 };
 
 class Handler
@@ -1121,7 +1121,7 @@ class Handler
 public:
 	virtual void Unk00();
 	virtual void Create();
-	virtual void OnRemoved(IAIWorldLocation* a_object);  // 10
+	virtual void Destroy(IAIWorldLocation* a_object);  // 10
 };
 
 struct Owner;
@@ -1132,9 +1132,9 @@ void* ScatterTableFindValue(Owner* a_owner, const uint64_t& a_key);
 inline void NotifyRemoved(IAIWorldLocation* a_object)
 {
 	if (a_object) {
-		Handler* handler = static_cast<Handler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IAIWorldLocation(), a_object->QType()));
+		Handler* handler = static_cast<Handler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IAIWorldLocation(), a_object->GetKey()));
 		if (handler)
-			handler->OnRemoved(a_object);
+			handler->Destroy(a_object);
 	}
 }
 

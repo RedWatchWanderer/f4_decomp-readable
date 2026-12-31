@@ -1174,7 +1174,7 @@ extern uint8_t hkSlot_vftable;
 struct hkMemoryAllocator {
     virtual void Reserved0() = 0;
     virtual void* BlockAlloc(int numBytes) = 0;
-    virtual void BlockFree(void* ptr, int numBytes) = 0;
+    virtual void blockFree(void* ptr, int numBytes) = 0;
 };
 
 // Per-thread memory state; the allocator sits at offset 0x58.
@@ -1192,7 +1192,7 @@ hkSlot* hkSignal2_MemberSlot_scalar_deleting_dtor_hknpEventHandlerInput(hkSlot* 
     self->vtable = &hkSlot_vftable;
     if (freeMemory & 1) {
         hkThreadMemoryState* state = (hkThreadMemoryState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        state->allocator->BlockFree(self, 0x20);
+        state->allocator->blockFree(self, 0x20);
     }
     return self;
 }
@@ -1207,7 +1207,7 @@ extern "C" void hknpGunProjectile_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1221,7 +1221,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1236,7 +1236,7 @@ extern "C" void hknpProjectileGun_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1250,7 +1250,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x68 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

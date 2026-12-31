@@ -400,7 +400,7 @@ class MeshProvider {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void Release();  // 10
 };
 
 struct Object {
@@ -412,7 +412,7 @@ struct Object {
 void Object::Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear()
 {
     if (object) {
-        object->Unk02();
+        object->Release();
     }
     object = 0;
 }
@@ -423,7 +423,7 @@ class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void Release() = 0;
 };
 
 void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
@@ -433,7 +433,7 @@ void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Invoke();
+    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
     return;
 }
@@ -1291,7 +1291,7 @@ public:
 	virtual void Slot06();  // 30
 	virtual void Slot07();  // 38
 	virtual void Slot08();  // 40
-	virtual void Slot09();  // 48
+	virtual unsigned int GetLayerCount();  // 48
 	virtual void Slot10();  // 50
 };
 
@@ -1318,7 +1318,7 @@ struct MeshKeySet
 // Forwards to slot 9 of the shared part's interface.
 void MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
 {
-	m_shared->m_interface.Slot09();
+	m_shared->m_interface.GetLayerCount();
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetLayerCount
 

@@ -82,7 +82,7 @@ struct HAL {
     virtual void slot3() {}
     virtual void slot4() {}
     virtual void slot5() {}
-    virtual void slot6() {}
+    virtual void EndFrame() {}
 };
 
 // Owner object: the two interesting members sit at 0x58 and 0x60.
@@ -96,7 +96,7 @@ struct BSScaleformRenderer {
 // Runs the two helpers in sequence, then dispatches the sub-object's vtable slot.
 void BSScaleformRenderer::EndFrame() {
     Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(Scaleform_Render_Renderer2D_GetContextNotify(helperArg));
-    sub->slot6();
+    sub->EndFrame();
 }
 }   // namespace ns_BSScaleformRenderer_EndFrame
 
@@ -123,7 +123,7 @@ public:
     virtual void pad6() = 0;
     virtual void pad7() = 0;
     virtual void pad8() = 0;
-    virtual void BeginScene() = 0;
+    virtual bool BeginScene() = 0;
 };
 
 
@@ -198,7 +198,7 @@ public:
 	virtual void V7();
 	virtual void V8();
 	virtual void V9();
-	virtual void V10();
+	virtual bool EndScene();
 };
 
 extern char BSGraphics_gRenderer[];
@@ -208,7 +208,7 @@ void BSGraphics_Renderer_ResetState(void*);
 void BSScaleformRenderer::EndScene()
 {
 	BSGraphics_CheckCurrentThread();
-	p60->V10();
+	p60->EndScene();
 	BSGraphics_Renderer_ResetState(BSGraphics_gRenderer);
 }
 }   // namespace ns_BSScaleformRenderer_EndScene

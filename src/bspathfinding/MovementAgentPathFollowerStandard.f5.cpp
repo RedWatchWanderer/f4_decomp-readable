@@ -211,7 +211,7 @@ class MovementParameters : public BSIntrusiveRefCounted
 {
   public:
     virtual ~MovementParameters();
-    virtual float GetNormalizedSpeed() const;
+    virtual float GetMaxSpeed() const;
 };
 
 
@@ -322,7 +322,7 @@ class IMovementControllerRegisterInterface
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementSelectIdle* QueryInterface(const BSFixedString& arName);
+    virtual IMovementSelectIdle* GetInterface(const BSFixedString& arName);
 };
 
 class MovementAgent
@@ -416,7 +416,7 @@ class MovementAgentPathFollowerStandard : public MovementAgent,
     {
         if (spPath && uiNextNodeWithAction < spPath->CurrentPathingNodes.QSize() - 1)
         {
-            fNextActionSpeed = spRequest->spMovementParameters->GetNormalizedSpeed();
+            fNextActionSpeed = spRequest->spMovementParameters->GetMaxSpeed();
             bNextActionNormalized = true;
         }
         else
@@ -494,7 +494,7 @@ void MovementAgentPathFollowerStandard::SetNewPath(
         {
             if (pRegisterInterface)
             {
-                IMovementSelectIdle* pControl = pRegisterInterface->QueryInterface(IMovementSelectIdle_TypeString);
+                IMovementSelectIdle* pControl = pRegisterInterface->GetInterface(IMovementSelectIdle_TypeString);
                 if (pControl)
                     pControl->StopIdle();
             }
@@ -621,7 +621,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && pObject->DecRef() == 0)
+        if (pObject && pObject->SelectIdleResultDecRef() == 0)
             delete pObject;
     }
     T* operator->() const { return pPtr; }
@@ -634,7 +634,7 @@ public:
     virtual ~IMovementPlayIdleResult();
     virtual void UnknownVirtual08();
     virtual void IncRef() const;
-    virtual unsigned int DecRef() const;
+    virtual unsigned int SelectIdleResultDecRef() const;
 };
 
 class BSPathingRequest
@@ -889,7 +889,7 @@ struct IMovementState {
     virtual void unresolved_vfunc_7();
     virtual void unresolved_vfunc_8();
     virtual void unresolved_vfunc_9();
-    virtual void GetMaxSpeeds(Movement::MaxSpeeds &arSpeeds) const; // +0x50
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds &arSpeeds) const; // +0x50
     virtual void unresolved_vfunc_11();
     virtual void unresolved_vfunc_12();
     virtual void unresolved_vfunc_13();
@@ -898,7 +898,7 @@ struct IMovementState {
     virtual void unresolved_vfunc_16();
     virtual void unresolved_vfunc_17();
     virtual void unresolved_vfunc_18();
-    virtual const IMovementParameters *GetDefaultParameters() const; // +0x98
+    virtual const IMovementParameters *DoGetDefaultMovementParameters() const; // +0x98
     virtual void unresolved_vfunc_20();
     virtual void unresolved_vfunc_21();
     virtual void unresolved_vfunc_22();
@@ -1193,11 +1193,11 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
         }
 
         IdleSelectionMovementData idleSelectionData;
-        GetState().GetMaxSpeeds(idleSelectionData.Speeds);
+        GetState().DoGetCurrentMaxSpeeds(idleSelectionData.Speeds);
 
         const IMovementParameters *pParams =
             spRequest->spDefaultParameters ? spRequest->spDefaultParameters
-                                           : GetState().GetDefaultParameters();
+                                           : GetState().DoGetDefaultMovementParameters();
         float fCurrentSpeed = MovementUtils::DenormalizeSpeed(pParams->GetSpeed(), idleSelectionData.Speeds,
                                                               GetState().IsSprinting());
         // Q14: direct .pPtr avoids hoisting the smart-pointer operator->() call ahead of GetState().IsSprinting().
@@ -1205,7 +1205,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
                                                              idleSelectionData.Speeds, GetState().IsSprinting());
         const IMovementParameters *pAccelParams =
             spRequest->spDefaultParameters ? spRequest->spDefaultParameters
-                                           : GetState().GetDefaultParameters();
+                                           : GetState().DoGetDefaultMovementParameters();
         float fdecelerationC =
             MovementUtils::DenormalizeAcceleration(pAccelParams->GetAcceleration(), idleSelectionData.Speeds);
 
@@ -1426,7 +1426,7 @@ struct IMovementControllerRegisterInterface {
     virtual ~IMovementControllerRegisterInterface();
     virtual void registerInterface(const BSFixedString &, IMovementInterface *);
     virtual void removeInterface(const BSFixedString &);
-    virtual IMovementInterface *findInterface(const BSFixedString &) const;
+    virtual IMovementInterface *GetInterface(const BSFixedString &) const;
 };
 struct IMovementParameters {
     struct Methods {
@@ -1456,7 +1456,7 @@ class MovementAgentPathFollowerStandard {
     BSPathingRequest *spRequest;
     BSPathingSolution *spPath;
     template <class T> T *query(const BSFixedString &key) const {
-        return pRegisterInterface ? static_cast<T *>(pRegisterInterface->findInterface(key)) : 0;
+        return pRegisterInterface ? static_cast<T *>(pRegisterInterface->GetInterface(key)) : 0;
     }
     bool ShouldRotateTowardsMovementVector(const PathFollowerStateUpdateData *, bool &, bool &) const;
 };

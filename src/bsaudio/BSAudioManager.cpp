@@ -68,6 +68,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/SOUND_MSG.h"
+#include "types/BSAudio.h"
 
 // @f4 0x141ac8b60  bsaudio/BSAudioManager.cpp:4184
 namespace ns_BSAudioManager_SyncedPlaybackManager_GetSyncFamily {
@@ -4293,11 +4294,11 @@ public:
     class BSIPlaybackCharacteristics {
     public:
         virtual void Unknown0() = 0;
-        virtual signed char GetFrequencyVariance() const = 0;
+        virtual char GetFrequencyShift() const = 0;
         virtual unsigned char GetFrequencyBase() const = 0;
         virtual unsigned char GetPriority() const = 0;
         virtual unsigned short GetStaticAttenuation() const = 0;
-        virtual unsigned char GetAttenuationVariance() const = 0;
+        virtual unsigned char GetStaticAttenuationVariancedB() const = 0;
     };
 
     struct Resolution {
@@ -4355,11 +4356,11 @@ void ApplyResolutionToGameSound(
 
     if (arResolution.pPlayback) {
         apSound->ucFreqBase = arResolution.pPlayback->GetFrequencyBase();
-        signed char variance = arResolution.pPlayback->GetFrequencyVariance();
+        signed char variance = arResolution.pPlayback->GetFrequencyShift();
         apSound->SetFrequency((float)variance * real_3c23d70a + real_3f800000);
 
         unsigned short usstatAttn = arResolution.pPlayback->GetStaticAttenuation();
-        unsigned char ucstatAttnVar = arResolution.pPlayback->GetAttenuationVariance();
+        unsigned char ucstatAttnVar = arResolution.pPlayback->GetStaticAttenuationVariancedB();
         if (ucstatAttnVar) {
             unsigned int random = BSRandom::UnsignedInt(
                 (unsigned int)((float)ucstatAttnVar * real_42c80000));
@@ -4390,8 +4391,7 @@ struct Cls {
 extern "C" void* GetGameSoundFromResolution(Cls* arResolution, uint32_t auiFlags, uint32_t auiID)
 {
     void* mgr = tPlatformInstanceS;
-    void** vtbl = *reinterpret_cast<void***>(mgr);
-    void* presult = reinterpret_cast<void*(*)(void*, void*)>(vtbl[3])(mgr, arResolution);
+    void* presult = reinterpret_cast<BSAudio*>(mgr)->GetGameSound(*reinterpret_cast<const BSResource::ID*>(arResolution));
     void* rbx = presult;
     if (presult != nullptr) {
         uint32_t uiflags = arResolution->flags;
@@ -4637,7 +4637,7 @@ class BSGameSound;
 
 struct BSAudioDataSrcBase {
     virtual void vf00();
-    virtual void Update();
+    virtual unsigned int GetStorageSize();
     uint32_t uiRefCount;
     uint32_t uiFlags;
 };
@@ -4709,7 +4709,7 @@ int BSAudioManager::BSAudioManager_lambda_09be600c_operator_call(UpdateContext* 
         if ((bool)((apSound->uiFlags >> 1) & 1) && apSound->TestAsyncOpenReady() && apSound->FinishAsyncOpen()) {
             BSAudioDataSrcBase* listener = apSound->pListener;
             if (listener && (listener->uiFlags & 0x3000000))
-                listener->Update();
+                listener->GetStorageSize();
             bshouldUpdate = true;
         }
     }
@@ -16322,7 +16322,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiAVObject(void** self
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

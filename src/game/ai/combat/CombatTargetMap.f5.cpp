@@ -102,7 +102,7 @@ public:
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    virtual unsigned int GetNavMeshID() const;
+    virtual unsigned int QNavmeshID() const;
 };
 struct BSFastNavmeshTriHandle {
     BSNavmesh* pNavMesh;
@@ -617,7 +617,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                         BSFastNavmeshTriLocation triangleLocation;
                         if (intersection.GetFastNavMeshTriLocation(triangleLocation)) {
                             const unsigned int triangleID =
-                                (triangleLocation.pNavMesh->GetNavMeshID() << 16) | triangleLocation.usTriangle;
+                                (triangleLocation.pNavMesh->QNavmeshID() << 16) | triangleLocation.usTriangle;
                             // Q14: Give the sorted operations an addressable key and retain the ID for the goal.
                             unsigned int uitriangleKey = triangleID;
                             GoalTriangleKeyArray.SortedAddUnique(uitriangleKey);

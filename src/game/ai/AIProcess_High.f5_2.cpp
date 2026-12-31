@@ -168,7 +168,7 @@ public:
     virtual void DoGetDefaultMovementParameters(); virtual void DoGetFlightAngleGain(); virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate();
     virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
     virtual void DoGetSprinting(); virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState(); virtual void DoSetSitSleepState();
-    virtual int GetSitSleepState() const;   // slot 36 (+0x120)
+    virtual int DoGetSitSleepState() const;   // slot 36 (+0x120)
     bool GetMoveModeBits(unsigned short ausBits) const { return DoGetMoveModeBits(ausBits); }
     unsigned int nMoveMode : 14;   // 0x8
     unsigned int nFlyState : 3;
@@ -408,7 +408,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
     const float fChatterDistance = fAIIdleChatterDistance.Float();
     const bool bInChatterRange = pPlayer->GetDistanceSqFromReference(apActor, false, false, true) <= fChatterDistance * fChatterDistance;
     if (!bnoGreeting && bInGreetRange && !pPlayer->IsInvisible() && iDetectionLevel > 0
-        && apActor->Request360LOS(pPlayer, DETECTION_PRIORITY_VERY_HIGH) && apActor->kState.GetSitSleepState() != 7
+        && apActor->Request360LOS(pPlayer, DETECTION_PRIORITY_VERY_HIGH) && apActor->kState.DoGetSitSleepState() != 7
         && !pPlayer->TestActorFlag(12) && (sptarget != pPlayer || apActor->IsRunningRunOnce()) && CanSetActionHeadTrackTarget()) {
         if (!apActor->ShouldSkipFallOutBehavior(FALLOUT_BEHAVIOR_GREETING) && sptarget != pPlayer && !(GetGreetTimer() > 0.0f)
             && !(pPlayer->ucFlagsDFD & 0x10)) {

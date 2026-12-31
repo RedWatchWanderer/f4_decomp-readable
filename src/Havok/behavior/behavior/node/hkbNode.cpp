@@ -95,7 +95,7 @@ struct hkTypeInfoRegistryLike {
   virtual void slot2();
   virtual void slot3();
   virtual void slot4();
-  virtual void finishLoadedObjectWithName(void *object, const char *name);
+  virtual void finishLoadedObject(void *object, const char *name);
 };
 struct hkVtableClassRegistryLike {
   virtual void slot0();
@@ -145,7 +145,7 @@ hkbNode *hkbNode::cloneNode(hkbBehaviorGraph &rootBehavior) const
   const int size = hkClass_getObjectSize(klass);
   hkbNode *clone = reinterpret_cast<hkbNode *>(hkMemHeapBlockAlloc<char>(size));
   hkString_memCpy(clone, this, size);
-  hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry()->finishLoadedObjectWithName(clone, hkClass_getName(klass));
+  hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry()->finishLoadedObject(clone, hkClass_getName(klass));
   clone->setMemorySizeFlagsAndReferenceCount((short)size, 1);
   clone->m_cloneState = 2;
   m_cloneState = 1;

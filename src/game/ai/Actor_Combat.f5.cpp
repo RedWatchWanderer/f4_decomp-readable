@@ -880,7 +880,7 @@ enum ACTOR_STANCE { ACTOR_STANCE_DEFAULT };
 enum ACTOR_STANCE_MODIFIER { ACTOR_STANCE_MODIFIER_DEFAULT };
 enum ACTOR_STANCE_LOCATION { ACTOR_STANCE_LOCATION_DEFAULT };
 
-class TBO_InstanceData { public: virtual void DeleteThis(unsigned int); volatile long uiRefCount; };
+class TBO_InstanceData { public: virtual ~TBO_InstanceData(); volatile long uiRefCount; };
 class EquippedItemData { public: virtual ~EquippedItemData(); virtual void DeleteThis(); volatile long uiRefCount; };
 
 class BGSObjectInstance {
@@ -918,7 +918,7 @@ public:
             if (lOld == 0) pData->DeleteThis();
         }
         TBO_InstanceData* pInstance = kInstance.spInstanceData;
-        if (pInstance && _InterlockedDecrement(&pInstance->uiRefCount) == 0) pInstance->DeleteThis(1);
+        if (pInstance && _InterlockedDecrement(&pInstance->uiRefCount) == 0) delete pInstance;
     }
     BGSObjectInstance kInstance;
     BGSEquipSlot* pEquipSlot;

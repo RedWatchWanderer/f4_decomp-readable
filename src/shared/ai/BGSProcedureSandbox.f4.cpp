@@ -2071,7 +2071,7 @@ public:
     virtual void GetRefDistanceSqFrom() const;
     virtual bool IsRefAt(const TESObjectREFR* apRef) const;     // 05
     virtual void GetOrientation() const;
-    virtual const NiPoint3& GetLocationCoord() const;                        // 07
+    virtual const NiPoint3& GetLocation() const;                        // 07
     virtual void GetParentCell() const; virtual void GetWorldSpace() const; virtual void Virtual0A() const;
     virtual void Virtual0B() const; virtual void Virtual0C() const; virtual void Virtual0D() const;
     virtual void Virtual0E() const; virtual void Virtual0F() const; virtual void GetWorldLocation() const;
@@ -2112,7 +2112,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
     bool bAtLocation = bActorAtLocation || bfurnitureWithinSandbox;
     if (bAtLocation && pLocation->IsSpherical() && !arActor.IsFlying() && !(arActor.GetFloatHeight() > 0.0f))
     {
-        const NiPoint3& rLocation = pLocation->GetLocationCoord();
+        const NiPoint3& rLocation = pLocation->GetLocation();
         float fDelta = arActor.kLocation.z - rLocation.z;
         if (fDelta > HeightUp || !(fDelta >= HeightDown))
         {
@@ -3190,16 +3190,16 @@ public:
   virtual void Method5();
   virtual void Method6();
   virtual const NiPoint3 &GetLocation() const;
-  virtual TESObjectCELL *GetCell() const;
+  virtual TESObjectCELL *GetParentCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
-  virtual float GetRadius() const;
+  virtual float GetOuterBoundRadius() const;
   virtual void Method11();
   virtual void Method12();
   virtual void Method13();
   virtual void Method14();
   virtual void Method15();
   virtual void Method16();
-  virtual bool IsUnbounded() const;
+  virtual bool IsSpherical() const;
 };
 
 extern void TESObjectREFR_SetTargeted(TESObjectREFR *, bool) throw();
@@ -3356,10 +3356,10 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
   bBed = false;
   if (eState == 4)
     eState = 1;
-  TESObjectCELL *cell = pLocation->GetCell();
+  TESObjectCELL *cell = pLocation->GetParentCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
   NiPoint3 packageLoc = pLocation->GetLocation();
-  float fsearchDist = pLocation->GetRadius();
+  float fsearchDist = pLocation->GetOuterBoundRadius();
   if (!(fsearchDist > 0))
     fsearchDist = fSandBoxSearchRadius_uValue_str;
   if (!cell || !cell->IsInterior())
@@ -3373,7 +3373,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     else
       center = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(packageLoc, world);
   }
-  const IAIWorldLocation *pfilter = pLocation->IsUnbounded() ? 0 : pLocation;
+  const IAIWorldLocation *pfilter = pLocation->IsSpherical() ? 0 : pLocation;
   ScanContext context;
   context.actor = &arActor;
   context.quest = apQuest;

@@ -4,7 +4,6 @@
 #include <intrin.h>
 #include <math.h>
 #include "IMovementState.h"
-#include "types/IMovementQueryTweener.h"
 
 // @f4 0x14254ec30  bspathfinding/MovementStateFollowPath.cpp:163
 __declspec(align(16)) struct NiPoint3A
@@ -56,7 +55,7 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
             tweenedSpeedVec.y = NiPoint3_ZERO_y;
             tweenedSpeedVec.z = NiPoint3_ZERO_z;
             float fdummy = 0.0f;
-            ((IMovementQueryTweener *)pqueryTweener)->GetSpeeds(tweenedSpeedVec, fdummy);
+            (*(void (**)(void*, NiPoint3*, float*))(*(uint64_t*)pqueryTweener + 0x18))(pqueryTweener, &tweenedSpeedVec, &fdummy);
             NiPoint3A velA;
             velA.x = tweenedSpeedVec.x;
             velA.y = tweenedSpeedVec.y;

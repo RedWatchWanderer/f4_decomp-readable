@@ -525,7 +525,7 @@ namespace Property {
 class BridgeI {
 public:
   virtual ~BridgeI();
-  virtual unsigned FindProperty(const char *) const;
+  virtual unsigned GetPropertyIndex(const char *) const;
   bool Compare(unsigned, const TBO_InstanceData *, const Filter::Value *) const;
 };
 } // namespace Property
@@ -642,7 +642,7 @@ bool Tester::Run() {
       if (property.eOP == PropertyIndex)
         index = property.uValue.i;
       else {
-        const unsigned found = rInput.pBridge->FindProperty(property.uValue.c);
+        const unsigned found = rInput.pBridge->GetPropertyIndex(property.uValue.c);
         if (!(found < ~0u))
           // A failed property lookup joins the invalid-opcode exit.
           goto invalid;

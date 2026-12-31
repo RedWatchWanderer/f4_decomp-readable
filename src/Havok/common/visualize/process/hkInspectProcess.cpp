@@ -11,6 +11,7 @@
 #include "shared/hkObj.h"
 #include "fields/hkInspectProcess.h"
 #include "types/hkClass.h"
+#include "types/hkVtableClassRegistry.h"
 
 // @f4 0x141a8dab0  Havok/common/visualize/process/hkInspectProcess.cpp:40
 namespace ns_hkInspectProcess_create {
@@ -361,7 +362,6 @@ int hkInspectProcess::writeObject(const void* ptr, const hkClass& klass, hkBool 
 
 // @f4 0x141a8e2a0  Havok/common/visualize/process/hkInspectProcess.cpp:335
 namespace ns_hkInspectProcess_addTopLevelObject {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
 extern void hkOArchive_write32u(uint64_t, uint64_t);
@@ -379,7 +379,7 @@ uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t kl
   if ((*(int64_t *)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70) != 0) &&
      (value2 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer8)), *value2 != '\0')) {
     value1 = *(int64_t **)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70);
-    value3 = ((Callback2R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(ptr));
+    value3 = (uint64_t)((hkVtableClassRegistry *)value1)->getClassFromVirtualInstance((const void *)ptr);
     if (value3 == 0) {
       value3 = klass;
     }
@@ -499,7 +499,7 @@ void myTrackedObjectCallback(void*, const void*, char, uint64_t, void*);
 struct hkProcessContext { void* methods; hkVisualDebugger* owner; };
 struct Contexts { hkProcessContext** data; int size; int capacity; };
 struct Cache { Cache* hkPlatformObjectWriter_Cache_ctor(); char entries[64]; };
-struct hkMemoryAllocator { virtual void release(); virtual void* allocate(int bytes); };
+struct hkMemoryAllocator { virtual void release(); virtual void* blockAlloc(int bytes); };
 struct Router { char localStorage[0x58]; hkMemoryAllocator* heap; };
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -525,7 +525,7 @@ hkInspectProcess::hkInspectProcess(const Contexts& contexts) {
         debugger->addTrackedObjectCallback(myTrackedObjectCallback, this);
     }
     Router* router = static_cast<Router*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    Cache* memory = static_cast<Cache*>(router->heap->allocate(sizeof(Cache)));
+    Cache* memory = static_cast<Cache*>(router->heap->blockAlloc(sizeof(Cache)));
     cache = memory ? memory->hkPlatformObjectWriter_Cache_ctor() : 0;
 }
 }   // namespace ns_hkInspectProcess_ctor
@@ -665,7 +665,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -677,7 +677,7 @@ struct ThreadData
 void hkInspectProcess_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkInspectProcess_operator_new
 
@@ -732,7 +732,7 @@ extern "C" void hkInspectProcess_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -746,7 +746,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x60 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

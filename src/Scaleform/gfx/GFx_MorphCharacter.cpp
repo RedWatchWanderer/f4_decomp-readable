@@ -399,7 +399,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf11();
     virtual void vf10();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 extern void* Scaleform_GFx_MorphCharacterDef_vftable;
@@ -421,11 +421,11 @@ void* Scaleform_GFx_MorphCharacterDef_ScalarDeletingDestructor(Scaleform_GFx_Mor
     {
         void** vfptr = (void**)self->base.pObject;
         void* __restrict target = (int8_t*)self->base.pObject + 0x10;
-        ((void(__fastcall*)(void*))((void**)vfptr[2])[2])(target);
+        ((Scaleform::Render::MeshProvider *)target)->Release();
     }
     self->base.vfptr = &Scaleform_GFx_Resource_vftable;
     if ((flags & 1) != 0)
-        Scaleform_Memory_pGlobalHeap->vf12(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     return self;
 }
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_scalar_deleting_dtor

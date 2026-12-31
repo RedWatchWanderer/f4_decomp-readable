@@ -826,7 +826,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -852,7 +852,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -933,7 +933,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -959,7 +959,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -981,7 +981,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -1007,7 +1007,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -1034,7 +1034,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, unsigned int size);
+    virtual void bufFree(void* p, unsigned int size);
 };
 
 class RouterAllocator {
@@ -1068,7 +1068,7 @@ inline void ElementArray::ClearAndDeallocate() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->Free(m_data,
+        allocator->bufFree(m_data,
             (m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(CodecRawUint)));
     }
     m_data = 0;
@@ -1101,7 +1101,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -1127,7 +1127,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -1149,7 +1149,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -1170,7 +1170,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(64)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(64)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;

@@ -99,8 +99,7 @@ extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* fo
         TESForm_AddCompileIndex(&index, file);
         void* obj = TESForm_GetFormByNumericID(index);
         if (obj != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            if (reinterpret_cast<bool(*)(void*)>(vtbl[0x2e])(obj)) {
+            if (reinterpret_cast<TESForm*>(obj)->IsBoundObject()) {
                 self->unk08 = obj;
                 return;
             }

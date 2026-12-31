@@ -5284,7 +5284,7 @@ class StateBag
 {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02();
-    virtual GeolocationInterface* Get(uint32_t id);
+    virtual GeolocationInterface* GetStateAddRef(uint32_t id);
 };
 
 struct MovieImpl
@@ -5308,7 +5308,7 @@ struct Ref
 
 bool MovieImpl::Scaleform_GFx_MovieImpl_IsGeolocationMuted()
 {
-    Ref value(source.Get(0xb));
+    Ref value(source.GetStateAddRef(0xb));
     if (value)
         return value->GetBool();
     return false;
@@ -8854,7 +8854,7 @@ public:
     virtual void reservedVirtual0() {}
     virtual void reservedVirtual1() {}
     virtual void reservedVirtual2() {}
-    virtual AccelerometerInterface* GetAccelerometerInterface(int sensorType) { return 0; }
+    virtual AccelerometerInterface* GetStateAddRef(int sensorType) { return 0; }
 };
 
 class MovieImpl {
@@ -8871,7 +8871,7 @@ public:
 // src: PC_PDB_2019 0x142108fa0
 void Scaleform::GFx::MovieImpl::SetAccelerometerInterval(int accelerometerId, int interval)
 {
-    InterfacePtr pAccelerometer(inputService.GetAccelerometerInterface(10));
+    InterfacePtr pAccelerometer(inputService.GetStateAddRef(10));
     if (pAccelerometer)
         pAccelerometer->ApplyInterval(accelerometerId, interval);
 }

@@ -10,13 +10,14 @@ struct hknpCharacterObjectInteractionEvent;
 struct hknpCharacterObjectInteractionResult;
 class hknpCharacterProxy;
 
+struct hkSimplexSolverInput;
 class hknpCharacterProxyListener : public hkReferencedObject
 {
 public:
     virtual ~hknpCharacterProxyListener();
-    virtual void processConstraintsCallback();
-    virtual void contactAddedCallback();
-    virtual void contactRemovedCallback();
+    virtual void processConstraintsCallback(const hknpCharacterProxy *, void *, hkSimplexSolverInput &);   // const hkArray<hknpCharacterProxy::Contact,hkContainerHeapAllocator> &
+    virtual void contactAddedCallback(const hknpCharacterProxy *, void *);   // const hknpCharacterProxy::Contact &
+    virtual void contactRemovedCallback(const hknpCharacterProxy *, void *);   // const hknpCharacterProxy::Contact &
     virtual void characterInteractionCallback(hknpCharacterProxy *, hknpCharacterProxy *, const hkContactPoint &);
     virtual void objectInteractionCallback(hknpCharacterProxy *, const hknpCharacterObjectInteractionEvent &, hknpCharacterObjectInteractionResult &);
     virtual void shapeChangedCallback(const hknpCharacterProxy *);

@@ -2670,7 +2670,7 @@ struct hkbCustomIdSelector {
   virtual const hkClass *getClassType() const;
   virtual void deleteThisReferencedObject() const;
   virtual void activate(const hkbContext &);
-  virtual int select(const hkbContext &, hkbStateMachine *, int);
+  virtual int selectCustomId(const hkbContext &, hkbStateMachine *, int);
 };
 class hkbStateMachine {
 public:
@@ -2707,7 +2707,7 @@ int hkbStateMachine::getStartStateId(const hkbContext &context) {
     id = m_states[m_nextStartStateIndexOverride]->m_stateId;
     m_nextStartStateIndexOverride = -1;
   } else if (m_startStateMode == 3) {
-    id = m_startStateIdSelector->select(context, this, -1);
+    id = m_startStateIdSelector->selectCustomId(context, this, -1);
     if (id == -1)
       id = m_startStateId;
   } else if (m_startStateMode == 2) {

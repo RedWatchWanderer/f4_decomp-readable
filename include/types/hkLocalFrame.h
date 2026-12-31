@@ -10,6 +10,7 @@ class hkTransformf;
 class hkVector4f;
 
 class hkClass;
+class hkMemoryAllocator;
 class hkLocalFrame : public hkReferencedObject
 {
 public:
@@ -25,7 +26,7 @@ public:
     virtual hkLocalFrame *getChildFrame(int) const;
     virtual const hkLocalFrameGroup *getGroup() const;
     virtual void setGroup(const hkLocalFrameGroup *);
-    virtual void getDescendants();
+    virtual void getDescendants(void *, hkMemoryAllocator &) const;   // hkArrayBase<hkLocalFrame const *> &
     void getTransformToRoot(hkTransformf &) const;
     void getPositionInRoot(hkVector4f &) const;
 

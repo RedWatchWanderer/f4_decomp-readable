@@ -897,7 +897,7 @@ public:
     virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual int GetValue();
+    virtual int GetFullNameLength();
 };
 
 bool ByteAt28HasMaskBitsWith27(const unsigned char* p);
@@ -972,7 +972,7 @@ bool TESObjectCELL::TESObjectCELL_IsDefault()
         if ((g & 1) && (g & 1))
             goto fail;
     }
-    if (sub.GetValue())
+    if (sub.GetFullNameLength())
         goto fail;
     if (ExtraDataList_GetExtraData(extraList, 8))
         goto fail;

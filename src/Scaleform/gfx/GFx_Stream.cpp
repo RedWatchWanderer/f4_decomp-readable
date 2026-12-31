@@ -208,7 +208,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(Object2*);
+    virtual void Free(Object2*);
 };
 
 
@@ -225,7 +225,7 @@ Stream* Scaleform_GFx_Stream_scalar_deleting_dtor(Stream* apArg1, int apArg2)
     Object2* sub = (Object2*)value;
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     if (apArg1->m20 != 0)
     {

@@ -13,6 +13,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "types/hknpCharacterStateManager.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x1416a5fe0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:25
 namespace ns_hknpCharacterContext_ctor {
@@ -122,13 +123,11 @@ extern "C" void hknpCharacterContext_setState(Cls* self, uint32_t a, void* b, vo
 {
     uint32_t edi = self->unk20;
     void* rax = hknpCharacterStateManager_getState(self->unk18, edi);
-    void** vtbl = *reinterpret_cast<void***>(rax);
-    reinterpret_cast<void(*)(void*, Cls*, uint32_t, void*, void*)>(vtbl[8])(rax, self, a, b, c);
+    reinterpret_cast<hknpCharacterState*>(rax)->leaveState(*reinterpret_cast<hknpCharacterContext*>(self), a, *reinterpret_cast<const hknpCharacterInput*>(b), *reinterpret_cast<hknpCharacterOutput*>(c));
     self->unk20 = a;
     self->unk50 = 0;
     void* rax2 = hknpCharacterStateManager_getState(self->unk18, a);
-    void** vtbl2 = *reinterpret_cast<void***>(rax2);
-    reinterpret_cast<void(*)(void*, Cls*, uint32_t, void*, void*)>(vtbl2[7])(rax2, self, edi, b, c);
+    reinterpret_cast<hknpCharacterState*>(rax2)->enterState(*reinterpret_cast<hknpCharacterContext*>(self), edi, *reinterpret_cast<const hknpCharacterInput*>(b), *reinterpret_cast<hknpCharacterOutput*>(c));
 }
 
 // @f4 0x1416a6180  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:60
@@ -325,7 +324,7 @@ extern "C" void hknpCharacterContext_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -339,7 +338,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x60 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

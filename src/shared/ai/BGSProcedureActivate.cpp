@@ -45,7 +45,6 @@
 #include "types/ExtraDataList.h"
 #include "enums/BSContainer.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
-#include "shared/IAIWorldLocation.h"
 #include "types/BGSProcedureActivate.h"
 
 // @f4 0x1406c38a0  bsmain/BSModelDB.h:365
@@ -181,6 +180,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
     uint64_t r8;
     uint8_t* t9;
     uint64_t t10;
+    uint64_t t11;
     uint64_t r12;
     uint64_t t13;
     uint64_t t14;
@@ -222,7 +222,8 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
     }
     t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40);
     if ((t10 != (uint64_t)0)) {
-        r12 = ((IAIWorldLocation *)t10)->IsValid();
+        t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
+        r12 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x98))(t10);
         if (((uint8_t)r12 == (uint8_t)0x0)) {
             if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0)) {
                 BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
@@ -568,7 +569,7 @@ class BSPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BSPathingRequest();
 	volatile long u8;
 };
 
@@ -576,7 +577,7 @@ class Type2_20
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type2_20();
 	volatile long u8;
 };
 
@@ -605,7 +606,7 @@ void BGSProcedureActivateExecState_dtor(BGSProcedureActivateExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p482->u8))
 	{
-	p482->V0(1);
+	delete p482;
 	}
 	}
 	Type2_20* p202 = apThis->DeferredPathHelper_spRequest;
@@ -613,7 +614,7 @@ void BGSProcedureActivateExecState_dtor(BGSProcedureActivateExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p202->u8))
 	{
-	p202->V0(1);
+	delete p202;
 	}
 	}
 	BSActorPathingMessageQueue* p182 = apThis->DeferredPathHelper_spMessageQueue;
@@ -863,7 +864,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -991,7 +992,7 @@ void BGSProcedureActivateExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     bool bhasCompletionInfo = pCompletionInfo != 0;
     apSaveGameBuffer->Write(bhasCompletionInfo);
     if (bhasCompletionInfo)
@@ -1209,7 +1210,7 @@ public:
     virtual void vf0b();
     virtual void vf0c();
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoReadPathingRequest(BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -1357,7 +1358,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
     PathingStreamLoadGame stream;
     stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest;
-    stream.Stream().ReadRequest(sprequest);
+    stream.Stream().DoReadPathingRequest(sprequest);
     spRequest = sprequest;
     bool bhasCompletionInfo;
     apLoadGameBuffer->LoadDataEndian(&bhasCompletionInfo, sizeof(bhasCompletionInfo), sizeof(bhasCompletionInfo));
@@ -2518,7 +2519,7 @@ struct BSActorPathingMessageQueue
 
 struct BSPathingRequest
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~BSPathingRequest();
 
     long uiRefCount;
 };
@@ -2537,7 +2538,7 @@ void BGSDeferredPathHelper_dtor(BGSDeferredPathHelper* holder)
     if (inner != 0)
     {
         if (_InterlockedDecrement(&inner->uiRefCount) == 0)
-            inner->unk00(1);
+            delete inner;
     }
 
     BSActorPathingMessageQueue* shared = holder->spMessageQueue;

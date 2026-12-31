@@ -392,10 +392,10 @@ struct SceneObject {
   virtual void DeleteThis();
   virtual const void *GetRTTI() const;
   virtual const SceneObject *AsConstNode() const;
-  virtual SceneObject *AsNode();
+  virtual SceneObject *IsNode();
   virtual SceneObject *AsSwitchNode();
   virtual SceneObject *AsFadeNode();
-  virtual SceneObject *IsMultiBoundNode();
+  virtual SceneObject *AsMultiBoundNode();
   char namedObject[0x20];
   SceneObject *parent;
   char transforms[0xd8];
@@ -426,7 +426,7 @@ void BSLight::ParseObjectAddRadius(SceneObject *apObject, BSCullingProcess* apCu
                    bool abActiveOnly) {
   if (!apObject)
     return;
-  SceneObject *pnode = apObject->AsNode();
+  SceneObject *pnode = apObject->IsNode();
   if (!pnode || (abActiveOnly && !pnode->visible()))
     return;
   if (pnode->parent && pnode->parent->GetRTTI() == &ShadowSceneNode_ms_RTTI) {
@@ -435,11 +435,11 @@ void BSLight::ParseObjectAddRadius(SceneObject *apObject, BSCullingProcess* apCu
     lightBound.radius = observer->radius;
     for (unsigned I = 0; I < pnode->extent; ++I) {
       SceneObject *item = pnode->children[I];
-      SceneObject *pn = item ? item->AsNode() : 0;
+      SceneObject *pn = item ? item->IsNode() : 0;
       if (!pn)
         continue;
       if (!pn->flag(11)) {
-        SceneObject *boundNode = pn->IsMultiBoundNode();
+        SceneObject *boundNode = pn->AsMultiBoundNode();
         if (boundNode && (!abActiveOnly || boundNode->visible()) &&
             !boundNode->multiBound->volume->test(lightBound))
           continue;

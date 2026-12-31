@@ -6,6 +6,7 @@
 #include <typeinfo>
 #include "MemoryManager.h"
 #include "types/BGSLocationRefType.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140049d80  shared/formcomponents/BGSForcedLocRefType.cpp:33
 namespace ns_BGSForcedLocRefType_ctor {
@@ -58,8 +59,7 @@ void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* apForm)
 // @f4 0x140049e30  shared/formcomponents/BGSForcedLocRefType.cpp:79
 void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* apCopyFC)
 {
-    void** vt = *(void***)apCopyFC;
-    uint32_t r = ((uint32_t (*)(void*))vt[1])(apCopyFC);
+    uint32_t r = ((BaseFormComponent *)apCopyFC)->GetFormComponentType();
     if (r == 0x524c4643) {
         *(void**)((char*)self + 8) = *(void**)((char*)apCopyFC + 8);
     }

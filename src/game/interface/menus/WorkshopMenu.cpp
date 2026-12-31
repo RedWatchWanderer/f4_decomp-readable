@@ -53,7 +53,7 @@
 #include "shared/IOTask.h"
 #include "types/BSGeometry.h"
 #include "types/BSShaderProperty.h"
-#include "types/NiNode.h"
+#include "types/nsInventory3DManager_NewInventoryMenuItemLoadTask.h"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -696,7 +696,7 @@ struct NiNode
     virtual void PreAttachUpdate();
     virtual void PostAttachUpdate();
     virtual void OnVisible();
-    virtual void Notify(void* item, bool flag);
+    virtual void AttachChild(void* item, bool flag);
 };
 
 struct WorkshopMenuGeometry
@@ -717,7 +717,7 @@ struct WorkshopMenu
 void WorkshopMenu::WorkshopMenu_PlaceAndAttachItem(TESBoundObject* pboundObj, NiAVObject* pobj, void* uirow, uint32_t uicolumn, float afItemRotation)
 {
     WorkshopMenu_SetPositionRotationAndStoredItemCount(pboundObj, pobj, uirow, uicolumn, afItemRotation);
-    spDisplayGeometry->target->Notify(pobj, true);
+    spDisplayGeometry->target->AttachChild(pobj, true);
 }
 }   // namespace ns_WorkshopMenu_PlaceAndAttachItem
 
@@ -1431,7 +1431,12 @@ extern "C" bool Workshop_NewItemQueued()
     }
     if (ptr != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
+        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
+        long val = old - 1;
+        if ((val & 0x3ff) == 0) {
+            void** vtbl = *reinterpret_cast<void***>(rc);
+            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+        }
     }
     return bl;
 }
@@ -7095,11 +7100,11 @@ void WorkshopMenuGeometry_dtor(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        reinterpret_cast<NiNode*>(value1)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
     }
     char* value5 = *reinterpret_cast<char**>((self + 0x20));
     if (value5 != 0) {
-        reinterpret_cast<NiNode*>(value5)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(value5)->DecRefCount();
     }
     SimpleAnimationGraphManagerHolder_dtor(self);
 }
@@ -7160,7 +7165,7 @@ IOTask** NiPointer_operator_assign_NewInventoryMenuItemLoadTask(IOTask** apThis,
 
 // @f4 0x140bff1d0  VC/Memory:1381
 struct Base {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~Base();
 };
 
 struct Ptr {
@@ -7177,7 +7182,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
         Base* cur = p;
         if (np != cur) {
             if (cur) {
-                cur->ScalarDtor(1);
+                delete cur;
             }
             p = np;
         }
@@ -7329,8 +7334,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTTuple_scalar_deleting_dtor_nsInventory3DManager(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 48)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<nsInventory3DManager::NewInventoryMenuItemLoadTask*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);
@@ -7888,7 +7892,7 @@ public:
     virtual void Function33();
     virtual void Function34();
     virtual void Function35();
-    virtual int GetPendingCount();
+    virtual int DoGetSitSleepState();
 };
 
 struct PromptManager
@@ -7906,7 +7910,7 @@ bool Workshop_GetPlayerInPlayableArea(WorkshopMenuPromptRequest* request);
 // The workshop prompt may open when the base check passes and nothing is pending.
 bool nsWorkshopMenu_WorkshopMenuPromptRequest_Continue(WorkshopMenuPromptRequest* request)
 {
-    return Workshop_GetPlayerInPlayableArea(request) && pPlayer_2->pending.GetPendingCount() == 0;
+    return Workshop_GetPlayerInPlayableArea(request) && pPlayer_2->pending.DoGetSitSleepState() == 0;
 }
 }   // namespace ns_nsWorkshopMenu_WorkshopMenuPromptRequest_Continue
 
@@ -8451,7 +8455,7 @@ namespace ns_std_unique_ptr_reset_WorkshopMenu {
 class FXWorkshopMenu
 {
 public:
-    virtual void* DeletingDtor(uint32_t flags);
+    virtual ~FXWorkshopMenu();
 };
 
 struct Holder
@@ -8464,7 +8468,7 @@ void std_unique_ptr_reset_WorkshopMenu(Holder* self, FXWorkshopMenu* _Ptr)
     if (_Ptr != self->ptr)
     {
         if (self->ptr)
-            self->ptr->DeletingDtor(1);
+            delete self->ptr;
         self->ptr = _Ptr;
     }
 }

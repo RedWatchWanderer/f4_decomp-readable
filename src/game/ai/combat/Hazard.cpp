@@ -30,7 +30,7 @@
 #include "BSSoundHandle.h"
 #include "types/ActorCause.h"
 #include "enums/BSContainer.h"
-#include "types/NiLight.h"
+#include "types/hknpBSWorld.h"
 
 // @f4 0x140fba9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -1707,7 +1707,7 @@ void Hazard::AttachLight()
         if (result) _InterlockedIncrement(&result->refCount);
         spLight_m_pObject = result;
         if (old) {
-            ((NiLight *)old)->DecRefCount();
+            ((NiRefObject *)old)->DecRefCount();
         }
     }
 }
@@ -1930,8 +1930,7 @@ static inline void ReleaseRef(hkReferencedObject* obj)
         } while (!hkAtomic::compareAndSwap<hkUint32>(addr, oldVal, newVal));
         if ((newVal & 0xFFFF) == 0)
         {
-            void** vt = *(void***)obj;
-            ((void (*)(hkReferencedObject*))vt[3])(obj);
+            ((hknpBSWorld *)obj)->deleteThisReferencedObject();
         }
     }
 }
@@ -2251,7 +2250,7 @@ extern float fHazardMaxWaitTime_uValue_str;
 
 struct IAnimationGraphManagerHolder {
 	virtual void Dummy0();
-	virtual bool Query(const void* key);
+	virtual bool NotifyAnimationGraphImpl(const void* key);
 };
 
 struct BSSoundHandle {
@@ -2278,7 +2277,7 @@ void Hazard::Hazard_KillNow()
 {
 	if (!IsFirst() && !IsSecond()) {
 		sub.BSSoundHandle_Stop();
-		if (provider.Query(&FixedStrings_strStopEffect)) {
+		if (provider.NotifyAnimationGraphImpl(&FixedStrings_strStopEffect)) {
 			uiFlags |= 1;
 			float value = fHazardMaxWaitTime_uValue_str;
 			fAge = 0.0f;

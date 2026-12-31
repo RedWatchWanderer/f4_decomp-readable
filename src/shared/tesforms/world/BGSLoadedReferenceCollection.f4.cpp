@@ -704,7 +704,7 @@ uint32_t Unknown_Array::BSTArray_Add_FindObjectIterator(Unknown_Handle aP0, BGSO
 // @f4 0x14037b580  bscore/BSTArray.inl:1380
 class CountedObject {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~CountedObject();
 
     volatile long refCount;
 };
@@ -716,7 +716,7 @@ public:
     ~ObjectPointer() {
         CountedObject* held = object;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
-            held->DeleteThis(1);
+            delete held;
         }
     }
 

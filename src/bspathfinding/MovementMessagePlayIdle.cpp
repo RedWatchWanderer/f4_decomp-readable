@@ -57,7 +57,7 @@ class IMovementPlayIdleResult
 public:
     virtual void v0();
     virtual void OnPlayIdleResult();
-    virtual void AddRef();
+    virtual void SelectIdleResultIncRef();
 };
 
 struct RefPtr_142537e80
@@ -69,7 +69,7 @@ struct RefPtr_142537e80
         ptr = other.ptr;
         IMovementPlayIdleResult* p = other.ptr;
         if (p)
-            p->AddRef();
+            p->SelectIdleResultIncRef();
     }
 };
 
@@ -169,7 +169,7 @@ namespace ns_MovementMessagePlayIdle_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual void DoRead(void* value); // slot 0
+    virtual bool DoRead(void* value); // slot 0
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -181,10 +181,10 @@ public:
     virtual void Unk09();
     virtual void Unk10();
     virtual void Unk11();
-    virtual void DoReadNumericID(uint32_t* value); // slot 12
+    virtual bool DoReadNumericID(uint32_t* value); // slot 12
     virtual void DoReadPathingRequest();
     virtual void DoReadPathingSolution();
-    virtual void DoReadPlayIdleResult(float* value);     // slot 15
+    virtual bool DoReadPlayIdleResult(float* value);     // slot 15
 };
 
 void MovementCorrection_Read(void* message, BSPathingStreamRead* stream); // loads the base message
@@ -526,7 +526,7 @@ struct MovementMessagePlayIdle
 
 struct IMovementPlayIdleResult
 {
-    virtual void* vf0(int);
+    virtual ~IMovementPlayIdleResult();
     virtual void OnPlayIdleResult();
     virtual void SelectIdleResultIncRef();
     virtual int SelectIdleResultDecRef(int);
@@ -550,7 +550,7 @@ MovementMessagePlayIdle* MovementMessagePlayIdle_scalar_deleting_dtor(MovementMe
         int result = value->SelectIdleResultDecRef(apArg2);
         if (result == 0)
         {
-            value->vf0(1);
+            delete value;
         }
     }
     BSFixedString_dtor(&apArg1->ma0);

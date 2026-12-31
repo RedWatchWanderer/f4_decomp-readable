@@ -746,9 +746,9 @@ namespace ns_hkbBehaviorGraph_removeNodeReference {
 struct hkMemoryAllocator {
     virtual void Reserved0();
     virtual void blockAlloc();
-    virtual void BlockFree(void*, int);
+    virtual void blockFree(void*, int);
     virtual void bufAlloc();
-    virtual void BufFree(void*, int);
+    virtual void bufFree(void*, int);
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -773,7 +773,7 @@ template<class T> struct Array {
     }
     void ClearAndDeallocate(hkMemoryAllocator& allocator) {
         size = 0;
-        if (capacityAndFlags >= 0) allocator.BufFree(data, (capacityAndFlags & 0x3fffffff)*sizeof(T));
+        if (capacityAndFlags >= 0) allocator.bufFree(data, (capacityAndFlags & 0x3fffffff)*sizeof(T));
         data = 0;
         capacityAndFlags = 0x80000000;
     }
@@ -912,7 +912,7 @@ void hkbBehaviorGraph::hkbBehaviorGraph_removeNodeReference(hkbContext& context,
         if (old) {
             old->children.ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
             Router* router = static_cast<Router*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-            router->heap->BlockFree(old, 0x40);
+            router->heap->blockFree(old, 0x40);
         }
         nodeClone->m_nodeInfo = 0;
         nodeClone->Release();
@@ -921,7 +921,7 @@ void hkbBehaviorGraph::hkbBehaviorGraph_removeNodeReference(hkbContext& context,
         if (old) {
             old->children.ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
             Router* router = static_cast<Router*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-            router->heap->BlockFree(old, 0x40);
+            router->heap->blockFree(old, 0x40);
         }
         nodeClone->m_nodeInfo = 0;
         if (nodeClone->IsState()) nodeClone->Release();

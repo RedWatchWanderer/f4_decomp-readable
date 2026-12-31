@@ -38,7 +38,6 @@
 #include "shared/IBSTCreator.h"
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
-#include "types/RefrInteraction.h"
 
 // @f4 0x140f1c550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
@@ -179,7 +178,7 @@ struct Object
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
     virtual void unknown010() = 0;
-    virtual uint32_t unknown018() = 0;
+    virtual uint32_t QInteractMethod() = 0;
 
     uint8_t unknown008_bytes[0x8];
     uint32_t unknown010_field;
@@ -191,7 +190,7 @@ bool RefrInteraction_operator_eq(Object* object, Object* const& source)
     Object* other = source;
     return object->unknown010_field == other->unknown010_field
         && object->unknown014 == other->unknown014
-        && object->unknown018() == other->unknown018();
+        && object->QInteractMethod() == other->QInteractMethod();
 }
 
 // @f4 0x140f1c7d0  game/ai/RefrInteraction.cpp:435
@@ -414,7 +413,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t FinishLoadGameImpl() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 class DispatchInterface_20 {
 public:
@@ -432,7 +431,7 @@ public:
 
 uint64_t RefrInteraction_FinishLoadGame(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->FinishLoadGameImpl();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (value3 == 0) {
         return callResult1;
@@ -1294,7 +1293,7 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
         spint = (int64_t *)0x0;
         v3 = TESObjectREFR_GetInteraction(a1,(uint8_t *)&spint);
         if (v3) {
-            ((::RefrInteraction *)spint)->DesyncImpl(false, aDeleting);
+            (*(void (**)(int64_t *, uint64_t, bool))(*spint + 0x50))(spint,0,aDeleting);
         }
         if (spint != (int64_t *)0x0) {
             v1 = spint + 1;

@@ -100,9 +100,9 @@ class FuncImpl
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Call(void* argument);      // slot 2
+    virtual void _Do_call(void* argument);      // slot 2
     virtual void Unk03();
-    virtual void DeleteThis(bool deallocate); // slot 4
+    virtual void _Delete_this(bool deallocate); // slot 4
 };
 
 // src: reasoned (VS2012 std::function layout: small-object space, then the callable at 0x18)
@@ -127,16 +127,16 @@ int32_t Task::NVFlex_DebrisInstanceData_Write(Function* function)
 {
     if (!function->impl)
         std::_Xbad_function_call();
-    function->impl->Call(argument);
+    function->impl->_Do_call(argument);
     int32_t value = result;
     if (function->impl)
     {
-        function->impl->DeleteThis(function->impl != reinterpret_cast<FuncImpl*>(function));
+        function->impl->_Delete_this(function->impl != reinterpret_cast<FuncImpl*>(function));
         function->impl = NULL;
     }
     if (function->impl)
     {
-        function->impl->DeleteThis(function->impl != reinterpret_cast<FuncImpl*>(function));
+        function->impl->_Delete_this(function->impl != reinterpret_cast<FuncImpl*>(function));
         function->impl = NULL;
     }
     return value;
@@ -147,7 +147,7 @@ class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void _Do_call(uint64_t) = 0;
 };
 class DispatchInterface_55 {
 public:
@@ -155,7 +155,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(bool) = 0;
+    virtual void _Delete_this(bool) = 0;
 };
 class DispatchInterface_38 {
 public:
@@ -163,7 +163,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(bool) = 0;
+    virtual void _Delete_this(bool) = 0;
 };
 
 void NVFlex_DebrisInstanceData_Read(uint64_t self, uint64_t reader)
@@ -173,17 +173,17 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, uint64_t reader)
         std::_Xbad_function_call();
     } else {
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value121);
-        reinterpret_cast<DispatchInterface_23*>(value121)->Invoke((self + 16));
+        reinterpret_cast<DispatchInterface_23*>(value121)->_Do_call((self + 16));
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
         if (!(value381 == 0)) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-            reinterpret_cast<DispatchInterface_38*>(value381)->Invoke(value381 != reader);
+            reinterpret_cast<DispatchInterface_38*>(value381)->_Delete_this(value381 != reader);
             *reinterpret_cast<uint64_t*>(reader + 0x18) = 0;
         }
         const uint64_t value671 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
         if (!(value671 == 0)) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value671);
-            reinterpret_cast<DispatchInterface_55*>(value671)->Invoke(value671 != reader);
+            reinterpret_cast<DispatchInterface_55*>(value671)->_Delete_this(value671 != reader);
             *reinterpret_cast<uint64_t*>(reader + 0x18) = 0;
         }
         return;

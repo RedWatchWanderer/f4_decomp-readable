@@ -706,7 +706,7 @@ struct MeshProvider_RCImpl
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct VectorGlyphShape
@@ -736,7 +736,7 @@ void Scaleform_Render_TextMeshLayer_dtor(TextMeshLayer* self)
         Scaleform_Render_MatrixPoolImpl_DataHeader_Release(*self->defaultCheckedPointer);
 
     if (self->virtualResource != 0)
-        self->virtualResource->iface.unk10();
+        self->virtualResource->iface.Release();
 
     if (self->secondResource != 0)
         Scaleform_Render_MeshKey_Release(self->secondResource);

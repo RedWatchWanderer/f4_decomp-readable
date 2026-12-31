@@ -927,7 +927,7 @@ struct hkMemoryAllocator
 {
     virtual void Destroy(unsigned flags);
     virtual void* Allocate(int bytes);
-    virtual void Free(void* address, int bytes);
+    virtual void blockFree(void* address, int bytes);
 };
 
 struct ClothMemoryRouter
@@ -961,7 +961,7 @@ hclClothInstance* hclClothInstance::hclClothInstance_scalar_deleting_dtor(unsign
             bytes = recordedSize;
 
         ClothMemoryRouter* router = static_cast<ClothMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->Free(this, bytes);
+        router->heap->blockFree(this, bytes);
     }
     return this;
 }

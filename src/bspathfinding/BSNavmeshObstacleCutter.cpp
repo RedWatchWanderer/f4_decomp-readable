@@ -68,7 +68,7 @@ namespace ns_BSNavmeshObstacleCutter_dtor {
 class BSNavmeshObstacleData {
 public:
     virtual void Destroy();     // vtable +0
-    virtual void Release();     // vtable +8
+    virtual void DeleteThis();     // vtable +8
     volatile long refCount;     // +0x08
 };
 
@@ -107,7 +107,7 @@ void BSNavmeshObstacleCutter_dtor(BSNavmeshObstacleCutter* self)
     if (object != NULL) {
         long count = _InterlockedDecrement(&object->refCount);
         if (count == 0)
-            object->Release();
+            object->DeleteThis();
     }
 }
 }   // namespace ns_BSNavmeshObstacleCutter_dtor

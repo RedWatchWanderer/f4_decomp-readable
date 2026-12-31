@@ -107,7 +107,7 @@ public:
     virtual void Slot07();
     virtual void Slot08();
     virtual void Slot09();
-    virtual void DoWrite(unsigned char value);
+    virtual bool DoWrite(unsigned char value);
 };
 
 // src: reasoned name (forwards the holder's flag to the target's virtual setter).
@@ -131,7 +131,7 @@ struct BSPathingStreamRead {
     virtual void Unused7();
     virtual void Unused8();
     virtual void Unused9();
-    virtual void DoRead(void* path);
+    virtual bool DoRead(void* path);
 };
 
 // src: RTTI (slot 4 of MovementMessageSetStaticPath's vtable); the function's name is not known. Hands the message's

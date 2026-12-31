@@ -922,7 +922,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
 
     template <class T> void PostErrorToLogger(const T& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity) const;
 };
@@ -978,12 +978,12 @@ void st_Debug_StartScriptProfiling(BSScript::IVirtualMachine* apVM, unsigned int
         {
             char sbuffer[1024];
             FormatTextBuffer(sbuffer, 1024, str_Script_s_does_not_exist_ignoring_profili, arg1.QString());
-            apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), auiStackID, BSScript::ErrorLogger::kError);
+            apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), auiStackID, BSScript::ErrorLogger::kError);
         }
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Script_profiling_is_disabled_profiling_r), auiStackID, BSScript::ErrorLogger::kWarning);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Script_profiling_is_disabled_profiling_r), auiStackID, BSScript::ErrorLogger::kWarning);
     }
 }
 } // namespace GameScript

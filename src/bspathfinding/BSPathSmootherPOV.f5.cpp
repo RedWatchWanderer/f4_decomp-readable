@@ -214,16 +214,16 @@ public:
 class ISmoothingRayValidator {
 public:
     virtual ~ISmoothingRayValidator();
-    virtual bool IsValidConnection(const BSPathSmootherPOV &arFrom, const BSPathSmootherPOV &arTo);
-    virtual bool IsValidLocation(const BSPathSmootherPOV &arPOV, const BSFastNavmeshEdgeLocation &arLocation);
+    virtual bool ValidateZDelta(const BSPathSmootherPOV &arFrom, const BSPathSmootherPOV &arTo);
+    virtual bool ValidateCastResult(const BSPathSmootherPOV &arPOV, const BSFastNavmeshEdgeLocation &arLocation);
 };
 
 class IPathSmootherTracker {
 public:
     virtual ~IPathSmootherTracker();
     virtual void AddPOV();
-    virtual void AddSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd, bool abValid);
-    virtual void AddArc(const Sphere &arSphere, const AngleSinCosArc &arArc, bool abValid);
+    virtual void AddRayTest(const NiPoint3 &arStart, const NiPoint3 &arEnd, bool abValid);
+    virtual void AddArcTest(const Sphere &arSphere, const AngleSinCosArc &arArc, bool abValid);
 };
 
 class BSPathingRequest {
@@ -339,7 +339,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
     bool bGoalNode = arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL;
     bool bIgnoreValidator = rRequest.IgnoreValidator();
     bool bRet = true;
-    if (&arPOV != pParentPOV && (bIgnoreValidator || rRayValidator.IsValidConnection(*pParentPOV, arPOV))) {
+    if (&arPOV != pParentPOV && (bIgnoreValidator || rRayValidator.ValidateZDelta(*pParentPOV, arPOV))) {
         BSPathSmootherRayCastParams rayCastParams;
         BSPathingRequest_GetSmoothingParameters(&rRequest, rayCastParams);
         PathSmootherActorWidthCast actorCast(rayCastParams, rPreferredRayCast, rRequest.fRadius);
@@ -362,8 +362,8 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                 bnodeIsValid =
                     PathSmootherActorWidthCast_CheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->Bound, arcToTangent, exitLocation);
                 if (pTracker)
-                    pTracker->AddArc(pParentPOV->Bound, arcToTangent, bnodeIsValid);
-                bnodeIsValid = bnodeIsValid && rRayValidator.IsValidLocation(*pParentPOV, exitLocation);
+                    pTracker->AddArcTest(pParentPOV->Bound, arcToTangent, bnodeIsValid);
+                bnodeIsValid = bnodeIsValid && rRayValidator.ValidateCastResult(*pParentPOV, exitLocation);
             }
             BSFastNavmeshEdgeLocation entryLocation;
             float fsegmentCost = 0.0f;
@@ -381,12 +381,12 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                 bnodeIsValid = PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&actorCast, exitLocation, entryLoc, entryLocation, bStartNode, bGoalNode,
                                        bIgnoreLeft, bIgnoreRight, BSPathingRequest_GetLargeCreature(&rRequest), fsegmentCost);
                 if (pTracker)
-                    pTracker->AddSegment(exitLocation.Location, entryLoc, bnodeIsValid);
-                if (bnodeIsValid && rRayValidator.IsValidLocation(arPOV, entryLocation)) {
+                    pTracker->AddRayTest(exitLocation.Location, entryLoc, bnodeIsValid);
+                if (bnodeIsValid && rRayValidator.ValidateCastResult(arPOV, entryLocation)) {
                     bnodeIsValid = bStartNode ||
                              PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->Bound, arcToTangent);
                     if (pTracker)
-                        pTracker->AddArc(pParentPOV->Bound, arcToTangent, bnodeIsValid);
+                        pTracker->AddArcTest(pParentPOV->Bound, arcToTangent, bnodeIsValid);
                     if (bnodeIsValid && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, *apNode->NodeData.pPOV, arPOV, exitLocation.Location,
                                                 entryLocation.Location, favoidNodeCost)) {
                         float fCost = apNode->fCost +

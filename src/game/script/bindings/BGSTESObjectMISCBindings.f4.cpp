@@ -233,7 +233,7 @@ public:
     uint8_t data[0x58];
 };
 
-// src: Papyrus virtual machine interface (RegisterFunction is virtual 0xd8)
+// src: Papyrus virtual machine interface (BindNativeMethod is virtual 0xd8)
 class IVirtualMachine
 {
 public:
@@ -244,7 +244,7 @@ public:
     virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13();
     virtual void Unk14(); virtual void Unk15(); virtual void Unk16(); virtual void Unk17();
     virtual void Unk18(); virtual void Unk19(); virtual void Unk1A();
-    virtual void BindNativeMethod(NativeFunction* function); // 0xd8
+    virtual bool BindNativeMethod(NativeFunction* function); // 0xd8
 };
 
 // Reasoned: registers MiscObject.GetObjectComponentCount with the virtual machine.

@@ -5136,7 +5136,7 @@ struct TESRace {
     virtual void GetFormDetailedString();
     virtual void GetKnown();
     virtual void GetRandomAnim();
-    virtual bool GetPlayable(void* arg);
+    virtual bool IsPlayable(void* arg);
 };
 
 
@@ -5179,7 +5179,7 @@ bool Script_GetIsPlayableRaceConditionFunction(ConditionContext* arData, void*, 
             ActorBase* pnpc = GetActorBase(arData->subject);
             if (pnpc) {
                 TESRace* prace = pnpc->race;
-                if (prace && prace->GetPlayable(0))
+                if (prace && prace->IsPlayable(0))
                     *afReturnValue = 1.0f;
             }
         }
@@ -17163,7 +17163,7 @@ public:
     virtual void vf000(); virtual void InitItem(); virtual void Load(); virtual void Copy();
     virtual void Compare(); virtual void Validate(); virtual void RemapInterruptData(); virtual void SaveGame();
     virtual void LoadGame(); virtual void InitLoadGame(); virtual void GetDescription();
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetTypeName() const;
 };
 
 // stand-in: the int / float package data (the value follows the base)
@@ -17202,7 +17202,7 @@ bool Cmd_GetNumericPackageData_Eval(ConditionCheckParams& arData, void* apParam1
     if (Script_pScopePackageDataList) {
         BGSPackageDataNumeric* ppackageData = (BGSPackageDataNumeric*)Script_pScopePackageDataList->BGSPackageDataList_GetByUID((uint32_t)(uintptr_t)apParam1);
         if (ppackageData) {
-            const BSFixedString& type = ppackageData->QType();
+            const BSFixedString& type = ppackageData->GetTypeName();
             if (type == kPackageDataIntTypeName)
                 afReturnValue = (float)ppackageData->m_int;
             else if (type == kPackageDataFloatTypeName)
@@ -21699,7 +21699,7 @@ struct TESObjectREFR {
 };
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char str_Is_Current_Target_actor_0_f[];
@@ -21756,7 +21756,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
             t12 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
             if (t12 == (unsigned int)0) {
                 (*(__int64*)((char*)(v1052)));
-                ((NiRefObject*)(v1052))->s1();
+                ((NiRefObject*)(v1052))->DeleteThis();
             }
         }
     }

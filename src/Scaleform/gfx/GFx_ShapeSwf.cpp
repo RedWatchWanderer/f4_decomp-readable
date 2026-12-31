@@ -1121,7 +1121,7 @@ extern void* Scaleform_GFx_Resource_vftable; // base vftable
 struct MeshProvider_RCImpl {
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
+    virtual void Release();
 };
 
 struct ShapeMeshProvider {
@@ -1142,7 +1142,7 @@ void* Scaleform_GFx_ShapeBaseCharacterDef_scalar_deleting_dtor(ShapeBaseCharacte
 {
     self->vtable = &Scaleform_GFx_ShapeBaseCharacterDef_vftable;
     if (self->target)
-        self->target->iface.Unk10();
+        self->target->iface.Release();
     self->vtable = &Scaleform_GFx_Resource_vftable;
     if (flags & 1)
         Scaleform_Memory_pGlobalHeap->Free(self);

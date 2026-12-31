@@ -198,7 +198,7 @@ class hkbGeneratorOutputListener {
     virtual void v1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void process(const hkbGenerator *, const hkbGeneratorOutput &);
+    virtual void handleOutput(const hkbGenerator *, const hkbGeneratorOutput &);
 };
 class hkbGenerator {
   public:
@@ -390,7 +390,7 @@ void hkbBehaviorGraph::generateInternal(GenerateWorkingData &data) {
             hkbReferencePoseGeneratorUtils_generateInternal(worldFromModel, skeleton->m_referencePose.begin(), skeleton->m_bones.getSize(), *output);
         }
         if (data.m_timeOffsets == 0 && data.m_context.m_generatorOutputListener)
-            data.m_context.m_generatorOutputListener->process(nodeInfo->m_nodeTemplate, *output);
+            data.m_context.m_generatorOutputListener->handleOutput(nodeInfo->m_nodeTemplate, *output);
         HK_TIMER_END(str_Et);
         data.m_nodeToOutputMap.insert(nodeInfo->m_nodeClone, output);
         HK_TIMER_BEGIN(str_Ttgive_back_to_output_pool);

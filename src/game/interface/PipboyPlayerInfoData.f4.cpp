@@ -24,6 +24,7 @@
 #include "types/PipboyThrottleManager.h"
 #include "types/TESObjectCELL.h"
 #include "types/LOADED_REF_DATA.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x140c3af30  game/interface/PipboyPlayerInfoData.cpp:124
 namespace ns_PipboyPlayerInfoData_Populate {
@@ -72,8 +73,7 @@ public:
 
 // Actor's virtual at vftable slot 300 (+0x960); the kit Actor.h has no virtual list to call it by name
 inline void ActorVirtual300(Actor *apActor, BGSObjectInstance *apInstance) {
-    typedef void (*Slot)(Actor *, BGSObjectInstance *);
-    (*reinterpret_cast<Slot **>(apActor))[300](apActor, apInstance);
+    reinterpret_cast< ::PlayerCharacter*>(apActor)->WornArmorChanged(*reinterpret_cast<const ::BGSObjectInstance*>(apInstance));
 }
 
 class PlayerCharacter : public Actor {

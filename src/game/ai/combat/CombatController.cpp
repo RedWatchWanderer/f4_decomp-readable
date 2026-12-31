@@ -377,7 +377,7 @@ public:
     virtual void unresolved_vfunc_33();
     virtual void unresolved_vfunc_34();
     virtual void unresolved_vfunc_35();
-    virtual int unresolved_vfunc_36() const;
+    virtual int DoGetSitSleepState() const;
     char actorStateData[0x8];
 };
 
@@ -444,7 +444,7 @@ bool CombatController::CheckShouldUpdate() {
     Actor *pheld = spattacker.held.ptr;
     if (CombatController_bProcessCombat && !bStoppingCombat && !bInactive && attacker->HasFlag(1) &&
         (attacker->pLoadedData || Actor_GetProcessLevel(attacker)) &&
-        (!static_cast<ActorState *>(attacker)->unresolved_vfunc_36() || attacker->pCurrentProcess->IsInCombatFurniture()) &&
+        (!static_cast<ActorState *>(attacker)->DoGetSitSleepState() || attacker->pCurrentProcess->IsInCombatFurniture()) &&
         !attacker->IsKnockedOut() && !attacker->HasFlag(31) &&
         !attacker->pCurrentProcess->DoesFadeProhibitAction()) {
         if (attacker->HasMoreFlag(3)) {
@@ -2128,7 +2128,7 @@ struct CombatAimController
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void vf5();
-    virtual unsigned char CheckAim(void*, void*, void*);
+    virtual bool CheckAim(void*, void*, void*);
     uint8_t pad8[0x2c];
     unsigned int Flags; // +0x34
 };
@@ -2240,7 +2240,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Slot5();
-    virtual void CheckAim(void* a, void* b, void* c);
+    virtual bool CheckAim(void* a, void* b, void* c);
 
     uint8_t m_pad08[0x2c];
     uint32_t Flags;  // +0x34
@@ -3774,7 +3774,7 @@ struct CombatBehaviorTree
 struct NiRefObject
 {
     virtual void Reserved();
-    virtual void DeleteThis();
+    virtual void Release();
     long m_uiRefCount;
 };
 
@@ -3868,7 +3868,7 @@ void CombatController::StartBehaviorController()
         NiRefObject* ref = (NiRefObject*)((uint8_t*)spattacker + 0x20);
         long previous = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
         if (((previous - 1) & 0x3ff) == 0)
-            return ref->DeleteThis();
+            return ref->Release();
     }
 }
 }   // namespace ns_CombatController_StartBehaviorController

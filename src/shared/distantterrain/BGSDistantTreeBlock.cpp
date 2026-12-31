@@ -860,7 +860,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk50();
-    virtual TESObjectREFR* GetBase();  // 51
+    virtual TESObjectREFR* IsReference();  // 51
 };
 
 // A slot of a group (16 bytes): the form id and a cached flag at +0x0E.
@@ -920,7 +920,7 @@ void BGSDistantTreeBlock::UpdateTreeVisibility()
             TESObjectREFR* base = NULL;
             for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileCount && !base; ++i) {
                 TESForm* form = TESForm_GetFormByNumericID((slot->formID & 0xFFFFFF) | (i << 24));
-                base = form ? form->GetBase() : NULL;
+                base = form ? form->IsReference() : NULL;
             }
             const uint8_t old = slot->flag;
             bool flag = false;

@@ -83,8 +83,8 @@ class bhkCharacterControllerCinfo
 {
   public:
     virtual ~bhkCharacterControllerCinfo();
-    virtual void SetPosition(const hkVec4& arPosition);
-    virtual void SetRotation(const hkQuat& arRotation);
+    virtual void SetPositionImpl(const hkVec4& arPosition);
+    virtual void SetOrientationImpl(const hkQuat& arRotation);
     void Init();
 
     NiAVObject* pObject;
@@ -187,7 +187,7 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
     arInfo.pObject = sp3D;
     hkVec4 position;
     _mm_store_ps(position.v, _mm_mul_ps(vBS2HkScaleSC_Actor, _mm_load_ps(&self->data.Location.x)));
-    arInfo.SetPosition(position);
+    arInfo.SetPositionImpl(position);
     const ActorVirtualView* view = static_cast<const ActorVirtualView*>(self);
     arInfo.fAcrobatics = view->GetAcrobatics();
     unsigned type;
@@ -245,7 +245,7 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
         hkRotation.y = orientation.m_fY;
         hkRotation.z = orientation.m_fZ;
         hkRotation.w = orientation.m_fW;
-        arInfo.SetRotation(hkRotation);
+        arInfo.SetOrientationImpl(hkRotation);
     }
     bhkWorld* world = 0;
     if (self->pParentCell)

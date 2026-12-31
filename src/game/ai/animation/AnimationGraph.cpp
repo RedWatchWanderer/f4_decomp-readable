@@ -39,7 +39,7 @@ class Entry
 {
 public:
     virtual bool unknown0();
-    virtual bool matches(const void* subject);
+    virtual bool NotifyAnimationGraphImpl(const void* subject);
 };
 
 // Whose entry does the asking.
@@ -70,7 +70,7 @@ bool AnimationGraph::ProcessEvent(BGSActionData& request)
     TESObjectREFR* owner = request.spRef;
 
     if (owner != 0) {
-        return owner->entry.matches(&request.AnimEvent);
+        return owner->entry.NotifyAnimationGraphImpl(&request.AnimEvent);
     }
 
     return false;

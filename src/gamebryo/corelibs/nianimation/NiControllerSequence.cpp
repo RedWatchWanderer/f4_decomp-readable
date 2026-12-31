@@ -36,6 +36,7 @@
 #include "types/NiInterpController.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiTextKeyExtraData.h"
+#include "types/NiTextKeyMatch.h"
 
 // @f4 0x141c125c0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2551
 struct SeqRefObj {
@@ -675,14 +676,14 @@ void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t u
         }
         *(uint64_t*)(aspInterpolator) = v1;
         if ((t2 != (uint64_t)0)) {
-            ((NiInterpolator *)t2)->DecRefCount();
+            ((NiRefObject *)t2)->DecRefCount();
         }
         v2 = v1;
     } else {
         v2 = v0;
     }
     if ((v2 != (uint64_t)0)) {
-        ((NiInterpolator *)v2)->DecRefCount();
+        ((NiRefObject *)v2)->DecRefCount();
         v3 = v2;
     } else {
         v3 = (uint64_t)0;
@@ -832,7 +833,6 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
     __int64 v1095;
     __int64 v1096;
     __int64 v1097;
-    __int64 v1098;
     unsigned char v1103;
     float v1112;
     __int64 v_l324;
@@ -888,8 +888,7 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
                 v1095 = (__int64)((__int64)&kMatchObject);
                 v1096 = (__int64)(v1093 << (unsigned char)4);
                 v1097 = (__int64)(v1094 + v1096);
-                v1098 = (__int64)(*(__int64*)((char*)((__int64)&kMatchObject)));
-                v1103 = (unsigned char)((unsigned char (*)(__int64, __int64))(*(__int64*)((char*)(v1098) + 16)))((__int64)(v1095), (__int64)(v1097));
+                v1103 = (unsigned char)((NiTextKeyMatch *)v1095)->IsKeyMatch(*(const BSFixedString *)v1097);
                 if (v1103 != (unsigned char)0) goto LCopy;
                 v1045 = (unsigned int)(v1045 + (unsigned int)1);
             } while (v1045 < v1091);
@@ -3967,7 +3966,7 @@ uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uin
         }
         *(uint64_t*)(self) = v0;
         if ((t1 != (uint64_t)0)) {
-            ((NiInterpolator *)t1)->DecRefCount();
+            ((NiRefObject *)t1)->DecRefCount();
         }
     }
     t3 = *(uint64_t*)(self + 0x8);
@@ -3981,7 +3980,7 @@ uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uin
         }
         *(uint64_t*)(self + 0x8) = v1;
         if ((t3 != (uint64_t)0)) {
-            ((NiInterpController *)t3)->DecRefCount();
+            ((NiRefObject *)t3)->DecRefCount();
         }
     }
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(a1 + 0x10);
@@ -4028,12 +4027,7 @@ static inline void Release(NiTexture* o)
 {
     if (o)
     {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(NiTexture*))vt[1])(o);
-        }
+        ((NiRefObject *)o)->DecRefCount();
     }
 }
 

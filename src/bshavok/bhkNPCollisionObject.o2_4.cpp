@@ -45,7 +45,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_5e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t arCloneData)
@@ -254,7 +254,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface_5c {
 public:

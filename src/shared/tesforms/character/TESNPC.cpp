@@ -104,6 +104,7 @@
 #include "types/BSGeometry.h"
 #include "types/BGSKeywordForm.h"
 #include "types/TBO_InstanceData.h"
+#include "types/TESNPC.h"
 
 // @f4 0x1405ae4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -490,7 +491,7 @@ public:
     virtual void vfn02();
     virtual void vfn03();
     virtual void vfn04();
-    virtual void CopyData(const void* data, void* owner);
+    virtual void CopyComponent(const void* data, void* owner);
 };
 
 // The component a form returns for a four-character type code.
@@ -503,7 +504,7 @@ public:
     virtual void vfn03();
     virtual void vfn04();
     virtual void vfn05();
-    virtual void CopyFrom(const BaseFormComponent* other);
+    virtual void CopyComponent(const BaseFormComponent* other);
 };
 
 class BGSAttachParentArray
@@ -768,7 +769,7 @@ void TESNPC_Copy(ActorBaseForm* form, ActorBaseForm* source)
     TESFullName_CopyComponent(form->component120, source->component120);
     BaseFormComponent* target = TESForm_GetFormComponent_2(form, 'TNCC');
     const BaseFormComponent* from = TESForm_GetFormComponent_2(source, 'TNCC');
-    target->CopyFrom(from);
+    target->CopyComponent(from);
     BGSDestructibleObjectForm_CopyComponent(form->component138, source->component138);
     BGSKeywordForm_CopyComponent(form->component158, source->component158);
     BGSAttackDataForm_CopyComponent(form->component178, source->component178);
@@ -777,7 +778,7 @@ void TESNPC_Copy(ActorBaseForm* form, ActorBaseForm* source)
     BGSPropertySheet_CopyComponent_TESForm(form->component1A0, source->component1A0, form);
     BGSNativeTerminalForm_CopyComponent(form->component208, source->component208);
     BGSSkinForm_CopyComponent(form->component148, source->component148);
-    form->component30.CopyData(source->GetObjectTemplate(), form);
+    form->component30.CopyComponent(source->GetObjectTemplate(), form);
     form->component220.CopyFrom(&source->component220, form);
     BGSForcedLocRefType_CopyComponent_TESForm(form->component1F8, source->component1F8, form);
     form->unk238 = source->unk238;
@@ -6501,7 +6502,7 @@ public:
     virtual void GetDesirability();
     virtual void IsBoundAnimObject();
     virtual void GetWaterType();
-    virtual bool Check();           // 0x260
+    virtual bool IsAutoCalc();           // 0x260
 };
 
 struct Flags
@@ -6531,7 +6532,7 @@ public:
 float TESNPC::TESNPC_GetActorValue(Actor* arInfo)
 {
     TESActorBase* base = (TESActorBase*)((char*)this - 0x130);
-    if (base->Check() && (arInfo->flags & 1))
+    if (base->IsAutoCalc() && (arInfo->flags & 1))
     {
         if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()->first)
             return (float)value108;
@@ -6565,9 +6566,7 @@ extern "C" void TESNPC_SetActorValue(TESNPC* self, uint8_t* arInfo)
     reinterpret_cast<Fn20>(vt[4])(self);
     if (*reinterpret_cast<uint32_t*>(arInfo + 0x170) != 0) {
         uint8_t* p = reinterpret_cast<uint8_t*>(self) - 0x130;
-        void** vt2 = *reinterpret_cast<void***>(p);
-        typedef void (*Fn68)(uint8_t*, int);
-        reinterpret_cast<Fn68>(vt2[13])(p, 0x200);
+        reinterpret_cast< ::TESNPC*>(p)->AddChange(0x200);
     }
 }
 }   // namespace ns_TESNPC_SetActorValue
@@ -10102,7 +10101,7 @@ public:
     virtual void Slot5();
     virtual void Slot6();
     virtual const char* GetString();   // 0x30? placeholder
-    virtual const char* GetName();     // 0x40
+    virtual const char* GetFullName();     // 0x40
 };
 
 class TESNPC {
@@ -10116,8 +10115,8 @@ int PresetIndexSortFunction(TESNPC* const& apPtr1, TESNPC* const& apPtr2)
 {
     if (!apPtr1 || !apPtr2)
         return 0;
-    const char* name2 = apPtr2->fullName.GetName();
-    const char* name1 = apPtr1->fullName.GetName();
+    const char* name2 = apPtr2->fullName.GetFullName();
+    const char* name1 = apPtr1->fullName.GetFullName();
     return strcmp(name1, name2);
 }
 }   // namespace ns_PresetIndexSortFunction

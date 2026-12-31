@@ -230,7 +230,7 @@ extern "C" {
 struct hkMemoryAllocator {
     virtual void reserve0() = 0;
     virtual void reserve1() = 0;
-    virtual void deallocate(void* block, unsigned long size) = 0;
+    virtual void blockFree(void* block, unsigned long size) = 0;
 };
 
 // src: Havok hkThreadMemory layout - the allocator lives at offset 0x58.
@@ -294,7 +294,7 @@ static void releaseItem(void* item)
 {
     hkThreadLocalBlockStreamAllocator_clear(item);
     hkThreadMemory* memory = static_cast<hkThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    memory->allocator->deallocate(item, 0x58);
+    memory->allocator->blockFree(item, 0x58);
 }
 
 void hknpSimulationThreadContext::shutdownThreadContext(hkThreadLocalBlockStreamAllocator* tempAllocator, hkThreadLocalBlockStreamAllocator* heapAllocator)

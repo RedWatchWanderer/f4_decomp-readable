@@ -6,7 +6,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/ArrData.h"
-#include "types/Scaleform_Event.h"
 
 // @f4 0x14203af50  Scaleform/kernel/sf_array.h:806
 namespace ns_Scaleform_Array_ctor_Waitable {
@@ -850,7 +849,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -871,7 +870,7 @@ void* Scaleform_Event_scalar_deleting_dtor(Event* apArg1, int apArg2)
     Scaleform_Waitable_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1);
     }
     return apArg1;
 }
@@ -2602,7 +2601,8 @@ bool Scaleform_AcquireInterface_TryAcquire()
 // This function dispatches to the AcquireInterface base's TryAcquire virtual.
 bool __fastcall Scaleform_Event_TryAcquire(void* thisPtr)
 {
-    return ((Scaleform::Event *)((char*)thisPtr - 24))->IsSignaled();
+    void* vtbl = *(void**)((char*)thisPtr - 24);
+    return ((bool(*)(void*))((void**)vtbl)[1])((char*)thisPtr - 24);
 }
 
 // @f4 0x14203e1b0  Scaleform/kernel/SF_Threads.cpp:250

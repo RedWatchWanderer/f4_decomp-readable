@@ -1434,7 +1434,7 @@ struct Inner100 {
 };
 
 struct RefrInteraction {
-    virtual void Release(int a);
+    virtual ~RefrInteraction();
     virtual void v1();
     virtual void v2();
     virtual void v3();
@@ -1456,7 +1456,7 @@ struct RefPtrE0efa0 {
     ~RefPtrE0efa0() {
         RefrInteraction* cur = p;
         if (cur && _InterlockedDecrement(&cur->refCount) == 0) {
-            cur->Release(1);
+            delete cur;
         }
     }
 };

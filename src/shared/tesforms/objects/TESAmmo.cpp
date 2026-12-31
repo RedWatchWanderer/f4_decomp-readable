@@ -1178,14 +1178,14 @@ struct TESModel {
     virtual void a0();
     virtual void a1();
     virtual void a2();
-    virtual void target();
+    virtual void ClearDataComponent();
 };
 struct TESAmmo {
     char m_pad_0[0x180];
     TESModel ShellCasing;
 };
 
-void TESAmmo_ClearData(TESAmmo* self) { self->ShellCasing.target(); }
+void TESAmmo_ClearData(TESAmmo* self) { self->ShellCasing.ClearDataComponent(); }
 }   // namespace ns_TESAmmo_ClearData
 
 // @f4 0x14030d370  shared/tesforms/objects/TESAmmo.cpp:269

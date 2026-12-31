@@ -293,7 +293,7 @@ struct AllocContextScope {
 
 struct hkMemoryAllocator {
     virtual void VFunc00() = 0;
-    virtual void* BlockAlloc(int32_t numBytes) = 0;
+    virtual void* blockAlloc(int32_t numBytes) = 0;
 };
 
 struct hkMemoryRouter {
@@ -440,7 +440,7 @@ struct NiAVObject {
     virtual void VFunc20() = 0;
     virtual void IsSwitchNode() = 0;
     virtual void IsFadeNode() = 0;
-    virtual NiAVObject* GetMultiBoundNode() = 0;
+    virtual NiAVObject* IsMultiBoundNode() = 0;
     virtual void IsGeometry() = 0;
     virtual void IsTriStrips() = 0;
     virtual void IsTriShape() = 0;
@@ -675,7 +675,7 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
     hknpBSMaterialProperties* materialProperties = 0;
     if (abCreateHavokData) {
         hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* mem = router->heap->BlockAlloc(sizeof(hknpBSMaterialProperties));
+        void* mem = router->heap->blockAlloc(sizeof(hknpBSMaterialProperties));
         materialProperties = mem ? new (mem) hknpBSMaterialProperties() : 0;
     }
 
@@ -734,7 +734,7 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
         }
 
         NiAVObject* cellNode = TESObjectCELL_Get3D(parentCell);
-        NiAVObject* boundNode = cellNode->GetMultiBoundNode();
+        NiAVObject* boundNode = cellNode->IsMultiBoundNode();
         if (boundNode) {
             BSMultiBoundShape* shape = boundNode->multiBound->shape;
             HeightBounds lmx = landminmax;

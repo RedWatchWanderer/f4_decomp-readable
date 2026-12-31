@@ -137,9 +137,7 @@ extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObje
         if (target != nullptr)
         {
             bhkNPCollisionObject_GetbhkNPCollisionObject_Target* targetObj = (bhkNPCollisionObject_GetbhkNPCollisionObject_Target*)target;
-            void** vtable = (void**)targetObj->vtable;
-            typedef void* (*VFn)(void*);
-            return ((VFn*)vtable)[0xc8 / 8](targetObj);
+            return ((NiCollisionObject *)targetObj)->IsbhkNPCollisionObject();
         }
     }
 

@@ -149,7 +149,6 @@ extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, Ni
 
 // @f4 0x142831870  bsshader/shaders/BSWaterShaderProperty.cpp:55
 namespace ns_BSWaterShaderProperty_LinkObject {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSShaderProperty_LinkObject();
@@ -169,7 +168,7 @@ void BSWaterShaderProperty_LinkObject(int64_t self)
   *(uint64_t *)&((fields::BSWaterShaderProperty *)self)->pMaterial = 0;
   BSShaderProperty_SetMaterial((uint64_t)(self),(uint64_t)(pMaterial2),(uint64_t)(0));
   if (pMaterial2 != (uint64_t *)0x0) {
-    (*reinterpret_cast<const StoredCallback1*>(*pMaterial2))((uint64_t)(pMaterial2), (uint64_t)(0));
+    reinterpret_cast<BSShaderMaterial*>(pMaterial2)->~BSShaderMaterial();
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }

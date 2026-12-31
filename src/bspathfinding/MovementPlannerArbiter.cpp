@@ -277,9 +277,9 @@ struct IMovementState
 struct Embedded
 {
     virtual void unk00();
-    virtual void GetPipelineStage(RefObject** value);
-    virtual void GetArbiterType(RefObject** value);
-    virtual void GetArbiterSaveType(RefObject** value);
+    virtual void SetTranslationArbitration(RefObject** value);
+    virtual void SetAngleArbitration(RefObject** value);
+    virtual void SetMovementParametersArbitration(RefObject** value);
     uint64_t field08;
 };
 
@@ -321,17 +321,17 @@ void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
 
     RefObject* ref1;
     retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field00);
-    context->embedded.GetPipelineStage(&ref1);
+    context->embedded.SetTranslationArbitration(&ref1);
     releaseRef(ref1);
 
     RefObject* ref2;
     retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field10);
-    context->embedded.GetArbiterType(&ref2);
+    context->embedded.SetAngleArbitration(&ref2);
     releaseRef(ref2);
 
     RefObject* ref3;
     retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field18);
-    context->embedded.GetArbiterSaveType(&ref3);
+    context->embedded.SetMovementParametersArbitration(&ref3);
     releaseRef(ref3);
 }
 }   // namespace ns_MovementPlannerArbiter_Activate
@@ -354,7 +354,7 @@ extern const void* IMovementPlannerSetArbitration_TypeString;  // an interface i
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
@@ -609,7 +609,7 @@ void MovementPlannerArbiter_RemoveAllAgents(MovementPlannerArbiter* self) { if (
 // src: reasoned name (refcount slot at +0x08 and virtual release at slot 0 in the setter).
 struct RefCountedObject
 {
-    virtual void Release(int a_destroy) = 0;   // vtable slot 0
+    virtual ~RefCountedObject();   // vtable slot 0
     volatile long refCount;                    // +0x08
 };
 
@@ -641,7 +641,7 @@ void LocalMovementPlannerArbiter::SetCurrentPlan(RefCountedObject*& a_plan)
     if (pOld)
     {
         if (_InterlockedDecrement(&pOld->refCount) == 0)
-            pOld->Release(1);
+            delete pOld;
     }
 }
 
@@ -1798,7 +1798,7 @@ void SmallArray::BSTSmallArray_VelocitySample_10_dtor()
 namespace ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -1823,7 +1823,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementArbitrationS
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -1834,7 +1834,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementArbitrationS
 namespace ns_BSTSmartPointer_operator_assign_MovementVector {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -1859,7 +1859,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementVector(const
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -1870,7 +1870,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementVector(const
 namespace ns_BSTSmartPointer_operator_assign_NiPoint3 {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -1895,7 +1895,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiPoint3(const Smart
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

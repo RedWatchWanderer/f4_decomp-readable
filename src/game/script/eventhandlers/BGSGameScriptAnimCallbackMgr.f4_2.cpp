@@ -75,7 +75,7 @@ public:
     virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
     virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
     virtual void IsMagicItem(); virtual void IsWater(); virtual void Unk32();
-    virtual void* Unk33() const;
+    virtual void* IsReference() const;
 
     uint8_t pad08[0x40];
 };
@@ -156,7 +156,7 @@ AnimationCallbacks::~AnimationCallbacks()
     const unsigned int formID = uiFormID;
     sourcesA.Free();
     TESForm* form = TESForm_GetFormByNumericID(formID);
-    if (form && form->Unk33()) {
+    if (form && form->IsReference()) {
         BSTSmartPointer<BSAnimationGraphManager> manager;
         static_cast<TESObjectREFR*>(form)->kAnimGraphHolder.GetAnimationGraphManagerImpl(manager);
         if (manager) {

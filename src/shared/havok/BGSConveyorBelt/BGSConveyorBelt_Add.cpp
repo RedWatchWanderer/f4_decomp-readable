@@ -66,7 +66,7 @@ public:
     ConveyorBelt(const BSFixedString& target, const hkVector4f& velocity, bool on, bool reverse)
         : Target(target), LinVelLS(velocity), On(on), Reverse(reverse) {}
     virtual ~ConveyorBelt();
-    virtual unsigned OnAttach(TESObjectREFR&);
+    virtual unsigned OnInit(TESObjectREFR&);
     void SetOn(const TESObjectREFR&, bool);
 
     static void* operator new(size_t size)

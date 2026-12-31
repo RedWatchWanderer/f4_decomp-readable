@@ -15,6 +15,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "types/CompanionWarpUtil.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x140837480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureCompanionUtils_lambda_3917b636_operator_call {
@@ -186,9 +187,7 @@ extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* s
     if (*reinterpret_cast<void**>(p) != nullptr) {
         void* q = Actor_QMovementControllerNPC(aActor);
         void* v = *reinterpret_cast<void**>(q);
-        void** vtbl = *reinterpret_cast<void***>(v);
-        typedef void* (__fastcall *Fn18)(void*, void*);
-        void* r = reinterpret_cast<Fn18>(vtbl[3])(v, &IMovementQueryPathFollowing_TypeString);
+        void* r = reinterpret_cast<MovementControllerNPC*>(v)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementQueryPathFollowing_TypeString));
         if (r != nullptr) {
             void** vtbl2 = *reinterpret_cast<void***>(r);
             typedef void (__fastcall *Fn48)(void*, float*);

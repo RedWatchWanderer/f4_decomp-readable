@@ -1229,7 +1229,7 @@ public:
 class CombatPathingRequest
 {
 public:
-	virtual void Release(int iSize);
+	virtual ~CombatPathingRequest();
 	volatile long iRefCount;
 };
 
@@ -1270,7 +1270,7 @@ CombatPath* CombatPathUtilities::CreateHoverPath(Actor* apActor, const BSScrapAr
 	CombatPathingRequest* pObject = hoverRequest.m_pRequest;
 	if (pObject != NULL) {
 		if (_InterlockedDecrement(&pObject->iRefCount) == 0) {
-			pObject->Release(1);
+			delete pObject;
 		}
 	}
 	return pPath;
@@ -1476,7 +1476,7 @@ struct MatchList {
 
 struct CombatCoverLocation {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1553,7 +1553,7 @@ void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
 
         if (object != 0) {
             long newRefCount = _InterlockedDecrement(&object->m_uiRefCount);
-            if (newRefCount == 0) object->Release();
+            if (newRefCount == 0) object->DeleteThis();
         }
         return;
     }
@@ -1864,7 +1864,7 @@ struct MovementControllerAI {
     virtual void unk00() = 0;
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual IMovementQueryPathFollowing* unk18(void* key) = 0;
+    virtual IMovementQueryPathFollowing* GetInterface(void* key) = 0;
 };
 
 struct Wrapper {
@@ -1885,7 +1885,7 @@ bool CombatPathUtilities_GetCurrentPath(void* arActor, CombatPathingSolution& ar
     bool changed = false;
     Request* spcurrentPath = 0;
     Wrapper* wrapper = Actor_QMovementControllerNPC(arActor, &arPath);
-    IMovementQueryPathFollowing* item = wrapper->inner->unk18(&IMovementQueryPathFollowing_TypeString);
+    IMovementQueryPathFollowing* item = wrapper->inner->GetInterface(&IMovementQueryPathFollowing_TypeString);
     if (item != 0 && item->GetCurrentPath(&spcurrentPath))
     {
         float value = item->QCurrentPathParameter();
@@ -4397,7 +4397,7 @@ public:
     virtual void GetPathingRequest();
     virtual void GetPathType();
     virtual void GetRequestType();
-    virtual void BuildRequest(CreateFlags flags); // A8
+    virtual void Setup(CreateFlags flags); // A8
 };
 
 struct CombatGroup
@@ -4480,7 +4480,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
             result = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    result->BuildRequest(aParameters);
+    result->Setup(aParameters);
     return result;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationActor
@@ -4525,7 +4525,7 @@ struct CombatPath
     virtual void GetPathingRequest();
     virtual void GetPathType();
     virtual void GetRequestType();
-    virtual void BuildRequest(NodeFlags flags);  // 0xa8
+    virtual void Initialize(NodeFlags flags);  // 0xa8
 };
 
 struct CombatGroup
@@ -4712,7 +4712,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
             node = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
-    node->BuildRequest(aParameters);
+    node->Initialize(aParameters);
     return node;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
@@ -5803,7 +5803,7 @@ public:
     virtual void CalculatePathLocation(); virtual void V13(); virtual void V14(); virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest(); virtual void GetRequest(); virtual void GetPathingRequest(); virtual void GetPathType();
     virtual void GetRequestType();
-    virtual void BuildRequest(HandlerFlags flags);   // +0xa8
+    virtual void SetFlags(HandlerFlags flags);   // +0xa8
 };
 
 class Actor
@@ -5865,7 +5865,7 @@ CombatPath* Actor::CombatPathUtilities_CreateCombatPath_CombatPathRequestStandar
             handler = mem ? CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(mem, this, arDestination, aParameters) : 0;
         }
     }
-    handler->BuildRequest(aParameters);
+    handler->SetFlags(aParameters);
     return handler;
 }
 }   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationRef
@@ -7150,7 +7150,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
@@ -7167,7 +7167,7 @@ void WriteCombatPathingGoalPolicyFollowType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFollow", nullptr, nullptr);
         CombatPathingGoalPolicyFollow_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFollow_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFollow_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFollow
 

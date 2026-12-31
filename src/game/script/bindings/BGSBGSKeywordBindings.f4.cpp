@@ -209,7 +209,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -235,7 +235,7 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
 {
     if (!BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->IsActive())
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_SendStoryEvent_before_start_up_qu), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_SendStoryEvent_before_start_up_qu), auiStackID, BSScript::Severity_Error);
         {
             BSScript::Variable kResult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
             kResult.SetBool(false);
@@ -309,7 +309,7 @@ struct LocalVM {
     virtual void Pad16() = 0; virtual void Pad17() = 0; virtual void Pad18() = 0; virtual void Pad19() = 0;
     virtual void Pad20() = 0; virtual void Pad21() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
     virtual void Pad24() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
-    virtual void BindNativeMethod(NativeFn* fn) = 0;
+    virtual bool BindNativeMethod(NativeFn* fn) = 0;
     virtual void Pad28() = 0;
     virtual void SetFunctionFlag(const char* clsName, const char* fnName, bool flag) = 0;
 };

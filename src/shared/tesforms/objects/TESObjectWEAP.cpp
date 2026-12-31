@@ -814,7 +814,7 @@ class BGSAimModel
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BGSAimModel();
 	char pad08[0x8];
 	unsigned int iFormFlags;
 };
@@ -823,7 +823,7 @@ class BGSZoomData
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BGSZoomData();
 	char pad08[0x8];
 	unsigned int iFormFlags;
 };
@@ -850,7 +850,7 @@ void InstanceData::Clear()
 	{
 	if (((unsigned char)(p882->iFormFlags >> 0xe) & 1))
 	{
-	p882->V0(1);
+	delete p882;
 	p88 = 0;
 	}
 	}
@@ -859,7 +859,7 @@ void InstanceData::Clear()
 	{
 	if (((unsigned char)(p902->iFormFlags >> 0xe) & 1))
 	{
-	p902->V0(1);
+	delete p902;
 	p90 = 0;
 	}
 	}
@@ -937,7 +937,7 @@ namespace ns_TESObjectWEAP_InstanceData_DeleteKeywordData {
 class BGSKeywordForm
 {
 public:
-    virtual void DeleteThis(uint32_t free); // slot 0
+    virtual ~BGSKeywordForm(); // slot 0
 };
 
 // src: RTTI (TESObjectWEAP::InstanceData)
@@ -953,7 +953,7 @@ struct InstanceData
 void InstanceData::TESObjectWEAP_InstanceData_DeleteKeywordData()
 {
     if (extra)
-        extra->DeleteThis(1);
+        delete extra;
     extra = NULL;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteKeywordData
@@ -1024,7 +1024,7 @@ void TESObjectWEAP_InstanceData_CreateBlockBashData(InstanceData* apThis)
 // @f4 0x140349430  shared/tesforms/objects/TESObjectWEAP.cpp:2774
 namespace ns_TESObjectWEAP_InstanceData_DeleteBlockBashData {
 struct BGSBlockBashData {
-    virtual void unk00(int flags) = 0;
+    virtual ~BGSBlockBashData();
 };
 
 struct InstanceData {
@@ -1043,7 +1043,7 @@ struct InstanceData {
 
 void TESObjectWEAP_InstanceData_DeleteBlockBashData(InstanceData* owner) {
     if (owner->ref != 0)
-        owner->ref->unk00(1);
+        delete owner->ref;
     owner->ref = 0;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteBlockBashData
@@ -1338,7 +1338,7 @@ struct Node
 	virtual void v1();
 	virtual void v2();
 	virtual void v3();
-	virtual Node* Get();      // slot 4, +0x20
+	virtual Node* IsNode();      // slot 4, +0x20
 	char pad08[0x108 - 8];
 	uint64_t flags;                     // 0x108
 };
@@ -1385,7 +1385,7 @@ void TESObjectWEAP_InstanceData_PostAttach3D(void* self, NiAVObject* ap3D, TESOb
 		Node* node = ap3D->IsNode();
 		if (node && TESObjectWEAP_AutomaticWeaponCombinationS)
 		{
-			if (node->Get())
+			if (node->IsNode())
 			{
 				NiNode* spnodeToCombine = 0;
 				Visitor findNodeToCombine;
@@ -2148,7 +2148,7 @@ class TESForm {public:virtual ~TESForm();unsigned f8,fc,flags,f14;void* GetFile(
 namespace BGSMod{namespace Attachment{class Mod:public TESForm{};}}
 void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);extern bool bForceNPCsUseAmmo_uValue_str;
 struct Part {void* p;void BGSTypedFormValuePair_InitItem(TESForm*);void TESObjectWEAP_Data_Init(TESForm*);void BGSModelMaterialSwap_ClearDataComponent();void BGSModelMaterialSwap_InitializeDataComponent();};
-struct BGSModelMaterialSwap {virtual void v0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void Resolve(TESForm*);};
+struct BGSModelMaterialSwap {virtual void v0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent(TESForm*);};
 class TESObjectWEAP:public TESForm {public:
 void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;Part p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;Part p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;void* p1d0;void* p1d8;void* p1e0;void* p1e8;void* p1f0;void* p1f8;void* p200;void* p208;void* p210;void* p218;void* p220;void* p228;void* p230;void* p238;void* p240;Part p248;Part p250;void* p258;void* p260;void* p268;void* p270;void* p278;void* p280;void* p288;void* p290;void* p298;void* p2a0;unsigned flags2a8,f2ac;void* p2b0;void* p2b8;void* p2c0;void* p2c8;BGSModelMaterialSwap* extra;TESObjectWEAP* parent;BGSMod::Attachment::Mod* mod;bool HasFlag19()const{return (flags2a8>>19)&1;}void CopyFromTemplate();void InitItemImpl();};
 void TESObjectWEAP::InitItemImpl(){if(IsDeleted())return;
@@ -2157,7 +2157,7 @@ void TESObjectWEAP::InitItemImpl(){if(IsDeleted())return;
  if(mod){uitempint=(unsigned)(size_t)mod;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));mod=dynamic_cast<BGSMod::Attachment::Mod*>(TESForm_GetFormByNumericID(uitempint));}}
  if(parent){uitempint=(unsigned)(size_t)parent;if(uitempint){TESForm_AddCompileIndex(uitempint,GetFile(-1));parent=dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(uitempint));}}
  if(parent){if(!parent->IsDeleted())parent->InitItem();CopyFromTemplate();}
- else{if(extra)extra->Resolve(this);p198.TESObjectWEAP_Data_Init(this);if(bForceNPCsUseAmmo_uValue_str)flags2a8|=2;}
+ else{if(extra)extra->InitComponent(this);p198.TESObjectWEAP_Data_Init(this);if(bForceNPCsUseAmmo_uValue_str)flags2a8|=2;}
  p208=pf8;
  if(HasFlag19()){p78.BGSModelMaterialSwap_ClearDataComponent();p78.BGSModelMaterialSwap_InitializeDataComponent();}
  SetInitialized(true);
@@ -2187,7 +2187,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk28();
-    virtual void Unk30(BGSModelMaterialSwap* source);
+    virtual void CopyComponent(BGSModelMaterialSwap* source);
 
     BSFixedString unk08;
 };
@@ -2329,7 +2329,7 @@ void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
         p1stPersonModel = nullptr;
     }
     if (p1stPersonModel && (apCopy->p1stPersonModel && apCopy->p1stPersonModel->unk08.BSFixedString_QLength() != 0)) {
-        p1stPersonModel->Unk30(apCopy->p1stPersonModel);
+        p1stPersonModel->CopyComponent(apCopy->p1stPersonModel);
     }
     if (!IsFlag3Set()) {
         WeaponData_pAimModel = nullptr;
@@ -2424,7 +2424,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual void* vGetDesc();
+    virtual void* GetObjectTemplate();
     void CopyFromTemplate();
     void CopyHelper(TESObjectWEAP* apTemplate);
     char pad[0x2d8 - 8];
@@ -2449,7 +2449,7 @@ void TESObjectWEAP::CopyFromTemplate()
     SUB(TESDescription, 0x170)->TESDescription::CopyComponent(OFS(pTemplate, 0x170));
     SUB(BGSInstanceNamingRulesForm, 0x188)->BGSInstanceNamingRulesForm::CopyComponent(OFS(pTemplate, 0x188));
     void* sub = (char*)this + 0x30;
-    ((BGSMod::Template::Items *)sub)->CopyComponent((BaseFormComponent *)pTemplate->vGetDesc(), (TESForm *)this);
+    ((BGSMod::Template::Items *)sub)->CopyComponent((BaseFormComponent *)pTemplate->GetObjectTemplate(), (TESForm *)this);
     CopyHelper(pTemplate);
 }
 }   // namespace ns_TESObjectWEAP_CopyFromTemplate
@@ -3013,13 +3013,13 @@ void* BGSModelMaterialSwap_ctor(void* memory);
 
 struct BGSModelMaterialSwap
 {
-    virtual void unk00(int flags);
+    virtual ~BGSModelMaterialSwap();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void unk28();
-    virtual void unk30(void* arg);
+    virtual void CopyComponent(void* arg);
 };
 
 struct TESObjectWEAP
@@ -3040,14 +3040,14 @@ void TESObjectWEAP::Set1stPersonModel(BGSModelMaterialSwap* apModel)
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
             p1stPersonModel = memory ? (BGSModelMaterialSwap*)BGSModelMaterialSwap_ctor(memory) : 0;
         }
-        p1stPersonModel->unk30(apModel);
+        p1stPersonModel->CopyComponent(apModel);
     }
     else
     {
         BGSModelMaterialSwap* handler = p1stPersonModel;
         if (handler != 0)
         {
-            handler->unk00(1);
+            delete handler;
             p1stPersonModel = 0;
         }
     }
@@ -13644,9 +13644,7 @@ int FindFadeNodeFunctor::TESObjectWEAP_lambda_addf6805_operator_call(NiNode* apN
 // src: reasoned — stops iteration when the object's virtual query finds a
 // value.
 uint32_t StopWhenObjectHasValue(bool **found, void *apObj) {
-  typedef void *(*Query)(void *);
-  Query *methods = *static_cast<Query **>(apObj);
-  if (methods[6](apObj)) {
+  if (((NiAVObject *)apObj)->IsFadeNode()) {
     **found = true;
     return 0;
   }

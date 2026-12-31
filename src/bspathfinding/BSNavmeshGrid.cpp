@@ -175,7 +175,7 @@ struct BSNavmeshGrid;
 struct BSPathingStreamWrite
 {
     virtual void vf0();
-    virtual void* DoWrite(float);
+    virtual void* vf1(float);
     virtual void vf2();
     virtual void vf3();
     virtual void* vf4(int) throw();
@@ -202,15 +202,15 @@ struct BSNavmeshGrid
 void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
 {
     arStream->vf4((&this->iGridSize)[0]);
-    arStream->DoWrite((&this->fColumnSectionLen)[0]);
-    arStream->DoWrite(this->fRowSectionLen);
-    arStream->DoWrite(((&this->GridBoundsMin_x)[0]));
+    arStream->vf1((&this->fColumnSectionLen)[0]);
+    arStream->vf1(this->fRowSectionLen);
+    arStream->vf1(((&this->GridBoundsMin_x)[0]));
     auto t2 = this->GridBoundsMin_y;
-    arStream->DoWrite(t2);
-    arStream->DoWrite((&this->GridBoundsMin_z)[0]);
-    arStream->DoWrite(this->GridBoundsMax_x);
-    arStream->DoWrite(this->GridBoundsMax_y);
-    arStream->DoWrite(this->GridBoundsMax_z);
+    arStream->vf1(t2);
+    arStream->vf1((&this->GridBoundsMin_z)[0]);
+    arStream->vf1(this->GridBoundsMax_x);
+    arStream->vf1(this->GridBoundsMax_y);
+    arStream->vf1(this->GridBoundsMax_z);
     if ((this->iGridSize * this->iGridSize) != 0)
     {
         int32_t r14;

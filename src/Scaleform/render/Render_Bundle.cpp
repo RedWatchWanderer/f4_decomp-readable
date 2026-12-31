@@ -1072,7 +1072,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t UpdateBundleEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t) = 0;
+    virtual bool UpdateBundleEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t) = 0;
 };
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 uint64_t Scaleform_Render_Bundle_UpdateChain(uint64_t, uint64_t);

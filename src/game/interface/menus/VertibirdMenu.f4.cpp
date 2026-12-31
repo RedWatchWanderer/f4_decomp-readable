@@ -204,7 +204,7 @@ struct MountPtr {
 
 struct RefObj {
     virtual void f0();
-    virtual void f1();
+    virtual void DeleteThis();
     long m_count;
 };
 
@@ -215,7 +215,7 @@ inline MountPtr::~MountPtr()
         RefObj* ref = (RefObj*)((uint8_t*)p + 0x20);
         long n = _InterlockedDecrement(&ref->m_count);
         if ((n & 0x3ff) == 0)
-            ref->f1();
+            ref->DeleteThis();
     }
 }
 

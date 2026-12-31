@@ -439,7 +439,6 @@ BSExtraData*BaseExtraList::AddExtra(BSExtraData* apExtra)
 
 // @f4 0x140080480  shared/extradata/ExtraDataList.cpp:680
 namespace ns_BaseExtraList_RemoveExtra_BSExtraData {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t BaseExtraList_UnlinkExtra(uint64_t, uint64_t);
 
 void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,int64_t apExtra,bool abDelete)
@@ -454,7 +453,7 @@ void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,int64_t apExtra,bool ab
 
       value1 != (uint64_t *)0x0)) && (abDelete != '\0')) {
 
-    (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(1));
+    delete reinterpret_cast<BSExtraData*>(value1);
 
   }
 
@@ -1154,7 +1153,7 @@ struct WriteLockScope
 class BSExtraData
 {
 public:
-    virtual void* Destroy(uint32_t flags);
+    virtual ~BSExtraData();
 };
 
 struct ItemList
@@ -1203,7 +1202,7 @@ void ExtraDataList::ExtraDataList_RemoveCulledBone(void* aCulledBoneC)
             scope.lock->LockForWrite();
             BSExtraData* removed = map.BaseExtraList_UnlinkExtra(list->type);
             if (removed)
-                removed->Destroy(1);
+                delete removed;
             scope.Unlock();
         }
     }
@@ -1238,7 +1237,7 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
         v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
         if (v2 != (uint8_t *)0x0) {
-            ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)v2))(v2,1);
+            delete (BSExtraData *)v2;
         }
         if (w_this_00.v != (uint8_t *)0x0) {
             ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
@@ -3241,7 +3240,7 @@ namespace ns_ExtraDataList_DecTransCellCount {
 
 class BSExtraData {
 public:
-    virtual void Release(uint32_t flags);
+    virtual ~BSExtraData();
 };
 
 struct ExtraDataList_DecTransCellCount_Entry {
@@ -3281,7 +3280,7 @@ uint32_t ExtraDataList::ExtraDataList_DecTransCellCount()
             BSReadWriteLock_LockForWrite(inner);
             BSExtraData* handler = BaseExtraList_UnlinkExtra(registry, entry->kind);
             if (handler) {
-                handler->Release(1);
+                delete handler;
             }
             if (inner) {
                 inner->UnlockWrite();
@@ -5544,7 +5543,7 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void vf50();
-    virtual void* vf51();
+    virtual void* IsReference();
 };
 
 struct Object6
@@ -5597,7 +5596,7 @@ void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
                 void* value10 = 0;
                 if (result7 != 0)
                 {
-                    void* result8 = result7->vf51();
+                    void* result8 = result7->IsReference();
                     value10 = result8;
                 }
                 NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(arspOutRef, value10);
@@ -12977,7 +12976,7 @@ struct ExtraDataList
 
 struct BSExtraData
 {
-    virtual void* vf0(int);
+    virtual ~BSExtraData();
 };
 
 extern __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;
@@ -13007,7 +13006,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
                 BSExtraData* result4 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->m12));
                 if (result4 != 0)
                 {
-                    result4->vf0(1);
+                    delete result4;
                 }
                 if (&m20 != 0)
                 {
@@ -13576,7 +13575,7 @@ bool RemoveGIDBufferExtraData(ExtraDataList* list)
 namespace ns_ExtraDataList_GetInteraction {
 class NiRefObject {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~NiRefObject();
 
     volatile long refCount;
 };
@@ -13592,7 +13591,7 @@ public:
             }
             object = incoming;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                old->DeleteThis(1);
+                delete old;
             }
         }
         return *this;

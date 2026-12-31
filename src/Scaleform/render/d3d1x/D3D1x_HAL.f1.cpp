@@ -2327,7 +2327,7 @@ struct RenderTargetState {
 struct RenderTarget {
     virtual void unk00() = 0;
     virtual void AddRef() = 0;
-    virtual void release() = 0;
+    virtual void Release() = 0;
 
     uint8_t unk08[0x18];
     RenderTargetState* state;
@@ -2457,7 +2457,7 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget,
     ptarget->AddRef();
 
     if (entry.target)
-        entry.target->release();
+        entry.target->Release();
 
     entry.target = ptarget;
 
@@ -2477,7 +2477,7 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget,
     Scaleform_RefCountImplCore_dtor(&entry.matrixState);
 
     if (entry.target)
-        entry.target->release();
+        entry.target->Release();
 
     return true;
 }

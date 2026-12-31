@@ -44,7 +44,7 @@ class InputEvent {
 public:
     virtual void vf0();
     virtual void HasIDCode();
-    virtual BSFixedString const& QUserEvent() const;
+    virtual BSFixedString const& GetName() const;
 };
 
 class JetpackEffect : public ValueModifierEffect,
@@ -75,7 +75,7 @@ bool JetpackEffect::ShouldHandleEvent(InputEvent const* apEvent)
             new (&UserEvents_QJump_JumpStr) BSFixedString(str_Jump);
             atexit(&atexit_UserEvents_QJump_JumpStr);
         }
-        if (apEvent->QUserEvent().m_data == UserEvents_QJump_JumpStr.m_data)
+        if (apEvent->GetName().m_data == UserEvents_QJump_JumpStr.m_data)
             return true;
     }
     return false;

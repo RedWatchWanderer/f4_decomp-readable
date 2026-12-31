@@ -169,7 +169,7 @@ namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath {
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* self, void* ptr);
 
 struct BSPathingRequest {
-    virtual void Release(uint32_t flags);
+    virtual ~BSPathingRequest();
     volatile long refCount;
 };
 
@@ -190,7 +190,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPat
         self->pMovementState = incoming;
         if (current != nullptr) {
             if (_InterlockedDecrement(&current->refCount) == 0) {
-                current->Release(1);
+                delete current;
             }
         }
     }
@@ -215,7 +215,7 @@ class BSPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BSPathingRequest();
 	volatile long u8;
 };
 
@@ -237,7 +237,7 @@ void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(MovementPathManagerAgen
 	apThis->pMovementState = 0;
 	if (!_InterlockedDecrement(&p102->u8))
 	{
-	p102->V0(1);
+	delete p102;
 	}
 	}
 	Type2_18* p182 = apThis->p18;
@@ -276,8 +276,8 @@ public:
 	virtual void Unk09();
 	virtual void Unk0A();
 	virtual void DoWriteNumericID();
-	virtual void DoWritePathingRequest(void* a_value);
-	virtual void DoWritePathingSolution(void* a_value);
+	virtual bool DoWritePathingRequest(void* a_value);
+	virtual bool DoWritePathingSolution(void* a_value);
 };
 
 class MovementPathManagerAgentLoadedAreaMonitor  // src: RTTI
@@ -318,8 +318,8 @@ struct BSPathingStreamRead {
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
-    virtual void DoReadPathingRequest(float* value);       // 13
-    virtual void DoReadPathingSolution(void* value);        // 14
+    virtual bool DoReadPathingRequest(float* value);       // 13
+    virtual bool DoReadPathingSolution(void* value);        // 14
     virtual void DoReadPlayIdleResult();
     virtual void Slot16();
     virtual void GetType();

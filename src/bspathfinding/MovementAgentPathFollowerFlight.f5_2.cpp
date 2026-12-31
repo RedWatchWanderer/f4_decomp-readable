@@ -187,7 +187,7 @@ struct RefObject {
     void Inc() { _InterlockedIncrement(&refCount); }
     void Dec() throw() { if (!_InterlockedDecrement(&refCount)) Destroy(1); }
 };
-struct MovementParameters : RefObject { virtual float GetSpeed() const; };
+struct MovementParameters : RefObject { virtual float GetMaxSpeed() const; };
 template<class T> struct Ref {
     T *ptr;
     Ref(T *p=0) throw():ptr(p) { if(p) p->Inc(); }
@@ -260,7 +260,7 @@ struct IMovementControllerRegisterInterface {
     virtual void base0();
     virtual void base1();
     virtual void base2();
-    virtual IMovementMessageInterface *Query(const void *);
+    virtual IMovementMessageInterface *GetInterface(const void *);
 };
 struct MovementPlannerUpdateDataLargeDelta { float delta; };
 class MovementAgentPathFollowerFlight {
@@ -284,7 +284,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
         spRequest->spMovementParameters=spmovementParameters;
     }
     IMovementState *state=pMovementState;
-    float distance=state->DenormalizeSpeed(spRequest->spMovementParameters.ptr->GetSpeed())*arUpdateData.delta;
+    float distance=state->DenormalizeSpeed(spRequest->spMovementParameters.ptr->GetMaxSpeed())*arUpdateData.delta;
     if (distance>0 && uiCurPathNodeIndex<spPath->size-1) {
         NiPoint3 loc,eulerAngles;
         pMovementState->methods->GetPosition(pMovementState,loc);
@@ -313,7 +313,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
             eulerAngles.x=MovementUtils_ComputePitchFromVector(dir);
         }
         if(pRegisterInterface) {
-            IMovementMessageInterface *receiver=pRegisterInterface->Query(IMovementMessageInterface_TypeString);
+            IMovementMessageInterface *receiver=pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString);
             if(receiver) {
                 Ref<MovementMessage> message=new MovementMessageWarpToLocation(
                     BSPathingLocation(loc,(*spPath)[uiCurPathNodeIndex].location.GetCell()),eulerAngles);

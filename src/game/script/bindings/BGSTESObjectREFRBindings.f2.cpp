@@ -103,7 +103,7 @@ struct IVirtualMachine {
     virtual void Slot57();
     virtual void Slot58();
     virtual void Slot59();
-    virtual void LogError(const ICachedErrorMessage& message, unsigned int stackId, int severity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, unsigned int stackId, int severity);
     int refCount;
     bool GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int stackId, TESObjectREFR* self, float x, float y, float z, float magnitude);
 };
@@ -361,7 +361,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.message = "Object has no 3D";
         BSFixedString_ctor(&message.name);
-        this->LogError(message, auiStackID, 2);
+        this->PostCachedErrorToLogger(message, auiStackID, 2);
         BSFixedString_dtor(&message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -574,13 +574,13 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct ActorValueOwner {
     virtual void Slot00() {}
-    virtual float GetCurrentValue(void* actorValue) { return 0.0f; }
-    virtual float GetBaseValue(void* actorValue) { return 0.0f; }
+    virtual float GetActorValue(void* actorValue) { return 0.0f; }
+    virtual float GetPermanentActorValue(void* actorValue) { return 0.0f; }
 };
 
 struct ObjectReferenceStandIn {
@@ -610,9 +610,9 @@ float GameScript_mem_ObjectReference_GetValuePercentage(IVirtualMachine* apVM, u
     float result = 0.0f;
     if (arg1 != 0) {
         ActorValueOwner* owner = &apSelf->valueOwner;
-        float fbaseval = owner->GetBaseValue(arg1);
+        float fbaseval = owner->GetPermanentActorValue(arg1);
         if (fbaseval != 0.0f) {
-            result = owner->GetCurrentValue(arg1) / fbaseval;
+            result = owner->GetActorValue(arg1) / fbaseval;
         } else {
             result = real_3f800000;
         }
@@ -622,7 +622,7 @@ float GameScript_mem_ObjectReference_GetValuePercentage(IVirtualMachine* apVM, u
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = "Cannot GetValuePercentage with None ActorValue";
         BSFixedString_ctor(&errorMessage.name);
-        apVM->LogError(&errorMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
     }

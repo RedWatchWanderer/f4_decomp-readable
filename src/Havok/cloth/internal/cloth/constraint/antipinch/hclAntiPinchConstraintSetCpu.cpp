@@ -98,7 +98,7 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void* Allocate(int size);
+    virtual void* blockAlloc(int size);
     virtual void Free(void* memory, int size);
 };
 
@@ -129,7 +129,7 @@ public:
 hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_createInstanceData(void* simClothInstance) const
 {
     ThreadState* state = static_cast<ThreadState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = state->heap->Allocate(0x48);
+    void* memory = state->heap->blockAlloc(0x48);
     return memory ? hclAntiPinchConstraintInstanceData_ctor(memory, simClothInstance, this) : 0;
 }
 }   // namespace ns_hclAntiPinchConstraintSet_createInstanceData
@@ -1100,8 +1100,8 @@ void hkArray_dtor_hclAntiPinchConstraintInstanceData(hkArray48* self) {
 // @f4 0x141f79370
 namespace ns_hclAntiPinchConstraintInstanceData_dtor {
 // Reference: FNV hkxsparselyanimatedenumclass.cpp array destruction. Target contains three arrays; final base type from target vtable binding.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.bufFree(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct hclAntiPinchConstraintInstanceData:hkBaseObject {unsigned __int64 field8;Array<int> first,second;Array<char> third;void hclAntiPinchConstraintInstanceData_dtor();};
 void hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
 }   // namespace ns_hclAntiPinchConstraintInstanceData_dtor

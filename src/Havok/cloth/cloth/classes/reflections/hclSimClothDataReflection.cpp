@@ -184,7 +184,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc() = 0;
     virtual void blockFree() = 0;
     virtual void bufAlloc() = 0;
-    virtual void Release(void* block, uint32_t byteCount) = 0;
+    virtual void bufFree(void* block, uint32_t byteCount) = 0;
 };
 
 extern char hkContainerHeapAllocator_s_alloc[8];
@@ -195,7 +195,7 @@ void hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor(TargetArray* array)
     array->unused = 0;
 
     if (count >= 0) {
-        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).Release(array->data, ((uint32_t)count & 0x3fffffff) * 8);
+        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).bufFree(array->data, ((uint32_t)count & 0x3fffffff) * 8);
         array->data = 0;
         array->count = (int32_t)0x80000000;
     } else {
@@ -617,7 +617,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, int32_t size); // slot 4
+    virtual void bufFree(void* block, int32_t size); // slot 4
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -643,7 +643,7 @@ void Array::hkArray_clearAndDeallocate_hclSimClothData()
     size = 0;
     if (capacityAndFlags >= 0)
     {
-        GetAllocator().Free(data, (capacityAndFlags & 0x3FFFFFFF) * 16);
+        GetAllocator().bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * 16);
     }
     data = NULL;
     capacityAndFlags = 0x80000000;

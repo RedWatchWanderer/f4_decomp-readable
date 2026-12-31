@@ -134,7 +134,7 @@ struct Array_TES_dtor : BSTArrayHeapAllocator, BSTArrayBase {
 
 struct GridCellArray {
     virtual void DeleteSelf(uint32_t flags);
-    virtual void Detach();
+    virtual void DetachAll();
 };
 
 struct Renderer_pPlayer_2 {
@@ -285,7 +285,7 @@ TES::~TES()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
         GridCellArray* cells = pGridCellA;
         GridCellArray_EnableQueuedCellAttachDetach(cells, false);
-        pGridCellA->Detach();
+        pGridCellA->DetachAll();
         TESObjectLAND_ClearLandShaderBuffers();
         GridCellArray_EnableQueuedCellAttachDetach(cells, true);
     }

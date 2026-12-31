@@ -95,7 +95,7 @@ class BSNavmeshInfo
 {
 public:
     virtual ~BSNavmeshInfo();
-    virtual unsigned int GetID() const;
+    virtual unsigned int QNavmeshID() const;
 };
 
 struct FindTriangleForLocationFilter
@@ -475,7 +475,7 @@ void CombatPathingGoalPolicyFollow::Setup(CombatNavmeshSearch* apSearch)
                 BSFastNavmeshTriLocation triangleLocation;
                 if (desiredLocation.GetFastNavMeshTriLocation(triangleLocation))
                 {
-                    uiDesiredGoalIndex = GoalLocationArray.Add((triangleLocation.pNavMesh->GetID() << 16) | triangleLocation.usTriangle, kfMaxValue, triangleLocation.Location);
+                    uiDesiredGoalIndex = GoalLocationArray.Add((triangleLocation.pNavMesh->QNavmeshID() << 16) | triangleLocation.usTriangle, kfMaxValue, triangleLocation.Location);
                 }
             }
         }
@@ -522,7 +522,7 @@ void CombatPathingGoalPolicyFollow::Setup(CombatNavmeshSearch* apSearch)
                         if (intersection.GetFastNavMeshTriLocation(triangleLocation))
                         {
                             float fDelta = fabsf(GetAngleDelta(fStartAngle, fAngle));
-                            unsigned int uiKey = (triangleLocation.pNavMesh->GetID() << 16) | triangleLocation.usTriangle;
+                            unsigned int uiKey = (triangleLocation.pNavMesh->QNavmeshID() << 16) | triangleLocation.usTriangle;
                             bool bFound;
                             unsigned int iFound = FindFirstGreaterEqualSorted(GoalLocationArray, uiKey, GoalLocationCompare(), bFound);
                             unsigned int iIndex = bFound ? iFound : (unsigned int)-1;

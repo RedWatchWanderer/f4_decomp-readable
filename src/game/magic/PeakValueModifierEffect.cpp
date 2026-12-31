@@ -47,7 +47,7 @@ namespace ns_PeakValueModifierEffect_dtor {
 // A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
 class ActiveEffect {
 public:
-    virtual void Destroy(int32_t flag);
+    virtual ~ActiveEffect();
 
     volatile long refCount;   // 0x08
 };
@@ -60,7 +60,7 @@ struct SmartRef {
     {
         ActiveEffect* obj = object;
         if (obj && _InterlockedDecrement(&obj->refCount) == 0)
-            obj->Destroy(1);
+            delete obj;
     }
 };
 

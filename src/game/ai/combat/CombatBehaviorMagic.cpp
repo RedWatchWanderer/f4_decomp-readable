@@ -639,7 +639,7 @@ public:
     virtual void CheckStopCast();
     virtual void CalcCastMagicChance();
     virtual void CalcMagicHoldTime();
-    virtual void GetTarget(TargetResult& out, PlayerHolder* holder);
+    virtual void GetMagicTarget(TargetResult& out, PlayerHolder* holder);
 };
 
 class CombatProjectileAimController {
@@ -677,7 +677,7 @@ bool CombatBehaviorContextMagic::CheckAim(float afMaxAngle) const throw()
     {
         TargetResult target;
         PlayerHolder* holder = CombatBehaviorController_pCurrentThread->m_pInner->m_pHolder;
-        m_spCaster->GetTarget(target, holder);
+        m_spCaster->GetMagicTarget(target, holder);
 
         NiPointer<Actor> sptarget;
         if (target.m_handle.m_handle.m_handle)
@@ -3462,7 +3462,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void CreateObject(void* part);  // 03 (reasoned name)
+    virtual void Construct(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -3495,7 +3495,7 @@ LayoutData20* CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(LayoutData2
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -3597,7 +3597,7 @@ struct CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Member {
     virtual void GetObjectSize();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void DestroyObject(void* target);
+    virtual void Visit(void* target);
 
     uint64_t reserved;
     uint32_t offset;
@@ -3618,7 +3618,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextMagic(CombatStaticBlackboa
     if (list->size) {
         for (uint32_t i = 0; i < list->size; ++i) {
             CombatStaticBlackboard_dtor_CombatBehaviorContextMagic_Member* pmember = list->data[i];
-            pmember->DestroyObject((char*)owner + pmember->offset);
+            pmember->Visit((char*)owner + pmember->offset);
         }
     }
 }

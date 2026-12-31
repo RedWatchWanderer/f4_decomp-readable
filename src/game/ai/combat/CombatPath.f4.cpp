@@ -514,7 +514,7 @@ public:
     virtual void UnknownVirtual40();  // placeholder, not used here
     virtual void UnknownVirtual48();  // placeholder, not used here
     virtual void UnknownVirtual50();  // placeholder, not used here
-    virtual void UnknownVirtual58(const BSTSmartPointer<BSPathingSolution>& arspPath);  // takes the solved path
+    virtual void FinishedPath(const BSTSmartPointer<BSPathingSolution>& arspPath);  // takes the solved path
     virtual void FinishedSearch(CombatNavmeshSearch* apSearch);
     virtual void FinishedBuilding(CombatPathBuilder* apBuilder);
 };
@@ -623,7 +623,7 @@ void CombatPath::SetPath(const BSTSmartPointer<BSPathingSolution>& arspPath)
 {
     CombatPathingRequest* pRequest = UnknownVirtual88();
     BSTSmartPointer<CombatPathingRequest> spRequest(pRequest);
-    pRequest->UnknownVirtual58(arspPath);
+    pRequest->FinishedPath(arspPath);
     pRequest->FinishedBuilding(0);
     BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, pRequest, arspPath);
 
@@ -831,7 +831,7 @@ public:
   virtual ~MovementControllerNPC();
   virtual void Initialize();
   virtual void Update();
-  virtual void *QueryInterface(const void *);
+  virtual void *GetInterface(const void *);
 };
 
 extern char IMovementQueryPathingState_TypeString;
@@ -955,7 +955,7 @@ public:
   virtual void GetCurrentRequest();
   virtual void GetCurrentPath();
   virtual void GetCurrentGoalAndRadius();
-  virtual bool GetDistanceToCurrentGoal(float &) const;
+  virtual bool GetPathDistance(float &) const;
 };
 extern char IMovementQueryPathFollowing_TypeString;
 extern NiPoint3 NiPoint3_ZERO;
@@ -985,12 +985,12 @@ bool CombatPath::GetPathDistance(float &arfPathDistance) const {
     BSTSmartPointer<BSPathingRequest> sprequest(GetRequest());
     if (spactor.Get()) {
       IMovementQueryPathingState *state = static_cast<IMovementQueryPathingState *>(
-          spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathingState_TypeString));
+          spactor.Get()->QMovementControllerNPC()->GetInterface(&IMovementQueryPathingState_TypeString));
       if (state && state->IsRequestProcessing(sprequest) == 2) {
         BSTSmartPointer<BSPathingSolution> sppath(0);
         IMovementQueryPathFollowing *pqueryPathFollowing = static_cast<IMovementQueryPathFollowing *>(
-            spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
-        if (pqueryPathFollowing && pqueryPathFollowing->GetDistanceToCurrentGoal(arfPathDistance)) {
+            spactor.Get()->QMovementControllerNPC()->GetInterface(&IMovementQueryPathFollowing_TypeString));
+        if (pqueryPathFollowing && pqueryPathFollowing->GetPathDistance(arfPathDistance)) {
           success = true;
         } else if (state->GetCurrentPath(sppath)) {
           NiPoint3 closestPoint(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
@@ -1246,7 +1246,7 @@ public:
     virtual void Unk00();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual void* QueryInterface(const MovementInterfaceID& arID);    // 18
+    virtual void* GetInterface(const MovementInterfaceID& arID);    // 18
 };
 
 // src: PC_PDB_2019 (CombatObject; the object base of the combat AI, 0x10 bytes)
@@ -1301,10 +1301,10 @@ bool CombatPath::CheckFinalPathSegment() const
     Actor* pActor = spactor;
     if (pActor) {
         IMovementQueryPathingState* pManager =
-            static_cast<IMovementQueryPathingState*>(pActor->QMovementControllerNPC()->QueryInterface(IMovementQueryPathingState_TypeString));
+            static_cast<IMovementQueryPathingState*>(pActor->QMovementControllerNPC()->GetInterface(IMovementQueryPathingState_TypeString));
         if (pManager && pManager->GetPathRequestState(sprequest) == 2) {
             IMovementQueryPathFollowing* pFollowing =
-                static_cast<IMovementQueryPathFollowing*>(pActor->QMovementControllerNPC()->QueryInterface(IMovementQueryPathFollowing_TypeString));
+                static_cast<IMovementQueryPathFollowing*>(pActor->QMovementControllerNPC()->GetInterface(IMovementQueryPathFollowing_TypeString));
             if (pFollowing)
                 result = pFollowing->GetRemainingSegmentCount() <= 1;
             else
@@ -1500,7 +1500,7 @@ public:
   virtual ~MovementControllerNPC();
   virtual void Initialize();
   virtual void Update();
-  virtual void *QueryInterface(const void *);
+  virtual void *GetInterface(const void *);
 };
 
 extern char IMovementQueryPathingState_TypeString;
@@ -1618,7 +1618,7 @@ public:
   virtual ~IMovementQueryPathFollowing();
   virtual void QLastGoalReached();
   virtual void QLastPathInterrupted();
-  virtual float QCurrentPathParameter() const;
+  virtual float GetCurrentPathParameter() const;
 
 };
 extern char IMovementQueryPathFollowing_TypeString;
@@ -1652,14 +1652,14 @@ bool CombatPath::CalculatePathLocation(float afDistance, NiPoint3& arPathLocatio
     BSTSmartPointer<BSPathingSolution> sppath;
     if (spactor.Get()) {
       IMovementQueryPathingState* state = static_cast<IMovementQueryPathingState*>(
-        spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathingState_TypeString));
+        spactor.Get()->QMovementControllerNPC()->GetInterface(&IMovementQueryPathingState_TypeString));
       if (state && state->IsRequestProcessing(sprequest) == 2 && state->GetCurrentPath(sppath)) {
         do {
           float fcurrentPathParameter = invalidPathParameter;
           IMovementQueryPathFollowing* pqueryPathFollowing = static_cast<IMovementQueryPathFollowing*>(
-            spactor.Get()->QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
+            spactor.Get()->QMovementControllerNPC()->GetInterface(&IMovementQueryPathFollowing_TypeString));
           if (pqueryPathFollowing) {
-            fcurrentPathParameter = pqueryPathFollowing->QCurrentPathParameter();
+            fcurrentPathParameter = pqueryPathFollowing->GetCurrentPathParameter();
           } else {
             NiPoint3 closestPoint(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
             BSPathingSolution_FindClosestPointOnPath(sppath.pPtr, spactor.Get()->data.Location, 0.0f, fcurrentPathParameter, closestPoint);
@@ -4009,7 +4009,7 @@ public:
     virtual void UnknownVirtual40();
     virtual void UnknownVirtual48();
     virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58(const BSTSmartPointer<BSPathingSolution>& aspSolution);
+    virtual void FinishedPath(const BSTSmartPointer<BSPathingSolution>& aspSolution);
     virtual void UnknownVirtual60();
     virtual void FinishedBuilding(CombatPathBuilder* apBuilder);
 
@@ -4182,7 +4182,7 @@ bool CombatPathRequestStraightPath::Start(CombatPath* apPath)
     {
         BSTSmartPointer<BSPathingSolution> sppath(
             CombatPathUtilities::BuildStraightPath(spRequest->Start, spRequest->Goal.Location));
-        spRequest->UnknownVirtual58(sppath);
+        spRequest->FinishedPath(sppath);
         spRequest->FinishedBuilding(0);
 
         CombatHandlePtr<Actor> spactor(apPath->hActor);

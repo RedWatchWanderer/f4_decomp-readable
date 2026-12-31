@@ -1009,7 +1009,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool IsReference();             // 0x170
+    virtual bool IsBoundObject();             // 0x170
     virtual void IsObject();
     virtual void IsMagicItem();
     virtual void IsWater();
@@ -1103,7 +1103,7 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         {
             if (pLoadedForm->GetObjectReference())
                 pForm = reinterpret_cast<TESForm*>(pLoadedForm->GetObjectReference()->data.pObjectReference);
-            else if (pLoadedForm->IsReference())
+            else if (pLoadedForm->IsBoundObject())
                 pForm = pLoadedForm;
 
             if (pForm)

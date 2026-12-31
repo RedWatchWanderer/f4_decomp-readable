@@ -564,7 +564,7 @@ struct Handler
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual void Handle(void* key);
+    virtual bool RegisterObject(void* key);
 };
 
 struct Entry
@@ -595,7 +595,7 @@ void Owner::BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** target)
     for (; it != last; ++it)
     {
         if (!(it->flags & 1))
-            (**target)->Handle(it->key);
+            (**target)->RegisterObject(it->key);
     }
 }
 

@@ -1995,7 +1995,7 @@ struct CombatPathingRequest {
     virtual void UpdateRequest();
     virtual void SetupSearch();
     virtual void StartSearch();
-    virtual bool check(void* state);
+    virtual bool FinishSearch(void* state);
 };
 
 struct ComponentState {
@@ -2011,7 +2011,7 @@ void CombatCoverSearch_FinishedSearch(void* result);
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(ComponentState* state)
 {
-    if (!state->handler->check(state)) {
+    if (!state->handler->FinishSearch(state)) {
         state->state = 2;
     }
     CombatCoverSearch_FinishedSearch(state->result);
@@ -4712,7 +4712,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -4871,7 +4871,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -4976,7 +4976,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -5122,7 +5122,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -5227,7 +5227,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -5371,7 +5371,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -5476,7 +5476,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -5607,7 +5607,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -5946,7 +5946,7 @@ extern "C" long _InterlockedDecrement(volatile long* addend);
 
 struct CombatPathingRequest {
     volatile long refCount;   // +8 (vtable pointer is implicit at +0)
-    virtual void Release(int destroy) = 0;
+    virtual ~CombatPathingRequest();
 };
 
 struct RefPtr {
@@ -5966,7 +5966,7 @@ inline RefPtr::~RefPtr()
     CombatPathingRequest* p = ptr;
     if (p) {
         if (_InterlockedDecrement(&p->refCount) == 0)
-            p->Release(1);
+            delete p;
     }
 }
 
@@ -6493,7 +6493,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_S
 // @f4 0x1411d5770  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover {
 struct CombatPathingRequest {
-    virtual void* DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -6528,7 +6528,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover(Holder* ho
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -7010,7 +7010,7 @@ public:
     virtual void vfn30();                      // +0x30
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
-    virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
+    virtual bool StartSearch(CombatNavmeshSearch* search);   // +0x48
     virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
@@ -7104,7 +7104,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
-            bStarted = spRequest->CheckSearchStarted(this);
+            bStarted = spRequest->StartSearch(this);
             if (bStarted) {
                 this->pCoverSearch->StartedSearch();
             }
@@ -7271,7 +7271,7 @@ public:
     virtual void vfn30();                      // +0x30
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
-    virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
+    virtual bool StartSearch(CombatNavmeshSearch* search);   // +0x48
     virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
@@ -7364,7 +7364,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
-            bStarted = spRequest->CheckSearchStarted(this);
+            bStarted = spRequest->StartSearch(this);
             if (bStarted) {
                 this->pCoverSearch->StartedSearch();
             }

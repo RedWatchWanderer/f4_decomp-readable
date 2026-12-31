@@ -505,7 +505,7 @@ public:
   char referenceData[0x58];
   struct Owner {
     virtual ~Owner();
-    virtual float get(ActorValueInfo *);
+    virtual float GetActorValue(ActorValueInfo *);
   } values;
 };
 extern Actor *pPlayer_2;
@@ -547,7 +547,7 @@ void FillResistTypeInfo(const BGSInventoryItem &arItem, const BGSInventoryItem::
   float farmorRating = -1;
   Actor *player = pPlayer_2;
   ActorValueInfo *perks = BSTSingletonImplicit_ActorValue_QInstance().pARMOR_PERKS;
-  float multiplier = player->values.get(perks);
+  float multiplier = player->values.GetActorValue(perks);
   if (multiplier == 0)
     multiplier = 1;
   if (!aResistValuesPerType.base.size && InventoryUserUIUtils_GetNumDamagePositions()) {

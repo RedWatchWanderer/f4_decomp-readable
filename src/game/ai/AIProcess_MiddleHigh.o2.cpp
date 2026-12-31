@@ -1285,7 +1285,7 @@ void SitSleepUtilData_dtor(SitSleepUtilData* self) {
 namespace ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IAnimationStanceData {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IAnimationStanceData();
     long uiRefCount;  // 08
 };
 
@@ -1310,7 +1310,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -1343,7 +1343,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2(RefObject
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct bhkRagdollPenetrationUtil {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~bhkRagdollPenetrationUtil();
     long uiRefCount;  // 08
 };
 
@@ -1368,7 +1368,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_bhkRagdollPenetratio
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

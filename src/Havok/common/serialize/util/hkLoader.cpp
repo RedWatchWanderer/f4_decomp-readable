@@ -62,7 +62,7 @@ struct hkLoader
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
-    virtual void invoke(void* arg, void* value);
+    virtual void load(void* arg, void* value);
 };
 
 extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
@@ -70,7 +70,7 @@ extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void hkLoader_load_hkStreamReader(hkLoader* handler, hkStreamReader* streamIn)
 {
     void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
-    handler->invoke(streamIn, value);
+    handler->load(streamIn, value);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader
 

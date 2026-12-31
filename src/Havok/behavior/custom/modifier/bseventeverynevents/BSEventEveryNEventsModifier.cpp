@@ -144,7 +144,7 @@ void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
 namespace ns_BSEventEveryNEventsModifier_handleEvent {
 struct hkbSymbolIdMap {
     virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
-    virtual int MapEventId(int id);     // 0x20
+    virtual int getExternal(int id);     // 0x20
 };
 
 struct hkbBehaviorGraph {
@@ -212,7 +212,7 @@ void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbCon
         msg.value = v;
         msg.data = data;
         if (owner)
-            msg.value = owner->MapEventId(v);
+            msg.value = owner->getExternal(v);
         hkQueue_hkbEvent_enqueue(target, &msg);
     }
     if (m_randomizeNumberOfEvents)

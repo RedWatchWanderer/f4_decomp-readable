@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include "shared/Matrix3x4.h"
+#include "types/Scaleform_Render_DrawableImage.h"
+#include "types/Scaleform_Render_RenderTarget.h"
 
 // @f4 0x1423f67b0  Scaleform/render/Render_DrawableImage_HW.cpp:137
 namespace ns_Scaleform_Render_DICommand_Draw_ExecuteDiscard {
@@ -256,17 +258,13 @@ struct Cls_arg2 {
 extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* self, Cls_arg2* context, void** out, void* r9)
 {
     void* v1 = self->unk10;
-    void** vtbl1 = *reinterpret_cast<void***>(v1);
-    void* r = reinterpret_cast<void*(*)(void*)>(vtbl1[0x1a])(v1);
-    void** vtbl2 = *reinterpret_cast<void***>(r);
-    void* res1 = reinterpret_cast<void*(*)(void*)>(vtbl2[3])(r);
+    void* r = reinterpret_cast<Scaleform::Render::DrawableImage*>(v1)->GetRenderTarget();
+    void* res1 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r)->GetTexture();
     *out = res1;
 
     void* v2 = self->unk30;
-    void** vtbl3 = *reinterpret_cast<void***>(v2);
-    void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x1a])(v2);
-    void** vtbl4 = *reinterpret_cast<void***>(r2);
-    void* res2 = reinterpret_cast<void*(*)(void*)>(vtbl4[3])(r2);
+    void* r2 = reinterpret_cast<Scaleform::Render::DrawableImage*>(v2)->GetRenderTarget();
+    void* res2 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r2)->GetTexture();
     out[1] = res2;
 
     void* v3 = context->unk08;

@@ -11,6 +11,8 @@
 #include "hkbGeneratorOutput.h"
 #include "hkPlanarPrelude.h"
 #include "fields/hkbCharacterControllerModifier.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "types/hkbPhysicsInterface.h"
 
 // @f4 0x141ecda60  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:30
 namespace ns_hkbCharacterControllerModifier_ctor {
@@ -129,8 +131,6 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(const hkbCharacte
 }   // namespace ns_hkbCharacterControllerModifier_ctor_2
 
 // @f4 0x141ecdb60  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:57
-typedef void (*Callback1V)(uint64_t);
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t hkbContext_getPhysicsInterface(uint64_t);
 
 void hkbCharacterControllerModifier_activate(int64_t self,uint64_t context)
@@ -139,9 +139,9 @@ void hkbCharacterControllerModifier_activate(int64_t self,uint64_t context)
 
   physicsInterface = (int64_t *)hkbContext_getPhysicsInterface((uint64_t)(context));
   if (physicsInterface != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(physicsInterface[2] + 0x20)))((uint64_t)(physicsInterface + 2));
-    ((Callback2V)(*(uint64_t *)(*physicsInterface + 0x48)))((uint64_t)(physicsInterface), (uint64_t)(self + 0x90));
-    ((Callback1V)(*(uint64_t *)(physicsInterface[2] + 0x28)))((uint64_t)(physicsInterface + 2));
+    ((hkbSpatialQueryInterface *)(physicsInterface + 2))->lock();
+    ((hkbPhysicsInterface *)physicsInterface)->getGravity(*(hkVector4f *)(self + 0x90));
+    ((hkbSpatialQueryInterface *)(physicsInterface + 2))->unlock();
   }
   *(uint8_t *)&((fields::hkbCharacterControllerModifier *)self)->m_isInitialVelocityAdded_m_bool = 0;
   return;
@@ -310,7 +310,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -322,7 +322,7 @@ struct ThreadData
 void hkbCharacterControllerModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbCharacterControllerModifier_operator_new
 
@@ -350,7 +350,7 @@ extern "C" void hkbNode_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -364,7 +364,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

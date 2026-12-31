@@ -67,7 +67,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -92,7 +92,7 @@ hkMeshSectionCinfo::~hkMeshSectionCinfo()
     if ((m_boneMatrixMap.m_capacityAndFlags & 0x80000000) == 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.Free(m_boneMatrixMap.m_data, (m_boneMatrixMap.m_capacityAndFlags & 0x3FFFFFFF) * sizeof(short));
+        allocator.bufFree(m_boneMatrixMap.m_data, (m_boneMatrixMap.m_capacityAndFlags & 0x3FFFFFFF) * sizeof(short));
     }
     m_boneMatrixMap.m_data = 0;
     m_boneMatrixMap.m_capacityAndFlags = 0x80000000;

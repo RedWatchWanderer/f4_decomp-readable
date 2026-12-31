@@ -196,7 +196,7 @@ bool Slot29(NiPSysMeshUpdateModifier* modifier, void* kStream)
 
 // @f4 0x141c656b0  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:195
 namespace ns_NiPSysMeshUpdateModifier_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -205,7 +205,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t bytesDone;  // 08
 };
@@ -229,7 +229,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    output->bytesDone += output->DoWrite(&value, sizeof(T));
 }
 
 
@@ -271,7 +271,7 @@ void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
     NiPSysModifier_SaveBinary(modifier, kStream);
     unsigned int count = modifier->m_kMeshes_m_usSize;
     NiBinaryStream* output = kStream.output;
-    output->bytesDone += output->Write(&count, sizeof(count));
+    output->bytesDone += output->DoWrite(&count, sizeof(count));
     for (unsigned int ui = 0; ui < count; ++ui) {
         kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[ui]);
     }

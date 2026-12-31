@@ -2784,8 +2784,7 @@ extern "C" void BSD3DResourceCreator_CreateTextureRequested(Cls_b* self, Cls_b* 
                 eax = BSGraphics_PresentBarrier;
             } while (eax != 0);
         }
-        void** vtbl = *reinterpret_cast<void***>(pDeviceProxy);
-        reinterpret_cast<void(*)(void*, void*, void*, void*)>(vtbl[5])(pDeviceProxy, arRequestData->unk10, arRequestData->unk08, &pTexture->unk08);
+        reinterpret_cast<ID3D11Device*>(pDeviceProxy)->CreateTexture2D(reinterpret_cast<const D3D11_TEXTURE2D_DESC*>(arRequestData->unk10), reinterpret_cast<const D3D11_SUBRESOURCE_DATA*>(arRequestData->unk08), reinterpret_cast<ID3D11Texture2D**>(&pTexture->unk08));
         BSGraphics_RegisterD3DTexture(pTexture->unk08);
     }
     _InterlockedDecrement(&pTexture->refCount30);

@@ -127,7 +127,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
 
     template <class T> void PostErrorToLogger(const T& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity) const;
 };
@@ -368,7 +368,7 @@ unsigned int mem_Sound_Play(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         }
         return 0;
     }
-    apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot play a sound from a None object"), auiStackID, BSScript::ErrorLogger::kError);
+    apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot play a sound from a None object"), auiStackID, BSScript::ErrorLogger::kError);
     return 0;
 }
 } // namespace GameScript

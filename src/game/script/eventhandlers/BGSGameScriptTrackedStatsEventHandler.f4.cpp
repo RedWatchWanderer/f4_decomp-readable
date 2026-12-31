@@ -322,7 +322,7 @@ namespace BSScript
         virtual void VirtualSlot08();
         virtual void VirtualSlot09();
         virtual void VirtualSlot10();
-        virtual bool GetObjectFromHandle(uint64_t auiHandle, BSTSmartPointer<Object>& arspObject) const;
+        virtual bool GetObjectBySaveHandle(uint64_t auiHandle, BSTSmartPointer<Object>& arspObject) const;
     };
 
     struct IHandleReaderWriter;
@@ -461,7 +461,7 @@ namespace GameScript
                 bResult = aStorage.Read(objectHandle) == 0 && aStorage.Read(iValue) == 0;
                 if (bResult) {
                     BSTSmartPointer<BSScript::Object> spobject;
-                    if (aSaveLoadInterface.GetObjectFromHandle(objectHandle, spobject)) {
+                    if (aSaveLoadInterface.GetObjectBySaveHandle(objectHandle, spobject)) {
                         Objects.push_back(BSTTuple<BSTSmartPointer<BSScript::Object>, int>(spobject, iValue));
                     } else {
                         arDataValid = false;

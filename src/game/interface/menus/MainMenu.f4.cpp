@@ -1545,7 +1545,7 @@ public:
     virtual ~BSSystemUtility();
     // Gives the signed-in user's encrypted app ticket and its size.  src: reasoned (the Steam version stores a buffer
     // and its length)
-    virtual void GetEncryptedAppTicket(unsigned char*& ticket, uint64_t& size);
+    virtual void GetAuthenticationInfo(unsigned char*& ticket, uint64_t& size);
 };
 
 namespace BSPlatform {
@@ -1591,7 +1591,7 @@ void LoginFunctions::SteamAuthLoginCallback(int result)
 {
     unsigned char* strAuthID;
     uint64_t AuthIDSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    BSSystemUtility::QInstance().GetAuthenticationInfo(strAuthID, AuthIDSize);
     if (strAuthID && *strAuthID) {
         if (BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(strAuthID, AuthIDSize, LinkedLoginCallback) == (uint64_t)-1) {
             LoginFunctions_ManagerObj.Invoke("OnLoginSuccess", 0, 0, 0);
@@ -2327,7 +2327,7 @@ public:
 class BSSystemUtility {
 public:
     virtual ~BSSystemUtility();
-    virtual void GetAuthID(const char** appAuthID, size_t* apSize) = 0;
+    virtual void GetAuthenticationInfo(const char** appAuthID, size_t* apSize) = 0;
 
     static BSSystemUtility& QInstance();
     void AuthenticateUser();
@@ -2398,7 +2398,7 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
 
         const char* strAuthID;
         size_t AuthIDSize;
-        BSSystemUtility::QInstance().GetAuthID(&strAuthID, &AuthIDSize);
+        BSSystemUtility::QInstance().GetAuthenticationInfo(&strAuthID, &AuthIDSize);
         if (!strAuthID || !*strAuthID) {
             LoginFunctions_ManagerObj.Invoke("OnLoginSuccess", 0, 0, 0);
             return;

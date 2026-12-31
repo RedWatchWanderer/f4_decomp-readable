@@ -181,7 +181,7 @@ extern const void* IMovementSetWarp_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0xa8 and
@@ -426,7 +426,7 @@ inline void ReleaseWarpLock(BSSpinLock* lock) throw()
 class BSPathingRequest {
 public:
     virtual void v00();
-    virtual uint32_t GetKind();
+    virtual uint32_t GetType();
 };
 
 // src: reasoned layout from this function: the event, its source first
@@ -463,7 +463,7 @@ void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, Wa
     WarpLockHolder holder;
     holder.lock = &agent->lock;
     BSSpinLock_Lock(holder.lock, 0);
-    if (aspRequest->source->GetKind() != PathingRequestStopMoving_GetClassType()) {
+    if (aspRequest->source->GetType() != PathingRequestStopMoving_GetClassType()) {
         agent->ResetStateToIdle();
     }
     ReleaseWarpLock(holder.lock);
@@ -677,7 +677,7 @@ class BSPathingRequest : public BSIntrusiveRefCounted
 public:
     virtual ~BSPathingRequest();
     virtual unsigned int GetType() const;
-    virtual void CopyInto(BSPathingRequest* apRequest) const;   // name is a guess
+    virtual void CopyTo(BSPathingRequest* apRequest) const;   // name is a guess
 
     char pad10[0x98 - 0x10];
     BSPathingRestrictions Restrictions;            // +98
@@ -769,7 +769,7 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(BSTSmartPointer<BSPathingRequ
     const bool bResult = aspOutRequest.get() != 0;
     if (bResult)
     {
-        arPreviousRequest.CopyInto(aspOutRequest.get());
+        arPreviousRequest.CopyTo(aspOutRequest.get());
         BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>*& rpAvoidNodes = aspOutRequest->Restrictions.pAvoidNodes;
         if (rpAvoidNodes)
         {
@@ -997,14 +997,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

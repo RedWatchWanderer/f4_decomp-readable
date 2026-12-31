@@ -1617,7 +1617,7 @@ struct ASSupport
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual RemoveObjectTag* vf9(void*);
+    virtual RemoveObjectTag* AllocRemoveObjectTag(void*);
 };
 
 struct Object5
@@ -1672,7 +1672,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, str_GFx_RemoveObjectLoader_AS2_support_is_no);
             return;
         }
-        RemoveObjectTag* result = p->m18->m48->vf9(p);
+        RemoveObjectTag* result = p->m18->m48->AllocRemoveObjectTag(p);
         value9 = result;
     }
     else
@@ -2831,7 +2831,7 @@ void* LoadProcess::AllocTag()
 namespace ns_Scaleform_Ptr_Scaleform_Render_Image_ctor_GFx_TagLoaders {
 struct RefCountVImpl {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
 };
 
 struct Source {
@@ -2846,7 +2846,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Image_ctor_GFx_TagLoaders(Holder* holder,
 {
     RefCountVImpl* previous = src->ref;
     if (previous != 0)
-        previous->unk08();
+        previous->AddRef();
     holder->ref = src->ref;
     return holder;
 }
@@ -3754,7 +3754,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Release();
 };
 
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -3763,7 +3763,7 @@ void Scaleform_Render_TextureGlyph_dtor(TextureGlyph* apArg1)
 {
     if (apArg1->m10 != 0)
     {
-        apArg1->m10->vf2();
+        apArg1->m10->Release();
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }

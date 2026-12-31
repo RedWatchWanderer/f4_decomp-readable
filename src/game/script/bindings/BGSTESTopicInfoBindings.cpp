@@ -96,7 +96,7 @@ public:
     virtual void Unknown20();
     virtual void Unknown28();
     virtual void Unknown30();
-    virtual void RegisterObjectType(uint32_t uiType, const char* pcName);  // 0x38
+    virtual bool RegisterObjectType(uint32_t uiType, const char* pcName);  // 0x38
 };
 
 // The object whose first member holds the registry.  src: reasoned name

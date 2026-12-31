@@ -76,7 +76,7 @@ class Curve
 {
 public:
     virtual void Slot0();
-    virtual float Evaluate(uint64_t handle);
+    virtual float GetActorValue(uint64_t handle);
 };
 
 class Actor
@@ -118,7 +118,7 @@ float Actor::Actor_CalculateCombatStrength(Actor* apTarget)
         base = CachedUtils_GetCachedDPS();
     }
     Source* src = BSTSingletonImplicit_ActorValue_QInstance();
-    return curve.Evaluate(src->handle) * base;
+    return curve.GetActorValue(src->handle) * base;
 }
 }   // namespace ns_Actor_CalculateCombatStrength
 
@@ -201,7 +201,7 @@ public:
 class Actor : public TESObjectREFR
 {
 public:
-    float GetHeading() const { return (*(float (**)(const Actor*))((*(char**)this) + 0x638))(this); } // slot 199
+    float GetHeading() const { return ((::Actor *)this)->GetHeading(); } // slot 199
     void SetHitDirection(TESObjectREFR* apSource);
     char padE0[0x220];
     AIProcess* pCurrentProcess;                 // +0x300
@@ -596,7 +596,7 @@ struct Data
 struct Evaluator
 {
     virtual void  unk00();
-    virtual float Evaluate(void* key); // slot 1
+    virtual float GetActorValue(void* key); // slot 1
 };
 
 struct Actor;
@@ -614,7 +614,7 @@ struct Actor
 bool Actor::Actor_WouldKill(float afDamage)
 {
     Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
-    return evaluator.Evaluate(data->key) - afDamage <= 0.0f;
+    return evaluator.GetActorValue(data->key) - afDamage <= 0.0f;
 }
 }   // namespace ns_Actor_WouldKill
 

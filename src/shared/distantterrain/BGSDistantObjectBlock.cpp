@@ -3409,7 +3409,7 @@ struct StreamBase {
     virtual void Unknown00();
     virtual void DoOpen();
     virtual void DoClose();
-    virtual void* Get() = 0;  // vtable +0x18
+    virtual void* DoGetKey() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -3423,7 +3423,7 @@ struct Owner {
 // The part's value, or null when there is no part.
 void* Owner::BSResource_StreamRequestGetStreamKey_BGSDistantObjectBlock()
 {
-    return part ? part->Get() : 0;
+    return part ? part->DoGetKey() : 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSDistantObjectBlock
 
@@ -4486,7 +4486,7 @@ public:
     virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
     virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
     virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers();
-    virtual BSSubIndexTriShape* GetSegmentData();                 // 0x1d8
+    virtual BSSubIndexTriShape* Resolve();                 // 0x1d8
 
     char pad08[0x3d - 8];
     uint8_t flag;                   // 0x3d
@@ -4512,7 +4512,7 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
         BSSubIndexTriShape* w = i < holder->node->count ? holder->node->children[i]->GetNode()->children[0]->Next() : 0;
         BSSubIndexTriShape* pmesh = w->Next();
         if (pmesh)
-            pmesh->GetSegmentData()->flag = 0;
+            pmesh->Resolve()->flag = 0;
     }
     return BSContainer::Continue;
 }

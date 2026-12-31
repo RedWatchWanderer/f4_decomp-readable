@@ -116,7 +116,7 @@ public:
     virtual void casterV9();
     virtual void casterV10();
     virtual void casterV11();
-    virtual TESObjectREFR* GetCasterObject();
+    virtual TESObjectREFR* GetCasterStatsObject();
     void PrepareCastingSounds(MagicItem*);
     void PlayReleaseSound(MagicItem*);
     char pad[0x48];
@@ -264,13 +264,13 @@ void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast
     MagicCaster::CastSpellImmediate(apSpell, abLoadCast, apDesiredTarget, afEffectivenessMult,
                                     abAdjustOnlyHostileEffectiveness, afMagnitudeOverride, apBlameActor);
 
-    if (this->GetCasterObject()) {
+    if (this->GetCasterStatsObject()) {
         this->PrepareCastingSounds(apSpell);
         this->PlayReleaseSound(apSpell);
         if (((MagicItem*)apSpell)->GetDelivery() == 2 && ((MagicItem*)apSpell)->GetCastingType() == 2)
         {
             NonActorMagicCaster::Manager* manager = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
-            manager->Add(this->GetCasterObject());
+            manager->Add(this->GetCasterStatsObject());
         }
     }
 }
@@ -353,14 +353,14 @@ struct vc0 {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12();
+    virtual void GetCasterStatsObject();
 };
 
 
 void NonActorMagicCaster_GetCasterObjectReference(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s12();
+    ((vc0*)((__int64)(self)))->GetCasterStatsObject();
     return;
 }
 

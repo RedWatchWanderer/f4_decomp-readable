@@ -21,6 +21,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/Sorter.h"
 #include "types/MovementAvoidancePriority.h"
+#include "types/IMovementMotionDrivenControl.h"
 
 // @f4 0x140f24c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
@@ -727,8 +728,7 @@ extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const Moveme
                 if (MovementControllerNPC_GetAIDriven(*reinterpret_cast<void**>(q))) {
                     void* movementControllerNPC = Actor_QMovementControllerNPC(arActorC);
                     uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(movementControllerNPC)) + 0x128;
-                    void** vtbl2 = *reinterpret_cast<void***>(base);
-                    bool r3 = reinterpret_cast<bool(*)(uint8_t*)>(vtbl2[4])(base);
+                    bool r3 = reinterpret_cast<IMovementMotionDrivenControl*>(base)->GetMotionDriven();
                     if (r3 && aSpeedC >= real_40a00000) {
                         arRetPriority.iPriority = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
                         arRetPriority.iTieBreaker = aFormIDC;

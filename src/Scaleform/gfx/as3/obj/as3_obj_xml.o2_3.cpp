@@ -15290,7 +15290,7 @@ struct XMLSupport
     virtual void* DescribeType() = 0;
     virtual void* GetClassTraitsXML() = 0;
     virtual void* GetITraitsXML() = 0;
-    virtual void* getClassTraits() = 0;
+    virtual void* GetClassTraitsXMLList() = 0;
 };
 
 struct VM
@@ -15364,7 +15364,7 @@ inline XMLList* createList(Traits* traits)
 void XML::prototypeGet(SPtr& result)
 {
     XMLSupport* it = outer->traits->it;
-    Traits* source = (Traits*)it->getClassTraits();
+    Traits* source = (Traits*)it->GetClassTraitsXMLList();
     Traits* traits = source->allocatedTraits;
     XMLList* created = createList(traits);
     XMLList* old = result.pObject;

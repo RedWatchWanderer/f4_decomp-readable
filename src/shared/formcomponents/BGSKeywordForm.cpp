@@ -397,6 +397,7 @@ struct Mod // src: PDB 1.10.155 (BGSMod::Property::Mod)
 typedef BGSKeywordForm *(*GetKeywordDataFn)(TBO_InstanceData *, const Mod *, const TESBoundObject *, __int64);
 typedef BGSKeywordForm *(*GetKeywordData1Fn)(TBO_InstanceData *);
 typedef void (*InstanceFn)(TBO_InstanceData *);
+typedef void (*CopyComponentFn)(BGSKeywordForm *, BaseFormComponent *);
 typedef BGSKeyword *(*GetDefaultKeywordFn)(BGSKeywordForm *);
 
 TESForm *BGSKeywordForm_GetFormAsKeywordFormConst(const TESBoundObject *apObj);
@@ -425,7 +426,8 @@ void BGSKeywordForm_ModKeywords(TBO_InstanceData& arData, const Mod *arMod, cons
     TESForm *source = BGSKeywordForm_GetFormAsKeywordFormConst(apObj);
     if (source != nullptr)
     {
-      ((::BGSKeywordForm *)pkeywords)->CopyComponent((BaseFormComponent *)source);
+      void **formVtable = *(void ***)pkeywords;
+      ((CopyComponentFn)formVtable[6])(pkeywords, source);
       if (apObj->cFormType == 45)
       {
         KeywordContainer *prace = apObj->keywordData;

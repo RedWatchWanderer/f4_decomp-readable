@@ -293,7 +293,7 @@ public:
 	virtual void UnregisterForLogEvent();
 	virtual void RegisterForStatsEvent();
 	virtual void UnregisterForStatsEvent();
-	virtual void PostError(const BSScript::ICachedErrorMessage& arMessage, unsigned int auiStackID, int aiSeverity);
+	virtual void PostCachedErrorToLogger(const BSScript::ICachedErrorMessage& arMessage, unsigned int auiStackID, int aiSeverity);
 };
 
 // src: PC_PDB_2019 0x141451a80
@@ -310,6 +310,6 @@ void GameScript_st_Utility_CallGlobalFunctionNoWait(IVirtualMachine& apVM, unsig
 	{
 		ErrorText kText = { &arg1, &arg2 };
 		ErrorMessage kError(kText);
-		apVM.PostError(kError, auiStackID, 2);
+		apVM.PostCachedErrorToLogger(kError, auiStackID, 2);
 	}
 }

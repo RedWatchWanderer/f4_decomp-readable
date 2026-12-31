@@ -711,7 +711,7 @@ struct hkgpCgoInternal : hkgpCgo {
         virtual void onReset(hkgpCgoInternal* cgo) = 0;
         virtual void onBake() = 0;
         virtual void onLoad(hkGeometry* geometry) = 0;
-        virtual void evaluate(EdgeInfo* e, ProcessConfig& cfg) = 0;
+        virtual void onUpdate(EdgeInfo* e, ProcessConfig& cfg) = 0;
     };
     Config m_config;
     ICustomMetric* m_cstMetric;
@@ -928,7 +928,7 @@ void hkgpCgoInternal::updateEdge(ProcessConfig& pcfg, EdgeInfo* e)
     if (!(v0.m_isFixed && v1.m_isFixed)) {
         ProcessedVertex pv;
         if (m_cstMetric) {
-            m_cstMetric->evaluate(e,pcfg);
+            m_cstMetric->onUpdate(e,pcfg);
         } else if (v0.m_isFixed || v1.m_isFixed) {
             if (processVertex(pcfg,pcfg.m_edgeVertices[!v0.m_isFixed],pv))
                 pcfg.accept(pv);

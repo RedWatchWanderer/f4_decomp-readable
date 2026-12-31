@@ -1149,7 +1149,7 @@ public:
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* block, int32_t numBytes);
     virtual void* BufAlloc(int32_t& numBytes);
-    virtual void BufFree(void* buffer, int32_t numBytes);
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // the allocator of container buffers
@@ -1186,7 +1186,7 @@ void hkArray::hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor()
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Triangle));
+        ContainerAllocator().bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Triangle));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }

@@ -8711,7 +8711,7 @@ CombatInventoryItem* CombatInventoryItem_scalar_deleting_dtor(CombatInventoryIte
     if (ref != nullptr)
     {
         if (_InterlockedDecrement(&ref->uiRefCount) == 0)
-            ((void (*)(TBO_InstanceData*, int))ref->vtable[0])(ref, 1);
+            delete (::TBO_InstanceData *)ref;
     }
 
     CombatObjectBase_dtor(object);
@@ -8806,7 +8806,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 
 struct TBO_InstanceData
 {
-    virtual void Delete(unsigned flags);
+    virtual ~TBO_InstanceData();
     volatile long references;
 };
 
@@ -8822,7 +8822,7 @@ CombatInventoryItemMagic* CombatInventoryItemMagic_scalar_deleting_dtor(CombatIn
 {
     TBO_InstanceData* resource = item->resource;
     if (resource && !_InterlockedDecrement(&resource->references))
-        resource->Delete(1);
+        delete resource;
     CombatObjectBase_dtor(item);
 
     if (flags & 1)

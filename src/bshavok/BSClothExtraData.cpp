@@ -2015,7 +2015,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Destroy();   // slot 3
+    virtual void deleteThisReferencedObject();   // slot 3
 
     bool DecRef() throw()
     {
@@ -2045,7 +2045,7 @@ struct CountedPtr
         Counted* p = object;
         if (p && p->live != 0) {
             if (p->DecRef())
-                p->Destroy();
+                p->deleteThisReferencedObject();
         }
         object = 0;
     }

@@ -1533,7 +1533,7 @@ struct RangedData
 class TBO_InstanceData
 {
 public:
-    virtual void Release(uint32_t auiFlags);
+    virtual ~TBO_InstanceData();
     uint32_t uiRefCount;    // 0x8
     unsigned char pad00c[0x8c];
     RangedData* pFiringData;   // 0x98
@@ -1549,7 +1549,7 @@ public:
     {
         TBO_InstanceData* p = pInstanceData;
         if (p && !_InterlockedDecrement((long*)&p->uiRefCount))
-            p->Release(1);
+            delete p;
     }
     TESForm* pObject;
     TBO_InstanceData* pInstanceData;

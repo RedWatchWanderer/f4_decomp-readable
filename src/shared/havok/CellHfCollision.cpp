@@ -874,7 +874,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void getType();
     virtual void calcSize();
-    virtual void GetBounds(void* node, Bounds* out);
+    virtual void calcAabb(void* node, Bounds* out);
 };
 
 struct Node
@@ -906,7 +906,7 @@ int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** functor)
             if (node && node->source)
             {
                 Bounds b;
-                node->source->GetBounds(node, &b);
+                node->source->calcAabb(node, &b);
                 Bounds* a = *functor;
                 a->lo = _mm_min_ps(a->lo, b.lo);
                 a->hi = _mm_max_ps(a->hi, b.hi);
@@ -1672,7 +1672,7 @@ public:
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* block, int32_t numBytes);
     virtual void* BufAlloc(int32_t& numBytes);
-    virtual void BufFree(void* buffer, int32_t numBytes);
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // the allocator of container buffers
@@ -1704,7 +1704,7 @@ void hkArray::hkArray_unsigned_int_hkContainerHeapAllocator_dtor()
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(uint32_t));
+        ContainerAllocator().bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(uint32_t));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
@@ -1827,7 +1827,7 @@ struct hkMemoryAllocator
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, int32_t size); // slot 4
+    virtual void bufFree(void* block, int32_t size); // slot 4
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1872,7 +1872,7 @@ void Array::hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor()
     size = 0;
     if (capacityAndFlags >= 0)
     {
-        GetAllocator().Free(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(RefPtr));
+        GetAllocator().bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(RefPtr));
     }
     data = NULL;
     capacityAndFlags = 0x80000000;
@@ -1923,14 +1923,14 @@ public:
     virtual void m_unk08();
     virtual void m_unk10();
     virtual void m_unk18();
-    virtual void Deallocate(void* block, int numBytes);  // +0x20
+    virtual void bufFree(void* block, int numBytes);  // +0x20
 };
 
 // The heap allocator singleton, which overrides the free slot.
 class hkContainerHeapAllocator : public hkMemoryAllocator
 {
 public:
-    virtual void Deallocate(void* block, int numBytes);  // +0x20
+    virtual void bufFree(void* block, int numBytes);  // +0x20
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1973,7 +1973,7 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_dtor(hkArray* self)
     if ((self->m_capacityAndFlags & 0x80000000) == 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.Deallocate(self->m_data,
+        allocator.bufFree(self->m_data,
                              (self->m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(hknpConstraintCinfo)));
     }
     self->m_data = 0;
@@ -1989,7 +1989,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2027,7 +2027,7 @@ void hkArray::hkArray_hknpMaterial_hkContainerHeapAllocator_dtor()
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hknpMaterial));
+        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hknpMaterial));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -2048,7 +2048,7 @@ public:
     virtual void* BlockAlloc(int32_t numBytes);
     virtual void BlockFree(void* block, int32_t numBytes);
     virtual void* BufAlloc(int32_t& numBytes);
-    virtual void BufFree(void* buffer, int32_t numBytes);
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // the allocator of container buffers
@@ -2084,7 +2084,7 @@ void hkArray::hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor()
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(hknpMotionProperties));
+        ContainerAllocator().bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(hknpMotionProperties));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
@@ -2126,7 +2126,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -2153,7 +2153,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -2255,7 +2255,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -2282,7 +2282,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -2433,7 +2433,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -2460,7 +2460,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -2862,7 +2862,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -2884,7 +2884,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * sizeof(uint32_t)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * sizeof(uint32_t)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -3022,7 +3022,7 @@ extern "C" void hkStringPtr_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -3035,7 +3035,7 @@ void* target(void* self, uint32_t flags) {
     hkStringPtr_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x50);
+        tls->alloc58->blockFree(self, 0x50);
     }
     return self;
 }
@@ -3050,7 +3050,7 @@ extern "C" void hknpPhysicsSystemData_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -3065,7 +3065,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x78 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -3560,7 +3560,7 @@ public:
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void blockFree(void* p, int numBytes);
+    virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -3594,7 +3594,7 @@ public:
 
         if (m_capacityAndFlags >= 0)
         {
-            alloc.blockFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
         }
 
         m_data = 0;
@@ -4035,7 +4035,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -4062,7 +4062,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -4076,7 +4076,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -4125,7 +4125,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -4144,7 +4144,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -4182,7 +4182,7 @@ void hkArray2<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -4371,7 +4371,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -4398,7 +4398,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -4414,7 +4414,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -4433,7 +4433,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -4469,7 +4469,7 @@ void hkArray<T, A>::clearAndDeallocate()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -4776,7 +4776,7 @@ struct TlsBlock {
 
 struct TlsAllocator {
     virtual void* unk00();
-    virtual void* unk08(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
@@ -4790,7 +4790,7 @@ void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         TlsAllocator* allocator = (TlsAllocator*)tls->unk58;
-        void* object = allocator->unk08(0x10);
+        void* object = allocator->blockAlloc(0x10);
         if (object)
             object = hkRefCountedProperties_ctor(object);
         *(void* *)&(this)->m_properties = object;

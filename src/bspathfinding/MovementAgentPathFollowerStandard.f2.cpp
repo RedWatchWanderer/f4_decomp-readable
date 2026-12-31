@@ -973,7 +973,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void UnregisterInterface();
-    virtual IMovementInterface *GetInterfaceByName(const BSFixedString &name);
+    virtual IMovementInterface *GetInterface(const BSFixedString &name);
 };
 
 struct IMovementMotionDrivenControl : IMovementInterface {
@@ -1022,7 +1022,7 @@ class MovementAgentPathFollowerStandard {
     PathIdleData *spStoredIdle;
 
     template<class T> T *Query(const BSFixedString &name) {
-        return pRegisterInterface ? static_cast<T *>(pRegisterInterface->GetInterfaceByName(name)) : 0;
+        return pRegisterInterface ? static_cast<T *>(pRegisterInterface->GetInterface(name)) : 0;
     }
     bool EndIdleIsValid();
 };
@@ -1310,7 +1310,7 @@ struct IMovementState {
   virtual void DoGetRotationSpeed(NiPoint3 &) const;
   virtual void DoGetMovementRotation(NiPoint3 &) const;
   virtual void unresolved_vfunc_10();
-  virtual float GetRadius() const throw();
+  virtual float DoGetMovementRadius() const throw();
   float DenormalizeSpeed(float) const throw();
   float DenormalizeAcceleration(float) const throw();
 };
@@ -1396,7 +1396,7 @@ public:
 };
 struct IMovementParameters {
   virtual ~IMovementParameters();
-  virtual float GetSpeed() const throw();
+  virtual float GetMaxSpeed() const throw();
   virtual void GetAcceleration();
   virtual float GetDeceleration() const throw();
 };
@@ -1471,13 +1471,13 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
                            : 0.0f;
       float radius = spPath->FindMinimumTurnRadius(
           fLastParameter, Length(idleData.MovementData.Translation.Vector()));
-      float actorRadius = GetMovementState().GetRadius();
+      float actorRadius = GetMovementState().DoGetMovementRadius();
       bool tightTurn = radius <= fAvoidanceDistanceRadiusMultS_uValue_str * actorRadius;
       bool blocked = obstacles && obstacles->HasObstacle();
       float speed = 0;
       if (!tightTurn && !blocked) {
         const IMovementState &motion = GetMovementState();
-        speed = motion.DenormalizeSpeed(parameters->GetSpeed());
+        speed = motion.DenormalizeSpeed(parameters->GetMaxSpeed());
       }
       const bool required = spRequest->bRequiresPathStartIdle;
       const bool correct = spRequest->bShouldMotionCorrectStartIdle;

@@ -292,7 +292,7 @@ struct Object4_1401a5760
 
 struct Object5_1401a5760
 {
-    virtual void* vf0(int);
+    virtual ~Object5_1401a5760();
     int uiRefCount; // +0x8
 };
 
@@ -375,7 +375,7 @@ void Stack::MakeDeepCopy(Object4_1401a5760* arspOutCopy) const
         {
             if (_InterlockedDecrement((long*)&value7->uiRefCount) == 0)
             {
-                value7->vf0(1);
+                delete value7;
             }
         }
     }
@@ -1026,7 +1026,7 @@ extern "C" long _InterlockedDecrement(long* value);
 
 struct Stack
 {
-    virtual void unknown000(int flags);
+    virtual ~Stack();
     long refCount;
 };
 
@@ -1056,7 +1056,7 @@ void BGSInventoryItem::ShareWith(BGSInventoryItem& arRhs)
         return;
 
     if (_InterlockedDecrement(&oldValue->refCount) == 0)
-        oldValue->unknown000(1);
+        delete oldValue;
 }
 }   // namespace ns_BGSInventoryItem_ShareWith
 
@@ -2391,7 +2391,7 @@ public:
     {
     public:
         virtual bool CompareData(Stack& stack) = 0; // src: reasoned name
-        virtual bool UseDefault() = 0;              // src: reasoned name
+        virtual bool UseDefaultStackIfNoMatch() = 0;              // src: reasoned name
     };
 
     // src: PC_PDB_2019 (class name from symbols)
@@ -2411,7 +2411,7 @@ public:
     {
     public:
         virtual bool CompareData(Stack& stack);
-        virtual bool UseDefault();
+        virtual bool UseDefaultStackIfNoMatch();
     };
 
     // src: reasoned name
@@ -2446,7 +2446,7 @@ public:
                 break;
             }
         }
-        if (!stack && compareFunctor.UseDefault())
+        if (!stack && compareFunctor.UseDefaultStackIfNoMatch())
         {
             stack = stackData.get();
         }
@@ -3249,8 +3249,8 @@ public:
     class StackDataCompareFunctor
     {
     public:
-        virtual bool BGSInventoryItem_CheckStackIDFunctor_CompareData(Stack* pStack);
-        virtual bool BGSInventoryItem_StackDataCompareFunctor_UseDefaultStackIfNoMatch();
+        virtual bool CompareData(Stack* pStack);
+        virtual bool UseDefaultStackIfNoMatch();
     };
 
     class CheckStackIDFunctor : public StackDataCompareFunctor
@@ -3283,12 +3283,12 @@ public:
                                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner)
     {
         Stack* pStack = spStackData.m_pObject;
-        while (pStack && !arCompare.BGSInventoryItem_CheckStackIDFunctor_CompareData(pStack))
+        while (pStack && !arCompare.CompareData(pStack))
             pStack = pStack->m_spNext.m_pObject;
 
         if (!pStack)
         {
-            if (arCompare.BGSInventoryItem_StackDataCompareFunctor_UseDefaultStackIfNoMatch())
+            if (arCompare.UseDefaultStackIfNoMatch())
                 pStack = spStackData.m_pObject;
         }
 
@@ -4339,7 +4339,7 @@ struct AllocatorFunctor {
 };
 
 struct TBO_InstanceData {
-    virtual void DeleteThis(unsigned int aFlags);
+    virtual ~TBO_InstanceData();
     long uiRefCount;
 };
 
@@ -4348,7 +4348,7 @@ struct ObjectInstance {
         TBO_InstanceData* data = spInstanceData;
         if (data) {
             if (_InterlockedDecrement(&data->uiRefCount) == 0)
-                data->DeleteThis(1);
+                delete data;
         }
     }
     TESForm* pObject;
@@ -5599,7 +5599,7 @@ void BGSInventoryItemEvent_EventSource::BSTEventSource_BGSInventoryItemEvent_Eve
 namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct Stack {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~Stack();
     long uiRefCount;  // 08
 };
 
@@ -5624,7 +5624,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSInventoryItem(con
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

@@ -75,7 +75,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BufFree(void* buffer, int32_t bytes);
+    virtual void bufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -100,7 +100,7 @@ void HavokArray::hkArray_dtor_hclTransitionConstraintSet()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(PerParticle)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(PerParticle)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -142,7 +142,7 @@ class hkMemoryAllocator
 public:
     virtual void* BlockAlloc(int32_t size);
     virtual void* BufferAlloc(int32_t& size);
-    virtual void BlockFree(void* block, int32_t size);
+    virtual void blockFree(void* block, int32_t size);
 };
 
 struct HavokThreadMemory
@@ -177,7 +177,7 @@ hclTransitionConstraintSet* hclTransitionConstraintSet::hclTransitionConstraintS
         const uint16_t storedSize = allocationSize;
         const int32_t size = storedSize == 0xffff ? sizeof(*this) : storedSize;
         HavokThreadMemory* memory = static_cast<HavokThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        memory->heap->BlockFree(this, size);
+        memory->heap->blockFree(this, size);
     }
     return this;
 }

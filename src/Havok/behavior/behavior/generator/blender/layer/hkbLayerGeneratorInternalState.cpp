@@ -213,7 +213,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -225,7 +225,7 @@ struct ThreadData
 void hkbLayerGeneratorInternalState_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbLayerGeneratorInternalState_operator_new
 
@@ -238,8 +238,8 @@ public:
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* Allocate(uint32_t* size);
-    virtual void Free(void* block, uint32_t size);
+    virtual void* bufAlloc(uint32_t* size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Item {
@@ -269,10 +269,10 @@ ItemList* hkArray_operator_assign_hkbLayerGenerator(ItemList* dest, ItemList* a)
 
     if ((int)used < (int)a->size) {
         if ((int)capacity >= 0)
-            GlobalAllocator()->Free(dest->data, used * 16);
+            GlobalAllocator()->bufFree(dest->data, used * 16);
 
         uint32_t allocSize = a->size * 16;
-        dest->data = (Item*)GlobalAllocator()->Allocate(&allocSize);
+        dest->data = (Item*)GlobalAllocator()->bufAlloc(&allocSize);
         dest->capacity = (int)allocSize / 16;
     }
 

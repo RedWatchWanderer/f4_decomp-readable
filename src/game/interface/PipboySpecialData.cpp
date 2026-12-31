@@ -245,7 +245,7 @@ struct PipboyArray : PipboyValue {
 
 struct Actor {
   virtual ~Actor();
-  virtual float current(const ActorValue *);
+  virtual float GetActorValue(const ActorValue *);
   virtual float permanent(const ActorValue *);
   virtual float base(const ActorValue *);
   virtual void setBase(const ActorValue *, float);
@@ -286,7 +286,7 @@ unsigned PipboySpecialData_ProcessEvent(PipboySpecialData *sink, ActorValue *con
       PipboyDataGroup_LockDataGroup(group);
       PipboyObject *item = sink->mLock->items[i];
       ActorValue *attribute = *evt;
-      float current = pPlayer_2->values.current(attribute);
+      float current = pPlayer_2->values.GetActorValue(attribute);
       item->get<PipboyScalar<int>>(PipboySpecialData_SpecialValueKeySC)
           ->set(static_cast<int>(current));
       Actor &owner = pPlayer_2->values;

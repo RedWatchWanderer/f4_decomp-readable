@@ -444,7 +444,7 @@ public:
     virtual void v00();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual float GetValue(void* context);
+    virtual float GetBaseActorValue(void* context);
 };
 
 extern void* WorkshopPopulation_DO_pForm;
@@ -460,7 +460,7 @@ struct TESObjectREFR {
 int32_t TESObjectREFR::Workshop_GetPopulation() {
     void* context = WorkshopPopulation_DO_pForm;
     if (context) {
-        return static_cast<int32_t>(source.GetValue(context));
+        return static_cast<int32_t>(source.GetBaseActorValue(context));
     }
     return 0;
 }
@@ -564,7 +564,7 @@ extern ActorValueInfo* WorkshopHappiness_DO_pForm;
 struct ActorValueOwner
 {
     virtual void  unk00();
-    virtual float GetValue(ActorValueInfo* info); // slot 1
+    virtual float GetActorValue(ActorValueInfo* info); // slot 1
 };
 
 struct Actor
@@ -582,11 +582,11 @@ int32_t Actor::Workshop_GetHappinessRating()
     int32_t first = 0;
     if (WorkshopRatingHappinessTarget_DO_pForm)
     {
-        first = static_cast<int32_t>(values.GetValue(WorkshopRatingHappinessTarget_DO_pForm));
+        first = static_cast<int32_t>(values.GetActorValue(WorkshopRatingHappinessTarget_DO_pForm));
     }
     if (WorkshopHappiness_DO_pForm)
     {
-        second = static_cast<int32_t>(values.GetValue(WorkshopHappiness_DO_pForm));
+        second = static_cast<int32_t>(values.GetActorValue(WorkshopHappiness_DO_pForm));
     }
     return first - second;
 }
@@ -602,7 +602,7 @@ class ValueContext;
 class ValueSource {
 public:
     virtual ~ValueSource();
-    virtual float GetValue(ValueContext* context);   // slot 1
+    virtual float GetActorValue(ValueContext* context);   // slot 1
 };
 
 class TESObjectREFR {
@@ -616,7 +616,7 @@ extern ValueContext* Workshop_WorkshopMissingFoodAVObject_pForm;
 int Workshop_GetFoodRating(TESObjectREFR* arWorkshop)
 {
     ValueContext* context = Workshop_WorkshopMissingFoodAVObject_pForm;
-    float rateValue = context ? arWorkshop->source.GetValue(context) : 0.0f;
+    float rateValue = context ? arWorkshop->source.GetActorValue(context) : 0.0f;
     return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetFoodRating
@@ -631,7 +631,7 @@ class ValueContext;
 class ValueSource {
 public:
     virtual ~ValueSource();
-    virtual float GetValue(ValueContext* context);   // slot 1
+    virtual float GetActorValue(ValueContext* context);   // slot 1
 };
 
 class TESObjectREFR {
@@ -645,7 +645,7 @@ extern ValueContext* Workshop_WorkshopMissingWaterAVObject_pForm;
 int Workshop_GetWaterRating(TESObjectREFR* arWorkshop)
 {
     ValueContext* context = Workshop_WorkshopMissingWaterAVObject_pForm;
-    float rateValue = context ? arWorkshop->source.GetValue(context) : 0.0f;
+    float rateValue = context ? arWorkshop->source.GetActorValue(context) : 0.0f;
     return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetWaterRating
@@ -657,7 +657,7 @@ extern void* Workshop_WorkshopMissingSafetyAVObject_pForm;
 class ValueSource {
 public:
     virtual void v00();
-    virtual float GetValue(void* context);
+    virtual float GetActorValue(void* context);
 };
 
 struct TESObjectREFR {
@@ -670,7 +670,7 @@ struct TESObjectREFR {
 // Returns -1 when the current value is positive, else 0.
 int32_t TESObjectREFR::Workshop_GetSafetyRating() {
     void* context = Workshop_WorkshopMissingSafetyAVObject_pForm;
-    float rateValue = context ? source.GetValue(context) : 0.0f;
+    float rateValue = context ? source.GetActorValue(context) : 0.0f;
     return rateValue > 0.0f ? -1 : 0;
 }
 }   // namespace ns_Workshop_GetSafetyRating
@@ -2685,7 +2685,7 @@ class ReferenceQuery
 {
 public:
     virtual void Slot00();
-    virtual bool Matches(void* key, void* context);
+    virtual bool HasKeyword(void* key, void* context);
 };
 
 struct TESObjectREFR
@@ -2707,7 +2707,7 @@ void Workshop_ExtraData_AddDeletedItem_uint(ExtraEntry* entry, uint32_t formID, 
 // Records count (at least 1) of form in the reference's 0xbf extra data, creating the entry when missing.
 void Workshop_AddStoredItem(TESObjectREFR* apWorkshop, const TESForm* apItem, uint32_t aCount)
 {
-    if (apWorkshop && Workshop_WorkshopKeyword_pForm && apWorkshop->query.Matches(Workshop_WorkshopKeyword_pForm, 0) && apItem) {
+    if (apWorkshop && Workshop_WorkshopKeyword_pForm && apWorkshop->query.HasKeyword(Workshop_WorkshopKeyword_pForm, 0) && apItem) {
         ExtraEntry* entry = TESObjectREFR_GetExtraData(apWorkshop, 0xbf);
         if (!entry) {
             void* memory = AllocateDefaultAlignedBytes(0x58);
@@ -4358,7 +4358,7 @@ class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
-    virtual float GetValue(const ActorValueInfo* apInfo);
+    virtual float GetActorValue(const ActorValueInfo* apInfo);
 };
 
 class TESObjectREFR
@@ -4393,7 +4393,7 @@ bool ItemInterruptsPower(TESObjectREFR& arRefr);
 static float getPowerValue(TESObjectREFR& ref, bool first) {
     ActorValue& values = BSTSingletonImplicit<ActorValue>::QInstance();
     ActorValueInfo* info = first ? values.pAV1 : values.pAV2;
-    return ref.actorValueOwner.GetValue(info);
+    return ref.actorValueOwner.GetActorValue(info);
 }
 // src: PC_PDB_2019 0x1401fc360
 bool PowerUtils::ItemInterruptsPower(TESObjectREFR& arRefr) {
@@ -5520,11 +5520,6 @@ extern "C" void SplineUtils_GetEndPointsForSpline(const TESObjectREFR* arSpline,
 
 // @f4 0x140200e50  shared/misc/Workshop.cpp:1800
 namespace ns_SplineUtils_ConnectSpline {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
-typedef void (*StoredCallback2)(uint64_t, uint64_t);
-typedef void (*StoredCallback3)(uint64_t, uint64_t);
-typedef void (*StoredCallback4)(uint64_t, uint64_t);
-typedef void (*StoredCallback5)(uint64_t, uint64_t);
 extern uint64_t Workshop_WorkshopItemKeyword_pForm;
 void ExtraDataList_AddPowerLink(uint64_t, uint64_t, uint32_t);
 uint64_t ExtraDataList_GetLinkedRef(uint64_t, uint64_t, uint8_t);
@@ -5536,16 +5531,16 @@ void SplineUtils_ConnectSpline(int64_t *arEndpoint0,uint32_t aLinkType0,int64_t 
   int64_t *linkedRef;
 
   ExtraDataList_AddPowerLink((uint64_t)(arEndpoint0[0x20]),(uint64_t)(arSpline),(uint32_t)(aLinkType0));
-  (*reinterpret_cast<const StoredCallback1*>((*arEndpoint0 + 0x68)))((uint64_t)(arEndpoint0), (uint64_t)(0x200));
+  reinterpret_cast<TESObjectREFR*>(arEndpoint0)->AddChange(0x200);
   ExtraDataList_AddPowerLink((uint64_t)(arEndpoint1[0x20]),(uint64_t)(arSpline),(uint32_t)(aLinkType1));
-  (*reinterpret_cast<const StoredCallback2*>((*arEndpoint1 + 0x68)))((uint64_t)(arEndpoint1), (uint64_t)(0x200));
+  reinterpret_cast<TESObjectREFR*>(arEndpoint1)->AddChange(0x200);
   ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint0),(uint32_t)(aLinkType0));
-  (*reinterpret_cast<const StoredCallback3*>((*arSpline + 0x68)))((uint64_t)(arSpline), (uint64_t)(0x200));
+  reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
   ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint1),(uint32_t)(aLinkType1));
-  (*reinterpret_cast<const StoredCallback4*>((*arSpline + 0x68)))((uint64_t)(arSpline), (uint64_t)(0x200));
+  reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
   linkedRef = (int64_t *)ExtraDataList_GetLinkedRef((uint64_t)(arEndpoint0[0x20]),(uint64_t)(Workshop_WorkshopItemKeyword_pForm),(uint8_t)(1));
   if (linkedRef != (int64_t *)0x0) {
-    (*reinterpret_cast<const StoredCallback5*>((*linkedRef + 0x68)))((uint64_t)(linkedRef), (uint64_t)(0x200));
+    reinterpret_cast<TESObjectREFR*>(linkedRef)->AddChange(0x200);
   }
   return;
 }
@@ -5647,7 +5642,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetFlags(uint32_t flags);   // 0x68
+    virtual bool AddChange(uint32_t flags);   // 0x68
 
     char pad008[0x18];
     HandleRefObject handleRef;     // 0x20
@@ -5680,7 +5675,7 @@ int LocalVisitor::Workshop_lambda_29e03b88_operator_call(const uint32_t* ahChild
     if (reference)
     {
         ExtraDataList_RemovePowerLink(reference->parent, argument);
-        reference->SetFlags(0x200);
+        reference->AddChange(0x200);
         HandleRefObject* ref = &reference->handleRef;
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
             ref->DeleteThis();
@@ -5696,11 +5691,11 @@ extern uint8_t SendPoweredOffC;
 // src: reasoned — selects one of two shared notifications for the embedded
 // interface.
 void DispatchSelectedNotification(void *arRefr, bool aPowered) {
-  void *component = static_cast<uint8_t *>(arRefr) + 0x48;
+  IAnimationGraphManagerHolder* component = (IAnimationGraphManagerHolder *)(static_cast<uint8_t *>(arRefr) + 0x48);
   if (aPowered) {
-    ((IAnimationGraphManagerHolder *)component)->NotifyAnimationGraphImpl(*(const BSFixedString *)&SendPoweredOnC);
+    component->NotifyAnimationGraphImpl(*(const BSFixedString *)&SendPoweredOnC);
   } else {
-    ((IAnimationGraphManagerHolder *)component)->NotifyAnimationGraphImpl(*(const BSFixedString *)&SendPoweredOffC);
+    component->NotifyAnimationGraphImpl(*(const BSFixedString *)&SendPoweredOffC);
   }
 }
 }   // namespace ns_PowerUtils_SetInitialState_bool
@@ -6084,7 +6079,7 @@ public:
     virtual void unk00();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual float ClearDataComponent(void* arg);
+    virtual float GetBaseActorValue(void* arg);
 };
 
 struct TESObjectREFR {
@@ -6105,7 +6100,7 @@ float TESObjectREFR_GetModelBoundSize(TESObjectREFR* entity);
 bool PowerUtils_IsWithinRadiatorRange(TESObjectREFR& arRadiator, TESObjectREFR& arCheck)
 {
     QueryResult* result = BSTSingletonImplicit_ActorValue_QInstance(&arRadiator);
-    float fradius = arRadiator.unk58.ClearDataComponent(result->unk348);
+    float fradius = arRadiator.unk58.GetBaseActorValue(result->unk348);
     if (fradius > 0.0f) {
         __m128 delta = _mm_sub_ps(arRadiator.unkd0, arCheck.unkd0);
         float reach = TESObjectREFR_GetModelBoundSize(&arCheck) + fradius;
@@ -8742,7 +8737,7 @@ public:
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual void* GetBase();
+    virtual void* IsTriShape();
     virtual void IsDynamicTriShape();
     virtual void IsSegmentedTriShape();
     virtual void IsSubIndexTriShape();
@@ -8829,7 +8824,7 @@ uint32_t LocalTotals::Workshop_lambda_0ea8e36a_operator_call(Item* apGeometry)
         else
             *pfWeight += 1.0f;
         bool bOwnValue = false;
-        if (apGeometry->GetBase()) {
+        if (apGeometry->IsTriShape()) {
             switch (apGeometry->ucType) {
             case 5:
             case 6:
@@ -8869,7 +8864,7 @@ struct SettingKeys
 struct SettingReader
 {
     virtual bool HasSetting(SettingKey* key);
-    virtual float ReadSetting(SettingKey* key);
+    virtual float GetActorValue(SettingKey* key);
 };
 
 struct TESObjectREFR
@@ -8889,22 +8884,22 @@ extern uint32_t Workshop_Budget_TriangleCount;
 void Workshop_Budget_Initialize(TESObjectREFR& arWorkshop)
 {
     SettingKey* firstKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::FirstValue];
-    uint32_t first = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(firstKey));
+    uint32_t first = static_cast<uint32_t>(arWorkshop.reader.GetActorValue(firstKey));
     if (first == 0)
         first = Workshop_uWorkshopBudgetDrawCount_uValue_str;
     Workshop_Budget_MaxDraws = first;
 
     SettingKey* secondKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::SecondValue];
-    uint32_t second = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(secondKey));
+    uint32_t second = static_cast<uint32_t>(arWorkshop.reader.GetActorValue(secondKey));
     if (second == 0)
         second = Workshop_uWorkshopBudgetTriangleCount_uValue_str;
     Workshop_Budget_MaxTriangles = second;
 
     SettingKey* thirdKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::ThirdValue];
-    Workshop_Budget_DrawCount = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(thirdKey));
+    Workshop_Budget_DrawCount = static_cast<uint32_t>(arWorkshop.reader.GetActorValue(thirdKey));
 
     SettingKey* fourthKey = BSTSingletonImplicit_ActorValue_QInstance()->entries[SettingKeys::FourthValue];
-    Workshop_Budget_TriangleCount = static_cast<uint32_t>(arWorkshop.reader.ReadSetting(fourthKey));
+    Workshop_Budget_TriangleCount = static_cast<uint32_t>(arWorkshop.reader.GetActorValue(fourthKey));
 }
 }   // namespace ns_Workshop_Budget_Initialize
 
@@ -12110,7 +12105,7 @@ struct RateConsumer
     virtual void slot00();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual float rate(RateSubject* subject); // +0x18
+    virtual float GetBaseActorValue(RateSubject* subject); // +0x18
 };
 
 // The object this runs for, with that part at +0x58.
@@ -12142,12 +12137,12 @@ extern RateSubject* WorkshopPopulationNoBed_DO_pForm;
 bool Workshop_HasEnoughBeds(TESObjectREFR* arWorkshop)
 {
     RateService* service = BSTSingletonImplicit_ActorValue_QInstance();
-    float own = arWorkshop->consumer.rate(service->subject);
+    float own = arWorkshop->consumer.GetBaseActorValue(service->subject);
 
     if (WorkshopPopulation_DO_pForm != 0) {
-        float fpopulation = arWorkshop->consumer.rate(WorkshopPopulation_DO_pForm);
+        float fpopulation = arWorkshop->consumer.GetBaseActorValue(WorkshopPopulation_DO_pForm);
         if (WorkshopPopulationNoBed_DO_pForm != 0) {
-            fpopulation -= arWorkshop->consumer.rate(WorkshopPopulationNoBed_DO_pForm);
+            fpopulation -= arWorkshop->consumer.GetBaseActorValue(WorkshopPopulationNoBed_DO_pForm);
         }
 
         if (fpopulation > 0.0f) {
@@ -12331,7 +12326,12 @@ extern "C" bool Workshop_GetPlayerInPlayableArea()
     if (ptr != nullptr) {
         bool r = Workshop_IsReferenceWithinBuildableArea(ptr, pPlayer_2);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
+        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
+        long val = old - 1;
+        if ((val & 0x3ff) == 0) {
+            void** vtbl = *reinterpret_cast<void***>(rc);
+            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+        }
         return r;
     }
     return false;
@@ -12492,7 +12492,7 @@ public:
     virtual void InitComponent();
     virtual void Unknown28();
     virtual void Unknown30();
-    virtual float GetValue(uint32_t kind, void* argument);   // 0x38
+    virtual float GetModifier(uint32_t kind, void* argument);   // 0x38
 };
 
 class Reference
@@ -12529,7 +12529,7 @@ int Visitor::Workshop_lambda_cd295c8a_operator_call(const uint32_t* arhItem)
     Reference* reference = spitem.pointer;
     if (reference)
     {
-        float value = reference->component.GetValue(2, argument);
+        float value = reference->component.GetModifier(2, argument);
         *total += value < 0.0f ? -value : value;
         HandleRefObject* ref = &reference->handleRef;
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
@@ -14927,8 +14927,7 @@ extern "C" uint32_t Workshop_lambda_c37305b3_operator_call(Cls* self, Other* arh
         void* rbx = ptr;
         if (rbx != nullptr) {
             void* rax = BSTSingletonImplicit_ActorValue_QInstance();
-            void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(rbx) + 0x58);
-            float f = reinterpret_cast<float(*)(uint8_t*, void*)>(vtbl[3])(reinterpret_cast<uint8_t*>(rbx) + 0x58, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x348));
+            float f = reinterpret_cast<ActorValueOwner*>(reinterpret_cast<uint8_t*>(rbx) + 0x58)->GetBaseActorValue(*reinterpret_cast<const ActorValueInfo*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x348)));
             if (f > 0.0f) {
                 void* r = Workshop_ExtraData_GetPowerGrid(self->unk00, rbx);
                 if (r == nullptr) {
@@ -15246,7 +15245,7 @@ struct ActorValueOwner {
   virtual ~ActorValueOwner();
   virtual float GetValue(const ActorValueInfo &) const;
   virtual float GetPermanentValue(const ActorValueInfo &) const;
-  virtual float GetBaseValue(const ActorValueInfo &) const;
+  virtual float GetBaseActorValue(const ActorValueInfo &) const;
 };
 class ActorValue {
 public:
@@ -15262,7 +15261,7 @@ public:
   ActorValueOwner values;
   float GetPower(ActorValueInfo *ActorValue::*member) {
     ActorValueInfo *info = BSTSingletonImplicit_ActorValue_QInstance().*member;
-    return values.GetBaseValue(*info);
+    return values.GetBaseActorValue(*info);
   }
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned &, TESObjectREFR *&);

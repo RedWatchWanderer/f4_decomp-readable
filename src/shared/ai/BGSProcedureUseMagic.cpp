@@ -1097,7 +1097,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1179,13 +1179,13 @@ void BGSProcedureUseMagicExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasTargetLocation = pTargetLocation != 0;
     apSaveGameBuffer->Write(bhasTargetLocation);
     if (bhasTargetLocation) {
-        apSaveGameBuffer->SaveString(pTargetLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetLocation->GetSaveTypeName().QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
     bool btravelExecState = pTravelExecState != 0;

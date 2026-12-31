@@ -99,7 +99,7 @@ bool BGSNavmeshableObject_HasEmbeddedNavmesh(void* const* block)
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject {
 struct NavMesh
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~NavMesh();
 
     uint64_t SourceFiles;
     uint64_t unk10;
@@ -127,7 +127,7 @@ RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_ass
         handle->object = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-            previous->unk00(1);
+            delete previous;
     }
 
     return handle;

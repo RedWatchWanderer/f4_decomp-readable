@@ -499,7 +499,7 @@ class IPathSmootherTracker
 {
 public:
 	virtual void Unk00();
-	virtual void OnGoalPOVAdded(const NiPoint3& arPosition);  // 08
+	virtual void AddPOV(const NiPoint3& arPosition);  // 08
 };
 
 class BSPathSmootherPOVSearch
@@ -522,7 +522,7 @@ void BSPathSmootherPOVSearch::AddGoalPOV()
 	pGoalPOV->Position = GoalPosition;
 	pGoalPOV->SphereData_fRadius = 0;
 	if (pListener)
-		pListener->OnGoalPOVAdded(pGoalPOV->Position);
+		pListener->AddPOV(pGoalPOV->Position);
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddGoalPOV
 

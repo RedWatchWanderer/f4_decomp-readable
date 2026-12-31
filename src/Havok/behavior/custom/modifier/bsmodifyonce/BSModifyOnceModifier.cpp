@@ -116,7 +116,6 @@ struct BSModifyOnceModifier {
 // BSModifyOnceModifier vtable.  src: RTTI
 extern "C" void* BSModifyOnceModifier_vftable[];
 
-typedef void (*DeleteObject)(hkbModifier* object, uint32_t flags);
 
 void hkbNode_dtor(void* self);
 
@@ -127,11 +126,11 @@ void BSModifyOnceModifier_dtor(BSModifyOnceModifier* self)
 
     hkbModifier* object = self->first;
     if (object != NULL && object->m_cloneState == 2)
-        ((DeleteObject)object->vtable[0])(object, 1);
+        delete (hkBaseObject *)object;
 
     object = self->second;
     if (object != NULL && object->m_cloneState == 2)
-        ((DeleteObject)object->vtable[0])(object, 1);
+        delete (hkBaseObject *)object;
 
     hkbNode_dtor(self);
 }
@@ -714,7 +713,7 @@ struct hkMemoryAllocator
 {
     virtual void* BlockAlloc(int size);
     virtual void* BufferAlloc(int& size);
-    virtual void BlockFree(void* memory, int size);
+    virtual void blockFree(void* memory, int size);
 };
 
 struct MemoryRouter
@@ -750,7 +749,7 @@ BSModifyOnceModifier* BSModifyOnceModifier::BSModifyOnceModifier_scalar_deleting
             size = allocation;
         }
         MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->BlockFree(this, size);
+        router->heap->blockFree(this, size);
     }
     return this;
 }

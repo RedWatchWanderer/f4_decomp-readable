@@ -251,7 +251,7 @@ struct TESFollowPackageData
 
 struct PackageLocation
 {
-    virtual void* vf0(int);
+    virtual ~PackageLocation();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -266,7 +266,7 @@ void* TESFollowPackageData_scalar_deleting_dtor(TESFollowPackageData* apArg1, in
     apArg1->m0 = TESFollowPackageData_vftable;
     if (apArg1->pStartLocation != 0)
     {
-        apArg1->pStartLocation->vf0(1);
+        delete apArg1->pStartLocation;
     }
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)

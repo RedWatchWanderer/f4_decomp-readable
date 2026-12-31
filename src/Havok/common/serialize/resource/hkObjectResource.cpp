@@ -81,7 +81,6 @@ void hkObjectResource::getImportsExports(hkArray<hkResource::Import, hkContainer
 
 // @f4 0x141940d10  Havok/common/serialize/resource/hkObjectResource.cpp:70
 namespace ns_hkObjectResource_getContentsPointer {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
 extern uint64_t hkClass_isSuperClass(uint64_t, uint64_t, uint64_t);
 
@@ -96,8 +95,8 @@ uint64_t hkObjectResource_getContentsPointer(int64_t self,int64_t typeName)
   if (typeName != 0) {
     classRegistry_m_pntr = *(int64_t * *)&((fields::hkObjectResource *)self)->m_classRegistry_m_pntr;
     value2 = hkClass_getName((uint64_t)(*(uint64_t *)&((fields::hkObjectResource *)self)->m_topLevelObject_m_class));
-    value2 = ((Callback2R)(*(uint64_t *)(*classRegistry_m_pntr + 0x28)))((uint64_t)(classRegistry_m_pntr), (uint64_t)(value2));
-    value3 = ((Callback2R)(*(uint64_t *)(*classRegistry_m_pntr + 0x28)))((uint64_t)(classRegistry_m_pntr), (uint64_t)(typeName));
+    value2 = (uint64_t)((hkClassNameRegistry *)classRegistry_m_pntr)->getClassByName((const char *)value2);
+    value3 = (uint64_t)((hkClassNameRegistry *)classRegistry_m_pntr)->getClassByName((const char *)typeName);
     isSuperClass = (char *)hkClass_isSuperClass((uint64_t)(value3), (uint64_t)(buffer10), (uint64_t)(value2));
     if (*isSuperClass == '\0') {
       return 0;
@@ -163,7 +162,7 @@ struct HkReferencedObject
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void deleteThisReferencedObject();
     int32_t m8; // +0x8
 };
 
@@ -199,7 +198,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -339,7 +338,7 @@ extern "C" void hkObjectResource_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -353,7 +352,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

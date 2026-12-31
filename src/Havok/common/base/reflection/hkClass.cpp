@@ -612,7 +612,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void isOk();
-    virtual void write(void* object, uint32_t value);     // 0x28
+    virtual int write(void* object, uint32_t value);     // 0x28
 };
 
 void hkClass_retrieveMember(void* self, int* result, uint32_t arg, void** first, void** second);
@@ -673,7 +673,7 @@ struct hkStreamWriter
     virtual void Function02();
     virtual void Function03();
     virtual void Function04();
-    virtual void VisitField(const void* data, uint32_t size);
+    virtual int write(const void* data, uint32_t size);
 };
 
 // Outcome of an operation: 0 on success.
@@ -703,7 +703,7 @@ OpResult hkClass::hkClass_getDeclaredDefault_hkStreamWriter(int declaredIndex, h
         if (offset >= 0 || offset == -2)
         {
             const void* data = offset == -2 ? s_defaultClassBuffer : (const uint8_t*)m_defaults + offset;
-            writer->VisitField(data, hkClassMember_getSizeInBytes(&m_declaredMembers[declaredIndex]));
+            writer->write(data, hkClassMember_getSizeInBytes(&m_declaredMembers[declaredIndex]));
             return OpResult(0);
         }
     }
@@ -1119,7 +1119,7 @@ struct hkMemoryAllocator
 {
     virtual ~hkMemoryAllocator();
     virtual void Reset();
-    virtual void Resolve(ScriptReference* reference, uint32_t index);
+    virtual void blockFree(ScriptReference* reference, uint32_t index);
 };
 
 struct ThreadScriptState
@@ -1145,7 +1145,7 @@ void hkCrc32StreamWriter_operator_delete(ScriptReference* p, uintptr_t nbytes)
         nbytes = index;
 
     ThreadScriptState* thread = static_cast<ThreadScriptState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    thread->dispatcher->Resolve(p, static_cast<uint32_t>(nbytes));
+    thread->dispatcher->blockFree(p, static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkCrc32StreamWriter_operator_delete
 
@@ -1180,7 +1180,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1194,7 +1194,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x18 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

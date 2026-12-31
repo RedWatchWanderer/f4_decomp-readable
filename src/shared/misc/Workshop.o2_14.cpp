@@ -138,7 +138,7 @@ public:
   virtual void deleteThisReferencedObject();
   virtual void getType();
   virtual void calcSize();
-  virtual void ApplyTransform(const hkTransformf &arTransform, void *apArg) const;
+  virtual void calcAabb(const hkTransformf &arTransform, void *apArg) const;
 };
 struct NiAVObject {
   unsigned char bodyState[0x70];
@@ -193,7 +193,7 @@ lambda_4a399da025e423ff516b92432ed4f5c3::operator()(const bhkNPCollisionObject *
       _mm_store_ps(&world.m_Translate.x, objectCurTransfWS.translation);
       hkTransformf hkobjectCurTransfWS;
       Convert(hkobjectCurTransfWS, world);
-      shape->ApplyTransform(hkobjectCurTransfWS, arg);
+      shape->calcAabb(hkobjectCurTransfWS, arg);
       applied = 1;
     }
   }

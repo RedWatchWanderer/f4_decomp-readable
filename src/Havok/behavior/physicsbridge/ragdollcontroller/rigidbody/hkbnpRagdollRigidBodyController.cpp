@@ -82,7 +82,7 @@ struct hkbnpRagdollRigidBodyController
 
 struct hknpRagdollKeyFrameHierarchyController
 {
-    virtual void vf0(int);
+    virtual ~hknpRagdollKeyFrameHierarchyController();
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -93,7 +93,7 @@ void* hkbnpRagdollRigidBodyController_dtor(hkbnpRagdollRigidBodyController* apAr
     apArg1->m0 = hkbnpRagdollRigidBodyController_vftable;
     if (apArg1->m_controller != 0)
     {
-        apArg1->m_controller->vf0(1);
+        delete apArg1->m_controller;
     }
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -211,7 +211,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 struct hkMemoryAllocator
 {
     virtual void Unknown00();
-    virtual void Handle(uint32_t value);   // 0x08
+    virtual void blockAlloc(uint32_t value);   // 0x08
 };
 
 struct ThreadData
@@ -226,7 +226,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 void hknpRagdollKeyFrameHierarchyController_operator_new(uint64_t nbytes)
 {
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    data->handler->Handle((uint32_t)nbytes);
+    data->handler->blockAlloc((uint32_t)nbytes);
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_operator_new
 
@@ -305,7 +305,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* Allocate(uint32_t size);
-    virtual void Free(void* memory, uint32_t size);
+    virtual void blockFree(void* memory, uint32_t size);
 };
 
 // Per-thread state; the allocator is at 0x58.
@@ -335,7 +335,7 @@ RagdollKeyFrameHierarchyController* RagdollKeyFrameHierarchyController::RagdollK
     {
         uint32_t size = allocSize == 0xFFFF ? 0xe0 : allocSize;
         ThreadState* state = static_cast<ThreadState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        state->allocator->Free(this, size);
+        state->allocator->blockFree(this, size);
     }
     return this;
 }
@@ -350,7 +350,7 @@ extern "C" void hkbnpRagdollRigidBodyController_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -364,7 +364,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x18 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -379,7 +379,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -391,7 +391,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;

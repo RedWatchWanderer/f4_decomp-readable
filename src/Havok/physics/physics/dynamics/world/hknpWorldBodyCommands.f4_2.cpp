@@ -143,7 +143,7 @@ public:
     virtual ~hknpBroadPhase();
     virtual void addBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
     virtual void removeBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
-    virtual void updateBodyLayers(const hknpBodyId* ids, int numIds);   // src: reasoned name
+    virtual void markBodiesDirty(const hknpBodyId* ids, int numIds);   // src: reasoned name
     virtual void update(); virtual void optimize(); virtual void buildTaskGraph(); virtual void getExtents(); virtual void findAllPairs(); virtual void findNewPairs();
     virtual void queryAabb(const AabbQuery& query, hkArray<hknpBodyId>& hitsOut) const;
 };
@@ -324,7 +324,7 @@ void hknpWorld::setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildC
         *flags |= hknpBody::IS_DYNAMIC;
         if (body.isAddedToWorld())
         {
-            m_broadPhase->updateBodyLayers(&bodyId, 1);
+            m_broadPhase->markBodiesDirty(&bodyId, 1);
         }
         body.m_motionId.m_value = 0x7fffffff;
         addBodyToMotion(bodyId, motionId, 0);
@@ -403,7 +403,7 @@ void hknpWorld::setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildC
 
         if (body.isAddedToWorld())
         {
-            m_broadPhase->updateBodyLayers(&bodyId, 1);
+            m_broadPhase->markBodiesDirty(&bodyId, 1);
             if (!wasInactive)
             {
                 unregisterBodyAtActiveList(&body);

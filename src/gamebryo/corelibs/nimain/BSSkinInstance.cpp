@@ -2278,7 +2278,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual void RegisterStreamables(void* value); // 0xe8
+    virtual bool RegisterStreamables(void* value); // 0xe8
 };
 
 // Reasoned: functor; applies the value to the target if any; continues.

@@ -58,7 +58,7 @@ public:
   virtual void Shutdown();
   virtual void GetGameSound();
   virtual void ReleaseGameSound();
-  virtual const BSFixedString &GetSystemName() const;
+  virtual const BSFixedString &GetName() const;
 };
 template <class T> struct IBSTCreator {
   virtual ~IBSTCreator();
@@ -281,7 +281,7 @@ void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
   if (TestFlag(2)) {
     if (pAudio) {
       const IBSTCreator<BSAudio> *creator =
-          AudioFactories::QInstance().GetFactory(pAudio->GetSystemName());
+          AudioFactories::QInstance().GetFactory(pAudio->GetName());
       if (creator)
         creator->Destroy(pAudio);
     }

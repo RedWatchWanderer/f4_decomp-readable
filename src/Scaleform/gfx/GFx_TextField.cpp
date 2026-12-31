@@ -14,6 +14,7 @@
 #include "types/Scaleform_GFx_StateBag.h"
 #include "types/Scaleform_GFx_Translator.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_Text_EditorKitBase.h"
 
 // @f4 0x14228e6b0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -1908,7 +1909,7 @@ struct ASStringNode
 
 struct CSSHolderBase
 {
-    virtual void* vf0(int);
+    virtual ~CSSHolderBase();
 };
 
 struct Object6
@@ -1962,7 +1963,7 @@ void Scaleform_GFx_TextField_dtor(TextField* apArg1)
         {
             CSSHolderBase* value14 = apArg1->m108;
             (&apArg1->m110)[0] = 0;
-            value14->vf0(1);
+            delete value14;
         }
         (&apArg1->m108)[0] = 0;
     }
@@ -2121,7 +2122,7 @@ struct Object
 
 struct CSSHolderBase
 {
-    virtual void vf0(int);
+    virtual ~CSSHolderBase();
 };
 
 
@@ -2135,7 +2136,7 @@ void* Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign(Ob
             {
                 CSSHolderBase* value = apArg1->m0;
                 apArg1->m8 = 0;
-                value->vf0(1);
+                delete value;
             }
         }
         apArg1->m0 = (CSSHolderBase*)p;
@@ -3230,7 +3231,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Object2
@@ -3254,8 +3255,8 @@ void* Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 // src: PC_PDB_2019 0x142291120 (Scaleform::GFx::TextField::ShadowParams scalar deleting destructor)
 void* ShadowParams_ScalarDeletingDestructor(Object2* self, int flags)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(self->m28);
-    Scaleform_Memory_pGlobalHeap->vf12(self->m10);
+    Scaleform_Memory_pGlobalHeap->Free(self->m28);
+    Scaleform_Memory_pGlobalHeap->Free(self->m10);
     void* value3 = self->m8;
     if (--self->m8->m18 == 0)
     {
@@ -3263,7 +3264,7 @@ void* ShadowParams_ScalarDeletingDestructor(Object2* self, int flags)
     }
     if ((flags & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     }
     return self;
 }
@@ -6047,7 +6048,7 @@ struct EditorKit
     virtual void unk20() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual CompositionString* unk38() = 0;
+    virtual CompositionString* GetCompositionString() = 0;
 };
 
 struct DocView
@@ -6122,7 +6123,7 @@ void Scaleform_RefCountImpl_Release(void*);
 void* TextField::GetCompositionString()
 {
     EditorKit* service = unkE0->unkD8;
-    CompositionString* result = service->unk38();
+    CompositionString* result = service->GetCompositionString();
     if (result) {
         Scaleform_RefCountImpl_AddRef(result);
         void* value = result->GetText();
@@ -6272,7 +6273,7 @@ struct EditorKit {
     virtual void unk20() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual CompositionString* unk38() = 0;
+    virtual CompositionString* GetCompositionString() = 0;
 };
 
 struct CompositionString {
@@ -6287,7 +6288,7 @@ int64_t TextField::GetCompositionStringPosition()
     DocView* middle = pDocument;
     EditorKit* iface = middle->target;
     if (iface != 0) {
-        CompositionString* object = iface->unk38();
+        CompositionString* object = iface->GetCompositionString();
         if (object != 0) {
             Scaleform_RefCountImpl_AddRef((Result*)object);
             int64_t value = object->GetPosition();
@@ -8676,7 +8677,7 @@ bool Scaleform_GFx_TextField_IsTabable(const TextField* self)
         void* editorKit = self->pDocument->pEditorKit;
         bool readOnly;
         if (editorKit != nullptr)
-            readOnly = ((BoolCall)(*(void***)editorKit)[2])(editorKit);
+            readOnly = ((Scaleform::Render::Text::EditorKitBase *)editorKit)->IsReadOnly();
         else
             readOnly = ((unsigned char)(self->pDef->Flags >> 3) & 1) != 0;
 

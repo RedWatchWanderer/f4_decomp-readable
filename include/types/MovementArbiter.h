@@ -31,8 +31,8 @@ public:
     virtual void UnregisterWithController();
     virtual void SaveGame(BSPathingStreamWrite &) const;
     virtual void LoadGame(BSPathingStreamRead &);
-    virtual void AddAgent();
-    virtual void RemoveAgent();
+    virtual bool AddAgent(void *);   // const BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> &
+    virtual bool RemoveAgent(void *);   // const BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> &
     virtual void RemoveAllAgents();
     static void RegisterSaveType(unsigned char, const BSFixedString &);
     static bool GetTypeFromSaveType(unsigned char, BSFixedString &);

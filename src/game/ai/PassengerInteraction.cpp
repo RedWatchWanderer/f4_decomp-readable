@@ -1833,7 +1833,7 @@ int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** asp
 // @f4 0x1409c6f00  game/ai/PassengerInteraction.h:53
 struct Obj {
     long refCount;
-    virtual void Destroy(int flag);
+    virtual ~Obj();
     virtual void v1();
     virtual void v2();
     virtual int QInteractMethod();
@@ -1870,7 +1870,7 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
     Obj* r = p->ptr;
     if (r) {
         if (_InterlockedDecrement(&r->refCount) == 0) {
-            r->Destroy(1);
+            delete r;
         }
     }
     return result;

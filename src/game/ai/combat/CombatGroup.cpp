@@ -83,7 +83,6 @@
 #include "enums/ACTOR_COMBAT_STATE.h"
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
-#include "types/CombatCluster.h"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -3516,7 +3515,7 @@ namespace ns_CombatGroup_FindTargetNearLocation {
 class NiRefObject {
 public:
     virtual ~NiRefObject() throw();
-    virtual void DecRef() throw();
+    virtual void DeleteThis() throw();
     volatile long m_uiRefCount;
 };
 
@@ -3525,7 +3524,7 @@ static inline void releaseActor(Actor* p) throw()
     NiRefObject* rc = (NiRefObject*)((char*)p + 0x20);
     long old = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1);
     if (((old - 1) & 0x3ff) == 0)
-        rc->DecRef();
+        rc->DeleteThis();
 }
 
 static inline void releaseActorReturn(Actor* p) throw()
@@ -3535,7 +3534,7 @@ static inline void releaseActorReturn(Actor* p) throw()
     count = _InterlockedExchangeAdd(&rc->m_uiRefCount, count);
     count -= 1;
     if ((count & 0x3ff) == 0)
-        rc->DecRef();
+        rc->DeleteThis();
 }
 
 template <class T>
@@ -3623,7 +3622,7 @@ Actor* CombatGroup::FindTargetNearLocation(BGSWorldLocation const& arWorldLoc,
                 long count = -1;
                 count = _InterlockedExchangeAdd(&rc->m_uiRefCount, count) - 1;
                 if ((count & 0x3ff) == 0)
-                    rc->DecRef();
+                    rc->DeleteThis();
                 return sptarget;
             }
         }
@@ -4851,7 +4850,7 @@ struct UnkArray : BSTArrayHeapAllocator
 class BSPathingLOSGridMap
 {
 public:
-    virtual void DeleteThis(int32_t flag);
+    virtual ~BSPathingLOSGridMap();
 
     uint64_t unk08; // 08
     uint64_t unk10; // 10
@@ -4936,7 +4935,7 @@ void CombatGroup::ClearSearch()
     {
         spPathingLOSGridMap = 0;
         if (_InterlockedDecrement(&owner->refCount) == 0)
-            owner->DeleteThis(1);
+            delete owner;
     }
 
     FloatBits speed;
@@ -16391,8 +16390,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_CombatCluster_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatCluster*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

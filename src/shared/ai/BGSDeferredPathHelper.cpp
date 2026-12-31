@@ -121,7 +121,7 @@ void MemoryManager_Deallocate(void*,void*,bool);
 void BSPathingSolution_dtor(void* request);
 
 struct BSPathingRequest {
-    virtual void unk00(uint32_t flags);
+    virtual ~BSPathingRequest();
     uint32_t uiRefCount;
 };
 
@@ -151,7 +151,7 @@ void Actor_SetPathfindingRequestAndPath(void* target, BSPathingRequest** slot, R
 static inline void ReleaseRef(BSPathingRequest* ref)
 {
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&ref->uiRefCount)) == 0)
-        ref->unk00(1);
+        delete ref;
 }
 
 bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
@@ -174,7 +174,7 @@ bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
                 {
                     spRequest = nullptr;
                     if (_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)) == 0)
-                        old->unk00(1);
+                        delete old;
                 }
                 bWaitingForPathResult = 0;
                 bresult = true;
@@ -1205,7 +1205,7 @@ RefPtr* BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPa
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper {
 struct BSPathingRequest
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -1226,7 +1226,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointer
         if (oldPointer != NULL)
         {
             if (_InterlockedDecrement(&oldPointer->uiRefCount) == 0)
-                oldPointer->unknown000(1);
+                delete oldPointer;
         }
     }
     return target;
@@ -1237,7 +1237,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointer
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2 {
 struct BSPathingRequest
 {
-    virtual void unknown000(int mode) = 0;
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -1255,7 +1255,7 @@ PointerHolder* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerI
             _InterlockedIncrement(&apRhs->uiRefCount);
         holder->value = apRhs;
         if (oldValue != NULL && _InterlockedDecrement(&oldValue->uiRefCount) == 0)
-            oldValue->unknown000(1);
+            delete oldValue;
     }
     return holder;
 }

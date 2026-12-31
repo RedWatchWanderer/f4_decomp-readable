@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/BSFadeNode.h"
-#include "types/BSShaderProperty.h"
+#include "NiRefObject.h"
 
 // @f4 0x1428bde10  bsshader/BSMultiIndexTriShape.cpp:40
 namespace ns_BSMultiIndexTriShape_CopyMembers {
@@ -66,7 +66,7 @@ uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
     t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0);
     if ((t0 != (uint64_t)0)) {
         *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0) = (uint64_t)0;
-        ((BSShaderProperty *)t0)->DecRefCount();
+        ((NiRefObject *)t0)->DecRefCount();
     }
     *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x158) = (uint8_t)0x7;
     return self;
@@ -219,7 +219,7 @@ struct BSLightingShaderProperty
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
-    virtual void* SetupGeometry(void*);
+    virtual void* vf42(void*);
     int m8; // +0x8
     uint8_t padc[0x4c];
     Object6* m58; // +0x58
@@ -322,7 +322,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                 }
                 value12 = value11;
             }
-            pcloneprop->SetupGeometry(this);
+            pcloneprop->vf42(this);
             if (spAdditionalShaderProperty != (void*)pcloneprop)
             {
                 Object9* value14 = spAdditionalShaderProperty;

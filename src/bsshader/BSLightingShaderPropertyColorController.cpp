@@ -6,7 +6,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
-#include "types/NiInterpolator.h"
+#include "NiRefObject.h"
 
 // @f4 0x1428c54b0  bsshader/BSLightingShaderPropertyColorController.cpp:23
 namespace ns_BSLightingShaderPropertyColorController_CreateClone {
@@ -582,7 +582,7 @@ static inline void HeapFree(void* ptr) {
 void* BSLightingShaderPropertyColorController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[9]);
     if (ref != nullptr) {
-        reinterpret_cast<NiInterpolator*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     NiTimeController_dtor(self);
     if (flags & 1) {

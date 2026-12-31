@@ -56,6 +56,7 @@
 #include "types/BSRayCastPath.h"
 #include "enums/BSContainer.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -240,7 +241,7 @@ int CombatPathBuilder_lambda_1d2006d3_operator_call(unsigned char** owner, unsig
 // @f4 0x1411e2b00  game/ai/combat/CombatPathBuilder.cpp:53
 namespace ns_CombatRayCastPath_BuildPath_BSPathingLocation {
 struct BSPathingRequest {
-    virtual void Destroy(int) = 0;
+    virtual ~BSPathingRequest();
     long uiRefCount; // +0x8
 };
 
@@ -251,7 +252,7 @@ static inline void Release(BSPathingRequest* p)
         long n = _InterlockedDecrement(&p->uiRefCount);
         if (n == 0)
         {
-            p->Destroy(1);
+            delete p;
         }
     }
 }
@@ -343,7 +344,7 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         {
             if (_InterlockedDecrement(&oldRequest->uiRefCount) == 0)
             {
-                oldRequest->Destroy(1);
+                delete oldRequest;
             }
         }
         BSTArray_CopyTo_BSPathingNode_BSScrapArrayAllocator_CombatPathBuilder(&nodeArray, &PathNodeArray);
@@ -387,7 +388,7 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         {
             if (_InterlockedDecrement(&oldPtr->uiRefCount) == 0)
             {
-                oldPtr->Destroy(1);
+                delete oldPtr;
             }
         }
         CombatRayCastPath_BuildPath_BSRayCastPathRequest(this, &rayCastRequest);
@@ -405,7 +406,7 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         {
             if (_InterlockedDecrement(&lastPtr->uiRefCount) == 0)
             {
-                lastPtr->Destroy(1);
+                delete lastPtr;
             }
         }
     }
@@ -2019,7 +2020,7 @@ bool CombatPathBuilder_CreateSearch(CombatPathBuilder* self)
                 self->spSearch = request;
 
                 if (old != NULL && _InterlockedDecrement(&old->refCount) == 0)
-                    reinterpret_cast<void (*)(void*, uint32_t)>(old->vtable[0])(old, 1);
+                    delete reinterpret_cast<CombatNavmeshSearch*>(old);
             }
 
             reinterpret_cast<void (*)(void*, ScrapAllocator*)>(
@@ -4162,7 +4163,7 @@ struct Object2
 
 struct BSPathingDoor
 {
-    virtual void* vf0(int);
+    virtual ~BSPathingDoor();
     int uiRefCount;
 };
 
@@ -4218,7 +4219,7 @@ int BSTArray_Add_BSVirtualPathingNode_BSPathingDoor(Object* apArg1, void* aP0, O
     {
         if (_InterlockedDecrement((long*)&value7->uiRefCount) == 0)
         {
-            value7->vf0(1);
+            delete value7;
         }
     }
     return result;
@@ -6757,7 +6758,7 @@ BSRayCastPath::~BSRayCastPath() throw()
 namespace ns_BSRayCastPathRequest_dtor {
 class BSPathingRequest {
 public:
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -6767,7 +6768,7 @@ struct StoredVirtualReference {
     {
         BSPathingRequest* v = value;
         if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
-            v->Destroy(1);
+            delete v;
     }
 };
 
@@ -6839,7 +6840,7 @@ CombatNavmeshSearch** BSTSmartPointer_operator_assign_CombatNavmeshSearch(Combat
 namespace ns_BSTSmartPointer_operator_assign_CombatPathBuilder {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;  // 08
 };
 
@@ -6864,7 +6865,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_CombatPathBuilder(co
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -6900,8 +6901,7 @@ extern "C" Cls* BSPathingNode_operator_assign(Cls* self, Cls* other)
         self->ptr30 = rax;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&rcx->refCount) == 0) {
-                void** vtbl = rcx->vtable;
-                reinterpret_cast<void(*)(RefCounted*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<MovementMessage*>(rcx);
             }
         }
     }

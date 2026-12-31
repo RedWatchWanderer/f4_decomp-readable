@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x141336620  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:265
 namespace ns_GameScript_MenuEventHandler_ctor {
@@ -99,7 +100,7 @@ MenuEventHandler::MenuEventHandler() {
         pVM.value = next;
         if (current) {
             if (_InterlockedDecrement(&current->refCount) == 0)
-                reinterpret_cast<void (*)(RefBase*, unsigned int)>(current->vtable[0])(current, 1);
+                delete reinterpret_cast<BSScript::IVirtualMachine*>(current);
         }
     }
 }

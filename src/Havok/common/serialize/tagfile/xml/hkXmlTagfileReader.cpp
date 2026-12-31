@@ -1864,7 +1864,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1918,7 +1918,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -2219,7 +2219,7 @@ void ReferenceInfo_operator_delete(void* p)
 namespace ns_hkDataObject_operator_assign {
 struct hkDataRefCounted
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~hkDataRefCounted();
 
     uint16_t weakCount;
     uint32_t m_count;
@@ -2244,7 +2244,7 @@ void hkDataObject_operator_assign(Handle* dest, Handle* o)
     {
         previous->weakCount += (uint16_t)0xffff;
         if (--previous->m_count == 0)
-            previous->unk00(1);
+            delete previous;
     }
 
     dest->ptr = o->ptr;
@@ -2309,7 +2309,7 @@ extern "C" void ReferenceInfo_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -2321,7 +2321,7 @@ void* target(void* self, uint32_t flags) {
     ReferenceInfo_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x28);
+        tls->alloc58->blockFree(self, 0x28);
     }
     return self;
 }
@@ -2799,7 +2799,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -2853,7 +2853,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;

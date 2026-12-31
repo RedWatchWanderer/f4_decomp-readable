@@ -3813,7 +3813,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void* WriteImpl(const Block* block);
+    virtual void* Slot04(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4. Name unknown.
@@ -3821,7 +3821,7 @@ void* WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* ar
 {
     Block tempVector;
     memcpy_s(&tempVector, 16, arSavedHavokVectorDataC, 16);
-    return arWriteTo->WriteImpl(&tempVector);
+    return arWriteTo->Slot04(&tempVector);
 }
 }   // namespace ns_WriteSavedHavokVectorData
 
@@ -3841,7 +3841,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void ReadImpl(Block* block);
+    virtual bool ReadImpl(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 5 into a local block and copies it out. Name unknown.
@@ -3867,7 +3867,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void* WriteImpl(const Block* block);
+    virtual void* Slot03(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3. Name unknown.
@@ -3875,7 +3875,7 @@ void* WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void
 {
     Block tempQuaternion;
     memcpy_s(&tempQuaternion, 16, arSavedHavokQuaternionDataC, 16);
-    return arWriteTo->WriteImpl(&tempQuaternion);
+    return arWriteTo->Slot03(&tempQuaternion);
 }
 }   // namespace ns_WriteSavedHavokQuaternionData
 
@@ -3894,7 +3894,7 @@ public:
     virtual void DoGetVersion();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void ReadImpl(Block* block);
+    virtual bool ReadImpl(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 4 into a local block and copies it out. Name unknown.
@@ -3919,7 +3919,7 @@ class IAnimationStreamWrite {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void* WriteImpl(const Block* block);
+    virtual void* Slot02(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2. Name unknown.
@@ -3927,7 +3927,7 @@ void* WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const voi
 {
     Block tempTransf;
     memcpy_s(&tempTransf, 48, arSavedHavokQsTransformDataC, 48);
-    return arWriteTo->WriteImpl(&tempTransf);
+    return arWriteTo->Slot02(&tempTransf);
 }
 }   // namespace ns_WriteSavedHavokQsTransformData
 
@@ -3945,7 +3945,7 @@ public:
     virtual void Slot00();
     virtual void DoGetVersion();
     virtual void Slot02();
-    virtual void ReadImpl(Block* block);
+    virtual bool ReadImpl(Block* block);
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 3 into a local block and copies it out. Name unknown.
@@ -15191,7 +15191,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -15229,7 +15229,7 @@ static inline void Release(hkaSkeleton* q)
             desired = old ^ (((old - 1) ^ old) & 0xffff);
         } while (_InterlockedCompareExchange(&q->state, desired, old) != old);
         if ((desired & 0xffff) == 0)
-            q->Destroy();
+            q->deleteThisReferencedObject();
     }
 }
 struct Ref

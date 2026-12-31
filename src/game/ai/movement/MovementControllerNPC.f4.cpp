@@ -385,7 +385,7 @@ public:
     virtual void SetAnimationDriven();   // 01
     virtual void SetMotionDriven();      // 02
     virtual void SetAnimationDrivenAllowRotation();                // 03
-    virtual bool IsMotionDriven();       // 04  reasoned: true for the motion-driven movement types
+    virtual bool GetMotionDriven();       // 04  reasoned: true for the motion-driven movement types
 };
 
 // src: PC_PDB_2019 (MovementControllerNPC: MovementControllerAI at 0, interfaces from 0x120)
@@ -406,7 +406,7 @@ void MovementControllerNPC::SetFlying(bool abFlying)
     if (abFlying != bFlying)
     {
         bFlying = abFlying;
-        if (MotionDrivenControl.IsMotionDriven())
+        if (MotionDrivenControl.GetMotionDriven())
             MotionDrivenControl.SetMotionDriven();
     }
 }
@@ -1136,7 +1136,7 @@ public:
     virtual void Unk28();
     virtual void Unk30();
     virtual void Unk38();
-    virtual void DoRead(bool* value);
+    virtual bool DoRead(bool* value);
 };
 
 void MovementArbiter_GetTypeFromSaveType(bool value, BSFixedString* string);

@@ -11,32 +11,32 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_26 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_50 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_5e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_76 {
 public:

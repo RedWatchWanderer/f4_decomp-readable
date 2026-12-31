@@ -36,17 +36,17 @@ extern "C" void BSPathingSearchAreaRestrictions_Write(const BSPathingSearchAreaR
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_26 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_33 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_4a {
 public:

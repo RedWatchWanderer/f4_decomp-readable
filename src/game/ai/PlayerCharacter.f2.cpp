@@ -41,6 +41,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSEntryPoint.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x140e9ea70  game/ai/PlayerCharacter.cpp:14029
 namespace ns_PlayerCharacter_UpdateISM {
@@ -125,8 +126,7 @@ struct Cls {
 extern "C" bool PlayerCharacter_UpdateLevel(Cls* self)
 {
     void* obj = BSTSingletonImplicit_ActorValue_QInstance();
-    void** vtbl = *reinterpret_cast<void***>(&self->unk58);
-    float f = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(&self->unk58, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xd0));
+    float f = reinterpret_cast<ActorValueOwner*>(&self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xd0)));
     uint16_t idx = Actor_GetLevel(self);
     float limit = GamePlayFormulas_GetRequiredExperiencePoints(static_cast<uint32_t>(idx) + 1);
     bool result = f >= limit;
@@ -134,8 +134,7 @@ extern "C" bool PlayerCharacter_UpdateLevel(Cls* self)
         for (;;) {
             PlayerCharacter_BeginLevelUp(self);
             void* obj2 = BSTSingletonImplicit_ActorValue_QInstance();
-            void** vtbl2 = *reinterpret_cast<void***>(&self->unk58);
-            float f2 = reinterpret_cast<float(*)(void*, void*)>(vtbl2[1])(&self->unk58, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj2) + 0xd0));
+            float f2 = reinterpret_cast<ActorValueOwner*>(&self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj2) + 0xd0)));
             uint16_t idx2 = Actor_GetLevel(self);
             float limit2 = GamePlayFormulas_GetRequiredExperiencePoints(static_cast<uint32_t>(idx2) + 1);
             if (f2 < limit2) {

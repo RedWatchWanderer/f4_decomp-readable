@@ -1382,7 +1382,7 @@ struct BSShaderAccumulator
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual void RegisterObject(void* task);
+    virtual bool RegisterObject(void* task);
 };
 
 extern BSShaderAccumulator* BSMTAManager_pAccumulator;

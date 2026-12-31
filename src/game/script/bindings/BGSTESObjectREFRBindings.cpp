@@ -4319,7 +4319,7 @@ public:
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void AddChange(unsigned int flags);
+    virtual bool AddChange(unsigned int flags);
     char pad[0xf8];
     ExtraDataList* pExtraDataList;
 };
@@ -7837,14 +7837,14 @@ public:
     virtual void Unk57();
     virtual void Unk58();
     virtual void Unk59();
-    virtual void Log(void* msg, uint32_t stackId, int severity);
+    virtual void PostCachedErrorToLogger(void* msg, uint32_t stackId, int severity);
 };
 
 class Target
 {
 public:
     virtual void Unk00();
-    virtual float GetValue(void* arg);      // slot 1
+    virtual float GetActorValue(void* arg);      // slot 1
 };
 
 struct Actor
@@ -7872,15 +7872,15 @@ float GameScript_mem_ObjectReference_GetValue(IVirtualMachine* apVM, uint32_t au
     if (arg1)
     {
         if (!apSelf->IsBit11())
-            return apSelf->source.GetValue(arg1);
+            return apSelf->source.GetActorValue(arg1);
         Actor* form = apSelf->cFormType == 0x41 ? apSelf : 0;
         if (form)
-            return Actor_GetActorBase(form)->target.GetValue(arg1);
+            return Actor_GetActorBase(form)->target.GetActorValue(arg1);
     }
     else
     {
         BSScript::Internal::CachedErrorMessageImpl<const char*> message("Cannot GetValue with None ActorValue");
-        apVM->Log(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         BSFixedString_dtor(&message.text);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -9191,7 +9191,7 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct CachedErrorMessageBase {
@@ -9249,7 +9249,7 @@ void GameScript_mem_ObjectReference_ModValue(IVirtualMachine* apVM, unsigned int
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = &str_Cannot_ModValue_with_None_ActorValue;
         BSFixedString_ctor(&errorMessage.name);
-        apVM->LogError(&errorMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
     }
@@ -10391,9 +10391,7 @@ extern "C" void GameScript_mem_ObjectReference_RemoveKeyword(
         locals.error.vftable = (void*)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         locals.error.text = str_Cannot_remove_a_None_keyword;
         BSFixedString_ctor(&locals.errorString);
-        void** vmVtable = *(void***)apVM;
-        ((void(__fastcall*)(void*, const void*, unsigned int, unsigned int))vmVtable[60])(
-            apVM, &locals.error, auiStackID, 2);
+        ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)&locals.error, auiStackID, (BSScript::ErrorLogger::Severity)2);
         BSFixedString_dtor(&locals.errorString);
         BSScript_ICachedErrorMessage_dtor(&locals.error);
     }
@@ -10782,7 +10780,7 @@ void GameScript_mem_ObjectReference_SayCustom(ScriptLog* apVM, uint32_t auiStack
 namespace ns_GameScript_mem_ObjectReference_SendStealAlarm {
 struct TBO_InstanceData
 {
-    virtual void release(int);
+    virtual ~TBO_InstanceData();
     uint32_t uiRefCount;
 };
 
@@ -10821,7 +10819,7 @@ void GameScript_mem_ObjectReference_SendStealAlarm(void* apVM, unsigned int auiS
     {
         if (_InterlockedDecrement((long*)&object->uiRefCount) == 0)
         {
-            object->release(1);
+            delete object;
         }
     }
 }
@@ -12457,8 +12455,7 @@ assignment:
 void GameScript_BindTESObjectREFRTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x40, "ObjectReference");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x40, "ObjectReference");
 }
 
 // @f4 0x141416250  game/script/bindings/BGSTESObjectREFRBindings.cpp:9304
@@ -14323,8 +14320,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -14659,8 +14655,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 

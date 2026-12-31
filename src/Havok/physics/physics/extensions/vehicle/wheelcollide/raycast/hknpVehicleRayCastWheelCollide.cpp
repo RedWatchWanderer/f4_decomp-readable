@@ -19,6 +19,7 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpDeactivationState.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpShapeTagCodec.h"
 
 // @f4 0x141f9d2e0  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:34
 struct Object;
@@ -1736,7 +1737,6 @@ struct hkl_ReadCheck
 	~hkl_ReadCheck() throw() { m_check->releaseReadAccess(); }
 };
 
-typedef void (*hkl_CodecFn)(hknpShapeTagCodec*, int, const hknpBody*, const hknpShape*, hknpQueryFilterData*);
 
 // src: PC_PDB_2019 0x141f9d5a0
 void hknpVehicleRayCastWheelCollide::castSingleWheel(const hknpVehicleInstance::WheelInfo& wheelInfo, hknpWorld* world, hknpCollisionQueryCollector* collector) const
@@ -1756,7 +1756,7 @@ void hknpVehicleRayCastWheelCollide::castSingleWheel(const hknpVehicleInstance::
 		hkl_ReadCheck rc(&world->m_threadSafetyCheck);
 		codec = world->m_shapeTagCodec;
 	}
-	(*(hkl_CodecFn**)codec)[4](codec, 1, 0, 0, &input.m_filterData);
+	((::hknpShapeTagCodec *)codec)->overrideInitialFilterData(1, nullptr, nullptr, (::hknpQueryFilterData *)&input.m_filterData);
 	world->castRay(input, collector);
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_castSingleWheel

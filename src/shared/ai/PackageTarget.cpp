@@ -1135,7 +1135,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     // src: reasoned name (slot 57, called on the owner when a target form is missing)
-    virtual void GetFormEditorIDLength();
+    virtual unsigned int GetFormEditorIDLength();
 
     static TESForm* GetFormByNumericID(uint32_t formID);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);

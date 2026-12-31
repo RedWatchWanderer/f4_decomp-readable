@@ -129,7 +129,7 @@ class StreamLog
 {
 public:
     virtual void unknown000();
-    virtual void unknown008(void* context, const char* format, va_list args);
+    virtual void LogMessageVarg(void* context, const char* format, va_list args);
 };
 
 struct LogContext
@@ -148,7 +148,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogWarning(StreamLog* object, co
     {
         LogContext context;
         context.unknown000 = 0x21000;
-        logger->unknown008(&context, format, args);
+        logger->LogMessageVarg(&context, format, args);
         va_end(args);
     }
 }
@@ -3830,8 +3830,7 @@ void HashSet::setRawCapacity(void* pheapAddr, UPInt newSize)
                 e->Clear();
             }
         }
-        void** vt2 = *(void***)Scaleform::Scaleform_Memory_pGlobalHeap;
-        ((void (__fastcall*)(void*, void*))vt2[0x60 / 8])(Scaleform::Scaleform_Memory_pGlobalHeap, pTable);
+        ((::Scaleform::MemoryHeap *)Scaleform::Scaleform_Memory_pGlobalHeap)->Free((void *)pTable);
     }
     pTable = newHash.pTable;
     newHash.pTable = 0;

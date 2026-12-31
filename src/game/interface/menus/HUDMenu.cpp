@@ -1718,7 +1718,7 @@ unsigned char PowerArmorGeometry::GetPowerArmorShouldBeVisible()
 namespace ns_PowerArmorGeometry_ShowPipboyPAGeometry {
 struct BSAnimationGraphManager
 {
-    virtual void Delete(uint32_t flags);
+    virtual ~BSAnimationGraphManager();
     volatile long references;
 };
 
@@ -1730,7 +1730,7 @@ struct ObjectReference
     {
         BSAnimationGraphManager* target = object;
         if (target && !_InterlockedDecrement(&target->references))
-            target->Delete(1);
+            delete target;
     }
 };
 
@@ -1905,7 +1905,7 @@ class BSAnimationGraphManager
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BSAnimationGraphManager();
 	volatile long u8;
 };
 
@@ -1918,7 +1918,7 @@ class Type6_0
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type6_0();
 	volatile long u8;
 };
 
@@ -1952,7 +1952,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	{
 	if (!_InterlockedDecrement(&v1->u8))
 	{
-	v1->V0(1);
+	delete v1;
 	}
 	}
 	BSAnimationGraphManager* v2 = spplayerManager.p0;
@@ -1960,7 +1960,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	{
 	if (!_InterlockedDecrement(&v2->u8))
 	{
-	v2->V0(1);
+	delete v2;
 	}
 	}
 }
@@ -3641,7 +3641,7 @@ namespace PowerArmorHUDUtils { void UpdateModStatusIndicator(); }
 
 struct Actor {
     virtual void vt00();
-    virtual float GetVariable(const BSFixedString& arName);
+    virtual float GetActorValue(const BSFixedString& arName);
 };
 
 struct LampHolder {
@@ -3691,7 +3691,7 @@ extern float fPowerArmorCriticalDamagePercent_uValue_str;
 void PowerArmorHUDUtils::UpdateModStatusIndicator()
 {
     for (uint32_t i = 0; i < 6; i++) {
-        float percent = pPlayer_2->sub.GetVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameLamp);
+        float percent = pPlayer_2->sub.GetActorValue(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameLamp);
         bool bValid = percent >= 0.0f && !(percent > 100.0f);
 
         float flamp = 0.0f;
@@ -9334,7 +9334,7 @@ extern "C" BSTOptional_HUDDirectionalHitIndicatorDataArray_operator_assign_Struc
 
 // @f4 0x1412838d0  VC/Memory:1381
 struct Base {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~Base();
 };
 
 struct Ptr {
@@ -9351,7 +9351,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
         Base* cur = p;
         if (np != cur) {
             if (cur) {
-                cur->ScalarDtor(1);
+                delete cur;
             }
             p = np;
         }

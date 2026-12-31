@@ -1319,7 +1319,7 @@ struct InstancedGeom
 struct BSTriShape
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -1347,7 +1347,7 @@ InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dto
         long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
         if (count0 == 0)
         {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

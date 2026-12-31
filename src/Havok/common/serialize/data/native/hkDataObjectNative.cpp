@@ -30,6 +30,7 @@
 #include "shared/hkDataClass.h"
 #include "shared/hkDataObject.h"
 #include "types/hkDataClassNative.h"
+#include "types/hkVtableClassRegistry.h"
 
 // @f4 0x1417d8c20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:959
 namespace ns_hkDataWorldNative_getContents {
@@ -924,7 +925,6 @@ hkDataArrayNative* hkDataArrayNative_ctor(hkDataArrayNative* apArg1, hkDataWorld
 
 // @f4 0x1417d94d0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:461
 namespace ns_hkDataObjectNative_ctor_hkDataObject_Handle {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint8_t hkDataObjectNative_vftable[];
 extern void hkClassAccessor_ctor_hkClass(uint64_t, uint64_t, uint64_t);
 
@@ -937,7 +937,7 @@ uint64_t * hkDataObjectNative_ctor(uint64_t *self,uint64_t *h,int64_t world)
   *self = reinterpret_cast<uint64_t>(hkDataObjectNative_vftable);
   value1 = h[1];
   if (value1 == 0) {
-    value1 = ((Callback2R)(*(uint64_t *)(**(int64_t * *)&((fields::hkDataWorldNative *)world)->m_vtable_m_pntr + 0x30)))((uint64_t)(*(int64_t * *)&((fields::hkDataWorldNative *)world)->m_vtable_m_pntr), (uint64_t)(*h));
+    value1 = (uint64_t)((hkVtableClassRegistry *)(*(int64_t * *)&((fields::hkDataWorldNative *)world)->m_vtable_m_pntr))->getClassFromVirtualInstance((const void *)*h);
   }
   hkClassAccessor_ctor_hkClass((uint64_t)(self + 2), (uint64_t)(*h), (uint64_t)(value1));
   self[4] = world;
@@ -995,7 +995,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -1020,7 +1020,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1033,7 +1033,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -1058,7 +1058,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -1164,7 +1164,7 @@ extern "C" void* hkDataRefCounted_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1178,7 +1178,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x50 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1193,7 +1193,7 @@ extern "C" void* hkDataRefCounted_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1207,7 +1207,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x20 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1226,7 +1226,7 @@ class hkMemoryAllocator {
 public:
     virtual void Method0();
     virtual void blockAlloc();
-    virtual void Free(void* p, unsigned int size);
+    virtual void blockFree(void* p, unsigned int size);
 };
 
 class MemoryRouter {
@@ -1250,7 +1250,7 @@ void* hkDataObjectNative_scalar_deleting_dtor(hkDataObjectNative* self, unsigned
         if (stored != 0xffff)
             size = stored;
         MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->m_allocator->Free(self, static_cast<unsigned int>(size));
+        router->m_allocator->blockFree(self, static_cast<unsigned int>(size));
     }
     return self;
 }
@@ -1265,7 +1265,7 @@ extern "C" void hkDataWorldNative_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1279,7 +1279,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x168 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -3185,7 +3185,6 @@ uint32_t hkDataObjectNative_isSet(hkDataObjectNative* source, void* handle)
 
 // @f4 0x1417daf60  Havok/common/serialize/data/native/hkDataObjectNative.cpp:61
 namespace ns_hkDataClassNative_isSuperClass {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,int64_t *k)
@@ -3200,10 +3199,10 @@ uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,i
       return argument2;
     }
     value2 = (uint64_t)((hkDataClassNative *)argument1)->getName();
-    value3 = ((Callback1R)(*(uint64_t *)(*k + 0x10)))((uint64_t)(k));
+    value3 = (uint64_t)((hkDataClassImpl *)k)->getName();
     strCmp = (int)hkString_strCmp((uint64_t)(value3), (uint64_t)(value2));
     if (strCmp == 0) break;
-    k = (int64_t *)((Callback1R)(*(uint64_t *)(*k + 0x20)))((uint64_t)(k));
+    k = (int64_t *)((hkDataClassImpl *)k)->getParent();
   }
   *argument2 = 1;
   return argument2;

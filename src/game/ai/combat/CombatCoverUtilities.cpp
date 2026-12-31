@@ -104,7 +104,6 @@
 #include "enums/COMBAT_STANCE.h"
 #include "enums/COVER_TYPE.h"
 #include "types/CombatAnimation.h"
-#include "types/CombatPathingSearchArea.h"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -2115,8 +2114,7 @@ void CombatCoverSearch::SetSearchArea(CombatPathingSearchArea* apSearchArea)
 
     if (oldPtr)
     {
-        if (_InterlockedDecrement(&oldPtr->refCount) == 0)
-            ((::CombatPathingSearchArea *)oldPtr)->DeleteThis();
+        ((NiRefObject *)oldPtr)->DecRefCount();
     }
 }
 }   // namespace ns_CombatCoverSearch_SetSearchArea
@@ -7764,7 +7762,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard;
@@ -7781,7 +7779,7 @@ void WriteCombatPathingGoalPolicyFindCoverType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFindCover", nullptr, nullptr);
         CombatPathingGoalPolicyFindCover_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFindCover_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFindCover_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover
 
@@ -8587,7 +8585,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual bool DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -8597,7 +8595,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_5b {
 public:
@@ -8606,7 +8604,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -8621,7 +8619,7 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t self, uint64_t arR
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<BSPathingStreamRead*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(self)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -8629,15 +8627,15 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t self, uint64_t arR
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
+        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
         const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
-        reinterpret_cast<DispatchInterface_5b*>(self)->Invoke(arRetVal + 0x10);
+        reinterpret_cast<DispatchInterface_5b*>(self)->DoRead(arRetVal + 0x10);
         return 1;
     }
     *reinterpret_cast<uint64_t*>(arRetVal) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(self)->Invoke(arRetVal + 0x10);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(self)->DoRead(arRetVal + 0x10);
     return 1;
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshEdgeHandle
@@ -8658,7 +8656,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual bool DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -8668,7 +8666,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class BSNavmeshInfoMap {
 public:
@@ -8683,7 +8681,7 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, uint64_t arRe
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<BSPathingStreamRead*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<BSPathingStreamRead*>(self)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -8691,12 +8689,12 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, uint64_t arRe
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
-        reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
+        reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
         return 1;
     }
     *reinterpret_cast<uint64_t*>(arRetVal) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshTriHandle
@@ -9304,12 +9302,12 @@ public:
     virtual void Slot03() throw();
     virtual void Slot04() throw();
     virtual void Slot05() throw();
-    virtual void DoWrite(uint16_t value) throw();
+    virtual bool DoWrite(uint16_t value) throw();
     virtual void Slot07() throw();
     virtual void Slot08() throw();
     virtual void Slot09() throw();
     virtual void Slot10() throw();
-    virtual void DoWriteNumericID(uint32_t value) throw();
+    virtual bool DoWriteNumericID(uint32_t value) throw();
 };
 
 
@@ -17538,14 +17536,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
@@ -17581,14 +17579,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindCover(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindCover
 
@@ -19243,7 +19241,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -19259,7 +19257,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }
@@ -19616,7 +19614,7 @@ struct CombatPathingRequest
     virtual bool UpdateRequest();
     virtual bool SetupSearch();
     virtual bool StartSearch();
-    virtual bool Check(void* owner);
+    virtual bool FinishSearch(void* owner);
 };
 
 struct State
@@ -19629,7 +19627,7 @@ struct State
 
 void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(State* self)
 {
-    if (!self->handler->Check(self))
+    if (!self->handler->FinishSearch(self))
         self->status = 2;
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel

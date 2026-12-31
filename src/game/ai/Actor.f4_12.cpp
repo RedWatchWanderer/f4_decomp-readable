@@ -116,12 +116,12 @@ struct SubObj {
 
 struct ActorValueOwnerSub {
     virtual void Slot00();
-    virtual float GetValue(void* av);
+    virtual float GetActorValue(void* av);
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Slot28();
-    virtual void ModValue(int mod, void* av, float val);
+    virtual void ModActorValue(int mod, void* av, float val);
 };
 
 class MovementControllerNPC;
@@ -630,7 +630,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     a->pRace = a->pBaseForm->pRace;
     ActorValueSingleton* av = BSTSingletonImplicit_ActorValue_QInstance();
     ActorValueOwnerSub* avo = &a->actorValueOwner;
-    if (avo->GetValue(av->pAV_108) > zero)
+    if (avo->GetActorValue(av->pAV_108) > zero)
         a->magicTargetFlags |= 2;
     ActorUtils_CalculateDamageTypeResistances(a);
     if (!(bool)((pSaveLoadGame->uiFlags >> 1) & 1) && !obj)
@@ -708,7 +708,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (CombatFormulas_IsConditionCrippled(a, BSTSingletonImplicit_ActorValue_QInstance()->pAV_C8)) {
             ActorValueSingleton* av2 = BSTSingletonImplicit_ActorValue_QInstance();
             ActorValueOwnerSub* owner = &a->actorValueOwner;
-            owner->ModValue(1, av2->pAV_2B0, real_42960000);
+            owner->ModActorValue(1, av2->pAV_2B0, real_42960000);
         }
     }
 }

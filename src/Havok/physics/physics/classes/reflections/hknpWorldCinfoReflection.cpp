@@ -37,7 +37,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void blockAlloc();
-    virtual void submit(void* task, uint32_t flags) = 0;
+    virtual void blockFree(void* task, uint32_t flags) = 0;
 };
 
 void hknpWorldCinfo_operator_delete(void* p)
@@ -48,7 +48,7 @@ void hknpWorldCinfo_operator_delete(void* p)
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
     TaskContext* context = (TaskContext*)tls;
     hkMemoryAllocator* dispatcher = (hkMemoryAllocator*)context->dispatcher;
-    dispatcher->submit(p, 0x100);
+    dispatcher->blockFree(p, 0x100);
 }
 }   // namespace ns_hknpWorldCinfo_operator_delete
 
@@ -61,7 +61,7 @@ extern "C" void hknpWorldCinfo_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -73,7 +73,7 @@ void* target(void* self, uint32_t flags) {
     hknpWorldCinfo_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x100);
+        tls->alloc58->blockFree(self, 0x100);
     }
     return self;
 }

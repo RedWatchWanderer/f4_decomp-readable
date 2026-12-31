@@ -400,7 +400,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk32();
-    virtual TESObjectREFR* AsReference();  // src: reasoned name
+    virtual TESObjectREFR* IsReference();  // src: reasoned name
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
     virtual void Copy();
@@ -473,7 +473,7 @@ void SavedFormData::GetFormName(char* apName, uint32_t aiNameSize)
         strcpy_s(apName, aiNameSize, "UNLOADED");
         return;
     }
-    TESObjectREFR* pref = form->AsReference();
+    TESObjectREFR* pref = form->IsReference();
     strcpy_s(apName, aiNameSize,
              pref && pref->GetBaseFullName() ? pref->GetBaseFullName() : TESFullName::GetFullName(form));
     if (!strlen(apName)) {
@@ -583,7 +583,7 @@ struct Map
 
 struct BSFile
 {
-    virtual void unk00(uint32_t flags) = 0;
+    virtual ~BSFile();
 };
 
 // src: PC_PDB_2019 0x140cffc70
@@ -630,7 +630,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
 
     BSFile* released = statsMap.stats;
     if (released)
-        released->unk00(1);
+        delete released;
 
     statsMap.stats = 0;
     imp_ShellExecuteA(0, str_open, pfileName, 0, 0, 5);

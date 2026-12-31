@@ -10,6 +10,7 @@
 #include "types/BSInputEnableLayer.h"
 #include "enums/bnet_EventLogType.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "types/BSGameStreamUtility.h"
 
 // @f4 0x1412aa4c0  game/interface/MenuControls.cpp:191
 namespace ns_GFxConvertHandler_GetGFxKeyboardEvent {
@@ -522,39 +523,32 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
     uint8_t* v1;
     uint8_t* v2;
     uint8_t* instance;
-    uint64_t t1;
     uint64_t r2;
     uint8_t* quicksave;
-    uint64_t t4;
     uint64_t r5;
     uint64_t t6;
     bool savingAllowed;
     uint64_t t8;
     int32_t difficultyLevel;
     uint8_t* quickload;
-    uint64_t t11;
     uint64_t r12;
     uint64_t t13;
     bool loadingAllowed;
     uint8_t* quickload2;
-    uint64_t t16;
     uint64_t r17;
     uint64_t t18;
     bool loadingAllowed2;
     uint8_t* quickload3;
-    uint64_t t21;
     uint64_t r22;
     uint64_t t23;
     bool loadingAllowed3;
     if ((0.0f == ((fields::ButtonEvent *)apEvent)->fValue)) {
         if (!(0.0f > ((fields::ButtonEvent *)apEvent)->fHeldDownSecs)) {
             instance = BSGameStreamUtility_QInstance();
-            t1 = *(uint64_t*)(instance);
-            r2 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(instance);
+            r2 = ((BSGameStreamUtility *)instance)->doGetAllGameDataAvailable();
             if (((uint8_t)r2 != (uint8_t)0x0)) {
                 quicksave = UserEvents_QQuicksave();
-                t4 = *(uint64_t*)(apEvent);
-                r5 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x10))(apEvent);
+                r5 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
                 if ((*(uint64_t*)((uint8_t*)(uint8_t*)r5) == *(uint64_t*)(quicksave))) {
                     t6 = pSaveLoadManager;
                     savingAllowed = BGSSaveLoadManager_IsSavingAllowed((uint8_t*)t6);
@@ -567,8 +561,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                             v0 = quicksave;
                         } else {
                             quickload = UserEvents_QQuickload();
-                            t11 = *(uint64_t*)(apEvent);
-                            r12 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x10))(apEvent);
+                            r12 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
                             if ((*(uint64_t*)((uint8_t*)(uint8_t*)r12) == *(uint64_t*)(quickload))) {
                                 t13 = pSaveLoadManager;
                                 loadingAllowed = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t13);
@@ -581,8 +574,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                         v1 = v0;
                     } else {
                         quickload2 = UserEvents_QQuickload();
-                        t16 = *(uint64_t*)(apEvent);
-                        r17 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t16 + 0x10))(apEvent);
+                        r17 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
                         if ((*(uint64_t*)((uint8_t*)(uint8_t*)r17) == *(uint64_t*)(quickload2))) {
                             t18 = pSaveLoadManager;
                             loadingAllowed2 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t18);
@@ -595,8 +587,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                     v2 = v1;
                 } else {
                     quickload3 = UserEvents_QQuickload();
-                    t21 = *(uint64_t*)(apEvent);
-                    r22 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t21 + 0x10))(apEvent);
+                    r22 = (uint64_t)(&((ButtonEvent *)apEvent)->QUserEvent());
                     if ((*(uint64_t*)((uint8_t*)(uint8_t*)r22) == *(uint64_t*)(quickload3))) {
                         t23 = pSaveLoadManager;
                         loadingAllowed3 = BGSSaveLoadManager_IsLoadingAllowed((uint8_t*)t23);

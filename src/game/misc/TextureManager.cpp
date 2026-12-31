@@ -3419,7 +3419,7 @@ public:
     virtual void DoGetEulerAngles();
     virtual void DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
-    virtual float GetValue();
+    virtual float DoGetCurrentSpeed();
 };
 
 // The player object the stage follows; only the members this function reads.
@@ -3480,7 +3480,7 @@ void TextureUpdateStage::StartOver()
     TextureUpdateStage_WorldCenter_y = location->y;
     TextureUpdateStage_WorldCenter_z = location->z;
 
-    TextureUpdateStage_bNoUpgradeS = (slot.Object->LoadingFlags & 0x10) != 0 || slot.Object->Source.GetValue() >= fTextureUpgradeDisabledMinSpeed_uValue_str;
+    TextureUpdateStage_bNoUpgradeS = (slot.Object->LoadingFlags & 0x10) != 0 || slot.Object->Source.DoGetCurrentSpeed() >= fTextureUpgradeDisabledMinSpeed_uValue_str;
 }
 }   // namespace ns_TextureUpdateStage_StartOver
 

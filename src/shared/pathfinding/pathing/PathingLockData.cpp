@@ -308,9 +308,9 @@ struct BSPathingStreamRead
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void DoRead(bool& value);
+    virtual bool DoRead(bool& value);
     virtual void unk58();
-    virtual void DoReadNumericID(uint32_t& value);
+    virtual bool DoReadNumericID(uint32_t& value);
 };
 
 struct PathingLockData

@@ -164,7 +164,7 @@ class TESRegionObjectList
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~TESRegionObjectList();
 };
 
 extern void* TESRegionDataObjects_vftable[];
@@ -176,7 +176,7 @@ void TESRegionDataObjects_dtor(TESRegionDataObjects* apThis)
 	TESRegionObjectList* p102 = apThis->pObjects;
 	if (p102)
 	{
-	p102->V0(1);
+	delete p102;
 	}
 	TESRegionData_dtor(apThis);
 }

@@ -650,7 +650,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void ReservedSlot1();
     virtual void ReservedSlot2();
-    virtual ITweenerNodeFollowerSetup* QueryInterface(const MovementInterfaceID& id);
+    virtual ITweenerNodeFollowerSetup* GetInterface(const MovementInterfaceID& id);
 
     void SetNodeFollowing();
 
@@ -724,7 +724,7 @@ void BSTerrainEffect::SetFollowNode(NiAVObject* apFollowNode)
             BSTSmartPointer<MovementControllerNPC> spController(actor->QMovementControllerNPC());
             if (spController.get()) {
                 spController->SetNodeFollowing();
-                ITweenerNodeFollowerSetup* following = spController->QueryInterface(ITweenerNodeFollowerSetup_TypeString);
+                ITweenerNodeFollowerSetup* following = spController->GetInterface(ITweenerNodeFollowerSetup_TypeString);
                 if (following)
                     following->SetFollowNode(spFollowNode);
             }

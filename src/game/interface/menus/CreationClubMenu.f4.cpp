@@ -937,7 +937,7 @@ public:
     virtual ~BSSystemUtility();
     // Gives the signed-in user's encrypted app ticket and its size.  src: reasoned (the Steam version stores a buffer
     // and its length)
-    virtual void GetEncryptedAppTicket(unsigned char*& ticket, uint64_t& size);
+    virtual void GetAuthenticationInfo(unsigned char*& ticket, uint64_t& size);
 };
 
 namespace BSPlatform {
@@ -995,7 +995,7 @@ void CreationClub::SteamAuthLoginCallback(int result)
 {
     unsigned char* strAuthID;
     uint64_t AuthIDSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    BSSystemUtility::QInstance().GetAuthenticationInfo(strAuthID, AuthIDSize);
     if (strAuthID && *strAuthID) {
         uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(strAuthID, AuthIDSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
@@ -1180,7 +1180,7 @@ public:
     virtual ~BSSystemUtility();
     // Gives the signed-in user's encrypted app ticket and its size.  src: reasoned (the Steam version stores a buffer
     // and its length)
-    virtual void GetEncryptedAppTicket(unsigned char*& ticket, uint64_t& size);
+    virtual void GetAuthenticationInfo(unsigned char*& ticket, uint64_t& size);
 };
 
 namespace BSPlatform {
@@ -1239,7 +1239,7 @@ void CreationClub::SteamAuthLinkCallback(int result)
 {
     unsigned char* strAuthID;
     uint64_t AuthIDSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    BSSystemUtility::QInstance().GetAuthenticationInfo(strAuthID, AuthIDSize);
     if (strAuthID && *strAuthID) {
         uint64_t handle = BSTSingletonSDMBase_pinstanceS_BSPlatform->LinkSteamAsync(strAuthID, AuthIDSize, StandardBnetCallbackFn);
         if (handle != (uint64_t)-1) {
@@ -1347,7 +1347,7 @@ public:
     virtual ~BSSystemUtility();
     // Gives the signed-in user's encrypted app ticket and its size.  src: reasoned (the Steam version stores a buffer
     // and its length)
-    virtual void GetEncryptedAppTicket(unsigned char*& ticket, uint64_t& size);
+    virtual void GetAuthenticationInfo(unsigned char*& ticket, uint64_t& size);
     // src: PC_PDB_2019 (bound name)
     void AuthenticateUser();
 
@@ -1419,7 +1419,7 @@ void CreationClub::FinishInitCreationClubMenu()
     CreationClub_bLoginNeedsLink = true;
     unsigned char* strAuthID;
     uint64_t AuthIDSize;
-    BSSystemUtility::QInstance().GetEncryptedAppTicket(strAuthID, AuthIDSize);
+    BSSystemUtility::QInstance().GetAuthenticationInfo(strAuthID, AuthIDSize);
     if (strAuthID && *strAuthID) {
         BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
         ShowSpinnerText("$Logging you in...");

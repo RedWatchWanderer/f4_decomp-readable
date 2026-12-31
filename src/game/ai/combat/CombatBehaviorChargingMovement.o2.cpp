@@ -1726,7 +1726,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -1755,7 +1755,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_Com
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -2012,7 +2012,7 @@ struct Handle { unsigned int bits; };
 
 struct Vtbl {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern "C" unsigned char CombatSharedPathT_CombatPath_vftable[];
@@ -2059,7 +2059,7 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
         void* v1036 = (char*)pObject + 0x20;
         long interlockedDecrement = _InterlockedDecrement((long*)((char*)v1036 + 8));
         if ((interlockedDecrement & 0x3ff) == 0) {
-            ((Vtbl*)v1036)->s1();
+            ((Vtbl*)v1036)->DeleteThis();
         }
     }
     if (*(void**)((char*)self + 0x68) != 0) {
@@ -3002,7 +3002,7 @@ struct ItemArray : BSTArrayHeapAllocator {
 };
 
 struct CombatPathingRequest {
-    virtual void unk00(int flags) = 0;
+    virtual ~CombatPathingRequest();
 
     long uiRefCount;
 };
@@ -3025,7 +3025,7 @@ void CombatNavmeshSearch_dtor(CombatNavmeshSearch* object)
 
     CombatPathingRequest* member = object->spRequest;
     if (member != 0 && _InterlockedDecrement(&member->uiRefCount) == 0)
-        member->unk00(1);
+        delete member;
 
     return AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_dtor(object);
 }
@@ -3311,7 +3311,7 @@ void CombatBehaviorTree_TreeBuilder_dtor(TreeBuilder* self)
 // @f4 0x140863d30  bssystem/BSTSmartPointer.h:175
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -3324,7 +3324,7 @@ RefCounted** BSTSmartPointer_operator_assign_CombatBehaviorChargingMovement(RefC
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -9624,14 +9624,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
@@ -11486,7 +11486,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorChargingMovement_2(void* me
 }
 
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     virtual void GetType();
     virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
@@ -11500,7 +11500,7 @@ struct Ptr {
             if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
             ptr = rhs;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
-                old->DeleteThis(1);
+                delete old;
             }
         }
         return ptr;
@@ -12569,7 +12569,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -12585,7 +12585,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }
@@ -12620,7 +12620,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct CombatPathingRequest
 {
-    virtual void Destroy(uint32_t flags);
+    virtual ~CombatPathingRequest();
     volatile long refCount;     // 0x08
 };
 
@@ -12646,7 +12646,7 @@ CombatPathingRequest* CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPo
             _InterlockedIncrement(&created->refCount);
         self->object = created;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->Destroy(1);
+            delete old;
     }
     return self->object;
 }

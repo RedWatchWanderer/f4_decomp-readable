@@ -170,7 +170,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Object4
@@ -212,12 +212,12 @@ void Scaleform_GFx_ASIMEManager_dtor(ASIMEManager* apArg1)
     Object2* sub = (Object2*)(((unsigned __int64)apArg1->CandidateSwfErrorMsg) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     Object4* sub2 = (Object4*)(((unsigned __int64)apArg1->CandidateSwfPath) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub2->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub2);
+        Scaleform_Memory_pGlobalHeap->Free(sub2);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -506,7 +506,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
@@ -535,7 +535,7 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_scalar_deleting_dtor(uint
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<MemoryHeap*>(value871)->Invoke(arg1);
+        reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
     }
     return arg1;
 }

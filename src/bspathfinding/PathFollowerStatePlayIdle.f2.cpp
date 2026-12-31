@@ -86,7 +86,7 @@ public:
   virtual void vf0();
   virtual void RegisterInterface();
   virtual void vf2();
-  virtual IMovementSelectIdle *QueryInterface(const void *apType);
+  virtual IMovementSelectIdle *GetInterface(const void *apType);
 };
 
 extern const char IMovementSelectIdle_TypeString[];
@@ -120,7 +120,7 @@ void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData &arData,
                                      const NiPoint3 &arGoalLocation, float afGoalRadius,
                                      const BSTSmartPointer<IMovementPlayIdleResult> &aspIdleResult) {
   spIdleData = aspIdleData;
-  IMovementSelectIdle *pPlayIdle = arData.pContext ? arData.pContext->QueryInterface(IMovementSelectIdle_TypeString) : 0;
+  IMovementSelectIdle *pPlayIdle = arData.pContext ? arData.pContext->GetInterface(IMovementSelectIdle_TypeString) : 0;
   if (pPlayIdle && spIdleData.pPtr) {
     if ((arData.pRequest->Goal_Location_uiClientData & 3) == 1 && afGoalRadius > 0.0f) {
       NiTransform actorXForm;

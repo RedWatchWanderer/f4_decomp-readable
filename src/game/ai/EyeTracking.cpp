@@ -533,7 +533,7 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, void** 
                     }
                     *slot = newPtr;
                     if (oldPtr != nullptr) {
-                        reinterpret_cast<BSGeometry*>(oldPtr)->DecRefCount();
+                        reinterpret_cast<NiRefObject*>(oldPtr)->DecRefCount();
                     }
                 }
                 break;

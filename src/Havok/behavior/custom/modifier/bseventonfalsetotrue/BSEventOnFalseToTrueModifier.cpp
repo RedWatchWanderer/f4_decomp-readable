@@ -343,7 +343,7 @@ struct hkReferencedObject
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     long m_memSizeAndRefCount;
 };
@@ -358,7 +358,7 @@ inline void ReleaseRef16(hkReferencedObject* a_resource)
             newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
         } while (_InterlockedCompareExchange(&a_resource->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if (static_cast<unsigned short>(newValue) == 0) {
-            a_resource->DeleteThis();
+            a_resource->deleteThisReferencedObject();
         }
     }
 }

@@ -118,7 +118,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BufFree(void* buffer, int32_t bytes);
+    virtual void bufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -143,7 +143,7 @@ void hclScratchBufferDefinition::hclScratchBufferDefinition_dtor()
     m_triangleIndices_m_size = 0;
     if (m_triangleIndices_m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
     }
     m_triangleIndices_m_data = NULL;
     m_triangleIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000);
@@ -183,10 +183,10 @@ void hclScratchBufferDefinition_operator_delete(void* p, hk_size_t nbytes)
 // @f4 0x141dffcb0
 namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor {
 // Reference: saved FNV hkxmaterialeffectclass.cpp ClearAndNotify; local task-0851 allocator/TLS helpers. Target final vtable is RTTI hkBaseObject.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->bufFree(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void slot0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};
+struct Callback{virtual void slot0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};
 struct ThreadData{
 void* field0;
 void* field8;
@@ -210,7 +210,7 @@ void* field30;
 void* m_bufferLayout_m_slots;
 void* field40;
 Array array;hclScratchBufferDefinition* hclScratchBufferDefinition_scalar_deleting_dtor(unsigned);};
-hclScratchBufferDefinition* hclScratchBufferDefinition::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+hclScratchBufferDefinition* hclScratchBufferDefinition::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0d9d0  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:79

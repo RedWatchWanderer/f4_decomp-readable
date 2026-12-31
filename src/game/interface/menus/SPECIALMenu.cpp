@@ -613,7 +613,7 @@ struct TESActorBase {
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Update(uint32_t);
+    virtual bool AddChange(uint32_t);
     void* SourceFiles;
     void* f010;
     void* f018;
@@ -666,7 +666,7 @@ void SPECIALMenu_SetPlayerName(void*, void* astrNewName)
     etMemContextS = 0x62;
     BGSLocalizedString_SetString(&object->strFullName, astrNewName);
     etMemContextS = saved;
-    Actor_GetNPC(pPlayer_2)->Update(0x20);
+    Actor_GetNPC(pPlayer_2)->AddChange(0x20);
     Event event = { astrNewName, false };
     BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(SPECIALMenuEvent_QSource(), &event);
 }
@@ -837,7 +837,7 @@ struct ActorValueOwner {
     virtual ~ActorValueOwner();
     virtual float GetValue(ActorValueInfo*);
     virtual float GetPermanentValue(ActorValueInfo*);
-    virtual float GetBaseValue(ActorValueInfo*);
+    virtual float GetBaseActorValue(ActorValueInfo*);
 };
 struct Player { unsigned char referenceBase[0x58]; ActorValueOwner values; };
 extern Player* pPlayer_2;
@@ -865,49 +865,49 @@ void SPECIALMenu::UpdateMenu() {
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->strength;
-        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     entries.At(2, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->perception;
-        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     entries.At(3, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->endurance;
-        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     entries.At(4, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->charisma;
-        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     entries.At(5, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->intelligence;
-        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     entries.At(6, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->agility;
-        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     entries.At(7, listObj);
     {
         ActorValueOwner& owner = pPlayer_2->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->luck;
-        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseValue(stat)));
+        tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     tempVal.Clear();

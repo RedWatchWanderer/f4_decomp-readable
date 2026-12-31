@@ -24,15 +24,15 @@ public:
 class BGSStoryManagerTreeForm {
 public:
     virtual void Unk_00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void Unk_05(); virtual void Unk_06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm();
-    virtual void SetFlag(uint32_t flag);  // 68
+    virtual bool AddChange(uint32_t flag);  // 68
     virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
     virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
     virtual void IsMagicItem(); virtual void IsWater(); virtual void Unk_32(); virtual void Unk_33(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
     virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void QChildCount();
     virtual BGSStoryManagerTreeForm* GetChild(uint32_t index);       // 258
-    virtual void* GetConditions();                                   // 260
+    virtual void* QConditions();                                   // 260
     virtual BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor& visitor);  // 268
-    virtual uint32_t GetActiveCount();                               // 270
+    virtual uint32_t GetQuestsStarted();                               // 270
     uint64_t SourceFiles_pArray;
     uint32_t formFlags;      // 10
     uint32_t iFormID;
@@ -252,7 +252,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
             }
             if (found != (uint32_t)-1) {
                 node->ChildrenLastRunA[found] = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
-                node->SetFlag(0x80000000);
+                node->AddChange(0x80000000);
             }
             // Q14: single-bit flag tests written as a shift and a bool conversion
             if ((bool)((node->nodeFlags >> 18) & 1)) {
@@ -277,9 +277,9 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
         paramdata.pStoryEvent = pEvent;
         bool done = false;
         uint32_t maxActive = node->maxActive;
-        if (maxActive && node->GetActiveCount() >= maxActive) {
+        if (maxActive && node->GetQuestsStarted() >= maxActive) {
             BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 5, pEvent, node, node->owner, false, 0.0f, 0.0f);
-        } else if (abCanReset && !TESCondition_IsTrue_ConditionCheckParams(node->GetConditions(), &paramdata)) {
+        } else if (abCanReset && !TESCondition_IsTrue_ConditionCheckParams(node->QConditions(), &paramdata)) {
             BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 4, pEvent, node, node->owner, false, 0.0f, 0.0f);
         } else {
             BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 3, pEvent, node, node->owner, false, 0.0f, 0.0f);
@@ -305,7 +305,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                               case 0:
                                   done = true;
                                   node->ChildrenLastRunA[i] = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
-                                  node->SetFlag(0x80000000);
+                                  node->AddChange(0x80000000);
                                   if ((bool)((node->nodeFlags >> 18) & 1)) {
                                       ++uinumQuestsStarted;
                                       {
@@ -437,7 +437,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                           case 0:
                               done = true;
                               node->ChildrenLastRunA[i] = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
-                              node->SetFlag(0x80000000);
+                              node->AddChange(0x80000000);
                               if ((bool)((node->nodeFlags >> 18) & 1)) {
                                   ++uinumQuestsStarted;
                                   {

@@ -547,7 +547,7 @@ public:
     virtual void v31();
     virtual void v32();
     virtual void v33();
-    virtual void Update();
+    virtual void Collapse();
 };
 
 struct ChildEntry {
@@ -557,7 +557,7 @@ struct ChildEntry {
 
 __forceinline void UpdateEntry(const ChildEntry& entry) {
     if (entry.target) {
-        entry.target->Update();
+        entry.target->Collapse();
     }
 }
 
@@ -575,7 +575,7 @@ struct ChildGroup {
 // Updates the single target or every child target.
 void ChildGroup::NiBlendInterpolator_Collapse() {
     if (mode == 1) {
-        single->Update();
+        single->Collapse();
         return;
     }
     for (uint8_t uc = 0; uc < childCount; ++uc) {

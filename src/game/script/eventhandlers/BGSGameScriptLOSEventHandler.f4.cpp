@@ -1473,7 +1473,7 @@ namespace BSScript
         virtual void Unk1D0();
         virtual void Unk1D8();
         virtual void Unk1E0();
-        virtual void PostCachedErrorToLogger(const EventTypeErrorMessage& message, int32_t severity);
+        virtual void PostError(const EventTypeErrorMessage& message, int32_t severity);
     };
 }
 
@@ -1600,7 +1600,7 @@ namespace GameScript
                 message.vftable = BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_vftable;
                 message.eventType = &capturedType;
                 BSFixedString_ctor(&message.text);
-                arVM.PostCachedErrorToLogger(message, 2);
+                arVM.PostError(message, 2);
                 BSFixedString_dtor(&message.text);
                 BSScript_ICachedErrorMessage_dtor(&message);
                 result = false;

@@ -2555,14 +2555,14 @@ public:
 class BSHandleRefObject {
 public:
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long refCount;
 };
 
 class TESObjectREFR {
 public:
     __forceinline void IncRef() { _InterlockedIncrement(&handleRef.refCount); }
-    __forceinline void DecRef() { BSHandleRefObject* h = &handleRef; if ((_InterlockedDecrement(&h->refCount) & 0x3ff) == 0) h->Destroy(); }
+    __forceinline void DecRef() { BSHandleRefObject* h = &handleRef; if ((_InterlockedDecrement(&h->refCount) & 0x3ff) == 0) h->DeleteThis(); }
     BGSLocation* GetCurrentLocation() const;
     char pad00[0x20];
     BSHandleRefObject handleRef;
@@ -4401,7 +4401,7 @@ public:
     virtual void ModActorValue();
     virtual void GetModifier();
     virtual void RestoreActorValue();
-    virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
+    virtual void SetActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
 class TESForm {
@@ -4518,9 +4518,9 @@ void AddObject(TESObjectREFR& arObject) {
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
         if (spworkshop) {
             const ActorValueInfo* triAV = BSTSingletonImplicit<ActorValue>::QInstance().pWORKSHOP_CURRENT_TRIANGLES;
-            spworkshop->m_avOwner.SetBaseActorValue(*triAV, static_cast<float>(Workshop_Budget_TriangleCount));
+            spworkshop->m_avOwner.SetActorValue(*triAV, static_cast<float>(Workshop_Budget_TriangleCount));
             const ActorValueInfo* drawAV = BSTSingletonImplicit<ActorValue>::QInstance().pWORKSHOP_CURRENT_DRAWS;
-            spworkshop->m_avOwner.SetBaseActorValue(*drawAV, static_cast<float>(Workshop_Budget_DrawCount));
+            spworkshop->m_avOwner.SetActorValue(*drawAV, static_cast<float>(Workshop_Budget_DrawCount));
         }
     }
 }
@@ -4772,9 +4772,9 @@ public:
 class ValueOwner {
 public:
   virtual ~ValueOwner();
-  virtual float GetValue(ActorValueInfo *) const throw();
+  virtual float GetActorValue(ActorValueInfo *) const throw();
   virtual void Other();
-  virtual float GetBaseValue(ActorValueInfo *) const throw();
+  virtual float GetBaseActorValue(ActorValueInfo *) const throw();
 };
 class TESObjectREFR : public TESForm, public NiRefObject {
 public:
@@ -4792,8 +4792,8 @@ public:
   TESBoundObject *baseObject;
   char loaded[0x18];
   ExtraDataList *spExtraList;
-  float GetValue(ActorValueInfo *v) const { return values.GetValue(v); }
-  float GetBaseValue(ActorValueInfo *v) const { return values.GetBaseValue(v); }
+  float GetValue(ActorValueInfo *v) const { return values.GetActorValue(v); }
+  float GetBaseValue(ActorValueInfo *v) const { return values.GetBaseActorValue(v); }
   Handle GetHandle() throw();
 };
 class Actor : public TESObjectREFR {};

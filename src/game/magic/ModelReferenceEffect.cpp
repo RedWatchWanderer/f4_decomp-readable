@@ -1377,7 +1377,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual TargetItem* GetItem();
+    virtual TargetItem* IsNode();
 };
 
 // Actor stand-in: only slot 178 is used here.
@@ -1573,7 +1573,7 @@ public:
     virtual void HandleEvent();
     virtual void GetElapsedTime();
     virtual void GetScale();
-    virtual void Notify(void* data, TargetItem* item);
+    virtual void SwitchAttachedRoot(void* data, TargetItem* item);
 };
 
 class NiNode;
@@ -1641,10 +1641,10 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
         {
             void* pfromNode = slot.data;
             ModelReferenceEffect_DetachHitEffectArt();
-            TargetItem* item = ptargetActor->GetCurrent3D()->GetItem();
+            TargetItem* item = ptargetActor->GetCurrent3D()->IsNode();
             slot.BSAttachTechniques_AttachTechniqueInput_SetRoot(item);
             ModelReferenceEffect_AttachHitEffectArt();
-            listener->Notify(pfromNode, item);
+            listener->SwitchAttachedRoot(pfromNode, item);
         }
     }
 }
@@ -1656,7 +1656,7 @@ class ModelReferenceEffect;
 // src: modding community (NiRefObject-style reference count at +8; slot 0 the scalar deleting destructor)
 class BSAnimationGraphManager {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0 (1 frees the memory)
+    virtual ~BSAnimationGraphManager();  // slot 0 (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1669,7 +1669,7 @@ struct ModelReferenceNodePointer {
     {
         BSAnimationGraphManager* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };

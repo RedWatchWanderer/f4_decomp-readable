@@ -70,7 +70,7 @@ public:
     virtual void ValidateItem() const;                                            // 28
     virtual void GetChildren() const;                                             // 30
     virtual IProcedureTreeExecState* CreateExecState() const = 0;                 // 38
-    virtual bool GetSucceedsPackage() const;                                      // 40
+    virtual bool GetSuccessCompletesPackage() const;                                      // 40
 };
 
 class TESCustomPackageData
@@ -184,7 +184,7 @@ bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IV
                 }
                 BGSProcessParams processParams(arActor, arActorPack, ppack->ownerQuest, packageData, abEvaluateConditions, arVisitor,
                                         afSeconds, abPackageDone, abLoadIntoFurniture);
-                BGSProcessContext processContext(processParams, execState, tree->GetSucceedsPackage());
+                BGSProcessContext processContext(processParams, execState, tree->GetSuccessCompletesPackage());
                 uint32_t passes = 0;
                 bool running;
                 do {
@@ -1116,7 +1116,7 @@ public:
     virtual void LoadPartial() = 0;
     virtual void LoadEdit() = 0;
     virtual void CreateDuplicateForm() = 0;
-    virtual void AddChange(unsigned int) = 0;
+    virtual bool AddChange(unsigned int) = 0;
     char pad0[0x100 - 8];
     ExtraDataList* extraDataList;
 };
@@ -2181,7 +2181,7 @@ struct TESPackage {
     virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
     virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl(); virtual void GetDesirability();
-    virtual bool IsActorAtLocation(Actor*,int,float,bool);
+    virtual bool AtDestination(Actor*,int,float,bool);
     virtual bool CanUse(Reference*,Actor*,void*,float,bool);
 };
 struct TESForm {
@@ -2280,7 +2280,7 @@ extern void BSSimpleList_ObjectstoAcquire_Remove(PackageNode*,void**,void*,void*
 extern void AIProcess_SetProcedureIndexRunning(AIProcess*,int);
 
 static bool AtDestination(TESPackage* package,Actor* actor) {
-    return package->IsActorAtLocation(actor,0,-1.0f,false);
+    return package->AtDestination(actor,0,-1.0f,false);
 }
 static bool UsesHeading(Reference* target) {
     if (!target) return false;
@@ -2996,7 +2996,7 @@ public:
     virtual void IsRefAt();
     virtual void GetOrientation();
     virtual const NiPoint3& GetPosition() const;
-    virtual TESObjectCELL* GetCell() const;
+    virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual void GetOuterBoundRadius();
     virtual float GetRadius() const;
@@ -3072,7 +3072,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
     const IAIWorldLocation* warnFrom = apData->pWarnFromLoc;
     if (warnFrom) {
         CopyPosition(location, warnFrom->GetPosition());
-        cell = warnFrom->GetCell();
+        cell = warnFrom->GetParentCell();
         world = warnFrom->GetWorldSpace();
         radius = warnFrom->GetRadius();
     } else {

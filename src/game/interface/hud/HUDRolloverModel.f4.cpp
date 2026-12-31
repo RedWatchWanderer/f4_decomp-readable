@@ -1069,7 +1069,7 @@ NiPointer<TESObjectREFR> HUDRolloverBuildRobotGetter::GetRobot() const
 namespace ns_HUDRolloverModel_lambda_708fe2cb_operator_call {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 void BSSpinLock_Lock(__int64, int);
@@ -1113,7 +1113,6 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
     unsigned int v1065;
     __int64 v_lh0;
     __int64 v1079;
-    __int64 v1080;
     __int64 v1081;
     __int64 v1086;
     __int64 v1095;
@@ -1167,9 +1166,8 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((__int64)(v1064), (__int64)(v1063));
         v1079 = (__int64)(v_lh0);
         if (v1079 != (__int64)0) {
-            v1080 = (__int64)(*(__int64*)((char*)(v1079)));
             v1081 = (__int64)(v1079);
-            v1086 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1080) + 1120)))((__int64)(v1081));
+            v1086 = (__int64)(__int64)((TESObjectREFR *)v1081)->Get3D();
             if (v1086 != (__int64)0) {
                 v1095 = (__int64)((__int64)&autoDoorHandle + (__int64)24);
                 v1096 = (__int64)(v1007);
@@ -1194,7 +1192,7 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
             t32 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
             if (t32 == (unsigned int)0) {
                 v1140 = (__int64)(*(__int64*)((char*)(v1136)));
-                ((NiRefObject*)(v1136))->s1();
+                ((NiRefObject*)(v1136))->DeleteThis();
             }
         }
         if ((unsigned char)*(unsigned char*)((char*)((__int64)&autoDoorHandle) + 32) != (unsigned char)(v1059)) {

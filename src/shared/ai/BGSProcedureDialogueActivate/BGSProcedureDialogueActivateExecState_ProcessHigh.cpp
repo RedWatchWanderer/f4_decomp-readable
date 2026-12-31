@@ -132,11 +132,11 @@ class IAIWorldLocation {
     virtual void unresolved_vfunc_3();
     virtual void unresolved_vfunc_4();
 
-    virtual bool IsRefAtLocation(const TESObjectREFR *apRef) const;
+    virtual bool IsRefAt(const TESObjectREFR *apRef) const;
     virtual void unresolved_vfunc_6();
 
     virtual const NiPoint3 &GetPosition() const;
-    virtual TESObjectCELL *GetCell() const;
+    virtual TESObjectCELL *GetParentCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual void unresolved_vfunc_10();
 
@@ -315,7 +315,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                 delta -= pWaitLocation->GetPosition();
                 bRepath = delta.Dot(delta) > 10000.0f;
             } else {
-                bRepath = pWaitLocation && !pWaitLocation->IsRefAtLocation(pActor);
+                bRepath = pWaitLocation && !pWaitLocation->IsRefAt(pActor);
             }
             if (bRepath) {
                 if (Actor_IsInSittingSleepingState(pActor, false)) {
@@ -326,7 +326,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     PathingRequestPtr sprequest(pMemory ? BSPathingRequest_ctor(pMemory) : 0);
                     Pathing *pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                     GoalLocation targetLoc =
-                        pPathing->MakePathingLocation(pWaitLocation->GetPosition(), pWaitLocation->GetCell(),
+                        pPathing->MakePathingLocation(pWaitLocation->GetPosition(), pWaitLocation->GetParentCell(),
                                                 pWaitLocation->GetWorldSpace());
                     Actor_BuildRequest_BSPathingLocation(pActor, sprequest, targetLoc, pWaitLocation->GetRadius(), 0, false);
                     unsigned char &clientData = sprequest->Goal.Location.uiClientData;
@@ -336,7 +336,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     Actor_SetPathfindingGoal_BSTSmartPointer(pActor, sprequest);
                 }
             } else if (bArrived) {
-                if (!pTargetTriggerLocation || pTargetTriggerLocation->IsRefAtLocation(sptargetActor)) {
+                if (!pTargetTriggerLocation || pTargetTriggerLocation->IsRefAt(sptargetActor)) {
                     if (bHeadTrackTarget) {
                         if (Actor_ShouldRotateToTrack(sptargetActor) && GetKnockState(sptargetActor) == 0)
                             Actor_RequestRotate_NiPoint3(sptargetActor, pActor->data.Location, 1.17549435e-38f);

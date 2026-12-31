@@ -1040,7 +1040,7 @@ public:
 class IGCQueue
 {
 public:
-    virtual bool IsDeletingDefferred();
+    virtual bool IsEnabled();
 };
 
 class CleanupQueue : public IGCQueue
@@ -1052,7 +1052,7 @@ public:
 
 void IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData(IGCQueue* collection, const NiPointer<BSSubBehaviorGraphSingletonData>& aObject, CleanupQueue& aQueue)
 {
-    if (collection->IsDeletingDefferred())
+    if (collection->IsEnabled())
     {
         ScopedMemoryContext scope(0x73);
         aQueue.ItemQueue.Push(aObject);
@@ -3045,7 +3045,7 @@ IOTask** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2(IOTask** ap
 namespace ns_NiPointer_QueuedSubBehaviorHandles_operator_assign {
 struct IOTask
 {
-	virtual ~IOTask();
+	virtual void* Dtor(unsigned int auiFlags);
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3059,7 +3059,7 @@ IOTask** NiPointer_QueuedSubBehaviorHandles_operator_assign(IOTask** apThis, IOT
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			delete pOld;
+			pOld->Dtor(1);
 	}
 	return apThis;
 }
@@ -4829,7 +4829,7 @@ bool CleanupQueue_ProcessNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy()
 namespace ns_DoNothingProcessPolicy_ProcessNow {
 struct IOTask
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~IOTask();
     uint8_t unknown008[0x28];
     long iRefCount;
 };
@@ -4851,7 +4851,7 @@ uint32_t DoNothingProcessPolicy_ProcessNow(RefPointerSlot* self, RefPointerSlot*
         if (oldPointer != NULL)
         {
             if (_InterlockedDecrement(&oldPointer->iRefCount) == 0)
-                oldPointer->unknown000(1);
+                delete oldPointer;
         }
     }
     return Success;

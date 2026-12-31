@@ -221,7 +221,7 @@ bool RQCacheInterface::Scaleform_Render_RQCacheInterface_AreCachesLocked() const
 struct Inner {
     virtual void v0();
     virtual void v1();
-    virtual int GetValue();
+    virtual int GetQueueMode();
 };
 
 struct Owner {
@@ -310,7 +310,7 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(Inner* inner, void* target);
 void Scaleform_Render_RenderQueueProcessor_BeginFrame(Self* self)
 {
     Inner* inner = self->owner->GetMeshCache();
-    self->count = inner->GetValue();
+    self->count = inner->GetQueueMode();
     Scaleform_Render_MeshCache_SetRQCacheInterface(inner, &self->pad08);
     Source* s = self->source;
     uint32_t v = s->value;

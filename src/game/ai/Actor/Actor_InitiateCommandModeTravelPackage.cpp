@@ -44,7 +44,7 @@ public:
     virtual ~MovementControllerNPC() throw();
     virtual void RegisterInterface();
     virtual void v2();
-    virtual MovementData* v3(void*) throw();
+    virtual MovementData* GetInterface(void*) throw();
     virtual void UnregisterInterface();
     volatile long refCount;
     MovementControllerNPC* IncRef() throw() {
@@ -103,7 +103,7 @@ void Actor_InitiateCommandModeTravelPackage(Actor* self, TESObjectREFR* apRef, C
         MovementControllerNPC* sp = self->spMovementController.pPtr ? self->spMovementController.pPtr->IncRef() : 0;
         if (sp != 0)
         {
-            MovementData* pData = sp->v3(IMovementSetWarp_TypeString);
+            MovementData* pData = sp->GetInterface(IMovementSetWarp_TypeString);
             if (pData != 0)
                 pData->d4();
         }

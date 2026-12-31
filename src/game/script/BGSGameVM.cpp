@@ -57,6 +57,7 @@
 #include "types/GridCellArray.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "types/BSScript_IStore.h"
 #include "types/GameScript_DelayFunctor.h"
 #include "types/GameScript_HandlePolicy.h"
 
@@ -373,7 +374,7 @@ struct IVirtualMachine {
     virtual void Update(float f);
     virtual void v20();
     virtual void v28();
-    virtual uint8_t IsCompletelyFrozen();
+    virtual bool IsCompletelyFrozen();
 };
 
 struct Obj_1371c50 {
@@ -1662,7 +1663,7 @@ struct HandlePolicy
     virtual void unk18() {}
     virtual void unk20() {}
     virtual void unk28() {}
-    virtual uint64_t unk30() { return 0; }
+    virtual uint64_t EmptyHandle() { return 0; }
 };
 
 struct ErrorLogger
@@ -1722,7 +1723,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 
 void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
 {
-    if (aObject == stateObject.unk30())
+    if (aObject == stateObject.EmptyHandle())
         return;
     if (!dumpObject)
         return;
@@ -2001,7 +2002,7 @@ public:
 	virtual void V0();
 	virtual void V1();
 	virtual void V2();
-	virtual void V3();
+	virtual void StartMultiDispatch();
 	virtual unsigned __int64 V4();
 };
 
@@ -2052,7 +2053,7 @@ public:
 	virtual void V40();
 	virtual void V41();
 	virtual void V42();
-	virtual void V43(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
+	virtual void SendEvent(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
 };
 
 unsigned __int64 GameVM_SendEventToRelated(GameVM*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
@@ -2062,9 +2063,9 @@ unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, 
 	IStackCallbackFunctor* v0 = apCallback->p0;
 	if (v0)
 	{
-	v0->V3();
+	v0->StartMultiDispatch();
 	}
-	pImpl->V43(ahObject, asEventName, aArgs, aFilter, apCallback);
+	pImpl->SendEvent(ahObject, asEventName, aArgs, aFilter, apCallback);
 	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(this, ahObject, asEventName, aArgs, aFilter, apCallback);
 	IStackCallbackFunctor* v1 = apCallback->p0;
 	unsigned __int64 v2;
@@ -2806,7 +2807,7 @@ namespace BSScript
         virtual void Unk39();
         virtual void Unk3A();
         virtual void Unk3B();
-        virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
     };
 }
 
@@ -2917,7 +2918,7 @@ public:
 void GameVM::CallGlobalFunctionLatent(const BSFixedString& aScriptName, const BSFixedString& aFuncName, const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>& aArgs, uint32_t auiStackID) throw()
 {
     if (!pImpl->DispatchStaticCall(aScriptName, aFuncName, aArgs, BSTSmartPointer<BSScript::IStackCallbackFunctor>(new LatentCallback(pImpl, auiStackID))))
-        pImpl->PostError(BSScript::Internal::CallGlobalErrorMessage(CallGlobalErrorLambda(aScriptName, aFuncName)), auiStackID, BSScript::ErrorLogger::kError);
+        pImpl->PostCachedErrorToLogger(BSScript::Internal::CallGlobalErrorMessage(CallGlobalErrorLambda(aScriptName, aFuncName)), auiStackID, BSScript::ErrorLogger::kError);
 }
 }   // namespace ns_GameVM_CallGlobalFunctionLatent
 #pragma pop_macro("BS_NOVTABLE")
@@ -3162,7 +3163,7 @@ namespace BSScript
         virtual void Unk39();
         virtual void Unk3A();
         virtual void Unk3B();
-        virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
     };
 }
 
@@ -3273,7 +3274,7 @@ public:
 void GameVM::CallMemberFunctionLatent(const BSTSmartPointer<BSScript::Object>& aspObject, const BSFixedString& aFuncName, const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>& aArgs, uint32_t auiStackID) throw()
 {
     if (!pImpl->DispatchMethodCall(aspObject, aFuncName, aArgs, BSTSmartPointer<BSScript::IStackCallbackFunctor>(new LatentCallback(pImpl, auiStackID))))
-        pImpl->PostError(BSScript::Internal::CallMemberErrorMessage(CallMemberErrorLambda(aspObject, aFuncName)), auiStackID, BSScript::ErrorLogger::kError);
+        pImpl->PostCachedErrorToLogger(BSScript::Internal::CallMemberErrorMessage(CallMemberErrorLambda(aspObject, aFuncName)), auiStackID, BSScript::ErrorLogger::kError);
 }
 }   // namespace ns_GameVM_CallMemberFunctionLatent
 #pragma pop_macro("BS_NOVTABLE")
@@ -3837,7 +3838,7 @@ struct FunctorQueue {
   virtual ~FunctorQueue();
   virtual bool Push(const FunctorPointer &);
   virtual bool TryPush(const FunctorPointer &);
-  virtual bool TryPop(FunctorPointer &);
+  virtual bool Pop(FunctorPointer &);
 };
 namespace BSScript {
 class ErrorLogger {
@@ -3927,16 +3928,16 @@ void GameVM::DropAllRunningData() throw() {
   FunctorPointer ptemp;
   {
     BSAutoLock<BSSpinLock> guard(kRenderSafeQueueLock);
-    while (pRenderSafeQueueToReadFrom->TryPop(ptemp)) {
+    while (pRenderSafeQueueToReadFrom->Pop(ptemp)) {
     }
-    while (pRenderSafeQueueToWriteTo->TryPop(ptemp)) {
+    while (pRenderSafeQueueToWriteTo->Pop(ptemp)) {
     }
   }
   {
     BSAutoLock<BSSpinLock> guard(kPostRenderQueueLock);
-    while (pPostRenderQueueToReadFrom->TryPop(ptemp)) {
+    while (pPostRenderQueueToReadFrom->Pop(ptemp)) {
     }
-    while (pPostRenderQueueToWriteTo->TryPop(ptemp)) {
+    while (pPostRenderQueueToWriteTo->Pop(ptemp)) {
     }
   }
   {
@@ -6321,7 +6322,7 @@ struct Target { virtual void v0(); };
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
-    virtual IObjectHandlePolicy* Add(uint32_t id, void* item);
+    virtual IObjectHandlePolicy* GetHandleForObject(uint32_t id, void* item);
 };
 
 struct IVirtualMachine {
@@ -6336,10 +6337,10 @@ struct IVirtualMachine {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42();
-    virtual void Apply(IObjectHandlePolicy* s, void* ctx, void* a, void* b, void* c);
+    virtual void SendEvent(IObjectHandlePolicy* s, void* ctx, void* a, void* b, void* c);
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual IObjectHandlePolicy* GetSub();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 struct Item {
@@ -6371,9 +6372,9 @@ int BSTArray_ForEach_EffectEventRelayFunctor(List* list, EffectEventRelayFunctor
     for (; it != last; ++it) {
         Item* item = *it;
         if (item && item->count) {
-            IObjectHandlePolicy* s = functor->rVM->GetSub();
-            IObjectHandlePolicy* r = s->Add(0xa3, *it);
-            functor->rVM->Apply(r, functor, functor->ArgsGenerator, functor->EventFilter, functor->p20);
+            IObjectHandlePolicy* s = functor->rVM->GetObjectHandlePolicy();
+            IObjectHandlePolicy* r = s->GetHandleForObject(0xa3, *it);
+            functor->rVM->SendEvent(r, functor, functor->ArgsGenerator, functor->EventFilter, functor->p20);
         }
     }
     return BSContainer::Continue;
@@ -10962,8 +10963,7 @@ extern "C" void BSScript_CompiledScriptLoader_dtor(CompiledScriptLoader* self)
     if (p10 != nullptr) {
         RefCounted* rc = static_cast<RefCounted*>(p10);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(p10);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p10, 1);
+            delete reinterpret_cast<BSScript::IStore*>(p10);
         }
     }
     self->vtable = BSScript_ILoader_vftable;
@@ -11296,7 +11296,7 @@ void ScriptFoundCallback_dtor(void** object)
 namespace ns_BSTSmartPointer_operator_assign_BGSGameVM {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct DelayFunctor {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~DelayFunctor();
     long refCount;  // 08
 };
 
@@ -11321,7 +11321,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSGameVM(const Smar
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -11648,7 +11648,7 @@ struct IVirtualMachine {
     virtual void AddEventRelay();
     virtual void RemoveEventRelay();
     virtual void RemoveAllEventRelays();
-    virtual bool DispatchMethodCall(uint64_t handle, const FixedString& objectName, const ScriptArgsFunction& arguments, const void* functionName, const CallbackPointer& callback);
+    virtual void SendEvent(uint64_t handle, const FixedString& objectName, const ScriptArgsFunction& arguments, const void* functionName, const CallbackPointer& callback);
     virtual void DispatchStaticCall();
     virtual void Unk2D();
     virtual void Unk2E();
@@ -11683,12 +11683,12 @@ uint32_t ScriptEventSender::EventRelayFunctor_operator_call(BGSBaseAlias* arRefA
             ScriptArgsFunction builder;
             ::new (&builder) ArgsImpl(this);
             builder.impl = reinterpret_cast<FunctionImpl*>(&builder);
-            vm->DispatchMethodCall(hobjHandle, objectName, builder, functionName, callback);
+            vm->SendEvent(hobjHandle, objectName, builder, functionName, callback);
             if (builder.impl) builder.impl->_Delete_this(builder.impl != reinterpret_cast<FunctionImpl*>(&builder));
         }
     } else {
         hobjHandle = policy->GetHandle(0xA1, arRefAlias);
-        if (hobjHandle != policy->EmptyHandle()) vm->DispatchMethodCall(hobjHandle, objectName, *arguments, functionName, callback);
+        if (hobjHandle != policy->EmptyHandle()) vm->SendEvent(hobjHandle, objectName, *arguments, functionName, callback);
     }
     return BSContainer::Continue;
 }

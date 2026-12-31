@@ -115,13 +115,13 @@ struct Object2
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void End();
 };
 
 
 void BSStreamParser_wchar_t_EndParse(Object* apArg1)
 {
-    apArg1->m208->vf2();
+    apArg1->m208->End();
     apArg1->m200 = 0;
 }
 

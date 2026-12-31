@@ -1162,7 +1162,7 @@ public:
     virtual void InitComponent();
     virtual void Unk_28();
     virtual void Unk_30();
-    virtual const char* GetModel();
+    virtual const char* GetModelName();
     uint8_t unk_08[0x24];
     uint8_t flags;      // +0x2c
     uint8_t unk_2d[0x13];
@@ -1197,7 +1197,7 @@ public:
 void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
 {
     TESModel* model = &models[aSex];
-    const char* pmodelName = model->GetModel();
+    const char* pmodelName = model->GetModelName();
     if (!pmodelName || !*pmodelName)
         return;
 

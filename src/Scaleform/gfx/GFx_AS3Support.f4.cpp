@@ -440,7 +440,7 @@ public:
     virtual void Dummy0(); virtual void Dummy1(); virtual void Dummy2(); virtual void Dummy3();
     virtual void Dummy4(); virtual void Dummy5(); virtual void Dummy6(); virtual void Dummy7();
     virtual void Dummy8(); virtual void Dummy9(); virtual void Dummy10(); virtual void Dummy11();
-    virtual const char* GetName();                  // 0x60
+    virtual const char* GetFileURL();                  // 0x60
 };
 
 class DisplayObjContainer
@@ -524,7 +524,7 @@ void DoAbc::Execute(DisplayObjContainer* m)
         if (log)
         {
             NamedObject* obj = m->GetResourceMovieDef();
-            ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog()->LogError(str_Can_t_execute_ABC_from_s, obj->GetName());
+            ((StateBag*)(avm->pDispObj->pHolder->pMovie + 0x10))->GetLog()->LogError(str_Can_t_execute_ABC_from_s, obj->GetFileURL());
         }
     }
 }

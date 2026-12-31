@@ -217,7 +217,7 @@ uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
 class BSPathingCell {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingCell();
 };
 
 extern unsigned char PathingCoverLocation_vftable[];
@@ -240,7 +240,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t self, uint64_t apRef)
     if (atomicValue8 != 0) {
         return self;
     }
-    reinterpret_cast<BSPathingCell*>(value7)->Invoke(1);
+    delete reinterpret_cast<BSPathingCell*>(value7);
     return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectREFR
@@ -253,7 +253,7 @@ uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
 class BSPathingCell {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingCell();
 };
 
 extern unsigned char PathingCoverLocation_vftable[];
@@ -276,7 +276,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t self, uint64_t aLocati
     if (atomicValue8 != 0) {
         return self;
     }
-    reinterpret_cast<BSPathingCell*>(value7)->Invoke(1);
+    delete reinterpret_cast<BSPathingCell*>(value7);
     return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectCELL
@@ -289,7 +289,7 @@ uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
 class BSPathingCell {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingCell();
 };
 
 extern unsigned char PathingCoverLocation_vftable[];
@@ -312,7 +312,7 @@ uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocati
     if (atomicValue8 != 0) {
         return self;
     }
-    reinterpret_cast<BSPathingCell*>(value7)->Invoke(1);
+    delete reinterpret_cast<BSPathingCell*>(value7);
     return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESWorldSpace

@@ -44,7 +44,7 @@ void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* pDest)
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
 // @f4 0x141ce5220  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:341
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
     virtual void Slot00();
@@ -52,7 +52,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t bytesDone;  // 08
@@ -70,7 +70,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    input->bytesDone += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>

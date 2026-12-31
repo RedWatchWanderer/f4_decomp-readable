@@ -662,7 +662,7 @@ class HAL
 {
 public:
     virtual void v0(); virtual void initHAL(); virtual void initMatrices(); virtual void shutdownHAL(); virtual void IsInitialized();
-    virtual void Run();     // 0x28
+    virtual bool BeginFrame();     // 0x28
 };
 
 struct BSScaleformRenderer
@@ -676,7 +676,7 @@ struct BSScaleformRenderer
 void BSScaleformRenderer::BSScaleformRenderer_BeginFrame()
 {
     MemoryScope scope(0x45);
-    target->Run();
+    target->BeginFrame();
 }
 }   // namespace ns_BSScaleformRenderer_BeginFrame
 

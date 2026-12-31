@@ -221,7 +221,7 @@ extern const void* IMovementSetPathFollowing_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Keeps the
@@ -608,7 +608,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 class BSPathingRequest
 {
 public:
-    virtual void* Delete(uint32_t) throw();
+    virtual ~BSPathingRequest();
     volatile long refCount;
 };
 
@@ -630,7 +630,7 @@ struct SmartPtrRequest
         {
             p = 0;
             if (_InterlockedDecrement(&o->refCount) == 0)
-                o->Delete(1);
+                delete o;
         }
     }
 };
@@ -796,7 +796,7 @@ struct vc0 {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void IsPathing();
+    virtual bool IsPathing();
 };
 
 
@@ -939,7 +939,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(uint32_t value);
     virtual void Unused5();
     virtual void Unused6();
     virtual void Unused7();
@@ -947,8 +947,8 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void DoWritePathingRequest(void* value);
-    virtual void DoWritePathingSolution(void* value);
+    virtual bool DoWritePathingRequest(void* value);
+    virtual bool DoWritePathingSolution(void* value);
 };
 
 // src: RTTI (slot 11 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Writes the 32-bit
@@ -970,7 +970,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_34 {
 public:
@@ -1041,14 +1041,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

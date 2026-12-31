@@ -532,7 +532,7 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual int GetType();
+    virtual int QType();
     char pad[0x18];
     __m128 center;
     __m128 extents;
@@ -637,7 +637,7 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
         Umbra::Vector3 umbraAABBMax;
         BSMultiBoundNode* multi = ap3D->IsMultiBoundNode();
         if (multi && multi->multiBound && multi->multiBound->shape &&
-            multi->multiBound->shape->GetType() == 1) {
+            multi->multiBound->shape->QType() == 1) {
             BSMultiBoundShape* s = multi->multiBound->shape;
             __m128 lo = _mm_sub_ps(_mm_load_ps((const float*)&s->center), _mm_load_ps((const float*)&s->extents));
             umbraAABBMin.x = _mm_cvtss_f32(lo);
@@ -1105,7 +1105,7 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual int GetType();
+    virtual int QType();
     char pad[0x18];
     __m128 center;
     __m128 extents;
@@ -1203,7 +1203,7 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena(NiCamera* apCamera
         Umbra::Vector3 umbraAABBMax;
         BSMultiBoundNode* multi = ap3D->IsMultiBoundNode();
         if (multi && multi->multiBound && multi->multiBound->shape &&
-            multi->multiBound->shape->GetType() == 1) {
+            multi->multiBound->shape->QType() == 1) {
             BSMultiBoundShape* s = multi->multiBound->shape;
             __m128 lo = _mm_sub_ps(_mm_load_ps((const float*)&s->center), _mm_load_ps((const float*)&s->extents));
             umbraAABBMin.x = _mm_cvtss_f32(lo);

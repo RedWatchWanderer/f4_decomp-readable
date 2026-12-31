@@ -108,7 +108,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -124,7 +124,7 @@ struct PlaneArray
         if ((int32_t)capacity >= 0)
         {
             hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(planes, (capacity & 0x3fffffff) * sizeof(hkVector4f));
+            allocator.bufFree(planes, (capacity & 0x3fffffff) * sizeof(hkVector4f));
         }
         planes = 0;
         capacityAndFlags = 0x80000000;

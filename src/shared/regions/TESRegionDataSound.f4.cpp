@@ -76,7 +76,7 @@ public:
     virtual ~TESRegionData();
     virtual void InitData();
     virtual void ClearData();
-    virtual int GetType() const;
+    virtual int GetID() const;
 
     bool bOverride;
     bool bIgnore;
@@ -102,7 +102,7 @@ public:
 // src: PC_PDB_2019 0x14028f880
 TESRegionDataSound::TESRegionDataSound(const TESRegionData& arData) : TESRegionData(arData)
 {
-    if (arData.GetType() == 7)
+    if (arData.GetID() == 7)
         SetMusicType(static_cast<const TESRegionDataSound&>(arData).pMusicType);
 }
 }   // namespace ns_TESRegionDataSound_ctor_TESRegionData

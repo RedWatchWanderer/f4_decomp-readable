@@ -348,7 +348,7 @@ public:
     virtual void v08();
     virtual void v10();
     virtual void v18();
-    virtual void DoRead(uint32_t* out);      // 0x20
+    virtual bool DoRead(uint32_t* out);      // 0x20
 };
 
 // Value read from the save stream on construction.
@@ -484,12 +484,12 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_2f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_38 {
 public:
@@ -586,7 +586,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 
 uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
@@ -743,9 +743,9 @@ public:
     virtual void RetrieveIdleData();
     virtual void PlayIdle();
     virtual void StopIdle();
-    virtual void FlushIdle();      // 0x28
-    virtual bool IsWaitingForIdle();       // 0x30
-    virtual bool IsPlayingPathingInterruptibleIdle();       // 0x38
+    virtual void ResetIdleState();      // 0x28
+    virtual bool IsIdlePlaying();       // 0x30
+    virtual bool TrySelectIdle();       // 0x38
 };
 
 class IMovementControllerRegisterInterface
@@ -754,7 +754,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unk_02();
-    virtual IMovementSelectIdle* QueryInterface(const void* id);   // 0x18
+    virtual IMovementSelectIdle* GetInterface(const void* id);   // 0x18
 };
 
 extern const char IMovementSelectIdle_TypeString[];
@@ -775,7 +775,7 @@ public:
 
 template <class T> inline T* QueryMovementInterface(IMovementControllerRegisterInterface* reg)
 {
-    return reg->QueryInterface(IMovementSelectIdle_TypeString);
+    return reg->GetInterface(IMovementSelectIdle_TypeString);
 }
 // src: PC_PDB_2019 0x140284cb0
 bool MovementHandlerAgentPlayerControls::CheckIdleState()
@@ -786,11 +786,11 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
         IMovementSelectIdle* pselectIdleInterface = QueryMovementInterface<IMovementSelectIdle>(pRegisterInterface);
         if (pselectIdleInterface)
         {
-            if (WaitingForAnimation && !pselectIdleInterface->IsWaitingForIdle())
+            if (WaitingForAnimation && !pselectIdleInterface->IsIdlePlaying())
             {
                 WaitingForAnimation = false;
-                pselectIdleInterface->FlushIdle();
-                result = pselectIdleInterface->IsPlayingPathingInterruptibleIdle();
+                pselectIdleInterface->ResetIdleState();
+                result = pselectIdleInterface->TrySelectIdle();
                 if (!result)
                 {
                     NewIdleSelectionDelay = 0.01f;
@@ -799,7 +799,7 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
             }
             else
             {
-                result = pselectIdleInterface->IsPlayingPathingInterruptibleIdle();
+                result = pselectIdleInterface->TrySelectIdle();
             }
         }
     }
@@ -860,14 +860,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }

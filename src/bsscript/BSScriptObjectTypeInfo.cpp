@@ -64,7 +64,7 @@ class Type1_18
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type1_18();
 	volatile long u8;
 };
 
@@ -88,7 +88,7 @@ void BSScript_ObjectTypeInfo_dtor(ObjectTypeInfo* apThis)
 	{
 	if (!_InterlockedDecrement(&p182->u8))
 	{
-	p182->V0(1);
+	delete p182;
 	}
 	}
 	apThis->k10.~BSFixedString();
@@ -4344,7 +4344,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 struct IFunction
 {
-    virtual void DeleteThis(unsigned int a_flags);
+    virtual ~IFunction();
     long uiRefCount;
 };
 
@@ -4361,7 +4361,7 @@ UnlinkedNativeFunction* BSScript_ObjectTypeInfo_UnlinkedNativeFunction_scalar_de
 {
     IFunction* object = a_this->spFunc;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-        object->DeleteThis(1);
+        delete object;
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

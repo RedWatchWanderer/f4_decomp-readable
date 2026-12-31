@@ -710,7 +710,7 @@ struct TESModel
     virtual void vf006();
     virtual void GetModel();
     virtual void SetModel();
-    virtual BGSModelMaterialSwap *GetMaterialSwap();
+    virtual BGSModelMaterialSwap *GetAsModelMaterialSwap();
 };
 
 struct TESObjectLAND
@@ -1293,7 +1293,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                 if (pfadenode != nullptr)
                 {
-                    BGSModelMaterialSwap *pModel = GetTESModel() ? GetTESModel()->GetMaterialSwap() : nullptr;
+                    BGSModelMaterialSwap *pModel = GetTESModel() ? GetTESModel()->GetAsModelMaterialSwap() : nullptr;
                     BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(sp3D, pModel, ExtraDataList_GetMaterialSwap(spExtraList), spInstanceData, nullptr);
                 }
             }

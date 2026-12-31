@@ -15,7 +15,7 @@ extern "C" char hkbComputeRotationFromAxisAngleModifierInternalState_vftable;
 struct hkMemoryAllocator
 {
     virtual void* vf0();
-    virtual void* allocate(unsigned int size);
+    virtual void* blockAlloc(unsigned int size);
 };
 
 struct ThreadData
@@ -40,7 +40,7 @@ public:
 void* hkbComputeRotationFromAxisAngleModifier::createInternalState()
 {
     ThreadData* data = (ThreadData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* state = data->m_allocator->allocate(0x20);
+    void* state = data->m_allocator->blockAlloc(0x20);
     if (state)
     {
         ((InternalState*)state)->m_flags = 0xffff0001;
@@ -115,7 +115,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -127,6 +127,6 @@ struct ThreadData
 void hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_2(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_2

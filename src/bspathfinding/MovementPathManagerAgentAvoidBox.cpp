@@ -191,7 +191,7 @@ struct IMovementState
 
 struct BSPathingDoor
 {
-    virtual void unk0(int);
+    virtual ~BSPathingDoor();
     int uiRefCount;
 };
 
@@ -205,7 +205,7 @@ void MovementPathManagerAgentAvoidBox_Activate(MovementPathManagerAgentAvoidBox*
         apArg1->spLastDoor = 0;
         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
-            value->unk0(1);
+            delete value;
             return;
         }
     }
@@ -221,7 +221,7 @@ public:
     virtual void Unk002();
     virtual void Unk003();
     virtual void Unk004();
-    virtual void Unk005();    virtual void Run(); // 0x30
+    virtual void Unk005();    virtual void ClearPath(); // 0x30
 };
 
 // Reasoned: forwards to the interface member at 0x18.
@@ -235,7 +235,7 @@ struct MovementPathManagerAgentAvoidBox_Deactivate_Owner
 
 void MovementPathManagerAgentAvoidBox_Deactivate_Owner::MovementPathManagerAgentAvoidBox_Deactivate()
 {
-    part.Run();
+    part.ClearPath();
 }
 
 // @f4 0x14254b460  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:98
@@ -304,11 +304,11 @@ struct IMovementParameters {
     virtual void Unk00();
     virtual void GetMaxSpeed();
     virtual void GetAcceleration();
-    virtual float GetRadius() throw();
+    virtual float GetDeceleration() throw();
 };
 
 struct BSPathingLockData {
-    virtual void DeleteThis(uint32_t flags) throw();
+    virtual ~BSPathingLockData();
     volatile long refCount;
 };
 
@@ -321,7 +321,7 @@ struct AvoidBoxRefPtr {
                 _InterlockedIncrement(&object->refCount);
             ptr = object;
             if (old && !_InterlockedDecrement(&old->refCount))
-                old->DeleteThis(1);
+                delete old;
         }
         return *this;
     }
@@ -374,7 +374,7 @@ void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& aspRequest,
         Reset();
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path, aspSolution);
         IMovementParameters* shape = aspRequest.data->shape;
-        radius = shape ? shape->GetRadius() : real_40000000;
+        radius = shape ? shape->GetDeceleration() : real_40000000;
         active = (aspRequest.data->flags & 0xc) != 8;
         avoidObject = aspRequest.data->avoidObject;
     }
@@ -784,14 +784,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -808,7 +808,7 @@ public:
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void unknown020(uint32_t value);   // writes a 32-bit value
+    virtual bool DoWrite(uint32_t value);   // writes a 32-bit value
 };
 
 class SavedObject
@@ -825,12 +825,12 @@ bool BSPathingStreamWrite_Write_BSTSmartPointer(SaveStream& stream, SavedObject*
     if (object)
     {
         uint32_t type = object->unknown008();
-        stream.unknown020(type);
+        stream.DoWrite(type);
         object->unknown018(stream);
     }
     else
     {
-        stream.unknown020(0);
+        stream.DoWrite(0);
     }
     return true;
 }
@@ -1004,7 +1004,7 @@ AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBoun
 // @f4 0x14254ca60  bssystem/BSTSmartPointer.h:175
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -1017,7 +1017,7 @@ RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(Re
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -1630,7 +1630,7 @@ bool LocalRead(BSStream* stream, SmartPtr& aspRetObject) {
 namespace ns_MovementAvoidBoxResultSignal_TryGet {
 // A reference-counted object whose first virtual slot destroys it.  src: reasoned name
 struct BSPathingDoor {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSPathingDoor();
     int32_t refCount;   // +0x08
 };
 
@@ -1668,7 +1668,7 @@ bool MovementAvoidBoxResultSignal::TryGet(Result* arRetValue)
             arRetValue->object = object;
 
             if (previous != NULL && _InterlockedDecrement((long*)&previous->refCount) == 0)
-                previous->DeleteThis(1);
+                delete previous;
         }
 
         _InterlockedExchange((long*)&eState, 0);

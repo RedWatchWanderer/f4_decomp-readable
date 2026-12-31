@@ -109,7 +109,7 @@ struct VirtualMachine;
 
 struct NiRefObject {
     virtual void Destroy();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -139,7 +139,7 @@ ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_
                 NiRefObject* base = &found->refBase;
                 long remaining = _InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1;
                 if ((remaining & 0x3ff) == 0) {
-                    base->Release();
+                    base->DeleteThis();
                 }
                 result = found;
             }
@@ -1410,7 +1410,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

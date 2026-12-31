@@ -10214,7 +10214,7 @@ struct InteractiveObject
     virtual void vf100();
     virtual void vf101();
     virtual void vf102();
-    virtual int vf103(unsigned char);
+    virtual int CheckAdvanceStatus(unsigned char);
     uint8_t pad8[0xb0];
     unsigned int mb8; // +0xb8
 };
@@ -10232,7 +10232,7 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList(InteractiveObject* 
             value = (unsigned int)apArg1->mb8 >> 0x16;
             goto L_24;
         }
-        result = apArg1->vf103((unsigned char)1);
+        result = apArg1->CheckAdvanceStatus((unsigned char)1);
         goto L_50;
     }
     else
@@ -10240,7 +10240,7 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList(InteractiveObject* 
         L_24: ;
         value = apArg1->mb8;
     }
-    result = apArg1->vf103(0);
+    result = apArg1->CheckAdvanceStatus(0);
     L_50: ;
     if (result != -1)
     {
@@ -10615,7 +10615,7 @@ struct Object
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual bool HasEventHandler(void* param);
+    virtual bool unk38(void* param);
 };
 
 struct AvmSprite
@@ -10645,7 +10645,7 @@ bool Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist(AvmSprite* sub)
         params.unk0c = 0;
         params.unk10 = 0xff00;
 
-        if (!obj->HasEventHandler(&params))
+        if (!obj->unk38(&params))
             return false;
     }
     return true;

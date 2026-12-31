@@ -703,7 +703,7 @@ class IObjectHandlePolicy
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02();
     virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
-    virtual void* GetValue() throw(); // 0x30
+    virtual void* EmptyHandle() throw(); // 0x30
 };
 
 class IVirtualMachine
@@ -789,7 +789,7 @@ void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllRadiation
         MemoryContextScope context(0x12);
         Locker   locker(&lock);
         IObjectHandlePolicy* data = source->GetObjectHandlePolicy();
-        GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList(apObject, data->GetValue(), data, extra);
+        GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList(apObject, data->EmptyHandle(), data, extra);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents

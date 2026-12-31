@@ -81,7 +81,7 @@ struct NiPointer {
             }
             object = src;
             if (old != 0) {
-                reinterpret_cast<BSGeometry*>(old)->DecRefCount();
+                reinterpret_cast< ::NiRefObject*>(old)->DecRefCount();
             }
         }
         return *this;

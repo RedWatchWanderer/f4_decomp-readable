@@ -892,9 +892,9 @@ public:
   virtual void endFrame();
   virtual void getRigidBodyCenterOfMassImpl();
   virtual void setRigidBodyTransformImpl();
-  virtual void getRigidBodyTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
+  virtual void getRigidBodyTransformImpl(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
   virtual void getRigidBodyFutureTransformImpl();
-  virtual const hkLocalFrame *getRigidBodyLocalFrame(hkReferencedObject *rigidBody) const;
+  virtual const hkLocalFrame *getRigidBodyLocalFrameImpl(hkReferencedObject *rigidBody) const;
 };
 
 class hkbContext {
@@ -917,8 +917,8 @@ private:
   void senseInSkeleton(const hkVector4f &sensorPosWS, float maxDistance, hkbCharacter &c, hkbClosestLocalFrameCollector &collector);
   static __forceinline void senseInRigidBody(hkbPhysicsInterface *physicsInterface, const hkVector4f &sensorPosWS, float maxDistance, hkReferencedObject *rb, hkbClosestLocalFrameCollector &collector) {
     hkQsTransformf transform;
-    physicsInterface->getRigidBodyTransform(rb, transform);
-    const hkLocalFrame *localFrame = physicsInterface->getRigidBodyLocalFrame(rb);
+    physicsInterface->getRigidBodyTransformImpl(rb, transform);
+    const hkLocalFrame *localFrame = physicsInterface->getRigidBodyLocalFrameImpl(rb);
     hkVector4f localPos;
     localPos.setTransformedInversePos(transform, sensorPosWS);
     if (localFrame) {

@@ -109,8 +109,7 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
-#include "types/CombatChargingSearchData.h"
-#include "types/CombatObject.h"
+#include "types/BGSLoadFormBuffer.h"
 
 // @f4 0x140845f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
@@ -1584,7 +1583,6 @@ void CombatBehaviorContextChargingMovement_LoadGame(uint8_t* self, uint8_t* apLo
     uint8_t* combatObjectSaveLoadManager2;
     uint64_t t4;
     int32_t interlockedDecrement2;
-    uint64_t t6;
     uint64_t r7;
     CombatBehaviorContextCloseMovement_LoadGame(self, apLoadGameBuffer);
     combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1626,8 +1624,7 @@ void CombatBehaviorContextChargingMovement_LoadGame(uint8_t* self, uint8_t* apLo
     AITimeStamp_LoadGame((self + 0x38), apLoadGameBuffer);
     AITimeStamp_LoadGame((self + 0x3c), apLoadGameBuffer);
     AITimeStamp_LoadGame((self + 0x40), apLoadGameBuffer);
-    t6 = *(uint64_t*)(apLoadGameBuffer);
-    r7 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x8))(apLoadGameBuffer);
+    r7 = ((BGSLoadFormBuffer *)apLoadGameBuffer)->GetVersion();
     if (((uint8_t)r7 >= (uint8_t)0x6)) {
         AITimeStamp_LoadGame((self + 0x44), apLoadGameBuffer);
     }
@@ -5475,10 +5472,8 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
-    int32_t interlockedDecrement2;
     *(uint64_t*)(self) = *(uint64_t*)(arPolicy);
     *(uint64_t*)(self + 0x8) = *(uint64_t*)(arPolicy + 0x8);
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(arPolicy + 0x10);
@@ -5493,10 +5488,7 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         }
         *(uint64_t*)(self + 0x18) = v0;
         if ((t0 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((CombatObject *)t0)->DeleteThis();
-            }
+            ((NiRefObject *)t0)->DecRefCount();
         }
     }
     t3 = *(uint64_t*)(self + 0x20);
@@ -5510,10 +5502,7 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         }
         *(uint64_t*)(self + 0x20) = v1;
         if ((t3 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-            if ((interlockedDecrement2 == 0)) {
-                ((CombatChargingSearchData *)t3)->DeleteThis();
-            }
+            ((NiRefObject *)t3)->DecRefCount();
         }
     }
     BSTHashMapBase_CopyTo_BSTTuple((arPolicy + 0x28), (self + 0x28));
@@ -5546,7 +5535,7 @@ public:
     virtual ~MovementControllerNPC() = 0;
     virtual void OnControllerAttach() = 0;
     virtual void OnControllerDetach() = 0;
-    virtual IMovementInterface* QueryMovementInterface(const void* apInterfaceID) = 0;  // +0x18
+    virtual IMovementInterface* GetInterface(const void* apInterfaceID) = 0;  // +0x18
 
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     long DecRef() { return _InterlockedDecrement(&iRefCount); }
@@ -5609,7 +5598,7 @@ bool ShouldStopForContactEvent(Actor& arActor)
             rControllerRef.pObject->IncRef();
         if (pController)
         {
-            IMovementInterface* pMovement = pController->QueryMovementInterface(&IMovementQueryStaticAvoider_TypeString);
+            IMovementInterface* pMovement = pController->GetInterface(&IMovementQueryStaticAvoider_TypeString);
             if (pMovement)
             {
                 const MovementSpeedData* pSpeedData = pMovement->GetSpeedData();

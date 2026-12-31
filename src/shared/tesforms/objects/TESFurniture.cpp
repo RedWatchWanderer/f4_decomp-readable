@@ -1101,7 +1101,7 @@ struct ReferenceSource;
 struct ConditionEvaluator
 {
     virtual void Reset();
-    virtual bool Evaluate(Condition* condition, Reference* target);
+    virtual bool HasKeyword(Condition* condition, Reference* target);
 };
 
 struct ReferenceCount
@@ -1200,7 +1200,7 @@ bool TESFurniture_ShouldPrioritizeForMultiActorUse(const ConditionGroup* group, 
             }
             else if (condition)
             {
-                hasMatchingCandidate = subject->evaluator.Evaluate(condition, 0);
+                hasMatchingCandidate = subject->evaluator.HasKeyword(condition, 0);
                 matched = hasMatchingCandidate;
             }
             else
@@ -1226,7 +1226,7 @@ class BGSKeywordForm
 {
 public:
     virtual ~BGSKeywordForm();
-    virtual bool Evaluate(ConditionTarget* target, ConditionTarget* other);
+    virtual bool HasKeyword(ConditionTarget* target, ConditionTarget* other);
 };
 
 // Object with an embedded condition and a flag (bit 28) that bypasses it.
@@ -1246,7 +1246,7 @@ ConditionTarget* PowerArmor_GetFurnitureKeyword(TESFurniture* object);
 // True when the bypass flag is set or the condition passes for the object's target.
 bool TESFurniture::ShouldIgnoreNavmeshObstacleCutting()
 {
-    return IsAlwaysTrue() || condition.Evaluate(PowerArmor_GetFurnitureKeyword(this), 0);
+    return IsAlwaysTrue() || condition.HasKeyword(PowerArmor_GetFurnitureKeyword(this), 0);
 }
 }   // namespace ns_TESFurniture_ShouldIgnoreNavmeshObstacleCutting
 
@@ -1257,7 +1257,7 @@ class BGSKeywordForm
 {
 public:
     virtual void Unk00();
-    virtual bool Evaluate(void* subject, void* target); // slot 1
+    virtual bool HasKeyword(void* subject, void* target); // slot 1
 };
 
 void* PowerArmor_GetFurnitureKeyword(); // the player
@@ -1281,7 +1281,7 @@ public:
 // Virtual slot 34: true when the terminal is not locked, its conditions fail for the player, and flag 25 is set.
 bool BGSTerminal::TESFurniture_GetObstacle()
 {
-    if (!IsLocked() && !conditions.Evaluate(PowerArmor_GetFurnitureKeyword(), NULL) && IsDeleted())
+    if (!IsLocked() && !conditions.HasKeyword(PowerArmor_GetFurnitureKeyword(), NULL) && IsDeleted())
         return true;
     return false;
 }

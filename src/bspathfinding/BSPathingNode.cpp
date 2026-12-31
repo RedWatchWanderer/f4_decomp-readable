@@ -280,7 +280,7 @@ void BSPathingNode::Read(BSPathingStreamRead& arStream)
 class SaveStream {
 public:
     virtual void Unk00();
-    virtual void DoWrite(float value);
+    virtual void WriteFloat(float value);
     virtual void Unk02();
     virtual void Unk03();
     virtual void WriteUInt32(uint32_t value);
@@ -309,9 +309,9 @@ void BSPathingLocation_Write(SavedVector* object, SaveStream* stream);
 // Saves the base part, the three components, then the child's type and data (type 0 when there is none).
 void SavedVector::BSPathingNode_Write(SaveStream* stream) {
     BSPathingLocation_Write(this, stream);
-    stream->DoWrite(x);
-    stream->DoWrite(y);
-    stream->DoWrite(z);
+    stream->WriteFloat(x);
+    stream->WriteFloat(y);
+    stream->WriteFloat(z);
     if (child) {
         uint32_t type = child->GetSaveType();
         stream->WriteUInt32(type);
@@ -466,7 +466,7 @@ struct Object4
 
 struct MovementMessage
 {
-    virtual void* vf0(int);
+    virtual ~MovementMessage();
     int uiRefCount; // +0x8
 };
 
@@ -516,7 +516,7 @@ void BSPathingNode::SetTeleportDoor(Object* aspDoor)
             {
                 if (_InterlockedDecrement((long*)&value9->uiRefCount) == 0)
                 {
-                    value9->vf0(1);
+                    delete value9;
                 }
             }
         }

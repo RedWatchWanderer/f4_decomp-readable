@@ -124,7 +124,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
-    virtual void DoWriteNumericID(uint32_t value); // slot 11
+    virtual bool DoWriteNumericID(uint32_t value); // slot 11
 };
 
 // src: RTTI
@@ -177,7 +177,7 @@ struct BSPathingStreamRead
     virtual void unknown048() {}
     virtual void unknown050() {}
     virtual void unknown058() {}
-    virtual void DoReadNumericID(uint8_t* data) {}
+    virtual bool DoReadNumericID(uint8_t* data) {}
 };
 
 void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& arStream)
@@ -1133,7 +1133,7 @@ bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& aHandle)
 // @f4 0x140778c90  bssystem/BSTSmartPointer.h:224
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -1145,7 +1145,7 @@ RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, Re
 		_InterlockedIncrement(&pNew->iRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 

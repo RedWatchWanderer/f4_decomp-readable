@@ -198,17 +198,17 @@ uint64_t PathingRequest_Write();
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_45 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_60 {
 public:
@@ -234,17 +234,17 @@ uint64_t PathingRequest_Read();
 class DispatchInterface_22 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_32 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_5c {
 public:

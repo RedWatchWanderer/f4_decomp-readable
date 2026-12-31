@@ -4002,7 +4002,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int index)
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator() {}
     virtual void deallocate(void* object) = 0;
-    virtual void allocate(void* object, unsigned int size) = 0;
+    virtual void blockFree(void* object, unsigned int size) = 0;
 };
 
 struct hkThreadMemory {
@@ -4039,7 +4039,7 @@ hkBaseObject::hkBaseObject(unsigned char initialize)
         }
         hkThreadMemory* memory = static_cast<hkThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         hkMemoryAllocator* allocator = memory->allocator;
-        allocator->allocate(this, size);
+        allocator->blockFree(this, size);
     }
 }
 }   // namespace ns_bhkCharacterRigidBodyCinfo_scalar_deleting_dtor

@@ -17,11 +17,11 @@ public:
     virtual void Write(BSPathingStreamWrite &) const;
     virtual void Read(BSPathingStreamRead &);
     virtual void FixupNumericID(BSPathingNumericIDVisitor &);
-    virtual void IsEqual();
-    virtual void GetSpace();
+    virtual bool IsEqual(void *) const;   // const BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount> &
+    virtual void GetSpace(void *) const;   // BSTSmartPointer<BSPathingSpace,BSTSmartPointerIntrusiveRefCount> &
     virtual bhkWorld *GetBhkWorld() const;
     virtual bool QValid() const;
     virtual bool QAttached() const;
     virtual bool QLoaded() const;
-    virtual void IsInSameSpace();
+    virtual bool IsInSameSpace(void *) const;   // const BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount> &
 };   // 0x10

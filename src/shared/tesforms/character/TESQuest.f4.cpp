@@ -65,6 +65,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/TESQuestStageItem.h"
 #include "enums/BSContainer.h"
+#include "types/TESQuest.h"
 
 // @f4 0x1405d4b60  shared/tesforms/character/TESQuest.cpp:5018
 namespace ns_TESQuest_Load {
@@ -308,8 +309,7 @@ public:
   char dialogueState[0x2a8 - 0x1a0];
   BSTArray<TESGlobal *> *pTextGlobalA;
   TESCondition *GetConditions() {
-    typedef TESCondition *(*Fn)(TESQuest *);
-    return (*reinterpret_cast<Fn **>(this))[0x260 / 8](this);
+    return reinterpret_cast< ::TESQuest*>(this)->QConditions();
   }
   virtual bool Load(TESFile *);
 };

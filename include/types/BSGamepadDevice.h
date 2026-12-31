@@ -12,7 +12,7 @@ public:
     virtual void SetVibration(float, float);
     virtual void SetDirectionRepeatRates(float, float, bool);
     virtual void RestoreDirectionRepeatRates(bool);
-    virtual void SetDeviceLight();
+    virtual void SetDeviceLight(void *);   // const unsigned int (&)[3]
     virtual void ResetDeviceLight();
     virtual bool IsRemoteController();
     virtual void NormalizeThumbstickValue(int, int, float &, float &) const;

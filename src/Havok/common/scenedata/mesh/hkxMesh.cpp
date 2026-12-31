@@ -1069,7 +1069,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1110,7 +1110,7 @@ void hkArray::hkArray_clearAndDeallocate_hkxMeshSection()
         data[i].~hkRefPtr_hkxMeshSection();
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        hkContainerHeapAllocator_get().Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * 8);
+        hkContainerHeapAllocator_get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * 8);
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }

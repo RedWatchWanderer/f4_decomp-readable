@@ -76,7 +76,8 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
     if (pav == nullptr) {
         return;
     }
-    void* obj = reinterpret_cast<NiObject*>(pav)->IsNode();
+    void** vtbl2 = *reinterpret_cast<void***>(pav);
+    void* obj = reinterpret_cast<void*(*)(void*)>(vtbl2[4])(pav);
     if (obj == nullptr) {
         return;
     }
@@ -392,7 +393,7 @@ public:
     virtual void GetFaceNode();
     virtual void ClampToGround();
     virtual void DetachHavok();
-    virtual void InitHavok();
+    virtual void Reenable();
 };
 
 extern BSSimpleList<TESObjectREFR*> DoorsToReenable;   // DoorsToReenable
@@ -410,7 +411,7 @@ void BSDoorHavokController::ReenableDoors()
     TESObjectREFR* pref = DoorsToReenable.m_item;
     while (node || pref)
     {
-        pref->InitHavok();
+        pref->Reenable();
         node = DoorsToReenable.m_pkNext;
         if (node)
         {

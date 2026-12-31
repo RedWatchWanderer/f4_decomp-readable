@@ -242,7 +242,7 @@ public:
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void AddChange(uint32_t mask);
+    virtual bool AddChange(uint32_t mask);
 
     uint64_t unk008; // 008
     uint64_t unk010; // 010

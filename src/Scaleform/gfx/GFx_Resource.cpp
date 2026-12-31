@@ -2424,7 +2424,7 @@ struct Object
 
 struct Resource
 {
-    virtual void vf0(int);
+    virtual ~Resource();
     int m8; // +0x8
     uint8_t padc[0x4];
     ResourceLibBase* m10; // +0x10
@@ -2452,7 +2452,7 @@ Object* Scaleform_Ptr_Scaleform_GFx_Resource_scalar_deleting_dtor(Object* apArg1
                 value->m10->RemoveResourceOnRelease(value);
                 value->m10 = 0;
             }
-            value->vf0(1);
+            delete value;
         }
         value2 = value;
     }
@@ -2952,7 +2952,7 @@ struct Pending { uint32_t state; uint32_t unk04; void* object; };
 struct SharedObject { uint64_t unk00; long refCount; };
 struct Entry { uint32_t state; uint32_t unk04; SharedObject* object; uint64_t unk10; uint64_t unk18; };
 struct Table { uint64_t unk00; uint64_t mask; uint64_t unk10; uint64_t unk18; Entry entries[1]; };
-struct KeyInterface { virtual uint64_t unk00()=0; virtual uint64_t AddRef()=0; virtual uint64_t Release()=0; virtual uint64_t GetKeyType()=0; virtual uint64_t computeHash(void* value)=0; };
+struct KeyInterface { virtual uint64_t unk00()=0; virtual uint64_t AddRef()=0; virtual uint64_t Release()=0; virtual uint64_t GetKeyType()=0; virtual uint64_t GetHashCode(void* value)=0; };
 struct ResourceKey { KeyInterface* object; void* value; };
 struct BindHandle { uint32_t code; uint32_t unk04; void* object; };
 struct MemoryHeap { virtual void unk00()=0; virtual void unk08()=0; virtual void unk10()=0; virtual void unk18()=0; virtual void unk20()=0; virtual void unk28()=0; virtual void unk30()=0; virtual void unk38()=0; virtual void unk40()=0; virtual void unk48()=0; virtual void* allocate(uint32_t size, uint32_t flags)=0; };
@@ -2978,7 +2978,7 @@ int ResourceWeakLib::BindResourceKey(BindHandle* phandle, ResourceKey* k)
     if (*_res != 0)
     {
         uint64_t hash = (uint64_t)(uintptr_t)k->object;
-        if (hash != 0) hash = ((KeyInterface*)(uintptr_t)hash)->computeHash(k->value);
+        if (hash != 0) hash = ((KeyInterface*)(uintptr_t)hash)->GetHashCode(k->value);
         int64_t index = Scaleform_HashSetBase_findIndexCore_ResourceWeakLib(_res, k, hash & (*_res)->mask);
         if (index >= 0)
         {
@@ -3599,7 +3599,7 @@ namespace ns_Scaleform_GFx_Resource_Release {
 struct Resource
 {
     virtual void unk00(int flags);
-    virtual void unk08(Resource* self);
+    virtual void RemoveResourceOnRelease(Resource* self);
 
     long refCount;
     uint32_t unk0c;
@@ -3614,7 +3614,7 @@ void Resource::Release()
         Resource* linked = this->linked;
         if (linked)
         {
-            linked->unk08(this);
+            linked->RemoveResourceOnRelease(this);
             this->linked = 0;
         }
         unk00(1);

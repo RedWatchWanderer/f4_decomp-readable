@@ -68,7 +68,7 @@ public:
 	virtual void V45();
 	virtual void V46();
 	virtual void V47();
-	virtual void V48(void*);
+	virtual void SetCenter(void*);
 	char pad08[0x1c];
 	unsigned int u24;
 };
@@ -90,7 +90,7 @@ void BSMultiBoundShape_CopyMembers();
 void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSMultiBoundShape_CopyMembers();
-	apArg1->V48(&apThis->k18);
+	apArg1->SetCenter(&apThis->k18);
 	unsigned int u242 = apThis->u24;
 	apArg1->u24 = u242;
 }

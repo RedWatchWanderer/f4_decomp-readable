@@ -3009,7 +3009,7 @@ extern "C" void BSFaceGenUtils_lambda_8fbaf7f8_operator_call(void* p);
 class NiRefObject {
 public:
     virtual void v0();
-    virtual void Release();      // slot 1
+    virtual void DeleteThis();      // slot 1
     volatile long m_uiRefCount;  // +0x08
 };
 
@@ -3042,7 +3042,7 @@ void BSFaceGenUtils_lambda_2cbd58e2_operator_call(Lambda* self, SmartPointer* ar
         {
             long refs = _InterlockedDecrement(&pOld->m_uiRefCount);
             if (refs == 0)
-                pOld->Release();
+                pOld->DeleteThis();
         }
     }
 }
@@ -4121,8 +4121,8 @@ public:
   virtual void Receive();
   virtual void Compare();
   virtual void Update();
-  virtual unsigned GetFeature() const;
-  virtual unsigned GetType() const;
+  virtual unsigned Feature() const;
+  virtual unsigned Type() const;
 };
 struct FaceShader {
   char propertyState[0x30];
@@ -4164,10 +4164,10 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
     FaceGeometry *apGeometry) const {
   FaceShader *pprop = apGeometry->shader;
   BSLightingShaderMaterialBase *pmat = pprop->material;
-  BSLightingShaderMaterialBase *plitmat = pmat->GetType() == 2 ? pmat : 0;
+  BSLightingShaderMaterialBase *plitmat = pmat->Type() == 2 ? pmat : 0;
   AlphaProperty *palpha = apGeometry->alpha;
   if (!face && (pprop->flags & 2) > 0 && plitmat &&
-      plitmat->GetFeature() == 4) {
+      plitmat->Feature() == 4) {
     face = apGeometry->methods->asTriShape(apGeometry);
   } else if ((pprop->flags & 2) > 0 && plitmat && (pprop->flags & 16) > 0) {
     char name[260] = "\0";
@@ -4183,7 +4183,7 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
       hair = apGeometry->methods->asTriShape(apGeometry);
   } else if (!palpha && plitmat && (pprop->flags & 1) > 0 &&
              (BSGeometry_GetVertexDesc(apGeometry) & 0x4010000000000000ULL) &&
-             plitmat->GetFeature() != 4 &&
+             plitmat->Feature() != 4 &&
              BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), str_eye)) {
     eyes = apGeometry->methods->asTriShape(apGeometry);
   }
@@ -6198,7 +6198,7 @@ struct Child {
     virtual void IsGeometry();
     virtual void IsTriStrips();
     virtual void IsTriShape();
-    virtual void* IsDynamicTriShape();
+    virtual void* GetNode();
     char pad[0x138];
     void* target;       // 0x140
 };
@@ -6223,7 +6223,7 @@ int NiNode::NiNode_ForEachChild_lambda_6ec21535(void*** aFunctor)
             done = true;
         } else {
             Child* pchild = m_kChildren_m_pBase[uicurChild];
-            if (pchild && pchild->IsDynamicTriShape() && pchild->target)
+            if (pchild && pchild->GetNode() && pchild->target)
                 TESNPC_ScaleFaceBones_BSSkin(**aFunctor, pchild->target);
             ++uicurChild;
         }
@@ -7478,11 +7478,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -7500,9 +7500,9 @@ int BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
@@ -7528,11 +7528,11 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk18();
-    virtual Node* AsNode();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* AsLeaf();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -7550,9 +7550,9 @@ int BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(NiAVObject* apAV
 {
     int result = 0;
     if (apAVObject) {
-        if (Leaf* pgeom = apAVObject->AsLeaf()) {
+        if (Leaf* pgeom = apAVObject->IsGeometry()) {
             result = BSFaceGenUtils_UpdateHairColorFunctor_operator_call(visitor, pgeom);
-        } else if (Node* node = apAVObject->AsNode()) {
+        } else if (Node* node = apAVObject->IsNode()) {
             uint32_t icount = node->count;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)

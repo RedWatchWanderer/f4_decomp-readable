@@ -207,14 +207,14 @@ public:
     virtual unsigned int DoGetMovementHandle();
     virtual void DoGetUnk02();
     virtual void DoGetPosition(NiPoint3& arPos) const;
-    virtual void DoGetAngle(NiPoint3& arAngle) const;
+    virtual void DoGetEulerAngles(NiPoint3& arAngle) const;
     virtual float DoGetMovementSpeed() const;
     virtual void DoGetUnk06();
     virtual float DoGetLookingHeading() const;
     virtual float DoGetMovementRotation() const;
     virtual void DoGetUnk09();
     virtual float DoGetFloatHeight() const;
-    virtual float DoGetWidth() const;
+    virtual float DoGetMovementRadius() const;
 };
 
 class ActorState : public IMovementState
@@ -389,15 +389,15 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                 for (unsigned int i = 0; i < pProcessLists->highActorHandles.size && bContinue; ++i)
                     bContinue = addAvoidNodes(pProcessLists->highActorHandles[i]);
 
-                float fSubjectWidth = aWarpSubject.MovementState.DoGetWidth();
+                float fSubjectWidth = aWarpSubject.MovementState.DoGetMovementRadius();
                 if (aWarpToTarget.pParentCell)
                 {
-                    float fTargetWidth = aWarpToTarget.MovementState.DoGetWidth();
+                    float fTargetWidth = aWarpToTarget.MovementState.DoGetMovementRadius();
                     if (aWarpToTarget.IsOnMount())
                     {
                         NiPointer<Actor> spmount;
                         if (aWarpToTarget.GetMount(spmount) && spmount)
-                            fTargetWidth = spmount->MovementState.DoGetWidth();
+                            fTargetWidth = spmount->MovementState.DoGetMovementRadius();
                     }
                     avoidNodeArray.Add<const NiPoint3&, float, float>(aWarpToTarget.data.Location, fTargetWidth + fSubjectWidth, fTargetWidth);
                 }
@@ -455,7 +455,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                 if (haveResults && goalLocation.usTriangle != 0xFFFF)
                 {
                     NiPoint3 actorEuler;
-                    aWarpSubject.MovementState.DoGetAngle(actorEuler);
+                    aWarpSubject.MovementState.DoGetEulerAngles(actorEuler);
                     if (aWarpSubject.GetCurrentActorMover())
                         aWarpSubject.GetCurrentActorMover()->ClearPath();
                     pWarpInterface->RequestWarp(goalLocation, actorEuler);

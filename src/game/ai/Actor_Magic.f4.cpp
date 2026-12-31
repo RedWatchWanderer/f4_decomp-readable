@@ -146,7 +146,7 @@ struct ScopedReadLock {
 };
 
 struct TBO_InstanceData {
-    virtual void Release(int a);
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 
@@ -156,7 +156,7 @@ struct RefStr {
     ~RefStr() {
         TBO_InstanceData* c = obj;
         if (c && _InterlockedDecrement(&c->refCount) == 0) {
-            c->Release(1);
+            delete c;
         }
     }
 };
@@ -231,7 +231,7 @@ struct ScopedReadLock {
 };
 
 struct TBO_InstanceData {
-    virtual void Release(int a);
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 
@@ -241,7 +241,7 @@ struct RefStr {
     ~RefStr() {
         TBO_InstanceData* c = obj;
         if (c && _InterlockedDecrement(&c->refCount) == 0) {
-            c->Release(1);
+            delete c;
         }
     }
 };
@@ -2508,7 +2508,7 @@ public:
     virtual void VirtualFunctionEC();
     virtual void VirtualFunctionED();
     virtual void VirtualFunctionEE();
-    virtual void HandleEquippedItem(const EquippedItem& arItem, unsigned int auiEquipIndex);
+    virtual bool ReloadWeapon(const EquippedItem& arItem, unsigned int auiEquipIndex);
 };
 
 class AIProcess;
@@ -2521,7 +2521,7 @@ const BSTArray<EquippedItem, BSTArrayHeapAllocator>* AIProcess_GetEquippedItemAr
 struct EquippedItemVisitor {
     Actor*& rpActor;
 
-    void operator()(const EquippedItem& arItem) const { rpActor->HandleEquippedItem(arItem, arItem.uiEquipIndex); }
+    void operator()(const EquippedItem& arItem) const { rpActor->ReloadWeapon(arItem, arItem.uiEquipIndex); }
 };
 
 // src: PC_PDB_2019 (class name)

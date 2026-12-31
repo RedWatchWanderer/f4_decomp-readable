@@ -3891,7 +3891,7 @@ public:
     virtual void EndAction(BGSScene*);
     virtual void UpdateAction(BGSScene*);
     virtual void ResetActionData(BGSScene*);
-    virtual SCENE_ACTION_TYPE GetActionType() const;
+    virtual SCENE_ACTION_TYPE GetType() const;
     virtual void LoadGame(BGSScene*, BGSLoadFormBuffer*);
     virtual void SaveGame(BGSSaveFormBuffer*);
     virtual void InitLoadGame(BGSScene*, BGSLoadFormBuffer*);
@@ -4014,7 +4014,7 @@ void BGSScene::SetInputActionsScene()
     do
     {
         BGSSceneAction* action = *current;
-        if (action->GetActionType() == kPlayerDialogue)
+        if (action->GetType() == kPlayerDialogue)
         {
             const uint8_t status = action->status;
             if ((status & BGSSceneAction::kRunning) && !(status & BGSSceneAction::kComplete))
@@ -4347,9 +4347,7 @@ extern void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(void *object);
 // src: reasoned — processes objects selecting virtual operation three.
 uint32_t ProcessOperationThreeObject(void *context, void *apAction) {
   (void)context;
-  typedef uint32_t (*GetOperation)(void *);
-  GetOperation *methods = *static_cast<GetOperation **>(apAction);
-  if (methods[8](apAction) == 3)
+  if (((BGSSceneAction *)apAction)->GetActionType() == 3)
     BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(apAction);
   return 1;
 }
@@ -4760,7 +4758,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t IsPackageActive(uint64_t, uint64_t, uint64_t) = 0;
+    virtual bool IsPackageActive(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uint64_t apAction)
@@ -5031,7 +5029,7 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t QActionCanEnd() = 0;
+    virtual bool QActionCanEnd() = 0;
 };
 
 uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint64_t arg1, uint64_t apAction)

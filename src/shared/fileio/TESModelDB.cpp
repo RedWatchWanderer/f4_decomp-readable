@@ -84,14 +84,14 @@ struct Object5
 
 struct IOTask
 {
-    virtual void* vf0(int);
+    virtual ~IOTask();
     uint8_t pad8[0x28];
     int iRefCount;
 };
 
 struct Object7
 {
-    virtual void* vf0(int);
+    virtual ~Object7();
     uint8_t pad8[0x28];
     int iRefCount;
 };
@@ -159,7 +159,7 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
             if (count0 == 0)
             {
                 IOTask* obj = ptr;
-                obj->vf0(1);
+                delete obj;
             }
         }
     }
@@ -174,7 +174,7 @@ void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apParent, unsigned i
             if (_InterlockedDecrement((long*)&ptr2->iRefCount) == 0)
             {
                 Object7* obj2 = ptr2;
-                obj2->vf0(1);
+                delete obj2;
             }
         }
     }
@@ -712,7 +712,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
 struct IOTask {
-    virtual void Release(int flag);
+    virtual ~IOTask();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
@@ -732,7 +732,7 @@ extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB
     IOTask* q = self->unk08;
     if (q != nullptr) {
         if (_InterlockedDecrement(&q->refCount) == 0) {
-            q->Release(1);
+            delete q;
         }
     }
     if (flags & 1) {

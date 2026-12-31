@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
+#include "ActorState.h"
 
 class BSFixedString {
     void* m_data;
@@ -82,8 +83,7 @@ void WorkbenchMenuBase::ShutdownMenu() // src: PC_PDB_2019 0x140bea810
     if (m_ref)
     {
         char* pHolder = (char*)pPlayer_2 + 0x128;
-        void** vtbl = *(void***)pHolder;
-        int state = ((int(*)(void*))vtbl[0x120 / 8])(pHolder);
+        int state = ((ActorState *)pHolder)->DoGetSitSleepState();
         if (state == 3)
         {
             void* pRef = m_ref;

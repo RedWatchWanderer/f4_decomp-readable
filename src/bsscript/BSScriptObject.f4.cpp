@@ -142,7 +142,7 @@ public:
     virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
     virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
     virtual void V10(); virtual void V11(); virtual void V12();
-    virtual void* GetTypeTable();                                    // +0x98
+    virtual void* GetWritableStringTable();                                    // +0x98
 };
 
 struct ObjectTypeInfo {
@@ -207,7 +207,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
 {
     char serrorText[1024];
     uint32_t* bound = (uint32_t*)(boundBits & ~(uint64_t)1);
-    bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(akSaveLoadInterface->GetTypeTable(), &stream, &typeRef);
+    bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(akSaveLoadInterface->GetWritableStringTable(), &stream, &typeRef);
     ok = ok && stream.Write((uint32_t)(flags >> 3));
     if (bound)
         ok = ok && BSStorage_Write_unsigned_int(&stream, bound[0x80 / 4]) == 0;

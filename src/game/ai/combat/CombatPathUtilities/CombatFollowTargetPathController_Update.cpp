@@ -14,6 +14,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "types/BSNavmeshInfo.h"
+#include "ActorState.h"
 
 extern float AITimer_fTimer;
 extern const float fCombatFollowTargetUpdateTime_uValue_str;
@@ -353,8 +354,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             else
             {
                 IMovementState* state = ptarget;
-                typedef float (*GetCurSpeedFn)(IMovementState*);
-                float curSpeed = (*reinterpret_cast<GetCurSpeedFn**>(state))[7](state);
+                float curSpeed = reinterpret_cast<ActorState*>(state)->DoGetCurrentSpeed();
                 if (curSpeed < fCombatFollowTargetStationarySpeedThreshold_uValue_str)
                     fdistanceDelta += fCombatFollowTargetStationaryDistanceOffset_uValue_str;
             }

@@ -2622,7 +2622,7 @@ class IFuncCallQuery
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~IFuncCallQuery();
 	volatile long u8;
 };
 
@@ -2643,7 +2643,7 @@ void BSScript_Internal_FunctionMessage_dtor(FunctionMessage* apThis)
 	{
 	if (!_InterlockedDecrement(&p102->u8))
 	{
-	p102->V0(1);
+	delete p102;
 	}
 	}
 	Type2_8* v1 = apThis->p8;
@@ -2736,7 +2736,7 @@ struct RawFuncCallQuery
 
 struct ObjectTypeInfo
 {
-    virtual void vf0(int);
+    virtual ~ObjectTypeInfo();
     int m8; // +0x8
 };
 
@@ -2782,7 +2782,7 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
         ObjectTypeInfo* value13 = hoist0;
         if (_InterlockedDecrement((long*)&apArg1->pObjType->m8) == 0)
         {
-            value13->vf0(1);
+            delete value13;
         }
     }
     apArg1->m0 = BSScript_Internal_IFuncCallQuery_vftable;
@@ -3172,7 +3172,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BSScript_EventRelay(SharedBlock** 
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IFuncCallQuery {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IFuncCallQuery();
     long refCount;  // 08
 };
 
@@ -3197,7 +3197,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSScript_Internal_IF
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

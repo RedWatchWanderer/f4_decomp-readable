@@ -33,7 +33,7 @@ struct BSIMusicTrack
     virtual void ReservedSlot5();
     virtual void ReservedSlot6();
     virtual void ReservedSlot7();
-    virtual MusicStatus GetMusicStatus();
+    virtual MusicStatus GetStatus();
 };
 
 struct BGSMusicType
@@ -66,7 +66,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
 
     if (status != MusicStopping && status != MusicStopped &&
-        tracks[currentTrack]->GetMusicStatus() == MusicStopped)
+        tracks[currentTrack]->GetStatus() == MusicStopped)
     {
         if ((reinterpret_cast<const uint8_t&>(uiFlags) & repeatFlag) == 0)
         {
@@ -80,7 +80,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
     else if (status == MusicStopping)
     {
-        status = tracks[currentTrack]->GetMusicStatus();
+        status = tracks[currentTrack]->GetStatus();
     }
 
     tracks[currentTrack]->DoUpdate();

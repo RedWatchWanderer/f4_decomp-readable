@@ -23,7 +23,9 @@
 #include "NiPoint3.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "enums/BSVisit.h"
+#include "NiRefObject.h"
 #include "types/AnimationObject.h"
+#include "types/QueuedAnimationObject.h"
 
 // @f4 0x140f8c6f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
@@ -295,7 +297,7 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x28) = v0;
         if ((t0 != (uint64_t)0)) {
-            ((NiAVObject *)t0)->DecRefCount();
+            ((NiRefObject *)t0)->DecRefCount();
         }
     }
     t3 = *(uint64_t*)(self + 0x30);
@@ -311,7 +313,7 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
         if ((t3 != (uint64_t)0)) {
             interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x30));
             if ((interlockedDecrement2 == 0)) {
-                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3)))(t3, 1);
+                delete (QueuedAnimationObject *)t3;
             }
         }
     }

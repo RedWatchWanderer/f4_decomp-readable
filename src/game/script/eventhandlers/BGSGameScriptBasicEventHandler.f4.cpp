@@ -2397,7 +2397,7 @@ struct IVirtualMachine {
     virtual void ForEachBoundObject() = 0;
     virtual void FindBoundObject() = 0;
     virtual void MoveBoundObjects() = 0;
-    virtual void OnReset(uint64_t handle) = 0;
+    virtual void ResetAllBoundObjects(uint64_t handle) = 0;
 };
 
 struct TESObjectREFR {
@@ -2431,7 +2431,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESResetEvent& ev, void* source) 
     TESObjectREFR* obj = ev.hObject;
     if (!obj->IsDeleted()) {
         uint64_t handle = handlePolicy->GetHandleForObject(obj->cFormType, obj);
-        ivm->OnReset(handle);
+        ivm->ResetAllBoundObjects(handle);
         ScrapFunc filterFunc;
         ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
         SmartPtr callback;

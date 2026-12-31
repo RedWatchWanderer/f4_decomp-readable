@@ -126,7 +126,7 @@ public:
     virtual void Unk29();
     virtual void Unk2A();
     virtual void Unk2B();
-    virtual bool Evaluate(float value, void* context, float* result);
+    virtual bool Update(float value, void* context, float* result);
 };
 
 struct NiBlendFloatInterpolator {
@@ -150,7 +150,7 @@ bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float f
     if (fTime == NiBlendInterpolator_INVALID_TIME) {
         return false;
     }
-    if (evaluator->Evaluate(fTime, pkInterpTarget, &result)) {
+    if (evaluator->Update(fTime, pkInterpTarget, &result)) {
         *fValue = result;
         return true;
     }

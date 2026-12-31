@@ -217,7 +217,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual void Unknown00();
-    virtual void RegisterInterface(BSFixedString* apName, void* apData);
+    virtual bool RegisterInterface(BSFixedString* apName, void* apData);
 };
 
 struct MovementHandlerAgentSprintActionTrigger
@@ -301,7 +301,7 @@ struct BSPathingStreamRead {
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void DoRead(uint32_t& result);
+    virtual bool DoRead(uint32_t& result);
 };
 
 struct MovementHandlerAgentSprintActionTrigger {
@@ -1278,7 +1278,7 @@ struct TargetVtbl {
     virtual void slot0d() {}
     virtual void slot0e() {}
     virtual void slot0f() {}
-    virtual void FindClosestPointOnPath(void* a, float* b, void* c, void* d) {}
+    virtual bool FindClosestPointOnPath(void* a, float* b, void* c, void* d) {}
 };
 
 void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)

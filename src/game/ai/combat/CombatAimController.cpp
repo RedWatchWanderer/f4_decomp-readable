@@ -146,7 +146,7 @@ public:
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
-	virtual void CheckAim(unsigned __int64);
+	virtual bool CheckAim(unsigned __int64);
 };
 
 void CombatAimController_CheckAim_ActorStance(CombatAimController* apThis, void*, unsigned __int64 arLocation)
@@ -171,7 +171,7 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void CheckAim(unsigned __int64, unsigned __int64);
+	virtual bool CheckAim(unsigned __int64, unsigned __int64);
 };
 
 void CombatAimController_CheckAim_ActorStance_2(CombatAimController* apThis, void*, unsigned __int64 arLocation, unsigned __int64 arTargetLocation)
@@ -197,7 +197,7 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void CheckAim(unsigned __int64, void*);
+	virtual bool CheckAim(unsigned __int64, void*);
 };
 
 struct Memberd0_Arg3
@@ -233,7 +233,7 @@ public:
 	virtual void V5();
 	virtual void V6();
 	virtual void V7();
-	virtual void CheckAim(unsigned __int64, unsigned __int64);
+	virtual bool CheckAim(unsigned __int64, unsigned __int64);
 };
 
 void CombatAimController_CheckExactAim(CombatAimController* apThis, void*, unsigned __int64 arLocation, void*, unsigned __int64 arAimLocation)
@@ -2250,7 +2250,7 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
-    virtual void CheckExactAim(void* a, void* b, const NiPoint3& limits, const NiPoint3& target);
+    virtual bool CheckExactAim(void* a, void* b, const NiPoint3& limits, const NiPoint3& target);
 
     void* unk08;
     CombatController* pCombatController;

@@ -80,7 +80,7 @@ class Resource
 public:
     virtual ~Resource() {}
     virtual unsigned int GetResourceSubType() const;
-    virtual unsigned int GetResourceType() const;
+    virtual unsigned int GetResourceTypeCode() const;
     void Release();
 };
 
@@ -164,7 +164,7 @@ bool SubImageResourceCreator::CreateResource(void* hdata, ResourceBindData* pbin
         ResourceBindingStage3* stage3 = static_cast<ResourceBindingStage3*>(stage2->pStage3);
         stage3->pLoadData->GetResourceHandle(&rh, id);
         Resource* pResource = rh.GetResource(pbindData->pBinding);
-        if (pResource && (pResource->GetResourceType() & 0xff00) == 0x100)
+        if (pResource && (pResource->GetResourceTypeCode() & 0xff00) == 0x100)
             pImage = static_cast<ImageResource*>(pResource);
         if (rh.Type == 0 && rh.pResource)
             rh.pResource->Release();

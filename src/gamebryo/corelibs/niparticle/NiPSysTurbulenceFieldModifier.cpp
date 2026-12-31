@@ -166,7 +166,7 @@ struct NiBinaryStream
     virtual size_t Position() const;
     virtual void SetEndianSwap(bool enabled);
     virtual size_t Read(void* data, size_t size);
-    virtual size_t Write(const void* data, size_t size);
+    virtual size_t DoWrite(const void* data, size_t size);
 
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -199,7 +199,7 @@ void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& kStream)
 {
     NiPSysFieldModifier_SaveBinary(this, &kStream);
     NiBinaryStream* output = kStream.Output();
-    output->m_uiAbsoluteCurrentPos += output->Write(&Frequency(), sizeof(float));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&Frequency(), sizeof(float));
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary
 

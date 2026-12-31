@@ -948,7 +948,7 @@ public:
     virtual void Vfn51(); virtual void Vfn52(); virtual void Vfn53(); virtual void Vfn54(); virtual void Vfn55();
     virtual void Vfn56(); virtual void Vfn57(); virtual void Vfn58(); virtual void Vfn59(); virtual void Vfn60();
     virtual void Vfn61(); virtual void Vfn62();
-    virtual BSMergeInstancedTriShape* IsMergeInstancedTriShape();
+    virtual BSMergeInstancedTriShape* IsBSMergeInstancedTriShape();
 
     struct WorldAndBound
     {
@@ -1515,7 +1515,7 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
             }
         }
 
-        BSMergeInstancedTriShape* pmergeInstancedGeom = pGeometry->IsMergeInstancedTriShape();
+        BSMergeInstancedTriShape* pmergeInstancedGeom = pGeometry->IsBSMergeInstancedTriShape();
         if (pmergeInstancedGeom) {
             BSMergeInstancedTriShape::Buffers* pBuffers = pmergeInstancedGeom->pBuffers;
             BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(&gRenderer, 8, pBuffers->pVertexBuffer);

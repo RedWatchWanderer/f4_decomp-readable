@@ -12,6 +12,7 @@
 #include "types/TESModel.h"
 #include "types/TESFullName.h"
 #include "enums/ENUM_LOD_MULT.h"
+#include "NiRefObject.h"
 
 // @f4 0x1402ed140  shared/tesforms/objects/BGSExplosion.cpp:158
 namespace ns_BGSExplosion_ctor {
@@ -159,12 +160,7 @@ public:
         T* object = m_pObject;
         if (object)
         {
-            long remaining = _InterlockedDecrement(&object->refCount);
-            if (remaining == 0)
-            {
-                void** vtable = *(void***)object;
-                ((void (*)(T*))vtable[1])(object);
-            }
+            ((::NiRefObject *)object)->DecRefCount();
         }
     }
 
@@ -178,12 +174,7 @@ public:
             m_pObject = p;
             if (old)
             {
-                long remaining = _InterlockedDecrement(&old->refCount);
-                if (remaining == 0)
-                {
-                    void** vtable = *(void***)old;
-                    ((void (*)(T*))vtable[1])(old);
-                }
+                ((::NiRefObject *)old)->DecRefCount();
             }
         }
         return *this;

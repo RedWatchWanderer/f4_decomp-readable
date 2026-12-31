@@ -294,7 +294,7 @@ struct MovementParametersFixed {
 class BSPathingStreamWrite {
 public:
     virtual void Unused();
-    virtual void DoWrite(float value);
+    virtual bool DoWrite(float value);
 };
 
 // Writes the movement parameters in their on-disk order.  src: reasoned name

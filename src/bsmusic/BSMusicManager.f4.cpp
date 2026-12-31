@@ -124,12 +124,12 @@ public:
 
     // The order of the virtual functions is inferred from the events that call them.
     virtual ~BSIMusicType();
-    virtual void Resume();
-    virtual void Pause();
-    virtual void Finish(bool abImmediately);
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish(bool abImmediately);
     virtual void DoApplyDuckingAttenuation();
     virtual void DoClearDucking();
-    virtual void Restart();
+    virtual void DoPrepare();
 
     bool IsRemovalQueued() const { return ((uiFlags >> 4) & 1) != 0; }
     bool DoesntQueue() const { return ((uiFlags >> 6) & 1) != 0; }
@@ -240,8 +240,8 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
             if (index != 0xffffffff && type->IsRemovalQueued()) {
                 aEvt.pMusicType->uiFlags &= ~BSIMusicType::MST_REMOVAL_QUEUED;
                 if (aEvt.pMusicType->eTypeStatus == 3 || aEvt.pMusicType->eTypeStatus == 4) {
-                    aEvt.pMusicType->Finish(true);
-                    aEvt.pMusicType->Restart();
+                    aEvt.pMusicType->DoFinish(true);
+                    aEvt.pMusicType->DoPrepare();
                 }
             } else {
                 if (!type->DoesntQueue() || !MusicQueue.Top() || type->ucPriority < MusicQueue.Top()->ucPriority) {
@@ -266,9 +266,9 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
         if (aEvt.pMusicType) {
             if (pCurrent_2 == aEvt.pMusicType) {
                 pCurrent_2->uiFlags |= BSIMusicType::MST_REMOVAL_QUEUED;
-                pCurrent_2->Finish(aEvt.eMsgType == BSMusicEvent::MUSIC_REMOVE_IMMEDIATE);
+                pCurrent_2->DoFinish(aEvt.eMsgType == BSMusicEvent::MUSIC_REMOVE_IMMEDIATE);
             } else {
-                aEvt.pMusicType->Finish(true);
+                aEvt.pMusicType->DoFinish(true);
                 for (uint32_t i = 0; i < MusicQueue.size; ++i) {
                     if (MusicQueue[i] == aEvt.pMusicType) {
                         MusicQueue.RemoveAt(i);
@@ -280,7 +280,7 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
         break;
     case BSMusicEvent::MUSIC_PAUSE:
         if (pCurrent_2 && uiPauseCount == 0 && pCurrent_2->eTypeStatus != 2) {
-            pCurrent_2->Pause();
+            pCurrent_2->DoPause();
         }
         ++uiPauseCount;
         break;
@@ -288,7 +288,7 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
         if (uiPauseCount) {
             --uiPauseCount;
             if (pCurrent_2 && uiPauseCount == 0 && pCurrent_2->eTypeStatus == 2) {
-                pCurrent_2->Resume();
+                pCurrent_2->DoPlay();
             }
         }
         break;

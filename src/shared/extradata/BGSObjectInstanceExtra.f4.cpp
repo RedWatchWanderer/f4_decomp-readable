@@ -37,7 +37,7 @@ public:
   virtual void v3();
   virtual void v4();
   virtual void IsSwitchNode();
-  virtual NiNode *IsNode();
+  virtual NiNode *IsFadeNode();
   long refCount;
   char pad[0xfc];
   uint64_t flags;
@@ -127,7 +127,7 @@ unsigned BGSObjectInstanceExtra::Attach3D(QueueData &arData) const {
     NiAVObject *p3D = arData.pHolder->spCloned3D;
     if (p3D) {
       ModelLoadData loadData(*arData.pArgs, arData.pRef->handles, arData.pRef,
-                             p3D->GetFlagBit14() ? p3D->IsNode() : 0);
+                             p3D->GetFlagBit14() ? p3D->IsFadeNode() : 0);
       unsigned uireqIndex = 0;
       {
         LoadMod load = {arData, uireqIndex, loadData};

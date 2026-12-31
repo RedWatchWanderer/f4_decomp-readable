@@ -735,7 +735,7 @@ public:
 	virtual void blockFree(void* p);
 	virtual void* bufAlloc(int& reqSizeInBytes, int alignment);
 	virtual void* bufRealloc(void* p, int& reqSizeInBytes, int alignment);
-	virtual void free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 // The container temp allocator singleton; its vtable is the first word.
@@ -752,7 +752,7 @@ struct hkArrayBase
 // Gives a block back, in bytes, to the allocator that supplied it.
 static void deallocateArrayBlock(void* p, int numBytes, hkMemoryAllocator& alloc)
 {
-	alloc.free(p, numBytes);
+	alloc.bufFree(p, numBytes);
 }
 
 void hkArray_RelArrayFixup_hkContainerTempAllocator_clearAndDeallocate(hkArrayBase* self)

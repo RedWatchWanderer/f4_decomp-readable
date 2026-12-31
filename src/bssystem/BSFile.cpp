@@ -1241,7 +1241,7 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Open(uint32_t, uint32_t) = 0;
+    virtual bool Open(uint32_t, uint32_t) = 0;
 };
 
 uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)

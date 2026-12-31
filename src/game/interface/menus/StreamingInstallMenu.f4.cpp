@@ -343,7 +343,7 @@ public:
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
     // How much of the game is installed, from 0 to 1.  src: reasoned (slot 4)
-    virtual float VirtualSlot04();
+    virtual float doGetInstallProgress();
 };
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
@@ -383,7 +383,7 @@ void StreamingInstallMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
 {
     if (static_cast<int>(reinterpret_cast<intptr_t>(params.pUserData)) == 0 && !ReadyToStartGame) {
         Scaleform::GFx::Value Progress;
-        float progress = BSGameStreamUtility::QInstance().VirtualSlot04();
+        float progress = BSGameStreamUtility::QInstance().doGetInstallProgress();
         if (progress >= 1.0f) {
             progress = 1.0f;
         }

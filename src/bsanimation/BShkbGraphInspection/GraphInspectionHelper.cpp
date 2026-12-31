@@ -404,7 +404,7 @@ namespace BShkbUtils
         virtual void InspectModifier(hkbContext& arContext, hkbNode& arNode, RecursionParameters& arRecursionParams);
         virtual bool InspectClip(hkbContext& arContext, float afOffsetTime, hkbNode& arNode, RecursionParameters& arRecursionParams);
         virtual bool InspectStateMachine(hkbContext& arContext, hkbStateMachine& arStateMachine, RecursionParameters& arRecursionParams, BSScrapArray<StateMachineChildInfo>& arChildInfos);
-        virtual void ActivateBlenderChild(hkbContext& arContext, hkbBlenderGenerator& arBlender, RecursionParameters& arRecursionParams, int aiChildIndex, RecursionParameters& arChildRecursionParams);
+        virtual void ActivateBlenderGeneratorChild(hkbContext& arContext, hkbBlenderGenerator& arBlender, RecursionParameters& arRecursionParams, int aiChildIndex, RecursionParameters& arChildRecursionParams);
     };
 
     void SetStateOfStateMachine(const hkbContext& arContext, hkbStateMachine& arStateMachine, int aiStateID);
@@ -696,7 +696,7 @@ namespace
                 RecursionParameters recursionParams = arRecursionParams;
                 if (arConfig.bActivateWhileRecursing)
                 {
-                    arInspect.ActivateBlenderChild(arContext, blender, arRecursionParams, i, recursionParams);
+                    arInspect.ActivateBlenderGeneratorChild(arContext, blender, arRecursionParams, i, recursionParams);
                 }
                 float fblendFraction = hkbBlenderGeneratorUtils::getGeneratorWeight(blender, i);
                 hkbNode* pchild = GetNodeClone(arContext, blender.m_children[i]->m_generator.val(), arRecursionParams);

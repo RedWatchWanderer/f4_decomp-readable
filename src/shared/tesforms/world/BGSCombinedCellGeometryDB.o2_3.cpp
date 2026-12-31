@@ -73,7 +73,7 @@ public:
     virtual void UnknownVirtual180();
     virtual void UnknownVirtual188();
     virtual void UnknownVirtual190();
-    virtual class TESObjectREFR* UnknownVirtual198();   // returns the form as a reference, or null (name unknown)
+    virtual class TESObjectREFR* IsReference();   // returns the form as a reference, or null (name unknown)
     virtual void UnknownVirtual1A0();
     virtual void UnknownVirtual1A8();
     virtual void UnknownVirtual1B0();
@@ -264,7 +264,7 @@ struct lambda_c1dcb44410c58d3568f01a458b617dd3
         TESForm* pForm = TESForm::GetFormByNumericID(auiFormID);
         if (!pForm)
             return;
-        TESObjectREFR* pRef = pForm->UnknownVirtual198();
+        TESObjectREFR* pRef = pForm->IsReference();
         if (!pRef)
             return;
         TESBoundObject* pBaseObject = pRef->data.pObjectReference;

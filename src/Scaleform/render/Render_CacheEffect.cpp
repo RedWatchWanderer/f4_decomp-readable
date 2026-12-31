@@ -2021,7 +2021,7 @@ UserDataEffect* Scaleform_Render_UserDataEffect_ctor(UserDataEffect* apArg1, voi
 class VirtualObject
 {
 public:
-    virtual void unknown000(int value);
+    virtual ~VirtualObject();
 
     VirtualObject* next;
 };
@@ -2038,7 +2038,7 @@ void Scaleform_Render_CacheEffectChain_dtor(ObjectList* root)
     {
         VirtualObject* current = object;
         object = object->next;
-        current->unknown000(1);
+        delete current;
     }
 }
 

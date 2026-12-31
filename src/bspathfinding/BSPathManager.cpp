@@ -204,9 +204,7 @@ extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
         self->ptr08 = src;
         if (dst != nullptr) {
             if (_InterlockedDecrement(&dst->refCount) == 0) {
-                void** vt = dst->vtable;
-                typedef void (*DtorFn)(RefCounted*, int);
-                reinterpret_cast<DtorFn>(vt[0])(dst, 1);
+                delete reinterpret_cast<BSPathingRequest*>(dst);
             }
         }
     }

@@ -1080,7 +1080,7 @@ public:
     virtual void UnknownVirtual54();
     virtual void UnknownVirtual55();
     virtual void UnknownVirtual56();
-    virtual void GetFormEditorIDLength(); // src: reasoned name from failed form resolution
+    virtual unsigned int GetFormEditorIDLength(); // src: reasoned name from failed form resolution
 
     TESFile* GetFile(int index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);

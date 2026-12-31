@@ -3,6 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "shared/ObjectSlot.h"
+#include "types/Scaleform_GFx_ResourceLibBase.h"
 #include "types/Scaleform_GFx_StateBag.h"
 
 // @f4 0x1422e7d30  Scaleform/kernel/sf_hash.h:283
@@ -1388,7 +1389,6 @@ void* Scaleform_GFx_FontLibImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1422e8ae0  Scaleform/gfx/GFx_FontLib.cpp:65
 namespace ns_Scaleform_GFx_FontLib_AddFontsFrom {
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_Resource_AddRef(uint64_t);
 extern void Scaleform_GFx_Resource_Release(uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(uint64_t, uint64_t, uint64_t);
@@ -1416,7 +1416,7 @@ void Scaleform_GFx_FontLib_AddFontsFrom(int64_t self,int64_t md,bool pin)
       Scaleform_GFx_Resource_Release((uint64_t)(value1));
     }
     if ((pin != '\0') && (value2 = *(int64_t **)(md + 0x10), value2 != (int64_t *)0x0)) {
-      ((Callback2V)(*(uint64_t *)(*value2 + 0x10)))((uint64_t)(value2), (uint64_t)(md));
+      ((Scaleform::GFx::ResourceLibBase *)value2)->PinResource((Scaleform::GFx::Resource *)md);
     }
   }
   return;

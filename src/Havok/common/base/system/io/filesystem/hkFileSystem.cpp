@@ -352,7 +352,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc() = 0;
     virtual void blockFree() = 0;
     virtual void bufAlloc() = 0;
-    virtual void deallocate(void* p, uint32_t bytes) = 0;
+    virtual void bufFree(void* p, uint32_t bytes) = 0;
 };
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[8];
 
@@ -361,7 +361,7 @@ struct hkReferencedObject {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void getClassType() = 0;
-    virtual void destroy() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     hkRefCountBits m_refCount;
 };
 
@@ -380,7 +380,7 @@ __forceinline void removeRef(hkReferencedObject* obj)
             break;
     }
     if ((uint16_t)newValue == 0)
-        obj->destroy();
+        obj->deleteThisReferencedObject();
 }
 
 __forceinline void clearRefPtr(hkReferencedObject*& ptr)
@@ -398,7 +398,7 @@ __forceinline void clearRefPtr(hkReferencedObject*& ptr)
                 break;
         }
         if ((uint16_t)newValue == 0)
-            obj->destroy();
+            obj->deleteThisReferencedObject();
     }
     ptr = nullptr;
 }
@@ -407,7 +407,7 @@ template <int MASK, int ITEM_SIZE>
 __forceinline void deallocateBlock(void* block, int capacity)
 {
     const uint32_t bytes = (uint32_t)((capacity & MASK) * ITEM_SIZE);
-    reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->deallocate(block, bytes);
+    reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(block, bytes);
 }
 
 struct hkArray {
@@ -468,7 +468,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -480,7 +480,7 @@ struct ThreadData
 void hkBufferedStreamReader_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkBufferedStreamReader_operator_new
 
@@ -498,7 +498,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -510,7 +510,7 @@ struct ThreadData
 void hkBufferedStreamWriter_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkBufferedStreamWriter_operator_new
 

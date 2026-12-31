@@ -1142,7 +1142,7 @@ public:
 
 struct RefObject
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~RefObject();
     char pad08[4];
     volatile long refs;     // 0x0c
 };
@@ -1163,7 +1163,7 @@ struct SmartPtr
                 old = _InterlockedCompareExchange(&s->refs, desired, expected);
             } while (old != expected);
             if ((desired & 0xfffff000) == 0)
-                s->Destroy(1);
+                delete s;
         }
     }
     RefObject* ptr;

@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbBindableCollector.h"
 
 // @f4 0x141f62160  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGeneratorBoneData.cpp:56
 struct Target {
@@ -20,9 +21,7 @@ struct Target {
 
 extern "C" void BSBoneSwitchGeneratorBoneData_collectBindables(Target* self, void** obj)
 {
-    void** vtable = reinterpret_cast<void**>(*obj);
-    typedef void (*Func0)(void*, void*);
-    reinterpret_cast<Func0>(vtable[0])(obj, self);
+    reinterpret_cast<hkbBindableCollector*>(obj)->collectBindable(reinterpret_cast<hkbBindable*>(self));
 
     void* sub = self->unk38;
     if (sub != nullptr) {
@@ -70,7 +69,7 @@ struct hkbBoneWeightArray {
     virtual void v0();        // 0x00
     virtual void v1();        // 0x08
     virtual void getClassType();        // 0x10
-    virtual void Destroy();   // 0x18
+    virtual void deleteThisReferencedObject();   // 0x18
     RefWord refs;             // 0x08
 };
 
@@ -99,7 +98,7 @@ void BSBoneSwitchGeneratorBoneData_dtor(BSBoneSwitchGeneratorBoneData* self)
                      static_cast<long>(oldCount))) != oldCount);
 
         if ((newCount & 0xffff) == 0)
-            object->Destroy();
+            object->deleteThisReferencedObject();
     }
 
     self->m_spBoneWeight = 0;

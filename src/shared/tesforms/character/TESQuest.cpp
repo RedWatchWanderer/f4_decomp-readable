@@ -10062,12 +10062,7 @@ extern "C" int TESQuest_lambda_efb4f767_operator_call(Cls* self, void* ahRef)
         uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x14);
         TESQuest_lambda_eee2d8e3_operator_call(self->unk00, id);
         RefCountBase* rc = reinterpret_cast<RefCountBase*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = reinterpret_cast<void**>(rc->vtable);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
     return BSContainer::Continue;
 }

@@ -185,7 +185,7 @@ struct BSPathingStreamRead
 	virtual void slot07() = 0;
 	virtual void slot08() = 0;
 	virtual void slot09() = 0;
-	virtual void DoRead(bool* value) = 0;
+	virtual bool DoRead(bool* value) = 0;
 };
 
 // src: PDB 1.10.155
@@ -236,7 +236,7 @@ extern const void* IMovementQueryTweenerState_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Keeps the registry at +0x98 and asks it
@@ -704,14 +704,14 @@ public:
     virtual ~IMovementControllerRegisterInterface() {}
     virtual void* RegisterInterface() = 0;
     virtual void* vf2() = 0;
-    virtual void* GetController(const char* a) = 0;   // +0x18
+    virtual void* GetInterface(const char* a) = 0;   // +0x18
 };
 
 class IMovementQueryAnimDeltas {
 public:
     virtual ~IMovementQueryAnimDeltas() {}
     virtual void GetLastAnimDeltas() = 0;
-    virtual void GetRemainingDeltas(float time, NiPoint3A& outDelta, NiPoint3A& outRotDelta) = 0;  // +0x10
+    virtual void GetAnimDeltas(float time, NiPoint3A& outDelta, NiPoint3A& outRotDelta) = 0;  // +0x10
 };
 
 class IMovementState {
@@ -719,8 +719,8 @@ public:
     virtual ~IMovementState() {}
     virtual void DoGetNumericID() = 0;
     virtual void DoGetPathingLocation() = 0;
-    virtual void GetCurrentLocation(NiPoint3A& out) = 0;  // +0x18
-    virtual void GetCurrentEuler(NiPoint3A& out) = 0;     // +0x20
+    virtual void DoGetLocation(NiPoint3A& out) = 0;  // +0x18
+    virtual void DoGetEulerAngles(NiPoint3A& out) = 0;     // +0x20
 };
 
 class MovementTweenerAgent {
@@ -774,15 +774,15 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
 
     IMovementControllerRegisterInterface* const reg = pRegisterInterface;
     if (reg) {
-        void* const pqueryAnimDeltas = reg->GetController(&IMovementQueryAnimDeltas_TypeString);
+        void* const pqueryAnimDeltas = reg->GetInterface(&IMovementQueryAnimDeltas_TypeString);
         if (pqueryAnimDeltas) {
-            static_cast<IMovementQueryAnimDeltas*>(pqueryAnimDeltas)->GetRemainingDeltas(
+            static_cast<IMovementQueryAnimDeltas*>(pqueryAnimDeltas)->GetAnimDeltas(
                 fClipTime - State.f24, remainingAnimDelta, remainingAnimRotDelta);
         }
     }
 
     NiPoint3A currentLocation;
-    pQuery->GetCurrentLocation(currentLocation);
+    pQuery->DoGetLocation(currentLocation);
 
     arOutDeltaToGoal.x = GoalLocation.x;
     arOutDeltaToGoal.y = GoalLocation.y;
@@ -791,7 +791,7 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
     arOutDeltaToGoal = arOutDeltaToGoal - remainingAnimDelta;
 
     NiPoint3A currentEuler;
-    pQuery->GetCurrentEuler(currentEuler);
+    pQuery->DoGetEulerAngles(currentEuler);
 
     arOutDeltaRotToGoal.x = GoalRotation.x;
     arOutDeltaRotToGoal.y = GoalRotation.y;

@@ -20,7 +20,7 @@ struct HitObject
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
-    virtual void Release() = 0;
+    virtual void deleteThisReferencedObject() = 0;
 
     union
     {
@@ -84,7 +84,7 @@ static inline void RemoveReference(HitObject* o)
             newRefCount = (current & 0xffff0000) | ((current - 1) & 0xffff);
         } while (_InterlockedCompareExchange(&o->countAndFlags, newRefCount, current) != current);
         if ((newRefCount & 0xffff) == 0)
-            o->Release();
+            o->deleteThisReferencedObject();
     }
 }
 

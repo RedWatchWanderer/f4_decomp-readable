@@ -431,7 +431,7 @@ struct IProcedureTreeExecState {
     virtual void Unknown00();
     virtual void CleanUp();
     virtual void RecycleChildren();
-    virtual void* Get() = 0;  // vtable +0x18
+    virtual void* GetDialogueTopicSelection() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -445,7 +445,7 @@ struct BGSProcedureTreeOneChildExecState {
 // The part's value, or null when there is no part.
 void* BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection()
 {
-    return part ? part->Get() : 0;
+    return part ? part->GetDialogueTopicSelection() : 0;
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection
 
@@ -587,7 +587,7 @@ struct IProcedureTreeExecState {
     virtual void CleanUp();
     virtual void RecycleChildren();
     virtual void GetDialogueTopicSelection();
-    virtual void* Get() = 0;  // vtable +0x20
+    virtual void* GetHoldPositionLocation() = 0;  // vtable +0x20
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -601,7 +601,7 @@ struct BGSProcedureTreeOneChildExecState {
 // The part's value, or null when there is no part.
 void* BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_GetHoldPositionLocation()
 {
-    return part ? part->Get() : 0;
+    return part ? part->GetHoldPositionLocation() : 0;
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_GetHoldPositionLocation
 
@@ -2668,7 +2668,6 @@ void BGSProcedureDoneExecState::RecycleChildren()
 
 // @f4 0x1406bf790  shared/ai/BGSProcedureTree.h:244
 namespace ns_BGSProcedureTreeOneChildExecState_RecycleChildren {
-typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
@@ -2689,7 +2688,7 @@ void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t self)
 
   if (pChildState2 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*pChildState2 + 0x28)))((uint64_t)(pChildState2));
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(pChildState2)->QType());
 
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 

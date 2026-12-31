@@ -166,7 +166,7 @@ struct DrawText {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
-    virtual void notify(const char* id, uint64_t value);
+    virtual void SetText(const char* id, uint64_t value);
 };
 
 struct MatchTarget {
@@ -201,7 +201,7 @@ bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** apPri
         target->value2 == *source->value2)
     {
         if (target->callback != 0)
-            target->callback->notify(str_empty, -1);
+            target->callback->SetText(str_empty, -1);
 
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*apPrint)->unk18, str_empty, 0);
         *source->flag = 1;

@@ -1015,7 +1015,7 @@ struct hkMemoryAllocator
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* Allocate(int& size);
+    virtual void* bufAlloc(int& size);
 };
 
 struct TlsData
@@ -1044,7 +1044,7 @@ void* hkMemHeapBufAlloc_hkQuaternionf(CountHolder* holder)
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocator = tls->allocator;
     int size = holder->count * 16;
-    void* result = allocator->Allocate(size);
+    void* result = allocator->bufAlloc(size);
     holder->count = size / 16;
     return result;
 }
@@ -1164,7 +1164,7 @@ struct hkMemoryAllocator
     virtual void unk00();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* Allocate(int& size);
+    virtual void* bufAlloc(int& size);
 };
 
 struct TlsData
@@ -1193,7 +1193,7 @@ void* hkMemHeapBufAlloc_hkVector4f(CountHolder* holder)
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocator = tls->allocator;
     int size = holder->count * 16;
-    void* result = allocator->Allocate(size);
+    void* result = allocator->bufAlloc(size);
     holder->count = size / 16;
     return result;
 }

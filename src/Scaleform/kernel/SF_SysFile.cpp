@@ -176,7 +176,7 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void Unk0C();  // 60
+    virtual int BytesAvailable();  // 60
 };
 
 struct DelegatedFile {
@@ -189,7 +189,7 @@ struct DelegatedFile {
 
 void DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
 {
-    inner->Unk0C();
+    inner->BytesAvailable();
 }
 }   // namespace ns_Scaleform_DelegatedFile_BytesAvailable
 
@@ -257,7 +257,7 @@ struct ForwardTarget {
     virtual void slot16();
     virtual void slot17();
     virtual void slot18();
-    virtual void forward();
+    virtual bool Close();
 };
 
 struct ForwardHolder {
@@ -268,7 +268,7 @@ struct ForwardHolder {
 
 void Scaleform_DelegatedFile_Close(ForwardHolder* holder)
 {
-    holder->target->forward();
+    holder->target->Close();
 }
 
 // @f4 0x14235ea30  Scaleform/kernel/SF_SysFile.cpp:142
@@ -523,7 +523,7 @@ struct VirtualObject
     virtual void unknown028();
     virtual void unknown030();
     virtual void unknown038();
-    virtual uint32_t unknown040();
+    virtual uint32_t GetErrorCode();
 };
 
 struct Container
@@ -536,7 +536,7 @@ uint32_t Scaleform_SysFile_GetErrorCode(Container* container)
 {
     VirtualObject* object = container->object;
     if (object != NULL)
-        return object->unknown040();
+        return object->GetErrorCode();
     return 0x1001;
 }
 
@@ -585,7 +585,7 @@ namespace ns_Scaleform_DelegatedFile_IsValid {
 struct File {
     virtual void Unknown00();
     virtual void GetFilePath();
-    virtual bool Check() = 0;  // vtable +0x10
+    virtual bool IsValid() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -599,7 +599,7 @@ struct DelegatedFile {
 // True when there is a part and it says yes.
 bool DelegatedFile::Scaleform_DelegatedFile_IsValid() const
 {
-    return part && part->Check();
+    return part && part->IsValid();
 }
 }   // namespace ns_Scaleform_DelegatedFile_IsValid
 
@@ -609,7 +609,7 @@ namespace ns_Scaleform_SysFile_IsValid {
 struct File {
     virtual void Unknown00();
     virtual void GetFilePath();
-    virtual bool Check() = 0;  // vtable +0x10
+    virtual bool IsValid() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -623,7 +623,7 @@ struct SysFile {
 // True when there is a part and it says yes.
 bool SysFile::Scaleform_SysFile_IsValid() const
 {
-    return part && part->Check();
+    return part && part->IsValid();
 }
 }   // namespace ns_Scaleform_SysFile_IsValid
 

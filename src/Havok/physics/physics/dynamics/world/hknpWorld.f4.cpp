@@ -2933,7 +2933,7 @@ struct hkReferencedObject {
     virtual void unused0() = 0;
     virtual void unused1() = 0;
     virtual void unused2() = 0;
-    virtual void deleteThis() = 0;
+    virtual void deleteThisReferencedObject() = 0;
 
     union RefCount {
         struct {
@@ -2964,7 +2964,7 @@ struct hkReferencedObject {
                 newVal = (diff & 0xffff) ^ oldVal;
             } while (_InterlockedCompareExchange(&m_ref.m_atomic, newVal, oldVal) != oldVal);
             if ((unsigned short)newVal == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteThis();
+                const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
             }
         }
     }
@@ -7084,7 +7084,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 class hkMemoryAllocator {
 public:
     virtual void Unknown00();
-    virtual void* BlockAlloc(int bytes);
+    virtual void* blockAlloc(int bytes);
 };
 
 struct hkMemoryRouter {
@@ -7125,7 +7125,7 @@ hknpActionManager* hknpWorld::hknpWorld_getActionManager()
     Guard guard(&m_threadSafetyCheck);
     if (!m_actionManager)
     {
-        hknpActionManager* obj = (hknpActionManager*)static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockAlloc(0x50);
+        hknpActionManager* obj = (hknpActionManager*)static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->blockAlloc(0x50);
         if (obj)
             obj = (hknpActionManager*)obj->hknpActionManager_ctor(this);
         m_actionManager = obj;

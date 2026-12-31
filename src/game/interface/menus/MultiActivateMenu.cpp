@@ -1673,7 +1673,7 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_IMultiActivateUser {
 struct IMultiActivateUser {
     volatile long refCount; // BSIntrusiveRefCounted::refCount at offset 8 // src: PDB 1.10.155
 
-    virtual void dtr_IMultiActivateUser(int a1) {} // scalar deleting destructor at vtable slot 0 // src: PDB 1.10.155
+    virtual ~IMultiActivateUser() {} // scalar deleting destructor at vtable slot 0 // src: PDB 1.10.155
 };
 
 struct BSTSmartPointer_IntrusiveRefCount { // src: PDB 1.10.155
@@ -1694,7 +1694,7 @@ BSTSmartPointer_IntrusiveRefCount* __fastcall BSTSmartPointer_scalar_deleting_dt
     if (pPtr != nullptr) {
         long remaining = _InterlockedDecrement(&pPtr->refCount);
         if (remaining == 0) {
-            pPtr->dtr_IMultiActivateUser(1);
+            delete pPtr;
         }
     }
     if (a2 & 1) {

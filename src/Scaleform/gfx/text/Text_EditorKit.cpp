@@ -132,7 +132,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -149,7 +149,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(uint64_t
             if (!(atomicValue391 != 0)) {
                 const uint64_t value451 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value451);
-                reinterpret_cast<MemoryHeap*>(value451)->Invoke((value311 & 0xfffffffffffffffcULL));
+                reinterpret_cast<MemoryHeap*>(value451)->Free((value311 & 0xfffffffffffffffcULL));
             }
             const uint64_t value581 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value101);
@@ -469,7 +469,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -487,7 +487,7 @@ uint64_t Scaleform_AutoPtr_operator_assign_Text(uint64_t self, uint64_t p)
                 if (!(atomicValue521 != 0)) {
                     const uint64_t value581 = Scaleform_Memory_pGlobalHeap;
                     const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value581);
-                    reinterpret_cast<MemoryHeap*>(value581)->Invoke((value441 & 0xfffffffffffffffcULL));
+                    reinterpret_cast<MemoryHeap*>(value581)->Free((value441 & 0xfffffffffffffffcULL));
                 }
                 const uint64_t value711 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value151);
@@ -1324,7 +1324,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -1341,7 +1341,7 @@ void Scaleform_GFx_Text_EditorKit_ClearRestrict(uint64_t self)
             if (!(atomicValue401 != 0)) {
                 const uint64_t value461 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value461);
-                reinterpret_cast<MemoryHeap*>(value461)->Invoke((value321 & 0xfffffffffffffffcULL));
+                reinterpret_cast<MemoryHeap*>(value461)->Free((value321 & 0xfffffffffffffffcULL));
             }
             const uint64_t value591 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value101);
@@ -5377,7 +5377,7 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
-    virtual uint64_t HasCompositionString() = 0;
+    virtual bool HasCompositionString() = 0;
 };
 class DispatchInterface_21 {
 public:

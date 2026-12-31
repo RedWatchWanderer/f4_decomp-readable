@@ -150,7 +150,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Run();  // slot 8
+    virtual bool IsActive();  // slot 8
 };
 struct Object {
     char pad00[0x18];
@@ -160,5 +160,5 @@ struct Object {
 // Calls slot 8 of the object behind the pointer at +0x18.
 void ImageSpaceEffectMap_IsActive(Object* object)
 {
-    (*object->target)->Run();
+    (*object->target)->IsActive();
 }

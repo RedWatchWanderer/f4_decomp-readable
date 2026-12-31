@@ -3276,7 +3276,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual NiNode *GetAsNiNode();
+    virtual NiNode *IsNode();
 };
 class bhkNPCollisionObject
 {
@@ -3378,7 +3378,7 @@ int lambda_306420c5eee27fd4f6ba5b54c687ec85::operator()(bhkNPCollisionObject *ap
         {
             if (!flags.GetNoCollide())
             {
-                NiNode *node = apCollisionObject->m_sceneObject ? apCollisionObject->m_sceneObject->GetAsNiNode() : 0;
+                NiNode *node = apCollisionObject->m_sceneObject ? apCollisionObject->m_sceneObject->IsNode() : 0;
                 int limb = Actor_GetDamageLocation(pActor, node);
                 BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(Actor_GetBodyPartData(pActor), limb);
                 if (part && part->m_data)

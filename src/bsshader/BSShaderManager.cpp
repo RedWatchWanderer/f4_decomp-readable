@@ -37,7 +37,6 @@
 #include "types/BSShaderManager.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
-#include "types/BSInstanceGroup.h"
 
 // @f4 0x1427d4dd0  bsshader/BSShaderManager.cpp:808
 namespace ns_BSShaderManager_GetShader {
@@ -87,7 +86,7 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -194,7 +193,7 @@ void BSShaderManager::Free(bool apArg1)
         BSShaderManager_spMainCamera = 0;
         if (_InterlockedDecrement((long*)&value21->m8) == 0)
         {
-            value21->vf1();
+            value21->DeleteThis();
         }
     }
     if (BSShaderManager_DismembermentTextureArray != 0)
@@ -2064,7 +2063,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Add(void* setting) = 0;
+    virtual void Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INIPrefSettingCollection_pCollection;
@@ -2476,7 +2475,7 @@ struct BSTextureSet {
 
 struct BSLightingShaderMaterial {
     virtual void v00(); virtual void Create(); virtual void CopyMembers(); virtual void ComputeCRC32(); virtual void GetDefault();
-    virtual uint32_t GetFeature();
+    virtual uint32_t GetType();
     char pad08[0x70];
     BSTextureSet* spTextureSet; // +0x78
 };
@@ -2506,7 +2505,7 @@ struct Shape {
 struct Object {
     virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03(); virtual void v04();
     virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
-    virtual Shape* AsShape();
+    virtual Shape* IsGeometry();
     char pad08[0x100];
     uint8_t flags; // +0x108
 };
@@ -2594,7 +2593,7 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
     if (object->flags & 1)
         return BSVisit::SkipChildren;
 
-    Shape* shape = object->AsShape();
+    Shape* shape = object->IsGeometry();
     if (shape && !shape->skin) {
         ShaderProperty* pprop = shape->shader;
         if (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
@@ -2607,7 +2606,7 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                         _InterlockedIncrement(&textureSet->m_uiRefCount);
 
                     MaterialKey db;
-                    db.type = pmat->GetFeature();
+                    db.type = pmat->GetType();
                     if (textureSet) {
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[0], textureSet->GetTexturePath(0), 2, 0);
                         BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[1], textureSet->GetTexturePath(1), 2, 0);
@@ -2918,7 +2917,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_BSInstanceGroup_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<BSInstanceGroup*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

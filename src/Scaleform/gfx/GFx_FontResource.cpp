@@ -608,8 +608,8 @@ namespace Scaleform
             virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
             virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
             virtual void v20();
-            virtual float GetGlyphWidth() const;
-            virtual float GetGlyphHeight() const;
+            virtual float GetNominalGlyphWidth() const;
+            virtual float GetNominalGlyphHeight() const;
 
             char pad[0x50 - 8];
             CompactedFont<ArrayUnsafeLH_POD<unsigned char, 261> > Font;
@@ -628,7 +628,7 @@ namespace Scaleform
             if ((glyphIndex & 0xFFFF) == 0xFFFF)
             {
                 prect.x1 = prect.y1 = 0;
-                prect.SetRect(font.GetGlyphWidth(), font.GetGlyphHeight());
+                prect.SetRect(font.GetNominalGlyphWidth(), font.GetNominalGlyphHeight());
             }
             else if (glyphIndex < font.Font.NumGlyphs)
             {
@@ -637,7 +637,7 @@ namespace Scaleform
             else
             {
                 prect.x1 = prect.y1 = 0;
-                prect.SetRect(font.GetGlyphWidth(), font.GetGlyphHeight());
+                prect.SetRect(font.GetNominalGlyphWidth(), font.GetNominalGlyphHeight());
             }
 
             float size = (float)font.NominalSize;
@@ -4915,7 +4915,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -4926,7 +4926,7 @@ uint64_t Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD(uint64_t self)
     if (!(value61 == 0)) {
         const uint64_t value181 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value181);
-        reinterpret_cast<MemoryHeap*>(value181)->Invoke(value61);
+        reinterpret_cast<MemoryHeap*>(value181)->Free(value61);
     }
     return Scaleform_RefCountNTSImplCore_dtor(self);
 }
@@ -5544,7 +5544,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Object3
@@ -5575,7 +5575,7 @@ void* Scaleform_Render_FontCacheHandleRef_releaseFont(void*);
 
 static inline void FreeMem(void* p)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(p);
+    Scaleform_Memory_pGlobalHeap->Free(p);
 }
 
 void Scaleform_GFx_FontData_dtor(FontData* apArg1)
@@ -9760,14 +9760,14 @@ struct Font {
     virtual void a15();
     virtual void a16();
     virtual void a17();
-    virtual void target();
+    virtual unsigned int GetGlyphShapeCount();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetGlyphShapeCount(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_GetGlyphShapeCount(FontDataBound* self) { self->pFont->GetGlyphShapeCount(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphShapeCount
 
 // @f4 0x14230b420  Scaleform/gfx/GFx_FontResource.cpp:1527
@@ -10413,7 +10413,7 @@ namespace ns_Scaleform_GFx_FontDataBound_GetName {
 class Font {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetName();  // 08
 };
 
 struct FontDataBound {
@@ -10431,7 +10431,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetName()
 {
-    inner->Unk01();
+    inner->GetName();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetName
 
@@ -10503,14 +10503,14 @@ struct Font {
     virtual void a19();
     virtual void a20();
     virtual void a21();
-    virtual void target();
+    virtual float GetNominalGlyphHeight();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetNominalGlyphHeight(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_GetNominalGlyphHeight(FontDataBound* self) { self->pFont->GetNominalGlyphHeight(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphHeight
 
 // @f4 0x14230bd50  Scaleform/render/Render_Font.h:291
@@ -10543,14 +10543,14 @@ struct Font {
     virtual void a18();
     virtual void a19();
     virtual void a20();
-    virtual void target();
+    virtual float GetNominalGlyphWidth();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetNominalGlyphWidth(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_GetNominalGlyphWidth(FontDataBound* self) { self->pFont->GetNominalGlyphWidth(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphWidth
 
 // @f4 0x14230bd70  Scaleform/gfx/GFx_FontCompactor.h:268
@@ -11319,7 +11319,7 @@ public:
     virtual void Unk0A();
     virtual void Unk0B();
     virtual void Unk0C();
-    virtual void Unk0D();  // 68
+    virtual float GetTextureGlyphHeight();  // 68
 };
 
 struct FontDataBound {
@@ -11337,7 +11337,7 @@ struct FontDataBound {
 
 void FontDataBound::Scaleform_GFx_FontDataBound_GetTextureGlyphHeight()
 {
-    inner->Unk0D();
+    inner->GetTextureGlyphHeight();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphHeight
 
@@ -11494,14 +11494,14 @@ struct Font {
     virtual void a16();
     virtual void a17();
     virtual void a18();
-    virtual void target();
+    virtual bool HasVectorOrRasterGlyphs();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs(FontDataBound* self) { self->pFont->HasVectorOrRasterGlyphs(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs
 
 // @f4 0x14230c160  Scaleform/gfx/GFx_FontResource.cpp:1561
@@ -13487,7 +13487,7 @@ void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve(Buf
 
 // @f4 0x142310720  Scaleform/kernel/sf_arrayunsafe.h:98
 namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD {
-// The allocator singleton: a virtual interface whose Allocate and Free slots the buffer uses.  src: reasoned name
+// The allocator singleton: a virtual interface whose Alloc and Free slots the buffer uses.  src: reasoned name
 class MemoryHeap {
 public:
     virtual void unknown00();

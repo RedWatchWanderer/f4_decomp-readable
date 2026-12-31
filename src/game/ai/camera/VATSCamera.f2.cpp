@@ -75,10 +75,10 @@ struct StateOutput {
 
 struct BaseState {
     virtual void destroy();
-    virtual void update(StateOutput* view, float delta);
+    virtual void PreUpdate(StateOutput* view, float delta);
     virtual void finish();
 };
-struct IStateTransitionCallback { virtual void completed(); };
+struct IStateTransitionCallback { virtual void OnStateTransitionComplete(); };
 struct NiNode { char object[0x30]; NiMatrix3 rotation; NiPoint3 translation; };
 struct UpdateData { float time; void* camera; void* context; unsigned flags; };
 struct CameraSettings { char settings[0x168]; float fov; };
@@ -128,13 +128,13 @@ void BaseCamera::VATSCamera_BaseCamera_Update(float afTimeDelta) {
     updateStateData.rotation.basis[2] = _mm_load_ps(&current.rotation.rows[2].x);
     updateStateData.position.set(current.position);
     updateStateData.fov = current.fov;
-    state->update(&updateStateData, afTimeDelta);
+    state->PreUpdate(&updateStateData, afTimeDelta);
     VATSCamera_BaseState_Update(state, &updateStateData);
     state->finish();
 
     if (transition && ((duration > 0 && !(duration > elapsed)) ||
                        (duration == 0 && transitionPending)))
-        transition->completed();
+        transition->OnStateTransitionComplete();
     transitionPending = false;
 
     if (duration > 0) {

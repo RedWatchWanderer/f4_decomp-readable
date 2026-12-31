@@ -4821,8 +4821,7 @@ extern "C" void BGSProcedureTreeOneChildExecState_dtor(BGSProcedureTreeOneChildE
     void* rsi = self->pChildState;
     self->vtable = &BGSProcedureTreeOneChildExecState_vftable;
     if (rsi != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(rsi);
-        void* rbx = reinterpret_cast<void*(*)(void*)>(vtbl[5])(rsi);
+        void* rbx = (void *)(&((::IProcedureTreeExecState *)rsi)->QType());
         void* rax = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         void* result = BSTFactoryManager_GetFactory_IProcedureTreeExecState(rax, rbx);
         if (result != nullptr) {
@@ -12126,7 +12125,7 @@ public:
     // src: reasoned (creator slot 1)
     virtual T* CreateImpl() const = 0;
     // src: reasoned (creator slot 2)
-    virtual void DestroyImpl(T* object) const = 0;
+    virtual void Destroy(T* object) const = 0;
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -12165,7 +12164,7 @@ void BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Destr
 {
     IBSTCreator<IProcedureTreeExecState>* factory = BSTSingletonImplicit<IProcedureTreeExecStateFactoryManager>::BSTSingletonImplicit_QInstance_IProcedureTreeExecState()->BSTFactoryManager_GetFactory_IProcedureTreeExecState(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(apCreatedObject);
+        factory->Destroy(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_Destroy

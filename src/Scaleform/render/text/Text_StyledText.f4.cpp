@@ -362,7 +362,7 @@ namespace Scaleform
         virtual void unknown038() = 0;
         virtual void unknown040() = 0;
         virtual void unknown048() = 0;
-        virtual void* unknown050(size_t size, const void* info) = 0;
+        virtual void* Alloc(size_t size, const void* info) = 0;
         virtual void unknown058() = 0;
         virtual void Free(void* p) = 0;
     };
@@ -569,7 +569,7 @@ namespace Scaleform
             public:
                 wchar_t* AllocText(size_t numChar)
                 {
-                    return (wchar_t*)pHeap->unknown050(numChar * sizeof(wchar_t), 0);
+                    return (wchar_t*)pHeap->Alloc(numChar * sizeof(wchar_t), 0);
                 }
                 unsigned AllocateParagraphId() { return NewParagraphId++; }
                 ParagraphFormat* AllocateParagraphFormat(const ParagraphFormat& srcfmt);

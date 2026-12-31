@@ -1304,7 +1304,7 @@ struct TESForm
     virtual void vt1b0();
     virtual void vt1b8();
     virtual void vt1c0();
-    virtual void GetFormEditorIDLength();
+    virtual unsigned int GetFormEditorIDLength();
 
     TESFile* GetFile(int a_index);
     static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
@@ -1781,7 +1781,7 @@ int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* apAlias
 namespace ns_SendPerkEntryRun {
 struct NiRefObject {
     virtual void Slot0() throw();
-    virtual void ReleaseThis() throw();
+    virtual void DeleteThis() throw();
 
     long m_uiRefCount;
 };
@@ -1807,7 +1807,7 @@ struct SmartPtr {
         if (ptr) {
             NiRefObject* base = &ptr->refBase;
             if (((_InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
-                base->ReleaseThis();
+                base->DeleteThis();
             }
         }
     }

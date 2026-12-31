@@ -13,7 +13,7 @@
 
 // @f4 0x141c48c00  gamebryo/corelibs/nianimation/BSLookIKNote.cpp:87
 namespace ns_BSLookIKNote_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -82,7 +82,7 @@ bool BSLookIKNote_RegisterStreamables()
 
 // @f4 0x141c48ca0  gamebryo/corelibs/nianimation/BSLookIKNote.cpp:125
 namespace ns_BSLookIKNote_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();

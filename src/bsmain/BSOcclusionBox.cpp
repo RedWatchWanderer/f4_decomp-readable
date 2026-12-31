@@ -234,7 +234,7 @@ struct BSOcclusionBox
 
 struct BSMultiBoundShape
 {
-    virtual void* vf0(int);
+    virtual ~BSMultiBoundShape();
 };
 
 
@@ -251,7 +251,7 @@ void* BSOcclusionBox_scalar_deleting_dtor(BSOcclusionBox* apArg1, int apArg2)
     apArg1->m0 = BSOcclusionBox_vftable;
     if (apArg1->pMBShape != 0)
     {
-        apArg1->pMBShape->vf0(1);
+        delete apArg1->pMBShape;
     }
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);

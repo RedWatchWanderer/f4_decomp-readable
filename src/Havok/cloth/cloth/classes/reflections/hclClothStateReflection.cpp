@@ -98,7 +98,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BlockFree(void* block, int32_t bytes); // slot 4
+    virtual void bufFree(void* block, int32_t bytes); // slot 4
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // the heap allocator
@@ -150,7 +150,7 @@ void TransformSetAccess::hkArrayUtil_destruct_hclClothState_TransformSetAccess(i
             a->size = 0;
             if (a->capacityAndFlags >= 0)
             {
-                GetHeapAllocator().BlockFree(a->data, (a->capacityAndFlags & 0x3FFFFFFF) * sizeof(Element));
+                GetHeapAllocator().bufFree(a->data, (a->capacityAndFlags & 0x3FFFFFFF) * sizeof(Element));
             }
             a->data = NULL;
             a->capacityAndFlags = 0x80000000;

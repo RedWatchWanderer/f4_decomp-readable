@@ -834,7 +834,7 @@ public:
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual TESActorBase* GetVisualsRace() throw();
+    virtual TESActorBase* GetActorBase() throw();
 };
 
 
@@ -867,9 +867,9 @@ STAGGER_MAGNITUDE CombatFormulas::CalcStagger(ActorValueOwner* apAttacker, Actor
 {
     Actor* pattackerActor = ActorFromOwner(apAttacker);
     Actor* ptargetActor = ActorFromOwner(apTarget);
-    int attackerLevel = pattackerActor ? pattackerActor->GetVisualsRace()->iLevel : 1;
+    int attackerLevel = pattackerActor ? pattackerActor->GetActorBase()->iLevel : 1;
     aiStaggerMagnitude += attackerLevel;
-    int targetLevel = ptargetActor ? ptargetActor->GetVisualsRace()->iLevel : 1;
+    int targetLevel = ptargetActor ? ptargetActor->GetActorBase()->iLevel : 1;
     float ftempMagnitude = (float)(aiStaggerMagnitude - targetLevel);
     BGSObjectInstance attackerInstance((TESForm*)pattackerActor, 0);
     BGSObjectInstance targetInstance((TESForm*)ptargetActor, 0);
@@ -1748,7 +1748,7 @@ struct WeaponFlags {
 
 // BSIntrusiveRefCounted with a virtual deleting destructor
 struct TBO_InstanceData {
-    virtual void DeleteThis(unsigned int aFlags);
+    virtual ~TBO_InstanceData();
     long uiRefCount;
 };
 
@@ -1773,7 +1773,7 @@ struct LocalBGSObjectInstanceT {
         WeaponInstanceData* data = spInstanceData;
         if (data) {
             if (_InterlockedDecrement(&data->uiRefCount) == 0) {
-                data->DeleteThis(1);
+                delete data;
             }
         }
     }
@@ -3150,7 +3150,6 @@ void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* owner, CountSt
 
 // @f4 0x140663110  shared/tesforms/character/BGSBodyPartData.h:75
 namespace ns_BGSBodyPartData_ForEachPart_lambda_ccbd8470 {
-typedef float (*Callback)(__int64, __int64);
 unsigned char BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
 {
     unsigned char result;
@@ -3170,7 +3169,7 @@ unsigned char BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 a
             if (value != 0) {
                 if (value == *(__int64*)(arFunctor + 0x10)) {
                     ptr2 = *(__int64*)(arFunctor + 8);
-                    if (!(((Callback)*(__int64*)((char*)*(__int64*)(ptr2 + 0x58) + 8))(ptr2 + 88, value) > (float)0)) {
+                    if (!(((ActorValueOwner *)(ptr2 + 88))->GetActorValue(*(const ActorValueInfo *)value) > (float)0)) {
                         *(unsigned char*)*(__int64*)arFunctor = 1;
                     }
                 }

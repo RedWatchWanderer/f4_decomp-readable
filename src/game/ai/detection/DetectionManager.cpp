@@ -226,7 +226,7 @@ struct BSLight {
     virtual void GetIsShadowLight() = 0;
     virtual void GetProjection() = 0;
     virtual void GetIsFrustumLight() = 0;
-    virtual bool IsDirectional() = 0;
+    virtual bool GetIsDirectionalLight() = 0;
 
     char pad08[0xB0];
     NiLight* niLight;
@@ -315,7 +315,7 @@ bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* apActor, c
         bresult = true;
         float radius = FLT_MAX;
         NiPoint3 lightLocation;
-        if (light->IsDirectional()) {
+        if (light->GetIsDirectionalLight()) {
             NiPoint3 dir = niLight->worldDirection;
             lightLocation = *arLocation - dir * 4096.0f;
         } else {

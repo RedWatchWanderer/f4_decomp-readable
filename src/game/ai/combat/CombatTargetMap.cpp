@@ -3262,7 +3262,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard;
@@ -3279,7 +3279,7 @@ void WriteCombatPathingGoalPolicyFindTargetLocationType(CombatNavmeshSearch* sin
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFindTargetLocation", nullptr, nullptr);
         CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation
 
@@ -6085,7 +6085,7 @@ void BSTScatterTableBase_dtor_CombatTargetReservation(Collection* object)
 namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct CombatTargetLocationSearch {
     virtual void unk00();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -6099,7 +6099,7 @@ void CombatNavmeshSearch_dtor(Owner* owner);
 void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Owner* owner) {
     CombatTargetLocationSearch* obj = owner->ptr;
     if (obj && _InterlockedDecrement(&obj->m_uiRefCount) == 0)
-        obj->destroy();
+        obj->DeleteThis();
     CombatNavmeshSearch_dtor(owner);
 }
 }   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
@@ -6110,7 +6110,7 @@ struct Owner;
 
 struct CombatTargetLocationSearch {
     virtual void unk00();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -6123,7 +6123,7 @@ void CombatNavmeshSearch_dtor(Owner*);
 void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFindTargetLocation(LocalOwner* owner) {
     CombatTargetLocationSearch* obj = owner->ptr;
     if (obj && _InterlockedDecrement(&obj->m_uiRefCount) == 0)
-        obj->destroy();
+        obj->DeleteThis();
     CombatNavmeshSearch_dtor((Owner*)owner);
 }
 }   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFindTargetLocation
@@ -6135,7 +6135,7 @@ struct LocalOwner;
 
 struct CombatTargetLocationSearch {
     virtual void unk00();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -6148,7 +6148,7 @@ void CombatNavmeshSearch_dtor(Owner*);
 void CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyFindTargetLocation(OwnerCopy* owner) {
     CombatTargetLocationSearch* obj = owner->ptr;
     if (obj && _InterlockedDecrement(&obj->m_uiRefCount) == 0)
-        obj->destroy();
+        obj->DeleteThis();
     CombatNavmeshSearch_dtor((Owner*)(owner));
 }
 }   // namespace ns_CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyFindTargetLocation
@@ -9556,14 +9556,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
@@ -10540,7 +10540,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -10556,7 +10556,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }
@@ -13195,7 +13195,7 @@ float CombatTargetLocationAngle_QWidth(C* self)
 // @f4 0x1410a0e60  game/ai/combat/CombatPath.inl:112
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation {
 struct BSPathingRequest {
-    virtual void Destroy(int);
+    virtual ~BSPathingRequest();
     volatile long refCount;
 };
 struct SmartPtr {
@@ -13206,7 +13206,7 @@ struct SmartPtr {
     ~SmartPtr() {
         BSPathingRequest* r = ptr;
         if (r && _InterlockedDecrement(&r->refCount) == 0) {
-            r->Destroy(1);
+            delete r;
         }
     }
 };
@@ -13528,7 +13528,7 @@ void* BSTScatterTableBase_RemoveImpl_CombatTargetReservation(UnkMap* map, const 
 // @f4 0x1410a12f0  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation {
 struct CombatPathingRequest {
-    virtual void* DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -13563,7 +13563,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation(Holder
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -13578,7 +13578,7 @@ struct BGSSaveFormBuffer;
 
 struct BSPathingRequest
 {
-    virtual void DeleteThis(unsigned int flags);
+    virtual ~BSPathingRequest();
     volatile long refCount;
 };
 
@@ -13589,7 +13589,7 @@ struct RequestPtr
     {
         BSPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
-            p->DeleteThis(1);
+            delete p;
     }
     BSPathingRequest* ptr;
 };
@@ -14716,7 +14716,7 @@ struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
-    virtual bool Check(void* parent);
+    virtual bool StartSearch(void* parent);
 };
 struct Obj {
     uint64_t pad0[0x118 / 8];
@@ -14726,7 +14726,7 @@ struct Obj {
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Obj* self) {
     bool bresult = (self->unk118 != 0);
-    if (!bresult && self->unk170->Check(self)) {
+    if (!bresult && self->unk170->StartSearch(self)) {
         bresult = true;
     }
     return bresult;

@@ -8681,7 +8681,7 @@ public:
     virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void Unk8B();
     // src: reasoned name (the loaded 3D of the reference, or none)
-    virtual NiAVObject* GetCurrent3D() const;  // 8C
+    virtual NiAVObject* Get3D() const;  // 8C
     virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel(); virtual void GetVisualsRace();
     virtual void GetPhysicsTransform(); virtual void GetBoundMin(); virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement();
     virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
@@ -8697,7 +8697,7 @@ public:
     virtual void DrawWeaponMagicHands(); virtual void SetPosition(); virtual void KillDying(); virtual void Resurrect(); virtual void PutActorInChairBedQuick();
     virtual void PutActorOnMountQuick(); virtual void Update();
     // src: reasoned name (moves the actor to where the foot IK left it, over the given time)
-    virtual void UpdateTransformFromFootIK(float afTime);  // D0
+    virtual void UpdateNoAI(float afTime);  // D0
 
     TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
@@ -8758,7 +8758,7 @@ public:
     virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
     virtual void DoGetSprinting(); virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState(); virtual void DoSetSitSleepState();
     // src: reasoned name (nonzero while the movement of the actor is driven from outside its animation)
-    virtual int IsMovementControlled() const;  // 24
+    virtual int DoGetSitSleepState() const;  // 24
 
     uint32_t uiFlags08;         // 08
     uint32_t uiFlags0C;         // 0c
@@ -8897,12 +8897,12 @@ void ProcessLists::UpdateActorTransformWithFootIKResults()
             // not controlled from outside and it is not a ragdoll.
             // Q14: the flag is tested as a byte of the shifted flags; masking the 64-bit flags with the bit
             // directly compiles to a longer test.
-            if (spactor->GetCurrent3D() && ((uint8_t)(spactor->GetCurrent3D()->uiFlags >> 39) & 1) == 0
-                && !spactor->IsMovementControlled() && !bRagdolled)
+            if (spactor->Get3D() && ((uint8_t)(spactor->Get3D()->uiFlags >> 39) & 1) == 0
+                && !spactor->DoGetSitSleepState() && !bRagdolled)
                 FootIKUtils::ApplyFootIKErrorFeedback(*spactor);
 
             // Move the actor to its updated transform.
-            spactor->UpdateTransformFromFootIK(0.0f);
+            spactor->UpdateNoAI(0.0f);
         }
     }
 }
@@ -14942,7 +14942,7 @@ struct CollectedActors : Allocator {
 };
 struct GetActorsFilter {
   virtual ~GetActorsFilter();
-  virtual bool accepts(Actor*) const throw();
+  virtual bool IsValid(Actor*) const throw();
 };
 namespace {
 template<class Allocator>
@@ -14968,7 +14968,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
       const NiPoint3A delta = current->position - NiPoint3A(arCenter);
       const float xSquared = delta.x * delta.x;
       float distance = xSquared + delta.y * delta.y + delta.z * delta.z;
-      if (!(distance >= afRadius * afRadius) && aVisitor.predicate.accepts(current)) {
+      if (!(distance >= afRadius * afRadius) && aVisitor.predicate.IsValid(current)) {
         ActorPtr* slot = aVisitor.output.appendSlot();
         if (slot) {
           new (slot) ActorPtr(current);
@@ -14983,7 +14983,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
   float distance = (player->position - NiPoint3A(arCenter)).lengthSquared();
   if (!(distance >= afRadius * afRadius)) {
     ActorPtr selected(player);
-    if (aVisitor.predicate.accepts(selected.ptr)) {
+    if (aVisitor.predicate.IsValid(selected.ptr)) {
       ActorPtr* slot = aVisitor.output.appendSlot();
       if (slot) {
         new (slot) ActorPtr(selected.ptr);

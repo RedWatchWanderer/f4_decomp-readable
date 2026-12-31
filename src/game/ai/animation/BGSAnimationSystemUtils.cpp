@@ -1910,7 +1910,7 @@ class TESActionData : public BGSActionData
 
 struct BSAnimationGraphManager
 {
-    virtual void DeleteThis(int flags) = 0;
+    virtual ~BSAnimationGraphManager();
     long uiRefCount;
 };
 
@@ -1948,7 +1948,7 @@ namespace
                     if (object != 0)
                     {
                         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-                            object->DeleteThis(1);
+                            delete object;
                     }
                     BSFixedString_dtor(&request.second);
                     BSFixedString_dtor(&request.first);
@@ -4053,7 +4053,7 @@ void BSTObjectDictionary_dtor_IHandlerFunctor(HandlerRegistry* registry)
 namespace ns_BSTScatterTableEntry_dtor_BSResponse {
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -4074,7 +4074,7 @@ void BSTScatterTableEntry_dtor_BSResponse(void** apThis)
 	apThis[2] = 0;
 	RefCounted* pObject = static_cast<RefCounted*>(apThis[1]);
 	if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
-		pObject->Dtor(1);
+		delete pObject;
 	reinterpret_cast<BSFixedString*>(apThis)->~BSFixedString();
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSResponse
@@ -4679,7 +4679,7 @@ void* BSTObjectDictionary_scalar_deleting_dtor_IHandlerFunctor(Object* apArg1, i
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSResponse {
 // A reference-counted object whose first vtable slot releases it.  src: reasoned name
 struct IRefCounted {
-    virtual void Release(int32_t mode) = 0;
+    virtual ~IRefCounted();
     long refCount;      // 0x08
 };
 
@@ -4704,7 +4704,7 @@ RefHolder* RefHolder_dtor(RefHolder* holder, int32_t flags)
     IRefCounted* ref = holder->ref;
     if (ref != 0) {
         if (_InterlockedDecrement(&ref->refCount) == 0)
-            ref->Release(1);
+            delete ref;
     }
     BSFixedString_dtor(holder);
     if ((flags & 1) != 0) {

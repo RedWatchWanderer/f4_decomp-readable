@@ -7982,7 +7982,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -8011,7 +8011,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 	{
 	if (!_InterlockedDecrement(&pd02->u8))
 	{
-	pd02->V0(1);
+	delete pd02;
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8043,7 +8043,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -8074,7 +8074,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 	{
 	if (!_InterlockedDecrement(&p1202->u8))
 	{
-	p1202->V0(1);
+	delete p1202;
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8087,7 +8087,7 @@ namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 class CombatPathingRequest
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
 
     volatile long refCount;  // 0x08
 };
@@ -8099,7 +8099,7 @@ struct RefPointer
     {
         CombatPathingRequest* current = object;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
-            current->DeleteThis(1);
+            delete current;
     }
 
     CombatPathingRequest* object;
@@ -8388,7 +8388,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -8424,7 +8424,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeigh
 	{
 	if (!_InterlockedDecrement(&pd02->u8))
 	{
-	pd02->V0(1);
+	delete pd02;
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8458,7 +8458,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -8496,7 +8496,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeigh
 	{
 	if (!_InterlockedDecrement(&p1202->u8))
 	{
-	p1202->V0(1);
+	delete p1202;
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8919,7 +8919,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -8948,7 +8948,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal(Ob
 	{
 	if (!_InterlockedDecrement(&p982->u8))
 	{
-	p982->V0(1);
+	delete p982;
 	}
 	}
 	CombatSharedPathT_CombatPath_dtor_CombatPath(apThis);
@@ -9356,7 +9356,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -9392,7 +9392,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMult
 	{
 	if (!_InterlockedDecrement(&p982->u8))
 	{
-	p982->V0(1);
+	delete p982;
 	}
 	}
 	CombatSharedPathT_CombatPath_dtor_CombatPath(apThis);
@@ -9424,7 +9424,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -9462,7 +9462,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMult
 	{
 	if (!_InterlockedDecrement(&pe82->u8))
 	{
-	pe82->V0(1);
+	delete pe82;
 	}
 	}
 	CombatSharedPathT_CombatPath_dtor_CombatPath(apThis);
@@ -9547,7 +9547,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -9576,7 +9576,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_Comb
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -9586,7 +9586,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_Comb
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct CombatPathingRequest
 {
-    virtual void Destroy(uint32_t deleteFlags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -9615,7 +9615,7 @@ void CombatPathT_dtor_CombatPathRequestFlight_CombatPathDestinationRef(CombatPat
 
     CombatPathingRequest* data = path->sharedData;
     if (data && !_InterlockedDecrement(&data->uiRefCount))
-        data->Destroy(1);
+        delete data;
 
     return CombatCoveredPath_dtor(path);
 }
@@ -9628,7 +9628,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -9657,7 +9657,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttac
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -9756,7 +9756,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -9785,7 +9785,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_Com
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -9917,7 +9917,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -9946,7 +9946,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_Comba
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -9959,7 +9959,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -9988,7 +9988,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -10035,7 +10035,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -10064,7 +10064,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_Co
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -10077,7 +10077,7 @@ extern const void* const CombatPathT_vftable_40[];
 
 struct CombatPathingRequest
 {
-    virtual void Destroy(uint32_t flags);
+    virtual ~CombatPathingRequest();
     volatile long references;
 };
 
@@ -10121,7 +10121,7 @@ void CombatPathT_dtor_CombatPathRequestStandard_CombatPathDestinationRef(CombatC
 
     CombatPathingRequest* destination = path->destination;
     if (destination && !_InterlockedDecrement(&destination->references))
-        destination->Destroy(1);
+        delete destination;
 
     CombatCoveredPath_dtor(path);
 }
@@ -10618,7 +10618,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -10647,7 +10647,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinatio
 	{
 	if (!_InterlockedDecrement(&p402->u8))
 	{
-	p402->V0(1);
+	delete p402;
 	}
 	}
 	CombatPath_dtor(apThis);
@@ -10679,7 +10679,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -10710,7 +10710,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinatio
 	{
 	if (!_InterlockedDecrement(&p902->u8))
 	{
-	p902->V0(1);
+	delete p902;
 	}
 	}
 	CombatPath_dtor(apThis);
@@ -10775,7 +10775,7 @@ class CombatPath;
 
 struct CombatPathingRequest
 {
-    virtual void DeleteThis(unsigned int a_flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -10806,7 +10806,7 @@ void RotatePath::CombatPathT_dtor_CombatPath_CombatPathRequestRotatePath_CombatP
     }
     CombatPathingRequest* ref = destination;
     if (ref && _InterlockedDecrement(&ref->uiRefCount) == 0) {
-        ref->DeleteThis(1);
+        delete ref;
     }
     CombatPath_dtor();
 }
@@ -11001,7 +11001,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -11037,7 +11037,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 	{
 	if (!_InterlockedDecrement(&p402->u8))
 	{
-	p402->V0(1);
+	delete p402;
 	}
 	}
 	CombatPath_dtor(apThis);
@@ -11071,7 +11071,7 @@ class CombatPathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~CombatPathingRequest();
 	volatile long u8;
 };
 
@@ -11109,7 +11109,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 	{
 	if (!_InterlockedDecrement(&p902->u8))
 	{
-	p902->V0(1);
+	delete p902;
 	}
 	}
 	CombatPath_dtor(apThis);

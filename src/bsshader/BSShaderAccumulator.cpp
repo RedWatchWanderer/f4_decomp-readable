@@ -782,7 +782,7 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
   int64_t *value2;
 
   value2 = (int64_t *)
-           ((BSShaderProperty *)apShaderProp)->GetRenderPasses((BSGeometry *)apGeometry, *(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode, (BSShaderAccumulator *)apAccumulator)
+           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), (uint64_t)(apGeometry), (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
   ;
   if ((value2 != (int64_t *)0x0) && (*value2 != 0)) {
     *(uint32_t *)(apShaderProp + 0xc) = BSShaderManager_St_uiFrameCount;

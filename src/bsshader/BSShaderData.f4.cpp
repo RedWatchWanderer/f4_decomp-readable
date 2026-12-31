@@ -240,7 +240,7 @@ public:
     virtual void Start();
     virtual void Stop();
     virtual void Update();
-    virtual void SetAlphaProperty(NiAlphaProperty* property);
+    virtual void SetTarget(NiAlphaProperty* property);
 };
 
 // src: PC_PDB_2019 0x1427bdcc0 (class of AddAlphaProperty)
@@ -323,7 +323,7 @@ void BSShaderData::AddAlphaProperty(NiAVObject* apTarget)
         }
         alpha->SetNoSorter(noSorter);
         if (pAlphaRefTestController) {
-            pAlphaRefTestController->SetAlphaProperty(alpha);
+            pAlphaRefTestController->SetTarget(alpha);
         }
         apTarget->AttachProperty(alpha);
     }

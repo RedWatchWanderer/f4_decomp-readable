@@ -90,7 +90,7 @@ public:
     virtual void Slot00();
     virtual void Slot08();
     virtual void Slot10();
-    virtual float GetActorValue(const ActorValueInfo& arInfo);
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo);
 };
 
 class TESObjectREFR
@@ -344,7 +344,7 @@ bool IsResourceObject(TESObjectREFR& arRefr)
                 return true;
             }
             ActorValueInfo* presourceObjectActorValue = Workshop_WorkshopResourceObjectAV_pForm;
-            if (!presourceObjectActorValue || arRefr.kActorValues.GetActorValue(*presourceObjectActorValue) != 0.0f)
+            if (!presourceObjectActorValue || arRefr.kActorValues.GetBaseActorValue(*presourceObjectActorValue) != 0.0f)
                 return true;
             break;
         }
@@ -421,7 +421,7 @@ namespace ns_Workshop_ShouldHideHappinessBar {
 struct Callback
 {
     virtual void unknown000();
-    virtual float GetFormComponentType(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct TESObjectREFR
@@ -437,7 +437,7 @@ bool Workshop_ShouldHideHappinessBar(TESObjectREFR& arWorkshop)
     void* value = Workshop_WorkshopHideHappinessBarAVObject_pForm;
     if (value != NULL)
     {
-        if (arWorkshop.unknown058.GetFormComponentType(value) != 0.0f)
+        if (arWorkshop.unknown058.GetActorValue(value) != 0.0f)
         {
             return true;
         }
@@ -628,7 +628,7 @@ struct ActorValueOwner
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
-    virtual float GetActorValue(const ActorValueInfo& arInfo);
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo);
 };
 
 struct ResourceDamageVisitor
@@ -664,7 +664,7 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_cd295c8a(void* apExtraList, Reso
 float Workshop_GetWorkshopResourceDamage(TESObjectREFR& arWorkshop, const ActorValueInfo& arResource)
 {
     float fresult = 0.0f;
-    if (arWorkshop.actorValues.GetActorValue(arResource) != 0.0f)
+    if (arWorkshop.actorValues.GetBaseActorValue(arResource) != 0.0f)
     {
         ResourceDamageVisitor visitor;
         visitor.pResult = &fresult;
@@ -1395,7 +1395,7 @@ public:
     virtual void Unk0A();
     virtual void Unk0B();
     virtual void Unk0C();
-    virtual void AddChange(uint32_t flags);
+    virtual bool AddChange(uint32_t flags);
 
     char unk08[0xf8];
     SceneNode* node;
@@ -1451,7 +1451,7 @@ struct ConditionQuery
 struct FloatQuery
 {
     virtual ~FloatQuery();
-    virtual float GetValue(const Setting* setting);
+    virtual float GetActorValue(const Setting* setting);
 };
 struct TESObjectREFR
 {
@@ -1468,7 +1468,7 @@ bool PowerUtils_ItemCanBePowered(TESObjectREFR* arRefr)
     bool matched = arRefr->condition.Test(CanBePowered_pForm, false);
     if (!matched && CanBePoweredAV_pForm)
     {
-        if (arRefr->value.GetValue(CanBePoweredAV_pForm) != 0.0f)
+        if (arRefr->value.GetActorValue(CanBePoweredAV_pForm) != 0.0f)
             return true;
         return false;
     }
@@ -1971,7 +1971,7 @@ namespace ns_Workshop_ItemStacksWhenSnapped {
 struct Callback
 {
     virtual void unknown000();
-    virtual float GetFormComponentType(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct TESObjectREFR
@@ -1987,7 +1987,7 @@ bool Workshop_ItemStacksWhenSnapped(TESObjectREFR& arRef)
     void* value = WorkshopStacksWhenSnappedAV_pForm;
     if (value != NULL)
     {
-        if (arRef.unknown058.GetFormComponentType(value) != 0.0f)
+        if (arRef.unknown058.GetActorValue(value) != 0.0f)
         {
             return true;
         }

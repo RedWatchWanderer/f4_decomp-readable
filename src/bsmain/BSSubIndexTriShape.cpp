@@ -78,7 +78,7 @@ struct Object2
 struct BSGeometrySegmentData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -104,7 +104,7 @@ struct BSGeometrySegmentData
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
-    virtual void* vf27(void*);
+    virtual void LoadBinary(void*);
     int m8; // +0x8
     uint8_t padc[0x4];
     void* m10; // +0x10
@@ -155,11 +155,11 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& kStream
             long count0 = _InterlockedDecrement((long*)&value7->m8);
             if (count0 == 0)
             {
-                value7->vf1();
+                value7->DeleteThis();
             }
         }
     }
-    apArg1->spSegmentData->vf27(&kStream);
+    apArg1->spSegmentData->LoadBinary(&kStream);
     if (apArg1->spSegmentData->m10 != 0)
     {
         BSGeometrySegmentSharedData_LoadSSF(apArg1->spSegmentData->m10, &apArg1->m10, &kStream.m208);
@@ -496,7 +496,7 @@ struct NiRefObject
 struct BSGeometrySegmentData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m8;
 };
 
@@ -551,7 +551,7 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigne
                 long count0 = _InterlockedDecrement((long*)&value12->m8);
                 if (count0 == 0)
                 {
-                    value12->vf1();
+                    value12->DeleteThis();
                 }
             }
         }
@@ -849,7 +849,7 @@ BSSegmentDataStorage* BSSegmentDataStorage_scalar_deleting_dtor(BSSegmentDataSto
 namespace ns_BSSubIndexTriShape_scalar_deleting_dtor {
 struct BSGeometrySegmentData {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -882,7 +882,7 @@ BSSubIndexTriShape* BSSubIndexTriShape_scalar_deleting_dtor(BSSubIndexTriShape* 
     }
     BSGeometrySegmentData* shared = object->spSegmentData;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
-        shared->Destroy();
+        shared->DeleteThis();
     }
     BSTriShape_dtor(object);
     if (flags & 1) {

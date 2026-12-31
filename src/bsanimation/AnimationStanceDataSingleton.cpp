@@ -1048,7 +1048,7 @@ AnimationStanceDataSingletonDBData::~AnimationStanceDataSingletonDBData()
 // @f4 0x1416ac750  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_SubgraphIdentifier {
 struct IAnimationStanceData {
-    virtual void Release(uint32_t flags);
+    virtual ~IAnimationStanceData();
     volatile long refCount;
 };
 
@@ -1065,7 +1065,7 @@ extern "C" bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_ca
         if (current != nullptr) {
             long prev = _InterlockedExchangeAdd(&current->refCount, -1) - 1;
             if (prev == 0) {
-                current->Release(1);
+                delete current;
             }
         }
     }

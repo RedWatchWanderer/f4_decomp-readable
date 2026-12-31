@@ -188,8 +188,7 @@ void hknpCharacterProxyInternals::fireContactRemoved(const hknpCharacterProxy::C
     if (size != 0) {
         for (__int64 i = size - 1; i >= 0; --i) {
             hknpCharacterProxyListener* listener = this->m_listeners[i];
-            void** vtbl = (void**)listener->vtable;
-            ((void(*)(hknpCharacterProxyListener*, const hknpCharacterProxyInternals*, const hknpCharacterProxy::Contact*))vtbl[0x30 / 8])(listener, this, &contact);
+            ((::hknpCharacterProxyListener *)listener)->contactRemovedCallback((const ::hknpCharacterProxy *)this, (void *)&contact);
         }
     }
 }

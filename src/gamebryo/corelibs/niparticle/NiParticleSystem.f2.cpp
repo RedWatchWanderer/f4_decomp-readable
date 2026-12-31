@@ -51,7 +51,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void IsSwitchNode();
-    virtual NiAVObject* IsNode();  // slot 6
+    virtual NiAVObject* IsFadeNode();  // slot 6
 
     char pad08[0x28 - 0x08];
     NiAVObject* m_pkParent;      // 0x28
@@ -244,7 +244,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
 
     if ((bWasEmpty && iradiusasint != 0) || (!bWasEmpty && iradiusasint == 0)) {
         for (NiAVObject* pkParent = m_pkParent; pkParent; pkParent = pkParent->m_pkParent) {
-            if (pkParent->IsNode()) {
+            if (pkParent->IsFadeNode()) {
                 pkParent->m_uFlags |= 0x42000000;
                 break;
             }

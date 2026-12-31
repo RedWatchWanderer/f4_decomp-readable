@@ -1904,7 +1904,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -1923,7 +1923,7 @@ void std_Func_class_dtor_TESScriptFunctions(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2047,7 +2047,7 @@ namespace ns_RequestIdleFunctor_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 
 struct BSAnimationGraphManager {
-    virtual void Release(uint32_t flags);
+    virtual ~BSAnimationGraphManager();
     uint32_t uiRefCount;
 };
 
@@ -2062,7 +2062,7 @@ extern "C" void RequestIdleFunctor_dtor(RequestIdleFunctor* self)
     BSAnimationGraphManager* ref = self->spManager;
     if (ref != nullptr) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->uiRefCount)) == 0) {
-            ref->Release(1);
+            delete ref;
         }
     }
     BSFixedString_dtor(&self->AnimFilePath);
@@ -3198,7 +3198,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -3217,7 +3217,7 @@ void std_Func_class_Tidy_TESScriptFunctions(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }

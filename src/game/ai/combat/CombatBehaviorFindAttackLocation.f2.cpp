@@ -262,7 +262,7 @@ class CombatArea
 public:
 	virtual ~CombatArea();
 	virtual void DeleteThis();
-	virtual uint32_t GetObjectType() const;   // +0x10
+	virtual uint32_t GetClassType() const;   // +0x10
 	virtual void SaveGame();
 	virtual void LoadGame();
 	virtual void vf05();
@@ -306,7 +306,7 @@ public:
 	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
-	virtual bool CheckAim(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
+	virtual bool vf07(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
 };
 
 class CombatController
@@ -466,7 +466,7 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 	CombatController* pcombatController = CombatBehaviorController_pCurrentThread->pTree->pController;
 	CombatArea* pcombatArea = pcombatController->pCombatArea;
 	CombatAimController* pactiveAimController = pcombatController->pCoverSearch;
-	if (pactiveAimController && pcombatArea && pcombatArea->GetObjectType() == CombatAreaHoldPosition::GetStaticClassType())
+	if (pactiveAimController && pcombatArea && pcombatArea->GetClassType() == CombatAreaHoldPosition::GetStaticClassType())
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
@@ -482,7 +482,7 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 				BSPointerHandle<Actor> h(CombatBehaviorController_pCurrentThread->pTree->pController->hAttacker);
 				float fTime = fDistance / CombatPath::CalculateSpeed(spattacker.pPointer, CombatPath::SPEED_3);
 				if (!CombatThreatMap_CheckLocationForThreats(pThreatMap, h, holdPositionWorldLoc.kLocation, spattacker.pPointer->GetRadius(), fTime)
-					&& pactiveAimController->CheckAim(ActorStance(0, false, false), holdPositionWorldLoc.kLocation))
+					&& pactiveAimController->vf07(ActorStance(0, false, false), holdPositionWorldLoc.kLocation))
 				{
 					spPath.NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(CombatPathUtilities::CreatePath(spattacker.pPointer, holdPositionWorldLoc, CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(3)));
 					spPath->Start();

@@ -22,7 +22,7 @@
 #include "Actor.h"
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
-#include "types/NiLight.h"
+#include "NiRefObject.h"
 
 // @f4 0x140c61830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LightEffect_lambda_3917b636_operator_call {
@@ -191,7 +191,7 @@ struct NiNode {
     virtual void PreAttachUpdate() throw() {}
     virtual void PostAttachUpdate() throw() {}
     virtual void OnVisible() throw() {}
-    virtual void AttachChild(void* obj, bool flag) throw() {}
+    virtual void Attach(void* obj, bool flag) throw() {}
 };
 
 struct NiObject {
@@ -238,7 +238,7 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNo
         if (result) {
             NiNode* pnode = result->GetNode();
             if (pnode) {
-                pnode->AttachChild(*(void**)(this + 0x98), true);
+                pnode->Attach(*(void**)(this + 0x98), true);
             }
         }
     }
@@ -1358,7 +1358,7 @@ static inline void HeapFree(void* ptr) {
 void* LightEffect_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[19]);
     if (ref != nullptr) {
-        reinterpret_cast<NiLight*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     ActiveEffect_dtor(self);
     if (flags & 1) {

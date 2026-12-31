@@ -909,7 +909,7 @@ struct Object5
     virtual void vf72();
     virtual void vf73();
     virtual void vf74();
-    virtual void* vf75();
+    virtual void OnEventUnload();
     uint8_t pad8[0x30];
     void* m38; // +0x38
 };
@@ -935,7 +935,7 @@ void DisplayList::Clear(Object* owner)
             ++this->m28;
             value4 = this->m0;
             this->m20 = 0;
-            value4->m0->vf75();
+            value4->m0->OnEventUnload();
             Scaleform_GFx_DisplayList_RemoveFromRenderTree(this, owner, 0);
             value4->m0->m38 = 0;
             if ((unsigned __int64)this->m8 == 1)

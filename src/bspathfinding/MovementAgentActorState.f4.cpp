@@ -130,7 +130,7 @@ struct IMovementState
     virtual void unresolved_vfunc_21();
     virtual void unresolved_vfunc_22();
     virtual void unresolved_vfunc_23();
-    virtual bool DoGetMovementEnabled() const;                        // slot 24 (+0xc0); src: reasoned name
+    virtual bool DoCanRotate() const;                        // slot 24 (+0xc0); src: reasoned name
 };
 
 // src: PC_PDB_2019 BSPathingFaceTarget
@@ -238,7 +238,7 @@ public:
 void MovementAgentActorState::UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta&, MovementPlannerAgentReturnDataSmallDelta& arRetData)
 {
     BSAutoReadLock kLock(&Lock);
-    if (!pMovementState->DoGetMovementEnabled())
+    if (!pMovementState->DoCanRotate())
     {
         NiPoint3 lastFrameOrientation_WS = NiPoint3::ZERO;
         pMovementState->DoGetEulerAngles(lastFrameOrientation_WS);

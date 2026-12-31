@@ -93,7 +93,6 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 #include "shared/BGSSaveLoadManager.h"
-#include "types/MagicCaster.h"
 
 // @f4 0x1404ee9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
@@ -5403,7 +5402,7 @@ public:
     virtual void slot5();
     virtual void slot6();
     virtual void GetFullNameLength();
-    virtual const char* GetName();
+    virtual const char* GetFullName();
 };
 
 struct SpellItem
@@ -5436,12 +5435,12 @@ bool Script_RemoveSpellFunction(void* apParameters, void* apCompiledParams, TESO
                 SpellItem* removedSpell = pSpellItem;
                 Console* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 const char* actorName = TESObjectREFR_GetBaseFullName(pActor);
-                ConsoleLog_PrintLine(log, "Spell '%s' removed from %s", removedSpell->nameSource.GetName(), actorName);
+                ConsoleLog_PrintLine(log, "Spell '%s' removed from %s", removedSpell->nameSource.GetFullName(), actorName);
             } else {
                 SpellItem* missingSpell = pSpellItem;
                 Console* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 const char* actorName = TESObjectREFR_GetBaseFullName(pActor);
-                ConsoleLog_PrintLine(log, "Spell '%s' not found in %s", missingSpell->nameSource.GetName(), actorName);
+                ConsoleLog_PrintLine(log, "Spell '%s' not found in %s", missingSpell->nameSource.GetFullName(), actorName);
             }
         }
     }
@@ -5653,7 +5652,7 @@ bool Script_CastImmediateOnSelfFunction(const ScriptParameters* apParameters, co
                 TES_IsCellLoaded(tes_2, pparentCell, false))
             {
                 PlayAnimation** operations = reinterpret_cast<PlayAnimation**>(pcaster);
-                ((MagicCaster *)pcaster)->CastSpellImmediate((MagicItem *)pSpell, false, (::TESObjectREFR *)apRefObject, 1.0f, false, 0.0f, nullptr);
+                (*operations)[2](pcaster, pSpell, 0, apRefObject, 1.0f, false, 0.0f, 0);
             }
         }
     }
@@ -9850,7 +9849,7 @@ public:
     virtual void GetCombatGroup();
     virtual void SetCombatGroup();
     virtual void CheckValidTarget();
-    virtual void InitiateDialogue(TESObjectREFR* other, void* first, void* second);  // 7A8
+    virtual bool InitiateDialogue(TESObjectREFR* other, void* first, void* second);  // 7A8
     TESFileArray* SourceFiles_pArray;
     uint32_t formFlags;    // 10
     uint32_t formID;       // 14
@@ -12992,7 +12991,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf18();
-    virtual NiAVObject* IsNode();         // 20
+    virtual NiAVObject* vf20();         // 20
 };
 
 bool TESObjectREFR_RemoveAddonNodes(NiAVObject* object);             // removes the flames attached to a 3D object
@@ -13159,7 +13158,7 @@ bool Cmd_RemoveFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     if (apRefObject && apRefObject->Get3D()) {
         NiAVObject* pav = apRefObject->Get3D();
         if (pav)
-            afReturnValue = (float)TESObjectREFR_RemoveAddonNodes(pav->IsNode());
+            afReturnValue = (float)TESObjectREFR_RemoveAddonNodes(pav->vf20());
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("RemoveFlames >> %0.2f", afReturnValue);
     }
@@ -15683,7 +15682,9 @@ bool Script_UnEquipItemSlotFunction(
 
     if (apRefObject != nullptr)
     {
-        ((::TESObjectREFR *)apRefObject)->UnequipArmorFromSlot(islot[0], false);
+        typedef void (*UnequipArmorFromSlot_t)(TESObjectREFR*, unsigned int, unsigned int);
+        void** vtable = *(void***)apRefObject;
+        ((UnequipArmorFromSlot_t)vtable[0x74])(apRefObject, islot[0], 0);
     }
 
     return true;
@@ -15815,7 +15816,7 @@ public:
     virtual void InitiateDialogue(); virtual void EndDialogue(); virtual void SetUpTalkingActivatorActor(); virtual void InitiateFlee();
     virtual void InitiateGetUpPackage(); virtual void PutCreatedPackage(); virtual void UpdateAlpha(); virtual void SetAlpha();
     virtual void GetAlpha(); virtual void IsInCombat(); virtual void UpdateCombat();
-    virtual void StopCombat();     // 800
+    virtual void StopCombatAlarm();     // 800
 };
 
 // stand-in: Actor
@@ -15846,7 +15847,7 @@ bool Cmd_SetUnconscious_Execute(const SCRIPT_PARAMETER* apParameters, const char
         Actor* pactor = dynamic_cast<Actor*>(apRefObject);
         if (pactor) {
             if (iCount) {
-                pactor->StopCombat();
+                pactor->StopCombatAlarm();
                 if (pactor->GetLifeState() != 3 && pactor->m_currentProcess)
                     pactor->m_currentProcess->SetCurrentProcessIdle(0);
                 pactor->SetUnconscious(true);
@@ -16192,7 +16193,7 @@ virtual void PutCreatedPackage();
 virtual void UpdateAlpha();
 virtual void SetAlpha();
 virtual void GetAlpha();
-virtual bool IsInCombat();
+virtual bool Blocked();
 TESFileArray* SourceFiles_pArray;
 void* field10;
 void* field18;
@@ -16291,7 +16292,7 @@ void* pEditorLocation;
 };
 class Actor:public TESObjectREFR {public:void* process;};extern TESObjectREFR* pPlayer_2;extern const float real_bf800000;
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
-bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->process && !pactor->IsInCombat())pactor->Operation(0,0,0,true,pcell,pref,real_bf800000,real_bf800000);}return true;}
+bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->process && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,real_bf800000,real_bf800000);}return true;}
 }   // namespace ns_Script_ForceFleeFunction
 
 // @f4 0x1405013a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12087
@@ -17223,7 +17224,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void AddChange(uint32_t flag);
+    virtual bool AddChange(uint32_t flag);
 };
 
 bool Script_ParseParameters(void* first, void* second, void* source, TESObjectREFR* context, void* fourth, void* fifth,
@@ -18625,7 +18626,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Unk03();
-    virtual void* IsNode();  // 4
+    virtual void* AsNode();  // 4
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
@@ -18664,7 +18665,7 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     afReturnValue = 0.0f;
     if (apRefObject) {
         NiAVObject* pav = reinterpret_cast<TESObjectREFRVirtuals140*>(apRefObject)->Get3D();
-        NiControllerManager* manager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->IsNode() : NULL);
+        NiControllerManager* manager = NiControllerManager_GetNiControllerManager(pav ? reinterpret_cast<NiObjectVirtuals4*>(pav)->AsNode() : NULL);
         if (manager) {
             if (eAnimGroup == ANIM_GROUP_NONE) {
                 for (uint32_t i = 0; i < manager->m_kSequenceArray_m_usSize; ++i) {

@@ -245,13 +245,13 @@ void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* context)
         t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc);
         *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = 0;
         if (((int32_t)t1 >= 0)) {
-            ((void (*)(uint8_t*, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(uint64_t*)((uint8_t*)(uint8_t*)t0), ((t1 & 0x3fffffff) * 32));
+            ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)((uint8_t*)(uint8_t*)t0)), ((t1 & 0x3fffffff) * 32));
         }
         *(uint64_t*)((uint8_t*)(uint8_t*)t0) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc) = 0x80000000u;
         t2 = hkMemoryRouter_s_memoryRouter;
         r3 = TlsGetValue(t2);
-        ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r3 + 0x58)) + 0x10))(*(uint64_t*)((uint8_t*)(uint8_t*)r3 + 0x58), t0, 0x30);
+        ((hkMemoryAllocator *)(*(uint64_t*)((uint8_t*)(uint8_t*)r3 + 0x58)))->blockFree((void *)t0, 0x30);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -531,7 +531,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -543,7 +543,7 @@ struct ThreadData
 void hkbPoseMatchingGenerator_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbPoseMatchingGenerator_operator_new
 
@@ -574,7 +574,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -595,7 +595,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;

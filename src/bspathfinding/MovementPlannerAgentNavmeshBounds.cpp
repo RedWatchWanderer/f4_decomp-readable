@@ -2006,7 +2006,7 @@ struct BSPathingStreamRead {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void DoRead(uint32_t* outCount);
+    virtual bool DoRead(uint32_t* outCount);
 };
 
 void BSTArray_SetSize_VelocityObstacle(Array* array, uint32_t count);
@@ -2199,7 +2199,7 @@ namespace ns_BSPathingStream_Trait_Write_VelocityObstacle {
 class BSPathingStreamWrite {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void DoWrite(unsigned int n);
+    virtual bool DoWrite(unsigned int n);
 };
 namespace VelocityObstacle {
 struct ObstaclePolygon {

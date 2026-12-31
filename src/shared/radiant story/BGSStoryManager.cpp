@@ -94,7 +94,7 @@ class BGSStoryManagerQuestFinder
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BGSStoryManagerQuestFinder();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -121,7 +121,7 @@ void BGSStoryManager_dtor(BGSStoryManager* apThis)
 	BGSStoryManagerQuestFinder* p482 = apThis->pVisitor;
 	if (p482)
 	{
-	p482->V0(1);
+	delete p482;
 	}
 	BSTScatterTableBase_dtor_BGSRegisteredStoryEvent(&apThis->k20);
 	BSTSingletonSDMBase_pinstanceS_BGSStoryManager = 0;

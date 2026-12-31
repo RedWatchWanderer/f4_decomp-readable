@@ -2907,7 +2907,7 @@ public:
     virtual void GetActorHeightOrRefBound();
     virtual void GetStartingAngle();
     virtual NiPoint3 GetLookingAtLocation() const;             // 350
-    virtual void SetPosition(const NiPoint3& arPos);           // 358
+    virtual void SetStartingPosition(const NiPoint3& arPos);           // 358
     VPAD16(v6c) VPAD16(v7c)
     virtual NiAVObject* Get3D() const;                         // 460
 
@@ -3060,7 +3060,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
                     NiPoint3 safepos(NiPoint3_ZERO);
                     NiPoint3 ignore;
                     prefcell->GetCOCPlacementInfo(safepos, ignore, false);
-                    pRef->SetPosition(safepos);
+                    pRef->SetStartingPosition(safepos);
                 }
             }
             if (bReset) {

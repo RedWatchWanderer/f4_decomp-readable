@@ -1973,7 +1973,7 @@ void Holder::BSTScatterTableDefaultKVStorage_dtor_AnimationSpeedContour()
 // @f4 0x1416eda40  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_AnimationSpeedContour {
 struct AnimationSpeedContour {
-    virtual void Destroy(unsigned flags);
+    virtual ~AnimationSpeedContour();
     volatile long references;
 };
 
@@ -1991,7 +1991,7 @@ void BSTScatterTableEntry_dtor_AnimationSpeedContour(NamedResource* resource)
     resource->cachedData = 0;
     AnimationSpeedContour* object = resource->object;
     if (object && _InterlockedDecrement(&object->references) == 0)
-        object->Destroy(1);
+        delete object;
     BSFixedString_dtor(&resource->name);
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_AnimationSpeedContour
@@ -2000,7 +2000,7 @@ void BSTScatterTableEntry_dtor_AnimationSpeedContour(NamedResource* resource)
 namespace ns_BSTSmartPointer_operator_assign_AnimationSpeedInformation {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct AnimationSpeedContour {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~AnimationSpeedContour();
     long uiRefCount;  // 08
 };
 
@@ -2025,7 +2025,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_AnimationSpeedInform
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

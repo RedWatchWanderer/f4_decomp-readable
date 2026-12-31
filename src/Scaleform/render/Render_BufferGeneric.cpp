@@ -271,7 +271,7 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* object);
 // A reference-counted Scaleform object: the first virtual slot is its destructor.
 // src: Scaleform vtable layout.
 struct RenderTargetData {
-    virtual void destroy(int flag) = 0;  // slot 0: virtual destructor, flag 1 = delete
+    virtual ~RenderTargetData();  // slot 0: virtual destructor, flag 1 = delete
 };
 
 // The target object. Named fields are placed at their real offsets.
@@ -304,7 +304,7 @@ void Scaleform_Render_RBGenericImpl_RenderTarget_dtor(RenderTarget* self)
     RenderTargetData* child = self->child;
     self->vptr = &Scaleform_Render_RenderBuffer_vftable;
     if (child) {
-        child->destroy(1);
+        delete child;
         self->child = 0;
     }
     Scaleform_RefCountImplCore_dtor(self);
@@ -505,7 +505,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 class RenderTargetData {
 public:
@@ -534,7 +534,7 @@ uint64_t Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor(uint64
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
         const uint64_t value801 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value901 = *reinterpret_cast<const uint64_t*>(value801);
-        reinterpret_cast<MemoryHeap*>(value801)->Invoke(arg1);
+        reinterpret_cast<MemoryHeap*>(value801)->Free(arg1);
     }
     return arg1;
 }

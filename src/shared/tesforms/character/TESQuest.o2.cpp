@@ -6695,7 +6695,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Save();
     virtual void Load();
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetTypeString() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias
@@ -6730,7 +6730,7 @@ BGSRefAlias* TESQuest::GetRefAliasAt(unsigned int auiAliasIndex) const
     BGSRefAlias* result = 0;
     BGSBaseAlias* alias = pAliasesA[auiAliasIndex];
     if (alias) {
-        if (alias->QType() == BGSRefAlias_Type || alias->QType() == BGSRefAlias_CollType) {
+        if (alias->GetTypeString() == BGSRefAlias_Type || alias->GetTypeString() == BGSRefAlias_CollType) {
             result = static_cast<BGSRefAlias*>(alias);
         }
     }

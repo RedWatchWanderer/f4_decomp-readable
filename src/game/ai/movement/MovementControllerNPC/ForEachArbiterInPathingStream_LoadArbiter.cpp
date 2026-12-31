@@ -36,7 +36,7 @@ public:
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
     virtual void unresolved_vfunc_3();
-    virtual void ReadUInt32(unsigned int* apValue);   // slot 4 (+0x20), src: reasoned name
+    virtual bool DoRead(unsigned int* apValue);   // slot 4 (+0x20), src: reasoned name
     virtual void unresolved_vfunc_5();
     virtual void unresolved_vfunc_6();
     virtual void unresolved_vfunc_7();
@@ -227,7 +227,7 @@ template <class F>
 void ForEachArbiterInPathingStream(F& arFunctor, BSPathingStreamRead& arStream)
 {
     unsigned int isavedArbiterCount = 0;
-    arStream.ReadUInt32(&isavedArbiterCount);
+    arStream.DoRead(&isavedArbiterCount);
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (unsigned int i = 0; i < isavedArbiterCount; ++i)
     {

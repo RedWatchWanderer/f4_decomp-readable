@@ -1788,7 +1788,7 @@ struct DisplayObject
     virtual void unk190();
     virtual void unk198();
     virtual void unk1a0();
-    virtual void SetAcceptAnimMoves(uint32_t flags);
+    virtual void unk1a8(uint32_t flags);
 };
 
 void Scaleform_GFx_DisplayObjectBase_SetCxform(void* worker, void* arg);
@@ -1806,7 +1806,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetCxform(void* unusedTag, Source* pdat
             void* worker = pdata->worker;
             Scaleform_GFx_DisplayObjectBase_SetCxform(worker, cx);
 
-            ((DisplayObject*)worker)->SetAcceptAnimMoves(0);
+            ((DisplayObject*)worker)->unk1a8(0);
             return true;
         }
     }
@@ -2274,7 +2274,7 @@ struct Image
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct ImageResource
@@ -2290,14 +2290,14 @@ void ImageResource::SetImage(Image* pimage)
 {
     Image* oldFirst = pImage;
     if (oldFirst != 0 && oldFirst != (Image*)((char*)this + 0x20))
-        oldFirst->unk10();
+        oldFirst->Release();
 
     if (pimage != 0)
         pimage->AddRef();
 
     Image* oldSecond = Delegate_pImage;
     if (oldSecond != 0)
-        oldSecond->unk10();
+        oldSecond->Release();
 
     Delegate_pImage = pimage;
     pImage = (Image*)((char*)this + 0x20);
@@ -6202,7 +6202,7 @@ struct StageLayout {
 };
 
 struct ASVMLayout {
-    virtual void Destroy(int) = 0;
+    virtual ~ASVMLayout();
 };
 
 struct MovieRootBaseLayout {
@@ -6325,7 +6325,7 @@ void MovieRoot::Shutdown()
     if (pAVMObject != nullptr) {
         if (pAVM.Owner) {
             pAVM.Owner = false;
-            pAVMObject->Destroy(1);
+            delete pAVMObject;
         }
         pAVM.pObject = nullptr;
     }
@@ -11231,13 +11231,13 @@ struct Image
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18();
+    virtual bool Unmap();
 };
 
 
 void Scaleform_Render_ImageDelegate_Unmap(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf18();
+    apArg1->pImage->Unmap();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Unmap
 
@@ -11669,14 +11669,14 @@ struct Image {
     virtual void a17();
     virtual void a18();
     virtual void a19();
-    virtual void target();
+    virtual bool Update();
 };
 struct ImageDelegate {
     char m_pad[0x28];
     Image* pImage;
 };
 
-void Scaleform_Render_ImageDelegate_Update_AS3_All(ImageDelegate* self) { self->pImage->target(); }
+void Scaleform_Render_ImageDelegate_Update_AS3_All(ImageDelegate* self) { self->pImage->Update(); }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Update_AS3_All
 
 // @f4 0x1420daa60  Scaleform/gfx/as3/as3_movieroot.cpp:1523

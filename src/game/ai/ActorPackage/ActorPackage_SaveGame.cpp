@@ -116,7 +116,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class ActorPackageData {
 public:
     virtual ~ActorPackageData();
-    virtual int GetType() const;
+    virtual int GetPackageType() const;
     virtual void ResetPackData(TESPackage*);
     virtual void SetProcedureExecState(IProcedureTreeExecState&);
     virtual IProcedureTreeExecState* GetProcedureExecState();
@@ -150,7 +150,7 @@ void ActorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
         if (cpackType != -1)
             pPackage->SaveGame(apSaveGameBuffer);
     }
-    char cpackDataType = pData ? static_cast<char>(pData->GetType()) : -1;
+    char cpackDataType = pData ? static_cast<char>(pData->GetPackageType()) : -1;
     apSaveGameBuffer->SaveData(&cpackDataType, sizeof(cpackDataType));
     if (cpackDataType != -1) {
         TESForm* form = apSaveGameBuffer->GetForm();

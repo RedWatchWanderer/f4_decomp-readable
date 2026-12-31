@@ -75,7 +75,7 @@ public:
   virtual void Init();
   virtual void Shutdown();
   virtual void GetGameSound();
-  virtual void Release(void *sound);
+  virtual void ReleaseGameSound(void *sound);
 };
 extern BSAudio *tPlatformInstanceS;
 
@@ -96,7 +96,7 @@ struct SoundEntry {
   unsigned key;
   void *value;
   SoundEntry *next;
-  __forceinline void Visit() { tPlatformInstanceS->Release(value);
+  __forceinline void Visit() { tPlatformInstanceS->ReleaseGameSound(value);
     next = 0;
   }
 };
@@ -290,7 +290,7 @@ class BSAudioDataSrcBase
 {
 public:
     virtual ~BSAudioDataSrcBase();
-    virtual unsigned int GetDataSize() const;
+    virtual unsigned int GetStorageSize() const;
 
     unsigned int uiRefCount;
     unsigned int uiStateFlags;
@@ -339,7 +339,7 @@ public:
     unsigned int GetCachedSize() const
     {
         if (spSource && (spSource->uiStateFlags & 0x3000000))
-            return spSource->GetDataSize();
+            return spSource->GetStorageSize();
         return 0;
     }
 
@@ -383,8 +383,8 @@ public:
     virtual ~BSAudio();
     virtual void ReservedSlot01();
     virtual void ReservedSlot02();
-    virtual BSGameSound* Create(const void* apType);
-    virtual void Destroy(BSGameSound* apSound);
+    virtual BSGameSound* GetGameSound(const void* apType);
+    virtual void ReleaseGameSound(BSGameSound* apSound);
 };
 
 extern BSAudio* tPlatformInstanceS;
@@ -454,7 +454,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
             CacheSpinLock.Lock();
             if (!IsInCache((static_cast<unsigned __int64>(apToCache->File.uiDir) << 32) | apToCache->File.uiFile))
             {
-                BSGameSound* pnewCopy = tPlatformInstanceS->Create(&NullID);
+                BSGameSound* pnewCopy = tPlatformInstanceS->GetGameSound(&NullID);
                 pnewCopy->uiSoundTypeFlags = apToCache->uiSoundTypeFlags;
                 pnewCopy->Copy(apToCache, false);
                 pnewCopy->uiSoundID = _InterlockedIncrement(&uiNextID);
@@ -480,7 +480,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
                     else
                     {
                         uiCurrentCacheSize -= poldCachedSound->GetCachedSize();
-                        tPlatformInstanceS->Destroy(poldCachedSound);
+                        tPlatformInstanceS->ReleaseGameSound(poldCachedSound);
                     }
                 }
             }

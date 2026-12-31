@@ -606,8 +606,8 @@ public:
     virtual void reset();
     virtual void addHit();
     virtual void hasHit();
-    virtual int GetNumHits();
-    virtual const Hit* GetHits() const;
+    virtual int getNumHits();
+    virtual const Hit* getHits() const;
     unsigned char unknown038[0x408];
 };
 
@@ -660,7 +660,7 @@ void Explosion::ProcessTargets()
 {
     uiFlags |= 4;
     BSSimpleList<ExplosionTarget*>* pNode = &TargetList;
-    if ((int)uiFlags < 0) Collector.GetNumHits(); else Collector.GetNumHits();
+    if ((int)uiFlags < 0) Collector.getNumHits(); else Collector.getNumHits();
 
     BSTScrapSet<hknpBodyId> bodyDamageAppliedSet;
 
@@ -792,9 +792,9 @@ void Explosion::ProcessTargets()
                             hknpBSWorld* pWorld = pbhkPhysicsWorld->pWorld;
                             if (pWorld)
                             {
-                                for (int i = 0; i < Collector.GetNumHits(); ++i)
+                                for (int i = 0; i < Collector.getNumHits(); ++i)
                                 {
-                                    const hknpClosestUniqueBodyIdHitCollector::Hit* pHit = &Collector.GetHits()[i];
+                                    const hknpClosestUniqueBodyIdHitCollector::Hit* pHit = &Collector.getHits()[i];
                                     if (!bodyDamageAppliedSet.Contains(pHit->GetBodyId()))
                                     {
                                         bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::Getbhk(pWorld, pHit->GetBodyId());

@@ -732,7 +732,7 @@ class BSCyclicBlendTransitionGenerator;
 struct hkMemoryAllocator {
     virtual void track0() = 0;
     virtual void track1() = 0;
-    virtual void notify(BSCyclicBlendTransitionGenerator* generator, unsigned int value) = 0;
+    virtual void blockFree(BSCyclicBlendTransitionGenerator* generator, unsigned int value) = 0;
 };
 
 struct ThreadTlsBlock {
@@ -758,7 +758,7 @@ BSCyclicBlendTransitionGenerator* BSCyclicBlendTransitionGenerator::Reset(unsign
         if (fieldA != 0xffff)
             value = fieldA;
         ThreadTlsBlock* tls = (ThreadTlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->manager->notify(this, value);
+        tls->manager->blockFree(this, value);
     }
     return this;
 }

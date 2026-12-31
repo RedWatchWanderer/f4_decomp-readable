@@ -1884,7 +1884,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1904,7 +1904,7 @@ void* MeshProviderKeySupport_VectorDeletingDestructor(MeshProviderKeySupport* se
     Scaleform_RefCountImplCore_dtor(self);
     if ((flags & 1) != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     }
     return self;
 }
@@ -2640,19 +2640,19 @@ struct MeshGenerator
 struct Tessellator
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void Clear();
 };
 
 struct Stroker
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void Clear();
 };
 
 struct StrokeSorter
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void Clear();
 };
 
 struct Hairliner
@@ -2672,11 +2672,11 @@ void Scaleform_Render_LinearHeap_ClearAndRelease(void*);
 void MeshGenerator::Clear()
 {
     Tessellator* sub = (Tessellator*)&ma0;
-    sub->vf1();
+    sub->Clear();
     Stroker* sub2 = (Stroker*)&m608;
-    sub2->vf1();
+    sub2->Clear();
     StrokeSorter* sub3 = (StrokeSorter*)&m660;
-    sub3->vf1();
+    sub3->Clear();
     Hairliner* sub4 = (Hairliner*)&m730;
     sub4->Clear();
     StrokerAA* sub5 = (StrokerAA*)&m9d0;
@@ -4254,13 +4254,13 @@ struct ShapeDataInterface
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual unsigned int GetStrokeStyleCount();
 };
 
 
 void Scaleform_Render_MorphInterpolator_GetStrokeStyleCount(MorphInterpolator* apArg1)
 {
-    apArg1->m10->vf3();
+    apArg1->m10->GetStrokeStyleCount();
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyleCount
 
@@ -4281,7 +4281,7 @@ struct ShapeDataInterface
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void GetStrokeStyleCount();
+    virtual unsigned int GetStrokeStyleCount();
 };
 
 

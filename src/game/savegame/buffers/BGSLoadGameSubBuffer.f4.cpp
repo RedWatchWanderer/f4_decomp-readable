@@ -16,7 +16,7 @@ namespace ns_BGSLoadGameSubBuffer_LoadCharController {
 class bhkCharacterController;
 class AIProcess;
 
-// Slot 0 is the virtual destructor; AsReference is slot 0x33, GetFormEditorID slot 0x3A.
+// Slot 0 is the virtual destructor; IsReference is slot 0x33, GetFormEditorID slot 0x3A.
 class TESFileArray;
 class TESForm {
 public:

@@ -598,7 +598,7 @@ uint64_t BGSProcedureWanderExecState_Process(uint64_t self, uint64_t arContext, 
 // @f4 0x140715130  shared/ai/BGSProcedureWander.cpp:515
 namespace ns_BGSProcedureWanderExecState_dtor {
 struct PathingRequest {
-    virtual void* Destroy(uint32_t flags) throw();
+    virtual ~PathingRequest();
     volatile long refCount;
     int pad;
 };
@@ -619,7 +619,7 @@ BGSProcedureWanderExecState::~BGSProcedureWanderExecState() throw() {
     RecycleChildren();
     PathingRequest* r = ref;
     if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
-        r->Destroy(1);
+        delete r;
 }
 }   // namespace ns_BGSProcedureWanderExecState_dtor
 
@@ -667,7 +667,7 @@ struct IAIWorldLocation {
 struct BGSTargetHandle {
     virtual void unk00() = 0;
     virtual void Create() = 0;
-    virtual void setTarget(void* p) = 0;   // +0x10
+    virtual void Destroy(void* p) = 0;   // +0x10
 };
 
 // BGSProcedureWanderExecState, virtual function slot 2.  src: RTTI
@@ -690,7 +690,7 @@ void BGSProcedureWanderExecState::clear() {
         void* b = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         void* c = BSTFactoryManager_GetFactory_IAIWorldLocation(b, a);
         if (c) {
-            ((BGSTargetHandle*)c)->setTarget(p);
+            ((BGSTargetHandle*)c)->Destroy(p);
         }
     }
     m_pProcedure = 0;
@@ -817,7 +817,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -860,7 +860,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -893,7 +893,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     bool bhasLocation = pLocation != 0;
     apSaveGameBuffer->Write(bhasLocation);
     if (bhasLocation) {
-        apSaveGameBuffer->SaveString(pLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pLocation->GetSaveTypeName().QString(), 0);
         pLocation->SaveGame(apSaveGameBuffer);
     }
     fDelayTimer.SaveGame(apSaveGameBuffer);
@@ -902,7 +902,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     BSPathingRequest* request = sprequest.m_pointer;
     if (request && _InterlockedDecrement(&request->m_refCount) == 0)
         delete request;
@@ -1077,7 +1077,7 @@ public:
     virtual void vf0b();
     virtual void vf0c();
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoReadPathingRequest(BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -1138,7 +1138,7 @@ void BGSProcedureWanderExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
     PathingStreamLoadGame stream;
     stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest;
-    stream.Stream().ReadRequest(sprequest);
+    stream.Stream().DoReadPathingRequest(sprequest);
     spPathRequest = sprequest;
     FramesWaitedForSuccess = 0;
     BSPathingRequest* request = sprequest.m_pointer;
@@ -1220,7 +1220,7 @@ struct BSIntrusiveRefCounted { long refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
-    virtual void DeleteThis(unsigned flags) throw();
+    virtual ~BSPathingRequest();
     char startLocation[0x48 - 0xc];
     BSPathingGoal Goal;
     char requestData[0x140 - 0x84];
@@ -1242,7 +1242,7 @@ public:
     __forceinline BSTSmartPointer(T* p = 0) throw() : pPtr(p) { if (p) _InterlockedIncrement(&p->refCount); }
     template <class U>
     __forceinline BSTSmartPointer(const BSTSmartPointer<U>& p) throw() : pPtr(p.pPtr) { if (pPtr) _InterlockedIncrement(&pPtr->refCount); }
-    __forceinline ~BSTSmartPointer() throw() { T* old = pPtr; if (old && !_InterlockedDecrement(&old->refCount)) old->DeleteThis(1); }
+    __forceinline ~BSTSmartPointer() throw() { T* old = pPtr; if (old && !_InterlockedDecrement(&old->refCount)) delete old; }
     __forceinline T* operator->() const throw() { return pPtr; }
     void BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(T* p) throw();
 };
@@ -1257,7 +1257,7 @@ public:
     virtual void GetRefDistanceSqFrom() throw();
     virtual void IsRefAt() throw();
     virtual void GetOrientation() throw();
-    virtual const NiPoint3& GetLocationCoord() const throw();
+    virtual const NiPoint3& GetCenter() const throw();
     virtual TESObjectCELL* GetParentCell() const throw();
     virtual TESWorldSpace* GetWorldSpace() const throw();
     virtual void GetOuterBoundRadius() throw();
@@ -1302,7 +1302,7 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProc
                 PathingRequest* pNew = (PathingRequest*)operator_new(0x140);
                 pNew = pNew ? pNew->PathingRequest_ctor() : 0;
                 spRequest.BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(pNew);
-                Actor_BuildRequest_TESObjectCELL(ractor, spRequest, pWanderLocation->GetLocationCoord(), pWanderLocation->GetParentCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, spRequest, pWanderLocation->GetCenter(), pWanderLocation->GetParentCell(),
                               pWanderLocation->GetWorldSpace(), pWanderLocation->GetRadius(), 0, false);
                 BSPathingGoal& goal = spRequest->Goal;
                 goal.flags &= ~1;

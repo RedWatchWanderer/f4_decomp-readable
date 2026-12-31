@@ -281,7 +281,7 @@ public:
     virtual void unresolved_vfunc_226();
     virtual void unresolved_vfunc_227();
     virtual void unresolved_vfunc_228();
-    virtual float GetBoundRadius() const;   // slot 229 (+0x728)
+    virtual float GetEyeHeading() const;   // slot 229 (+0x728)
 
     char cData08[0x58 - 0x8];
     ActorValueOwner kActorValues;   // 0x58
@@ -496,7 +496,7 @@ float CombatThreatMap::FindAnticipatedThreats(Actor* apActor, float afStartTime,
         actorMovementVector = anticipatedLocation - apActor->kPosition;
         CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> movingActorCapsule;
         CombatMathUtilities::CreateMovingCapsule(apActor, actorMovementVector, movingActorCapsule);
-        const float factorHeading = apActor->GetBoundRadius();
+        const float factorHeading = apActor->GetEyeHeading();
         lambda_9c04280e47993e33d810220192b6c744 kCollect = { apIgnoreThreat, apActor, afStartTime, afEndTime, factorHeading, movingActorCapsule, arThreatArray };
         {
             BSAutoReadLock kAutoLock(&kLock);

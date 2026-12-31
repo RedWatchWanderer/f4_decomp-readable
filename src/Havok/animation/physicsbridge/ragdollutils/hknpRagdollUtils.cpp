@@ -849,7 +849,7 @@ extern "C" void hknpRagdollUtils_ConstraintTreeNode_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -861,7 +861,7 @@ void* target(void* self, uint32_t flags) {
     hknpRagdollUtils_ConstraintTreeNode_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x30);
+        tls->alloc58->blockFree(self, 0x30);
     }
     return self;
 }
@@ -1455,8 +1455,8 @@ void hkString_memCpy(void* dst, void* src, int byteCount);
 
 struct hkMemoryAllocator {
     virtual void reserved() = 0;
-    virtual void* allocate(int byteCount) = 0;
-    virtual void deallocate(void* block, int byteCount) = 0;
+    virtual void* blockAlloc(int byteCount) = 0;
+    virtual void blockFree(void* block, int byteCount) = 0;
 };
 
 struct HavokThreadContext {
@@ -1487,7 +1487,7 @@ void hkQueue::setCapacity(int n)
         newCapacity = doubled;
 
     HavokThreadContext* context = static_cast<HavokThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* newStorage = context->heap->allocate(newCapacity * sizeof(ConstraintTreeNode*));
+    void* newStorage = context->heap->blockAlloc(newCapacity * sizeof(ConstraintTreeNode*));
 
     if (newStorage)
     {
@@ -1517,7 +1517,7 @@ void hkQueue::setCapacity(int n)
     {
         void* oldStorage = storage;
         HavokThreadContext* contextForFree = static_cast<HavokThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        contextForFree->heap->deallocate(oldStorage, oldCapacity * sizeof(ConstraintTreeNode*));
+        contextForFree->heap->blockFree(oldStorage, oldCapacity * sizeof(ConstraintTreeNode*));
     }
 
     storage = static_cast<const ConstraintTreeNode**>(newStorage);

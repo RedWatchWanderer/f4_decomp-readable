@@ -145,7 +145,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void DoWrite(float);
+	virtual bool DoWrite(float);
 };
 
 struct PathingRequestFlee
@@ -173,7 +173,7 @@ class BSPathingStreamRead
 
 public:
 	virtual void V0();
-	virtual void DoRead(void*);
+	virtual bool DoRead(void*);
 };
 
 struct Member140_Object

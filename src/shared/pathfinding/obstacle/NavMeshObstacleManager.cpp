@@ -3365,7 +3365,7 @@ class BSTScrapHashMap : public BSTHashMap<K, V, BSTDefaultScatterTable> {
 
 class BSNavmesh {
 public:
-    virtual void DeleteThis(unsigned int flags);
+    virtual ~BSNavmesh();
     volatile long refCount;
 };
 
@@ -3380,7 +3380,7 @@ public:
         if (old) {
             pPtr = 0;
             if (_InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis(1);
+                delete old;
         }
     }
 
@@ -8654,7 +8654,7 @@ namespace ns_ClearObstaclesFtor_operator_call {
 class BSNavmesh
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSNavmesh();
 
     long uiRefCount;
 };
@@ -8668,7 +8668,7 @@ public:
     {
         T* held = object;
         if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
-            held->DeleteThis(1);
+            delete held;
     }
 
     T* object;
@@ -8785,7 +8785,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<BSNavmeshReferenceObstacleArray*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -8924,9 +8924,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

@@ -296,7 +296,7 @@ public:
     virtual void Unk30();
     virtual void Unk31();
     virtual void Unk32();
-    virtual void IsTransformValueSupported();  // 198
+    virtual bool IsTransformValueSupported();  // 198
 };
 
 struct Object {

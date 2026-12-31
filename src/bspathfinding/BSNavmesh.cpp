@@ -57,7 +57,6 @@
 #include "enums/BSContainer.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
 #include "shared/BSPathingStreamRead.h"
-#include "types/BSNavmeshObstacleData.h"
 #include "types/BSPathingStreamWrite.h"
 
 // @f4 0x1424ac700  bspathfinding/BSNavmesh.cpp:4064
@@ -1408,7 +1407,7 @@ inline long AtomicDecrement(volatile long* v)
 class BSNavmesh
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSNavmesh();
     long refCount;                                  // 0x08
 
     bool GetMatchingEdge(unsigned short edge, int triangle, BSNavmesh*& matchedMesh, unsigned short& matchedEdge, int& matchedTriangle);
@@ -1431,7 +1430,7 @@ bool BSNavmesh::GetMatchingEdge(unsigned short ausTriangleIndex, int aiEdgeIndex
             *aspReturnNavMesh = potherNavMesh;
         }
         if (held && AtomicDecrement(&held->refCount) == 0)
-            held->DeleteThis(1);
+            delete held;
     }
     return bret;
 }
@@ -1906,7 +1905,7 @@ public:
     virtual bool WriteByte(uint8_t) = 0;
     virtual bool WriteShort(uint16_t) = 0;
     virtual bool WriteInt(uint32_t) = 0;
-    virtual bool DoWrite(uint32_t) = 0;
+    virtual bool WriteVersion(uint32_t) = 0;
 };
 
 class BSPathingCell {
@@ -1997,7 +1996,7 @@ static void WriteArray(BSPathingStreamWrite& stream, const BSTArray<T>& array)
 // src: PC_PDB_2019 0x1424af810
 void BSNavmesh::Write(BSPathingStreamWrite& aStream)
 {
-    aStream.DoWrite(15);
+    aStream.WriteVersion(15);
     if (extension) {
         const uint32_t extensionType = extension->GetType();
         aStream.WriteInt(extensionType);
@@ -2853,7 +2852,7 @@ class BSNavmesh;
 class FindTriangleForLocationFilter {
 public:
 	virtual void Reserved00();
-	virtual bool Accept(const NiPoint3& arLocation, const BSNavmesh& arNavmesh, unsigned short asTriangleIndex, const NiPoint3& arAdjusted);
+	virtual bool IsValidTri(const NiPoint3& arLocation, const BSNavmesh& arNavmesh, unsigned short asTriangleIndex, const NiPoint3& arAdjusted);
 };
 
 class BSNavmeshMath {
@@ -2900,7 +2899,7 @@ bool BSNavmesh::IsPointInsideTriangle(unsigned short asTriangleIndex, const NiPo
 		pointOnTri.x = arLocation.x;
 		pointOnTri.y = arLocation.y;
 		pointOnTri.z = arLocation.z - fdistanceFromTriBase;
-		bResult = arFilter.Accept(arLocation, *this, asTriangleIndex, pointOnTri);
+		bResult = arFilter.IsValidTri(arLocation, *this, asTriangleIndex, pointOnTri);
 	}
 	return bResult;
 }
@@ -8436,7 +8435,7 @@ struct BSPathingStreamWrite {
     virtual void slot1() = 0;
     virtual void slot2() = 0;
     virtual void slot3() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
 };
 
 // Array of 12-byte elements: data pointer, capacity and element count.
@@ -8468,7 +8467,7 @@ struct BSPathingStreamWrite
     virtual void unknown008() = 0;
     virtual void unknown010() = 0;
     virtual void unknown018() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
 };
 
 struct ItemList
@@ -10178,7 +10177,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSNavmeshObstacleData(voi
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<BSNavmeshObstacleData*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -11639,12 +11638,12 @@ public:
 class DispatchInterface_20 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_3a {
 public:
@@ -11654,7 +11653,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_47 {
 public:
@@ -11662,7 +11661,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 
 uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arStream, uint64_t arVal)
@@ -13172,17 +13171,17 @@ bool BSPathingStream_Trait_BSNavmeshVertex_Write(char* arStream, char* arVal)
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_25 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_33 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_40 {
 public:
@@ -13192,7 +13191,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual uint64_t Invoke(uint32_t) = 0;
 };
 class DispatchInterface_4c {
 public:
@@ -13200,7 +13199,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 
 uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, uint64_t arVal)
@@ -13212,7 +13211,7 @@ uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, uint64_
     const float value8 = *reinterpret_cast<const float*>(arVal + 0x8);
     reinterpret_cast<DispatchInterface_33*>(arStream)->DoWrite(value8);
     const uint16_t value11 = *reinterpret_cast<const uint16_t*>(arVal + 0xc);
-    reinterpret_cast<DispatchInterface_40*>(arStream)->DoWrite(static_cast<uint32_t>(value11));
+    reinterpret_cast<DispatchInterface_40*>(arStream)->Invoke(static_cast<uint32_t>(value11));
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arVal + 0x10);
     reinterpret_cast<DispatchInterface_4c*>(arStream)->DoWrite(value14);
     return 1;
@@ -13269,7 +13268,7 @@ struct BSPathingStreamWrite {
     virtual void second() = 0;
     virtual void third() = 0;
     virtual void fourth() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
 };
 
 struct AdoptableItem {
@@ -13372,7 +13371,7 @@ struct BSPathingStreamWrite
     virtual void unknown008() = 0;
     virtual void unknown010() = 0;
     virtual void unknown018() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
 };
 
 struct ItemList

@@ -813,12 +813,7 @@ extern "C" int VATSMenu_lambda_08706dcb_operator_call(Cls* self, void* ahActor)
         if (ptr != nullptr) {
             VATSMenu_lambda_4aff7326_operator_call(self->unk08, ptr);
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-            long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-            long val = old - 1;
-            if ((val & 0x3ff) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-            }
+            reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         }
     }
     return BSContainer::Continue;
@@ -1151,7 +1146,7 @@ public:
     virtual void DoMakeDefaultMovementParameters();
     virtual void DoGetDefaultMovementParameters();
     virtual void DoGetFlightAngleGain();
-    virtual int GetSitSleepState() const;
+    virtual int DoGetCharacterState() const;
 
     bool IsSwimming() const
     {
@@ -1181,7 +1176,7 @@ namespace VATSMenuPrivate
 bool CanShowMenu()
 {
     return pPlayer_2 &&
-        pPlayer_2->state.GetSitSleepState() == 0 &&
+        pPlayer_2->state.DoGetCharacterState() == 0 &&
         !pPlayer_2->IsOnMount() &&
         !pPlayer_2->state.IsSwimming() &&
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x800) &&
@@ -9293,7 +9288,7 @@ void VATSMenuPrivate_PartInfo_dtor(char* self)
     }
     char* value8 = *reinterpret_cast<char**>((self + 0x8));
     if (value8 != 0) {
-        reinterpret_cast<NiAVObject*>(value8)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(value8)->DecRefCount();
     }
 }
 }   // namespace ns_VATSMenuPrivate_PartInfo_dtor
@@ -9466,7 +9461,7 @@ Handle* BSTSmartPointer_operator_assign_VatsEffectTarget(Handle* handle, Handle*
 // @f4 0x140be48e0  VC/Memory:1381
 namespace ns_std_unique_ptr_operator_assign_VATSMenuPrivate {
 struct VatsMenuObj {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~VatsMenuObj();
 };
 
 struct Ptr {
@@ -9483,7 +9478,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
         VatsMenuObj* cur = p;
         if (np != cur) {
             if (cur) {
-                cur->ScalarDtor(1);
+                delete cur;
             }
             p = np;
         }
@@ -13772,7 +13767,7 @@ void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(Obje
 // @f4 0x140be93b0  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* apObject)
@@ -13780,7 +13775,7 @@ void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* apObjec
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

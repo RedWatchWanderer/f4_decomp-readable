@@ -165,7 +165,7 @@ public:
     virtual void DoGetMovementPitch();
     virtual void DoGetLookingHeight();
     virtual void DoGetPathingRadius();
-    virtual void GetPathingSpace(BSTSmartPointer<BSPathingSpace>& arSpace);
+    virtual bool DoMakeDefaultMovementParameters(BSTSmartPointer<BSPathingSpace>& arSpace);
 };
 
 // src: PC_PDB_2019 (MovementAgent, reduced)
@@ -230,7 +230,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(const BSTSmartPointer<BSPathing
     if (!spRequest->spSpace)
     {
         BSTSmartPointer<BSPathingSpace> spmovementParameters;
-        pController->GetPathingSpace(spmovementParameters);
+        pController->DoMakeDefaultMovementParameters(spmovementParameters);
         spRequest->spSpace = spmovementParameters;
     }
 
@@ -485,7 +485,7 @@ uint32_t MovementAgentPathFollowerFlight::FindLastCloserNode() const
 class Timer {
 public:
     virtual void Unk00();
-    virtual float GetTime();
+    virtual float GetMaxSpeed();
 };
 
 struct Target {
@@ -508,7 +508,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual bool GetValue(float* value);
+    virtual bool GetDistanceToCurrentGoal(float* value);
 };
 
 struct Controller {
@@ -541,13 +541,13 @@ bool MovementAgentPathFollowerFlight_GetApproachingFaceGoal(Controller* controll
     float elapsed;
     if (controller->target && controller->target->timer) {
         void* clock = controller->clock;
-        elapsed = IMovementState_DenormalizeSpeed(clock, controller->target->timer->GetTime());
+        elapsed = IMovementState_DenormalizeSpeed(clock, controller->target->timer->GetMaxSpeed());
     } else {
         elapsed = IMovementState_GetMaxSpeed(controller->clock);
     }
     float limit = fFlightPathFaceTargetDistScaleC_uValue_str * elapsed;
     float fdistToGoal = 0.0f;
-    if (controller->state - 2 <= 1 || (controller->gauge.GetValue(&fdistToGoal) && fdistToGoal < limit)) {
+    if (controller->state - 2 <= 1 || (controller->gauge.GetDistanceToCurrentGoal(&fdistToGoal) && fdistToGoal < limit)) {
         return true;
     }
     return false;

@@ -455,7 +455,7 @@ struct RecordQueue {
   void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(MemoryOperation *);
 };
 struct BSSocketServer {
-  virtual void send(unsigned &written, const void *data, unsigned size);
+  virtual void Send(unsigned &written, const void *data, unsigned size);
   char streamState[0x10];
 };
 struct SpinWait {
@@ -523,7 +523,7 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
       if (packet->count == 256) {
         unsigned written;
         lockPacketWriter(writerLock);
-        writer.send(written, packet, packet->size);
+        writer.Send(written, packet, packet->size);
         unlockPacketWriter(writerLock);
         new (packet) MemoryOperationPacket;
       }
@@ -531,7 +531,7 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
     if (packet->count) {
       unsigned written;
       lockPacketWriter(writerLock);
-      writer.send(written, packet, packet->size);
+      writer.Send(written, packet, packet->size);
       unlockPacketWriter(writerLock);
       new (packet) MemoryOperationPacket;
     }

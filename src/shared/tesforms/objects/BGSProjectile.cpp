@@ -725,14 +725,14 @@ struct TESModel {
     virtual void a0();
     virtual void a1();
     virtual void a2();
-    virtual void target();
+    virtual void ClearDataComponent();
 };
 struct BGSProjectile {
     char m_pad_0[0x150];
     TESModel MuzzleFlashModel;
 };
 
-void BGSProjectile_ClearData(BGSProjectile* self) { self->MuzzleFlashModel.target(); }
+void BGSProjectile_ClearData(BGSProjectile* self) { self->MuzzleFlashModel.ClearDataComponent(); }
 }   // namespace ns_BGSProjectile_ClearData
 
 // @f4 0x1402faa30  shared/tesforms/objects/BGSProjectile.cpp:351
@@ -1423,7 +1423,7 @@ public:
     virtual void GetLinearVelocity(); virtual void ApplyMovementDelta(); virtual void SetActionComplete(); virtual void SetMovementComplete();
     virtual void Disable(); virtual void ResetInventory(); virtual void GetCurrent3D(); virtual void v598();
     virtual void v5a0(); virtual void v5a8();
-    virtual Projectile* AsProjectile();
+    virtual Projectile* IsProjectile();
 
     uint8_t pad08[0xf8];
     ExtraDataList* spExtraList;
@@ -1461,7 +1461,7 @@ extern char str_s_s_2[];
 bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString)
 {
     int32_t iCount = apItemActivated ? apItemActivated->spExtraList->GetCount() : 0;
-    Projectile* pactivatedProjectile = apItemActivated->AsProjectile();
+    Projectile* pactivatedProjectile = apItemActivated->IsProjectile();
 
     bool bResult = true;
     if (pactivatedProjectile && CanBeDisabled() && !pactivatedProjectile->IsDisabled())
@@ -1568,7 +1568,7 @@ struct VirtualTarget {
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(void* argument, uint32_t count, void* tag, uint64_t reserved);
+    virtual void QueueModelsImpl(void* argument, uint32_t count, void* tag, uint64_t reserved);
 };
 
 struct CallbackHost {
@@ -1665,7 +1665,7 @@ void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count,
 
     CallbackHost* host = node->unk40;
     if (host)
-        host->unkc0.unk38(argument, count, tag, 0);
+        host->unkc0.QueueModelsImpl(argument, count, tag, 0);
 }
 
 // @f4 0x1402fb340  bsmain/BSQueuedResourceCollection.h:216

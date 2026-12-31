@@ -469,7 +469,7 @@ public:
     virtual void vslot01();
     virtual void vslot02();
     virtual void vslot03();
-    virtual BSMultiBoundShape* CreateMultiBoundShape(const NiPoint3& arAngle);
+    virtual BSMultiBoundShape* MakeMultiBoundShape(const NiPoint3& arAngle);
     unsigned int eType;
     NiPoint3 kRadii;
 };
@@ -1154,7 +1154,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 {
                     NiPoint3 kangle(apRef->Angle);
                     BGSPrimitive* pPrim = apRef->pExtraList->GetPrimitive();
-                    BSMultiBoundShape* pShape = pPrim->CreateMultiBoundShape(kangle);
+                    BSMultiBoundShape* pShape = pPrim->MakeMultiBoundShape(kangle);
                     BSMultiBoundRoom* pRoom = new BSMultiBoundRoom();
                     BSMultiBound* pBound = new BSMultiBound();
                     pRoom->SetMultiBound(pBound);

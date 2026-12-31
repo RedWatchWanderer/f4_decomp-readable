@@ -440,7 +440,7 @@ public:
     virtual void DoGetHasSpeakerBias();
     virtual void DoGetSpeakerBias();
     virtual void DoGetAttenuatesWithDistance();
-    virtual bool IsActive();
+    virtual bool DoGetUseDoppler();
 };
 
 // src: RTTI (BSXAudio2GameSound vtable slot 14); reasoned name: pushes the frequency ratio to the voice
@@ -464,7 +464,7 @@ void BSXAudio2GameSound::UpdateFrequency()
     if (sourceVoice)
     {
         float fmultiplier = BSGameSound_UpdateFrequencyModifier(this) * frequencyModifier;
-        if (pitchSource && pitchSource->IsActive() && dopplerFactor > 0.0f)
+        if (pitchSource && pitchSource->DoGetUseDoppler() && dopplerFactor > 0.0f)
         {
             fmultiplier *= dopplerFactor;
         }

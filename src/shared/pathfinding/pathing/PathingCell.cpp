@@ -543,7 +543,7 @@ class BSPathingCell
 {
 public:
     virtual ~BSPathingCell();
-    virtual unsigned int QType() const;
+    virtual unsigned int GetType() const;
     virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell>& aspOtherCell) const = 0;
     volatile long uiRefCount;
 };
@@ -567,7 +567,7 @@ public:
 template <class T>
 __forceinline const T* PathingCellCast(const BSTSmartPointer<BSPathingCell>& arspCell)
 {
-    if (arspCell.get() && arspCell.get()->QType() == T::QClassType()) {
+    if (arspCell.get() && arspCell.get()->GetType() == T::QClassType()) {
         return static_cast<const T*>(arspCell.get());
     }
     return 0;

@@ -267,7 +267,7 @@ struct LockGuard {
 
 struct IPostAnimationChannelUpdateFunctor {
     virtual void v0();
-    virtual void v8();
+    virtual void DoPostAnimationChannelUpdate();
 };
 
 struct BSAnimationUpdateData {
@@ -305,7 +305,7 @@ void __fastcall LocalTarget(BSAnimationGraphManager* self, BSAnimationUpdateData
         BShkbAnimationGraph_ReceiveChannelsImpl(self->at(self->idx), self->pUpdateFunctor);
     }
     if (arUpdateData->pUpdateFunctor) {
-        arUpdateData->pUpdateFunctor->v8();
+        arUpdateData->pUpdateFunctor->DoPostAnimationChannelUpdate();
     }
     {
         LockGuard guard(&self->lock);
@@ -2064,7 +2064,7 @@ void Map::BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper() {
 namespace ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct BShkbAnimationGraph {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BShkbAnimationGraph();
     long uiRefCount;  // 08
 };
 
@@ -2089,7 +2089,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSAnimationGraphMana
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

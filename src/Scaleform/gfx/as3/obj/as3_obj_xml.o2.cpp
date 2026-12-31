@@ -11,6 +11,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/RefObj.h"
 #include "types/Scaleform_GFx_AS3_Instances_fl_XML.h"
+#include "types/Scaleform_GFx_AS3_XMLSupport.h"
 
 // @f4 0x14216ab20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_EvalError_dtor {
@@ -12613,7 +12614,7 @@ struct Resolver {
     virtual void Call();
     virtual void ExecutePropertyUnsafe();
     virtual void AS3Constructor();
-    virtual void resolve(Value* out, int32_t flag, Value* input, bool extraFlag);
+    virtual void Construct(Value* out, int32_t flag, Value* input, bool extraFlag);
 };
 
 struct Namespace {
@@ -12677,7 +12678,7 @@ void XML::AS3addNamespace(void* result, Value* ns)
             vns.value_VNumber = 0;
             Namespace* mid = sub->unk1e0;
             Resolver* resolver = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(mid->GetUnkc8());
-            resolver->resolve(&vns, 1, ns, true);
+            resolver->Construct(&vns, 1, ns, true);
             if (sub->flagA8 != 0) {
                 vns.Release();
                 return;
@@ -12906,7 +12907,7 @@ public:
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21();
-    virtual void AS3appendChild(XMLPtr& result, const Value& child);
+    virtual void AppendChild(XMLPtr& result, const Value& child);
 };
 
 class XMLList : public Object
@@ -12929,7 +12930,7 @@ XMLPtr XMLList::AS3appendChild(const Value& child)
         vm.ThrowUninitializedError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
     } else {
         XMLPtr tmp;
-        ListData[0].pObject->AS3appendChild(tmp, child);
+        ListData[0].pObject->AppendChild(tmp, child);
     }
     return result;
 }
@@ -13164,8 +13165,7 @@ void XML::AS3attributes(Holder* holder)
     Outer* outer = owner->unk28;
     Inner* inner = outer->unk80;
     void* unk38 = inner->unk38;
-    void* vtable = *(void**)unk38;
-    void* result = ((void* (*)(void*))(*((void***)vtable + 12)))(unk38);
+    void* result = (void *)((Scaleform::GFx::AS3::XMLSupport *)unk38)->GetClassTraitsXMLList();
     void* arg = *(void**)((uint8_t*)result + 0xc8);
 
     void* object = Scaleform_GFx_AS3_Traits_Alloc(arg);
@@ -13339,7 +13339,7 @@ struct XML
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual Object7* vf38(void*, void*);
+    virtual Object7* GetChildIndex(void*, void*);
 };
 
 struct Object7
@@ -13376,7 +13376,7 @@ void XMLList::Scaleform_GFx_AS3_Instances_fl_XMLList_AS3childIndex(Object5* resu
     }
     XML* value6 = this->m58->m0;
     result->m0 = 0xffffffff;
-    if ((value6->vf38(&tmp3, &tmp2))->m0)
+    if ((value6->GetChildIndex(&tmp3, &tmp2))->m0)
     {
         result->m0 = tmp2;
     }
@@ -13496,7 +13496,7 @@ public:
     virtual void v48();
     virtual void v50();
     virtual void v58();
-    virtual ClassTraits::fl::XMLList* GetXMLListClass();   // 0x60
+    virtual ClassTraits::fl::XMLList* GetClassTraitsXMLList();   // 0x60
 };
 
 class Global
@@ -13652,7 +13652,7 @@ public:
 void XML::AS3children(Scaleform::GFx::AS3::SPtr<XMLList>& result)
 {
     InstanceTraits::Traits* listTraits =
-        pTraits->pGlobal->pXMLSupport->GetXMLListClass()->pInstanceTraits;
+        pTraits->pGlobal->pXMLSupport->GetClassTraitsXMLList()->pInstanceTraits;
 
     XMLList* plist = (XMLList*)listTraits->Alloc();
     plist = plist ? new (plist) XMLList(*listTraits) : NULL;
@@ -14081,7 +14081,7 @@ namespace Scaleform
 						virtual void Unk18();
 						virtual void Unk19();
 						virtual void Unk1A();
-						virtual Boolean3 EqualsInternal(const XML& other) const;  // D8
+						virtual Boolean3 EqualsXML(const XML& other) const;  // D8
 					};
 
 					class XMLList
@@ -14101,7 +14101,7 @@ namespace Scaleform
 							const XML& other = *reinterpret_cast<XML*>(value.GetObject());
 							const size_t size = ListSize;
 							for (size_t i = 0; i < size && !result; ++i) {
-								if (pListData[i]->EqualsInternal(other) == true3)
+								if (pListData[i]->EqualsXML(other) == true3)
 									result = true;
 							}
 						}

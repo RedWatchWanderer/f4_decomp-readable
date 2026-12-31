@@ -44,7 +44,7 @@ struct InterfaceObject
     virtual void unkb0();
     virtual void unkb8();
     virtual void unkc0();
-    virtual void unkc8(void* arg, ArgumentList* result);
+    virtual void getMemberInfo(void* arg, ArgumentList* result);
 };
 
 struct Context
@@ -61,7 +61,7 @@ uint64_t hkDataObject_Value_getType(Context* context)
     args.second = 0;
     args.third = 0;
     args.fourth = 0;
-    object->unkc8(context->unk08, &args);
+    object->getMemberInfo(context->unk08, &args);
     return args.third;
 }
 

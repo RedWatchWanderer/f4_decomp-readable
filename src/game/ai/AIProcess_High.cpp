@@ -18627,7 +18627,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void v2();
-    virtual void* QueryInterface(const void* apID) const;
+    virtual void* GetInterface(const void* apID) const;
 };
 
 template <class T, class RefManager>
@@ -18690,7 +18690,7 @@ void AIProcess::SetDesiredPathingDataFromMovementController(const Actor& arActor
 {
     if (pHigh && arActor.QMovementControllerNPC()) {
         IMovementQueryDesiredDeltas* pPathing = static_cast<IMovementQueryDesiredDeltas*>(
-            arActor.QMovementControllerNPC()->QueryInterface(&IMovementQueryDesiredDeltas_TypeString));
+            arActor.QMovementControllerNPC()->GetInterface(&IMovementQueryDesiredDeltas_TypeString));
         if (pPathing) {
             NiPoint3 movementEuler;
             arActor.GetEulerAngles(movementEuler);

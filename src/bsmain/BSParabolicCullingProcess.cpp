@@ -570,7 +570,7 @@ public:
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual void Process(NiAVObject* object);
+    virtual bool RegisterObject(NiAVObject* object);
 };
 
 // src: RTTI (.?AVBSParabolicCullingProcess@@); fields from this function
@@ -648,12 +648,12 @@ void Process(BSParabolicCullingProcess* process, NiAVObject* kVisible)
 {
     if (process->hemispheres == 1 || process->hemispheres == 3) {
         if (process->frontCuller) {
-            process->frontCuller->Process(kVisible);
+            process->frontCuller->RegisterObject(kVisible);
         }
     }
     if (process->hemispheres == 2 || process->hemispheres == 3) {
         if (process->backCuller) {
-            process->backCuller->Process(kVisible);
+            process->backCuller->RegisterObject(kVisible);
         }
     }
 }
@@ -839,7 +839,7 @@ public:
     virtual void AppendNonAccum();
     virtual void Slot29();
     virtual void Slot30();
-    virtual void TestBaseVisibility(ParabolicQuery& query);  // slot 31
+    virtual bool TestBaseVisibility(ParabolicQuery& query);  // slot 31
 };
 
 // src: RTTI (slot 29 of BSParabolicCullingProcess's vtable); the function's name is not known. Builds the argument

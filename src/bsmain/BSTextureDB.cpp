@@ -29,7 +29,6 @@
 #include "NiPointer.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
-#include "types/NiTexture.h"
 
 // @f4 0x141c95c20  bsmain/BSTextureDB.cpp:143
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
@@ -1210,7 +1209,7 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
     t0 = *(uint64_t*)(arspTexture);
     if ((t0 != (uint64_t)0)) {
         *(uint64_t*)(arspTexture) = (uint64_t)0;
-        ((NiTexture *)t0)->DecRefCount();
+        ((NiRefObject *)t0)->DecRefCount();
     }
     if ((*(uint64_t*)(arHandle) != (uint64_t)0)) {
         uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arHandle)))->f & 0x70000000;
@@ -1227,7 +1226,7 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
                 }
                 *(uint64_t*)(arspTexture) = v0;
                 if ((t3 != (uint64_t)0)) {
-                    ((NiTexture *)t3)->DecRefCount();
+                    ((NiRefObject *)t3)->DecRefCount();
                 }
             }
         }

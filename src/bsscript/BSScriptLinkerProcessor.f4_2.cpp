@@ -264,7 +264,7 @@ namespace BSScript
 		virtual void Slot0() = 0;
 		virtual void Slot1() = 0;
 		virtual void Slot2() = 0;
-		virtual bool Load(const char* aName, UnlinkedTypes::Object& aOut) = 0;
+		virtual bool GetClass(const char* aName, UnlinkedTypes::Object& aOut) = 0;
 	};
 
 	class LinkerProcessor
@@ -348,7 +348,7 @@ void BSScript::LinkerProcessor::LoadAndLinkClass(BSFixedString const& asName, bo
 		UnlinkedTypes::Object unlinkedClass;
 		BSScript_UnlinkedTypes_Object_ctor(&unlinkedClass);
 		const char* pszName = BSFixedString_QString(&asName);
-		if (pLoader->Load(pszName, unlinkedClass))
+		if (pLoader->GetClass(pszName, unlinkedClass))
 		{
 			linkData.bValid = true;
 			BSScript_LinkerProcessor_ConvertChildStructs(this, &unlinkedClass, &pobjTypeInfo, abForceReload);

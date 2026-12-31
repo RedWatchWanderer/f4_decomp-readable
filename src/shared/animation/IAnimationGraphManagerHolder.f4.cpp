@@ -412,7 +412,7 @@ namespace ns_IAnimationGraphManagerHolder_SetAndReinitializeGraphManager {
 class BSAnimationGraphManager
 {
 public:
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~BSAnimationGraphManager();
     volatile long refCount;         // 0x08
 };
 
@@ -424,7 +424,7 @@ struct ObjectRef
     {
         BSAnimationGraphManager* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
-            p->Destroy(1);
+            delete p;
     }
 };
 

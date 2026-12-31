@@ -360,7 +360,7 @@ class BGSKeywordForm
 {
 public:
     virtual void Unk00();
-    virtual bool HandleStack(Owner* owner, Stack* stack);
+    virtual bool HasKeyword(Owner* owner, Stack* stack);
 };
 
 struct HandlerHolder
@@ -393,7 +393,7 @@ bool InventoryUserUIInterfaceEntry::GetIsFeaturedItem()
         Stack* stack = BGSInventoryItem_GetInstanceData(item, GetIDs()[0]);
         HandlerHolder* pbaseKeywords = BGSKeywordForm_GetFormAsKeywordForm(item->object);
         if (pbaseKeywords)
-            return pbaseKeywords->handler.HandleStack(FeaturedItem_DO_pForm, stack);
+            return pbaseKeywords->handler.HasKeyword(FeaturedItem_DO_pForm, stack);
     }
     return false;
 }
@@ -7515,7 +7515,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 struct TBO_InstanceData
 {
-    virtual void DeleteThis(unsigned int a_flags);
+    virtual ~TBO_InstanceData();
     long uiRefCount;
 };
 
@@ -7532,7 +7532,7 @@ RefHolder* BGSObjectInstanceT_TESObjectWEAP_scalar_deleting_dtor(RefHolder* a_th
 {
     TBO_InstanceData* object = a_this->object;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-        object->DeleteThis(1);
+        delete object;
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

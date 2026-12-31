@@ -537,8 +537,7 @@ uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t
     compileData.pCurrentScript = saved;
     if (index != SYSTEM_WINDOW_COMPILER)
     {
-        uint64_t vtable = *(uint64_t*)saved;
-        if ((((int(*)(void*))((void**)vtable)[0x1c8 / 8])(saved)) != 0)
+        if ((((::Script *)saved)->GetFormEditorIDLength()) != 0)
         {
             void* str = (void *)((::Script *)compileData.pCurrentScript)->GetFormEditorID();
             BSStringT_char_1_DynamicMemoryManagementPol_Set((&compileData.m10)[0], str, 0);

@@ -86,7 +86,6 @@
 #include "BSIntrusiveRefCounted.h"
 #include "types/CombatBehaviorAccessors.h"
 #include "enums/BSContainer.h"
-#include "types/CombatPath.h"
 
 // @f4 0x1410cc4e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -200,7 +199,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 uint64_t CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -225,7 +224,7 @@ uint64_t CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apL
                 return callResult471;
             } else {
                 const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value521);
-                const uint64_t callResult881 = reinterpret_cast<NiRefObject*>(value521)->DeleteThis();
+                const uint64_t callResult881 = reinterpret_cast<NiRefObject*>(value521)->Invoke();
                 return callResult881;
             }
         }
@@ -1865,7 +1864,7 @@ unsigned int BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR>, float>, BSScrapAr
 // @f4 0x1410d30d0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_CombatBehaviorFindObject {
 struct TBO_InstanceData {
-    virtual void unk00(uint32_t flags) = 0;
+    virtual ~TBO_InstanceData();
     uint32_t uiRefCount;
 };
 
@@ -1898,7 +1897,7 @@ void BSTArray_ConstructItems_CombatBehaviorFindObject(Owner* owner, uint32_t ind
 static inline void ReleaseOwner(TBO_InstanceData* owner)
 {
     if (owner && _InterlockedDecrement(&owner->uiRefCount) == 0)
-        owner->unk00(1);
+        delete owner;
 }
 
 uint32_t BSTArray_Add_CombatBehaviorFindObject(Owner* array, Element* aP0,
@@ -4332,7 +4331,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void CreateObject(void* part);  // 03 (reasoned name)
+    virtual void Construct(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -4365,7 +4364,7 @@ LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorContextAcquireObject(Lay
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -5318,17 +5317,17 @@ struct InterlockedWord4At8 {
 class DispatchInterface_4c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 class TBO_InstanceData {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~TBO_InstanceData();
 };
 
 struct CombatBehaviorAcquireFurniture {
@@ -5345,7 +5344,7 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue221 != 0)) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<TBO_InstanceData*>(value131)->Invoke(1);
+            delete reinterpret_cast<TBO_InstanceData*>(value131);
         }
     }
     const uint64_t value381 = typed1->spAimController;
@@ -5353,7 +5352,7 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
         const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
         if (!(atomicValue471 != 0)) {
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value381);
-            reinterpret_cast<NiRefObject*>(value381)->Invoke();
+            reinterpret_cast<NiRefObject*>(value381)->DeleteThis();
         }
     }
     const uint64_t value591 = typed1->spPath;
@@ -5361,7 +5360,7 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value591)->value));
         if (!(atomicValue671 != 0)) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value591);
-            reinterpret_cast<DispatchInterface_4c*>(value591)->Invoke();
+            reinterpret_cast<DispatchInterface_4c*>(value591)->DeleteThis();
         }
     }
 }
@@ -5447,7 +5446,7 @@ CombatBlackboardEntryArray* BSTSingletonImplicit_QInstance_CombatBehaviorContext
 
 class CombatRefObject {
 public:
-    virtual void DestroyThis(int flags);
+    virtual ~CombatRefObject();
     virtual void DeleteThis();
 
     long refCount;
@@ -5483,14 +5482,14 @@ void CombatBehaviorContextAcquireObject_dtor(uint8_t* self)
     if (second != 0) {
         long remaining = _InterlockedDecrement(&second->refCount);
         if (remaining == 0)
-            second->DestroyThis(1);
+            delete second;
     }
 
     CombatRefObject* first = context->object.ref;
     if (first != 0) {
         long remaining = _InterlockedDecrement(&first->refCount);
         if (remaining == 0)
-            first->DestroyThis(1);
+            delete first;
     }
 
     CombatBlackboardEntryArray* entries = BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject();
@@ -5576,7 +5575,7 @@ namespace ns_CombatBehaviorFindObject_ObjectData_dtor {
 class TBO_InstanceData
 {
 public:
-    virtual void* Destroy(uint32_t flags);
+    virtual ~TBO_InstanceData();
     uint32_t uiRefCount;              // 0x08
 };
 
@@ -5594,10 +5593,10 @@ void ObjectData::CombatBehaviorFindObject_ObjectData_dtor()
 {
     TBO_InstanceData* a = second;
     if (a && _InterlockedDecrement((long*)&a->uiRefCount) == 0)
-        a->Destroy(1);
+        delete a;
     TBO_InstanceData* b = first;
     if (b && _InterlockedDecrement((long*)&b->uiRefCount) == 0)
-        b->Destroy(1);
+        delete b;
 }
 }   // namespace ns_CombatBehaviorFindObject_ObjectData_dtor
 
@@ -6441,14 +6440,14 @@ struct TBO_InstanceData
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -6474,7 +6473,7 @@ void* CombatBehaviorAcquireFurniture_scalar_deleting_dtor(CombatBehaviorAcquireF
         CombatAimController* value2 = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (apArg1->m0 != 0)
@@ -6482,7 +6481,7 @@ void* CombatBehaviorAcquireFurniture_scalar_deleting_dtor(CombatBehaviorAcquireF
         CombatPath* value3 = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -6519,7 +6518,7 @@ struct TBO_InstanceData
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -6545,7 +6544,7 @@ void* CombatBehaviorAcquireItem_scalar_deleting_dtor(CombatBehaviorAcquireItem* 
         CombatPath* value2 = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -6602,8 +6601,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatBehaviorFindObject_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[3]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     BSTArray_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator_dtor(self);
     if (flags & 1) {
@@ -6709,13 +6708,13 @@ extern "C" ObjectData* CombatBehaviorFindObject_ObjectData_scalar_deleting_dtor(
     TBO_InstanceData* p40 = self->unk40;
     if (p40 != nullptr) {
         if (_InterlockedDecrement(&p40->refCount) == 0) {
-            reinterpret_cast<void(*)(TBO_InstanceData*, int)>(p40->vtable[0])(p40, 1);
+            delete reinterpret_cast< ::TBO_InstanceData*>(p40);
         }
     }
     TBO_InstanceData* p10 = self->unk10;
     if (p10 != nullptr) {
         if (_InterlockedDecrement(&p10->refCount) == 0) {
-            reinterpret_cast<void(*)(TBO_InstanceData*, int)>(p10->vtable[0])(p10, 1);
+            delete reinterpret_cast< ::TBO_InstanceData*>(p10);
         }
     }
     if ((flags & 1) != 0) {
@@ -8854,9 +8853,7 @@ extern "C" RefCounted** CombatBehaviorContextAcquireObject_RetrievePath(Holder* 
     *out = p;
     if (old != nullptr) {
         self->ptr = nullptr;
-        if (_InterlockedDecrement(&old->refCount) == 0) {
-            reinterpret_cast<CombatPath*>(old)->DeleteThis();
-        }
+        reinterpret_cast<NiRefObject*>(old)->DecRefCount();
     }
     return out;
 }

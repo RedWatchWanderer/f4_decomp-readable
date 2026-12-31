@@ -28,7 +28,7 @@ namespace ns_ActiveEffectList_Insert {
 class ActiveEffect
 {
 public:
-    virtual void* Fn00(unsigned int auiFlags);
+    virtual ~ActiveEffect();
     virtual void AdjustForPerks(); virtual void OnAdd(); virtual void OnRemove(); virtual void GetVisualsTarget();
     virtual void Update(); virtual void EvaluateConditions(); virtual void EvaluateActiveStatus(); virtual void IsCausingHealthDamage();
     virtual void IsCausingRadDamage(); virtual void SetLocation(); virtual void SaveGame(); virtual void LoadGame();
@@ -46,7 +46,7 @@ public:
     ~BSTSmartPointer()
     {
         if (pPtr && _InterlockedDecrement(&pPtr->iRefCount) == 0)
-            pPtr->Fn00(1);
+            delete pPtr;
     }
     T* operator->() const { return pPtr; }
     T* pPtr;
@@ -1439,7 +1439,7 @@ public:
     struct SpellDispelData;
     struct IPostCreationModification {
         virtual ~IPostCreationModification();
-        virtual void unknown008(ActiveEffect* effect);
+        virtual void ModifyActiveEffect(ActiveEffect* effect);
     };
     struct ResultsCollector;
     virtual ~MagicTarget();
@@ -1803,7 +1803,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     ActiveEffectPtr spEffect = pEffect;
     pEffect->SetExplosionLocation(arData.ExplosionLocation);
     if (arData.pCallback)
-        arData.pCallback->unknown008(pEffect);
+        arData.pCallback->ModifyActiveEffect(pEffect);
     pEffect->pTarget = pTarget;
     pEffect->Adjust(fMagnitude, false);
     pEffect->AdjustForPerks(arData.pCaster, this);

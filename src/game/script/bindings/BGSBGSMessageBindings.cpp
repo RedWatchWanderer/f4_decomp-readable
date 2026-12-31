@@ -163,7 +163,7 @@ public:
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void* RegisterObjectType(unsigned int a_id, const char* a_name);
+    virtual void* GetEntry(unsigned int a_id, const char* a_name);
 };
 
 struct NamedEntrySourceRef
@@ -175,7 +175,7 @@ struct NamedEntrySourceRef
 
 void* NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
 {
-    return source->RegisterObjectType(0x6c, "Message");
+    return source->GetEntry(0x6c, "Message");
 }
 
 // @f4 0x1413af660  game/script/bindings/BGSBGSMessageBindings.cpp:157
@@ -1826,7 +1826,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

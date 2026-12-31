@@ -366,8 +366,7 @@ extern "C" void BSPathBuilder_dtor(BSPathBuilder* self)
     void* rcx = self->spRequest;
     if (rcx != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted2*>(rcx)->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rcx);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+            delete reinterpret_cast< ::BSPathingRequest*>(rcx);
         }
     }
     BSPathingLocation_dtor(&self->unk08);
@@ -3127,7 +3126,7 @@ void BSPathingSolution_dtor(BSPathingSolution*) throw();
 class BSPathingRequest
 {
 public:
-    virtual void* Delete(uint32_t flags) throw();
+    virtual ~BSPathingRequest();
     volatile long references;       // 0x08
 };
 
@@ -3154,7 +3153,7 @@ BSPathBuilder::~BSPathBuilder() throw()
     }
     BSPathingRequest* r = request;
     if (r && _InterlockedDecrement(&r->references) == 0)
-        r->Delete(1);
+        delete r;
     BSPathingLocation_dtor(&location);
 }
 

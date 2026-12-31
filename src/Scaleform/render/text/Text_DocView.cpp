@@ -1412,7 +1412,7 @@ struct Object2
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 struct Object3
@@ -1440,15 +1440,15 @@ DocView::~DocView()
     {
         void* value2 = this->m30;
         Scaleform_ArrayDataBase_dtor_DocView(this->m30);
-        Scaleform_Memory_pGlobalHeap->vf12(value2);
+        Scaleform_Memory_pGlobalHeap->Free(value2);
         value5 = value2;
     }
     Object3* value6 = this->m28;
     this->m30 = 0;
     if (value6 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(value6->m0);
-        Scaleform_Memory_pGlobalHeap->vf12(value6);
+        Scaleform_Memory_pGlobalHeap->Free(value6->m0);
+        Scaleform_Memory_pGlobalHeap->Free(value6);
     }
     if (this->m130 != 0)
     {

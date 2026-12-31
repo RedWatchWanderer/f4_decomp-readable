@@ -283,11 +283,11 @@ struct hkbPhysicsInterface {
   virtual void endFrame();
   virtual void getRigidBodyCenterOfMassImpl();
   virtual void setRigidBodyTransformImpl();
-  virtual void getRigidBodyTransform(void *rb, void *transformOut);
+  virtual void getRigidBodyTransformImpl(void *rb, void *transformOut);
   virtual void getRigidBodyFutureTransformImpl();
-  virtual hkLocalFrame *getLocalFrame(void *rb);
+  virtual hkLocalFrame *getRigidBodyLocalFrameImpl(void *rb);
   virtual void setRigidBodyLinearVelocityImpl();
-  virtual void getRigidBodyLinearVelocity(void *rb, __m128 *velOut);
+  virtual void getRigidBodyLinearVelocityImpl(void *rb, __m128 *velOut);
 };
 
 struct hkbCharacter {
@@ -365,10 +365,10 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
         if ((m_sensorRagdollBoneIndex < (int16_t)ragdollSkel->m_bones_m_size) &&
             (ragdoll->getRigidBodyOfBone(m_sensorRagdollBoneIndex) != 0)) {
           void *rb = ragdoll->getRigidBodyOfBone(m_sensorRagdollBoneIndex);
-          physics->getRigidBodyTransform(rb, &transform);
+          physics->getRigidBodyTransformImpl(rb, &transform);
           hkVector4f_setTransformedPos_hkQsTransformf(sensorPosWS, &transform, &sensorLocalOffset);
           if ((m_sensorLocalFrameName & 0xfffffffffffffffeULL) != 0) {
-            hkLocalFrame *localFrame = physics->getLocalFrame(rb);
+            hkLocalFrame *localFrame = physics->getRigidBodyLocalFrameImpl(rb);
             if (localFrame != 0) {
               hkbClosestLocalFrameCollector_s collector;
               hkbClosestLocalFrameCollector_ctor(&collector, (const char *)(m_sensorLocalFrameName & 0xfffffffffffffffeULL));
@@ -385,7 +385,7 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
           }
           if (m_extrapolateSensorPosition != 0) {
             __m128 rigidBodyVelocity;
-            physics->getRigidBodyLinearVelocity(rb, &rigidBodyVelocity);
+            physics->getRigidBodyLinearVelocityImpl(rb, &rigidBodyVelocity);
             *sensorPosWS = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(m_timeSinceLastModify), rigidBodyVelocity), *sensorPosWS);
           }
           return;
@@ -717,7 +717,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -729,7 +729,7 @@ struct ThreadData
 void hkbSenseHandleModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbSenseHandleModifier_operator_new
 
@@ -831,7 +831,7 @@ extern "C" void hkbSenseHandleModifier_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -845,7 +845,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xf0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

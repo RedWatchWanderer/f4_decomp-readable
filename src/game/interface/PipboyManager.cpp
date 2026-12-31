@@ -53,6 +53,8 @@
 #include "enums/UI_DEPTH_PRIORITY.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/ActionInput.h"
+#include "types/NiNode.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x140c1ecc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -692,7 +694,7 @@ struct Object2
 struct Dispatch
 {
     virtual void unk00() {}
-    virtual void unk08(void* value) {}
+    virtual bool NotifyAnimationGraphImpl(void* value) {}
 };
 
 struct GlobalState
@@ -746,7 +748,7 @@ void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAn
         PipboyManager_StartAnimationGraphListening(this);
 
         if (!bnoAnim)
-            pPlayer_2->unk48.unk08(astrAnimType);
+            pPlayer_2->unk48.NotifyAnimationGraphImpl(astrAnimType);
 
         PipboyManager_OnPipboyOpenAnim(this);
     }
@@ -1067,7 +1069,7 @@ public:
     virtual void ReadKeyCode();
     virtual void SetLightState();
     virtual void ProcessEnabledChange();
-    virtual bool IsEnabled() const;
+    virtual bool IsRemoteController() const;
 };
 
 class BSInputDeviceManager {
@@ -1129,7 +1131,7 @@ void PipboyManager::OnPipboyOpened()
         BSUIMessageData::SendUIStringMessage(pendingMenu, kUpdate, InterfaceStrings::QOnPipboyOpening());
     }
 
-    if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad() && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad()->IsEnabled() && !PipboyManager_bPipboyZoomedIn) {
+    if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad() && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad()->IsRemoteController() && !PipboyManager_bPipboyZoomedIn) {
         PipboyManager_bPipboyZoomedIn = BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionPipboyOpen, ActionInput::kActionPriorityTry) && !PipboyManager_bPipboyZoomedIn;
     }
 }
@@ -1168,7 +1170,7 @@ struct BSGamepadDevice {
     virtual void Initialize(); virtual void Poll(); virtual void Shutdown(); virtual void IsConnected(); virtual void v4();
     virtual void ClearInputState(); virtual void SetVibration(); virtual void SetDirectionRepeatRates(); virtual void RestoreDirectionRepeatRates(); virtual void SetDeviceLight();
     virtual void ResetDeviceLight();
-    virtual bool Query();
+    virtual bool IsRemoteController();
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
@@ -1196,7 +1198,7 @@ struct PipboyManager {
 void PipboyManager::PipboyManager_StopExamineMode()
 {
     if (!bPipboyExamineDirtyFlag) {
-        if (!BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || !BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Query()) {
+        if (!BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || !BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsRemoteController()) {
             PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_ZOOM, ActionInput::AP_TRY);
             PipboyManager_bPipboyZoomedIn = !PipboyManager_bPipboyZoomedIn;
         }
@@ -2522,7 +2524,7 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
             NiAVObject* node = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)->m_pObject;
             NiAVObject* attached;
             if (node->IsFadeCandidate()) {
-                attached = ((NiAVObject* (__fastcall*)(NiAVObject*))((void**)node->vtable)[0x30 / 8])(node); // IsFadeNode // src: PDB 1.10.155
+                attached = (NiAVObject *)((NiNode *)node)->IsFadeNode(); // IsFadeNode // src: PDB 1.10.155
             } else {
                 attached = nullptr;
             }
@@ -2533,7 +2535,7 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
     } else {
         PipboyManager_RefreshPipboyRenderSurface(this);
         PlayerCharacter* player = pPlayer_2;
-        NiAVObject* player3D = ((NiAVObject* (__fastcall*)(PlayerCharacter*))((void**)player->vtable)[0x460 / 8])(player); // Get3D // src: PDB 1.10.155
+        NiAVObject* player3D = (NiAVObject *)((::PlayerCharacter *)player)->Get3D(); // Get3D // src: PDB 1.10.155
         Interface3D_Renderer_MainScreen_SetWorldAttached3D(prenderer, player3D);
         PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         if (geometry != nullptr) {
@@ -2733,7 +2735,7 @@ struct ListeningFunctor
 
 struct BSAnimationGraphManager
 {
-    virtual void DeleteThis(int flags);
+    virtual ~BSAnimationGraphManager();
     void BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(ListeningFunctor& arFunctor);
 
     volatile long refCount;
@@ -2781,7 +2783,7 @@ void PipboyManager::PipboyManager_StartAnimationGraphListening()
     if (BSAnimationGraphManager* p = spmanager)
     {
         if (_InterlockedDecrement(&p->refCount) == 0)
-            p->DeleteThis(1);
+            delete p;
     }
 }
 }   // namespace ns_PipboyManager_StartAnimationGraphListening
@@ -2802,7 +2804,7 @@ struct ListeningFunctor
 
 struct BSAnimationGraphManager
 {
-    virtual void DeleteThis(int flags);
+    virtual ~BSAnimationGraphManager();
     void BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(ListeningFunctor& arFunctor);
 
     volatile long refCount;
@@ -2850,7 +2852,7 @@ void PipboyManager::PipboyManager_StopAnimationGraphListening()
     if (BSAnimationGraphManager* p = spmanager)
     {
         if (_InterlockedDecrement(&p->refCount) == 0)
-            p->DeleteThis(1);
+            delete p;
     }
 }
 }   // namespace ns_PipboyManager_StopAnimationGraphListening

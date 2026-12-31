@@ -601,7 +601,7 @@ public:
     virtual void unresolved_vfunc_61();
     virtual void unresolved_vfunc_62();
     virtual void unresolved_vfunc_63();
-    virtual void* GetWorld() const;   // slot 64 (+0x200)
+    virtual void* GetWorldImpl() const;   // slot 64 (+0x200)
 
     CFilter bhkNPCollisionObject_GetCollisionFilterInfo() const;   // GetCollisionFilterInfo (shared with bhkNPCollisionObject's)
 };
@@ -833,7 +833,7 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
         {
             bIgnoreRef = pActor->pRace && pActor->pRace->GetIgnoreSelfCollision();
             uiCollisionGroup = pController->bhkNPCollisionObject_GetCollisionFilterInfo().GetSystemGroup();
-            pWorld = pController->GetWorld();
+            pWorld = pController->GetWorldImpl();
         }
         else
         {

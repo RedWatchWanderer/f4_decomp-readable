@@ -35,6 +35,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "types/BSScript_IFunction.h"
 
 // @f4 0x142799190  bsscript/BSScriptLinkerProcessor.cpp:1379
 namespace ns_BSScript_Internal_LinkedType_dtor {
@@ -9755,7 +9756,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -9774,7 +9775,7 @@ void std_Func_class_dtor_BSScriptLinkerProcessor(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -9941,7 +9942,7 @@ extern "C" BSTScatterTableEntry_scalar_deleting_dtor_ObjectTypeInfo_Struct* BSTS
     IFunction* ref = self->refCounted;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(__fastcall*)(void*, int)>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast<BSScript::IFunction*>(ref);
         }
     }
     BSFixedString_dtor(self);

@@ -528,7 +528,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void Slot03();
-    virtual Node* GetNode();      // 0x20
+    virtual Node* IsNode();      // 0x20
 
     char pad08[0xf8];
     void* field100;                         // 0x100
@@ -560,7 +560,7 @@ void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectO
         return;
     if (ausDepthLimit != 0 && ausCurrentDepth >= ausDepthLimit)
         return;
-    Node* node = source->GetNode();
+    Node* node = source->IsNode();
     if (!node)
         return;
     if (source->field100)
@@ -1266,12 +1266,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_3a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 class DispatchInterface_1f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)

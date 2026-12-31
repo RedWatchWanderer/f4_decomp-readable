@@ -476,7 +476,7 @@ class FILEFile
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual unsigned char IsValid();
+	virtual bool IsValid();
 	char pad08[0x20];
 	unsigned char u28;
 };
@@ -506,7 +506,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t GetLength() = 0;
+    virtual int GetLength() = 0;
 };
 
 int64_t Scaleform_FILEFile_LGetLength(uint64_t self)

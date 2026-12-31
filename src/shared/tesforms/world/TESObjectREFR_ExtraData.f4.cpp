@@ -2107,7 +2107,7 @@ struct TESObjectREFR {
     virtual void LoadPartial() throw();
     virtual void LoadEdit() throw();
     virtual void CreateDuplicateForm() throw();
-    virtual void SendEvent(unsigned int uiFlags) throw();   // +0x68
+    virtual bool AddChange(unsigned int uiFlags) throw();   // +0x68
 
     BSPointerHandle TESObjectREFR_GetHandle() throw();
 
@@ -2144,7 +2144,7 @@ void TESObjectREFR::RemoveLock()
     if (ExtraDataList_GetLock(refr->spExtraList))
     {
         ExtraDataList_RemoveLockPtr(refr->spExtraList);
-        refr->SendEvent(0x1000);
+        refr->AddChange(0x1000);
         NiPointer spdoor;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2([&](const BSPointerHandle& h) -> uint32_t* {
             spdoor.m_pObject = 0;
@@ -2162,7 +2162,7 @@ void TESObjectREFR::RemoveLock()
         if (spdoor.m_pObject)
         {
             ExtraDataList_RemoveLockPtr(spdoor.m_pObject->spExtraList);
-            spdoor.m_pObject->SendEvent(0x1000);
+            spdoor.m_pObject->AddChange(0x1000);
             TESObjectREFR_Events_SendLockChanged(&spdoor);
         }
     }

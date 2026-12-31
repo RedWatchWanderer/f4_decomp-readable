@@ -120,7 +120,7 @@ struct IVirtualMachine
     virtual void vf57();
     virtual void vf58();
     virtual void vf59();
-    virtual void* vf60(void*, int, int);
+    virtual void PostCachedErrorToLogger(void*, int, int);
 };
 
 struct StackObj40
@@ -164,7 +164,7 @@ void GameScript_mem_Keyword_SendStoryEvent(IVirtualMachine* apVM, int auiStackID
         errorMsg.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMsg.m8 = str_Cannot_SendStoryEvent_before_start_up_qu;
         BSFixedString_ctor(errorText);
-        arg1->vf60(&errorMsg, arg2, 2);
+        arg1->PostCachedErrorToLogger(&errorMsg, arg2, 2);
         BSFixedString_dtor(errorText);
         BSScript_ICachedErrorMessage_dtor(&errorMsg);
     }
@@ -935,7 +935,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

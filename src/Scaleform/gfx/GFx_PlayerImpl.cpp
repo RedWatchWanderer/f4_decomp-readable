@@ -3081,7 +3081,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -3099,7 +3099,7 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operator_assign(uint64_t se
             Scaleform_GFx_CharacterHandle_dtor(value281);
             const uint64_t value511 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value511);
-            reinterpret_cast<MemoryHeap*>(value511)->Invoke(value281);
+            reinterpret_cast<MemoryHeap*>(value511)->Free(value281);
         }
     }
     *reinterpret_cast<uint64_t*>(self) = psrc;
@@ -4957,7 +4957,7 @@ struct VObject {
     virtual void Unk_01(__int64);
 };
 struct VObject2 {
-    virtual void Unk_00(int);
+    virtual ~VObject2();
 };
 
 __int64 Scaleform_HashSetBase_findIndexCore_MovieImpl(__int64, __int64, __int64);
@@ -4995,7 +4995,7 @@ void Scaleform_GFx_MovieImpl_AddStickyVariableNode(__int64 obj, __int64 obj2, __
                     }
                     ((VObject*)ptr6)->Unk_01(ptr2);
                     if (obj3 == 0) return;
-                    ((VObject2*)obj3)->Unk_00(1);
+                    delete ((VObject2*)obj3);
                     return;
                 }
             }
@@ -8879,7 +8879,7 @@ struct InteractiveObject {
     virtual void Unknown104();
     virtual void Unknown105();
     virtual void Unknown106();
-    virtual void* GetCurrentFrame() = 0;  // vtable +0x358
+    virtual void* Get() = 0;  // vtable +0x358
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
@@ -8893,7 +8893,7 @@ struct MovieImpl {
 // The part's value, or null when there is no part.
 void* MovieImpl::Scaleform_GFx_MovieImpl_GetCurrentFrame()
 {
-    return part ? part->GetCurrentFrame() : 0;
+    return part ? part->Get() : 0;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetCurrentFrame
 
@@ -10441,7 +10441,7 @@ struct StateBag {
     virtual ~StateBag();
     virtual void Attach();
     virtual void Detach();
-    virtual MultitouchInterface* Acquire(uint32_t kind);
+    virtual MultitouchInterface* GetStateAddRef(uint32_t kind);
 };
 
 struct MovieImpl {
@@ -10465,7 +10465,7 @@ struct AcquiredResource {
 
 uint32_t MovieImpl::Scaleform_GFx_MovieImpl_GetSupportedGesturesMask()
 {
-    AcquiredResource resource(provider.Acquire(7));
+    AcquiredResource resource(provider.GetStateAddRef(7));
     if (resource.object)
     {
         const uint32_t value = resource.GetValue();

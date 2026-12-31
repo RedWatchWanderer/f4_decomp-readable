@@ -23,7 +23,7 @@ public:
     virtual void handleEvent(const hkbContext &, const hkbEvent);
     virtual void deactivate(const hkbContext &);
     virtual int getMaxNumChildren(int);
-    virtual void getChildren();
+    virtual void getChildren(int, void *);   // hkbNode::ChildrenInfo &
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual void precompute(const hkbContext &);
     virtual hkbNode *cloneNode(hkbBehaviorGraph &) const;
@@ -31,9 +31,9 @@ public:
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void getInternalStateUser(const hkbBehaviorGraph &, hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);
-    virtual void setInternalStateUser();
-    virtual void getActiveEvents();
-    virtual void getActiveVariablesSpecial();
+    virtual void setInternalStateUser(const hkbContext &, const hkReferencedObject &, void *);   // hkPointerMap<short,hkbNodeInternalStateInfo const *,hkContainerHeapAllocator> &
+    virtual void getActiveEvents(void *) const;   // hkPointerMap<int,bool,hkContainerHeapAllocator> &
+    virtual void getActiveVariablesSpecial(void *) const;   // hkPointerMap<int,bool,hkContainerHeapAllocator> &
     static const hkClass &staticClass();
     int getType() const;
     bool isGenerator() const;

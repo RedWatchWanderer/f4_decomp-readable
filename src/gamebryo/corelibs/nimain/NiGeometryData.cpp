@@ -215,7 +215,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_41 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
@@ -238,7 +238,7 @@ uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult241;
             } else {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
+                const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(value291)->Invoke();
                 return callResult651;
             }
         }

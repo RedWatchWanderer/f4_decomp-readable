@@ -917,13 +917,13 @@ void NavMesh::SetParentCell(unsigned __int64 apParentCell)
 namespace ns_NavMesh_GetMatchingEdge {
 struct BSNavmesh
 {
-    virtual void Release(int flags) {}
+    virtual ~BSNavmesh() {}
     long uiRefCount;
 };
 
 struct RefObject
 {
-    virtual void Release(int flags) {}
+    virtual ~RefObject() {}
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
@@ -968,12 +968,12 @@ bool NavMesh::GetMatchingEdge(void* ausTriangleIndex, void* aiEdgeIndex, RefObje
         *aspReturnNavMesh = newObject;
 
         if (oldObject && _InterlockedDecrement(&oldObject->refCount) == 0)
-            oldObject->Release(1);
+            delete oldObject;
     }
 
     BSNavmesh* released = spreturnNavmesh;
     if (released && _InterlockedDecrement(&released->uiRefCount) == 0)
-        released->Release(1);
+        delete released;
 
     return found;
 }
@@ -1878,7 +1878,7 @@ class BSNavmesh
 {
 public:
     virtual ~BSNavmesh();
-    virtual unsigned int GetID() const; // slot 1
+    virtual unsigned int QNavmeshID() const; // slot 1
     void DeleteExtraEdgeInfo(unsigned short ausIndex);
     char pad08[0x30];
     unsigned int uiTriangleCount;                  // +0x38
@@ -1907,7 +1907,7 @@ bool Lambda::NavMesh_lambda_280e6e12_operator_call(const SmartPtr& arspNavmeshTo
     for (unsigned short i = 0; i < arspNavmeshToFix->kNavmesh.uiExtraEdgeInfoCount; ++i)
     {
         ExtraEdgeInfo* pInfo = &arspNavmeshToFix->kNavmesh.pExtraEdgeInfo[i];
-        if (pInfo->uiPortalID == arspNavmeshTrianglesWereDeletedFrom->kNavmesh.GetID())
+        if (pInfo->uiPortalID == arspNavmeshTrianglesWereDeletedFrom->kNavmesh.QNavmeshID())
         {
             if (pInfo->usTri != 0xffff)
             {
@@ -4507,7 +4507,7 @@ ConcreteFormFactory<NavMesh, 76>::~ConcreteFormFactory()
 namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct BSPathingCell {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSPathingCell();
     long uiRefCount;  // 08
 };
 
@@ -4532,7 +4532,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingCell_NavMes
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -4543,7 +4543,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingCell_NavMes
 namespace ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct BSPathingDoor {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSPathingDoor();
     long uiRefCount;  // 08
 };
 
@@ -4568,7 +4568,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSPathingDoor_NavMes
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

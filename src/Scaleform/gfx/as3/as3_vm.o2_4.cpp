@@ -1124,13 +1124,13 @@ struct Image
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void GetImageType();
 };
 
 
 void Scaleform_Render_ImageDelegate_GetImageType(ImageDelegate* apArg1)
 {
-    apArg1->m28->vf3();
+    apArg1->m28->GetImageType();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetImageType
 
@@ -2613,7 +2613,7 @@ struct InteractiveObject
     virtual void unknown348();
     virtual void unknown350();
     virtual void unknown358();
-    virtual bool unknown360(char const*, unsigned int*, bool);
+    virtual bool GetLabeledFrame(char const*, unsigned int*, bool);
 };
 
 struct Stage
@@ -2626,7 +2626,7 @@ bool Scaleform_GFx_AS3_Stage_GetLabeledFrame(Stage* stage, char const* plabel, u
 {
     InteractiveObject* object = stage->object;
     if (object != nullptr)
-        return object->unknown360(plabel, frameNumber, translateNumbers);
+        return object->GetLabeledFrame(plabel, frameNumber, translateNumbers);
     return false;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Stage_GetLabeledFrame
@@ -3413,13 +3413,13 @@ struct ImageBase
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual unsigned int GetMipmapCount();
 };
 
 
 void Scaleform_Render_ImageDelegate_GetMipmapCount(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf7();
+    apArg1->pImage->GetMipmapCount();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetMipmapCount
 
@@ -3834,13 +3834,13 @@ struct Traits
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*);
+    virtual void GetName(void*);
 };
 
 
 void* Object::GetName(void* apArg2)
 {
-    m28->vf4(apArg2);
+    m28->GetName(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Object_GetName
@@ -3909,13 +3909,13 @@ struct Traits
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*);
+    virtual void GetName(void*);
 };
 
 
 void* Scaleform_GFx_AS3_ClassTraits_Traits_GetName(Object* apArg1, void* apArg2)
 {
-    apArg1->mc8->vf4(apArg2);
+    apArg1->mc8->GetName(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_GetName
@@ -5193,7 +5193,7 @@ struct DisplayObjectBase
     virtual void vf60();
     virtual void vf61();
     virtual void vf62();
-    virtual unsigned char PointTestLocal(void*, unsigned char);
+    virtual bool PointTestLocal(void*, unsigned char);
     int m8; // +0x8
 };
 
@@ -6593,13 +6593,13 @@ struct Image
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(void*);
+    virtual void GetRect(void*);
 };
 
 
 void* Scaleform_Render_ImageDelegate_GetRect(Object* apArg1, void* apArg2)
 {
-    apArg1->m28->vf6(apArg2);
+    apArg1->m28->GetRect(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetRect
@@ -7643,13 +7643,13 @@ struct Image
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5(void*);
+    virtual void GetSize(void*);
 };
 
 
 void* Scaleform_Render_ImageDelegate_GetSize(Object* apArg1, void* apArg2)
 {
-    apArg1->m28->vf5(apArg2);
+    apArg1->m28->GetSize(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetSize
@@ -9339,7 +9339,7 @@ struct AvmTextField
     virtual void unka0();
     virtual void unka8();
     virtual void unkb0();
-    virtual bool HasStyleSheet();
+    virtual bool unkb8();
 };
 
 Result* Scaleform_GFx_TextField_GetCSSData(void* object);
@@ -9348,7 +9348,7 @@ uint8_t* Scaleform_GFx_AS3_AvmTextField_GetStyleSheet(AvmTextField* object)
 {
     Result* result = Scaleform_GFx_TextField_GetCSSData(*(void**)((uint8_t*)object - 0x30));
 
-    if (object->HasStyleSheet())
+    if (object->unkb8())
         return result->unk28 + 0x58;
 
     return 0;
@@ -10031,7 +10031,7 @@ public:
     virtual void unknown208();
     virtual void unknown210();
     virtual void unknown218();
-    virtual InteractiveObject* unknown220(bool flag);
+    virtual InteractiveObject* GetTopParent(bool flag);
 };
 
 class DisplayObjectBase : public DisplayObjectInterface
@@ -10049,7 +10049,7 @@ Scaleform::GFx::InteractiveObject* Scaleform_GFx_DisplayObjectBase_GetTopParent(
     Scaleform::GFx::DisplayObjectBase* parent = object->parent;
     if (!parent)
         return nullptr;
-    return parent->unknown220(ignoreLockRoot);
+    return parent->GetTopParent(ignoreLockRoot);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetTopParent
 
@@ -10580,13 +10580,13 @@ struct Image
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual unsigned int GetUse();
 };
 
 
 void Scaleform_Render_ImageDelegate_GetUse(ImageDelegate* apArg1)
 {
-    apArg1->pImage->vf12();
+    apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetUse
 
@@ -13112,7 +13112,7 @@ struct MovieRoot {
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void CheckAvm() = 0;
+    virtual bool CheckAvm() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;

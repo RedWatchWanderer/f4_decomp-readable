@@ -523,7 +523,7 @@ namespace BSResource {
 
     class Stream {
     public:
-        virtual void DeleteThis(unsigned int auiFlags);
+        virtual ~Stream();
         virtual void V1();
         virtual void V2();
         virtual void V3();
@@ -601,7 +601,7 @@ public:
     ~BSTSmartPointer()
     {
         if (pObject && pObject->DecRef())
-            pObject->DeleteThis(1);
+            delete pObject;
     }
     const BSTSmartPointer& operator=(const BSTSmartPointer& arRHS);
     T* pObject;
@@ -922,7 +922,7 @@ const BSTSmartPointer<T, RefCountPolicy>& BSTSmartPointer<T, RefCountPolicy>::op
             pNew->IncRef();
         pObject = pNew;
         if (pOld && pOld->DecRef())
-            pOld->DeleteThis(1);
+            delete pOld;
     }
     return *this;
 }
@@ -2212,7 +2212,7 @@ namespace BSResource
     class StreamBase
     {
     public:
-        virtual void* DeleteThis(unsigned int auiFlags);
+        virtual ~StreamBase();
 
         void IncRef()
         {
@@ -2276,7 +2276,7 @@ struct BSTSmartPointerIntrusiveRefCount
     static void Release(T* apPtr)
     {
         if (apPtr->DecRef() == 0)
-            apPtr->DeleteThis(1);
+            delete apPtr;
     }
 };
 

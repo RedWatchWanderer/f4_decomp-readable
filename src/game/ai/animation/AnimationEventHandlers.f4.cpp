@@ -1493,7 +1493,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unknown10();
-    virtual IMovementInterface* QueryMovementInterface(const void* apID);   // 0x18
+    virtual IMovementInterface* GetInterface(const void* apID);   // 0x18
 
     long iRefCount;   // 0x08
 };
@@ -1507,7 +1507,7 @@ T* QueryMovementInterface(const BSTSmartPointer<MovementControllerNPC>& arspCont
     if (pController) _InterlockedIncrement(&pController->iRefCount);
     T* pInterface = 0;
     if (pController) {
-        pInterface = static_cast<T*>(pController->QueryMovementInterface(&IMovementMotionDrivenControl_TypeString));
+        pInterface = static_cast<T*>(pController->GetInterface(&IMovementMotionDrivenControl_TypeString));
         if (_InterlockedDecrement(&pController->iRefCount) == 0) delete pController;
     }
     return pInterface;
@@ -1615,7 +1615,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unknown10();
-    virtual IMovementInterface* QueryMovementInterface(const void* apID);   // 0x18
+    virtual IMovementInterface* GetInterface(const void* apID);   // 0x18
 
     long iRefCount;   // 0x08
 };
@@ -1629,7 +1629,7 @@ T* QueryMovementInterface(const BSTSmartPointer<MovementControllerNPC>& arspCont
     if (pController) _InterlockedIncrement(&pController->iRefCount);
     T* pInterface = 0;
     if (pController) {
-        pInterface = static_cast<T*>(pController->QueryMovementInterface(&IMovementMotionDrivenControl_TypeString));
+        pInterface = static_cast<T*>(pController->GetInterface(&IMovementMotionDrivenControl_TypeString));
         if (_InterlockedDecrement(&pController->iRefCount) == 0) delete pController;
     }
     return pInterface;
@@ -3053,7 +3053,7 @@ public:
     volatile long uiRefCount;       // 0x08
     virtual void* RegisterInterface();
     virtual void* Slot2();
-    virtual IMovementMotionDrivenControl* QueryInterface(const void* aId);
+    virtual IMovementMotionDrivenControl* GetInterface(const void* aId);
 };
 
 template <class T, class Policy>
@@ -3086,7 +3086,7 @@ IMovementMotionDrivenControl* GetControlFromActor(const Actor& arActor)
 {
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spController(arActor.QMovementControllerNPC());
     if (spController.pPtr)
-        return spController.pPtr->QueryInterface(&IMovementMotionDrivenControl_TypeString);
+        return spController.pPtr->GetInterface(&IMovementMotionDrivenControl_TypeString);
     return 0;
 }
 }

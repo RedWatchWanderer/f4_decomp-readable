@@ -1370,7 +1370,7 @@ struct netTransportTCPIP
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void* Shutdown();
+    virtual void Shutdown();
     uint8_t pad8[0x8];
     int m10; // +0x10
     uint8_t pad14[0x1c];

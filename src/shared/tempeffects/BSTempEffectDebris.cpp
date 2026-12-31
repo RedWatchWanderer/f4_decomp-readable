@@ -371,7 +371,7 @@ struct ListNode {
 // The global pool whose second virtual slot hands out a fresh node.  src: reasoned.
 struct NodeAllocator {
     virtual void*     slot0();
-    virtual ListNode* allocate();
+    virtual ListNode* NewItem();
 };
 
 extern NodeAllocator BSTempEffectDebris_DebrisLimitList;  // allocator object (vtable at +0)
@@ -386,7 +386,7 @@ void BSTempEffectDebris::AddtoDebrisCounter(BSTempEffectDebris* abDebrisObject) 
         return;
 
     NodeAllocator* allocator = &BSTempEffectDebris_DebrisLimitList;
-    ListNode* node = allocator->allocate();
+    ListNode* node = allocator->NewItem();
     node->value = abDebrisObject;
     node->prev = nullptr;
     node->next = BSTempEffectDebris_DebrisLimitList_m_pkHead;
@@ -418,7 +418,7 @@ class GlobalList {
 public:
     virtual void Unk00();
     virtual void NewItem();
-    virtual void FreeNode(GlobalListNode* node);  // 2
+    virtual void DeleteItem(GlobalListNode* node);  // 2
 
     GlobalListNode* head;   // 08
     GlobalListNode* tail;   // 10
@@ -457,7 +457,7 @@ void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* abDebrisObje
                 } else {
                     BSTempEffectDebris_DebrisLimitList.tail = NULL;
                 }
-                GlobalListAllocator()->FreeNode(head);
+                GlobalListAllocator()->DeleteItem(head);
             } else if (node == tail) {
                 BSTempEffectDebris_DebrisLimitList.tail = tail->prev;
                 node = NULL;
@@ -466,7 +466,7 @@ void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* abDebrisObje
                 } else {
                     BSTempEffectDebris_DebrisLimitList.head = NULL;
                 }
-                GlobalListAllocator()->FreeNode(tail);
+                GlobalListAllocator()->DeleteItem(tail);
             } else {
                 GlobalListNode* prev = node->prev;
                 GlobalListNode* next = node->next;
@@ -477,7 +477,7 @@ void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* abDebrisObje
                 if (next) {
                     next->prev = prev;
                 }
-                GlobalListAllocator()->FreeNode(current);
+                GlobalListAllocator()->DeleteItem(current);
             }
             --BSTempEffectDebris_DebrisLimitList.count;
             tail = BSTempEffectDebris_DebrisLimitList.tail;

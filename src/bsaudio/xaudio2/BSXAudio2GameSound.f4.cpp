@@ -106,10 +106,10 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct BSAudioDataSrcBase{virtual void Destroy(unsigned);long count;BSAudioDataSrcBase* BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_InitWithExternalData(void*);};
+struct BSAudioDataSrcBase{virtual ~BSAudioDataSrcBase();long count;BSAudioDataSrcBase* BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_InitWithExternalData(void*);};
 struct ExternalIOInterface{virtual void Slot0();virtual int Request(void*,void**);};struct Manager{char fields[0x1d8];ExternalIOInterface* loader;};Manager* BSAudioManager_QInstance();
 struct BSXAudio2GameSound{char fields[0x48];char path[0x20];BSAudioDataSrcBase* entry;void BSGameSound_OpenResult(bool);void BSXAudio2GameSound_HandleExternalOpen();};
-void BSXAudio2GameSound::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool breturn=false;void* ppayload=0;Manager* manager=BSAudioManager_QInstance();if(manager->loader&&manager->loader->Request(path,&ppayload)==0){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSAudioDataSrcBase* created=0;BSAudioDataSrcBase* memory=(BSAudioDataSrcBase*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0xe0,0,false);if(memory)created=memory->BSXAudio2DataSrc_ctor();BSAudioDataSrcBase* old=entry;if(created!=old){if(created)_InterlockedIncrement(&created->count);entry=created;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}breturn=entry->BSXAudio2DataSrc_InitWithExternalData(ppayload);}BSGameSound_OpenResult(breturn);}
+void BSXAudio2GameSound::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool breturn=false;void* ppayload=0;Manager* manager=BSAudioManager_QInstance();if(manager->loader&&manager->loader->Request(path,&ppayload)==0){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSAudioDataSrcBase* created=0;BSAudioDataSrcBase* memory=(BSAudioDataSrcBase*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0xe0,0,false);if(memory)created=memory->BSXAudio2DataSrc_ctor();BSAudioDataSrcBase* old=entry;if(created!=old){if(created)_InterlockedIncrement(&created->count);entry=created;if(old&&!_InterlockedDecrement(&old->count))delete old;}breturn=entry->BSXAudio2DataSrc_InitWithExternalData(ppayload);}BSGameSound_OpenResult(breturn);}
 }   // namespace ns_BSXAudio2GameSound_HandleExternalOpen
 
 // @f4 0x141afb310  bsaudio/xaudio2/BSXAudio2GameSound.cpp:256
@@ -323,7 +323,7 @@ class BSISoundOutputModel
 public:
     virtual ~BSISoundOutputModel();
     virtual bool ReservedSlot01();
-    virtual bool QUsesSpatialization() const;
+    virtual bool DoGetHasSpeakerBias() const;
     virtual void GetSpeakerPosition(uint32_t auiChannels, uint32_t auiChannel, BSSpeakerPosition& arPosition) const;
     virtual void ReservedSlot04();
     virtual void ReservedSlot05();
@@ -331,8 +331,8 @@ public:
     virtual void ReservedSlot07();
     virtual void ReservedSlot08();
     virtual void ReservedSlot09();
-    virtual float QReverbLevel() const;
-    virtual bool QHasMonitor(uint32_t auiMonitor) const;
+    virtual float DoGetReverbSendLevel() const;
+    virtual bool DoGetSupportsMonitor(uint32_t auiMonitor) const;
 };
 
 namespace BSAudioMonitor
@@ -455,7 +455,7 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
     if (!pSourceVoice)
         return;
 
-    if (pOutputModel && pOutputModel->QUsesSpatialization())
+    if (pOutputModel && pOutputModel->DoGetHasSpeakerBias())
     {
         MemoryManager::AutoScrapBuffer buffer(DSPSettings.DstChannelCount * sizeof(float), 8);
         float* pLevels = (float*)buffer.pPtr;
@@ -478,13 +478,13 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
 
     if (pOutputModel)
     {
-        float levelA = pOutputModel->QReverbLevel();
+        float levelA = pOutputModel->DoGetReverbSendLevel();
         BSXAudio2GameSound_pAudioImplementation->SetReverbSendOnVoice(pSourceVoice, pSource->Format.nChannels, levelA, ucReverbIndex, QNoFilter());
         for (BSAudioMonitor::Request* it = MonitorsA.begin(), *e = MonitorsA.end(); it != e; ++it)
         {
             uint32_t uiID = it->usID;
             BSXAudio2GameSound_pAudioImplementation->SetMonitorSendOnVoice(pSourceVoice, DSPSettings.SrcChannelCount, uiID,
-                pOutputModel->QHasMonitor(uiID) ? it->fLevel : 0.0f, QNoFilter());
+                pOutputModel->DoGetSupportsMonitor(uiID) ? it->fLevel : 0.0f, QNoFilter());
         }
     }
 
@@ -569,7 +569,7 @@ public:
     struct BSIAttenuationCharacteristics {
         virtual ~BSIAttenuationCharacteristics();
         virtual float GetMaxDistance() const = 0;
-        virtual void GetAttenuationCurve(AttenuationCurve& curve) const = 0;
+        virtual void GetAttenCurve(AttenuationCurve& curve) const = 0;
     };
 
     virtual ~BSISoundOutputModel();
@@ -581,7 +581,7 @@ public:
     virtual bool DoGetUsesSpeakerBias() const = 0;
     virtual bool DoGetAudibility(float distance) const = 0;
     virtual bool DoGetUsesHRTF() const = 0;
-    virtual const BSIAttenuationCharacteristics* GetAttenuationCharacteristics() const = 0;
+    virtual const BSIAttenuationCharacteristics* DoGetAttenuation() const = 0;
 };
 
 class BSGameSound {
@@ -620,9 +620,9 @@ void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
 {
     if (outputModel && outputModel->HasAttenuation()) {
         const BSISoundOutputModel::BSIAttenuationCharacteristics* attenuation =
-            outputModel->GetAttenuationCharacteristics();
+            outputModel->DoGetAttenuation();
         BSISoundOutputModel::AttenuationCurve attenCurve;
-        attenuation->GetAttenuationCurve(attenCurve);
+        attenuation->GetAttenCurve(attenCurve);
         const float maxDistance = attenuation->GetMaxDistance();
         maxAttenuationDistance = maxDistance;
         attenuationPointCount = attenCurve.size();
@@ -734,7 +734,7 @@ struct BSIAudioEffectChain {
   virtual void destroy() = 0;
   virtual void queryType() = 0;
   virtual void countEffects() = 0;
-  virtual void visitEffects(EffectVisitor &) const = 0;
+  virtual void ForEachEffectImpl(EffectVisitor &) const = 0;
 };
 struct ScrapBuffer {
   XAUDIO2_EFFECT_DESCRIPTOR *data;
@@ -771,7 +771,7 @@ void BSXAudio2GameSound::DoApplyEffectChain() {
       EffectCollector collect = {effectA};
       const EffectCollector *reference = &collect;
       EffectVisitor visitor = {&BSIAudioEffectVisitor_std_reference_wrapper_lambda_f37815d3_vftable, reference};
-      pEffectChain->visitEffects(visitor);
+      pEffectChain->ForEachEffectImpl(visitor);
     }
     if (effectA.count) {
       unsigned channels = spSource->channels;

@@ -468,7 +468,7 @@ public:
     virtual void Pad5();
     virtual void Pad6();
     virtual void Pad7();
-    virtual char* GetFlag();
+    virtual char* GetFullName();
 };
 
 class Outer
@@ -541,7 +541,7 @@ public:
 
 char* Outer::PipboyPerksData_GetPerkChainName()
 {
-    char* pfullName = inner.GetFlag();
+    char* pfullName = inner.GetFullName();
     if (pfullName && *pfullName)
         return pfullName;
     return Fallback();

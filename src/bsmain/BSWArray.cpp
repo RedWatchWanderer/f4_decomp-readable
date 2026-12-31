@@ -224,14 +224,14 @@ struct BSWArray
 {
     virtual void*      Unknown0();
     virtual void*      DeleteThis() throw();
-    virtual RTTIEntry* GetList();
+    virtual RTTIEntry* GetRTTI();
 };
 
 BSWArray* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
 
 inline bool HasEntry(BSWArray* owner)
 {
-    RTTIEntry* entry = owner->GetList();
+    RTTIEntry* entry = owner->GetRTTI();
     if (entry != nullptr)
     {
         do

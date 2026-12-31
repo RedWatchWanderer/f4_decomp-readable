@@ -2983,7 +2983,7 @@ public:
   virtual void NotifyAnimationGraphImpl();
   virtual void EventSuccessfullyProcessed();
   virtual void ModifyInitialAnimationStateImpl();
-  virtual bool GetAnimationGraphManager(ManagerPtr &arManager) const;
+  virtual bool GetAnimationGraphManagerImpl(ManagerPtr &arManager) const;
   bool SetGraphVariable(const BSFixedString &arVariable,
                         const NiQuaternion &arValue);
 };
@@ -3012,7 +3012,7 @@ void Actor::SetupGraphTweener(const NiPoint3 &arTargetLocation,
                               const NiPoint3 &arTargetOrient) {
   ManagerPtr spanimGraph;
   spanimGraph.ptr = 0;
-  animHolder.GetAnimationGraphManager(spanimGraph);
+  animHolder.GetAnimationGraphManagerImpl(spanimGraph);
   if (spanimGraph.ptr) {
     NiMatrix3 currentRot;
     MovementUtils::ComputeRotationFromEulerAngles(arTargetOrient.z, 0.0f, 0.0f,

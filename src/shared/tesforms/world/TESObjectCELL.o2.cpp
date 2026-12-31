@@ -80,7 +80,6 @@
 #include "types/BSShaderManager.h"
 #include "types/NiCamera.h"
 #include "enums/BSContainer.h"
-#include "types/BSMultiBoundNode.h"
 
 // @f4 0x1403cefd0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -7675,7 +7674,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSMultiBoundNode(void*
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<BSMultiBoundNode*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -8198,7 +8197,7 @@ struct hkMemoryAllocator
 {
     virtual void Destroy();
     virtual void* Allocate(int32_t size);
-    virtual void Free(void* address, int32_t size);
+    virtual void blockFree(void* address, int32_t size);
 };
 
 struct HavokThreadMemory
@@ -8227,7 +8226,7 @@ HavokSlot* hkSignal2_Slot_scalar_deleting_dtor_hknpEventHandlerInput(HavokSlot* 
     if (deletionFlags & 1)
     {
         HavokThreadMemory* memory = static_cast<HavokThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        memory->GetHeap()->Free(slot, sizeof(HavokSlot));
+        memory->GetHeap()->blockFree(slot, sizeof(HavokSlot));
     }
     return slot;
 }

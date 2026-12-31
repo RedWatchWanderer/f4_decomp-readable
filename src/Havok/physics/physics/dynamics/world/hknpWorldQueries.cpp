@@ -240,7 +240,7 @@ struct hknpBroadPhase
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void* vf13(void*, void*, void*, hknpWorld*, void*, void*, void*);
+    virtual void castShape(void*, void*, void*, hknpWorld*, void*, void*, void*);
 };
 
 
@@ -260,7 +260,7 @@ void hknpWorld::castShape(void* query, void* queryShapeOrientation, hknpCollisio
         result->m8 = (Object2*)&value2->m10;
     }
     hknpThreadSafetyCheck_acquireReadAccess(&m690);
-    m_broadPhase->vf13(query, queryShapeOrientation, m_bodyManager_m_bodies_m_data, this, &m180, collector, startCollector);
+    m_broadPhase->castShape(query, queryShapeOrientation, m_bodyManager_m_bodies_m_data, this, &m180, collector, startCollector);
     hknpThreadSafetyCheck_releaseReadAccess(&m690);
     if (result->m8 < result->m18)
     {
@@ -325,7 +325,7 @@ struct hknpBroadPhase
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(void*, void*, void*, void*, void*);
+    virtual void queryPoint(void*, void*, void*, void*, void*);
 };
 
 
@@ -345,7 +345,7 @@ void hknpWorld::queryPoint(void* query, hknpCollisionQueryCollector* collector)
         result->m8 = (Object2*)&value2->m10;
     }
     hknpThreadSafetyCheck_acquireReadAccess(&m690);
-    m_broadPhase->vf14(query, m_bodyManager_m_bodies_m_data, this, &m180, collector);
+    m_broadPhase->queryPoint(query, m_bodyManager_m_bodies_m_data, this, &m180, collector);
     hknpThreadSafetyCheck_releaseReadAccess(&m690);
     if (result->m8 < result->m18)
     {
@@ -411,7 +411,7 @@ struct hknpBroadPhase
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void* vf15(void*, void*, void*, hknpWorld*, void*, void*);
+    virtual void getClosestPoints(void*, void*, void*, hknpWorld*, void*, void*);
 };
 
 
@@ -431,7 +431,7 @@ void hknpWorld::getClosestPoints(void* query, void* queryShapeTransform, hknpCol
         result->m8 = (Object2*)&value2->m10;
     }
     hknpThreadSafetyCheck_acquireReadAccess(&m690);
-    m_broadPhase->vf15(query, queryShapeTransform, m_bodyManager_m_bodies_m_data, this, &m180, collector);
+    m_broadPhase->getClosestPoints(query, queryShapeTransform, m_bodyManager_m_bodies_m_data, this, &m180, collector);
     hknpThreadSafetyCheck_releaseReadAccess(&m690);
     if (result->m8 < result->m18)
     {

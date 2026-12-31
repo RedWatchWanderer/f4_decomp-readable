@@ -2331,7 +2331,7 @@ bool BGSAnimationSystemUtils::InitializeActorInstant(Actor& arActor, bool abUpda
 namespace ns_BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary {
 class BSAnimationGraphManager {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;
 };
@@ -2344,7 +2344,7 @@ public:
     ~NiPointer() {
         T* held = object;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
-            held->DeleteThis(1);
+            delete held;
         }
     }
     operator T*() const { return object; }

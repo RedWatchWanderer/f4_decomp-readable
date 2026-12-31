@@ -48,6 +48,12 @@
 #include "types/BSPathingSolution.h"
 #include "shared/IPathFollowerState.h"
 #include "types/IMovementSelectIdle.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/CheckGoalReachedFunctor.h"
+#include "types/CheckParameterReachedFunctor.h"
+#include "types/CheckStoppedMovingFunctor.h"
+#include "types/PathFollowerStatePlayIdle.h"
+#include "types/PathFollowerStateTurnToAngle.h"
 
 // @f4 0x142503a80  bspathfinding/MovementAgentPathFollowerStandard.cpp:249
 namespace ns_IMovementSelectIdle_dtor {
@@ -405,7 +411,7 @@ namespace ns_CheckParameterReachedFunctor_SaveGame {
 struct BSPathingStreamWrite
 {
 	virtual void Unk00();
-	virtual void DoWrite(float a_value);  // 08
+	virtual bool DoWrite(float a_value);  // 08
 };
 
 // An object holding a float at +8.
@@ -430,7 +436,7 @@ struct CheckParameterReachedFunctor;
 
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // src: RTTI (slot 3 of CheckParameterReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
@@ -466,7 +472,7 @@ namespace ns_CheckGoalReachedFunctor_SaveGame {
 struct BSPathingStreamWrite
 {
 	virtual void Unk00();
-	virtual void DoWrite(float a_value);  // 08
+	virtual bool DoWrite(float a_value);  // 08
 };
 
 // An object holding a float at +8.
@@ -491,7 +497,7 @@ struct CheckGoalReachedFunctor;
 
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // src: RTTI (slot 3 of CheckGoalReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
@@ -1033,7 +1039,7 @@ struct IMovementState {
     virtual void unresolved_vfunc_0();
     virtual unsigned DoGetNumericID() const;
     virtual void unresolved_vfunc_2();
-    virtual void GetPosition(NiPoint3A&) const;
+    virtual void DoGetLocation(NiPoint3A&) const;
 };
 struct PathFollowerStateUpdateData {
     NiPoint3A CurrentLocation;
@@ -1106,7 +1112,7 @@ void MovementAgentPathFollowerStandard::Activate() {
     case 3: {
         NiPoint3A currentPosition_WS;
         NiPoint3A unused;
-        pMovementState->GetPosition(currentPosition_WS);
+        pMovementState->DoGetLocation(currentPosition_WS);
         FindClosestPointOnPath(currentPosition_WS, fLastParameter, LastPointOnPath, unused);
         float distanceToStoppingPoint = FLT_MAX;
         GetDistanceToStoppingPoint(distanceToStoppingPoint);
@@ -1131,7 +1137,7 @@ namespace ns_MovementAgentPathFollowerStandard_Init {
 class BSPathingStreamRead {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(uint32_t* value);
 };
 
 // src: reasoned layout from this function: a blackboard value (slot 5 refreshes it)
@@ -1199,7 +1205,7 @@ extern const void* IMovementSetPathFollowing_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Keeps the
@@ -1847,7 +1853,7 @@ struct IMovementState
     virtual void DoGetEulerAngles();
     virtual void DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
-    virtual float GetSpeed();
+    virtual float DoGetCurrentSpeed();
 };
 
 struct MovementAgentContext
@@ -1892,7 +1898,7 @@ bool MovementAgentPathFollowerStandard::CalculateAnticipatedLocation(float afTim
     {
         if (spPath != NULL && *(const unsigned int*)((const char*)spPath + 0xA0) != 0)
         {
-            float fDistance = context->pController->GetSpeed() * afTime;
+            float fDistance = context->pController->DoGetCurrentSpeed() * afTime;
             float fignore = 0.0f;
             BSPathingSolution_ComputeApproxLocationForDistance(spPath, fLastParameter, fDistance, fignore, arRetPoint);
             result = true;
@@ -2463,7 +2469,7 @@ extern char IMovementQueryState_TypeString;
 struct IMovementQueryState
 {
     virtual ~IMovementQueryState();
-    virtual BSPathingFaceTarget* QFaceTarget();
+    virtual BSPathingFaceTarget* Get();
 };
 
 class IMovementControllerRegisterInterface
@@ -2472,7 +2478,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void v10();
-    virtual IMovementQueryState* GetData(const void* key);
+    virtual IMovementQueryState* GetInterface(const void* key);
 };
 
 struct MovementController;
@@ -2527,8 +2533,8 @@ IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPat
     }
     else if (pRegisterInterface)
     {
-        IMovementQueryState* pqueryState = pRegisterInterface->GetData(&IMovementQueryState_TypeString);
-        if (pqueryState && pqueryState->QFaceTarget()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
+        IMovementQueryState* pqueryState = pRegisterInterface->GetInterface(&IMovementQueryState_TypeString);
+        if (pqueryState && pqueryState->Get()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
             return kFour;
     }
     return kNone;
@@ -2558,11 +2564,8 @@ struct PathFollowerStateShortcut {
     virtual void SaveGame(__int64, __int64);
 };
 typedef void (*Callback)(__int64, int);
-typedef void (*Callback2)(__int64, __int64);
 typedef void (*Callback3)(__int64, float);
 typedef void (*Callback4)(__int64, unsigned char);
-typedef void (*Callback5)(__int64, __int64, __int64);
-typedef int (*Callback6)(__int64);
 
 extern unsigned char CheckEndReachedFunctorMapper_vftable[];
 void BSTArrayBase_dtor(__int64);
@@ -2582,8 +2585,8 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
         int unused2;
     } mapper;
     ((Callback)*(__int64*)((char*)*(__int64*)arStream + 0x20))(arStream, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eState);
-    ((Callback2)*(__int64*)((char*)*(__int64*)arStream + 0x60))(arStream, obj + 432);
-    ((Callback2)*(__int64*)((char*)*(__int64*)arStream + 0x68))(arStream, obj + 440);
+    ((BSPathingStreamWrite *)arStream)->DoWritePathingRequest((void *)(obj + 432));
+    ((BSPathingStreamWrite *)arStream)->DoWritePathingSolution((void *)(obj + 440));
     ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_x);
     ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_y);
     ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_z);
@@ -2597,7 +2600,7 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
         *(__int64*)ptr;
         ((IMovementPlayIdleResult*)ptr)->SelectIdleResultIncRef();
     }
-    ((Callback2)*(__int64*)((char*)*(__int64*)arStream + 0x70))(arStream, (__int64)&ptr2);
+    ((BSPathingStreamWrite *)arStream)->DoWritePlayIdleResult((void *)((__int64)&ptr2));
     ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fPointOnRadiusParameter);
     ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionParameter);
     ((Callback3)*(__int64*)((char*)*(__int64*)arStream + 8))(arStream, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionSpeed);
@@ -2615,16 +2618,16 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
     if (value != 0) {
         PathIdleData_Write(value, arStream);
     }
-    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x128) + 0x10))(obj + 296, arStream);
-    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x138) + 0x10))(obj + 312, arStream);
-    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x148) + 0x10))(obj + 328, arStream);
+    ((CheckParameterReachedFunctor *)(obj + 296))->SaveGame(*(BSPathingStreamWrite *)arStream);
+    ((CheckGoalReachedFunctor *)(obj + 312))->SaveGame(*(BSPathingStreamWrite *)arStream);
+    ((CheckStoppedMovingFunctor *)(obj + 328))->SaveGame(*(BSPathingStreamWrite *)arStream);
     CheckEndReachedFunctorMapper_ctor((__int64)&mapper, obj + 296, obj + 312, obj + 328);
-    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 0x10))(obj + 80, arStream, (__int64)&mapper);
+    ((PathFollowerStatePlayIdle *)(obj + 80))->SaveGame(*(BSPathingStreamWrite *)arStream, *(const ICheckEndReachedFunctorMapper *)((__int64)&mapper));
     __int64 ptr3 = obj + 144;
     __int64 value2 = (__int64)&mapper;
     *(__int64*)ptr3;
     ((PathFollowerStateFollowPathToParameter*)ptr3)->SaveGame(arStream, value2);
-    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x68) + 0x10))(obj + 104, arStream, (__int64)&mapper);
+    ((PathFollowerStateTurnToAngle *)(obj + 104))->SaveGame(*(BSPathingStreamWrite *)arStream, *(const ICheckEndReachedFunctorMapper *)((__int64)&mapper));
     __int64 ptr4 = obj + 208;
     __int64 value3 = (__int64)&mapper;
     *(__int64*)ptr4;
@@ -2642,8 +2645,8 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
     ICheckEndReachedFunctorMapper_dtor((__int64)&mapper);
     __int64 ptr6 = ptr2;
     if (ptr6 != 0) {
-        if ((unsigned int)((Callback6)*(__int64*)((char*)*(__int64*)ptr6 + 0x18))(ptr6) == 0) {
-            ((Callback)*(__int64*)*(__int64*)ptr6)(ptr6, 1);
+        if ((unsigned int)(int)((::IMovementPlayIdleResult *)ptr6)->SelectIdleResultDecRef() == 0) {
+            delete (::IMovementPlayIdleResult *)ptr6;
         }
     }
 }
@@ -2681,7 +2684,7 @@ struct IMovementControllerRegisterInterface
     virtual void unk00() = 0;
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual IdleResult* getInterface(void* type) = 0;
+    virtual IdleResult* GetInterface(void* type) = 0;
 };
 
 struct StoredIdle
@@ -2713,7 +2716,7 @@ void MovementAgentPathFollowerStandard_FinishLoadGame(MovementAgentPathFollowerS
     if (owner->spStoredIdle.ptr == nullptr)
         return;
 
-    IdleResult* result = reg->getInterface(&IMovementSelectIdle_TypeString);
+    IdleResult* result = reg->GetInterface(&IMovementSelectIdle_TypeString);
     if (result == nullptr)
         return;
 
@@ -2858,7 +2861,7 @@ struct IMovementState
     virtual void DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
     virtual void DoGetCurrentSpeed();
-    virtual void QueryRotation(RotationQueryResult* apResult);
+    virtual void DoGetRotationSpeed(RotationQueryResult* apResult);
 };
 
 struct MovementPathUpdater
@@ -2876,7 +2879,7 @@ struct MovementPathUpdater
     virtual void UnregisterWithController();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual bool ComputeRotationSpeed(float afSpeed, float afRotation, float afDC, float afCC, float afD8, float afB0, float* apResult);
+    virtual bool CalculateMaximumSpeedToFollowPath(float afSpeed, float afRotation, float afDC, float afCC, float afD8, float afB0, float* apResult);
 };
 
 struct MovementAgentUpdateContext
@@ -2901,12 +2904,12 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(MovementHandlerAgentUpd
     RotationQueryResult rotationSpeed;
 
     MovementAgentUpdateContext* context = (MovementAgentUpdateContext*)((char*)this - 0x30);
-    context->pController->QueryRotation(&rotationSpeed);
+    context->pController->DoGetRotationSpeed(&rotationSpeed);
 
     if (arUpdateData.rUpdateData.bUnkAC && arUpdateData.rUpdateData.fUnk90 >= real_40a00000)
     {
         MovementPathUpdater* updater = (MovementPathUpdater*)((char*)this - 0x18);
-        if (updater->ComputeRotationSpeed(arUpdateData.rUpdateData.fUnk90, rotationSpeed.fRotation,
+        if (updater->CalculateMaximumSpeedToFollowPath(arUpdateData.rUpdateData.fUnk90, rotationSpeed.fRotation,
                                           arUpdateData.rUpdateData.fUnkDC, arUpdateData.rUpdateData.fUnkCC,
                                           arUpdateData.rUpdateData.fUnkD8, arUpdateData.rUpdateData.fUnkB0,
                                           &fmaxPathSpeed))
@@ -3154,7 +3157,7 @@ struct IMovementPlayIdleResult
     virtual ~IMovementPlayIdleResult();
     virtual void OnPlayIdleResult();
     virtual void AddRef();
-    virtual int Release();
+    virtual int SelectIdleResultDecRef();
 };
 
 // Holder for a counted reference, released by hand.
@@ -3165,7 +3168,7 @@ struct InterfacePtr
     void Reset()
     {
         IMovementPlayIdleResult* current = object;
-        if (current && current->Release() == 0)
+        if (current && current->SelectIdleResultDecRef() == 0)
             delete current;
     }
 };
@@ -3317,7 +3320,7 @@ struct IMovementControllerRegisterInterface {
     virtual void unk00();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementQueryState* unk18(void* arg);
+    virtual IMovementQueryState* GetInterface(void* arg);
 };
 
 struct IMovementState {
@@ -3359,7 +3362,7 @@ struct SubObjectB {
     virtual void Init();
     virtual void Kill();
     virtual void Deactivate();
-    virtual bool UnregisterWithController();
+    virtual bool HasCurrentGoalAngle();
 };
 
 struct MovementAgentPathFollowerStandard {
@@ -3382,11 +3385,11 @@ bool MovementAgentPathFollowerStandard::ShouldRotateAtGoal()
     if (pMovementState->DoCanRotate()) {
         IMovementControllerRegisterInterface* holder = pRegisterInterface;
         IMovementQueryState* pqueryState = 0;
-        bool bhasFaceTarget = holder != 0 && (pqueryState = holder->unk18(&IMovementQueryState_TypeString)) != 0 &&
+        bool bhasFaceTarget = holder != 0 && (pqueryState = holder->GetInterface(&IMovementQueryState_TypeString)) != 0 &&
                     BSPathingFaceTarget_HasFaceTarget(pqueryState->QFaceTarget());
         float value = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(this);
         bool bhasSpeedAtGoal = value > 0.0f;
-        if (unk28.UnregisterWithController() && !bhasSpeedAtGoal && !bhasFaceTarget)
+        if (unk28.HasCurrentGoalAngle() && !bhasSpeedAtGoal && !bhasFaceTarget)
             return true;
         return false;
     }
@@ -4772,8 +4775,7 @@ extern "C" void PathFollowerStateUpdateData_dtor(PathFollowerStateUpdateData* se
     BSPathingRequest* rcx = self->spRequest;
     if (rcx != nullptr) {
         if (_InterlockedDecrement(&rcx->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rcx);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+            delete reinterpret_cast< ::BSPathingRequest*>(rcx);
         }
     }
 }
@@ -5568,7 +5570,7 @@ bool ScrapPointerArray::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_I
 namespace ns_BSPathingStream_Trait_NiPoint3A_Read {
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 // Hands each of the point's three 32-bit values to the stream's second virtual function in turn; answers true.

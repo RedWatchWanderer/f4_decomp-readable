@@ -209,7 +209,7 @@ struct SysAllocPaged
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(void* ptr, uint64_t size);
+    virtual void Alloc(void* ptr, uint64_t size);
 };
 
 void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allocator, uint64_t size, uint64_t alignment,
@@ -235,7 +235,7 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allo
     void** innerPtr = allocator->pGranulator;
     allocator->SysDirectFootprint += size;
     SysAllocPaged* inner = (SysAllocPaged*)*innerPtr;
-    inner->unk20((void*)size, clamped);
+    inner->Alloc((void*)size, clamped);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect
 
@@ -268,7 +268,7 @@ namespace Scaleform {
             virtual void Method4();
             virtual void Method5();
             virtual void Method6();
-            virtual void* Alloc(unsigned long long size, unsigned long long align,
+            virtual void* AllocSysDirect(unsigned long long size, unsigned long long align,
                 unsigned long long* param1, unsigned long long* param2);
         };
 
@@ -289,7 +289,7 @@ namespace Scaleform {
 void* Scaleform::HeapPT::SysAllocWrapper::AllocSysDirect(unsigned long long size,
     unsigned long long alignment, unsigned long long* actualSize, unsigned long long* actualAlign) {
     m_totalSize += size;
-    return m_allocator->Alloc(size, alignment, actualSize, actualAlign);
+    return m_allocator->AllocSysDirect(size, alignment, actualSize, actualAlign);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2
 
@@ -660,13 +660,13 @@ struct SysAllocPaged
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual unsigned __int64 GetFootprint();
 };
 
 
 void Scaleform_HeapPT_SysAllocWrapper_GetFootprint(SysAllocWrapper* apArg1)
 {
-    apArg1->pSysAlloc->vf11();
+    apArg1->pSysAlloc->GetFootprint();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetFootprint
 
@@ -811,13 +811,13 @@ struct SysAllocPaged
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual unsigned __int64 GetSize();
 };
 
 
 void Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator* apArg1)
 {
-    apArg1->pGranulator->pSysAlloc->vf10();
+    apArg1->pGranulator->pSysAlloc->GetSize();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 

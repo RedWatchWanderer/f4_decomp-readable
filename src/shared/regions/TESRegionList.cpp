@@ -26,7 +26,7 @@ class BSSimpleListBase { public: void* pItem; void* pNext; BSSimpleListBase() : 
 
 class Deletable {
 public:
-    virtual ~Deletable();
+    virtual void* Destroy(unsigned int flags);
 };
 
 struct RegionSlot { Deletable* a; Deletable* b; };
@@ -48,9 +48,9 @@ TESRegionList::TESRegionList(bool abOwnsRegionMemory)
             Deletable** s = &TESRegionList_pCachedData[0].b;
             for (long long n = 8; n != 0; --n, s += 2) {
                 Deletable* pdataDelete = s[-1];
-                if (pdataDelete) { s[-1] = 0; delete pdataDelete; }
+                if (pdataDelete) { s[-1] = 0; pdataDelete->Destroy(1); }
                 Deletable* plistDelete = s[0];
-                if (plistDelete) { s[0] = 0; delete plistDelete; }
+                if (plistDelete) { s[0] = 0; plistDelete->Destroy(1); }
             }
         }
         ++TESRegionList_iOwnLists;
@@ -324,7 +324,7 @@ void TESRegionList::Clear()
         }
 
         if (bOwnsRegionMemory && premove != nullptr)
-            ((void (*)(TESRegion*, int))premove->vtable[0])(premove, 1);
+            delete (::TESRegion *)premove;
     }
 }
 }   // namespace ns_TESRegionList_Clear
@@ -469,7 +469,6 @@ TESRegion*TESRegionList::Find(const char* apName) {
 
 // @f4 0x140292780  shared/regions/TESRegionList.cpp:372
 namespace ns_TESRegionList_HasData {
-typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t TESRegionDataList_Find(uint64_t, uint32_t);
 
 uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,bool abValidate)
@@ -483,7 +482,7 @@ uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,bool abValidate)
         value1 = (int64_t *)value1[1]) {
       value3 = (int64_t *)TESRegionDataList_Find((uint64_t)(*(uint64_t *)(*value1 + 0x20)), (uint32_t)(aeFind));
       if ((value3 != (int64_t *)0x0) &&
-         ((abValidate == '\0' || (value2 = (char)(((Callback1R)(*(uint64_t *)(*value3 + 0x38))))((uint64_t)(value3)), value2 != '\0')))) {
+         ((abValidate == '\0' || (value2 = (char)((TESRegionData *)value3)->Validate(), value2 != '\0')))) {
         return 1;
       }
     }

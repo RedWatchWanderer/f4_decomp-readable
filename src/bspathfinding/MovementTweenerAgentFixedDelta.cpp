@@ -368,7 +368,7 @@ class Arg1
 
 public:
 	virtual void V0();
-	virtual void DoWrite(float);
+	virtual bool DoWrite(float);
 };
 
 void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* arStream)

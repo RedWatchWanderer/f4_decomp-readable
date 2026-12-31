@@ -159,7 +159,7 @@ namespace ns_MovementAgentPathFollowerFlight_RegisterWithController {
 class IMovementControllerRegisterInterface {
 public:
     virtual void v00();
-    virtual void RegisterInterface(const void* key, void* value);
+    virtual bool RegisterInterface(const void* key, void* value);
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
@@ -334,14 +334,14 @@ extern const float real_3f800000;  // a float constant passed twice
 
 struct Self {
     virtual void Unused0();
-    virtual void Update(void* context, float first, float second);
+    virtual void SetFaceTarget(void* context, float first, float second);
 };
 
 // src: RTTI (slot 2 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Calls the object's
 // second virtual function with the context it is given and the constant real_3f800000 for both float arguments.
 void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* arNewFaceTargetC)
 {
-    object->Update(arNewFaceTargetC, real_3f800000, real_3f800000);
+    object->SetFaceTarget(arNewFaceTargetC, real_3f800000, real_3f800000);
 }
 
 // @f4 0x1425400d0  bspathfinding/MovementAgentPathFollowerFlight.cpp:758

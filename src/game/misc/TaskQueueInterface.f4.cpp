@@ -577,7 +577,7 @@ class BSPackedTaskQueue
 {
 public:
 	virtual ~BSPackedTaskQueue();
-	virtual bool Queue(const BSPackedTask& arTask);
+	virtual bool Push(const BSPackedTask& arTask);
 };
 
 // Task-queue globals (no symbols yet): queueing is enabled, the main thread's id, and the lock the queues share.
@@ -623,7 +623,7 @@ void TaskQueueInterface::QueueActorClearKnock(Actor* apActor, bool aQueryMobilit
 			bool queued;
 			{
 				BSAutoLock<BSSpinLock> lock(ActiveQueueLock_global);
-				queued = pActiveQueue->Queue(task);
+				queued = pActiveQueue->Push(task);
 			}
 			if (queued)
 			{
@@ -665,7 +665,7 @@ struct BSPackedTask {
 class BSPackedTaskQueue {
 public:
     virtual ~BSPackedTaskQueue();
-    virtual bool QueueTask(const BSPackedTask& arTask);   // 08
+    virtual bool Push(const BSPackedTask& arTask);   // 08
 };
 class TaskQueueInterface {
 public:
@@ -689,7 +689,7 @@ void TaskQueueInterface::QueueActorUpdateModel(Actor& arActor, unsigned short au
         bool bQueued;
         {
             BSAutoLock<BSSpinLock> kLock(ActiveQueueLock);
-            bQueued = pActiveQueue->QueueTask(task);
+            bQueued = pActiveQueue->Push(task);
         }
         if (bQueued)
             return;
@@ -823,7 +823,7 @@ class BSPackedTaskQueue
 {
 public:
 	virtual ~BSPackedTaskQueue();
-	virtual bool Queue(const BSPackedTask& arTask);
+	virtual bool Push(const BSPackedTask& arTask);
 };
 
 // Task-queue globals (no symbols yet): queueing is enabled, the main thread's id, and the lock the queues share.
@@ -865,7 +865,7 @@ void TaskQueueInterface::QueueActorStopCombat(Actor& arActor)
 		bool queued;
 		{
 			BSAutoLock<BSSpinLock> lock(ActiveQueueLock_global);
-			queued = pActiveQueue->Queue(task);
+			queued = pActiveQueue->Push(task);
 		}
 		if (queued)
 		{
@@ -965,7 +965,7 @@ struct GameEvent {
 class BSPackedTaskQueue {
 public:
     virtual void Unk00();
-    virtual bool Handle(GameEvent* event);
+    virtual bool Push(GameEvent* event);
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -1002,7 +1002,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueHavokAdd(RefCounted* ap3D, RefC
             bool handled;
             {
                 BSAutoLock guard(&ActiveQueueLock);
-                handled = sink->Handle(&task);
+                handled = sink->Push(&task);
             }
             if (handled) {
                 return;
@@ -1399,7 +1399,7 @@ struct TargetEvent {
 class BSPackedTaskQueue {
 public:
     virtual void Unk00();
-    virtual bool Handle(TargetEvent* event);
+    virtual bool Push(TargetEvent* event);
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -1432,7 +1432,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueSet3DNull(TESObjectREFR* apRef)
         bool handled;
         {
             BSAutoLock guard(&ActiveQueueLock);
-            handled = handler->Handle(&task);
+            handled = handler->Push(&task);
         }
         if (handled) {
             return;
@@ -2303,7 +2303,7 @@ struct BSPackedTask {
 
 struct BSPackedTaskQueue {
     virtual void vf0();
-    virtual bool Enqueue(const BSPackedTask& task);
+    virtual bool Push(const BSPackedTask& task);
 };
 
 struct TaskQueueInterface {
@@ -2334,7 +2334,7 @@ void TaskQueueInterface::QueueNonActorMagicCasterUpdate(TESObjectREFR& arCaster,
         unsigned long tid = TaskQueueInterface_ThreadID;
         if (tid != GetCurrentThreadId()) {
             ActiveQueueLock.Lock();
-            bool ok = queue->Enqueue(task);
+            bool ok = queue->Push(task);
             ActiveQueueLock.Unlock();
             if (ok) {
                 return;
@@ -4025,7 +4025,7 @@ extern BSSpinLock ActiveQueueLock;
 class BSPackedTaskQueue {
 public:
     virtual void Unk00();
-    virtual bool Post(UIMessage* message);
+    virtual bool Push(UIMessage* message);
 };
 
 void TaskQueueInterface_TaskUnpackFunc(UIMessage* message);
@@ -4050,7 +4050,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueCullPlayerGeometry(bool abFirst
         bool posted;
         {
             BSAutoLock lock(&ActiveQueueLock);
-            posted = queue->Post(&task);
+            posted = queue->Push(&task);
         }
         if (posted) {
             return;
@@ -4894,7 +4894,7 @@ struct GameEvent {
 class BSPackedTaskQueue {
 public:
     virtual void Unk00();
-    virtual bool Handle(GameEvent* event);
+    virtual bool Push(GameEvent* event);
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -4926,7 +4926,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueProjectileCombatHit(HandleObjec
             bool handled;
             {
                 BSAutoLock guard(&ActiveQueueLock);
-                handled = sink->Handle(&task);
+                handled = sink->Push(&task);
             }
             if (handled) {
                 return;
@@ -5054,7 +5054,7 @@ class BSPackedTaskQueue
 {
 public:
 	virtual ~BSPackedTaskQueue();
-	virtual bool Queue(const BSPackedTask& arTask);
+	virtual bool Push(const BSPackedTask& arTask);
 };
 
 // Task-queue globals (no symbols yet): queueing is enabled, the main thread's id, and the lock the queues share.
@@ -5098,7 +5098,7 @@ void TaskQueueInterface::QueueProjectile3DLoaded(Projectile* apProjectileRef)
 			bool queued;
 			{
 				BSAutoLock<BSSpinLock> lock(ActiveQueueLock);
-				queued = pActiveQueue->Queue(task);
+				queued = pActiveQueue->Push(task);
 			}
 			if (queued)
 			{

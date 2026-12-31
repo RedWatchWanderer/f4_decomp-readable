@@ -973,7 +973,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual IMovementInterface* QueryInterface(const void* apID);
+    virtual IMovementInterface* GetInterface(const void* apID);
 };
 
 extern const char IMovementMotionDrivenControl_TypeString[];
@@ -1353,7 +1353,7 @@ void Actor::UpdateMotionDrivenState()
 {
     if (!spMovementController)
         return;
-    IMovementInterface* pmovement = spMovementController->QueryInterface(IMovementMotionDrivenControl_TypeString);
+    IMovementInterface* pmovement = spMovementController->GetInterface(IMovementMotionDrivenControl_TypeString);
     if (!pmovement)
         return;
 
@@ -1380,7 +1380,7 @@ void Actor::UpdateMotionDrivenState()
     }
     bool bisAllowingRotation = false;
     GetGraphVariableCacheBool(8, bisAllowingRotation);
-    bool bwantAllowRotation = spMovementController && spMovementController->QueryInterface(IMovementQueryTweenerState_TypeString) && bwantMotionDriven;
+    bool bwantAllowRotation = spMovementController && spMovementController->GetInterface(IMovementQueryTweenerState_TypeString) && bwantMotionDriven;
 
     if (blastGraphDriven != bisGraphDriven || bisMotionDriven != bwantMotionDriven || blastAnimationDriven != bwantAnimationSynced || bisAllowingRotation != bwantAllowRotation) {
         const BSAnimationGraphEvent& event = bwantMotionDriven ? AnimationSystemUtils::QMotionDrivenEvent()
@@ -1987,7 +1987,7 @@ public:
     virtual void AS033();
     virtual void AS034();
     virtual void AS035();
-    virtual int GetFlyState() const;   // 120
+    virtual int DoGetSitSleepState() const;   // 120
 
     unsigned int GetSitSleepState() const { return (uiFlags01 >> 17) & 0xf; }
     unsigned int GetKnockState() const { return (uiFlags01 >> 21) & 0xf; }
@@ -2345,7 +2345,7 @@ public:
 void Actor::UpdateAnimationMovement(float afDelta)
 {
     const bool bCanMove = !IsDead(true) && kActorState.GetSitSleepState() != 1 &&
-                          (kActorState.GetKnockState() == 0 || kActorState.GetKnockState() == 7) && kActorState.GetFlyState() != 7;
+                          (kActorState.GetKnockState() == 0 || kActorState.GetKnockState() == 7) && kActorState.DoGetSitSleepState() != 7;
     float fDelta = appTimer_fDelta;
     VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
     if (pVATS->eMode == 1 && this == pVATS->pTarget)
@@ -3692,7 +3692,7 @@ public:
     virtual void RefrVBB(); virtual void RefrVBC(); virtual void RefrVBD(); virtual void RefrVBE();
     virtual void RefrVBF(); virtual void RefrVC0(); virtual void RefrVC1(); virtual void RefrVC2();
     virtual void RefrVC3(); virtual void RefrVC4(); virtual void RefrVC5(); virtual void RefrVC6();
-    virtual bool CanReportCollision(); // C7
+    virtual bool IsGrenadeProjectile(); // C7
 
     void ReportCollision(Actor* apActor, const NiPoint3A& arLocation, const NiPoint3A& arNormal);
 };
@@ -3804,7 +3804,7 @@ BSContainer::ForEachResult ProcessDamageImpactsVisitor::operator()(bhkNPCollisio
                 GrenadeProjectile* pGrenade = spRef->AsGrenadeProjectile();
                 if (pGrenade)
                 {
-                    if (pGrenade->CanReportCollision())
+                    if (pGrenade->IsGrenadeProjectile())
                         pGrenade->ReportCollision(pActor, apData->kLocation, apData->kNormal);
                 }
                 else if (!TESHavokUtilities::IsPlayerGrabThrownObject(apData->spColObj) &&

@@ -669,7 +669,7 @@ struct vc0 {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void OnValueChanged();
 };
 
 extern unsigned char StimpakObject_pForm[];
@@ -758,7 +758,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
                 v1073 = (__int64)(*(__int64*)((char*)(pipboyInventoryData)));
                 v1074 = (__int64)(pipboyInventoryData);
                 *(int*)((char*)(pipboyInventoryData) + 24) = (int)(v1059);
-                ((vc0*)(v1074))->s5();
+                ((vc0*)(v1074))->OnValueChanged();
             }
             v1088 = (__int64)(v1005 + (__int64)(-184));
             PipboyDataGroup_UnlockDataGroup((__int64)(v1088));
@@ -843,7 +843,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void MarkChanged();
+    virtual void OnValueChanged();
 };
 
 template <typename T>
@@ -919,7 +919,7 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
                 PipboyPrimitiveValue<unsigned int>* member = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(pPlayerStatsObject, PipboyStatsData_StimpakCountKeySC);
                 if (member->value != count) {
                     member->value = count;
-                    member->MarkChanged();
+                    member->OnValueChanged();
                 }
                 if (lock) {
                     LeaveCriticalSection(lock);
@@ -931,7 +931,7 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
                 PipboyPrimitiveValue<unsigned int>* member = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(pPlayerStatsObject, PipboyStatsData_RadawayCountKeySC);
                 if (member->value != count) {
                     member->value = count;
-                    member->MarkChanged();
+                    member->OnValueChanged();
                 }
                 if (lock) {
                     LeaveCriticalSection(lock);

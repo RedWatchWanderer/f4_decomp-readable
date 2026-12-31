@@ -443,7 +443,7 @@ char BSCompanionService_PipboyCompanionService_ProcessConnection(CompanionServic
 
         BSCompanionConnection* oldConnection = thisPtr->pConnection;
         if (oldConnection != nullptr)
-            ((void (**)(BSCompanionConnection*, int))oldConnection->vtable)[0](oldConnection, 1);
+            delete (::BSCompanionConnection *)oldConnection;
 
         thisPtr->pConnection = nullptr;
         thisPtr->bShouldCleanConnection = false;

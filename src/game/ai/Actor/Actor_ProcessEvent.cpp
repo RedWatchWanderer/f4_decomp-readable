@@ -145,7 +145,7 @@ public:
   virtual ~MovementControllerNPC();
   virtual void RegisterInterface();
   virtual void Slot2();
-  virtual IMovementMotionDrivenControl *GetInterfaceByName(const BSFixedString &arName);
+  virtual IMovementMotionDrivenControl *GetInterface(const BSFixedString &arName);
 };
 
 enum BSEventNotifyControl { kContinue };
@@ -271,7 +271,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
       AIProcess_SetAnimationRollMod(AsActor()->pCurrentProcess, froll);
     }
   }
-  IMovementMotionDrivenControl *pmotionControl = AsActor()->spMovementController.pPtr->GetInterfaceByName(IMovementMotionDrivenControl_TypeString);
+  IMovementMotionDrivenControl *pmotionControl = AsActor()->spMovementController.pPtr->GetInterface(IMovementMotionDrivenControl_TypeString);
   const bool bgraphDrivenRotation = Actor_GetTransformFromGraph(AsActor());
   AnimationGraphManagerPtr spanimGraphMgr;
   RagdollSystemUtils::HasRagdollFunctor hasRagdollFunc;

@@ -72,7 +72,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -100,7 +100,7 @@ struct ByteArray
         if ((int32_t)capacity >= 0)
         {
             hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(data, (capacity & 0x3fffffff) * 2);
+            allocator.bufFree(data, (capacity & 0x3fffffff) * 2);
         }
         data = 0;
         capacityAndFlags = 0x80000000;

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "shared/Member8_Object.h"
 #include "shared/RefCounted.h"
+#include "types/Scaleform_File.h"
 #include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142421020  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
@@ -216,7 +217,7 @@ class Input
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Input();
 };
 
 extern char Scaleform_Render_PNG_PNGFileImageSource_vftable[];
@@ -228,7 +229,7 @@ void Scaleform_Render_PNG_PNGFileImageSource_dtor(PNGFileImageSource* apThis)
 	Input* p402 = apThis->pOriginalInput;
 	if (p402)
 	{
-	p402->V0(1);
+	delete p402;
 	}
 	Scaleform_Render_FileImageSource_dtor(apThis);
 }
@@ -428,7 +429,7 @@ namespace ns_Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor {
 // to the allocator singleton.
 
 struct Input {
-    virtual void Destroy(uint32_t flags);
+    virtual ~Input();
 };
 
 struct MemoryHeap {
@@ -463,7 +464,7 @@ PNGFileImageSource* PNGFileImageSource::Scaleform_Render_PNG_PNGFileImageSource_
 {
     vtable = &Scaleform_Render_PNG_PNGFileImageSource_vftable;
     if (owned) {
-        owned->Destroy(1);
+        delete owned;
     }
     Scaleform_Render_FileImageSource_dtor(this);
     if (flags & 1) {
@@ -717,7 +718,6 @@ struct MemoryHeap {
     virtual void Unk_09();
     virtual __int64 Unk_0A(int, int);
 };
-typedef unsigned char (*Callback)(__int64);
 typedef void (*Callback2)(__int64);
 
 extern unsigned char Scaleform_Render_PNG_PNGFileImageSource_vftable[];
@@ -731,7 +731,7 @@ __int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 
     __int64 result;
     __int64 value;
     if (file != 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)file + 0x10))(file) != 0) {
+        if (((Scaleform::File *)file)->IsValid() != 0) {
             ptr = ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Unk_0A((int)(unsigned int)(0 + 72), 0);
             result = ptr;
             if (ptr != 0) {

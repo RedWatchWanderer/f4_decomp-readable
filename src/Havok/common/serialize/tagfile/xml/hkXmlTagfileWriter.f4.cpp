@@ -751,7 +751,7 @@ public:
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual hkDataWorld* UnknownVirtual08() const;
+    virtual hkDataWorld* getWorld() const;
     virtual const char* getName() const;
 };
 
@@ -900,7 +900,7 @@ void Context::writeFile(const hkDataObject& topObj, hkStreamWriter* stream)
         writeClass(uiUnknown18.uiUnknown38[i], os);
     }
 
-    hkDataWorld* world = topObj.m_impl->getClass()->UnknownVirtual08();
+    hkDataWorld* world = topObj.m_impl->getClass()->getWorld();
     for (int i = 1; i < uiUnknown18.uiUnknown10.getSize(); ++i)
     {
         hkDataObject obj = world->findObject(uiUnknown18.uiUnknown10[i]);
@@ -998,11 +998,11 @@ public:
     virtual void getClass();
     virtual void accessByName();
     virtual void hasMember();
-    virtual int getIterator() const;                  // +0x28
+    virtual int getMemberIterator() const;                  // +0x28
     virtual int isValid(int it) const;                // +0x30
     virtual int getNextMember(int it) const;                // +0x38
     virtual const char* getMemberName(int it) const;        // +0x40
-    virtual void getValue(hkDataObject_Value& out, int it) const; // +0x48
+    virtual void getMemberValue(hkDataObject_Value& out, int it) const; // +0x48
     virtual hkDataArrayImpl* asArray(void* handle) const; // +0x50
     virtual void* asString(void* handle) const;       // +0x58
 };
@@ -1039,10 +1039,10 @@ public:
 void XmlWriter::writeObjectFields(const hkDataObject& obj, hkOstream& os) {
     Indenter_push(this);
 
-    int it = obj.m_impl->getIterator();
+    int it = obj.m_impl->getMemberIterator();
     while (obj.m_impl->isValid(it)) {
         hkDataObject_Value value;
-        obj.m_impl->getValue(value, it);
+        obj.m_impl->getMemberValue(value, it);
         hkTypeManager::Type* type = value.getType();
         if (worthPrinting_hkDataObject_Value(&value)) {
             int subType = type->m_subType;

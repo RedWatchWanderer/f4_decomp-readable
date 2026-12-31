@@ -330,7 +330,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSec
 
 
 struct TBO_InstanceData {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~TBO_InstanceData();
     volatile long refCount;
 };
 
@@ -351,7 +351,7 @@ struct BGSObjectInstance {
     {
         TBO_InstanceData* pData = instanceData;
         if (pData && _InterlockedDecrement(&pData->refCount) == 0)
-            pData->DeleteThis(1);
+            delete pData;
     }
 };
 

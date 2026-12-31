@@ -814,7 +814,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -826,7 +826,7 @@ struct ThreadData
 void hkObjectResource_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkObjectResource_operator_new
 
@@ -844,7 +844,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -856,7 +856,7 @@ struct ThreadData
 void hkPackfileData_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkPackfileData_operator_new
 
@@ -1043,7 +1043,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -1055,7 +1055,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -4438,7 +4438,7 @@ extern "C" void* (*imp_TlsGetValue)(uint32_t index);
 
 struct hkMemoryAllocator {
     virtual void* LocalUnk00();
-    virtual void* allocate(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 struct ThreadData {
@@ -4450,7 +4450,7 @@ struct hkPackfileData {
     virtual void LocalUnk00();
     virtual void unk08();
     virtual void getClassType();
-    virtual void release();
+    virtual void deleteThisReferencedObject();
 
     union {
         uint32_t value;
@@ -4493,7 +4493,7 @@ void hkObjectResource_setTypeInfoRegistry(ObjectResource* resource, const void* 
 static inline void* AllocateMemory(uint32_t size)
 {
     ThreadData* threadData = (ThreadData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return threadData->allocator->allocate(size);
+    return threadData->allocator->blockAlloc(size);
 }
 
 static inline void ReleaseRef(hkPackfileData* object)
@@ -4507,7 +4507,7 @@ static inline void ReleaseRef(hkPackfileData* object)
             break;
     }
     if ((newValue & 0xffffu) == 0)
-        object->release();
+        object->deleteThisReferencedObject();
 }
 
 // src: PC_PDB_2019 0x1417df910

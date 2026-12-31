@@ -214,7 +214,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void Dummy0();
-    virtual void DoWrite(float value);
+    virtual bool DoWrite(float value);
 };
 
 class MovementErrorTracker
@@ -293,7 +293,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void WriteCount(uint32_t count);
+    virtual bool DoWrite(uint32_t count);
 };
 
 struct RingItem {
@@ -317,7 +317,7 @@ struct MovementErrorTracker {
 // Saves the items in order (from the ring start when wrapped).
 void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite& arStream) {
     if (Buffering) {
-        arStream.WriteCount(Frames_iSize);
+        arStream.DoWrite(Frames_iSize);
         uint16_t first = ErrorFrameCurrentIndex;
         uint16_t index = first;
         do {
@@ -328,7 +328,7 @@ void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStream
         } while (index != first);
     } else {
         uint32_t total = Frames_iSize;
-        arStream.WriteCount(total);
+        arStream.DoWrite(total);
         for (uint32_t i = 0; i < total; ++i) {
             MovementErrorFrame_Write(&Frames_pBuffer[i], &arStream);
         }
@@ -342,7 +342,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void v0();
-    virtual void DoWrite(float value);
+    virtual bool DoWrite(float value);
 };
 
 struct MovementErrorFrame
@@ -820,7 +820,7 @@ struct BSPathingStreamWrite {
     virtual void slot1() = 0;
     virtual void slot2() = 0;
     virtual void slot3() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
 };
 
 void MovementErrorFrame_Write(ChannelRecord* record, BSPathingStreamWrite* sink);

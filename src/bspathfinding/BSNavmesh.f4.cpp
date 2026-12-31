@@ -1018,7 +1018,7 @@ public:
     virtual void ReadSigned(int&) = 0;
     virtual void Read(unsigned&) = 0;
     virtual void ReadShort(short&) = 0;
-    virtual void DoRead(unsigned short&) = 0;
+    virtual void ReadUShort(unsigned short&) = 0;
 };
 template<class T> struct MeshArray : BSTArray<T, BSTArrayHeapAllocator> {
     T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
@@ -1166,7 +1166,7 @@ void BSNavmesh::Read(BSPathingStreamRead& aStream) {
         unsigned count;
         aStream.Read(count);
         tempArray.SetSize(count);
-        for (unsigned i = 0; i < count; ++i) aStream.DoRead(tempArray[i]);
+        for (unsigned i = 0; i < count; ++i) aStream.ReadUShort(tempArray[i]);
         for (unsigned i = 0; i < Triangles.size; ++i)
             static_cast<BSNavmeshTriangle*>(Triangles.data)[i].TriangleFlags &= 0xb000ffff;
     }

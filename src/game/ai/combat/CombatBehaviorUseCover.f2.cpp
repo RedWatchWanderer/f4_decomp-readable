@@ -6071,7 +6071,7 @@ struct IMovementQueryPathFollowing
     virtual void GetLastNode() = 0;
     virtual void GetLastNodeIndex() = 0;
     virtual void IterateOverNextNodes() = 0;
-    virtual bool GetCurrentPathDirection(NiPoint3* point) = 0;
+    virtual bool getPoint(NiPoint3* point) = 0;
 };
 
 struct MovementControllerNPC
@@ -6079,7 +6079,7 @@ struct MovementControllerNPC
     virtual void unk00() = 0;
     virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
-    virtual IMovementQueryPathFollowing* find(const uint8_t* key) = 0;
+    virtual IMovementQueryPathFollowing* GetInterface(const uint8_t* key) = 0;
 };
 
 struct Wrapper
@@ -6122,7 +6122,7 @@ struct Actor
     virtual void SetObjectReference() = 0; virtual void MoveHavok() = 0; virtual void GetLinearVelocity() = 0; virtual void ApplyMovementDelta() = 0; virtual void SetActionComplete() = 0; virtual void SetMovementComplete() = 0; virtual void Disable() = 0; virtual void ResetInventory() = 0; virtual void GetCurrent3D() = 0; virtual void v179() = 0;
     virtual void v180() = 0; virtual void v181() = 0; virtual void v182() = 0; virtual void OnAddCellPerformQueueReference() = 0; virtual void DoMoveToHigh() = 0; virtual void TryMoveToMiddleLow() = 0; virtual void TryChangeSkyCellActorsProcessLevel() = 0; virtual void SetDisplayGeometry() = 0; virtual void TryUpdateActorLastSeenTime() = 0; virtual void SaveGameTest() = 0;
     virtual void GetSaveParentCell() = 0; virtual void SetParentCell() = 0; virtual void IsDead() = 0; virtual void ProcessInWater() = 0; virtual void ApplyCurrent() = 0; virtual void GetDecalGroup() = 0; virtual void InitDefaultWornImpl() = 0; virtual void HasKeywordHelper() = 0; virtual void PlayPickUpSound() = 0;
-    virtual float getCurrent() = 0;
+    virtual float GetHeading() = 0;
 
     uint8_t QLastGoalReached[0x18];
     NiRefObject counter;
@@ -6178,10 +6178,10 @@ void CombatChangePositionPathController_Update(CombatChangePositionPathControlle
     if (!node)
         return;
     Wrapper* wrapper = Actor_QMovementControllerNPC(node);
-    IMovementQueryPathFollowing* pquery = wrapper->iface->find(&IMovementQueryPathFollowing_TypeString);
+    IMovementQueryPathFollowing* pquery = wrapper->iface->GetInterface(&IMovementQueryPathFollowing_TypeString);
     if (!pquery)
         goto release;
-    if (!pquery->GetCurrentPathDirection(&pathTangent.point))
+    if (!pquery->getPoint(&pathTangent.point))
         goto release;
     if (pathTangent.point.x == 0.0f && pathTangent.point.y == 0.0f)
         goto release;
@@ -6191,7 +6191,7 @@ void CombatChangePositionPathController_Update(CombatChangePositionPathControlle
         if (controller->uiDirection)
             offv = _mm_xor_ps(offv, signv);
         float adjusted = NiPoint3_GetZAngleFromVector(&pathTangent.point) + _mm_cvtss_f32(offv);
-        float current = node->getCurrent();
+        float current = node->GetHeading();
         float value = GetAngleDelta_BGSProcedureActivate(current, adjusted);
 
         __m128 a = _mm_load_ss(&fCombatCoverChangePositionTurnSpeed_uValue_str);

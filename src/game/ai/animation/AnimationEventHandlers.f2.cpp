@@ -24,7 +24,7 @@ struct GlobalB
 struct ActorValueOwner
 {
     virtual void vf0();
-    virtual float GetValue(void* av) const;
+    virtual float GetActorValue(void* av) const;
 };
 
 struct Actor
@@ -80,7 +80,7 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
     if (ga->m40 == 0 && 0.0f == ga->m84)
     {
         AVHolder* avh = BSTSingletonImplicit_ActorValue_QInstance();
-        float av = arActor.mAVOwner.GetValue(avh->m68);
+        float av = arActor.mAVOwner.GetActorValue(avh->m68);
         BSTimer_SetGlobalTimeMultiplier(appTimer, av, 0);
 
         float fbowZoom = 0.0f;

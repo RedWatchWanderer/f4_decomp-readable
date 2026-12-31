@@ -2417,7 +2417,7 @@ public:
     virtual void unknown308();
     virtual void unknown310();
     virtual void unknown318();
-    virtual void OnMouseEvent(Args* args);
+    virtual bool OnMouseEvent(Args* args);
 };
 
 } }
@@ -2563,7 +2563,7 @@ struct Button
     virtual void unk308();
     virtual void unk310();
     virtual void unk318();
-    virtual void OnMouseEvent(Args& args);
+    virtual bool OnMouseEvent(Args& args);
 
     uint64_t unk08;
     uint64_t unk10;
@@ -2943,7 +2943,7 @@ struct Button
     virtual void vf69();
     virtual void vf70();
     virtual void vf71();
-    virtual void OnEvent(EventId*);
+    virtual bool OnEvent(EventId*);
 };
 
 void Scaleform_GFx_InteractiveObject_DoMouseDrag(void*, int);

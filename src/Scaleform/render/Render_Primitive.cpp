@@ -18,7 +18,9 @@
 #include "shared/RefCounted.h"
 #include "shared/TableEntry.h"
 #include "enums/Scaleform_Render.h"
+#include "types/Scaleform_Render_HAL.h"
 #include "types/Scaleform_Render_Image.h"
+#include "types/Scaleform_Render_MeshCacheConfig.h"
 #include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x142329510  Scaleform/kernel/sf_hash.h:933
@@ -1647,7 +1649,7 @@ public:
     virtual void Slot2();
 };
 
-// Global dispatch object: 13 slots so Slot12 sits at +0x60.
+// Global dispatch object: 13 slots so Free sits at +0x60.
 class MemoryHeap {
 public:
     virtual void Slot0();
@@ -2088,7 +2090,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 struct MeshProvider
@@ -2136,8 +2138,8 @@ ComplexMesh::~ComplexMesh()
         cur = (Object4*)((uint8_t*)cur - 0x8);
         cur2 = cur2 - 1;
     }
-    Scaleform_Memory_pGlobalHeap->vf12(this->m120);
-    Scaleform_Memory_pGlobalHeap->vf12(this->m108);
+    Scaleform_Memory_pGlobalHeap->Free(this->m120);
+    Scaleform_Memory_pGlobalHeap->Free(this->m108);
     Scaleform_ArrayDataBase_dtor_ComplexMesh(&this->mf0);
     if (this->m60 != 0)
     {
@@ -2979,8 +2981,7 @@ extern "C" Cls* Scaleform_Ptr_Scaleform_Render_Image_scalar_deleting_dtor(Cls* s
 {
     void* p = self->ptr;
     if (p != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*)>(vtbl[2])(p);
+        reinterpret_cast<Scaleform::Render::Image*>(p)->Release();
     }
     if (flags & 1) {
         operator_delete_BGSAIWorldLocation(self);
@@ -4685,7 +4686,7 @@ public:
     virtual void ReservedSlot33() = 0;
     virtual void ReservedSlot34() = 0;
     virtual void ReservedSlot35() = 0;
-    virtual uint64_t PushMask_BeginSubmit(uint64_t) = 0;
+    virtual void PushMask_BeginSubmit(uint64_t) = 0;
 };
 
 void Scaleform_Render_MaskPrimitive_EmitToHAL(uint64_t self, uint64_t arg2, uint64_t qp)
@@ -5635,7 +5636,6 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     unsigned int v1016;
     __int64 v1021;
     __int64 v1030;
-    __int64 v1031;
     __int64 v1036;
     __int64 v1045;
     __int64 v1046;
@@ -5684,8 +5684,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     v1016 = (unsigned int)((unsigned int)0);
     v1021 = (__int64)((HAL*)(v1010))->GetMeshCache();
     v1030 = (__int64)(v1021 + (__int64)8);
-    v1031 = (__int64)(*(__int64*)((char*)(v1021) + 8));
-    v1036 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1031) + 16)))((__int64)(v1030));
+    v1036 = (__int64)(__int64)(&((Scaleform::Render::MeshCacheConfig *)v1030)->GetParams());
     v1045 = (__int64)(v1036);
     LocalL:;
     if (v1016 == (unsigned int)(v1014)) {
@@ -6116,7 +6115,7 @@ public:
     virtual void Unk2B();
     virtual void Unk2C();
     virtual void Unk2D();
-    virtual void OnStateChanged(WatchedObject* object, bool primary);
+    virtual void PrepareCacheable(WatchedObject* object, bool primary);
 };
 
 class StateWatcher {
@@ -6146,28 +6145,24 @@ class WatchedOwner : public WatchedObject, public StateWatcher {
 // Tells target about the owner when the state is 0x15 (primary) or one of 2, 7, 13, 14.
 uint32_t StateWatcher::Scaleform_Render_BlendPrimitive_Prepare(void* unused, EventTarget** target) {
     if (state == 0x15) {
-        (*target)->OnStateChanged(static_cast<WatchedOwner*>(this), true);
+        (*target)->PrepareCacheable(static_cast<WatchedOwner*>(this), true);
     } else if (IsInValueSet2_7_13_14(state)) {
-        (*target)->OnStateChanged(static_cast<WatchedOwner*>(this), false);
+        (*target)->PrepareCacheable(static_cast<WatchedOwner*>(this), false);
     }
     return 0;
 }
 
 // @f4 0x14232dd00  Scaleform/render/Render_Primitive.cpp:1024
 namespace ns_Scaleform_Render_FilterPrimitive_Prepare {
-typedef uint64_t (*MemberCallback_1f)(uint64_t, uint64_t);
-typedef uint64_t (*MemberCallback_3c)(uint64_t, uint64_t, bool);
 
 uint32_t Scaleform_Render_FilterPrimitive_Prepare(uint64_t self, uint64_t arg2, uint64_t qp)
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(qp);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value181);
-    const uint64_t callResult311 = (*reinterpret_cast<const MemberCallback_1f*>(value241 + 0x250))(value181, self - 0x10);
+    const uint64_t callResult311 = reinterpret_cast<Scaleform::Render::HAL*>(value181)->shouldRenderFilters(reinterpret_cast<const Scaleform::Render::FilterPrimitive*>(self - 0x10));
     if (!(static_cast<uint8_t>(callResult311) == 0)) {
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(qp);
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-        const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value411);
-        (*reinterpret_cast<const MemberCallback_3c*>(value531 + 0x170))(value411, self - 0x10, value441 == 0);
+        reinterpret_cast<Scaleform::Render::HAL*>(value411)->PrepareCacheable(reinterpret_cast<Scaleform::Render::CacheablePrimitive*>(self - 0x10), value441 == 0);
     }
     return 0;
 }

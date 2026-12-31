@@ -144,7 +144,7 @@ public:
     virtual void UnregisterForLogEvent() = 0;
     virtual void RegisterForStatsEvent() = 0;
     virtual void UnregisterForStatsEvent() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -218,7 +218,7 @@ void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* apVM, 
         }
     } else {
         CachedErrorMessageString message(str_Cannot_add_an_inventory_filter_to_an_unb);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_AddInventoryEventFilter
@@ -545,7 +545,7 @@ public:
     virtual void UnregisterForLogEvent() = 0;
     virtual void RegisterForStatsEvent() = 0;
     virtual void UnregisterForStatsEvent() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -638,7 +638,7 @@ bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
     return result;
 }
@@ -768,7 +768,7 @@ public:
     virtual void UnregisterForLogEvent() = 0;
     virtual void RegisterForStatsEvent() = 0;
     virtual void UnregisterForStatsEvent() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -847,14 +847,14 @@ void GameScript_mem_ScriptObject_RegisterForCustomEvent(IVirtualMachine* apVM, u
                 char buffer[0x400];
                 FormatTextBuffer(buffer, sizeof(buffer), str_s_cannot_register_for_s_events_because_i, objName, BSFixedString_QString(arg2));
                 CachedErrorMessageBuffer message(buffer);
-                apVM->ReportError(&message, auiStackID, 2);
+                apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
             }
         } else {
             BSScript_IVirtualMachine_PostErrorToLogger_char_53(apVM, str_Cannot_register_for_a_custom_event_on_an, auiStackID, 2);
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_2);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForCustomEvent
@@ -874,7 +874,7 @@ struct IObjectHandlePolicy {
     virtual void slot_04();
     virtual void slot_05();
     virtual void slot_06();
-    virtual uint64_t GetHandle(uint32_t type, const FormObject* object);
+    virtual uint64_t GetHandleForObject(uint32_t type, const FormObject* object);
 };
 
 struct HandleSource {
@@ -954,7 +954,7 @@ struct IVirtualMachine {
     virtual void later_05();
     virtual void later_06();
     virtual void later_07();
-    virtual void ReportError(ErrorMessage* message, uint32_t stackId, int severity);
+    virtual void PostCachedErrorToLogger(ErrorMessage* message, uint32_t stackId, int severity);
 };
 
 struct ScriptObject {
@@ -1008,8 +1008,8 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain(IVirtualMachine* ap
     if (BSScript_Object_GetHandle(apSelf) != BSScript_Object_pHandlePolicy->EmptyHandle()) {
         if (GameScript_CheckDetectionLOSValid(arg1, arg2, apVM, auiStackID)) {
             IObjectHandlePolicy* policy = apVM->GetObjectHandlePolicy();
-            uint64_t viewerHandle = policy->GetHandle(arg1->formType, arg1);
-            uint64_t targetHandle = policy->GetHandle(arg2->formType, arg2);
+            uint64_t viewerHandle = policy->GetHandleForObject(arg1->formType, arg1);
+            uint64_t targetHandle = policy->GetHandleForObject(arg2->formType, arg2);
             ScriptObjectRef reference(apSelf);
             GameScript_LOSEventHandler_RegisterForDetectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &reference.object, viewerHandle, targetHandle);
         }
@@ -1019,7 +1019,7 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain(IVirtualMachine* ap
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = &str_Cannot_register_unbound_script_to_receiv_3;
         BSFixedString_ctor(message.name);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         BSFixedString_dtor(message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -1041,7 +1041,7 @@ struct IObjectHandlePolicy {
     virtual void slot_04();
     virtual void slot_05();
     virtual void slot_06();
-    virtual uint64_t GetHandle(uint32_t type, const FormObject* object);
+    virtual uint64_t GetHandleForObject(uint32_t type, const FormObject* object);
 };
 
 struct HandleSource {
@@ -1121,7 +1121,7 @@ struct IVirtualMachine {
     virtual void later_05();
     virtual void later_06();
     virtual void later_07();
-    virtual void ReportError(ErrorMessage* message, uint32_t stackId, int severity);
+    virtual void PostCachedErrorToLogger(ErrorMessage* message, uint32_t stackId, int severity);
 };
 
 struct ScriptObject {
@@ -1175,8 +1175,8 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost(IVirtualMachine* ap
     if (BSScript_Object_GetHandle(apSelf) != BSScript_Object_pHandlePolicy->EmptyHandle()) {
         if (GameScript_CheckDetectionLOSValid(arg1, arg2, apVM, auiStackID)) {
             IObjectHandlePolicy* policy = apVM->GetObjectHandlePolicy();
-            uint64_t viewerHandle = policy->GetHandle(arg1->formType, arg1);
-            uint64_t targetHandle = policy->GetHandle(arg2->formType, arg2);
+            uint64_t viewerHandle = policy->GetHandleForObject(arg1->formType, arg1);
+            uint64_t targetHandle = policy->GetHandleForObject(arg2->formType, arg2);
             ScriptObjectRef reference(apSelf);
             GameScript_LOSEventHandler_RegisterForDetectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &reference.object, viewerHandle, targetHandle);
         }
@@ -1186,7 +1186,7 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost(IVirtualMachine* ap
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.text = &str_Cannot_register_unbound_script_to_receiv_3;
         BSFixedString_ctor(message.name);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         BSFixedString_dtor(message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -1261,7 +1261,7 @@ public:
     virtual void IsHandleObjectAvailable() = 0;
     virtual void ShouldAttemptToCleanHandle() = 0;
     virtual void EmptyHandle() = 0;
-    virtual Unknown_Handle* GetHandle(uint32_t formType, const Unknown_Form* form) = 0;
+    virtual Unknown_Handle* GetHandleForObject(uint32_t formType, const Unknown_Form* form) = 0;
 };
 
 class IVirtualMachine
@@ -1327,7 +1327,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -1398,8 +1398,8 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM,
         if (arg1) {
             if (arg2) {
                 Unknown_TypeTable* table = apVM->GetObjectHandlePolicy();
-                Unknown_Handle* firstHandle = table->GetHandle(arg1->formType, arg1);
-                Unknown_Handle* secondHandle = table->GetHandle(arg2->formType, arg2);
+                Unknown_Handle* firstHandle = table->GetHandleForObject(arg1->formType, arg1);
+                Unknown_Handle* secondHandle = table->GetHandleForObject(arg2->formType, arg2);
                 Unknown_Ref ref(apSelf);
                 GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstHandle, arg3, secondHandle, arg4);
             } else {
@@ -1410,7 +1410,7 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM,
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_3);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDirectLOSGain
@@ -1481,7 +1481,7 @@ public:
     virtual void IsHandleObjectAvailable() = 0;
     virtual void ShouldAttemptToCleanHandle() = 0;
     virtual void Unk06() = 0;
-    virtual Unknown_Info* GetInfo(uint32_t formType, Unknown_Form* form) = 0;
+    virtual Unknown_Info* GetHandleForObject(uint32_t formType, Unknown_Form* form) = 0;
 };
 
 class IVirtualMachine
@@ -1547,7 +1547,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -1616,8 +1616,8 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM,
         if (arg1) {
             if (arg2) {
                 IObjectHandlePolicy* registry = apVM->GetObjectHandlePolicy();
-                Unknown_Info* firstInfo = registry->GetInfo(arg1->formType, arg1);
-                Unknown_Info* secondInfo = registry->GetInfo(arg2->formType, arg2);
+                Unknown_Info* firstInfo = registry->GetHandleForObject(arg1->formType, arg1);
+                Unknown_Info* secondInfo = registry->GetHandleForObject(arg2->formType, arg2);
                 Unknown_Ref ref(apSelf);
                 GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstInfo, arg3, secondInfo, arg4);
             } else {
@@ -1628,7 +1628,7 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM,
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_3);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDirectLOSLost
@@ -1741,7 +1741,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -1791,7 +1791,7 @@ public:
     virtual void Unk03() = 0;
     virtual void Unk04() = 0;
     virtual void Unk05() = 0;
-    virtual Unknown_Type* GetType() = 0;
+    virtual Unknown_Type* EmptyHandle() = 0;
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -1806,9 +1806,9 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_72(IVirtualMachine* vm, con
 
 void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
 {
-    Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
+    Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
-        Unknown_Type* fallback = apVM->GetObjectHandlePolicy()->GetType();
+        Unknown_Type* fallback = apVM->GetObjectHandlePolicy()->EmptyHandle();
         Unknown_Type* firstType = arg1 ? BSScript_Object_GetHandle(arg1) : fallback;
         Unknown_Type* secondType = arg2 ? BSScript_Object_GetHandle(arg2) : fallback;
         Unknown* rdistanceEventHandler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
@@ -1828,7 +1828,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachin
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_4);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent
@@ -1942,7 +1942,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -1992,7 +1992,7 @@ public:
     virtual void IsHandleLoaded() = 0;
     virtual void IsHandleObjectAvailable() = 0;
     virtual void ShouldAttemptToCleanHandle() = 0;
-    virtual Unknown_Type* GetType() = 0;
+    virtual Unknown_Type* EmptyHandle() = 0;
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -2007,9 +2007,9 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_75(IVirtualMachine* vm, con
 
 void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
 {
-    Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
+    Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
-        Unknown_Type* fallback = apVM->GetObjectHandlePolicy()->GetType();
+        Unknown_Type* fallback = apVM->GetObjectHandlePolicy()->EmptyHandle();
         Unknown_Type* first = arg1 ? BSScript_Object_GetHandle(arg1) : fallback;
         Unknown_Type* second = arg2 ? BSScript_Object_GetHandle(arg2) : fallback;
         Unknown* rdistanceEventHandler = BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
@@ -2029,7 +2029,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMac
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent
@@ -2217,7 +2217,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -2307,7 +2307,7 @@ void mem_ScriptObject_RegisterForHitEvent(BSScript::IVirtualMachine* apVM, unsig
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot register unbound script to receive hit events"), auiStackID,
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot register unbound script to receive hit events"), auiStackID,
                         BSScript::ErrorLogger::kError);
     }
 }
@@ -2420,7 +2420,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -2487,7 +2487,7 @@ void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(IVirtualMachine* apVM
         GameScript_MenuEventHandler_RegisterForLooksMenuEvent(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, &ref);
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_5);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForLooksMenuEvent
@@ -2614,7 +2614,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -2689,11 +2689,11 @@ void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(IVirtualMachine* 
             char buffer[1024];
             FormatTextBuffer(buffer, sizeof(buffer), "\"%s\" is not a valid menu name.", BSFixedString_QString(arg1));
             CachedErrorMessageText message(buffer);
-            apVM->ReportError(&message, auiStackID, 2);
+            apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_5);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent
@@ -2805,7 +2805,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -2872,7 +2872,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerSleep(IVirtualMachine* apVM, u
         GameScript_SleepEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler, &ref);
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_7);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerSleep
@@ -2985,7 +2985,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -3052,7 +3052,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(IVirtualMachine* apVM
         GameScript_TeleportEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, &ref);
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_8);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerTeleport
@@ -3164,7 +3164,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -3231,7 +3231,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerWait(IVirtualMachine* apVM, ui
         GameScript_WaitEventHandler_RegisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, &ref);
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_9);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerWait
@@ -3414,7 +3414,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
 
     template <class T> void PostErrorToLogger(const T& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity) const;
 };
@@ -3447,7 +3447,7 @@ bool mem_ScriptObject_RegisterForRemoteEvent(BSScript::IVirtualMachine* apVM, un
                 arg1->CastToString(objBuffer, 1024, false);
                 char errorBuffer[1024];
                 FormatTextBuffer(errorBuffer, 1024, str_s_does_not_receive_s_events_registration, objBuffer, arg2.QString());
-                apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(errorBuffer), auiStackID, BSScript::ErrorLogger::kError);
+                apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(errorBuffer), auiStackID, BSScript::ErrorLogger::kError);
             }
         }
         else
@@ -3457,7 +3457,7 @@ bool mem_ScriptObject_RegisterForRemoteEvent(BSScript::IVirtualMachine* apVM, un
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_register_unbound_script_to_receiv_10), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_register_unbound_script_to_receiv_10), auiStackID, BSScript::ErrorLogger::kError);
     }
     return bResult;
 }
@@ -3588,7 +3588,7 @@ public:
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
     virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
-    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t severity) = 0;
+    virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
 // A reference-counted object; the class is not identified yet.
@@ -3637,7 +3637,7 @@ public:
     virtual void IsHandleLoaded() = 0;
     virtual void IsHandleObjectAvailable() = 0;
     virtual void ShouldAttemptToCleanHandle() = 0;
-    virtual Unknown_Type* EmptyHandle() = 0;
+    virtual Unknown_Type* GetType() = 0;
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -3648,7 +3648,7 @@ bool GameScript_TrackedStatsEventHandler_RegisterObjForEvent(Unknown* handler, U
 
 void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1, uint32_t arg2)
 {
-    Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
+    Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
         bool failed;
         {
@@ -3658,7 +3658,7 @@ void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* a
         if (failed) {
             Unknown_Arg* captured = arg1;
             CachedErrorMessageLambda message(&captured);
-            apVM->PostCachedErrorToLogger(&message, 2);
+            apVM->ReportErrorNoStack(&message, 2);
         }
     } else {
         CachedErrorMessageString message(str_Cannot_register_unbound_script_to_receiv_11);
@@ -4096,7 +4096,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -4163,7 +4163,7 @@ void GameScript_mem_ScriptObject_StartTimer(IVirtualMachine* apVM, uint32_t auiS
         GameScript_TimerEventHandler_StartTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, arg1, arg2, &ref);
     } else {
         CachedErrorMessageString message("Unbound scripts cannot start timers");
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_StartTimer
@@ -4825,7 +4825,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -4873,7 +4873,7 @@ public:
     virtual void IsHandleLoaded() = 0;
     virtual void IsHandleObjectAvailable() = 0;
     virtual void ShouldAttemptToCleanHandle() = 0;
-    virtual Unknown_Type* GetType() = 0;
+    virtual Unknown_Type* EmptyHandle() = 0;
 };
 
 class Unknown_Form;
@@ -4899,7 +4899,7 @@ void GameScript_mem_ScriptObject_UnregisterForHitEvent(IVirtualMachine* apVM, ui
                    int32_t arg5, int32_t arg6, int32_t arg7, int32_t arg8, bool arg9)
 {
     if (form) {
-        Unknown_Type* otherType = arg2 ? BSScript_Object_GetHandle(arg2) : apVM->GetObjectHandlePolicy()->GetType();
+        Unknown_Type* otherType = arg2 ? BSScript_Object_GetHandle(arg2) : apVM->GetObjectHandlePolicy()->EmptyHandle();
         uint32_t state4 = ToState(arg8);
         uint32_t state3 = ToState(arg7);
         uint32_t state2 = ToState(arg6);
@@ -4909,7 +4909,7 @@ void GameScript_mem_ScriptObject_UnregisterForHitEvent(IVirtualMachine* apVM, ui
         GameScript_CombatEventHandler_UnregisterForHitEvent(handler, &ref, BSScript_Object_GetHandle(form), otherType, arg3, arg4, state1, state2, state3, state4, arg9);
     } else {
         CachedErrorMessageString message(str_Cannot_unregister_for_a_hit_event_from_a);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForHitEvent
@@ -5023,7 +5023,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -5073,7 +5073,7 @@ public:
     virtual void IsHandleLoaded() = 0;
     virtual void IsHandleObjectAvailable() = 0;
     virtual void ShouldAttemptToCleanHandle() = 0;
-    virtual Unknown_Type* GetType() = 0;
+    virtual Unknown_Type* EmptyHandle() = 0;
 };
 
 
@@ -5088,14 +5088,14 @@ void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(IVirtualMach
         if (arg2) {
             baseType = BSScript_Object_GetHandle(arg2);
         } else {
-            baseType = apVM->GetObjectHandlePolicy()->GetType();
+            baseType = apVM->GetObjectHandlePolicy()->EmptyHandle();
         }
         Unknown_Ref ref(apSelf);
         Unknown* handler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
         GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent(handler, &ref, BSScript_Object_GetHandle(typeObject), baseType, arg3, arg4);
     } else {
         CachedErrorMessageString message(str_Cannot_unregister_for_a_magic_effect_app);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent
@@ -5691,7 +5691,7 @@ public:
     virtual void Unk39() = 0;
     virtual void Unk3A() = 0;
     virtual void Unk3B() = 0;
-    virtual void ReportError(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
+    virtual void PostCachedErrorToLogger(CachedErrorMessageBase* message, uint32_t stackID, uint32_t severity) = 0;
     virtual void ReportErrorNoStack(CachedErrorMessageBase* message, uint32_t severity) = 0;
 };
 
@@ -5741,7 +5741,7 @@ void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(IVirtualMachine* apVM,
         apVM->RemoveEventRelay(type, arg2, &ref);
     } else {
         CachedErrorMessageString message(str_Cannot_unregister_for_an_event_from_a_No);
-        apVM->ReportError(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
     }
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForRemoteEvent

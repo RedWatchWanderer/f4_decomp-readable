@@ -113,7 +113,7 @@ public:
     virtual void getName() = 0;
     virtual void callDestructors() = 0;
     virtual void getImportsExports() = 0;
-    virtual void* getContentsWithRegistry(const char* className, const hkTypeInfoRegistry* reg) const = 0;
+    virtual void* getContentsPointer(const char* className, const hkTypeInfoRegistry* reg) const = 0;
 };
 
 namespace hkSerializeUtil {
@@ -146,7 +146,7 @@ void* Obj::hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReade
     if (!res) {
         return 0;
     }
-    void* obj = res->getContentsWithRegistry(expectedClass->getName(), reg);
+    void* obj = res->getContentsPointer(expectedClass->getName(), reg);
     if (obj) {
         m_resources.pushBack(res);
     }

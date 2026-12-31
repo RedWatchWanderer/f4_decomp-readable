@@ -45,7 +45,7 @@ void BGSPackageDataList_dtor(void)
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void InitItem(uint64_t) = 0;
 };
 
 void BGSPackageDataList_InitItems(uint64_t self, uint64_t apOwner)
@@ -59,7 +59,7 @@ void BGSPackageDataList_InitItems(uint64_t self, uint64_t apOwner)
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value381);
-            reinterpret_cast<DispatchInterface_2d*>(value381)->Invoke(apOwner);
+            reinterpret_cast<DispatchInterface_2d*>(value381)->InitItem(apOwner);
             const uint16_t value481 = *reinterpret_cast<const uint16_t*>(self + 0x10);
             loopValue1 = (loopValue1 + 1);
             if (loopValue1 < static_cast<uint32_t>(value481)) {

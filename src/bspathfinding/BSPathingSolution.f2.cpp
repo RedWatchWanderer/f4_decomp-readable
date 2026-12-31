@@ -665,7 +665,7 @@ public:
     virtual void QValid();
     virtual void QAttached();
     virtual void QLoaded();
-    virtual bool IsCompatible(const PathSpaceRef& other) const;
+    virtual bool IsInSameSpace(const PathSpaceRef& other) const;
 };
 
 struct PathSpaceRef {
@@ -719,7 +719,7 @@ bool BSPathingSolution::BSPathingSolution_ComputeDistanceFromPathAndGoal(const B
     if (GetLocations().size != 0) {
         BSPathingCell* space = arLocation.BSPathingLocation_GetCell().object;
         const PathSpaceRef& other = GetLocations().GetData()->BSPathingLocation_GetCell();
-        if (space->IsCompatible(other)) {
+        if (space->IsInSameSpace(other)) {
             float fprojectedPointParameter = real_7f7fffff;
             BSPathingSolution_FindClosestPointOnPathImpl(FindClosestPointFunctor, arLocation, 0.0f, &fprojectedPointParameter, arRetInfo);
             float dx = arRetInfo.x - arLocation.x;

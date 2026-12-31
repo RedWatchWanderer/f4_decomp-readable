@@ -49,7 +49,7 @@ public:
   public:
     virtual ~ICustomMetric();
     virtual void initialize();
-    virtual void beforeBake();
+    virtual void onBake();
   };
   char m_config[80];
   ICustomMetric *m_cstMetric;
@@ -61,7 +61,7 @@ public:
 // src: PC_PDB_2019 0x1419efa80
 void hkgpCgoInternal::bake() {
   if (m_cstMetric)
-    m_cstMetric->beforeBake();
+    m_cstMetric->onBake();
   hkPointerMap<hkUlong, hkUlong> vertices;
   vertices.reserve(m_geometry->m_vertices.getSize());
   hkArray<hkVector4f> positions;

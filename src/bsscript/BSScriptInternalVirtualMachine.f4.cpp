@@ -562,7 +562,7 @@ struct LockGuard {
 struct LinkerProcessor {
     virtual void vf0();
     virtual void vf8();
-    virtual void vf10(void* arg);
+    virtual void SetLoader(void* arg);
 };
 
 struct VirtualMachine {
@@ -573,7 +573,7 @@ struct VirtualMachine {
 
 void BSScript_Internal_VirtualMachine_SetLoader(VirtualMachine* self, void* apNewLoader) {
     LockGuard guard(&self->lock);
-    self->sub_c8.vf10(apNewLoader);
+    self->sub_c8.SetLoader(apNewLoader);
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetLoader
 
@@ -5582,13 +5582,13 @@ namespace BSScript
     {
         virtual ~IObjectHandlePolicy();
         // Whether the handle refers to an object of the given type id (name guessed).
-        virtual bool HandleMatchesType(uint32_t auiTypeID, unsigned __int64 auiHandle) const = 0;
+        virtual bool HandleIsType(uint32_t auiTypeID, unsigned __int64 auiHandle) const = 0;
         virtual void UnknownVirtual10() = 0;   // slots 2-5: not used here
         virtual void UnknownVirtual18() = 0;
         virtual void UnknownVirtual20() = 0;
         virtual void UnknownVirtual28() = 0;
         // The handle value that refers to no object (name guessed).
-        virtual unsigned __int64 GetNullHandle() const = 0;
+        virtual unsigned __int64 EmptyHandle() const = 0;
     };
 
     class IVirtualMachine : public BSIntrusiveRefCounted
@@ -5652,7 +5652,7 @@ bool BSScript::Internal::VirtualMachine::TypeCanBeBound(const BSFixedString& asO
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(22), false, 0, 0);
     bool bCanBind = false;
-    if (auiCObjHandle != rkHandlePolicy.GetNullHandle())
+    if (auiCObjHandle != rkHandlePolicy.EmptyHandle())
     {
         BSTSmartPointer<ObjectTypeInfo> pobjType;
         if (GetScriptObjectType(asObjType, pobjType) && pobjType)
@@ -5664,7 +5664,7 @@ bool BSScript::Internal::VirtualMachine::TypeCanBeBound(const BSFixedString& asO
                 if (GetTypeIDForType(pobjType->sName, uitypeID))
                 {
                     bFound = true;
-                    bCanBind = rkHandlePolicy.HandleMatchesType(uitypeID, auiCObjHandle);
+                    bCanBind = rkHandlePolicy.HandleIsType(uitypeID, auiCObjHandle);
                 }
                 pobjType = pobjType->pParentTypeInfo;
             }
@@ -9282,7 +9282,7 @@ struct FuncArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 struct ProfilePolicy {
   virtual ~ProfilePolicy();
-  virtual void Queue(unsigned stackID, unsigned frames,
+  virtual void StackFramePushQueued(unsigned stackID, unsigned frames,
                      const BSTSmartPointer<IFuncCallQuery> &query);
 };
 class VirtualMachine {
@@ -9303,7 +9303,7 @@ public:
 bool VirtualMachine::QueueFunctionCall(
     Stack *apStack, const BSTSmartPointer<IFuncCallQuery> &akQuery) {
   if (pProfilePolicy)
-    pProfilePolicy->Queue(apStack->uiStackID, apStack->uiFrames, akQuery);
+    pProfilePolicy->StackFramePushQueued(apStack->uiStackID, apStack->uiFrames, akQuery);
   MemoryContext context(18);
   bool result;
   {
@@ -9427,7 +9427,7 @@ struct ProfilePolicy {
   virtual ~ProfilePolicy();
   virtual void Enter();
   virtual void Exit();
-  virtual void QueueReturn(unsigned, unsigned, const void *, const void *,
+  virtual void StackFramePopQueued(unsigned, unsigned, const void *, const void *,
                            const void *, const void *);
   virtual void Queue(unsigned stackID, unsigned frames,
                      const BSTSmartPointer<IFuncCallQuery> &query);
@@ -9456,7 +9456,7 @@ bool VirtualMachine::QueueReturn(Stack *apStack) {
       function.ptr->IncRef();
     }
     unsigned frames = apStack->uiFrames, stackID = apStack->uiStackID;
-    pProfilePolicy->QueueReturn(
+    pProfilePolicy->StackFramePopQueued(
         stackID, frames - 1, &frame->self, function.ptr->GetObjectTypeName(),
         function.ptr->GetStateName(), function.ptr->GetName());
   }

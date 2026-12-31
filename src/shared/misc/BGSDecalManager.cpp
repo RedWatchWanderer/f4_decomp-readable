@@ -1255,7 +1255,7 @@ struct NiRefObject
 {
     virtual void vf0();
     int m_uiRefCount;
-    virtual void* vf1();
+    virtual void DeleteThis();
 };
 
 __declspec(noalias) void* BGSDecalManager_RemoveDecal_NiPointer(void*, void*, int);
@@ -1267,7 +1267,7 @@ static __forceinline void Help_1(NiRefObject*& tmp)
     {
         if ((_InterlockedDecrement((long*)&tmp->m_uiRefCount)) == 0)
         {
-            tmp->vf1();
+            tmp->DeleteThis();
         }
     }
 }
@@ -1564,7 +1564,7 @@ struct VObject4 {
 struct VObject5 {
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void TryPush(__int64);
+    virtual bool TryPush(__int64);
 };
 struct VObject6 {
     virtual void Unk_00();
@@ -1572,7 +1572,7 @@ struct VObject6 {
 };
 struct VObject7 {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
@@ -1665,7 +1665,7 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
         interlockedDecrement3 = _InterlockedDecrement((long*)ptr12);
         if (interlockedDecrement3 == 0) {
             *(__int64*)ptr7;
-            ((VObject7*)ptr7)->Unk_01();
+            ((VObject7*)ptr7)->DeleteThis();
         }
     }
 }
@@ -2248,12 +2248,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_3c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void BGSDecalEmitter_dtor(uint64_t self)
@@ -3486,7 +3486,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Add(void* setting) = 0;
+    virtual void Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INIPrefSettingCollection_pCollection;
@@ -3522,7 +3522,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Add(void* setting) = 0;
+    virtual void Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INIPrefSettingCollection_pCollection;
@@ -4591,7 +4591,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     volatile long count;        // 0x08
 };
 
@@ -4606,14 +4606,14 @@ struct RefPtr
         {
             value = 0;
             if (_InterlockedDecrement(&old->count) == 0)
-                old->Destroy();
+                old->DeleteThis();
         }
     }
     ~RefPtr() throw()
     {
         NiRefObject* old = value;
         if (old && _InterlockedDecrement(&old->count) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
 };
 

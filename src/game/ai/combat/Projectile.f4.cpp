@@ -6128,7 +6128,7 @@ public:
     virtual void ApplyMovementDelta();
     virtual void SetActionComplete();
     virtual void SetMovementComplete();
-    virtual void InitHavok();   // +0x580
+    virtual void Disable();   // +0x580
     virtual void ResetInventory();
     virtual void GetCurrent3D();
     virtual void Unk0b3();
@@ -6273,7 +6273,7 @@ TESBoundObject* Projectile::HandleAmmoRefLaunch(const ProjectileLaunchData& arDa
                     spDroppedRefr = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pammoRef->RemoveItem(removeData), spDroppedRefr);
                     if (spDroppedRefr) {
-                        spDroppedRefr->InitHavok();
+                        spDroppedRefr->Disable();
                         pParticles = new BSMagicShaderParticles();
                         pParticles->bEnabled = false;
                     }

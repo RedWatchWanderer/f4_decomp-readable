@@ -3695,7 +3695,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hknpAllHitsCollector_operator_delete(void* p)
@@ -3704,7 +3704,7 @@ void hknpAllHitsCollector_operator_delete(void* p)
         return;
     ThreadPoolState* state = (ThreadPoolState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* pool = (hkMemoryAllocator*)state->unk58;
-    pool->unk10(p, 0x3f0);
+    pool->blockFree(p, 0x3f0);
 }
 }   // namespace ns_hknpAllHitsCollector_operator_delete
 
@@ -3715,7 +3715,7 @@ class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* block, int32_t bytes);
+    virtual void blockFree(void* block, int32_t bytes);
 };
 
 // The per-thread set of heaps; only the general heap is used here.
@@ -3741,7 +3741,7 @@ void hknpBSCustomCollisionFilter_operator_delete(void* p, uint64_t nbytes)
     SizedObject* object = static_cast<SizedObject*>(p);
     int32_t size = static_cast<int32_t>((object->memSize == 0xffff) ? nbytes : object->memSize);
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    router->heap->unk10(p, size);
+    router->heap->blockFree(p, size);
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_operator_delete
 
@@ -3752,7 +3752,7 @@ class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* block, int32_t bytes);
+    virtual void blockFree(void* block, int32_t bytes);
 };
 
 // The per-thread set of heaps; only the general heap is used here.
@@ -3778,7 +3778,7 @@ void hknpCollisionFilter_operator_delete(void* p, uint64_t nbytes)
     SizedObject* object = static_cast<SizedObject*>(p);
     int32_t size = static_cast<int32_t>((object->memSize == 0xffff) ? nbytes : object->memSize);
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    router->heap->unk10(p, size);
+    router->heap->blockFree(p, size);
 }
 }   // namespace ns_hknpCollisionFilter_operator_delete
 
@@ -3800,7 +3800,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hknpFlippedGetClosestPointsQueryCollector_operator_delete(void* p)
@@ -3810,7 +3810,7 @@ void hknpFlippedGetClosestPointsQueryCollector_operator_delete(void* p)
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_operator_delete
@@ -3969,7 +3969,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -3984,7 +3984,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -3999,7 +3999,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -4013,7 +4013,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x18 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -4034,7 +4034,7 @@ struct hkMemoryAllocator
 {
     virtual void Unk00();
     virtual void Unk01();
-    virtual void BlockFree(void* p, int numBytes);
+    virtual void blockFree(void* p, int numBytes);
 };
 
 struct MemoryRouter
@@ -4055,7 +4055,7 @@ hknpFlippedGetClosestPointsQueryCollector* hknpFlippedGetClosestPointsQueryColle
     if (flags & 1)
     {
         MemoryRouter* router = (MemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        router->heap->BlockFree(object, 0x30);
+        router->heap->blockFree(object, 0x30);
     }
 
     return object;
@@ -6190,13 +6190,13 @@ struct hknpCollisionQueryCollector
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void getHits();
 };
 
 
 void hknpFlippedGetClosestPointsQueryCollector_getHits(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf6();
+    apArg1->m_childCollector->getHits();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getHits
 
@@ -6302,13 +6302,13 @@ struct hknpCollisionQueryCollector
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual int getNumHits();
 };
 
 
 void hknpFlippedGetClosestPointsQueryCollector_getNumHits(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf5();
+    apArg1->m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits
 
@@ -6700,13 +6700,13 @@ struct hknpCollisionQueryCollector
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual bool hasHit();
 };
 
 
 void hknpFlippedGetClosestPointsQueryCollector_hasHit(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf4();
+    apArg1->m_childCollector->hasHit();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_hasHit
 
@@ -6754,13 +6754,13 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void reset();
 };
 
 
 void hknpFlippedGetClosestPointsQueryCollector_reset(hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf2();
+    apArg1->m_childCollector->reset();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_reset
 

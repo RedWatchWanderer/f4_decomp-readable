@@ -2897,7 +2897,7 @@ public:
 	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
-	virtual bool CheckAim(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
+	virtual bool vf07(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
 
 	bool QFlag(uint32_t n) const { return (Flags >> n) & 1; }
 
@@ -3026,7 +3026,7 @@ void CombatBehaviorChangeCoverStance::Enter()
 			if (spattacker.pPointer->GetStanceHeight(ActorStance(eNewStance, false, bdirection)) > 0.0f
 				&& CombatCoverUtilities::CheckCoverAngle(pContext->pCoverLocation->kEdge, pContext->pCoverLocation->kLocation, kTargetLocation, eNewStance != ACTOR_STANCE_3, !bdirection, 0.0f)
 				&& ((eNewStance == pContext->pCoverLocation->eStance && bdirection != pContext->pCoverLocation->QFlag(3))
-					|| paimController->CheckAim(ActorStance(eNewStance, true, bdirection), pContext->pCoverLocation->kLocation))
+					|| paimController->vf07(ActorStance(eNewStance, true, bdirection), pContext->pCoverLocation->kLocation))
 				&& eNewStance != ACTOR_STANCE_6)
 			{
 				CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover()->ChangeCoverStance(eNewStance, bdirection);

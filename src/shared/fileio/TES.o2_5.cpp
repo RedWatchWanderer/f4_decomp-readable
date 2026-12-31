@@ -451,7 +451,7 @@ extern "C" {
 
 struct Coll {
     virtual void v0() = 0;
-    virtual void __fastcall Add(void* setting) = 0;
+    virtual void Add(void* setting) = 0;
 };
 
 extern "C" Coll* SettingT_INISettingCollection_pCollection;

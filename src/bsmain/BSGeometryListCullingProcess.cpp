@@ -325,7 +325,7 @@ public:
     virtual void Unknown42();
     virtual void StartGroupingAlphas(void* group, uint8_t flags);
     virtual void StopGroupingAlphas();
-    virtual void RegisterObject(void* item);
+    virtual bool RegisterObject(void* item);
 };
 
 // Items with groups laid over them: group g spans items groupBegin[g] to groupEnd[g]. Each list is a BSTArray.

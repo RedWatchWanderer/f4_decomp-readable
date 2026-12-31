@@ -316,7 +316,7 @@ public:
     virtual void GetActionQueue();
     virtual void GetAnimationSequencer();
     virtual BGSActionData* Clone() const;
-    virtual bool Process();
+    virtual bool DoIt();
 };
 
 class TESActionData : public BGSActionData {};
@@ -367,7 +367,7 @@ bool MountInteraction::EndInteractionImpl(TESActionData& arActionData, bool abIn
             spmountGraphManager->RemoveDependentManager(spmyGraphManager, CopyOnMountChannelA);
             CopyOnMountChannelA.clear();
         }
-        bResult = arActionData.Process();
+        bResult = arActionData.DoIt();
         spmount->QMovementControllerNPC()->SetAIDriven();
         spactor->SetLooking(spmount->GetLooking());
         if (abInstant || !bResult) {

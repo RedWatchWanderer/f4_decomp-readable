@@ -35,7 +35,7 @@ namespace ArrayOfTuplesImplementation {
 class TupleArrayAccess {
 public:
     virtual void* First() = 0;
-    virtual void* GetArray() = 0;
+    virtual void* getType() = 0;
 };
 
 // Header of a tuple array: the element store is kept at +8.  src: RTTI
@@ -54,7 +54,7 @@ private:
 };
 
 void* View::GetStorage() {
-    TupleArray* const array = static_cast<TupleArray*>(access->GetArray());
+    TupleArray* const array = static_cast<TupleArray*>(access->getType());
     return array->storage;
 }
 
@@ -1207,7 +1207,7 @@ public:
     virtual void getWorld();
     virtual const char* getName() const;
     virtual void getVersion();
-    virtual hkDataClassImpl* getSuperClass() const;
+    virtual hkDataClassImpl* getParent() const;
 };
 struct ObjectTracker
 {
@@ -1251,7 +1251,7 @@ hkBool hkDataClassDict::isSuperClass(const hkDataClassImpl* k) const
         {
             return true;
         }
-        c = c->getSuperClass();
+        c = c->getParent();
     }
     return false;
 }
@@ -4278,7 +4278,7 @@ void ArrayOfTuplesImplementation_View_setAll_uchar(View* container, const unsign
 }   // namespace ns_ArrayOfTuplesImplementation_View_setAll_uchar
 
 // @f4 0x1417d7210  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1722
-// src: reasoned (the backing array: Set in slot 18)
+// src: reasoned (the backing array: setInt in slot 18)
 class Backing
 {
 public:
@@ -4300,7 +4300,7 @@ public:
     virtual void Unk15();
     virtual void Unk16();
     virtual void Unk17();
-    virtual void Set(int32_t index, int32_t value); // slot 18
+    virtual void setInt(int32_t index, int32_t value); // slot 18
 };
 
 // src: reasoned
@@ -4325,7 +4325,7 @@ void ArrayOfTuplesView::ArrayOfTuplesImplementation_View_setAll_hkDataObjectDict
 {
     for (int32_t i = 0; i < count; ++i)
     {
-        impl->backing->Set(start + i, values[i]);
+        impl->backing->setInt(start + i, values[i]);
     }
 }
 
@@ -4351,7 +4351,7 @@ public:
     virtual void asString();
     virtual void setString();
     virtual void asReal();
-    virtual void SetValue(int32_t index, float value);
+    virtual void setReal(int32_t index, float value);
 };
 
 // The implementation object behind a tuple view; its +0x18 member is the sink.
@@ -4406,7 +4406,7 @@ void View::SetValues(const float* v, int32_t n)
 {
     for (int32_t i = 0; i < n; ++i) {
         hkDataArrayImpl* sink = m_impl->m_sink;
-        sink->SetValue(m_base + i, v[i]);
+        sink->setReal(m_base + i, v[i]);
     }
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setAll_float
@@ -4907,7 +4907,7 @@ namespace ns_ArrayOfTuplesImplementation_setImpl {
 struct ArrayOfTuplesImplementation;
 
 struct hkDataArrayImpl {
-    virtual void Release(int flag);
+    virtual ~hkDataArrayImpl();
     uint8_t unk08[4];
     long m_count;
 };
@@ -4925,7 +4925,7 @@ extern "C" void ArrayOfTuplesImplementation_setImpl(ArrayOfTuplesImplementation*
     hkDataArrayImpl* old = self->m_impl;
     if (old != nullptr) {
         if (--old->m_count == 0) {
-            old->Release(1);
+            delete old;
         }
     }
     self->m_impl = impl;
@@ -5072,7 +5072,7 @@ public:
     virtual void ReservedSlot17() = 0;
     virtual void ReservedSlot18() = 0;
     virtual void ReservedSlot19() = 0;
-    virtual uint64_t setInt64(uint64_t, int64_t) = 0;
+    virtual uint64_t Invoke(uint64_t, int64_t) = 0;
 };
 
 uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
@@ -5085,7 +5085,7 @@ uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, ui
         return value2;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->setInt64(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->Invoke(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
     return callResult1;
 }
@@ -5235,7 +5235,7 @@ struct hkDataObject_Value {
 };
 
 struct hkDataObjectImpl {
-    virtual void Delete(uint32_t flags);
+    virtual ~hkDataObjectImpl();
     virtual void getHandle();
     virtual void getClass();
     virtual hkDataObject_Value Get(void* key);
@@ -5263,7 +5263,7 @@ void StructArrayImplementation::StructArrayImplementation_setObject(int index, h
         hkDataArrayImpl_set(e->m_values, index, val->Get(e->m_memberName));
     }
     if (--val->m_count == 0)
-        val->Delete(1);
+        delete val;
 }
 }   // namespace ns_StructArrayImplementation_setObject
 

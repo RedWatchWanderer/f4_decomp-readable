@@ -489,7 +489,7 @@ public:
     virtual void unresolved_vfunc_9();
     virtual void unresolved_vfunc_10();
     virtual void unresolved_vfunc_11();
-    virtual BGSArtObject* unresolved_vfunc_12();
+    virtual BGSArtObject* GetHitEffectArt();
 };
 class ReferenceEffect {
 public:
@@ -570,7 +570,7 @@ void ModelReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
     apLoadGameBuffer->LoadFormID(pArtObject);
     LoadedDataSubBuffer.LoadGame(apLoadGameBuffer);
     if (pController) {
-        BGSArtObject* phitEffectArt = pController->unresolved_vfunc_12();
+        BGSArtObject* phitEffectArt = pController->GetHitEffectArt();
         if (phitEffectArt && phitEffectArt->model.GetModel()) {
             ModelHandle handle;
             ModelArgs args;

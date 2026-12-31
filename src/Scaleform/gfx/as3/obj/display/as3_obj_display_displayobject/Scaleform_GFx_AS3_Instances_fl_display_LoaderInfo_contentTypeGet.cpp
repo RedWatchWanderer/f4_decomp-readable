@@ -47,7 +47,7 @@ struct DisplayObj : RefCountNTSImpl {
     virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
     virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
     virtual void v200(); virtual void v208();
-    virtual MovieDef* GetMovieDef() const; // +0x210
+    virtual MovieDef* GetResourceMovieDef() const; // +0x210
 };
 
 struct Ptr {
@@ -83,7 +83,7 @@ struct LoaderInfo {
 void LoaderInfo::contentTypeGet(ASString& result) {
     if (pContent) {
         DisplayObj* d = pContent ? static_cast<DisplayObj*>(pContent->GetDispObj()) : 0;
-        int type = d->GetMovieDef()->pMid->pInner->Type;
+        int type = d->GetResourceMovieDef()->pMid->pInner->Type;
         if (type == 1) {
             result = "application/x-shockwave-flash";
             return;

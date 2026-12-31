@@ -43,7 +43,7 @@ public:
     virtual void DoGetMovementLength();
     virtual void DoGetMovementHeight();
     virtual void DoGetMovementPitch();
-    virtual float GetHeight() const;
+    virtual float DoGetLookingHeight() const;
 };
 // The movement interface follows both base objects. Its height query returns a float.
 struct ActorMovementView {
@@ -294,7 +294,7 @@ void CombatBehaviorSearchTakeCover::Enter() {
         CombatAimController *aim = 0;
         void *mem = AllocateObject<CombatAimController>();
         if (mem) {
-            float height = reinterpret_cast<const ActorMovementView *>(attacker)->movement.GetHeight();
+            float height = reinterpret_cast<const ActorMovementView *>(attacker)->movement.DoGetLookingHeight();
 
             CombatCoverSearch *cover = spCoverSearch.ptr;
             Point3 point(cover->location.x, cover->location.y, height + cover->location.z);

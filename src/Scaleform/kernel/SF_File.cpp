@@ -264,7 +264,7 @@ public:
 	virtual void V14();
 	virtual void V15();
 	virtual void V16();
-	virtual void V17(unsigned int);
+	virtual bool ChangeSize(unsigned int);
 };
 
 void Scaleform_BufferedFile_FlushBuffer();
@@ -272,7 +272,7 @@ void Scaleform_BufferedFile_FlushBuffer();
 void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
 {
 	Scaleform_BufferedFile_FlushBuffer();
-	apThis->p10->V17((unsigned int)newSize);
+	apThis->p10->ChangeSize((unsigned int)newSize);
 }
 }   // namespace ns_Scaleform_BufferedFile_ChangeSize
 
@@ -301,7 +301,7 @@ struct File
     virtual void unknown080();
     virtual void unknown088();
     virtual void unknown090();
-    virtual void unknown098();
+    virtual bool Close();
 };
 
 struct BufferedFile
@@ -321,10 +321,10 @@ void Scaleform_BufferedFile_Close(BufferedFile* object)
         break;
     case 2:
         Scaleform_BufferedFile_FlushBuffer(object);
-        object->pFile->unknown098();
+        object->pFile->Close();
         return;
     }
-    object->pFile->unknown098();
+    object->pFile->Close();
 }
 }   // namespace ns_Scaleform_BufferedFile_Close
 
@@ -356,7 +356,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13();
+	virtual bool Flush();
 };
 
 void Scaleform_BufferedFile_FlushBuffer();
@@ -364,7 +364,7 @@ void Scaleform_BufferedFile_FlushBuffer();
 void Scaleform_BufferedFile_Flush(BufferedFile* apThis)
 {
 	Scaleform_BufferedFile_FlushBuffer();
-	apThis->p10->V13();
+	apThis->p10->Flush();
 }
 }   // namespace ns_Scaleform_BufferedFile_Flush
 
@@ -387,7 +387,7 @@ struct File
     virtual void Slot60();
     virtual void Slot68();
     virtual void Slot70();
-    virtual int64_t Seek(int64_t offset, uint32_t origin);
+    virtual int64_t LSeek(int64_t offset, uint32_t origin);
 };
 
 struct BufferedFile
@@ -413,7 +413,7 @@ void BufferedFile::FlushBuffer()
         break;
     case 1:
         if (readLimit != cursor)
-            streamPosition = stream->Seek(cursor - readLimit, 1);
+            streamPosition = stream->LSeek(cursor - readLimit, 1);
         cursor = 0;
         readLimit = 0;
         break;
@@ -431,7 +431,7 @@ struct File
     virtual void unknown018();
     virtual int unknown020();
     virtual void unknown028();
-    virtual int unknown030();
+    virtual int GetLength();
 };
 
 struct BufferedFile
@@ -445,7 +445,7 @@ struct BufferedFile
 
 int Scaleform_BufferedFile_GetLength(BufferedFile* object)
 {
-    int result = object->unknown010->unknown030();
+    int result = object->unknown010->GetLength();
     if (result != -1 && object->unknown020 == 2)
     {
         int total = object->unknown010->unknown020() + object->unknown024;
@@ -479,9 +479,9 @@ struct File
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual int64_t unknown028();
+    virtual int64_t LTell();
     virtual void unknown030();
-    virtual int64_t unknown038();
+    virtual int64_t LGetLength();
 };
 
 struct BufferedFile
@@ -495,12 +495,12 @@ struct BufferedFile
 
 int64_t Scaleform_BufferedFile_LGetLength(BufferedFile* object)
 {
-    int64_t result = object->virtualObject->unknown038();
+    int64_t result = object->virtualObject->LGetLength();
     if (result != -1)
     {
         if (object->unknown020 == 2)
         {
-            int64_t value = object->virtualObject->unknown028() + object->unknown024;
+            int64_t value = object->virtualObject->LTell() + object->unknown024;
             if (value > result)
                 result = value;
         }
@@ -527,7 +527,7 @@ struct File {
     virtual void unk60() = 0;
     virtual void unk68() = 0;
     virtual void unk70() = 0;
-    virtual uint64_t unk78(uint64_t value, uint32_t direction) = 0;
+    virtual uint64_t LSeek(uint64_t value, uint32_t direction) = 0;
 };
 
 struct BufferedFile {
@@ -573,7 +573,7 @@ uint64_t Scaleform_BufferedFile_LSeek(BufferedFile* timer, __int64 offset, int o
     } else {
         Scaleform_BufferedFile_FlushBuffer(timer, offset, origin);
     }
-    timer->base = timer->source->unk78(value, origin);
+    timer->base = timer->source->LSeek(value, origin);
     return timer->base;
 }
 }   // namespace ns_Scaleform_BufferedFile_LSeek
@@ -587,7 +587,7 @@ struct CursorSource_139de50 {
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual int64_t unk28();
+    virtual int64_t LTell();
 };
 
 struct Cursor_139de50 {
@@ -612,7 +612,7 @@ int64_t Scaleform_BufferedFile_LTell(Cursor_139de50* cursor)
         return (int64_t)(length - base) + cursor->baseOffset;
     }
 
-    int64_t position = cursor->source->unk28();
+    int64_t position = cursor->source->LTell();
     if (position != -1 && cursor->mode20 == 2)
         position += cursor->offset24;
     return position;
@@ -892,7 +892,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual bool CanEnter();   // slot 3
+    virtual bool IsWritable();   // slot 3
 };
 
 struct Controller
@@ -915,7 +915,7 @@ bool Controller::SetState(int32_t newState)
     if (newState == state)
         return true;
     Scaleform_BufferedFile_FlushBuffer();
-    if (newState == 2 && (!handler || !handler->CanEnter()))
+    if (newState == 2 && (!handler || !handler->IsWritable()))
         return false;
     state = newState;
     counter = 0;
@@ -1004,7 +1004,7 @@ public:
     virtual void GetFilePath();
     virtual void IsValid();
     virtual void IsWritable();
-    virtual int GetSize();
+    virtual int Tell();
 };
 
 struct BufferedFile
@@ -1025,7 +1025,7 @@ int BufferedFile::Scaleform_BufferedFile_Tell()
 {
     if (BufferMode == 1)
         return (int)(FilePos + Pos - DataSize);
-    int size = stream->GetSize();
+    int size = stream->Tell();
     if (size != -1 && BufferMode == 2)
         size += Pos;
     return size;
@@ -1045,7 +1045,7 @@ public:
 	virtual void Tell(); virtual void LTell(); virtual void GetLength(); virtual void LGetLength(); virtual void GetErrorCode();
 	virtual int Write(const void* data, int size);            // 0x48
 	virtual void Read(); virtual void SkipBytes(); virtual void BytesAvailable(); virtual void Flush(); virtual void v0e();
-	virtual int64_t Seek(int64_t offset, int origin);         // 0x78
+	virtual int64_t LSeek(int64_t offset, int origin);         // 0x78
 };
 
 // A stream with an 0x1ff8-byte buffer that is shared between reading and writing.
@@ -1092,7 +1092,7 @@ int BufferedFile::BufferedWrite(const void* psourceBuffer, int numBytes)
 		{
 		case kModeRead:
 			if (bufferRead != bufferUsed)
-				position = stream->Seek(bufferUsed - bufferRead, 1);
+				position = stream->LSeek(bufferUsed - bufferRead, 1);
 			bufferUsed = 0;
 			bufferRead = 0;
 			break;

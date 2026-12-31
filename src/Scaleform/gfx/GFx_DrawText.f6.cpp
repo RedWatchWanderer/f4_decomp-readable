@@ -188,7 +188,7 @@ public:
     enum { RT_Image = 0x100 };
     virtual ~Resource();
     virtual void Reserved1();
-    virtual unsigned GetResourceType() const;
+    virtual unsigned GetResourceTypeCode() const;
     void AddRef();
     void Release();
 };
@@ -348,7 +348,7 @@ void Scaleform_GFx_DrawTextImpl_ProcessImageTags(DocView* ptextDocView, const Dr
             }
         }
 
-        if (userImageProtocol || (resBindData.pResource->GetResourceType() & 0xff00) == Resource::RT_Image)
+        if (userImageProtocol || (resBindData.pResource->GetResourceTypeCode() & 0xff00) == Resource::RT_Image)
         {
             if (!userImageProtocol)
             {

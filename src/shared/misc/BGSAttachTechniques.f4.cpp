@@ -402,7 +402,7 @@ public:
     public:
         virtual void Unk_00();
         virtual void Unk_01();
-        virtual void Finish() throw();
+        virtual void Reset() throw();
 
         CollectEmitterPolicy() throw() {}
 
@@ -450,7 +450,7 @@ bool BGSParticleArrayAttach::Attach(void* a_args)
     BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(args->node, &nodeRef);
     PolicyRef attachVisitor = { &collectPolicy };
     BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(args->source->emitterRoot, &attachVisitor);
-    nodeRef.policy->Finish();
+    nodeRef.policy->Reset();
     return true;
 }
 }   // namespace ns_BGSParticleArrayAttach_Attach

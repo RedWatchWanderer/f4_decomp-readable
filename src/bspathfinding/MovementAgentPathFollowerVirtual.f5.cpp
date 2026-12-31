@@ -46,7 +46,7 @@ public:
 };
 class IMovementParameters : public BSIntrusiveRefCountedVirtual {
 public:
-  virtual float GetSpeed() const;
+  virtual float GetMaxSpeed() const;
 };
 class MovementMessage : public BSIntrusiveRefCountedVirtual {};
 
@@ -195,7 +195,7 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
           spRequest->spDefaultParameters = spmovementParameters;
         }
         IMovementState *pState = pMovementState;
-        float fDistance = IMovementState_DenormalizeSpeed(pState, spRequest->spDefaultParameters->GetSpeed());
+        float fDistance = IMovementState_DenormalizeSpeed(pState, spRequest->spDefaultParameters->GetMaxSpeed());
         if (fDistance > 0.0f) {
           fDistance *= arUpdateData.fDeltaTime;
           float fDistanceToGoal = spPath->ComputeVirtualDistanceBetweenParameters(

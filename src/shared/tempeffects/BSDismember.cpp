@@ -1396,7 +1396,7 @@ struct BSFadeNode
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
-    virtual BSFadeNode* getChild() = 0;
+    virtual BSFadeNode* IsNode() = 0;
 
     long m_uiRefCount;
 };
@@ -1470,7 +1470,7 @@ void BGSDismembermentManager_ApplyDismemberment(Manager* self, DismemberState* a
         BSFadeNode* face = BSUtilities_GetObjectByName(root, &FixedStrings_strLimbNodeName, true, true);
         if (face)
         {
-            BSFadeNode* child = face->getChild();
+            BSFadeNode* child = face->IsNode();
             if (child)
             {
                 Context context;
@@ -3613,7 +3613,7 @@ extern "C" int BSDismember_lambda_ec2ceb63_operator_call(Cls* self, void* apChil
                 }
                 *slot = newPtr;
                 if (oldPtr != nullptr) {
-                    reinterpret_cast<NiNode*>(oldPtr)->DecRefCount();
+                    reinterpret_cast<NiRefObject*>(oldPtr)->DecRefCount();
                 }
             }
             return BSContainer::Stop;
@@ -4935,7 +4935,7 @@ struct Form
     virtual void unk160();
     virtual void setFlag(bool enable);
     virtual void unk170();
-    virtual int getKind();
+    virtual int GetType();
     virtual void unk180();
     virtual void unk188();
     virtual void unk190();
@@ -4981,7 +4981,7 @@ void BSGeometrySegmentData_UpdateDrawData(void* target);
 
 int BSDismember_lambda_5a24c1c7_operator_call(Context* context, Ref* aspTempEffect)
 {
-    if (aspTempEffect->object->getKind() != 3)
+    if (aspTempEffect->object->GetType() != 3)
         return BSContainer::Continue;
 
     if (aspTempEffect->object->match != *context->form)
@@ -9053,7 +9053,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* IsbhkNPCollisionObject();
+    virtual void* GetWorldObject();
 };
 
 // The functor run on every collision object of the tree.
@@ -9102,7 +9102,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_96b1420a(NiAVObject* apAVObject
     int result = kVisitContinue;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->GetCollisionObject();
-        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
+        if (pcolObj && pcolObj->GetWorldObject())
             result = visitor.BSDismember_lambda_96b1420a_operator_call(pcolObj);
         if (result == kVisitSkipChildren)
             result = kVisitContinue;
@@ -9164,7 +9164,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* IsbhkNPCollisionObject();
+    virtual void* GetBody();
 };
 
 CollisionBody* bhkNPCollisionObject_AccessBody(NiCollisionObject* object);
@@ -9204,7 +9204,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_8108fa60(NiAVObject* apAVObject
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->GetCollisionObject();
-        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
+        if (pcolObj && pcolObj->GetBody())
         {
             CollisionBody* body = bhkNPCollisionObject_AccessBody(pcolObj);
             if (body && body->layer != *visitor->layer)
@@ -11393,7 +11393,7 @@ struct BSShaderMaterialExtraData
 
 struct BSShaderMaterial
 {
-    virtual void* vf0(int);
+    virtual ~BSShaderMaterial();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -11408,7 +11408,7 @@ void* BSShaderMaterialExtraData_scalar_deleting_dtor(BSShaderMaterialExtraData* 
     apArg1->m0 = BSShaderMaterialExtraData_vftable;
     if (apArg1->pSecondaryMaterial != 0)
     {
-        apArg1->pSecondaryMaterial->vf0(1);
+        delete apArg1->pSecondaryMaterial;
     }
     apArg1->pSecondaryMaterial = 0;
     NiExtraData_dtor(apArg1);

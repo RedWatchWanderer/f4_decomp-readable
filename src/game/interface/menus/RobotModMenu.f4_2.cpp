@@ -15,6 +15,7 @@
 #include "types/BaseExtraList.h"
 #include "types/ScrapHeap.h"
 #include "enums/UserEvents.h"
+#include "types/RobotModMenu.h"
 
 // @f4 0x140baa5b0  game/interface/menus/RobotModMenu.cpp:219
 namespace ns_RobotModMenu_dtor {
@@ -569,8 +570,7 @@ public:
     void BaseBotBuildConfirmed();
     void SetName(const char* apName)
     {
-        typedef void (*Fn)(RobotModMenu*, const char*);
-        (*(Fn*)(*(char**)this + 0x168))(this, apName);
+        ((::RobotModMenu *)this)->RenameCurrent(apName);
     }
 
     unsigned char pad08[0x18];

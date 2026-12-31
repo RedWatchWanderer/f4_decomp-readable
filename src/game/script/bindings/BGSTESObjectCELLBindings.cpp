@@ -135,7 +135,7 @@ struct VirtualObject {
   virtual void Unknown20();
   virtual void Unknown28();
   virtual void Unknown30();
-  virtual void RegisterObjectType(int value, const char *text);
+  virtual bool RegisterObjectType(int value, const char *text);
 };
 
 void GameScript_BindTESObjectCELLTypeToScript(void *object) {
@@ -3029,7 +3029,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

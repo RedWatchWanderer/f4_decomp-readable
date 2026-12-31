@@ -1362,7 +1362,7 @@ extern "C" void hknpScaledConvexShape_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1376,7 +1376,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x70 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1391,7 +1391,7 @@ extern "C" void hknpShape_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1405,7 +1405,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x60 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1824,7 +1824,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual int GetType();
+    virtual int getType();
 
     void* unk08;
     uint32_t unk10;
@@ -1883,7 +1883,7 @@ void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& newScale, uin
     float* radiusOut = &radius;
     uint32_t count = source->header.count;
     const void* items = source->header.GetItems();
-    hknpShapeUtil_calcScalingParameters(source->GetType(), items, count, mode, scaleOut, radiusOut, &unk50);
+    hknpShapeUtil_calcScalingParameters(source->getType(), items, count, mode, scaleOut, radiusOut, &unk50);
     uint32_t uniform = AllEqualXYZ(scale) ? 1 : 0;
     reinterpret_cast<uint32_t*>(&scale)[3] = uniform | 0x3f000000;
     if (GetBody())

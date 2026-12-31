@@ -557,7 +557,7 @@ void BSTOptional_HUDModeType_dtor(NiAVObject* apArg1)
 
 // @f4 0x140b32df0  VC/Memory:1381
 struct Base {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~Base();
 };
 
 struct Ptr {
@@ -574,7 +574,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
         Base* cur = p;
         if (np != cur) {
             if (cur) {
-                cur->ScalarDtor(1);
+                delete cur;
             }
             p = np;
         }

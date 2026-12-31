@@ -269,7 +269,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_SaveGame(int, Comba
 // @f4 0x14087b5b0  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyCharge {
 struct CombatPathingRequest {
-    virtual void* DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -304,7 +304,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyCharge(Holder* holder)
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -313,7 +313,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyCharge(Holder* holder)
 // @f4 0x14087b610  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyWithdraw {
 struct CombatPathingRequest {
-    virtual void* DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -348,7 +348,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyWithdraw(Holder* holder)
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -642,7 +642,7 @@ public:
     virtual void DoWriteNumericID();
     virtual void DoWritePathingRequest();
     // src: reasoned name (slot 13, writes a pathing solution)
-    virtual void DoWritePathingSolution(const BSTSmartPointer<BSPathingSolution>& arPath);
+    virtual bool DoWritePathingSolution(const BSTSmartPointer<BSPathingSolution>& arPath);
 };
 
 // src: PC_PDB_2019 (PathingStreamSaveGame)
@@ -946,7 +946,7 @@ public:
     virtual void DoWriteNumericID();
     virtual void DoWritePathingRequest();
     // src: reasoned name (slot 13, writes a pathing solution)
-    virtual void DoWritePathingSolution(const BSTSmartPointer<BSPathingSolution>& arPath);
+    virtual bool DoWritePathingSolution(const BSTSmartPointer<BSPathingSolution>& arPath);
 };
 
 // src: PC_PDB_2019 (PathingStreamSaveGame)
@@ -1142,7 +1142,7 @@ public:
     virtual void vfn30();                      // +0x30
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
-    virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
+    virtual bool StartSearch(CombatNavmeshSearch* search);   // +0x48
     virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
@@ -1232,7 +1232,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyT
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
-            bStarted = spRequest->CheckSearchStarted(this);
+            bStarted = spRequest->StartSearch(this);
         }
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
@@ -1368,7 +1368,7 @@ public:
     virtual void vfn30();                      // +0x30
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
-    virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
+    virtual bool StartSearch(CombatNavmeshSearch* search);   // +0x48
     virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
@@ -1457,7 +1457,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyW
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
-            bStarted = spRequest->CheckSearchStarted(this);
+            bStarted = spRequest->StartSearch(this);
         }
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
@@ -2465,7 +2465,7 @@ struct LocalCombatPath {
     virtual void SetupDestination() = 0;
     virtual void SetupRequest() = 0;
     virtual void StartRequest() = 0;
-    virtual void QueueRequest() = 0;
+    virtual bool QueueRequest() = 0;
 
     uint8_t m_pad008[0x0C];
     int32_t eState;
@@ -2606,7 +2606,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
+    virtual bool StartSearch(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 
 // src: reasoned name. An owner with a target at +0x118 and a checker at +0x170.
@@ -2622,7 +2622,7 @@ public:
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(OrCheckOwner* owner)
 {
     bool bresult = owner->target != 0;
-    if (!bresult && owner->checker->Check(owner)) {
+    if (!bresult && owner->checker->StartSearch(owner)) {
         bresult = true;
     }
     return bresult;
@@ -2684,7 +2684,7 @@ public:
     virtual void PrintDebugText();
     virtual void UpdateRequest();
     virtual void SetupSearch();
-    virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
+    virtual bool StartSearch(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 
 // src: reasoned name. An owner with a target at +0x118 and a checker at +0x170.
@@ -2700,7 +2700,7 @@ public:
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(OrCheckOwner* owner)
 {
     bool bresult = owner->target != 0;
-    if (!bresult && owner->checker->Check(owner)) {
+    if (!bresult && owner->checker->StartSearch(owner)) {
         bresult = true;
     }
     return bresult;

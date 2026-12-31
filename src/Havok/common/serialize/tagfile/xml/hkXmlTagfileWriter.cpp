@@ -26,7 +26,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void deallocate(void* ptr, unsigned int bytes);
+    virtual void bufFree(void* ptr, unsigned int bytes);
 };
 
 struct hkDataRefCounted {
@@ -61,7 +61,7 @@ void SeenObjects_dtor(SeenObjects* apArg1)
     int value2 = apArg1->m_classes_m_capacityAndFlags;
     apArg1->m_classes_m_size = 0;
     if (value2 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_classes_m_data, (value2 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_classes_m_data, (value2 & 0x3fffffff) * 8);
     apArg1->m_classes_m_data = 0;
     (&apArg1->m_classes_m_capacityAndFlags)[0] = 0x80000000;
 
@@ -81,14 +81,14 @@ void SeenObjects_dtor(SeenObjects* apArg1)
     int value12 = apArg1->m_cachedObjects_m_capacityAndFlags;
     apArg1->m_cachedObjects_m_size = 0;
     if (value12 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_cachedObjects_m_data, (value12 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_cachedObjects_m_data, (value12 & 0x3fffffff) * 8);
     apArg1->m_cachedObjects_m_data = 0;
     (&apArg1->m_cachedObjects_m_capacityAndFlags)[0] = 0x80000000;
 
     int value14 = apArg1->m_objects_m_capacityAndFlags;
     apArg1->m_objects_m_size = 0;
     if (value14 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_objects_m_data, (value14 & 0x3fffffff) * 16);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_objects_m_data, (value14 & 0x3fffffff) * 16);
     apArg1->m_objects_m_data = 0;
     apArg1->m_objects_m_capacityAndFlags = 0x80000000;
 

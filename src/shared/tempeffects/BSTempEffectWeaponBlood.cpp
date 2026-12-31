@@ -22,7 +22,6 @@
 #include "shared/ProcessLists.h"
 #include "enums/BSContainer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
-#include "types/BSTempEffectWeaponBlood.h"
 
 // @f4 0x140738da0  bsmain/Setting.h:704
 namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call {
@@ -1110,7 +1109,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood(void** s
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<BSTempEffectWeaponBlood*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

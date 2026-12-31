@@ -9,6 +9,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysSpawnModifier.h"
 #include "NiAVObject.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c75330  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:242
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -126,7 +127,7 @@ void NiPSysPlanarCollider_RegisterStreamables(void)
 }
 
 // @f4 0x141c75470  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:304
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class ColliderBinaryStream {
 public:
     virtual void Slot00();
@@ -383,10 +384,7 @@ extern "C" void NiPSysCollider_dtor(NiRefObject* self)
 {
     RefCounted* obj = static_cast<RefCounted*>(self->unk38);
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(obj);
-        }
+        reinterpret_cast< ::NiRefObject*>(obj)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -415,10 +413,7 @@ extern "C" void NiPSysPlanarCollider_dtor(NiRefObject* self)
 {
     RefCounted* obj = static_cast<RefCounted*>(self->unk38);
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(obj);
-        }
+        reinterpret_cast< ::NiRefObject*>(obj)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

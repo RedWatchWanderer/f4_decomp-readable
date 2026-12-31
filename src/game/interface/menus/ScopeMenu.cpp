@@ -30,7 +30,8 @@
 #include "types/UIMessageQueue.h"
 #include "types/UIMessage.h"
 #include "enums/UI_MESSAGE_TYPE.h"
-#include "types/ImageSpaceModifierInstance.h"
+#include "NiRefObject.h"
+#include "types/PlayerCharacter.h"
 #include "types/ScopeMenuUtil_FadeCallback.h"
 
 // @f4 0x140bb6d50  bsmain/BSQueuedResourceCollection.h:216
@@ -108,12 +109,12 @@ void ScopeMenu_dtor(char* self)
         char* value8 = *reinterpret_cast<char**>((self + 0xF0));
         if (value8 != 0) {
             *reinterpret_cast<char**>((self + 0xF0)) = 0;
-            reinterpret_cast<ImageSpaceModifierInstance*>(value8)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(value8)->DecRefCount();
         }
     }
     char* value15 = *reinterpret_cast<char**>((self + 0xF0));
     if (value15 != 0) {
-        reinterpret_cast<ImageSpaceModifierInstance*>(value15)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
     }
     char* value21 = *reinterpret_cast<char**>((self + 0xE8));
     if (value21 != 0) {
@@ -257,7 +258,7 @@ class UIMessage {
 public:
   virtual ~UIMessage();
   virtual void Visit();
-  virtual ScopeMessageData *GetData() throw();
+  virtual ScopeMessageData *QData() throw();
   BSFixedString menu;
   UI_MESSAGE_TYPE type;
 };
@@ -372,7 +373,7 @@ public:
 UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
   UI_MESSAGE_RESULTS result = kPassOn;
   if (arMessage.menu.pData == InterfaceStrings_QScopeMenu().pData) {
-    ScopeMessageData *data = arMessage.GetData() ? arMessage.GetData() : 0;
+    ScopeMessageData *data = arMessage.QData() ? arMessage.QData() : 0;
     switch (arMessage.type) {
     case kUpdate:
       if (!data)
@@ -638,10 +639,8 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
     uint8_t* vATSMenu;
     bool bSFixedString;
     uint64_t t5;
-    uint64_t t6;
     uint64_t r7;
     uint64_t t8;
-    int32_t interlockedDecrement;
     IMenu_SetMenuCanBeVisible(self, false);
     t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
@@ -651,8 +650,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
         bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
         if (((uint8_t)bSFixedString == (uint8_t)0x0)) {
             t5 = pPlayer_2;
-            t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5);
-            r7 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x600))(t5, 0);
+            r7 = ((PlayerCharacter *)t5)->IsDead(false);
             if (((uint8_t)r7 == (uint8_t)0x0)) {
                 if ((*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0)) {
                     PlayerCamera_Force3rdPerson((uint8_t*)BSTSingletonSDMBase_pinstanceS_PlayerCamera);
@@ -667,10 +665,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
         t8 = *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject;
         if ((t8 != (uint64_t)0)) {
             *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject = (uint64_t)0;
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t8 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t8) + 0x8))();
-            }
+            ((NiRefObject *)t8)->DecRefCount();
         }
     }
     *(uint8_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe01) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe01) & (uint8_t)0xfb);

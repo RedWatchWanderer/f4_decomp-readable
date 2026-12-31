@@ -22,6 +22,7 @@
 #include "types/IUIMessageData.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/DialogueMenuUtils_DialogueMessageData.h"
 
 // @f4 0x1412b9410  game/interface/UIMessageData.cpp:45
 namespace ns_SendUIMessage_ShowFaderMenu {
@@ -781,7 +782,7 @@ void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueMenu()));
         UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,UIMT_USER_EVENT, (uint8_t *)pdata);
         if (pdata[0] != (uint64_t *)0x0) {
-            (*(void (**)(uint64_t *, uint64_t))*pdata[0])(pdata[0],1);
+            delete (DialogueMenuUtils::DialogueMessageData *)pdata[0];
         }
     }
     return;

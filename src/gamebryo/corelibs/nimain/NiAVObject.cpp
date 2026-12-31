@@ -108,7 +108,7 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             }
             *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject = v0;
             if ((t13 != (uint64_t)0)) {
-                ((NiCollisionObject *)t13)->DecRefCount();
+                ((NiRefObject *)t13)->DecRefCount();
             }
         }
         if ((*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject != (uint64_t)0)) {
@@ -1584,7 +1584,7 @@ struct NiNode {
     virtual void vm63();
     virtual void vm64();
     virtual void vm65();
-    virtual void vm66(DecalParam* param);  // 0x210: receives the parameter block
+    virtual void UpdateUpwardPass(DecalParam* param);  // 0x210: receives the parameter block
 };
 
 // Builds a zeroed parameter block, hands it to the node's own slot 53 and then to the
@@ -1593,7 +1593,7 @@ void NiAVObject_PostAttachUpdate(BGSDecalNode* node)
 {
     DecalParam data = { 0.0f, 0, 0, 0 };
     node->UpdateTransformAndBounds(&data);
-    node->manager->vm66(&data);
+    node->manager->UpdateUpwardPass(&data);
 }
 }   // namespace ns_NiAVObject_PostAttachUpdate
 
@@ -1750,7 +1750,7 @@ public:
     virtual void Slot58();
     virtual void Slot59();
     virtual void Slot60();
-    virtual void Slot61(void* object);
+    virtual void DetachChild(void* object);
 };
 
 struct Object_141ba4720 {
@@ -1763,7 +1763,7 @@ void NiAVObject_DetachFromScenegraph(Object_141ba4720* object)
 {
     Listener_141ba4720* listener = object->listener;
     if (listener) {
-        listener->Slot61(object);
+        listener->DetachChild(object);
     }
 }
 

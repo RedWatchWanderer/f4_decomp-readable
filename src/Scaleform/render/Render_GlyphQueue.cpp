@@ -3505,8 +3505,8 @@ struct GlyphEvictNotifier
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void ApplyInUseList();
+    virtual bool UpdatePinList();
 };
 
 struct GlyphQueue
@@ -3521,11 +3521,11 @@ void* Scaleform_Render_GlyphQueue_evictOldSlot_2(GlyphQueue* self, uint32_t a, u
 
 void* GlyphQueue::Scaleform_Render_GlyphQueue_evictOldSlot(uint32_t w, uint32_t h)
 {
-    provider->Slot2();
+    provider->ApplyInUseList();
     void* result = Scaleform_Render_GlyphQueue_evictOldSlot_2(this, w, h, 0);
     if (!result)
     {
-        provider->Slot3();
+        provider->UpdatePinList();
         result = Scaleform_Render_GlyphQueue_evictOldSlot_2(this, w, h, 1);
     }
     return result;

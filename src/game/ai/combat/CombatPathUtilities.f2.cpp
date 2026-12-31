@@ -661,7 +661,7 @@ extern float fCombatPathingAddNodeMaxCost_uValue_str;
 struct BSNavmesh
 {
     virtual void Unk00();
-    virtual int GetID();
+    virtual int QNavmeshID();
 };
 
 struct CombatNavmeshSearchNode
@@ -734,7 +734,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSea
     else if (!(cost >= 0.0f))
         cost = 0.0f;
     float base = apParentNode->cost;
-    unsigned int id = arNode->pNavMesh->GetID();
+    unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
     float gx = arNode->x - self->goalX;
     float gy = arNode->y - self->goalY;
@@ -760,7 +760,7 @@ extern float fCombatPathingAddNodeMaxCost_uValue_str;
 struct BSNavmesh
 {
     virtual void Unk00();
-    virtual int GetID();
+    virtual int QNavmeshID();
 };
 
 struct CombatNavmeshSearchNode
@@ -829,7 +829,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSea
     else if (!(cost >= 0.0f))
         cost = 0.0f;
     float base = apParentNode->cost;
-    unsigned int id = arNode->pNavMesh->GetID();
+    unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
     float gx = arNode->x - self->goalX;
     float gy = arNode->y - self->goalY;

@@ -76,7 +76,7 @@ public:
     virtual ~hknpModifier();
     virtual void getEnabledFunctions(); virtual void manifoldCreatedCallback(); virtual void manifoldProcessCallback(); virtual void manifoldDestroyedCallback();
     virtual void postContactJacobianSetup(); virtual void postContactJacobianReused(); virtual void postContactSolve(); virtual void postContactImpulseClipped();
-    virtual void onConstraintExport(const hknpSimulationThreadContext*, const ConstraintExport*, void*);
+    virtual void postConstraintExport(const hknpSimulationThreadContext*, const ConstraintExport*, void*);
 };
 struct ModifierEntry { unsigned int m_functions; unsigned int m_reserved; hknpModifier* m_modifier; };
 class hknpModifierManager {
@@ -174,7 +174,7 @@ static __forceinline void fireConstraintExport(const hknpSimulationThreadContext
             const ModifierEntry& modifier = manager->m_modifiers[i];
             if (modifier.m_functions & flags)
             {
-                modifier.m_modifier->onConstraintExport(tl, &exported, runtime);
+                modifier.m_modifier->postConstraintExport(tl, &exported, runtime);
             }
         } while (++i < manager->m_numModifiers);
     }

@@ -2935,14 +2935,14 @@ void LogBase<LogState>::LogError(const char* pfmt, ...) const
 struct Formatter
 {
     virtual void unk00();
-    virtual void LogMessageVarg(void* out, const char* format, void* args);
+    virtual void format(void* out, const char* format, void* args);
 };
 
 void Scaleform_Log_LogMessage(Formatter* self, const char* format, ...)
 {
     void* args = &format + 1;
     uint32_t flags = 0x1000;
-    self->LogMessageVarg(&flags, format, args);
+    self->format(&flags, format, args);
 }
 
 // @f4 0x14212e7a0  Scaleform/gfx/GFx_Log.h:252

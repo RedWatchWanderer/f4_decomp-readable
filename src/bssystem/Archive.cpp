@@ -1983,13 +1983,13 @@ public:
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void* Seek(void* value, unsigned int count);
+    virtual void* Slot07(void* value, unsigned int count);
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
 void* ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
 {
-    return stream->Seek(aiOffset, 1);
+    return stream->Slot07(aiOffset, 1);
 }
 }   // namespace ns_ArchiveFile_Seek
 
@@ -2623,13 +2623,13 @@ public:
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void* Seek(void* value, unsigned int count);
+    virtual void* Slot07(void* value, unsigned int count);
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
 void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
 {
-    return stream->Seek(aiOffset, 1);
+    return stream->Slot07(aiOffset, 1);
 }
 }   // namespace ns_CompressedArchiveFile_Seek
 

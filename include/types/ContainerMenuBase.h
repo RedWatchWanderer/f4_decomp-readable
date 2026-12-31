@@ -20,6 +20,7 @@ class MenuOpenCloseEvent;
 class TESBoundObject;
 class ThumbstickEvent;
 
+namespace Scaleform { namespace GFx { class Value; }}
 class ContainerMenuBase : public GameMenuBase, public BSTEventSink<InvInterfaceStateChangeEvent>, public BSTEventSink<MenuOpenCloseEvent>
 {
 public:
@@ -32,7 +33,7 @@ public:
     virtual void ToggleItemEquipped(int, bool);
     virtual unsigned int GetItemValue(int, bool);
     virtual const InventoryUserUIInterfaceEntry *GetInventoryItemByListIndex(bool, unsigned int);
-    virtual void PopulateMenuObj();
+    virtual void PopulateMenuObj(void *, const InventoryUserUIInterfaceEntry &, Scaleform::GFx::Value &);   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > by value
     virtual void SetMenuSuppressed(bool);
     virtual void UpdateEncumbranceAndCaps(bool, int);
     virtual void UpdateItemPickpocketInfo(int, bool, int);

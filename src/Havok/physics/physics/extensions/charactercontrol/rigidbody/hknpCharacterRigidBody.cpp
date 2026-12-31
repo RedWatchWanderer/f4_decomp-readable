@@ -2912,7 +2912,7 @@ struct ThreadBlock {
 struct hkMemoryAllocator {
     virtual void Reserve();
     virtual void Commit();
-    virtual void Release(void* block, uint32_t size);
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 struct ThreadState : ThreadBlock {
@@ -2925,7 +2925,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpCharacterRigidBody(
         return;
 
     ThreadState* state = (ThreadState*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    state->allocator->Release(p, 0x20);
+    state->allocator->blockFree(p, 0x20);
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpCharacterRigidBody
 
@@ -3211,7 +3211,7 @@ extern "C" void hknpCharacterRigidBody_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -3225,7 +3225,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x80 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -3444,7 +3444,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Deallocate(void* block, uint32_t bytes);
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -3457,7 +3457,7 @@ struct LocalArray {
 
     void FreeBuffer() {
         if (!(capacity & 0x80000000)) {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Deallocate(data, (capacity & 0x3fffffff) * 64);
+            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * 64);
         }
         data = 0;
         capacity = 0x80000000;

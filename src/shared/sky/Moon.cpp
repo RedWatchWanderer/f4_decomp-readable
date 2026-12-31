@@ -250,13 +250,13 @@ struct Object7
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void vf60();
-    virtual void* vf61(void*);
+    virtual void DetachChild(void*);
 };
 
 struct NiBillboardNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m8;
 };
 
@@ -309,7 +309,7 @@ void Moon_dtor(Moon* apThis)
     }
     if (apThis->spRoot_m_pObject->m28 != 0)
     {
-        apThis->spRoot_m_pObject->m28->vf61(apThis->spRoot_m_pObject);
+        apThis->spRoot_m_pObject->m28->DetachChild(apThis->spRoot_m_pObject);
     }
     if (apThis->spRoot_m_pObject != 0)
     {
@@ -375,7 +375,7 @@ void Moon_dtor(Moon* apThis)
         NiBillboardNode* value29 = apThis->spMoonBaseNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonBaseNode_m_pObject->m8) == 0)
         {
-            value29->vf1();
+            value29->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);

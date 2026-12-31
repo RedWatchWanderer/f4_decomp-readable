@@ -1783,7 +1783,7 @@ extern "C" void BSBatchRenderer_KillSDM()
 // A reference-counted object: its first virtual slot releases one reference.
 // src: reasoned name (vtable call with a single count argument).
 struct CountedObject {
-    virtual void Release(uint32_t refCount) = 0;
+    virtual ~CountedObject();
 };
 
 // A owning handle holding one pointer at offset 0.
@@ -1796,7 +1796,7 @@ struct ObjectHandle {
 void BSBatchRenderer_GeometryGroup_dtor(ObjectHandle* handle) {
     CountedObject* object = handle->object;
     if (object != nullptr) {
-        object->Release(1);
+        delete object;
         handle->object = nullptr;
     }
 }
@@ -3535,7 +3535,7 @@ struct GeometryGroup
 
 struct BSBatchRenderer
 {
-    virtual void vf0(int);
+    virtual ~BSBatchRenderer();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3547,7 +3547,7 @@ void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(GeometryGroup* apArg1, 
 {
     if (apArg1->pBatchRenderer != 0)
     {
-        apArg1->pBatchRenderer->vf0(1);
+        delete apArg1->pBatchRenderer;
         apArg1->pBatchRenderer = 0;
     }
     if ((apArg2 & 1) != 0)

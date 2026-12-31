@@ -672,7 +672,7 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void Release();
+	virtual unsigned long Release();
 };
 
 void ScopedObject_IWICPixelFormatInfo_dtor(Virtual3** apObject)

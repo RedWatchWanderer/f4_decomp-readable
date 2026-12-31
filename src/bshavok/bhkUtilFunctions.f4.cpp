@@ -109,7 +109,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void CreateUniqueSystem();
-    virtual void RemoveSubSystemFromWorld(const hkArrayBase<hknpBodyId>& arBodyIds);
+    virtual bool RemoveSubSystemFromWorld(const hkArrayBase<hknpBodyId>& arBodyIds);
 };
 
 class NiAVObject;

@@ -254,7 +254,7 @@ namespace ns_BGSTerminal_MenuItem_ClearExistingResult {
 struct MemoryManager;
 struct TESTexture
 {
-    virtual void Destroy(uint32_t flags);
+    virtual ~TESTexture();
 };
 
 struct TextPayload
@@ -305,7 +305,7 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
     {
         TESTexture* object = data.object;
         if (object)
-            object->Destroy(1);
+            delete object;
         data.object = 0;
         return;
     }
@@ -837,7 +837,7 @@ public:
     virtual void v28();
     virtual void v30();
     virtual void GetFullNameLength();
-    virtual const char* GetName();
+    virtual const char* GetFullName();
 };
 
 class TESKey
@@ -999,7 +999,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
                         else if (plock->pKey)
                         {
                             const char* format = sHackingKeyOnly_uValue_str;
-                            FormatFixedString260(&message, format, plock->pKey->name.GetName());
+                            FormatFixedString260(&message, format, plock->pKey->name.GetFullName());
                         }
                         else if (state == 4)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalPasswordRequired_uValue_str, 0);

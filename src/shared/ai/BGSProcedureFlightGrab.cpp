@@ -656,7 +656,7 @@ extern "C" void* BGSProcedureFlightGrabExecState_vftable;
 extern "C" void* IProcedureTreeExecState_vftable;
 
 struct PathingRequest {
-    virtual void Release(uint32_t flags);
+    virtual ~PathingRequest();
     long uiRefCount;
 };
 
@@ -672,7 +672,7 @@ extern "C" void BGSProcedureFlightGrabExecState_dtor(BGSProcedureFlightGrabExecS
     PathingRequest* ref = self->spPathRequest;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
-            ref->Release(1);
+            delete ref;
         }
     }
     self->vtable = &IProcedureTreeExecState_vftable;
@@ -856,7 +856,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -896,7 +896,7 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     apSaveGameBuffer->Write(bInitInFlight);
     apSaveGameBuffer->Write(bGrabStarted);
     BSPathingRequest* request = sprequest.m_pointer;
@@ -910,7 +910,7 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
 namespace ns_BGSProcedureFlightGrabExecState_LoadGame {
 struct PathingRequest
 {
-    virtual void* Delete(uint32_t flags);
+    virtual ~PathingRequest();
     volatile long refCount;         // 0x08
 };
 
@@ -922,7 +922,7 @@ struct BSPathingStreamRead
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void v0c();
-    virtual void DoReadPathingRequest(PathingRequest** out);     // slot 13 (+0x68)
+    virtual bool DoReadPathingRequest(PathingRequest** out);     // slot 13 (+0x68)
 };
 
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(Stream* stream, void* dest) throw();
@@ -958,13 +958,13 @@ void BGSProcedureFlightGrabExecState::LoadGame(Stream* apLoadGameBuffer) throw()
             _InterlockedIncrement(&p->refCount);
         object = p;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->Delete(1);
+            delete old;
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &flagA, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &flagB, 1, 1);
     PathingRequest* last = sprequest;
     if (last && _InterlockedDecrement(&last->refCount) == 0)
-        last->Delete(1);
+        delete last;
     PathingStreamLoadGame_dtor(stream);
 }
 }   // namespace ns_BGSProcedureFlightGrabExecState_LoadGame

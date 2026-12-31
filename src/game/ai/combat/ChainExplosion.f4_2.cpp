@@ -226,7 +226,7 @@ public:
     virtual void VirtualSlot180();
     virtual void VirtualSlot181();
     // The reference as a projectile, or null.  src: reasoned
-    virtual Projectile* AsProjectile();
+    virtual Projectile* IsProjectile();
     uint8_t padB8[0x58];
 };
 
@@ -400,7 +400,7 @@ ChainExplosion::ChainExplosion(SpawnExplosionData& arData) : Explosion(arData), 
 {
     NextProjectileOrigin = arData.Origin;
     Projectile* pProjectile;
-    if (arData.pSpawnRef && (pProjectile = arData.pSpawnRef->AsProjectile()) != 0) {
+    if (arData.pSpawnRef && (pProjectile = arData.pSpawnRef->IsProjectile()) != 0) {
         SourceWeapon = pProjectile->kWeaponSource;
         eCastingSource = pProjectile->eCastingSource;
         fProjectilePower = pProjectile->fPower;

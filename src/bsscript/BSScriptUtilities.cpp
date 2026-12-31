@@ -50,6 +50,8 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "types/BSScript_IVMSaveLoadInterface.h"
+#include "types/BSScript_ObjectTypeInfo.h"
+#include "types/BSScript_StructTypeInfo.h"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -8002,7 +8004,7 @@ extern "C" BSTScatterTableEntry_scalar_deleting_dtor_ObjectTypeInfo_Struct* BSTS
     ObjectTypeInfo* ref = self->refCounted;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(__fastcall*)(void*, int)>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast<BSScript::ObjectTypeInfo*>(ref);
         }
     }
     BSFixedString_dtor(self);
@@ -8065,7 +8067,7 @@ extern "C" BSTScatterTableEntry_scalar_deleting_dtor_ObjectTypeInfo_Struct* BSTS
     StructTypeInfo* ref = self->refCounted;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(__fastcall*)(void*, int)>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast<BSScript::StructTypeInfo*>(ref);
         }
     }
     BSFixedString_dtor(self);

@@ -38,7 +38,7 @@ extern "C" {
 struct hkMemoryAllocator {
     virtual void reserve0() = 0;
     virtual void reserve1() = 0;
-    virtual void deallocate(void* block, unsigned long size) = 0;
+    virtual void blockFree(void* block, unsigned long size) = 0;
 };
 
 // src: Havok thread memory - the allocator lives at offset 0x58.
@@ -79,7 +79,7 @@ hknpShape::~hknpShape() {
     if (p && flag) {
         hkRefCountedProperties_dtor(p);
         hkThreadMemory* tm = static_cast<hkThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tm->allocator->deallocate(p, 0x10);
+        tm->allocator->blockFree(p, 0x10);
     }
     ptr = nullptr;
 }

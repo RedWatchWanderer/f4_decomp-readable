@@ -39,6 +39,7 @@
 #include "BSTArray_inst.h"
 #include "types/BGSLocation.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x141358bb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -306,7 +307,7 @@ extern "C" bool GameScript_SuspendedScript_Load(SuspendedScript* self, void* akS
         self->unk08 = r8;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&rcx->refCount) == 0) {
-                reinterpret_cast<void(*)(void*, int)>(rcx->vtable[0])(rcx, 1);
+                delete reinterpret_cast<BSScript::IVirtualMachine*>(rcx);
             }
         }
     }
@@ -2606,7 +2607,7 @@ public:
 	virtual void Unk48();
 	virtual void Unk50();
 	virtual void Unk58();
-	virtual bool GetScriptObjectType(const BSFixedString& a_name, uint32_t& a_typeID);
+	virtual bool GetTypeIDForScriptObject(const BSFixedString& a_name, uint32_t& a_typeID);
 	virtual void Unk68();
 	virtual void Unk70();
 	virtual void Unk78();
@@ -2655,7 +2656,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(ScriptObjectPtr& a
 {
 	uint32_t typeID = 0;
 	ScriptTypeInfoRef type(a_object.ptr->type);
-	if (arVM.GetScriptObjectType(type.ptr->name, typeID)) {
+	if (arVM.GetTypeIDForScriptObject(type.ptr->name, typeID)) {
 		uint64_t handle = akHandlePolicy.GetHandleForObject(0, akCObj);
 		if (akHandlePolicy.HandleIsType(typeID, handle) || handle == akHandlePolicy.EmptyHandle()) {
 			arVM.GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(a_object, handle);

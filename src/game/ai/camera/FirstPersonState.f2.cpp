@@ -65,7 +65,7 @@ public:
     virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles();
     virtual void DoGetLookingLocation(); virtual void DoGetSprinting(); virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual int GetSitSleepState();
+    virtual int DoGetSitSleepState();
 };
 
 struct PlayerCharacter
@@ -116,7 +116,7 @@ struct FirstPersonState
 // both to the seat's limits.
 void FirstPersonState::FirstPersonState_UpdateSittingRotation()
 {
-    if (!bCameraOverride && (pPlayer_2->sitState.GetSitSleepState() == 3 || PlayerCharacter_GetUnderAIControl(pPlayer_2)))
+    if (!bCameraOverride && (pPlayer_2->sitState.DoGetSitSleepState() == 3 || PlayerCharacter_GetUnderAIControl(pPlayer_2)))
     {
         if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2))
         {
@@ -196,7 +196,7 @@ public:
     virtual void vfunc16();
     virtual void vfunc17();
     virtual void vfunc18();
-    virtual bool GetGraphVariableFloat(const BSFixedString& name, float& out) const;
+    virtual bool GetGraphVariableImpl(const BSFixedString& name, float& out) const;
 };
 
 class Actor {
@@ -224,7 +224,7 @@ extern float f1stPitchOffsetTarget_G_uValue_str;
 // src: PC_PDB_2019 0x141244860
 float FirstPersonState::GetInitialPitchOffsetMult() {
     float fpitchOffset = 0.0f;
-    pPlayer_2->animGraphHolder.GetGraphVariableFloat(strPitchOffset, fpitchOffset);
+    pPlayer_2->animGraphHolder.GetGraphVariableImpl(strPitchOffset, fpitchOffset);
 
     float funused;
     float fpitch;

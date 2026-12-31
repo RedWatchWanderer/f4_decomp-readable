@@ -81,11 +81,11 @@ public:
 class BSPathingRequest
 {
 public:
-    virtual void DeleteThis(uint32_t auiFlags);
+    virtual ~BSPathingRequest();
     static void Release(BSPathingRequest* p)
     {
         if (_InterlockedDecrement(&p->iRefCount) == 0)
-            p->DeleteThis(1);
+            delete p;
     }
 
     volatile long iRefCount;

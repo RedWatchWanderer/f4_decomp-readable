@@ -282,7 +282,7 @@ public:
     virtual void Unk2C();
     virtual void Unk2D();
     virtual void Unk2E();
-    virtual void IsFloatValueSupported();  // 178
+    virtual bool IsFloatValueSupported();  // 178
 };
 
 struct Object {

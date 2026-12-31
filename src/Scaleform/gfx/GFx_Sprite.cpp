@@ -243,7 +243,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(Object2*);
+    virtual void Free(Object2*);
 };
 
 
@@ -279,7 +279,7 @@ void Scaleform_GFx_FontHandle_dtor(FontHandle* apArg1)
     Object2* sub = (Object2*)(((unsigned __int64)apArg1->m20) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -3246,7 +3246,7 @@ struct TimelineDef
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual unsigned char vf13(void*, void*, int);
+    virtual bool GetLabeledFrame(void*, void*, int);
 };
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(void*, const char*, void*);
@@ -3256,7 +3256,7 @@ bool Sprite::GotoLabeledFrame(void* label, int offset)
     unsigned int targetFrame;
     TimelineDef* value = m110;
     targetFrame = 0xffffffff;
-    if ((value->vf13(label, &targetFrame, 0)) != 0)
+    if ((value->GetLabeledFrame(label, &targetFrame, 0)) != 0)
     {
         vf110(targetFrame + offset);
         return true;

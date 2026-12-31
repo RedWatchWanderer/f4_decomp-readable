@@ -16,7 +16,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void RegisterObjectType(uint32_t id, const char* name);
+    virtual bool RegisterObjectType(uint32_t id, const char* name);
 };
 
 struct ExplosionRegistrar {

@@ -405,7 +405,7 @@ struct PipboyObject : PipboyValue {
 struct PipboyArray : PipboyValue { PipboyObject** items; };
 struct RecordTest {
     virtual void slot0();
-    virtual unsigned char test(void* keyword, unsigned flags);
+    virtual bool HasKeyword(void* keyword, unsigned flags);
 };
 struct TESObjectREFR { unsigned char header[0x50]; RecordTest keywords; };
 typedef int (*Evaluation)(TESObjectREFR*);
@@ -439,7 +439,7 @@ void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject& arWorkshopEntry, TE
     }
     void* keyword = MapMarkerRaider_DO_pForm;
     PipboyScalar<bool>* flag = arWorkshopEntry.get<PipboyScalar<bool> >(PipboyWorkshopData_RaiderKeySC);
-    flag->set(record.keywords.test(keyword, 0) != 0);
+    flag->set(record.keywords.HasKeyword(keyword, 0) != 0);
     arWorkshopEntry.get<PipboyScalar<int> >(PipboyWorkshopData_RatingKeySC)->set(status);
 }
 }   // namespace ns_PipboyWorkshopData_UpdateWorkshopRatings

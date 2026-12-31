@@ -171,7 +171,7 @@ void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION aLoc, IDebu
 namespace ns_ObstacleTaskData_dtor {
 struct BSNavmesh
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~BSNavmesh();
     long uiRefCount;
 };
 
@@ -191,7 +191,7 @@ void BSTaskJobber_Task_dtor(ObstacleTaskData* obj);
 static inline void ReleaseRef(BSNavmesh* obj)
 {
     if (obj != 0 && _InterlockedDecrement(&obj->uiRefCount) == 0)
-        obj->unk00(1);
+        delete obj;
 }
 
 struct ObstacleTaskData
@@ -297,7 +297,7 @@ bool ObstacleTaskData_GetSrcNavMesh(RefHolderSource* source, RefCountedObject** 
 // @f4 0x140767200  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:113
 struct RefObject
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~RefObject();
     long refCount;
 };
 
@@ -325,7 +325,7 @@ bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* slot)
             if (previous != NULL)
             {
                 if (_InterlockedDecrement(&previous->refCount) == 0)
-                    previous->unknown000(1);
+                    delete previous;
             }
         }
         return true;
@@ -806,7 +806,7 @@ void ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation_dtor()
 namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct BSNavmesh {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSNavmesh();
     long uiRefCount;  // 08
 };
 
@@ -831,7 +831,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshObstacleTask(
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

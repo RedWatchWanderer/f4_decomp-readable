@@ -232,7 +232,7 @@ struct TESUseItemPackageData
 
 struct PackageLocation
 {
-    virtual void* vf0(int);
+    virtual ~PackageLocation();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -247,7 +247,7 @@ void* TESUseItemPackageData_scalar_deleting_dtor(TESUseItemPackageData* apArg1, 
     apArg1->m0 = TESUseItemPackageData_vftable;
     if (apArg1->pSearchLocation != 0)
     {
-        apArg1->pSearchLocation->vf0(1);
+        delete apArg1->pSearchLocation;
     }
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)

@@ -179,7 +179,7 @@ namespace BSScript
     }
 
     // src: RTTI (BSScript::IVirtualMachine)
-    // src: reasoned name (PostError, virtual slot 3c: hands an error to the log of a script stack with its severity)
+    // src: reasoned name (PostCachedErrorToLogger, virtual slot 3c: hands an error to the log of a script stack with its severity)
     class IVirtualMachine
     {
     public:
@@ -199,7 +199,7 @@ namespace BSScript
         virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
         virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
         virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b();
-        virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t auiStackID, uint32_t aeSeverity);  // 3c
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, uint32_t aeSeverity);  // 3c
     };
 }
 
@@ -238,7 +238,7 @@ namespace GameScript
                     LogAliasError(apSelf, str_Cannot_remove_alias_data_from_non_aliase, apVM, auiStackID, BSScript::ErrorLogger::kError);
                 }
             } else {
-                apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(
+                apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(
                     "Cannot remove alias data from None reference"), auiStackID, 2);
             }
         }

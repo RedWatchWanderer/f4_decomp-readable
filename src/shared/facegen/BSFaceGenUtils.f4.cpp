@@ -2587,7 +2587,7 @@ public:
     virtual void IsMultiBoundNode();
     virtual void Unk08();
     virtual void IsTriStrips();
-    virtual BSGeometry* IsGeometry();
+    virtual BSGeometry* IsTriShape();
 };
 
 class BSGeometry : public NiAVObject {
@@ -2688,7 +2688,7 @@ namespace BSFaceGenUtils {
 
 void BSFaceGenUtils::PrepareHeadGeometry(const TESNPC* apNPC, NiAVObject* apHeadGeometry, const BGSHeadPart* apHeadPart)
 {
-    BSGeometry* pGeometry = apHeadGeometry->IsGeometry();
+    BSGeometry* pGeometry = apHeadGeometry->IsTriShape();
     if (pGeometry) {
         BSFaceGenModel* pfgmodel = new BSFaceGenModel();
         BSFaceGenModelMeshData* pMeshData = new BSFaceGenModelMeshData();

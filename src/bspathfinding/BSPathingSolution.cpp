@@ -2893,7 +2893,7 @@ struct InlineArr38 {
 
 struct BSPathingStreamRead {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void DoRead(uint32_t* out);
+    virtual bool DoRead(uint32_t* out);
 };
 
 extern void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_SetSize(InlineArr38* a2, uint32_t count);
@@ -3350,7 +3350,7 @@ struct BSPathingStreamWrite
     virtual void Function01();
     virtual void Function02();
     virtual void Function03();
-    virtual void DoWrite(uint32_t count);
+    virtual bool DoWrite(uint32_t count);
 };
 
 // One 0x48-byte record.

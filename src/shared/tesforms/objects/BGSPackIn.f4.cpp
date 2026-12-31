@@ -152,9 +152,9 @@ struct ChunkHandler {
     virtual void Slot40();
     virtual void Slot41();
     virtual void Slot42();
-    virtual void LoadObjectBound(TESFile* file);
+    virtual void Slot43(TESFile* file);
     virtual void Slot44();
-    virtual void LoadPreviewTransform(TESFile* file);
+    virtual void Slot45(TESFile* file);
     virtual void Slot46();
     virtual void Slot47();
     virtual void Slot48();
@@ -168,7 +168,7 @@ struct ChunkHandler {
     virtual void Slot56();
     virtual void Slot57();
     virtual void Slot58();
-    virtual void Slot59(void* buffer);
+    virtual bool SetFormEditorID(void* buffer);
     virtual void Slot60();
     virtual void Slot61();
     virtual void Slot62();
@@ -217,15 +217,15 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
             MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, file->m_actualChunkSize, 8);
             void* buffer = holder.buffer;
             TESFile_GetChunkData_uint(file, buffer, file->m_actualChunkSize);
-            object->Slot59(buffer);
+            object->SetFormEditorID(buffer);
             MemoryManager_AutoScrapBuffer_dtor(&holder);
             break;
         }
         case 0x444e424f:
-            object->LoadObjectBound(file);
+            object->Slot43(file);
             break;
         case 0x4e525450:
-            object->LoadPreviewTransform(file);
+            object->Slot45(file);
             break;
         case 0x50435453:
             TESForm_LoadSoundTagComponent(object, file);

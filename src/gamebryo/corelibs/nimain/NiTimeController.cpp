@@ -15,6 +15,7 @@
 #include "types/BSGeometry.h"
 #include "NiObjectNET.h"
 #include "types/NiRTTI.h"
+#include "NiRefObject.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiTimeController.h"
@@ -270,7 +271,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface141ba6680_3c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 uint64_t NiTimeController_LinkObject(uint64_t self, uint64_t kStream)
@@ -526,10 +527,7 @@ extern "C" void NiTimeController_dtor(NiTimeController_141ba6950* self)
     self->vtable = &NiTimeController_vftable;
     NiTimeController* ref = self->ref;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->m_uiRefCount) == 0) {
-            void** vtbl = reinterpret_cast<void**>(ref->vtable);
-            reinterpret_cast<void(*)(NiTimeController*)>(vtbl[1])(ref);
-        }
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -756,7 +754,7 @@ struct Node_141ba6c40
     virtual void unk130();
     virtual void unk138();
     virtual void unk140();
-    virtual void Stop();
+    virtual void unk148();
     uint8_t unk08data[0x38];
     Node_141ba6c40* next;
 };
@@ -801,7 +799,7 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
 {
     Node_141ba6c40* pkControl = self->chain;
     while (pkControl != 0) {
-        pkControl->Stop();
+        pkControl->unk148();
         pkControl = pkControl->next;
     }
 

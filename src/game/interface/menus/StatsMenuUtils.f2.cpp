@@ -12,7 +12,7 @@ struct Subject;
 
 struct Actor {
     virtual void  Unk00();
-    virtual float GetFormComponentType(Subject* a_subject);  // 08
+    virtual float GetActorValue(Subject* a_subject);  // 08
 };
 
 struct Manager {
@@ -33,7 +33,7 @@ struct Manager {
 extern Manager* pPlayer_2;
 bool nsStatsMenuUtils_ActorValueDamaged(Subject* arActorValue)
 {
-    return fabsf(pPlayer_2->source.GetFormComponentType(arActorValue)) <= 0.0001f;
+    return fabsf(pPlayer_2->source.GetActorValue(arActorValue)) <= 0.0001f;
 }
 }   // namespace ns_nsStatsMenuUtils_ActorValueDamaged
 
@@ -46,7 +46,7 @@ struct Source {
 
 struct Actor {
     virtual void unknown000();
-    virtual float GetFormComponentType(uint64_t value);
+    virtual float GetActorValue(uint64_t value);
 };
 
 struct Object {
@@ -65,7 +65,7 @@ float nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal()
     Object* object = pPlayer_2;
     float divisor = fLethalRads_uValue_str;
     Source* source = BSTSingletonImplicit_ActorValue_QInstance();
-    float value = object->unknown058.GetFormComponentType(source->unknown1d0);
+    float value = object->unknown058.GetActorValue(source->unknown1d0);
     float maxValue = real_3f800000;
     float quotient = value / divisor;
     if (quotient > maxValue)

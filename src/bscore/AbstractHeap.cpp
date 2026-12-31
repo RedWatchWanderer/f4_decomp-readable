@@ -11,6 +11,7 @@
 #include "fields/HeapBlock.h"
 #include "types/HeapBlock.h"
 #include "types/HeapBlockFreeHead.h"
+#include "types/AbstractHeap.h"
 
 // @f4 0x141b1e110  bscore/AbstractHeap.cpp:43
 namespace ns_AbstractHeap_ctor {
@@ -376,9 +377,8 @@ extern "C" void AbstractHeap_DeleteHeap(AbstractHeap* self)
         ++bucket2;
     }
 
-    void** vtbl = *reinterpret_cast<void***>(self);
     void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x80);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl[0x10])(self, arg);
+    reinterpret_cast< ::AbstractHeap*>(self)->DoHeapFree(arg);
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x80) = nullptr;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x48) = nullptr;
 }

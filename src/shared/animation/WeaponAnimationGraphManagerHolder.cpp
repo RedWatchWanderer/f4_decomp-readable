@@ -198,7 +198,7 @@ bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(BSAnimation
 namespace ns_WeaponAnimationGraphManagerHolder_ConstructAnimationGraph {
 struct AnimationGraph
 {
-    virtual void Destroy(uint32_t deletionFlags);
+    virtual ~AnimationGraph();
 
     volatile long references;
 };
@@ -216,7 +216,7 @@ struct AnimationGraphPtr
                 _InterlockedIncrement(&replacement->references);
             graph = replacement;
             if (previous && !_InterlockedDecrement(&previous->references))
-                previous->Destroy(1);
+                delete previous;
         }
     }
 };
@@ -282,7 +282,7 @@ public:
 
 class Rel {
 public:
-    virtual void Slot0(int);
+    virtual ~Rel();
     virtual void Slot1();
     long refc;          // +0x08
 };
@@ -301,13 +301,13 @@ void WeaponAnimationGraphManagerHolder_SetManagerAsDependent(Obj* self, Obj* arP
     void* a = out2;
     if (a != 0) {
         if (_InterlockedDecrement(&((Rel*)a)->refc) == 0) {
-            ((Rel*)a)->Slot0(1);
+            delete ((Rel*)a);
         }
     }
     void* b = out1;
     if (b != 0) {
         if (_InterlockedDecrement(&((Rel*)b)->refc) == 0) {
-            ((Rel*)b)->Slot0(1);
+            delete ((Rel*)b);
         }
     }
 }

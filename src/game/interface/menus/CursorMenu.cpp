@@ -423,7 +423,7 @@ extern const void* const CursorMenu_vftable_SWFToCodeFunctionHandler[];
 extern const void* const CursorMenu_vftable_BSInputEventUser[];
 
 struct BSGFxShaderFXTarget {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSGFxShaderFXTarget();
 };
 
 // The menu allocator; slot 12 frees a menu.
@@ -470,7 +470,7 @@ CursorMenu* CursorMenu::CursorMenu_scalar_deleting_dtor(uint32_t flags)
     }
     if (cursor != NULL)
     {
-        cursor->DeleteThis(1);
+        delete cursor;
     }
     GameMenuBase_dtor(this);
     if (flags & 1)

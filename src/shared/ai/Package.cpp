@@ -1327,7 +1327,7 @@ void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool a
 
 struct PackageLocation
 {
-    virtual void unk00(int flags);
+    virtual ~PackageLocation();
     virtual void AllocateLocation();
 };
 
@@ -1364,7 +1364,7 @@ void TESPackage::SetPackageLocation(void* apPackLoc)
     {
         PackageLocation* member = pPackLoc;
         if (member != 0)
-            member->unk00(1);
+            delete member;
         pPackLoc = 0;
     }
 }
@@ -1697,7 +1697,7 @@ void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool a
 
 struct BGSIdleCollection
 {
-    virtual void unk00(int flags);
+    virtual ~BGSIdleCollection();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
@@ -1740,7 +1740,7 @@ void TESPackage::SetPackageIdles(BGSIdleCollection* apIdles)
     {
         BGSIdleCollection* old = pIdleCollection;
         if (old)
-            old->unk00(1);
+            delete old;
         pIdleCollection = 0;
     }
 }
@@ -2361,21 +2361,21 @@ class PackageLocation
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~PackageLocation();
 };
 
 class BGSIdleCollection
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BGSIdleCollection();
 };
 
 class TESPackageData
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~TESPackageData();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2390,7 +2390,7 @@ void TESPackage_ClearData(TESPackage* apThis)
 	PackageLocation* p382 = apThis->pPackLoc;
 	if (p382)
 	{
-	p382->V0(1);
+	delete p382;
 	}
 	unsigned __int64 u402 = apThis->pPackTarg;
 	if (u402)
@@ -2405,12 +2405,12 @@ void TESPackage_ClearData(TESPackage* apThis)
 	BGSIdleCollection* p482 = apThis->pIdleCollection;
 	if (p482)
 	{
-	p482->V0(1);
+	delete p482;
 	}
 	TESPackageData* p302 = apThis->pPackData;
 	if (p302)
 	{
-	p302->V0(1);
+	delete p302;
 	}
 	TESCondition_ClearAllConditionItems(&apThis->packConditions);
 	TESForm_ClearData(apThis);

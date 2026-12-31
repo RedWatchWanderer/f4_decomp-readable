@@ -446,7 +446,7 @@ public:
     virtual void DoPause();
     virtual void DoFinish();
     virtual void GetDurationImpl();
-    virtual uint32_t GetID();
+    virtual uint32_t GetType();
 };
 
 class Listener
@@ -522,7 +522,7 @@ struct BGSMusicTrackFormWrapper
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_ClearData()
 {
     if (subject) {
-        uint32_t id = subject->GetID();
+        uint32_t id = subject->GetType();
         BGSMusicTrack* released = subject;
         ListenerManager* manager = BSTSingletonImplicit_QInstance_BSIMusicTrack();
         ListenerIterator it = manager->listeners.Find(id);
@@ -1296,7 +1296,7 @@ struct vc0 {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void GetType();
+    virtual unsigned int GetType();
 };
 
 

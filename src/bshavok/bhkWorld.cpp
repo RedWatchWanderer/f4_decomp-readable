@@ -2783,7 +2783,7 @@ struct Node {
     virtual void V1();
     virtual void V2();
     virtual void V3();
-    virtual KidsArray* Children();  // vtable slot 4 (+0x20)
+    virtual KidsArray* IsNode();  // vtable slot 4 (+0x20)
     char pad8[0x100];
     volatile uint64_t flags;  // +0x108
 };
@@ -2815,7 +2815,7 @@ void WalkTree(Node* apObject, WalkArg* arData, WalkCallback apFunc)
     if (pcol != NULL)
         apFunc(pcol, arData);
     if (arData->deep != 0) {
-        KidsArray* pnode = apObject->Children();
+        KidsArray* pnode = apObject->IsNode();
         if (pnode != NULL) {
             for (uint32_t I = 0; I < pnode->count; ++I)
                 WalkTree(static_cast<Node*>(pnode->items[I]), arData, apFunc);
@@ -2949,7 +2949,10 @@ extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
     Ref* r = *reinterpret_cast<Ref**>(reinterpret_cast<uint8_t*>(pav) + 0x100);
     if (r != nullptr) {
         *reinterpret_cast<Ref**>(reinterpret_cast<uint8_t*>(pav) + 0x100) = nullptr;
-        reinterpret_cast<NiCollisionObject*>(r)->DecRefCount();
+        if (_InterlockedDecrement(&r->refCount) == 0) {
+            void** vt = *reinterpret_cast<void***>(r);
+            reinterpret_cast<void(__fastcall*)(Ref*)>(vt[1])(r);
+        }
     }
     Ref* r2 = *reinterpret_cast<Ref**>(reinterpret_cast<uint8_t*>(pav) + 0x100);
     if (r2 == nullptr) {
@@ -3445,7 +3448,7 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 struct hkMemoryAllocator
 {
     virtual void Release();
-    virtual void* Allocate(size_t bytes);
+    virtual void* blockAlloc(size_t bytes);
 };
 
 struct ThreadData
@@ -3536,7 +3539,7 @@ hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemD
     WorldLockScope scope;
     scope.Enter(world);
     ThreadData* thread = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* storage = thread->allocator->Allocate(sizeof(hknpPhysicsSystem));
+    void* storage = thread->allocator->blockAlloc(sizeof(hknpPhysicsSystem));
     hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, arPhysicsSystem, world, arInitialTransf, 0, false, ::hknpPhysicsSystem::DEFAULT_FLAGS) : 0;
     scope.Leave();
     return system;
@@ -5844,7 +5847,7 @@ struct hkTask {
     virtual void slot_1();
     virtual void getClassType();
     virtual void DeleteThis();
-    virtual void Run();
+    virtual void process();
     uint32_t m_memSizeAndRefCount;
 };
 
@@ -5901,7 +5904,7 @@ void StepHelper_lambda_6bb8fd84(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         empty = arGraph->count == 0;
         if (!empty) {
             if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
-                arGraph->entries[0].job->Run();
+                arGraph->entries[0].job->process();
             } else {
                 Batch schedule;
                 bhkTaskSchedule_ctor(&schedule, arGraph);
@@ -5951,7 +5954,7 @@ struct hkTask {
     virtual void slot_1();
     virtual void getClassType();
     virtual void DeleteThis();
-    virtual void Run();
+    virtual void process();
     uint32_t m_memSizeAndRefCount;
 };
 
@@ -6008,7 +6011,7 @@ void StepHelper_lambda_9506c988(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         empty = arGraph->count == 0;
         if (!empty) {
             if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
-                arGraph->entries[0].job->Run();
+                arGraph->entries[0].job->process();
             } else {
                 Batch schedule;
                 bhkTaskSchedule_ctor(&schedule, arGraph);
@@ -6058,7 +6061,7 @@ struct hkTask {
     virtual void slot_1();
     virtual void getClassType();
     virtual void DeleteThis();
-    virtual void Run();
+    virtual void process();
     uint32_t m_memSizeAndRefCount;
 };
 
@@ -6115,7 +6118,7 @@ void StepHelper_lambda_a931b903(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         empty = arGraph->count == 0;
         if (!empty) {
             if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
-                arGraph->entries[0].job->Run();
+                arGraph->entries[0].job->process();
             } else {
                 Batch schedule;
                 bhkTaskSchedule_ctor(&schedule, arGraph);
@@ -6165,7 +6168,7 @@ struct hkTask {
     virtual void slot_1();
     virtual void getClassType();
     virtual void DeleteThis();
-    virtual void Run();
+    virtual void process();
     uint32_t m_memSizeAndRefCount;
 };
 
@@ -6222,7 +6225,7 @@ void StepHelper_lambda_b42a698c(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         empty = arGraph->count == 0;
         if (!empty) {
             if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
-                arGraph->entries[0].job->Run();
+                arGraph->entries[0].job->process();
             } else {
                 Batch schedule;
                 bhkTaskSchedule_ctor(&schedule, arGraph);
@@ -6272,7 +6275,7 @@ struct hkTask {
     virtual void slot_1();
     virtual void getClassType();
     virtual void DeleteThis();
-    virtual void Run();
+    virtual void process();
     uint32_t m_memSizeAndRefCount;
 };
 
@@ -6329,7 +6332,7 @@ void StepHelper_lambda_eb280a05(Queue* arGraph, Pool* apJobList, uint32_t aTotal
         bdone = arGraph->count == 0;
         if (!bdone) {
             if (arGraph->count == 1 && arGraph->entries[0].state == 1) {
-                arGraph->entries[0].job->Run();
+                arGraph->entries[0].job->process();
             } else {
                 Batch schedule;
                 bhkTaskSchedule_ctor(&schedule, arGraph);
@@ -6583,7 +6586,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void V00();
-    virtual void* BlockAlloc(int numBytes);
+    virtual void* blockAlloc(int numBytes);
 };
 
 struct MemoryRouter
@@ -6621,7 +6624,7 @@ struct BodyManagerSignal
 SignalSlot* BodyManagerSignal::hkSignal2_subscribe_hknpBodyManager(BodyManagerCallback method)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    SignalSlot* slot = static_cast<SignalSlot*>(router->heap->BlockAlloc(sizeof(SignalSlot)));
+    SignalSlot* slot = static_cast<SignalSlot*>(router->heap->blockAlloc(sizeof(SignalSlot)));
     if (slot)
     {
         slot->vtable = hkSlot_vftable;
@@ -9593,7 +9596,7 @@ class hkMemoryAllocator
 public:
     virtual void Slot0();
     virtual void blockAlloc();
-    virtual void Free(void* data, int size);
+    virtual void blockFree(void* data, int size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -9620,7 +9623,7 @@ struct Array
         if (!(flags & DONT_DEALLOCATE_FLAG))
         {
             hkMemoryAllocator& heap = hkContainerHeapAllocator_s_alloc;
-            heap.Free(data, count * 8 + 8);
+            heap.blockFree(data, count * 8 + 8);
         }
     }
     void* data;         // 0x718
@@ -10576,7 +10579,7 @@ struct hkMemoryAllocator
 {
     virtual void Unk_00();
     virtual void blockAlloc();
-    virtual void Free(void* a_block, unsigned int a_size);
+    virtual void blockFree(void* a_block, unsigned int a_size);
 };
 
 struct ThreadMemoryContext
@@ -10601,7 +10604,7 @@ void SizedBlock::hknpBSWorld_operator_delete(unsigned long long nbytes)
         nbytes = recordedSize;
     }
     ThreadMemoryContext* context = static_cast<ThreadMemoryContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    context->allocator->Free(this, static_cast<unsigned int>(nbytes));
+    context->allocator->blockFree(this, static_cast<unsigned int>(nbytes));
 }
 }   // namespace ns_hknpBSWorld_operator_delete
 
@@ -11188,8 +11191,8 @@ LocalHkRefPtr& LocalHkRefPtr::Clear()
 namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor {
 // Reference: saved FNV hkpcharacterproxy.cpp owned-array teardown; target stride48, global allocator, and independent outer MemoryManager release.
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28;};
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void Free(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Array {Entry* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->Free(data,(cap&0x3fffffff)*sizeof(Entry));data=0;capacity=0x80000000;}};
+struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void bufFree(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
+struct Array {Entry* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->bufFree(data,(cap&0x3fffffff)*sizeof(Entry));data=0;capacity=0x80000000;}};
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;
 struct DeferredHkObjectInteractionsCmd {void* field0;Array entries;DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned);};
 DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){entries.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
@@ -11226,7 +11229,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
-    virtual void BlockFree(void* block, int32_t bytes);
+    virtual void blockFree(void* block, int32_t bytes);
 };
 
 struct StackAllocator
@@ -11266,7 +11269,7 @@ hkSlot* hkSlot::hkSignal2_Slot_scalar_deleting_dtor_hknpConstraintManager(uint32
     if (deleteFlags & 1)
     {
         MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->BlockFree(this, sizeof(hkSlot));
+        router->heap->blockFree(this, sizeof(hkSlot));
     }
     return this;
 }
@@ -12829,7 +12832,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -12849,7 +12852,7 @@ struct Entry18
         if ((capacityAndFlags & 0x80000000) == 0)
         {
             hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(data, (capacityAndFlags & 0x3fffffff) * sizeof(Item48));
+            allocator.bufFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Item48));
         }
         data = 0;
         capacityAndFlags = 0x80000000;

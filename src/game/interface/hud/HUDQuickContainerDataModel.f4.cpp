@@ -3633,7 +3633,7 @@ struct OptionalStateData {
 
 struct Sink {
     virtual void v0();
-    virtual uint32_t ReceiveEvent(const void* ev, void* src);
+    virtual uint32_t ProcessEvent(const void* ev, void* src);
 };
 
 struct QuickContainerSource {
@@ -3655,11 +3655,11 @@ uint32_t QuickContainerSource::ProcessEvent(Sink** arEvent) {
         ev.bSet = false;
         new (ev.ptr()) QuickContainerStateData(m_08);
         ev.bSet = true;
-        sink->ReceiveEvent(&ev, nullptr);
+        sink->ProcessEvent(&ev, nullptr);
     } else {
         OptionalStateData ev;
         ev.bSet = false;
-        sink->ReceiveEvent(&ev, nullptr);
+        sink->ProcessEvent(&ev, nullptr);
     }
     return Continue;
 }

@@ -2619,7 +2619,7 @@ inline void GameHeapFree(void* memory)
 class QueuedPromoteLargeReferencesTask
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~QueuedPromoteLargeReferencesTask();
 
     uint8_t pad08[0x28];
     volatile long refCount;  // 0x30
@@ -2632,7 +2632,7 @@ struct ResourcePointer
     {
         QueuedPromoteLargeReferencesTask* current = resource;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
-            current->DeleteThis(1);
+            delete current;
     }
 
     QueuedPromoteLargeReferencesTask* resource;

@@ -142,7 +142,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual unsigned __int64 Write(const void* pSrc, unsigned __int64 uiSize) = 0;
+    virtual unsigned __int64 DoWrite(const void* pSrc, unsigned __int64 uiSize) = 0;
 
     unsigned __int64 m_pos;
 };
@@ -158,7 +158,7 @@ template <typename T>
 inline void NiStreamSaveBinary(NiStream& stream, const T* pData, unsigned int uiCount)
 {
     NiBinaryStream* pWriter = stream.m_pkOstr;
-    pWriter->m_pos += pWriter->Write(pData, static_cast<unsigned int>(uiCount * sizeof(T)));
+    pWriter->m_pos += pWriter->DoWrite(pData, static_cast<unsigned int>(uiCount * sizeof(T)));
 }
 
 class BSTableCurve : public NiRefObject

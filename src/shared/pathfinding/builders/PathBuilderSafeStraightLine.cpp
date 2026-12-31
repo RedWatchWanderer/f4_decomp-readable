@@ -118,7 +118,7 @@ struct Pathing {
     virtual ~Pathing();
     virtual void Update();
     virtual void Clear();
-    virtual void GetAllLoadedNavmeshes(ScrapArray&);
+    virtual bool GetAllLoadedNavmeshes(ScrapArray&);
     bool BSPathing_PiecewiseSmoothPath_BSPathfind(Request&, Solution&, const NiPoint3&, const NiPoint3&, const ScrapArray&, const ScrapArray&);
 };
 extern Pathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;

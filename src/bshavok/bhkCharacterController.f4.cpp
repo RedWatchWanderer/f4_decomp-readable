@@ -445,7 +445,7 @@ public:
   virtual void IsContactPointTooHighImpl();
   virtual void CalculatePitchAndRollImpl();
   virtual void ResetSupportImpl();
-  virtual bool DeleteWithController();
+  virtual bool IsReleasableImpl();
 };
 
 struct DamageImpactData;
@@ -482,7 +482,7 @@ public:
 bhkCharacterController::~bhkCharacterController() {
   MemoryContext context(0x38);
   ClearHurtfulHits();
-  if (pOrientationCtrl->DeleteWithController())
+  if (pOrientationCtrl->IsReleasableImpl())
     delete pOrientationCtrl;
 }
 }   // namespace ns_bhkCharacterController_dtor

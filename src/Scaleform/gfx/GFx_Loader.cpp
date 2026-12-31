@@ -826,19 +826,19 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void SetState(uint32_t state);
+    virtual void GetStateAddRef(uint32_t state);
 };
 
 class StateSource {
 public:
-    virtual StateTarget* GetTarget();
+    virtual StateTarget* GetStateBagImpl();
 };
 
 // Forwards state to the source's target, when there is one.
 void Scaleform_GFx_StateBag_GetStateAddRef(StateSource* source, uint32_t state) {
-    StateTarget* target = source->GetTarget();
+    StateTarget* target = source->GetStateBagImpl();
     if (target) {
-        target->SetState(state);
+        target->GetStateAddRef(state);
     }
 }
 
@@ -892,13 +892,13 @@ struct EventReceiver {
 };
 
 struct ReceiverProvider {
-    virtual EventReceiver* GetReceiver();
+    virtual EventReceiver* GetStateBagImpl();
 };
 
 void Scaleform_GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const EventSource* source,
     const EventData* event, uint32_t flags)
 {
-    EventReceiver* receiver = provider->GetReceiver();
+    EventReceiver* receiver = provider->GetStateBagImpl();
     if (receiver)
         receiver->dispatch->deliver(receiver, source, event, flags);
 }

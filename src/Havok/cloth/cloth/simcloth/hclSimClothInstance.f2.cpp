@@ -206,7 +206,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void* BlockAlloc(int size);
+    virtual void* blockAlloc(int size);
     virtual void BlockFree(void* p, int size);
 };
 
@@ -265,7 +265,7 @@ void hclSimClothInstance::overrideSimulationInfo(const OverridableSimulationInfo
 {
     if (!settings) {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* mem = tm->allocator->BlockAlloc(0x20);
+        void* mem = tm->allocator->blockAlloc(0x20);
         settings = mem ? hclSimClothData_OverridableSimulationInfo_ctor(mem) : 0;
     }
     settings->gravity = simulationInfo->gravity;
@@ -300,7 +300,7 @@ class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int size);
-    virtual void BlockFree(void* p, int size);
+    virtual void blockFree(void* p, int size);
 };
 
 struct ThreadMemory {
@@ -356,7 +356,7 @@ void hclSimClothInstance::resetSimulationInfo()
     OverridableSimulationInfo* s = settings;
     if (s) {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tm->allocator->BlockFree(s, 0x20);
+        tm->allocator->blockFree(s, 0x20);
         settings = 0;
         if (collider)
             collider->m_pinchDetectionEnabled = (setup->m_landscapeCollisionData_m_pinchDetectionEnabled != 0) & (setup->m_simulationInfo_m_pinchDetectionEnabled != 0);

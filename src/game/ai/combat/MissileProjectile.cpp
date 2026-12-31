@@ -33,6 +33,7 @@
 #include "enums/BSVisit.h"
 #include "enums/ImpactResult.h"
 #include "types/MissileProjectile.h"
+#include "types/NiNode.h"
 
 // @f4 0x140fc3090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MissileProjectile_lambda_3917b636_operator_call {
@@ -557,7 +558,7 @@ void MissileProjectile::InitHavok()
 			spModelCollision.m_pObject = pCollision;
 			if (pOld)
 			{
-				((::bhkNPCollisionObject *)pOld)->DecRefCount();
+				((NiRefObject *)pOld)->DecRefCount();
 			}
 		}
 	}
@@ -960,12 +961,12 @@ void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
         r3 = (uint64_t)((MissileProjectile *)self)->Get3D();
         t4 = *(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460);
         t5 = *(uint64_t*)((uint8_t*)(uint8_t*)r3);
-        r6 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20))(r3);
+        r6 = (uint64_t)((NiAVObject *)r3)->IsNode();
         t7 = *(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20);
         if ((r6 != (uint64_t)0)) {
             objectByName = BSUtilities_GetObjectByName((uint8_t*)r6, FixedStrings_strPinnedLimb, true, true);
             if (((uint64_t)objectByName != (uint64_t)0)) {
-                ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r6) + 0x1e8))(r6, objectByName);
+                ((NiNode *)r6)->DetachChild((NiAVObject *)objectByName);
                 return;
             } else {
                 return;
@@ -1188,7 +1189,7 @@ public:
     virtual void CreateInstance();
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
-    virtual void SetCollisionFilterInfo(uint32_t value); // slot 48
+    virtual bool SetCollisionFilterInfo(uint32_t value); // slot 48
 };
 
 void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* stream, uint16_t* version); // reads the stream's version

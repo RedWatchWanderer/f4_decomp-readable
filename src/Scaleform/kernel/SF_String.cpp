@@ -4209,7 +4209,7 @@ public:
     virtual void unknown038() = 0;
     virtual void unknown040() = 0;
     virtual void unknown048() = 0;
-    virtual void* unknown050(uint64_t size, uint64_t flags) = 0;
+    virtual void* Alloc(uint64_t size, uint64_t flags) = 0;
     virtual void* Realloc(void* oldPointer, uint64_t size) = 0;
 };
 
@@ -4236,7 +4236,7 @@ void StringBuffer::Reserve(uint64_t _size)
     capacity = newCapacity;
     if (oldData == NULL)
     {
-        data = allocator->unknown050(newCapacity, 0);
+        data = allocator->Alloc(newCapacity, 0);
         return;
     }
     data = Scaleform_Memory_pGlobalHeap->Realloc(oldData, newCapacity);

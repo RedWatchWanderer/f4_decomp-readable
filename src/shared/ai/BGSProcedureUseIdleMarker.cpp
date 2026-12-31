@@ -895,7 +895,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -964,7 +964,7 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveFormBuffer* apSaveGameB
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     apSaveGameBuffer->Write(bSkipMovement);
     BSPathingRequest* request = sprequest.m_pointer;
     if (request && _InterlockedDecrement(&request->m_refCount) == 0)
@@ -1126,7 +1126,7 @@ public:
     virtual void vf0b();
     virtual void vf0c();
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoReadPathingRequest(BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -1203,7 +1203,7 @@ void BGSProcedureUseIdleMarkerExecState::LoadGame(BGSLoadFormBuffer* apLoadGameB
     PathingStreamLoadGame stream;
     stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest;
-    stream.Stream().ReadRequest(sprequest);
+    stream.Stream().DoReadPathingRequest(sprequest);
     spPathRequest = sprequest;
     apLoadGameBuffer->LoadDataEndian(&bSkipMovement, sizeof(bSkipMovement), sizeof(bSkipMovement));
     PathingFailedCounter = 0;

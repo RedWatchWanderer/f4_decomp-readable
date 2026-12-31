@@ -128,9 +128,9 @@ struct Ctx;
 struct ImageSwizzler
 {
     virtual void v0();
-    virtual void Begin(Ctx* ctx);
-    virtual void Row(Ctx* ctx, uint32_t row);
-    virtual void Cell(Ctx* ctx, uint32_t col, uint32_t value);
+    virtual void Initialize(Ctx* ctx);
+    virtual void CacheScanline(Ctx* ctx, uint32_t row);
+    virtual void SetPixelInScanline(Ctx* ctx, uint32_t col, uint32_t value);
 };
 
 struct ImagePlane
@@ -174,7 +174,7 @@ struct TextureManager
     virtual void v12();
     virtual void v13();
     virtual void v14();
-    virtual ImageSwizzler* GetWriter();
+    virtual ImageSwizzler* GetImageSwizzler();
 };
 
 struct HAL
@@ -240,7 +240,7 @@ struct HAL
     virtual void v58();
     virtual void v59();
     virtual void v60();
-    virtual TextureManager* GetProvider();
+    virtual TextureManager* GetTextureManager();
 };
 
 struct DICommandContext
@@ -259,15 +259,15 @@ struct DICommand_Clear
 
 void DICommand_Clear::Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* context, ImageData* dest)
 {
-    ImageSwizzler* writer = context->source->GetProvider()->GetWriter();
+    ImageSwizzler* writer = context->source->GetTextureManager()->GetImageSwizzler();
     Ctx dstSwiz(writer, dest);
-    writer->Begin(&dstSwiz);
+    writer->Initialize(&dstSwiz);
     uint32_t v = FillColor;
     for (uint32_t row = 0; row < dest->dims->rows; ++row)
     {
-        dstSwiz.writer->Row(&dstSwiz, row);
+        dstSwiz.writer->CacheScanline(&dstSwiz, row);
         for (uint32_t col = 0; col < dest->dims->cols; ++col)
-            dstSwiz.writer->Cell(&dstSwiz, col, v);
+            dstSwiz.writer->SetPixelInScanline(&dstSwiz, col, v);
     }
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW
@@ -1435,13 +1435,13 @@ struct TextureManager
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual ImageSwizzler* vf15();
+    virtual ImageSwizzler* GetImageSwizzler();
 };
 
 struct ImageSwizzler
 {
     virtual void vf0();
-    virtual void* vf1(void*);
+    virtual void Initialize(void*);
 };
 
 struct DICommand_GetPixels
@@ -1489,14 +1489,14 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
     StackObj20 mappedSwizzler;
     int tmp2;
     TextureManager* result = (TextureManager*)(context->m8->vf61(context, dest));
-    ImageSwizzler* result2 = result->vf15();
+    ImageSwizzler* result2 = result->GetImageSwizzler();
     mappedSwizzler.m10 = dest;
     mappedSwizzler.m8 = 0;
     mappedSwizzler.m18 = 0;
     mappedSwizzler.m20 = 0;
     mappedSwizzler.m28 = 0;
     mappedSwizzler.m0 = (Object6*)result2;
-    result2->vf1(&mappedSwizzler);
+    result2->Initialize(&mappedSwizzler);
     unsigned __int64 value11 = (unsigned __int64)dest;
     int value12 = apArg1->SourceRect_y1;
     if (apArg1->SourceRect_y1 < apArg1->SourceRect_y2)
@@ -1540,11 +1540,11 @@ struct PixelCtx;
 
 struct PixelAccessor {
     virtual void fn00();
-    virtual void begin(PixelCtx* ctx);
-    virtual void setRow(PixelCtx* ctx, int y);
+    virtual void Initialize(PixelCtx* ctx);
+    virtual void CacheScanline(PixelCtx* ctx, int y);
     virtual void fn18();
     virtual void fn20();
-    virtual void getPixel(uint32_t* out, PixelCtx* ctx, int x);
+    virtual void GetPixelInScanline(uint32_t* out, PixelCtx* ctx, int x);
 };
 
 struct PixelCtx {
@@ -1562,7 +1562,7 @@ struct Surface {
     virtual void f20(); virtual void f28(); virtual void f30(); virtual void f38();
     virtual void f40(); virtual void f48(); virtual void f50(); virtual void f58();
     virtual void f60(); virtual void f68(); virtual void f70();
-    virtual PixelAccessor* createAccessor();
+    virtual PixelAccessor* GetImageSwizzler();
 };
 
 struct RenderTargetInner {
@@ -1582,7 +1582,7 @@ struct RenderTargetInner {
     virtual void f1a0(); virtual void f1a8(); virtual void f1b0(); virtual void f1b8();
     virtual void f1c0(); virtual void f1c8(); virtual void f1d0(); virtual void f1d8();
     virtual void f1e0();
-    virtual Surface* getSurface();
+    virtual Surface* GetTextureManager();
 };
 
 struct RenderTarget {
@@ -1606,7 +1606,7 @@ static inline int minInt(int a, int b) {
 }
 
 void Histogram::compute(RenderTarget* rt, ImageInfo* info) {
-    PixelAccessor* acc = rt->inner->getSurface()->createAccessor();
+    PixelAccessor* acc = rt->inner->GetTextureManager()->GetImageSwizzler();
     PixelCtx ctx;
     ctx.info = info;
     ctx.p08 = 0;
@@ -1614,21 +1614,21 @@ void Histogram::compute(RenderTarget* rt, ImageInfo* info) {
     ctx.q20 = 0;
     ctx.q28 = 0;
     ctx.acc = acc;
-    acc->begin(&ctx);
+    acc->Initialize(&ctx);
 
     int y = y0;
     if (y < 0) {
         y = 0;
     }
     for (; y < minInt(info->dims->h, y1); ++y) {
-        ctx.acc->setRow(&ctx, y);
+        ctx.acc->CacheScanline(&ctx, y);
         int x = x0;
         if (x < 0) {
             x = 0;
         }
         for (; x < minInt(info->dims->w, x1); ++x) {
             uint32_t px;
-            ctx.acc->getPixel(&px, &ctx, x);
+            ctx.acc->GetPixelInScanline(&px, &ctx, x);
             uint32_t p = px;
             bins[(p & 0xffU) + 0x200U]++;
             p >>= 8;
@@ -2872,11 +2872,11 @@ class ProviderResult
 {
 public:
     virtual void Unknown00();
-    virtual void SetContext(CallContext* pContext);                                 // 0x08
-    virtual void SetMode(CallContext* pContext, uint32_t uiValue);                  // 0x10
-    virtual void Apply(CallContext* pContext, uint32_t uiValue, uint32_t uiFlags);  // 0x18
+    virtual void Initialize(CallContext* pContext);                                 // 0x08
+    virtual void CacheScanline(CallContext* pContext, uint32_t uiValue);                  // 0x10
+    virtual void SetPixelInScanline(CallContext* pContext, uint32_t uiValue, uint32_t uiFlags);  // 0x18
     virtual void Unused04();                                                        // 0x20
-    virtual void Query(uint32_t* pOut, CallContext* pContext, uint32_t uiValue);    // 0x28
+    virtual void GetPixelInScanline(uint32_t* pOut, CallContext* pContext, uint32_t uiValue);    // 0x28
     virtual void Unused06();
     virtual void Unused07();
     virtual void Unused08();
@@ -2886,7 +2886,7 @@ public:
     virtual void Unused12();
     virtual void Unused13();
     virtual void Unused14();
-    virtual ProviderResult* GetInner();                                             // 0x78
+    virtual ProviderResult* GetImageSwizzler();                                             // 0x78
 };
 
 // The provider the request holds at +0x08.  src: reasoned name
@@ -2954,7 +2954,7 @@ public:
     virtual void DrawableCopyback();
     virtual void GetStats();
     virtual void GetEvent();
-    virtual ProviderResult* CreateResult();  // 0x1E8
+    virtual ProviderResult* GetTextureManager();  // 0x1E8
 };
 
 // The request handed to the initialiser.  src: reasoned name
@@ -2994,24 +2994,24 @@ struct Holder
 void Holder::Init(ProviderRequest* pRequest, void* dest)
 {
     CallContext imgSwiz;
-    imgSwiz.m_pObject = pRequest->m_pProvider->CreateResult()->GetInner();
+    imgSwiz.m_pObject = pRequest->m_pProvider->GetTextureManager()->GetImageSwizzler();
     imgSwiz.m_pUnk08 = NULL;
     imgSwiz.m_pArg = dest;
     imgSwiz.m_uiUnk18 = 0;
     imgSwiz.m_pUnk20 = NULL;
     imgSwiz.m_pUnk28 = NULL;
 
-    imgSwiz.m_pObject->SetContext(&imgSwiz);
-    imgSwiz.m_pObject->SetMode(&imgSwiz, m_uiValue14);
+    imgSwiz.m_pObject->Initialize(&imgSwiz);
+    imgSwiz.m_pObject->CacheScanline(&imgSwiz, m_uiValue14);
 
     uint32_t c = m_uiValue18;
     if (!m_bFlag1C)
     {
         uint32_t uiOther;
-        imgSwiz.m_pObject->Query(&uiOther, &imgSwiz, m_uiValue10);
+        imgSwiz.m_pObject->GetPixelInScanline(&uiOther, &imgSwiz, m_uiValue10);
         *(uint8_t*)((char*)&c + 3) = *(uint8_t*)((char*)&uiOther + 3);
     }
-    imgSwiz.m_pObject->Apply(&imgSwiz, m_uiValue10, c);
+    imgSwiz.m_pObject->SetPixelInScanline(&imgSwiz, m_uiValue10, c);
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixel32_ExecuteSW
 
@@ -3022,9 +3022,9 @@ struct PixelAccess;
 // Writes pixels into a surface; every call gets the access state.
 struct ImageSwizzler {
     virtual void v00();
-    virtual void Begin(PixelAccess* access);
-    virtual void SetRow(PixelAccess* access, int y);
-    virtual void SetPixel(PixelAccess* access, int x, uint32_t color);
+    virtual void Initialize(PixelAccess* access);
+    virtual void CacheScanline(PixelAccess* access, int y);
+    virtual void SetPixelInScanline(PixelAccess* access, int x, uint32_t color);
 };
 
 struct PixelAccess {
@@ -3052,7 +3052,7 @@ struct TextureManager {
     virtual void EndScene();
     virtual void GetDrawableImageFormat();
     virtual void IsDrawableImageFormat();
-    virtual ImageSwizzler* GetWriter();
+    virtual ImageSwizzler* GetImageSwizzler();
 };
 
 // Only slot 0x1e8 / 8 = 61 is used: it returns the pixel format.
@@ -3073,7 +3073,7 @@ struct HAL {
     virtual void DrawableCxform(); virtual void DrawableCompare(); virtual void DrawableCopyChannel(); virtual void DrawableMerge();
     virtual void DrawableCopyPixels(); virtual void DrawablePaletteMap(); virtual void DrawableCopyback(); virtual void GetStats();
     virtual void GetEvent();
-    virtual TextureManager* GetFormat();
+    virtual TextureManager* GetTextureManager();
 };
 
 struct DICommandContext {
@@ -3084,8 +3084,8 @@ struct DICommandContext {
 // A source of colours read one after another.
 struct DIPixelProvider {
     virtual void v00();
-    virtual size_t GetCount();
-    virtual uint32_t Next();
+    virtual size_t GetLength();
+    virtual uint32_t ReadNextPixel();
 };
 
 struct DICommand_SetPixels {
@@ -3103,24 +3103,24 @@ struct DICommand_SetPixels {
 void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, DICommandContext* context, void* dest)
 {
     PixelAccess imgSwiz;
-    imgSwiz.writer = context->image->GetFormat()->GetWriter();
+    imgSwiz.writer = context->image->GetTextureManager()->GetImageSwizzler();
     imgSwiz.data = 0;
     imgSwiz.image = dest;
     imgSwiz.pitch = 0;
     imgSwiz.row = 0;
     imgSwiz.extra = 0;
-    imgSwiz.writer->Begin(&imgSwiz);
+    imgSwiz.writer->Initialize(&imgSwiz);
     uint32_t index = 0;
     for (int y = fill->DestRect_y1; y < fill->DestRect_y2; ++y) {
-        imgSwiz.writer->SetRow(&imgSwiz, y);
+        imgSwiz.writer->CacheScanline(&imgSwiz, y);
         for (int x = fill->DestRect_x1; x < fill->DestRect_x2; ++x) {
-            if (index >= fill->Provider->GetCount()) {
+            if (index >= fill->Provider->GetLength()) {
                 if (fill->Result)
                     *fill->Result = false;
                 return;
             }
-            uint32_t color = fill->Provider->Next();
-            imgSwiz.writer->SetPixel(&imgSwiz, x, color);
+            uint32_t color = fill->Provider->ReadNextPixel();
+            imgSwiz.writer->SetPixelInScanline(&imgSwiz, x, color);
             ++index;
         }
     }
@@ -3147,12 +3147,12 @@ public:
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5(unsigned __int64, Object*, unsigned int);
+	virtual void GetPixelInScanline(unsigned __int64, Object*, unsigned int);
 };
 
 unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	apThis->p0->V5(auiArg1, apThis, (unsigned int)auiArg2);
+	apThis->p0->GetPixelInScanline(auiArg1, apThis, (unsigned int)auiArg2);
 	return auiArg1;
 }
 

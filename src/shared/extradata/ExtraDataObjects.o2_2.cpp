@@ -89,6 +89,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "shared/IOTask.h"
+#include "types/RefrInteraction.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -838,7 +839,7 @@ struct Object3
 
 struct BShkbAnimationGraph
 {
-    virtual void* vf0(int);
+    virtual ~BShkbAnimationGraph();
     int uiRefCount; // +0x8
 };
 
@@ -906,7 +907,7 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
                 long result6 = _InterlockedExchangeAdd((long*)&value11->uiRefCount, -1);
                 if ((result6 - 1) == 0)
                 {
-                    value11->vf0(1);
+                    delete value11;
                 }
                 value14 = tmp;
             }
@@ -941,7 +942,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(BSAnimationGraphManager** out);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** out);
 };
 
 struct ExtraAnimGraphPreload
@@ -962,7 +963,7 @@ void ExtraAnimGraphPreload::ReleaseInitialSubgraphs()
     if (bTaskCompleted)
     {
         BSAnimationGraphManager* spanimGraphMgr = 0;
-        if (source.Get(&spanimGraphMgr))
+        if (source.GetAnimationGraphManagerImpl(&spanimGraphMgr))
         {
             AnimationSystemUtils_ReleaseSubGraph(&spanimGraphMgr, SubGraphHandleA_pBuffer);
             AnimationSystemUtils_ReleaseSubGraph(&spanimGraphMgr, SubGraphHandleA_pBuffer + 0x40);
@@ -982,7 +983,7 @@ struct AnimGraphManagerPtr;
 
 // src: PDB 1.10.155
 struct BSAnimationGraphManager {
-    virtual void DeletingDestructor(int flags) = 0;
+    virtual ~BSAnimationGraphManager();
     volatile long refCount; // +8
 };
 
@@ -1044,7 +1045,7 @@ void ExtraAnimGraphPreload::ReleaseFurnitureSubgraph()
         if (manager != nullptr)
         {
             if (_InterlockedDecrement(&manager->refCount) == 0)
-                manager->DeletingDestructor(1);
+                delete manager;
         }
     }
 }
@@ -1351,7 +1352,7 @@ checked:
     if (released != 0)
     {
         if (_InterlockedDecrement(&released->count) == 0)
-            ((void (*)(RefCounted*, int))released->vtable[0])(released, 1);
+            delete (RefrInteraction *)released;
     }
     return result;
 }
@@ -9831,7 +9832,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 
 struct IOTask
 {
-    virtual void Release(int flags);
+    virtual ~IOTask();
 
     uint8_t unk08[0x28];
     long iRefCount;
@@ -9847,7 +9848,7 @@ struct SmartPtr
         {
             uint32_t newCount = _InterlockedDecrement(&p->iRefCount);
             if (newCount == 0)
-                p->Release(1);
+                delete p;
         }
     }
 
@@ -10426,7 +10427,7 @@ RefCountedPtr* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataObjects(RefCou
 namespace ns_BSTSmartPointer_operator_assign_BShkbHkxDB {
 struct IOTask
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~IOTask();
     uint8_t unknown008[0x28];
     long iRefCount;
 };
@@ -10447,7 +10448,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BShkbHkxDB(RefPointerSlot* self,
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->iRefCount) == 0)
-                previous->unknown000(1);
+                delete previous;
         }
     }
     return self;
@@ -11514,7 +11515,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* pArray);
 // A reference-counted object with its count at +0x30.  src: reasoned name
 struct AddCellGrassTask
 {
-    virtual void DeleteThis(uint32_t uiFlags);
+    virtual ~AddCellGrassTask();
     uint8_t m_auGap08[0x28];
     volatile long m_iRefCount;   // +0x30
 };
@@ -11538,7 +11539,7 @@ void* ExtraCellGrassData_scalar_deleting_dtor(ExtraCellGrassData* self, unsigned
     {
         long count = _InterlockedDecrement(&pGrass->m_iRefCount);
         if (count == 0)
-            pGrass->DeleteThis(1);
+            delete pGrass;
     }
 
     if (self->m_allocator.data != NULL)

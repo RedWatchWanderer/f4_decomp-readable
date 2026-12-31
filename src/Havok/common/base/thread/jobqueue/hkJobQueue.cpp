@@ -684,7 +684,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void* Alloc(int numBytes, int alignment);
-    virtual void* AllocateChunk(int numBytes);
+    virtual void* blockAlloc(int numBytes);
 };
 
 struct hkThreadLocalAllocator
@@ -708,7 +708,7 @@ template <typename T>
 T* hkAllocateChunk(int numberOfObjects, int cl)
 {
     hkThreadLocalAllocator* tls = (hkThreadLocalAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    return (T*)tls->m_allocator->AllocateChunk(numberOfObjects * (int)sizeof(T));
+    return (T*)tls->m_allocator->blockAlloc(numberOfObjects * (int)sizeof(T));
 }
 
 template hkJobQueue::JobQueueEntry* hkAllocateChunk<hkJobQueue::JobQueueEntry>(int numberOfObjects,
@@ -1245,7 +1245,7 @@ struct Node {
 struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(DynamicData* object, uint32_t size);
+    virtual void blockFree(DynamicData* object, uint32_t size);
 };
 
 struct DynamicData {
@@ -1269,7 +1269,7 @@ DynamicData* hkJobQueue_DynamicData_scalar_deleting_dtor(DynamicData* object, ui
 
     if ((flags & 1) && object) {
         ThreadState* state = (ThreadState*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
-        state->manager->unk10(object, 0x220);
+        state->manager->blockFree(object, 0x220);
     }
 
     return object;

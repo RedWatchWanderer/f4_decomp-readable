@@ -262,8 +262,7 @@ CombatEventHandler::CombatEventHandler()
         {
             if (_InterlockedDecrement(reinterpret_cast<long*>(static_cast<char*>(oldVm) + 8)) == 0)
             {
-                void* vtable = *reinterpret_cast<void**>(oldVm);
-                reinterpret_cast<void(__fastcall*)(void*, int)>(*reinterpret_cast<void**>(vtable))(oldVm, 1);
+                delete reinterpret_cast<BSScript::IVirtualMachine*>(oldVm);
             }
         }
     }
@@ -6525,7 +6524,7 @@ struct IHandleReaderWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual unsigned char WriteHandle(void*, void*);
+    virtual bool WriteHandle(void*, void*);
 };
 
 struct Object6
@@ -17372,7 +17371,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetAliasType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17412,7 +17411,7 @@ namespace GameScript {
     BSContainer::ForEachResult DispatchAndClean<Internal::HitRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
         pHandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
@@ -17439,7 +17438,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetAliasType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17479,7 +17478,7 @@ namespace GameScript {
     BSContainer::ForEachResult DispatchAndClean<Internal::MagicEffectApplyRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
         pHandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
@@ -17506,7 +17505,7 @@ public:
     virtual ~BGSBaseAlias();
     virtual void Load();
     virtual void InitItem();
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetAliasType() const;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -17546,7 +17545,7 @@ namespace GameScript {
     BSContainer::ForEachResult DispatchAndClean<Internal::RadiationDamageRegistrationList>::operator()(const BGSRefAlias& arRefAlias) {
         pHandlePolicy->EmptyHandle();
         uint64_t uiHandle;
-        if (&arRefAlias && arRefAlias.QType().pData == BGSRefAlias_CollType)
+        if (&arRefAlias && arRefAlias.GetAliasType().pData == BGSRefAlias_CollType)
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);

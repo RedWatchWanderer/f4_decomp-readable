@@ -9,6 +9,7 @@
 #include "types/NiStream.h"
 #include "NiPoint3.h"
 #include "types/Sphere.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bf0770  gamebryo/corelibs/nicollision/NiSphereBV.cpp:414
 namespace ns_NiSphereBV_CreateFromStream {
@@ -214,13 +215,13 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     ((NiPoint3 *)(kAxis0))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(kAxis1))->LoadBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x28))(v1,(uint8_t *)(&fExtent0),4));
+    v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent0, 4));
     v1[1] = v1[1] + v2;
     v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint8_t *, uint64_t))(*v1 + 0x28))(v1,(uint8_t *)(&fExtent1),4));
+    v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent1, 4));
     v1[1] = v1[1] + v2;
     v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)((*(int64_t (**)(int64_t *, uint32_t *, uint64_t))(*v1 + 0x28))(v1,(uint32_t *)(&fRadius),4));
+    v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fRadius, 4));
     v1[1] = v1[1] + v2;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

@@ -7,7 +7,7 @@
 #include "fields/BSEffectShaderMaterial.h"
 #include "types/BSEffectShaderMaterial.h"
 #include "enums/BSCRC32.h"
-#include "types/NiTexture.h"
+#include "NiRefObject.h"
 
 // @f4 0x142884610  bsshader/shaders/BSEffectShaderMaterial.cpp:60
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -329,7 +329,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spBaseTexture_m_pObject = v0;
         if ((t0 != (uint64_t)0)) {
-            ((NiTexture *)t0)->DecRefCount();
+            ((NiRefObject *)t0)->DecRefCount();
         }
     }
     t3 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spGrayscaleTexture_m_pObject;
@@ -343,7 +343,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spGrayscaleTexture_m_pObject = v1;
         if ((t3 != (uint64_t)0)) {
-            ((NiTexture *)t3)->DecRefCount();
+            ((NiRefObject *)t3)->DecRefCount();
         }
     }
     t6 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMap_m_pObject;
@@ -357,7 +357,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMap_m_pObject = v2;
         if ((t6 != (uint64_t)0)) {
-            ((NiTexture *)t6)->DecRefCount();
+            ((NiRefObject *)t6)->DecRefCount();
         }
     }
     t9 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMapMask_m_pObject;
@@ -371,7 +371,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMapMask_m_pObject = v3;
         if ((t9 != (uint64_t)0)) {
-            ((NiTexture *)t9)->DecRefCount();
+            ((NiRefObject *)t9)->DecRefCount();
         }
     }
     t12 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spNormalMap_m_pObject;
@@ -385,7 +385,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spNormalMap_m_pObject = v4;
         if ((t12 != (uint64_t)0)) {
-            ((NiTexture *)t12)->DecRefCount();
+            ((NiRefObject *)t12)->DecRefCount();
         }
     }
     *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kFalloffData_r = *(uint32_t*)(apSource + 0x38);

@@ -62,7 +62,6 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/NiSwitchNode.h"
 #include "types/BSShadowLight.h"
-#include "types/BSDeferredDecal_BSDFDecal.h"
 
 // @f4 0x14280f220  bsshader/ShadowSceneNode.cpp:524
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -1203,7 +1202,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
     for (v3 = 0; v3 < *(uint16_t *)(self + 0x132); v3 = v3 + 1) {
         child = *(int64_t **)(*(int64_t *)(self + 0x128) + (uint64_t)v3 * 8);
         if (child != (int64_t *)0x0) {
-            v2 = (uint8_t *)((NiAVObject *)child)->IsNode();
+            v2 = (uint8_t *)(*(uint64_t (**)(int64_t *))(*child + 0x20))(child);
             if (v2 != (uint8_t *)0x0) {
                 ((BSLight *)(a1))->AddObject((NiAVObject *)(v2), (BSCullingProcess *)((uint8_t *)0x0), false);
             }
@@ -1454,7 +1453,7 @@ void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* apLight)
     uint8_t* allocate;
     uint8_t* r1;
     if ((*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight != (uint64_t)0)) {
-        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight)))(*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight, 1);
+        delete (BSLight *)(*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight);
         *(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight = (uint64_t)0;
     }
     if (((uint64_t)apLight != (uint64_t)0)) {
@@ -2701,9 +2700,9 @@ class NiObject {
 public:
     virtual ~NiObject();
     virtual void o1(); virtual void o2(); virtual void o3();
-    virtual NiNode* IsNode();      // 0x20
+    virtual NiNode* GetAsNiNode();      // 0x20
     virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void o13(); virtual void o14(); virtual void o15(); virtual void o16(); virtual void o17(); virtual void o18(); virtual void o19();
-    virtual NiLight* IsLight();    // 0xa0
+    virtual NiLight* GetAsNiLight();    // 0xa0
 };
 
 class NiAVObject : public NiObject {
@@ -2714,7 +2713,7 @@ public:
 class NiLight : public NiAVObject {
 public:
     virtual void l21(); virtual void l22(); virtual void l23(); virtual void l24(); virtual void l25(); virtual void l26(); virtual void l27(); virtual void l28(); virtual void l29(); virtual void l30(); virtual void l31(); virtual void l32(); virtual void l33(); virtual void l34(); virtual void l35(); virtual void l36(); virtual void l37(); virtual void l38(); virtual void l39(); virtual void l40(); virtual void l41(); virtual void l42(); virtual void l43(); virtual void l44();
-    virtual void SetAppCulled(bool abCull);   // 0x168
+    virtual void SetCulled(bool abCull);   // 0x168
 };
 
 class NiNode : public NiAVObject {
@@ -2739,16 +2738,16 @@ void ShadowSceneNode::FindAndCullLightRecurse(NiNode* apNode, bool abCull, bool 
         NiAVObject* pavobj = apNode->m_pData[i];
         if (pavobj)
         {
-            NiLight* pchlight = pavobj->IsLight();
+            NiLight* pchlight = pavobj->GetAsNiLight();
             if (pchlight)
             {
-                pchlight->SetAppCulled(abCull);
+                pchlight->SetCulled(abCull);
                 if (abRemove)
                     RemoveLight(pchlight);
             }
             else
             {
-                NiNode* pchnode = pavobj->IsNode();
+                NiNode* pchnode = pavobj->GetAsNiNode();
                 if (pchnode)
                     FindAndCullLightRecurse(pchnode, abCull, abRemove);
             }
@@ -4165,7 +4164,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<BSDeferredDecal::BSDFDecal*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -4193,7 +4192,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_BSLight_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<BSLight*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

@@ -92,7 +92,7 @@ public:
     virtual void Slot05();
     virtual void Slot06();
     virtual void Slot07();
-    virtual VisitedGeometry* AsGeometry();
+    virtual VisitedGeometry* IsGeometry();
 };
 
 struct GeometryValueVisitor {
@@ -103,7 +103,7 @@ struct GeometryValueVisitor {
 int GeometryValueVisitor_Visit(GeometryValueVisitor* visitor, VisitedObject* apAVObject)
 {
     if (apAVObject) {
-        VisitedGeometry* pgeom = apAVObject->AsGeometry();
+        VisitedGeometry* pgeom = apAVObject->IsGeometry();
         if (pgeom && pgeom->target)
             pgeom->target->value = visitor->value;
     }

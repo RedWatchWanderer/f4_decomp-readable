@@ -23,6 +23,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413edcc0  bsmain/BSModelDB.h:365
 TwoPointers* BGSTESFormBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -381,9 +382,7 @@ void GameScript_mem_Form_StartObjectProfiling(ScriptVirtualMachine* apVM, uint32
     if (pprofiler != 0) {
         void** machineTable = apVM->vtable;
         void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(apVM);
-        void** targetTable = *reinterpret_cast<void***>(target);
-        void* value = reinterpret_cast<void* (*)(void*, uint32_t, FormObject*)>(targetTable[7])(
-            target, apSelf->formType_1a, apSelf);
+        void* value = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(target)->GetHandleForObject(apSelf->formType_1a, apSelf));
         GameScript_Profiler_RegisterObjectForProfile(pprofiler, value);
     } else {
         FixedString name;
@@ -447,9 +446,7 @@ void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* apVM, uint32_
     if (pprofiler != 0) {
         void** machineTable = apVM->vtable;
         void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(apVM);
-        void** targetTable = *reinterpret_cast<void***>(target);
-        void* value = reinterpret_cast<void* (*)(void*, uint32_t, FormObject*)>(targetTable[7])(
-            target, apSelf->formType_1a, apSelf);
+        void* value = reinterpret_cast<void*>(reinterpret_cast<BSScript::IObjectHandlePolicy*>(target)->GetHandleForObject(apSelf->formType_1a, apSelf));
         GameScript_Profiler_UnregisterObjectForProfile(pprofiler, value);
     } else {
         FixedString name;

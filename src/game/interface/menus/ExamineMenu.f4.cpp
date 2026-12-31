@@ -4128,7 +4128,7 @@ public:
     virtual void GetInitialObjectInstanceExtra();
     virtual void GetObjectInstanceExtra();
     virtual void GetItemExtraDataList();
-    virtual void UpdateSelection();
+    virtual void HighlightWeaponPart();
     virtual void ResetHighlight();
     virtual void CreateModdedInventoryItem();
     virtual void RevertToInventoryItem();
@@ -4140,7 +4140,7 @@ public:
     virtual void GetBuildConfirmQuestion();
     virtual void GetCanRepairSelectedItem();
     virtual void GetCurrent3D();
-    virtual bool CanNavigate();
+    virtual bool GetCurrent3DLoaded();
 
     uint8_t unk08[0x110 - 0x8];
     uint8_t sounds[0x340 - 0x110];
@@ -4162,7 +4162,7 @@ void UIUtils_PlayMenuSound_char(const char* sound);
 
 void ExamineMenu_NextItemPart(ExamineMenu* menu)
 {
-    if (menu->eInspectModeState == 0 && menu->CanNavigate()) {
+    if (menu->eInspectModeState == 0 && menu->GetCurrent3DLoaded()) {
         if (menu->ComponentFunctor.size) {
             if (--menu->ComponentFunctor_uiIndex == 0) {
                 menu->ComponentFunctor_uiIndex = menu->ComponentFunctor.size;
@@ -4180,7 +4180,7 @@ void ExamineMenu_NextItemPart(ExamineMenu* menu)
                 Value index(selected);
                 menu->ModSlotList.SetMember("selectedIndex", index);
             }
-            menu->UpdateSelection();
+            menu->HighlightWeaponPart();
         }
         UIUtils_PlayMenuSound_char("UIMenuFocus");
     }
@@ -8725,7 +8725,7 @@ public:
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual void GetFullNameLength();
-	virtual const char* GetText();  // 40
+	virtual const char* GetFullName();  // 40
 };
 
 struct TextOwner
@@ -8759,7 +8759,7 @@ uint32_t TextArrayBuilder::ExamineMenu_lambda_889f7d8b_operator_call(TextEntry* 
 	Value obj;
 	menu->movie->CreateObject(&obj, 0, 0, 0);
 	{
-		Value text(atuple->owner->text.GetText());
+		Value text(atuple->owner->text.GetFullName());
 		obj.SetMember("text", text);
 	}
 	array->PushBack(obj);
@@ -13273,7 +13273,7 @@ public:
 	virtual void GetBuildConfirmButtonLabel();
 	virtual void GetBuildConfirmQuestion();
 	virtual void GetCanRepairSelectedItem();
-	virtual NiAVObject* GetPreviewRoot();   // 198
+	virtual NiAVObject* GetCurrent3D();   // 198
 	virtual void GetCurrent3DLoaded();
 	virtual void GetIsValidInventoryItem();
 	virtual void GetMenuName();
@@ -13345,7 +13345,7 @@ struct KeywordNodeClosure
 			if (c == '_')
 				pName = p;
 
-		spRoot = pMenu->GetPreviewRoot();
+		spRoot = pMenu->GetCurrent3D();
 		if (spRoot && pName && *pName)
 		{
 			char nodeName[260] = "\0";

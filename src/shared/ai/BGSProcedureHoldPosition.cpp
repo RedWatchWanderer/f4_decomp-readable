@@ -170,12 +170,12 @@ void BGSProcedureHoldPosition::Process(BGSProcessContext & arContext) const
     v1 = *(int64_t *)(a1 + 8);
     v2 = *(int64_t **)(v1 + 8);
     v3 = **(int64_t **)a1;
-    if ((((v2 == (int64_t *)0x0) || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')))) {
+    if ((((v2 == (int64_t *)0x0) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) {
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 0, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 8)));
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 1, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x10)));
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 2, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x18)));
         v2 = *(int64_t **)(v1 + 8);
-        if (((v2 == (int64_t *)0x0) || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')) && (((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = ((IAIWorldLocation *)v2)->IsValid(), (char)v4 == '\0')))))) {
+        if (((v2 == (int64_t *)0x0) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && (((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))))) {
             ((BGSProcessContext *)(a1))->SetNodeFailed();
         }
         else if (*(uint8_t **)(v3 + 0x328) != (uint8_t *)0x0) {
@@ -524,7 +524,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -546,19 +546,19 @@ void BGSProcedureHoldPositionExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBu
     bool bhasHoldLocation = pHoldLocation != 0;
     apSaveGameBuffer->Write(bhasHoldLocation);
     if (bhasHoldLocation) {
-        apSaveGameBuffer->SaveString(pHoldLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldLocation->GetSaveTypeName().QString(), 0);
         pHoldLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasHoldPreferredLocation = pHoldPreferredLocation != 0;
     apSaveGameBuffer->Write(bhasHoldPreferredLocation);
     if (bhasHoldPreferredLocation) {
-        apSaveGameBuffer->SaveString(pHoldPreferredLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldPreferredLocation->GetSaveTypeName().QString(), 0);
         pHoldPreferredLocation->SaveGame(apSaveGameBuffer);
     }
     bool bhasHoldUntilEngagedLocation = pHoldUntilEngagedLocation != 0;
     apSaveGameBuffer->Write(bhasHoldUntilEngagedLocation);
     if (bhasHoldUntilEngagedLocation) {
-        apSaveGameBuffer->SaveString(pHoldUntilEngagedLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pHoldUntilEngagedLocation->GetSaveTypeName().QString(), 0);
         pHoldUntilEngagedLocation->SaveGame(apSaveGameBuffer);
     }
 }

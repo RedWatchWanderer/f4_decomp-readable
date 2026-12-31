@@ -4820,7 +4820,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4831,7 +4831,7 @@ extern const char str_The_method_Sound_bytesLoadedGet_is_not_i[];
 
 void Sound::bytesLoadedGet() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_bytesLoadedGet_is_not_i);
+    runtime->services->log->Output(2, str_The_method_Sound_bytesLoadedGet_is_not_i);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet
 
@@ -4840,7 +4840,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4851,7 +4851,7 @@ extern const char str_The_method_Sound_bytesTotalGet_is_not_im[];
 
 void Sound::bytesTotalGet() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_bytesTotalGet_is_not_im);
+    runtime->services->log->Output(2, str_The_method_Sound_bytesTotalGet_is_not_im);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet
 
@@ -4860,7 +4860,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_close {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4871,7 +4871,7 @@ extern const char str_The_method_Sound_close_is_not_implemente[];
 
 void Sound::close() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_close_is_not_implemente);
+    runtime->services->log->Output(2, str_The_method_Sound_close_is_not_implemente);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_close
 
@@ -4880,7 +4880,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4891,7 +4891,7 @@ extern const char str_The_method_Sound_id3Get_is_not_implement[];
 
 void Sound::id3Get() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_id3Get_is_not_implement);
+    runtime->services->log->Output(2, str_The_method_Sound_id3Get_is_not_implement);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr
 
@@ -4900,7 +4900,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4911,7 +4911,7 @@ extern const char str_The_method_Sound_isBufferingGet_is_not_i[];
 
 void Sound::isBufferingGet() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_isBufferingGet_is_not_i);
+    runtime->services->log->Output(2, str_The_method_Sound_isBufferingGet_is_not_i);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet
 
@@ -4920,7 +4920,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4931,7 +4931,7 @@ extern const char str_The_method_SoundChannel_leftPeakGet_is_n[];
 
 void SoundChannel::leftPeakGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundChannel_leftPeakGet_is_n);
+    runtime->services->log->Output(2, str_The_method_SoundChannel_leftPeakGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet
 
@@ -4940,7 +4940,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4951,7 +4951,7 @@ extern const char str_The_method_SoundTransform_leftToLeftGet[];
 
 void SoundTransform::leftToLeftGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftGet);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToLeftGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet
 
@@ -4960,7 +4960,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4971,7 +4971,7 @@ extern const char str_The_method_SoundTransform_leftToLeftSet[];
 
 void SoundTransform::leftToLeftSet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftSet);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToLeftSet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet
 
@@ -4980,7 +4980,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet 
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4991,7 +4991,7 @@ extern const char str_The_method_SoundTransform_leftToRightGet[];
 
 void SoundTransform::leftToRightGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightGet);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToRightGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet
 
@@ -5000,7 +5000,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet 
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5011,7 +5011,7 @@ extern const char str_The_method_SoundTransform_leftToRightSet[];
 
 void SoundTransform::leftToRightSet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightSet);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_leftToRightSet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet
 
@@ -5020,7 +5020,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5031,7 +5031,7 @@ extern const char str_The_method_Sound_lengthGet_is_not_implem[];
 
 void Sound::lengthGet() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_lengthGet_is_not_implem);
+    runtime->services->log->Output(2, str_The_method_Sound_lengthGet_is_not_implem);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet
 
@@ -5040,7 +5040,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_load {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5051,7 +5051,7 @@ extern const char str_The_method_Sound_load_is_not_implemented[];
 
 void Sound::load() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_load_is_not_implemented);
+    runtime->services->log->Output(2, str_The_method_Sound_load_is_not_implemented);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_load
 
@@ -5060,7 +5060,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5071,7 +5071,7 @@ extern const char str_The_method_SoundTransform_panGet_is_not[];
 
 void SoundTransform::panGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_panGet_is_not);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_panGet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet
 
@@ -5080,7 +5080,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5091,7 +5091,7 @@ extern const char str_The_method_SoundTransform_panSet_is_not[];
 
 void SoundTransform::panSet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_panSet_is_not);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_panSet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet
 
@@ -5100,7 +5100,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_play {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5111,7 +5111,7 @@ extern const char str_The_method_Sound_play_is_not_implemented[];
 
 void Sound::play() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_play_is_not_implemented);
+    runtime->services->log->Output(2, str_The_method_Sound_play_is_not_implemented);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_play
 
@@ -5120,7 +5120,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5131,7 +5131,7 @@ extern const char str_The_method_SoundChannel_positionGet_is_n[];
 
 void SoundChannel::positionGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundChannel_positionGet_is_n);
+    runtime->services->log->Output(2, str_The_method_SoundChannel_positionGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet
 
@@ -5140,7 +5140,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5151,7 +5151,7 @@ extern const char str_The_method_SoundChannel_rightPeakGet_is[];
 
 void SoundChannel::rightPeakGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundChannel_rightPeakGet_is);
+    runtime->services->log->Output(2, str_The_method_SoundChannel_rightPeakGet_is);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet
 
@@ -5160,7 +5160,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet 
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5171,7 +5171,7 @@ extern const char str_The_method_SoundTransform_rightToLeftGet[];
 
 void SoundTransform::rightToLeftGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftGet);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToLeftGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet
 
@@ -5180,7 +5180,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet 
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5191,7 +5191,7 @@ extern const char str_The_method_SoundTransform_rightToLeftSet[];
 
 void SoundTransform::rightToLeftSet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftSet);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToLeftSet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet
 
@@ -5200,7 +5200,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5211,7 +5211,7 @@ extern const char str_The_method_SoundTransform_rightToRightGe[];
 
 void SoundTransform::rightToRightGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightGe);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToRightGe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet
 
@@ -5220,7 +5220,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5231,7 +5231,7 @@ extern const char str_The_method_SoundTransform_rightToRightSe[];
 
 void SoundTransform::rightToRightSet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightSe);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_rightToRightSe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet
 
@@ -5243,7 +5243,7 @@ extern const char str_The_method_SoundChannel_soundTransformGe[];
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Post(int level, const char* message);
+    virtual void Output(int level, const char* message);
 };
 
 struct VM
@@ -5278,7 +5278,7 @@ struct SoundChannel
 ResultHandle SoundChannel::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All()
 {
     ResultHandle result;
-    pTraits->owner->sink->Post(2, str_The_method_SoundChannel_soundTransformGe);
+    pTraits->owner->sink->Output(2, str_The_method_SoundChannel_soundTransformGe);
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All
@@ -5288,7 +5288,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5299,7 +5299,7 @@ extern const char str_The_method_SoundChannel_soundTransformGe[];
 
 void SoundChannel::soundTransformGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformGe);
+    runtime->services->log->Output(2, str_The_method_SoundChannel_soundTransformGe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr
 
@@ -5308,7 +5308,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5319,7 +5319,7 @@ extern const char str_The_method_SoundChannel_soundTransformSe[];
 
 void SoundChannel::soundTransformSet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformSe);
+    runtime->services->log->Output(2, str_The_method_SoundChannel_soundTransformSe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet
 
@@ -5328,7 +5328,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5339,7 +5339,7 @@ extern const char str_The_method_SoundChannel_stop_is_not_impl[];
 
 void SoundChannel::stop() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundChannel_stop_is_not_impl);
+    runtime->services->log->Output(2, str_The_method_SoundChannel_stop_is_not_impl);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop
 
@@ -5348,7 +5348,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5359,7 +5359,7 @@ extern const char str_The_method_Sound_urlGet_is_not_implement[];
 
 void Sound::urlGet() const
 {
-    runtime->services->log->Write(2, str_The_method_Sound_urlGet_is_not_implement);
+    runtime->services->log->Output(2, str_The_method_Sound_urlGet_is_not_implement);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet
 
@@ -5368,7 +5368,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5379,7 +5379,7 @@ extern const char str_The_method_SoundTransform_volumeGet_is_n[];
 
 void SoundTransform::volumeGet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_volumeGet_is_n);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_volumeGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet
 
@@ -5388,7 +5388,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -5399,7 +5399,7 @@ extern const char str_The_method_SoundTransform_volumeSet_is_n[];
 
 void SoundTransform::volumeSet() const
 {
-    runtime->services->log->Write(2, str_The_method_SoundTransform_volumeSet_is_n);
+    runtime->services->log->Output(2, str_The_method_SoundTransform_volumeSet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet
 

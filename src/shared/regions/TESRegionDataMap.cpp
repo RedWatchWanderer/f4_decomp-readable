@@ -93,7 +93,7 @@ struct Base {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual int GetType() const;
+    virtual int GetID() const;
     unsigned char byte8;
     unsigned char byte9;
     unsigned char byte10;
@@ -116,7 +116,7 @@ TESRegionDataMap::TESRegionDataMap(const TESRegionDataMap& other)
     : TESRegionData_ctor_2::Base(other)
 {
     BGSLocalizedString_ctor(&entries);
-    if (other.GetType() == 4)
+    if (other.GetID() == 4)
         BSFixedStringCS_operator_assign(&entries, &other.entries);
 }
 

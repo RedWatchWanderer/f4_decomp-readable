@@ -99,7 +99,7 @@ typedef AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> Node;
 class INavmeshSearchFilterSet {
 public:
   virtual ~INavmeshSearchFilterSet();
-  virtual bool AllowTraversal(const NavmeshSearchTraversalData &,
+  virtual bool CanCrossEdge(const NavmeshSearchTraversalData &,
                               float &) const;
 };
 template <class T, int N>
@@ -263,7 +263,7 @@ bool BSNavmeshSearch::GetNodeConnections(const Node *apNode,
     float dx = traversalData.to.x - traversalData.from.x,
           dy = traversalData.to.y - traversalData.from.y;
     float fcost = sqrtf(dx * dx + dy * dy);
-    if (!pFilters->AllowTraversal(traversalData, fcost))
+    if (!pFilters->CanCrossEdge(traversalData, fcost))
       continue;
     fcost += apNode->fCost;
     Node *pnode = 0;

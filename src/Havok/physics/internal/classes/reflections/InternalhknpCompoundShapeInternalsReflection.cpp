@@ -1530,7 +1530,7 @@ public:
 	virtual void Unknown01();
 	virtual void Unknown02();
 	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1559,7 +1559,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -1773,7 +1773,7 @@ struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
+    virtual void blockFree(void* object, uint32_t size);
 };
 
 void hknpStaticCompoundShapeTree_operator_delete(void* p)
@@ -1783,7 +1783,7 @@ void hknpStaticCompoundShapeTree_operator_delete(void* p)
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ThreadData* threadData = (ThreadData*)tls;
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)threadData->unk58;
-        allocator->unk10(p, 0x30);
+        allocator->blockFree(p, 0x30);
     }
 }
 }   // namespace ns_hknpStaticCompoundShapeTree_operator_delete
@@ -1798,7 +1798,7 @@ struct hkMemoryAllocator {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void Free(void* p, uint32_t size);
+    virtual void bufFree(void* p, uint32_t size);
 };
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
@@ -1824,7 +1824,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;
@@ -1869,7 +1869,7 @@ class TlsObject {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* block, uint32_t size);
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 struct hknpStaticCompoundShapeTree {
@@ -1895,7 +1895,7 @@ hknpStaticCompoundShapeTree* hknpStaticCompoundShapeTree_scalar_deleting_dtor(hk
     {
         TlsHolder* holder = static_cast<TlsHolder*>(TlsGetValue((*reinterpret_cast<DWORD*>(&hkMemoryRouter_s_memoryRouter))));
         TlsObject* object = static_cast<TlsObject*>(holder->unk58);
-        object->unk10(buffer, 0x30);
+        object->blockFree(buffer, 0x30);
     }
 
     return buffer;

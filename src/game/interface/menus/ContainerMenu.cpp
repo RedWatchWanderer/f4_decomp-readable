@@ -161,7 +161,7 @@ extern Counter* ImageSpaceManager_pInstance;
 
 struct BSGFxShaderFXTarget
 {
-    virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
+    virtual ~BSGFxShaderFXTarget(); // slot 0, deleting destructor
 };
 
 extern void* ContainerMenu_vftable_SWFToCodeFunctionHandler[]; // ContainerMenu's vtable
@@ -198,7 +198,7 @@ void ContainerMenu::ContainerMenu_dtor()
     --ImageSpaceManager_pInstance->openMenus;
     if (owned)
     {
-        owned->DeleteThis(1);
+        delete owned;
     }
     ContainerMenuBase_dtor(this);
 }
@@ -1096,7 +1096,7 @@ struct Visitor
 struct BGSKeywordForm
 {
     virtual bool unk00();
-    virtual bool GetFormComponentType(Visitor* visitor, void* arg);
+    virtual bool HasKeyword(Visitor* visitor, void* arg);
 };
 
 struct Context
@@ -1121,7 +1121,7 @@ bool ContainerMenu_lambda_d94bfea7_operator_call(Context* context, Visitor* apFi
         {
             void* resolved = BGSKeywordForm_GetFormAsKeywordForm(*context->objectSlot);
             BGSKeywordForm* handler = (BGSKeywordForm*)((uint8_t*)resolved + 8);
-            *context->resultFlag = handler->GetFormComponentType(apFilter, *context->argSlot);
+            *context->resultFlag = handler->HasKeyword(apFilter, *context->argSlot);
         }
     }
 

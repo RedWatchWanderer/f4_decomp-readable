@@ -355,7 +355,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // src: PC_PDB_2019, cbuff
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest() throw();
-    virtual unsigned QClassType() const throw();  // src: reasoned name for the virtual type query
+    virtual unsigned GetType() const throw();  // src: reasoned name for the virtual type query
 
     void IncRefCount() { _InterlockedIncrement(&refCount); }
     long DecRefCount() { return _InterlockedDecrement(&refCount); }
@@ -463,7 +463,7 @@ bool AutoRegisterPathBuilderFactory<PathingRequest, PathBuilderPathingRequest>::
     const BSTSmartPointer<BSPathingRequest>& aspRequest,
     BSTSmartPointer<BSPathingSolution> aspRetSolution) const throw() {
     bool builtPath;
-    if (aspRequest.get() && aspRequest.get()->QClassType() == PathingRequest_GetClassType()) {
+    if (aspRequest.get() && aspRequest.get()->GetType() == PathingRequest_GetClassType()) {
         BSTSmartPointer<PathingRequest> request(static_cast<PathingRequest*>(aspRequest.get()));
         builtPath = PathBuilderPathingRequest::BuildPath(request, aspRetSolution);
     } else {

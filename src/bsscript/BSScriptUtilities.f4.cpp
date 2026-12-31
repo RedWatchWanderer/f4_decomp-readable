@@ -1523,7 +1523,7 @@ public:
   virtual void GetErrorMsg(BSFixedString &) const = 0;
 };
 
-// Q14: only the slot used is real; 61 slots precede PostCachedError.
+// Q14: only the slot used is real; 61 slots precede PostCachedErrorToLogger.
 class IVirtualMachine {
 public:
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -1542,7 +1542,7 @@ public:
   virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
   virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
   virtual void v60();
-  virtual void PostCachedError(const ICachedErrorMessage &aMessage, int aeSeverity);
+  virtual void PostCachedErrorToLogger(const ICachedErrorMessage &aMessage, int aeSeverity);
 };
 
 bool StringAsType(const BSFixedString &asType, IVirtualMachine &arVM, TypeInfo &arTypeInfo);
@@ -1621,7 +1621,7 @@ bool BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35(const BS
           if (!bValid) {
             TypeErrorCaptures captures = {&svarName, &abIsStruct, &asObjTypeName, &svarTypeName};
             CachedLambdaErrorMessage error(&BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_vftable, &captures);
-            arVM.PostCachedError(error, 1);
+            arVM.PostCachedErrorToLogger(error, 1);
           } else {
             varIndiciesA.push_back(uiIndex);
             bFailed = false;
@@ -1629,12 +1629,12 @@ bool BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35(const BS
         } else {
           TypeErrorCaptures captures = {&svarName, &abIsStruct, &asObjTypeName, &svarTypeName};
           CachedLambdaErrorMessage error(&BSScript_Internal_CachedErrorMessageImpl_lambda_35d81f77_vftable, &captures);
-          arVM.PostCachedError(error, 1);
+          arVM.PostCachedErrorToLogger(error, 1);
         }
       } else {
         NameErrorCaptures captures = {&svarName, &abIsStruct, &asObjTypeName};
         CachedLambdaErrorMessage error(&BSScript_Internal_CachedErrorMessageImpl_lambda_1af8c5e2_vftable, &captures);
-        arVM.PostCachedError(error, 1);
+        arVM.PostCachedErrorToLogger(error, 1);
       }
       if (bFailed)
         varIndiciesA.push_back(0xffffffff);

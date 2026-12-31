@@ -12,6 +12,7 @@
 #include "shared/StringHandle.h"
 #include "MemoryManager.h"
 #include "types/Main.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x141451a60  game/script/bindings/BGSUtilityBindings.cpp:59
 namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call {
@@ -365,8 +366,7 @@ extern "C" bool GameScript_latentST_Utility_CaptureFrameRate(Cls* apVM, uint32_t
     msg.message = str_CaptureFrameRate_not_supported_on_non_be;
     uint8_t buf[0x10];
     BSFixedString_ctor(buf);
-    void** vtbl = *reinterpret_cast<void***>(apVM);
-    reinterpret_cast<void(*)(void*, CachedErrorMessage*, uint32_t, int)>(vtbl[0x3c])(apVM, &msg, auiStackID, 2);
+    reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->PostCachedErrorToLogger(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&msg), auiStackID, (BSScript::ErrorLogger::Severity)2);
     BSFixedString_dtor(buf);
     BSScript_ICachedErrorMessage_dtor(&msg);
     return true;
@@ -558,7 +558,7 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct CachedErrorMessageBase {
@@ -586,7 +586,7 @@ float GameScript_st_Utility_GetMinFrameRate(IVirtualMachine* apVM, unsigned int 
     errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     errorMessage.message = &str_GetMinFrameRate_not_supported_on_non_bet;
     BSFixedString_ctor(&errorMessage.name);
-    apVM->LogError(&errorMessage, auiStackID, 2);
+    apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
     BSFixedString_dtor(&errorMessage.name);
     BSScript_ICachedErrorMessage_dtor(&errorMessage);
     return 0.0f;
@@ -657,7 +657,7 @@ struct IVirtualMachine {
     virtual void Slot57() {}
     virtual void Slot58() {}
     virtual void Slot59() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct CachedErrorMessageBase {
@@ -685,7 +685,7 @@ float GameScript_st_Utility_GetMaxFrameRate(IVirtualMachine* apVM, unsigned int 
     errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     errorMessage.message = &str_GetMaxFrameRate_not_supported_on_non_bet;
     BSFixedString_ctor(&errorMessage.name);
-    apVM->LogError(&errorMessage, auiStackID, 2);
+    apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
     BSFixedString_dtor(&errorMessage.name);
     BSScript_ICachedErrorMessage_dtor(&errorMessage);
     return 0.0f;

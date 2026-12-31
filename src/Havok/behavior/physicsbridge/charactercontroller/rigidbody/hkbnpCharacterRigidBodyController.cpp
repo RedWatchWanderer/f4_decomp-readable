@@ -45,7 +45,7 @@ struct Object3
 struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* blockAlloc(int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -80,7 +80,7 @@ void* hkbnpCharacterRigidBodyController_ctor(hkbnpCharacterRigidBodyController* 
     apArg1->m_characterRigidBody = 0;
     characterRigidBodyCinfo.m_additionMode = 1;
     Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->vf1(0x80);
+    void* result3 = result2->m58->blockAlloc(0x80);
     void* value5 = 0;
     if (result3 != 0)
     {
@@ -563,7 +563,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -575,7 +575,7 @@ struct ThreadData
 void hknpCharacterRigidBody_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpCharacterRigidBody_operator_new
 
@@ -639,7 +639,7 @@ public:
     virtual ~hknpCharacterRigidBody();
     virtual const void* getClassType() const;   // +0x08
     virtual int getReferenceCount() const;      // +0x10
-    virtual void deleteThis();                  // +0x18
+    virtual void deleteThisReferencedObject();                  // +0x18
 
     union
     {
@@ -690,7 +690,7 @@ void* hkbnpCharacterRigidBodyController_scalar_deleting_dtor(hkbnpCharacterRigid
         while (_InterlockedCompareExchange((long*)&body->m_referenceCountWord,
                                            (long)newValue, (long)oldValue) != (long)oldValue);
         if ((newValue & 0xFFFF) == 0)
-            body->deleteThis();
+            body->deleteThisReferencedObject();
     }
     self->m_characterRigidBody.m_pntr = 0;
     self->hkbnpCharacterController::~hkbnpCharacterController();

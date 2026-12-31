@@ -906,7 +906,7 @@ void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager*, void* memory, bool aligned);
 
 struct TBO_InstanceData {
-    virtual void Destroy(uint32_t flags);
+    virtual ~TBO_InstanceData();
     volatile long referenceCount;
 };
 
@@ -922,7 +922,7 @@ BGSObjectInstance* BGSObjectInstance::BGSObjectInstance_scalar_deleting_dtor(uin
 {
     TBO_InstanceData* retained = spInstanceData;
     if (retained && _InterlockedDecrement(&retained->referenceCount) == 0)
-        retained->Destroy(1);
+        delete retained;
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

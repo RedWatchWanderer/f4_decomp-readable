@@ -90,7 +90,7 @@ struct IVirtualMachine {
     virtual void UnregisterForLogEvent() {}
     virtual void RegisterForStatsEvent() {}
     virtual void UnregisterForStatsEvent() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+    virtual void PostCachedErrorToLogger(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
 struct TESLeveledList {
@@ -105,7 +105,7 @@ struct TESLeveledList {
     virtual void GetMultCalc() {}
     virtual void GetMaxLevelDifference() {}
     virtual void GetOverrideName() {}
-    virtual bool AcceptsFormType(unsigned char formType) { return false; }
+    virtual bool GetCanContainFormsOfType(unsigned char formType) { return false; }
 };
 
 struct TESLevCharacter {
@@ -139,7 +139,7 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 void GameScript_mem_LeveledActor_AddForm(IVirtualMachine* apVM, unsigned int auiStackID, TESLevCharacter* apSelf, TESForm* arg1, uint16_t arg2)
 {
     if (arg1 != 0) {
-        if (apSelf->leveledList.AcceptsFormType(arg1->formType)) {
+        if (apSelf->leveledList.GetCanContainFormsOfType(arg1->formType)) {
             TESLeveledList_AddScriptAddedLeveledObject(&apSelf->leveledList, apSelf, arg2, 1, arg1);
         } else {
             GameScript_LogFormError_TESForm(arg1, "Cannot add invalid form to leveled actor", apVM, auiStackID, 2);
@@ -150,7 +150,7 @@ void GameScript_mem_LeveledActor_AddForm(IVirtualMachine* apVM, unsigned int aui
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = "Cannot add form None to leveled list";
         BSFixedString_ctor(&errorMessage.name);
-        apVM->LogError(&errorMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
     }
@@ -692,7 +692,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

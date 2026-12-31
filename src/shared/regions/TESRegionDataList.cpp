@@ -223,7 +223,7 @@ public:
     virtual ~TESRegionData();
     virtual void LoadRegionData();
     virtual void Initialize();
-    virtual REGION_DATA_ID GetID() const;
+    virtual REGION_DATA_ID GetType() const;
 };
 
 void BSSimpleList_TESRegionData_RemoveAll(BSSimpleList<TESRegionData*>* apList, void (*apFunc)(TESRegionData*, void*), void* apArg);
@@ -236,7 +236,7 @@ public:
         TESRegionData* pRet = 0;
         for (BSSimpleList<TESRegionData*>* pNode = this; pNode; pNode = pNode->m_pkNext) {
             TESRegionData* pItem = pNode->m_item;
-            if (pItem && pItem->GetID() == aId) {
+            if (pItem && pItem->GetType() == aId) {
                 pRet = pItem;
                 break;
             }

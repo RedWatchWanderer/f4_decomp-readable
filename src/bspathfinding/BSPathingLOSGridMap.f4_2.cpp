@@ -194,7 +194,7 @@ public:
   virtual void ReadByte();
   virtual void ReadShort();
   virtual void ReadInt();
-  virtual void DoRead(unsigned &);
+  virtual bool DoRead(unsigned &);
 };
 
 struct Allocation : BSTArrayHeapAllocator {

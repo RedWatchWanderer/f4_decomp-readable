@@ -5380,7 +5380,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 // @f4 0x1412ce440  shared/animation/animationsystemmanagerutils.h:107
 class CountedObject {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~CountedObject();
 
     volatile long refCount;
 };
@@ -5392,7 +5392,7 @@ public:
     ~ObjectPointer() {
         CountedObject* held = object;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
-            held->DeleteThis(1);
+            delete held;
         }
     }
     operator CountedObject*() const { return object; }
@@ -5406,7 +5406,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void GetAnimationGraphManagerImpl(ObjectPointer& object);
+    virtual bool GetAnimationGraphManagerImpl(ObjectPointer& object);
 };
 
 // What the containment visitor looks for, and whether it found it.

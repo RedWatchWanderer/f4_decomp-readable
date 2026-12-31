@@ -4689,7 +4689,7 @@ public:
 };
 class InventoryScoringFunctor {
 public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
+  virtual int EvaluateObject(const BGSInventoryItem &, const BGSObjectInstance &);
   const TESObjectREFR *pUser;
   BGSObjectInstance BestCandidate;
   unsigned uiBestCandidateCount;
@@ -4701,7 +4701,7 @@ public:
 };
 class GetBestArmorFunctor : public InventoryScoringFunctor {
 public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
+  virtual int EvaluateObject(const BGSInventoryItem &, const BGSObjectInstance &);
   BIPED_OBJECT eBipedObject;
   bool bUseCannotWear;
   GetBestArmorFunctor(const TESObjectREFR *user, BIPED_OBJECT part,
@@ -4832,7 +4832,7 @@ TESObjectREFR::GetBestArmor(BIPED_OBJECT aeBodyPart,
         item.ForEachStack(InstanceDataGatherer(instances));
         result = 1;
         for (TBO_InstanceData *data : instances) {
-          result = f.ScoreItem(item, BGSObjectInstance(item.pObject, data));
+          result = f.EvaluateObject(item, BGSObjectInstance(item.pObject, data));
           if (result != 1)
             break;
         }
@@ -5266,7 +5266,7 @@ public:
 };
 class InventoryScoringFunctor {
 public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
+  virtual int EvaluateObject(const BGSInventoryItem &, const BGSObjectInstance &);
   const TESObjectREFR *pUser;
   BGSObjectInstance BestCandidate;
   unsigned uiBestCandidateCount;
@@ -5278,7 +5278,7 @@ public:
 };
 class GetBestWeaponFunctor : public InventoryScoringFunctor {
 public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
+  virtual int EvaluateObject(const BGSInventoryItem &, const BGSObjectInstance &);
   COMBAT_WEAPON_TYPE eCombatWeaponType;
   WEAPON_TYPE eWeaponType;
   BIPED_OBJECT eBipedObject;
@@ -5417,7 +5417,7 @@ TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType
         item.ForEachStack(InstanceDataGatherer(instances));
         result = 1;
         for (TBO_InstanceData *data : instances) {
-          result = f.ScoreItem(item, BGSObjectInstance(item.pObject, data));
+          result = f.EvaluateObject(item, BGSObjectInstance(item.pObject, data));
           if (result != 1)
             break;
         }
@@ -7551,7 +7551,7 @@ class TESForm {
 public:
     SLOTS_32(formA)
     VIRTUAL_SLOT(formSlot32)
-    virtual bool HasWaterfall() const;
+    virtual bool QHasCurrents() const;
     SLOTS_8(formB)
     SLOTS_4(formC)
     SLOTS_2(formD)
@@ -7895,7 +7895,7 @@ void TESObjectREFR::InitHavok() {
                 switch (form->GetFormType()) {
                 case kStatic:
                 case kMovableStatic:
-                    if (form->HasWaterfall())
+                    if (form->QHasCurrents())
                         InitHavokForWaterfall();
                     break;
                 default:
@@ -8265,8 +8265,7 @@ public:
                                        bool abIgnoreReservations) const
       throw();
   NiAVObject *Get3D() const throw() {
-    return (*reinterpret_cast<NiAVObject *(***)(const TESObjectREFR *)>(
-        const_cast<TESObjectREFR *>(this)))[140](this);
+    return (NiAVObject *)((::TESObjectREFR *)this)->Get3D();
   }
 };
 
@@ -8840,7 +8839,7 @@ public:
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();
     virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void Refresh(bool full);         // slot 45
+    virtual void SetAppCulled(bool full);         // slot 45
 };
 
 class ObjectRef
@@ -9084,7 +9083,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
     if (ref->parentCell && ref->parentCell->IsMarker()) {
         TESObject* cell = ref->parentCell;
         if (cell && cell->cFormType != 0x22 && ref->Get3D())
-            ref->Get3D()->Refresh(!bShowMarkersGame_uValue_str);
+            ref->Get3D()->SetAppCulled(!bShowMarkersGame_uValue_str);
     }
 }
 }   // namespace ns_TESObjectREFR_UpdateReference3D

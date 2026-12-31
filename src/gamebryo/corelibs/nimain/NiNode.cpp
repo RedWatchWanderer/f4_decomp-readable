@@ -547,7 +547,7 @@ virtual void LoadBinary();
 virtual void LinkObject();
 virtual void RegisterStreamables();
 virtual void SaveBinary();
-virtual bool IsEqual(NiAVObject*);
+virtual bool Compare(NiAVObject*);
 };
 struct Node {
 void* field0;
@@ -588,7 +588,7 @@ void* field110;
 void* field118;
 void* field120;
 NiAVObject** children;unsigned short capacity,size;bool NiAVObject_IsEqual(Node*);bool NiNode_IsEqual(Node*);};
-bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int uiCount0=size;if(uiCount0!=otherCount)return false;for(unsigned int i=0;i<uiCount0;++i){NiAVObject* pkChild0=children[i];NiAVObject* pkChild1=pkObject->children[i];if(pkChild0&& !pkChild1)return false;if(!pkChild0&&pkChild1)return false;if(pkChild0&&!pkChild0->IsEqual(pkChild1))return false;}return true;}
+bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int uiCount0=size;if(uiCount0!=otherCount)return false;for(unsigned int i=0;i<uiCount0;++i){NiAVObject* pkChild0=children[i];NiAVObject* pkChild1=pkObject->children[i];if(pkChild0&& !pkChild1)return false;if(!pkChild0&&pkChild1)return false;if(pkChild0&&!pkChild0->Compare(pkChild1))return false;}return true;}
 }   // namespace ns_NiNode_IsEqual
 
 // @f4 0x141b98920  gamebryo/corelibs/nimain/NiNode.cpp:37
@@ -1218,7 +1218,7 @@ public:
     virtual void Slot43();
     virtual void Slot44();
     virtual void Slot45();
-    virtual void* GetObjectByName(void* arg);  // slot 0x170
+    virtual void* Find(void* arg);  // slot 0x170
 
     uint8_t m_pad08[0x168];
 };
@@ -1245,7 +1245,7 @@ void* FindFirst(SearchOwner* self, void* arg)
     for (uint32_t i = 0; i < self->m_uiCount; ++i) {
         Searchable* pkChild = self->m_pItems[i];
         if (pkChild != NULL) {
-            void* result = pkChild->GetObjectByName(arg);
+            void* result = pkChild->Find(arg);
             if (result != NULL)
                 return result;
         }
@@ -1292,7 +1292,7 @@ struct NiAVObject
     virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
     virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
     virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
-    virtual void UpdateControllers(NiUpdateData* v);
+    virtual void Accept(NiUpdateData* v);
 };
 
 struct Node
@@ -1326,7 +1326,7 @@ void NiNode_UpdateControllers(NiNode* self, NiUpdateData& arData)
     {
         NiAVObject* pkChild = self->m_kChildren_m_pBase[i];
         if (pkChild)
-            pkChild->UpdateControllers(&arData);
+            pkChild->Accept(&arData);
     }
 }
 }   // namespace ns_NiNode_UpdateControllers
@@ -2584,7 +2584,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
     {
         Child* pkChild = parent->m_kChildren_m_pBase[i];
         if (pkChild)
-            ((NiAVObject *)pkChild)->ProcessClone(*(::NiCloningProcess *)kCloning);
+            ((void (*)(Child*, NiCloningProcess*))(*(void***)pkChild)[0x100 / 8])(pkChild, kCloning);
     }
 }
 }   // namespace ns_NiNode_ProcessClone

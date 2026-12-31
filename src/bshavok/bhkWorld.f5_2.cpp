@@ -217,7 +217,7 @@ public:
     virtual void isCollisionEnabled();
     virtual void getGravity();
     virtual void step();
-    virtual void PostStep();  // +0x58
+    virtual void endFrame();  // +0x58
 };
 
 class hknpBSWorld {
@@ -513,7 +513,7 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
             bhkCharProxyManager_UnregisterAllCharProxyControllers(&CharProxyManager);
         }
         if (spBehaviorInterface)
-            spBehaviorInterface->PostStep();
+            spBehaviorInterface->endFrame();
         for (CollisionObjectArray& rarray : TheadLocalColObjDeferredReleaseA)
             rarray.Clear();
         bUpdated = true;

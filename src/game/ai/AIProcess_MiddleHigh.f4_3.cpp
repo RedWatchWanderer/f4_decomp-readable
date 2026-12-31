@@ -165,8 +165,8 @@ public:
     DUMMY_VFUNC(20) DUMMY_VFUNC(21) DUMMY_VFUNC(22) DUMMY_VFUNC(23) DUMMY_VFUNC(24)
     DUMMY_VFUNC(25) DUMMY_VFUNC(26) DUMMY_VFUNC(27) DUMMY_VFUNC(28) DUMMY_VFUNC(29)
     DUMMY_VFUNC(30) DUMMY_VFUNC(31) DUMMY_VFUNC(32) DUMMY_VFUNC(33) DUMMY_VFUNC(34)
-    virtual bool SetSitSleepState(SIT_SLEEP_STATE aeState);  // 118
-    virtual SIT_SLEEP_STATE GetSitSleepState() const;          // 120
+    virtual bool DoSetSitSleepState(SIT_SLEEP_STATE aeState);  // 118
+    virtual SIT_SLEEP_STATE DoGetSitSleepState() const;          // 120
 
     unsigned int uiFlags1;  // 08
     unsigned int uiFlags2;  // 0C
@@ -381,7 +381,7 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
         RefHandleManager::GetSmartPointer(pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
         if (spcurrentFurniture)
         {
-        SIT_SLEEP_STATE esitSleepState = apActor->actorState.GetSitSleepState();
+        SIT_SLEEP_STATE esitSleepState = apActor->actorState.DoGetSitSleepState();
         bool bsleeping = (esitSleepState == SIT_SLEEP_STATE_IS_SLEEPING);
         switch (esitSleepState)
         {
@@ -444,9 +444,9 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
 
         default:
             if (bsleeping)
-                apActor->actorState.SetSitSleepState(SIT_SLEEP_STATE_IS_SLEEPING);
+                apActor->actorState.DoSetSitSleepState(SIT_SLEEP_STATE_IS_SLEEPING);
             else
-                apActor->actorState.SetSitSleepState(SIT_SLEEP_STATE_IS_SITTING);
+                apActor->actorState.DoSetSitSleepState(SIT_SLEEP_STATE_IS_SITTING);
             break;
         }
         }

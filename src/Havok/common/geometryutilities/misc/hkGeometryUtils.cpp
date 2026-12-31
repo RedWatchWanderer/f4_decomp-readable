@@ -1338,7 +1338,7 @@ public:
     virtual void Slot0();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* Alloc(int* pBytes); // slot 3
+    virtual void* bufAlloc(int* pBytes); // slot 3
 };
 
 // Allocates room for count spheres and corrects count to the number of
@@ -1346,7 +1346,7 @@ public:
 hkSphere* hkMemoryAllocator_bufAlloc_triInfo(hkMemoryAllocator& alloc, int& reqNumInOut)
 {
     int bytes = reqNumInOut * static_cast<int>(sizeof(hkSphere));
-    void* pBuffer = alloc.Alloc(&bytes);
+    void* pBuffer = alloc.bufAlloc(&bytes);
     reqNumInOut = bytes / static_cast<int>(sizeof(hkSphere));
     return static_cast<hkSphere*>(pBuffer);
 }
@@ -1405,7 +1405,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1428,7 +1428,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Inner24));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Inner24));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -1448,7 +1448,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(int));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(int));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -1935,7 +1935,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1958,7 +1958,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Inner24));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Inner24));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -1978,7 +1978,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(int));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(int));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -2016,7 +2016,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
@@ -2470,7 +2470,7 @@ extern "C" void hkGeometryUtils_Node_Edge_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -2482,7 +2482,7 @@ void* target(void* self, uint32_t flags) {
     hkGeometryUtils_Node_Edge_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x38);
+        tls->alloc58->blockFree(self, 0x38);
     }
     return self;
 }
@@ -2497,7 +2497,7 @@ extern "C" void hkGeometryUtils_Node_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -2509,7 +2509,7 @@ void* target(void* self, uint32_t flags) {
     hkGeometryUtils_Node_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x18);
+        tls->alloc58->blockFree(self, 0x18);
     }
     return self;
 }

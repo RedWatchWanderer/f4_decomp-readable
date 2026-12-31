@@ -213,7 +213,7 @@ public:
     virtual void V1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual bool isRagdollActive() const; // slot 4 (+0x20)
+    virtual bool isInWorld() const; // slot 4 (+0x20)
 };
 
 class hkbContext;
@@ -261,7 +261,7 @@ public:
 void hkbExtractRagdollPoseModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     hkbRagdollDriver* driver = context.m_character->m_ragdollDriver;
-    if (driver && driver->m_ragdollInterface && driver->m_ragdollInterface->isRagdollActive())
+    if (driver && driver->m_ragdollInterface && driver->m_ragdollInterface->isInWorld())
     {
         driver->extractRagdollPoseInternal(context, inOut, 0.0f, 0.0f, false, m_enableComputeWorldFromModel,
                                            m_poseMatchingBone0, m_poseMatchingBone1, m_poseMatchingBone2);
@@ -308,7 +308,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -320,7 +320,7 @@ struct ThreadData
 void hkbExtractRagdollPoseModifier_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_operator_new
 
@@ -348,7 +348,7 @@ extern "C" void hkbNode_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -362,7 +362,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x60 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

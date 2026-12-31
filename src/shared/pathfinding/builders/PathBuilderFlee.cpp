@@ -240,7 +240,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee(void* apThis, B
 			{
 				if (_InterlockedDecrement(&pLocal->uiRefCount) == 0)
 				{
-					((void (__fastcall*)(PathingRequestFlee*, __int64))(*(void***)pLocal)[0])(pLocal, 1);
+					delete (::PathingRequestFlee *)pLocal;
 				}
 			}
 			goto release_solution;

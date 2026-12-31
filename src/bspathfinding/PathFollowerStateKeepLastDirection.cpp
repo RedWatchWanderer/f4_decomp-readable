@@ -94,7 +94,7 @@ public:
     virtual void WriteFloat(float value);
     virtual void v02();
     virtual void v03();
-    virtual void DoWrite(uint32_t value);
+    virtual void WriteUInt32(uint32_t value);
 };
 
 // src: reasoned layout from this function: the ID map (slot 1 gives an object's saved ID)
@@ -125,7 +125,7 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
     arStream->WriteFloat(state->z);
     arStream->WriteFloat(state->unk20);
     uint32_t uifunctorIndex = arFunctorMapper->GetID(state->target);
-    arStream->DoWrite(uifunctorIndex);
+    arStream->WriteUInt32(uifunctorIndex);
 }
 
 // @f4 0x142569290  bspathfinding/PathFollowerStateKeepLastDirection.cpp:98

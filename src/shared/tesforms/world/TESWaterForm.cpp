@@ -435,7 +435,7 @@ struct TESObjectACTI
 
 struct Object6
 {
-    virtual void* vf0(int);
+    virtual ~Object6();
 };
 
 
@@ -486,7 +486,7 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     apThis->pPlaceableAutoWater = 0;
     if (pPlaceableLODWater2 != 0)
     {
-        pPlaceableLODWater2->vf0(1);
+        delete pPlaceableLODWater2;
     }
     Object4* value10 = apThis->spNoiseTexture2_m_pObject;
     apThis->pPlaceableLODWater = 0;
@@ -1666,7 +1666,7 @@ struct SourceObject
     virtual void unknown3c8();
     virtual void unknown3d0();
     virtual void unknown3d8();
-    virtual ResultObject* unknown3e0(int value);
+    virtual ResultObject* GetMagicCaster(int value);
 };
 
 struct ResultObject
@@ -1688,7 +1688,7 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
 {
     if (owner->unknown1c0 == NULL || source == NULL)
         return false;
-    ResultObject* result = source->unknown3e0(3);
+    ResultObject* result = source->GetMagicCaster(3);
     if (result == NULL)
         return false;
     result->unknown010(owner->unknown1c0, 0, 0, real_3f800000, true, 0.0f, NULL);

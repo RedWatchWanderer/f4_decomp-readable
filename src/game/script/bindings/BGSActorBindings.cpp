@@ -929,7 +929,7 @@ struct IVirtualMachine
     virtual void vf57();
     virtual void vf58();
     virtual void vf59();
-    virtual void* vf60(void*, int, int);
+    virtual void PostCachedErrorToLogger(void*, int, int);
 };
 
 struct StackObj30
@@ -973,7 +973,7 @@ void GameScript_mem_Actor_ChangeHeadPart(IVirtualMachine* apVM, int auiStackID, 
         errorMsg.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMsg.m8 = "Cannot ChangeHeadPart with a None item";
         BSFixedString_ctor(errorText);
-        apVM->vf60(&errorMsg, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&errorMsg, auiStackID, 2);
         BSFixedString_dtor(errorText);
         BSScript_ICachedErrorMessage_dtor(&errorMsg);
     }
@@ -1370,7 +1370,7 @@ struct VirtualMachine;
 
 struct NiRefObject {
     virtual void Destroy();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1395,7 +1395,7 @@ ObjectRef* GameScript_mem_Actor_GetCombatTarget(VirtualMachine* apVM, uint32_t a
     if (sptarget != 0) {
         NiRefObject* base = &sptarget->refBase;
         if ((_InterlockedExchangeAdd(&base->m_uiRefCount, -1) - 1 & 0x3ff) == 0) {
-            base->Release();
+            base->DeleteThis();
         }
     }
     return sptarget;
@@ -2388,7 +2388,7 @@ public:
     virtual void UnregisterForLogEvent() = 0;
     virtual void RegisterForStatsEvent() = 0;
     virtual void UnregisterForStatsEvent() = 0;
-    virtual void PostError(ICachedErrorMessage* message, unsigned int stackID, int severity) = 0;
+    virtual void PostCachedErrorToLogger(ICachedErrorMessage* message, unsigned int stackID, int severity) = 0;
     virtual ~IVirtualMachine() {}
 };
 
@@ -2454,7 +2454,7 @@ bool GameScript_mem_Actor_IsEquipped(IVirtualMachine* apVM, unsigned int auiStac
         cachedMessage.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         cachedMessage.message = "Cannot check to for a None item to be equipped";
         BSFixedString_ctor(fixedString);
-        apVM->PostError(&cachedMessage, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&cachedMessage, auiStackID, 2);
         BSFixedString_dtor(fixedString);
         BSScript_ICachedErrorMessage_dtor(&cachedMessage);
     }
@@ -3067,7 +3067,7 @@ struct IAnimationGraphManagerHolder {
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Resolve(BSAnimationGraphManager** target);
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** target);
 };
 
 // src: reasoned names; services preceding the embedded target resolver.
@@ -3096,7 +3096,7 @@ void SendEventWithDiagnostics(void* apVM, unsigned int auiStackID, EventContext*
                               const void* arg1)
 {
     BSAnimationGraphManager* target = 0;
-    if (context->targetResolver.Resolve(&target)) {
+    if (context->targetResolver.GetAnimationGraphManagerImpl(&target)) {
         if (!BSAnimationGraphManager_SendEventToSubManagers(target, arg1)) {
             char smessageBuffer[1024];
             FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer),
@@ -4010,7 +4010,7 @@ namespace ns_GameScript_mem_Actor_SetSubGraphFloatVariable {
 struct VirtualMachine;
 
 struct BSAnimationGraphManager {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSAnimationGraphManager();
     long uiRefCount;
 };
 
@@ -4025,7 +4025,7 @@ struct AnimationGraph {
     virtual void NotifyAnimationGraphImpl() {}
     virtual void EventSuccessfullyProcessed() {}
     virtual void ModifyInitialAnimationStateImpl() {}
-    virtual bool FindVariableBlock(BSAnimationGraphManager** result) { return false; }
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** result) { return false; }
 };
 
 struct Actor {
@@ -4043,7 +4043,7 @@ void BSFixedString_dtor(BSFixedString* name);
 void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigned int auiStackID, Actor* self, const BSFixedString& arg1, float arg2)
 {
     BSAnimationGraphManager* block = 0;
-    if (self->graph.FindVariableBlock(&block)) {
+    if (self->graph.GetAnimationGraphManagerImpl(&block)) {
         SubGraphFloatRequest setVariableFunctor;
         BSFixedString_ctor_2(&setVariableFunctor.name, &arg1);
         setVariableFunctor.value = arg2;
@@ -4055,7 +4055,7 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
     }
     BSAnimationGraphManager* found = block;
     if (found != 0 && _InterlockedDecrement(&found->uiRefCount) == 0) {
-        found->DeleteThis(1);
+        delete found;
     }
 }
 }   // namespace ns_GameScript_mem_Actor_SetSubGraphFloatVariable
@@ -5075,8 +5075,7 @@ void GameScript_mem_Actor_EndDeferredKill(void*, void*, void* apSelf)
 void GameScript_BindActorTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x41, "Actor");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x41, "Actor");
 }
 
 // @f4 0x14138c960  game/script/bindings/BGSActorBindings.cpp:3249
@@ -8537,8 +8536,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -8734,8 +8732,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -8997,8 +8994,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -9071,8 +9067,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -9502,7 +9497,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool IsBoundObject();
+    virtual bool Check170();
 };
 
 extern "C" bool TESObjectREFR_WearingObject(void* a, Actor* b, int c);
@@ -9530,7 +9525,7 @@ public:
 void Holder::Visit(Ctx* arFunc)
 {
     for (Actor* actor : actors) {
-        if (actor->IsBoundObject()) {
+        if (actor->Check170()) {
             if (TESObjectREFR_WearingObject(*arFunc->first, actor, 0)) {
                 *arFunc->flag = 1;
                 break;

@@ -143,7 +143,7 @@ struct BSPathingStreamWrite
     virtual void unk8();
     virtual void unk10();
     virtual void unk18();
-    virtual void* unk20(int);
+    virtual bool DoWrite(int);
 };
 
 void* PathingRequest_Write(void*, void*);
@@ -153,7 +153,7 @@ void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathin
 {
     PathingRequest_Write(apArg1, arStream);
     int value2 = apArg1->m150;
-    arStream->unk20(apArg1->m150);
+    arStream->DoWrite(apArg1->m150);
     unsigned __int64 value7 = value2;
     if (value2 != 0)
     {
@@ -167,7 +167,7 @@ void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathin
         } while ((cur2) != 0);
         value7 = cur2;
     }
-    arStream->unk20(apArg1->m158);
+    arStream->DoWrite(apArg1->m158);
 }
 }   // namespace ns_PathingRequestClosestGoal_Write
 
@@ -201,7 +201,7 @@ public:
 	virtual void V1();
 	virtual void V2();
 	virtual void V3();
-	virtual void DoRead(void*);
+	virtual bool DoRead(void*);
 };
 
 void PathingRequest_Read();
@@ -1369,7 +1369,7 @@ struct BSPathingStreamRead {
     virtual void slot1();                     // +0x08
     virtual void slot2();                     // +0x10
     virtual void slot3();                     // +0x18
-    virtual void DoRead(uint32_t* pCount);  // +0x20
+    virtual bool DoRead(uint32_t* pCount);  // +0x20
 };
 
 // One 0x30-byte entry.  src: reasoned name

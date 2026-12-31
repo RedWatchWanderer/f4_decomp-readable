@@ -393,7 +393,7 @@ public:
     virtual void ReleaseRefs();
     virtual void* GetSourceBehaviorGraph() const;
     virtual TESActionData* Clone() const;
-    virtual bool Process();
+    virtual bool DoIt();
 };
 
 class SyncQueueObj {
@@ -453,7 +453,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::BeginInteractionImpl(TESActionDa
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
                 TESObjectREFR_Events::SendOnPlayerEnterVertibird(sptarget);
             }
-            if (!abInstant && !arActionData.Process()) {
+            if (!abInstant && !arActionData.DoIt()) {
                 EndInteraction(BSTSmartPointer<RefrInteraction>(this), INTERACTION_EXIT_CANCEL);
             } else {
                 BeginMountState();

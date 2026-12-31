@@ -32,6 +32,7 @@
 #include "types/BGSLocation.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "shared/MessageData.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x140c00a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
@@ -1733,8 +1734,7 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
     RefCounted* rc = static_cast<RefCounted*>(self->spVM);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = rc->vtbl;
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(rc);
         }
     }
     self->vftable = IUIMessageData_vftable;
@@ -1988,8 +1988,7 @@ extern "C" void nsWS_Caravan_MessageData_CopyData(MessageData* self, MessageData
         self->spVM = rax2;
         if (rcx != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rcx);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
+                delete reinterpret_cast<BSScript::IVirtualMachine*>(rcx);
             }
         }
     }

@@ -2653,7 +2653,7 @@ struct DICommand_ColorTransform
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(void*, void*);
@@ -2713,7 +2713,7 @@ struct DICommand_Compare
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_DICommand_Compare(void*, void*);
@@ -2789,7 +2789,7 @@ struct DICommand_CopyChannel
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
     uint8_t pad8[0x28];
     int m30; // +0x30
     int m34; // +0x34
@@ -2863,7 +2863,7 @@ struct DICommand_CopyPixels
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels(void*, void*);
@@ -2923,7 +2923,7 @@ struct DICommand_CreateTexture
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_DICommand_CreateTexture(void*, void*);
@@ -2990,7 +2990,7 @@ struct DICommand_Draw
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_Draw_ctor(void*, void*);
@@ -3131,7 +3131,7 @@ struct DICommand_FloodFill
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FloodFill(void*, void*);
@@ -3198,7 +3198,7 @@ struct DICommand_GetColorBoundsRect
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DICommand_GetColorBoundsRect(void*, void*);
@@ -3265,7 +3265,7 @@ struct DICommand_GetPixel32
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_GetPixel32(void*, void*);
@@ -3332,7 +3332,7 @@ struct DICommand_GetPixels
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_GetPixels_ctor_DICommand_GetPixels(void*, void*);
@@ -3480,7 +3480,7 @@ struct DICommand_HitTest
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(void*, void*);
@@ -3688,7 +3688,7 @@ struct DICommand_PaletteMap
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(void*, void*);
@@ -3836,7 +3836,7 @@ struct DICommand_PixelDissolve
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_PixelDissolve_ctor(void*, void*);
@@ -3919,7 +3919,7 @@ struct DICommand_Scroll
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
     uint8_t pad8[0x28];
     int m30; // +0x30
     int m34; // +0x34
@@ -4000,7 +4000,7 @@ struct DICommand_SetPixel32
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_SetPixel32_ctor_DICommand_SetPixel32(void*, void*);
@@ -4074,7 +4074,7 @@ struct DICommand_SetPixels
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommand_SetPixels_ctor_DICommand_SetPixels(void*, void*);
@@ -4141,7 +4141,7 @@ struct DICommand_Threshold
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char GetRenderCaps();
+    virtual unsigned int GetRenderCaps();
 };
 
 void Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Threshold(void*, void*);
@@ -10404,7 +10404,7 @@ namespace Render
 
 struct DrawableImage
 {
-    virtual void unknown000(int);
+    virtual ~DrawableImage();
 };
 
 struct DestroyDrawableImageThreadCommand
@@ -10420,7 +10420,7 @@ void Scaleform_Render_DestroyDrawableImageThreadCommand_Execute(Scaleform::Rende
 {
     Scaleform::Render::DrawableImage* image = object->unknown010;
     if (image != NULL)
-        image->unknown000(1);
+        delete image;
 }
 }   // namespace ns_Scaleform_Render_DestroyDrawableImageThreadCommand_Execute
 
@@ -12588,7 +12588,7 @@ public:
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
-    virtual int unknown018();
+    virtual int GetImageType();
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
@@ -12623,7 +12623,7 @@ public:
 
 Scaleform::Render::Texture* Scaleform_Render_DrawableImage_GetTexture(Scaleform::Render::DrawableImage* object, Scaleform::Render::TextureManager* pmanager)
 {
-    if (object->image != NULL && object->image->unknown018() != 0 && object->image->unknown018() != 7)
+    if (object->image != NULL && object->image->GetImageType() != 0 && object->image->GetImageType() != 7)
         return object->image->unknown0a8(pmanager);
     return object->texture;
 }
@@ -12990,7 +12990,7 @@ struct DrawableImageContext
 struct DrawableImage
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void unk10();
     virtual void unk18();
     uint8_t unk20[0x48];
@@ -13022,7 +13022,7 @@ void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSee
     Context context;
     context.header = reinterpret_cast<const ContextVtable*>(&Scaleform_Render_DICommand_vftable);
     if (obj != 0)
-        obj->unk08();
+        obj->AddRef();
     context.obj = obj;
     context.a5 = channelMask;
     context.header = &Scaleform_Render_DICommand_Noise_vftable;
@@ -13043,7 +13043,7 @@ void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSee
         {
             entry->header = reinterpret_cast<const ContextVtable*>(&Scaleform_Render_DICommand_vftable);
             if (context.obj != 0)
-                context.obj->unk08();
+                context.obj->AddRef();
             entry->obj = context.obj;
             entry->header = &Scaleform_Render_DICommand_Noise_vftable;
             entry->a2 = context.a2;
@@ -13830,8 +13830,8 @@ struct Texture {
     virtual void ReleaseHWTextures() {}
     virtual void ApplyTexture() {}
     virtual void Map() {}
-    virtual void invalidateSurfaces() {}
-    virtual void updateRenderTargetSurface(void* surface, void* info) {}
+    virtual bool Unmap() {}
+    virtual bool UpdateRenderTargetData(void* surface, void* info) {}
 };
 
 struct CommandQueue {
@@ -13843,7 +13843,7 @@ struct CommandQueue {
 struct ThreadCommandQueue {
     virtual void p00() {}
     virtual void p01() {}
-    virtual void getRenderInfo(void* rifs) {}
+    virtual void GetRenderInterfaces(void* rifs) {}
 };
 
 struct DrawableImageContext {
@@ -13895,7 +13895,7 @@ void DrawableImage::updateRenderTargetRT()
     EnterCriticalSection(&queue->lock);
     if (this->DrawableImageState & 3u) {
         if (this->pManager) {
-            this->pManager->invalidateSurfaces();
+            this->pManager->Unmap();
             this->DrawableImageState &= ~3u;
         }
     }
@@ -13904,7 +13904,7 @@ void DrawableImage::updateRenderTargetRT()
     DrawableImageContext* context = this->pContext;
     RenderInfo rifs = {};
     RenderInfo* info = &rifs;
-    context->provider->getRenderInfo(info);
+    context->provider->GetRenderInterfaces(info);
     if (context->override0)
         info->f0 = context->override0;
     if (context->override1)
@@ -13914,7 +13914,7 @@ void DrawableImage::updateRenderTargetRT()
     if (context->override3)
         info->f3 = context->override3;
 
-    this->pManager->updateRenderTargetSurface(this->pRT->surface, info->f1);
+    this->pManager->UpdateRenderTargetData(this->pRT->surface, info->f1);
 }
 
 } }

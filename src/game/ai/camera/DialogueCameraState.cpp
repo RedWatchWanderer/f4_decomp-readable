@@ -1107,7 +1107,7 @@ public:
     virtual void GetAllowPromoteToPersistent();
     virtual void DoesFloat();
     virtual void CheckForCurrentAliasPackage();
-    virtual ParentedRecord* GetCurrent();
+    virtual ParentedRecord* GetCurrentScene();
 
     char pad08[0xd70 - 0x08];
     ParentedRecord* fallback;     // 0xd70
@@ -1130,8 +1130,8 @@ void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t aiFormID)
 {
     Manager* manager = pPlayer_2;
     ParentedRecord* pscene;
-    if (manager->GetCurrent())
-        pscene = manager->GetCurrent();
+    if (manager->GetCurrentScene())
+        pscene = manager->GetCurrentScene();
     else
         pscene = manager->fallback;
     if (pscene) {
@@ -2335,7 +2335,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -2365,7 +2365,7 @@ Ref* Ref::BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer(Re
         {
             NiRefObject* c = &old->counted;
             if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
-                c->Destroy();
+                c->DeleteThis();
         }
     }
     return this;

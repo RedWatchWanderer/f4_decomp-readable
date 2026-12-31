@@ -192,13 +192,13 @@ public:
     virtual void R170(); virtual void R171(); virtual void R172(); virtual void R173(); virtual void R174(); virtual void R175(); virtual void R176(); virtual void R177(); virtual void R178(); virtual void R179();
     virtual void R180(); virtual void R181(); virtual void R182(); virtual void R183(); virtual void R184(); virtual void R185(); virtual void R186(); virtual void R187(); virtual void R188(); virtual void R189();
     virtual void R190(); virtual void R191(); virtual void R192(); virtual void R193(); virtual void R194(); virtual void R195(); virtual void R196(); virtual void R197(); virtual void R198();
-    virtual float GetHeading();
+    virtual float GetCurrentSpeed();
     virtual void R200(); virtual void R201(); virtual void R202(); virtual void R203(); virtual void R204(); virtual void R205(); virtual void R206(); virtual void R207(); virtual void R208(); virtual void R209();
     virtual void R210(); virtual void R211(); virtual void R212(); virtual void R213(); virtual void R214(); virtual void R215(); virtual void R216(); virtual void R217(); virtual void R218(); virtual void R219();
     virtual void R220(); virtual void R221(); virtual void R222(); virtual void R223(); virtual void R224(); virtual void R225(); virtual void R226(); virtual void R227(); virtual void R228(); virtual void R229();
     virtual void R230(); virtual void R231(); virtual void R232(); virtual void R233(); virtual void R234(); virtual void R235(); virtual void R236(); virtual void R237(); virtual void R238(); virtual void R239();
     virtual void R240(); virtual void R241(); virtual void R242(); virtual void R243(); virtual void R244(); virtual void R245(); virtual void R246(); virtual void R247(); virtual void R248();
-    virtual void InitiateGetUpPackage();
+    virtual void InterruptSitSleep();
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;   // 0x10
     uint32_t iFormID;
@@ -691,7 +691,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     BGSProcedureEscortExecState& state = arContext.rExecState;
     int lifeState = pActor->actorState.GetLifeState();
     if (pActor->IsInSittingSleepingState(false))
-        pActor->InitiateGetUpPackage();
+        pActor->InterruptSitSleep();
     else if (lifeState != 0)
         return;
 
@@ -889,7 +889,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                 {
                     if (pActor->IsInSittingSleepingState(false))
                     {
-                        pActor->InitiateGetUpPackage();
+                        pActor->InterruptSitSleep();
                     }
                     else if (!state.bWaitingForEscortedActors)
                     {
@@ -944,7 +944,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                             }
                             if (pActor->GetMoving())
                             {
-                                sprequest->fStartSpeed = pActor->GetHeading();
+                                sprequest->fStartSpeed = pActor->GetCurrentSpeed();
                                 sprequest->bStopFirst = false;
                                 sprequest->bStartMoving = true;
                             }

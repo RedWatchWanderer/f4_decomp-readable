@@ -698,7 +698,7 @@ Holder* Holder::std_unique_ptr_operator_assign_uchar(Holder* _Right)
 // @f4 0x142592690  VC/Memory:1381
 namespace ns_std_unique_ptr_BSStorage_std_default_delete_BSStorage_operator_assign_BSModsManager {
 struct BSStorage {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~BSStorage();
 };
 
 struct Ptr {
@@ -715,7 +715,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
         BSStorage* cur = p;
         if (np != cur) {
             if (cur) {
-                cur->ScalarDtor(1);
+                delete cur;
             }
             p = np;
         }

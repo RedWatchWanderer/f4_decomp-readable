@@ -441,7 +441,7 @@ public:
     virtual void Free(void* ptr, size_t size, size_t align) = 0;
     virtual void vfunc6() {}
     virtual void vfunc7() {}
-    virtual void FreeSegment(void* ptr, size_t size, size_t align) = 0;
+    virtual bool FreeSysDirect(void* ptr, size_t size, size_t align) = 0;
 };
 
 template <class T, class Base = T>
@@ -563,7 +563,7 @@ void AllocEngine::FreeAll() {
         size_t align = static_cast<size_t>(1) << seg->AlignShift;
         if (seg->HeadBytes & 0x80000000U) {
             Footprint -= (seg->HeadBytes & ~0x80000000U);
-            pSysAlloc->FreeSegment(
+            pSysAlloc->FreeSysDirect(
                 seg->pData - (seg->HeadBytes & ~0x80000000U),
                 dataSize + (seg->HeadBytes & ~0x80000000U),
                 align);
@@ -1904,7 +1904,7 @@ public:
     virtual void Slot4();
     virtual bool Free(void* ptr, uint64_t size, uint64_t align);                // 0x28
     virtual void Slot6(); virtual void Slot7();
-    virtual bool FreePartial(void* ptr, uint64_t size, uint64_t align);   // 0x40
+    virtual bool FreeSysDirect(void* ptr, uint64_t size, uint64_t align);   // 0x40
 };
 
 namespace Heap {
@@ -1978,7 +1978,7 @@ void AllocEngine::freeSegment(Heap::HeapSegment* seg)
     if (seg->UseCount & 0x80000000)
     {
         Footprint -= seg->UseCount & 0x7FFFFFFF;
-        pSysAlloc->FreePartial(seg->pData - (seg->UseCount & 0x7FFFFFFF), (seg->UseCount & 0x7FFFFFFF) + dataSize, alignment);
+        pSysAlloc->FreeSysDirect(seg->pData - (seg->UseCount & 0x7FFFFFFF), (seg->UseCount & 0x7FFFFFFF) + dataSize, alignment);
     }
     else
     {

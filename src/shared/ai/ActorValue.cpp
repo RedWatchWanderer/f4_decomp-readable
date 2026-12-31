@@ -1678,7 +1678,7 @@ public:
     virtual void v05();
     virtual void v06();
     virtual void GetFullNameLength();
-    virtual const char* GetName();
+    virtual const char* GetFullName();
 };
 
 class ActorValueInfo {
@@ -1751,8 +1751,8 @@ public:
 
 // Returns the custom name when set, else the default name.
 const char* ActorValueInfo::ActorValueInfo_GetActorValueName() {
-    if (name.GetName() && strlen(name.GetName()) != 0) {
-        return name.GetName();
+    if (name.GetFullName() && strlen(name.GetFullName()) != 0) {
+        return name.GetFullName();
     }
     return GetDefaultName();
 }

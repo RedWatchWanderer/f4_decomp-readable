@@ -1172,7 +1172,7 @@ struct HeapInterface {
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual void release(void** out) = 0;
+    virtual void DeallocateAlignImpl(void** out) = 0;
 };
 
 extern "C" {
@@ -1215,14 +1215,14 @@ void MemoryManager::Deallocate(void* apMem, bool abAlignmentRequired)
 
     if (pSmallBlockAllocator != 0) {
         if (BSSmallBlockAllocator_QBlockInStore(pSmallBlockAllocator)) {
-            ((HeapInterface*)pSmallBlockAllocator)->release(&apMem);
+            ((HeapInterface*)pSmallBlockAllocator)->DeallocateAlignImpl(&apMem);
             return;
         }
     }
 
     HeapInterface* other = MemoryManager_GetHeapForPointer(this, apMem);
     if (other != 0) {
-        other->release(&apMem);
+        other->DeallocateAlignImpl(&apMem);
         return;
     }
 

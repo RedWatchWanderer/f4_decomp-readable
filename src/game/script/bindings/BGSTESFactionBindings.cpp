@@ -17,6 +17,7 @@
 #include "types/TESFaction.h"
 #include "TESForm.h"
 #include "enums/BSContainer.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x1413e9df0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
@@ -304,8 +305,7 @@ extern char* pPlayer_2;
 bool GameScript_mem_Faction_CanPayCrimeGold(char* apVM, char* auiStackID, char* apSelf)
 {
     char* value1 = pPlayer_2;
-    char* value2 = *reinterpret_cast<char**>(value1);
-    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, char*)>(value1))[217](value1, apSelf);
+    uint32_t result3 = reinterpret_cast<PlayerCharacter*>(value1)->GetCrimeGoldValue(reinterpret_cast<const TESFaction*>(apSelf));
     uint32_t result4 = TESObjectREFR_GetGoldAmount(value1);
     bool value5 = result4 >= result3;
     return value5;

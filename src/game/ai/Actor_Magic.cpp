@@ -34,6 +34,7 @@
 #include "enums/SOUL_LEVEL.h"
 #include "types/ActionInput.h"
 #include "types/BGSEquipType.h"
+#include "ActorValueOwner.h"
 #include "types/EnchantmentItem.h"
 #include "types/MagicItem.h"
 #include "types/SpellItem.h"
@@ -873,7 +874,7 @@ namespace ns_Actor_CheckResistance {
 class ActorValueInfo;
 class TESBoundObject;
 class TESObjectREFR { public: bool WearingObject(TESBoundObject* o, unsigned* p) const; };
-class ActorValueOwner { public: virtual void v0(); virtual float GetValue(const ActorValueInfo* av) const; };
+class ActorValueOwner { public: virtual void v0(); virtual float GetActorValue(const ActorValueInfo* av) const; };
 class EffectSetting
 {
 public:
@@ -944,7 +945,7 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
             float a;
             if (av)
             {
-                float cur = ((const ActorValueOwner*)(this - 0xb8))->GetValue(av);
+                float cur = ((const ActorValueOwner*)(this - 0xb8))->GetActorValue(av);
                 a = CombatFormulas::CalcResistedPercentage(*av, apEffect->GetMagnitude(), cur);
             }
             else
@@ -953,7 +954,7 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
             const ActorValueInfo* av2 = apEffect->pEffectSetting->GetResistanceVariable();
             if (av2)
             {
-                float cur = ((const ActorValueOwner*)(this - 0xb8))->GetValue(av2);
+                float cur = ((const ActorValueOwner*)(this - 0xb8))->GetActorValue(av2);
                 b = CombatFormulas::CalcResistedPercentage(*av2, apEffect->GetMagnitude(), cur);
             }
             return b * a;
@@ -3939,8 +3940,7 @@ extern "C" int Actor_IsImmune(Actor* self, Obj* arDamageType)
 {
     Obj* pinfo = *reinterpret_cast<Obj**>(reinterpret_cast<uint8_t*>(arDamageType) + 0x20);
     if (pinfo != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(&self->vtable58);
-        float fresistance = reinterpret_cast<float(*)(void*, Obj*)>(vtbl[1])(&self->vtable58, pinfo);
+        float fresistance = reinterpret_cast<ActorValueOwner*>(&self->vtable58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(pinfo));
         if (pinfo->flags16f & 1) {
             return fresistance >= real_42c80000;
         }
@@ -5657,13 +5657,13 @@ struct BSAnimationGraphManager
 
 struct TBO_InstanceData
 {
-    virtual void* vf0(int);
+    virtual ~TBO_InstanceData();
     int uiRefCount;
 };
 
 struct Object6
 {
-    virtual void* vf0(int);
+    virtual ~Object6();
     int uiRefCount;
 };
 
@@ -5755,7 +5755,7 @@ void Actor::PostReanimate()
                 {
                     if (_InterlockedDecrement((long*)&pTmp3->uiRefCount) == 0)
                     {
-                        pTmp3->vf0(1);
+                        delete pTmp3;
                     }
                 }
                 Object6* pSpell = spellInstance.m8;
@@ -5763,7 +5763,7 @@ void Actor::PostReanimate()
                 {
                     if (_InterlockedDecrement((long*)&pSpell->uiRefCount) == 0)
                     {
-                        pSpell->vf0(1);
+                        delete pSpell;
                     }
                 }
             }
@@ -6875,9 +6875,7 @@ struct Cls {
 
 extern "C" void AddSpellPermanentMagicSuccessCallback(Cls* arSpell, void* apTarget)
 {
-    void** vt = arSpell->vtable;
-    typedef int (*Fn)(Cls*);
-    int result = reinterpret_cast<Fn>(vt[0x338 / 8])(arSpell);
+    int result = reinterpret_cast<MagicItem*>(arSpell)->GetSpellType();
     if (result == 1) {
         uint8_t infectionEvent[0x10];
         BGSInfectionEvent_ctor(infectionEvent, apTarget, arSpell);
@@ -12428,7 +12426,7 @@ uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Update(float) = 0;
+    virtual void Update(float) = 0;
 };
 
 uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)

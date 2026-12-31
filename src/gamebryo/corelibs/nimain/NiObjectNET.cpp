@@ -768,7 +768,7 @@ void NiObjectNET::NiObjectNET_SetControllers(NiTimeController* pkControl)
 class DispatchInterface141b97d20_1d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void NiObjectNET_RemoveAllControllers(uint64_t self)

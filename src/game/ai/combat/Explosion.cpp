@@ -1639,7 +1639,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void unk0();
-    virtual void* unk8();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1659,7 +1659,7 @@ void* Explosion::GetOwnerActor()
         long result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
-            sub->unk8();
+            sub->DeleteThis();
         }
     }
     else
@@ -6314,7 +6314,7 @@ __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 struct hkMemoryAllocator {
     virtual void trackerSlot0();
     virtual void trackerSlot1();
-    virtual void registerObject(void* object, unsigned long long size);
+    virtual void blockFree(void* object, unsigned long long size);
 };
 
 struct HavokThreadMemory {
@@ -6333,7 +6333,7 @@ hkBaseObject::hkBaseObject(bool registerWithTracker)
 {
     if (registerWithTracker & 1) {
         HavokThreadMemory* threadMemory = (HavokThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        threadMemory->tracker->registerObject(this, 0x90);
+        threadMemory->tracker->blockFree(this, 0x90);
     }
 }
 }   // namespace ns_ExplosionClosestHitCollector_scalar_deleting_dtor

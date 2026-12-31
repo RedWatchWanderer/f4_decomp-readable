@@ -608,7 +608,7 @@ bool Pathing::GetAllLoadedNavmeshes(BSTScrapHashMap<unsigned int, BSTSmartPointe
 namespace ns_Pathing_MakePathingLocation_Actor {
 // Reference-counted object: virtual release at vtable slot 0, count at +8.
 struct BSPathingCell {
-    virtual void DeleteThis(int aFree);
+    virtual ~BSPathingCell();
     long uiRefCount;
 };
 
@@ -653,7 +653,7 @@ BSPathingLocation* Pathing_MakePathingLocation_Actor(void* a1, BSPathingLocation
         }
         BSPathingCell* keep = found;
         if (keep && _InterlockedDecrement(&keep->uiRefCount) == 0)
-            keep->DeleteThis(1);
+            delete keep;
     }
     return settings;
 }
@@ -666,7 +666,7 @@ uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
 class BSPathingCell {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingCell();
 };
 
 uint64_t Pathing_MakePathingLocation_TESObjectREFR(uint64_t arg1, uint64_t arg2, uint64_t apRef)
@@ -680,7 +680,7 @@ uint64_t Pathing_MakePathingLocation_TESObjectREFR(uint64_t arg1, uint64_t arg2,
         const uint32_t atomicValue681 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value581 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue681 != 0)) {
             const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value581);
-            reinterpret_cast<BSPathingCell*>(value581)->Invoke(1);
+            delete reinterpret_cast<BSPathingCell*>(value581);
         }
     }
     return arg2;
@@ -694,7 +694,7 @@ uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
 class BSPathingCell {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingCell();
 };
 
 uint64_t Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(uint64_t arg1, uint64_t arg2, uint64_t arLocation, uint64_t apCell)
@@ -708,7 +708,7 @@ uint64_t Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(uint64_t arg1, uint6
         const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue641 != 0)) {
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value541);
-            reinterpret_cast<BSPathingCell*>(value541)->Invoke(1);
+            delete reinterpret_cast<BSPathingCell*>(value541);
         }
     }
     return arg2;
@@ -778,7 +778,7 @@ struct KeySource {
 // A reference-counted result object: vtable first, count at 0x08.  src: reasoned name
 class BSPathingCell {
 public:
-    virtual void Release(int flags);  // 0x00
+    virtual ~BSPathingCell();  // 0x00
     volatile long refCount;           // 0x08
 };
 
@@ -802,7 +802,7 @@ void* Lookup_AndAssign(void* lookupOwner, void* target, void* arLocation, KeySou
 
     BSPathingCell* object = (BSPathingCell*)result;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
-        object->Release(1);
+        delete object;
 
     return target;
 }
@@ -815,7 +815,7 @@ uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
 class BSPathingCell {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingCell();
 };
 
 uint64_t Pathing_MakePathingLocation_TESWorldSpace(uint64_t arg1, uint64_t arg2, uint64_t arLocation, uint64_t apCell, uint64_t apWorldSpace)
@@ -829,7 +829,7 @@ uint64_t Pathing_MakePathingLocation_TESWorldSpace(uint64_t arg1, uint64_t arg2,
         const uint32_t atomicValue801 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value701 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue801 != 0)) {
             const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value701);
-            reinterpret_cast<BSPathingCell*>(value701)->Invoke(1);
+            delete reinterpret_cast<BSPathingCell*>(value701);
         }
     }
     return arg2;
@@ -1635,7 +1635,7 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
     if (this_00 != (uint8_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(this_00 + 8));
         if (this_00 > 0) {
-            v3 = (*(int (**)(uint8_t *))(*(int64_t *)this_00 + 8))(this_00);
+            v3 = ((::PathingCell *)this_00)->GetType();
             classType = PathingCell_GetClassType();
             if (v3 == classType) {
                 this_01 = ((uint8_t *)(((PathingCell *)(this_00))->GetWorldSpace()));
@@ -1655,7 +1655,7 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
     if (this_00 != (uint8_t *)0x0) {
         v1 = this_00 + 8;
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)this_00))(this_00,1);
+            delete (::PathingCell *)this_00;
         }
     }
     return v2;
@@ -4987,7 +4987,7 @@ void NavMeshArray::NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(Fe
 namespace ns_BSTScatterTableKernel_GetAt_Pathfind {
 // Refcount at +0x08, first virtual releases the object. src: reasoned from lock inc/dec and the virtual call.
 struct PathingCell {
-    virtual void Destroy(int flags) = 0;
+    virtual ~PathingCell();
     volatile long refCount;
 };
 
@@ -5042,7 +5042,7 @@ bool PairHashMap::BSTScatterTableKernel_GetAt_Pathfind(PairHashEntry* apTable, u
                 _InterlockedIncrement(&next->refCount);
             *aValue = next;
             if (prev && _InterlockedDecrement(&prev->refCount) == 0)
-                prev->Destroy(1);
+                delete prev;
         }
     }
     return hit;
@@ -6103,7 +6103,7 @@ class IValidateGoalFunctor
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~IValidateGoalFunctor();
 	volatile long u8;
 };
 
@@ -6121,7 +6121,7 @@ void BSPathfindingTemporary_PathingRequestClosePoint_dtor(Object* apThis)
 	{
 	if (!_InterlockedDecrement(&p1402->u8))
 	{
-	p1402->V0(1);
+	delete p1402;
 	}
 	}
 	PathingRequest_dtor(apThis);
@@ -6406,7 +6406,7 @@ extern "C" void PathingRequestSafeStraightLine_dtor(void* self)
 namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct PathingCell {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~PathingCell();
     long uiRefCount;  // 08
 };
 
@@ -6431,7 +6431,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingCell_BSTSmart
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -7118,7 +7118,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 struct PathingCell
 {
-    virtual void DeleteThis(unsigned int a_flags);
+    virtual ~PathingCell();
     long uiRefCount;
 };
 
@@ -7135,7 +7135,7 @@ RefHolder* BSTTuple_scalar_deleting_dtor_uint64(RefHolder* a_this, unsigned int 
 {
     PathingCell* object = a_this->object;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-        object->DeleteThis(1);
+        delete object;
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

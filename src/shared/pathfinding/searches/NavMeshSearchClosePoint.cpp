@@ -2047,7 +2047,7 @@ void NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter_dtor()
 namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct PathingRequestClosePoint {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~PathingRequestClosePoint();
     long uiRefCount;  // 08
 };
 
@@ -2072,7 +2072,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchClosePo
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

@@ -1280,7 +1280,7 @@ struct IMovementState;
 
 struct IMovementState {
     virtual void Unused0();
-    virtual void Forward();
+    virtual unsigned int DoGetNumericID();
 };
 
 struct MovementStateTransformOverride {
@@ -1325,7 +1325,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetNumericID(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetNumericID();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetNumericID
 
@@ -1342,7 +1342,7 @@ struct IMovementState {
     virtual void Unused7();
     virtual void Unused8();
     virtual void Unused9();
-    virtual void Forward(void* argument);
+    virtual bool DoGetCurrentMaxSpeeds(void* argument);
 };
 
 struct MovementStateTransformOverride {
@@ -1387,7 +1387,7 @@ struct MovementStateTransformOverride {
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementStateTransformOverride* state, void* arRetMaxSpeeds)
 {
-    state->GetBaseMovementState()->Forward(arRetMaxSpeeds);
+    state->GetBaseMovementState()->DoGetCurrentMaxSpeeds(arRetMaxSpeeds);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetCurrentMaxSpeeds
 
@@ -1407,7 +1407,7 @@ struct IMovementState {
     virtual void Unused8();
     virtual void Unused9();
     virtual void Unused10();
-    virtual void Forward();
+    virtual float DoGetMovementRadius();
 };
 
 struct MovementStateTransformOverride {
@@ -1452,7 +1452,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementRadius(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetMovementRadius();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementRadius
 
@@ -1473,7 +1473,7 @@ struct IMovementState {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void Forward();
+    virtual float DoGetMovementWidth();
 };
 
 struct MovementStateTransformOverride {
@@ -1518,7 +1518,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementWidth(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetMovementWidth();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementWidth
 
@@ -1540,7 +1540,7 @@ struct IMovementState {
     virtual void Unused10();
     virtual void Unused11();
     virtual void Unused12();
-    virtual void Forward();
+    virtual float DoGetMovementLength();
 };
 
 struct MovementStateTransformOverride {
@@ -1585,7 +1585,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementLength(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetMovementLength();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementLength
 
@@ -1608,7 +1608,7 @@ struct IMovementState {
     virtual void Unused11();
     virtual void Unused12();
     virtual void Unused13();
-    virtual void Forward();
+    virtual float DoGetMovementHeight();
 };
 
 struct MovementStateTransformOverride {
@@ -1653,7 +1653,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementHeight(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetMovementHeight();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementHeight
 
@@ -1677,7 +1677,7 @@ struct IMovementState {
     virtual void Unused12();
     virtual void Unused13();
     virtual void Unused14();
-    virtual void Forward();
+    virtual float DoGetMovementPitch();
 };
 
 struct MovementStateTransformOverride {
@@ -1722,7 +1722,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementPitch(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetMovementPitch();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementPitch
 
@@ -1745,7 +1745,7 @@ struct IMovementState {
     virtual void Unused13();
     virtual void Unused14();
     virtual void Unused15();
-    virtual void Forward();
+    virtual float DoGetLookingHeight();
 };
 
 struct MovementStateTransformOverride {
@@ -1790,7 +1790,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetLookingHeight(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetLookingHeight();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetLookingHeight
 
@@ -1884,7 +1884,7 @@ struct IMovementState {
     virtual void Unused15();
     virtual void Unused16();
     virtual void Unused17();
-    virtual void Forward(void* argument);
+    virtual bool DoMakeDefaultMovementParameters(void* argument);
 };
 
 struct MovementStateTransformOverride {
@@ -1929,7 +1929,7 @@ struct MovementStateTransformOverride {
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementStateTransformOverride* state, void* aspParameters)
 {
-    state->GetBaseMovementState()->Forward(aspParameters);
+    state->GetBaseMovementState()->DoMakeDefaultMovementParameters(aspParameters);
 }
 }   // namespace ns_MovementStateTransformOverride_DoMakeDefaultMovementParameters
 
@@ -1955,7 +1955,7 @@ struct IMovementState {
     virtual void Unused16();
     virtual void Unused17();
     virtual void Unused18();
-    virtual void Forward();
+    virtual void DoGetDefaultMovementParameters();
 };
 
 struct MovementStateTransformOverride {
@@ -2000,7 +2000,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetDefaultMovementParameters(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetDefaultMovementParameters();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetDefaultMovementParameters
 
@@ -2027,7 +2027,7 @@ struct IMovementState {
     virtual void Unused17();
     virtual void Unused18();
     virtual void Unused19();
-    virtual void Forward();
+    virtual float DoGetFlightAngleGain();
 };
 
 struct MovementStateTransformOverride {
@@ -2072,7 +2072,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetFlightAngleGain(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetFlightAngleGain();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetFlightAngleGain
 
@@ -2100,7 +2100,7 @@ struct IMovementState {
     virtual void Unused18();
     virtual void Unused19();
     virtual void Unused20();
-    virtual void Forward();
+    virtual void DoGetCharacterState();
 };
 
 struct MovementStateTransformOverride {
@@ -2145,7 +2145,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetCharacterState(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetCharacterState();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetCharacterState
 
@@ -2174,7 +2174,7 @@ struct IMovementState {
     virtual void Unused19();
     virtual void Unused20();
     virtual void Unused21();
-    virtual void Forward();
+    virtual bool DoGetUseVelocityObstacles();
 };
 
 struct MovementStateTransformOverride {
@@ -2219,7 +2219,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetUseVelocityObstacles(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetUseVelocityObstacles();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetUseVelocityObstacles
 
@@ -2236,7 +2236,7 @@ struct SpatialObject;
 struct LocationProvider {
     virtual void Destroy();
     virtual void Reset();
-    virtual void Describe(Location* location);
+    virtual void DoGetPathingLocation(Location* location);
 };
 
 struct SpatialDispatch {
@@ -2255,7 +2255,7 @@ void BSPathingLocation_SetLocation(Location*, const Position*);
 void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, Location* arRetLocation)
 {
     LocationProvider* provider = object->dispatch->getLocationProvider(object);
-    provider->Describe(arRetLocation);
+    provider->DoGetPathingLocation(arRetLocation);
     Position unrotatedLocation;
     object->dispatch->readPosition(object, &unrotatedLocation);
     BSPathingLocation_SetLocation(arRetLocation, &unrotatedLocation);
@@ -2287,7 +2287,7 @@ struct IMovementState {
     virtual void Unused20();
     virtual void Unused21();
     virtual void Unused22();
-    virtual void Forward();
+    virtual unsigned int DoGetCollisionFilter();
 };
 
 struct MovementStateTransformOverride {
@@ -2332,7 +2332,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetCollisionFilter(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetCollisionFilter();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetCollisionFilter
 
@@ -2363,7 +2363,7 @@ struct IMovementState {
     virtual void Unused21();
     virtual void Unused22();
     virtual void Unused23();
-    virtual void Forward();
+    virtual bool DoCanRotate();
 };
 
 struct MovementStateTransformOverride {
@@ -2408,7 +2408,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoCanRotate(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoCanRotate();
 }
 }   // namespace ns_MovementStateTransformOverride_DoCanRotate
 
@@ -2440,7 +2440,7 @@ struct IMovementState {
     virtual void Unused22();
     virtual void Unused23();
     virtual void Unused24();
-    virtual void Forward(void* argument);
+    virtual bool DoUpdatePathingRequest(void* argument);
 };
 
 struct MovementStateTransformOverride {
@@ -2485,7 +2485,7 @@ struct MovementStateTransformOverride {
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoUpdatePathingRequest(MovementStateTransformOverride* state, void* arspRequest)
 {
-    state->GetBaseMovementState()->Forward(arspRequest);
+    state->GetBaseMovementState()->DoUpdatePathingRequest(arspRequest);
 }
 }   // namespace ns_MovementStateTransformOverride_DoUpdatePathingRequest
 
@@ -2518,7 +2518,7 @@ struct IMovementState {
     virtual void Unused23();
     virtual void Unused24();
     virtual void Unused25();
-    virtual void Forward(void* first, void* second);
+    virtual void DoGetFaceTargetSource(void* first, void* second);
 };
 
 struct MovementStateTransformOverride {
@@ -2563,7 +2563,7 @@ struct MovementStateTransformOverride {
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransformOverride* state, void* arLocation, void* arOrientation)
 {
-    state->GetBaseMovementState()->Forward(arLocation, arOrientation);
+    state->GetBaseMovementState()->DoGetFaceTargetSource(arLocation, arOrientation);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetFaceTargetSource
 
@@ -2597,7 +2597,7 @@ struct IMovementState {
     virtual void Unused24();
     virtual void Unused25();
     virtual void Unused26();
-    virtual void Forward();
+    virtual bool DoGetFaceTargetAllowRoll();
 };
 
 struct MovementStateTransformOverride {
@@ -2642,7 +2642,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetFaceTargetAllowRoll(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetFaceTargetAllowRoll();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetFaceTargetAllowRoll
 
@@ -2677,7 +2677,7 @@ struct IMovementState {
     virtual void Unused25();
     virtual void Unused26();
     virtual void Unused27();
-    virtual void Forward(float value, void* argument);
+    virtual bool DoShouldDecelerateToStop(float value, void* argument);
 };
 
 struct MovementStateTransformOverride {
@@ -2722,7 +2722,7 @@ struct MovementStateTransformOverride {
 // the object the state's virtual function 33 returns.
 void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementStateTransformOverride* state, float afCurrentSpeedC, void* arfNonDecelerateStopDistance)
 {
-    state->GetBaseMovementState()->Forward(afCurrentSpeedC, arfNonDecelerateStopDistance);
+    state->GetBaseMovementState()->DoShouldDecelerateToStop(afCurrentSpeedC, arfNonDecelerateStopDistance);
 }
 }   // namespace ns_MovementStateTransformOverride_DoShouldDecelerateToStop
 
@@ -2758,7 +2758,7 @@ struct IMovementState {
     virtual void Unused26();
     virtual void Unused27();
     virtual void Unused28();
-    virtual void Forward(void* argument);
+    virtual void DoGetMaxAngles(void* argument);
 };
 
 struct MovementStateTransformOverride {
@@ -2803,7 +2803,7 @@ struct MovementStateTransformOverride {
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetMaxAngles(MovementStateTransformOverride* state, void* arMaxAngles)
 {
-    state->GetBaseMovementState()->Forward(arMaxAngles);
+    state->GetBaseMovementState()->DoGetMaxAngles(arMaxAngles);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMaxAngles
 
@@ -2840,7 +2840,7 @@ struct IMovementState {
     virtual void Unused27();
     virtual void Unused28();
     virtual void Unused29();
-    virtual void Forward(void* argument);
+    virtual void DoGetLookingLocation(void* argument);
 };
 
 struct MovementStateTransformOverride {
@@ -2885,7 +2885,7 @@ struct MovementStateTransformOverride {
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformOverride* state, void* arLocation)
 {
-    state->GetBaseMovementState()->Forward(arLocation);
+    state->GetBaseMovementState()->DoGetLookingLocation(arLocation);
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetLookingLocation
 
@@ -2923,7 +2923,7 @@ struct IMovementState {
     virtual void Unused28();
     virtual void Unused29();
     virtual void Unused30();
-    virtual void Forward();
+    virtual bool DoGetSprinting();
 };
 
 struct MovementStateTransformOverride {
@@ -2968,7 +2968,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoGetSprinting(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoGetSprinting();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetSprinting
 
@@ -3007,7 +3007,7 @@ struct IMovementState {
     virtual void Unused29();
     virtual void Unused30();
     virtual void Unused31();
-    virtual void Forward();
+    virtual bool DoIsHovering();
 };
 
 struct MovementStateTransformOverride {
@@ -3052,7 +3052,7 @@ struct MovementStateTransformOverride {
 // function 33 returns.
 void MovementStateTransformOverride_DoIsHovering(MovementStateTransformOverride* state)
 {
-    state->GetBaseMovementState()->Forward();
+    state->GetBaseMovementState()->DoIsHovering();
 }
 }   // namespace ns_MovementStateTransformOverride_DoIsHovering
 

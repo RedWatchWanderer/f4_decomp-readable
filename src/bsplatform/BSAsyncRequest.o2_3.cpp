@@ -314,7 +314,7 @@ uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
 namespace ns_BSPlatform_BSDownloadRequest_operator_assign {
 // A reference-counted object whose first virtual method drops one reference.
 struct BSStorage {
-    virtual void Release(uint32_t count) = 0;
+    virtual ~BSStorage();
 };
 
 // A slot holding a counted pointer that can take the reference from another slot.
@@ -329,7 +329,7 @@ struct CountedSlot {
         BSStorage* held = ptr;
         if (incoming != held) {
             if (held)
-                held->Release(1);
+                delete held;
             ptr = incoming;
         }
     }
@@ -528,7 +528,7 @@ class BSStorage
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~BSStorage();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -547,7 +547,7 @@ void BSPlatform_BSUploadRequest_dtor(BSUploadRequest* apThis)
 	BSStorage* p602 = apThis->upSource;
 	if (p602)
 	{
-	p602->V0(1);
+	delete p602;
 	}
 	BSPlatform_BSAsyncRequest_dtor_BSModsManager(apThis);
 }

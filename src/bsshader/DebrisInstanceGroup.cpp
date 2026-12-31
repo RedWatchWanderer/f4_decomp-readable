@@ -25,7 +25,6 @@
 #include "NiPointer.h"
 #include "types/BSGeometry.h"
 #include "types/BSRenderPass.h"
-#include "types/NVFlex_DebrisInstanceNode.h"
 
 // @f4 0x1428352a0  bsshader/DebrisInstanceGroup.cpp:86
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
@@ -487,10 +486,7 @@ extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(DebrisInstanceGroupPass* sel
     self->vtable = &NVFlex_DebrisInstanceGroupPass_vftable;
     DebrisInstanceData* ref = self->m_visibleInstances;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(void*)>(vt[1])(ref);
-        }
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1473,7 +1469,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -1492,7 +1488,7 @@ void std_Func_class_dtor_BSShaderProperty(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -1506,7 +1502,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -1525,7 +1521,7 @@ void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlo
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -1572,7 +1568,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -1591,7 +1587,7 @@ void std_Func_class_dtor_uint(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -1605,7 +1601,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -1624,7 +1620,7 @@ void std_Func_class_dtor_DebrisInstanceNode(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -1929,7 +1925,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_NVFlex_DebrisInstanceNode_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<NVFlex::DebrisInstanceNode*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -4040,7 +4036,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -4059,7 +4055,7 @@ void std_Func_class_Tidy_BSShaderProperty(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -4073,7 +4069,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -4092,7 +4088,7 @@ void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlo
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -4139,7 +4135,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -4158,7 +4154,7 @@ void std_Func_class_Tidy_uint(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }
@@ -4172,7 +4168,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -4191,7 +4187,7 @@ void std_Func_class_Tidy_DebrisInstanceNode(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->_Delete_this(static_cast<const void*>(block) != self);
         self->owned = NULL;
     }
 }

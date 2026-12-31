@@ -677,7 +677,7 @@ public:
 	virtual void Unk00();
 	virtual void RegisterInterface();
 	virtual void Unk02();
-	virtual IMovementSetGoal* QueryInterface(const void* a_id);  // 18
+	virtual IMovementSetGoal* GetInterface(const void* a_id);  // 18
 };
 
 struct HandlerSource;
@@ -706,7 +706,7 @@ void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollow
 {
 	current->pending = 0;
 	if (*Actor_QMovementControllerNPC(arActorC)) {
-		IMovementSetGoal* sink = (*Actor_QMovementControllerNPC(arActorC))->QueryInterface(&IMovementSetGoal_TypeString);
+		IMovementSetGoal* sink = (*Actor_QMovementControllerNPC(arActorC))->GetInterface(&IMovementSetGoal_TypeString);
 		if (sink)
 			sink->Notify(key, current);
 	}

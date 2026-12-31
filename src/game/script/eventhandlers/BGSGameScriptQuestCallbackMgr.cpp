@@ -4293,7 +4293,7 @@ extern "C" void MemoryManager_Deallocate(void* buffer, void* object, bool releas
 // Reference-counted script VM a suspended script keeps alive.  src: PDB 1.10.155
 struct IVirtualMachine
 {
-    virtual void Release(int releaseKind) = 0;  // vtable slot 0
+    virtual ~IVirtualMachine();  // vtable slot 0
     volatile long refCount;                     // offset 8
 };
 
@@ -4309,7 +4309,7 @@ SuspendedScript* GameScript_SuspendedScript_scalar_deleting_dtor(SuspendedScript
 {
     IVirtualMachine* vm = self->pVM;
     if (vm && _InterlockedDecrement(&vm->refCount) == 0)
-        vm->Release(1);
+        delete vm;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4768,7 +4768,7 @@ namespace ns_GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript {
 class IVirtualMachine
 {
 public:
-    virtual void DeleteThis(uint32_t flags) throw();
+    virtual ~IVirtualMachine();
     volatile long refCount; // 0x08
 };
 
@@ -4788,7 +4788,7 @@ struct LocalNiPointer
     ~LocalNiPointer()
     {
         if (object && _InterlockedDecrement(&object->refCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     IVirtualMachine* object;
 };

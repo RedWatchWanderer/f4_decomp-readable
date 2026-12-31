@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "shared/Member10_Object.h"
 #include "shared/CriticalSection.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x142120000  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:168
 namespace ns_Scaleform_MemoryHeapPT_ctor {
@@ -469,7 +470,7 @@ public:
     virtual void CleanExtraPages() throw();
     virtual void DecommitPages() throw();
     virtual void CommitPages() throw();
-    virtual size_t GetSize() throw();
+    virtual size_t GetTotalFootprint() throw();
 };
 
 // Holds a critical section for as long as it lives.
@@ -520,7 +521,7 @@ size_t MemoryHeapPT::Scaleform_MemoryHeapPT_GetTotalFootprint() throw()
         total = Scaleform_HeapPT_AllocEngine_GetFootprint(source);
     }
     for (MemoryHeap* node = list.next; node != list.End(); node = node->next) {
-        total += node->GetSize();
+        total += node->GetTotalFootprint();
     }
     return total;
 }
@@ -808,9 +809,8 @@ extern "C" void Scaleform_MemoryHeapPT_destroyItself(MemoryHeapPT* self)
         if (rcx == rax) {
             break;
         }
-        void** vtable = *reinterpret_cast<void***>(rcx);
         void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + 0x10);
-        reinterpret_cast<void(*)(void*)>(vtable[0x1d])(rcx);
+        reinterpret_cast<Scaleform::MemoryHeap*>(rcx)->destroyItself();
         rcx = rbx;
     }
     Scaleform_HeapPT_HeapRoot_DestroyHeap(Scaleform_HeapPT_GlobalRoot, self);

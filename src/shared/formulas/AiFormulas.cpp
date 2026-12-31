@@ -15,6 +15,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x14065cbf0  shared/formulas/AiFormulas.cpp:846
 namespace ns_AiFormulas_GetSpeechChallengeChance {
@@ -144,7 +145,7 @@ public:
     {
         TBO_InstanceData* p = pPtr;
         if (p != nullptr && _InterlockedDecrement(&p->refCount) == 0)
-            reinterpret_cast<void(__fastcall*)(TBO_InstanceData*, __int64)>(p->vfptr[0])(p, 1);
+            delete reinterpret_cast< ::TBO_InstanceData*>(p);
     }
 };
 

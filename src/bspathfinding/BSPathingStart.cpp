@@ -11,7 +11,7 @@ void BSPathingLocation_Write(void* object, void* target);
 
 struct BSPathingStreamWrite {
     virtual void Unused0();
-    virtual void DoWrite(float value);
+    virtual bool DoWrite(float value);
 };
 
 // Runs BSPathingLocation_Write for the object and the target, then hands the object's float at +0x30 to the target's second
@@ -27,7 +27,7 @@ void BSPathingLocation_Read(void* object, void* target);
 
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void DoRead(void* member);
+    virtual bool DoRead(void* member);
 };
 
 // Runs BSPathingLocation_Read for the object and the target, then hands the object's member at +0x30 to the target's second

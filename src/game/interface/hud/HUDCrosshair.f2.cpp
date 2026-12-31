@@ -72,7 +72,7 @@ struct Movie
     virtual void GetViewScaleMode();
     virtual void SetViewAlignment();
     virtual void GetViewAlignment();
-    virtual void getDisplayInfo(DisplayInfo* info);
+    virtual void GetVisibleFrameRect(DisplayInfo* info);
 };
 
 struct Timer
@@ -185,7 +185,7 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, 
 
     Movie* movie = BSGFxObject_GetParentMovie(&self->value);
     DisplayInfo visibleRect;
-    movie->getDisplayInfo(&visibleRect);
+    movie->GetVisibleFrameRect(&visibleRect);
     NiPoint2 bottomRight = { visibleRect.unk08, visibleRect.unk0c };
     NiPoint2 topLeft = { visibleRect.unk00, visibleRect.unk04 };
     self->TopLeft = *reinterpret_cast<uint64_t*>(&topLeft);

@@ -2071,7 +2071,7 @@ void StringFileInfo::StringFileInfo_dtor()
 // @f4 0x1401b66d0  bssystem/BSTSmartPointer.h:175
 struct RefCounted
 {
-    virtual void unknown000(int value);
+    virtual ~RefCounted();
     uint8_t unknown008[4];
     long refCount;
 };
@@ -2115,7 +2115,7 @@ Holder* BSTSmartPointer_operator_assign_BGSLocalizedString(Holder* holder, RefCo
                 value = result;
             } while (result != comparand);
             if ((newRef & 0xfffff000) == 0)
-                previous->unknown000(1);
+                delete previous;
         }
     }
     return holder;

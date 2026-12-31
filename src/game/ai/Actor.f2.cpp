@@ -316,7 +316,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void vf02();
-    virtual IMovementMotionDrivenControl* GetNode(const BSFixedString& arName);   // 0x18
+    virtual IMovementMotionDrivenControl* GetInterface(const BSFixedString& arName);   // 0x18
 };
 
 // The animation state of an actor. The state word packs the animation stage and
@@ -386,7 +386,7 @@ void Actor::SetHeading(float afAngle)
         if (!pController)
             return;
 
-        IMovementMotionDrivenControl* pNode = pController->GetNode(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* pNode = pController->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (!pNode)
             return;
 
@@ -808,7 +808,7 @@ struct ShareKey;
 struct WeightTable
 {
     virtual void Unused();                        // vtable slot 0
-    virtual float WeightOf(const ShareKey *key);   // vtable slot 1
+    virtual float GetActorValue(const ShareKey *key);   // vtable slot 1
     virtual float TotalWeight();                  // vtable slot 2
 };
 
@@ -824,7 +824,7 @@ float Actor_GetActorValuePercentage(WeightHolder *holder, const ShareKey *key)
 {
     float fbaseval = holder->table.TotalWeight();
     if (fbaseval != 0.0f)
-        return holder->table.WeightOf(key) / fbaseval;
+        return holder->table.GetActorValue(key) / fbaseval;
     return 1.0f;
 }
 
@@ -952,8 +952,8 @@ class ActorValueOwner
 {
 public:
     virtual void Slot00();
-    virtual float GetValue(ActorValueInfo* apInfo);         // +0x08
-    virtual float GetPermanentValue(ActorValueInfo* apInfo); // +0x10
+    virtual float GetActorValue(ActorValueInfo* apInfo);         // +0x08
+    virtual float GetPermanentActorValue(ActorValueInfo* apInfo); // +0x10
 };
 
 class Actor
@@ -970,9 +970,9 @@ float Actor::GetHealthPercentage() const
 {
     ActorValueInfo* health = BSTSingletonImplicit<ActorValue>::QInstance().health;
     ActorValueOwner* owner = const_cast<ActorValueOwner*>(&avOwner);
-    float max = owner->GetPermanentValue(health);
+    float max = owner->GetPermanentActorValue(health);
     if (max != 0.0f)
-        return owner->GetValue(health) / max;
+        return owner->GetActorValue(health) / max;
     return real_3f800000;
 }
 }   // namespace ns_Actor_GetHealthPercentage
@@ -1040,7 +1040,7 @@ struct Data
 struct Evaluator
 {
     virtual void  unk00();
-    virtual float Evaluate(void* key); // slot 1
+    virtual float GetActorValue(void* key); // slot 1
 };
 
 struct Actor;
@@ -1058,7 +1058,7 @@ struct Actor
 float Actor::Actor_GetSpeedMult()
 {
     Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
-    float v = fabsf(evaluator.Evaluate(data->key)) * real_3c23d70a;
+    float v = fabsf(evaluator.GetActorValue(data->key)) * real_3c23d70a;
     if (v != 0.0f)
     {
         return v;
@@ -1085,7 +1085,7 @@ SingletonData* BSTSingletonImplicit_ActorValue_QInstance();
 class ValueProvider {
 public:
     virtual void v000();
-    virtual float GetValue(void* key);
+    virtual float GetActorValue(void* key);
 };
 
 class Actor {
@@ -1110,7 +1110,7 @@ public:
 float Actor::Actor_GetAnimationMult()
 {
     void* key = BSTSingletonImplicit_ActorValue_QInstance()->key;
-    float result = fabsf(provider.GetValue(key)) * 0.01f;
+    float result = fabsf(provider.GetActorValue(key)) * 0.01f;
     return result != 0.0f ? result : 1.0f;
 }
 }   // namespace ns_Actor_GetAnimationMult
@@ -2140,14 +2140,14 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void Reserved16();
-    virtual void QueryFlag(int id, bool& result) const; // 0x88
+    virtual bool GetGraphVariableImpl(int id, bool& result) const; // 0x88
 };
 
 // Asks the animation state one identifier query and returns its flag.
 inline bool QueryAnimationFlag(const IAnimationGraphManagerHolder& animation, int id)
 {
     bool result = false;
-    animation.QueryFlag(id, result);
+    animation.GetGraphVariableImpl(id, result);
     return result;
 }
 
@@ -4874,7 +4874,7 @@ class IMovementQueryState
 {
 public:
     virtual void Unused0();
-    virtual FaceTargetSourceData* QFaceTarget();
+    virtual FaceTargetSourceData* GetSourceData();
 };
 
 class MovementControllerNPC
@@ -4883,7 +4883,7 @@ public:
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual IMovementQueryState* GetFaceTargetSource(const void* type);
+    virtual IMovementQueryState* GetInterface(const void* type);
 };
 
 class ActorState
@@ -4935,10 +4935,10 @@ float Actor::GetLookAtHeading() const
     MovementControllerNPC* controller = this->spMovementController;
     IMovementQueryState* pqueryState = nullptr;
 
-    if (!controller || (pqueryState = controller->GetFaceTargetSource(IMovementQueryState_TypeString)) == nullptr)
+    if (!controller || (pqueryState = controller->GetInterface(IMovementQueryState_TypeString)) == nullptr)
         return FLT_MAX;
 
-    FaceTargetSourceData* faceTarget = pqueryState->QFaceTarget();
+    FaceTargetSourceData* faceTarget = pqueryState->GetSourceData();
     if (faceTarget->type == 1)
         return faceTarget->heading;
 
@@ -5889,7 +5889,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void VirtualSlot01();
     virtual void VirtualSlot02();
-    virtual IMovementQueryState* VirtualSlot03(void* const* apInterfaceID);
+    virtual IMovementQueryState* GetInterface(void* const* apInterfaceID);
 };
 
 template <class T>
@@ -5917,7 +5917,7 @@ public:
 float Actor::GetDesiredAimHeading() const {
     float fHeading = FLT_MAX;
     if (spMovementController) {
-        IMovementQueryState* pInterface = spMovementController->VirtualSlot03(&IMovementQueryState_TypeString);
+        IMovementQueryState* pInterface = spMovementController->GetInterface(&IMovementQueryState_TypeString);
         if (pInterface) {
             const MovementTarget* pTarget = pInterface->VirtualSlot01();
             if (pTarget->iKind == 2 || pTarget->iKind == 3) {
@@ -7112,7 +7112,7 @@ public:
     virtual void FinishMoveImpl();
     virtual void CheckSupportImpl();
     virtual void SetWorldImpl();
-    virtual void* GetPhysics();
+    virtual void* GetWorldImpl();
 
     uint8_t unk008[0x248];
     NiPoint3 velocity;
@@ -7312,7 +7312,7 @@ public:
     virtual void Unk0bd();
     virtual void Unk0be();
     virtual void Unk0bf();
-    virtual bool IsMovementBlocked(bool checkMount);
+    virtual bool IsDead(bool checkMount);
 
     uint8_t unk008[0x2f8];
     void* vehicle;
@@ -7332,7 +7332,7 @@ float SpeedSource::Actor_DoGetCurrentSpeed() {
     NiPoint3 linearVelocity(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     Actor* actor = Actor_GetControllingActor_Actor_Interaction(reinterpret_cast<ActorHost*>(reinterpret_cast<char*>(this) - 0x128));
     bhkCharacterController* body;
-    if (actor->vehicle && (body = AIProcess_GetCharController(actor->vehicle)) != 0 && body->GetPhysics() && !actor->IsMovementBlocked(true)) {
+    if (actor->vehicle && (body = AIProcess_GetCharController(actor->vehicle)) != 0 && body->GetWorldImpl() && !actor->IsDead(true)) {
         linearVelocity = body->velocity;
     } else {
         TESObjectREFR_GetLinearVelocity(actor, &linearVelocity);

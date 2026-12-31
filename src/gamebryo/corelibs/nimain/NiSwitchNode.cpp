@@ -38,6 +38,7 @@
 #include "types/NiObjectGroup.h"
 #include "types/NiControllerManager.h"
 #include "types/NiAlphaProperty.h"
+#include "NiRefObject.h"
 
 // @f4 0x141ba72e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:381
 namespace ns_NiSwitchNode_CopyMembers {
@@ -534,9 +535,7 @@ struct NiAVObject { void** vtbl; volatile long refCount; };
 static void ReleaseObj(NiAVObject* p)
 {
     if (p) {
-        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(&p->refCount);
-        if (newRefCount == 0)
-            ((void(**)(NiAVObject*))p->vtbl)[1](p);
+        ((NiRefObject *)p)->DecRefCount();
     }
 }
 
@@ -733,7 +732,7 @@ public:
     virtual void Unk37();
     virtual void Unk38();
     virtual void Unk39();
-    virtual void UpdateControllers(SwitchCullingProcess& culler);
+    virtual void OnVisible(SwitchCullingProcess& culler);
 };
 
 // src: reasoned. One entry of the node's controller list (next at +0x40); vtable slot 42 is told about visibility.
@@ -850,7 +849,7 @@ void OnVisible(NiSwitchNodeView* node, SwitchCullingProcess& culler)
             }
             SwitchChild* pkChild = node->children[(uint32_t)node->index];
             if (pkChild) {
-                pkChild->UpdateControllers(culler);
+                pkChild->OnVisible(culler);
             }
         }
     } else {

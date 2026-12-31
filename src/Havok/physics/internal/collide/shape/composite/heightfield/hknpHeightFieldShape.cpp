@@ -25,7 +25,6 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "types/hknpCollisionQueryType.h"
-#include "types/hknpHeightFieldShape.h"
 
 // @f4 0x1414e3ae0  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:341
 namespace ns_hknpHeightFieldShapeCinfo_ctor {
@@ -4767,10 +4766,11 @@ void TriangleEvaluator<hknpHeightFieldShape, HeightCacheT<3> >::gatherHeightsAnd
 
 // @f4 0x1414fac00  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:634
 namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT {
+typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo(uint64_t *self,uint64_t x,uint64_t z)
 {
-  ((hknpHeightFieldShape *)*self)->getQuadInfoAt(x, z, (hkVector4f *)(self + 2), (unsigned short *)(self + 4), (unsigned int *)((int64_t)self + 0x24));
+  ((Callback6V)(*(uint64_t *)(*(int64_t *)*self + 0xf0)))((uint64_t)((int64_t *)*self), (uint64_t)(x), (uint64_t)(z), (uint64_t)(self + 2), (uint64_t)(self + 4), (uint64_t)((int64_t)self + 0x24));
   return;
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT

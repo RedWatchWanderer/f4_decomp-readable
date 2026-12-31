@@ -1911,7 +1911,7 @@ class BGSAttackDataMap;
 struct BGSAttackData
 {
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -1946,7 +1946,7 @@ void BGSAttackDataMap_GetNextAttackData(const BGSAttackDataMap* object, Iterator
                 _InterlockedIncrement(&newValue->m_uiRefCount);
             arspAttackData->value = newValue;
             if (oldValue != NULL && _InterlockedDecrement(&oldValue->m_uiRefCount) == 0)
-                oldValue->unknown008();
+                oldValue->DeleteThis();
         }
     }
     Entry* end = arIterator->end;

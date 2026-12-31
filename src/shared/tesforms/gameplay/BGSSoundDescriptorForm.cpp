@@ -248,7 +248,7 @@ class BGSSoundDescriptor
 {
 public:
     virtual void V00(); virtual void DoResolve(); virtual void DoMultiResolve(); virtual void DoAudibilityTest(); virtual void DoGetMultiResolves();
-    virtual void InitItem(); virtual void LoadData(TESFile* file);
+    virtual void InitItem(); virtual void Load(TESFile* file);
 
     uint64_t pCategory;
     uint32_t uiAlternateID;           // +0x10
@@ -431,7 +431,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
                 descriptor = created;
                 if (created) {
                 if (TESFile_NextChunk(apFile))
-                    descriptor->LoadData(apFile);
+                    descriptor->Load(apFile);
                 uint32_t key = descriptor->uiAlternateID;
                 if (!key)
                     break;
@@ -1184,7 +1184,7 @@ public:
     // src: reasoned (creator slot 1)
     virtual T* CreateImpl() const = 0;
     // src: reasoned (creator slot 2)
-    virtual void DestroyImpl(T* object) const = 0;
+    virtual void Destroy(T* object) const = 0;
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -1223,7 +1223,7 @@ void BSTCreateFactoryManager<uint32_t, BGSSoundDescriptor, 8>::Destroy(uint32_t&
 {
     IBSTCreator<BGSSoundDescriptor>* factory = BSTSingletonImplicit<BGSSoundDescriptorFactoryManager>::BSTSingletonImplicit_QInstance_BGSSoundDescriptor()->BSTFactoryManager_GetFactory_BGSSoundDescriptor(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(apCreatedObject);
+        factory->Destroy(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BGSSoundDescriptor_8_Destroy
@@ -1388,7 +1388,7 @@ struct BGSSoundDescriptor {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void DoGetIsLoop();
+    virtual bool DoGetIsLoop();
 };
 
 
@@ -1411,7 +1411,7 @@ struct BGSSoundDescriptor {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void DoGetMaxAudibleDistance();
+    virtual float DoGetMaxAudibleDistance();
 };
 
 
@@ -1430,7 +1430,7 @@ struct BSISoundDescriptor {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void DoGetMultiResolves();
+    virtual bool DoGetMultiResolves();
 };
 
 
@@ -1493,7 +1493,7 @@ struct BGSSoundDescriptor {
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void DoGetType();
+    virtual unsigned int DoGetType();
 };
 
 

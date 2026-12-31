@@ -554,7 +554,7 @@ public:
     virtual void VirtualFunction008();
     virtual void VirtualFunction010();
     virtual void VirtualFunction018();
-    virtual NiAVObject* IsLight();
+    virtual NiAVObject* IsNode();
 };
 
 
@@ -764,7 +764,7 @@ void TESObjectCELL::AddFlickeringLight(ObjectRefHandle ahRef)
     TESObjectREFR* spref = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
     NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
-    if (pCellData && spRef && spRef->Get3D() && spRef->Get3D()->IsLight()) {
+    if (pCellData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
         BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pCellData->FlickeringLights), ahRef);
     }
 }

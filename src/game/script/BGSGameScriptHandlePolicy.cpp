@@ -1255,7 +1255,7 @@ struct RecordHandler
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual bool unk28(RecordStream* stream, uint32_t code);
+    virtual bool WriteFormID(RecordStream* stream, uint32_t code);
 };
 
 int BSStorage_PrepareStreamBuffer(RecordStream* stream, int size);
@@ -1310,7 +1310,7 @@ bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, Recor
 
     if (bprimaryIDIsForm)
     {
-        if (bretVal && handler->unk28(arkStorage, uiprimaryID))
+        if (bretVal && handler->WriteFormID(arkStorage, uiprimaryID))
             return true;
         return false;
     }
@@ -1857,7 +1857,7 @@ void* GameScript_GetInventoryObjectBase(uint16_t ausInventoryID, uint32_t auiCon
     void* ret = 0;
     void* object = TESForm_GetFormByNumericID(auiContainerID);
     if (object != 0) {
-        void* prefr = (*(void* (**)(void*))((char*)*(void**)object + 0x198))(object);
+        void* prefr = ((TESForm *)object)->IsReference();
         if (prefr != 0) {
             ResultPair kvisitor;
             kvisitor.object = ret;

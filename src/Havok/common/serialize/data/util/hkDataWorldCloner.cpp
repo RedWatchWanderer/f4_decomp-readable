@@ -16,6 +16,7 @@
 #include "types/hkDataWorld.h"
 #include "types/hkbEventPayload.h"
 #include "types/hkDataWorldCloner.h"
+#include "types/hkDataClassImpl.h"
 
 // @f4 0x14193cd40  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:14
 namespace ns_hkDataWorldCloner_ctor {
@@ -156,14 +157,12 @@ extern "C" hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 
 static __forceinline int getClassCount(hkDataClass const& cls)
 {
-    void** vtable = *(void***)cls.m_impl;
-    return ((int (__fastcall *)(hkDataClassImpl*))vtable[9])(cls.m_impl);
+    return ((::hkDataClassImpl *)cls.m_impl)->getNumMembers();
 }
 
 static __forceinline void fillMemberInfos(hkDataClass const& cls, hkArrayView& infos)
 {
-    void** vtable = *(void***)cls.m_impl;
-    ((void (__fastcall *)(hkDataClassImpl*, void*))vtable[12])(cls.m_impl, &infos);
+    ((::hkDataClassImpl *)cls.m_impl)->getAllMemberInfo(&infos);
 }
 
 static __forceinline void setSizeAndClear(hkArrayView& arr, int newSize)
@@ -364,7 +363,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -399,7 +398,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Elem24));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Elem24));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -467,7 +466,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 class hkContainerTempAllocator
@@ -501,7 +500,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Inner));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Inner));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -1030,7 +1029,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 class hkContainerTempAllocator
@@ -1064,7 +1063,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(InnerB));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(InnerB));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;

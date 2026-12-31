@@ -356,10 +356,10 @@ public:
 
 class MovementControllerNPC {
 public:
-    virtual void DeleteThis(int auiFlags);
+    virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementMotionDrivenControl* unk18(void* apArg);
+    virtual IMovementMotionDrivenControl* GetInterface(void* apArg);
     virtual bool UnregisterInterface();
 
     long refCount;
@@ -410,7 +410,7 @@ bool Script::ToggleMotionDriven(SCRIPT_PARAMETER const* apParameters, char const
 
             IMovementMotionDrivenControl* pMotion = 0;
             if (pController)
-                pMotion = pController->unk18(&IMovementMotionDrivenControl_TypeString);
+                pMotion = pController->GetInterface(&IMovementMotionDrivenControl_TypeString);
 
             if (pMotion && imotionType <= 2) {
                 if (imotionType == 1)
@@ -433,7 +433,7 @@ bool Script::ToggleMotionDriven(SCRIPT_PARAMETER const* apParameters, char const
             }
 
             if (pController && _InterlockedDecrement(&pController->refCount) == 0)
-                pController->DeleteThis(1);
+                delete pController;
         } else {
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_ToggleMotionDriven_Could_not_parse_param);
         }
@@ -4538,12 +4538,12 @@ void SetDebugData(int aeMode)
 
 struct InnerV168 {
     VPAD20(0); VPAD20(1); VPAD5(2);
-    virtual void v168(bool b); // 45 = 0x168 / 8
+    virtual void SetAppCulled(bool b); // 45 = 0x168 / 8
 };
 
 struct FormV460 {
     VPAD20(0); VPAD20(1); VPAD20(2); VPAD20(3); VPAD20(4); VPAD20(5); VPAD20(6);
-    virtual InnerV168* v460(); // 140 = 0x460 / 8
+    virtual InnerV168* Get3D(); // 140 = 0x460 / 8
     uint8_t unk08[0x1a - 0x08];
     uint8_t type1a;
 };
@@ -4555,8 +4555,8 @@ struct FlagObj {
 uint32_t call_v460_v168(FlagObj* self, FormV460* apRef) {
     if (apRef) {
         FormV460* casted = (apRef->type1a == 0x41) ? apRef : nullptr;
-        if (casted && apRef->v460()) {
-            apRef->v460()->v168(self->flag00 == 0);
+        if (casted && apRef->Get3D()) {
+            apRef->Get3D()->SetAppCulled(self->flag00 == 0);
         }
     }
     return 1;
@@ -6855,7 +6855,7 @@ int TESScriptFunctions_Console_lambda_ba9be308_operator_call(Matcher* matcher, H
 
 // @f4 0x1405377c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:927
 namespace ns_TESScriptFunctions_Console_lambda_d628282d_operator_call {
-struct ObjectTypeInfo { virtual void Delete(unsigned int); long refs; };
+struct ObjectTypeInfo { virtual ~ObjectTypeInfo(); long refs; };
 struct Holder { char pad[8]; ObjectTypeInfo* obj; };
 void* BSFixedString_QString(void*);
 unsigned char WildCard_Match(void*, void*, int);
@@ -6873,7 +6873,7 @@ int Caps::TESScriptFunctions_Console_lambda_d628282d_operator_call(Holder* apObj
             void* x = BSFixedString_QString(a);
             void* y = BSFixedString_QString(&o[1]);
             r = WildCard_Match(y, x, 0);
-            if (_InterlockedDecrement(&o->refs) == 0) o->Delete(1);
+            if (_InterlockedDecrement(&o->refs) == 0) delete o;
         }
     }
     if (r) {
@@ -11511,7 +11511,7 @@ class IObjectHandlePolicy {
 public:
     virtual void V00(); virtual void V08(); virtual void V10(); virtual void V18(); virtual void V20();
     virtual void V28(); virtual void V30();
-    virtual Target* Get(uint32_t auiType, Item* apItem);
+    virtual Target* GetHandleForObject(uint32_t auiType, Item* apItem);
 };
 
 class IVirtualMachine {
@@ -11567,7 +11567,7 @@ public:
     virtual void V180();
     virtual void V188();
     virtual void V190();
-    virtual IObjectHandlePolicy* GetResolver();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 struct PrintPapyrusObjectsOnMagicEffectToConsole {
@@ -11608,7 +11608,7 @@ int BSTArray_ForEach_PrintPapyrusObjectsOnMagicEffectToConsole(ItemArray* apArra
         Item* pItem = *pIter;
         if (pItem && pItem->usCount) {
             Item** pCurrent = pIter;
-            Target* pTarget = functor->pvm->GetResolver()->Get(0xa3, *pIter);
+            Target* pTarget = functor->pvm->GetObjectHandlePolicy()->GetHandleForObject(0xa3, *pIter);
             PrintPapyrusValues_lambda_28a33824(pTarget, functor, functor->sPapyrusVarAndScriptName, &pCurrent);
         }
     }

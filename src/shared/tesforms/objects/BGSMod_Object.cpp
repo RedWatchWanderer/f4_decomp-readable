@@ -4135,7 +4135,7 @@ public:
 class BGSKeywordForm {
 public:
     virtual void Reserved();
-    virtual bool Visit(BGSKeyword* keyword, TBO_InstanceData* data);
+    virtual bool HasKeyword(BGSKeyword* keyword, TBO_InstanceData* data);
 };
 
 struct KeywordOwner {
@@ -4170,7 +4170,7 @@ template <class F>
 void BGSTypedKeywordValueArray<N>::ForEachKeyword(const F& aFunc) const {
     for (unsigned int i = 0; i < uiSize; ++i) {
         BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(N), pArray[i].keywordIndex);
-        *aFunc.keepGoing = keyword == nullptr || (&(*aFunc.owner)->visitor)->Visit(keyword, aFunc.extra->GetInstanceData());
+        *aFunc.keepGoing = keyword == nullptr || (&(*aFunc.owner)->visitor)->HasKeyword(keyword, aFunc.extra->GetInstanceData());
         if (!*aFunc.keepGoing) {
             break;
         }

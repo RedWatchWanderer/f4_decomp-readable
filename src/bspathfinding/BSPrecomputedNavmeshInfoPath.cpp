@@ -319,7 +319,7 @@ struct BSPathingStreamWrite
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void DoWrite(unsigned int count);
+    virtual bool DoWrite(unsigned int count);
 };
 
 extern void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* writer, void* entry);
@@ -967,7 +967,7 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoRead(uint32_t* count);
+    virtual bool DoRead(uint32_t* count);
 };
 
 struct ElementList {
@@ -1096,7 +1096,7 @@ struct BSPathingStreamWrite
     virtual void unknown008() = 0;
     virtual void unknown010() = 0;
     virtual void unknown018() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
 };
 
 struct ItemList
@@ -1805,7 +1805,7 @@ struct BSPathingStreamRead {
     virtual void unused1() = 0;
     virtual void unused2() = 0;
     virtual void unused3() = 0;
-    virtual void DoRead(uint32_t* count) = 0;
+    virtual bool DoRead(uint32_t* count) = 0;
 };
 
 // A pointer array whose elements are handed to the collector one by one.
@@ -2382,7 +2382,7 @@ struct BSPathingStreamWrite
     virtual void unknown008() = 0;
     virtual void unknown010() = 0;
     virtual void unknown018() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
 };
 
 struct ItemList
@@ -2481,7 +2481,7 @@ struct BSPathingStreamWrite
     virtual void f1() = 0;
     virtual void f2() = 0;
     virtual void f3() = 0;
-    virtual void DoWrite(unsigned int a) = 0; // slot 4, +0x20
+    virtual bool DoWrite(unsigned int a) = 0; // slot 4, +0x20
     virtual void f5() = 0;
     virtual void f6() = 0;
     virtual void f7() = 0;

@@ -143,13 +143,13 @@ struct Object2
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(void*);
+    virtual void isValid(void*);
 };
 
 
 void* hkpWrappedConstraintData_isValid(Object* apArg1, void* apArg2)
 {
-    apArg1->m18->vf6(apArg2);
+    apArg1->m18->isValid(apArg2);
     return apArg2;
 }
 

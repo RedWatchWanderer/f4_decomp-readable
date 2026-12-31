@@ -3201,7 +3201,7 @@ struct IVirtualMachine {
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* v51();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 // The form the script object is attached to.
@@ -3245,7 +3245,7 @@ void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* stat
     BSFixedString sobjAttachedToString;
     char smsg[0x200];
 
-    IObjectHandlePolicy* form = (*state->script)->owner->v51();
+    IObjectHandlePolicy* form = (*state->script)->owner->GetObjectHandlePolicy();
     form->ConvertHandleToString((*state->script)->attachedTo, &sobjAttachedToString);
 
     FormatTextBuffer(smsg, sizeof(smsg), &str_warning_s_s_on_script_s_attached_to_s_ha,

@@ -949,7 +949,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual const char* GetName();
+    virtual const char* GetFullName();
 };
 
 struct NamedBase {
@@ -974,7 +974,7 @@ const char* NamedEntry::TESObjectACTI_GetFullName() {
         return GetTextAfterLocalizationId(name);
     }
     if (base) {
-        const char* pret = base->source.GetName();
+        const char* pret = base->source.GetFullName();
         if (pret && *pret) {
             return pret;
         }
@@ -1695,7 +1695,7 @@ public:
     virtual void Sub28();
     virtual void Sub30();
     virtual void Sub38();
-    virtual void* GetValue();   // 0x40
+    virtual void* GetFullName();   // 0x40
 };
 
 class TESFlora;
@@ -1731,7 +1731,7 @@ void TESFlora::TESObjectACTI_SaveGame(Buffer* buffer)
 {
     TESForm_SaveGame(this, buffer);
     if (buffer->HasFlag())
-        BGSSaveGameBuffer_SaveString(buffer, sub.GetValue(), 0);
+        BGSSaveGameBuffer_SaveString(buffer, sub.GetFullName(), 0);
 }
 
 // @f4 0x140329300  shared/tesforms/objects/TESObjectACTI.cpp:588

@@ -91,7 +91,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual void SaveRef(void* object);
+    virtual void SaveLinkID(void* object);
 
     uint64_t unk008, unk010, unk018, unk020;
     uint64_t unk028, unk030, unk038, unk040;
@@ -166,7 +166,7 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
         NiQuatTransform_SaveBinary(&items[ui].first, &arStream);
         NiQuatTransform_SaveBinary(&items[ui].second, &arStream);
     }
-    arStream.SaveRef(target);
+    arStream.SaveLinkID(target);
 }
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 

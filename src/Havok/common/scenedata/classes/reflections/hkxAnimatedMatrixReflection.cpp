@@ -157,7 +157,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void*, int) throw();
+    virtual void bufFree(void*, int) throw();
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -172,7 +172,7 @@ public:
         if (m_capacityAndFlags >= 0)
         {
             hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
+            allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
         }
         m_data = 0;
         m_capacityAndFlags = 0x80000000;

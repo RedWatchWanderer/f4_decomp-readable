@@ -22205,7 +22205,7 @@ public:
     virtual void pad8();
     virtual void pad9();
     virtual void pad10();
-    virtual bool CoerceValue(const Value& value, Value& result) const;
+    virtual bool Coerce(const Value& value, Value& result) const;
 };
 }
 class VM {
@@ -22284,7 +22284,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<long>::Set(
         }
     }
     Value r;
-    if (!tr.CoerceValue(v, r)) {
+    if (!tr.Coerce(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
@@ -22363,7 +22363,7 @@ public:
     virtual void pad8();
     virtual void pad9();
     virtual void pad10();
-    virtual bool CoerceValue(const Value& value, Value& result) const;
+    virtual bool Coerce(const Value& value, Value& result) const;
 };
 }
 class VM {
@@ -22424,7 +22424,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<double>::Set(
         }
     }
     Value r;
-    if (!tr.CoerceValue(v, r)) {
+    if (!tr.Coerce(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
@@ -22521,7 +22521,7 @@ public:
     virtual void pad8();
     virtual void pad9();
     virtual void pad10();
-    virtual bool CoerceValue(const Value& value, Value& result) const;
+    virtual bool Coerce(const Value& value, Value& result) const;
 };
 }
 class VM {
@@ -22582,7 +22582,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<
         }
     }
     Value r;
-    if (!tr.CoerceValue(v, r)) {
+    if (!tr.Coerce(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
@@ -22661,7 +22661,7 @@ public:
     virtual void pad8();
     virtual void pad9();
     virtual void pad10();
-    virtual bool CoerceValue(const Value& value, Value& result) const;
+    virtual bool Coerce(const Value& value, Value& result) const;
 };
 }
 class VM {
@@ -22723,7 +22723,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::GFx:
         }
     }
     Value r;
-    if (!tr.CoerceValue(v, r)) {
+    if (!tr.Coerce(v, r)) {
         VM& vm = *pVM;
         vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;

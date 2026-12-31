@@ -19,7 +19,7 @@ class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual cons
 class PathQuery;
 struct PathMethods { void* queryMethods[26]; bool (*GetPathTangent)(PathQuery*,NiPoint3&); };
 class PathQuery { public: PathMethods* methods; };
-class IMovementControllerRegisterInterface { public: virtual ~IMovementControllerRegisterInterface(); virtual void Register(); virtual void Unregister(); virtual PathQuery* Query(const unsigned char&); };
+class IMovementControllerRegisterInterface { public: virtual ~IMovementControllerRegisterInterface(); virtual void Register(); virtual void Unregister(); virtual PathQuery* GetInterface(const unsigned char&); };
 class MovementAgentActorState : public MovementPlannerAgent, public IMovementSetState, public IMovementQueryState {
     BSPathingFaceTarget CurrentFaceTarget; unsigned MyID; IMovementControllerRegisterInterface* pRegisterInterface; int eState; void* spParameters; size_t lock; unsigned ePriority;
 public: virtual bool CanIgnoreFaceTarget() const;
@@ -36,7 +36,7 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
     CurrentFaceTarget.ComputeTargetAngle(*state,targetAngle);
     float heading=targetAngle.z;
     if(pRegisterInterface) {
-        PathQuery* pqueryPath=pRegisterInterface->Query(IMovementQueryPathFollowing_TypeString);
+        PathQuery* pqueryPath=pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
         if(pqueryPath && pqueryPath->methods->GetPathTangent(pqueryPath,pathTangent) && (pathTangent.x!=0 || pathTangent.y!=0)) heading=pathTangent.GetZAngleFromVector();
     }
     float fpathAngleDelta=heading-targetAngle.z;

@@ -74,7 +74,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "types/BGSProcedureRangeExecState.h"
-#include "NiAVObject.h"
+#include "types/hknpBSWorld.h"
 
 // @f4 0x140014a00  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -1288,7 +1288,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -1365,8 +1365,8 @@ void BGSProcedureRangeExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
     PathingStreamSaveGame requestStream;
     requestStream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     CurrentTargetLocation.Write(requestStream.Stream());
-    requestStream.Stream().WriteRequest(spRequest);
-    requestStream.Stream().WriteRequest(spRequestFromLeaderToLocation);
+    requestStream.Stream().DoWritePathingRequest(spRequest);
+    requestStream.Stream().DoWritePathingRequest(spRequestFromLeaderToLocation);
     apSaveGameBuffer->SaveDataEndian(&eState, sizeof(eState), sizeof(eState), 0);
     apSaveGameBuffer->SaveDataEndian(&eDestination, sizeof(eDestination), sizeof(eDestination), 0);
     MovementTimer.SaveGame(apSaveGameBuffer);
@@ -6087,7 +6087,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
     virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
         uint16_t referenceCount;
@@ -6114,7 +6114,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
             next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
         } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
         if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
+            object->deleteThisReferencedObject();
         }
     }
     slot = nullptr;
@@ -6235,8 +6235,7 @@ void bhkPickData_dtor(bhkPickData* self)
         self->spCastWorld = nullptr;
         return;
     }
-    void** vt = p->vtbl;
-    ((void (*)(hknpBSWorld*))vt[3])(p);
+    ((::hknpBSWorld *)p)->deleteThisReferencedObject();
     self->spCastWorld = nullptr;
 }
 }   // namespace ns_bhkPickData_dtor
@@ -6529,7 +6528,7 @@ static inline void Release(NiAVObject* o)
 {
     if (o)
     {
-        ((::NiAVObject *)o)->DecRefCount();
+        ((NiRefObject *)o)->DecRefCount();
     }
 }
 
@@ -6908,7 +6907,7 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSNavmesh {
 class BSNavmesh
 {
 public:
-	virtual void* DeleteThis(uint32_t a_flags);  // slot 0: deleting destructor
+	virtual ~BSNavmesh();  // slot 0: deleting destructor
 
 	long uiRefCount;  // 08
 };
@@ -6933,7 +6932,7 @@ RefHolder* RefHolder::BSTSmartPointer_scalar_deleting_dtor_BSNavmesh(uint32_t a_
 {
 	BSNavmesh* held = object;
 	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
-		held->DeleteThis(1);
+		delete held;
 	if (a_flags & 1) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
@@ -9006,7 +9005,7 @@ struct IMovementState {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void DoGetMovementSpeed();
+    virtual float DoGetMovementSpeed();
 };
 
 
@@ -11965,7 +11964,7 @@ struct MovementParameters {
 class BSPathingStreamWrite {
 public:
     virtual void a() {}
-    virtual void DoWrite(float v) {}
+    virtual bool DoWrite(float v) {}
 };
 
 void MovementParameters_Write(const MovementParameters* self, BSPathingStreamWrite& arStream)

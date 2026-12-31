@@ -5,7 +5,7 @@
 struct ValueOwner
 {
     virtual ~ValueOwner();
-    virtual float GetFormComponentType(void* info);
+    virtual float GetActorValue(void* info);
 };
 
 struct Actor
@@ -54,7 +54,7 @@ void BGSBodyPartData::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& a
         BGSBodyPart* item = slots[i];
         if (item && item->Data_pActorValue)
         {
-            float value = (*arFunctor.subject)->values.GetFormComponentType(item->Data_pActorValue);
+            float value = (*arFunctor.subject)->values.GetActorValue(item->Data_pActorValue);
             if (value < 100.0f || *arFunctor.force)
             {
                 DoUpdate_BSScrapArray(arFunctor.list, *arFunctor.source, item, value);

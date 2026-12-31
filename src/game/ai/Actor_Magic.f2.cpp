@@ -21,7 +21,7 @@ extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 class ActorValueOwner {
 public:
   virtual ~ActorValueOwner();
-  virtual float GetValue(const ActorValueInfo &) const;
+  virtual float GetActorValue(const ActorValueInfo &) const;
   virtual float GetPermanentValue(const ActorValueInfo &) const;
   virtual void SetBase();
   virtual void Modify();
@@ -140,9 +140,9 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
     }
   }
   ActorValueInfo *hpInfo = BSTSingletonImplicit_ActorValue_QInstance().pHEALTH;
-  float fcurrentHealth = values.GetValue(*hpInfo);
+  float fcurrentHealth = values.GetActorValue(*hpInfo);
   ActorValueInfo *wardInfo = BSTSingletonImplicit_ActorValue_QInstance().pWARD_POWER;
-  float ward = values.GetValue(*wardInfo);
+  float ward = values.GetActorValue(*wardInfo);
   if (ward > 0) {
     finstantHealthDamage -= ward;
     total -= ward;

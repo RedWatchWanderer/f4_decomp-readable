@@ -3950,7 +3950,7 @@ struct NodePtr {
 };
 
 struct Ref {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~Ref();
     long refCount;
 };
 
@@ -3962,7 +3962,7 @@ struct RefPtr {
     ~RefPtr() {
         Ref* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            p->DeleteThis(1);
+            delete p;
         }
     }
 };
@@ -4021,7 +4021,7 @@ struct NodePtr {
 };
 
 struct Ref {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~Ref();
     long refCount;
 };
 
@@ -4033,7 +4033,7 @@ struct RefPtr {
     ~RefPtr() {
         Ref* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            p->DeleteThis(1);
+            delete p;
         }
     }
 };
@@ -4739,7 +4739,7 @@ struct BSPathingStreamRead
 	virtual void Unk0A();
 	virtual void Unk0B();
 	virtual void Unk0C();
-	virtual void GetObject(CombatPathingRequest** a_out);
+	virtual bool DoReadPathingRequest(CombatPathingRequest** a_out);
 };
 
 void PathingStreamLoadGame_ctor(SourceStorage* a_source);
@@ -4789,7 +4789,7 @@ void ObjectHolder::CombatPathRequest_LoadGame_CombatPathingGoalPolicySearchWande
 	PathingStreamLoadGame_ctor(&stream);
 	{
 		ObjectPtr sprequest;
-		reinterpret_cast<BSPathingStreamRead*>(&stream)->GetObject(&sprequest.ptr);
+		reinterpret_cast<BSPathingStreamRead*>(&stream)->DoReadPathingRequest(&sprequest.ptr);
 		object = sprequest;
 	}
 	PathingStreamLoadGame_dtor(&stream);

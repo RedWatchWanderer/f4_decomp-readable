@@ -646,8 +646,8 @@ int GetNumberOfChildren(const char* object, uint8_t flags)
 // @f4 0x141f70b80
 namespace ns_BSOffsetAnimationGenerator_dtor {
 // Reference: saved FNV hkxattributeholder.cpp two-array cleanup; x64 target strides 2/48 and global allocator.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->bufFree(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28;};
 struct BSOffsetAnimationGenerator {
 unsigned __int64 field0;
@@ -717,7 +717,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* Allocate(int size);
-    virtual void Free(void* memory, int size);
+    virtual void blockFree(void* memory, int size);
 };
 
 // Per-thread state; the heap allocator is at 0x58.
@@ -741,7 +741,7 @@ void BSOffsetAnimationGenerator_operator_delete(void* p, size_t nbytes)
     CountedHeader* header = static_cast<CountedHeader*>(p);
     int blockSize = static_cast<int>(header->memSize == 0xFFFF ? nbytes : header->memSize);
     ThreadState* state = static_cast<ThreadState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    state->heap->Free(p, blockSize);
+    state->heap->blockFree(p, blockSize);
 }
 }   // namespace ns_BSOffsetAnimationGenerator_operator_delete
 

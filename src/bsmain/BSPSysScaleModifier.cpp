@@ -25,7 +25,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_3d {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
@@ -42,7 +42,7 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
             const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
             if (!(atomicValue521 != 0)) {
                 const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
-                reinterpret_cast<DispatchInterface_3d*>(value211)->Invoke();
+                reinterpret_cast<DispatchInterface_3d*>(value211)->DeleteThis();
             }
         }
     }

@@ -90,7 +90,7 @@ namespace ns_hclUpdateAllVertexFramesOperator_scalar_deleting_dtor {
 struct hkMemoryAllocator {
     virtual void* Allocate(uint32_t bytes);
     virtual void* Reallocate(void* storage, uint32_t bytes);
-    virtual void Free(void* storage, uint32_t bytes);
+    virtual void blockFree(void* storage, uint32_t bytes);
 };
 
 struct PhysicsMemoryRouter {
@@ -117,7 +117,7 @@ hclUpdateAllVertexFramesOperator* hclUpdateAllVertexFramesOperator_scalar_deleti
         const uint16_t size = object->allocationSize;
         const uint32_t bytes = size == uint16_t(-1) ? 0x90 : size;
         PhysicsMemoryRouter* router = static_cast<PhysicsMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->Free(object, bytes);
+        router->heap->blockFree(object, bytes);
     }
     return object;
 }

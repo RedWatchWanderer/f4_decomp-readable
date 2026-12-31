@@ -169,7 +169,7 @@ namespace ns_PathingRequestFlyHover_Write {
 class BSPathingStreamWrite {
 public:
     virtual void unk00();
-    virtual void DoWrite(float value);
+    virtual void unk08(float value);
     virtual void unk10();
     virtual void unk18();
     virtual void unk20(int count);
@@ -196,9 +196,9 @@ void BSPathingGoal_Write(Element* element, BSPathingStreamWrite* sink);
 void PathingRequestFlyHover_Write(PathingRequestFlyHover* object, BSPathingStreamWrite* arStream)
 {
     PathingRequestFly_Write(object);
-    arStream->DoWrite(object->HoverLocation_x);
-    arStream->DoWrite(object->HoverLocation_y);
-    arStream->DoWrite(object->HoverLocation_z);
+    arStream->unk08(object->HoverLocation_x);
+    arStream->unk08(object->HoverLocation_y);
+    arStream->unk08(object->HoverLocation_z);
 
     uint32_t count = object->ProspectiveGoalsA_iSize;
     arStream->unk20(count);
@@ -1244,7 +1244,7 @@ struct BSPathingStreamRead {
     virtual void slot1();                     // +0x08
     virtual void slot2();                     // +0x10
     virtual void slot3();                     // +0x18
-    virtual void DoRead(uint32_t* pCount);  // +0x20
+    virtual bool DoRead(uint32_t* pCount);  // +0x20
 };
 
 // One 0x50-byte entry.  src: reasoned name

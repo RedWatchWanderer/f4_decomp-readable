@@ -462,7 +462,6 @@ extern "C" void TESObjectREFR_AddLight(void* object);
 
 
 // src: reasoned name
-typedef void* (*VFunc)(void* self);
 
 // src: reasoned name
 void TESObjectLIGH_HandleCloseStart(void* self, TESObjectREFR* object)
@@ -470,7 +469,7 @@ void TESObjectLIGH_HandleCloseStart(void* self, TESObjectREFR* object)
     if (!object)
         return;
 
-    if (((VFunc*)*(void***)object)[140](object))
+    if (object->Get3D())
         TESObjectREFR_AddLight(object);
 }
 

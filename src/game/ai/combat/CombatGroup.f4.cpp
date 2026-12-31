@@ -3751,7 +3751,7 @@ public:
     virtual void Target1();
     virtual void Target2();
     virtual void Target3();
-    virtual bool Target4();
+    virtual bool IsInvulnerable();
     char targetData[0x10];
 };
 class ActorState {
@@ -3906,7 +3906,7 @@ bool CombatGroup::CheckRemoveCombatTarget(CombatTarget *apCombatTarget) const {
         else if (sptarget->lifeState == 3 || sptarget->IsDisabled() || sptarget->IsDeleted() || sptarget->IsDead(false))
             bRemove = true;
     }
-    if (!bRemove && sptarget->IsFleeing() && sptarget->Target4()) {
+    if (!bRemove && sptarget->IsFleeing() && sptarget->IsInvulnerable()) {
         CheckMemberFunctor functor;
         if (CombatGroup_ForEachMemberT_lambda_509375cc(this, functor, 0))
             bRemove = true;

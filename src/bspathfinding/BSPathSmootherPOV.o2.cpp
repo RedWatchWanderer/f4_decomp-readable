@@ -122,7 +122,7 @@ struct BSPathingRequest {
 
 struct IPathSmootherTracker {
   virtual void Unk0();
-  virtual void AddPoint(const NiPoint3 &arPoint);
+  virtual void AddPOV(const NiPoint3 &arPoint);
 };
 
 class BSPathSmootherPOVSearch {
@@ -153,7 +153,7 @@ void BSPathSmootherPOVSearch::AddPOVForVert(const BSScrapArray<PathEdgeVert> &ar
   else
     RightPOVs.Add(ppov);
   if (pTracker)
-    pTracker->AddPoint(ppov->Bound.Center);
+    pTracker->AddPOV(ppov->Bound.Center);
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddPOVForVert
 

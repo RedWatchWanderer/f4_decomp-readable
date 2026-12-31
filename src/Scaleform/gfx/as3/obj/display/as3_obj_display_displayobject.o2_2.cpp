@@ -1296,7 +1296,7 @@ extern StringConst str_The_method_LoaderInfo_bytesGet_is_not_im;
 class ErrorHandler {
 public:
     virtual void v0();
-    virtual void ThrowError(int code, const StringConst* msg);   // src: reasoned
+    virtual void Output(int code, const StringConst* msg);   // src: reasoned
 };
 
 struct ErrorOwner {
@@ -1330,7 +1330,7 @@ SPtr<fl_utils::ByteArray> LoaderInfo::bytesGet()
 {
     SPtr<fl_utils::ByteArray> result;
     result.pObject = 0;
-    vm->owner->handler->ThrowError(2, &str_The_method_LoaderInfo_bytesGet_is_not_im);
+    vm->owner->handler->Output(2, &str_The_method_LoaderInfo_bytesGet_is_not_im);
     return result;
 }
 
@@ -1476,7 +1476,7 @@ struct DisplayObjectBase
     virtual void unk1f8();
     virtual void unk200();
     virtual void unk208();
-    virtual DisplayObjectBase* unk210();
+    virtual DisplayObjectBase* GetResourceMovieDef();
 
     uint8_t field08[0x30];
     SubObject* sub;
@@ -1495,7 +1495,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_bytesLoadedGet(void *arg,
     if (Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(arg) != 0)
     {
         DisplayObjectBase *obj = (DisplayObjectBase *)Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(arg);
-        DisplayObjectBase *result = obj->unk210();
+        DisplayObjectBase *result = obj->GetResourceMovieDef();
         *out = result->sub->value;
     }
     else
@@ -1583,7 +1583,7 @@ struct DisplayObjectBase
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
-    virtual Object2* vf66();
+    virtual Object2* GetResourceMovieDef();
 };
 
 struct Object2
@@ -1630,7 +1630,7 @@ void LoaderInfo::bytesTotalGet(Object6* apArg2)
     if (result != 0)
     {
         DisplayObjectBase* result2 = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
-        Object2* result3 = result2->vf66();
+        Object2* result3 = result2->GetResourceMovieDef();
         apArg2->m0 = result3->m38->m18->m40->m50;
         return;
     }
@@ -5412,7 +5412,7 @@ extern StringConst str_The_method_Stage_fullScreenSourceRectGet;
 class ErrorHandler {
 public:
     virtual void v0();
-    virtual void ThrowError(int code, const StringConst* msg);   // src: reasoned
+    virtual void Output(int code, const StringConst* msg);   // src: reasoned
 };
 
 struct ErrorOwner {
@@ -5446,7 +5446,7 @@ SPtr<fl_geom::Rectangle> Stage::fullScreenSourceRectGet()
 {
     SPtr<fl_geom::Rectangle> result;
     result.pObject = 0;
-    vm->owner->handler->ThrowError(2, &str_The_method_Stage_fullScreenSourceRectGet);
+    vm->owner->handler->Output(2, &str_The_method_Stage_fullScreenSourceRectGet);
     return result;
 }
 
@@ -9849,7 +9849,7 @@ struct Object6
 struct FlashUI
 {
     virtual void vf0();
-    virtual void vf1(int, const char*);
+    virtual void Output(int, const char*);
 };
 
 Object4* Scaleform_GFx_AS3_VM_MakeObject(void*, void*);
@@ -9896,7 +9896,7 @@ void LoaderInfo::Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parametersGet
         apArg2->m0 = (Object*)value9;
         value10 = value9;
     }
-    this->m28->m80->m20->vf1(2, "The method LoaderInfo::parametersGet() is not implemented\012");
+    this->m28->m80->m20->Output(2, "The method LoaderInfo::parametersGet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parametersGet
 
@@ -11122,7 +11122,7 @@ struct AvmDisplayObjBase {
 
 struct FlashUI {
     virtual void unk00() = 0;
-    virtual void unk08(int code, void* data) = 0;
+    virtual void Output(int code, void* data) = 0;
 };
 
 struct Table {
@@ -11238,7 +11238,7 @@ void DisplayObjectContainer::removeChildren(void* result, long beginIndex, long 
         for (int i = beginIndex; i < endIndex && i < count; ++i)
             Scaleform_GFx_AS3_AvmDisplayObjContainer_RemoveChildAt(handler, beginIndex);
 
-        manager->child->worker->unk08(2, &str_The_method_instance_DisplayObjectContain);
+        manager->child->worker->Output(2, &str_The_method_instance_DisplayObjectContain);
     } else {
         VM* child = manager->child;
         ErrorHolder holder;
@@ -13098,7 +13098,7 @@ extern StringConst str_The_method_SimpleButton_soundTransformGe;
 class ErrorHandler {
 public:
     virtual void v0();
-    virtual void ThrowError(int code, const StringConst* msg);   // src: reasoned
+    virtual void Output(int code, const StringConst* msg);   // src: reasoned
 };
 
 struct ErrorOwner {
@@ -13132,7 +13132,7 @@ SPtr<fl_media::SoundTransform> SimpleButton::soundTransformGet()
 {
     SPtr<fl_media::SoundTransform> result;
     result.pObject = 0;
-    vm->owner->handler->ThrowError(2, &str_The_method_SimpleButton_soundTransformGe);
+    vm->owner->handler->Output(2, &str_The_method_SimpleButton_soundTransformGe);
     return result;
 }
 
@@ -13214,7 +13214,7 @@ extern StringConst str_The_method_Sprite_soundTransformGet_is_n;
 class ErrorHandler {
 public:
     virtual void v0();
-    virtual void ThrowError(int code, const StringConst* msg);   // src: reasoned
+    virtual void Output(int code, const StringConst* msg);   // src: reasoned
 };
 
 struct ErrorOwner {
@@ -13248,7 +13248,7 @@ SPtr<fl_media::SoundTransform> Sprite::soundTransformGet()
 {
     SPtr<fl_media::SoundTransform> result;
     result.pObject = 0;
-    vm->owner->handler->ThrowError(2, &str_The_method_Sprite_soundTransformGet_is_n);
+    vm->owner->handler->Output(2, &str_The_method_Sprite_soundTransformGet_is_n);
     return result;
 }
 
@@ -15217,7 +15217,7 @@ extern StringConst str_The_method_Stage_textSnapshotGet_is_not;
 class ErrorHandler {
 public:
     virtual void v0();
-    virtual void ThrowError(int code, const StringConst* msg);   // src: reasoned
+    virtual void Output(int code, const StringConst* msg);   // src: reasoned
 };
 
 struct ErrorOwner {
@@ -15251,7 +15251,7 @@ SPtr<fl_text::TextSnapshot> Stage::textSnapshotGet()
 {
     SPtr<fl_text::TextSnapshot> result;
     result.pObject = 0;
-    vm->owner->handler->ThrowError(2, &str_The_method_Stage_textSnapshotGet_is_not);
+    vm->owner->handler->Output(2, &str_The_method_Stage_textSnapshotGet_is_not);
     return result;
 }
 

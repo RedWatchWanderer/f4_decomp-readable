@@ -9432,7 +9432,7 @@ void TESPerkEntryRunEvent_dtor(TESPerkEntryRunEvent* p) {
 namespace ns_TESTopicInfoEvent_dtor {
 struct IEventCallback
 {
-    virtual void unknown000(int flag);
+    virtual ~IEventCallback();
     long refCount;
 };
 
@@ -9461,7 +9461,7 @@ void TESTopicInfoEvent_dtor(TESTopicInfoEvent* object)
     if (counted)
     {
         if (_InterlockedDecrement(&counted->refCount) == 0)
-            counted->unknown000(1);
+            delete counted;
     }
     TESObjectREFR* handleOwner = object->hSpeakerRef_m_pObject;
     if (handleOwner)
@@ -9477,7 +9477,7 @@ void TESTopicInfoEvent_dtor(TESTopicInfoEvent* object)
 namespace ns_TESTrapHitEvent_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 struct TESObjectREFR {
@@ -9495,7 +9495,7 @@ static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         NiRefObject* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+            r->DeleteThis();
         }
     }
 }

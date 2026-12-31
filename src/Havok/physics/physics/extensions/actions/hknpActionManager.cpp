@@ -2001,7 +2001,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BufFree(void* memory, int size);
+    virtual void bufFree(void* memory, int size);
 };
 
 // Heap allocator for container storage.
@@ -2048,7 +2048,7 @@ void CountedPointerArray::hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_c
         items[i].Reset();
     size = 0;
     if (capacityAndFlags >= 0)
-        ContainerHeap().BufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
+        ContainerHeap().bufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
     data = 0;
     capacityAndFlags = 0x80000000;
 }

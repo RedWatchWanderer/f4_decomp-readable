@@ -1369,7 +1369,7 @@ public:
     virtual void slot1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void calcMainSteeringAngle(float deltaTime, const hknpVehicleInstance* vehicle,
+    virtual void calcSteering(float deltaTime, const hknpVehicleInstance* vehicle,
         const hknpVehicleDriverInput::FilteredDriverInputOutput& filteredDriverInputInfo,
         SteeringAnglesOutput& steeringOut);
 };
@@ -1398,7 +1398,7 @@ void hknpVehicleInstance::updateSteering(float deltaTime, const hknpVehicleDrive
     for (int i = 0; i < m_wheelsSteeringAngle.getSize(); i++)
         steeringInfo.m_wheelsSteeringAngle[i] = m_wheelsSteeringAngle[i];
 
-    m_steering->calcMainSteeringAngle(deltaTime, this, filteredDriverInputInfo, steeringInfo);
+    m_steering->calcSteering(deltaTime, this, filteredDriverInputInfo, steeringInfo);
 
     m_mainSteeringAngle = steeringInfo.m_mainSteeringAngle;
     m_mainSteeringAngleAssumingNoReduction = steeringInfo.m_mainSteeringAngleAssumingNoReduction;

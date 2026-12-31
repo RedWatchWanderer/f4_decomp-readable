@@ -40,7 +40,7 @@ public:
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
     virtual void GetOrientation();
-    virtual const NiPoint3& GetLocationCoord() const;
+    virtual const NiPoint3& GetLocation() const;
     virtual TESObjectCELL* GetParentCell() const;
 };
 
@@ -201,7 +201,7 @@ void BGSProcedureLockUnlockExecState::Process(BGSProcessContext& arContext)
             Actor* ractor = arContext.rParams.pActor;
             int iCount = arContext.rParams.iCount;
             AIProcess* pProcess = ractor->currentProcess;
-            const NiPoint3& rLocation = pLocation->GetLocationCoord();
+            const NiPoint3& rLocation = pLocation->GetLocation();
             Actor* pActorToWarn = 0;
             if (bLock)
             {

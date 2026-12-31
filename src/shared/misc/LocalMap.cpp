@@ -1673,7 +1673,7 @@ void ScopedCull_dtor(uint64_t self)
 namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera {
 struct DefaultState
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~DefaultState();
     uint8_t unknown008[0x8];
     long uiRefCount;
 };
@@ -1694,7 +1694,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* s
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->uiRefCount) == 0)
-                previous->unknown000(1);
+                delete previous;
         }
     }
     return self;
@@ -1705,7 +1705,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* s
 namespace ns_BSTSmartPointer_operator_assign_LocalMap {
 struct TESCameraState
 {
-    virtual void unknown000(uint32_t decrement) = 0;
+    virtual ~TESCameraState();
     uint8_t unknown008[0x8];
     long uiRefCount;
 };
@@ -1726,7 +1726,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_LocalMap(RefPointerSlot* self, T
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->uiRefCount) == 0)
-                previous->unknown000(1);
+                delete previous;
         }
     }
     return self;

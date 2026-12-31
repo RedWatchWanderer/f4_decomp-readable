@@ -381,7 +381,7 @@ protected:
 class RefCounted {
 public:
     virtual void unk00();
-    virtual void DeleteThis() = 0;
+    virtual void Release() = 0;
     volatile long m_refCount;
 };
 
@@ -450,7 +450,7 @@ protected:
         if (previous) {
             sp->m_pObject = 0;
             if (_InterlockedDecrement(&previous->m_refCount) == 0)
-                previous->DeleteThis();
+                previous->Release();
         }
     }
 };
@@ -782,12 +782,7 @@ static inline void Release(NiTexture* o)
 {
     if (o)
     {
-        long r = _InterlockedDecrement(&o->m_uiRefCount);
-        if (!r)
-        {
-            void** vt = o->vtbl;
-            ((void (*)(NiTexture*))vt[1])(o);
-        }
+        ((NiRefObject *)o)->DecRefCount();
     }
 }
 

@@ -14,6 +14,7 @@
 #include "shared/TableType.h"
 #include "shared/WeakProxy.h"
 #include "shared/MemoryHeap.h"
+#include "types/Scaleform_MemoryHeap.h"
 
 // @f4 0x1420edc40  Scaleform/gfx/as3/as3_tracer.cpp:1255
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_subtract_i {
@@ -1424,8 +1425,7 @@ void HashSet::setRawCapacity(void* pheapAddr, UPInt newSize)
                 e->NextInChain = -2;
             }
         }
-        void** vt2 = *(void***)Scaleform::Scaleform_Memory_pGlobalHeap;
-        ((void (__fastcall*)(void*, void*))vt2[0x60 / 8])(Scaleform::Scaleform_Memory_pGlobalHeap, pTable);
+        ((::Scaleform::MemoryHeap *)Scaleform::Scaleform_Memory_pGlobalHeap)->Free((void *)pTable);
     }
     pTable = newHash.pTable;
     newHash.pTable = 0;

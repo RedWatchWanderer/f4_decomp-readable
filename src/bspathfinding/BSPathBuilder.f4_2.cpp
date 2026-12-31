@@ -282,7 +282,7 @@ public:
     char rest[18];
   };
   virtual ~BSNavmesh();
-  virtual unsigned GetID() const;
+  virtual unsigned QNavmeshID() const;
   long refCount;
   const Vertex *pVertices;
   char pad18[16];
@@ -295,7 +295,7 @@ struct BSFastNavmeshTriHandle {
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 position;
   unsigned __int64 Key() const {
-    return static_cast<unsigned __int64>(mesh->GetID() << 16) | triangle;
+    return static_cast<unsigned __int64>(mesh->QNavmeshID() << 16) | triangle;
   }
 };
 template <class T> class BSScrapArray;
@@ -494,10 +494,10 @@ bool BSPathBuilder::RunNavMeshSearch(
       tracker()->Message("Running A* search");
       IPathBuilderTracker *startTracker = tracker();
       IPathBuilderTracker_Message(startTracker, "Start triangle: 0x%08x, %u",
-                    startNode.mesh->GetID(), startNode.triangle);
+                    startNode.mesh->QNavmeshID(), startNode.triangle);
       IPathBuilderTracker *goalTracker = tracker();
       IPathBuilderTracker_Message(goalTracker, "Goal triangle: 0x%08x, %u",
-                    goalNode.mesh->GetID(), goalNode.triangle);
+                    goalNode.mesh->QNavmeshID(), goalNode.triangle);
       BSNavmeshSearchFilters standardFilters(*spRequest, arDetailedPathInfos,
                                              arBadNodes);
       BSNavmeshSearch navmeshSearch;

@@ -4063,11 +4063,11 @@ struct NiAVObject
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void Unk03();
-	virtual SceneNode* AsNode();
+	virtual SceneNode* IsNode();
 	virtual void IsSwitchNode();
 	virtual void IsFadeNode();
 	virtual void IsMultiBoundNode();
-	virtual SceneGeometry* AsGeometry();
+	virtual SceneGeometry* IsGeometry();
 };
 
 struct SceneObjectArray
@@ -4127,14 +4127,14 @@ int BSVisit_TraverseScenegraphGeometries_BSVisitControl(NiAVObject* apAVObject, 
 	int econtrol = 0;
 	if (apAVObject)
 	{
-		SceneGeometry* pgeom = apAVObject->AsGeometry();
+		SceneGeometry* pgeom = apAVObject->IsGeometry();
 		if (pgeom)
 		{
 			econtrol = visitor(pgeom);
 		}
 		else
 		{
-			SceneNode* pnode = apAVObject->AsNode();
+			SceneNode* pnode = apAVObject->IsNode();
 			if (pnode)
 			{
 				unsigned int icount = pnode->m_children.m_size;
@@ -5239,7 +5239,7 @@ struct BSLightingShaderProperty
     virtual void v39() {}
     virtual void v40() {}
     virtual void v41() {}
-    virtual void SetupGeometry(void* apAVObject) {}  // vtable slot 42, +0x150
+    virtual bool SetupGeometry(void* apAVObject) {}  // vtable slot 42, +0x150
 
     char pad[0x68];
     float projectedUVParams[4];  // 0x70

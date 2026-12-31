@@ -4993,7 +4993,7 @@ struct Function
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void* Execute(void*, int, void*, unsigned char) throw();
+    virtual void Execute(void*, int, void*, unsigned char) throw();
     uint8_t pad8[0x18];
     int m20; // +0x20
     uint8_t pad24[0x4];
@@ -5460,7 +5460,7 @@ struct XML {
     virtual void unk168();
     virtual void unk170();
     virtual void unk178();
-    virtual void* unk180(void* arg2, void* arg3);
+    virtual void* FindNamespaceByURI(void* arg2, void* arg3);
 };
 
 struct ASStringNode {
@@ -5495,7 +5495,7 @@ void* Scaleform_GFx_AS3_Instances_fl_XML_FindNamespaceByURI(Owner* owner, ASStri
 {
     XML* field = owner->unk48;
     if (field != lp)
-        return field->unk180(uri, lp);
+        return field->FindNamespaceByURI(uri, lp);
 
     ASStringNode* holder = uri->holder;
     const char* str2 = Scaleform_GFx_AS3_NS_XML;
@@ -10879,13 +10879,13 @@ struct File
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual int GetLength();
 };
 
 
 void Scaleform_DelegatedFile_GetLength(DelegatedFile* apArg1)
 {
-    apArg1->pFile->vf6();
+    apArg1->pFile->GetLength();
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetLength
 
@@ -16521,7 +16521,7 @@ struct Class
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23(void*);
+    virtual void InitPrototype(void*);
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_Error_ti[];
@@ -16532,7 +16532,7 @@ void Scaleform_GFx_AS3_Classes_fl_Error_InitPrototype(Error* apArg1, void* obj)
 {
     if (apArg1->m40 != 0)
     {
-        apArg1->m40->vf23(obj);
+        apArg1->m40->InitPrototype(obj);
     }
     Scaleform_GFx_AS3_Object_AddDynamicFunc(obj, Scaleform_GFx_AS3_Classes_fl_Error_ti);
     Scaleform_GFx_AS3_Class_AddConstructor(apArg1, obj);
@@ -16846,7 +16846,7 @@ struct Class
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23(void*);
+    virtual void InitPrototype(void*);
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_QName_ti[];
@@ -16857,7 +16857,7 @@ void Scaleform_GFx_AS3_Classes_fl_QName_InitPrototype(QName* apArg1, void* obj)
 {
     if (apArg1->ParentClass != 0)
     {
-        apArg1->ParentClass->vf23(obj);
+        apArg1->ParentClass->InitPrototype(obj);
     }
     Scaleform_GFx_AS3_Object_AddDynamicFunc(obj, Scaleform_GFx_AS3_Classes_fl_QName_ti);
     Scaleform_GFx_AS3_Class_AddConstructor(apArg1, obj);
@@ -16900,7 +16900,7 @@ struct Class
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23(void*);
+    virtual void InitPrototype(void*);
 };
 
 extern unsigned char f_AS3_Obj_All[];
@@ -16911,7 +16911,7 @@ void Scaleform_GFx_AS3_Classes_fl_RegExp_InitPrototype(RegExp* apArg1, void* obj
 {
     if (apArg1->m40 != 0)
     {
-        apArg1->m40->vf23(obj);
+        apArg1->m40->InitPrototype(obj);
     }
     Scaleform_GFx_AS3_Class_InitPrototypeFromVTableCheckType(apArg1, obj);
     Scaleform_GFx_AS3_Object_AddDynamicFunc(obj, f_AS3_Obj_All);
@@ -17197,7 +17197,7 @@ struct Object2
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23(void*);
+    virtual void InitPrototype(void*);
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_int_ti[];
@@ -17208,7 +17208,7 @@ void Scaleform_GFx_AS3_Classes_fl_int_InitPrototype(int_* apArg1, void* obj)
 {
     if (apArg1->ParentClass != 0)
     {
-        apArg1->ParentClass->vf23(obj);
+        apArg1->ParentClass->InitPrototype(obj);
     }
     void* cur = Scaleform_GFx_AS3_Classes_fl_int_ti;
     __int64 cur2 = 6;
@@ -23099,7 +23099,7 @@ struct Object3
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual Object4* vf12();
+    virtual Object4* GetClassTraitsXMLList();
 };
 
 struct Object2
@@ -23139,7 +23139,7 @@ namespace fl {
 // src: PC_PDB_2019 0x142198f80
 Pickable<XMLList> XML::MakeXMLListInstance()
 {
-    return Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All(m28->m80->m38->vf12()->mc8);
+    return Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All(m28->m80->m38->GetClassTraitsXMLList()->mc8);
 }
 }
 }

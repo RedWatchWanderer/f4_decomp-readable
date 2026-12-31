@@ -2218,7 +2218,7 @@ struct BSNavmeshTriangle {
 class BSNavmesh {
 public:
   virtual ~BSNavmesh();
-  virtual unsigned GetNavmeshID() const;
+  virtual unsigned QNavmeshID() const;
   long refCount;
   NavmeshArrayOps<NiPoint3> Vertices;
   NavmeshArrayOps<BSNavmeshTriangle> Triangles;
@@ -2550,7 +2550,7 @@ void BuildThread::InjectNewNavmeshes() {
           spnewNavmesh->CreateGrid();
           InjectedNavmeshRecord inr;
           inr.spNavmesh = spnewNavmesh;
-          inr.uiID = spnewNavmesh->GetNavmeshID();
+          inr.uiID = spnewNavmesh->QNavmeshID();
           inr.pInfo = 0;
           Pathing *ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
           ppathing->GetPathingCell(spnewNavmesh->GetSaveParentCell(),

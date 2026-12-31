@@ -365,7 +365,7 @@ namespace ns_BSRetargetBodyBlend_operator_new {
 struct hkMemoryAllocator
 {
     virtual void Destroy();
-    virtual void* Allocate(int32_t size);
+    virtual void* blockAlloc(int32_t size);
 };
 
 struct ThreadMemoryRouter
@@ -385,7 +385,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 void* BSRetargetBodyBlend_operator_new(size_t nbytes)
 {
     ThreadMemoryRouter* router = static_cast<ThreadMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->activeAllocator->Allocate(static_cast<int32_t>(nbytes));
+    return router->activeAllocator->blockAlloc(static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_BSRetargetBodyBlend_operator_new
 

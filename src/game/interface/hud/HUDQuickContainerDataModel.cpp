@@ -11608,7 +11608,7 @@ extern "C" Obj* BSTOptional_ViewCasterUpdateData_operator_assign(Obj* self, Obj*
 namespace ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IMultiActivateUser {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IMultiActivateUser();
     long uiRefCount;  // 08
 };
 
@@ -11633,7 +11633,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_HUDQuickContainerDat
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

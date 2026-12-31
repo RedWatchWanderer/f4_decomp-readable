@@ -8997,7 +8997,7 @@ uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint6
 // @f4 0x140877bb0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9100,7 +9100,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9119,7 +9119,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -9128,7 +9128,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 // @f4 0x140877d20  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9233,7 +9233,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9252,7 +9252,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -9261,7 +9261,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 // @f4 0x140877e90  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9357,7 +9357,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9376,7 +9376,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -9385,7 +9385,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 // @f4 0x140878000  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9483,7 +9483,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9502,7 +9502,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -9511,7 +9511,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 // @f4 0x140878170  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9603,7 +9603,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9622,7 +9622,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -9631,7 +9631,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 // @f4 0x1408782e0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9725,7 +9725,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9744,7 +9744,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -9753,7 +9753,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 // @f4 0x140878450  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9838,7 +9838,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9857,7 +9857,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -9866,7 +9866,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 // @f4 0x1408785c0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
-    virtual void Delete(int flags);
+    virtual ~BSPathingRequest();
     long uiRefCount;
 };
 
@@ -9953,7 +9953,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp, &sppath);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
@@ -9972,7 +9972,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         CombatPathManager_QueueRequest(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sp);
         BSPathingRequest* tmp = sp;
         if (tmp && _InterlockedDecrement(&tmp->uiRefCount) == 0) {
-            tmp->Delete(1);
+            delete tmp;
         }
     }
 }
@@ -11069,7 +11069,7 @@ namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyCharge {
 class CombatPathingRequest
 {
 public:
-	virtual void DeleteThis(uint32_t a_flags);
+	virtual ~CombatPathingRequest();
 
 	long uiRefCount;  // 08
 };
@@ -11086,7 +11086,7 @@ struct RefPtr
 	{
 		CombatPathingRequest* object = ptr;
 		if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-			object->DeleteThis(1);
+			delete object;
 	}
 
 	CombatPathingRequest* ptr;  // 00
@@ -11190,7 +11190,7 @@ public:
     virtual void Unk17();
     virtual void Unk18();
     virtual void Unk19();
-    virtual void QueueRequest();  // 1A (reasoned name)
+    virtual bool QueueRequest();  // 1A (reasoned name)
 
     char unk08[0xc];        // 08
     uint32_t state;         // 14
@@ -11243,7 +11243,7 @@ public:
     virtual void Unk17();
     virtual void Unk18();
     virtual void Unk19();
-    virtual void QueueRequest();  // 1A (reasoned name)
+    virtual bool QueueRequest();  // 1A (reasoned name)
 
     char unk08[0xc];        // 08
     uint32_t state;         // 14

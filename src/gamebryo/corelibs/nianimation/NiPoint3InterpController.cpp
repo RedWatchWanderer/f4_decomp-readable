@@ -445,7 +445,7 @@ public:
     virtual void Unk2E();
     virtual void Unk2F();
     virtual void Unk30();
-    virtual void Unk31();  // 188
+    virtual bool IsPoint3ValueSupported();  // 188
 };
 
 struct Object {
@@ -456,7 +456,7 @@ struct Object {
 
 void Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->Unk31();
+    a_object->IsPoint3ValueSupported();
 }
 
 // @f4 0x141c56390

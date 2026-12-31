@@ -429,7 +429,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface141c1f260_2a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
@@ -811,7 +811,7 @@ void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141
         holder->object = pkColorData;
 
         if (previous != 0) {
-            ((NiColorData *)previous)->DecRefCount();
+            ((NiRefObject *)previous)->DecRefCount();
         }
     }
 }

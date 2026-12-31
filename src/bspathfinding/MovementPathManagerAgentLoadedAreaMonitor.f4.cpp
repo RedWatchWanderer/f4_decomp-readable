@@ -113,7 +113,7 @@ public:
 struct IMovementState {
   virtual ~IMovementState();
   virtual void DoGetNumericID();
-  virtual void GetPathingLocation(BSPathingLocation &) const;
+  virtual void DoGetPathingLocation(BSPathingLocation &) const;
   virtual void DoGetLocation();
   virtual void DoGetEulerAngles();
   virtual void DoGetMovementSpeed();
@@ -125,14 +125,14 @@ struct IMovementState {
   virtual void DoGetMovementRadius();
   virtual void DoGetMovementWidth();
   virtual void DoGetMovementLength();
-  virtual float GetMovementHeight() const;
+  virtual float DoGetMovementHeight() const;
   virtual void DoGetMovementPitch();
   virtual void DoGetLookingHeight();
-  virtual float GetPathingRadius() const;
+  virtual float DoGetPathingRadius() const;
   virtual void DoMakeDefaultMovementParameters();
   virtual void DoGetDefaultMovementParameters();
   virtual void DoGetFlightAngleGain();
-  virtual int GetCharacterState() const;
+  virtual int DoGetCharacterState() const;
 };
 class IMovementPathManagerAgent {
 public:
@@ -156,10 +156,10 @@ public:
 // src: PC_PDB_2019 0x14253f360
 void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(const MovementPathManagerUpdateData &, MovementPathManagerAgentReturnData &arReturnData) {
   arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
-  if (!spRequest || !spPath || pMovementState->GetCharacterState() == 4)
+  if (!spRequest || !spPath || pMovementState->DoGetCharacterState() == 4)
     return;
   BSPathingLocation actorLoc;
-  pMovementState->GetPathingLocation(actorLoc);
+  pMovementState->DoGetPathingLocation(actorLoc);
   const BSTSmartPointer<BSPathingCell> &actorCell = actorLoc.GetCell();
   BSPathingLocation closestPointLoc;
   float fparameter = FLT_MAX;
@@ -191,8 +191,8 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(const Movement
         }
         case kOutside:
           if (actorCell.pObject && actorCell->QLoaded()) {
-            spRequest->ActorAttributes.fRadius = pMovementState->GetPathingRadius();
-            spRequest->ActorAttributes.fHeight = pMovementState->GetMovementHeight();
+            spRequest->ActorAttributes.fRadius = pMovementState->DoGetPathingRadius();
+            spRequest->ActorAttributes.fHeight = pMovementState->DoGetMovementHeight();
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           }
           break;

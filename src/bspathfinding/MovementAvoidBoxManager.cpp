@@ -622,7 +622,7 @@ namespace ns_MovementAvoidBoxResultSignal_Set {
 class BSPathingDoor
 {
 public:
-    virtual void Destroy(int aDelete);  // vtable +0x00
+    virtual ~BSPathingDoor();  // vtable +0x00
 
     long m_refCount;                    // +0x08
 };
@@ -645,7 +645,7 @@ public:
                 _InterlockedIncrement(&pNew->m_refCount);
             pObject = pNew;
             if (pOld && _InterlockedDecrement(&pOld->m_refCount) == 0)
-                pOld->Destroy(1);
+                delete pOld;
         }
     }
 };

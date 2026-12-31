@@ -1593,10 +1593,10 @@ void MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 class BridgeI
 {
 public:
-    virtual uint32_t GetCount();
+    virtual uint32_t GetPropertyCount();
     virtual void GetPropertyIndex(); virtual void GetPropertyName(); virtual void GetPropertyDisplayName();
     virtual void GetPropertyDisplayNameGS(); virtual void GetPropertyDisplayScale(); virtual void GetPropertyHigherIsBad();
-    virtual const char* GetName(uint32_t index);   // +0x38
+    virtual const char* GetViewablePropertyName(uint32_t index);   // +0x38
 };
 
 class IFormFactory
@@ -1604,7 +1604,7 @@ class IFormFactory
 public:
     virtual void v00(); virtual void Create(); virtual void GetFormName(); virtual void GetFormID();
     virtual void GetObjectName(); virtual void GetObjectType(); virtual void GetObjectCategory();
-    virtual BridgeI* GetList();                    // +0x38
+    virtual BridgeI* GetPropertyBridge();                    // +0x38
 };
 
 class NamedObject
@@ -1734,9 +1734,9 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
     IFormFactory* owner = IFormFactory_GetFormFactory((*context->object)->kind);
     BridgeI* list;
     uint32_t index;
-    if (owner && (list = owner->GetList()) != 0 && (index = record->entryIndex) < list->GetCount())
+    if (owner && (list = owner->GetPropertyBridge()) != 0 && (index = record->entryIndex) < list->GetPropertyCount())
     {
-        AddField(list->GetName(index), 0);
+        AddField(list->GetViewablePropertyName(index), 0);
         AddField(BGSInstanceNamingRulesUtils_OperatorTextA[record->kindIndex], 0);
         char* data = FormatValue(record->value);
         AddField(data ? data : str_empty, 0);

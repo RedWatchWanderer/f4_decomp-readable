@@ -1728,7 +1728,7 @@ public:
     virtual void GetAcrobatics();
     virtual void Get3DUpdateFlag();
     virtual void DropObject();
-    virtual void PickUpObject(TESBoundObject* item, uint32_t count, bool silent);
+    virtual void EquipItem(TESBoundObject* item, uint32_t count, bool silent);
 };
 
 class AlchemyItem {
@@ -1741,7 +1741,7 @@ bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* apItemActivated, TESOb
 {
     Actor* pActionActor = dynamic_cast<Actor*>(apActionRef);
     if (pActionActor && apItemActivated) {
-        pActionActor->PickUpObject(apItemActivated, aiCount, true);
+        pActionActor->EquipItem(apItemActivated, aiCount, true);
         return true;
     }
     return false;

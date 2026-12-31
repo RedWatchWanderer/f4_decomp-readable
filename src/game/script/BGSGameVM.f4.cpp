@@ -3424,7 +3424,7 @@ namespace BSScript
         virtual void Unk39();
         virtual void Unk3A();
         virtual void Unk3B();
-        virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
     };
 }
 
@@ -3529,7 +3529,7 @@ void GameVM::SetPropertyValueLatent(const BSTSmartPointer<BSScript::Object>& asp
 
     if (bFailed)
     {
-        pImpl->PostError(
+        pImpl->PostCachedErrorToLogger(
             BSScript::Internal::SetPropertyErrorMessage(SetPropertyErrorLambda(aspObject, aPropName)),
             auiStackID, BSScript::ErrorLogger::kError);
     }

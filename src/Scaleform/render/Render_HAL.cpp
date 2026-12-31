@@ -1822,7 +1822,7 @@ public:
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual void BeginFrame(); // +0x58 (11)
+    virtual void BeginScene(); // +0x58 (11)
 };
 
 #define VPAD10(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3(); virtual void v##n##_4(); virtual void v##n##_5(); virtual void v##n##_6(); virtual void v##n##_7(); virtual void v##n##_8(); virtual void v##n##_9()
@@ -1871,7 +1871,7 @@ bool HAL::BeginScene()
     }
     GetEvent(2)->Begin(String("Scaleform::Render::HAL::BeginScene"));
     if (GetEvents()) {
-        GetEvents()->BeginFrame();
+        GetEvents()->BeginScene();
     }
     f220 = 0x14;
     f226 = 0;
@@ -2186,8 +2186,8 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Constr
 namespace ns_Scaleform_Render_MatrixState_Copy {
 struct StereoImplBase {
     virtual ~StereoImplBase();
-    virtual void Apply(void* value);
-    virtual void* GetValue();
+    virtual void SetParams(void* value);
+    virtual void* GetParams();
 };
 
 void Scaleform_RefCountImpl_AddRef(StereoImplBase* object);
@@ -2540,7 +2540,7 @@ void Scaleform_Render_MatrixState_Copy(void* owner, MatrixState* outmat, const M
     if (sourceHandle.object) {
         outmat->unk288 = inmat->unk288;
         StereoImplBase* object = outmat->unk288.object;
-        object->Apply(sourceHandle.object->GetValue());
+        object->SetParams(sourceHandle.object->GetParams());
     }
     outmat->unk284 = inmat->unk284;
     outmat->unk290 = inmat->unk290;
@@ -2706,7 +2706,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Draw(uint64_t) = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
 };
 
 uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
@@ -2719,7 +2719,7 @@ uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = i;
     localState1.value2 = data;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Draw(reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 
@@ -2854,7 +2854,7 @@ public:
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Draw(void* drawKey, BundleEntry* entry, Renderer2DImpl* r2d);
+    virtual void DrawBundleEntry(void* drawKey, BundleEntry* entry, Renderer2DImpl* r2d);
 };
 
 struct BundleEntry
@@ -2999,7 +2999,7 @@ void HAL::DrawBundleEntries(BundleIterator ibundles, Renderer2DImpl* r2d)
 
     while (ibundles)
     {
-        ibundles->pBundle->Draw(ibundles->pDrawKey, ibundles.pFirst, r2d);
+        ibundles->pBundle->DrawBundleEntry(ibundles->pDrawKey, ibundles.pFirst, r2d);
         ++ibundles;
     }
 }
@@ -4241,8 +4241,7 @@ extern "C" void Scaleform_ArrayData_PushBack_FilterStackEntry(Cls* self, FilterS
         dst->ptr00 = val->ptr00;
         void* p1 = val->ptr08;
         if (p1 != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(p1);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(p1);
+            reinterpret_cast<Scaleform::Render::RenderTarget*>(p1)->AddRef();
         }
         dst->ptr08 = val->ptr08;
     }

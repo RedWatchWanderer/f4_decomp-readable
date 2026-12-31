@@ -1908,7 +1908,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_78 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 uint64_t NVFlex_Simulation_Instance_operator_assign(uint64_t arg1, uint64_t arg2)

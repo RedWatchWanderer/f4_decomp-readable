@@ -756,7 +756,7 @@ namespace ns_Scaleform_Render_SortKey_ctor_PrimitiveFill {
 // src: PC_PDB_2019 0x142398680 (Scaleform::Render::SortKeyInterface, only the vtable slots used)
 struct SortKeyInterface {
     virtual void Slot0();     // src: reasoned
-    virtual void Slot1(void* data);  // src: reasoned
+    virtual void AddRef(void* data);  // src: reasoned
 };
 
 struct LocalPrimitiveFill;
@@ -775,10 +775,10 @@ SortKey* Scaleform_Render_SortKey_ctor_PrimitiveFill(SortKey* self, LocalPrimiti
     self->Data = fill;
     if (!is3D) {
         self->pImpl = &Scaleform_Render_SKI_Primitive_Instance;
-        self->pImpl->Slot1(fill);
+        self->pImpl->AddRef(fill);
     } else {
         self->pImpl = &Scaleform_Render_SKI_Primitive_Instance3D;
-        self->pImpl->Slot1(fill);
+        self->pImpl->AddRef(fill);
     }
     return self;
 }
@@ -902,7 +902,7 @@ namespace ns_Scaleform_Render_SortKey_ctor_Matrix4x4Ref {
 struct SortKeyInterface
 {
     virtual void unk00();
-    virtual void Notify(void* value); // slot 1
+    virtual void AddRef(void* value); // slot 1
 };
 
 extern SortKeyInterface Scaleform_Render_SKI_ProjectionMatrix3D_Start_Instance; // the category used for code 12
@@ -927,12 +927,12 @@ SortKey* SortKey::Scaleform_Render_SortKey_ctor_Matrix4x4Ref(int32_t pm3DKeyType
     {
         category = &SpecialCategory();
         this->value = projMat;
-        category->Notify(projMat);
+        category->AddRef(projMat);
         return this;
     }
     category = &DefaultCategory();
     this->value = NULL;
-    category->Notify(NULL);
+    category->AddRef(NULL);
     return this;
 }
 }   // namespace ns_Scaleform_Render_SortKey_ctor_Matrix4x4Ref
@@ -942,7 +942,7 @@ namespace ns_Scaleform_Render_SortKey_ctor_FilterSet {
 struct SortKeyInterface
 {
     virtual void unknown000();
-    virtual void unknown008(void* value);
+    virtual void AddRef(void* value);
 };
 
 struct Object
@@ -960,13 +960,13 @@ Object* Scaleform_Render_SortKey_ctor_FilterSet(Object* object, int filterKeyTyp
     {
         object->target = &Scaleform_Render_SKI_Filter_Start_Instance;
         object->value = filters;
-        object->target->unknown008(filters);
+        object->target->AddRef(filters);
     }
     else
     {
         object->target = &Scaleform_Render_SKI_Filter_End_Instance;
         object->value = 0;
-        object->target->unknown008(0);
+        object->target->AddRef(0);
     }
     return object;
 }
@@ -984,7 +984,7 @@ class SortKeyInterface
 {
 public:
     virtual void vfunc0();
-    virtual void InitData(unsigned long long data);
+    virtual void AddRef(unsigned long long data);
 };
 
 }
@@ -1021,19 +1021,19 @@ SortKey::SortKey(SortKeyType blendKeyType, BlendMode mode)
         if (alloc)
         {
             pImpl = &GetBlendA();
-            GetBlendA().InitData((unsigned long long)Data);
+            GetBlendA().AddRef((unsigned long long)Data);
         }
         else
         {
             pImpl = &GetBlendB();
-            GetBlendB().InitData((unsigned long long)Data);
+            GetBlendB().AddRef((unsigned long long)Data);
         }
     }
     else
     {
         pImpl = &GetOther();
         Data = (void*)(long long)mode;
-        GetOther().InitData((unsigned long long)Data);
+        GetOther().AddRef((unsigned long long)Data);
     }
 }
 
@@ -3927,7 +3927,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Draw(uint64_t) = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
 };
 
 extern unsigned char Scaleform_Render_SKI_MaskEnd_RQII_Instance[];
@@ -3942,7 +3942,7 @@ uint64_t Scaleform_Render_SKI_MaskEnd_DrawBundleEntry(uint64_t self, uint64_t da
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(r2d + 0x50);
     rqi.value2 = data;
     rqi.value1 = reinterpret_cast<uintptr_t>(Scaleform_Render_SKI_MaskEnd_RQII_Instance);
-    const uint64_t callResult1 = reinterpret_cast<HAL*>(value1)->Draw(reinterpret_cast<uintptr_t>(&rqi));
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&rqi));
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_SKI_MaskEnd_DrawBundleEntry
@@ -4966,7 +4966,7 @@ public:
     virtual void ReservedSlot35() = 0;
     virtual void ReservedSlot36() = 0;
     virtual void ReservedSlot37() = 0;
-    virtual uint64_t PopMask() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 class DispatchInterface_15 {
 public:
@@ -5007,7 +5007,7 @@ public:
     virtual void ReservedSlot34() = 0;
     virtual void ReservedSlot35() = 0;
     virtual void ReservedSlot36() = 0;
-    virtual uint64_t EndMaskSubmit() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t item, uint64_t qp)
@@ -5018,12 +5018,12 @@ void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(qp);
         if (!(value2 != 1)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface_15*>(value3)->EndMaskSubmit();
+            reinterpret_cast<DispatchInterface_15*>(value3)->Invoke();
             return;
         }
         if (!(value2 != 2)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface_24*>(value3)->PopMask();
+            reinterpret_cast<DispatchInterface_24*>(value3)->Invoke();
             return;
         }
         return;
@@ -6379,7 +6379,7 @@ struct Object2
 {
     virtual void vf0();
     virtual void* vf1(void*, Object*, void*);
-    virtual void* vf2(void*);
+    virtual void Release(void*);
 };
 
 struct Object3
@@ -6460,7 +6460,7 @@ bool SKI_Primitive::UpdateBundleEntry(void* d, Object* p, void* tr, void* r)
         {
             Scaleform_RefCountNTSImpl_Release(value7);
         }
-        ((Object2*)Scaleform_Render_SKI_Primitive_Instance)->vf2(d);
+        ((Object2*)Scaleform_Render_SKI_Primitive_Instance)->Release(d);
     }
     return (p->m28 != 0);
 }

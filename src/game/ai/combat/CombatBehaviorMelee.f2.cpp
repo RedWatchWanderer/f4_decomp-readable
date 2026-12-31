@@ -381,7 +381,7 @@ public:
   virtual void DoGetEulerAngles();
   virtual void DoGetMovementSpeed();
   virtual void DoGetAnimationSpeed();
-  virtual float GetSpeed();
+  virtual float DoGetCurrentSpeed();
   unsigned flags;
   unsigned GetKnockState() const { return flags & 0xe000000; }
 };
@@ -466,9 +466,9 @@ bool CombatBehaviorContextMelee::CheckAttack(Actor &arAttacker, Actor &arTarget,
   float attackTime = fSpeedMult * arAttackData.fAttackTime;
   float attackLength = arAttackData.fAttackLength;
   if (attackLength < 0.0f)
-    attackLength = arAttacker.state.GetSpeed() * attackTime;
+    attackLength = arAttacker.state.DoGetCurrentSpeed() * attackTime;
   float weaponReach = CombatBehaviorController_pCurrentThread->pController->pCombatController->pInventory->fReach;
-  float targetMove = arTarget.state.GetSpeed() * attackTime;
+  float targetMove = arTarget.state.DoGetCurrentSpeed() * attackTime;
   bool charge = ((arAttackData.pAttackData->flags >> 3) & 1) != 0;
   bool knocked = charge && arAttacker.state.GetKnockState() == 0x2000000;
   NiPoint3 anticipatedAttackerLocation(NiPoint3_ZERO);

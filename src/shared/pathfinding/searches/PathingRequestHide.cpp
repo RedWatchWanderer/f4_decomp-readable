@@ -227,7 +227,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void DoWrite(float);
+	virtual bool DoWrite(float);
 };
 
 void PathingRequest_Write();
@@ -264,7 +264,7 @@ class BSPathingStreamRead
 
 public:
 	virtual void V0();
-	virtual void DoRead(void*);
+	virtual bool DoRead(void*);
 };
 
 void PathingRequest_Read();

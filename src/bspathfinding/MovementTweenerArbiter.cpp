@@ -408,14 +408,14 @@ void MovementTweenerArbiter_ClearTweenerData(MovementTweenerArbiter* apArg1)
 class TweenerBlackboardValue {
 public:
     virtual void v00();
-    virtual void SetCorrectionData(void* data);
+    virtual void v01(void* data);
 };
 
 // src: reasoned layout from this function: the blackboard (slot 3 finds a key's value)
 class TweenerBlackboard {
 public:
     virtual void v00(); virtual void v01(); virtual void v02();
-    virtual TweenerBlackboardValue* v03(const void* key);
+    virtual TweenerBlackboardValue* GetInterface(const void* key);
 };
 
 // src: RTTI (MovementTweenerArbiter's base); slot 2 is called at the end; fields from this function
@@ -441,9 +441,9 @@ void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* a
     uint8_t correctionData[0x80];
     if (bUseTweenedAnimationsSC_uValue_str) {
         if (MovementCorrection_ComputeCorrection(arbiter->unk38, reinterpret_cast<void**>(arbiter)[-1], correctionData) && arbiter->blackboard) {
-            TweenerBlackboardValue* psetCorrectionData = arbiter->blackboard->v03(&IMovementSetCorrectionData_TypeString);
+            TweenerBlackboardValue* psetCorrectionData = arbiter->blackboard->GetInterface(&IMovementSetCorrectionData_TypeString);
             if (psetCorrectionData) {
-                psetCorrectionData->SetCorrectionData(correctionData);
+                psetCorrectionData->v01(correctionData);
             }
         }
     }
@@ -572,7 +572,7 @@ extern const void* IMovementQueryTweenerState_TypeString;  // an interface id
 
 struct IMovementQueryTweenerState {
     virtual void Unused0();
-    virtual bool GetTweenerActive();
+    virtual bool IsActive();
 };
 
 struct IMovementControllerRegisterInterface {
@@ -590,7 +590,7 @@ bool MovementTweenerArbiter_GetTweenerActive(MovementTweenerArbiter* object)
     if (registry) {
         IMovementQueryTweenerState* pquery = registry->GetInterface(&IMovementQueryTweenerState_TypeString);
         if (pquery) {
-            return pquery->GetTweenerActive();
+            return pquery->IsActive();
         }
     }
     return false;
@@ -618,7 +618,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unk_02();
-    virtual void* QueryInterface(const void* apID);
+    virtual void* GetInterface(const void* apID);
 };
 
 
@@ -651,7 +651,7 @@ float MovementTweenerArbiter::GetTweenerTimeRemaining() const
 {
     if (pRegisterInterface)
     {
-        IMovementQueryTweener* pquery = (IMovementQueryTweener*)pRegisterInterface->QueryInterface(IMovementQueryTweenerState_TypeString);
+        IMovementQueryTweener* pquery = (IMovementQueryTweener*)pRegisterInterface->GetInterface(IMovementQueryTweenerState_TypeString);
         if (pquery)
             return pquery->GetTweenerTimeRemaining();
     }
@@ -859,7 +859,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void Unknown00();
-    virtual void DoWrite(float value);   // slot 1
+    virtual bool DoWrite(float value);   // slot 1
 };
 
 void MovementCorrection_Write(void* self, BSPathingStreamWrite* stream);
@@ -1228,7 +1228,7 @@ class IMovementAgentDataTracker
 {
 public:
     virtual ~IMovementAgentDataTracker();
-    virtual void TrackData(Agent* apAgent, OutputData& arOutputData);
+    virtual void TrackAgentData(Agent* apAgent, OutputData& arOutputData);
 };
 
 class MovementTweenerArbiter : public MovementArbiter, public IMovementSetTweener, public IMovementQueryTweener
@@ -1274,7 +1274,7 @@ void MovementTweenerArbiter::Update(const MovementHandlerOutputDataSmallDelta& a
             {
                 MovementTweenerAgentOutputData agentOutputData;
                 pAgent->ProcessUpdate(arUpdateData, agentOutputData);
-                pDataTracker->TrackData(pAgent, agentOutputData);
+                pDataTracker->TrackAgentData(pAgent, agentOutputData);
                 linearAccum += agentOutputData.Velocity;
                 angularAccum += agentOutputData.RotationSpeed;
             }

@@ -1162,7 +1162,7 @@ void BGSConstructibleObject::SetMenuArt(BGSArtObject* apObj)
 namespace ns_BGSConstructibleObject_CanBeCreatedOnWorkbench {
 struct BGSKeywordForm {
     virtual void Slot0();
-    virtual bool Query(void* key, void* extra);
+    virtual bool HasKeyword(void* key, void* extra);
 };
 
 class TESFileArray;
@@ -1228,7 +1228,7 @@ bool TESCondition_IsTrue_TESObjectREFR(void** slot, void* a, void* b);
 bool BGSConstructibleObject_CanBeCreatedOnWorkbench(BGSConstructibleObject* self, TESFurniture* apBench, bool abCheckConditions) {
     bool bretval;
     if (apBench) {
-        bretval = apBench->source.Query(self->pBenchKeyword, 0);
+        bretval = apBench->source.HasKeyword(self->pBenchKeyword, 0);
         if (bretval && self->Conditions && abCheckConditions) {
             return TESCondition_IsTrue_TESObjectREFR(&self->Conditions, pPlayer_2, pPlayer_2);
         }

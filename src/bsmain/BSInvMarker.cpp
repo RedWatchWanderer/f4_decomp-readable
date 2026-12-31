@@ -136,7 +136,7 @@ void InvMarkerData::LoadBinary(NiStream& arStream)
 
 // @f4 0x141cfc810  bsmain/BSInvMarker.cpp:254
 namespace ns_InvMarkerData_SaveBinary {
-// Binary input stream; Read returns the number of bytes read.
+// Binary output stream; DoWrite returns the number of bytes written.
 class NiBinaryStream
 {
 public:
@@ -173,7 +173,7 @@ struct InvMarkerData
     void SaveBinary(NiStream& stream);
 };
 
-// Loads the record's fields from the stream (the three shorts first, then the value).
+// Saves the record's fields to the stream (the three shorts first, then the value).
 void InvMarkerData::SaveBinary(NiStream& arStream)
 {
     arStream.LoadBinary(usXRot);

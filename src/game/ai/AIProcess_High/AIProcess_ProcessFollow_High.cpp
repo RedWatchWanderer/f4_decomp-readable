@@ -347,7 +347,7 @@ class BSNavmeshInfoMap {
 public:
     virtual ~BSNavmeshInfoMap();
     virtual void unresolved_vfunc_1();
-    virtual BSNavmeshInfo* GetNavMeshInfo(unsigned int aiNavMeshID);
+    virtual BSNavmeshInfo* GetNavmeshInfo(unsigned int aiNavMeshID);
 };
 class NavMeshInfoMap {
 public:
@@ -777,7 +777,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                     bcrumb = true;
                     if (Actor_IsPathingComplete(apActor)) {
                         BSTSmartPointer<NavMesh> spnavMesh;
-                        BSNavmeshInfo* pcrumbInfo = TES_GetNavMeshInfoMap(tes_2)->infoMap.GetNavMeshInfo(pcrumb->uiNavMeshID);
+                        BSNavmeshInfo* pcrumbInfo = TES_GetNavMeshInfoMap(tes_2)->infoMap.GetNavmeshInfo(pcrumb->uiNavMeshID);
                         if (pcrumbInfo) {
                             BSNavmesh* pnav = pcrumbInfo->pNavMesh;
                             if (pnav) {

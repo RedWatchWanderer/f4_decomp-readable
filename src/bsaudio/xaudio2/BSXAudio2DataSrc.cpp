@@ -1225,7 +1225,7 @@ public:
     virtual void Unused08();
     virtual void Unused09();
     virtual void Unused0A();
-    virtual int Fetch(void* out, int flags);
+    virtual int DoWait(void* out, int flags);
 };
 
 struct BSXAudio2DataSrc {
@@ -1281,7 +1281,7 @@ void BSXAudio2StreamState::BSXAudio2StreamState_dtor()
         BSXAudio2DataSrc* source = rDataSrc;
         ContextSave context(0x30);
         uint32_t scratch;
-        int result = source->spAsyncStream->Fetch(&scratch, 0);
+        int result = source->spAsyncStream->DoWait(&scratch, 0);
         context.Restore();
         if (result == 0) {
             _InterlockedDecrement(&counters[slot]->refs);

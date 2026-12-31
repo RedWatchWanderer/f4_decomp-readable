@@ -50,7 +50,7 @@ public:
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
-    virtual unsigned int GetTypeID() const;
+    virtual unsigned int GetType() const;
     long refCount;
 };
 
@@ -136,7 +136,7 @@ bool BSPathing::BuildPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
     MemoryContext context;
     bool bResult = false;
     if (aspRequest.ptr && aspSolution.ptr) {
-        unsigned int uiTypeID = aspRequest.ptr->GetTypeID();
+        unsigned int uiTypeID = aspRequest.ptr->GetType();
         IPathBuilderFactoryBase* pBuilder = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase().Get(uiTypeID);
         if (pBuilder) {
             bResult = pBuilder->BuildPath(aspRequest, aspSolution);
@@ -1337,9 +1337,9 @@ class MovementMessageJump : public MovementMessage
 struct ITrianglePathSplitter
 {
     virtual ~ITrianglePathSplitter();
-    virtual bool SplitPath(const BSFastNavmeshTriLocation& arFrom, const BSFastNavmeshEdgeHandle& arLink,
+    virtual bool ShouldSplit(const BSFastNavmeshTriLocation& arFrom, const BSFastNavmeshEdgeHandle& arLink,
                            const BSFastNavmeshTriLocation& arTo, SplitData& arSplitData);
-    virtual bool SetupSegment(const Segment& arSegment, BSScrapArray<BSPathingNode>& arNodes,
+    virtual bool GetRayValidatorAndNodeGeneratorForSegment(const Segment& arSegment, BSScrapArray<BSPathingNode>& arNodes,
                               ISmoothingRayValidator*& aprValidator, IPathingNodeGenerator*& aprGenerator);
 };
 
@@ -1397,7 +1397,7 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
         SplitData splitData;
         const BSFastNavmeshEdgeHandle* links = arLinks.begin();
         const BSFastNavmeshTriLocation& from = arNodes.begin()[i];
-        if (!arPathSplitter.SplitPath(from, links[i], arNodes[i + 1], splitData))
+        if (!arPathSplitter.ShouldSplit(from, links[i], arNodes[i + 1], splitData))
         {
             Segments[currentSegment].AddNode(arNodes[i]);
             Segments[currentSegment].AddLink(arLinks[i]);
@@ -1423,7 +1423,7 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
         segmentNodes.Reserve(32);
         ISmoothingRayValidator* prayValidator = 0;
         IPathingNodeGenerator* pnodeGenerator = 0;
-        result = arPathSplitter.SetupSegment(segment, segmentNodes, prayValidator, pnodeGenerator);
+        result = arPathSplitter.GetRayValidatorAndNodeGeneratorForSegment(segment, segmentNodes, prayValidator, pnodeGenerator);
         if (result)
         {
             BSPathSmootherPOVSearch pathSmoother(arRequest, arBadNodes, Segments[segmentIndex].GetNodes(),

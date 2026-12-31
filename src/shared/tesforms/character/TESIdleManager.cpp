@@ -332,7 +332,7 @@ extern "C" TESForm* NiFormArray_GetFormAt(NiFormArray* array, unsigned index);
 // A form stored in an idle animation array.
 struct TESForm
 {
-	virtual void Release(int deleteForm) = 0;
+	virtual ~TESForm();
 };
 
 // An array of forms owned by an idle animation root.
@@ -425,7 +425,7 @@ void TESIdleManager::DestroyRootIdleArrayForms()
 			{
 				TESForm* form = NiFormArray_GetFormAt(&value->ActionAnimA, i);
 				if (form)
-					form->Release(1);
+					delete form;
 			}
 			for (unsigned j = 0; j < value->ActionAnimA.m_uiSize; ++j)
 				value->ActionAnimA.m_pBase[j] = nullptr;
@@ -436,7 +436,7 @@ void TESIdleManager::DestroyRootIdleArrayForms()
 			{
 				TESForm* form = NiFormArray_GetFormAt(&value->ActionAnimB, k);
 				if (form)
-					form->Release(1);
+					delete form;
 			}
 			for (unsigned m = 0; m < value->ActionAnimB.m_uiSize; ++m)
 				value->ActionAnimB.m_pBase[m] = nullptr;
@@ -781,7 +781,7 @@ public:
     virtual void vg147() throw();
     virtual void vg148() throw();
     virtual void vg149() throw();
-    virtual void GetBehaviorRootNameReplacement(const BSFixedString& arName) throw();  // 0x4b0
+    virtual bool GetBehaviorRootNameReplacement(const BSFixedString& arName) throw();  // 0x4b0
 
     char pad_1b[0xc0 - 0x1b - 0x8 + 0x8 - 0x8 + 0x0];
     OBJ_REFR data;                // 0xc0

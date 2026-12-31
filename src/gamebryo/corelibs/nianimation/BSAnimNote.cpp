@@ -12,7 +12,7 @@
 
 // @f4 0x141c47c80  gamebryo/corelibs/nianimation/BSAnimNote.cpp:66
 namespace ns_BSAnimNote_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -88,7 +88,7 @@ bool BSAnimNote_RegisterStreamables()
 
 // @f4 0x141c47d20  gamebryo/corelibs/nianimation/BSAnimNote.cpp:104
 namespace ns_BSAnimNote_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -392,7 +392,7 @@ bool RegisterStreamables(BSAnimNotes* notes, NiStream& arStream)
 
 // @f4 0x141c48030  gamebryo/corelibs/nianimation/BSAnimNote.cpp:276
 namespace ns_BSAnimNotes_SaveBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00();
@@ -401,7 +401,7 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t bytesDone;  // 08
 };
@@ -425,7 +425,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    output->bytesDone += output->DoWrite(&value, sizeof(T));
 }
 
 class NiObject;
@@ -466,7 +466,7 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 {
     NiObject_SaveBinary(notes, arStream);
     NiBinaryStream* output = arStream.output;
-    output->bytesDone += output->Write(&notes->noteCount, sizeof(notes->noteCount));
+    output->bytesDone += output->DoWrite(&notes->noteCount, sizeof(notes->noteCount));
     for (unsigned int ui = 0; ui < notes->noteCount; ++ui) {
         arStream.SaveLinkID(notes->NoteA[ui]);
     }

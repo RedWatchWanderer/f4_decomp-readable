@@ -4,8 +4,8 @@
 // @f4 0x141e69ce0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNTOperatorCpu.cpp:27
 // src: RTTI identifies hclBoneSpaceSkinPNTOperator; own target proves 768/512-byte strides and base destructor 0x141f80330.
 // Reference: FNV hkxattributeholder.cpp and local matched array helper. This target releases 768/512-byte-element arrays then calls its base destructor.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.bufFree(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 // src: target vtable hclBoneSpaceSkinPOperator; base destructor 0x141f80330 installs hclBoneSpaceSkinOperator vtable. Address suffix binds that external destructor.
 struct hclBoneSpaceSkinOperator_dtor_ {virtual ~hclBoneSpaceSkinOperator_dtor_();
 void* field8;

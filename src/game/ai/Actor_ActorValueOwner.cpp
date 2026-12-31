@@ -574,7 +574,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void InitializeData();
-    virtual void Apply(Target* target, float amount);
+    virtual void RestoreActorValue(Target* target, float amount);
 };
 
 struct Actor {
@@ -589,7 +589,7 @@ struct Actor {
 void Actor::Actor_HandleRestoreActorValue(Target* arInfo, float afSecondsElapsed) {
     float frate = Actor_GetRestoreActorValueRate(arInfo, afSecondsElapsed);
     if (frate > 0.0f) {
-        effect.Apply(arInfo, frate * afSecondsElapsed);
+        effect.RestoreActorValue(arInfo, frate * afSecondsElapsed);
     }
 }
 }   // namespace ns_Actor_HandleRestoreActorValue
@@ -2614,12 +2614,12 @@ class Unknown_Value;
 class Unknown_Values {
 public:
     virtual void Unk00();
-    virtual float GetFormComponentType(Unknown_Value* value);
+    virtual float GetActorValue(Unknown_Value* value);
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk28();
-    virtual void Unk30(int kind, Unknown_Value* value, float amount);
+    virtual void ModActorValue(int kind, Unknown_Value* value, float amount);
 };
 
 // The block at 0x418 of the actor; the class is not identified yet.
@@ -2956,11 +2956,11 @@ extern UnknownCopy* AttackInjuredAlt2_pForm;
 void AttackConditionModified(Actor* apActor, Unknown_Value* arInfo, bool abCrippleStatusChanged)
 {
     if (abCrippleStatusChanged && apActor) {
-        bool bcrippled = !(apActor->unk58.GetFormComponentType(arInfo) > 0.0f);
+        bool bcrippled = !(apActor->unk58.GetActorValue(arInfo) > 0.0f);
         if (apActor == TESObjectREFR_pPlayerRefr) {
             Unknown_Value* current = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
             Unknown_Value* target = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
-            apActor->unk58.Unk30(1, target, CombatFormulas_CalculateActorAimStability(apActor) - apActor->unk58.GetFormComponentType(current));
+            apActor->unk58.ModActorValue(1, target, CombatFormulas_CalculateActorAimStability(apActor) - apActor->unk58.GetActorValue(current));
             if (bcrippled && bPlayerUnequipAttackCondition_uValue_str && !apActor->pRace->IsFlag19Set()) {
                 ActorUtils_UnequipItems(apActor, arInfo);
             }
@@ -3328,7 +3328,7 @@ struct Actor
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void SetValue(void* owner, float value);
+    virtual void SetBaseActorValue(void* owner, float value);
 };
 
 struct SinkOwner
@@ -3347,12 +3347,12 @@ void SinkOwner::BrainConditionModified(bool abCrippleStatusChanged, float afNewV
         if (afNewValue > 0.0f)
         {
             void* owner = BSTSingletonImplicit_ActorValue_QInstance()->unk10;
-            sink.SetValue(owner, static_cast<float>(Actor_GetActorBaseAggression()));
+            sink.SetBaseActorValue(owner, static_cast<float>(Actor_GetActorBaseAggression()));
         }
         else
         {
             void* owner = BSTSingletonImplicit_ActorValue_QInstance()->unk10;
-            sink.SetValue(owner, real_40400000);
+            sink.SetBaseActorValue(owner, real_40400000);
         }
     }
 }

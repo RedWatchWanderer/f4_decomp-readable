@@ -196,7 +196,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual uint64_t Write(const void* data, uint64_t size);
+    virtual uint64_t DoWrite(const void* data, uint64_t size);
 
     uint64_t position;
 };
@@ -238,7 +238,7 @@ void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
     {
         uint8_t value = mode;
         OutputStream* stream = context->stream;
-        stream->position += stream->Write(&value, 1);
+        stream->position += stream->DoWrite(&value, 1);
     }
     context->SaveLinkID(child);
 }

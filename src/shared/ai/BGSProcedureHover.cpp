@@ -218,14 +218,14 @@ public:
     virtual void IsInSameSpaceAs();
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
-    virtual float GetOrientation() const;
-    virtual const NiPoint3 &GetLocationCoord() const;
-    virtual TESObjectCELL *GetParentCell() const;
+    virtual float GetAngle() const;
+    virtual const NiPoint3 &GetLocation() const;
+    virtual TESObjectCELL *GetCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual void GetOuterBoundRadius();
     virtual void GetRadius();
     virtual void IsMobile();
-    virtual bool GetPathingShouldOrientAtEnd() const;
+    virtual bool HasAngle() const;
     virtual void GetPreferSoftPathing();
     virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation();
@@ -333,12 +333,12 @@ void BGSProcedureHover::InitActorLocation(BGSProcessContext &arContext, BGSVisit
     if (rexecState->pLocation && rexecState->pLocation->IsValid()) {
         Actor *ractor = arContext.package->rProcessingActor;
         const IAIWorldLocation *loc = rexecState->pLocation;
-        NiPoint3 elevatedPos = loc->GetLocationCoord();
+        NiPoint3 elevatedPos = loc->GetLocation();
         elevatedPos.z += GetFloat(arContext, 1, 0.0f);
         ractor->SetLocationOnReference(elevatedPos);
-        TESObjectCELL *pintcell = loc->GetParentCell();
+        TESObjectCELL *pintcell = loc->GetCell();
         TESWorldSpace *pWorld = loc->GetWorldSpace();
-        float fHeading = loc->GetPathingShouldOrientAtEnd() ? loc->GetOrientation() : ractor->vtbl->GetHeading(ractor);
+        float fHeading = loc->HasAngle() ? loc->GetAngle() : ractor->vtbl->GetHeading(ractor);
         TaskQueueInterface_pInstance->QueueActorSetPosition(ractor, pintcell, elevatedPos, fHeading, false, false);
         ractor->StartFlight(FLY_STATE_HOVERING);
         TESObjectREFR::MoveRefToNewSpace(ractor, pintcell, pWorld);
@@ -602,7 +602,7 @@ BGSProcedureHoverExecState* BGSProcedureHoverExecState_ctor(BGSProcedureHoverExe
 // @f4 0x1406e5f90  shared/ai/BGSProcedureHover.cpp:596
 namespace ns_BGSProcedureHoverExecState_dtor {
 struct PathingRequest {
-    virtual void* Destroy(uint32_t flags) throw();
+    virtual ~PathingRequest();
     volatile long refCount;
     int pad;
 };
@@ -623,7 +623,7 @@ BGSProcedureHoverExecState::~BGSProcedureHoverExecState() throw() {
     BGSProcedureHoverExecState_RecycleChildren();
     PathingRequest* r = ref;
     if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
-        r->Destroy(1);
+        delete r;
 }
 }   // namespace ns_BGSProcedureHoverExecState_dtor
 
@@ -753,7 +753,7 @@ class IAIWorldLocation
 
 public:
     // src: reasoned name for the serialized location type identifier
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetTypeName() const;
     // src: PC_PDB_2019 0x140009460
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
@@ -787,7 +787,7 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
 
     if (bhasTargetLocation)
     {
-        apSaveGameBuffer->SaveString(pTargetLocation->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetLocation->GetTypeName().QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
 

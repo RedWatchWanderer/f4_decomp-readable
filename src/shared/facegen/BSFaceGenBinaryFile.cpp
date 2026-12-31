@@ -20,6 +20,7 @@
 #include "shared/OwnerStandIn.h"
 #include "types/FutBinaryFileC.h"
 #include "enums/FutErrorCodeE.h"
+#include "types/BSResource_Stream.h"
 
 // @f4 0x140669d20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -122,8 +123,7 @@ extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls*
             eax = _InterlockedCompareExchange(&rc->refCount, r8d, eax);
         } while (eax != edx);
         if ((r8d & 0xfffff000) == 0) {
-            void** vtbl = rc->vtbl;
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+            delete reinterpret_cast<BSResource::Stream*>(rc);
         }
     }
     return result;
@@ -241,7 +241,7 @@ class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke(int64_t) = 0;
+    virtual void Seek(int64_t) = 0;
 };
 
 uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
@@ -249,7 +249,7 @@ uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBegin
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
+        reinterpret_cast<DispatchInterface_13*>(value1)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }
     return 0;
@@ -698,7 +698,7 @@ extern char MemoryManager_Instance_cbuffer;
 }
 
 struct BSResourceNiBinaryStream {
-    virtual void Release(int) = 0;
+    virtual ~BSResourceNiBinaryStream();
 };
 
 class _iobuf;
@@ -721,7 +721,7 @@ struct BSResourceFaceGenBinaryFile {
 // src: RTTI vtable and type descriptor for BSResourceFaceGenBinaryFile in the executable
 BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile(int flags) {
     if (resource) {
-        resource->Release(1);
+        delete resource;
     }
     resource = nullptr;
     FutBinaryFileC_dtor(this);

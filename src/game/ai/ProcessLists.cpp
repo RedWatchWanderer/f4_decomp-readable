@@ -1287,7 +1287,7 @@ struct ActorState {
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual int GetState();
+    virtual int DoGetSitSleepState();
 };
 
 struct Record;
@@ -1651,7 +1651,7 @@ void ProcessLists::ProcessLists_Update3DAfterResting() {
                 Actor_InitializeChairBedQuickPosition(ref);
                 i = 0;
             } else if (ref->Get3D() && TESObjectREFR_IsCellAttached(ref) && !IsStateByteOne(BSTSingletonSDMBase_pinstanceS_ModelLoader, reinterpret_cast<const Record*>(ref)) &&
-                       ref->pCurrentProcess && ref->component.GetState() == 0) {
+                       ref->pCurrentProcess && ref->component.DoGetSitSleepState() == 0) {
                 AIProcess_InitActorAnimPose(ref->pCurrentProcess, ref);
             }
             ref->handleRef.DecRefHandle();
@@ -5631,7 +5631,7 @@ struct IMovementControllerNPCFunctor
 
 struct MovementControllerNPC
 {
-    virtual void Destroy(int flag);
+    virtual ~MovementControllerNPC();
     long refCount;
 };
 
@@ -5705,7 +5705,7 @@ void ProcessLists::ForEachMovementController(IMovementControllerNPCFunctor& arFu
             {
                 arFunctor.operator()(pPtr);
                 if (_InterlockedDecrement(&pPtr->refCount) == 0)
-                    pPtr->Destroy(1);
+                    delete pPtr;
             }
             HandleRefObject* ref = &spotherActor.object->handleRef;
             if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
@@ -6157,7 +6157,7 @@ public:
     virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation(); virtual void DoGetSprinting();
     virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState(); virtual void DoSetSitSleepState();
 
-    virtual int GetState();
+    virtual int DoGetSitSleepState();
 };
 
 class Actor : public ActorBaseVtbl {
@@ -6216,7 +6216,7 @@ void ProcessLists::CountFullyEnabledHighProcessActors()
             if (!actor->IsDisabled()
                 && !actor->IsDead(false)
                 && (actor->flags130 & 0x1E0000) != 0x60000
-                && actor->process.GetState() != 7
+                && actor->process.DoGetSitSleepState() != 7
                 && actor->IsHighProcess()
                 && actor->IsFullyEnabled())
             {
@@ -7307,7 +7307,6 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
     uint64_t r2;
     uint64_t t3;
     uint64_t t4;
-    int32_t interlockedDecrement;
     t0 = *(uint64_t*)(peffect);
     r2 = ((BSTempEffect *)t0)->GetType();
     if (((uint32_t)r2 == 4)) {
@@ -7323,10 +7322,7 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
                 DeferredDeleter_Add_BSTempEffect((uint8_t*)&h20);
                 t4 = h20;
                 if ((t4 != (uint64_t)0)) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
-                    if ((interlockedDecrement == 0)) {
-                        ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))();
-                    }
+                    ((NiRefObject *)t4)->DecRefCount();
                 }
                 *(uint8_t*)((uint8_t*)(uint8_t*)abRemove) = (uint8_t)0x1;
             }
@@ -7371,7 +7367,7 @@ namespace ns_CheckCanComment {
 struct NiRefObject
 {
     virtual void Slot00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -7413,7 +7409,7 @@ struct ActorState
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual int GetKind();
+    virtual int DoGetSitSleepState();
 };
 
 struct Actor
@@ -7826,7 +7822,7 @@ bool CheckCanComment(void* ahHandle)
     Actor* object = spact;
     bool result;
     if (object && object->pCurrentProcess && !object->IsDead(0) && !object->IsInCombat() && !Actor_GetCommandState(object)
-        && object->kind.GetKind() != 7 && Actor_RequestDetectionLevel(object, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0
+        && object->kind.DoGetSitSleepState() != 7 && Actor_RequestDetectionLevel(object, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0
         && !(bool)((object->m_uFlags >> 26) & 1) && !object->IsTalking() && !HasOptionalByteAt10Offset570(object->pCurrentProcess)
         && !Actor_ShouldSkipFallOutBehavior(object, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) && (bool)((object->uiFlags >> 13) & 1))
         result = true;
@@ -7836,7 +7832,7 @@ bool CheckCanComment(void* ahHandle)
     {
         NiRefObject* part = &object->part;
         if (((uint32_t)_InterlockedExchangeAdd((long*)&part->m_uiRefCount, -1) - 1 & 0x3ff) == 0)
-            part->Destroy();
+            part->DeleteThis();
     }
     return result;
 }
@@ -10921,7 +10917,7 @@ struct ProcessLists {
 };
 struct GetActorsFilter {
   virtual ~GetActorsFilter();
-  virtual bool accepts(Actor *) const throw();
+  virtual bool IsValid(Actor *) const throw();
 };
 struct CollectedActors;
 struct RetainedActor {
@@ -10935,7 +10931,7 @@ struct ActorSearch {
   const GetActorsFilter *predicate;
   void consider(Actor *const &actor) const throw() {
     Actor *tested = actor;
-    if (predicate->accepts(tested)) {
+    if (predicate->IsValid(tested)) {
       RetainedActor owned;
       if (tested)
         _InterlockedIncrement(&tested->references);
@@ -10953,7 +10949,7 @@ void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter
     if (current) {
       float distance = (current->position - NiPoint3A(center)).lengthSquared();
       if (!(distance >= radius * radius) &&
-          aVisitor.predicate->accepts(current)) {
+          aVisitor.predicate->IsValid(current)) {
         _InterlockedIncrement(&current->references);
         RetainedActor selected;
         current = resolved;
@@ -14613,7 +14609,7 @@ Actor*ActorProcessData::Process(unsigned int auiArg1)
 namespace ns_ProcessListJobs_MFJobData_Process {
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 DeleteThis();
+    virtual __int64 s1();
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(__int64, __int64);
@@ -14675,7 +14671,7 @@ __int64 ProcessListJobs_MFJobData_Process(__int64 self)
         t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
         if (t11 == (unsigned int)0) {
             v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
+            v1029 = (__int64)((NiRefObject*)(v1051))->s1();
         }
     }
     return (__int64)(v1029);

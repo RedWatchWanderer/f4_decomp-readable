@@ -10440,7 +10440,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void filterBodyPairs();
-    virtual bool Check(int mode, bool flag, const Info* a, const Info* b);
+    virtual bool isCollisionEnabled(int mode, bool flag, const Info* a, const Info* b);
 };
 
 struct Body
@@ -10473,7 +10473,7 @@ void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* queryCo
     {
         Info infoA(query->key, *queryShapeInfo, query->shape);
         Info infoB(*targetShapeFilterData, *targetShapeInfo, targetShape);
-        if (!query->filter->Check(2, !queryAndTargetSwapped, &infoA, &infoB))
+        if (!query->filter->isCollisionEnabled(2, !queryAndTargetSwapped, &infoA, &infoB))
             return;
     }
     int typeA = queryContext->typeIndex[(int)query->shape->GetType()];
@@ -12952,7 +12952,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -12993,7 +12993,7 @@ hkArray<T, A>::~hkArray()
 	if (m_capacityAndFlags >= 0)
 	{
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	}
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;

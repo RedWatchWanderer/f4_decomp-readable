@@ -1409,7 +1409,7 @@ public:
   virtual ~RefrInteraction();
   virtual void QueuedSync();
   virtual void GetTargetActorHandle();
-  virtual int GetType() const;
+  virtual int QInteractMethod() const;
   long refCount;
 };
 struct InteractionPtr {
@@ -1515,7 +1515,7 @@ bool PlayerCharacter::CanFastTravel(unsigned auiMarkerID,
   } else {
     if (passenger) {
       InteractionPtr spint;
-      if (TESObjectREFR_GetInteraction(this, &spint) && spint.pObject->GetType() == 1) {
+      if (TESObjectREFR_GetInteraction(this, &spint) && spint.pObject->QInteractMethod() == 1) {
         NiPointer<Actor> spmount;
         if (RefrInteraction_GetTargetAsActor(spint.pObject, &spmount) &&
             !spmount->keywords.HasKeyword(PassengerMountCanFastTravel_DO_pForm, 0)) {

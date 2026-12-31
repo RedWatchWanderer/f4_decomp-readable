@@ -357,7 +357,7 @@ struct InputEvent
 {
     virtual ~InputEvent();
     virtual bool HasUserEvent() const;
-    virtual const FixedString& QUserEvent() const;
+    virtual const FixedString& GetUserEvent() const;
 };
 
 struct InputHandler;
@@ -395,7 +395,7 @@ bool WorkbenchMenuBase_ShouldHandleEvent(WorkbenchMenuBase* menu, InputEvent* ap
     if (!menu->inputBlocked && !menu->inputSuspended)
     {
         const FixedString& rightStick = UserEvents_QRightStick();
-        const FixedString& userEvent = apEvent->QUserEvent();
+        const FixedString& userEvent = apEvent->GetUserEvent();
         if (userEvent.text == rightStick.text ||
             IMenu_ShouldHandleEvent(menu, apEvent) ||
             menu->inputHandler.CanProcess(apEvent))

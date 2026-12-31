@@ -331,7 +331,7 @@ struct IMovementPathManagerDataTracker
 {
     virtual void Track0();
     virtual void Track1();
-    virtual void SetRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual void TrackPathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 class MovementArbiter
@@ -395,7 +395,7 @@ void MovementPathManagerArbiter::ClearGoal()
 
     ClearPath(false);
     spRequest.Reset();
-    pDataTracker->SetRequest(spRequest);
+    pDataTracker->TrackPathingRequest(spRequest);
 }
 }   // namespace ns_MovementPathManagerArbiter_ClearGoal
 
@@ -812,7 +812,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual IMovementQueryPathFollowing* QueryInterface(const MovementInterfaceID& arID);
+    virtual IMovementQueryPathFollowing* GetInterface(const MovementInterfaceID& arID);
 };
 
 struct MovementPathManagerUpdateData {
@@ -862,7 +862,7 @@ void MovementPathManagerArbiter::Update(const MovementPathManagerUpdateData& arU
         UpdateBuildingPath(arUpdateData);
     if (eState == STATE_PROCESSING) {
         if (pRegisterInterface) {
-            IMovementQueryPathFollowing* pathingState = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+            IMovementQueryPathFollowing* pathingState = pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
             if (pathingState) {
                 if (pathingState->IsPathComplete())
                     CompletePath();

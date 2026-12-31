@@ -469,7 +469,7 @@ public:
     virtual void UnknownVirtual448();
     virtual void UnknownVirtual450();
     virtual void UnknownVirtual458();
-    virtual void* Get3D();                                     // 0x460
+    virtual void* QProcess();                                     // 0x460
     virtual void UnknownVirtual468();
     virtual void UnknownVirtual470();
     virtual void UnknownVirtual478();
@@ -1984,7 +1984,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 BSAutoWriteLock lock(ExtraRWLock);
                 ExtraData.UnlinkExtra(poldLimbs->cEtype);
             } else if (apLoadGameBuffer->QHadDismemberedLimbs()) {
-                if (pactor->Get3D())
+                if (pactor->QProcess())
                     pactor->ClearDismemberedLimbs();
             }
             ExtraDismemberedLimbs* const plimbs = new ExtraDismemberedLimbs();
@@ -2063,7 +2063,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             unsigned iactorBaseChangeFlags = 0;
             apLoadGameBuffer->LoadData(&iactorBaseChangeFlags);
             const bool btemplatechanged = memcmp(pcurrentTemplateA, ptemplateA, sizeof(pcurrentTemplateA)) != 0;
-            if ((pactor && pactor->Get3D() && btemplatechanged) || !pSaveLoadGame->QFlag1())
+            if ((pactor && pactor->QProcess() && btemplatechanged) || !pSaveLoadGame->QFlag1())
                 pactor->SetObjectChanged(0, true);
             TESActorBase* ptempData = nullptr;
             bool bdeleteBase = false;

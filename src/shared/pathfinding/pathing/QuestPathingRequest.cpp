@@ -274,7 +274,7 @@ public:
     virtual void QValid();
     virtual void QAttached();
     virtual void QLoaded();
-    virtual bool CanPathTo(BSPathingCellPtr const&);
+    virtual bool IsInSameSpace(BSPathingCellPtr const&);
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -301,7 +301,7 @@ bool QuestPathingRequestBuilder::BuildPathInternal(
 
     if (aUseStraightLinePath) {
         if (arPathingStart.GetCell().pPtr != 0 && arPathingEnd.GetCell().pPtr != 0) {
-            if (arPathingStart.GetCell().pPtr->CanPathTo(arPathingEnd.GetCell())) {
+            if (arPathingStart.GetCell().pPtr->IsInSameSpace(arPathingEnd.GetCell())) {
                 return Pathing_BuildLowStraightLinePath(
                     BSTSingletonSDMBase_pinstanceS_Pathing, arPathingStart, arPathingEnd, &arspRequest.pPtr->teleportPath);
             }

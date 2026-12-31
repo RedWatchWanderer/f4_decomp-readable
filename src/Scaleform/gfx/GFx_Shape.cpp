@@ -1,7 +1,9 @@
 // Functions of Scaleform/gfx/GFx_Shape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "types/Scaleform_GFx_ShapeBaseCharacterDef.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1421e3390  Scaleform/gfx/GFx_Shape.cpp:29
 struct Object;
@@ -350,14 +352,14 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
         *(uint32_t *)(this_00 + 0x98) = 0;
     }
     w_this_01.v = Scaleform_Render_ContextImpl_Context_createEntryHelper(context,this_00);
-    v3 = (*(char (**)(uint8_t *))(*(int64_t *)self + 0x70))(self);
+    v3 = ((::Scaleform::GFx::ShapeBaseCharacterDef *)self)->NeedsResolving();
     if (v3 != '\0') {
         Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider (*(uint8_t **)(defImpl + 0x38), (uint8_t *)&w_home_8.v, *(uint8_t **)(self + 0x20));
         if (w_home_8.v == (uint8_t *)0x0) {
             v4 = (int64_t *)(*(uint64_t (**)(uint8_t *, int64_t *, int64_t))(*(int64_t *)self + 0x68))(self,&w_home_10.v,*(int64_t *)(defImpl + 0x38) + 0x30);
             v2 = *v4;
             if (v2 != 0) {
-                (*(void (**)(int64_t))(*(int64_t *)(v2 + 0x10) + 8))(v2 + 0x10);
+                ((::Scaleform::Render::MeshProvider *)(v2 + 0x10))->AddRef();
             }
             if (w_home_8.v != (uint8_t *)0x0) {
                 (*(void (**)(uint8_t *))(*(int64_t *)(w_home_8.v + 0x10) + 0x10))(w_home_8.v + 0x10);

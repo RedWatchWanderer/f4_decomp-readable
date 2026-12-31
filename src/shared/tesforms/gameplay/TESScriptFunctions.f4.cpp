@@ -2131,7 +2131,7 @@ public:
     virtual void VirtualSlot094();
     virtual void VirtualSlot095();
     virtual void VirtualSlot096();
-    virtual void StopCurrentDialogue(bool abForce);
+    virtual void VirtualSlot097(bool abForce);
     virtual void VirtualSlot098();
     virtual void VirtualSlot099();
     virtual void VirtualSlot100();
@@ -2226,7 +2226,7 @@ public:
     virtual void VirtualSlot189();
     virtual void VirtualSlot190();
     virtual void VirtualSlot191();
-    virtual bool IsDead(bool abCheck);
+    virtual bool VirtualSlot192(bool abCheck);
     uint32_t QRefCount() const { return uiRefCount & 0x3ff; }
     void TESObjectREFR_SetSayToTopic(TESTopic* apTopic);
     void SetSayToTopic(TESTopic* apTopic) { TESObjectREFR_SetSayToTopic(apTopic); }
@@ -2325,8 +2325,8 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
 
     if (ptopic) {
         if (pactor && ptarget) {
-            pactor->StopCurrentDialogue(false);
-            if (pactor->currentProcess && !pactor->IsDead(true) && ptarget->currentProcess) {
+            pactor->VirtualSlot097(false);
+            if (pactor->currentProcess && !pactor->VirtualSlot192(true) && ptarget->currentProcess) {
                 pactor->currentProcess->ClearLipAnim(pactor);
                 pactor->currentProcess->ClearGreetingInfoData();
                 if (pactor->GetCurrentProcessType() == 0) {
@@ -3155,7 +3155,7 @@ public:
     virtual void RefrSlot010();
     virtual void RefrSlot011();
     virtual void RefrSlot012();
-    virtual void AddChange(uint32_t auiFlag);
+    virtual bool AddChange(uint32_t auiFlag);
     virtual void RefrSlot014();
     virtual void RefrSlot015();
     virtual void RefrSlot016();

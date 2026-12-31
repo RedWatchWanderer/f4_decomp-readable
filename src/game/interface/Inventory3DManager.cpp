@@ -71,6 +71,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "types/nsInventory3DManager_NewInventoryMenuItemLoadTask.h"
 
 // @f4 0x141289b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -196,7 +197,7 @@ class TESBoundObject
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~TESBoundObject();
 	char pad08[0x8];
 	unsigned int iFormFlags;
 };
@@ -222,7 +223,7 @@ void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 	{
 	if (((unsigned char)(v0->iFormFlags >> 0xe) & 1))
 	{
-	v0->V0(1);
+	delete v0;
 	}
 	}
 	NiAVObject* p102 = apThis->spModel;
@@ -512,7 +513,7 @@ void Inventory3DManager_dtor(uint8_t *self)
     if (v4 != (uint64_t *)0x0) {
         v2 = (int *)(v4 + 6);
         if (_InterlockedDecrement((long *)&*v2) == 0) {
-            (*(void (**)(uint64_t *, uint64_t))*v4)(v4,1);
+            delete (nsInventory3DManager::NewInventoryMenuItemLoadTask *)v4;
         }
     }
     if (*(int64_t *)&((fields::Inventory3DManager *)self)->LoadedModelsA_pBuffer != 0) {
@@ -3425,7 +3426,7 @@ public:
     virtual void Unused28();
     virtual void Unused30();
     virtual void Unused38();
-    virtual const char* GetModelName();  // 40
+    virtual const char* GetFullName();  // 40
 };
 
 class TESForm {
@@ -3475,7 +3476,7 @@ struct QueueFirstPersonModel {
 
 int QueueFirstPersonModel::Inventory3DManager_lambda_69226b11_operator_call(TESForm* arMod) {
     {
-        const char* name = arMod->modelSource.GetModelName();
+        const char* name = arMod->modelSource.GetFullName();
         ModelNameString modelName;
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&modelName, name, *name == 0 ? 0 : strlen(name));
         uint64_t hash = HashModelName(modelName.Data(), modelName.size);

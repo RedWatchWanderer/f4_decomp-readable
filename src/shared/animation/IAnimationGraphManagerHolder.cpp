@@ -28,6 +28,7 @@
 #include "types/BSAnimationGraphChannel.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "types/BSAnimationGraphManager.h"
 
 // @f4 0x14081cd10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
@@ -138,7 +139,7 @@ struct IAnimationStreamWrite
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(bool* flag);
+    virtual bool WriteImpl(bool* flag);
 };
 
 void BSAnimationGraphManager_Save(BSAnimationGraphManager* object, IAnimationStreamWrite* target, uint8_t flag);
@@ -152,14 +153,14 @@ bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(IAnimationGraphManag
     if (spmanager != 0)
     {
         bool setFlag = true;
-        arWriteTo.unk38(&setFlag);
+        arWriteTo.WriteImpl(&setFlag);
         BSAnimationGraphManager_Save(spmanager, &arWriteTo, abSaveClipInfo);
         result = true;
     }
     else
     {
         bool setFlag = false;
-        arWriteTo.unk38(&setFlag);
+        arWriteTo.WriteImpl(&setFlag);
     }
 
     BSAnimationGraphManager* ref = spmanager;
@@ -182,7 +183,7 @@ public:
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual void WriteImpl(const bool& abValue);   // 0x38
+    virtual bool WriteImpl(const bool& abValue);   // 0x38
 };
 
 class BSAnimationGraphManager
@@ -303,7 +304,7 @@ struct IAnimationStreamRead {
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
-    virtual void ReadImpl(bool* flag) = 0;
+    virtual bool ReadImpl(bool* flag) = 0;
 };
 
 struct Functor {
@@ -397,7 +398,7 @@ struct IAnimationStreamRead {
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
-    virtual void ReadImpl(bool* flag) = 0;
+    virtual bool ReadImpl(bool* flag) = 0;
 };
 
 struct BSAnimationGraphManager {
@@ -523,7 +524,7 @@ bool IAnimationGraphManagerHolder::RevertAnimationGraphManager(const bool abPerf
     BSAnimationGraphManager* p = spmanager.get();
     if (p) {
         if (_InterlockedDecrement(&p->refCount_) == 0)
-            (*((void(__fastcall***)(BSAnimationGraphManager*, unsigned int))p))[0](p, 1);
+            delete (::BSAnimationGraphManager *)p;
     }
     return bResult;
 }
@@ -1005,7 +1006,7 @@ extern "C" __declspec(thread) int32_t etMemContextS;
 class BSAnimationGraphManager
 {
 public:
-    virtual void DeleteThis(uint32_t uiFlags);  // 0x00
+    virtual ~BSAnimationGraphManager();  // 0x00
     uint32_t uiRefCount;                      // 0x08
 };
 
@@ -1035,7 +1036,7 @@ extern "C" bool BSAnimationGraphManager_SetTargets(void* pResult, void* pArg, bo
 inline void ReleaseResult(BSAnimationGraphManager* pResult)
 {
     if (pResult != NULL && _InterlockedDecrement((long*)&pResult->uiRefCount) == 0)
-        pResult->DeleteThis(1);
+        delete pResult;
 }
 
 // Collects the result and runs the handler under the thread flag.  src: reasoned name
@@ -1059,7 +1060,7 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimat
 // @f4 0x14081ddc0  shared/animation/IAnimationGraphManagerHolder.cpp:320
 struct RefCountedHandle
 {
-    virtual void unk00(int flags);
+    virtual ~RefCountedHandle();
     long refCount;
 };
 
@@ -1069,8 +1070,8 @@ struct DataSource
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(RefCountedHandle** out);
-    virtual bool unk28(RefCountedHandle** out);
+    virtual bool GetAnimationGraphManagerImpl(RefCountedHandle** out);
+    virtual bool SetAnimationGraphManagerImpl(RefCountedHandle** out);
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
@@ -1078,13 +1079,13 @@ struct DataSource
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(RefCountedHandle** first, RefCountedHandle** second);
+    virtual void PostChangeAnimationManager(RefCountedHandle** first, RefCountedHandle** second);
 };
 
 static inline void ReleaseHandle(RefCountedHandle* handle)
 {
     if (handle && _InterlockedDecrement(&handle->refCount) == 0)
-        handle->unk00(1);
+        delete handle;
 }
 
 void IAnimationGraphManagerHolder_ClearAnimationGraphManager(DataSource* source)
@@ -1094,10 +1095,10 @@ void IAnimationGraphManagerHolder_ClearAnimationGraphManager(DataSource* source)
     second = 0;
     first = 0;
 
-    source->unk20(&first);
+    source->GetAnimationGraphManagerImpl(&first);
 
-    if (source->unk28(&second) && second != first)
-        source->unk68(&second, &first);
+    if (source->SetAnimationGraphManagerImpl(&second) && second != first)
+        source->PostChangeAnimationManager(&second, &first);
 
     ReleaseHandle(first);
     ReleaseHandle(second);
@@ -1863,7 +1864,7 @@ public:
     virtual void PopulateGraphNodesToTarget();
     virtual void ConstructAnimationGraph();
     virtual void Begin();
-    virtual void SetupAnimEventSinks(void* arg);
+    virtual bool SetupAnimEventSinks(void* arg);
 };
 
 struct Wrapper

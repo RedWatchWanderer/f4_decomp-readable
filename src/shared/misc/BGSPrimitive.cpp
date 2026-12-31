@@ -648,10 +648,7 @@ extern "C" void BSPortal_dtor(BSPortal* self)
 {
     RefCounted* ref = self->spSharedGeometry;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(ref);
-        }
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

@@ -53,7 +53,7 @@ struct ASVM {
 };
 struct MovieRoot {
     virtual void unk00(); virtual void unk08(); virtual void unk10();
-    virtual void unk18(); virtual void refresh();
+    virtual void unk18(); virtual bool CheckAvm();
     uint8_t padding08[0x40];
     ASVM* info;
     uint8_t unk50[0x208];
@@ -123,10 +123,10 @@ void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool byTimeline)
     }
 
     if (Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible(owner)) {
-        owner->context->session->refresh();
+        owner->context->session->CheckAvm();
         MovieRoot* active = owner->context->session;
         if (active->info->flagA8 == 0) {
-            active->refresh();
+            active->CheckAvm();
             LocalObject* evt;
             Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(active->info->handler, &evt, &active->arg260, false, false);
             owner->PropagateEvent(evt, !useFlag);
@@ -3148,7 +3148,7 @@ struct ShapeBaseCharacterDef
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual bool unk30(void* arg, uint8_t flag, void* owner);
+    virtual bool DefPointTestLocal(void* arg, uint8_t flag, void* owner);
 };
 
 struct ShapeObject
@@ -3168,7 +3168,7 @@ bool Scaleform_GFx_AS3_ShapeObject_PointTestLocal(ShapeObject* self, void* arg, 
         if (Scaleform_GFx_DrawingContext_DefPointTestLocal(object, arg, flag & 1, self))
             return true;
     }
-    return self->pDef->unk30(arg, flag & 1, self);
+    return self->pDef->DefPointTestLocal(arg, flag & 1, self);
 }
 
 // @f4 0x1420be670  Scaleform/kernel/sf_array.h:531
@@ -9407,7 +9407,7 @@ struct Traits
     virtual void* unk08();
     virtual void* unk10();
     virtual void* unk18();
-    virtual void* unk20(void** out);
+    virtual void* GetName(void** out);
     uint8_t unk08Data[0xc0];
     void* unkC8;
 };
@@ -9439,7 +9439,7 @@ void Scaleform_GFx_AS3_VM_RegisterClassTraits_AS3_All(void* unused, SourceObj* s
     void* nested = holder->unkC8;
     void* local;
     RefObject* output;
-    void* result = holder->unk20((void**)&output);
+    void* result = holder->GetName((void**)&output);
     local = source;
     Scaleform_GFx_AS3_MultinameHash_Add(&target->unk30, result, nested, &local);
     releaseObject(output);

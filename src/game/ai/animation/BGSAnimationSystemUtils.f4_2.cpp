@@ -63,7 +63,7 @@ template <class T> struct BSScrapArray { void* a; void* b; uint32_t c; };
 typedef BSTSmallArrayLocal<SubgraphHandle> SubgraphHandleArray;
 
 struct BSAnimationGraphManager {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~BSAnimationGraphManager();
     uint32_t refCount;
 };
 
@@ -73,7 +73,7 @@ struct SpGraphManager {
     ~SpGraphManager() {
         BSAnimationGraphManager* obj = p;
         if (obj && _InterlockedDecrement((long*)&obj->refCount) == 0)
-            obj->DeleteThis(1);
+            delete obj;
     }
 };
 

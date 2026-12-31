@@ -18,6 +18,8 @@
 #include "shared/RefCounted.h"
 #include "shared/ASStringNode.h"
 #include "shared/RefPtr.h"
+#include "types/Scaleform_GFx_AS3_InstanceTraits_Traits.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x142050370  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
@@ -765,7 +767,7 @@ namespace ns_Scaleform_ConstructAlt_TreeShape_NodeData {
 struct MeshProvider_RCImpl
 {
     virtual void Unknown0();  // +0x00
-    virtual void IncRef();    // +0x08
+    virtual void AddRef();    // +0x08
 };
 
 // The payload reached through the source's pointer.  src: reasoned name
@@ -795,7 +797,7 @@ Self* Self_Copy(Self* p, const Self* source)
         Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(p, source);
         p->vtable = Scaleform_Render_TreeShape_NodeData_vftable;
         if (source->payload)
-            source->payload->object.IncRef();
+            source->payload->object.AddRef();
         p->payload = source->payload;
         p->count = source->count;
         return p;
@@ -2805,7 +2807,7 @@ struct Mid {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void* GetThing(Counted** out);
+    virtual void* GetName(Counted** out);
     char pad[0xc8 - 8];
     void* field_c8;
 };
@@ -2849,7 +2851,7 @@ Out* VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Number(Out* out, Arg* p)
     Mid* mid = p->mid;
     void* fld = mid->field_c8;
     Counted* tmp;
-    void* r = mid->GetThing(&tmp);
+    void* r = mid->GetName(&tmp);
     Scaleform_GFx_AS3_MultinameHash_Add(s->table, r, fld, Wrap(p));
     Counted* t = tmp;
     if (--t->refCount == 0)
@@ -2880,7 +2882,7 @@ struct HandleProvider {
     virtual void unused1() = 0;
     virtual void unused2() = 0;
     virtual void unused3() = 0;
-    virtual void* acquire(RefCounted** out) = 0;
+    virtual void* GetName(RefCounted** out) = 0;
 
     char reserved[0xc0];
     void* sibling;
@@ -2910,7 +2912,7 @@ Owner** Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_String(Self* self, Owner*
     void* sibling = provider->sibling;
     Owner* slot;
     RefCounted* ref;
-    void* context = provider->acquire(&ref);
+    void* context = provider->GetName(&ref);
     slot = p;
     Scaleform_GFx_AS3_MultinameHash_Add(&node->entry, context, sibling, &slot);
     RefCounted* doomed = ref;
@@ -13982,9 +13984,7 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor(Anonimous* self
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable;
     Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub* sub = *(Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub**)(vm->unk1d8 + 0xc8);
     if (sub->unk88 == 0) {
-        void** vtable = *(void***)sub;
-        typedef void (*FUN_VTBL)(void*);
-        ((FUN_VTBL)vtable[0x50 / 8])(sub);
+        ((Scaleform::GFx::AS3::InstanceTraits::Traits *)sub)->InitOnDemand();
     }
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr((uint8_t*)self + 0x88, (void*)sub->unk88);
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Anonimous_vftable;
@@ -16572,7 +16572,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(Object4*);
+    virtual void Free(Object4*);
 };
 
 struct Object6
@@ -16625,7 +16625,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_net_URLRequest(LoadQueueEntry* ap
     Object4* sub = (Object4*)(((unsigned __int64)tmp.m0) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     apArg1->m0 = Scaleform_GFx_AS3_LoadQueueEntry_vftable;
     Object6* sub2 = (Object6*)&apArg1->m28;
@@ -16710,7 +16710,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(Object4*);
+    virtual void Free(Object4*);
 };
 
 struct Object6
@@ -16762,7 +16762,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_URLLoader(LoadQueueEntry* apArg1, vo
     Object4* sub = (Object4*)(((unsigned __int64)tmp.m0) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(sub);
+        Scaleform_Memory_pGlobalHeap->Free(sub);
     }
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_LoadQueueEntry_vftable;
     apArg1->mLoader = 0;
@@ -17457,8 +17457,7 @@ extern "C" NodeData* Scaleform_Render_TreeShape_NodeData_ctor_AS3_All(NodeData* 
     self->vtable = &Scaleform_Render_TreeShape_NodeData_vftable;
     void* p = src->pMeshProvider;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(static_cast<uint8_t*>(p) + 0x10);
-        reinterpret_cast<void(*)(void*)>(vt[1])(static_cast<uint8_t*>(p) + 0x10);
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(static_cast<uint8_t*>(p) + 0x10)->AddRef();
     }
     self->pMeshProvider = src->pMeshProvider;
     self->MorphRatio = src->MorphRatio;
@@ -17834,7 +17833,7 @@ public:
 	virtual void V7();
 	virtual void V8();
 	virtual void V9();
-	virtual void V10();
+	virtual void InitOnDemand();
 	char pad08[0x80];
 	unsigned __int64 u88;
 };
@@ -17850,7 +17849,7 @@ Prototype* Scaleform_GFx_AS3_InstanceTraits_Prototype_ctor_AS3_All(Prototype* ap
 	Traits* pc82 = vm->p1d8->pc8;
 	if (!pc82->u88)
 	{
-	pc82->V10();
+	pc82->InitOnDemand();
 	}
 	Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apThis->pConstructor, pc82->u88);
 	return apThis;

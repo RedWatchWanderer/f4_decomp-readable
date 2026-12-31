@@ -101,7 +101,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual bool ReadBool(bool& abValue);
+    virtual bool ReadImpl(bool& abValue);
 };
 
 class IAnimationStreamRead : public IAnimationStreamReadBase_AnimationStreamLoadGame_dtor {
@@ -119,7 +119,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual bool ReadBool(bool& abValue);
+    virtual bool ReadImpl(bool& abValue);
 
     BGSLoadFormBuffer* pBuffer;
 };
@@ -531,11 +531,11 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
         LoadBipedObjectsFunctor loadObjectsFunctor(loadStream);
         BipedPointer spbiped3rd(GetBiped(false));
         bool bshouldload3rd = true;
-        static_cast<IAnimationStreamRead&>(loadStream).ReadBool(bshouldload3rd);
+        static_cast<IAnimationStreamRead&>(loadStream).ReadImpl(bshouldload3rd);
         if (bshouldload3rd && spbiped3rd)
             spbiped3rd->ForEachBipedObject(loadObjectsFunctor);
         bool bshouldLoad1st = false;
-        static_cast<IAnimationStreamRead&>(loadStream).ReadBool(bshouldLoad1st);
+        static_cast<IAnimationStreamRead&>(loadStream).ReadImpl(bshouldLoad1st);
         BipedPointer spbiped1st(GetBiped(true));
         if (bshouldLoad1st && spbiped1st && spbiped1st != spbiped3rd)
             spbiped1st->ForEachBipedObject(loadObjectsFunctor);

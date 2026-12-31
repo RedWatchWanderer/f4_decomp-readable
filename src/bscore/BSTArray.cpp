@@ -41,7 +41,7 @@ class Arg1
 {
 
 public:
-	virtual unsigned char Allocate(unsigned int, unsigned int);
+	virtual bool Allocate(unsigned int, unsigned int);
 };
 
 unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize)
@@ -58,12 +58,12 @@ unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int a
 class DispatchInterface_60 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Reallocate(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
+    virtual bool Reallocate(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
 };
 class DispatchInterface_38 {
 public:
 
-    virtual uint64_t Allocate(uint32_t, uint32_t) = 0;
+    virtual bool Allocate(uint32_t, uint32_t) = 0;
 };
 
 uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32_t auiAllocSize, uint32_t auiElemSize)

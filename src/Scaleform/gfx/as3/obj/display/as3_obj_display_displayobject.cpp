@@ -12234,7 +12234,7 @@ struct Traits
     virtual void unk40() = 0;
     virtual void unk48() = 0;
     virtual void unk50() = 0;
-    virtual bool unk58(void* item, LocalData* local) = 0;
+    virtual bool Coerce(void* item, LocalData* local) = 0;
 };
 
 struct VM
@@ -12315,7 +12315,7 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_Object(VM* vm, uin
     local.unk08 = 0;
 
     Value* item = &argv[n];
-    if (lookup->unk58(item, &local))
+    if (lookup->Coerce(item, &local))
         *out = local.result;
 
     int flags = local.flags;
@@ -12873,7 +12873,7 @@ struct Traits {
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual bool unk58(void* arg, ResultHolder* result);
+    virtual bool Coerce(void* arg, ResultHolder* result);
 };
 
 struct Owner {
@@ -12889,7 +12889,7 @@ Owner* Scaleform_GFx_AS3_Impl_Coerce_ctor_Object(Owner* owner, Owner* vm, uint64
     r.flags = 0;
     r.value = 0;
 
-    if (vm->provider->unk58(from, &r))
+    if (vm->provider->Coerce(from, &r))
         *to = r.unk10;
 
     uint32_t flags = r.flags;

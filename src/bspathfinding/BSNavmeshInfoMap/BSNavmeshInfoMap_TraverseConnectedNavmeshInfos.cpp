@@ -120,12 +120,12 @@ public:
     virtual void IsOpening();
     virtual void IsClosing();
     virtual void GetThisSideDoorLoc();
-    virtual bool GetOtherSideDoorLoc(BSPathingLocation& arLocation) const;
+    virtual bool GetLocation(BSPathingLocation& arLocation) const;
     virtual void GetThisSideHeading();
     virtual void GetOtherSideHeading();
     virtual void GetApproachDistance();
     virtual void GetAdditionalPathingCost();
-    virtual bool GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& arspDoor) const;
+    virtual bool GetMatchingDoor(BSTSmartPointer<BSPathingDoor>& arspDoor) const;
     virtual bool IsSameDoor(const BSTSmartPointer<BSPathingDoor>& arspDoor) const;
     virtual void PrintDebugText(char* apBuffer, unsigned int auiMaxSize) const;
 
@@ -183,8 +183,8 @@ class BSNavmeshInfoMap {
 public:
     struct IRecursiveVisitor {
         virtual ~IRecursiveVisitor();
-        virtual int VisitConnection(const BSNavmeshInfo* apFrom, const BSNavmeshInfo* apTo, bool abPreferred);
-        virtual int VisitDoor(const BSNavmeshInfo* apFrom, BSPathingDoor* apDoor, BSPathingDoor* apMatchingDoor, const BSNavmeshInfo* apTo);
+        virtual int TraversePortal(const BSNavmeshInfo* apFrom, const BSNavmeshInfo* apTo, bool abPreferred);
+        virtual int TraverseDoor(const BSNavmeshInfo* apFrom, BSPathingDoor* apDoor, BSPathingDoor* apMatchingDoor, const BSNavmeshInfo* apTo);
     };
 
     virtual ~BSNavmeshInfoMap();
@@ -205,7 +205,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(const BSNavmeshInfo& arStar
         for (unsigned short i = 0; i < pinfo->GetConnectionCount(); ++i) {
             const BSNavmeshInfo* pconnected = GetNavmeshInfo(pinfo->GetConnection(i));
             if (pconnected) {
-                if (arVisitor.VisitConnection(pinfo, pconnected, i >= arStartInfo.usPreferredStartIndex) == 1)
+                if (arVisitor.TraversePortal(pinfo, pconnected, i >= arStartInfo.usPreferredStartIndex) == 1)
                     pending.PushBack(pconnected);
             } else {
                 char navmeshInfoBuffer[260];
@@ -228,11 +228,11 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(const BSNavmeshInfo& arStar
                 BSTSmartPointer<BSPathingDoor> spmatchingDoor;
                 BSPathingLocation matchingDoorLoc;
                 BSPathingLocation_ctor(&matchingDoorLoc);
-                if (spdoor && spdoor->GetOtherSideDoorLoc(matchingDoorLoc) &&
-                    spdoor->GetOtherSideDoor(spmatchingDoor) && BSPathingLocation_ResolveNavMeshInfoOnly(&matchingDoorLoc)) {
+                if (spdoor && spdoor->GetLocation(matchingDoorLoc) &&
+                    spdoor->GetMatchingDoor(spmatchingDoor) && BSPathingLocation_ResolveNavMeshInfoOnly(&matchingDoorLoc)) {
                     const BSNavmeshInfo* pconnected = BSPathingLocation_GetBestNavMeshInfo(&matchingDoorLoc);
                     if (pconnected) {
-                        if (arVisitor.VisitDoor(pinfo, spdoor, spmatchingDoor, pconnected) == 1)
+                        if (arVisitor.TraverseDoor(pinfo, spdoor, spmatchingDoor, pconnected) == 1)
                             pending.PushBack(pconnected);
                     }
                 } else {

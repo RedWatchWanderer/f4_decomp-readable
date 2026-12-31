@@ -9,10 +9,10 @@ class FutBinaryFileC
 {
 public:
     virtual ~FutBinaryFileC();
-    virtual void openForRead();
-    virtual void openForOverwrite();
-    virtual void openForUpdate();
-    virtual void openForAppend();
+    virtual bool openForRead(void *);   // const std::basic_string<char,std::char_traits<char>,std::allocator<char> > &
+    virtual bool openForOverwrite(void *);   // const std::basic_string<char,std::char_traits<char>,std::allocator<char> > &
+    virtual bool openForUpdate(void *);   // const std::basic_string<char,std::char_traits<char>,std::allocator<char> > &
+    virtual bool openForAppend(void *);   // const std::basic_string<char,std::char_traits<char>,std::allocator<char> > &
     virtual bool writeHeader(const void *, unsigned int, unsigned int);
     virtual bool readHeader(void *, unsigned int, unsigned int);
     virtual bool write(const void *, unsigned int, unsigned int);

@@ -16,6 +16,7 @@
 #include "shared/RefObject.h"
 #include "shared/SortedRange.h"
 #include "enums/BSResource.h"
+#include "types/BSResource_ICacheDriveOp.h"
 #include "types/BSResource_LooseFileLocation.h"
 
 // @f4 0x141b88680  bsresource/BSResourceCacheDrive.cpp:37
@@ -1089,7 +1090,7 @@ extern char str_OnComplete_s[];   // copy done
 class AsyncStream {
 public:
     virtual ~AsyncStream();
-    virtual int GetStatus();                                                     // +0x08
+    virtual int DoOpen();                                                     // +0x08
     virtual void NotifyUnlocked();                                               // +0x10
     virtual void v18();
     virtual void v20();
@@ -1222,7 +1223,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const AsyncStreamPtr& arspDest,
 {
     AsyncStream* psource = arFunctor.spStream.pObject;
     psource->Lock();
-    int result = psource->GetStatus();
+    int result = psource->DoOpen();
     if (result != 0)
         return result;
 
@@ -3323,8 +3324,7 @@ static inline void HeapFree(void* ptr) {
 void* BSTSmartPointer_scalar_deleting_dtor_CacheDrive(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
+        delete reinterpret_cast<BSResource::ICacheDriveOp*>(ref);
     }
     if (flags & 1) {
         HeapFree(self);
@@ -4051,12 +4051,12 @@ public:
     virtual void s3() {}
     virtual void s4() {}
     virtual void s5() {}
-    virtual int32_t ReadAt(void* buffer, uint64_t size, uint64_t position) { return 0; }
+    virtual int32_t DoStartRead(void* buffer, uint64_t size, uint64_t position) { return 0; }
     virtual void s7() {}
     virtual void s8() {}
     virtual void s9() {}
     virtual void s10() {}
-    virtual int32_t Finish(uint64_t* read, bool wait) { return 0; }
+    virtual int32_t DoWait(uint64_t* read, bool wait) { return 0; }
     uint32_t uiTotalSize;
     uint32_t flags;
 };
@@ -4073,11 +4073,11 @@ int32_t AsyncFunctor::BSResource_AsyncFunctor_Read(void* apBuffer, uint64_t auiB
     if (file->flags & 1) {
         result = 8;
     } else {
-        result = file->ReadAt(apBuffer, auiBytes, position);
+        result = file->DoStartRead(apBuffer, auiBytes, position);
     }
     *auiRead = 0;
     if (result == 0) {
-        int32_t fin = file->Finish(auiRead, true);
+        int32_t fin = file->DoWait(auiRead, true);
         if (fin == 0) {
             position += *auiRead;
         } else {

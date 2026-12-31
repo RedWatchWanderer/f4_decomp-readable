@@ -69,7 +69,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
@@ -172,7 +172,7 @@ struct InterlockedWord4At8 {
 class NiRefObject {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 
 uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
@@ -199,7 +199,7 @@ uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
                 return callResult481;
             } else {
                 const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value531);
-                const uint64_t callResult891 = reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
+                const uint64_t callResult891 = reinterpret_cast<NiRefObject*>(value531)->Invoke();
                 return callResult891;
             }
         }

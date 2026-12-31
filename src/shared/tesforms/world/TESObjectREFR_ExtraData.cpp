@@ -2415,7 +2415,7 @@ void TESObjectREFR::SetGlobal(__int64 apGlobal)
 namespace ns_TESObjectREFR_RemoveOwner {
 struct NiRefObject {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -2477,7 +2477,7 @@ void TESObjectREFR::TESObjectREFR_RemoveOwner()
         other->Reset();
         NiRefObject* held = &other->counter;
         if ((_InterlockedDecrement((long*)&held->m_uiRefCount) & 0x3ff) == 0) {
-            held->Destroy();
+            held->DeleteThis();
         }
     }
 }
@@ -3544,7 +3544,7 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t RemoveChange(uint32_t) = 0;
+    virtual void RemoveChange(uint32_t) = 0;
 };
 uint64_t ExtraDataList_SetLeveledCreature(uint64_t, uint64_t, uint64_t);
 uint64_t TESForm_ForceChange(uint64_t, uint32_t);
@@ -3696,9 +3696,7 @@ extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMult
     if (p3D == nullptr || p3D->unk0bc == 0) {
         return false;
     }
-    void** vt2 = *reinterpret_cast<void***>(apBound->spShape);
-    typedef int (__fastcall *Fn1)(void*, void*);
-    int r = reinterpret_cast<Fn1>(vt2[0x158 / 8])(apBound->spShape, &p3D->unk0b0);
+    int r = reinterpret_cast<BSMultiBoundShape*>(apBound->spShape)->CheckBound(*reinterpret_cast<const NiBound*>(&p3D->unk0b0));
     return r == 2;
 }
 }   // namespace ns_TESObjectREFR_QBoundInsideMultibound
@@ -5178,7 +5176,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual void* vf4();
+    virtual void* IsNode();
 };
 
 struct Object4
@@ -5679,7 +5677,7 @@ void TESObjectREFR::AttachAllChildRef3D()
         NiObject* result3 = BSUtilities_GetObjectByName(this->vf140(), FixedStrings_strRefAttachNode, 1, true);
         if (result3)
         {
-            void* ud = result3->vf4();
+            void* ud = result3->IsNode();
             if (ud)
             {
                 do

@@ -854,7 +854,7 @@ public:
     virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     virtual void V03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
 };
 
 class NiNode : public NiAVObject
@@ -882,7 +882,7 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::Find(NiAVObject* apRoot, int aDepth)
         if (apRoot->GetRTTI() == &BSFlattenedBoneTree_ms_RTTI)
             result = (BSFlattenedBoneTree*)apRoot;
         else if (aDepth > 0) {
-            NiNode* node = apRoot->GetAsNiNode();
+            NiNode* node = apRoot->IsNode();
             if (node != nullptr) {
                 unsigned int index = 0;
                 while (result == nullptr && index < node->usSize) {

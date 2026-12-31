@@ -1341,7 +1341,7 @@ public:
     virtual bool WriteFixedString(const void* apValue) = 0;
     virtual bool WritePoint3(const void* apValue) = 0;
     virtual bool WriteQuaternion(const void* apValue) = 0;
-    virtual bool WriteBool(const bool& arValue) = 0;
+    virtual bool WriteImpl(const bool& arValue) = 0;
     virtual bool WriteChar(const char& arValue) = 0;
     virtual bool WriteUChar(const unsigned char& arValue) = 0;
     virtual bool WriteShort(const short& arValue) = 0;
@@ -1361,7 +1361,7 @@ public:
     virtual bool WriteFixedString(const void* apValue);
     virtual bool WritePoint3(const void* apValue);
     virtual bool WriteQuaternion(const void* apValue);
-    virtual bool WriteBool(const bool& arValue);
+    virtual bool WriteImpl(const bool& arValue);
     virtual bool WriteChar(const char& arValue);
     virtual bool WriteUChar(const unsigned char& arValue);
     virtual bool WriteShort(const short& arValue);
@@ -1460,7 +1460,7 @@ void AnimationObjects::SaveAnimation(BGSSaveGameBuffer* apSaveGameBuffer)
                 rpBuffer->SaveFormID(0u, 0);
                 rpBuffer->SaveFormID(0u, 0);
                 const bool bSaveGraph = false;
-                static_cast<IAnimationStreamWrite&>(saveStream).WriteBool(bSaveGraph);
+                static_cast<IAnimationStreamWrite&>(saveStream).WriteImpl(bSaveGraph);
             }
         }
     }

@@ -39,7 +39,6 @@
 #include "types/ImageSpaceEffectScalableAmbientObscuranceCS.h"
 #include "enums/BSContainer.h"
 #include "shared/BSSystemFile.h"
-#include "types/NiTexture.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -722,7 +721,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -741,7 +740,7 @@ void std_Func_class_dtor_Interface3D(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -788,7 +787,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -807,7 +806,7 @@ void std_Func_class_dtor_TESScriptFunctions_Console(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -821,7 +820,7 @@ struct OwnedBlock239D {
     virtual void close();    // 0x08
     virtual void sync();     // 0x10
     virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
+    virtual void _Delete_this(bool keep);   // 0x20
     unsigned long long f08;
     unsigned long long f10;
     unsigned long long back;  // 0x18 — owner link, cleared after release
@@ -840,7 +839,7 @@ void std_Func_class_dtor_BSScrapArray(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
+        block->_Delete_this(block != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -2034,7 +2033,7 @@ struct Virtual3
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
+	virtual void _Do_call();
 };
 
 void std_Func_class_operator_call_TESScriptFunctions_Console(char* apThis)
@@ -2042,7 +2041,7 @@ void std_Func_class_operator_call_TESScriptFunctions_Console(char* apThis)
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
-	pImpl->F2();
+	pImpl->_Do_call();
 }
 }   // namespace ns_std_Func_class_operator_call_TESScriptFunctions_Console
 
@@ -2838,7 +2837,7 @@ static inline void HeapFree(void* ptr) {
 void* BSResource_Entry_scalar_deleting_dtor_NiTexture(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[4]);
     if (ref != nullptr) {
-        reinterpret_cast<NiTexture*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     BSResource_EntryBase_dtor(self);
     if (flags & 1) {
@@ -5204,10 +5203,7 @@ extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, Cls* apEntr
     }
     RefCounted* rc = apEntry->unk20;
     if (rc != nullptr) {
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<NiRefObject*>(rc)->DecRefCount();
     }
     BSResource_EntryBase_dtor(apEntry);
     if (MemoryManager_Instance_uiinitFence != 2U) {

@@ -57,8 +57,6 @@ void hkLocalFrame::getTransformToRoot(void* transform)
 // @f4 0x14198b620  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:36
 namespace ns_hkLocalFrame_getPositionInRoot {
 typedef void (*Callback0V)(void);
-typedef uint64_t (*Callback1R)(uint64_t);
-typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hkVector4f_setTransformedPos_hkTransformf(uint64_t, uint64_t, uint64_t);
 
 void hkLocalFrame_getPositionInRoot(int64_t *self,uint64_t position)
@@ -68,8 +66,8 @@ void hkLocalFrame_getPositionInRoot(int64_t *self,uint64_t position)
 
   ((Callback0V)(*(uint64_t *)(*self + 0x30)))();
   for (value1 = (int64_t *)((hkLocalFrame *)self)->getParentFrame(); value1 != (int64_t *)0x0;
-      value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1))) {
-    ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(parentTransform));
+      value1 = (int64_t *)((hkLocalFrame *)value1)->getParentFrame()) {
+    ((hkLocalFrame *)value1)->getLocalTransform(*(hkTransformf *)parentTransform);
     hkVector4f_setTransformedPos_hkTransformf((uint64_t)(position), (uint64_t)(parentTransform), (uint64_t)(position));
   }
   return;
@@ -379,7 +377,7 @@ extern "C" void hkSimpleLocalFrame_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -393,7 +391,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x80 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

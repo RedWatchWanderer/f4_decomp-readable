@@ -239,7 +239,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern unsigned char Scaleform_Render_GradientData_vftable[];
@@ -252,7 +252,7 @@ uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
     if (!(value61 == 0)) {
         const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
-        reinterpret_cast<MemoryHeap*>(value281)->Invoke(value61);
+        reinterpret_cast<MemoryHeap*>(value281)->Free(value61);
     }
     return Scaleform_RefCountImplCore_dtor(self);
 }

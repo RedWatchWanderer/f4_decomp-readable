@@ -342,7 +342,7 @@ namespace ns_ActorPackage_LoadGame {
 struct BGSLoadFormBuffer {bool BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};
 struct TESPackage;struct LoadContext{void* a;void* b;};
 void ActorPackageLoadFormBuffer_ctor_TESPackage(LoadContext*,BGSLoadFormBuffer*,TESPackage*);
-struct ActorPackageData{virtual void Delete(unsigned);virtual void GetPackageType();virtual void GetProcedureExecState();virtual void SetProcedureExecState();virtual void ClearProcedureExecState();virtual void SaveGame();virtual void Load(LoadContext*);};
+struct ActorPackageData{virtual ~ActorPackageData();virtual void GetPackageType();virtual void GetProcedureExecState();virtual void SetProcedureExecState();virtual void ClearProcedureExecState();virtual void SaveGame();virtual void Load(LoadContext*);};
 struct TESPackage{virtual void v0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void v5();virtual void v6();virtual void InitializeData();virtual void ClearData();virtual void v9();virtual void LoadPartial();virtual void LoadEdit();virtual void CreateDuplicateForm();virtual void AddChange();virtual void RemoveChange();virtual void FindInFileFast();virtual void CheckSaveGame();virtual void SaveGame();virtual void Load(BGSLoadFormBuffer*);unsigned p8,pc,flags,id;unsigned short s18;unsigned char type;char fields1b[0xa9];long refs;void TESPackage_SetPackType(int);ActorPackageData* ActorPackageData_CreateActorPackageData();};
 struct Manager{bool TESDataHandler_IsFormIDCreated(unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct Registry{void BGSSaveLoadGame_AddChangedFormID(unsigned,unsigned);};extern Registry* pSaveLoadGame;
@@ -350,7 +350,7 @@ TESPackage* TESPackage_CreatePackage(int);TESPackage* TESForm_GetFormByNumericID
 void BSSpinLock_Lock(BSSpinLock*,unsigned);
 struct ActorPackage{BSSpinLock lock;TESPackage* form;ActorPackageData* payload;unsigned f18,f1c,f20,f24;unsigned short f28;unsigned char f2a,f2b;
 void ActorPackage_NullOut();void ActorPackage_SetPackageData(ActorPackageData*);void ActorPackage_LoadGame(BGSLoadFormBuffer*);
-void ClearPayload(){BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}
+void ClearPayload(){BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;delete p;}lock.Unlock();}
 };
 inline bool HasId(unsigned id){return id!=0;}
 void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
@@ -362,9 +362,9 @@ void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
  else{unresolved=true;form=(TESPackage*)(size_t)ipackageID;}
  }else{TESPackage* p=TESForm_GetFormByNumericID(ipackageID);if(!p||p->type!=0x52)p=0;form=p;if(p)_InterlockedIncrement(&p->refs);}
  signed char kind=-1;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
- if(kind!=-1){{BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}if(form){form->TESPackage_SetPackType(kind);ActorPackageData* p=form->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,form);p->Load(&loadBuffer);}}
+ if(kind!=-1){{BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;delete p;}lock.Unlock();}if(form){form->TESPackage_SetPackType(kind);ActorPackageData* p=form->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,form);p->Load(&loadBuffer);}}
  else{ActorPackageData* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,form);p->Load(&loadBuffer);}ActorPackage_SetPackageData(0);}}
- else {BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}
+ else {BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;delete p;}lock.Unlock();}
  apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,2,2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2a,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2b,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);
  if(unresolved)f2a|=1;if(error)ActorPackage_NullOut();
  }

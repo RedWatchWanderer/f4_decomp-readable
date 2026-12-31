@@ -1087,8 +1087,7 @@ void ExtraDataList::SetProjectedDecalWidthScale(float afScale) throw()
             WriteGuard guard(&this->lock);
             void* unlinked = BaseExtraList_UnlinkExtra(&this->extraData, d->type);
             if (unlinked) {
-                void** vt = *(void***)unlinked;
-                ((void (*)(void*, int))vt[0])(unlinked, 1);
+                delete (BSExtraData *)unlinked;
             }
         }
         return;

@@ -13,7 +13,7 @@ struct hkbEventPayload {
     virtual ~hkbEventPayload();
     virtual void firstVirtual();
     virtual void secondVirtual();
-    virtual void destroy();
+    virtual void deleteThisReferencedObject();
 
     union {
         volatile long packed;
@@ -48,7 +48,7 @@ BSTimerModifier::~BSTimerModifier()
                                          ((static_cast<uint32_t>(previous) - 1u) & 0xffffu));
         } while (_InterlockedCompareExchange(&alarm->packed, newCount, previous) != previous);
         if (static_cast<short>(newCount) == 0) {
-            alarm->destroy();
+            alarm->deleteThisReferencedObject();
         }
     }
     m_alarmData = 0;

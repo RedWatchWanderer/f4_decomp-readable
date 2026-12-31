@@ -95,7 +95,7 @@ struct Object2
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void* vf8(void*, float);
+    virtual void* GetRectBoundsLocal(void*, float);
 };
 
 void* Scaleform_Render_Matrix2x4_float_EncloseTransform(void*, void*, void*);
@@ -104,7 +104,7 @@ void* Scaleform_GFx_StaticTextCharacter_GetRectBounds(Object* apArg1, void* apAr
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     unsigned char tmp[16];
-    void* result = apArg1->m90->vf8(tmp, 0.0f);
+    void* result = apArg1->m90->GetRectBoundsLocal(tmp, 0.0f);
     Scaleform_Render_Matrix2x4_float_EncloseTransform(apArg3, apArg2, result);
     return apArg2;
 }

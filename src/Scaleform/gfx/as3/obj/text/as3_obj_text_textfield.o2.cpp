@@ -477,7 +477,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPt
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -488,7 +488,7 @@ extern const char str_The_method_TextField_getImageReference_i[];
 
 void TextField::getImageReference() const
 {
-    runtime->services->log->Write(2, str_The_method_TextField_getImageReference_i);
+    runtime->services->log->Output(2, str_The_method_TextField_getImageReference_i);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr
 
@@ -860,7 +860,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -871,7 +871,7 @@ extern const char str_The_method_TextField_gridFitTypeGet_is_n[];
 
 void TextField::gridFitTypeGet() const
 {
-    runtime->services->log->Write(2, str_The_method_TextField_gridFitTypeGet_is_n);
+    runtime->services->log->Output(2, str_The_method_TextField_gridFitTypeGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet
 
@@ -880,7 +880,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -891,7 +891,7 @@ extern const char str_The_method_TextField_gridFitTypeSet_is_n[];
 
 void TextField::gridFitTypeSet() const
 {
-    runtime->services->log->Write(2, str_The_method_TextField_gridFitTypeSet_is_n);
+    runtime->services->log->Output(2, str_The_method_TextField_gridFitTypeSet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet
 
@@ -2492,7 +2492,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -2503,7 +2503,7 @@ extern const char str_The_method_TextField_sharpnessGet_is_not[];
 
 void TextField::sharpnessGet() const
 {
-    runtime->services->log->Write(2, str_The_method_TextField_sharpnessGet_is_not);
+    runtime->services->log->Output(2, str_The_method_TextField_sharpnessGet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet
 
@@ -2512,7 +2512,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -2523,7 +2523,7 @@ extern const char str_The_method_TextField_sharpnessSet_is_not[];
 
 void TextField::sharpnessSet() const
 {
-    runtime->services->log->Write(2, str_The_method_TextField_sharpnessSet_is_not);
+    runtime->services->log->Output(2, str_The_method_TextField_sharpnessSet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet
 
@@ -3749,7 +3749,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -3760,7 +3760,7 @@ extern const char str_The_method_TextField_thicknessGet_is_not[];
 
 void TextField::thicknessGet() const
 {
-    runtime->services->log->Write(2, str_The_method_TextField_thicknessGet_is_not);
+    runtime->services->log->Output(2, str_The_method_TextField_thicknessGet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet
 
@@ -3769,7 +3769,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -3780,7 +3780,7 @@ extern const char str_The_method_TextField_thicknessSet_is_not[];
 
 void TextField::thicknessSet() const
 {
-    runtime->services->log->Write(2, str_The_method_TextField_thicknessSet_is_not);
+    runtime->services->log->Output(2, str_The_method_TextField_thicknessSet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet
 

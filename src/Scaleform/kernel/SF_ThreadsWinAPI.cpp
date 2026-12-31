@@ -2795,7 +2795,7 @@ class AcquireInterface
 public:
     virtual void* unknown000(unsigned int) { return 0; }
     virtual bool unknown008() { return false; }
-    virtual bool unknown010() { return false; }
+    virtual bool TryAcquire() { return false; }
     virtual bool unknown018() { return false; }
     virtual bool unknown020() { return false; }
     virtual void unknown028() { }
@@ -2820,7 +2820,7 @@ public:
 
 bool Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquire(Scaleform::Mutex_AreadyLockedAcquireInterface* object)
 {
-    return object->pMutex->unknown018.unknown010();
+    return object->pMutex->unknown018.TryAcquire();
 }
 }   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquire
 
@@ -2876,7 +2876,7 @@ public:
     virtual bool unknown008();
     virtual bool unknown010();
     virtual bool unknown018();
-    virtual bool unknown020();
+    virtual bool TryAcquireCancel();
     virtual void unknown028();
     virtual void unknown030();
     Mutex* pMutex;
@@ -2893,7 +2893,7 @@ struct Mutex
 bool Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel(Scaleform::Mutex_AreadyLockedAcquireInterface* object)
 {
     Scaleform::Mutex* mutex = object->pMutex;
-    return mutex->acquireInterface.unknown020();
+    return mutex->acquireInterface.TryAcquireCancel();
 }
 }   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel
 

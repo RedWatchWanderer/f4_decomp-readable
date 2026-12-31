@@ -282,7 +282,7 @@ struct MemoryContextScope {
 };
 
 struct BSAudioDataSrcBase {
-    virtual void DeleteThis(uint32_t auiFlags);
+    virtual ~BSAudioDataSrcBase();
     long uiRefCount;
     uint32_t uiFlags;
 };
@@ -301,7 +301,7 @@ template <class T> struct SmartPtr {
             pObject = pNew;
             if (pOld) {
                 if (_InterlockedDecrement(&pOld->uiRefCount) == 0) {
-                    pOld->DeleteThis(1);
+                    delete pOld;
                 }
             }
         }
@@ -2563,7 +2563,7 @@ void AudioResourceReference::BSTSmartPointer_dtor_BSXAudio2StreamState()
 // @f4 0x141aff9f0  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -2588,7 +2588,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSAudioDataSrcBase_B
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -3078,7 +3078,7 @@ struct BSISoundOutputModel {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual void DoGetReverbSendLevel();
+    virtual float DoGetReverbSendLevel();
 };
 
 
@@ -3142,7 +3142,7 @@ struct BSISoundOutputModel {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void DoGetUseDoppler();
+    virtual bool DoGetUseDoppler();
 };
 
 

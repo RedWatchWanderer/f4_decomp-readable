@@ -82,8 +82,7 @@ void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
             if (value5 != 0) {
                 long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
                 if (interlockedDecrement == 0) {
-                    char* value9 = *reinterpret_cast<char**>(value5);
-                    (*reinterpret_cast<void (***)(char*, uint32_t)>(value5))[0](value5, 1);
+                    delete reinterpret_cast<IPromptMenuRequest*>(value5);
                 }
             }
         }
@@ -116,7 +115,7 @@ class Arg1
 
 public:
 	virtual void V0();
-	virtual unsigned char HasIDCode();
+	virtual bool HasIDCode();
 	char pad08[0x20];
 	unsigned __int64 u28;
 };

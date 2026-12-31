@@ -2076,7 +2076,7 @@ public:
     virtual void GetBufferInfo(BufferInfo& arInfo);
     virtual uint64_t DoRead(void* apBuffer, uint64_t auiSize);
 
-    uint64_t m_uiAbsoluteCurrentPos;    // 8: running total of the bytes Read() handed out
+    uint64_t m_uiAbsoluteCurrentPos;    // 8: running total of the bytes DoRead() handed out
 };
 
 class BSResourceNiBinaryStream : public NiBinaryStream

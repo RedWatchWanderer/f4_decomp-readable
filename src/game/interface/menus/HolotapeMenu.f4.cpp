@@ -1424,7 +1424,7 @@ public:
     virtual void VFunc50() const;
     virtual void VFunc51() const;
     virtual void GetRefCount() const;
-    virtual const char* GetTextReplaceString(const BSFixedString& arKey) const;
+    virtual const char* GetTextForParsedSubTag(const BSFixedString& arKey) const;
 
     uint8_t aPad08[0x12];
     uint8_t cFormType;
@@ -1467,7 +1467,7 @@ void HolotapeMenu::GetTextReplaceValue(const char* apStringKey, Scaleform::GFx::
         }
         else
         {
-            AssignValueString(apReturnVal, pForm->GetTextReplaceString(BSFixedString(apStringKey)));
+            AssignValueString(apReturnVal, pForm->GetTextForParsedSubTag(BSFixedString(apStringKey)));
         }
     }
 }

@@ -54,6 +54,8 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BSResource.h"
 #include "enums/BSTextureStreamer.h"
+#include "types/BSTextureStreamer_StreamDetailI.h"
+#include "types/BSTextureStreamer_TextureModifyBatch.h"
 
 // @f4 0x141caeb30  bsmain/BSTextureStreamer.cpp:90
 struct TargetStruct
@@ -887,10 +889,10 @@ struct StreamDetailI
     virtual void unk00();
     virtual void unk01();
     virtual void unk02();
-    virtual void Begin(uint32_t size); // slot 3
+    virtual void SetAvailableIn(uint32_t size); // slot 3
     virtual void unk04();
     virtual void unk05();
-    virtual void Write(void* data);    // slot 6
+    virtual void SetInputBuffer(void* data);    // slot 6
 
     bool direct; // 0x08
 };
@@ -924,13 +926,13 @@ bool PreloadState::BSTextureStreamer_PreloadState_BeginMipIteration(Stream* arSt
     {
         ++arStream->index;
     }
-    arStream->sink->Begin(arStream->entries[arStream->index].size);
-    arStream->sink->Write(current);
+    arStream->sink->SetAvailableIn(arStream->entries[arStream->index].size);
+    arStream->sink->SetInputBuffer(current);
     if (!arStream->sink->direct)
     {
         uint32_t size = arStream->entries[arStream->index].size;
         memcpy_s(copy, size, current, size);
-        arStream->sink->Write(copy);
+        arStream->sink->SetInputBuffer(copy);
     }
     return true;
 }
@@ -960,7 +962,7 @@ public:
     virtual void SetInputBuffer(void*);
     virtual void vfn7();
     virtual void vfn8();
-    virtual void Reset();
+    virtual bool Reset();
     virtual size_t GetTotalOut() const;
     virtual void SetOutputBuffer(void*);
     virtual bool Inflate();
@@ -1933,25 +1935,20 @@ struct Stream {
 extern "C" bool BSTextureStreamer_DecompressIntoShadowBuffer(Stream* aStream)
 {
     void* obj = aStream->unk00;
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    uint64_t uilastTotal = reinterpret_cast<uint64_t(*)(void*)>(vtbl[0x0a])(obj);
+    uint64_t uilastTotal = reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj)->GetTotalOut();
 
     void* obj2 = aStream->unk00;
-    void** vtbl2 = *reinterpret_cast<void***>(obj2);
-    reinterpret_cast<void(*)(void*, uint32_t)>(vtbl2[0x04])(obj2, aStream->unk38);
+    reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj2)->SetAvailableOut(aStream->unk38);
 
     void* obj3 = aStream->unk00;
-    void** vtbl3 = *reinterpret_cast<void***>(obj3);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl3[0x0b])(obj3, aStream->unk30);
+    reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj3)->SetOutputBuffer(reinterpret_cast<void*>(aStream->unk30));
 
     void* obj4 = aStream->unk00;
-    void** vtbl4 = *reinterpret_cast<void***>(obj4);
-    bool success = reinterpret_cast<bool(*)(void*)>(vtbl4[0x0c])(obj4);
+    bool success = reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj4)->Inflate();
 
     if (success) {
         void* obj5 = aStream->unk00;
-        void** vtbl5 = *reinterpret_cast<void***>(obj5);
-        uint32_t r2 = reinterpret_cast<uint32_t(*)(void*)>(vtbl5[0x0a])(obj5);
+        uint32_t r2 = reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj5)->GetTotalOut();
         aStream->unk3c = r2 - static_cast<uint32_t>(uilastTotal);
     }
     return success;
@@ -8651,19 +8648,19 @@ public:
   virtual void IncRefParticleShape(); virtual void DecRefParticleShape(); virtual void CreateLineShape(); virtual void v19();
   virtual void v20(); virtual void v21(); virtual void IncRefLines(); virtual void DecRefLines();
   virtual void IncRefDynamicLines(); virtual void DecRefDynamicLines(); virtual void LoadTexture(); virtual void CreateStreamingTexture();
-  virtual void LoadStreamed(NiTexture *apTexture,
+  virtual bool ReadStreamingTextureData(NiTexture *apTexture,
                             BSTextureStreamer::StreamedLoad *apLoad) throw();
   virtual void CreateStreamingTextureArraySlice();
-  virtual void LoadStreamedSlice(NiTexture *apTexture,
+  virtual bool ReadStreamingTextureDataToArraySlice(NiTexture *apTexture,
                                  BSTextureStreamer::StreamedLoad *apLoad,
                                  unsigned auiSlice) throw();
 };
 extern IRendererResourceManager *IRendererResourceManager_pInstance;
 inline void LoadStreamedNoThrow(IRendererResourceManager *apLoader, NiTexture *apTexture, BSTextureStreamer::StreamedLoad *apLoad) throw() {
-  apLoader->LoadStreamed(apTexture, apLoad);
+  apLoader->ReadStreamingTextureData(apTexture, apLoad);
 }
 inline void LoadStreamedSliceNoThrow(IRendererResourceManager *apLoader, NiTexture *apTexture, BSTextureStreamer::StreamedLoad *apLoad, unsigned auiSlice) throw() {
-  apLoader->LoadStreamedSlice(apTexture, apLoad, auiSlice);
+  apLoader->ReadStreamingTextureDataToArraySlice(apTexture, apLoad, auiSlice);
 }
 
 namespace BSTextureStreamer {
@@ -12743,10 +12740,9 @@ bool BSTextureStreamer_Manager_TryAddToBatch(uint8_t* self, uint8_t* arBatch, ui
     uint64_t preq;
     uint8_t* t2;
     uint64_t t3;
-    int32_t interlockedDecrement;
     if (((uint64_t)apTexture != (uint64_t)0)) {
         t0 = *(uint64_t*)(arBatch);
-        preq = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8))(arBatch);
+        preq = (uint64_t)((BSTextureStreamer::TextureModifyBatch *)arBatch)->AllocRequest();
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8);
         if ((preq != (uint64_t)0)) {
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)preq + 0xc8);
@@ -12754,10 +12750,7 @@ bool BSTextureStreamer_Manager_TryAddToBatch(uint8_t* self, uint8_t* arBatch, ui
                 _InterlockedIncrement((long*)(apTexture + 0x8));
                 *(uint64_t*)((uint8_t*)(uint8_t*)preq + 0xc8) = (uint64_t)apTexture;
                 if ((t3 != (uint64_t)0)) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-                    if ((interlockedDecrement == 0)) {
-                        ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
-                    }
+                    ((NiRefObject *)t3)->DecRefCount();
                 }
             }
             *(uint32_t*)((uint8_t*)(uint8_t*)preq + 0x104) = 0;
@@ -13594,7 +13587,7 @@ Position PagedBuffer::BSTObjectArena_begin_BSTextureStreamer() const
 // @f4 0x141cbb780  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_reset_BSTextureStreamer(Deletable** apThis, Deletable* apObject)
@@ -13602,7 +13595,7 @@ void std_unique_ptr_reset_BSTextureStreamer(Deletable** apThis, Deletable* apObj
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

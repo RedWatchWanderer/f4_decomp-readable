@@ -12,5 +12,5 @@ public:
     virtual ~hkClassNameRegistry();
     virtual const char *getName() const;
     virtual const hkClass *getClassByName(const char *) const;
-    virtual void getClasses();
+    virtual void getClasses(void *) const;   // hkArray<hkClass const *,hkContainerHeapAllocator> &
 };   // 0x10

@@ -13,7 +13,7 @@ public:
 class ActorValueOwner {
 public:
     virtual void v0();
-    virtual float GetValue(const ActorValueInfo& akInfo);
+    virtual float GetActorValue(const ActorValueInfo& akInfo);
 };
 
 struct Player {
@@ -28,7 +28,7 @@ public:
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void OnChanged();
+    virtual void OnValueChanged();
     char pad08[0x10];
     float value;
 };
@@ -53,11 +53,11 @@ void PipboyStatsData::UpdateEntry(const ActorValueInfo& arActorValue)
 {
     const BSFixedString& key = GetKeyByActorValue(arActorValue);
     if (key.data != PipboyStatsData_DefaultConditionKeySC) {
-        float fValue = pPlayer_2->avOwner.GetValue(arActorValue);
+        float fValue = pPlayer_2->avOwner.GetActorValue(arActorValue);
         PipboyValue* member = (PipboyValue*)ScatterTableFindValue(rPlayerStatsObject, *(const uint64_t*)&key);
         if (member->value != fValue) {
             member->value = fValue;
-            member->OnChanged();
+            member->OnValueChanged();
         }
     }
 }

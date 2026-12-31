@@ -379,7 +379,7 @@ bool NiBoolInterpolator_IsBoolValueSupported(const NiBoolInterpolator*)
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void NiBoolInterpolator_SetPoseValue(uint64_t self, uint8_t bPoseValue)
@@ -820,7 +820,7 @@ static inline void HeapFree(void* ptr) {
 void* NiBoolInterpolator_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[4]);
     if (ref != nullptr) {
-        reinterpret_cast<NiBoolData*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     NiKeyBasedInterpolator_dtor(self);
     if (flags & 1) {

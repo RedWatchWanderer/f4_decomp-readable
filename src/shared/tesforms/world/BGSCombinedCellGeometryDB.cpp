@@ -323,7 +323,7 @@ extern "C" void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(Contain
 // @f4 0x14035c130  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:2478
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign {
 struct IOTask {
-    virtual void unk00(int flags) = 0;
+    virtual ~IOTask();
 
     uint64_t iKey;
     uint64_t pLeft;
@@ -347,7 +347,7 @@ struct RefPtr {
             ptr = incoming;
             if (current != 0) {
                 if (_InterlockedDecrement(&current->iRefCount) == 0) {
-                    current->unk00(1);
+                    delete current;
                 }
             }
         }
@@ -473,7 +473,7 @@ public:
 class IOTask
 {
 public:
-    virtual void* Delete(uint32_t flags);   // +0
+    virtual ~IOTask();   // +0
     char pad08[0x28];
     volatile long refCount;                 // 0x30
 };
@@ -506,7 +506,7 @@ Handles* Handles::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operato
             _InterlockedIncrement(&newSecond->refCount);
         second = newSecond;
         if (oldSecond && AtomicDecrement(&oldSecond->refCount) == 0)
-            oldSecond->Delete(1);
+            delete oldSecond;
     }
     return this;
 }
@@ -1540,7 +1540,7 @@ public:
     virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
     virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
     virtual void IsMagicItem(); virtual void IsWater(); virtual void unk190();
-    virtual TESObjectREFR* unk198();
+    virtual TESObjectREFR* IsReference();
     virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
     virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
@@ -1585,7 +1585,7 @@ int BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call(const Captures* self
     TESObjectREFR* form = (TESObjectREFR*)TESForm::GetFormByNumericID(aID);
     if (form)
     {
-        TESObjectREFR* ref = form->unk198();
+        TESObjectREFR* ref = form->IsReference();
         if (ref)
         {
             if (self->pVisited->Insert(ref->data_pObjectReference))
@@ -8258,7 +8258,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFadeNode(void** self, uint32_t
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<BSFadeNode*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -17184,7 +17184,7 @@ void CDX::QueueTextures(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey,
 // @f4 0x14036de30  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSCombinedCellGeometryDB {
 struct RefObj {
-    virtual void Destroy(int flag);
+    virtual ~RefObj();
     uint8_t pad8[0x28];
     long refs;
 };
@@ -17239,7 +17239,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, un
     if (obj) {
         long n = _InterlockedDecrement(&obj->refs);
         if (n == 0) {
-            obj->Destroy(1);
+            delete obj;
         }
     }
     return result;

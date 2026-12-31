@@ -135,7 +135,7 @@ struct MovementStateSpeeds
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
     virtual void DoGetMovementRotation();
-    virtual void GetSpeeds(MovementSpeedData& arSpeeds);
+    virtual bool DoGetCurrentMaxSpeeds(MovementSpeedData& arSpeeds);
 };
 
 struct IMovementControllerRegisterInterface
@@ -143,7 +143,7 @@ struct IMovementControllerRegisterInterface
     virtual void Slot0();
     virtual void RegisterInterface();
     virtual void Slot2();
-    virtual IMovementSelectIdle* QueryInterface(const void* apName);
+    virtual IMovementSelectIdle* GetInterface(const void* apName);
 };
 
 namespace MovementUtils
@@ -220,13 +220,13 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
     DampenOutput = true;
     if (bDoPlayerControlsPickIdleSC_uValue_str && pRegisterInterface)
     {
-        IMovementSelectIdle* pSelectIdle = pRegisterInterface->QueryInterface(&IMovementSelectIdle_TypeString);
+        IMovementSelectIdle* pSelectIdle = pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
         if (pSelectIdle && !pSelectIdle->QIdleBlocked())
         {
             if (abMovementChangeC)
             {
                 IdleSelectionMovementData idleSelectionData;
-                reinterpret_cast<MovementStateSpeeds*>(pState)->GetSpeeds(idleSelectionData.Speeds);
+                reinterpret_cast<MovementStateSpeeds*>(pState)->DoGetCurrentMaxSpeeds(idleSelectionData.Speeds);
 
                 {
                     DirectionSpeed movementVector;
@@ -299,7 +299,7 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                 else if (LastSelectedEnum.To.eState == 1 && LastSelectedEnum.From.eState == 0)
                 {
                     IdleSelectionMovementData idleSelectionData;
-                    reinterpret_cast<MovementStateSpeeds*>(pState)->GetSpeeds(idleSelectionData.Speeds);
+                    reinterpret_cast<MovementStateSpeeds*>(pState)->DoGetCurrentMaxSpeeds(idleSelectionData.Speeds);
                     bStop = (idleSelectionData.Speeds.fWalk + idleSelectionData.Speeds.fRun) * 0.5f < arInputData.fMovementSpeed;
                 }
                 if (bStop)

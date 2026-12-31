@@ -13,7 +13,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(uint32_t value);
 };
 
 struct MovementAvoidancePriority
@@ -36,10 +36,10 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
-// Writes the object's first two 32-bit members to the stream, one after the other (its fifth virtual function).
+// Reads the object's first two 32-bit members from the stream, one after the other (its fifth virtual function).
 void MovementAvoidancePriority_Read(uint32_t* object, BSPathingStreamRead& arStream)
 {
     arStream.DoRead(object);

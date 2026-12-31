@@ -17,6 +17,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "MemoryManager.h"
 #include "enums/UserEvents.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413cfd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInputEnableLayerBindings_lambda_3917b636_operator_call {
@@ -587,8 +588,7 @@ void GameScript_mem_InputEnableLayer_IsSneakingEnabled(void*, void*, const unsig
 void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
 {
     void* vm = *owner;
-    typedef void (*Fn)(void*, uint32_t, const char*);
-    (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA4, "InputEnableLayer");
+    reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA4, "InputEnableLayer");
 }
 
 // @f4 0x1413d06a0  game/script/bindings/BGSInputEnableLayerBindings.cpp:467
@@ -1150,8 +1150,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -2662,7 +2661,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

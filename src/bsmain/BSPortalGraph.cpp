@@ -2422,7 +2422,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<BSMultiBoundRoom*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

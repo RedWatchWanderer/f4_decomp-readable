@@ -60,7 +60,7 @@ public:
     virtual void Read();
     virtual void FixupNumericID();
     virtual void IsEqual();
-    virtual void GetHeightQuery(BSTSmartPointer<BSPathingSpace>& arspQuery) const;
+    virtual void GetSpace(BSTSmartPointer<BSPathingSpace>& arspQuery) const;
     volatile long uiRefCount;   // 08
 };
 
@@ -91,7 +91,7 @@ bool PathBuilderFlight::ValidateFlightPathLocation(const PathingRequestFly& arRe
     {
         BSTSmartPointer<BSPathingCell> spCell(arRequest.Start.GetCell());
         BSTSmartPointer<BSPathingSpace> spQuery;
-        spCell->GetHeightQuery(spQuery);
+        spCell->GetSpace(spQuery);
         spQuery->GetHeight(arLocation, afRadius, &fnewHeight);
     }
     fnewHeight += afRadius;

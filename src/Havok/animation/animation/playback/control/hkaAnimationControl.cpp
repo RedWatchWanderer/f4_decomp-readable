@@ -499,7 +499,7 @@ public:
     virtual void vfn12();
     virtual void vfn13();
     virtual void vfn14();
-    virtual void getExtractedMotionDelta( float localTime, float futureLocalTime, int loops,
+    virtual void getExtractedMotionDeltaReferenceFrame( float localTime, float futureLocalTime, int loops,
                                           hkQsTransformf& deltaMotionOut, float cropStartAmount,
                                           float cropEndAmount ) const;
 };
@@ -561,7 +561,7 @@ void hkaAnimationControl::getExtractedMotionDeltaReferenceFrameInternal(
     getFutureLocalTimeAndNumLoops( deltaTime, futureLocalTime, loops );
 
     const hkaAnimation* animation = m_binding->m_animation;
-    animation->getExtractedMotionDelta( m_localTime, futureLocalTime, loops, deltaMotionOut,
+    animation->getExtractedMotionDeltaReferenceFrame( m_localTime, futureLocalTime, loops, deltaMotionOut,
                                         cropStartAmount, cropEndAmount );
 }
 }   // namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal
@@ -652,7 +652,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -677,7 +677,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -708,7 +708,7 @@ extern "C" void hkaAnimationControl_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -722,7 +722,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x58 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

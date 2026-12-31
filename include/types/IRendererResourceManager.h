@@ -21,6 +21,7 @@ class NiShadeProperty;
 class NiStream;
 class NiTexture;
 
+namespace BSGraphics { class Texture; }
 class IRendererResourceManager
 {
 public:
@@ -74,6 +75,6 @@ public:
     virtual void CreateTangentSpace(unsigned int, unsigned short *, unsigned int, NiPoint3 *, NiPoint2 *, NiPoint3 *, NiPoint3 *, NiPoint3 *);
     virtual float GetShaderFrameCount();
     virtual float GetShaderTimerDelta();
-    virtual void GetFadeNodeSettings();
+    virtual void GetFadeNodeSettings(void *);   // IRendererResourceManager::FadeNodeSettings &
     virtual void GetCameraVectors(NiPoint3 &, NiPoint3 &, NiPoint3 &);
 };   // 0x8

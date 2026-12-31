@@ -67,7 +67,6 @@
 #include "types/MovementAvoidBoxResultSignal.h"
 #include "types/VATS.h"
 #include "TESObjectREFR.h"
-#include "types/CombatObjectBase.h"
 
 // @f4 0x140cec3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
@@ -137,7 +136,7 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 struct Waiter
 {
     virtual void Unknown00();
-    virtual bool Poll(void* arg);       // 0x08
+    virtual bool Push(void* arg);       // 0x08
 };
 
 struct BGSSaveLoadThread
@@ -152,7 +151,7 @@ struct BGSSaveLoadThread
 
 void BGSSaveLoadThread::BGSSaveLoadThread_RequestTask(void* aRequest)
 {
-    while (!waiter.Poll(aRequest))
+    while (!waiter.Push(aRequest))
     {
     }
     SetEvent(event);
@@ -1875,7 +1874,7 @@ struct BGSSaveLoadManager {
 struct BSSaveDataSystemUtility {
     virtual ~BSSaveDataSystemUtility();
     virtual void Initialize(); virtual void Destroy(); virtual void FillPlayerIDNameMap(); virtual void CreateUtilFile(); virtual void GetSaveDataEntries(); virtual void GetMostRecentSaveDataEntry(); virtual void FormatSaveDataName();
-    virtual void Save(SaveFile*);
+    virtual void SaveData(SaveFile*);
     char backing[0x248]; unsigned busy,failed;
 };
 extern Platform* BSSystemUtility_QInstance();
@@ -1999,7 +1998,7 @@ bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int aSaveCategory,bool abForce
             if(TES_bLoadingMenuOpen || aSaveCategory==3) while(Service()->busy) Sleep(100);
             BSFixedString_dtor(&request.name);
         } else {
-            Service()->Save(psaveDataFile);
+            Service()->SaveData(psaveDataFile);
             if(Service()->failed) --pending;
         }
         success=true;
@@ -7345,7 +7344,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_CombatObjectBase(void** s
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<CombatObjectBase*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

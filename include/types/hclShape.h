@@ -7,11 +7,12 @@
 class hkSimdFloat32;
 class hkVector4f;
 
+class hkTransformf;
 class hclShape : public hkReferencedObject
 {
 public:
     virtual ~hclShape();
-    virtual void createTransformedShapeVirtual();
+    virtual hclShape *createTransformedShapeVirtual(const hkTransformf &, void *) const;   // hclShape::hclShapeBufferStorage &
     virtual void getClosestPointVirtual(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const;
     virtual void getClosestPoint4Virtual(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const;
     static void _batchNormalizeWithLength3(hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &);

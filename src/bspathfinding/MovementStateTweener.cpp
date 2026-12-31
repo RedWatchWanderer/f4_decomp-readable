@@ -284,7 +284,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void UnknownSlot1() = 0;
     virtual void UnknownSlot2() = 0;
-    virtual IMovementQueryTweener *Query(const void *) = 0;
+    virtual IMovementQueryTweener *GetInterface(const void *) = 0;
 };
 class MovementAgent : public BSIntrusiveRefCounted {
 public:
@@ -405,7 +405,7 @@ static inline NiTransform compose(const NiTransform &left, const NiTransform &ri
 
 // src: PC_PDB_2019 0x14254d950
 void MovementStateTweener::DoGetLocation(NiPoint3 &arRetLocation) const {
-    IMovementQueryTweener *frame = pRegisterInterface ? pRegisterInterface->Query(&IMovementQueryTweener_TypeString) : 0;
+    IMovementQueryTweener *frame = pRegisterInterface ? pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString) : 0;
     if (frame) {
         NiTransform actorXForm;
         actorXForm.m_fScale = 1.0f;
@@ -545,7 +545,7 @@ struct ContainerAllocatorFunctor {
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual void DoGetAnimationSpeed();
+    virtual float DoGetAnimationSpeed();
 };
 
 struct BSTArrayHeapAllocator;
@@ -566,7 +566,7 @@ struct VirtualOwner {
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void DoGetCurrentSpeed();
+    virtual float DoGetCurrentSpeed();
 };
 
 // MovementStateTweener_DoGetCurrentSpeed: forwards to the object whose pointer sits just before this sub-object.  src: reasoned name (placeholder kept)
@@ -594,7 +594,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void Reset();
     virtual void Update();
-    virtual IMovementQueryTweener* FindState(uint32_t& typeId);
+    virtual IMovementQueryTweener* GetInterface(uint32_t& typeId);
 };
 
 struct MovementSource;
@@ -628,7 +628,7 @@ extern uint32_t IMovementQueryTweener_TypeString;
 void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPoint3& arOutRotationSpeed)
 {
     IMovementControllerRegisterInterface* provider = tweener->provider;
-    IMovementQueryTweener* pqueryTweener = provider ? provider->FindState(IMovementQueryTweener_TypeString) : 0;
+    IMovementQueryTweener* pqueryTweener = provider ? provider->GetInterface(IMovementQueryTweener_TypeString) : 0;
     arOutRotationSpeed = NiPoint3_ZERO;
     MovementStateOwner* owner = reinterpret_cast<MovementStateOwner*>(
         reinterpret_cast<char*>(tweener) - offsetof(MovementStateOwner, tweener));
@@ -709,7 +709,7 @@ public:
   virtual ~IMovementControllerRegisterInterface();
   virtual void unresolved_vfunc_1();
   virtual void unresolved_vfunc_2();
-  virtual IMovementQueryTweener *QueryInterface(const void *) = 0;
+  virtual IMovementQueryTweener *GetInterface(const void *) = 0;
 };
 
 class MovementAgent {
@@ -739,7 +739,7 @@ void MovementStateTweener::DoGetMovementRotation(NiPoint3 &arRetMovementRotation
   NiMatrix3 untweenedMovementRot;
   NiPoint3 actorMovementRotEuler;
   if (pRegisterInterface) {
-    IMovementQueryTweener *pTweener = pRegisterInterface->QueryInterface(&IMovementQueryTweener_TypeString);
+    IMovementQueryTweener *pTweener = pRegisterInterface->GetInterface(&IMovementQueryTweener_TypeString);
     if (pTweener) {
       reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
       MovementUtils::ComputeRotationFromEulerAngles(actorMovementRotEuler.z, actorMovementRotEuler.x, actorMovementRotEuler.y, actorMovementRot);

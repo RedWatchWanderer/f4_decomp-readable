@@ -5669,7 +5669,7 @@ namespace BSScript
         virtual void Unk57();
         virtual void Unk58();
         virtual void Unk59();
-        virtual void TraceStack(const Internal::CachedErrorMessage& message, unsigned int stackID, ErrorSeverity severity);
+        virtual void PostCachedErrorToLogger(const Internal::CachedErrorMessage& message, unsigned int stackID, ErrorSeverity severity);
     };
 }
 
@@ -5817,7 +5817,7 @@ namespace GameScript
             }
             else
             {
-                apVM->TraceStack(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_add_a_None_keyword_to_a_reference), auiStackID, BSScript::kError);
+                apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_add_a_None_keyword_to_a_reference), auiStackID, BSScript::kError);
             }
         }
     }
@@ -6052,7 +6052,7 @@ public:
     virtual void vfn10();
     virtual void vfn11();
     virtual void vfn12();
-    virtual void AddChange(uint32_t auiFlags);
+    virtual bool AddChange(uint32_t auiFlags);
 
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
@@ -6615,7 +6615,7 @@ namespace BSScript
         VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
         VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
         VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48)
-        virtual bool ReturnFromLatent(unsigned int auiStackID, const Variable& arResult);   // +0x188
+        virtual void ReturnFromLatent(unsigned int auiStackID, const Variable& arResult);   // +0x188
     };
 }
 
@@ -7116,7 +7116,7 @@ namespace BSScript
         VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
         VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
         VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48)
-        virtual bool ReturnFromLatent(unsigned int auiStackID, const Variable& arResult);   // +0x188
+        virtual void ReturnFromLatent(unsigned int auiStackID, const Variable& arResult);   // +0x188
     };
 }
 
@@ -8266,7 +8266,7 @@ namespace BSScript {
     virtual void v39();
     virtual void v3a();
     virtual void v3b();
-        virtual void TraceStack(const ErrorMessage& message, uint32_t stackID, uint32_t severity);
+        virtual void PostCachedErrorToLogger(const ErrorMessage& message, uint32_t stackID, uint32_t severity);
     };
 }
 
@@ -8291,7 +8291,7 @@ float GameScript_mem_ObjectReference_GetBaseValue(BSScript::IVirtualMachine* apV
         return apSelf->values.GetBaseActorValue(arg1);
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> message("Cannot GetBaseValue with None ActorValue");
-        apVM->TraceStack(message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(message, auiStackID, 2);
         return 0.0f;
     }
 }
@@ -9578,7 +9578,7 @@ public:
     virtual void v57();
     virtual void v58();
     virtual void v59();
-    virtual void PostError(const ICachedErrorMessage& arMsg, unsigned int auiStackID, int aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMsg, unsigned int auiStackID, int aeSeverity);
 };
 
 }
@@ -9739,7 +9739,7 @@ bool GameScript_mem_ObjectReference_HasNode(BSScript::IVirtualMachine* apVM, uns
     if (p3D)
         result = BSUtilities::GetObjectByName(p3D, arg1, true, true) != 0;
     else
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_the_reference_has_a_name), auiStackID, 2);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_check_if_the_reference_has_a_name), auiStackID, 2);
     return result;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_HasNode
@@ -11875,7 +11875,7 @@ public:
     virtual void Slot1C8();
     virtual void Slot1D0();
     virtual void Slot1D8();
-    virtual void PostError(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger_Severity aeSeverity);
 };
 } // namespace BSScript
 
@@ -11930,7 +11930,7 @@ Actor* mem_ObjectReference_PlaceActorAtMe(BSScript::IVirtualMachine* apVM, unsig
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot place a None actor"), auiStackID, BSScript::Severity_Error);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Cannot place a None actor"), auiStackID, BSScript::Severity_Error);
     }
     return pResult;
 }
@@ -13350,7 +13350,7 @@ extern const char str_Cannot_remove_unanimated_object_from_bei[];
 extern const char str_Cannot_remove_dependent_object_from_an_u[];
 
 struct BSAnimationGraphManager {
-    virtual void Release(int flags) {}
+    virtual ~BSAnimationGraphManager() {}
 
     long uiRefCount;
 };
@@ -13361,7 +13361,7 @@ struct SelfManagerPtr {
     {
         BSAnimationGraphManager* held = manager;
         if (held != nullptr && _InterlockedDecrement(&held->uiRefCount) == 0)
-            held->Release(1);
+            delete held;
     }
 
     BSAnimationGraphManager* manager;
@@ -13373,7 +13373,7 @@ struct DependentManagerPtr {
     {
         BSAnimationGraphManager* held = manager;
         if (held != nullptr && _InterlockedExchangeAdd(&held->uiRefCount, -1) - 1 == 0)
-            held->Release(1);
+            delete held;
     }
 
     BSAnimationGraphManager* manager;
@@ -14104,7 +14104,7 @@ public:
     virtual void vfn_1c8();
     virtual void vfn_1d0();
     virtual void vfn_1d8();
-    virtual void VTraceStack(const ICachedErrorMessage& aMsg, uint32_t auiStackID, uint32_t aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& aMsg, uint32_t auiStackID, uint32_t aeSeverity);
 };
 
 } // namespace BSScript
@@ -14124,7 +14124,7 @@ void mem_ObjectReference_RestoreValue(BSScript::IVirtualMachine* apVM, unsigned 
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot RestoreValue with None ActorValue");
-        apVM->VTraceStack(msg, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(msg, auiStackID, 2);
     }
 }
 
@@ -16105,7 +16105,7 @@ public:
     virtual void VFunc57();
     virtual void VFunc58();
     virtual void VFunc59();
-    virtual void VFunc60(const ICachedErrorMessage* apMessage, unsigned int auiStackID, unsigned int aeSeverity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage* apMessage, unsigned int auiStackID, unsigned int aeSeverity);
 };
 }
 
@@ -16125,7 +16125,7 @@ void mem_ObjectReference_StopTranslation(BSScript::IVirtualMachine* apVM, unsign
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> msg(str_Failed_to_stop_moving_reference_because);
-        apVM->VFunc60(&msg, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&msg, auiStackID, 2);
     }
 }
 

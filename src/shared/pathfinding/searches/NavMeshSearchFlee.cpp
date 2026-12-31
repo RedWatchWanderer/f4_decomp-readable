@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <cstdint>
+#include "types/PathingRequestFlee.h"
 
 // @f4 0x1407891d0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:42
 namespace ns_NavMeshSearchFlee_ctor {
@@ -51,8 +52,7 @@ extern "C" void NavMeshSearchFlee_dtor(NavMeshSearchFlee* self)
     PathingRequestFlee* p = self->spCurrentRequest;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+            delete reinterpret_cast< ::PathingRequestFlee*>(p);
         }
     }
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
@@ -75,7 +75,7 @@ struct NiBound {
 };
 
 struct NiRefObject {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~NiRefObject();
 
     uint32_t refCount;
 };
@@ -177,7 +177,7 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
         }
         tracker->target = newTarget;
         if (oldTarget && _InterlockedDecrement(reinterpret_cast<long*>(&oldTarget->refCount)) == 0) {
-            oldTarget->DeleteThis(1);
+            delete oldTarget;
         }
     }
 
@@ -221,7 +221,7 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
 // @f4 0x140789ef0  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -246,7 +246,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchFlee(co
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

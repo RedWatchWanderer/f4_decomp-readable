@@ -31,20 +31,20 @@ public:
     virtual hkDataObjectImpl *asObject(const _hkDataObject_MemberHandle *);
     virtual const float *asVec(const _hkDataObject_MemberHandle *, int);
     virtual float asReal(const _hkDataObject_MemberHandle *);
-    virtual void assign(const _hkDataObject_MemberHandle *, const hkDataObject_Value &);
-    virtual void assign(const _hkDataObject_MemberHandle *, hkDataObjectImpl *);
-    virtual void assign(const _hkDataObject_MemberHandle *, hkDataArrayImpl *);
-    virtual void assign(const _hkDataObject_MemberHandle *, const char *);
-    virtual void assign(const _hkDataObject_MemberHandle *, float);
-    virtual void assign(const _hkDataObject_MemberHandle *, hkHalf);
-    virtual void assign(const _hkDataObject_MemberHandle *, const float *, int);
-    virtual void assign(const _hkDataObject_MemberHandle *, int);
-    virtual void assign(const _hkDataObject_MemberHandle *, __int64);
+    virtual void assign(const int *, const hkDataObject_Value &);
+    virtual void assign(const int *, hkDataObjectImpl *);
+    virtual void assign(const int *, hkDataArrayImpl *);
+    virtual void assign(const int *, const char *);
+    virtual void assign(const int *, float);
+    virtual void assign(const int *, hkHalf);
+    virtual void assign(const int *, const float *, int);
+    virtual void assign(const int *, int);
+    virtual void assign(const int *, __int64);
     virtual void getMemberInfo(const _hkDataObject_MemberHandle *, hkDataClass_MemberInfo &);
     virtual unsigned int isSet(const _hkDataObject_MemberHandle *);
     virtual unsigned int createdDuringPatching() const;
     virtual void destroy();
     virtual void destroyMember(const char *);
-    virtual void getAllMemberHandles();
+    virtual void getAllMemberHandles(void *) const;   // hkArrayBase<_hkDataObject_MemberHandle const *> &
     static void assignValueImpl(hkDataObjectImpl *, const _hkDataObject_MemberHandle *, const hkDataObject_Value &);
 };   // 0x10

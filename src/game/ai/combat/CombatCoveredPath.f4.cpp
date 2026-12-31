@@ -100,7 +100,7 @@ struct CombatPath {
     virtual void Queue() throw();
     virtual void Start() throw();
     virtual void Slot8() throw();
-    virtual bool GetDestination(BSPathingLocation& destination) const throw();
+    virtual bool GetPathDestination(BSPathingLocation& destination) const throw();
     virtual bool GetPathDistance(float& arfPathDistance) const throw();
     virtual void CheckFinalPathSegment() throw();
     virtual void CalculatePathLocation() throw();
@@ -108,7 +108,7 @@ struct CombatPath {
     virtual void Slot14() throw();
     virtual void SetAccelerationDecelerationMult() throw();
     virtual void GetPathRequest() throw();
-    virtual PathFollower* GetFollower() const throw();
+    virtual PathFollower* GetRequest() const throw();
     void* fields[7];
     unsigned int eInternalState;
 };
@@ -131,8 +131,8 @@ bool CombatCoveredPath::GetPathDistance(float& arfPathDistance) const
         float fcoveredPathDistance = 0.0f;
         BSPathingLocation coveredPathDestination;
         if (spCoveredPath->GetPathDistance(fcoveredPathDistance) &&
-            spCoveredPath->GetDestination(coveredPathDestination)) {
-            PathFollower* follower = spCoveredPath->GetFollower();
+            spCoveredPath->GetPathDestination(coveredPathDestination)) {
+            PathFollower* follower = spCoveredPath->GetRequest();
             float length = MeasurePathLength(*follower->curve, follower->index, 0xFFFFFFFF);
             const PathPoint& p = follower->curve->points[follower->index];
             __m128 dx = _mm_sub_ss(_mm_load_ss(&coveredPathDestination.x), _mm_load_ss(&p.x));

@@ -316,7 +316,7 @@ struct TESObjectREFRStub
 
 struct TESForm
 {
-    virtual void FUN_v00(unsigned int) {}
+    virtual ~TESForm() {}
     virtual void FUN_v01() {}
     virtual void FUN_v02() {}
     virtual void FUN_v03() {}
@@ -420,7 +420,7 @@ void TESDataHandler::CleanUpBadForms()
             if (TESObjectREFRStub* pref = form->IsReference()) {
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(pref->TESObjectREFR_GetHandle());
             } else {
-                form->FUN_v00(1);
+                delete form;
             }
         } while (node);
     }
@@ -12176,7 +12176,7 @@ RefCountedObjectPtr* BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPoint
 namespace ns_BSTSmartPointer_operator_assign_BSScript_TESDataHandler {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IVirtualMachine {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IVirtualMachine();
     long uiRefCount;  // 08
 };
 
@@ -12201,7 +12201,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSScript_TESDataHand
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -13839,7 +13839,7 @@ void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 
 struct NavMesh {
-    virtual void Destroy(int flag);
+    virtual ~NavMesh();
     uint64_t SourceFiles;
     uint64_t b;
     uint64_t c;
@@ -13884,7 +13884,7 @@ uint32_t ObjArray::Add(PtrHolder* apNavMesh)
     NavMesh* q = apNavMesh->ptr;
     if (q) {
         if (_InterlockedDecrement((long*)&q->uiRefCount) == 0) {
-            q->Destroy(1);
+            delete q;
         }
     }
     return index;

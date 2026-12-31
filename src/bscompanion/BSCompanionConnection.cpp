@@ -1223,7 +1223,7 @@ namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64
 class SharedObject
 {
 public:
-    virtual SharedObject* Clone(SharedObject* pDst);  // 0x00
+    virtual SharedObject* _Copy(SharedObject* pDst);  // 0x00
 
     uint8_t m_auUnk008[0x10];                          // 0x08
     SharedObject* m_pObject;                           // 0x18
@@ -1240,10 +1240,10 @@ SharedObject* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int6
     }
     if (pObject == _Right)
     {
-        pDst->m_pObject = pObject->Clone(pDst);
+        pDst->m_pObject = pObject->_Copy(pDst);
         return pDst;
     }
-    pDst->m_pObject = pObject->Clone(NULL);
+    pDst->m_pObject = pObject->_Copy(NULL);
     return pDst;
 }
 }   // namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor

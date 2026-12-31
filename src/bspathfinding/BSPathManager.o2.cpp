@@ -1192,7 +1192,7 @@ void BSTScatterTableBase_SetAtImpl_BSPathManager_2(HashMap* map, void** key, voi
 // @f4 0x1424ac020  bspathfinding/BSPathManager.cpp:232
 // A reference-counted object released with a one-shot flag.  src: reasoned name
 struct RefObject {
-    virtual void Release(int flags);
+    virtual ~RefObject();
 };
 
 // The owner of one such object.  src: reasoned name
@@ -1206,7 +1206,7 @@ void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* apPathBuilder)
 {
     RefObject* old = self->object;
     if (old != NULL)
-        old->Release(1);
+        delete old;
 
     self->object = apPathBuilder;
 }

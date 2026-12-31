@@ -1777,7 +1777,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_3f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint8_t aWeak)

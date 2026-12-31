@@ -173,7 +173,7 @@ public:
     virtual void Function01();
     virtual void Function02();
     virtual void Function03();
-    virtual void Free(void* memory, int size);
+    virtual void bufFree(void* memory, int size);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -205,7 +205,7 @@ void ItemArray::hkArray_dtor_hclStretchLinkConstraintSetMx()
     size = 0;
     if (!(capacityAndFlags & kNotOwned))
     {
-        GetAllocator()->Free(data, GetCapacity() * 16);
+        GetAllocator()->bufFree(data, GetCapacity() * 16);
         data = 0;
         capacityAndFlags = kNotOwned;
     }
@@ -401,7 +401,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void BufFree(void* buffer, int32_t bytes);
+    virtual void bufFree(void* buffer, int32_t bytes);
 };
 // The allocator instance (hkContainerHeapAllocator::s_alloc).
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -426,7 +426,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Single)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Single)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

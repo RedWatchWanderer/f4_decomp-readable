@@ -26,8 +26,10 @@
 #include "shared/MemberValue.h"
 #include "shared/RefObject.h"
 #include "shared/Resource.h"
+#include "types/Scaleform_GFx_AS3_InstanceTraits_Traits.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_Image.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x142063570  Scaleform/gfx/as3/as3_slot.cpp:45
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -2695,9 +2697,7 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_Void_ctor(Void* self, VM* vm)
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable;
     Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub* sub = *(Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub**)(vm->unk1d8 + 0xc8);
     if (sub->unk88 == 0) {
-        void** vtable = *(void***)sub;
-        typedef void (*FUN_VTBL)(void*);
-        ((FUN_VTBL)vtable[0x50 / 8])(sub);
+        ((Scaleform::GFx::AS3::InstanceTraits::Traits *)sub)->InitOnDemand();
     }
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr((uint8_t*)self + 0x88, (void*)sub->unk88);
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Void_vftable;
@@ -4737,7 +4737,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -4753,7 +4753,7 @@ void Scaleform_AutoPtr_dtor_ArrayPOD(uint64_t self)
             if (!(value311 == 0)) {
                 const uint64_t value391 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value391);
-                reinterpret_cast<MemoryHeap*>(value391)->Invoke(value311);
+                reinterpret_cast<MemoryHeap*>(value391)->Free(value311);
             }
             const uint64_t value521 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value521);
@@ -4852,7 +4852,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 class DispatchInterface_4a {
 public:
@@ -4886,7 +4886,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_dtor(uint64_t self)
             const uint64_t value441 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value101 + 0x8);
             const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value441);
-            reinterpret_cast<MemoryHeap*>(value441)->Invoke(value511);
+            reinterpret_cast<MemoryHeap*>(value441)->Free(value511);
             const uint64_t value611 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value611);
             reinterpret_cast<DispatchInterface_4a*>(value611)->Free(value101);
@@ -7992,7 +7992,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
@@ -8005,7 +8005,7 @@ uint64_t Scaleform_GFx_AS3_AvmDisplayObj_dtor(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_AvmDisplayObj_vftable);
     const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value3)->Invoke(value1);
+    reinterpret_cast<MemoryHeap*>(value3)->Free(value1);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value6 == 0)) {
         if (!((static_cast<uint8_t>(value6) & 1) == 0)) {
@@ -8611,7 +8611,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 class DispatchInterface_2b {
 public:
@@ -8700,7 +8700,7 @@ uint64_t Scaleform_GFx_AS3_Abc_ConstPool_dtor(uint64_t self)
 {
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x88);
-    reinterpret_cast<MemoryHeap*>(value1)->Invoke(value3);
+    reinterpret_cast<MemoryHeap*>(value1)->Free(value3);
     const uint64_t value5 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x70);
     reinterpret_cast<DispatchInterface_2b*>(value5)->Free(value6);
@@ -8757,7 +8757,7 @@ void __fastcall Scaleform_GFx_ImageResource_ImageDelegate_dtor(ImageDelegate* th
     Image* pObject = thisPtr->pImage;
     if (pObject != nullptr)
     {
-        ((void(__fastcall*)(Image*))((void**)pObject->vtable)[2])(pObject);
+        ((Scaleform::Render::Image *)pObject)->Release();
     }
     Scaleform_Render_Image_dtor(thisPtr);
 }
@@ -8834,7 +8834,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 class DispatchInterface_2c {
 public:
@@ -8859,7 +8859,7 @@ uint64_t Scaleform_GFx_AS3_Abc_Instance_dtor(uint64_t self)
 {
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    reinterpret_cast<MemoryHeap*>(value1)->Invoke(value3);
+    reinterpret_cast<MemoryHeap*>(value1)->Free(value3);
     const uint64_t value5 = Scaleform_Memory_pGlobalHeap;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
     return reinterpret_cast<DispatchInterface_2c*>(value5)->Free(value6);
@@ -10073,7 +10073,7 @@ struct DisplayContext;
 struct Movie
 {
     virtual void Release();
-    virtual void Detach(void* registration, Object* display);
+    virtual void OnDestroy(void* registration, Object* display);
 };
 
 struct UserDataHolder
@@ -10131,7 +10131,7 @@ void Scaleform_GFx_AS3_Object_dtor(Object* display)
         if (binding->pUserData)
         {
             Scaleform_GFx_ASUserData_SetLastObjectValue(binding->pUserData, 0, 0, false);
-            binding->pUserData->Detach(binding->pMovieView, display);
+            binding->pUserData->OnDestroy(binding->pMovieView, display);
             binding->pUserData = 0;
         }
         if (display->binding)
@@ -13315,7 +13315,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual void Free(uint64_t) = 0;
 };
 class DispatchInterface_57 {
 public:
@@ -13350,7 +13350,7 @@ uint64_t Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_operator_assign(uint64_t sel
                 const uint64_t value571 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value151 + 0x8);
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value571);
-                reinterpret_cast<MemoryHeap*>(value571)->Invoke(value641);
+                reinterpret_cast<MemoryHeap*>(value571)->Free(value641);
                 const uint64_t value741 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value741);
                 reinterpret_cast<DispatchInterface_57*>(value741)->Free(value151);
@@ -14970,7 +14970,7 @@ struct RefCountedPrimary {
 struct MeshProvider_RCImpl {
     virtual void query() = 0;
     virtual void addRef() = 0;
-    virtual void release() = 0;
+    virtual void Release() = 0;
 };
 
 struct RefCountedObject : RefCountedPrimary, MeshProvider_RCImpl {};
@@ -14984,7 +14984,7 @@ RefCountedHandle& Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assi
     if (psrc)
         psrc->addRef();
     if (self->object)
-        self->object->release();
+        self->object->Release();
     self->object = psrc;
     return *self;
 }
@@ -16738,21 +16738,17 @@ TreeNode::NodeData& TreeNode::NodeData::operator=(const TreeNode::NodeData& __th
 // @f4 0x142071fc0
 namespace ns_Scaleform_Render_TreeShape_NodeData_operator_assign {
 uint64_t Scaleform_Render_TreeNode_NodeData_operator_assign();
-typedef uint64_t (*MemberCallback_40)(uint64_t);
-typedef uint64_t (*MemberCallback_29)(uint64_t);
 
 uint64_t Scaleform_Render_TreeShape_NodeData_operator_assign(uint64_t arg1, uint64_t arg2)
 {
     Scaleform_Render_TreeNode_NodeData_operator_assign();
     const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg2 + 0x90);
     if (!(value211 == 0)) {
-        const uint64_t value331 = *reinterpret_cast<const uint64_t*>(value211 + 0x10);
-        (*reinterpret_cast<const MemberCallback_29*>(value331 + 0x8))((value211 + 16));
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(value211 + 16)->AddRef();
     }
     const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
     if (!(value441 == 0)) {
-        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value441 + 0x10);
-        (*reinterpret_cast<const MemberCallback_40*>(value561 + 0x10))((value441 + 16));
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(value441 + 16)->Release();
     }
     const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg2 + 0x90);
     *reinterpret_cast<uint64_t*>(arg1 + 0x90) = value671;

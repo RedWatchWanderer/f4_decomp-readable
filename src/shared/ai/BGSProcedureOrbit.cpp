@@ -283,8 +283,8 @@ public:
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
     virtual void GetOrientation();
-    virtual const NiPoint3 &GetLocationCoord() const;
-    virtual TESObjectCELL *GetParentCell() const;
+    virtual const NiPoint3 &GetLocation() const;
+    virtual TESObjectCELL *GetCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual void GetOuterBoundRadius();
     virtual void GetRadius();
@@ -398,10 +398,10 @@ void BGSProcedureOrbit::InitActorLocation(BGSProcessContext &arContext, BGSVisit
     if (rexecState->pLocation && rexecState->pLocation->IsValid()) {
         Actor *ractor = arContext.package->rProcessingActor;
         const IAIWorldLocation *loc = rexecState->pLocation;
-        NiPoint3 elevatedPos = loc->GetLocationCoord();
+        NiPoint3 elevatedPos = loc->GetLocation();
         elevatedPos.z += GetFloat(arContext, 3, 1000.0f);
         ractor->SetLocationOnReference(elevatedPos);
-        TESObjectCELL *pintcell = loc->GetParentCell();
+        TESObjectCELL *pintcell = loc->GetCell();
         TESWorldSpace *pWorld = loc->GetWorldSpace();
         TaskQueueInterface *pQueue = TaskQueueInterface_pInstance;
         pQueue->QueueActorSetPosition(ractor, pintcell, elevatedPos, ractor->vtbl->GetHeading(ractor), false, false);
@@ -680,7 +680,7 @@ public:
   virtual ~MovementControllerNPC();
   virtual void RegisterInterface();
   virtual void reserved2();
-  virtual IMovementQueryPathingState *QueryInterface(const void *);
+  virtual IMovementQueryPathingState *GetInterface(const void *);
   long refCount;
 };
 extern char IMovementQueryPathingState_TypeString;
@@ -785,7 +785,7 @@ void BGSProcedureOrbit::ProcessLow(BGSProcessContext &arContext) const
       RequestPtr<MovementControllerNPC> controller(actor->QMovementControllerNPC());
       if (controller) {
         IMovementQueryPathingState *pathing =
-            controller.ptr->QueryInterface(&IMovementQueryPathingState_TypeString);
+            controller.ptr->GetInterface(&IMovementQueryPathingState_TypeString);
         if (pathing) {
           RequestPtr<BSPathingRequest> current;
           pathing->GetCurrentRequest(current);
@@ -860,7 +860,7 @@ extern "C" void* BGSProcedureOrbitExecState_vftable;
 extern "C" void* IProcedureTreeExecState_vftable;
 
 struct PathingRequest {
-    virtual void Release(uint32_t flags);
+    virtual ~PathingRequest();
     volatile long refCount;
 };
 
@@ -877,7 +877,7 @@ extern "C" void BGSProcedureOrbitExecState_dtor(BGSProcedureOrbitExecState* self
     PathingRequest* ref = self->spPathRequest;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            ref->Release(1);
+            delete ref;
         }
     }
     self->vtable = &IProcedureTreeExecState_vftable;
@@ -968,7 +968,7 @@ public:
     virtual void IsMobile(); virtual void GetPathingShouldOrientAtEnd(); virtual void GetPreferSoftPathing(); virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation(); virtual void IsSpherical(); virtual void GetAsRef(); virtual void IsValid();
     virtual void IsAirborne(); virtual void GetHeight(); virtual void SetRadius();
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 };
 
@@ -991,7 +991,7 @@ void BGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGame
     bool bhasTargetLocation = pTargetLocation != 0;
     apSaveGameBuffer->SaveData(&bhasTargetLocation, sizeof(bool), 2, 0);
     if (bhasTargetLocation) {
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pTargetLocation->QType().BSFixedString_QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pTargetLocation->GetSaveTypeName().BSFixedString_QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
     bHasPathingRequest = spPathRequest != 0;
@@ -1176,7 +1176,7 @@ namespace ns_BGSProcedureOrbitExecState_CleanUp {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct PathingRequest
 {
-    virtual void DeleteThis(uint32_t free); // slot 0
+    virtual ~PathingRequest(); // slot 0
 
     volatile long refCount; // 0x08
 };
@@ -1355,7 +1355,7 @@ void BGSProcedureOrbitExecState::CleanUp(Actor** arCleanUpContext)
         {
             target = NULL;
             if (_InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis(1);
+                delete old;
         }
     }
 }

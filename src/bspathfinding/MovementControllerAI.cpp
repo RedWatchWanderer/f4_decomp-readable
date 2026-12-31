@@ -297,7 +297,7 @@ namespace ns_MovementControllerAI_GetMovementArbiter {
 // An entry held by counted reference: the count follows the vtable and the first virtual function destroys it.
 class MovementArbiter {
 public:
-    virtual void Destroy(uint32_t flags);
+    virtual ~MovementArbiter();
 
     volatile long refCount;
 };
@@ -315,7 +315,7 @@ struct CountedEntryPointer {
             }
             entry = newEntry;
             if (oldEntry && _InterlockedDecrement(&oldEntry->refCount) == 0) {
-                oldEntry->Destroy(1);
+                delete oldEntry;
             }
         }
         return *this;
@@ -722,12 +722,12 @@ struct ObjectKey
 struct MovementArbiter
 {
     virtual ~MovementArbiter();
-    virtual const ObjectKey& GetPipelineStage() const;
+    virtual const ObjectKey& GetKey() const;
 };
 
 bool FindArbiterByStageFunctor(const MovementArbiter* apArbiter, const ObjectKey& arStage)
 {
-    return apArbiter && apArbiter->GetPipelineStage().value == arStage.value;
+    return apArbiter && apArbiter->GetKey().value == arStage.value;
 }
 }   // namespace ns_FindArbiterByStageFunctor
 
@@ -2850,7 +2850,7 @@ struct MovementArbiter {
     virtual void Unused12();
     virtual void Unused13();
     virtual void Unused14();
-    virtual void AddAgent(void* object);
+    virtual bool AddAgent(void* object);
 };
 
 // Lets the visitor it is given visit the object (the visitor's sixteenth virtual function); returns 1.
@@ -2914,7 +2914,7 @@ struct ActiveAgentSmartPtr
 static inline void releaseAgent(MovementAgent* p) throw()
 {
     if (p && _InterlockedDecrement(&p->m_refCount) == 0)
-        ((void (*)(MovementAgent*, int))(*(void***)p)[0])(p, 1);
+        delete (::MovementAgent *)p;
 }
 
 struct ArbiterSmartPtr
@@ -2977,7 +2977,7 @@ public:
     virtual void GetArbiterType(); virtual void GetArbiterSaveType(); virtual void RegisterWithController(); virtual void GetDebugRenderingInterface(); virtual void Activate(); virtual void Init();
     virtual void UpdateSmallDelta(); virtual void UpdateLargeDelta(); virtual void Kill(); virtual void Deactivate(); virtual void UnregisterWithController(); virtual void SaveGame();
     virtual void LoadGame(); virtual void AddAgent();
-    virtual void RemoveAgent(void* context);
+    virtual bool RemoveAgent(void* context);
 };
 
 class MovementAgent

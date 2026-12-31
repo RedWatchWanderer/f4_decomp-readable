@@ -83,11 +83,11 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 
 // @f4 0x14287bfe0  bsshader/shaders/BSSkyShaderProperty.cpp:26
 namespace ns_BSSkyShaderProperty_LoadBinary {
-// src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, the count so far at +8)
 class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);   // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -103,7 +103,7 @@ template <class T>
 inline void SkyShaderLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 // src: reasoned layout from this function: the load-time scratch data (built by BSShaderMaterial_ctor, destroyed by

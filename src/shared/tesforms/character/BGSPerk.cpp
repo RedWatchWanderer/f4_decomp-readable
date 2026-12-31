@@ -345,7 +345,7 @@ struct TESForm
     virtual void vt1b0();
     virtual void vt1b8();
     virtual void vt1c0();
-    virtual void GetFormEditorIDLength();
+    virtual unsigned int GetFormEditorIDLength();
 
     TESFile* GetFile(int a_index);
     static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
@@ -604,7 +604,7 @@ struct TESForm
     virtual void vt1b0();
     virtual void vt1b8();
     virtual void vt1c0();
-    virtual void GetFormEditorIDLength();
+    virtual unsigned int GetFormEditorIDLength();
 
     TESFile* GetFile(int a_index);
     static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
@@ -1093,7 +1093,7 @@ public:
     virtual void Unk00();
     virtual void GetType();
     virtual void InitItem();
-    virtual void ApplyOnAdd(Actor* context, void* entry);    // 0x18
+    virtual void Apply(Actor* context, void* entry);    // 0x18
 };
 
 struct ListItem
@@ -1135,7 +1135,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor)
     BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(apActor->list, &item);
     BGSEntryPointFunctionData* pdata = GetEffect();
     if (pdata)
-        pdata->ApplyOnAdd(apActor, this);
+        pdata->Apply(apActor, this);
 }
 }   // namespace ns_BGSEntryPointPerkEntry_ApplyPerkEntry
 
@@ -5049,7 +5049,7 @@ void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems()
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems {
 struct ExtraInstanceData
 {
-    virtual ~ExtraInstanceData();
+    virtual void unk00(int flags) = 0;
 
     uint64_t pNext;
     uint64_t unk10;
@@ -5068,7 +5068,7 @@ void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems(Owner* owner
     ExtraInstanceData* ploc = (ExtraInstanceData*)((char*)owner->elements + (uint64_t)aiStartIndex * 40);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->~ExtraInstanceData();
+        ploc->unk00(0);
         ++ploc;
     }
 }

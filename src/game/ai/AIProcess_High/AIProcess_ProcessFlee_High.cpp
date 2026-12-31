@@ -214,7 +214,7 @@ virtual void unknown118(); virtual void unknown120(); virtual void GetMustUpdate
 virtual void GetIgnoredBySandbox(); virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound();
 virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject();
 virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void unknown190();
-virtual TESObjectREFR* unknown198();
+virtual TESObjectREFR* IsReference();
 };
 
 // src: PDB 1.10.155 (TESObjectREFR's fields and methods; its further virtual slots named by offset)
@@ -1698,7 +1698,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
                     spref = sptarget;
                 }
-                TESObjectREFR* pcowerTarget = pItemBeingUsed ? pItemBeingUsed->unknown198() : spref;
+                TESObjectREFR* pcowerTarget = pItemBeingUsed ? pItemBeingUsed->IsReference() : spref;
                 if (pHigh->IsPlayCowerIdle())
                 {
                     BGSAction* paction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetDefaultObject(BGSDefaultObjectManager::DOBJ_ACTION_COWER);
@@ -1950,7 +1950,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
                             spref = sptarget;
                         }
-                        TESObjectREFR* pcowerTarget = pItemBeingUsed ? pItemBeingUsed->unknown198() : spref;
+                        TESObjectREFR* pcowerTarget = pItemBeingUsed ? pItemBeingUsed->IsReference() : spref;
                         if (pHigh->IsPlayCowerIdle())
                         {
                             BGSAction* paction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetDefaultObject(BGSDefaultObjectManager::DOBJ_ACTION_COWER);

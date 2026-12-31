@@ -277,7 +277,7 @@ public:
     virtual void Unk2F();
     virtual void Unk30();
     virtual void Unk31();
-    virtual void IsColorAValueSupported();  // 190
+    virtual bool IsColorAValueSupported();  // 190
 };
 
 struct Object_141c31e60 {

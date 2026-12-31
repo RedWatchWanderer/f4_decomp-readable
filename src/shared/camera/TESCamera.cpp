@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/RefCounted.h"
 #include "shared/InputEvent.h"
-#include "types/NiNode.h"
+#include "NiRefObject.h"
 
 // @f4 0x14082e640  shared/camera/TESCamera.cpp:17
 namespace ns_TESCamera_ctor {
@@ -143,7 +143,7 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** aspRoot)
         }
         *aspRoot = src;
         if (old != nullptr) {
-            reinterpret_cast<NiNode*>(old)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(old)->DecRefCount();
         }
     }
     return *aspRoot != nullptr;
@@ -338,7 +338,7 @@ extern "C" long _InterlockedDecrement(volatile long*);
 
 // Ref-counted object with attach/detach hooks in its vtable.  src: vtable layout
 struct TESCameraState {
-    virtual void Release(int) = 0;
+    virtual ~TESCameraState();
     virtual void hook01() = 0;
     virtual void hook02() = 0;
     virtual void hook03() = 0;
@@ -347,8 +347,8 @@ struct TESCameraState {
     virtual void hook06() = 0;
     virtual void hook07() = 0;
     virtual void hook08() = 0;
-    virtual void OnAttach() = 0;
-    virtual void OnDetach() = 0;
+    virtual void Begin() = 0;
+    virtual void End() = 0;
 
     void* reserved;
     volatile long refCount;
@@ -362,14 +362,14 @@ struct TESCamera {
 
 void TESCamera::SetState(TESCameraState** arState) {
     TESCameraState* incoming = *arState;
-    if (spCurrentState) spCurrentState->OnDetach();
+    if (spCurrentState) spCurrentState->End();
     if (incoming != spCurrentState) {
         TESCameraState* old = spCurrentState;
         if (incoming) _InterlockedIncrement(&incoming->refCount);
         spCurrentState = incoming;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->Release(1);
+            delete old;
     }
-    if (spCurrentState) spCurrentState->OnAttach();
+    if (spCurrentState) spCurrentState->Begin();
 }
 }   // namespace ns_TESCamera_SetState_BSTSmartPointer

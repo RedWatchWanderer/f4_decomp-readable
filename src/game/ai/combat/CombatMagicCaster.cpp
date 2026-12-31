@@ -921,7 +921,7 @@ struct EffectItem {
 
 struct SkillValueSource {
     virtual void Slot0() {}
-    virtual float GetValue(void* p) { return 0.0f; }
+    virtual float GetActorValue(void* p) { return 0.0f; }
 };
 
 struct Actor {
@@ -948,7 +948,7 @@ BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* a
     void* f80 = psetting->pField80;
     if (f80 != 0) {
         int level = psetting->skillLevel;
-        float value = pCaster->source.GetValue(f80);
+        float value = pCaster->source.GetActorValue(f80);
         bValid = value >= (float)level;
     }
     return static_cast<BSContainer::ForEachResult>(bValid != false);

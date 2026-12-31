@@ -249,7 +249,7 @@ class BSPointerHandleSmartPointer {};
 class BGSLoadGameBuffer {
 public:
     virtual void Unk0() = 0;
-    virtual uint8_t GetSaveVersion() = 0;
+    virtual uint8_t GetVersion() = 0;
     BGSSaveLoadScrapBuffer Buffer;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
@@ -320,7 +320,7 @@ namespace BGSAcousticSpaceListener {
 
 void BGSAcousticSpaceListener::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    if (apLoadGameBuffer->GetSaveVersion() < 0x3a)
+    if (apLoadGameBuffer->GetVersion() < 0x3a)
         return;
 
     BSTArray<RefHandle, BSScrapArrayAllocator> loadedRefs;

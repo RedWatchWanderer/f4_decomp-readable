@@ -27,6 +27,7 @@
 #include "types/BSStorage.h"
 #include "enums/BSContainer.h"
 #include "BSScript_IVirtualMachine.h"
+#include "types/GameScript_Internal_LOSEventData.h"
 
 // @f4 0x14132fd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -909,7 +910,7 @@ struct IVMSaveLoadInterface
     virtual void SetSaveHandleForArray();
     virtual void GetArrayBySaveHandle();
     virtual void GetStackByID();
-    virtual WritableStringTable* unk98();
+    virtual WritableStringTable* GetWritableStringTable();
 };
 
 struct LOSDirectEventData
@@ -931,9 +932,9 @@ bool GameScript_Internal_LOSDirectEventData_Save(LOSDirectEventData* holder, BSS
 {
     if (GameScript_Internal_LOSEventData_Save(holder, arStorage, aSaveLoadInterface))
     {
-        if (BSScript_Internal_WritableStringTable_WriteString(aSaveLoadInterface->unk98(), arStorage, &holder->first))
+        if (BSScript_Internal_WritableStringTable_WriteString(aSaveLoadInterface->GetWritableStringTable(), arStorage, &holder->first))
         {
-            if (BSScript_Internal_WritableStringTable_WriteString(aSaveLoadInterface->unk98(), arStorage, &holder->second))
+            if (BSScript_Internal_WritableStringTable_WriteString(aSaveLoadInterface->GetWritableStringTable(), arStorage, &holder->second))
                 return true;
         }
     }
@@ -1082,7 +1083,7 @@ void GameScript::Internal::LOSDirectEventData::DumpToLogIfMatches(const char* ap
 
 // @f4 0x141332100  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:593
 namespace ns_GameScript_Internal_LOSDirectEventData_Load {
-// Serialization context that hands out the underlying storage interface.  src: reasoned name
+// The save and load interface; it hands out the string table that is read from.  src: reasoned name
 class IVMSaveLoadInterface {
 public:
     virtual void Slot00();
@@ -1109,7 +1110,7 @@ public:
     virtual void* GetReadableStringTable();
 };
 
-// Object that saves two handles after its base class data.  src: reasoned name
+// Object that loads two strings after its base class data.  src: reasoned name
 struct LOSDirectEventData {
     char base[0x30];
     uint64_t sViewerNode;
@@ -1120,7 +1121,7 @@ bool GameScript_Internal_LOSEventData_Load(LOSDirectEventData* object, void* str
     uint16_t version, void* owner);
 bool BSScript_Internal_ReadableStringTable_ReadString(void* storage, void* stream, uint64_t* value);
 
-// Saves the base class data, then both handles; fails as soon as one write fails.  src: reasoned name
+// Loads the base class data, then both strings; fails as soon as one read fails.  src: reasoned name
 bool GameScript_Internal_LOSDirectEventData_Load(LOSDirectEventData* object, void* aStorage, IVMSaveLoadInterface* aSaveLoadInterface, void* aHandleReaderWriter,
     uint16_t aLoadedVersion, void* arVM)
 {
@@ -1422,7 +1423,7 @@ public:
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual Result* unknown198();
+    virtual Result* GetObjectHandlePolicy();
 };
 
 class LOSEventData
@@ -1457,7 +1458,7 @@ Result* BGSGameScriptLOSEventHandler_lambda_5ae089e4_operator_call(Wrapper* obje
 {
     IVirtualMachine* objectA = object->unknown008->unknown010;
     LOSEventData* objectB = object->unknown000->unknown000;
-    return objectB->ConvertToLogMessage(arsMessage, objectA->unknown198());
+    return objectB->ConvertToLogMessage(arsMessage, objectA->GetObjectHandlePolicy());
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_5ae089e4_operator_call
 
@@ -3279,7 +3280,7 @@ Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int fl
     if (object != nullptr)
     {
         if (_InterlockedDecrement(&object->count) == 0)
-            ((void (*)(RefCounted*, int))object->vtable[0])(object, 1);
+            delete (GameScript::Internal::LOSEventData *)object;
     }
 
     if (flags & 1)

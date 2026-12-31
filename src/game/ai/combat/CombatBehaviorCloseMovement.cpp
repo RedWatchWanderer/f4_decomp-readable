@@ -120,8 +120,6 @@
 #include "types/CombatController.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
-#include "types/CombatObject.h"
-#include "types/CombatPath.h"
 
 // @f4 0x1410f71a0  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorCloseMovement_lambda_3763db3e_ctor {
@@ -3863,7 +3861,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyRetreat_GetClassType_local_static_guard;
@@ -3880,7 +3878,7 @@ void WriteCombatPathingGoalPolicyRetreatType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyRetreat", nullptr, nullptr);
         CombatPathingGoalPolicyRetreat_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyRetreat_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyRetreat_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyRetreat
 
@@ -5468,7 +5466,7 @@ struct FieldDescriptor
     virtual void Unk_00();
     virtual void GetObjectSize();
     virtual void Unk_02();
-    virtual void CreateObject(void* a_field);
+    virtual void InitField(void* a_field);
 
     unsigned char pad08[0x8];
     unsigned int offset;
@@ -5500,7 +5498,7 @@ ReflectedBlock* ReflectedBlock::CombatStaticBlackboard_ctor_CombatBehaviorContex
         memset(data, 0, memberArray->dataSize);
         for (unsigned int i = 0; i < memberArray->fieldCount; ++i) {
             FieldDescriptor* pmember = memberArray->fields[i];
-            pmember->CreateObject(reinterpret_cast<char*>(this) + pmember->offset);
+            pmember->InitField(reinterpret_cast<char*>(this) + pmember->offset);
         }
     }
     return this;
@@ -5708,7 +5706,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -5737,7 +5735,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_Com
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -6428,7 +6426,7 @@ struct MemoryManager;
 struct PathDispatch;
 
 struct CombatPathingRequest {
-    virtual void Destroy(uint32_t destructionFlags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -6459,7 +6457,7 @@ RetreatPath* RetreatPath::CombatPathT_scalar_deleting_dtor_CombatPathingGoalPoli
 
     CombatPathingRequest* data = sharedData;
     if (data && _InterlockedDecrement(&data->uiRefCount) == 0)
-        data->Destroy(1);
+        delete data;
 
     CombatPath_dtor(this);
     if (destructionFlags & 1)
@@ -6521,8 +6519,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatApproachTargetPathController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[2]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatObject*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     CombatObjectBase_dtor(self);
     if (flags & 1) {
@@ -6550,8 +6548,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatBehaviorCircleDistant_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -6601,8 +6599,8 @@ static inline void HeapFree(void* ptr) {
 
 void* CombatBehaviorFallbackToRanged_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        reinterpret_cast<CombatPath*>(ref)->DeleteThis();
+    if (ref != nullptr) {
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -6920,7 +6918,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(void* mem);
 }
 
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     virtual void GetType();
     virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
@@ -6934,7 +6932,7 @@ struct Ptr {
             if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
             ptr = rhs;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
-                old->DeleteThis(1);
+                delete old;
             }
         }
         return ptr;
@@ -7177,7 +7175,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -7193,7 +7191,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }
@@ -9508,7 +9506,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -9645,7 +9643,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -9748,7 +9746,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -9872,7 +9870,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -9975,7 +9973,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -10097,7 +10095,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -10191,7 +10189,7 @@ public:
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
     virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
     // src: reasoned name (slot 14, reads a pathing solution smart pointer)
-    virtual void ReadSolution(BSTSmartPointer<BSPathingSolution>& solution);
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& solution);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -10297,7 +10295,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
         PathingStreamLoadGame stream;
         stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
         BSTSmartPointer<BSPathingSolution> sppath;
-        stream.Stream().ReadSolution(sppath);
+        stream.Stream().DoReadPathingSolution(sppath);
         BSTSmartPointer<BSPathingRequest> request(this->GetPathingRequest());
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->SetPath(this, request, sppath);
         request.Release();
@@ -10407,7 +10405,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextCloseMovement
 // @f4 0x141104be0  game/ai/combat/CombatPath.inl:112
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyRetreat {
 struct BSPathingRequest {
-    virtual void Destroy(int);
+    virtual ~BSPathingRequest();
     volatile long refCount;
 };
 struct SmartPtr {
@@ -10418,7 +10416,7 @@ struct SmartPtr {
     ~SmartPtr() {
         BSPathingRequest* r = ptr;
         if (r && _InterlockedDecrement(&r->refCount) == 0) {
-            r->Destroy(1);
+            delete r;
         }
     }
 };
@@ -10699,7 +10697,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_SaveGame(void* 
 // @f4 0x141104ed0  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyRetreat {
 struct CombatPathingRequest {
-    virtual void* DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -10734,7 +10732,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyRetreat(Holder* holder)
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
-            object->DeleteThis(1);
+            delete object;
     }
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -11120,7 +11118,7 @@ public:
     virtual void vfn30();                      // +0x30
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
-    virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
+    virtual bool StartSearch(CombatNavmeshSearch* search);   // +0x48
     virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
@@ -11214,7 +11212,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
-            bStarted = spRequest->CheckSearchStarted(this);
+            bStarted = spRequest->StartSearch(this);
         }
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
@@ -11350,7 +11348,7 @@ public:
     virtual void vfn30();                      // +0x30
     virtual void vfn38();                      // +0x38
     virtual void vfn40();                      // +0x40
-    virtual bool CheckSearchStarted(CombatNavmeshSearch* search);   // +0x48
+    virtual bool StartSearch(CombatNavmeshSearch* search);   // +0x48
     virtual bool FinishSearch(CombatNavmeshSearch* search); // +0x50
 
     uint8_t unk08[0xb2];
@@ -11443,7 +11441,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
         SetupSearch();
         bool bStarted = IsSearching();
         if (!bStarted) {
-            bStarted = spRequest->CheckSearchStarted(this);
+            bStarted = spRequest->StartSearch(this);
         }
         if (bStarted) {
             if (AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::Search(
@@ -11704,7 +11702,7 @@ struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
-    virtual bool Check(void* parent);
+    virtual bool StartSearch(void* parent);
 };
 struct Obj {
     uint64_t pad0[0x118 / 8];
@@ -11714,7 +11712,7 @@ struct Obj {
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel(Obj* self) {
     bool bresult = (self->unk118 != 0);
-    if (!bresult && self->unk170->Check(self)) {
+    if (!bresult && self->unk170->StartSearch(self)) {
         bresult = true;
     }
     return bresult;

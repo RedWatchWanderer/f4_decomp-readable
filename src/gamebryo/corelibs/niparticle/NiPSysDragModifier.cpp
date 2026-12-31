@@ -210,7 +210,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_4a {

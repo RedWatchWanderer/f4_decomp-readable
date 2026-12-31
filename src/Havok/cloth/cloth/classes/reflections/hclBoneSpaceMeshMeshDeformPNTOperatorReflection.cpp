@@ -256,7 +256,7 @@ public:
     virtual void* BlockAlloc(int32_t bytes);
     virtual void BlockFree(void* memory, int32_t bytes);
     virtual void* BufferAlloc(int32_t& bytes);
-    virtual void BufferFree(void* memory, int32_t bytes);
+    virtual void bufFree(void* memory, int32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -280,7 +280,7 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNT(Recor
     if (capacityAndFlags >= 0)
     {
         uint32_t capacity = static_cast<uint32_t>(capacityAndFlags) & 0x3fffffffu;
-        ArrayAllocator()->BufferFree(records->data, static_cast<int32_t>(capacity * 0x300u));
+        ArrayAllocator()->bufFree(records->data, static_cast<int32_t>(capacity * 0x300u));
     }
     records->data = 0;
     records->capacityAndFlags = INT32_MIN;

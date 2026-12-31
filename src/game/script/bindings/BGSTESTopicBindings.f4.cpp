@@ -100,7 +100,7 @@ public:
     virtual void CreateStruct();
     virtual void v25();
     virtual void v26();
-    virtual void BindNativeMethod(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_* fn);
+    virtual bool BindNativeMethod(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_* fn);
 };
 
 void GameScript_mem_Topic_Add(void* self);

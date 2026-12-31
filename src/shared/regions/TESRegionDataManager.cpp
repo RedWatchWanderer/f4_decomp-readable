@@ -308,7 +308,7 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// RDAT chunk  src: reasoned name (8 bytes; the type is passed to the factory, +4/+5 are copied by LoadHeader)
+// RDAT chunk  src: reasoned name (8 bytes; the type is passed to the factory, +4/+5 are copied by LoadRegionData)
 struct RegionDataHeader
 {
     uint32_t m_type;        // 00
@@ -353,7 +353,7 @@ public:
 class TESRegionDataWeather : public TESRegionData
 {
 public:
-    virtual bool Load(TESFile* file, TESRegion* region);          // slot 8  src: reasoned name
+    virtual void LoadRegionDataWeather(TESFile* file, TESRegion* region);          // slot 8  src: reasoned name
 };
 
 class TESRegionDataMap : public TESRegionData
@@ -445,7 +445,7 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
     case CHUNK_RDWT: {
         TESRegionDataWeather* pRegDataWea = GetWeatherData(pRegData);
         if (pRegDataWea)
-            pRegDataWea->Load(file, apRegion);
+            pRegDataWea->LoadRegionDataWeather(file, apRegion);
         break;
     }
     case CHUNK_RDMP: {

@@ -237,7 +237,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
-    virtual uint64_t DeleteEnchantmentArray() = 0;
+    virtual void DeleteEnchantmentArray() = 0;
 };
 class DispatchInterface_28 {
 public:
@@ -734,7 +734,7 @@ extern "C" void TESObjectARMO_InstanceData_CreateKeywordData(InstanceData* self)
 
 // @f4 0x1403312b0  shared/tesforms/objects/TESObjectARMO.cpp:706
 struct RefObject {
-    virtual void unk00(int flags) = 0;
+    virtual ~RefObject();
 };
 
 struct Container {
@@ -748,7 +748,7 @@ struct Container {
 
 void TESObjectARMO_InstanceData_DeleteKeywordData(Container* container) {
     if (container->ref)
-        container->ref->unk00(1);
+        delete container->ref;
     container->ref = 0;
 }
 
@@ -2494,7 +2494,7 @@ public:
     virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual bool HasPartOf(uint32_t aiSlot) const;
+    virtual bool FillsBipedSlot(uint32_t aiSlot) const;
     char pad08[0x10 - 8];
 };
 
@@ -2525,7 +2525,7 @@ bool TESObjectARMO::Protects(const ActorValueInfo& arCondition, bool abOnly) con
             }
             else if (bfoundDifferent)
                 break;
-            if (bipedObjectData.HasPartOf(i) && i < 32 && prace->pSlotAVs[i])
+            if (bipedObjectData.FillsBipedSlot(i) && i < 32 && prace->pSlotAVs[i])
             {
                 if (prace->pSlotAVs[i] == &arCondition)
                 {

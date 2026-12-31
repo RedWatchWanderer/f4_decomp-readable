@@ -568,7 +568,7 @@ public:
     virtual void n1();
     virtual void n2();
     virtual void n3();
-    virtual SREBD0_Node* GetAsSREBD0_Node();
+    virtual SREBD0_Node* IsNode();
 };
 class SREBD0_ShaderData;
 class SREBD0_Cell;
@@ -723,7 +723,7 @@ void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
 
     if (self->Particles.active && root) {
         uint32_t shaderFlags = self->pEffectData->flagsByte;
-        BSMagicShaderParticles_Apply_NiNode(&self->Particles, root->GetAsSREBD0_Node(), shaderFlags);
+        BSMagicShaderParticles_Apply_NiNode(&self->Particles, root->IsNode(), shaderFlags);
         if (ref && ref->parentCell)
             TESObjectCELL_AttachReference3D(ref->parentCell, ref, false, true);
     }
@@ -1618,7 +1618,7 @@ void TESObjectCELL_AttachReference3D(TESObjectCELL* cell, TESObjectREFR* referen
 
 struct NiObject {
     virtual void unk00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void unk18();
-    virtual NiNode* unk20();
+    virtual NiNode* IsNode();
 };
 
 struct ReferenceEffectController {
@@ -1742,7 +1742,7 @@ void ShaderReferenceEffect::StartParticleShaders()
     if (Particles.bHasData && root)
     {
         uint32_t applyFlags = effectShader->Data_ucBoneDepth;
-        NiNode* node = root->unk20();
+        NiNode* node = root->IsNode();
         Particles.BSMagicShaderParticles_Apply_NiNode(node, applyFlags);
         if (target && target->pParentCell)
             TESObjectCELL_AttachReference3D(target->pParentCell, target, false, true);

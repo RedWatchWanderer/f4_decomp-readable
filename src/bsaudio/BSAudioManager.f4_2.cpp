@@ -410,7 +410,7 @@ public:
     virtual void FinishAsyncOpen();
     virtual void HandleExternalOpen();
     virtual void Prepare();
-    virtual void Apply(void* source, bool immediate);  // 58
+    virtual void Copy(void* source, bool immediate);  // 58
 };
 
 struct SoundRequest;
@@ -445,8 +445,8 @@ public:
     virtual void Unk00();
     virtual void Init();
     virtual void Shutdown();
-    virtual SoundParams* Acquire(SoundPoolKey* key);  // 18
-    virtual void Release(SoundParams* params);        // 20
+    virtual SoundParams* GetGameSound(SoundPoolKey* key);  // 18
+    virtual void ReleaseGameSound(SoundParams* params);        // 20
 };
 
 struct SoundEntry
@@ -491,11 +491,11 @@ void PendingIOComplete(SoundRequest* apSound, bool abSucceeded)
         SoundEntry& entry = *it;
         if (abSucceeded) {
             for (BSGameSound* sound : entry.sounds) {
-                SoundParams* params = tPlatformInstanceS->Acquire(&NullID);
-                params->Apply(apSound, false);
+                SoundParams* params = tPlatformInstanceS->GetGameSound(&NullID);
+                params->Copy(apSound, false);
                 OverrideCacheValues(sound, params);
                 sound->Apply(params, false);
-                tPlatformInstanceS->Release(params);
+                tPlatformInstanceS->ReleaseGameSound(params);
             }
         } else {
             for (BSGameSound* sound : entry.sounds) {

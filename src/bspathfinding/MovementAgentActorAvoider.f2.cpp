@@ -51,7 +51,7 @@ public:
     virtual void v0();
     virtual void RegisterInterface();
     virtual void v2();
-    virtual IMovementQueryPathFollowing* QueryInterface(const void* apID) const;
+    virtual IMovementQueryPathFollowing* GetInterface(const void* apID) const;
 };
 extern char IMovementQueryPathFollowing_TypeString[];
 
@@ -69,9 +69,9 @@ public:
     virtual void DoGetMovementRotation();
     virtual void DoGetCurrentMaxSpeeds();
     virtual void DoGetMovementRadius();
-    virtual float GetWidth() const;
+    virtual float DoGetMovementWidth() const;
     virtual void DoGetMovementLength();
-    virtual float GetHeight() const;
+    virtual float DoGetMovementHeight() const;
 };
 
 class MovementAgent {
@@ -97,14 +97,14 @@ bool MovementAgentActorAvoider::IsActorOverlappingPath(const AvoidActorInfo& arI
     NiPoint3A closestPointOnPath(arInfo.CurrentLocation);
     NiPoint3A ignoreTangent(NiPoint3_ZERO);
     if (pRegisterInterface) {
-        IMovementQueryPathFollowing* ppathFollowing = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
+        IMovementQueryPathFollowing* ppathFollowing = pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
         if (ppathFollowing && ppathFollowing->GetClosestPointOnPath(arInfo.CurrentLocation, 0.0f, closestPointOnPath, ignoreTangent)) {
             NiPoint3A position(arInfo.CurrentLocation);
             NiPoint3A offset = closestPointOnPath - position;
             fdistanceFromPathSqr = offset.y * offset.y + offset.x * offset.x;
-            passedZCheck = fabsf(closestPointOnPath.z - position.z) < pMovementState->GetHeight() * 1.1f;
+            passedZCheck = fabsf(closestPointOnPath.z - position.z) < pMovementState->DoGetMovementHeight() * 1.1f;
         }
     }
-    float fRadius = pMovementState->GetWidth() * 0.5f + arInfo.fActorRadius;
+    float fRadius = pMovementState->DoGetMovementWidth() * 0.5f + arInfo.fActorRadius;
     return passedZCheck && fdistanceFromPathSqr < fRadius * fRadius;
 }

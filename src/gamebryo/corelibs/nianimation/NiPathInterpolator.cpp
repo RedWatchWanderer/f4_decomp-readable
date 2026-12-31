@@ -557,7 +557,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141c21600_d6 {
 public:
@@ -572,7 +572,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
 };
 
 uint64_t NiPathInterpolator_SaveBinary(uint64_t self, uint64_t kStream)
@@ -596,7 +596,7 @@ uint64_t NiPathInterpolator_SaveBinary(uint64_t self, uint64_t kStream)
     const uint64_t value23 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(value23);
     const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->SaveLinkID(value26);
+    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(value26);
 }
 
 // @f4 0x141c218b0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:832

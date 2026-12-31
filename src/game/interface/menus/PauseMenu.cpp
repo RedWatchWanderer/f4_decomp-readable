@@ -2081,9 +2081,9 @@ struct INIPrefSettingCollection {
     virtual void s3();
     virtual void s4();
     virtual bool Open(bool flag);   // +0x28
-    virtual void Close();           // +0x30
+    virtual bool Close();           // +0x30
     virtual void s7();
-    virtual void WriteSettings();          // +0x40
+    virtual bool WriteSettings();          // +0x40
 
     char m_name[0x104];              // +0x08
 };

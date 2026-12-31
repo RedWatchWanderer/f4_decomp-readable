@@ -161,6 +161,7 @@
 #include "types/BGSEntryPoint.h"
 #include "types/BSShaderProperty.h"
 #include "types/hknpCharacterState.h"
+#include "types/PlayerCharacter.h"
 #include "types/TESFullName.h"
 
 // @f4 0x140d6d930  bsmain/BSQueuedResourceCollection.h:216
@@ -4925,7 +4926,7 @@ struct TESModel {
     virtual void InitComponent();
     virtual void Vfunc5();
     virtual void Vfunc6();
-    virtual void* Query();
+    virtual void* GetModel();
 };
 
 struct Target {
@@ -5099,7 +5100,7 @@ void* Actor::GetBloodSprayModel(BGSImpactDataSet* pWeaponImpactDataSet, uint32_t
             if (pmat) {
                 Target* pdata = BGSImpactDataSet_GetImpactData_BGSMaterialType(pWeaponImpactDataSet, pmat);
                 if (pdata) {
-                    presult = pdata->component.Query();
+                    presult = pdata->component.GetModel();
                 }
             }
         }
@@ -5774,7 +5775,7 @@ public:
     virtual void Unk12();
     virtual void Unk13();
     virtual void Unk14();
-    virtual bool HasKeyword(const KeywordForm* keyword, bool* found);
+    virtual bool GetGraphVariableImpl(const KeywordForm* keyword, bool* found);
 };
 
 class ActorValueInfo;
@@ -5822,7 +5823,7 @@ inline ActorProcess* Process(const Actor* a) {
 bool Actor::Actor_CanFly() {
     if (IsProcessFlag7(Process(this))) {
         bool found = false;
-        keywords.HasKeyword(&FixedStrings_strInjured, &found);
+        keywords.GetGraphVariableImpl(&FixedStrings_strInjured, &found);
         if (!found) {
             if (IsFlag8(this) && !IsFlag5(this)) {
                 if (values.GetActorValue(WatchedValue(BSTSingletonImplicit_ActorValue_QInstance())) > 0.0f) {
@@ -5880,7 +5881,7 @@ struct IAnimationGraphManagerHolder
     virtual void unused90();
     virtual void unused98();
     virtual void unusedA0();
-    virtual void GetBool(const char* name, bool* value);
+    virtual bool GetGraphVariableImpl(const char* name, bool* value);
 };
 
 // An object that exposes a settings interface at +0x48.  src: reasoned name
@@ -5895,7 +5896,7 @@ struct Actor
 bool Actor::GetInjured()
 {
     bool binjured = false;
-    settings.GetBool(FixedStrings_strInjured, &binjured);
+    settings.GetGraphVariableImpl(FixedStrings_strInjured, &binjured);
     return binjured;
 }
 }   // namespace ns_Actor_GetInjured
@@ -6154,7 +6155,7 @@ struct MovementControllerNPC
     virtual void vf0();
     virtual void RegisterInterface();
     virtual void vf2();
-    virtual IMovementMotionDrivenControl* vf3(void*);
+    virtual IMovementMotionDrivenControl* GetInterface(void*);
 };
 
 struct IMovementMotionDrivenControl
@@ -6181,7 +6182,7 @@ bool Actor::GetHeadingFixed()
     }
     if (spMovementController != 0)
     {
-        result = (IMovementMotionDrivenControl*)spMovementController->vf3(IMovementMotionDrivenControl_TypeString);
+        result = (IMovementMotionDrivenControl*)spMovementController->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (result != 0)
         {
             result2 = result->GetMotionDriven();
@@ -6250,18 +6251,18 @@ struct MovementControllerNPC {
     virtual void Slot0();
     virtual void RegisterInterface();
     virtual void Slot2();
-    virtual void* Cast(const void* type);
+    virtual void* GetInterface(const void* type);
 };
 
 struct IMovementQueryDeltas {
     virtual void Slot0();
-    virtual float GetMovementSpeed();
+    virtual float Value();
 };
 
 struct IMovementState {
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4();
     virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9();
-    virtual bool Fill(Query* out);
+    virtual bool DoGetCurrentMaxSpeeds(Query* out);
 };
 
 struct Actor {
@@ -6277,19 +6278,19 @@ bool Actor::Actor_IsRunning()
 {
     IMovementQueryDeltas* pqueryDelta;
     if (source)
-        pqueryDelta = (IMovementQueryDeltas*)source->Cast(IMovementQueryDeltas_TypeString);
+        pqueryDelta = (IMovementQueryDeltas*)source->GetInterface(IMovementQueryDeltas_TypeString);
     else
         pqueryDelta = 0;
     Query currentMaxSpeeds;
     for (int i = 0; i < 0x1c; i++)
         currentMaxSpeeds.value[i] = 0.0f;
     bool result = false;
-    if (pqueryDelta && provider.Fill(&currentMaxSpeeds)) {
+    if (pqueryDelta && provider.DoGetCurrentMaxSpeeds(&currentMaxSpeeds)) {
         float a = fJogInterpolationBetweenWalkAndRun_uValue_str;
         float one = real_3f800000;
         float blend = (a + one) * real_3f000000;
         float fjogrunThresholdSpeed = (one - blend) * currentMaxSpeeds.value[9] + currentMaxSpeeds.value[10] * blend;
-        result = pqueryDelta->GetMovementSpeed() >= fjogrunThresholdSpeed;
+        result = pqueryDelta->Value() >= fjogrunThresholdSpeed;
     }
     return result;
 }
@@ -10513,7 +10514,7 @@ struct RefObjA
 
 struct TBO_InstanceData
 {
-    virtual void unk00(uint32_t flags);
+    virtual ~TBO_InstanceData();
 
     long uiRefCount;
 };
@@ -10816,7 +10817,7 @@ static inline void ReleaseRefObjB(TBO_InstanceData* object)
     {
         long remaining = _InterlockedDecrement(&object->uiRefCount);
         if (remaining == 0)
-            object->unk00(1);
+            delete object;
     }
 }
 
@@ -13612,10 +13613,8 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
     }
     uint8_t bwantAnimationSynced = 0;
     if (bhasGraphManager) {
-        void** vtbl = *reinterpret_cast<void***>(self->unk48);
-        reinterpret_cast<void(*)(void*, int, uint8_t*)>(vtbl[0x11])(self->unk48, 5, &bgraphDriven);
-        void** vtbl2 = *reinterpret_cast<void***>(self->unk48);
-        reinterpret_cast<void(*)(void*, int, uint8_t*)>(vtbl2[0x11])(self->unk48, 7, &bwantAnimationSynced);
+        reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(5, *reinterpret_cast<bool*>(&bgraphDriven));
+        reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(7, *reinterpret_cast<bool*>(&bwantAnimationSynced));
     }
     if (bgraphDriven != 0 || bwantAnimationSynced != 0) {
         return true;
@@ -17742,7 +17741,7 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, void* perkOwner, float*
 class ActorValueOwner {
 public:
     virtual void v000();
-    virtual float GetValue(ActorValueInfo* info);
+    virtual float GetActorValue(ActorValueInfo* info);
 };
 
 // A placed object with its actor value interface at 0x58.  src: modding community (F4SE TESObjectREFR)
@@ -17768,7 +17767,7 @@ public:
 float TESObjectREFR::GetCarryWeight()
 {
     ActorValueInfo* info = BSTSingletonImplicit_ActorValue_QInstance()->carryWeight;
-    float fresult = actorValues.GetValue(info);
+    float fresult = actorValues.GetActorValue(info);
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_MAX_CARRY_WEIGHT, this, &fresult);
     return fresult;
 }
@@ -20269,7 +20268,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void unknown010();
-    virtual IMovementMotionDrivenControl* unknown018(const ControllerKey& key);
+    virtual IMovementMotionDrivenControl* GetInterface(const ControllerKey& key);
 };
 
 // src: RTTI (Actor); movementController after CommonLibF4 Actor.h (a BSTSmartPointer there)
@@ -20285,7 +20284,7 @@ public:
 bool Actor::IsMovementAnimationDriven() const
 {
     if (movementController) {
-        IMovementMotionDrivenControl* pmotionControl = movementController->unknown018(IMovementMotionDrivenControl_TypeString);
+        IMovementMotionDrivenControl* pmotionControl = movementController->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl && !pmotionControl->GetMotionDriven()) {
             return true;
         }
@@ -20522,7 +20521,7 @@ struct Actor {
     virtual void s189();
     virtual void s190();
     virtual void s191();
-    virtual unsigned char IsDead(unsigned char);
+    virtual bool IsDead(unsigned char);
 };
 
 static inline bool IsRagdollState(unsigned int state)
@@ -20690,7 +20689,7 @@ struct NiObject
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void Unk03();
-	virtual void Unk04();
+	virtual void IsNode();
 };
 
 // The container searched (returned by the owner's virtual slot 0x8C).
@@ -20855,7 +20854,7 @@ void Actor::Actor_GetDogNose()
 {
 	NiObject* found = BSUtilities_GetObjectByName(GetContainer(), &FixedStrings_strDogNose, true, true);
 	if (found)
-		found->Unk04();
+		found->IsNode();
 }
 }   // namespace ns_Actor_GetDogNose
 
@@ -20931,7 +20930,7 @@ void Actor::UpdateCommandState()
         }
     }
     CVar3 = ((uint32_t)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->QCommandType()));
-    if (((CVar3 == 4) && (v5 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)pPlayer_2 + 0x7f0))(pPlayer_2), (char)v5 == '\0')) && (v2 = ((::Actor *)self)->IsInCombat(), v2 == '\0')) {
+    if (((CVar3 == 4) && (v5 = ((PlayerCharacter *)pPlayer_2)->IsInCombat(), (char)v5 == '\0')) && (v2 = ((::Actor *)self)->IsInCombat(), v2 == '\0')) {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((COMMAND_TYPE)(0));
         return;
     }
@@ -21064,7 +21063,7 @@ extern float fIntimidateConfidenceMultFoolhardy_uValue_str;
 
 struct TBO_InstanceData
 {
-    virtual void Release(int flags) = 0;
+    virtual ~TBO_InstanceData();
 
     long uiRefCount;
 };
@@ -21107,7 +21106,7 @@ bool Actor::CalculateIntimidateSuccess()
 
     TBO_InstanceData* object = instance.object;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-        object->Release(1);
+        delete object;
 
     return result;
 }
@@ -22055,15 +22054,15 @@ struct TESForm {
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void s13(int);
+    virtual bool AddChange(int);
 };
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct vc2 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 struct TESObjectREFR {
     virtual void s0();
@@ -22428,7 +22427,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
             v1109 = (__int64)(*(__int64*)((char*)(v1076)));
             v1110 = (unsigned int)((int)1024);
             v1111 = (__int64)(v1076);
-            ((TESForm*)(v1111))->s13((int)((int)(v1110)));
+            ((TESForm*)(v1111))->AddChange((int)((int)(v1110)));
             v1125 = (__int64)((__int64)&lframe + (__int64)80);
             *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1011);
             *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(v1011);
@@ -22482,7 +22481,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
                         t45 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                         if (t45 == (unsigned int)0) {
                             v1215 = (__int64)(*(__int64*)((char*)(v1211)));
-                            ((NiRefObject*)(v1211))->s1();
+                            ((NiRefObject*)(v1211))->DeleteThis();
                         }
                     }
                     v1157 = (__int64)(v1157 + (__int64)4);
@@ -22504,7 +22503,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
             t54 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
             if (t54 == (unsigned int)0) {
                 v1262 = (__int64)(*(__int64*)((char*)(v1258)));
-                ((vc2*)(v1258))->s1();
+                ((vc2*)(v1258))->DeleteThis();
             }
             v1015 = (unsigned int)((int)(aicount));
         }
@@ -23980,8 +23979,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 char* Actor_SetUpTalkingActivatorActor(char* self, char* apTarget)
 {
     uint32_t out1;
-    char* value1 = *reinterpret_cast<char**>(apTarget);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(apTarget))[13](apTarget, 0x80000000);
+    reinterpret_cast<Actor*>(apTarget)->AddChange(0x80000000);
     uint32_t value3 = *reinterpret_cast<uint32_t*>((apTarget + 0x28));
     if ((value3 & 0x3FF) == 0) {
         uint32_t value5 = BSUntypedPointerHandle_21_5_hNull;
@@ -24657,11 +24655,7 @@ int Actor_GetCurrentCollisionGroup(__int64 obj)
     result = *(unsigned short*)((char*)ptr + 2);
     if (ptr2 != 0) {
         ptr3 = ptr2 + 32;
-        if (((unsigned int)(int)_InterlockedDecrement((long*)((char*)ptr3 + 8)) & 1023) == 0) {
-            typedef void (*VFunc)(void*);
-            void** vtbl = *(void***)ptr3;
-            ((VFunc)vtbl[1])((void*)ptr3);
-        }
+        ((BSHandleRefObject *)ptr3)->DecRefCount();
     }
     return result;
 }
@@ -25508,7 +25502,7 @@ public:
         const auto t991 = _InterlockedDecrement(& r->refCount);
         if (0 == t991)
         {
-            ((void(*)(RefCountedBase *, int)) r->vtbl[0])(r, 1);
+            delete (TBO_InstanceData *)r;
         }
     }
 }
@@ -25768,7 +25762,7 @@ struct ProbeSource {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual bool unk50(ProbeResult* result);
+    virtual bool DoGetCurrentMaxSpeeds(ProbeResult* result);
 };
 
 struct ProbeOwner {
@@ -25782,7 +25776,7 @@ float Actor_GetRunSpeed(ProbeOwner* owner)
     for (uint32_t i = 0; i < 0x1c; ++i)
         result.unk00[i] = 0;
 
-    if (owner->source.unk50(&result))
+    if (owner->source.DoGetCurrentMaxSpeeds(&result))
         return *(float*)&result.unk00[0x0a];
     return 0.0f;
 }
@@ -27961,7 +27955,7 @@ struct NiObject {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual __int64 s4();
+    virtual __int64 IsNode();
 };
 struct NiNode {
     virtual void s0();
@@ -28022,7 +28016,7 @@ struct NiNode {
     virtual void s55();
     virtual void s56();
     virtual void s57();
-    virtual void s58(__int64, unsigned char);
+    virtual void AttachChild(__int64, unsigned char);
 };
 
 extern unsigned char FixedStrings_strLimbNodeName[];
@@ -28059,7 +28053,7 @@ void Actor_ClearDismemberedLimbs(__int64 self)
     if (get3D != 0 && *(__int64 *)&((fields::Actor *)self)->pCurrentProcess != 0 && v1024 != 0) {
         __int64 objectByName = BSUtilities_GetObjectByName(get3D, (__int64)FixedStrings_strLimbNodeName, 1, true);
         if (objectByName != 0) {
-            __int64 v1076 = ((NiObject*)objectByName)->s4();
+            __int64 v1076 = ((NiObject*)objectByName)->IsNode();
             if (v1076 != 0) {
                 unsigned short count = *(unsigned short*)((char*)v1076 + 0x132);
                 for (unsigned int i = 0; i < count; ++i) {
@@ -28072,7 +28066,7 @@ void Actor_ClearDismemberedLimbs(__int64 self)
                 }
                 __int64 v1129 = ((Actor*)self)->GetFaceNodeSkinned();
                 if (v1129 != 0) {
-                    ((NiNode*)v1076)->s58(v1129, 1);
+                    ((NiNode*)v1076)->AttachChild(v1129, 1);
                     BipedAnim_AttachToSkeleton(v1076, v1129, 0, 0);
                 }
                 __int64 spExtraList_pPtr2 = ExtraDataList_GetDismembermentExtra(*(__int64 *)&((fields::Actor *)self)->spExtraList_pPtr);
@@ -29627,7 +29621,7 @@ SingletonData* BSTSingletonImplicit_ActorValue_QInstance();
 struct ValueSource
 {
     virtual ~ValueSource();
-    virtual float GetValue(void* context);
+    virtual float GetActorValue(void* context);
 };
 
 struct Actor
@@ -29640,7 +29634,7 @@ struct Actor
 int Actor::Actor_GetActorAggression()
 {
     SingletonData* data = BSTSingletonImplicit_ActorValue_QInstance();
-    return static_cast<int>(GetSource().GetValue(data->unk10));
+    return static_cast<int>(GetSource().GetActorValue(data->unk10));
 }
 }   // namespace ns_Actor_GetActorAggression
 

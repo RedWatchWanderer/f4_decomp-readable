@@ -242,7 +242,7 @@ void MemoryManager_Deallocate(void* pool, void* ptr, int flags) throw();
 
 struct PathingRequest
 {
-    virtual void* DeleteThis(unsigned int flags) throw();
+    virtual ~PathingRequest();
     virtual int GetType() const throw();
     volatile long refCount;
 };
@@ -276,7 +276,7 @@ struct ClosePointRequestPtr
     {
         PathingRequestClosePoint* request = ptr;
         if (request && _InterlockedDecrement((long*)&request->refCount) == 0)
-            request->DeleteThis(1);
+            delete request;
     }
 };
 

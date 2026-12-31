@@ -300,7 +300,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Method08();
-    virtual bool GetType(unsigned formType, ObjectTypeInfo** result);
+    virtual bool GetScriptObjectType(unsigned formType, ObjectTypeInfo** result);
     virtual void Method10();
     virtual void Method11();
     virtual void GetTypeIDForScriptObject();
@@ -386,7 +386,7 @@ inline TypeInfo QuestType(IVirtualMachine* registry) {
     TypeInfo resolved;
     TypeInfo fallback;
     const TypeInfo* type;
-    if (registry->GetType(0x50, &info))
+    if (registry->GetScriptObjectType(0x50, &info))
         type = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&resolved, &info, false);
     else {
         fallback.encoding = 0;
@@ -1776,7 +1776,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

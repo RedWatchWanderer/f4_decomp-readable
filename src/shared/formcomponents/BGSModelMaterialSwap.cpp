@@ -92,7 +92,7 @@ uint64_t TESModel_ClearDataComponent();
 class BGSMaterialSwap {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BGSMaterialSwap();
 };
 
 extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
@@ -107,7 +107,7 @@ void BGSModelMaterialSwap_ClearDataComponent(BGSModelMaterialSwap* self)
             const uint32_t value531 = *reinterpret_cast<const uint32_t*>(value441 + 0x10);
             if (!((static_cast<uint8_t>((value531 >> 14)) & 1) == 0)) {
                 const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value441);
-                reinterpret_cast<BGSMaterialSwap*>(value441)->Invoke(1);
+                delete reinterpret_cast<BGSMaterialSwap*>(value441);
             }
         }
     }

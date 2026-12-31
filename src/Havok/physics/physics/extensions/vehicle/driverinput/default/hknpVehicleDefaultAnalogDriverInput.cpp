@@ -73,7 +73,7 @@ uint8_t* hknpVehicleDriverInputAnalogStatus_clone(uint8_t* self)
     r1 = TlsGetValue(t0);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)r1 + 0x58);
     t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-    r4 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8))(t2, 0x20);
+    r4 = (uint64_t)((hkMemoryAllocator *)t2)->blockAlloc(0x20);
     t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8);
     if ((r4 != (uint64_t)0)) {
         *(uint32_t*)((uint8_t*)(uint8_t*)r4 + 0x8) = 0xffff0001u;
@@ -420,7 +420,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -432,6 +432,6 @@ struct ThreadData
 void hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInput(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInput

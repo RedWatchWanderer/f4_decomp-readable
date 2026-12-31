@@ -37,6 +37,7 @@
 #include "enums/BSContainer.h"
 #include "enums/ENUM_LOD_MULT.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "BSScript_IVirtualMachine.h"
 
 // @f4 0x1413bfb20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
@@ -609,7 +610,7 @@ struct BSAwardsSystemUtility {
     virtual void DoClearAward() {}
     virtual void DoDestroy() {}
     virtual void DoRegister() {}
-    virtual void AwardAchievement(int achievementID) {}
+    virtual void DoUnlockAward(int achievementID) {}
 };
 
 struct CachedErrorMessageBase {
@@ -647,7 +648,7 @@ void GameScript_st_Game_AddAchievement(IVirtualMachine* apVM, unsigned int auiSt
     BSScript_ICachedErrorMessage_dtor(&errorMessage);
     if (!TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, true)) {
         BSAwardsSystemUtility* awards = BSAwardsSystemUtility_QInstance();
-        awards->AwardAchievement(arg1);
+        awards->DoUnlockAward(arg1);
     }
 }
 }   // namespace ns_GameScript_st_Game_AddAchievement
@@ -1385,7 +1386,7 @@ struct PlayerCharacter {
   virtual void ShouldPerformRevert();
   virtual void UpdateAnimation();
   virtual void CollectPickNodes();
-  virtual BipedAnim** GetBipedAnim(bool firstPerson);
+  virtual BipedAnim** GetBiped(bool firstPerson);
   char unk08[0x2f8];
   AIProcess* currentProcess;
   char unk308[0xdfe - 0x308];
@@ -1401,7 +1402,7 @@ void GameScript_st_Game_ShowFirstPersonGeometry(void* apVM, unsigned int auiStac
   if (arg1) {
     player->currentProcess->Set3DUpdateFlag(RESET_3D_MODEL);
   } else {
-    BipedAnim** ref = player->GetBipedAnim(true);
+    BipedAnim** ref = player->GetBiped(true);
     BipedAnim* anim = *ref;
     if (*ref) {
       _InterlockedIncrement(&anim->refCount);
@@ -1575,7 +1576,7 @@ namespace ns_GameScript_st_Game_GetPlayerGrabbedRef {
 
 struct NiRefObject {
     virtual void Slot00() {}
-    virtual void Destroy() {}
+    virtual void DeleteThis() {}
     uint32_t m_uiRefCount;
 };
 
@@ -1614,7 +1615,7 @@ TESObjectREFR* GameScript_st_Game_GetPlayerGrabbedRef(VirtualMachine* apVM, unsi
         counter = &spgrab.object->counter;
         uint32_t newRefCount = static_cast<uint64_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&counter->m_uiRefCount), -1)) - 1;
         if ((newRefCount & 0x3ff) == 0) {
-            counter->Destroy();
+            counter->DeleteThis();
         }
     }
     return spgrab.object;
@@ -2220,7 +2221,7 @@ public:
     virtual void v57();
     virtual void v58();
     virtual void v59();
-    virtual void ReportError(const ICachedErrorMessage& message, unsigned int stackId, ErrorLogger::Severity severity);
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& message, unsigned int stackId, ErrorLogger::Severity severity);
 };
 
 }  // namespace BSScript
@@ -2239,14 +2240,14 @@ void st_Game_IncrementStat(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     bool denied = arg1 == BSFixedString("Game Difficulty") || arg1 == BSFixedString("Survival Denied");
     if (denied) {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("Nope.");
-        apVM->ReportError(error, auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
     }
     int iunused;
     if (!MiscStatManager::QueryStat(arg1, iunused)) {
         char smessageBuffer[256];
         FormatTextBuffer(smessageBuffer, 0x100, "Misc stat \"%s\" is not a stat.", arg1.QString());
         BSScript::Internal::CachedErrorMessageImpl<char*> error(smessageBuffer);
-        apVM->ReportError(error, auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
     } else {
         MiscStatManager::ModVal(arg1, arg2, true);
     }
@@ -5042,8 +5043,7 @@ struct IVirtualMachine {
     virtual void v11();
     virtual bool GetTypeIDForScriptObject(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(IVirtualMachine*);
-        return (*(Fn**)this)[0x1a8 / 8](this);
+        return &((BSScript::IVirtualMachine *)this)->GetObjectBindPolicy();
     }
 };
 
@@ -13605,7 +13605,7 @@ namespace ns_BSScript_TypeTraits_ActorValueInfo_QTypeInfo_BGSGameBindings {
 class ObjectTypeInfo
 {
 public:
-    virtual ~ObjectTypeInfo();
+    virtual void* Destroy(uint32_t flags);
     volatile long refCount;      // 0x08
 };
 
@@ -13637,7 +13637,7 @@ Variant BSScript_TypeTraits_ActorValueInfo_QTypeInfo(IVirtualMachine* arVM)
     Variant result = ok ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : Variant(1);
     ObjectTypeInfo* p = pobjType;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        delete p;
+        p->Destroy(1);
     return result;
 }
 }   // namespace ns_BSScript_TypeTraits_ActorValueInfo_QTypeInfo_BGSGameBindings
@@ -13652,7 +13652,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -13682,7 +13682,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -13712,7 +13712,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -13742,7 +13742,7 @@ extern "C" {
 
 struct IObjectHandlePolicy {
     virtual void v0();
-    virtual bool __fastcall HandleIsType(uint32_t id, void* val);
+    virtual bool HandleIsType(uint32_t id, void* val);
 };
 
 extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

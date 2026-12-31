@@ -13220,7 +13220,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_clone {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -13231,7 +13231,7 @@ extern const char str_The_method_instance_BitmapFilter_clone_i[];
 
 void BitmapFilter::clone() const
 {
-    runtime->services->log->Write(2, str_The_method_instance_BitmapFilter_clone_i);
+    runtime->services->log->Output(2, str_The_method_instance_BitmapFilter_clone_i);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_clone
 

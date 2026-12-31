@@ -1107,7 +1107,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int numBytesIn) = 0;
-    virtual void BlockFree(void* p, int numBytesIn) = 0;
+    virtual void blockFree(void* p, int numBytesIn) = 0;
 };
 
 
@@ -1163,7 +1163,7 @@ void hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell,
     if (block->size != 0xFFFF)
         size = block->size;
 
-    hkMemoryRouter::GetInstance()->heap->BlockFree(p, static_cast<int>(size));
+    hkMemoryRouter::GetInstance()->heap->blockFree(p, static_cast<int>(size));
 }
 }   // namespace ns_hkcdConvexCellsTree_operator_delete_hkcdConvexCellsCollection
 
@@ -1227,7 +1227,7 @@ extern "C" void hkcdConvexCellsTree_dtor_hkcdConvexCellsCollection(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1241,7 +1241,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x28 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1256,7 +1256,7 @@ extern "C" void hkcdConvexCellsTree3D_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1270,7 +1270,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x48 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

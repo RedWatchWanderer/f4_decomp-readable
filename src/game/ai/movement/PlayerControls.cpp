@@ -2097,7 +2097,7 @@ uint32_t LocalVisitor::operator()(const Entry& entry) const
 // @f4 0x140f46c40  game/ai/movement/PlayerControls.cpp:2564
 struct VirtualObject
 {
-    virtual void unknown000(int value);
+    virtual ~VirtualObject();
 };
 
 struct ObjectHolder
@@ -2109,7 +2109,7 @@ void DeleteAndClear_ActivateHandler(ObjectHolder* arpThing)
 {
     VirtualObject* object = arpThing->object;
     if (object != NULL)
-        object->unknown000(1);
+        delete object;
     arpThing->object = NULL;
 }
 

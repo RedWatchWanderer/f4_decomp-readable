@@ -106,7 +106,7 @@ public:
   TESModel();
   virtual ~TESModel();
   virtual void InitializeData();
-  virtual void ClearData();
+  virtual void InitializeDataComponent();
 };
 class TESAmmo : public TESBoundObject,
                 public TESFullName,
@@ -133,7 +133,7 @@ TESAmmo::TESAmmo() {
   cFormType = 44;
   memset(&data, 0, sizeof(data));
   BGSLocalizedString_SetString(&ShortDesc, 0);
-  ShellCasing.ClearData();
+  ShellCasing.InitializeDataComponent();
 }
 }   // namespace ns_TESAmmo_ctor
 

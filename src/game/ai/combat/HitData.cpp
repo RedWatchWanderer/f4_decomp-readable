@@ -1370,7 +1370,7 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
         }
         *(uint64_t *)&((fields::HitData *)self)->spAttackData_m_pObject = v0;
         if ((t0 != (uint64_t)0)) {
-            ((BGSAttackData *)t0)->DecRefCount();
+            ((NiRefObject *)t0)->DecRefCount();
         }
     }
     BGSObjectInstance_operator_assign((self + 0x58), (arSource + 0x58));

@@ -960,7 +960,7 @@ public:
     virtual void SetConversionMode(unsigned int mode) {}
     virtual void SetWideCursor(bool bWide) {}
     virtual void OnShutdown() {}
-    virtual void SetCurrentInputLanguage(char const* pString) {}
+    virtual void BroadcastSetConversionStatus(char const* pString) {}
 };
 
 class IMEManagerBase {
@@ -975,7 +975,7 @@ public:
 void IMEManagerBase::BroadcastSetCurrentInputLanguage(char const* pString)
 {
     if (pASIMEManager)
-        pASIMEManager->SetCurrentInputLanguage(pString);
+        pASIMEManager->BroadcastSetConversionStatus(pString);
 }
 
 } // namespace GFx
@@ -1028,7 +1028,7 @@ public:
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual void SetSupportedIMEs(const char* pString);   // 48
+    virtual void BroadcastSetIMEName(const char* pString);   // 48
 };
 class IMEManagerBase {
 public:
@@ -1042,7 +1042,7 @@ public:
 // src: PC_PDB_2019 0x1422e2df0
 void Scaleform::GFx::IMEManagerBase::BroadcastSetSupportedIMEs(const char* pString) {
     if (pMovie)
-        pMovie->SetSupportedIMEs(pString);
+        pMovie->BroadcastSetIMEName(pString);
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetIMEName
 
@@ -2742,7 +2742,7 @@ public:
     virtual void ScriptSlot16() = 0;
     virtual void ScriptSlot17() = 0;
     virtual void ScriptSlot18() = 0;
-    virtual void SetCandidateListPath(const char* path) = 0;
+    virtual void SetIMEMoviePath(const char* path) = 0;
     virtual void SetActiveMovie(Movie* movie) = 0;
     virtual void SetIMEManager(IMEManagerBase* manager) = 0;
 
@@ -2883,7 +2883,7 @@ void IMEManagerBase::SetActiveMovie(Movie* pmovie)
                 if (pASIMEManager.GetPtr())
                 {
                     pASIMEManager->SetIMEManager(this);
-                    pASIMEManager->SetCandidateListPath(CandidateSwfPath.ToCStr());
+                    pASIMEManager->SetIMEMoviePath(CandidateSwfPath.ToCStr());
 
                     ASIMEManager::IMEFuncHandler* candidateHandler = new ASIMEManager::IMEFuncHandler(this);
                     ASIMEManager::IMEFuncHandler*& candidateSlot = pASIMEManager->CandidateListFuncHandler.pObject;
@@ -2970,7 +2970,7 @@ public:
     virtual void Scaleform_GFx_ASIMEManager_BroadcastSetConversionStatus();                   // 0x50
     virtual void Scaleform_GFx_ASIMEManager_BroadcastRemoveStatusWindow();                   // 0x58
     virtual void Scaleform_GFx_ASIMEManager_BroadcastDisplayStatusWindow();                   // 0x60
-    virtual bool IsCandidateListReady();            // 0x68 false until a platform manager overrides it
+    virtual bool IsCandidateListLoaded();            // 0x68 false until a platform manager overrides it
 };
 
 // The base of every engine state; its only virtual is the destructor.
@@ -3033,7 +3033,7 @@ bool Scaleform::GFx::IMEManagerBase::SetCandidateListStyle(const Scaleform::GFx:
     if (pMovie)
         pMovie->SetIMECandidateListStyle(st);
 
-    if (pASIMEManager && pASIMEManager->IsCandidateListReady())
+    if (pASIMEManager && pASIMEManager->IsCandidateListLoaded())
     {
         OnCandidateListStyleRequest(st);
         return true;

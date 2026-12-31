@@ -1498,7 +1498,7 @@ struct Child {
   virtual void GetFootprint();
   virtual void GetTotalFootprint();
   virtual void GetUsedSpace();
-  virtual unsigned __int64 GetSize();
+  virtual unsigned __int64 GetTotalUsedSpace();
 };
 
 struct MemoryHeap : Child {
@@ -1531,7 +1531,7 @@ unsigned __int64 MemoryHeapMH::Scaleform_MemoryHeapMH_GetTotalUsedSpace() {
   MemoryHeap *it = list.first;
   Link *l = &list;
   while (it != (l ? (MemoryHeap *)((char *)l - 8) : 0)) {
-    total += it->GetSize();
+    total += it->GetTotalUsedSpace();
     it = it->next;
   }
   return total;

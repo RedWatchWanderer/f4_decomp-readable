@@ -1714,7 +1714,7 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(uint8_t* self
     *(uint64_t*)(a1) = (uint64_t)createConstStringNode;
     *(uint32_t*)(createConstStringNode + 0x18) = (*(uint32_t*)(createConstStringNode + 0x18) + 1);
     *(uint32_t*)(l78 + 0x30) = ((*(uint32_t*)(l78 + 0x30) & 0xfffffff0u) | 0x10);
-    ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(l78) + 0x18))((l78));
+    ((Scaleform::LongFormatter *)l78)->Convert();
     v0 = 0xffffffffffffffffull;
     do {
         v0 = (v0 + (uint64_t)1);

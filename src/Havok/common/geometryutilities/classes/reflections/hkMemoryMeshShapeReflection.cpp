@@ -73,7 +73,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -98,7 +98,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -111,7 +111,7 @@ struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
     virtual void getClassType();
-    virtual void deleteObj();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t m_referenceCount;
@@ -136,7 +136,7 @@ hkRefPtr::~hkRefPtr() {
             newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
         if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
+            ptr->deleteThisReferencedObject();
         }
     }
     m_pntr = nullptr;
@@ -152,7 +152,7 @@ struct hkReferencedObject
     virtual void unk00();
     virtual void unk08();
     virtual void getClassType();
-    virtual void release();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -206,7 +206,7 @@ static inline void ReleaseRef(hkReferencedObject* object)
     } while (_InterlockedCompareExchange((long*)&object->m_memSizeAndRefCount, (long)newCount, (long)oldCount) != (long)oldCount);
 
     if ((newCount & 0xffffu) == 0)
-        object->release();
+        object->deleteThisReferencedObject();
 }
 
 void hkMemoryMeshShape_Section_dtor(Section* handle)
@@ -254,7 +254,7 @@ extern "C" void hkMemoryMeshShape_Section_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -266,7 +266,7 @@ void* target(void* self, uint32_t flags) {
     hkMemoryMeshShape_Section_dtor(self);
     if ((flags & 1) && self) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x38);
+        tls->alloc58->blockFree(self, 0x38);
     }
     return self;
 }

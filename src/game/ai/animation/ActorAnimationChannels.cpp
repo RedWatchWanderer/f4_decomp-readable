@@ -129,7 +129,7 @@ public:
     virtual void Slot16();
     virtual void Slot17();
     virtual void Slot18();
-    virtual void GetGraphVariableImpl(const void* asVariable, float& arValue) const;
+    virtual bool GetGraphVariableImpl(const void* asVariable, float& arValue) const;
 };
 
 class TESObjectREFR
@@ -232,7 +232,7 @@ struct IAnimationGraphManagerHolder
     virtual void unknown080();
     virtual void unknown088();
     virtual void unknown090();
-    virtual void unknown098(const char* source, void* context);
+    virtual bool GetGraphVariableImpl(const char* source, void* context);
 };
 
 struct Actor
@@ -245,7 +245,7 @@ extern unsigned char FixedStrings_strTurnDelta[];
 
 void ActorTurnDeltaChannel_Actor_float_Reset(void* context, Actor* arActorC)
 {
-    arActorC->callback.unknown098((const char*)FixedStrings_strTurnDelta, context);
+    arActorC->callback.GetGraphVariableImpl((const char*)FixedStrings_strTurnDelta, context);
 }
 }   // namespace ns_ActorTurnDeltaChannel_Actor_float_Reset
 
@@ -737,7 +737,7 @@ struct GlobalsBlock {
 // value that is divided by the subject's factor.
 struct SubjectHelper {
     virtual void prepare() {}
-    virtual float scale(void* context) { return 0.0f; }
+    virtual float GetActorValue(void* context) { return 0.0f; }
 };
 
 struct Subject {
@@ -751,7 +751,7 @@ void ActorWardHealthChannel_Actor_float_operator_call(int category, int kind, in
     float output = 0.0f;
     if (ffullHealth > 0.0f) {
         GlobalsBlock* globals = static_cast<GlobalsBlock*>(BSTSingletonImplicit_ActorValue_QInstance());
-        float value = subject->helper.scale(globals->context);
+        float value = subject->helper.GetActorValue(globals->context);
         output = value / ffullHealth;
     }
     *result = output;
@@ -806,7 +806,7 @@ struct IAnimationGraphManagerHolder
     virtual void unknown088();
     virtual void unknown090();
     virtual void unknown098();
-    virtual void unknown0a0(void*, void*);
+    virtual bool GetGraphVariableImpl(void*, void*);
 };
 
 struct Object
@@ -817,7 +817,7 @@ struct Object
 
 void ActorCopyGraphVariableChannel_Actor_int_operator_call(void* first, void* arChannelName, void* third, Object* arActorC, void* ariVariableToSet)
 {
-    arActorC->unknown048.unknown0a0(arChannelName, ariVariableToSet);
+    arActorC->unknown048.GetGraphVariableImpl(arChannelName, ariVariableToSet);
 }
 }   // namespace ns_ActorCopyGraphVariableChannel_Actor_int_operator_call
 

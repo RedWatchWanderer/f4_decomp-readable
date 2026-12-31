@@ -469,7 +469,7 @@ struct NiObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual NiObject* v4();   // 0x20
+    virtual NiObject* IsNode();   // 0x20
 };
 
 void TESObjectREFR_CullAddonNodes(NiObject* h, int arg) throw();
@@ -499,7 +499,7 @@ void ArrowProjectile::ArrowProjectile_UpdateImpl()
     if (set && !(fArrowMinDistanceForTrails_uValue_str > timer)) {
         NiObject* h = GetHandle();
         if (h) {
-            NiObject* r = h->v4();
+            NiObject* r = h->IsNode();
             TESObjectREFR_CullAddonNodes(r, 0);
         }
         flags &= ~0x40000ull;

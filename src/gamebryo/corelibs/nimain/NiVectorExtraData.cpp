@@ -116,7 +116,7 @@ void NiVectorExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bd7fb0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:99
-// src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
+// src: modding community (NiBinaryStream: DoRead is slot 5, DoWrite slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
     virtual void Slot00();

@@ -99,7 +99,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: modding community (NiRefObject: the reference count at +8; slot 0 the scalar deleting destructor)
 class BShkbAnimationGraph {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0 (1 frees the memory)
+    virtual ~BShkbAnimationGraph();  // slot 0 (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -117,7 +117,7 @@ struct PlayerCreatedPointer {
             }
             object = other;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                old->DeletingDestructor(1);
+                delete old;
             }
         }
         return *this;
@@ -467,7 +467,7 @@ public:
     virtual void Set3D();
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
-    virtual void* v139(bool flag);
+    virtual void* Get3D(bool flag);
 };
 
 // src: reasoned layout from this function: the event (its kind at +0x50, a 0/1 value at +0xD8)
@@ -497,7 +497,7 @@ int32_t Actor_PreLoadAnimationGraphManager(PlayerCharacterSinkView* sink, Player
 int32_t PlayerCharacter_PreLoadAnimationGraphManager(PlayerCharacterSinkView* sink, PlayerEventData** aspAnimGraphMgrC)
 {
     PlayerCharacter* player = reinterpret_cast<PlayerCharacter*>(reinterpret_cast<char*>(sink) - 0x48);
-    if (player->v139(true)) {
+    if (player->Get3D(true)) {
         PlayerCharacter_DoShow1stPerson(player, PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, false));
     }
     PlayerEventData* data = *aspAnimGraphMgrC;
@@ -1932,7 +1932,7 @@ public:
     virtual void Unk08A();
     virtual void Unk08B();
     virtual void Unk08C();
-    virtual void Unk08D();    virtual void Is3rdPersonVisible();
+    virtual void Unk08D();    virtual bool Is3rdPersonVisible();
 };
 
 struct PlayerCharacter_IsInThirdPerson_Inner
@@ -6019,12 +6019,12 @@ public:
     virtual void UnidentifiedSlot28();
     virtual void UnidentifiedSlot29();
     virtual void UnidentifiedSlot30();
-    virtual bool IsSprinting() const; // src: reasoned from the movement checks
+    virtual bool DoGetSprinting() const; // src: reasoned from the movement checks
     virtual void UnidentifiedSlot32();
     virtual void UnidentifiedSlot33();
     virtual void UnidentifiedSlot34();
     virtual void UnidentifiedSlot35();
-    virtual int GetFlyState() const; // src: reasoned from the movement checks
+    virtual int DoGetSitSleepState() const; // src: reasoned from the movement checks
 
     bool IsSwimming() const // src: reasoned from the move mode bit
     {
@@ -6114,11 +6114,11 @@ namespace PerkUtilities
             || IsMenuOpen(InterfaceStrings::QPowerArmorModMenu)
             || IsMenuOpen(InterfaceStrings::QVATSMenu);
 
-        const bool canShow = !pPlayer_2->actorState.IsSprinting()
+        const bool canShow = !pPlayer_2->actorState.DoGetSprinting()
             && !pPlayer_2->IsMeleeAttacking()
             && !pPlayer_2->IsJumping()
             && !pPlayer_2->actorState.IsSwimming()
-            && pPlayer_2->actorState.GetFlyState() == 0
+            && pPlayer_2->actorState.DoGetSitSleepState() == 0
             && !binMenuMode
             && bwasInMenuModeS == binMenuMode
             && !Workshop::QEnabled();
@@ -12597,7 +12597,7 @@ namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDelt
 
 struct BSAnimationGraphManager
 {
-    virtual void Destroy(uint32_t flags);
+    virtual ~BSAnimationGraphManager();
     volatile long refCount;     // 0x08
     char pad0c[0xd8 - 0x0c];
     uint32_t uiActiveGraph;                // 0xd8
@@ -12615,7 +12615,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl(TargetPtr* out);   // 0x20
+    virtual bool GetAnimationGraphManagerImpl(TargetPtr* out);   // 0x20
 };
 
 struct TESObjectREFR
@@ -12643,7 +12643,7 @@ bool TESObjectREFR::AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransf
     bool result = AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer(&ptr, auiGraph, arpEventSource);
     BSAnimationGraphManager* t = ptr.target;
     if (t && _InterlockedDecrement(&t->refCount) == 0)
-        t->Destroy(1);
+        delete t;
     return result;
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR

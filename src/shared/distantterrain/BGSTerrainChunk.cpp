@@ -1211,7 +1211,7 @@ struct BSMultiBoundNode
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void unk1e0();
-    virtual void unk1e8(WaterNode* node);
+    virtual void DetachChild(WaterNode* node);
 
     uint8_t data08[0x58];
     NiPoint3 kTrans;
@@ -1366,7 +1366,7 @@ void BGSTerrainChunk::Attach()
 
             if (spWaterNode)
             {
-                spNode->unk1e8(spWaterNode);
+                spNode->DetachChild(spWaterNode);
                 CopyTranslate(spWaterNode, spNode);
                 NiAVObject_Update(spWaterNode, &upd);
 
@@ -4063,7 +4063,7 @@ struct StreamBase {
     virtual void Unknown00();
     virtual void DoOpen();
     virtual void DoClose();
-    virtual void* Get() = 0;  // vtable +0x18
+    virtual void* DoGetKey() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -4077,7 +4077,7 @@ struct Owner {
 // The part's value, or null when there is no part.
 void* Owner::BSResource_StreamRequestGetStreamKey_BGSTerrainChunk()
 {
-    return part ? part->Get() : 0;
+    return part ? part->DoGetKey() : 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk
 

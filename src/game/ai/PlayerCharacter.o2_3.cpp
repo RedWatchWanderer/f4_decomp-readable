@@ -3726,9 +3726,9 @@ struct PointerMap
     virtual void vf04();
     virtual void vf08();
     virtual void vf0c();
-    virtual void vf10(MapEntry*);
+    virtual void ClearValue(MapEntry*);
     virtual void vf14();
-    virtual void vf18(MapEntry*);
+    virtual void DeleteItem(MapEntry*);
 
     unsigned int unk04;
     MapEntry** unk08;
@@ -3746,8 +3746,8 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_uchar()
         {
             MapEntry* pkSave = this->unk08[i];
             this->unk08[i] = this->unk08[i]->next;
-            this->vf10(pkSave);
-            this->vf18(pkSave);
+            this->ClearValue(pkSave);
+            this->DeleteItem(pkSave);
         }
     }
 

@@ -911,7 +911,7 @@ class IMovementPlayIdleResult
 public:
     virtual ~IMovementPlayIdleResult();
     virtual void OnPlayIdleResult();
-    virtual void IncRef();
+    virtual void SelectIdleResultIncRef();
 };
 
 class VirtualRefPointer
@@ -927,7 +927,7 @@ VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& aRhs)
 {
     ptr = aRhs.ptr;
     if (aRhs.ptr)
-        aRhs.ptr->IncRef();
+        aRhs.ptr->SelectIdleResultIncRef();
 }
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame
 
@@ -940,10 +940,10 @@ namespace ns_BSTArray_Add_IMovementPlayIdleResult {
 class IMovementPlayIdleResult
 {
 public:
-    virtual void Destroy(uint32_t flags);
+    virtual ~IMovementPlayIdleResult();
     virtual void OnPlayIdleResult();
-    virtual void IncRef();
-    virtual int DecRef();
+    virtual void SelectIdleResultIncRef();
+    virtual int SelectIdleResultDecRef();
 };
 
 struct IdleResultPtr
@@ -976,7 +976,7 @@ uint32_t BSTArray_Add_IMovementPlayIdleResult(IdleResultArray* array, IMovementP
     {
         IMovementPlayIdleResult* tmp = aP1->pPtr;
         if (tmp)
-            tmp->IncRef();
+            tmp->SelectIdleResultIncRef();
         IdleResultTuple temp;
         temp.first = aP0;
         temp.second = tmp;
@@ -985,14 +985,14 @@ uint32_t BSTArray_Add_IMovementPlayIdleResult(IdleResultArray* array, IMovementP
         {
             *slot = temp;
             if (tmp)
-                tmp->IncRef();
+                tmp->SelectIdleResultIncRef();
         }
-        if (tmp && tmp->DecRef() == 0)
-            tmp->Destroy(1);
+        if (tmp && tmp->SelectIdleResultDecRef() == 0)
+            delete tmp;
     }
     IMovementPlayIdleResult* p = aP1->pPtr;
-    if (p && p->DecRef() == 0)
-        p->Destroy(1);
+    if (p && p->SelectIdleResultDecRef() == 0)
+        delete p;
     return index;
 }
 }   // namespace ns_BSTArray_Add_IMovementPlayIdleResult
@@ -1149,7 +1149,7 @@ class IMovementPlayIdleResult
 public:
     virtual ~IMovementPlayIdleResult();
     virtual void OnPlayIdleResult();
-    virtual void IncRef();
+    virtual void SelectIdleResultIncRef();
 };
 
 class VirtualRefPointer
@@ -1165,7 +1165,7 @@ VirtualRefPointer::VirtualRefPointer(const VirtualRefPointer& aRhs)
 {
     ptr = aRhs.ptr;
     if (aRhs.ptr)
-        aRhs.ptr->IncRef();
+        aRhs.ptr->SelectIdleResultIncRef();
 }
 }   // namespace ns_BSTSmartPointer_ctor_PathingStreamSaveLoadGame_2
 
@@ -1174,7 +1174,7 @@ class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
-    virtual uint64_t SelectIdleResultIncRef() = 0;
+    virtual void SelectIdleResultIncRef() = 0;
 };
 
 uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, uint64_t arSecond)
@@ -1232,7 +1232,7 @@ class IMovementPlayIdleResult {
 public:
     virtual ~IMovementPlayIdleResult();
     virtual void GetResult() = 0;
-    virtual unsigned IncRef() = 0;
+    virtual void SelectIdleResultIncRef() = 0;
     virtual unsigned SelectIdleResultDecRef() = 0;
 };
 
@@ -1254,7 +1254,7 @@ const IdleResultPtr& IdleResultPtr::operator=(const IdleResultPtr& aRhs) {
     if (next != pPtr) {
         IMovementPlayIdleResult* previous = pPtr;
         if (next)
-            next->IncRef();
+            next->SelectIdleResultIncRef();
         pPtr = next;
         if (previous && previous->SelectIdleResultDecRef() == 0)
             delete previous;
@@ -1537,7 +1537,7 @@ struct IMovementPlayIdleResult
 {
     virtual ~IMovementPlayIdleResult();
     virtual void ReservedReferenceOperation();
-    virtual uint32_t AddReference();
+    virtual void SelectIdleResultIncRef();
     virtual uint32_t SelectIdleResultDecRef();
 };
 
@@ -1551,7 +1551,7 @@ struct Reference
         if (replacement != previous)
         {
             if (replacement)
-                replacement->AddReference();
+                replacement->SelectIdleResultIncRef();
             object = replacement;
             if (previous && !previous->SelectIdleResultDecRef())
                 delete previous;
@@ -2187,8 +2187,8 @@ struct IMovementPlayIdleResult
 {
     virtual ~IMovementPlayIdleResult() throw();
     virtual void Dispose() throw();
-    virtual void SelectIdleResultIncRef() throw();
-    virtual uint32_t SelectIdleResultDecRef() throw();
+    virtual void AddRef() throw();
+    virtual uint32_t Release() throw();
 };
 
 struct ValuePointer
@@ -2198,7 +2198,7 @@ struct ValuePointer
     ValuePointer(const ValuePointer& other) throw() : object(other.object)
     {
         if (object)
-            object->SelectIdleResultIncRef();
+            object->AddRef();
     }
 
     ~ValuePointer() throw();
@@ -2209,9 +2209,9 @@ struct ValuePointer
         if (replacement != previous)
         {
             if (replacement)
-                replacement->SelectIdleResultIncRef();
+                replacement->AddRef();
             object = replacement;
-            if (previous && previous->SelectIdleResultDecRef() == 0)
+            if (previous && previous->Release() == 0)
                 delete previous;
         }
     }
@@ -2271,7 +2271,7 @@ public:
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void DoWrite(uint32_t value);   // writes a 32-bit value
+    virtual bool DoWrite(uint32_t value);   // writes a 32-bit value
 };
 
 class SavedObject

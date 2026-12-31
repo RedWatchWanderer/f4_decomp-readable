@@ -9,7 +9,6 @@
 #include "shared/RefCounted.h"
 #include "types/NiBoolTimelineInterpolator.h"
 #include "types/NiRTTI.h"
-#include "types/NiBoolData.h"
 
 // @f4 0x141c348d0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:152
 void NiBoolInterpolator_LoadBinary();
@@ -203,7 +202,7 @@ static inline void HeapFree(void* ptr) {
 void* NiBoolTimelineInterpolator_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[4]);
     if (ref != nullptr) {
-        reinterpret_cast<NiBoolData*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     NiKeyBasedInterpolator_dtor(self);
     if (flags & 1) {

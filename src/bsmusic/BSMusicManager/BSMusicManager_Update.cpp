@@ -22,7 +22,7 @@ public:
   virtual void DoPlay();
   virtual void DoPause();
   virtual void DoFinish(bool);
-  virtual void Duck(unsigned short);
+  virtual void DoApplyDuckingAttenuation(unsigned short);
   virtual void ClearDucking();
   virtual void DoPrepare();
   unsigned uiFlags;
@@ -75,7 +75,7 @@ void Update() {
       bool bduckCurrent = pCurrent_2->eTypeStatus == BSIMusicTrack::MS_PAUSED;
       bool duck = next->IsFlagSet(5);
       if (duck)
-        pCurrent_2->Duck(next->usDucksOtherMusicBy);
+        pCurrent_2->DoApplyDuckingAttenuation(next->usDucksOtherMusicBy);
       else {
         if (pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHING && pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHED)
           pCurrent_2->DoFinish(next->IsFlagSet(1));

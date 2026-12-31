@@ -2076,7 +2076,7 @@ namespace Render {
 struct Child
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void BeginFrame();
 };
 
 struct FieldBase
@@ -2106,7 +2106,7 @@ void Scaleform_Render_TextureManager_BeginFrame(Scaleform::Render::TextureManage
     object->ProcessQueues();
     Scaleform::Render::Child* child = object->child;
     if (child != NULL)
-        child->unknown008();
+        child->BeginFrame();
 }
 }   // namespace ns_Scaleform_Render_TextureManager_BeginFrame
 
@@ -2825,7 +2825,7 @@ struct TextureManager
     {
         virtual void unknown000();
         virtual void unknown008();
-        virtual void unknown010();
+        virtual void EndFrame();
     }* callback;
 };
 
@@ -2836,7 +2836,7 @@ void Scaleform_Render_TextureManager_EndFrame(Scaleform::Render::TextureManager*
 {
     Scaleform::Render::TextureManager::Callback* callback = object->callback;
     if (callback != NULL)
-        callback->unknown010();
+        callback->EndFrame();
 }
 }   // namespace ns_Scaleform_Render_TextureManager_EndFrame
 
@@ -3204,13 +3204,13 @@ struct Image
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormat();
 };
 
 
 void Scaleform_Render_SubImage_GetFormat(SubImage* apArg1)
 {
-    apArg1->m28->vf4();
+    apArg1->m28->GetFormat();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetFormat
 
@@ -3747,7 +3747,7 @@ struct Image
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual unsigned char vf16(void*);
+    virtual bool GetMatrixInverse(void*);
 };
 
 struct Object3
@@ -3779,7 +3779,7 @@ void* Scaleform_Render_Matrix2x4_float_Append(void*, void*);
 // src: PC_PDB_2019 0x14213a680
 unsigned char SubImage::GetMatrixInverse(Object4* mat) const
 {
-    unsigned char result = this->pImage_pObject->vf16(mat);
+    unsigned char result = this->pImage_pObject->GetMatrixInverse(mat);
     if (result == 0)
     {
         if (this->pInverseMatrix == 0)
@@ -4820,13 +4820,13 @@ struct Image
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5(void*);
+    virtual void GetSize(void*);
 };
 
 
 void* Scaleform_Render_SubImage_GetSize(Object* apArg1, void* apArg2)
 {
-    apArg1->m28->vf5(apArg2);
+    apArg1->m28->GetSize(apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetSize
@@ -5118,13 +5118,13 @@ struct Image
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual unsigned int GetUse();
 };
 
 
 void Scaleform_Render_SubImage_GetUse(SubImage* apArg1)
 {
-    apArg1->pImage->vf12();
+    apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetUse
 
@@ -7742,7 +7742,7 @@ struct Texture
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void Unmap();
+    virtual bool Unmap();
 };
 
 

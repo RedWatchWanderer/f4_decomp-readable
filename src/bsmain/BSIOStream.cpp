@@ -372,7 +372,7 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 struct Stream
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~Stream();
     virtual void Pad1() throw();
     virtual void DoClose() throw();
     char pad08[4];
@@ -395,7 +395,7 @@ struct StreamPtr_141cc60c0
                 old = _InterlockedCompareExchange(&s->refs, desired, expected);
             } while (old != expected);
             if ((desired & 0xfffff000) == 0)
-                s->Destroy(1);
+                delete s;
         }
     }
     Stream* stream;
@@ -605,7 +605,7 @@ RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
 namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_dtor {
 struct Stream
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~Stream();
     char pad08[4];
     volatile long refs;     // 0x0c
 };
@@ -626,7 +626,7 @@ struct StreamPtr_141cc6320
                 old = _InterlockedCompareExchange(&s->refs, desired, expected);
             } while (old != expected);
             if ((desired & 0xfffff000) == 0)
-                s->Destroy(1);
+                delete s;
         }
     }
     Stream* stream;
@@ -662,7 +662,7 @@ void BSFixedString_dtor(void *self);
 // virtual destructor; the count is kept in steps of 0x1000 in the high bits.
 class RefCountedObject {
 public:
-    virtual void Release(int freeMemory);
+    virtual ~RefCountedObject();
     int unk08;
     long refCount;
 };
@@ -694,7 +694,7 @@ void BSIOStreamTraits_dtor(RefCountedHolder *self)
     } while (expected != prev);
 
     if ((desired & 0xfffff000) == 0) {
-        obj->Release(1);
+        delete obj;
     }
 }
 
@@ -708,7 +708,7 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 struct Stream
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~Stream();
     char pad08[4];
     volatile long refs;     // 0x0c
 };
@@ -729,7 +729,7 @@ struct StreamPtr_141cc63f0
                 old = _InterlockedCompareExchange(&s->refs, desired, expected);
             } while (old != expected);
             if ((desired & 0xfffff000) == 0)
-                s->Destroy(1);
+                delete s;
         }
     }
     Stream* stream;
@@ -778,7 +778,7 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 struct Stream
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~Stream();
     char pad08[4];
     volatile long refs;     // 0x0c
 };
@@ -799,7 +799,7 @@ struct StreamPtr_141cc6490
                 old = _InterlockedCompareExchange(&s->refs, desired, expected);
             } while (old != expected);
             if ((desired & 0xfffff000) == 0)
-                s->Destroy(1);
+                delete s;
         }
     }
     Stream* stream;

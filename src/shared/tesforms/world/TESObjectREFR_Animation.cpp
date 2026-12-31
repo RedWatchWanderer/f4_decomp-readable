@@ -54,7 +54,6 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 #include "types/BShkbAnimationGraph.h"
-#include "types/NiNode.h"
 
 // @f4 0x140430510  shared/tesforms/world/TESObjectREFR_Animation.cpp:728
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -1678,6 +1677,8 @@ extern "C" BGSBehaviorRootData* BGSBehaviorRootData_ctor_BSFixedString(BGSBehavi
 }   // namespace ns_BGSBehaviorRootData_ctor_BSFixedString
 
 // @f4 0x140431c90  shared/tesforms/world/TESObjectREFR_Animation.cpp:207
+typedef void (*StoredCallback1)(uint64_t, uint64_t);
+typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 
 uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(uint64_t *self,int64_t *apBone)
 
@@ -1685,11 +1686,11 @@ uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(uint64_t *self,in
 
   if ((*apBone != 0) && (*apBone != *(int64_t *)*self)) {
 
-    reinterpret_cast<NiNode*>(self[1])->DetachChildAt(*(uint32_t *)self[2])
+    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[1] + 0x1f8)))((uint64_t)(self[1]), (uint64_t)(*(uint32_t *)self[2]))
 
     ;
 
-    reinterpret_cast<NiNode*>(self[1])->AttachChild(reinterpret_cast<NiAVObject*>(*(uint64_t *)*self), false)
+    (*reinterpret_cast<const StoredCallback2*>((*(int64_t *)self[1] + 0x1d0)))((uint64_t)(self[1]), (uint64_t)(*(uint64_t *)*self), (uint64_t)(0))
 
     ;
 
@@ -2670,7 +2671,7 @@ uint64_t IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(
 class BSAnimationGraphManager {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSAnimationGraphManager();
 };
 class IAnimationGraphManagerHolder {
 public:
@@ -2697,7 +2698,7 @@ uint8_t LoadBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint
         const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu)));
         if (!((atomicValue641 - 1) != 0)) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value511);
-            reinterpret_cast<BSAnimationGraphManager*>(value511)->Invoke(1);
+            delete reinterpret_cast<BSAnimationGraphManager*>(value511);
         }
     }
     return 1;
@@ -2710,7 +2711,7 @@ uint64_t IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(
 class BSAnimationGraphManager {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSAnimationGraphManager();
 };
 class IAnimationGraphManagerHolder {
 public:
@@ -2737,7 +2738,7 @@ uint8_t SaveBipedObjectsFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint
         const uint32_t atomicValue671 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu)));
         if (!((atomicValue671 - 1) != 0)) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value541);
-            reinterpret_cast<BSAnimationGraphManager*>(value541)->Invoke(1);
+            delete reinterpret_cast<BSAnimationGraphManager*>(value541);
         }
     }
     return 1;

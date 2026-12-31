@@ -11,13 +11,14 @@ class BSGameSound;
 class BSIReverbType;
 class NiPoint3;
 
+namespace BSResource { struct ID; }
 class BSAudio
 {
 public:
     virtual ~BSAudio();
     virtual bool Init();
     virtual void Shutdown();
-    virtual void GetGameSound();
+    virtual BSGameSound *GetGameSound(const BSResource::ID &);
     virtual void ReleaseGameSound(BSGameSound *);
     virtual const BSFixedString &GetSystemName();
     virtual void ApplyReverbType(unsigned char, const BSIReverbType *, unsigned __int64);
@@ -25,7 +26,7 @@ public:
     virtual void PostGameSoundUpdates();
     virtual unsigned int CreateMonitor(float);
     virtual void ReleaseMonitor(unsigned int);
-    virtual void GetReceiver();
+    virtual void *GetReceiver(void *, unsigned int);   // returns const BSAudioMonitor::Receiver
     virtual void GetDeviceInfo(BSStringT<char,-1,DynamicMemoryManagementPol> &);
     const NiPoint3 &GetListenerPosition() const;
 

@@ -4558,7 +4558,7 @@ public:
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFlee_GetClassType_local_static_guard;
@@ -4575,7 +4575,7 @@ void WriteCombatPathingGoalPolicyFleeType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFlee", nullptr, nullptr);
         CombatPathingGoalPolicyFlee_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFlee_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFlee_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlee
 
@@ -7853,7 +7853,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -7882,7 +7882,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_Com
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -10770,7 +10770,7 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 // Ref-counted destination handle: vtable at +0, intrusive count at +8.
 struct CombatPathingRequest {
-    virtual void Destroy(unsigned int flags) = 0;
+    virtual ~CombatPathingRequest();
     volatile long refCount;
 };
 
@@ -10787,7 +10787,7 @@ public:
 
         CombatPathingRequest* destination = pathDestination;
         if (destination && _InterlockedDecrement(&destination->refCount) == 0)
-            destination->Destroy(1);
+            delete destination;
 
         CombatSharedPathT_CombatPath_dtor_CombatPath(this);
 
@@ -12121,14 +12121,14 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel
 
@@ -12233,7 +12233,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 
 struct CombatPathRequest
 {
-    virtual void Delete(unsigned flags);
+    virtual ~CombatPathRequest();
     virtual void Reset();
     virtual void CopyTo(CombatPathRequest* replacement);
 
@@ -12255,7 +12255,7 @@ struct RequestRef
                 _InterlockedIncrement(&replacement->referenceCount);
             request = replacement;
             if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
-                previous->Delete(1);
+                delete previous;
         }
     }
 };
@@ -12750,7 +12750,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -12766,7 +12766,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }

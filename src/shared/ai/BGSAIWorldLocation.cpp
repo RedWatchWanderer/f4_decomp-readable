@@ -205,7 +205,7 @@ struct IAIWorldLocation {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void GetRadius();
+    virtual float GetRadius();
 };
 
 
@@ -238,7 +238,7 @@ struct IAIWorldLocation {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual void GetRadius();
+    virtual float GetRadius();
 };
 
 

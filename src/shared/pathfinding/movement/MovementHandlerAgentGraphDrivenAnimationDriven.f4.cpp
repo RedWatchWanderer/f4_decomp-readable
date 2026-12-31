@@ -70,9 +70,9 @@ public:
 	virtual void SetAnimationDrivenAllowRotation();
 	virtual void GetMotionDriven();
 	virtual void GetAnimationDriven();
-	virtual bool GetAllowRotation() const;
+	virtual bool IsControlled() const;
 	virtual void GetGraphDriven();
-	virtual void SetAnimationDrivenMotionFeedbackAllowed(bool abDriven);
+	virtual void SetDriven(bool abDriven);
 };
 
 class IMovementControllerRegisterInterface {
@@ -80,7 +80,7 @@ public:
 	virtual void V0();
 	virtual void RegisterInterface();
 	virtual void V2();
-	virtual IMovementMotionDrivenControl* QueryInterface(MovementInterfaceId& arId);
+	virtual IMovementMotionDrivenControl* GetInterface(MovementInterfaceId& arId);
 };
 
 class IMovementState {
@@ -90,11 +90,11 @@ public:
 	virtual void DoGetPathingLocation();
 	virtual void DoGetLocation();
 	virtual void DoGetEulerAngles();
-	virtual float GetCurrentSpeed();
+	virtual float DoGetMovementSpeed();
 	virtual void DoGetAnimationSpeed();
 	virtual void DoGetCurrentSpeed();
-	virtual void ApplyTranslation(float* apTranslation);
-	virtual void WriteOutput(MovementHandlerOutputDataSmallDelta& arOutput);
+	virtual void DoGetRotationSpeed(float* apTranslation);
+	virtual void DoGetMovementRotation(MovementHandlerOutputDataSmallDelta& arOutput);
 };
 
 class MovementAgent {
@@ -128,7 +128,7 @@ public:
 };
 
 void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) {
-	IMovementMotionDrivenControl* pmotionControl = pRegisterInterface ? pRegisterInterface->QueryInterface(IMovementMotionDrivenControl_TypeString) : 0;
+	IMovementMotionDrivenControl* pmotionControl = pRegisterInterface ? pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString) : 0;
 	if (State.state == 1) {
 		NiPointer<TESObjectREFR> sprefr;
 		BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRefr, sprefr);
@@ -141,7 +141,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 			ReferenceGuard reference = { *refr };
 			if (!AnimationSystemUtils::IsActiveGraphInTransition(*refr)) {
 				if (pmotionControl) {
-					pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
+					pmotionControl->SetDriven(true);
 					State.state = 2;
 				} else {
 					State.state = 0;
@@ -149,10 +149,10 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 			}
 		}
 	}
-	driver->WriteOutput(arUpdateData.rOutputDataSoFar);
-	arUpdateData.rOutputDataSoFar.speed = driver->GetCurrentSpeed();
-	if (!pmotionControl || !pmotionControl->GetAllowRotation())
-		driver->ApplyTranslation(arUpdateData.rOutputDataSoFar.translation);
+	driver->DoGetMovementRotation(arUpdateData.rOutputDataSoFar);
+	arUpdateData.rOutputDataSoFar.speed = driver->DoGetMovementSpeed();
+	if (!pmotionControl || !pmotionControl->IsControlled())
+		driver->DoGetRotationSpeed(arUpdateData.rOutputDataSoFar.translation);
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta
 

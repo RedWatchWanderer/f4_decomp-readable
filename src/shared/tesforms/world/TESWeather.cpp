@@ -1084,7 +1084,7 @@ public:
     virtual void vfn54();
     virtual void vfn55();
     virtual void vfn56();
-    virtual void SetAltered();
+    virtual unsigned int GetFormEditorIDLength();
 
     TESFile* GetFile(int aiIndex);
     static void AddCompileIndex(unsigned int& arFormID, TESFile* apFile);
@@ -1112,7 +1112,7 @@ struct LocalInitSkyStaticFunctor
             arpStatic = dynamic_cast<LocalTESObjectSTAT*>(TESForm::GetFormByNumericID(uiFormID));
             if (!arpStatic)
             {
-                pOwner->SetAltered();
+                pOwner->GetFormEditorIDLength();
                 return BSContainer::Continue;
             }
         }

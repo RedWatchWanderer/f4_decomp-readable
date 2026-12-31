@@ -1519,7 +1519,7 @@ namespace ns_BSCullingProcess_dtor {
 // destroys it, the second releases the last reference.  src: reasoned name
 class BSPortalGraphEntry {
 public:
-    virtual void DeleteThis(int flag);      // vtable +0x00
+    virtual ~BSPortalGraphEntry();      // vtable +0x00
     virtual void Release();                 // vtable +0x08
     volatile long m_lRefCount;              // +0x08
 };
@@ -1550,7 +1550,7 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 
     BSPortalGraphEntry* tracked = self->m_p150;
     if (tracked)
-        tracked->DeleteThis(1);
+        delete tracked;
 
     BSPortalGraphEntry* shared = self->m_p190;
     if (shared && _InterlockedDecrement(&shared->m_lRefCount) == 0)
@@ -1989,7 +1989,7 @@ struct NiAccumulator {
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual void RegisterObject(Arg* arg) = 0;  // vtable +0x168
+    virtual bool RegisterObject(Arg* arg) = 0;  // vtable +0x168
 };
 
 // An object with an optional part at +0x190.  src: reasoned name

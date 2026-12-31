@@ -18,6 +18,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/StringHandle.h"
 #include "shared/Resource.h"
+#include "BSScript_IVirtualMachine.h"
 #include "types/BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413d6600  bsmain/BSQueuedResourceCollection.h:216
@@ -694,7 +695,7 @@ struct Object
     virtual void* vf3();
     virtual void* vf4();
     virtual void* vf5();
-    virtual void* vf6();
+    virtual unsigned __int64 EmptyHandle();
     virtual void* vf7();
     virtual void* vf8();
     virtual void* vf9();
@@ -748,7 +749,7 @@ struct Object
     virtual void* vf57();
     virtual void* vf58();
     virtual void* vf59();
-    virtual void* vf60(void*, uint32_t, uint32_t);
+    virtual void PostCachedErrorToLogger(void*, uint32_t, uint32_t);
     virtual void* vf61();
     virtual void* vf62();
     virtual void* vf63();
@@ -849,12 +850,12 @@ static inline void FreeObject(Object* object)
 void GameScript_mem_ScriptObject_RegisterForRadiationDamageEvent(Object* apVM, uint32_t auiStackID, Object* apSelf, Object* arg1)
 {
     Object* vm = (Object*)BSScript_Object_pHandlePolicy;
-    uint64_t handle = (uint64_t)vm->vf6();
+    uint64_t handle = (uint64_t)vm->EmptyHandle();
     uint64_t selfHandle = BSScript_Object_GetHandle(apSelf);
     if (selfHandle != handle)
     {
         Object* target = (Object*)apVM->GetObjectHandlePolicy();
-        handle = (uint64_t)target->vf6();
+        handle = (uint64_t)target->EmptyHandle();
         if (arg1 != 0)
         {
             handle = BSScript_Object_GetHandle(arg1);
@@ -890,7 +891,7 @@ void GameScript_mem_ScriptObject_RegisterForRadiationDamageEvent(Object* apVM, u
         message.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.message = "Cannot register unbound script to receive radiation damage events";
         BSFixedString_ctor(&message.fixedString);
-        apVM->vf60(&message, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
         BSFixedString_dtor(&message.fixedString);
         BSScript_ICachedErrorMessage_dtor(&message);
     }
@@ -1035,7 +1036,7 @@ struct IVirtualMachine {
     virtual void unk1c8() = 0;
     virtual void unk1d0() = 0;
     virtual void unk1d8() = 0;
-    virtual void unk1e0(void* message, int index, int mode) = 0;
+    virtual void PostCachedErrorToLogger(void* message, int index, int mode) = 0;
 };
 
 struct ErrorPath {
@@ -1089,7 +1090,7 @@ void GameScript_mem_ScriptObject_RegisterForTutorialEvent(IVirtualMachine* apVM,
         path.text = &str_Cannot_register_unbound_script_to_receiv_12;
         BSFixedString_ctor(&path.labelText);
 
-        apVM->unk1e0(&path, auiStackID, 2);
+        apVM->PostCachedErrorToLogger(&path, auiStackID, 2);
         BSFixedString_dtor(&path.labelText);
         BSScript_ICachedErrorMessage_dtor(&path);
         return;
@@ -1332,7 +1333,7 @@ extern "C" void GameScript_mem_ScriptObject_StartTimerGameTime(
         locals.v12.vtable = (void**)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         locals.v12.stringData = str_Unbound_scripts_cannot_start_timers;
         BSFixedString_ctor(&locals.v14);
-        (*(void (**)(BSScript_IVirtualMachine*, BSScript_ICachedErrorMessage*, unsigned int, unsigned int))(*(void***)apVM + 0x3C))(apVM, &locals.v12, auiStackID, 2);
+        ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)&locals.v12, auiStackID, (BSScript::ErrorLogger::Severity)2);
         BSFixedString_dtor(&locals.v14);
         BSScript_ICachedErrorMessage_dtor(&locals.v12);
     }

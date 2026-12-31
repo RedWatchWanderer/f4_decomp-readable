@@ -107,7 +107,7 @@ struct hkMemoryAllocator
     virtual void* Allocate(uint32_t bytes);
     virtual void Free(void* memory, uint32_t bytes);
     virtual void* AllocateBuffer(uint32_t& bytes);
-    virtual void FreeBuffer(void* memory, uint32_t bytes);
+    virtual void bufFree(void* memory, uint32_t bytes);
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -131,7 +131,7 @@ void ShapeArray::hkArray_dtor_FourBlendEntryBlock()
     size = 0;
     if (capacityAndFlags >= 0)
     {
-        ShapeHeap()->FreeBuffer(storage, (capacityAndFlags & 0x3fffffff) * 48u);
+        ShapeHeap()->bufFree(storage, (capacityAndFlags & 0x3fffffff) * 48u);
     }
     storage = 0;
     capacityAndFlags = INT32_MIN;

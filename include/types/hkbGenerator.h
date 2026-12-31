@@ -21,7 +21,7 @@ public:
     virtual void setLocalTime(const hkbContext &, float);
     virtual void startEcho(float);
     virtual void preUpdate(const hkbContext &, float);
-    virtual void computePartitionInfo();
+    virtual void computePartitionInfo(void *, const hkbContext &);   // const hkArray<hkbNodeChildInfo,hkContainerHeapAllocator> &
     static const hkClass &staticClass();
     hkbGeneratorSyncInfo &accessSyncInfo();
     const hkbGeneratorSyncInfo &getSyncInfo() const;

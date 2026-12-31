@@ -968,7 +968,7 @@ struct vc2 {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual __int64 s8();
+    virtual __int64 IsGeometry();
 };
 struct vc3 {
     virtual void s0();
@@ -1070,7 +1070,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
                                         v1082 = (__int64)(*(__int64*)((char*)(v1081)));
                                         if (v1082 != (__int64)0) {
                                             (*(__int64*)((char*)(v1082)));
-                                            v1088 = (__int64)((vc2*)(v1082))->s8();
+                                            v1088 = (__int64)((vc2*)(v1082))->IsGeometry();
                                             if (v1088 != (__int64)0) {
                                                 v1097 = (__int64)(*(__int64*)((char*)(v1088) + 312));
                                                 if (v1097 != (__int64)0) {
@@ -1442,7 +1442,7 @@ struct NiObjectNET
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Group* GetGroup();
+    virtual Group* IsNode();
 };
 
 struct BSProceduralLightningController
@@ -1457,7 +1457,7 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
 {
     if (provider)
     {
-        Group* ptargetNode = provider->GetGroup();
+        Group* ptargetNode = provider->IsNode();
         if (ptargetNode && ptargetNode->count > 0)
         {
             NiObject* ppropObj = *ptargetNode->items;

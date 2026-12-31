@@ -4373,7 +4373,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4384,7 +4384,7 @@ extern const char str_The_method_instance_ContextMenu_builtInI_2[];
 
 void ContextMenu::builtInItemsSet() const
 {
-    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_builtInI_2);
+    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_builtInI_2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet
 
@@ -4409,7 +4409,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4420,7 +4420,7 @@ extern const char str_The_method_instance_ContextMenu_clone_is[];
 
 void ContextMenu::clone() const
 {
-    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_clone_is);
+    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_clone_is);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone
 
@@ -4614,7 +4614,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4625,7 +4625,7 @@ extern const char str_The_method_instance_ContextMenu_customIt_2[];
 
 void ContextMenu::customItemsSet() const
 {
-    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_customIt_2);
+    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_customIt_2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet
 
@@ -4899,7 +4899,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems {
 struct FlashUI
 {
     virtual ~FlashUI();
-    virtual void Write(unsigned level, const char* message);
+    virtual void Output(unsigned level, const char* message);
 };
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
@@ -4910,7 +4910,7 @@ extern const char str_The_method_instance_ContextMenu_hideBuil[];
 
 void ContextMenu::hideBuiltInItems() const
 {
-    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_hideBuil);
+    runtime->services->log->Output(2, str_The_method_instance_ContextMenu_hideBuil);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems
 

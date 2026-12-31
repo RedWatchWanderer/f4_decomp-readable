@@ -40,6 +40,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSThreadEvent.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
+#include "types/BSResource_Stream.h"
 
 // @f4 0x141b6f3f0  bsresource/BSResourceArchive2.cpp:2401
 namespace ns_BSResource_UnregisterArchiveRegisteredEventSink {
@@ -459,8 +460,7 @@ extern "C" void BSResource_Archive2_ReaderStream_dtor(ReaderStream* self)
             eax = _InterlockedCompareExchange(&rc->refCount, r8d, eax);
         } while (eax != edx);
         if ((r8d & 0xfffff000) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
+            delete reinterpret_cast<BSResource::Stream*>(rc);
         }
     }
     self->vtable = &BSResource_StreamBase_vftable;
@@ -580,7 +580,7 @@ public:
     virtual ErrorCode DoSeek(uint64_t aOffset);
     virtual ErrorCode DoTell(uint64_t* apOffset);
     virtual ErrorCode DoFlush();
-    virtual ErrorCode DoRead(void* apBuffer, uint64_t aSize, uint64_t aOffset, uint64_t* apRead);
+    virtual ErrorCode DoReadAt(void* apBuffer, uint64_t aSize, uint64_t aOffset, uint64_t* apRead);
 
     uint32_t uiSize;
     uint32_t uiFlags;
@@ -605,14 +605,14 @@ private:
     {
         ErrorCode eResult = kUnsupported;
         if (!(spSource->uiFlags & 1))
-            eResult = spSource->DoRead(apBuffer, aSize, aOffset, apRead);
+            eResult = spSource->DoReadAt(apBuffer, aSize, aOffset, apRead);
         return eResult;
     }
     __forceinline ErrorCode ReadU32(Stream* apSource, uint32_t* apOut, uint64_t aOffset, uint64_t* apRead)
     {
         ErrorCode eResult = kUnsupported;
         if (!(apSource->uiFlags & 1))
-            eResult = apSource->DoRead(apOut, 4, aOffset, apRead);
+            eResult = apSource->DoReadAt(apOut, 4, aOffset, apRead);
         return eResult;
     }
     ErrorCode CreateStandardContext();
@@ -632,7 +632,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::DoOpen()
         if (pSource->uiFlags & 1)
             eErr = kUnsupported;
         else
-            eErr = pSource->DoRead(&cLength, 1, StartOffset, &uiRead);
+            eErr = pSource->DoReadAt(&cLength, 1, StartOffset, &uiRead);
         CurrentRelativeOffset += cLength + 1;
         if (eErr)
             return eErr;
@@ -691,7 +691,7 @@ public:
     virtual void Unknown4();
     virtual void Unknown5();
     virtual void Unknown6();
-    virtual uint32_t ReadAt(void* buffer, uint64_t bytes, uint64_t offset, uint64_t& read);
+    virtual uint32_t DoReadAt(void* buffer, uint64_t bytes, uint64_t offset, uint64_t& read);
 
     uint32_t unk08;
     uint8_t flags;
@@ -736,7 +736,7 @@ uint32_t ReaderStream::DoRead(void* apBuffer, uint64_t aBytes, uint64_t& arRead)
         if (stream->flags & 1) {
             result = 8;
         } else {
-            result = stream->ReadAt(apBuffer, aBytes, offset, arRead);
+            result = stream->DoReadAt(apBuffer, aBytes, offset, arRead);
         }
         position += static_cast<uint32_t>(arRead);
         return result;
@@ -3558,7 +3558,7 @@ public:
     virtual void Unk02() throw();
     virtual void Unk03() throw();
     virtual void Unk04() throw();
-    virtual void Duplicate(OpenFile** result) throw();
+    virtual void DoClone(OpenFile** result) throw();
 };
 
 class StreamBase {
@@ -3595,7 +3595,7 @@ public:
 AsyncReaderStream::AsyncReaderStream(const AsyncReaderStream& arRhs) throw()
     : AsyncStream(arRhs), file(0), offset(arRhs.offset), unk28(0), name()
 {
-    arRhs.file->Duplicate(&file);
+    arRhs.file->DoClone(&file);
 }
 
 } // namespace Archive2
@@ -4738,7 +4738,7 @@ namespace ns_BSResource_Archive2_AsyncReaderStream_dtor {
 
 struct AsyncStream
 {
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~AsyncStream();
     char pad08[4];
     volatile long refs;     // 0x0c
 };
@@ -4760,7 +4760,7 @@ struct StreamPtr
                 old = _InterlockedCompareExchange(&s->refs, desired, expected);
             } while (old != expected);
             if ((desired & 0xfffff000) == 0)
-                s->Destroy(1);
+                delete s;
         }
     }
 
@@ -5161,7 +5161,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* s
         while ((old = _InterlockedCompareExchange((long*)&object->count, next, old)) != expected);
 
         if ((next & 0xfffff000) == 0)
-            ((void (*)(Stream*, int))object->vtable[0])(object, 1);
+            delete (BSResource::Stream *)object;
     }
 
     MemoryManager_AutoScrapBuffer_dtor(self);

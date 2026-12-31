@@ -39,6 +39,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
+#include "NiRefObject.h"
 
 // @f4 0x141b94990  gamebryo/corelibs/nimain/NiObject.cpp:150
 namespace ns_NiObject_CreateClone {
@@ -965,7 +966,7 @@ static inline void Release(NiTexture* o)
 {
     if (o)
     {
-        ((NiObject *)o)->DecRefCount();
+        ((NiRefObject *)o)->DecRefCount();
     }
 }
 

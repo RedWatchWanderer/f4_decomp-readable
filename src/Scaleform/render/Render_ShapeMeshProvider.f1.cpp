@@ -2476,7 +2476,7 @@ class VertexOutput
 public:
     virtual void unk00();
     virtual bool BeginOutput(const VertexFill* apFill, unsigned int auiCount, const void* apData);
-    virtual void EndOutput();
+    virtual void unk10();
     virtual void addTriangles(void* apA, unsigned int auiB, void* apOut, int aiCount);
     virtual void addIndices(void* apA, unsigned int auiB, void* apOut, int aiCount);
 };
@@ -2502,7 +2502,7 @@ bool ShapeMeshProvider::createNullMesh(VertexOutput* pout, unsigned int drawLaye
         return false;
     pout->addTriangles(0, 0, &ver, 1);
     pout->addIndices(0, 0, tri, 3);
-    pout->EndOutput();
+    pout->unk10();
     return true;
 }
 }}

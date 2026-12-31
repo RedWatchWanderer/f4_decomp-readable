@@ -274,7 +274,7 @@ public:
     // src: reasoned name
     virtual void BuildTriangles(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors, BSScrapArray<unsigned short>& indices);
     // src: reasoned name
-    virtual void CreateWireData(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors, BSScrapArray<unsigned char>& flags);
+    virtual bool CreateWireData(BSScrapArray<NiPoint3>& vertices, BSScrapArray<NiColorA>& colors, BSScrapArray<unsigned char>& flags);
 };
 
 // src: PC_PDB_2019 (class name)

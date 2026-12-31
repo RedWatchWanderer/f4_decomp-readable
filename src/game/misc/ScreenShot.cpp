@@ -7,7 +7,6 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "enums/BSGraphics.h"
-#include "types/NiTexture.h"
 
 // @f4 0x140d56710  game/misc/ScreenShot.cpp:46
 namespace ns_ScreenShot_TakeScreenShot {
@@ -198,7 +197,7 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, char* aspScreenshot)
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
     char* value12 = *reinterpret_cast<char**>(aspScreenshot);
     if (value12 != 0) {
-        reinterpret_cast<NiTexture*>(value12)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(value12)->DecRefCount();
     }
 }
 }   // namespace ns_ScreenShot_SaveScreenShot

@@ -458,7 +458,7 @@ public:
     virtual void s10();
     virtual void s11();
     virtual void s12();
-    virtual void AddChange(uint32_t flags);
+    virtual bool AddChange(uint32_t flags);
     virtual void s14();
     virtual void s15();
     virtual void s16();
@@ -692,11 +692,8 @@ void TESHarvestEvent_NotifyOfHarvest(uint64_t apItem, uint64_t apReference, uint
 // @f4 0x140162a40  shared/formcomponents/TESProduceForm.cpp:414
 // src: reasoned callback enabling an object with a nonempty virtual query.
 uint32_t EnableQueriedObject(void *, void *object) {
-  typedef void *(*Query)(void *);
-  if (reinterpret_cast<Query>((*static_cast<void ***>(object))[20])(object)) {
-    typedef void (*SetEnabled)(void *, bool);
-    reinterpret_cast<SetEnabled>((*static_cast<void ***>(object))[45])(object,
-                                                                    true);
+  if (reinterpret_cast<NiAVObject*>(object)->IsLight()) {
+    reinterpret_cast<NiAVObject*>(object)->SetAppCulled(true);
   }
   return 0;
 }
@@ -713,11 +710,8 @@ int TESProduceForm_lambda_1649b116_helper_func_cdecl(NiAVObject* object)
 // @f4 0x140162ad0  shared/formcomponents/TESProduceForm.cpp:431
 // src: reasoned callback disabling an object with a nonempty virtual query.
 uint32_t DisableQueriedObject(void *, void *object) {
-  typedef void *(*Query)(void *);
-  if (reinterpret_cast<Query>((*static_cast<void ***>(object))[20])(object)) {
-    typedef void (*SetEnabled)(void *, bool);
-    reinterpret_cast<SetEnabled>((*static_cast<void ***>(object))[45])(object,
-                                                                    false);
+  if (reinterpret_cast<NiAVObject*>(object)->IsLight()) {
+    reinterpret_cast<NiAVObject*>(object)->SetAppCulled(false);
   }
   return 0;
 }

@@ -396,7 +396,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(uint32_t value);
 };
 
 void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* stream, void* object);
@@ -416,12 +416,12 @@ struct BSPathingStreamRead {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 void BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamRead* stream, void* object);
 
-// Writes the object's common part with BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4, then its member at +0x18 (the stream's fifth virtual function).
+// Reads the object's common part with BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4, then its member at +0x18 (the stream's fifth virtual function).
 void MovementActorAvoidanceParameters_Read(char* object, BSPathingStreamRead& arStream)
 {
     BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(&arStream, object);
@@ -559,7 +559,7 @@ struct BSPathingStreamWrite
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(uint32_t count) = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;

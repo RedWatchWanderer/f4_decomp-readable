@@ -766,12 +766,12 @@ struct InterlockedWord4At8 {
 class DispatchInterface_4c {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 class DispatchInterface_2f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 struct ObservedLayout1 {
@@ -792,7 +792,7 @@ void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
             if (!(atomicValue381 != 0)) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value131);
-                reinterpret_cast<DispatchInterface_2f*>(value131)->Invoke();
+                reinterpret_cast<DispatchInterface_2f*>(value131)->DeleteThis();
             }
         }
     }
@@ -802,7 +802,7 @@ void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
         if (!(atomicValue671 != 0)) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value501);
-            reinterpret_cast<DispatchInterface_4c*>(value501)->Invoke();
+            reinterpret_cast<DispatchInterface_4c*>(value501)->DeleteThis();
         }
     }
 }

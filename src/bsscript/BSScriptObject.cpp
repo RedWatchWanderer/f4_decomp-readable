@@ -201,7 +201,7 @@ public:
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
-    virtual void EmptyHandle();      // slot 6 (0x30)
+    virtual unsigned __int64 EmptyHandle();      // slot 6 (0x30)
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;

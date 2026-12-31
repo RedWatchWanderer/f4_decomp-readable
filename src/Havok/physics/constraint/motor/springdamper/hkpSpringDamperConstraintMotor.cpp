@@ -12,7 +12,7 @@ extern "C" {
 
 struct Allocator {
     virtual void dummy() {}
-    virtual void* allocate(unsigned long size) = 0;
+    virtual void* blockAlloc(unsigned long size) = 0;
 };
 
 struct ThreadMemory {
@@ -58,7 +58,7 @@ public:
     static void* __cdecl operator new(size_t size)
     {
         ThreadMemory* tm = (ThreadMemory*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        return tm->m_allocator->allocate((unsigned long)size);
+        return tm->m_allocator->blockAlloc((unsigned long)size);
     }
 };
 
@@ -81,7 +81,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -93,6 +93,6 @@ struct ThreadData
 void hkpSpringDamperConstraintMotor_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkpSpringDamperConstraintMotor_operator_new

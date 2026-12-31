@@ -1974,7 +1974,7 @@ struct hkbSymbolIdMap
     virtual int unused2() = 0;
     virtual int unused3() = 0;
     virtual int unused4() = 0;
-    virtual int getValue(int) const = 0;
+    virtual int getInternal(int) const = 0;
 };
 
 class hkbContext
@@ -2037,7 +2037,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     hklua_error(L, variableId >= 0, "Variable \"%s\" was not found", name);
 
     hkbContext* context = hkbLuaBase_accessBehavior(L, behavior);
-    int value = context->m_table->getValue(variableId);
+    int value = context->m_table->getInternal(variableId);
     hklua_error(L, value >= 0, "Variable \"%s\" was not found", name);
 
     bool hasValue = true;
@@ -7936,7 +7936,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void getExternal();
-    virtual int internalIdFromExternalId(int externalId) const;   // 0x28
+    virtual int getInternal(int externalId) const;   // 0x28
 };
 
 
@@ -7971,7 +7971,7 @@ template <>
 // src: PC_PDB_2019 0x141a01c00
 void hkbBehaviorGraph::setVariableValueQuad<hkQuaternionf>(int externalVariableIndex, const hkQuaternionf& value)
 {
-    int internalIndex = m_variableIdMap->internalIdFromExternalId(externalVariableIndex);
+    int internalIndex = m_variableIdMap->getInternal(externalVariableIndex);
     int index = m_variableValueSet->m_indexMapping[internalIndex];
     m_variableValueSet->m_quadVariableValues[index].m_quad = value.m_vec.m_quad;
 }
@@ -7987,7 +7987,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void getExternal();
-    virtual int internalIdFromExternalId(int externalId) const;   // 0x28
+    virtual int getInternal(int externalId) const;   // 0x28
 };
 
 struct hkbVariableInfo
@@ -8036,7 +8036,7 @@ public:
 template <>
 void hkbBehaviorGraph::setVariableValueWord<signed char>(int externalVariableIndex, signed char value, bool clamp)
 {
-    int internalIndex = m_variableIdMap->internalIdFromExternalId(externalVariableIndex);
+    int internalIndex = m_variableIdMap->getInternal(externalVariableIndex);
     if (clamp && m_data->m_numVariableInfos != 0)
     {
         const hkbVariableInfo& info = m_data->m_variableInfos[internalIndex];
@@ -8062,7 +8062,7 @@ public:
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void getExternal();
-    virtual int internalIdFromExternalId(int externalId) const;   // 0x28
+    virtual int getInternal(int externalId) const;   // 0x28
 };
 
 struct hkbVariableInfo
@@ -8111,7 +8111,7 @@ public:
 template <>
 void hkbBehaviorGraph::setVariableValueWord<short>(int externalVariableIndex, short value, bool clamp)
 {
-    int internalIndex = m_variableIdMap->internalIdFromExternalId(externalVariableIndex);
+    int internalIndex = m_variableIdMap->getInternal(externalVariableIndex);
     if (clamp && m_data->m_numVariableInfos != 0)
     {
         const hkbVariableInfo& info = m_data->m_variableInfos[internalIndex];
@@ -8349,7 +8349,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -8361,7 +8361,7 @@ struct ThreadData
 void hkbLineDockingTarget_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbLineDockingTarget_operator_new
 
@@ -8379,7 +8379,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
+    virtual void blockAlloc(uint32_t value);
 };
 
 struct ThreadData
@@ -8391,7 +8391,7 @@ struct ThreadData
 void hkbPlaneDockingTarget_operator_new(unsigned long long nbytes)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(nbytes));
+    data->handler->blockAlloc(static_cast<uint32_t>(nbytes));
 }
 }   // namespace ns_hkbPlaneDockingTarget_operator_new
 

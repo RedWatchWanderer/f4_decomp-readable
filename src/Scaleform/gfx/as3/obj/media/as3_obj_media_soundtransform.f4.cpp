@@ -383,7 +383,7 @@ template UnboxArgV2<Value, Instances::fl_net::URLRequest*, Instances::fl_media::
 struct MessageOutput
 {
     virtual void unknown000();
-    virtual void unknown008(int kind, const char* text);
+    virtual void Output(int kind, const char* text);
 };
 
 struct ScriptMachine
@@ -418,6 +418,6 @@ struct ScriptObject
 ObjectPointer ScriptObject::Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All()
 {
     ObjectPointer result;
-    type->machine->output->unknown008(2, "The method Sound::id3Get() is not implemented\n");
+    type->machine->output->Output(2, "The method Sound::id3Get() is not implemented\n");
     return result;
 }

@@ -385,7 +385,7 @@ public:
     // src: reasoned (creator slot 1)
     virtual T* CreateImpl() const = 0;
     // src: reasoned (creator slot 2)
-    virtual void DestroyImpl(T* object) const = 0;
+    virtual void Destroy(T* object) const = 0;
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -424,7 +424,7 @@ void BSTCreateFactoryManager<BSFixedString, BSAudio, 4>::Destroy(BSFixedString& 
 {
     IBSTCreator<BSAudio>* factory = BSTSingletonImplicit<BSAudioFactoryManager>::BSTSingletonImplicit_QInstance_BSAudio()->BSTFactoryManager_GetFactory_BSAudio(arIdentifier);
     if (factory) {
-        factory->DestroyImpl(apCreatedObject);
+        factory->Destroy(apCreatedObject);
     }
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_BSAudio_4_Destroy
@@ -1967,7 +1967,7 @@ void* BSGameSound::GetBeamEnd() {
 struct Source {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void v4(); virtual void v5();
-    virtual uint16_t GetCategoryAttenuation(uint32_t id);
+    virtual uint16_t Get(uint32_t id);
 };
 struct Interp {
     char pad0[8];
@@ -1981,9 +1981,9 @@ struct Interp {
 
 int64_t Interp::CategoryChangeCrossfade_GetCurrentAttenuation() {
     float b = 0.0f;
-    float a = from ? (float)from->GetCategoryAttenuation(6) : 0.0f;
+    float a = from ? (float)from->Get(6) : 0.0f;
     if (to)
-        b = (float)to->GetCategoryAttenuation(6);
+        b = (float)to->Get(6);
     return (int64_t)(elapsed / duration * (b - a) + a);
 }
 
@@ -2728,7 +2728,7 @@ struct vc0 {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void DoGetUseSoSDelay();
+    virtual bool DoGetUseSoSDelay();
 };
 
 
@@ -7645,13 +7645,13 @@ struct InterlockedWord4At8 {
 class DispatchInterface_6e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DeleteThis() = 0;
+    virtual uint64_t Invoke() = 0;
 };
 uint64_t NiObjectGarbage_Add(uint64_t);
 class DispatchInterface_44 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
 };
 
 uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
@@ -7667,7 +7667,7 @@ uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
             const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
             if (!(atomicValue591 != 0)) {
                 const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value491);
-                reinterpret_cast<DispatchInterface_44*>(value491)->Invoke();
+                reinterpret_cast<DispatchInterface_44*>(value491)->DeleteThis();
             }
         }
     }
@@ -7688,7 +7688,7 @@ uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
                 return value751;
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
-                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
+                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->Invoke();
                 return callResult1101;
             }
         }

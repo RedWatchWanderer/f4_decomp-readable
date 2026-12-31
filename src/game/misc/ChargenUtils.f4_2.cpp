@@ -178,7 +178,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void AddChange(uint32_t flags) throw();           // 0x68
+    virtual bool AddChange(uint32_t flags) throw();           // 0x68
     virtual void RemoveChange(uint32_t flags) throw();         // 0x70
 
     SEX GetSex() throw();

@@ -2915,7 +2915,7 @@ public:
   virtual void RegisterInterface();
   virtual void Method2();
   virtual void Method3();
-  virtual bool IsTweenerActive() throw();
+  virtual bool GetMotionDriven() throw();
 };
 class MovementControllerNPC {
 public:
@@ -2981,7 +2981,7 @@ bool Actor::EnterCover(ACTOR_STANCE aeCoverStance, bool abDirection, const NiPoi
       if (afCoverDirection > -FLT_MAX) {
         SetupTweenerForNextIdleTargetLocAndOrient(*actionData.pAnimObjIdle, arCoverLocation, NiPoint3(0.0f, 0.0f, afCoverDirection));
         bresult = actionData.DoIt();
-        if (bresult && !QMovementControllerNPC()->tweener.IsTweenerActive())
+        if (bresult && !QMovementControllerNPC()->tweener.GetMotionDriven())
           InitTweeningCorrection();
         else if (!bresult)
           ClearTweenerData();

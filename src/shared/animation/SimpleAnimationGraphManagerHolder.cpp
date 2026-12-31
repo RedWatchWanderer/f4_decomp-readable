@@ -187,7 +187,7 @@ namespace ns_SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl {
 // destructor is the first vtable slot.
 struct NiRefObject
 {
-    virtual void DeleteThis(int freeMemory);  // 0x00
+    virtual ~NiRefObject();  // 0x00
     long refCount;                             // 0x08
 };
 
@@ -205,7 +205,7 @@ public:
                 _InterlockedIncrement(&object->refCount);
             m_pObject = object;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis(1);
+                delete old;
         }
         return *this;
     }

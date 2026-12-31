@@ -242,7 +242,7 @@ extern const void* IMovementDeltaStore_TypeString;  // an interface id
 
 struct IMovementControllerRegisterInterface {
     virtual void Unused0();
-    virtual void RegisterInterface(const void* const* id, void* result);
+    virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable); the function's name is not known. Keeps the registry at +0xA0 and asks it
@@ -292,7 +292,7 @@ struct IMovementState {
     virtual void DoGetNumericID() = 0;
     virtual void DoGetPathingLocation() = 0;
     virtual void DoGetLocation(void* out) = 0;
-    virtual void DoGetEulerAngles(void* out) = 0;
+    virtual void finish(void* out) = 0;
 };
 
 struct MovementPostUpdateArbiter {
@@ -305,7 +305,7 @@ struct MovementPostUpdateArbiter {
 
 void MovementPostUpdateArbiter_Init(MovementPostUpdateArbiter* self) {
     self->helper->DoGetLocation(&self->collected);
-    return self->helper->DoGetEulerAngles(&self->finished);
+    return self->helper->finish(&self->finished);
 }
 }   // namespace ns_MovementPostUpdateArbiter_Init
 

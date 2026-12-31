@@ -833,7 +833,7 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void* Query();
+    virtual void* IsParticleSystem();
 };
 
 // Holds the flag byte the query result is stored into.  src: reasoned name
@@ -845,7 +845,7 @@ struct FlagHolder {
 // src: reasoned name
 bool StoreQueryResult(FlagHolder* self, QuerySource* apObject)
 {
-    *self->m_flag = apObject->Query() != NULL;
+    *self->m_flag = apObject->IsParticleSystem() != NULL;
     return *self->m_flag != 0;
 }
 

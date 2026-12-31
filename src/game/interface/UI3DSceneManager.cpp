@@ -1262,7 +1262,6 @@ void MenuLight_DeleteChildren(uint8_t* self)
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
     if ((*(uint64_t *)&((fields::MenuLight *)self)->pNext != (uint64_t)0)) {
         MenuLight_DeleteChildren((uint8_t*)*(uint64_t *)&((fields::MenuLight *)self)->pNext);
     }
@@ -1270,10 +1269,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
     if ((t0 != (uint64_t)0)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20);
         if ((t1 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
-            }
+            ((NiRefObject *)t1)->DecRefCount();
         }
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -1491,7 +1487,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<ImageSpaceModifierInstance*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

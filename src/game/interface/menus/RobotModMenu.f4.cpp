@@ -4624,7 +4624,7 @@ public:
     virtual void RenameCurrent();
     virtual void UpdateItemCard();
     virtual void UpdateItemList();
-    virtual const char* GetBuildName();
+    virtual const char* GetBuildConfirmButtonLabel();
 
     bool GenerateBestRecipe(
         BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* apRequired,
@@ -4669,7 +4669,7 @@ __forceinline ExamineConfirmMenu::InitData* MakeBuildData(
     const BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>& rReq = *apGlobal->pRequired;
     const char* pTitle = sBuildBaseBot_uValue_str;
     return reinterpret_cast<ExamineConfirmMenu::InitData*>(
-        new (apMem) ExamineConfirmMenu::InitDataBuild(pTitle, apMenu->GetBuildName(), rReq, arConsumed));
+        new (apMem) ExamineConfirmMenu::InitDataBuild(pTitle, apMenu->GetBuildConfirmButtonLabel(), rReq, arConsumed));
 }
 
 // src: PC_PDB_2019 0x140bade50
@@ -5222,7 +5222,7 @@ struct TESFullName
     virtual void        Unk05();
     virtual void        Unk06();
     virtual void        GetFullNameLength();
-    virtual const char* GetName();
+    virtual const char* GetFullName();
 };
 
 struct Perk
@@ -5309,7 +5309,7 @@ int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t
 {
     if (BGSKeyword_GetTypedKeywordByIndex(2, arMod->kindId) == owner->kind && !(bool)((arMod->flags >> 7) & 1)) {
         TESFullName* fullName = &arMod->fullName;
-        const char* name = fullName->GetName();
+        const char* name = fullName->GetFullName();
         if (name && *name && *filter == aIdx) {
             bool last = true;
             FormArray* forms = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->forms;
@@ -5327,11 +5327,11 @@ int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t
                 bool empty = BSFixedString_QLength(&keyIdxPrefix) == 0;
                 const char* prefix = BSFixedString_QString(&keyIdxPrefix);
                 const char* rankText = BGSMod_Attachment_Mod_GetRankSuffix(acRank);
-                FormatTextBuffer(ptemp, 0x104, "%s%s%s %s", prefix, empty ? str_empty : str_empty_11, fullName->GetName(), rankText);
+                FormatTextBuffer(ptemp, 0x104, "%s%s%s %s", prefix, empty ? str_empty : str_empty_11, fullName->GetFullName(), rankText);
             } else {
                 bool empty = BSFixedString_QLength(&keyIdxPrefix) == 0;
                 const char* prefix = BSFixedString_QString(&keyIdxPrefix);
-                FormatTextBuffer(ptemp, 0x104, "%s%s%s", prefix, empty ? str_empty : str_empty_11, fullName->GetName());
+                FormatTextBuffer(ptemp, 0x104, "%s%s%s", prefix, empty ? str_empty : str_empty_11, fullName->GetFullName());
             }
 
             GFxValue str;

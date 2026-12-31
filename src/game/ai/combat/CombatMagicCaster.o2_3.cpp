@@ -4225,7 +4225,7 @@ ManagedObject* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryIte
     if (ref != nullptr)
     {
         if (_InterlockedDecrement(&ref->uiRefCount) == 0)
-            ((void (*)(TBO_InstanceData*, int))ref->vtable[0])(ref, 1);
+            delete (::TBO_InstanceData *)ref;
     }
 
     CombatObjectBase_dtor(object);
@@ -4967,7 +4967,7 @@ extern void MemoryManager_Deallocate(void*, void*, int);
 // Refcounted base embedded by pointer: vptr at +0, refc at +8, Slot0 at vtable+0.
 class TBO_InstanceData {
 public:
-    virtual void Slot0(int);
+    virtual ~TBO_InstanceData();
 
     long uiRefCount;              // +0x08 (lock dec target)
 };
@@ -4984,7 +4984,7 @@ Cls* Cls::CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScro
 {
     TBO_InstanceData* b = f18;
     if (b && _InterlockedDecrement(&b->uiRefCount) == 0) {
-        b->Slot0(1);
+        delete b;
     }
     CombatObjectBase_dtor(this);
     if (flags & 1) {

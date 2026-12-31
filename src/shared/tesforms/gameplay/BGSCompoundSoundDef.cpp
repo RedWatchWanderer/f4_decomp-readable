@@ -882,7 +882,7 @@ struct BSIAttenuationCharacteristics {
     virtual void reserved0();
     virtual void GetMaxDistance();
     virtual void GetAttenCurve();
-    virtual float getVolume(float value);
+    virtual float GetVolumeFromDistance(float value);
 };
 
 struct BSISoundOutputModel {
@@ -895,14 +895,14 @@ struct BSISoundOutputModel {
     virtual void DoGetUseSoSDelay();
     virtual void DoGetAudibility();
     virtual void DoGetSupportedInputChannels();
-    virtual BSIAttenuationCharacteristics* getAttenuation();
+    virtual BSIAttenuationCharacteristics* DoGetAttenuation();
 };
 
 struct BSISoundDescriptor {
     virtual void reserved0();
-    virtual bool resolve(Resolution* resolution, float value, void* extraData);
+    virtual bool DoResolve(Resolution* resolution, float value, void* extraData);
     virtual void DoMultiResolve();
-    virtual bool audibilityTest(float value);
+    virtual bool DoAudibilityTest(float value);
 };
 
 struct AllocatorCore {
@@ -961,7 +961,7 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
 {
     if (apDescriptor != 0) {
         BSISoundDescriptor* iface = &apDescriptor->descriptor;
-        if (iface->audibilityTest(*descriptor->volume)) {
+        if (iface->DoAudibilityTest(*descriptor->volume)) {
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
                 BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)str_empty);
@@ -983,11 +983,11 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
             BSTArrayBase_ctor(&knewResolution.monitors.array);
 
             void* files = descriptor->sources->elements;
-            if (iface->resolve(&knewResolution, *descriptor->volume, files) && knewResolution.output != 0) {
+            if (iface->DoResolve(&knewResolution, *descriptor->volume, files) && knewResolution.output != 0) {
                 float volume;
-                BSIAttenuationCharacteristics* attenuation = knewResolution.output->getAttenuation();
+                BSIAttenuationCharacteristics* attenuation = knewResolution.output->DoGetAttenuation();
                 if (attenuation != 0)
-                    volume = attenuation->getVolume(*descriptor->volume);
+                    volume = attenuation->GetVolumeFromDistance(*descriptor->volume);
                 else
                     volume = real_3f800000;
                 if (volume > *descriptor->currentVolume) {

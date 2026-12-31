@@ -426,7 +426,7 @@ public:
     virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation();
     virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData(); virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving();
     virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes(); virtual void vfunc508();
-    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;
+    virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const;
 
     unsigned long long unk008;
     unsigned long long unk010;
@@ -685,8 +685,8 @@ void EquippedWeaponData::GenerateFireLocationData(
         arWeapon.pObject->IsRangedWeapon())
     {
         NiPoint3 fireLocationOffset = NiPoint3::ZERO;
-        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetCurrentBiped/GetRace
-        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetBiped();
+        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetCurrentBiped/GetVisualsRace
+        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetCurrentBiped();
         const BSFixedString& weaponBoneName = ActorUtils::GetWeaponBoneName(*arActor.GetVisualsRace(), equipIdx);
         NiAVObject* pWeaponNode = spBiped ? BSUtilities::GetObjectByName(spBiped->pRoot, weaponBoneName, true, true) : 0;
         NiAVObject* pFire = pFireNode;
@@ -886,7 +886,7 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_STATE_COUNT = 9,
 };
 
-// src: PC_PDB_2019 (ActorState: SetSitSleepState in vtable slot 35)
+// src: PC_PDB_2019 (ActorState: DoSetSitSleepState in vtable slot 35)
 class ActorState
 {
 public:
@@ -925,7 +925,7 @@ public:
     virtual void unresolved_vfunc_32();   // slot 32 (+0x100)
     virtual void unresolved_vfunc_33();   // slot 33 (+0x108)
     virtual void unresolved_vfunc_34();   // slot 34 (+0x110)
-    virtual void SetSitSleepState(SIT_SLEEP_STATE aNewState);   // slot 35 (+0x118)
+    virtual bool DoSetSitSleepState(SIT_SLEEP_STATE aNewState);   // slot 35 (+0x118)
 
     // Whether the actor sits or sleeps in furniture (flags 18-19 of the second flags).
     bool IsInFurniture() const { return (uiFlags2 & 0xc0000) != 0; }
@@ -1026,7 +1026,7 @@ void AIProcess::ClearFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState)
     middleHigh->uiOccupiedMarker = 0xffffffff;
     middleHigh->hOccupiedFurniture.reset();
     if (aNewState != SIT_SLEEP_STATE_COUNT)
-        arActor.kActorState.SetSitSleepState(aNewState);
+        arActor.kActorState.DoSetSitSleepState(aNewState);
     BGSAnimationSystemUtils::ReleaseSubGraph(arActor, *reinterpret_cast<BSTSmallArray<SubgraphHandle, 2>*>(middleHigh->pSubGraphs->cFurnitureHandles), true);
 }
 }   // namespace ns_AIProcess_ClearFurniture
@@ -1150,7 +1150,7 @@ struct ActorState {
     virtual void DoIsHovering();
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
-    virtual void SetSleepState(SIT_SLEEP_STATE state);
+    virtual bool DoSetSitSleepState(SIT_SLEEP_STATE state);
 };
 
 class Actor {
@@ -1195,7 +1195,7 @@ void AIProcess::ClearOccupiedFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState
     pMiddleHigh->markerValue = static_cast<unsigned int>(-1);
 
     if (aNewState != SIT_SLEEP_STATE_SLEEP)
-        arActor.actorState.SetSleepState(aNewState);
+        arActor.actorState.DoSetSitSleepState(aNewState);
 
     BGSAnimationSystemUtils::ReleaseSubGraph(arActor, pMiddleHigh->pAnim->subgraphs, true);
 }
@@ -2304,7 +2304,7 @@ public:
     char magicTarget[0x18];
     ActorState state;
     void draw(bool value) { ((::Actor *)this)->DrawWeaponMagicHands(value); }
-    bool AddChange(unsigned flag) { return (*(bool (***)(Actor*,unsigned))this)[13](this,flag); }
+    bool AddChange(unsigned flag) { return ((::Actor *)this)->AddChange(flag); }
 };
 template <class T>
 class NiPointer {
@@ -2773,7 +2773,7 @@ class TESObjectREFRBase
 public:
     VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
     VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13)
-    virtual void AddChange(uint32_t auiChangeFlags);   // +0x70
+    virtual void RemoveChange(uint32_t auiChangeFlags);   // +0x70
     VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
     VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
     VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
@@ -2883,7 +2883,7 @@ void AIProcess::ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState
     if (spBiped)
         spBiped->ClearDroppedWeapons();
     arActor.pExtraList->SetRagDollData(0);
-    arActor.AddChange(4);
+    arActor.RemoveChange(4);
     BSFaceGenAnimationData* pFaceData = GetFaceAnimationData(arActor);
     if (pFaceData && pFaceData->bDead)
         pFaceData->SetDead(false, false);
@@ -9447,7 +9447,7 @@ inline long AtomicDecrement(volatile long* v)
 
 struct NiRefObject {
     virtual void v0() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -9456,7 +9456,7 @@ struct Ref {
     ~Ref() throw() {
         NiRefObject* p = ptr;
         if (p && AtomicDecrement(&p->refCount) == 0)
-            p->Release();
+            p->DeleteThis();
     }
     NiRefObject* ptr;
 };
@@ -9469,7 +9469,7 @@ struct TESModel {
     virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void* Get();
+    virtual void* GetModel();
 };
 
 struct Target {
@@ -9512,7 +9512,7 @@ int AIProcess_MiddleHigh_lambda_fe7b3b38_operator_call(void* unused, Args* arEqu
                 if (uicloneCount) {
                     Ref spnode;
                     Target* t = (Target*)pproj;
-                    void* p = t->provider.Get();
+                    void* p = t->provider.GetModel();
                     if (BSModelDB_FindModel(p, &spnode) && spnode.ptr) {
                         void* obj = 0;
                         void* mem = AllocateDefaultAlignedBytes(0x20);

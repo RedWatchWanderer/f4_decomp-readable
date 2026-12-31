@@ -29,6 +29,7 @@
 #include "types/ActiveEffectReferenceEffectController.h"
 #include "enums/BSContainer.h"
 #include "Actor.h"
+#include "NiRefObject.h"
 #include "types/ActorMagicCaster.h"
 #include "types/OwnedController.h"
 
@@ -659,7 +660,7 @@ namespace ns_OwnedController_GetTargetReference {
 class NiRefObject {
 public:
     virtual void Reserved();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -683,7 +684,7 @@ TESObjectREFR* OwnedController_GetTargetReference(OwnedController* controller)
     if (target) {
         NiRefObject* handle = &target->handle;
         if (((_InterlockedExchangeAdd(&handle->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            handle->Destroy();
+            handle->DeleteThis();
     }
 
     return target;
@@ -771,8 +772,7 @@ char* OwnedController_GetAttachRoot(char* self)
     if (value1 == 0) {
         char* result3 = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
         if (result3 != 0) {
-            char* value4 = *reinterpret_cast<char**>(result3);
-            return (*reinterpret_cast<char* (***)(char*)>(result3))[140](result3);
+            return reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(result3)->Get3D());
         }
         return result3;
     }
@@ -1001,7 +1001,7 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
         }
         *reinterpret_cast<char**>((self + 0x18)) = value3;
         if (value4 != 0) {
-            reinterpret_cast<NiAVObject*>(value4)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(value4)->DecRefCount();
         }
     }
 }

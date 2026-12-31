@@ -24,16 +24,16 @@ public:
     };
 
     virtual ~hkMemorySystem();
-    virtual void mainInit();
-    virtual void mainQuit();
-    virtual void threadInit();
-    virtual void threadQuit();
+    virtual hkMemoryRouter *mainInit(void *, void *);   // const hkMemorySystem::FrameInfo &; hkFlags<enum hkMemorySystem::FlagBits,int> by value
+    virtual hkResult mainQuit(void *);   // hkFlags<enum hkMemorySystem::FlagBits,int> by value
+    virtual void threadInit(hkMemoryRouter &, const char *, void *);   // hkFlags<enum hkMemorySystem::FlagBits,int> by value
+    virtual void threadQuit(hkMemoryRouter &, void *);   // hkFlags<enum hkMemorySystem::FlagBits,int> by value
     virtual hkResult setHeapSoftLimit(int);
     virtual int getHeapSoftLimit() const;
     virtual bool solverCanAllocSingleBlock(int);
     virtual bool heapCanAllocTotal(int);
     virtual void printStatistics(hkOstream &) const;
-    virtual void getMemoryStatistics();
+    virtual void getMemoryStatistics(void *);   // hkMemorySystem::MemoryStatistics &
     virtual hkMemoryAllocator *getUncachedLockedHeapAllocator();
     virtual void garbageCollectThread(hkMemoryRouter &);
     virtual void garbageCollectShared();

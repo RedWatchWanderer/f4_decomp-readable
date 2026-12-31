@@ -108,8 +108,6 @@
 #include "Actor.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
-#include "types/CombatFlankingSearchData.h"
-#include "types/CombatObject.h"
 
 // @f4 0x141117070  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1728,10 +1726,8 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
-    int32_t interlockedDecrement2;
     *(uint64_t*)(self) = *(uint64_t*)(arPolicy);
     *(uint64_t*)(self + 0x8) = *(uint64_t*)(arPolicy + 0x8);
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(arPolicy + 0x10);
@@ -1746,10 +1742,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
         }
         *(uint64_t*)(self + 0x20) = v0;
         if ((t0 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((CombatObject *)t0)->DeleteThis();
-            }
+            ((NiRefObject *)t0)->DecRefCount();
         }
     }
     t3 = *(uint64_t*)(self + 0x18);
@@ -1763,10 +1756,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
         }
         *(uint64_t*)(self + 0x18) = v1;
         if ((t3 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-            if ((interlockedDecrement2 == 0)) {
-                ((CombatFlankingSearchData *)t3)->DeleteThis();
-            }
+            ((NiRefObject *)t3)->DecRefCount();
         }
     }
     BSTHashMapBase_CopyTo_BSTTuple((arPolicy + 0x28), (self + 0x28));
@@ -4244,7 +4234,7 @@ public:
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyDistract_GetClassType_local_static_guard;
@@ -4261,7 +4251,7 @@ void WriteCombatPathingGoalPolicyDistractType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyDistract", nullptr, nullptr);
         CombatPathingGoalPolicyDistract_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyDistract_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyDistract_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyDistract
 
@@ -4278,7 +4268,7 @@ public:
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFlank_GetClassType_local_static_guard;
@@ -4295,7 +4285,7 @@ void WriteCombatPathingGoalPolicyFlankType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFlank", nullptr, nullptr);
         CombatPathingGoalPolicyFlank_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFlank_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFlank_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlank
 
@@ -4312,7 +4302,7 @@ public:
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFlankDistant_GetClassType_local_static_guard;
@@ -4329,7 +4319,7 @@ void WriteCombatPathingGoalPolicyFlankDistantType(CombatNavmeshSearch* sink)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFlankDistant", nullptr, nullptr);
         CombatPathingGoalPolicyFlankDistant_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFlankDistant_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFlankDistant_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlankDistant
 
@@ -12115,7 +12105,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void CreateObject(void* part);  // 03 (reasoned name)
+    virtual void Construct(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t offset;  // 10
@@ -12148,7 +12138,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement(L
         memset(object->block, 0, memberArray->size);
         for (uint32_t i = 0; i < memberArray->count; ++i) {
             LayoutField* pmember = memberArray->fields[i];
-            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->offset);
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
         }
     }
     return object;
@@ -13282,7 +13272,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -13311,7 +13301,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_Com
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -13387,7 +13377,7 @@ void CombatPathT_Path_RequestGeneric_GoalPolicyFlank_SearchPolicyFlank_Destinati
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 struct CombatPathingRequest
 {
-    virtual void Delete(uint32_t flags);
+    virtual ~CombatPathingRequest();
     long uiRefCount;
 };
 
@@ -13418,7 +13408,7 @@ void CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFlankDistant_CombatPathD
 
     CombatPathingRequest* destination = path->destination;
     if (destination && !_InterlockedDecrement(&destination->uiRefCount))
-        destination->Delete(1);
+        delete destination;
 
     return CombatPath_dtor(path);
 }
@@ -21278,14 +21268,14 @@ struct Handler {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel
 

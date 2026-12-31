@@ -21682,13 +21682,13 @@ struct VM
 struct FlashUI
 {
     virtual void vf0();
-    virtual void vf1(int, const char*);
+    virtual void Output(int, const char*);
 };
 
 
 void URLRequest::followRedirectsGet()
 {
-    m28->m80->m20->vf1(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
+    m28->m80->m20->Output(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsGet
 
@@ -21721,13 +21721,13 @@ struct Object3
 struct FlashUI
 {
     virtual void vf0();
-    virtual void vf1(int, const char*);
+    virtual void Output(int, const char*);
 };
 
 
 void URLRequest::followRedirectsSet()
 {
-    m28->m80->m20->vf1(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
+    m28->m80->m20->Output(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsSet
 
@@ -21760,13 +21760,13 @@ struct Object3
 struct FlashUI
 {
     virtual void vf0();
-    virtual void vf1(int, const char*);
+    virtual void Output(int, const char*);
 };
 
 
 void SharedObject::fpsSet()
 {
-    m28->m80->m20->vf1(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
+    m28->m80->m20->Output(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_fpsSet
 

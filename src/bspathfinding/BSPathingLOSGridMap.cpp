@@ -796,7 +796,7 @@ struct BSPathingStreamRead {
     virtual void Reserved1();
     virtual void Reserved2();
     virtual void Reserved3();
-    virtual void GetEntryCount(uint32_t* outCount);
+    virtual bool DoRead(uint32_t* outCount);
     virtual void Reserved5();
     virtual void Reserved6();
     virtual void Reserved7();
@@ -804,7 +804,7 @@ struct BSPathingStreamRead {
     virtual void Reserved9();
     virtual void Reserved10();
     virtual void Reserved11();
-    virtual void GetSelectedCount(uint32_t* outCount);
+    virtual bool DoReadNumericID(uint32_t* outCount);
 };
 
 // The resolver singleton the final value comes from.
@@ -830,12 +830,12 @@ void BSPathingStream_Trait_BSPathingLOSGridCell_Read(BSPathingStreamRead* source
 void BSPathingLOSGrid_Read(BSPathingLOSGrid* list, BSPathingStreamRead& aStream)
 {
     uint32_t count;
-    aStream.GetEntryCount(&count);
+    aStream.DoRead(&count);
     BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(&list->allocator, count);
     for (uint32_t i = 0; i < count; ++i)
         BSPathingStream_Trait_BSPathingLOSGridCell_Read(&aStream, static_cast<Entry*>(list->allocator.data) + i);
     count = 0;
-    aStream.GetSelectedCount(&count);
+    aStream.DoReadNumericID(&count);
     if (count != 0)
         list->pNavMeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Resolve(count);
     else
@@ -852,14 +852,14 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void WriteCount(uint32_t count);
+    virtual bool DoWrite(uint32_t count);
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk10();
-    virtual void DoWriteNumericID(uint32_t id);
+    virtual bool DoWriteNumericID(uint32_t id);
 };
 
 // src: reasoned. One line-of-sight grid cell; vtable slot 2 saves it.
@@ -888,7 +888,7 @@ public:
 void Save(BSPathingLOSGrid* grid, BSPathingStreamWrite& aStream)
 {
     uint32_t count = grid->cellCount;
-    aStream.WriteCount(count);
+    aStream.DoWrite(count);
     for (uint32_t i = 0; i < count; ++i) {
         grid->cells[i]->Save(aStream);
     }
@@ -915,7 +915,7 @@ void BSPathingLOSGridCell_CopyTo(const char* object, char* arCopy)
 namespace ns_BSPathingLOSGridCell_IsLocationSeen {
 class BSNavmesh {
 public:
-    virtual void* Destroy(uint32_t flags);
+    virtual ~BSNavmesh();
     uint32_t uiRefCount;
 };
 
@@ -945,7 +945,7 @@ static void ReleaseHeld(BSNavmesh* held)
 {
     if (held) {
         if (_InterlockedDecrement((long*)&held->uiRefCount) == 0)
-            held->Destroy(1);
+            delete held;
     }
 }
 
@@ -993,7 +993,7 @@ public:
     virtual bool ReadShort(short& value);
     virtual bool ReadByte(unsigned char& value);
     virtual bool ReadChar(char& value);
-    virtual bool DoRead(bool& value);
+    virtual bool ReadBool(bool& value);
     virtual bool DoReadNumericID(unsigned int& value, bool& resolved);
     virtual bool ReadNumericID(unsigned int& value);
 };
@@ -1027,7 +1027,7 @@ private:
 // src: PC_PDB_2019 0x14251cee0
 void BSPathingLOSGridCell::Read(BSPathingStreamRead& aStream)
 {
-    aStream.DoRead(allTrianglesSeen);
+    aStream.ReadBool(allTrianglesSeen);
     {
         unsigned int count;
         aStream.ReadUInt(count);
@@ -1062,7 +1062,7 @@ struct BSPathingStreamWrite
     virtual void unk38();
     virtual void unk40();
     virtual void unk48(uint8_t value);
-    virtual void DoWrite(uint8_t value);
+    virtual void unk50(uint8_t value);
     virtual void DoWriteNumericID(uint32_t value);
 };
 
@@ -1081,7 +1081,7 @@ struct BSPathingLOSGridCell
 
 void BSPathingLOSGridCell_Write(const BSPathingLOSGridCell* source, BSPathingStreamWrite& aStream)
 {
-    aStream.DoWrite(source->bAllSeen);
+    aStream.unk50(source->bAllSeen);
 
     uint32_t count = source->SeenTriangleList_iSize;
     aStream.unk20(count);
@@ -3089,7 +3089,7 @@ struct BSPathingStreamWrite {
     virtual void v1() = 0;
     virtual void v2() = 0;
     virtual void v3() = 0;
-    virtual void DoWrite(uint32_t v) = 0;
+    virtual bool DoWrite(uint32_t v) = 0;
 };
 
 struct BSPathingLOSGrid {

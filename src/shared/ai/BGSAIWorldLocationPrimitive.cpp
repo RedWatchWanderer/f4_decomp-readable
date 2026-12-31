@@ -20,6 +20,7 @@
 #include "BSPointerHandle.h"
 #include "types/BGSPrimitive.h"
 #include "types/BGSWorldLocation.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400089f0  shared/ai/BGSAIWorldLocationPrimitive.cpp:48
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -139,7 +140,7 @@ extern "C" {
 
 struct Ref {
     virtual void f0() {}
-    virtual void f1() {}
+    virtual void DeleteThis() {}
     long refs;    // 0x08
 };
 
@@ -160,7 +161,7 @@ float BGSAIWorldLocationPrimitive_GetOrientation(void* self)
         v = p->value;
         long old = _InterlockedExchangeAdd(&r->refs, -1);
         if (((old - 1) & 0x3ff) == 0)
-            r->f1();
+            r->DeleteThis();
     }
     return v;
 }
@@ -204,12 +205,7 @@ extern "C" void* BGSAIWorldLocationPrimitive_GetParentCell(Cls* self)
     if (ptr != nullptr) {
         void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
-        }
+        reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return rbx;
     }
     return nullptr;
@@ -1761,7 +1757,7 @@ void NiPointer_BSHandleRefObject_Release(void* unused, RefObj_b0b0* obj)
 // @f4 0x14000b0e0  gamebryo/corelibs/nimain/nismartpointer.h:82
 struct RefObj_b0e0 {
     virtual void vfunc0();
-    virtual void vfunc1();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -1778,7 +1774,7 @@ void NiPointer_TESObjectREFR_Release(void* unused, Holder_b0e0* holder)
     long n = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
-    ref->vfunc1();
+    ref->DeleteThis();
 }
 
 // @f4 0x14000b110  bsmain/BSPointerHandle.h:203

@@ -120,13 +120,13 @@ virtual void GetBlockAllocationSize();
 virtual void GetGroup();
 virtual void SetGroup();
 virtual void IsNiControllerManager();
-virtual int GetShapeType();unsigned int field8,fieldc,field10,field14;};
+virtual int QType();unsigned int field8,fieldc,field10,field14;};
 struct OBB:Shape {void BSMultiBoundOBB_GetVertices(BoundPoint*);};
 struct AABB:Shape {void BSMultiBoundAABB_GetVertices(BoundPoint*);};
 struct BSMultiBound {virtual void slot0();unsigned int field8,fieldc,field10,field14;Shape* shape;Shape* GetShape()const{return shape;}};
 struct Sphere:Shape {BoundPoint center;float radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound*);};
 int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* aTargetBound){
- int type=aTargetBound->GetShape()->GetShapeType();
+ int type=aTargetBound->GetShape()->QType();
  if(type==2){OBB* box=static_cast<OBB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundOBB_GetVertices(kboxpoints);float fsqrradius=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
  else if(type==1){AABB* box=static_cast<AABB*>(aTargetBound->GetShape());BoundPoint kboxpoints[8];box->BSMultiBoundAABB_GetVertices(kboxpoints);float fsqrradius=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(kboxpoints[i]);if(diff.SquaredLength()>fsqrradius)return BSMultiBoundShape::BS_INTERSECT_NONE;}return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}
  else if(type==3){Sphere* sphere=static_cast<Sphere*>(aTargetBound->GetShape());BoundPoint diff=center.Subtract(sphere->center);float distance=diff.Length();if(distance+sphere->radius-radius<=0.0f)return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;}

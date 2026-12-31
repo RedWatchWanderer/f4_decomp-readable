@@ -23,7 +23,7 @@ struct NiPoint3 {
 class NiBoundingVolume
 {
 public:
-    virtual void LoadBinary(void* owner);
+    virtual void Init(void* owner);
 };
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
@@ -50,7 +50,7 @@ NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
     } else {
         pBV = nullptr;
     }
-    pBV->LoadBinary(stream);
+    pBV->Init(stream);
     return pBV;
 }
 }   // namespace ns_NiCapsuleBV_CreateFromStream
@@ -311,7 +311,7 @@ public:
     virtual ~NiBoundingVolume();
     virtual void unknownVirtual008();
     virtual void unknownVirtual010();
-    virtual int unknownVirtual018() const;   // the volume's type
+    virtual int Type() const;   // the volume's type
 };
 
 // src: RTTI (NiCapsuleBV)
@@ -326,7 +326,7 @@ public:
 
 bool NiCapsuleBV::NiCapsuleBV_operator_eq(const NiBoundingVolume& kABV) const
 {
-    return kABV.unknownVirtual018() == kCapsuleBV && static_cast<const NiCapsuleBV&>(kABV).capsule.NiCapsule_operator_eq(capsule);
+    return kABV.Type() == kCapsuleBV && static_cast<const NiCapsuleBV&>(kABV).capsule.NiCapsule_operator_eq(capsule);
 }
 }   // namespace ns_NiCapsuleBV_operator_eq
 

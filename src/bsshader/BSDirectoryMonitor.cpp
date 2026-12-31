@@ -249,7 +249,7 @@ public:
     {
     public:
         virtual ~NotificationReceiver();
-        virtual void OnFileModified(const char* apPath);
+        virtual void OnFileChanged(const char* apPath);
     };
 };
 
@@ -333,7 +333,7 @@ unsigned int BSDirectoryMonitorThread::ThreadProc()
                     char mbPath[1024];
                     pinfo->FileName[pinfo->FileNameLength / sizeof(wchar_t)] = 0;
                     wcstombs(mbPath, pinfo->FileName, sizeof(mbPath));
-                    pReceiver->OnFileModified(mbPath);
+                    pReceiver->OnFileChanged(mbPath);
                 }
                 pBuffer = reinterpret_cast<FILE_NOTIFY_INFORMATION*>(reinterpret_cast<char*>(pBuffer) + pBuffer->NextEntryOffset);
             } while (pinfo->NextEntryOffset > 0);

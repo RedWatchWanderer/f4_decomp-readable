@@ -154,7 +154,7 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 class IOTask
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IOTask();
     char pad[0x28];
     volatile long refCount;   // 0x30
 };
@@ -205,6 +205,6 @@ QueuedFile::~QueuedFile()
     }
     IOTask* c = counted;
     if (c && AtomicDecrement(&c->refCount) == 0)
-        c->DeleteThis(1);
+        delete c;
 }
 }   // namespace ns_QueuedFile_dtor

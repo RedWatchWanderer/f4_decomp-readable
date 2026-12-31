@@ -127,7 +127,7 @@ public:
   virtual void Slot5();
   virtual void Slot6();
   virtual void Slot7();
-  virtual bool GetObjectTypeInfo(const BSFixedString &,
+  virtual bool GetScriptObjectType(const BSFixedString &,
                                  SmartPtr<ObjectTypeInfo> &);
 };
 class StackFrame {
@@ -234,7 +234,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
       arkSelf = pTopFrame->kSelf;
       SmartPtr<Object> spSelf = pTopFrame->spSelf;
       if (bresult &&
-          rkVM.GetObjectTypeInfo(spSelf.ptr->GetTypeName(), arkObjectType) &&
+          rkVM.GetScriptObjectType(spSelf.ptr->GetTypeName(), arkObjectType) &&
           arkObjectType.ptr) {
         bresult = true;
         BSScript_ObjectTypeInfo_QParent(arkObjectType.ptr, arkObjectType);
@@ -252,7 +252,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
                                             ubMemberVarBitCount)) {
         BSFixedString sobjectName;
         sobjectNameArg.GetStringLiteral(sobjectName);
-        if (rkVM.GetObjectTypeInfo(sobjectName, arkObjectType))
+        if (rkVM.GetScriptObjectType(sobjectName, arkObjectType))
           bresult = ByteCode::Argument::ReadBitStream(
               funcNameArg, callInstruction, ubLocalVarBitCount,
               ubMemberVarBitCount);

@@ -772,7 +772,7 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void v0(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& out) const throw();
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& out) const throw();
 };
 
 class Actor
@@ -842,7 +842,7 @@ bool GetTimesForClipFromEventOnActor(const NiPointer<Actor>& arActor, const BSFi
     float feventTime = 3.402823466e+38f;
     float fcurrentTime = 3.402823466e+38f;
     BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-    if (arActor.m_pObject->animationGraphHolder.GetAnimationGraphManager(spgraphManager))
+    if (arActor.m_pObject->animationGraphHolder.GetAnimationGraphManagerImpl(spgraphManager))
     {
         BSScrapArray<AnimationSystemUtils::UtilsClipData> rclipDataA;
         if (AnimationSystemUtils::GetClipInfo(*spgraphManager, -1, rclipDataA)

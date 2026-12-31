@@ -189,7 +189,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface();
     virtual void unknown010();
-    virtual IMovementParameters* unknown018(const void* apID);
+    virtual IMovementParameters* GetInterface(const void* apID);
 };
 
 extern const unsigned char IMovementQueryDeltas_TypeString[];
@@ -265,7 +265,7 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
     NiPoint3 eulerAngles;
     pMovementState->DoGetEulerAngles(eulerAngles);
 
-    IMovementParameters* pParameters = pRegisterInterface->unknown018(IMovementQueryDeltas_TypeString);
+    IMovementParameters* pParameters = pRegisterInterface->GetInterface(IMovementQueryDeltas_TypeString);
     float fSpeed = pParameters ? pParameters->GetMaxSpeed() : 0.0f;
 
     float fRadius = fSpeed * fAvoidanceTimeDeltaSC_uValue_str;

@@ -51,7 +51,6 @@
 #include "types/MovementAgent.h"
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
-#include "shared/IMovementSetTweener.h"
 #include "types/MovementControllerNPC.h"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
@@ -615,7 +614,7 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 class MovementMessagePlayIdle
 {
 public:
-    virtual void DeleteThis(uint32_t flags);   // 0x00
+    virtual ~MovementMessagePlayIdle();   // 0x00
     volatile long refCount;                    // 0x08
 };
 
@@ -658,7 +657,7 @@ void MovementControllerNPC_PlayIdle(MovementControllerNPC* self, uint32_t aIdleF
             _InterlockedIncrement(&created->refCount);
         self->object = created;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis(1);
+            delete old;
     }
     MovementControllerAI* base = (MovementControllerAI*)((char*)self - 0x130);
     IMovementMessageInterface* iface = base->GetInterface(&IMovementMessageInterface_TypeString);
@@ -1447,7 +1446,7 @@ const BSFixedString& MovementHandlerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1461,7 +1460,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1496,7 +1495,7 @@ const BSFixedString& MovementHandlerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1510,7 +1509,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1545,7 +1544,7 @@ const BSFixedString& MovementHandlerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1559,7 +1558,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1594,7 +1593,7 @@ const BSFixedString& MovementHandlerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1608,7 +1607,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1643,7 +1642,7 @@ const BSFixedString& MovementHandlerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1657,7 +1656,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1692,7 +1691,7 @@ const BSFixedString& MovementHandlerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1706,7 +1705,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1741,7 +1740,7 @@ const BSFixedString& MovementHandlerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1772,7 +1771,7 @@ struct DirectControlHandle {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1855,7 +1854,7 @@ const BSFixedString& MovementPlannerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1869,7 +1868,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -1904,7 +1903,7 @@ const BSFixedString& MovementPlannerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -1918,7 +1917,7 @@ struct DirectControlPointer {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -2024,7 +2023,7 @@ const BSFixedString& MovementPlannerAgentDirectControl_QClassAgentType() throw()
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class MovementAgent {
 public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
+    virtual ~MovementAgent();  // slot 0: the scalar deleting destructor (1 frees the memory)
 
     volatile long refCount;  // 08
 };
@@ -2055,7 +2054,7 @@ struct DirectControlHandle {
     {
         MovementAgent* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
-            released->DeletingDestructor(1);
+            delete released;
         }
     }
 };
@@ -2097,12 +2096,12 @@ class Widget
 {
 public:
     virtual void v00();
-    virtual void ActionE();         // 0x08
-    virtual void ActionA();         // 0x10
-    virtual void ActionD();         // 0x18
-    virtual bool TestA();           // 0x20
-    virtual bool TestB();           // 0x28
-    virtual bool TestC();           // 0x30
+    virtual void SetAnimationDriven();         // 0x08
+    virtual void SetMotionDriven();         // 0x10
+    virtual void SetAnimationDrivenAllowRotation();         // 0x18
+    virtual bool GetMotionDriven();           // 0x20
+    virtual bool GetAnimationDriven();           // 0x28
+    virtual bool GetAllowRotation();           // 0x30
 };
 
 class MovementControllerNPC
@@ -2122,14 +2121,14 @@ void MovementControllerNPC::MovementControllerNPC_SetStaticPathingState(bool abS
     {
         bStaticPath = abStaticPath;
         Widget& w = widget;
-        if (w.TestA())
-            w.ActionA();
-        else if (w.TestB())
+        if (w.GetMotionDriven())
+            w.SetMotionDriven();
+        else if (w.GetAnimationDriven())
         {
-            if (w.TestC())
-                w.ActionD();
+            if (w.GetAllowRotation())
+                w.SetAnimationDrivenAllowRotation();
             else
-                w.ActionE();
+                w.SetAnimationDriven();
         }
     }
 }
@@ -2282,7 +2281,8 @@ extern "C" void MovementControllerNPC_DoSetMotionDrivenControls(MovementControll
     if (psetTweener == nullptr) {
         return;
     }
-    reinterpret_cast<IMovementSetTweener*>(psetTweener)->ClearTweenerData();
+    void** vt = *reinterpret_cast<void***>(psetTweener);
+    reinterpret_cast<void (*)(void*)>(vt[2])(psetTweener);
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenControls
 
@@ -2350,10 +2350,10 @@ class StateController
 {
 public:
     virtual ~StateController();
-    virtual void Stop();
-    virtual void Start();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
     virtual void Slot03();
-    virtual bool ShouldRun();
+    virtual bool GetMotionDriven();
 };
 
 // Embedded listener; slot 5 is told about the change.
@@ -2365,7 +2365,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void UnregisterInterface();
-    virtual void OnChanged();
+    virtual void FlushIdle();
 };
 
 // Object with a toggle that restarts its controller when it changes.
@@ -2385,12 +2385,12 @@ void MovementControllerNPC::MovementControllerNPC_DoSetControlsDriven(bool abCon
 {
     if (abControlsDriven != bControlsDriven)
     {
-        listener.OnChanged();
+        listener.FlushIdle();
         bControlsDriven = abControlsDriven;
-        if (controller.ShouldRun())
-            controller.Start();
+        if (controller.GetMotionDriven())
+            controller.SetMotionDriven();
         else
-            controller.Stop();
+            controller.SetAnimationDriven();
     }
 }
 }   // namespace ns_MovementControllerNPC_DoSetControlsDriven
@@ -2720,9 +2720,9 @@ struct MovementControllerNPC
     virtual void Advance();
     virtual void Restart();
     virtual void Complete();
-    virtual bool ShouldRestart();
-    virtual bool CanAdvance();
-    virtual bool ShouldComplete();
+    virtual bool GetMotionDriven();
+    virtual bool GetAnimationDriven();
+    virtual bool GetAllowRotation();
 };
 
 void MovementControllerNPC_ResetCurrentMovementType(ControllerOwner* owner)
@@ -2731,12 +2731,12 @@ void MovementControllerNPC_ResetCurrentMovementType(ControllerOwner* owner)
     MovementControllerNPC* controller = reinterpret_cast<MovementControllerNPC*>(
         reinterpret_cast<unsigned char*>(owner) + controllerOffset);
 
-    if (controller->ShouldRestart())
+    if (controller->GetMotionDriven())
         return controller->Restart();
 
-    if (controller->CanAdvance())
+    if (controller->GetAnimationDriven())
     {
-        if (controller->ShouldComplete())
+        if (controller->GetAllowRotation())
             return controller->Complete();
         return controller->Advance();
     }
@@ -4504,7 +4504,7 @@ struct BSPathingStreamWrite {
     virtual void StreamSlot5() = 0;
     virtual void StreamSlot6() = 0;
     virtual void StreamSlot7() = 0;
-    virtual void WriteByte(unsigned char value) = 0;
+    virtual bool DoWrite(unsigned char value) = 0;
 };
 
 struct MovementAgent {
@@ -4545,7 +4545,7 @@ int BSTArray_ForEach_SaveAgent(const ActiveAgentArray* agents, const SaveAgent& 
     for (AgentIterator it = agents->begin(), end = agents->end(); it != end; ++it) {
         MovementAgent* agent = reinterpret_cast<MovementAgent*>(*it & ~uintptr_t(1));
         unsigned char type = agent->GetType();
-        functor.stream->WriteByte(type);
+        functor.stream->DoWrite(type);
         agent->Save(functor.stream);
     }
     return BSContainer::Continue;
@@ -4564,7 +4564,7 @@ struct BSPathingStreamWrite
     virtual void unk28() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
-    virtual void setFlag(bool flag) = 0;
+    virtual bool DoWrite(bool flag) = 0;
 };
 
 struct MovementArbiter
@@ -4636,7 +4636,7 @@ int BSTArray_ForEach_ActiveArbiterSmartPtr(SmallArray* self, SaveArbiter* functo
     {
         MovementArbiter* item = (MovementArbiter*)((&it->handle)[0] & ~(uintptr_t)1);
         bool flag = item->check();
-        functor->rWriteBuffer->setFlag(flag);
+        functor->rWriteBuffer->DoWrite(flag);
         item->process(functor->rWriteBuffer);
     }
     return BSContainer::Continue;
@@ -4979,14 +4979,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* DoRead(uint32_t* value);
+    virtual void* GetValue(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->DoRead(&ivalue);
+    void* status = source->GetValue(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -5724,7 +5724,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_MovementArbiter(RefObject* apRhs
 namespace ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct MovementMessage {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~MovementMessage();
     long uiRefCount;  // 08
 };
 
@@ -5749,7 +5749,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementMessage_BSTS
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -6013,7 +6013,7 @@ public:
     virtual void vf28();
     virtual void vf30();
     virtual void vf38();
-    virtual void vf40(uint8_t*);
+    virtual bool DoRead(uint8_t*);
 };
 
 class Creator
@@ -6084,7 +6084,7 @@ int LoadAgent::operator()(BSPathingStreamRead& arReadBuffer)
     result = 1;
     BSFixedString agentType;
     uint8_t ucagentType;
-    arReadBuffer.vf40(&ucagentType);
+    arReadBuffer.DoRead(&ucagentType);
     MovementAgent_GetTypeFromSaveType(ucagentType, &agentType);
 
     SPtr spagent;
@@ -6135,7 +6135,7 @@ public:
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual void Unk07();
-	virtual void DoWrite(uint8_t a_type);  // slot 8
+	virtual bool DoWrite(uint8_t a_type);  // slot 8
 };
 
 class MovementAgent
@@ -8442,7 +8442,7 @@ public:
     virtual void ReadFloat(float& arValue);          // 0x08
     virtual void ReadInt8(int8_t& arValue);          // 0x10
     virtual void ReadInt16(int16_t& arValue);        // 0x18
-    virtual void DoRead(uint32_t& arValue);      // 0x20
+    virtual bool DoRead(uint32_t& arValue);      // 0x20
 
     void ReadPoint(NiPoint3& arPoint)
     {
@@ -9098,7 +9098,7 @@ class BSPathingStreamWrite
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void DoWrite(uint32_t auiValue);
+    virtual bool DoWrite(uint32_t auiValue);
 };
 
 class MovementMessage
@@ -9136,17 +9136,17 @@ uint64_t BSPathingLocation_Write(uint64_t, uint64_t);
 class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_42 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_4e {
 public:
@@ -9154,7 +9154,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 
 uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arStream, uint64_t arVal)

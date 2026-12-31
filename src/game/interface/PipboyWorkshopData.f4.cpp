@@ -462,7 +462,7 @@ struct PipboyUIntValue : public PipboyValue
     virtual void Serialize();
     virtual void SerializeChanges();
     virtual void GetType();
-    virtual void MarkChanged();   // 0x28
+    virtual void OnValueChanged();   // 0x28
     unsigned int value;           // 0x18 (after the base)
 };
 
@@ -553,7 +553,7 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
                             unsigned int v = fn(*ref);
                             if (prim->value != v) {
                                 prim->value = v;
-                                prim->MarkChanged();
+                                prim->OnValueChanged();
                             }
                         }
                     }

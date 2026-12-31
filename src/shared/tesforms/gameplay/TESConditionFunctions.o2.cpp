@@ -99,7 +99,7 @@ int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* apAlias
 namespace ns_ScriptIsOrExtends {
 struct ObjectTypeInfo
 {
-    virtual void* Dtor(unsigned int flags);
+    virtual ~ObjectTypeInfo();
     volatile long refCount;
     uint32_t pad;
     uint64_t sName;
@@ -116,7 +116,7 @@ static inline void Release(ObjectTypeInfo* p)
     if (p)
     {
         if (_InterlockedDecrement(&p->refCount) == 0)
-            p->Dtor(1);
+            delete p;
     }
 }
 
@@ -2154,7 +2154,7 @@ void BSScript_Object_operator_delete(void* apMem)
 // @f4 0x1404dd520  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~RefCounted();
     long refCount;  // 08
 };
 
@@ -2179,7 +2179,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_TESConditionFunction
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

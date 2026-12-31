@@ -2990,7 +2990,7 @@ struct TESForm0600;
 struct BGSInventoryItemStack0600;
 
 struct TBO_InstanceData {
-    virtual void Release(uint32_t flags) = 0;
+    virtual ~TBO_InstanceData();
     uint32_t uiRefCount;
 };
 
@@ -3010,7 +3010,7 @@ struct BGSObjectInstance0600 {
     ~BGSObjectInstance0600() {
         TBO_InstanceData* released = data;
         if (released && _InterlockedDecrement(reinterpret_cast<long*>(&released->uiRefCount)) == 0)
-            released->Release(1);
+            delete released;
     }
     TESForm0600* form;
     TBO_InstanceData* data;

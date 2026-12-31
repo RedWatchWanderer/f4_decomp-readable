@@ -834,7 +834,7 @@ struct FaceGenData { volatile long refcount; };
 struct IOTask {
     uint8_t pad[0x28];
     volatile long refcount;   // +0x30
-    virtual void Destroy(uint32_t forced) {}
+    virtual ~IOTask() {}
 };
 struct ObjB { void* vtable; volatile long refcount; };
 struct PendingCustomizationData { uint8_t pad[8]; ObjB* b; IOTask* a; uint8_t pad2[0x18]; FaceGenData* face; };
@@ -852,7 +852,7 @@ void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* se
     IOTask* a = self->a;
     if (a) {
         uint32_t left = (uint32_t)_InterlockedDecrement(&a->refcount);
-        if (left == 0) a->Destroy(1);
+        if (left == 0) delete a;
     }
     ObjB* b = self->b;
     if (b) {
@@ -1270,7 +1270,7 @@ struct TESFullName {
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void GetFullNameLength();
-    virtual const char* GetName();  // slot 8
+    virtual const char* GetFullName();  // slot 8
 };
 
 // An NPC form: its full-name component sits at +0x120.  src: reasoned name
@@ -1310,7 +1310,7 @@ bool BSFaceGenPendingHeadData_Describe(BSFaceGenPendingHeadData* self, char* apD
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&self->formID, &holder.form);
 
     if (self->npc)
-        BSsprintf_char_uint64(apDescription, auiBufferSize, "Queued head for NPC %s", self->npc->fullName.GetName());
+        BSsprintf_char_uint64(apDescription, auiBufferSize, "Queued head for NPC %s", self->npc->fullName.GetFullName());
     else
         BSsprintf_char_uint64(apDescription, auiBufferSize, "Invalid QueuedHead");
 
@@ -3370,7 +3370,7 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
 struct IOTask {
-    virtual void DeleteThis(uint32_t freeMem);
+    virtual ~IOTask();
     uint8_t pad08[0x28];
     volatile long refCount;
 };
@@ -3401,7 +3401,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
     }
     IOTask* block = handles;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        block->DeleteThis(1);
+        delete block;
     }
     if (flags & 1) {
         MemoryManager_Deallocate(GetMemMgr(), this, false);

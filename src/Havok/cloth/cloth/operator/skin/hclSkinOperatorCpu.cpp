@@ -1001,7 +1001,7 @@ struct hkMemoryAllocator
     virtual void Unused08();
     virtual void Unused10();
     virtual void Unused18();
-    virtual void Free(void* block, uint32_t size);  // 0x20
+    virtual void bufFree(void* block, uint32_t size);  // 0x20
 };
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -1043,7 +1043,7 @@ void ScrapBuffer_Release(ScrapBuffer* self)
     self->m_uiSize = 0;
 
     if ((int32_t)self->m_uiCapacity >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->Free(self->m_pLarge, (uint32_t)((uint64_t)(self->m_uiCapacity & 0x3fffffff) * 64));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m_pLarge, (uint32_t)((uint64_t)(self->m_uiCapacity & 0x3fffffff) * 64));
 
     self->m_pLarge = 0;
     self->m_uiCapacity = 0x80000000;

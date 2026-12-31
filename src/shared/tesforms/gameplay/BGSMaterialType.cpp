@@ -261,7 +261,7 @@ public:
     virtual void vf05();
     virtual void vf06();
     virtual void GetModel();
-    virtual void SetName(const char* name);                       // slot 8
+    virtual void SetModel(const char* name);                       // slot 8
 
     uint8_t pad08[0x30 - 0x08];
 };
@@ -316,7 +316,7 @@ bool BGSMaterialType::Load(TESFile* apFile)
             buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
             char* name = buffer.m_data;
             apFile->GetChunkData(name);
-            m_name.SetName(name);
+            m_name.SetModel(name);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
         }
@@ -621,7 +621,7 @@ class BGSMaterialType_ClearData_Interface
 public:
     virtual void Unk000();
     virtual void Unk001();
-    virtual void Unk002();    virtual void Run(); // 0x18
+    virtual void Unk002();    virtual void ClearDataComponent(); // 0x18
 };
 
 // Reasoned: forwards to the interface member at 0x20.
@@ -635,7 +635,7 @@ struct BGSMaterialType_ClearData_Owner
 
 void BGSMaterialType_ClearData_Owner::BGSMaterialType_ClearData()
 {
-    part.Run();
+    part.ClearDataComponent();
 }
 
 // @f4 0x1404b3540  shared/tesforms/gameplay/BGSMaterialType.cpp:284

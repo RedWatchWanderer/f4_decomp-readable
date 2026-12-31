@@ -729,7 +729,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void* reserve0() = 0;
-    virtual void* allocate(int size) = 0;
+    virtual void* blockAlloc(int size) = 0;
 };
 
 
@@ -792,7 +792,7 @@ hkbProjectAssetManager::AnimationBindingSetInfo* hkbProjectAssetManager::accessA
     if (info == nullptr)
     {
         hkThreadMemory* memory = static_cast<hkThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        info = static_cast<AnimationBindingSetInfo*>(memory->allocator->allocate(sizeof(AnimationBindingSetInfo)));
+        info = static_cast<AnimationBindingSetInfo*>(memory->allocator->blockAlloc(sizeof(AnimationBindingSetInfo)));
         if (info != nullptr)
         {
             info->characterData = nullptr;

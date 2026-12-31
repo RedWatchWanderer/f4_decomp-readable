@@ -437,14 +437,14 @@ public:
     virtual void unk05() const;
     virtual void unk06() const;
     virtual void unk07() const;
-    virtual unsigned __int64 GetObjectSaveID(Object* apObject) const;
+    virtual unsigned __int64 GetSaveHandleForObject(Object* apObject) const;
     virtual void unk09() const;
     virtual void unk10() const;
     virtual void unk11() const;
-    virtual unsigned __int64 GetStructSaveID(Struct* apStruct) const;
+    virtual unsigned __int64 GetSaveHandleForStruct(Struct* apStruct) const;
     virtual void unk13() const;
     virtual void unk14() const;
-    virtual unsigned __int64 GetArraySaveID(Array* apArray) const;
+    virtual unsigned __int64 GetSaveHandleForArray(Array* apArray) const;
     virtual void unk16() const;
     virtual void unk17() const;
     virtual void unk18() const;
@@ -578,7 +578,7 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
         unsigned __int64 uiID = 0;
         Array* pArray = GetArray().get();
         if (pArray) {
-            uiID = aSaveLoadInterface.GetArraySaveID(pArray);
+            uiID = aSaveLoadInterface.GetSaveHandleForArray(pArray);
         }
         bResult = bResult && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
     } else {
@@ -592,7 +592,7 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
             }
             unsigned __int64 uiID = 0;
             if (pObject) {
-                uiID = aSaveLoadInterface.GetObjectSaveID(pObject);
+                uiID = aSaveLoadInterface.GetSaveHandleForObject(pObject);
             }
             bResult = bResult && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
             if (pObject && pObject->DecRef() == 0) {
@@ -614,7 +614,7 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
             }
             unsigned __int64 uiID = 0;
             if (pStruct) {
-                uiID = aSaveLoadInterface.GetStructSaveID(pStruct);
+                uiID = aSaveLoadInterface.GetSaveHandleForStruct(pStruct);
             }
             bResult = bResult && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
             if (pStruct && pStruct->DecRef() == 0) {
@@ -776,11 +776,11 @@ public:
     virtual void Unk_01() const; virtual void Unk_02() const; virtual void Unk_03() const;
     virtual void Unk_04() const; virtual void Unk_05() const; virtual void Unk_06() const;
     virtual void Unk_07() const; virtual void GetSize() const; virtual void Unk_09() const;
-    virtual bool GetObject(uint64_t auiHandle, const TypeInfo& aType, BSTSmartPointer<Object>& arObject) const;
+    virtual bool GetObjectBySaveHandle(uint64_t auiHandle, const TypeInfo& aType, BSTSmartPointer<Object>& arObject) const;
     virtual void Unk_0B() const; virtual void Unk_0C() const; virtual void Unk_0D() const;
-    virtual bool GetStruct(uint64_t auiHandle, BSTSmartPointer<Struct>& arStruct) const;
+    virtual bool GetStructBySaveHandle(uint64_t auiHandle, BSTSmartPointer<Struct>& arStruct) const;
     virtual void Unk_0F() const; virtual void GetPosition() const;
-    virtual bool GetArray(uint64_t auiHandle, BSTSmartPointer<Array>& arArray) const;
+    virtual bool GetArrayBySaveHandle(uint64_t auiHandle, BSTSmartPointer<Array>& arArray) const;
     virtual void Unk_12() const; virtual void Unk_13() const; virtual void Unk_14() const;
     virtual const Internal::ReadableStringTable& GetReadableStringTable() const;
 };
@@ -916,7 +916,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
                 FromArray(BSTSmartPointer<Array>());
             } else {
                 BSTSmartPointer<Array> parray;
-                if (aSaveLoadInterface.GetArray(uiobjHandle, parray) && parray) {
+                if (aSaveLoadInterface.GetArrayBySaveHandle(uiobjHandle, parray) && parray) {
                     FromArray(parray);
                 } else {
                     bdataValid = false;
@@ -936,7 +936,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
                     FromObject(BSTSmartPointer<Object>());
                 } else {
                     BSTSmartPointer<Object> pobj;
-                    if (aSaveLoadInterface.GetObject(uiobjHandle, VarType, pobj) && pobj) {
+                    if (aSaveLoadInterface.GetObjectBySaveHandle(uiobjHandle, VarType, pobj) && pobj) {
                         FromObject(pobj);
                     } else {
                         bdataValid = false;
@@ -970,7 +970,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
                     FromStruct(BSTSmartPointer<Struct>());
                 } else {
                     BSTSmartPointer<Struct> pstruct;
-                    if (aSaveLoadInterface.GetStruct(uistructHandle, pstruct) && pstruct) {
+                    if (aSaveLoadInterface.GetStructBySaveHandle(uistructHandle, pstruct) && pstruct) {
                         FromStruct(pstruct);
                     } else {
                         bdataValid = false;

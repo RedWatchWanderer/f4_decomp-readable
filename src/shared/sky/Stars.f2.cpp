@@ -56,7 +56,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeometry *IsGeometry();
+    virtual BSGeometry *GetAsGeometry();
     virtual void IsTriStrips();
     virtual void IsTriShape();
     virtual void IsDynamicTriShape();
@@ -93,7 +93,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetHidden(bool abHidden);
+    virtual void SetAppCulled(bool abHidden);
     virtual void GetObjectByName();
     virtual void SetSelectiveUpdateFlags();
     virtual void UpdateDownwardPass();
@@ -229,7 +229,7 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
     if (apSky->uiMode - 2 > 1)
         return;
     if (!pRoot->IsHidden()) {
-        pRoot->SetHidden(true);
+        pRoot->SetAppCulled(true);
         return;
     }
     float fSunsetBegin = apSky->GetSunsetBegin();
@@ -247,12 +247,12 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
     else
         fAlpha = 1.0f;
     if (fAlpha > 0.0f && !(NiColor_BLACK.r == apSky->kColor.r && NiColor_BLACK.g == apSky->kColor.g && NiColor_BLACK.b == apSky->kColor.b)) {
-        pRoot->SetHidden(false);
+        pRoot->SetAppCulled(false);
         unsigned count = spStars.p ? spStars.p->usEndIndex : 0;
         for (unsigned i = 0; i < count; i++) {
             NiAVObject *pchild = spStars.p->ppChildren[i];
             if (pchild) {
-                BSGeometry *pGeom = pchild->IsGeometry();
+                BSGeometry *pGeom = pchild->GetAsGeometry();
                 if (pGeom && pGeom->spShaderProperty && pGeom->spShaderProperty->GetRTTI() == &BSSkyShaderProperty_ms_RTTI && pGeom->spShaderProperty) {
                     BSSkyShaderProperty *pProp = (BSSkyShaderProperty *)pGeom->spShaderProperty;
                     pProp->r = apSky->kColor.r;
@@ -271,7 +271,7 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         if (spStars.p)
             spStars.p->kRotate.MakeRotation(fAngle, kAxis.x, kAxis.y, kAxis.z);
     } else {
-        pRoot->SetHidden(true);
+        pRoot->SetAppCulled(true);
     }
 }
 }   // namespace ns_Stars_Update

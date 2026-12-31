@@ -72,7 +72,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual FadeGeometry* GetGeometry();
+    virtual FadeGeometry* IsGeometry();
 };
 
 struct NiNode {
@@ -153,7 +153,7 @@ bool BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_Update() {
     }
     if (bFading) {
         if (GetNode()) {
-            FadeGeometry* pgeom = GetNode()->GetGeometry();
+            FadeGeometry* pgeom = GetNode()->IsGeometry();
             if (pgeom && pgeom->target) {
                 float alpha = real_3f800000 - fAge / fLifetime;
                 float clamped = 0.0f;

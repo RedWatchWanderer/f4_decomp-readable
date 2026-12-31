@@ -1356,7 +1356,7 @@ ExtraObj::~ExtraObj() {
 struct Counted
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long refCount;
 };
 
@@ -1385,7 +1385,7 @@ RefPtr& BSPointerHandleSmartPointer_operator_assign_BGSSceneActionPlayerDialogue
             Counted* oldCounted = &previous->counted;
             long newCount = _InterlockedDecrement(&oldCounted->refCount);
             if ((newCount & 0x3ff) == 0)
-                oldCounted->unknown008();
+                oldCounted->DeleteThis();
         }
     }
     return *self;

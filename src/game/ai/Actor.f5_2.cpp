@@ -2318,7 +2318,7 @@ inline TESPackage *GetRunningPackage2(AIProcess *apProcess) {
 struct IMovementPlayerControls {
   virtual void ControlsMethod0();
   virtual void ControlsMethod1();
-  virtual void OnMoveToHigh();
+  virtual void SetMotionDriven();
 };
 struct MovementControllerBase {
   virtual ~MovementControllerBase();
@@ -2843,7 +2843,7 @@ bool Actor::MovetoHigh() {
     pCurrentProcess->CheckCachedValueFlags(this);
     if (spMovementController) {
       spMovementController->MovementControllerNPC_OnMoveToHigh();
-      spMovementController->OnMoveToHigh();
+      spMovementController->SetMotionDriven();
     }
     TESObjectCELL *pCell = pParentCell;
     if (eOldLevel > 1 && pCell && pCell->GetFlag(13))
@@ -4380,8 +4380,7 @@ public:
         return reinterpret_cast<Fn*>(*reinterpret_cast<void***>(this))[0x460 / 8](this);
     }
     void UpdateCritical(int flags) {
-        typedef void (*Fn)(Actor*, int);
-        reinterpret_cast<Fn*>(*reinterpret_cast<void***>(this))[0x600 / 8](this, flags);
+        reinterpret_cast< ::Actor*>(this)->IsDead(flags);
     }
     void Set3DCulled(int flags, bool culled) {
         typedef void (*Fn)(Actor*, int, bool);

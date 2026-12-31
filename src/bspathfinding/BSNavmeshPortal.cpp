@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "types/BSPathingDoor.h"
 
 // @f4 0x14250ff60  bspathfinding/BSNavmeshPortal.cpp:38
 struct BSPathingStreamWrite {
@@ -47,7 +48,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t DoReadNumericID(uint64_t) = 0;
+    virtual bool DoReadNumericID(uint64_t) = 0;
 };
 class DispatchInterface_26 {
 public:
@@ -57,7 +58,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t DoRead(uint64_t) = 0;
+    virtual bool DoRead(uint64_t) = 0;
 };
 class DispatchInterface_2f {
 public:
@@ -164,13 +165,11 @@ extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
     reinterpret_cast<void(*)(void*, uint16_t)>(v->unk30)(obj, self->unk08);
     void* p = self->unk00;
     if (p != nullptr) {
-        void** pv = *reinterpret_cast<void***>(p);
-        int r = reinterpret_cast<int(*)(void*)>(pv[1])(p);
+        int r = reinterpret_cast<BSPathingDoor*>(p)->GetType();
         Vtbl* v2 = *obj;
         reinterpret_cast<void(*)(void*, int)>(v2->unk20)(obj, r);
         void* p2 = self->unk00;
-        void** pv2 = *reinterpret_cast<void***>(p2);
-        reinterpret_cast<void(*)(void*, void*)>(pv2[3])(p2, obj);
+        reinterpret_cast<BSPathingDoor*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(obj));
         return;
     }
     Vtbl* v3 = *obj;
@@ -185,12 +184,12 @@ struct BSPathingStreamRead {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void DoRead(void* value);
+    virtual bool DoRead(void* value);
 };
 
 void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* stream, void* object);
 
-// Writes the object's member at +0x8 to the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSPathingDoor.
+// Reads the object's member at +0x8 from the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSPathingDoor.
 void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead& arStream)
 {
     arStream.DoRead(object + 8);

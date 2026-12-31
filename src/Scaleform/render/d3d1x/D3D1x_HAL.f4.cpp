@@ -4277,7 +4277,7 @@ class IFace
 public:
     virtual void Method00() = 0;
     virtual void Method08() = 0;
-    virtual void Release() = 0;
+    virtual void Method10() = 0;
 };
 
 class IFacePtr
@@ -4286,7 +4286,7 @@ public:
     ~IFacePtr()
     {
         if (m_ptr)
-            m_ptr->Release();
+            m_ptr->Method10();
     }
 
 private:

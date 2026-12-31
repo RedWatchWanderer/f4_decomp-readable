@@ -6165,7 +6165,7 @@ class ID3D11Query
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual unsigned long Release();
 };
 
 class ID3D11DeviceContext
@@ -6216,7 +6216,7 @@ void Renderer::ReleaseTriShapeDataAccess(TriShapeDataAccess* apTSDA)
 	unsigned char r1 = BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(EventQueryPool, apTSDA->p0);
 	if (!(unsigned char)r1)
 	{
-	v0->V2();
+	v0->Release();
 	}
 	BSGraphics_pImmediateContext->Unmap(apTSDA->p8, 0);
 	apTSDA->p8->V2();
@@ -8163,7 +8163,7 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
             ((::ID3D11ShaderResourceView *)pview)->GetResource((ID3D11Resource **)&deviceChild);
             manager = (void**)BSGraphics_pDevice;
             ((::ID3D11Device *)manager)->CreateUnorderedAccessView((ID3D11Resource *)deviceChild, nullptr, (::ID3D11UnorderedAccessView **)((char*)presource + 0x10));
-            ((void(__fastcall**)(void*))*(void**)deviceChild)[2](deviceChild);
+            ((ID3D11Resource *)deviceChild)->Release();
         }
     }
     return presource;
@@ -8509,7 +8509,7 @@ struct ID3D11View
 {
 	virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void GetDevice(); virtual void GetPrivateData();
 	virtual void SetPrivateData(); virtual void SetPrivateDataInterface();
-	virtual void GetInner(ID3D11Texture2D** out);   // +0x38 (slot 7)
+	virtual void GetResource(ID3D11Texture2D** out);   // +0x38 (slot 7)
 };
 
 void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* unused, ID3D11View** apTexture, uint32_t* arWidth, uint32_t* arHeight)
@@ -8517,7 +8517,7 @@ void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* unused, I
 	ID3D11View* outer = *apTexture;
 	if (outer) {
 		ID3D11Texture2D* presource;
-		outer->GetInner(&presource);
+		outer->GetResource(&presource);
 		Pair desc;
 		presource->GetSize(&desc);
 		*arWidth = desc.first;
@@ -10976,7 +10976,7 @@ namespace ns_BSGraphics_Renderer_DestroyShader_VertexShader {
 struct ID3D11VertexShader {
     virtual void OnAttach();
     virtual void OnDetach();
-    virtual void Notify();
+    virtual unsigned long Release();
 };
 struct VertexShader {
     const void* owner;
@@ -10989,7 +10989,7 @@ struct Renderer {
 void Renderer::BSGraphics_Renderer_DestroyShader_VertexShader(const VertexShader& apShader)
 {
     if (apShader.listener)
-        apShader.listener->Notify();
+        apShader.listener->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_VertexShader
 
@@ -21524,8 +21524,7 @@ extern "C" com_error* com_error_ctor(com_error* self, uint32_t hr, void* perrinf
     self->unk18 = nullptr;
     self->vtable = &com_error_vftable;
     if (perrinfo != nullptr && fAddRef) {
-        void** vt = *reinterpret_cast<void***>(perrinfo);
-        reinterpret_cast<void(*)(void*)>(vt[1])(perrinfo);
+        reinterpret_cast<IErrorInfo*>(perrinfo)->AddRef();
     }
     return self;
 }
@@ -21692,8 +21691,7 @@ extern "C" void com_error_dtor(com_error* self)
     self->vtable = &com_error_vftable;
     void* p = self->unk10;
     if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*)>(vt[2])(p);
+        reinterpret_cast<IErrorInfo*>(p)->Release();
     }
     void* q = self->unk18;
     if (q != nullptr) {
@@ -21798,12 +21796,12 @@ class Arg2
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual unsigned long Release();
 };
 
 unsigned int BSContainer_HashMapDeleter_operator_call_uint64(void*, void*, Arg2* apItem)
 {
-	apItem->V2();
+	apItem->Release();
 	return 1;
 }
 

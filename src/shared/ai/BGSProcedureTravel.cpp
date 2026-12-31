@@ -685,9 +685,7 @@ extern "C" void BGSProcedureTravelExecState_dtor(BGSProcedureTravelExecState* se
     RefCounted* p = self->spRequest_pPtr;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            typedef void (*DtorFn)(RefCounted*, int);
-            reinterpret_cast<DtorFn>(vt[0])(p, 1);
+            delete reinterpret_cast<BSPathingRequest*>(p);
         }
     }
     self->vtable = &IProcedureTreeExecState_vftable;
@@ -730,7 +728,7 @@ class TravelHandleOwner {
 public:
     virtual void virt00();
     virtual void Create();
-    virtual void ReleasePending(IAIWorldLocation* pending);
+    virtual void Destroy(IAIWorldLocation* pending);
 };
 
 extern "C" {
@@ -757,7 +755,7 @@ void BGSProcedureTravelExecState::ResetTravel()
         void* context = BSTSingletonImplicit_QInstance_IAIWorldLocation();
         TravelHandleOwner* owner = BSTFactoryManager_GetFactory_IAIWorldLocation(context, handle);
         if (owner)
-            owner->ReleasePending(pending);
+            owner->Destroy(pending);
         this->pending = nullptr;
         this->released = false;
         return;
@@ -940,7 +938,7 @@ public:
     virtual void vf0a();
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
@@ -983,7 +981,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& QType() const;
+    virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -1032,7 +1030,7 @@ void BGSProcedureTravelExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     bool bhasDestination = pDestination != 0;
     apSaveGameBuffer->Write(bhasDestination);
     if (bhasDestination) {
-        apSaveGameBuffer->SaveString(pDestination->QType().QString(), 0);
+        apSaveGameBuffer->SaveString(pDestination->GetSaveTypeName().QString(), 0);
         pDestination->SaveGame(apSaveGameBuffer);
     }
     uint8_t uipackDataUID = 0xff;
@@ -1044,7 +1042,7 @@ void BGSProcedureTravelExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     PathingStreamSaveGame stream;
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spRequest);
-    stream.Stream().WriteRequest(sprequest);
+    stream.Stream().DoWritePathingRequest(sprequest);
     apSaveGameBuffer->Write(bTriggeredLandingProcedure);
     BSPathingRequest* request = sprequest.m_pointer;
     if (request && _InterlockedDecrement(&request->m_refCount) == 0)
@@ -1233,7 +1231,7 @@ public:
     virtual void vf0b();
     virtual void vf0c();
     // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoReadPathingRequest(BSTSmartPointer<BSPathingRequest>& request);
 };
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
@@ -1299,7 +1297,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
     PathingStreamLoadGame stream;
     stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest;
-    stream.Stream().ReadRequest(sprequest);
+    stream.Stream().DoReadPathingRequest(sprequest);
     spRequest = sprequest;
     if (apLoadGameBuffer->GetVersion() >= 0x2d)
         apLoadGameBuffer->LoadDataEndian(&bTriggeredLandingProcedure, sizeof(bTriggeredLandingProcedure), sizeof(bTriggeredLandingProcedure));

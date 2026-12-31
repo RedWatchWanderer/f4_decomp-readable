@@ -363,17 +363,14 @@ extern "C" bool Scaleform_GFx_ZLibFile_Close(ZLibFile* self)
         return false;
     }
     if (reinterpret_cast<Inner*>(rdi)->unk10 > 0) {
-        void** vtbl = *reinterpret_cast<void***>(*reinterpret_cast<void**>(rdi));
-        int eax = reinterpret_cast<int(*)(void*)>(vtbl[4])(*reinterpret_cast<void**>(rdi));
+        int eax = (*reinterpret_cast<Scaleform::File**>(rdi))->Tell();
         void* obj = *reinterpret_cast<void**>(rdi);
-        void** vtbl2 = *reinterpret_cast<void***>(obj);
         uint32_t edx = static_cast<uint32_t>(eax - reinterpret_cast<Inner*>(rdi)->unk10);
-        reinterpret_cast<void(*)(void*, uint32_t, uint32_t)>(vtbl2[0xe])(obj, edx, 0);
+        reinterpret_cast<Scaleform::File*>(obj)->Seek(edx, 0);
     }
     int esi = inflateEnd_2(reinterpret_cast<uint8_t*>(self->pImpl) + 8);
     void* obj2 = *reinterpret_cast<void**>(self->pImpl);
-    void** vtbl3 = *reinterpret_cast<void***>(obj2);
-    reinterpret_cast<void(*)(void*)>(vtbl3[0x13])(obj2);
+    reinterpret_cast<Scaleform::File*>(obj2)->Close();
     void* rdi2 = self->pImpl;
     if (rdi2 != nullptr) {
         void* inner = *reinterpret_cast<void**>(rdi2);
@@ -412,10 +409,10 @@ class Scaleform_GFx_ZLibFile_GetFilePath_Object
 {
 public:
     virtual void  Unk00();
-    virtual void* Get(); // 0x08
+    virtual void* GetFilePath(); // 0x08
 };
 
-// Reasoned: Get of the object behind the handle at 0x10, or NULL.
+// Reasoned: GetFilePath of the object behind the handle at 0x10, or NULL.
 struct Scaleform_GFx_ZLibFile_GetFilePath_Owner
 {
     void* Scaleform_GFx_ZLibFile_GetFilePath();
@@ -427,7 +424,7 @@ struct Scaleform_GFx_ZLibFile_GetFilePath_Owner
 void* Scaleform_GFx_ZLibFile_GetFilePath_Owner::Scaleform_GFx_ZLibFile_GetFilePath()
 {
     if (handle)
-        return (*handle)->Get();
+        return (*handle)->GetFilePath();
     return NULL;
 }
 

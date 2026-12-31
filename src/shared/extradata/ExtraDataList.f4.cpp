@@ -74,7 +74,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct BSExtraData
 {
-    virtual BSExtraData* Destroy(uint32_t flags);
+    virtual ~BSExtraData();
     BSExtraData* pNext;       // 0x08
 };
 
@@ -95,7 +95,7 @@ void BaseExtraList::RemoveAll(bool abDelete)
         while (node)
         {
             pHead = node->pNext;
-            node->Destroy(1);
+            delete node;
             node = pHead;
         }
     }
@@ -1930,7 +1930,7 @@ class BSExtraData
 public:
 	virtual ~BSExtraData();
 	virtual bool CompareImpl(const BSExtraData* apRhs) const;		// vtable +0x08
-	virtual bool IsNotEqual(const BSExtraData* apRhs) const;		// vtable +0x10
+	virtual bool CompareForUI(const BSExtraData* apRhs) const;		// vtable +0x10
 
 	// Extras of different types never compare equal.
 	bool Compare(const BSExtraData* apRhs) const
@@ -2000,7 +2000,7 @@ bool ExtraDataList::CompareList(const ExtraDataList& arCompare, bool (*apQualify
 					continue;
 
 				const BSExtraData* pFound = pOther->GetExtraData(pData->type);
-				bDifferent = !pFound || (bDefaultFn ? pFound->IsNotEqual(pData) : pFound->Compare(pData));
+				bDifferent = !pFound || (bDefaultFn ? pFound->CompareForUI(pData) : pFound->Compare(pData));
 			}
 			if (bSecondPass || bDifferent)
 				break;
@@ -2820,7 +2820,7 @@ struct BSAutoWriteLock_140087740
 
 struct Removed_140087740
 {
-    virtual void* Delete(uint32_t flags);
+    virtual ~Removed_140087740();
 };
 
 struct BSExtraData
@@ -2858,7 +2858,7 @@ void ExtraDataList::EndCreatureAwakeSound()
         BSAutoWriteLock_140087740 guard(&lock);
         Removed_140087740* removed = BaseExtraList_UnlinkExtra(chain, extra->type);
         if (removed)
-            removed->Delete(1);
+            delete removed;
     }
 }
 }   // namespace ns_ExtraDataList_EndCreatureAwakeSound
@@ -3618,7 +3618,7 @@ struct BSAutoWriteLock
 class TBO_InstanceData
 {
 public:
-    virtual void Destroy(uint32_t flags);
+    virtual ~TBO_InstanceData();
 
     long uiRefCount;
 };
@@ -3630,7 +3630,7 @@ struct ObjectPtr
     {
         TBO_InstanceData* old = ptr;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-            old->Destroy(1);
+            delete old;
     }
 
     TBO_InstanceData* ptr;
@@ -4133,7 +4133,7 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,uint8_t *ahChild)
                 ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
                 v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
                 if (v2 != (uint8_t *)0x0) {
-                    ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)v2))(v2,1);
+                    delete (::BSExtraData *)v2;
                 }
                 if (w_this_00.v != (uint8_t *)0x0) {
                     ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
@@ -6703,7 +6703,7 @@ struct BSAutoWriteLock_140096550
 
 struct Deletable_140096550
 {
-    virtual void* Delete(uint32_t flags);
+    virtual ~Deletable_140096550();
 };
 
 class ExtraDataList
@@ -6732,7 +6732,7 @@ void ExtraDataList::SetAction(uint32_t aeType)
             BSAutoWriteLock_140096550 guard(&lock);
             Deletable_140096550* removed = BaseExtraList_UnlinkExtra(table, extra->index);
             if (removed)
-                removed->Delete(1);
+                delete removed;
         }
         else
         {
@@ -8608,7 +8608,7 @@ struct ExtraBendableSplineParams {
 };
 
 struct BSExtraData {
-    virtual void Notify(int flag);
+    virtual ~BSExtraData();
 };
 
 struct ExtraDataList {
@@ -8677,7 +8677,7 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
             AutoLock guard(lock);
             if (pextra) {
                 BSExtraData* notified = BaseExtraList_UnlinkExtra(table, pextra->cEtype);
-                if (notified) notified->Notify(1);
+                if (notified) delete notified;
             }
         }
     }

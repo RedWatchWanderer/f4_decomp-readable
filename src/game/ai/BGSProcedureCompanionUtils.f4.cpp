@@ -125,7 +125,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void Unk02();
-    virtual void* QueryInterface(const void* apID);   // 03
+    virtual void* GetInterface(const void* apID);   // 03
 };
 
 class TESObjectREFR : public TESForm {
@@ -210,7 +210,7 @@ bool CompanionWarpUtil::CheckDistancesWarpRequest(const Actor& aWarpSubject, con
             float pathDistance = 0.0f;
             if (aWarpSubject.QMovementControllerNPC()) {
                 IMovementQueryPathFollowing* pInterface = static_cast<IMovementQueryPathFollowing*>(
-                    aWarpSubject.QMovementControllerNPC()->QueryInterface(&IMovementQueryPathFollowing_TypeString));
+                    aWarpSubject.QMovementControllerNPC()->GetInterface(&IMovementQueryPathFollowing_TypeString));
                 if (pInterface)
                     pInterface->GetPathDistance(pathDistance);
             }

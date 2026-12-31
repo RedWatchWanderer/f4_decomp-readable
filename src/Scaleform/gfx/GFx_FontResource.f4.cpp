@@ -2257,7 +2257,7 @@ namespace GFx {
 class FontProvider : public RefCountVImpl
 {
 public:
-    virtual Render::Font* CreateFont(const char* pname, unsigned fontFlags);
+    virtual Render::Font* CreateFontA(const char* pname, unsigned fontFlags);
 };
 
 class ResourceLib;
@@ -2402,7 +2402,7 @@ FontResource* FontResource::CreateFontResource(const char* pname, unsigned fontF
     FontResource* pfontRes = 0;
 
     if (plib->BindResourceKey(&bh, fontKey) == ResourceLib::RS_NeedsResolve) {
-        Ptr<Render::Font> pfont(pprovider->CreateFont(pname, fontFlags));
+        Ptr<Render::Font> pfont(pprovider->CreateFontA(pname, fontFlags));
         if (pfont)
             pfontRes = new (Scaleform_Memory_pGlobalHeap->Alloc(sizeof(FontResource), 0)) FontResource(pfont, fontKey);
         if (pfontRes)

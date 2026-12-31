@@ -11392,13 +11392,13 @@ struct CompilerParseAcceptor
     virtual void vf143();
     virtual void vf144();
     virtual void vf145();
-    virtual void vf146();
+    virtual void getCompiledFunction();
 };
 
 
 void hkbInternal_hks_Preprocessor_getCompiledFunction(Preprocessor* apArg1)
 {
-    apArg1->m18->vf146();
+    apArg1->m18->getCompiledFunction();
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_getCompiledFunction
 
@@ -11563,7 +11563,7 @@ public:
     virtual void unknown480();
     virtual void unknown488();
     virtual void unknown490();
-    virtual void unknown498(CompilerStateInterface* state);
+    virtual void setStateInterface(CompilerStateInterface* state);
 };
 
 class Preprocessor
@@ -11583,7 +11583,7 @@ hkbInternal::hks::CompilerStateInterface* hkbInternal_hks_Preprocessor_setStateI
 {
     hkbInternal::hks::CompilerStateInterface* previous = object->state;
     object->state = newInterface;
-    object->context->unknown498(newInterface);
+    object->context->setStateInterface(newInterface);
     return previous;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_setStateInterface
@@ -11796,7 +11796,7 @@ public:
     virtual void v4();
     virtual uint32_t getLastLine();
     virtual void v6();
-    virtual const CompilerToken& getCurrentToken();
+    virtual const CompilerToken& getToken();
 };
 
 class Preprocessor
@@ -11825,7 +11825,7 @@ void hkbInternal::hks::Preprocessor::Action::initNumber(ActionType type, Compile
     m_type = type;
     m_currentLine = stateInterface->getCurrentLine();
     m_lastLine = stateInterface->getLastLine();
-    m_token = stateInterface->getCurrentToken();
+    m_token = stateInterface->getToken();
     m_number = arg1;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_Action_initNumber

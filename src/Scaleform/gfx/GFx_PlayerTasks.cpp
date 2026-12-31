@@ -110,7 +110,7 @@ void Scaleform_RefCountImpl_Release(void* object);
 
 struct LoadQueueEntry
 {
-    virtual void* unknown000(uint32_t flags);
+    virtual ~LoadQueueEntry();
 };
 
 struct LoadQueueEntryMT_LoadBinary
@@ -142,7 +142,7 @@ void Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor(LoadQueueEntryMT_LoadBinary*
     object->unknown000 = Scaleform_GFx_LoadQueueEntryMT_vftable;
     if (secondary != NULL)
     {
-        secondary->unknown000(1);
+        delete secondary;
     }
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor
@@ -155,7 +155,7 @@ void Scaleform_RefCountImpl_Release(void* object);
 
 struct LoadQueueEntry
 {
-    virtual void* unknown000(uint32_t flags);
+    virtual ~LoadQueueEntry();
 };
 
 struct LoadQueueEntryMT_LoadVars
@@ -187,7 +187,7 @@ void Scaleform_GFx_LoadQueueEntryMT_LoadVars_dtor(LoadQueueEntryMT_LoadVars* obj
     object->unknown000 = Scaleform_GFx_LoadQueueEntryMT_vftable;
     if (secondary != NULL)
     {
-        secondary->unknown000(1);
+        delete secondary;
     }
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_dtor
@@ -520,7 +520,7 @@ void Scaleform_RefCountImpl_Release(void* object);
 
 struct LoadQueueEntry
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~LoadQueueEntry();
 };
 
 struct LoadQueueEntryMT_LoadBinary
@@ -548,7 +548,7 @@ LoadQueueEntryMT_LoadBinary* Scaleform_GFx_LoadQueueEntryMT_LoadBinary_scalar_de
     self->vtable = &Scaleform_GFx_LoadQueueEntryMT_vftable;
 
     if (ref != 0)
-        ref->unk00(1);
+        delete ref;
 
     if (flags & 1)
     {
@@ -571,7 +571,7 @@ void Scaleform_RefCountImpl_Release(void* object);
 
 struct LoadQueueEntry
 {
-    virtual void Release(int flags) = 0;
+    virtual ~LoadQueueEntry();
 };
 
 struct LoadQueueEntryMT_LoadVars
@@ -599,7 +599,7 @@ LoadQueueEntryMT_LoadVars* Scaleform_GFx_LoadQueueEntryMT_LoadVars_scalar_deleti
     self->vtable = &Scaleform_GFx_LoadQueueEntryMT_vftable;
 
     if (ref != 0)
-        ref->Release(1);
+        delete ref;
 
     if (flags & 1)
     {

@@ -41,6 +41,7 @@
 #include "enums/BSContainer.h"
 #include "enums/FLY_STATE.h"
 #include "enums/PACK_TARG_TYPE.h"
+#include "types/PatrolActorPackageData.h"
 
 // @f4 0x1406ebe90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1387,7 +1388,7 @@ class PathingRequest
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~PathingRequest();
 	volatile long u8;
 };
 
@@ -1395,7 +1396,7 @@ class Type3_60
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type3_60();
 	volatile long u8;
 };
 
@@ -1408,7 +1409,7 @@ class Type5_50
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type5_50();
 	volatile long u8;
 };
 
@@ -1416,7 +1417,7 @@ class Type6_48
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type6_48();
 	volatile long u8;
 };
 
@@ -1447,7 +1448,7 @@ void BGSProcedurePatrolExecState_dtor(BGSProcedurePatrolExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p682->u8))
 	{
-	p682->V0(1);
+	delete p682;
 	}
 	}
 	Type3_60* p602 = apThis->spToOneAheadMarkerPathRequest;
@@ -1455,7 +1456,7 @@ void BGSProcedurePatrolExecState_dtor(BGSProcedurePatrolExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p602->u8))
 	{
-	p602->V0(1);
+	delete p602;
 	}
 	}
 	BSPathingSolution* p582 = apThis->spNextPath;
@@ -1476,7 +1477,7 @@ void BGSProcedurePatrolExecState_dtor(BGSProcedurePatrolExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p502->u8))
 	{
-	p502->V0(1);
+	delete p502;
 	}
 	}
 	Type6_48* p482 = apThis->spPathRequest;
@@ -1484,7 +1485,7 @@ void BGSProcedurePatrolExecState_dtor(BGSProcedurePatrolExecState* apThis)
 	{
 	if (!_InterlockedDecrement(&p482->u8))
 	{
-	p482->V0(1);
+	delete p482;
 	}
 	}
 	BGSPackageDataPointerTemplate_dtor_IAITarget(&apThis->FurnTarget);
@@ -1494,7 +1495,6 @@ void BGSProcedurePatrolExecState_dtor(BGSProcedurePatrolExecState* apThis)
 
 // @f4 0x1406f0370  shared/ai/BGSProcedurePatrol.cpp:2264
 namespace ns_BGSProcedurePatrolExecState_RecycleChildren {
-typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
 typedef void (*StoredCallback5)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
@@ -1518,7 +1518,7 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
   if (pPatrolData2 != (uint64_t *)0x0) {
 
-    (*reinterpret_cast<const StoredCallback1*>(*pPatrolData2))((uint64_t)(pPatrolData2), (uint64_t)(1));
+    delete reinterpret_cast<PatrolActorPackageData*>(pPatrolData2);
 
   }
 
@@ -1780,7 +1780,7 @@ struct BGSProcedureSitSleepExecState {
 struct Match {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(BGSProcedureSitSleepExecState* link);
+    virtual void Destroy(BGSProcedureSitSleepExecState* link);
 };
 
 class PackageTarget;
@@ -1839,7 +1839,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
                 void* manager = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
                 void* match = BSTFactoryManager_GetFactory_IProcedureTreeExecState(manager, key);
                 if (match != 0)
-                    ((Match*)match)->unk10(link);
+                    ((Match*)match)->Destroy(link);
             }
             task->pSitSleepExecState = 0;
         }
@@ -2433,7 +2433,7 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -2486,7 +2486,7 @@ int BuildPathingLocationArrayFromRefs_operator_call(BuildPathingLocationArrayFro
         long result8 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result8 - 1) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value15 = value2;
     }

@@ -115,7 +115,7 @@ public:
     virtual void Unk_30();
     virtual void Unk_31();
     virtual void Unk_32();
-    virtual void* GetHandles();   // +0x198
+    virtual void* GetObjectHandlePolicy();   // +0x198
 };
 
 namespace GameScript {
@@ -140,7 +140,7 @@ void GameScript::DistanceEventHandler::Update(unsigned int& aruiEventCount)
     aruiEventCount = events.size;
     if (aruiEventCount) {
         DistanceEventHandler* sendEvent = this;
-        UpdateDistanceEvent update = { source->GetHandles(), &sendEvent };
+        UpdateDistanceEvent update = { source->GetObjectHandlePolicy(), &sendEvent };
         events.ConditionalRemove(update, true);
     }
 }

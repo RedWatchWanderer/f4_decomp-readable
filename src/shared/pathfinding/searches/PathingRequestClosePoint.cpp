@@ -265,12 +265,12 @@ uint64_t PathingRequest_Write();
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_34 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t DoWrite(float) = 0;
+    virtual bool DoWrite(float) = 0;
 };
 class DispatchInterface_44 {
 public:
@@ -284,7 +284,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_54 {
 public:
@@ -298,7 +298,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 uint64_t BSPathingLocation_Write(uint64_t, uint64_t);
 class DispatchInterface_73 {
@@ -313,7 +313,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
 };
 class DispatchInterface_8d {
 public:
@@ -422,7 +422,7 @@ class Type2_140
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Type2_140();
 	volatile long u8;
 };
 
@@ -438,7 +438,7 @@ void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
 	apThis->p140 = 0;
 	if (!_InterlockedDecrement(&p1402->u8))
 	{
-	p1402->V0(1);
+	delete p1402;
 	}
 	}
 	apArg1->V1(&apThis->k178);
@@ -600,7 +600,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Fa
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IValidateGoalFunctor {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~IValidateGoalFunctor();
     long uiRefCount;  // 08
 };
 
@@ -625,7 +625,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestCloseP
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;

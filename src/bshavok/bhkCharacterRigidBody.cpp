@@ -829,7 +829,7 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void* Allocate(int32_t bytes);
+    virtual void* blockAlloc(int32_t bytes);
 };
 
 struct ThreadMemoryRouter
@@ -844,7 +844,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 void* hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpBSCharacterRigidBody()
 {
     ThreadMemoryRouter* router = static_cast<ThreadMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->heap->Allocate(32);
+    return router->heap->blockAlloc(32);
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpBSCharacterRigidBody
 
@@ -1144,7 +1144,7 @@ extern "C" void hknpBSCharacterRigidBody_dtor(void* self);
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1158,7 +1158,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0xc0 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

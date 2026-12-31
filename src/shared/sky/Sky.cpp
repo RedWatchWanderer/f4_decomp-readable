@@ -45,7 +45,6 @@
 #include "types/ReferenceEffect.h"
 #include "types/ScrapHeap.h"
 #include "types/Sky.h"
-#include "types/NiTexture.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -4721,7 +4720,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_NiTexture_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<NiTexture*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

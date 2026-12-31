@@ -146,7 +146,7 @@ struct MagicLight
 struct Object2
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -213,14 +213,14 @@ struct Object2
 struct Object3
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int refCount;
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int refCount;
 };
 
@@ -240,7 +240,7 @@ void MagicLight_dtor(MagicLight* apThis)
         unsigned long count0 = _InterlockedDecrement((long*)&parent->refCount);
         if (count0 == 0)
         {
-            parent->vf1();
+            parent->DeleteThis();
         }
     }
     if (BSShaderManager_St != 0)
@@ -253,7 +253,7 @@ void MagicLight_dtor(MagicLight* apThis)
         (&apThis->LightData)[0] = 0;
         if (_InterlockedDecrement((long*)&lightData->refCount) == 0)
         {
-            lightData->vf1();
+            lightData->DeleteThis();
         }
     }
     if (apThis->LightData_spBSLight_m_pObject != 0)
@@ -262,7 +262,7 @@ void MagicLight_dtor(MagicLight* apThis)
         (&apThis->LightData_spBSLight_m_pObject)[0] = 0;
         if (_InterlockedDecrement((long*)&field18->refCount) == 0)
         {
-            field18->vf1();
+            field18->DeleteThis();
         }
     }
     (&apThis->pLightObject)[0] = 0;
@@ -271,7 +271,7 @@ void MagicLight_dtor(MagicLight* apThis)
         Object4* field18 = apThis->LightData_spBSLight_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->LightData_spBSLight_m_pObject->refCount) == 0)
         {
-            field18->vf1();
+            field18->DeleteThis();
         }
     }
     if (apThis->LightData != 0)
@@ -279,7 +279,7 @@ void MagicLight_dtor(MagicLight* apThis)
         Object3* lightData = apThis->LightData;
         if (_InterlockedDecrement((long*)&apThis->LightData->refCount) == 0)
         {
-            lightData->vf1();
+            lightData->DeleteThis();
         }
     }
     if (apThis->pParent != 0)
@@ -287,7 +287,7 @@ void MagicLight_dtor(MagicLight* apThis)
         Object2* parent = apThis->pParent;
         if (_InterlockedDecrement((long*)&apThis->pParent->refCount) == 0)
         {
-            parent->vf1();
+            parent->DeleteThis();
         }
     }
 }
@@ -318,7 +318,7 @@ extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, TESObjectREF
                 }
                 self->pParent = rax2;
                 if (rcx != nullptr) {
-                    reinterpret_cast< ::NiNode*>(rcx)->DecRefCount();
+                    reinterpret_cast<NiRefObject*>(rcx)->DecRefCount();
                 }
             }
             void* rcx2 = self->pParent;

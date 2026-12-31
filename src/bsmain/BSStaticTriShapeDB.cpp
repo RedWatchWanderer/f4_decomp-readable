@@ -5477,7 +5477,7 @@ struct Sub68 {
 };
 
 struct Stream {
-    virtual void Release(int del);
+    virtual ~Stream();
     uint32_t unk08;
     int32_t refCount;
 };
@@ -5523,7 +5523,7 @@ void LocalFn(Obj1c87c40* self) {
             cur = _InterlockedCompareExchange((long*)&ref->refCount, newVal, oldVal);
         } while (cur != oldVal);
         if ((newVal & 0xfffff000) == 0) {
-            ref->Release(1);
+            delete ref;
         }
     }
 }
@@ -6058,7 +6058,7 @@ void MemoryManager_Deallocate(void* manager, void* block, bool flag);// manager 
 
 // The object held at +0x10 of the owner: vtable at +0, packed refcount at +0xc.
 struct Stream {
-    virtual void OnZero(int release);   // vtable slot 0, 32-bit arg
+    virtual ~Stream();   // vtable slot 0, 32-bit arg
     uint32_t unk08;                     // +0x08
     volatile long count;                // +0x0c : high 20 bits = strong refs, low 12 = flags/weak
 };
@@ -6089,7 +6089,7 @@ Entry* BSStaticTriShapeDB_Index_Entry_scalar_deleting_dtor(Entry* self, uint32_t
 
         // +0x0035..0x003c: high 20 bits of the NEW count are zero -> last strong ref gone
         if ((newCount & 0xfffff000u) == 0)
-            c->OnZero(1);                  // +0x003e..0x0046: mov rax,[rcx]; mov edx,1; call [rax]
+            delete c;                  // +0x003e..0x0046: mov rax,[rcx]; mov edx,1; call [rax]
     }
 
     // +0x0048..0x004c: bit 0 of the 32-bit flags argument

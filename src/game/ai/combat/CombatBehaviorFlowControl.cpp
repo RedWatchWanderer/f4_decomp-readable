@@ -226,7 +226,7 @@ public:
     virtual int Pad7() = 0;
     virtual int Pad8() = 0;
     virtual int Pad9() = 0;
-    virtual unsigned int GetValue() = 0;
+    virtual unsigned int GetScore() = 0;
 };
 
 struct CandidateList
@@ -243,7 +243,7 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
     for (unsigned int i = start + 1; i < list->count; ++i)
     {
         Candidate* pchild = list->items[i];
-        unsigned int uichildValue = pchild->GetValue();
+        unsigned int uichildValue = pchild->GetScore();
         if (uichildValue > (unsigned int)best)
         {
             best = (int)uichildValue;

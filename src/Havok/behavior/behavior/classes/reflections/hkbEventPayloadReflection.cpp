@@ -809,7 +809,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();                    // 0x00
     virtual void* BlockAlloc(int numBytes);        // 0x08
-    virtual void BlockFree(void* p, int numBytes); // 0x10
+    virtual void blockFree(void* p, int numBytes); // 0x10
 };
 
 // The per-thread memory state; the allocator the thread allocates from hangs
@@ -847,7 +847,7 @@ void hkbNamedIntEventPayload::operator delete(void* p, unsigned __int64 nbytes)
         numBytes = hint;
 
     ThreadMemory* pThreadMemory = static_cast<ThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    pThreadMemory->pAllocator->BlockFree(p, numBytes);
+    pThreadMemory->pAllocator->blockFree(p, numBytes);
 }
 }   // namespace ns_hkbNamedIntEventPayload_operator_delete
 
@@ -911,7 +911,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -925,7 +925,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x18 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }
@@ -1042,7 +1042,7 @@ extern "C" void* hkBaseObject_vftable;
 struct hkMemoryAllocator {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1056,7 +1056,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
         uint16_t sz = self->memSizeAndFlags;
         uint32_t allocSize = (sz == 0xffff) ? 0x18 : sz;
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
+        tls->alloc58->blockFree(self, allocSize);
     }
     return self;
 }

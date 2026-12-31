@@ -1987,7 +1987,7 @@ class DisplayObject {
 public:
     virtual ~DisplayObject();
     virtual void reserved();
-    virtual const Matrix2F& GetMatrix() const;
+    virtual const Matrix2F& getMatrix() const;
     char displayState[0x30];
     DisplayObject *pParent;
 };
@@ -2008,7 +2008,7 @@ void Transform::concatenatedMatrixGet(SPtr<Matrix>& result) {
     Value argv[6];
     ASVM *vm = pTraits->pVM;
     for (DisplayObject *object = pDispObj; object; object = object->pParent)
-        Scaleform_Render_Matrix2x4_float_Append(&gmatrix, object->GetMatrix());
+        Scaleform_Render_Matrix2x4_float_Append(&gmatrix, object->getMatrix());
     argv[0].setNumber(gmatrix.M[0][0]);
     argv[1].setNumber(gmatrix.M[1][0]);
     argv[2].setNumber(gmatrix.M[0][1]);

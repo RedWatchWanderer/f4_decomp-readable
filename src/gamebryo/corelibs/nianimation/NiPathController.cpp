@@ -353,7 +353,7 @@ namespace ns_NiPathController_LinkObject {
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -405,7 +405,7 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* k
             long count0 = _InterlockedDecrement(&oldPathData->m_uiRefCount);
             if (count0 == 0)
             {
-                oldPathData->release();
+                oldPathData->DeleteThis();
             }
         }
     }
@@ -422,7 +422,7 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* k
             long count1 = _InterlockedDecrement(&oldPctData->m_uiRefCount);
             if (count1 == 0)
             {
-                oldPctData->release();
+                oldPctData->DeleteThis();
             }
         }
     }
@@ -562,7 +562,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual void SaveLinkID(uint64_t) = 0;
 };
 class DispatchInterface141c407e0_d9 {
 public:
@@ -577,7 +577,7 @@ public:
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
-    virtual uint64_t SaveLinkID(uint64_t) = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
 };
 
 uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
@@ -601,7 +601,7 @@ uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
     const uint64_t value23 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(value23);
     const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->SaveLinkID(value26);
+    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(value26);
 }
 
 // @f4 0x141c40b60  gamebryo/corelibs/nianimation/NiPathController.cpp:49

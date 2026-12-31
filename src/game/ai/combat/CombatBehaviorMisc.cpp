@@ -106,6 +106,7 @@
 #include "types/CombatBehaviorEnableBlackboardFlag.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "BSHandleRefObject.h"
 #include "types/CombatArea.h"
 #include "types/CombatPath.h"
 #include "types/CombatTrackTargetAimController.h"
@@ -2051,10 +2052,7 @@ CombatDisableActionController::~CombatDisableActionController() throw()
     if (a) {
         a->flags &= 0xffcfffff;
         RefCounted* obj = &a->refObj;
-        if ((_InterlockedDecrement(&obj->refCount) & 0x3ff) == 0) {
-            typedef void (__fastcall *Fn)(void*);
-            (*(Fn**)obj)[1](obj);
-        }
+        ((BSHandleRefObject *)obj)->DecRefCount();
     }
 }
 }   // namespace ns_CombatDisableActionController_dtor
@@ -4750,7 +4748,7 @@ public:
     virtual void AddNode();
     virtual void AddGoalNode();
     virtual void Search();
-    virtual bool WriteTypeID(uint32_t typeID);
+    virtual bool GetGoalPolicy(uint32_t typeID);
 };
 
 extern uint32_t CombatPathingGoalPolicyFindValidLocation_GetClassType_local_static_guard;
@@ -4767,7 +4765,7 @@ void WriteCombatPathingGoalPolicyFindValidLocationType(CombatNavmeshSearch* sink
         BSCRC32_GenerateCRC_char_ForceCaseMode(&typeID, "CombatPathingGoalPolicyFindValidLocation", nullptr, nullptr);
         CombatPathingGoalPolicyFindValidLocation_GetClassType_uiclassType = typeID;
     }
-    sink->WriteTypeID(CombatPathingGoalPolicyFindValidLocation_GetClassType_uiclassType);
+    sink->GetGoalPolicy(CombatPathingGoalPolicyFindValidLocation_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindValidLocation
 
@@ -9912,7 +9910,7 @@ void CombatBehaviorWaitForEventBase_dtor_CombatUnreachableTargetAddedEvent(HeldE
 namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel {
 struct CombatArea {
     virtual void unk00();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -9926,7 +9924,7 @@ void CombatNavmeshSearch_dtor(Owner* owner);
 void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(Owner* owner) {
     CombatArea* obj = owner->ptr;
     if (obj && _InterlockedDecrement(&obj->m_uiRefCount) == 0)
-        obj->destroy();
+        obj->DeleteThis();
     CombatNavmeshSearch_dtor(owner);
 }
 }   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel
@@ -9937,7 +9935,7 @@ struct Owner;
 
 struct CombatArea {
     virtual void unk00();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -9950,7 +9948,7 @@ void CombatNavmeshSearch_dtor(Owner*);
 void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyReturnToCombatArea(LocalOwner* owner) {
     CombatArea* obj = owner->ptr;
     if (obj && _InterlockedDecrement(&obj->m_uiRefCount) == 0)
-        obj->destroy();
+        obj->DeleteThis();
     CombatNavmeshSearch_dtor((Owner*)owner);
 }
 }   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyReturnToCombatArea
@@ -9961,7 +9959,7 @@ struct Owner;
 
 struct CombatArea {
     virtual void unk00();
-    virtual void destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -9974,7 +9972,7 @@ void CombatNavmeshSearch_dtor(Owner*);
 void CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyReturnToCombatArea(LocalOwner* owner) {
     CombatArea* obj = owner->ptr;
     if (obj && _InterlockedDecrement(&obj->m_uiRefCount) == 0)
-        obj->destroy();
+        obj->DeleteThis();
     CombatNavmeshSearch_dtor((Owner*)owner);
 }
 }   // namespace ns_CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyReturnToCombatArea
@@ -10310,7 +10308,7 @@ extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequest
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);  // scalar deleting destructor
+    virtual ~CombatPathingRequest();  // scalar deleting destructor
     volatile long refCount;  // 08
 };
 
@@ -10339,7 +10337,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_Com
     CombatPathingRequest* object = request;
     if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
     {
-        object->DeleteThis(1);
+        delete object;
     }
     CombatCoveredPath_dtor(this);
 }
@@ -14765,7 +14763,7 @@ inline void GameHeapFree(void* memory)
 class NiRefObject
 {
 public:
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~NiRefObject();
 
     long refCount;  // 0x08
 };
@@ -14797,7 +14795,7 @@ public:
             CombatPath_Fail(this);
         NiRefObject* held = this->request;
         if (held && _InterlockedDecrement(&held->refCount) == 0)
-            held->DeleteThis(1);
+            delete held;
         CombatPath_dtor(this);
     }
 
@@ -15704,14 +15702,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel
 
@@ -15797,14 +15795,14 @@ struct Handler {
     virtual void slot_0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual void process(Element* element, float value);
+    virtual void AddStartNode(Element* element, float value);
 };
 
 // Calls a virtual function on the handler for every element of the container.
 void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
 {
     for (Element& element : arStartNodeArray->elements)
-        handler->process(&element, 0.0f);
+        handler->AddStartNode(&element, 0.0f);
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel
 
@@ -15988,7 +15986,7 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorMisc_2(void* mem);
 }
 
 struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~CombatPathingRequest();
     virtual void GetType();
     virtual void CopyTo(CombatPathingRequest* other);
     long uiRefCount;
@@ -16002,7 +16000,7 @@ struct Ptr {
             if (rhs) _InterlockedIncrement(&rhs->uiRefCount);
             ptr = rhs;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
-                old->DeleteThis(1);
+                delete old;
             }
         }
         return ptr;
@@ -17107,7 +17105,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -17123,7 +17121,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }
@@ -17157,7 +17155,7 @@ extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* fl
 extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
 
 struct CombatPathingRequest {
-    virtual void* ScalarDtor(uint32_t flags) = 0;
+    virtual ~CombatPathingRequest();
     int32_t uiRefCount;
 };
 
@@ -17173,7 +17171,7 @@ struct Ptr {
             }
             p = rhs;
             if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0) {
-                old->ScalarDtor(1);
+                delete old;
             }
         }
     }

@@ -4896,7 +4896,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, uint32_t numBytes);     // 0x20
+	virtual void bufFree(void* p, uint32_t numBytes);     // 0x20
 };
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -4929,7 +4929,7 @@ void hkArray::hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate()
 	if (flags >= 0)
 	{
 		hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-		allocator.Free(m_data, (flags & CAPACITY_MASK) * sizeof(hkStringPtr));
+		allocator.bufFree(m_data, (flags & CAPACITY_MASK) * sizeof(hkStringPtr));
 	}
 	m_data = 0;
 	m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -5301,8 +5301,8 @@ public:
     virtual void Slot0();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* Allocate(int32_t* size);
-    virtual void Free(void* data, uint32_t size);
+    virtual void* bufAlloc(int32_t* size);
+    virtual void bufFree(void* data, uint32_t size);
 };
 
 struct IntArray {
@@ -5316,9 +5316,9 @@ IntArray* hkArrayBase_float_copyFromArray(IntArray* self, hkMemoryAllocator* all
     int32_t capacity = self->capacity;
     if ((capacity & 0x3fffffff) < a->size) {
         if (capacity >= 0)
-            alloc->Free(self->data, (capacity & 0x3fffffff) * 4);
+            alloc->bufFree(self->data, (capacity & 0x3fffffff) * 4);
         int32_t bytes = a->size * 4;
-        self->data = (float*)alloc->Allocate(&bytes);
+        self->data = (float*)alloc->bufAlloc(&bytes);
         self->capacity = bytes / 4;
     }
     int32_t n = a->size;
@@ -5642,7 +5642,7 @@ class hkMemoryAllocator {
 public:
     virtual void Unknown00();
     virtual void blockAlloc();
-    virtual void BlockFree(void* memory, int bytes);
+    virtual void blockFree(void* memory, int bytes);
 };
 
 struct hkMemoryRouter {
@@ -5661,7 +5661,7 @@ void hkQueue_hkbEvent_releaseMemory(Array* self) {
     int n = self->size;
     if (n != 0) {
         hkbEvent* data = self->data;
-        static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(data, n * 24);
+        static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->blockFree(data, n * 24);
     }
 }
 }   // namespace ns_hkQueue_hkbEvent_releaseMemory

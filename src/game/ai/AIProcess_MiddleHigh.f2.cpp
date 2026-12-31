@@ -360,7 +360,7 @@ struct IAnimationGraphManagerHolder
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetGraph(AnimationGraph** graph);
+    virtual bool GetAnimationGraphManagerImpl(AnimationGraph** graph);
 };
 
 struct ActorOperations
@@ -474,7 +474,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 
     bool hasRagdollFunc = false;
     AnimationGraph* graph = 0;
-    if (arActor.graph.GetGraph(&graph))
+    if (arActor.graph.GetAnimationGraphManagerImpl(&graph))
         BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(graph, &hasRagdollFunc);
     if (graph)
         graph->Release();
@@ -521,7 +521,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 
             bool updateRagdollConstraintsFunc = false;
             AnimationGraph* currentGraph = 0;
-            if (arActor.graph.GetGraph(&currentGraph))
+            if (arActor.graph.GetAnimationGraphManagerImpl(&currentGraph))
                 BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(currentGraph, &updateRagdollConstraintsFunc);
             if (currentGraph)
                 currentGraph->Release();

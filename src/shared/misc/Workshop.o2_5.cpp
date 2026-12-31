@@ -52,6 +52,7 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x1401edcb0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_Workshop {
@@ -483,7 +484,7 @@ public:
     virtual void LoadPartial() = 0;
     virtual void LoadEdit() = 0;
     virtual void CreateDuplicateForm() = 0;
-    virtual void AddChange(unsigned int) = 0;
+    virtual bool AddChange(unsigned int) = 0;
 
     char pad0[0x100 - 8];
     ExtraDataList* spExtraList;
@@ -580,7 +581,7 @@ struct ActorValueOwner
     virtual ~ActorValueOwner();
     virtual void GetActorValue();
     virtual void GetPermanentActorValue();
-    virtual float GetValue(const ActorValueInfo* apValue) const; // +0x18
+    virtual float GetBaseActorValue(const ActorValueInfo* apValue) const; // +0x18
 };
 
 struct ObjectRefHandle
@@ -597,7 +598,7 @@ struct TESObjectREFR
 
     float GetActorValue(const ActorValueInfo* apValue) const
     {
-        return avOwner.GetValue(apValue);
+        return avOwner.GetBaseActorValue(apValue);
     }
 
     ObjectRefHandle GetHandle(); // GetHandle
@@ -1453,7 +1454,7 @@ struct Data
 struct Actor
 {
     virtual void  unk00();
-    virtual float Evaluate(void* key); // slot 1
+    virtual float GetActorValue(void* key); // slot 1
 };
 
 struct Object
@@ -1472,7 +1473,7 @@ bool Workshop_IsDamagedTurret()
     if (pturret)
     {
         Data* data = BSTSingletonImplicit_ActorValue_QInstance();
-        if (!(pturret->evaluator.Evaluate(data->key) > 0.0f))
+        if (!(pturret->evaluator.GetActorValue(data->key) > 0.0f))
         {
             return true;
         }
@@ -1636,8 +1637,7 @@ void Workshop::UpdateAttachRefChildrenTransform(TESObjectREFR* apRefr)
                 updateData.camC = 0;
                 void* controller = NiObjectNET_GetController(av, BSAttachRefController_ms_RTTI);
                 if (controller != nullptr) {
-                    void** controllerVtable = *(void***)controller;
-                    ((void (*)(void*, NiUpdateData*))controllerVtable[0x150 / 8])(controller, &updateData);
+                    ((NiTimeController *)controller)->Update(*(::NiUpdateData *)&updateData);
                 }
                 NiAVObject_Update(av, &updateData);
 
@@ -2863,7 +2863,7 @@ extern Context* Workshop_WorkshopKeyword_pForm;
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual bool Accepts(Context* context, void* unk) throw(); // slot 1
+    virtual bool HasKeyword(Context* context, void* unk) throw(); // slot 1
 };
 
 struct Item
@@ -2886,7 +2886,7 @@ struct Collector
 // Adds the item to the list when its filter accepts the current context; always returns 1.
 uint32_t Collector::Workshop_lambda_1ffa9604_operator_call(Item* apRef)
 {
-    if (Workshop_WorkshopKeyword_pForm && apRef->filter.Accepts(Workshop_WorkshopKeyword_pForm, NULL))
+    if (Workshop_WorkshopKeyword_pForm && apRef->filter.HasKeyword(Workshop_WorkshopKeyword_pForm, NULL))
     {
         Item** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(list);
         if (slot)
@@ -3201,7 +3201,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t AddChange(uint32_t) = 0;
+    virtual bool AddChange(uint32_t) = 0;
 };
 
 void Workshop_lambda_292d6e88_operator_call(uint64_t self, uint64_t apEndPoint)

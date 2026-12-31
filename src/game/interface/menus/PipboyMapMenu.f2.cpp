@@ -50,7 +50,7 @@ struct TESCamera {
   virtual ~TESCamera();
   virtual void update();
   virtual void reset();
-  virtual void initialize();
+  virtual void Update();
   char controllerState[0x50];
 };
 struct Viewport {
@@ -70,7 +70,7 @@ void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &arTopLeft, NiPoint3 &a
     CameraNode *spcameraRoot = 0;
     if (TESCamera_GetCameraRoot(&nsPipboy_LocalMap_pMapRenderer->controller, &spcameraRoot)) {
       if (NiPoint3_ZERO == spcameraRoot->translation)
-        nsPipboy_LocalMap_pMapRenderer->controller.initialize();
+        nsPipboy_LocalMap_pMapRenderer->controller.Update();
       Camera *camera = nsPipboy_LocalMap_pMapRenderer->camera;
       Frustum currFrustum = camera->frustum;
       NiPoint3 right = camera->right;

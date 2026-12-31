@@ -321,7 +321,7 @@ extern "C" void BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(void* apObje
 extern "C" void TESObjectREFR_AddAddonNodes(NiNode* apNode);
 extern "C" void TESObjectREFR_AddMasterParticleAddonNodes(NiNode* apNode, bool aMaster);
 
-// NiAVObject vtable: IsNode_2 is the fifth virtual (src: reasoned).
+// NiAVObject vtable: IsNode is the fifth virtual (src: reasoned).
 struct NiAVObject {
     virtual void slot0() {}
     virtual void DeleteThis() {}
@@ -428,7 +428,7 @@ public:
     public:
         virtual void Slot0();
         virtual void Slot1();
-        virtual void Finish();
+        virtual void Reset();
     };
 };
 
@@ -444,7 +444,7 @@ bool BGSParticleArrayAttach_Detach(BGSParticleArrayAttach*, ParticleAttachmentCo
     BGSParticleArrayAttach::ClearEmitterPolicy clearPolicy;
     BGSParticleArrayAttach::ClearEmitterPolicy* active = &clearPolicy;
     BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(context->emitterArray, &active);
-    active->Finish();
+    active->Reset();
     return true;
 }
 }   // namespace ns_BGSParticleArrayAttach_Detach
@@ -1143,7 +1143,8 @@ extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechni
     }
     void* pdef = self->GetDefaultKeyword();
     if (pdef != nullptr) {
-        void* name2 = (void *)((BGSKeyword *)pdef)->GetFormEditorID();
+        void** vtbl3 = *reinterpret_cast<void***>(pdef);
+        void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(pdef);
         if (name2 != nullptr) {
             if (strncmp(reinterpret_cast<const char*>(name2), reinterpret_cast<const char*>(arFunc), arFunc->uiLen) == 0) {
                 arFunc->pResult = name2;
@@ -2024,7 +2025,7 @@ struct NiAVObject
 struct EmitterPolicy
 {
     virtual void v0();
-    virtual void Attach(NiAVObject* o);
+    virtual void Process(NiAVObject* o);
 };
 struct EmitterVisitor
 {
@@ -2051,7 +2052,7 @@ int EmitterVisitor::BGSParticleArrayAttach_EmitterVisitor_operator_call(NiAVObje
                         {
                             if (q == &BSPSysArrayEmitter_ms_RTTI)
                             {
-                                pPolicy->Attach(pmodifier);
+                                pPolicy->Process(pmodifier);
                                 break;
                             }
                         }
@@ -2171,7 +2172,7 @@ static inline void HeapFree(void* ptr) {
 void* NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
     if (ref != nullptr) {
-        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);
@@ -3794,7 +3795,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v03();
-    virtual NiNode* GetAsNiNode();
+    virtual NiNode* IsNode();
 };
 
 class NiNode;
@@ -3910,7 +3911,7 @@ bool BGSNamedNodeAttach::DetachPolicy::Process(RefAttachTechniqueInput& arData)
     if (arData.TechniqueSuffix.QLength() != 0)
     {
         NiAVObject* node = BSUtilities::GetObjectByName((NiAVObject*)arData.pRoot, arData.TechniqueSuffix, true, true);
-        NiNode* target = node ? (NiNode*)node->GetAsNiNode() : arData.pRoot;
+        NiNode* target = node ? (NiNode*)node->IsNode() : arData.pRoot;
         if (target)
         {
             target->DetachChild(arData.pArg);

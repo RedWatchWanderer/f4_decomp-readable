@@ -103,7 +103,7 @@ public:
 };
 class BSNavmesh {
 public:
-  virtual void Destroy(unsigned) throw();
+  virtual ~BSNavmesh();
   long refCount;
   unsigned short FindTriangleForLocation(const NiPoint3 &,
                                          FindTriangleForLocationFilter &) const
@@ -121,7 +121,7 @@ public:
   ~BSTSmartPointer() throw() {
     T *p = ptr;
     if (p && !_InterlockedDecrement(&p->refCount))
-      p->Destroy(1);
+      delete p;
   }
   T *operator->() const { return ptr; }
 };

@@ -1332,7 +1332,6 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" char Scaleform_RefCountImplCore_vftable[];   // ??_7RefCountImplCore@Scaleform@@6B@
 extern "C" char Scaleform_Render_CacheAsBitmapFilter_vftable[];   // CacheAsBitmapFilter vtable
 
-typedef void* (__fastcall *AllocFn)(void* self, unsigned __int64 size, unsigned flags);
 
 struct FilterLayout {
     void* vptr;
@@ -1352,7 +1351,7 @@ void* CacheAsBitmapFilter::Clone(void* pheap) const
 {
     if (!pheap)
         pheap = ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->GetAllocHeap((const void *)this);
-    void* mem = ((AllocFn)(*(void***)pheap)[10])(pheap, sizeof(FilterLayout), 0);
+    void* mem = ((Scaleform::MemoryHeap *)pheap)->Alloc(sizeof(FilterLayout), nullptr);
     if (mem) {
         FilterLayout* p = (FilterLayout*)mem;
         p->Type = 0xb;

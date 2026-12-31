@@ -382,7 +382,7 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     if (v3 != (uint64_t *)0x0) {
         v1 = (int *)(v3 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(void (**)(uint64_t *, uint64_t))*v3)(v3,1);
+            delete (BSPathingRequest *)v3;
         }
     }
     if (*(int64_t *)&((fields::MovementPathManagerArbiter *)self)->pAgentsA_pBuffer != 0) {
@@ -619,7 +619,7 @@ struct MovementAgent {
     virtual void v00();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual IMovementPathManagerAgent* Create(void* arg);
+    virtual IMovementPathManagerAgent* GetPipelineStageInterface(void* arg);
 };
 
 struct FactoryHolder {
@@ -660,7 +660,7 @@ extern "C" bool MovementPathManagerArbiter_AddAgent(MovementPathManagerArbiter* 
     MovementAgent* factory = aspAgent->factory;
     bool ok = false;
     if (factory) {
-        IMovementPathManagerAgent* item = factory->Create(self->GetPipelineStage());
+        IMovementPathManagerAgent* item = factory->GetPipelineStageInterface(self->GetPipelineStage());
         ok = (item != nullptr);
         if (ok) {
             self->listeners.Add(item);
@@ -1218,7 +1218,7 @@ struct BSPathingStreamWrite {
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
-    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(uint32_t value);
     virtual void Unused5();
     virtual void Unused6();
     virtual void Unused7();
@@ -1226,8 +1226,8 @@ struct BSPathingStreamWrite {
     virtual void Unused9();
     virtual void Unused10();
     virtual void Unused11();
-    virtual void DoWritePathingRequest(void* value);
-    virtual void DoWritePathingSolution(void* value);
+    virtual bool DoWritePathingRequest(void* value);
+    virtual bool DoWritePathingSolution(void* value);
 };
 
 // src: RTTI (slot 13 of MovementPathManagerArbiter's vtable); the function's name is not known. Writes the 32-bit value
@@ -1250,7 +1250,7 @@ struct BSPathingStreamRead
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void DoRead(void*);
+    virtual bool DoRead(void*);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -1567,7 +1567,7 @@ void MovementPathManagerArbiter_ClearPath(void* self, char flag);
 // BSPathingRequest  // src: PDB 1.10.155
 struct BSPathingRequest
 {
-    virtual void dtr_BSPathingRequest(int flags) {} // +0x00 scalar deleting destructor
+    virtual ~BSPathingRequest() {} // +0x00 scalar deleting destructor
     volatile long refCount;                         // +0x08
     char pad[0xae];                                 // +0x0c
     unsigned char uiFlags;                          // +0xba
@@ -1636,7 +1636,7 @@ extern "C" void MovementPathManagerArbiter_UpdateBuildingPath(MovementPathManage
     BSPathingRequest* request = message.spRequest;
     if (request != nullptr && _InterlockedDecrement(&request->refCount) == 0)
     {
-        request->dtr_BSPathingRequest(1);
+        delete request;
     }
 }
 }   // namespace ns_MovementPathManagerArbiter_UpdateBuildingPath
@@ -1880,7 +1880,7 @@ public:
     virtual void v00();
     virtual void RegisterInterface();
     virtual void v02();
-    virtual Movie* Find(const void* key);    // 0x18
+    virtual Movie* GetInterface(const void* key);    // 0x18
 };
 
 struct BSPathingRequest
@@ -1901,7 +1901,7 @@ public:
     virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters();
     virtual void DoGetFlightAngleGain(); virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter();
     virtual void DoCanRotate();
-    virtual bool Load(BSPathingRequest** target);  // 0xc8
+    virtual bool DoUpdatePathingRequest(BSPathingRequest** target);  // 0xc8
 };
 
 class Listener
@@ -1909,7 +1909,7 @@ class Listener
 public:
     virtual void v00();
     virtual void GetPipelineStage();
-    virtual void Notify(BSPathingRequest** target);  // 0x10
+    virtual void SetRequestRestrictions(BSPathingRequest** target);  // 0x10
 };
 
 struct Handle
@@ -1950,14 +1950,14 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
         return;
     case MovementPathManagerAgentReturnData::SHOULD_STOP:
     {
-        Movie* movie = registry->Find(&IMovementSetPathFollowing_TypeString);
+        Movie* movie = registry->GetInterface(&IMovementSetPathFollowing_TypeString);
         if (movie)
             movie->Advance(1);
         break;
     }
     case MovementPathManagerAgentReturnData::SHOULD_WAIT:
     {
-        Movie* movie = registry->Find(&IMovementPlannerSetArbitration_TypeString);
+        Movie* movie = registry->GetInterface(&IMovementPlannerSetArbitration_TypeString);
         if (movie)
             movie->Release();
         break;
@@ -1965,7 +1965,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
     case MovementPathManagerAgentReturnData::SHOULD_REPATH:
     {
         int progress = 0;
-        Movie* movie = registry->Find(&IMovementSetPathFollowing_TypeString);
+        Movie* movie = registry->GetInterface(&IMovementSetPathFollowing_TypeString);
         if (movie)
             progress = movie->Advance(1);
         if (target->IsBlocked() || progress == 1 || status == 1)
@@ -1975,8 +1975,8 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
         }
         else
         {
-        bool bupdated = loader->Load(&target);
-        listener.Notify(&target);
+        bool bupdated = loader->DoUpdatePathingRequest(&target);
+        listener.SetRequestRestrictions(&target);
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(&spPath, 0);
         if (bupdated && BSPathManager_BuildPath(BSPathManager_QInstance(), &target, &result, true))
             status = 1;
@@ -1987,7 +1987,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
     }
     case MovementPathManagerAgentReturnData::SHOULD_FAIL:
     {
-        Movie* movie = registry->Find(&IMovementSetPathFollowing_TypeString);
+        Movie* movie = registry->GetInterface(&IMovementSetPathFollowing_TypeString);
         if (movie && movie->Advance(0) == 2)
         {
             MovementPathManagerArbiter_ClearPath(true);
@@ -2022,7 +2022,7 @@ public:
 	virtual void V0();
 	virtual void RegisterInterface();
 	virtual void V2();
-	virtual IMovementMessageInterface* V3(void*);
+	virtual IMovementMessageInterface* GetInterface(void*);
 };
 
 class MovementMessageSetStaticPath
@@ -2067,7 +2067,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	IMovementControllerRegisterInterface* p402 = pRegisterInterface;
 	if (p402)
 	{
-	IMovementMessageInterface* r0 = p402->V3(IMovementMessageInterface_TypeString);
+	IMovementMessageInterface* r0 = p402->GetInterface(IMovementMessageInterface_TypeString);
 	if (r0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)

@@ -19,6 +19,7 @@
 #include "enums/BSGraphics.h"
 #include "enums/Json.h"
 #include "types/BSCompanionConnection.h"
+#include "types/IRendererResourceManager.h"
 
 // @f4 0x1409fd020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyCompanionService_lambda_3917b636_operator_call {
@@ -283,8 +284,7 @@ extern "C" void* PipboyCompanionService_ProcessEvent(PipboyCompanionService* sel
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->ptr28) + 0x38);
     if (p != nullptr) {
         void* obj = IRendererResourceManager_pInstance;
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0x108 / 8])(obj, p);
+        reinterpret_cast<IRendererResourceManager*>(obj)->DecRefTexture(reinterpret_cast<BSGraphics::Texture*>(p));
     }
     void* q = self->ptr28;
     void* result = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x14, 0, 0, BSGraphics::USAGE_STAGING);
@@ -1085,14 +1085,14 @@ class BSCompanionConnection
 public:
     virtual ~BSCompanionConnection();
     virtual void UnusedSlot1();
-    virtual void Renew();
+    virtual void Disconnect();
 };
 
 class BSCompanionIListener
 {
 public:
     virtual ~BSCompanionIListener();
-    virtual BSCompanionConnection* AcceptConnection(bool& renewed);
+    virtual BSCompanionConnection* Accept(bool& renewed);
 };
 
 struct BSSpinLock
@@ -1140,7 +1140,7 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
     do
     {
         bool renewed;
-        BSCompanionConnection* pAccepted = self->pListener->AcceptConnection(renewed);
+        BSCompanionConnection* pAccepted = self->pListener->Accept(renewed);
 
         if (renewed && self->pConnection != 0)
         {
@@ -1163,7 +1163,7 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
 
             if (self->pConnection != 0)
             {
-                self->pConnection->Renew();
+                self->pConnection->Disconnect();
             }
 
             const long count = kLock.lockCount;

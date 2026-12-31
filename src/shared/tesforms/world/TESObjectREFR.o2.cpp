@@ -2674,7 +2674,7 @@ public:
     virtual void B42();
     virtual void B43();
     virtual void B44();
-    virtual void Apply(int value);          // 0x168
+    virtual void SetAppCulled(int value);          // 0x168
 };
 
 class NiObject {
@@ -2716,7 +2716,7 @@ int Handler::TESObjectREFR_lambda_5c5ea8f4_operator_call(NiObject* apObj)
     if (apObj) {
         NiAVObject* inner = apObj->IsLight();
         if (inner) {
-            inner->Apply(0);
+            inner->SetAppCulled(0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, inner, true);
         }
     }

@@ -415,11 +415,11 @@ public:
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
     virtual ObjectRefHandle GetTargetRef(const TargetContext& arContext) const;
-    virtual TESBoundObject* GetTargetObject(const TargetContext& arContext) const;
-    virtual int GetTargetType() const;
+    virtual TESBoundObject* GetObjectA(const TargetContext& arContext) const;
+    virtual int GetAcquireType() const;
     virtual void IsValidTarget();
-    virtual bool CanFindNewTarget() const;
-    virtual void FindNewTarget();
+    virtual bool GetHasFurtherTargets() const;
+    virtual void AdvanceToNextTarget();
 };
 
 class IAIWorldLocation {
@@ -429,7 +429,7 @@ public:
     virtual void RecycleChildren();
     virtual void IsInSameSpaceAs();
     virtual void GetRefDistanceSqFrom();
-    virtual bool IsActorAtLocation(Actor* apActor) const;
+    virtual bool IsRefAt(Actor* apActor) const;
 };
 
 static __forceinline ObjectRefHandle GetTarget(const IAITarget* apTarget, const TargetContext& arContext)
@@ -483,7 +483,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                 if (ShouldExitPowerArmor(*pActor, htarget)) {
                     PowerArmor::SwitchFromPowerArmorStart(*pActor);
                     iNumToActivate = 0;
-                } else if (pLocation->IsActorAtLocation(pActor)) {
+                } else if (pLocation->IsRefAt(pActor)) {
                     bool bInventory = sptarget->pObjectReference != pActivateObject;
                     int iCount = bInventory ? sptarget->GetInventoryObjectCount(pActivateObject) : 1;
                     int iNum = iNumToActivate;
@@ -492,7 +492,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                     bool bCanActivate = sptarget->unk600(false);
                     Actor* pTargetActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
                     if (pTargetActor) {
-                        if (pActor == pTargetActor && pActivateItem->GetTargetType() == 0) {
+                        if (pActor == pTargetActor && pActivateItem->GetAcquireType() == 0) {
                             int iLeft = iNumToActivate - iNum;
                             iNumToActivate = iLeft < 0 ? 0 : iLeft;
                             pProcess->SetTargetActivated(true);
@@ -544,10 +544,10 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
             bFailed = true;
         }
         if (!bDone && bFindNewTarget) {
-            if (pActivateItem && pActivateItem->CanFindNewTarget()) {
+            if (pActivateItem && pActivateItem->GetHasFurtherTargets()) {
                 TargetContext targContext2(pActor, arContext.rParams.pPackage);
-                pActivateItem->FindNewTarget();
-                pActivateObject = pActivateItem->GetTargetObject(targContext2);
+                pActivateItem->AdvanceToNextTarget();
+                pActivateObject = pActivateItem->GetObjectA(targContext2);
                 SetLocationFromTarget(arContext);
             } else {
                 arContext.SetNodeFailed();
@@ -669,8 +669,8 @@ public:
   virtual void GetObjectA();
   virtual void GetAcquireType();
   virtual void IsValidTarget();
-  virtual bool HasNextTarget() const;
-  virtual void NextTarget();
+  virtual bool GetHasFurtherTargets() const;
+  virtual void AdvanceToNextTarget();
 };
 
 class TESBoundObject;
@@ -710,8 +710,8 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
       pActivateItem->GetTargetRef(context);
   NiPointer<TESObjectREFR> sptarget;
   RefrHandles::GetSmartPointer(htarget, sptarget);
-  while (!sptarget && pActivateItem->HasNextTarget()) {
-    pActivateItem->NextTarget();
+  while (!sptarget && pActivateItem->GetHasFurtherTargets()) {
+    pActivateItem->AdvanceToNextTarget();
     htarget = pActivateItem->GetTargetRef(context);
     RefrHandles::GetSmartPointer(htarget, sptarget);
   }

@@ -2758,7 +2758,7 @@ public:
 class BSPathingRequest {
 public:
   // The release passes the delete flag to the first virtual slot.
-  virtual void *DestroyInPlace(unsigned);
+  virtual ~BSPathingRequest();
   long uiRefCount;
 };
 class BSPathingSolution;
@@ -2804,7 +2804,7 @@ public:
   ~BSTSmartPointer() {
     BSPathingRequest *p = ptr;
     if (p && !_InterlockedDecrement(&p->uiRefCount))
-      p->DestroyInPlace(1);
+      delete p;
   }
 };
 typedef BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> SolutionPtr;
@@ -3027,7 +3027,7 @@ public:
 };
 class BSPathingRequest {
 public:
-  virtual void *DestroyInPlace(unsigned);
+  virtual ~BSPathingRequest();
   long uiRefCount;
 };
 class BSPathingSolution;
@@ -3091,7 +3091,7 @@ public:
   ~BSTSmartPointer() {
     BSPathingRequest *p = ptr;
     if (p && !_InterlockedDecrement(&p->uiRefCount))
-      p->DestroyInPlace(1);
+      delete p;
   }
 };
 typedef BSTSmartPointer<BSPathingSolution> SolutionPtr;

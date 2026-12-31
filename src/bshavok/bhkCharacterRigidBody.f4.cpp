@@ -452,7 +452,7 @@ public:
         virtual void vf08();
         virtual void vf10();
         virtual void vf18();
-        virtual hkBool32 filterContactPoint(const hknpCharacterRigidBody* characterRB, const ContactPointInfo& cpi);
+        virtual unsigned int filterContactPoint(const hknpCharacterRigidBody* characterRB, const ContactPointInfo& cpi);
     };
 
     char m_pad0[0x10];

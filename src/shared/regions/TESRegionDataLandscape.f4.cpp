@@ -115,7 +115,7 @@ public:
     virtual ~TESRegionData();
     virtual void Init();
     virtual void Clear();
-    virtual unsigned int GetType() const = 0;
+    virtual unsigned int GetID() const = 0;
     bool bOverride;
     bool bIgnore;
     unsigned char cPriority;
@@ -132,7 +132,7 @@ public:
 TESRegionDataLandscape::TESRegionDataLandscape(const TESRegionData& aData) : TESRegionData(aData)
 {
     pCanopyShadowTexture = new TESTexture();
-    if (aData.GetType() == 5) {
+    if (aData.GetID() == 5) {
         const char* pName = static_cast<const TESRegionDataLandscape&>(aData).pCanopyShadowTexture->textureName.QString();
         TESTexture* pNew = pCanopyShadowTexture;
         MemoryContextScope context(0x62);

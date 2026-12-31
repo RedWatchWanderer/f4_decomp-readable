@@ -1523,7 +1523,7 @@ struct hkMemoryAllocator {
     virtual void Pad1() = 0;
     virtual void Pad2() = 0;
     virtual void Pad3() = 0;
-    virtual void BlockFree(void* p, int32_t numBytes) = 0;
+    virtual void bufFree(void* p, int32_t numBytes) = 0;
 };
 
 extern "C" {
@@ -1596,7 +1596,7 @@ struct hkLocalArray {
         int32_t cap = m_capacityAndFlags;
         m_size = 0;
         if ((cap & static_cast<int32_t>(0x80000000u)) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->BlockFree(
+            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(
                 m_data, (cap & 0x3fffffff) * static_cast<int32_t>(sizeof(Elem)));
         }
     }
@@ -3075,7 +3075,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct ListArray {
@@ -3099,14 +3099,14 @@ void hkGeometryProcessing_HashTable_dtor_hkgpIndexedMesh(ListArray* array)
         uint32_t capacity = entry.capacity;
         entry.size = 0;
         if ((int)capacity >= 0)
-            Allocator()->Free(entry.data, (capacity & 0x3fffffff) * 16);
+            Allocator()->bufFree(entry.data, (capacity & 0x3fffffff) * 16);
         entry.data = 0;
         entry.capacity = 0x80000000;
     }
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        Allocator()->Free(array->data, (capacity & 0x3fffffff) * 16);
+        Allocator()->bufFree(array->data, (capacity & 0x3fffffff) * 16);
     array->data = 0;
     array->capacity = 0x80000000;
 }
@@ -3188,7 +3188,7 @@ class hkContainerHeapAllocator
 public:
 	virtual void Unknown00();
 	virtual void blockAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void blockFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -3222,7 +3222,7 @@ PoolD::~PoolD()
 		if (p->m_pNext)
 			p->m_pNext->m_pPrev = p->m_pPrev;
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(p, sizeof(PoolBlock));
+		alloc.blockFree(p, sizeof(PoolBlock));
 	}
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_dtor_hkgpIndexedMeshDefinitions_Triangle
@@ -3407,7 +3407,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct ListArray {
@@ -3431,14 +3431,14 @@ void hkArray_dtor_hkgpIndexedMesh(ListArray* array)
         uint32_t capacity = entry.capacity;
         entry.size = 0;
         if ((int)capacity >= 0)
-            Allocator()->Free(entry.data, (capacity & 0x3fffffff) * 16);
+            Allocator()->bufFree(entry.data, (capacity & 0x3fffffff) * 16);
         entry.data = 0;
         entry.capacity = 0x80000000;
     }
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        Allocator()->Free(array->data, (capacity & 0x3fffffff) * 16);
+        Allocator()->bufFree(array->data, (capacity & 0x3fffffff) * 16);
     array->data = 0;
     array->capacity = 0x80000000;
 }
@@ -3611,7 +3611,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Item {
@@ -3672,21 +3672,21 @@ void hkgpIndexedMesh_dtor(hkgpIndexedMesh* mesh)
         uint32_t cap = it.capacity;
         it.size = 0;
         if ((int)cap >= 0)
-            alloc()->Free(it.data, (cap & 0x3fffffff) * 4);
+            alloc()->bufFree(it.data, (cap & 0x3fffffff) * 4);
         it.data = 0;
         it.capacity = 0x80000000;
     }
     uint32_t cap = a80->capacity;
     a80->size = 0;
     if ((int)cap >= 0)
-        alloc()->Free(a80->data, (cap & 0x3fffffff) * 16);
+        alloc()->bufFree(a80->data, (cap & 0x3fffffff) * 16);
     a80->data = 0;
     a80->capacity = 0x80000000;
 
     cap = mesh->m_invalidTriangles.capacity;
     mesh->m_invalidTriangles.size = 0;
     if ((int)cap >= 0)
-        alloc()->Free(mesh->m_invalidTriangles.data, (cap & 0x3fffffff) * 8);
+        alloc()->bufFree(mesh->m_invalidTriangles.data, (cap & 0x3fffffff) * 8);
     mesh->m_invalidTriangles.data = 0;
     mesh->m_invalidTriangles.capacity = 0x80000000;
 
@@ -3696,14 +3696,14 @@ void hkgpIndexedMesh_dtor(hkgpIndexedMesh* mesh)
         cap = it.capacity;
         it.size = 0;
         if ((int)cap >= 0)
-            alloc()->Free(it.data, (cap & 0x3fffffff) * 16);
+            alloc()->bufFree(it.data, (cap & 0x3fffffff) * 16);
         it.data = 0;
         it.capacity = 0x80000000;
     }
     cap = a50->capacity;
     a50->size = 0;
     if ((int)cap >= 0)
-        alloc()->Free(a50->data, (cap & 0x3fffffff) * 16);
+        alloc()->bufFree(a50->data, (cap & 0x3fffffff) * 16);
     a50->data = 0;
     a50->capacity = 0x80000000;
 
@@ -4153,7 +4153,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -4165,7 +4165,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 12u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 12u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -4181,7 +4181,7 @@ struct hkMemoryAllocator {
     virtual void blockAlloc();
     virtual void v2();
     virtual void bufAlloc();
-    virtual void blockFree(void* p, int32_t numBytes);
+    virtual void bufFree(void* p, int32_t numBytes);
 };
 
 struct hkArrayBase {
@@ -4193,7 +4193,7 @@ struct hkArrayBase {
 void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 20u));
+        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 20u));
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
@@ -4255,7 +4255,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct Item {
@@ -4285,14 +4285,14 @@ void hkArrayBase_clearAndDeallocate_hkgpIndexedMesh(ListArray* array, hkMemoryAl
         uint32_t capacity = list.capacity;
         list.size = 0;
         if ((int)capacity >= 0)
-            GlobalAllocator()->Free(list.data, (capacity & 0x3fffffff) * 16);
+            GlobalAllocator()->bufFree(list.data, (capacity & 0x3fffffff) * 16);
         list.data = 0;
         list.capacity = 0x80000000;
     }
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        alloc->Free(array->data, (capacity & 0x3fffffff) * 16);
+        alloc->bufFree(array->data, (capacity & 0x3fffffff) * 16);
     array->data = 0;
     array->capacity = 0x80000000;
 }
@@ -4308,7 +4308,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 
@@ -4340,7 +4340,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }
@@ -5109,7 +5109,7 @@ class hkContainerHeapAllocator
 public:
 	virtual void Unknown00();
 	virtual void blockAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void blockFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -5143,7 +5143,7 @@ PoolD::~PoolD()
 		if (p->m_pNext)
 			p->m_pNext->m_pPrev = p->m_pPrev;
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(p, sizeof(PoolBlock));
+		alloc.blockFree(p, sizeof(PoolBlock));
 	}
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpIndexedMeshDefinitions_Triangle
@@ -5156,7 +5156,7 @@ class hkContainerHeapAllocator
 public:
 	virtual void Unknown00();
 	virtual void blockAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void blockFree(void* p, int numBytes);
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -5190,7 +5190,7 @@ void Pool::clear()
 		if (p->m_pNext)
 			p->m_pNext->m_pPrev = p->m_pPrev;
 		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.Free(p, sizeof(PoolBlock));
+		alloc.blockFree(p, sizeof(PoolBlock));
 	}
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_clear_hkgpIndexedMeshDefinitions_Vertex
@@ -5483,7 +5483,7 @@ public:
     virtual void blockAlloc();
     virtual void blockFree();
     virtual void bufAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void bufFree(void* block, uint32_t size);
 };
 
 struct ListArray {
@@ -5507,14 +5507,14 @@ void hkArray_clearAndDeallocate_hkgpIndexedMesh(ListArray* array)
         uint32_t capacity = entry.capacity;
         entry.size = 0;
         if ((int)capacity >= 0)
-            Allocator()->Free(entry.data, (capacity & 0x3fffffff) * 16);
+            Allocator()->bufFree(entry.data, (capacity & 0x3fffffff) * 16);
         entry.data = 0;
         entry.capacity = 0x80000000;
     }
     uint32_t capacity = array->capacity;
     array->size = 0;
     if ((int)capacity >= 0)
-        Allocator()->Free(array->data, (capacity & 0x3fffffff) * 16);
+        Allocator()->bufFree(array->data, (capacity & 0x3fffffff) * 16);
     array->data = 0;
     array->capacity = 0x80000000;
 }
@@ -8733,7 +8733,7 @@ class hkMemoryAllocator
 public:
     virtual void Slot0();
     virtual void blockAlloc();
-    virtual void Free(void* block, int numBytes) throw();   // 0x10
+    virtual void blockFree(void* block, int numBytes) throw();   // 0x10
 };
 
 class hkMemoryAllocatorImpl : public hkMemoryAllocator
@@ -8807,7 +8807,7 @@ void List<Triangle, List<Vertex, VertexBase, VertexPool>::Item, TrianglePool>::r
         if (pool->m_next)
             pool->m_next->m_prev = pool->m_prev;
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.Free(pool, sizeof(TrianglePool::Pool));
+        allocator.blockFree(pool, sizeof(TrianglePool::Pool));
     }
     m_used = 0;
     m_numUsed = 0;

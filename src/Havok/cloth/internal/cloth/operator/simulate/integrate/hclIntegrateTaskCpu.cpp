@@ -86,14 +86,14 @@ struct hkMemoryAllocator {
     virtual void* BlockAlloc(int byteCount);
     virtual void BlockFree(void* block, int byteCount);
     virtual void* BufAlloc(int& byteCount);
-    virtual void BufFree(void* block, int byteCount);
+    virtual void bufFree(void* block, int byteCount);
 };
 struct ContainerHeapAllocator : hkMemoryAllocator {
     virtual void Destroy();
     virtual void* BlockAlloc(int byteCount);
     virtual void BlockFree(void* block, int byteCount);
     virtual void* BufAlloc(int& byteCount);
-    virtual void BufFree(void* block, int byteCount);
+    virtual void bufFree(void* block, int byteCount);
 };
 extern ContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 inline hkMemoryAllocator& GetContainerHeap() { return hkContainerHeapAllocator_s_alloc; }
@@ -310,5 +310,5 @@ void hclSimulateOperator_integrateTaskCpu(const hclSimulateOperator* job, hclClo
 
     static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->Free(forces, (particleCount * 16 + 127) & ~127);
     if (forceCapacity >= 0)
-        GetContainerHeap().BufFree(forces, (forceCapacity & 0x3fffffff) * 16);
+        GetContainerHeap().bufFree(forces, (forceCapacity & 0x3fffffff) * 16);
 }

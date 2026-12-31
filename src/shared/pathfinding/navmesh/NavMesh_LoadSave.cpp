@@ -131,7 +131,7 @@ struct Actor {
     virtual void Unused38();
     virtual void Unused39();
     virtual void Unused40();
-    virtual void Do(bool enable);  // slot 0x148
+    virtual void SetAltered(bool enable);  // slot 0x148
 };
 
 // The owner whose flags word lives at +0x10.  src: reasoned name
@@ -160,7 +160,7 @@ void NavMesh_SetAltered(NavMesh* self, bool abVal)
         return;
 
     if (NavMesh_GetParentCell(self) != NULL)
-        NavMesh_GetParentCell(self)->Do(true);
+        NavMesh_GetParentCell(self)->SetAltered(true);
 }
 }   // namespace ns_NavMesh_SetAltered
 

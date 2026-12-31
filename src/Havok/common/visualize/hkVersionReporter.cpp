@@ -35,7 +35,7 @@ public:
     virtual void blockAlloc() = 0;
     virtual void blockFree() = 0;
     virtual void bufAlloc() = 0;
-    virtual void deallocate(void* block, int capacity) = 0;
+    virtual void bufFree(void* block, int capacity) = 0;
 };
 
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -67,7 +67,7 @@ inline void initArray(HkCharArray& array) {
 inline void releaseArray(HkCharArray& array) {
     array.m_size = 0;
     if (array.m_capacity >= 0) {
-        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).deallocate(array.m_data, array.m_capacity & 0x3fffffff);
+        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).bufFree(array.m_data, array.m_capacity & 0x3fffffff);
     }
 }
 

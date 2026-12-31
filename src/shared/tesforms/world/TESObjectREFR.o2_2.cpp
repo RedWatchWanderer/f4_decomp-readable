@@ -67,7 +67,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-#include "NiAVObject.h"
+#include "NiRefObject.h"
 
 // @f4 0x140426410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -1786,9 +1786,7 @@ extern "C" void CompletelyRemoveWornFunctor_operator_call(Cls_Outer* self, void*
     uint8_t local[16];
     BGSObjectInstance_ctor_TESForm(local, apPreviouslyWornObject, 0);
     Cls_Inner* inner = self->inner;
-    void* vtable = *reinterpret_cast<void**>(inner);
-    reinterpret_cast<void* (__fastcall*)(void*, void*, void*)>(
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x3b0))(inner, local, apEquipSlot);
+    reinterpret_cast<TESObjectREFR*>(inner)->PostRemoveWornObject(*reinterpret_cast<const BGSObjectInstance*>(local), reinterpret_cast<const BGSEquipSlot*>(apEquipSlot));
     Cls_Ref* ref = *reinterpret_cast<Cls_Ref**>(local + 8);
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
@@ -3523,7 +3521,7 @@ static inline void HeapFree(void* ptr) {
 void* LOADED_REF_DATA_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr) {
-        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     BSModelDB_HandleListHead_Clear(self);
     if (flags & 1) {
@@ -3553,7 +3551,7 @@ static inline void HeapFree(void* ptr) {
 void* OwnedCameraEffectController_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[3]);
     if (ref != nullptr) {
-        reinterpret_cast<NiAVObject*>(ref)->DecRefCount();
+        reinterpret_cast<NiRefObject*>(ref)->DecRefCount();
     }
     ReferenceEffectController_dtor(self);
     if (flags & 1) {
@@ -9152,7 +9150,7 @@ namespace ns_ExtraInitActions_OnInit {
 // visitor argument, and the node links to the next one at offset 0x08.
 struct InitActionI {
     virtual void unk00();
-    virtual void OnInit(void* arg);
+    virtual unsigned int OnInit(void* arg);
     InitActionI* upNext;
 };
 

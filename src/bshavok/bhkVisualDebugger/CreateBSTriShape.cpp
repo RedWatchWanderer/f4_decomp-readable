@@ -29,7 +29,7 @@ namespace bhkVisualDebugger {
 struct ColorQueryI {
     virtual ~ColorQueryI();
     virtual void Reset();
-    virtual void SetVertexColor(const hkGeometry&, const hknpBody*);
+    virtual unsigned int SetVertexColor(const hkGeometry&, const hknpBody*);
     virtual NiColor GetColor(const hkVector4f&);
 };
 }

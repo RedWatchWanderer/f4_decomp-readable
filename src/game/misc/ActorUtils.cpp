@@ -45,6 +45,7 @@
 #include "types/ScrapHeap.h"
 #include "AIProcess.h"
 #include "types/EquippedItemData.h"
+#include "ActorValueOwner.h"
 #include "IKeywordFormBase.h"
 #include "types/TESBoundObject.h"
 
@@ -97,7 +98,7 @@ struct GraphHolder;
 struct AnimationGraphInterface
 {
     virtual void ResetGraph();
-    virtual bool TestGraph(AnimationManager* manager, AnimationGraph* graph);
+    virtual bool HasKeyword(AnimationManager* manager, AnimationGraph* graph);
 };
 
 struct TESObjectREFR
@@ -118,7 +119,7 @@ bool ActorUtils_IsDogmeat(TESObjectREFR* arActor)
     {
         GraphHolder* holder = arActor->spExtraList;
         AnimationGraph* graph = ExtraDataList_GetInstanceData(holder);
-        if (arActor->graphInterface.TestGraph(pdogmeatKeyword, graph))
+        if (arActor->graphInterface.HasKeyword(pdogmeatKeyword, graph))
             return true;
     }
     return false;
@@ -143,7 +144,7 @@ class ObjectPart
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(GlobalSubject* subject, EntryValue* value);
+    virtual bool HasKeyword(GlobalSubject* subject, EntryValue* value);
 };
 
 struct TESObjectREFR
@@ -162,7 +163,7 @@ bool TESObjectREFR::ActorUtils_IsLegendaryNPC()
     if (pkeyword)
     {
         EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
-        if (part.GetFormComponentType(pkeyword, value))
+        if (part.HasKeyword(pkeyword, value))
             return true;
     }
     return false;
@@ -433,7 +434,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(GlobalSubject* subject, EntryValue* value);
+    virtual bool HasKeyword(GlobalSubject* subject, EntryValue* value);
 };
 
 struct Actor
@@ -452,7 +453,7 @@ bool Actor::ActorUtils_IsInRoboticsExpertCommandMode()
     if (pkeywordRoboticsExpertCommandMode)
     {
         EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
-        if (part.GetFormComponentType(pkeywordRoboticsExpertCommandMode, value))
+        if (part.HasKeyword(pkeywordRoboticsExpertCommandMode, value))
             return true;
     }
     return false;
@@ -465,7 +466,7 @@ class Checker
 {
 public:
     virtual void Slot0();
-    virtual bool Check(void* target, void* context);
+    virtual bool HasKeyword(void* target, void* context);
 };
 
 class ExtraDataList;
@@ -491,7 +492,7 @@ bool TESObjectREFR::ActorUtils_PlayerCanRepairKit()
     if (pkeywordCanRepairKit)
     {
         void* context = ExtraDataList_GetInstanceData(spExtraList);
-        if (checker.Check(pkeywordCanRepairKit, context) && ActorUtils_IsRobot(this))
+        if (checker.HasKeyword(pkeywordCanRepairKit, context) && ActorUtils_IsRobot(this))
             return true;
     }
     return false;
@@ -671,7 +672,7 @@ namespace ns_ActorUtils_GetHealObjectForTarget {
 struct ConditionTester
 {
     virtual void Destroy();
-    virtual bool Test(void* form, void* target);
+    virtual bool HasKeyword(void* form, void* target);
 };
 
 class ExtraDataList;
@@ -700,7 +701,7 @@ void* ActorUtils_GetHealObjectForTarget(TESObjectREFR* arActor, bool abFinish)
     if (firstForm)
     {
         void* target = ExtraDataList_GetInstanceData(arActor->spExtraList);
-        if (arActor->tester.Test(firstForm, target) && !ActorUtils_IsRobot(arActor))
+        if (arActor->tester.HasKeyword(firstForm, target) && !ActorUtils_IsRobot(arActor))
         {
             if ((abFinish && ActorUtils_HasStimpaks(arActor)) || (!abFinish && ActorUtils_HasStimpaks(pPlayer_2)))
             {
@@ -712,7 +713,7 @@ void* ActorUtils_GetHealObjectForTarget(TESObjectREFR* arActor, bool abFinish)
     if (secondForm)
     {
         void* target = ExtraDataList_GetInstanceData(arActor->spExtraList);
-        if (arActor->tester.Test(secondForm, target) && ActorUtils_IsRobot(arActor))
+        if (arActor->tester.HasKeyword(secondForm, target) && ActorUtils_IsRobot(arActor))
         {
             if ((abFinish && ActorUtils_HasRepairKits(arActor)) || (!abFinish && ActorUtils_HasRepairKits(pPlayer_2)))
             {
@@ -1843,7 +1844,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void InitPhysicsSystemImpl();
-    virtual __m128* GetPosition(__m128* a_out, bool a_world);
+    virtual void GetPositionImpl(__m128* a_out, bool a_world);
 
     unsigned char pad08[0x298];
     MoveController controller;
@@ -1863,7 +1864,7 @@ bool Actor::ActorUtils_FixupCollisionForLandedFlyingActor()
             checkParam.d = 1;
             checkParam.e = 0;
             __m128 position;
-            actor->GetPosition(&position, true);
+            actor->GetPositionImpl(&position, true);
             __m128 controllerPos = _mm_mul_ps(vHk2BSScaleSC_ActorUtils, position);
             if (!actor->bhkCharacterController_CheckGoodPos(&controllerPos, &checkParam, 0)) {
                 actor->flags |= 0x20000;
@@ -1880,7 +1881,7 @@ namespace ns_ActorUtils_ArmorRatingVisitorBase_operator_call {
 
 class TBO_InstanceData {
 public:
-  virtual void DeleteThis(unsigned int auiFlags) throw();
+  virtual ~TBO_InstanceData();
   volatile long uiRefCount;
   char cData[0x48];
   unsigned short usRating;
@@ -1929,7 +1930,7 @@ public:
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *pData = spInstanceData;
     if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
-      pData->DeleteThis(1);
+      delete pData;
   }
 };
 
@@ -2911,10 +2912,9 @@ extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, void* aFunctor)
             void** rcx = *reinterpret_cast<void***>(r14);
             void* rdx = rdi->unk00;
             float xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rdi) + 8);
-            void** vtbl = reinterpret_cast<void**>(rcx[0xb]);
             void* obj = reinterpret_cast<uint8_t*>(rcx) + 0x58;
             --uinumObj;
-            reinterpret_cast<void(*)(void*, void*, float)>(vtbl[5])(obj, rdx, xmm2);
+            reinterpret_cast<ActorValueOwner*>(obj)->ModBaseActorValue(*reinterpret_cast<const ActorValueInfo*>(rdx), xmm2);
             rdi = reinterpret_cast<Item*>(reinterpret_cast<uint8_t*>(rdi) + 0x10);
             if (reinterpret_cast<uint8_t*>(rdi) >= rbp) {
                 rbx = *reinterpret_cast<uint8_t**>(rbx + 0x200);
@@ -3680,9 +3680,8 @@ void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Lambda const& arFunc, BST
                 bool flag = *(unsigned char*)arFunc.p8 != 0;
                 float factor = flag ? f0 : f1;
                 void* obj = arFunc.p0;
-                void** vtable = *(void***)((char*)obj + 0x58);
                 float scaled = (float)value * factor;
-                ((void (__fastcall *)(void*, int, void*, float))vtable[6])((char*)obj + 0x58, 1, form, scaled);
+                ((ActorValueOwner *)((char*)obj + 0x58))->ModActorValue((ACTOR_VALUE_MODIFIER)1, *(const ActorValueInfo *)form, scaled);
             }
             it = it + 1;
         } while (it != end);

@@ -79,7 +79,7 @@ public:
   virtual ~MovementControllerNPC();
   virtual void RegisterInterface();
   virtual void reserved2();
-  virtual IMovementQueryPathingState *QueryInterface(const void *);
+  virtual IMovementQueryPathingState *GetInterface(const void *);
   long refCount;
 };
 extern char IMovementQueryPathingState_TypeString;
@@ -194,7 +194,7 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
       RequestPtr<MovementControllerNPC> controller(actor->QMovementControllerNPC());
       if (controller) {
         IMovementQueryPathingState *pathing =
-            controller.ptr->QueryInterface(&IMovementQueryPathingState_TypeString);
+            controller.ptr->GetInterface(&IMovementQueryPathingState_TypeString);
         if (pathing) {
           RequestPtr<BSPathingRequest> current;
           pathing->GetCurrentRequest(current);

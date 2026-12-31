@@ -297,7 +297,7 @@ public:
 	virtual void UnregisterForLogEvent();
 	virtual void RegisterForStatsEvent();
 	virtual void UnregisterForStatsEvent();
-	virtual void PostError(const BSScript::ICachedErrorMessage& arMessage, unsigned int auiStackID, int aiSeverity);
+	virtual void PostCachedErrorToLogger(const BSScript::ICachedErrorMessage& arMessage, unsigned int auiStackID, int aiSeverity);
 };
 class BSFixedString
 {
@@ -337,6 +337,6 @@ void GameScript_mem_ObjectReference_ResetKeyword(IVirtualMachine& apVM, unsigned
 	else
 	{
 		ErrorMessage kError("Cannot reset a None keyword");
-		apVM.PostError(kError, auiStackID, 2);
+		apVM.PostCachedErrorToLogger(kError, auiStackID, 2);
 	}
 }

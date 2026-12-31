@@ -45,6 +45,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSScript_IVirtualMachine.h"
 #include "types/GameScript_Internal_AnimationCallbacks.h"
 
 // @f4 0x1412c8d80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:274
@@ -3453,7 +3454,7 @@ void CallbackTable::BSTScatterTableBase_ForEachImpl_CallbackList_SaveMapFunctor<
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr {
 struct AnimationCallbacks
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~AnimationCallbacks();
 
     long uiRefCount;
     uint64_t unk10;
@@ -3514,7 +3515,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
                 _InterlockedIncrement(&incoming->uiRefCount);
             *aValue = incoming;
             if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-                previous->unk00(1);
+                delete previous;
         }
     }
 
@@ -5547,7 +5548,7 @@ struct SharedRefTarget {
 };
 
 struct AnimationCallbacks {
-    virtual void unk00(int flags) = 0;
+    virtual ~AnimationCallbacks();
 };
 
 struct SharedRefBlock {
@@ -5580,7 +5581,7 @@ SharedRefBlock* BSTScatterTableEntry_operator_assign_AnimationCallbacks(SharedRe
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
         {
             AnimationCallbacks* payload = (AnimationCallbacks*)previous;
-            payload->unk00(1);
+            delete payload;
         }
     }
 
@@ -5631,7 +5632,7 @@ extern "C" Obj* BSTScatterTableEntry_operator_assign_CallbackList(Obj* self, Obj
 namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct AnimationCallbacks {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~AnimationCallbacks();
     long uiRefCount;  // 08
 };
 
@@ -5656,7 +5657,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_GameScript_Internal_
         object = newObject;
         if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
-            oldObject->DeleteThis(1);
+            delete oldObject;
         }
     }
     return this;
@@ -6594,7 +6595,7 @@ extern "C" LatentAnimationCallback* GameScript_Internal_LatentAnimationCallback_
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->vtable[0];
-            reinterpret_cast<void(*)(IVirtualMachine*, int)>(ref->vtable[0])(ref, 1);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(ref);
         }
     }
     if (flags & 1) {

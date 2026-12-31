@@ -1400,7 +1400,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1414,7 +1414,7 @@ void ConstPool::Clear()
     {
         if (this->ConstInt_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->ConstInt_Data_Data);
+            Scaleform_Memory_pGlobalHeap->Free(this->ConstInt_Data_Data);
             this->ConstInt_Data_Data = 0;
         }
         (*(void**)&this->ConstInt_Data_Policy_Capacity) = 0;
@@ -1424,7 +1424,7 @@ void ConstPool::Clear()
     {
         if (this->ConstUInt_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->ConstUInt_Data_Data);
+            Scaleform_Memory_pGlobalHeap->Free(this->ConstUInt_Data_Data);
             this->ConstUInt_Data_Data = 0;
         }
         (*(void**)&this->ConstUInt_Data_Policy_Capacity) = 0;
@@ -1436,7 +1436,7 @@ void ConstPool::Clear()
     {
         if (this->const_ns_set_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->const_ns_set_Data_Data);
+            Scaleform_Memory_pGlobalHeap->Free(this->const_ns_set_Data_Data);
             this->const_ns_set_Data_Data = 0;
         }
         (*(void**)&this->const_ns_set_Data_Policy_Capacity) = 0;
@@ -1446,7 +1446,7 @@ void ConstPool::Clear()
     {
         if (this->const_multiname_Data_Data != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->const_multiname_Data_Data);
+            Scaleform_Memory_pGlobalHeap->Free(this->const_multiname_Data_Data);
             this->const_multiname_Data_Data = 0;
         }
         (*(void**)&this->const_multiname_Data_Policy_Capacity) = 0;
@@ -1504,7 +1504,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1519,7 +1519,7 @@ void File::Clear()
     {
         if (this->me0 != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->me0);
+            Scaleform_Memory_pGlobalHeap->Free(this->me0);
             this->me0 = 0;
         }
         (*(void**)&this->mf0) = 0;
@@ -1529,7 +1529,7 @@ void File::Clear()
     {
         if (this->mf8 != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->mf8);
+            Scaleform_Memory_pGlobalHeap->Free(this->mf8);
             this->mf8 = 0;
         }
         (*(void**)&this->m108) = 0;
@@ -1539,7 +1539,7 @@ void File::Clear()
     {
         if (this->m110 != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m110);
+            Scaleform_Memory_pGlobalHeap->Free(this->m110);
             this->m110 = 0;
         }
         (*(void**)&this->m120) = 0;
@@ -1549,7 +1549,7 @@ void File::Clear()
     {
         if (this->m128 != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m128);
+            Scaleform_Memory_pGlobalHeap->Free(this->m128);
             this->m128 = 0;
         }
         (*(void**)&this->m138) = 0;
@@ -1559,7 +1559,7 @@ void File::Clear()
     {
         if (this->m140 != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m140);
+            Scaleform_Memory_pGlobalHeap->Free(this->m140);
             this->m140 = 0;
         }
         (*(void**)&this->m150) = 0;
@@ -1569,7 +1569,7 @@ void File::Clear()
     {
         if (this->m158 != 0)
         {
-            Scaleform_Memory_pGlobalHeap->vf12(this->m158);
+            Scaleform_Memory_pGlobalHeap->Free(this->m158);
             this->m158 = 0;
         }
         (*(void**)&this->m168) = 0;

@@ -73,7 +73,7 @@ NiInitOptions* NiInitOptions_ctor(NiInitOptions* holder, NiAllocator* pkAllocato
 namespace ns_NiInitOptions_dtor {
 class NiAllocator {
 public:
-    virtual void DeletingDestructor(unsigned int flags);
+    virtual ~NiAllocator();
 };
 
 // src: reasoned; a pointer with an ownership flag
@@ -88,7 +88,7 @@ void NiInitOptions_dtor(const NiInitOptions* holder)
     if (holder->m_bAllocatedInternally) {
         NiAllocator* object = holder->m_pkAllocator;
         if (object) {
-            object->DeletingDestructor(1);
+            delete object;
         }
     }
 }

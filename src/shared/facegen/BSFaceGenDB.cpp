@@ -3690,7 +3690,7 @@ struct StreamBase {
     virtual void Unknown00();
     virtual void DoOpen();
     virtual void DoClose();
-    virtual void* Get() = 0;  // vtable +0x18
+    virtual void* DoGetKey() = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -3704,7 +3704,7 @@ struct Owner {
 // The part's value, or null when there is no part.
 void* Owner::BSResource_StreamRequestGetStreamKey_TRI()
 {
-    return part ? part->Get() : 0;
+    return part ? part->DoGetKey() : 0;
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_TRI
 
