@@ -7039,12 +7039,11 @@ void* init_CameraPathMapLock(void) {
 // @f4 0x1429d8280  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESResponse {
 extern float DEG_1_TESResponse;
-extern float real_41700000;
 extern float DEG_15_TESResponse;
 
 void init_DEG_15_TESResponse()
 {
-	DEG_15_TESResponse = real_41700000 * DEG_1_TESResponse;
+	DEG_15_TESResponse = 15.0f * DEG_1_TESResponse;
 }
 }   // namespace ns_init_DEG_15_TESResponse
 

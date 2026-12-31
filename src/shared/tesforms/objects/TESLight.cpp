@@ -1727,13 +1727,12 @@ struct ImageLayout
     uint32_t unknown5c09830[0x200];
 };
 
-extern float real_44000000;
 extern float NI_TWO_PI_TESLight;
 extern ImageLayout lambda_1472f570_operator_call_helper;
 
 void NiSinCosQ(float afRadians, uint32_t* arSin, uint32_t* arCos)
 {
-    int32_t iv = (int32_t)(real_44000000 / NI_TWO_PI_TESLight * afRadians) & 0x1ff;
+    int32_t iv = (int32_t)(512.0f / NI_TWO_PI_TESLight * afRadians) & 0x1ff;
     *arSin = lambda_1472f570_operator_call_helper.unknown5c09030[iv];
     *arCos = lambda_1472f570_operator_call_helper.unknown5c09830[iv];
 }
@@ -1741,13 +1740,12 @@ void NiSinCosQ(float afRadians, uint32_t* arSin, uint32_t* arCos)
 
 // @f4 0x140323350  gamebryo/corelibs/nimain/NiMath.h:90
 namespace ns_NiSinQ {
-extern float real_44000000;
 extern float NI_TWO_PI_TESLight;
 extern float s_fSinTableA[];
 
 float NiSinQ(float afRadians)
 {
-    return s_fSinTableA[(int)(real_44000000 / NI_TWO_PI_TESLight * afRadians) & 0x1ff];
+    return s_fSinTableA[(int)(512.0f / NI_TWO_PI_TESLight * afRadians) & 0x1ff];
 }
 }   // namespace ns_NiSinQ
 
@@ -2569,12 +2567,11 @@ void InitINISetting_fQuadraticValue_bLightAttenuation()
 // @f4 0x1429c4620  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESLight {
 extern float DEG_1_TESLight;
-extern float real_41700000;
 extern float DEG_15_TESLight;
 
 void init_DEG_15_TESLight()
 {
-	DEG_15_TESLight = real_41700000 * DEG_1_TESLight;
+	DEG_15_TESLight = 15.0f * DEG_1_TESLight;
 }
 }   // namespace ns_init_DEG_15_TESLight
 

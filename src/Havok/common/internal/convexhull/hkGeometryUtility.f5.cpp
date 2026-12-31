@@ -38,7 +38,6 @@ class hkGeometryUtility {
     static hkBool getAxesFromCovariance(hkMatrix3f &, hkVector4f &, hkVector4f &, hkVector4f &);
     static void calcObb(const hkStridedVertices &, hkVector4f &, hkTransformf &, hkGeomObbMode);
 };
-extern const float real_3c23d70a;
 bool getIsBoxGeometry(const hkArray<hkVector4f> &, hkVector4f &, hkTransformf &, float);
 static void makeOBBUsingAxes_hkGeometryUtility(const char *, int, int, hkVector4f *, const hkMatrix3f *, hkVector4f *);
 void getMeanAndCovariance(const char *, int, int, hkMatrix3f &, hkVector4f &, bool);
@@ -56,7 +55,7 @@ void hkGeometryUtility::calcObb(const hkStridedVertices &stridedVertsIn, hkVecto
         triangleVerts[3 * i + 1] = geom.m_vertices[geom.m_triangles[i].m_b];
         triangleVerts[3 * i + 2] = geom.m_vertices[geom.m_triangles[i].m_c];
     }
-    if (getIsBoxGeometry(geom.m_vertices, halfExtents, transform, real_3c23d70a))
+    if (getIsBoxGeometry(geom.m_vertices, halfExtents, transform, 0.01f))
         return;
 
     const char *vertices = reinterpret_cast<const char *>(triangleVerts.begin());

@@ -78,7 +78,7 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
         if (!bdisableFootIK) {
           BShkbAnimationGraph_GetVariableImpl_float(&arhkbGraph, FixedStrings_strSpeed, fspeed);
           if (fspeed >= 200.f)
-            BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, real_3f333333);
+            BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, 0.7f);
         }
         hkbFootIkDriver_setDisabled(arhkbGraph.footIKDriver, bdisableFootIK);
       }

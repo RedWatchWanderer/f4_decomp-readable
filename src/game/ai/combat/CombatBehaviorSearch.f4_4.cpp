@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
 #include "Actor.h"
@@ -167,7 +168,6 @@ extern bool CombatCoverActorUtilities_StartAttackFromCover(Actor *);
 extern float BSRandom_Float(float, float);
 extern float AITimer_fTimer, fCombatSearchTakeCoverWaitTimeMin_uValue_str, fCombatSearchTakeCoverWaitTimeMax_uValue_str, fCombatSearchTakeCoverPeekTimeMin_uValue_str,
     fCombatSearchTakeCoverPeekTimeMax_uValue_str;
-extern const float real_ff7fffff;
 class CombatBehaviorSearchTakeCover {
 public:
   NiPointer<CombatPath> spPath;
@@ -194,9 +194,9 @@ void CombatBehaviorSearchTakeCover::Update() {
       CombatCoverSearchResult_GetResult(spCoverSearchResult.ptr, spCoverLocation);
       spCoverSearchResult = 0;
       CombatEnterCoverPathController *penterCoverController =
-          new CombatEnterCoverPathController(spCoverLocation.ptr, real_ff7fffff,
-                                             real_ff7fffff, real_ff7fffff,
-                                             real_ff7fffff);
+          new CombatEnterCoverPathController(spCoverLocation.ptr, -FLT_MAX,
+                                             -FLT_MAX, -FLT_MAX,
+                                             -FLT_MAX);
       CombatDisableAimController *aim = new CombatDisableAimController(
           CombatBehaviorController_pCurrentThread->GetCombatController(), 6, 0x80000000);
       CombatEnterCoverPathController_SetDisableAimController(penterCoverController, aim);

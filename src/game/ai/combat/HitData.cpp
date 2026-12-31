@@ -2236,7 +2236,6 @@ BGSBodyPartData* Actor_GetBodyPartData(const LocalActor* a_actor);
 BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(const BGSBodyPartData* a_data, uint32_t a_limb);
 
 extern LocalActor* TESObjectREFR_pPlayerRefr;
-extern float real_3f800000;
 extern float fCombatPlayerBodyPartDamageMult_uValue_str;
 
 class SpellItem;
@@ -2298,7 +2297,7 @@ void HitData::MultLimbDamage()
                     if (target.pObject == TESObjectREFR_pPlayerRefr)
                     {
                         if (part->flags115 == 1)
-                            mult = real_3f800000;
+                            mult = 1.0f;
                         mult *= fCombatPlayerBodyPartDamageMult_uValue_str;
                     }
                     fHealthDamage *= mult;

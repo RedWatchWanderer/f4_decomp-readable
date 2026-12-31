@@ -1135,7 +1135,6 @@ bool* hkGeometryProcessing_isGeometryClosed(bool* output, void* geometry)
 namespace ns_hkGeometryProcessing_computeSurfaceArea {
 extern __declspec(align(16)) const int hkMath_hkSse_floatHalf[4];
 extern __declspec(align(16)) const int hkMath_hkSse_floatThree[4];
-extern const float real_3f000000;
 
 struct Vertex {
     __m128 position;
@@ -1201,7 +1200,7 @@ float hkGeometryProcessing::computeSurfaceArea(const Mesh& geometry)
         } while (--count != 0);
     }
 
-    sum = _mm_mul_ss(sum, _mm_load_ss(&real_3f000000));
+    sum = _mm_mul_ss(sum, _mm_set_ss(0.5f));
     return _mm_cvtss_f32(sum);
 }
 }   // namespace ns_hkGeometryProcessing_computeSurfaceArea

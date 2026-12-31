@@ -1,3 +1,4 @@
+#include <float.h>
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "ActorPackage.h"
@@ -265,7 +266,6 @@ extern float appTimer_fDelta;
 extern float fFleeIsSafeTimer_uValue_str;
 extern float fFleeDistanceInterior_uValue_str;
 extern float fFleeDistanceExterior_uValue_str;
-extern const float real_7f7fffff;
 
 float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR* apRef, const TESObjectREFR* apOther, bool abA, bool abB, bool abC);
 bool Actor_IsPathingComplete(Actor* apActor);
@@ -414,7 +414,7 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
                         PathingRequestFlee* pReq = spfleeRequest;
                         float fRadius = static_cast<float>(pPack->GetLocationRadius(apActor));
                         if (!(fRadius > 0.0f))
-                            fRadius = real_7f7fffff;
+                            fRadius = FLT_MAX;
                         pReq->fRadius = fRadius;
                     }
                     {

@@ -214,7 +214,6 @@ struct hknpBodyPair
     hkUint32 m_b;
 };
 
-extern const float real_3a83126f;
 
 struct hknpShapeCastQuery
 {
@@ -226,7 +225,7 @@ struct hknpShapeCastQuery
         m_filter = 0;
         m_filterData.m_materialId = 0xffff;
         m_levelOfDetail = 0;
-        m_accuracy = real_3a83126f;
+        m_accuracy = 0.001f;
         m_unk70 = 0;
         hkVector4f dir;
         dir.setSub(end, start);

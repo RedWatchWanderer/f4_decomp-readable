@@ -1165,7 +1165,6 @@ void Actor::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 
 // @f4 0x140d70010  game/ai/Actor.cpp:35442
 namespace ns_Actor_RagdollInstant {
-extern float real_38d1b717;
 extern "C" void* TESActionData_vftable;
 extern "C" void* BGSActionData_vftable;
 
@@ -1317,7 +1316,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
     actionData.unk58 = 0;
     if (TESActionData_DoIt(&actionData))
     {
-        TESObjectREFR_UpdateAnimation_GraphManager(actor, real_38d1b717);
+        TESObjectREFR_UpdateAnimation_GraphManager(actor, 0.0001f);
     }
     else
     {
@@ -7003,7 +7002,6 @@ public:
     }
 };
 
-extern const float real_00800000;   // FLT_MIN (1.17549435e-38) in the image; real name unknown
 
 // src: PC_PDB_2019 0x140d80360
 // Gives the actor a guard package around its own position and warns the given actor off.
@@ -7053,7 +7051,7 @@ void Actor::InitiateAggroRadiusGuardPackage(BSPointerHandle<Actor> ahActorToWarn
         else
             m_uFlags.uFlags &= ~0x400000;
         const NiPoint3& warnPosition = spwarn->data.position;
-        RequestRotate(warnPosition, real_00800000);
+        RequestRotate(warnPosition, 1.17549435e-38f);
     }
 
     pCurrentProcess->SetAggroRadiusStarted(false);
@@ -7931,7 +7929,6 @@ public:
 
 extern char IMovementQueryDeltas_TypeString;
 extern const float real_40a00000;
-extern const float real_3f800000;
 
 class TESObjectREFR
 {
@@ -8222,7 +8219,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* apRef, bool abBigBump, bo
                 pCurrentProcess->AIProcess_FillBumpTimer();
             else
                 pCurrentProcess->ClearBumpTimer();
-            StopMoving(real_3f800000);
+            StopMoving(1.0f);
             TESPackage* pPackage = TESPackage::CreatePackage(PTYPE_BUMP_REACTION);
             pPackage->uiPackFlags |= 6;
             PackageLocation loc;
@@ -8237,7 +8234,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* apRef, bool abBigBump, bo
                 pPackage->CopyAllFlags(pCurrentProcess->pCurrentPackage);
             PutCreatedPackage(pPackage, !abWorkBench, true, false);
             if (abBigBump) {
-                StopMoving(real_3f800000);
+                StopMoving(1.0f);
                 pCurrentProcess->SetPickNewIdle(true);
                 pCurrentProcess->SetupSpecialIdle(*this, DEFAULT_OBJECT_BUMP_IDLE, 0, true, 0);
             }
@@ -8617,7 +8614,6 @@ public:
 };
 
 extern PlayerCharacter* pPlayer_2;
-extern const float real_3f800000;
 extern BSPointerHandle<TESObjectREFR> hPlayer_2;
 
 // src: PC_PDB_2019 0x140d81060
@@ -8649,7 +8645,7 @@ void Actor::InitiateMovementBlockedPackage()
             }
             if (IsInActiveCombat())
                 return;
-            StopMoving(real_3f800000);
+            StopMoving(1.0f);
             TESPackage* pNewPackage = TESPackage::CreatePackage(PTYPE_MOVEMENT_BLOCKED);
             pNewPackage->CalculateProcedureType(0);
             if (currentProcess->pCurrentPackage)
@@ -12958,14 +12954,9 @@ private:
 };
 
 extern "C" {
-extern const float real_7f7fffff;
 extern const unsigned char FindTriangleForLocationFilter_vftable[];
-extern const float real_3f000000;
-extern const float real_42800000;
-extern const float real_bf800000;
 extern const unsigned char BGSVisitProceduresInitActorLocation_vftable[];
 extern const unsigned char BSPathfindingTemporary_PathingRequestClosePoint_vftable[];
-extern const float real_459c4000;
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern Main* appMain;
 extern float appTimer_fDelta;
@@ -13060,9 +13051,9 @@ void Actor::InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspReq
                     BSPathingLocation pathLoc;
                     Pathing_MakePathingLocation_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, &pathLoc, loc, cell, world);
                     FindTriangleForLocationTraversableFilter filter;
-                    FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(this), 0.0f, real_42800000);
+                    FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(this), 0.0f, 64.0f);
                     const float heightAbove = initialLocation->GetHeight();
-                    filter.maxDistAbove = real_7f7fffff;
+                    filter.maxDistAbove = FLT_MAX;
                     filter.maxDistBelow = heightAbove;
                     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&pathLoc, &filter)) {
                         PathingRequestClosePoint closePointRequest;
@@ -13085,7 +13076,7 @@ void Actor::InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspReq
                             }
 
                             const float radius = initialLocation->GetRadius();
-                            float maxDistance = real_459c4000;
+                            float maxDistance = 5000.0f;
                             if (!(radius > maxDistance))
                                 maxDistance = radius;
                             PathingRequestClosePoint* current = sprequest.pPtr;
@@ -13106,7 +13097,7 @@ void Actor::InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspReq
                                 destination.clientData = clientData;
                                 BSPathingLocation_dtor(&result);
                             }
-                            sprequest.pPtr->minDistance = maxDistance * real_3f000000;
+                            sprequest.pPtr->minDistance = maxDistance * 0.5f;
                             sprequest.pPtr->maxDistance = maxDistance;
                             const bool preferredTrisOnly = initActorLocationVisitor.preferredTrisOnly;
                             current = sprequest.pPtr;
@@ -13159,7 +13150,7 @@ void Actor::InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspReq
                 }
             }
             BGSVisitProceduresInitActorLocation_dtor(&initActorLocationVisitor);
-        } else if (packageType > 2 && !package->methods->IsActorAtLocation(package, this, false, real_bf800000, false)) {
+        } else if (packageType > 2 && !package->methods->IsActorAtLocation(package, this, false, -1.0f, false)) {
             void* cell = TESPackage_GetLocationCell(package, this);
             void* world = TESPackage_GetLocationWorld(package, this);
             ExtraDataList_AddBadPositionExtra(extraList);
@@ -15124,7 +15115,7 @@ extern BGSKeyword* DogmeatKeyword_pForm;
 extern BGSKeyword* DogmeatCanNotCarryKeyword_pForm;
 extern BGSKeyword* DogmeatCanNotRetrieveKeyword_pForm;
 extern bool bDogmeatDropNonCarryItem_uValue_str;
-extern float real_bf800000, fAIInspectCommandTimer_uValue_str, fAIMoveCommandTimer_uValue_str, real_3f800000;
+extern float fAIInspectCommandTimer_uValue_str, fAIMoveCommandTimer_uValue_str;
 
 struct ModelEntry
 {
@@ -15254,7 +15245,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
                 } else {
                     pActor->AttackAlarm(pPlayer, false);
                 }
-                ForceDetect(pActor, true, real_bf800000);
+                ForceDetect(pActor, true, -1.0f);
                 if (StartCombat(pActor, 0)) {
                     void* pMemory = AllocateDefaultAlignedBytes(0x38);
                     if (pMemory) pMemory = CombatTargetSelectorPreferred_ctor(pMemory, pCombatController, pActor, 1);
@@ -15291,7 +15282,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
                 }
             } else if (pActor == this) {
                 ActorValueInfo* pAV = ActorValue::QInstance().pWAITING_FOR_PLAYER;
-                SetActorValue(*pAV, real_3f800000);
+                SetActorValue(*pAV, 1.0f);
             } else {
                 pCurrentProcess->SetAwarePlayerTimer(fAIInspectCommandTimer_uValue_str);
             }
@@ -15355,7 +15346,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
         if (eCommand != 3 && eCommand != 7 && eCommand != 10 && eCommand != 12)
         {
             ActorValueInfo* pAV = ActorValue::QInstance().pWAITING_FOR_PLAYER;
-            SetActorValue(*pAV, real_3f800000);
+            SetActorValue(*pAV, 1.0f);
         }
         break;
     case 0x29:
@@ -17523,7 +17514,6 @@ extern const char* pExtC;
 // The talk retry limit and the retry delays.
 extern int iTryTalkAnimationAmount_uValue_str;
 extern float fTryTalkAnimationTimer_uValue_str;
-extern const float real_bf800000;
 
 class IAnimationGraphManagerHolder
 {
@@ -17588,7 +17578,7 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
                                 if (pCurrentProcess->GetTryTalkAmount() <= iLimit)
                                     pCurrentProcess->SetTryTalkTimer(fTryTalkAnimationTimer_uValue_str);
                                 else
-                                    pCurrentProcess->SetTryTalkTimer(real_bf800000);
+                                    pCurrentProcess->SetTryTalkTimer(-1.0f);
                                 pCurrentProcess->SetPCapLineFailed(true);
                             } else {
                                 bResult = true;
@@ -20512,7 +20502,6 @@ extern SettingT<GameSettingCollection> fHorseMaxUpwardPitch;
 extern SettingT<INISettingCollection> fPlayerMaxLookDown;
 extern SettingT<INISettingCollection> fPlayerMaxLookUp;
 
-extern const float real_42b40000;       // default max pitch, degrees
 extern float DEG_TO_RAD_Actor;             // degrees to radians
 extern float DEG_1_Actor;             // degrees to radians (runtime copy)
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -20593,7 +20582,7 @@ public:
     char pad308[0x418 - 0x308];
     TESRace* race;                   // 0x418
 
-    float GetMaxPitch() { return race ? race->maxPitch : real_42b40000; }
+    float GetMaxPitch() { return race ? race->maxPitch : 90.0f; }
     bool Actor_GetRider(RefPtr* furniture);
     void TESObjectREFR_SetAngleOnReferenceX(float pitch);
     void Actor_SetLooking(float pitch);
@@ -26315,7 +26304,6 @@ public:
     BSPathingLocation MakePathingLocation(const Actor* actor);
 };
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern const float real_7f7fffff; // Maximum pathing radius.
 
 class BSPathingAvoidNodeArray;
 class ActorMover {
@@ -26330,7 +26318,7 @@ void Actor::RequestFlight()
     if (!HasRequestedFlight()) {
         BSTSmartPointer<PathingRequestFlyTakeOff> request = PathingRequestFlyTakeOff::Create();
         request->hConditionSubject = GetHandle();
-        ActorMover::BuildRequest(this, request, BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this), real_7f7fffff, nullptr, false);
+        ActorMover::BuildRequest(this, request, BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this), FLT_MAX, nullptr, false);
         SetPathfindingGoal(request);
     }
 }
@@ -28558,7 +28546,6 @@ bool Actor::IsOnWaterTriangle() const {
 
 // @f4 0x140daf9c0  game/ai/Actor.cpp:21543
 namespace ns_Actor_IsOnInvalidTriangle {
-extern const float real_42800000;   // 64.0f
 
 struct BSPathingLocation;
 void BSPathingLocation_dtor(BSPathingLocation* location);
@@ -28640,7 +28627,7 @@ bool Actor::Actor_IsOnInvalidTriangle()
         if (pathingLocation.usTriangle == 0xffff)
         {
             FindTriangleForLocationFilter filter;
-            FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(this) & 0xef, 0.0f, real_42800000);
+            FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(this) & 0xef, 0.0f, 64.0f);
             BSPathingLocation newPathingLocation = BSPathingLocation_ctor_FindTriangleForLocationFilter(position, pathingLocation, filter);
             BSFastNavmeshTriLocation navmeshLocation;
             if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&newPathingLocation, filter) && BSPathingLocation_GetFastNavMeshTriLocation(&newPathingLocation, &navmeshLocation))
@@ -31589,7 +31576,6 @@ private:
     const char* data;
 };
 
-extern const float real_3dcccccd;
 
 namespace Movement
 {
@@ -31608,7 +31594,7 @@ struct MaxSpeeds
 
 struct TypeData
 {
-    TypeData() : name(), maxSpeeds(), minimumSpeed(0.0f), rotationSpeed(real_3dcccccd) {}
+    TypeData() : name(), maxSpeeds(), minimumSpeed(0.0f), rotationSpeed(0.1f) {}
 
     BSFixedString name;
     MaxSpeeds maxSpeeds;

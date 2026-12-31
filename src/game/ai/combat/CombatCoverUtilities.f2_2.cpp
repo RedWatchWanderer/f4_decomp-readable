@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include <cmath>
@@ -243,7 +244,6 @@ float CombatPathingGoalPolicyFindCover_GetHeuristic(const CombatPathingGoalPolic
 // @f4 0x141012930  game/ai/combat/CombatCoverUtilities.cpp:3204
 typedef int64_t code_t(...);
 
-extern float real_ff7fffff;
 
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint64_t, uint64_t);
 uint32_t CombatAnimation_Execute_Actor(int64_t a1, int32_t a2, uint32_t a3);
@@ -262,10 +262,10 @@ void CombatEnterCoverPathController_Fail(int64_t self,int64_t apPath)
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint64_t)&h10, (uint64_t)s18);
   l3 = s18[0];
   if (s18[0] != 0) {
-    if (real_ff7fffff == ((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance) {
+    if (-FLT_MAX == ((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance) {
       CombatCoverActorUtilities_ExitCoverLocation(l3);
     }
-    else if (real_ff7fffff == ((fields::CombatEnterCoverPathController *)self)->fCoverSprintDistanceMin) {
+    else if (-FLT_MAX == ((fields::CombatEnterCoverPathController *)self)->fCoverSprintDistanceMin) {
       animValue = 0.0f;
       CombatAnimation_Execute_Actor(l3, CombatAnimation::COVER_SPRINT_STOP, *(uint32_t *)&animValue);
     }
@@ -623,7 +623,7 @@ extern unsigned CombatCoverSearch_CalculateCoverRank(const CombatCoverSearch*, c
 extern void* BSTObjectArena_Reserve_CombatNavmeshSearchNode(void*);
 extern void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(void* self, void* apNode);
 extern float fCombatPathingPreferredAreaCostMult_uValue_str, fCombatCoverGoalHeuristicOutsideRangeMult_uValue_str, fCombatCoverGoalHeuristicOutsideRangePenalty_uValue_str, fCombatCoverGoalHeuristicCoverRankMult_uValue_str;
-extern const float real_7f7fffff, real_3f800000;
+extern const float real_7f7fffff;
 
 // src: RTTI identifies the FindCover tunnel search specialization.
 SearchNode* CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindCover(FindCoverTunnelSearch* search, SearchNode* arNode, const NiPoint3& arLocation,
@@ -642,7 +642,7 @@ SearchNode* CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindCover(Fi
     goalNode.position = arLocation;
     const NiPoint3 candidatePoint = goalNode.position;
     bool hasTraversal = arNode->location.hasTraversalFlag();
-    float scale = hasTraversal ? fCombatPathingPreferredAreaCostMult_uValue_str : real_3f800000;
+    float scale = hasTraversal ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
     float cost = 0;
     switch (goalNode.depth + 1)
     {
@@ -895,7 +895,7 @@ CombatAStarNode* CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPa
   goalNode.position = arLocation;
   const NiPoint3 candidatePoint = goalNode.position;
   float cost = (arNode.location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f) * GetGoalHeuristic(goalNode);
-  if (!(cost >= real_7f7fffff)) {
+  if (!(cost >= FLT_MAX)) {
     CombatAStarNode *parent = arNode.parent ? arNode.parent : &arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
@@ -1692,7 +1692,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_Com
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

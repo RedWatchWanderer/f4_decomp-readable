@@ -1,4 +1,5 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
@@ -21,7 +22,6 @@ extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   
 extern float AITimer_fTimer;
 extern float fCombatCoverWaitLookOffsetDistance_uValue_str;
 extern const float CombatPath_DEFAULT_RADIUS;
-extern const float real_ff7fffff;
 extern float fCombatCoverWaitReloadTimeThreshold_uValue_str;
 
 template <class T, class Manager>
@@ -290,7 +290,7 @@ void CombatBehaviorWaitBehindCover::Enter()
 				pAttacker = spattacker;
 			}
 		}
-		if (WaitTimer.fTargetTime <= real_ff7fffff)
+		if (WaitTimer.fTargetTime <= -FLT_MAX)
 		{
 			float fWaitTime = pContext->CalcCoverWaitTime();
 			WaitTimer.fStartTime = AITimer_fTimer;

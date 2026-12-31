@@ -3075,8 +3075,6 @@ public:
     Actor sink;       // 0x58
 };
 
-extern float real_3f800000;     // 1.0
-extern float real_bf800000;     // -1.0
 
 // Visitor over inventory items: reports each type-0x62 entry's count, negated when removing.
 struct CountVisitor
@@ -3091,7 +3089,7 @@ int CountVisitor::Actor_lambda_ca9b9bcf_operator_call(TESForm* apForm, uint32_t 
 {
     if (apForm && apForm->formType == 0x62 && auiValue)
     {
-        float sign = *adding ? real_3f800000 : real_bf800000;
+        float sign = *adding ? 1.0f : -1.0f;
         owner->sink.OnItemCount(1, apForm, (float)auiValue * sign);
     }
     return BSContainer::Continue;
@@ -3099,10 +3097,6 @@ int CountVisitor::Actor_lambda_ca9b9bcf_operator_call(TESForm* apForm, uint32_t 
 }   // namespace ns_Actor_lambda_ca9b9bcf_operator_call
 
 // @f4 0x140dce3e0  game/misc/ActorUtils.h:61
-extern "C" {
-    extern float real_3f800000;
-    extern float real_bf800000;
-}
 
 struct ActorUtils_lambda_a2a3701d_operator_call_Inner {
     uint8_t unk00[0x58];
@@ -3125,9 +3119,9 @@ extern "C" int32_t Actor_lambda_f97533fe_operator_call(ActorUtils_lambda_a2a3701
     if (target != nullptr && target->type == 0x62 && count != 0) {
         float scale;
         if (*self->flag != 0) {
-            scale = real_3f800000;
+            scale = 1.0f;
         } else {
-            scale = real_bf800000;
+            scale = -1.0f;
         }
         ActorUtils_lambda_a2a3701d_operator_call_Inner* inner = self->inner;
         void** vtable = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(inner) + 0x58);
@@ -15580,8 +15574,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_3c472706(Context* arFunc, Object2*
 
 // @f4 0x140dd9930  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_ca9b9bcf {
-extern float real_3f800000;
-extern float real_bf800000;
 
 struct Item
 {
@@ -15641,8 +15633,8 @@ void Owner::BGSTypedFormValuePair_ForEachPair_lambda_ca9b9bcf(EntryArray* apPair
     Entry* last = apPairs->end();
     if (it != last)
     {
-        float scaleA = real_3f800000;
-        float scaleB = real_bf800000;
+        float scaleA = 1.0f;
+        float scaleB = -1.0f;
         for (; it != last; ++it)
         {
         Item* item = it->item;

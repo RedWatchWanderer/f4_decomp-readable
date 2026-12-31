@@ -3502,7 +3502,6 @@ void ThunkFunc4<Instances::fl_display::Graphics, 0, const Value, Instances::fl_d
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_1 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_1)(void* self, void* result, unsigned long a0, double a1);
 extern int Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_1_at_8;
-extern double real_3ff0000000000000;
 
 namespace Scaleform {
 namespace GFx {
@@ -3572,7 +3571,7 @@ void ThunkFunc2<Instances::fl_display::Graphics, 1, const Value, unsigned long, 
     args.a0 = 0;
     if (argc > 0)
         argv[0].Convert2UInt32(args.a0);
-    args.a1 = real_3ff0000000000000;
+    args.a1 = 1.0;
     if (!vm.HandleException && argc > 1)
         argv[1].Convert2Number(args.a1);
     if (!vm.HandleException)

@@ -243,8 +243,6 @@ void bnet::AuthenticationFlow::DoSetError(void* result)
 }   // namespace ns_bnet_AuthenticationFlow_DoSetError
 
 // @f4 0x1426c0000
-extern float real_3f800000;
-extern float real_3f7d70a4;
 class Base {
 public:
     virtual void Unk00();
@@ -260,11 +258,11 @@ float bnet_AuthenticationFlow_GetProgress(char* part)
 {
     Base* owner = reinterpret_cast<Base*>(part - 0x120);
     if (owner->IsFull()) {
-        return real_3f800000;
+        return 1.0f;
     }
     float value = *reinterpret_cast<float*>(part + 0x54);
-    if (value > real_3f7d70a4) {
-        value = real_3f7d70a4;
+    if (value > 0.99f) {
+        value = 0.99f;
     }
     return value;
 }

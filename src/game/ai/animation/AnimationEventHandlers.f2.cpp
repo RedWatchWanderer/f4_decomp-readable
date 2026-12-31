@@ -138,7 +138,6 @@ extern BowZoomState* BSTSingletonSDMBase_pinstanceS_VATS;      // the zoom state
 extern BowZoomCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // the player camera (modding community: PlayerCamera singleton)
 extern PlayerCharacter* pPlayer_2;   // the player character (modding community: PlayerCharacter singleton)
 extern uint8_t appTimer;            // the object the zoom value is set on
-extern float real_3f800000;              // 1.0
 void BSTimer_SetGlobalTimeMultiplier(void* object, float value, uint32_t flags);         // sets the zoom value
 void Actor_HeavyBreath(Actor* actor, uint32_t value, uint32_t flags);      // an actor update (0x6B)
 void PlayerCharacter_RemovePlayerAction(PlayerCharacter* player, uint32_t value, uint32_t flags);  // a player update (8)
@@ -150,7 +149,7 @@ bool ExecuteHandler(BowZoomStopHandler* handler, Actor& arActor, const BSFixedSt
 {
     BowZoomState* state = BSTSingletonSDMBase_pinstanceS_VATS;
     if (!state->unk40 && state->unk84 == 0.0f) {
-        BSTimer_SetGlobalTimeMultiplier(&appTimer, real_3f800000, 0);
+        BSTimer_SetGlobalTimeMultiplier(&appTimer, 1.0f, 0);
     }
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5) {
         Actor_HeavyBreath(&arActor, DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND, 0);

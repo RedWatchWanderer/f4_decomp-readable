@@ -144,7 +144,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -230,10 +229,10 @@ SPECIALMenu::SPECIALMenu(const UIMessage&)
     BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "SPECIALMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kNoBorder, 0.0f);
     BSGFxObject::make_unique_ptr(filterHolder, *pUIMovie.pObject, "root1.Menu_mc");
-    filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(filterHolder.get());
     BSGFxObject::make_unique_ptr(pBackgroundBrackets_mc, *filterHolder, "Background_mc");
-    pBackgroundBrackets_mc->EnableShadedBackground(kBackgroundColor_HUD, real_3f800000);
+    pBackgroundBrackets_mc->EnableShadedBackground(kBackgroundColor_HUD, 1.0f);
     shaderFXObjects.push_back(pBackgroundBrackets_mc.get());
     SetUpButtonBar(*filterHolder, "ButtonHintBar_mc", kGameplayHUDColor);
     SendHUDMessage_PushHudMode(HUDMode::QSpecialMode());

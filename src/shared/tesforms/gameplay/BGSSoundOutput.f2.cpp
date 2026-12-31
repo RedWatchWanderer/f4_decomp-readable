@@ -218,8 +218,6 @@ float DynamicAttenuationCharacteristics::BGSSoundOutput_DynamicAttenuationCharac
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance
 
 // @f4 0x1404c0ac0  shared/tesforms/gameplay/BGSSoundOutput.cpp:89
-extern float real_40000000;
-extern float real_3f000000;
 
 namespace {
 struct DynamicAttenuationCharacteristicsDataType {
@@ -235,11 +233,11 @@ struct DynamicAttenuationCharacteristicsDataType {
 void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float afMin, float afMax,
                      unsigned char aucFadeIn, unsigned char aucFadeOut)
 {
-    float threshold = real_40000000;
+    float threshold = 2.0f;
     float value = afMax - afMin;
     if (value <= threshold)
         value = threshold;
-    value *= real_3f000000;
+    value *= 0.5f;
 
     DynamicAttenuationCharacteristicsDataType* data = &arNewData;
     data->fFadeInStart = afMin;

@@ -4232,7 +4232,6 @@ public:
 extern NiPointer<TESObjectREFR> TESDataHandler_spBarterContainer;
 extern TESBoundObject* pDefLootBag;
 extern BGSListForm* VendorKeywordLinkedRefFormList_pForm;
-extern float real_461c4000;
 
 class TESDataHandler
 {
@@ -4295,7 +4294,7 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateBarterContainer(TESObjectRE
             {
                 TESObjectREFR* pRef = pFaction->pVendorLocation->GetLocReference();
                 if (pFaction->pVendorLocation->GetLocCell())
-                    EnumReferencesCloseToRef(apVendor, real_461c4000, apVendor->kLocation, real_461c4000, FillBarterContainer, (__int64)apVendor);
+                    EnumReferencesCloseToRef(apVendor, 10000.0f, apVendor->kLocation, 10000.0f, FillBarterContainer, (__int64)apVendor);
                 else if (pRef)
                 {
                     float fRadius = (float)pFaction->uiVendorRadius;

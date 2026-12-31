@@ -4146,7 +4146,6 @@ uint64_t* TESScriptFunctions_Console_lambda_8a26fdde_operator_call(Owner* owner,
 // @f4 0x140534a10  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:3959
 namespace ns_TESScriptFunctions_Console_lambda_3b1c5883_operator_call {
 extern "C" {
-extern const float real_3f800000;
 extern unsigned char NiAVObject_RTTI_Type_Descriptor[];
 extern unsigned char NiPointLight_RTTI_Type_Descriptor[];
 extern unsigned char NiMatrix3_IDENTITY[];
@@ -4310,7 +4309,7 @@ __int64 TESScriptFunctions_Console_lambda_3b1c5883_operator_call(void* apObj, Vi
 			c.r = pl->colorRed;
 			c.g = pl->colorGreen;
 			c.b = pl->colorBlue;
-			c.a = real_3f800000;
+			c.a = 1.0f;
 			float radius = pl->intensity * pl->brightness;
 
 			if (MemoryManager_Instance_uiinitFence != 2)

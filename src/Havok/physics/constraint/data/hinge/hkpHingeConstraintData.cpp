@@ -178,7 +178,6 @@ int hkpHingeConstraintData_getType()
 
 // @f4 0x14192eca0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:115
 namespace ns_hkpHingeConstraintData_isValid {
-extern float real_3727c5ac;
 
 bool hkRotationf_isOrthonormal(void* target, float tolerance);
 
@@ -229,8 +228,8 @@ bool* hkpHingeConstraintData_isValid(Object* object, bool* result)
         return result;
     }
 
-    bool passed = hkRotationf_isOrthonormal(&object->check30, real_3727c5ac)
-               && hkRotationf_isOrthonormal(&object->check70, real_3727c5ac);
+    bool passed = hkRotationf_isOrthonormal(&object->check30, 0.00001f)
+               && hkRotationf_isOrthonormal(&object->check70, 0.00001f);
     *result = passed;
     return result;
 }
@@ -416,7 +415,6 @@ Object2* hkpHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Ob
 // @f4 0x14192edf0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:174
 namespace ns_hkpHingeConstraintData_setInertiaStabilizationFactor {
 // The clamp bound is the shared one-float constant at this address.
-extern float real_3f800000;
 
 // A local pointer to a volatile float keeps the parameter's spill/reload visible.
 // The volatile qualification lives in this typedef, outside the function body.
@@ -460,7 +458,7 @@ struct hkpHingeConstraintData
 // src: PC_PDB_2019 0x14192edf0
 int* hkpHingeConstraintData_setInertiaStabilizationFactor(hkpHingeConstraintData* object, int* result, float value)
 {
-    float one = real_3f800000;
+    float one = 1.0f;
     float zero = 0.0f;
     float tmp = value;
     volatile_float* source = &tmp;

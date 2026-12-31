@@ -6,7 +6,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x142576940  bsplatform/BSBethesdaPlatform.cpp:3625
-extern float real_42c80000;
 
 
 class BSCriticalSection
@@ -155,9 +154,9 @@ float BSBethesdaPlatform::GetRequestProgress(unsigned __int64 auiRequestId) cons
         BSAutoLock<BSCriticalSection> lock(const_cast<BSCriticalSection&>(AsyncRequestsCS));
         std::map<unsigned __int64, BSAsyncRequestBase*>::const_iterator it = AsyncRequests.find(auiRequestId);
         if (it != AsyncRequests.end() && it->second) {
-            fProgress = bnet_AsyncOperationProxy_GetProgress(&it->second->kProgress) * real_42c80000;
-            if (fProgress > real_42c80000)
-                fProgress = real_42c80000;
+            fProgress = bnet_AsyncOperationProxy_GetProgress(&it->second->kProgress) * 100.0f;
+            if (fProgress > 100.0f)
+                fProgress = 100.0f;
             else if (fProgress < 0.0f)
                 fProgress = 0.0f;
         }

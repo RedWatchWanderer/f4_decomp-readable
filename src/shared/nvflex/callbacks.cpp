@@ -134,58 +134,53 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_callbacks()
 // @f4 0x1429bd190  shared/nvflex/defaults.h:22
 namespace ns_init_NVFlex_default_collisionDistance_callbacks {
 extern float default_radius_callbacks;
-extern float real_3f000000;
 extern float default_collisionDistance_callbacks;
 
 void init_NVFlex_default_collisionDistance_callbacks()
 {
-	default_collisionDistance_callbacks = real_3f000000 * default_radius_callbacks;
+	default_collisionDistance_callbacks = 0.5f * default_radius_callbacks;
 }
 }   // namespace ns_init_NVFlex_default_collisionDistance_callbacks
 
 // @f4 0x1429bd1b0  shared/nvflex/defaults.h:37
 extern float fHk2BSScaleSC_callbacks;
-extern float real_c11cf5c3;
 extern float default_gravity_callbacks;
 
 void init_NVFlex_default_gravity_callbacks()
 {
-	default_gravity_callbacks = real_c11cf5c3 * fHk2BSScaleSC_callbacks;
+	default_gravity_callbacks = -9.81f * fHk2BSScaleSC_callbacks;
 }
 
 // @f4 0x1429bd1d0  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_callbacks {
 extern float fHk2BSScaleSC_callbacks;
-extern float real_42480000;
 extern float default_maxSpeed_callbacks;
 
 void init_NVFlex_default_maxSpeed_callbacks()
 {
-	default_maxSpeed_callbacks = real_42480000 * fHk2BSScaleSC_callbacks;
+	default_maxSpeed_callbacks = 50.0f * fHk2BSScaleSC_callbacks;
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_callbacks
 
 // @f4 0x1429bd1f0  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_callbacks {
 extern float fHk2BSScaleSC_callbacks;
-extern float real_3d4ccccd;
 extern float default_radius_callbacks;
 
 void init_NVFlex_default_radius_callbacks()
 {
-	default_radius_callbacks = real_3d4ccccd * fHk2BSScaleSC_callbacks;
+	default_radius_callbacks = 0.05f * fHk2BSScaleSC_callbacks;
 }
 }   // namespace ns_init_NVFlex_default_radius_callbacks
 
 // @f4 0x1429bd210  shared/nvflex/defaults.h:32
 namespace ns_init_NVFlex_default_sleepThreshold_callbacks {
 extern float default_radius_callbacks;
-extern float real_3e99999a;
 extern float default_sleepThreshold_callbacks;
 
 void init_NVFlex_default_sleepThreshold_callbacks()
 {
-	default_sleepThreshold_callbacks = real_3e99999a * default_radius_callbacks;
+	default_sleepThreshold_callbacks = 0.3f * default_radius_callbacks;
 }
 }   // namespace ns_init_NVFlex_default_sleepThreshold_callbacks
 

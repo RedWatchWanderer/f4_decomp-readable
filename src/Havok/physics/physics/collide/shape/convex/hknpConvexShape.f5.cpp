@@ -77,13 +77,12 @@ hknpConvexShape* hknpConvexShape::createFromCylinder(
     hkArray<hkVector4f> vertices;
     vertices.reserve(numVertices);
 
-    extern const hkReal real_40c90fdb; // Full turn in radians.
     const hkReal halfHeight = halfExtent(1);
     const int numSides = numVertices / 2;
     for (int side = 0; side < numSides; ++side) {
-        const hkReal x = hkMath::sin((static_cast<hkReal>(side) * real_40c90fdb) / numSides)
+        const hkReal x = hkMath::sin((static_cast<hkReal>(side) * 6.2831855f) / numSides)
             * (halfExtent(0) - radius);
-        const hkReal z = hkMath::cos((static_cast<hkReal>(side) * real_40c90fdb) / numSides)
+        const hkReal z = hkMath::cos((static_cast<hkReal>(side) * 6.2831855f) / numSides)
             * (halfExtent(2) - radius);
         vertices.expandByUnchecked(1)->set(x, radius - halfHeight, z);
         vertices.expandByUnchecked(1)->set(x, halfHeight - radius, z);

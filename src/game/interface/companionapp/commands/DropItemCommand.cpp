@@ -533,12 +533,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand()
 // @f4 0x142a75e50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DropItemCommand {
 extern float DEG_1_DropItemCommand;
-extern float real_41700000;
 extern float DEG_15_DropItemCommand;
 
 void init_DEG_15_DropItemCommand()
 {
-	DEG_15_DropItemCommand = real_41700000 * DEG_1_DropItemCommand;
+	DEG_15_DropItemCommand = 15.0f * DEG_1_DropItemCommand;
 }
 }   // namespace ns_init_DEG_15_DropItemCommand
 

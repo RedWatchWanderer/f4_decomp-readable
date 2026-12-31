@@ -2548,8 +2548,6 @@ struct TextFieldParam
     uint8_t flags;      // 0x0c
 };
 
-extern float real_3f59999a;
-extern float real_3f7d70a4;
 
 float Scaleform_Render_TextMeshProvider_calcHeightRatio(void* a, void* b, void* c);
 
@@ -2565,9 +2563,9 @@ public:
 bool TextMeshProvider::Scaleform_Render_TextMeshProvider_NeedsUpdate(void* m, void* m4, void* vp, TextFieldParam* param)
 {
     float value = Scaleform_Render_TextMeshProvider_calcHeightRatio(m, m4, vp);
-    float scale = real_3f59999a;
+    float scale = 0.85f;
     if (param->flags & 1)
-        scale = real_3f7d70a4;
+        scale = 0.99f;
     float lim = limit;
     bool result = false;
     if (lim * scale > value || value > lim / scale)
@@ -3593,7 +3591,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(uint64_t self, uint
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer
 
 // @f4 0x14246d350  Scaleform/render/render_glyphparam.h:130
-extern const double real_4030000000000000;
 
 struct ScaledValue
 {
@@ -3604,7 +3601,7 @@ struct ScaledValue
 // Stores the float argument scaled by a constant factor, rounded down.
 void Scaleform_Render_GlyphParam_SetFontSize(ScaledValue* self, float amount)
 {
-    self->value = (unsigned short)floor(amount * real_4030000000000000);
+    self->value = (unsigned short)floor(amount * 16.0);
 }
 
 // @f4 0x14246d3e0  Scaleform/render/Render_TextMeshProvider.cpp:456
@@ -5399,7 +5396,6 @@ TmpTextMeshLayer* Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshLayer(Object* o
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshLayer
 
 // @f4 0x142472210  Scaleform/render/Render_TextMeshProvider.cpp:1939
-extern float real_3f000000;
 
 struct Params
 {
@@ -5425,7 +5421,7 @@ float Scaleform_Render_TextMeshProvider_snapX(void* unused, Params* p)
 {
     float x = p->x;
     float y = p->y;
-    float f = floorf(y * p->a1 + x * p->a0 + p->a3 + real_3f000000);
+    float f = floorf(y * p->a1 + x * p->a0 + p->a3 + 0.5f);
     float u = y * p->b1 + x * p->b0;
     return f * p->c0 + (u + p->b3) * p->c1 + p->c3;
 }

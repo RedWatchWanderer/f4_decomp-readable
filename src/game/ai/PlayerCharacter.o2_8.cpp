@@ -1,5 +1,6 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_PlayerCharacter
+#include <float.h>
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
@@ -81,7 +82,6 @@ public:
 extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern "C" const float fHk2BSScaleSC_PlayerCharacter;
-extern "C" const float real_7f7fffff;
 
 class PlayerCharacter : public Actor {
 public:
@@ -103,7 +103,7 @@ bool PlayerCharacter::ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, fl
             if (bbelow) {
                 waterSystem->SetUnderwaterVariables(true, fHk2BSScaleSC_PlayerCharacter * afWaterHeight);
             } else {
-                waterSystem->SetUnderwaterVariables(false, real_7f7fffff);
+                waterSystem->SetUnderwaterVariables(false, FLT_MAX);
             }
             return bbelow;
         }

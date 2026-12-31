@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -2725,7 +2726,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 
 
-extern const float real_7f7fffff;
 extern const float CombatPath_DEFAULT_RADIUS;
 
 struct FindTriangleForLocationFilter
@@ -2839,7 +2839,7 @@ void CombatBehaviorFindValidLocationOnNavmesh::Enter()
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 	if (!spattacker.pPointer->IsAnimationDriven())
 	{
-		FindTriangleForLocationTraversableFilter filter(spattacker.pPointer->GetTraversalFlags(), real_7f7fffff, real_7f7fffff);
+		FindTriangleForLocationTraversableFilter filter(spattacker.pPointer->GetTraversalFlags(), FLT_MAX, FLT_MAX);
 		BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spattacker.pPointer);
 		if (location.ResolveToClosestNavmeshAndTriangle(filter))
 		{

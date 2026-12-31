@@ -482,7 +482,6 @@ struct LocalBSAutoWriteLock
     LocalBSReadWriteLock* lock;
 };
 
-extern const float real_bf800000;   // default value
 
 struct BSExtraData
 {
@@ -526,7 +525,7 @@ float Reference::GetExtraValue()
     BSExtraData* extra = extraList->GetByType(0x64);
     if (extra)
         return extra->value;
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_TESObjectREFR_GetRadioStation
 
@@ -997,7 +996,6 @@ extern "C" void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 extern "C" void* BaseExtraList_GetExtraData(void* slot, uint8_t flag);
 
 // The value used when the lookup finds nothing.  src: reasoned name
-extern "C" float real_bf800000;
 
 // A scoped spin lock: takes it on construction and releases it on destruction.
 // src: reasoned name
@@ -1029,7 +1027,7 @@ float TESObjectREFR::GetRadioMaxWeakSignalDistance()
 
     if (pextra != NULL)
         return *(float*)((char*)pextra + 0x20);
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_TESObjectREFR_GetRadioMaxWeakSignalDistance
 
@@ -1068,7 +1066,6 @@ bool TESObjectREFR::TESObjectREFR_GetBaseReceiverData()
 
 // @f4 0x14047d990  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:952
 namespace ns_TESObjectREFR_GetReceiverActive {
-extern const float real_3f800000;
 struct UnitRangeQuery {
   void *result;
   float minimum;
@@ -1081,7 +1078,7 @@ extern bool TESObjectREFR_GetCurrentReceiverData(void *owner, UnitRangeQuery *qu
 // unit-range query.
 bool QueryUnitRangeAcceptance(void *owner) {
   bool bactive = false;
-  UnitRangeQuery receiverData = {0, 0.0f, real_3f800000, true, false};
+  UnitRangeQuery receiverData = {0, 0.0f, 1.0f, true, false};
   if (TESObjectREFR_GetCurrentReceiverData(owner, &receiverData))
     bactive = receiverData.accepted;
   return bactive;
@@ -1094,7 +1091,6 @@ namespace ns_TESObjectREFR_GetReceiverFrequency {
 
 // src: PC_PDB_2019 0x14047dc50 (declaration types; members are read and written at byte offsets)
 
-extern float real_3f800000;
 bool TESObjectREFR_GetCurrentReceiverData(uint8_t*, uint8_t*);
 float RadioManager_QInvalidStation();
 
@@ -1105,7 +1101,7 @@ float TESObjectREFR_GetReceiverFrequency(uint8_t* self)
     float t1;
     bool currentReceiverData;
     fretval = RadioManager_QInvalidStation();
-    t1 = real_3f800000;
+    t1 = 1.0f;
     *(uint64_t*)(receiverData) = (uint64_t)0;
     *(uint8_t*)((uint8_t*)receiverData + 0x10) = (uint8_t)0x1; *(uint8_t*)(((uint8_t*)receiverData + 0x10) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)receiverData + 0x8) = 0.0f;
@@ -1458,7 +1454,6 @@ void TESObjectREFR::PlayWeaponFireSounds()
 
 // @f4 0x14047e560  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1252
 namespace ns_TESObjectREFR_GetHealth {
-extern const float real_42c80000;
 
 class ActorValueOwner {
 public:
@@ -1492,7 +1487,7 @@ float TESObjectREFR_GetHealth(TESForm* form) {
     TESForm* actor = form->formType == 0x41 ? form : 0;
     if (actor) {
         if ((actor->flags & 0x1e0000) == 0xe0000) {
-            return real_42c80000;
+            return 100.0f;
         }
         void* health = BSTSingletonImplicit_ActorValue_QInstance()->health;
         return actor->valueOwner.GetActorValue(health);
@@ -1623,7 +1618,6 @@ struct ExtraDataList
 
 extern TESBoundObject* pMapMarker;
 extern int      iMapMarkerRevealDistance_uValue_str;
-extern float    real_3a83126f;
 
 struct TESObjectREFR
 {
@@ -1656,9 +1650,9 @@ void TESObjectREFR::SetRadius(float afVal)
         float cellRadius = (float)pParent->cellRadiusValue;
         bool same;
         if (cellRadius > afVal)
-            same = !((cellRadius - afVal) >= real_3a83126f);
+            same = !((cellRadius - afVal) >= 0.001f);
         else
-            same = !((afVal - cellRadius) >= real_3a83126f);
+            same = !((afVal - cellRadius) >= 0.001f);
         if (!same)
             radius = afVal - cellRadius;
         break;
@@ -1670,9 +1664,9 @@ void TESObjectREFR::SetRadius(float afVal)
             float worldRadius = (float)iMapMarkerRevealDistance_uValue_str;
             bool same;
             if (worldRadius > afVal)
-                same = !((worldRadius - afVal) >= real_3a83126f);
+                same = !((worldRadius - afVal) >= 0.001f);
             else
-                same = !((afVal - worldRadius) >= real_3a83126f);
+                same = !((afVal - worldRadius) >= 0.001f);
             if (same)
                 radius = 0.0f;
         }
@@ -9521,12 +9515,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_ExtraDat
 // @f4 0x1429ce430  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectREFR_ExtraData {
 extern float DEG_1_TESObjectREFR_ExtraData;
-extern float real_41700000;
 extern float DEG_15_TESObjectREFR_ExtraData;
 
 void init_DEG_15_TESObjectREFR_ExtraData()
 {
-	DEG_15_TESObjectREFR_ExtraData = real_41700000 * DEG_1_TESObjectREFR_ExtraData;
+	DEG_15_TESObjectREFR_ExtraData = 15.0f * DEG_1_TESObjectREFR_ExtraData;
 }
 }   // namespace ns_init_DEG_15_TESObjectREFR_ExtraData
 

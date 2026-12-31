@@ -1789,13 +1789,10 @@ uint16_t* Scaleform_Render_GradientRamp_applyGammaDir_Color(uint16_t* dst, const
 
 // @f4 0x1423684d0  Scaleform/render/Render_Gradients.cpp:230
 // The input scale.  src: reasoned name
-extern "C" float real_437f0000;
 
 // The output scale.  src: reasoned name
-extern "C" float real_477fff00;
 
 // The rounding offset.  src: reasoned name
-extern "C" float real_3f000000;
 
 // Raises the base to the exponent.  src: CRT
 extern "C" float powf(float aBase, float aExponent);
@@ -1807,20 +1804,17 @@ extern "C" float floorf(float aValue);
 // src: reasoned name
 long long Scaleform_Render_GradientRamp_applyGammaDir_uchar(unsigned char a1, float gamma)
 {
-    float v = (float)a1 / real_437f0000;
+    float v = (float)a1 / 255.0f;
     float p = powf(v, gamma);
-    return (long long)floorf(p * real_477fff00 + real_3f000000);
+    return (long long)floorf(p * 65535.0f + 0.5f);
 }
 
 // @f4 0x142368510  Scaleform/render/Render_Gradients.cpp:235
 // The input scale.  src: reasoned name
-extern "C" float real_437f0000;
 
 // The output scale.  src: reasoned name
-extern "C" float real_477fff00;
 
 // The rounding offset.  src: reasoned name
-extern "C" float real_3f000000;
 
 // Raises the base to the exponent.  src: CRT
 extern "C" float powf(float aBase, float aExponent);
@@ -1832,9 +1826,9 @@ extern "C" float floorf(float aValue);
 // src: reasoned name
 long long Scaleform_Render_GradientRamp_applyGammaInv(unsigned short a1, float gamma)
 {
-    float v = (float)a1 / real_477fff00;
+    float v = (float)a1 / 65535.0f;
     float p = powf(v, gamma);
-    return (long long)floorf(p * real_437f0000 + real_3f000000);
+    return (long long)floorf(p * 255.0f + 0.5f);
 }
 
 // @f4 0x142368550  Scaleform/render/Render_Gradients.cpp:250

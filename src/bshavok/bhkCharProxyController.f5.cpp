@@ -944,7 +944,7 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
                     bUseInputVelocity = true;
                     if (!HasFlag(16)) {
                         tempSupportNormal = xmm_000000003f8000000000000000000000;
-                        fUp = real_3f800000;
+                        fUp = 1.0f;
                     }
                     bAddSideConstraint = false;
                 }

@@ -23,7 +23,6 @@ extern "C" {
     extern float fCombatOptimalMaxRangeOffsetMultMax_uValue_str;
     extern float fCombatOptimalMinRangeOffsetMin_uValue_str;
     extern float fCombatOptimalMaxRangeOffsetMin_uValue_str;
-    extern const float real_7f7fffff;
 
     void CombatAIFormulas_CalcActiveOptimalRanges(Actor* apActor, const NiPoint3& arTargetLocation, CombatRange& arOptimalRange);
     float CombatAIFormulas_CalcOffensiveMultOffset(Actor* apActor);
@@ -78,7 +77,7 @@ void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTarge
     }
     else
     {
-        inventoryMaxRange = real_7f7fffff;
+        inventoryMaxRange = FLT_MAX;
     }
     if (adjustedMaxRange >= inventoryMaxRange)
         adjustedMaxRange = inventoryMaxRange;

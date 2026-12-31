@@ -1781,12 +1781,11 @@ void* init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance(v
 // @f4 0x1429bd8c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_NVFlex {
 extern float DEG_1_NVFlex;
-extern float real_41700000;
 extern float DEG_15_NVFlex;
 
 void init_DEG_15_NVFlex()
 {
-	DEG_15_NVFlex = real_41700000 * DEG_1_NVFlex;
+	DEG_15_NVFlex = 15.0f * DEG_1_NVFlex;
 }
 }   // namespace ns_init_DEG_15_NVFlex
 
@@ -1872,59 +1871,54 @@ void init_NVFlex_debrisEvents()
 
 // @f4 0x1429bda20  shared/nvflex/defaults.h:22
 extern float default_radius_NVFlex;
-extern float real_3f000000;
 extern float default_collisionDistance_NVFlex;
 
 void init_NVFlex_default_collisionDistance()
 {
-	default_collisionDistance_NVFlex = real_3f000000 * default_radius_NVFlex;
+	default_collisionDistance_NVFlex = 0.5f * default_radius_NVFlex;
 }
 
 // @f4 0x1429bda40  shared/nvflex/defaults.h:37
 namespace ns_init_NVFlex_default_gravity {
 extern float fHk2BSScaleSC_NVFlex;
-extern float real_c11cf5c3;
 extern float default_gravity_NVFlex;
 
 void init_NVFlex_default_gravity()
 {
-	default_gravity_NVFlex = real_c11cf5c3 * fHk2BSScaleSC_NVFlex;
+	default_gravity_NVFlex = -9.81f * fHk2BSScaleSC_NVFlex;
 }
 }   // namespace ns_init_NVFlex_default_gravity
 
 // @f4 0x1429bda60  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed {
 extern float fHk2BSScaleSC_NVFlex;
-extern float real_42480000;
 extern float default_maxSpeed_NVFlex;
 
 void init_NVFlex_default_maxSpeed()
 {
-	default_maxSpeed_NVFlex = real_42480000 * fHk2BSScaleSC_NVFlex;
+	default_maxSpeed_NVFlex = 50.0f * fHk2BSScaleSC_NVFlex;
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed
 
 // @f4 0x1429bda80  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius {
 extern float fHk2BSScaleSC_NVFlex;
-extern float real_3d4ccccd;
 extern float default_radius_NVFlex;
 
 void init_NVFlex_default_radius()
 {
-	default_radius_NVFlex = real_3d4ccccd * fHk2BSScaleSC_NVFlex;
+	default_radius_NVFlex = 0.05f * fHk2BSScaleSC_NVFlex;
 }
 }   // namespace ns_init_NVFlex_default_radius
 
 // @f4 0x1429bdaa0  shared/nvflex/defaults.h:32
 namespace ns_init_NVFlex_default_sleepThreshold {
 extern float default_radius_NVFlex;
-extern float real_3e99999a;
 extern float default_sleepThreshold_NVFlex;
 
 void init_NVFlex_default_sleepThreshold()
 {
-	default_sleepThreshold_NVFlex = real_3e99999a * default_radius_NVFlex;
+	default_sleepThreshold_NVFlex = 0.3f * default_radius_NVFlex;
 }
 }   // namespace ns_init_NVFlex_default_sleepThreshold
 
@@ -1958,14 +1952,13 @@ void init_NVFlex_explosionEvents()
 
 // @f4 0x1429bdb10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_NVFlex {
-extern const float real_3f800000;
 extern float fHk2BSScaleSC_NVFlex;
 extern float fBS2HkScaleSC_NVFlex;
 
 // Static initializer: derives the scaled value from its base and divisor.
 void init_bhkConvert_fBS2HkScaleSC_NVFlex()
 {
-    fBS2HkScaleSC_NVFlex = real_3f800000 / fHk2BSScaleSC_NVFlex;
+    fBS2HkScaleSC_NVFlex = 1.0f / fHk2BSScaleSC_NVFlex;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NVFlex
 

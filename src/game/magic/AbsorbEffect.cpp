@@ -464,12 +464,11 @@ void ActiveEffect_SwitchAttachedRoot(AbsorbEffect* object)
 // @f4 0x142a93f80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AbsorbEffect {
 extern float DEG_1_AbsorbEffect;
-extern float real_41700000;
 extern float DEG_15_AbsorbEffect;
 
 void init_DEG_15_AbsorbEffect()
 {
-	DEG_15_AbsorbEffect = real_41700000 * DEG_1_AbsorbEffect;
+	DEG_15_AbsorbEffect = 15.0f * DEG_1_AbsorbEffect;
 }
 }   // namespace ns_init_DEG_15_AbsorbEffect
 

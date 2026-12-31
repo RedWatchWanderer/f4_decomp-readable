@@ -1031,12 +1031,11 @@ void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& arEulerAngles, float
 // @f4 0x142aaf6c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPlannerAgentDirectControl {
 extern float DEG_1_MovementPlannerAgentDirectControl;
-extern float real_41700000;
 extern float DEG_15_MovementPlannerAgentDirectControl;
 
 void init_DEG_15_MovementPlannerAgentDirectControl()
 {
-	DEG_15_MovementPlannerAgentDirectControl = real_41700000 * DEG_1_MovementPlannerAgentDirectControl;
+	DEG_15_MovementPlannerAgentDirectControl = 15.0f * DEG_1_MovementPlannerAgentDirectControl;
 }
 }   // namespace ns_init_DEG_15_MovementPlannerAgentDirectControl
 

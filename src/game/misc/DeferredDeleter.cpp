@@ -459,7 +459,6 @@ void DeferredDeleter_Add_MovieResource(void** arResource)
 namespace ns_DeferredDeleter_Update {
 // src: PC_PDB_2019 0x140d24480
 extern float fDDUpdateBudgetMS_uValue_str;       // per-frame deferred delete budget (ms)
-extern const float real_40000000; // 2.0f
 extern float BSPrecisionTimer_fFrequencyMS;       // timer ticks per ms
 
 class MemoryLevelManager
@@ -505,7 +504,7 @@ void Update()
 {
     float fBudget = fDDUpdateBudgetMS_uValue_str;
     if (BSTSingletonImplicit<MemoryLevelManager>::QInstance().bLowMemory)
-        fBudget *= real_40000000;
+        fBudget *= 2.0f;
     LocalDDQueueCollection* pCollection = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
     pCollection->DDQueueCollection_SendQueueUpdates();
     __int64 iStart = BSPrecisionTimer::GetTimer();

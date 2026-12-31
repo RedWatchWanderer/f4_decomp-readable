@@ -1362,12 +1362,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect()
 // @f4 0x142a95fe0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_GuideEffect {
 extern float DEG_1_GuideEffect;
-extern float real_41700000;
 extern float DEG_15_GuideEffect;
 
 void init_DEG_15_GuideEffect()
 {
-	DEG_15_GuideEffect = real_41700000 * DEG_1_GuideEffect;
+	DEG_15_GuideEffect = 15.0f * DEG_1_GuideEffect;
 }
 }   // namespace ns_init_DEG_15_GuideEffect
 

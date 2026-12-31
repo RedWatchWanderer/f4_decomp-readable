@@ -22,7 +22,6 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 // Scale from game units to Havok units.
 extern "C" const float fBS2HkScaleSC_Workshop;
 // Radius of the query triangle.
-extern "C" const float real_3c23d70a;
 // Collision filter info used by the ground query.
 extern "C" const unsigned int hknpBSCustomCollisionFilter_QueryFilterValueSC;
 
@@ -241,7 +240,7 @@ bool GroundTriangleTest::Workshop_lambda_e30d1162_operator_call(const NiPoint3& 
     triPoint3HK.m_quad.m128_f32[2] = arPoint2.z * fBS2HkScaleSC_Workshop;
     triPoint3HK.m_quad.m128_f32[3] = 0.0f;
 
-    hkRefPtr<hknpTriangleShape> spTriangle = hkRefNew<hknpTriangleShape>(hknpTriangleShape::createEmptyTriangleShape(real_3c23d70a));
+    hkRefPtr<hknpTriangleShape> spTriangle = hkRefNew<hknpTriangleShape>(hknpTriangleShape::createEmptyTriangleShape(0.01f));
     spTriangle->setVertices(triPoint1HK, triPoint2HK, triPoint3HK);
 
     Workshop::GroundIntersectCollector intersectCollector(*pPhysicsWorld, pIgnore);

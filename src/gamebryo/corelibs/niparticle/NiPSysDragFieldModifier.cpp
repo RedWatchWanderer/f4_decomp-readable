@@ -414,7 +414,6 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::NiPSysDragFieldModifier_ctor()
 // @f4 0x141c6ead0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:141
 namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist {
 // The unit scalar used by the clamp.  src: reasoned name
-extern "C" const float real_3f800000;
 
 // The fill vector used when the weight reaches one.  src: reasoned name
 extern "C" const float NiPoint3_ZERO;
@@ -472,7 +471,7 @@ void Effect_FadeParticles(Effect* self, float fTime, ParticleArray* pkData)
     if (i >= pkData->count)
         return;
 
-    const float limit = real_3f800000;
+    const float limit = 1.0f;
 
     do {
         Particle* pkCurrentParticle = &pkData->particles[i];

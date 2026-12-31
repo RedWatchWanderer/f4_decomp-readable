@@ -620,7 +620,6 @@ bool ScrapPointerArray::BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialRe
 // @f4 0x140c57e80  game/magic/CloakEffect.cpp:80
 void ActiveEffect_EnableAudioVisuals(char*, uint32_t);
 void ActiveEffect_Adjust(char*, float, uint32_t);
-extern float real_3f800000;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
@@ -631,7 +630,7 @@ void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
         if (value2 != value1) {
             ActiveEffect_EnableAudioVisuals(apEffect, 0);
         }
-        float value5 = real_3f800000;
+        float value5 = 1.0f;
         ActiveEffect_Adjust(apEffect, value5, 0);
     }
 }
@@ -704,12 +703,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect()
 // @f4 0x142a94950  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CloakEffect {
 extern float DEG_1_CloakEffect;
-extern float real_41700000;
 extern float DEG_15_CloakEffect;
 
 void init_DEG_15_CloakEffect()
 {
-	DEG_15_CloakEffect = real_41700000 * DEG_1_CloakEffect;
+	DEG_15_CloakEffect = 15.0f * DEG_1_CloakEffect;
 }
 }   // namespace ns_init_DEG_15_CloakEffect
 

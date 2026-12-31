@@ -3,9 +3,6 @@
 
 // @f4 0x140a22b10  game/interface/hud/HUDComponentBase.cpp:85
 extern float appTimer_fRealTimeDelta;
-extern float real_3f800000;
-extern float real_bf800000;
-extern float real_42c80000;
 
 struct HUDComponentBase
 {
@@ -40,10 +37,10 @@ void HUDComponentBase_UpdateDisplayObject(HUDComponentBase* object)
         Solver displayUpdater;
         float base = appTimer_fRealTimeDelta * object->fFadePerSecond;
         bool bFadingIn = (state == 2);
-        float signedValue = (bFadingIn ? real_3f800000 : real_bf800000) * base;
+        float signedValue = (bFadingIn ? 1.0f : -1.0f) * base;
         BSGFxDisplayObjectScopedUpdate_ctor(&displayUpdater, object);
         float result = BSGFxDisplayObjectScopedUpdate_ModifyAlpha(&displayUpdater, signedValue);
-        if (signedValue > 0.0f ? result == real_42c80000 : result == 0.0f)
+        if (signedValue > 0.0f ? result == 100.0f : result == 0.0f)
             object->eFadeState = bFadingIn ? 0 : 1;
         BSGFxDisplayObjectScopedUpdate_dtor(&displayUpdater);
     }

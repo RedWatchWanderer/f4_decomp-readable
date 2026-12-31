@@ -15645,7 +15645,6 @@ Item* std_Allocate_lambda_f84b8c60(size_t _Count)
 namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
-extern "C" float real_bf800000;
 
 extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, uint32_t* _V0)
 {
@@ -15662,7 +15661,7 @@ extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, uint
             reinterpret_cast<void(*)(void*, void*, float)>(vtable2[9])(
                 reinterpret_cast<uint8_t*>(obj) + 0x58,
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr2) + 0x410),
-                real_bf800000);
+                -1.0f);
         }
     }
     return BSContainer::Continue;

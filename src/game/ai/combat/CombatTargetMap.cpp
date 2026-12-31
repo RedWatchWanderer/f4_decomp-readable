@@ -711,7 +711,6 @@ namespace ns_CombatTargetLocationSearch_CalculateActorSize {
 
 extern float fCombatTargetLocationRadiusSizeMult_uValue_str;
 extern float fCombatTargetLocationWidthSizeMult_uValue_str;
-extern const float real_40000000;
 
 struct Object;
 float Actor_GetRadius(Object* object);
@@ -720,7 +719,7 @@ float Actor_GetWidth(Object* object);
 float CombatTargetLocationSearch_CalculateActorSize(Object* apActor)
 {
     float firstScale = fCombatTargetLocationRadiusSizeMult_uValue_str;
-    float fradiusSize = Actor_GetRadius(apActor) * real_40000000 * firstScale;
+    float fradiusSize = Actor_GetRadius(apActor) * 2.0f * firstScale;
     float secondScale = fCombatTargetLocationWidthSizeMult_uValue_str;
     float fwidthSize = Actor_GetWidth(apActor) * secondScale;
     return fradiusSize > fwidthSize ? fradiusSize : fwidthSize;
@@ -9778,7 +9777,6 @@ namespace ns_CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap {
 extern "C" float GetAngleDelta_BGSProcedureActivate(float f0, float a, float b);
 
 // The 0.5f scale.  src: literal
-extern "C" float real_3f000000;
 
 // The interpolation object.  src: reasoned name
 struct CombatTargetLocationAngle {
@@ -9797,7 +9795,7 @@ inline float Abs(float value)
 bool CombatTargetLocationAngle::CheckAngle(float afAngle, float afAngleMult)
 {
     float v = GetAngleDelta_BGSProcedureActivate(fAngle, afAngle, afAngleMult);
-    float t = afAngleMult * fWidth * real_3f000000;
+    float t = afAngleMult * fWidth * 0.5f;
     return t > Abs(v);
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap

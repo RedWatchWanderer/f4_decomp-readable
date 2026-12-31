@@ -1000,12 +1000,11 @@ void init_IMovementSetCorrectionData_TypeString()
 // @f4 0x142b3a340  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerAgentFixedDelta {
 extern float DEG_1_MovementTweenerAgentFixedDelta;
-extern float real_41700000;
 extern float DEG_15_MovementTweenerAgentFixedDelta;
 
 void init_DEG_15_MovementTweenerAgentFixedDelta()
 {
-	DEG_15_MovementTweenerAgentFixedDelta = real_41700000 * DEG_1_MovementTweenerAgentFixedDelta;
+	DEG_15_MovementTweenerAgentFixedDelta = 15.0f * DEG_1_MovementTweenerAgentFixedDelta;
 }
 }   // namespace ns_init_DEG_15_MovementTweenerAgentFixedDelta
 

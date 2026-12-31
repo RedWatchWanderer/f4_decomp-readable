@@ -1079,9 +1079,6 @@ void BShkNonTransformController_FindTarget(BShkNonTransformController* apThis, C
 }   // namespace ns_BShkNonTransformController_FindTarget_ConstructionInfo
 
 // @f4 0x140667720  shared/facegen/BSFaceGenAnimationData.h:162
-extern "C" {
-    extern float real_bf800000;
-}
 
 struct TargetStruct
 {
@@ -1096,7 +1093,7 @@ extern "C" float BSFaceGenAnimationData_GetMorphValue(TargetStruct* self, uint32
         return self->data[auiMorph];
     }
 
-    return real_bf800000;
+    return -1.0f;
 }
 
 // @f4 0x140667740  bscore/BSTScatterTable.h:236

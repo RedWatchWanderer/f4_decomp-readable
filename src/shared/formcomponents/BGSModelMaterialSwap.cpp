@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/BGSModelMaterialSwap in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -173,7 +174,6 @@ bool BGSModelMaterialSwap_HasMaterialSwap(void* apForm)
 
 // @f4 0x140053080  shared/formcomponents/BGSModelMaterialSwap.cpp:529
 namespace ns_BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap {
-extern float real_7f7fffff;
 
 class BGSMaterialSwap;
 class BGSModelMaterialSwap;
@@ -288,7 +288,7 @@ void BGSModelMaterialSwap::SwapMaterials(
     if (!ap3D)
         return;
 
-    float fOverrideColorRemap = real_7f7fffff;
+    float fOverrideColorRemap = FLT_MAX;
     float fbaseColorRemappingIndex = apBaseSwap ? apBaseSwap->fColorRemappingIndex : fOverrideColorRemap;
 
     if (apInstData)

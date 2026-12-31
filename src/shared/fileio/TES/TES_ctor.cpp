@@ -222,7 +222,6 @@ extern void (*BSRangeNode_pVisibilityChangedCB)(NiNode*, bool);
 extern bool bhkWorld_bAddBipedWhenKeyframed;
 extern float bhkWorld_fDebrisMaxVelocity, bhkWorld_fDebrisMinExtent, bhkWorld_fMaxPickTime, bhkWorld_fMaxPickTimeVATS;
 extern float bhkCharacterController_fMoveLimitMass, bhkCharacterController_fMultipleStepSpeedSquared, bhkCharacterController_fMinHurtfulMass;
-extern const float real_bf800000;
 
 extern float BSFadeNode_pfFadeOutMultiplierA_6, BSFadeNode_pfFadeOutMultiplierA_7, BSFadeNode_fFadeInAlphaThreshold, BSFadeNode_fFadeOutAlphaThreshold, BSFadeNode_fFadeInTime, BSFadeNode_fFadeOutTime,
     BSFadeNode_fDistanceMultiplier;
@@ -299,7 +298,7 @@ TES::TES(
     bhkCharacterController_fMinHurtfulMass = fPhysicsDamage1Mass.uValue.f;
     InitFadeOutMultipliers();
     BSFadeNode_pfFadeOutMultiplierA_6 = 0.f;
-    BSFadeNode_pfFadeOutMultiplierA_7 = real_bf800000;
+    BSFadeNode_pfFadeOutMultiplierA_7 = -1.0f;
     bhkNPCollisionObjectBase_pTransChangeFunc = &TESObjectREFR_TransChangeCallback;
     BSFadeNode_fFadeOutAlphaThreshold = fFadeOutThreshold.uValue.f;
     BSFadeNode_fFadeInAlphaThreshold = fFadeInThreshold.uValue.f;

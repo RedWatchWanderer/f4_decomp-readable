@@ -534,51 +534,45 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
 }
 
 // @f4 0x141fbfee0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1325
-extern float real_3e800000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion16()
 {
-    return real_3e800000;
+    return 0.25f;
 }
 
 // @f4 0x141fbfef0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1331
-extern float real_3d000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion24()
 {
-    return real_3d000000;
+    return 0.03125f;
 }
 
 // @f4 0x141fbff00  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1337
-extern float real_3c000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32()
 {
-    return real_3c000000;
+    return 0.0078125f;
 }
 
 // @f4 0x141fbff10  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1343
-extern float real_3a800000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion40()
 {
-    return real_3a800000;
+    return 0.0009765625f;
 }
 
 // @f4 0x141fbff20  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1349
-extern float real_39000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48()
 {
-    return real_39000000;
+    return 0.00012207031f;
 }
 
 // @f4 0x141fbff30  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1355
-extern float real_34800000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion128()
 {
-    return real_34800000;
+    return 2.3841858e-7f;
 }
 
 // @f4 0x141fbff40  Havok/common/base/math/vector/sse/hkssevector4comparison.inl:162

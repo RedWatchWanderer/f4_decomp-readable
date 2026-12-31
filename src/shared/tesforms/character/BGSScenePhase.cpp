@@ -2265,12 +2265,11 @@ void* init_ScenePhaseInternal_AllQuestStageDataMap(void) {
 // @f4 0x1429d54e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSScenePhase {
 extern float DEG_1_BGSScenePhase;
-extern float real_41700000;
 extern float DEG_15_BGSScenePhase;
 
 void init_DEG_15_BGSScenePhase()
 {
-	DEG_15_BGSScenePhase = real_41700000 * DEG_1_BGSScenePhase;
+	DEG_15_BGSScenePhase = 15.0f * DEG_1_BGSScenePhase;
 }
 }   // namespace ns_init_DEG_15_BGSScenePhase
 

@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
@@ -15,7 +16,6 @@
 // @f4 0x142552c30  bspathfinding/MovementHandlerAgentStandard.cpp:714
 namespace ns_MovementHandlerAgentStandard_UpdateCurrentState {
 extern char IMovementSelectIdle_TypeString;
-extern const float real_7f7fffff;
 extern const float real_40a00000;
 
 
@@ -190,7 +190,7 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
     float distanceNeededToAdjustSpeed = 0.0f;
     float unusedTimeToStop = 0.0f;
     float fTargetSpeed = aMaxSpeedOnPathC;
-    float fMinDistance = real_7f7fffff;
+    float fMinDistance = FLT_MAX;
     bool bSpeedOverride = true;
     if (rData.bForcedSpeed)
     {
@@ -623,13 +623,12 @@ struct MoveParams { char pad[0x10]; float speed; };
 namespace MovementUtils {
 bool ComputeSpeedForDistanceAndTargetSpeed(float, float, float, float, float, float&, float&, bool);
 }
-extern float real_40a00000;
 
 bool ShouldReduceSpeedForRemainingDistanceToGoal(float aGoalSpeedC, float dist, float aTimeDeltaC, bool abSoftGoalRadius, MoveParams* arInOutVector, float aAccelAndDeceleration)
 {
-    if (!(dist > 0.0f) && !(aGoalSpeedC >= real_40a00000))
+    if (!(dist > 0.0f) && !(aGoalSpeedC >= 5.0f))
         return true;
-    float minSpeed = real_40a00000;
+    float minSpeed = 5.0f;
     if (!abSoftGoalRadius && aGoalSpeedC < minSpeed)
         aGoalSpeedC = minSpeed;
     float ftimeToReachTarget = 0.0f;

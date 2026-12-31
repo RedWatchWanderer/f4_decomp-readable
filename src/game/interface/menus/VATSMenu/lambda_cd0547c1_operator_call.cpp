@@ -317,7 +317,6 @@ public:
 };
 
 extern SettingT<INISettingCollection> fVATSPotentialTargetRaycastDist;
-extern const float real_3dcccccd; // 0.1f
 
 // src: PDB 1.10.155 (struct VATSMenuPrivate::PotentialVATSTarget: its members in their order and
 // the size 0x20)
@@ -365,7 +364,7 @@ BSContainer::ForEachResult lambda_cd0547c1bc9745af8465ac55c6ce5a3b::operator()(V
  }
  else
  {
- arTarget.bVisible = (float)uiTotalPixels > (float)uiVisiblePixels * real_3dcccccd ;
+ arTarget.bVisible = (float)uiTotalPixels > (float)uiVisiblePixels * 0.1f ;
  }
  }
  }

@@ -208,7 +208,6 @@ void Owner::bnet_AsyncOperationProxy_Cancel()
 
 // @f4 0x1425ade90
 namespace ns_bnet_AsyncOperationProxy_GetProgress {
-extern const float real_3f800000;
 extern "C" void bnet_impl_Mutex_unlock(void* apLock);
 
 struct CallbackObj
@@ -248,7 +247,7 @@ float CallbackHolder::bnet_AsyncOperationProxy_GetProgress()
         if (kLocked.pCallback)
             return kLocked.pCallback->VFunc08();
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_bnet_AsyncOperationProxy_GetProgress
 

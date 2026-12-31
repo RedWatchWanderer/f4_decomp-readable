@@ -332,12 +332,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DamageEffect()
 
 // @f4 0x142a95160  bscore/bscoremath.h:47
 extern float DEG_1_DamageEffect;
-extern float real_41700000;
 extern float DEG_15_DamageEffect;
 
 void init_DEG_15_DamageEffect()
 {
-	DEG_15_DamageEffect = real_41700000 * DEG_1_DamageEffect;
+	DEG_15_DamageEffect = 15.0f * DEG_1_DamageEffect;
 }
 
 // @f4 0x142a95180  bscore/bscoremath.h:44

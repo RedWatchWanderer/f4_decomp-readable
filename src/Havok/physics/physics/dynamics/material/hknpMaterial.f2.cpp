@@ -7,7 +7,6 @@
 
 // @f4 0x1414b09c0  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:51
 namespace ns_hknpMaterial_synchronizeFlags {
-extern float real_7f7fffee;
 
 class hknpMaterial {
 public:
@@ -54,7 +53,7 @@ void hknpMaterial::synchronizeFlags()
         mask = bit;
     if (m_triggerType != zero)
         mask |= 1u << 21;
-    if (real_7f7fffee == m_maxContactImpulse ? false : true)
+    if (3.40282e+38f == m_maxContactImpulse ? false : true)
         mask |= 1u << 22;
     if (m_massChangerCategory == 2 || (m_flags & 0x800000) != 0)
         mask |= 1u << 23;

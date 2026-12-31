@@ -15,8 +15,6 @@
 
 // @f4 0x1425581f0  bspathfinding/BSPathingNodeGenerator.cpp:717
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment {
-extern float real_358637bd;  // smallest length that is unitized
-extern float real_3f800000;  // 1.0f
 // INI setting "fMaxDistanceFromNavmeshMult:Pathfinding" (default 0.25; object not bound in the symbol map)
 extern SettingT<INISettingCollection> fMaxDistanceFromNavmeshMultSC;
 
@@ -36,8 +34,8 @@ public:
     void Unitize()  // same body as the game's out-of-line NiPoint3::Unitize (0x1400269b0)
     {
         float fLength = Length();
-        if (fLength > real_358637bd) {
-            float fInv = real_3f800000 / fLength;
+        if (fLength > 0.000001f) {
+            float fInv = 1.0f / fLength;
             x *= fInv; y *= fInv; z *= fInv;
         } else {
             x = 0.0f; y = 0.0f; z = 0.0f;

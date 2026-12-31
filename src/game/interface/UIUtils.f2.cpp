@@ -39,7 +39,6 @@ public:
     PlayerCharacter* m_pObject;
 };
 extern NiPointer<PlayerCharacter> pPlayer;
-extern const float real_3c23d70a;
 namespace UIUtils
 {
     float GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectInfo, float aElapsedTime);
@@ -64,7 +63,7 @@ float UIUtils::GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectIn
             && duration > 0.0f && !((static_cast<unsigned char>(apEffectInfo->pEffectSetting->iFlags >> 1) & 1u) != 0);   // flag bit 1 clear
         if (apEffectInfo->pEffectSetting->eArchetype == EffectArchetypes::STIMPAK)
         {
-            fResult = magnitude / duration * real_3c23d70a;
+            fResult = magnitude / duration * 0.01f;
         }
         else
         {

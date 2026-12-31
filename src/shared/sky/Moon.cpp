@@ -764,7 +764,6 @@ void* Sky_GetStars(UnkObject* self) {
 // @f4 0x140648a50  shared/sky/Sky.h:706
 namespace ns_Sky_GetSunriseBegin {
 extern "C" float Sky_GetSunriseBegin_fcache;
-extern "C" const float real_3e2aaaab;
 
 struct Sky {
     uint8_t unk00[0x40];
@@ -779,7 +778,7 @@ extern "C" float Sky_GetSunriseBegin(Sky* self)
         uint8_t* p = self->pCurrentClimate;
         if (p != nullptr) {
             int32_t v = p[0x80];
-            Sky_GetSunriseBegin_fcache = static_cast<float>(v) * real_3e2aaaab;
+            Sky_GetSunriseBegin_fcache = static_cast<float>(v) * 0.16666667f;
             self->uiFlags &= 0xFFFFFDFF;
         }
     }
@@ -851,7 +850,6 @@ float Sky_GetSunsetBegin(SettingsOwner* owner)
 
 // @f4 0x140648b40  shared/sky/Sky.h:748
 namespace ns_Sky_GetSunsetEnd {
-extern float real_3e2aaaab;
 extern float Sky_GetSunsetEnd_fcache;
 
 // src: RTTI
@@ -868,7 +866,7 @@ float Sky_GetSunsetEnd(ActorState* state)
     if ((state->flags & 0x1000) != 0 && state->unk40 != 0)
     {
         uint8_t value = state->unk40[0x83];
-        Sky_GetSunsetEnd_fcache = (float)(int)value * real_3e2aaaab;
+        Sky_GetSunsetEnd_fcache = (float)(int)value * 0.16666667f;
         state->flags &= 0xffffefff;
     }
     return Sky_GetSunsetEnd_fcache;

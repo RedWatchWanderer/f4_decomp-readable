@@ -614,12 +614,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDComponentBase()
 // @f4 0x142a78ee0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDComponentBase {
 extern float DEG_1_HUDComponentBase;
-extern float real_41700000;
 extern float DEG_15_HUDComponentBase;
 
 void init_DEG_15_HUDComponentBase()
 {
-	DEG_15_HUDComponentBase = real_41700000 * DEG_1_HUDComponentBase;
+	DEG_15_HUDComponentBase = 15.0f * DEG_1_HUDComponentBase;
 }
 }   // namespace ns_init_DEG_15_HUDComponentBase
 

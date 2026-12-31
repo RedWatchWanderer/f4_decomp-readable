@@ -66,8 +66,6 @@ struct AimTargetFilter
     unsigned int operator()(TESObjectREFR* arRef);
 };
 
-extern const float real_40490fdb;   // PI
-extern const float real_c0490fdb;   // -PI
 extern float fAIAimBlockedToleranceDegrees_uValue_str;         // degrees of the aim tolerance
 extern float TWOPI_BGSProcedureUseWeapon;         // TWOPI
 extern float DEG_TO_RAD_BGSProcedureUseWeapon;         // DEG_TO_RAD
@@ -106,12 +104,12 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
             {
                 if (angleDelta < 0.0f)
                 {
-                    if (angleDelta > real_c0490fdb)
+                    if (angleDelta > -3.1415927f)
                         angleDelta = -angleDelta;
                     else
                         angleDelta += TWOPI_BGSProcedureUseWeapon;
                 }
-                else if (angleDelta > real_40490fdb)
+                else if (angleDelta > 3.1415927f)
                 {
                     angleDelta = TWOPI_BGSProcedureUseWeapon - angleDelta;
                 }

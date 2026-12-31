@@ -11,7 +11,6 @@ class hknpBSWorld;
 extern bool bNVFlexEnable_uValue_str;
 extern bool NVFlex_disabled;
 extern char NVFlex_critSec;
-extern float real_3d2aaaab;
 extern float BSTimer_fGlobalTimeMultiplier;
 extern float NVFlex_lastGlobalTimeMultiplier;
 extern float NVFlex_frameDt;
@@ -50,8 +49,8 @@ namespace NVFlex
             EnterCriticalSection(&NVFlex_critSec);
             {
             Timer<timer::CPU> t("NVFlex::BeginFrame");
-            if (dt > real_3d2aaaab)
-                dt = real_3d2aaaab;
+            if (dt > 0.041666668f)
+                dt = 0.041666668f;
             NVFlex_frameDt = dt;
             NVFlex_smoothReset = true;
             if (NVFlex_lastGlobalTimeMultiplier == BSTimer_fGlobalTimeMultiplier)

@@ -370,7 +370,6 @@ void MovementAgentActorState_UpdateLargeDelta(MovementAgentActorState*)
 
 // @f4 0x142502b70  bspathfinding/MovementAgentActorState.cpp:195
 namespace ns_MovementAgentActorState_SetFaceTarget {
-extern const float real_3f800000;  // a float constant
 extern const float DefaultRotationSpeedMultS_z_MovementAgentActorState;  // a float setting
 
 struct MovementAgentActorState {
@@ -382,7 +381,7 @@ struct MovementAgentActorState {
 // virtual function with the context it is given, DefaultRotationSpeedMultS_z_MovementAgentActorState and real_3f800000.
 void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void* arNewFaceTargetC)
 {
-    object->SetFaceTarget(arNewFaceTargetC, DefaultRotationSpeedMultS_z_MovementAgentActorState, real_3f800000);
+    object->SetFaceTarget(arNewFaceTargetC, DefaultRotationSpeedMultS_z_MovementAgentActorState, 1.0f);
 }
 }   // namespace ns_MovementAgentActorState_SetFaceTarget
 
@@ -957,12 +956,11 @@ void InitializeIMovementSetStateFixedString()
 
 // @f4 0x142b3aad0  bscore/bscoremath.h:47
 extern float DEG_1_MovementAgentActorState;
-extern float real_41700000;
 extern float DEG_15_MovementAgentActorState;
 
 void init_DEG_15_MovementAgentActorState()
 {
-	DEG_15_MovementAgentActorState = real_41700000 * DEG_1_MovementAgentActorState;
+	DEG_15_MovementAgentActorState = 15.0f * DEG_1_MovementAgentActorState;
 }
 
 // @f4 0x142b3aaf0  bscore/bscoremath.h:44

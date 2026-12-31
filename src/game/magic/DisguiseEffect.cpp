@@ -1065,12 +1065,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect()
 // @f4 0x142a958a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DisguiseEffect {
 extern float DEG_1_DisguiseEffect;
-extern float real_41700000;
 extern float DEG_15_DisguiseEffect;
 
 void init_DEG_15_DisguiseEffect()
 {
-	DEG_15_DisguiseEffect = real_41700000 * DEG_1_DisguiseEffect;
+	DEG_15_DisguiseEffect = 15.0f * DEG_1_DisguiseEffect;
 }
 }   // namespace ns_init_DEG_15_DisguiseEffect
 

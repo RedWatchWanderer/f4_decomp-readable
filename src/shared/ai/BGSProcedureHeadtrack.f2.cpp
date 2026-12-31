@@ -4,9 +4,7 @@
 #include <math.h>
 
 // @f4 0x1400119b0  bscore/bscoremath.inl:203
-extern float real_c0490fdb;
 extern float TWOPI_BGSProcedureHeadtrack;
-extern float real_40490fdb;
 float GetAngleDelta_BGSProcedureHeadtrack(float afStartAngle, float afTargetAngle, float* afOutDir) {
     float x = afTargetAngle - afStartAngle;
     *afOutDir = 0.0f;
@@ -14,13 +12,13 @@ float GetAngleDelta_BGSProcedureHeadtrack(float afStartAngle, float afTargetAngl
         return x;
     *afOutDir = 1.0f;
     if (x < 0.0f) {
-        if (x > real_c0490fdb) {
+        if (x > -3.1415927f) {
             *afOutDir = -1.0f;
             return -x;
         }
         return x + 6.2831854820251465f;
     }
-    if (x > real_40490fdb) {
+    if (x > 3.1415927f) {
         float r = TWOPI_BGSProcedureHeadtrack - x;
         *afOutDir = -1.0f;
         return r;

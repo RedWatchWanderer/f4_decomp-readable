@@ -2068,13 +2068,11 @@ void* Scaleform_GFx_SwfShapeDecoder_ctor(Scaleform::GFx::SwfShapeDecoder* apThis
                     const unsigned char* apData, float aScale);
 Scaleform::Render::PathEdgeType Scaleform_GFx_SwfShapeDecoder_ReadEdge(Scaleform::GFx::SwfShapeDecoder* apThis, Scaleform::GFx::Edge* apEdge);
 
-extern const float real_3d4ccccd;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x14231c1f0
 Scaleform::Render::PathEdgeType Scaleform::GFx::ShapeDataBase::ReadEdge(Scaleform::Render::ShapePosInfo* pos, float* coord) const
 {
-    const float scale = (Flags & 2) ? real_3d4ccccd : real_3f800000;
+    const float scale = (Flags & 2) ? 0.05f : 1.0f;
     Scaleform::GFx::SwfShapeDecoder decoder;
     Scaleform_GFx_SwfShapeDecoder_ctor(&decoder, pos, Paths, scale);
     Scaleform::GFx::Edge edge;
@@ -2630,8 +2628,6 @@ public:
 } // namespace Scaleform
 
 extern "C" {
-extern const float real_3d4ccccd;
-extern const float real_3f800000;
 void* Scaleform_GFx_SwfShapeDecoder_ctor(void* decoder, Scaleform::Render::ShapePosInfo* pos,
                     const unsigned char* paths, float sfactor);
 }
@@ -2654,7 +2650,7 @@ private:
 Render::ShapePathType ShapeDataBase::ReadPathInfo(Render::ShapePosInfo* pos,
                                                   float* coord, unsigned int* styles) const
 {
-    float sfactor = (Flags & 2) ? real_3d4ccccd : real_3f800000;
+    float sfactor = (Flags & 2) ? 0.05f : 1.0f;
     SwfShapeDecoder decoder;
     Scaleform_GFx_SwfShapeDecoder_ctor(&decoder, pos, Paths, sfactor);
 

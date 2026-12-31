@@ -358,7 +358,6 @@ public:
 extern "C" {
     extern BSPathingCellManager* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
     extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-    extern float real_c2800000;
     void BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(void* dst, void* src);
 }
 
@@ -377,7 +376,7 @@ void BSPathingLocation::SetupData(BSPathingLocation const& arHintLoc, FindTriang
 
             if (hintTriangle < spMesh.m_pObject->numTriangles) {
                 if (spMesh.m_pObject->IsPointInsideTriangle(hintTriangle, Location, arFilter, fzdiff)
-                    && !(fzdiff > 0.0f) && fzdiff >= real_c2800000) {
+                    && !(fzdiff > 0.0f) && fzdiff >= -64.0f) {
                     usTriangle = hintTriangle;
                     pNavMesh = arHintLoc.pNavMesh;
                     pNavMeshes = 0;

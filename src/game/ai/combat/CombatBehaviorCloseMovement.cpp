@@ -1257,7 +1257,6 @@ public:
 
 void NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>* apThis, CombatPath* apObject) throw();
 extern const float DEG_1_CombatBehaviorCloseMovement;  // 1 degree
-extern const float real_42f00000;  // 120
 extern const float DEG_60_CombatBehaviorCloseMovement;  // 60 degrees
 extern const float fCombatFallbackMinMovementDistance_uValue_str;  // smallest radius for the path check
 extern const float CombatPath_DEFAULT_RADIUS;
@@ -1288,7 +1287,7 @@ void CombatBehaviorFallback::Enter()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
-    if (sptarget.pPointer->IsPointInAimCone(spattacker.pPointer->data.Location, real_42f00000 * DEG_1_CombatBehaviorCloseMovement)
+    if (sptarget.pPointer->IsPointInAimCone(spattacker.pPointer->data.Location, 120.0f * DEG_1_CombatBehaviorCloseMovement)
         && !CombatUtilities::IsActorMovingAway(sptarget.pPointer, spattacker.pPointer)
         && !spattacker.pPointer->IsMovementAnimationDriven()
         && CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bUnknown22
@@ -9364,7 +9363,6 @@ void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorIdle_ctor(void* element, float value);
 void CombatBehaviorIdle_LoadGame(void* pointer, void* source);
 
-extern float real_3e800000;
 
 struct Element
 {
@@ -9389,7 +9387,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_LoadGame(void* 
     Element* element = (Element*)(apThread->Stack_pBuffer + currentOffset);
     if (element != nullptr)
     {
-        CombatBehaviorIdle_ctor(element, real_3e800000);
+        CombatBehaviorIdle_ctor(element, 0.25f);
     }
     CombatBehaviorIdle_LoadGame(apThread->Stack_pBuffer + apThread->uiStackPosition, apLoadGameBuffer);
 }

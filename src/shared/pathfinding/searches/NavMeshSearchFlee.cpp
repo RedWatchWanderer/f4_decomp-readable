@@ -60,7 +60,6 @@ extern "C" void NavMeshSearchFlee_dtor(NavMeshSearchFlee* self)
 }   // namespace ns_NavMeshSearchFlee_dtor
 
 // @f4 0x140789260  shared/pathfinding/searches/NavMeshSearchFlee.cpp:62
-extern float real_43800000;
 
 struct NiBound {
     void SetCenter(const NiPoint3& c)
@@ -129,8 +128,8 @@ struct Tracker {
     float GetLimit() const
     {
         float limit = target->radius * 0.5f;
-        if (limit >= real_43800000) {
-            limit = real_43800000;
+        if (limit >= 256.0f) {
+            limit = 256.0f;
         }
         return limit;
     }

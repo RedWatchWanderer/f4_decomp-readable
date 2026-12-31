@@ -661,12 +661,11 @@ void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, Moveme
 
 // @f4 0x142b3c750  bscore/bscoremath.h:47
 extern float DEG_1_MovementMessageJump;
-extern float real_41700000;
 extern float DEG_15_MovementMessageJump;
 
 void init_DEG_15_MovementMessageJump()
 {
-	DEG_15_MovementMessageJump = real_41700000 * DEG_1_MovementMessageJump;
+	DEG_15_MovementMessageJump = 15.0f * DEG_1_MovementMessageJump;
 }
 
 // @f4 0x142b3c770  bscore/bscoremath.h:44

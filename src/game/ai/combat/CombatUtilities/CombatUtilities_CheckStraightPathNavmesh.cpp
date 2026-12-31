@@ -2,6 +2,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#include <float.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "Actor.h"
@@ -377,7 +378,7 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
     bool bResult = false;
     __declspec(align(16)) NiPoint3A extendedEndLocation = Add(Scale(moveVector, fradius1), arEndLocation);
     FindTriangleForLocationTraversableFilter filter(pActor ? Actor_GetTraversalFlags(pActor) : 3,
-                                                    (pActor && IsFlyer(pActor)) ? real_7f7fffff : 180.0f, 64.0f);
+                                                    (pActor && IsFlyer(pActor)) ? FLT_MAX : 180.0f, 64.0f);
     BSFastNavmeshTriLocation startTriangleLocation;
     if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&startPathingLocation.value, filter) && BSPathingLocation_GetFastNavMeshTriLocation(&startPathingLocation.value, startTriangleLocation) &&
         IsWithinHeight(startPathingLocation.value, filter.fMaxHeight)) {

@@ -13,7 +13,6 @@
 #include "shared/CombatBlackboardKey.h"
 
 extern float real_41200000;
-extern float real_3eaaaa9f;
 extern float AITimer_fTimer;
 extern float fCombatPathingTunnelRestrictTime_uValue_str;
 extern float fCombatAnticipateTime_uValue_str;
@@ -172,7 +171,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
         NiPoint3 center = pNavMesh->pVertices[triangle.usIndices[0]];
         center += pNavMesh->pVertices[triangle.usIndices[1]];
         center += pNavMesh->pVertices[triangle.usIndices[2]];
-        center *= real_3eaaaa9f;
+        center *= 0.333333f;
         return center;
     }
     NiPoint3 Location;

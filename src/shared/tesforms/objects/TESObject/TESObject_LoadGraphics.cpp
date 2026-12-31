@@ -22,7 +22,6 @@ extern bool bLoadMarkers_uValue_str;
 extern bool bShowMarkersGame_uValue_str;
 extern int iNumScaledModelsCloned;
 
-extern const float real_3a83126f;
 
 struct ScopedMemoryContext
 {
@@ -272,8 +271,8 @@ extern bool TESForm_GetHiResFirstPerson(TESForm const* self);
 static inline bool NearlyOne(float afScale)
 {
     if (afScale > 1.0f)
-        return !(afScale - 1.0f >= real_3a83126f);
-    return !(1.0f - afScale >= real_3a83126f);
+        return !(afScale - 1.0f >= 0.001f);
+    return !(1.0f - afScale >= 0.001f);
 }
 
 // src: PC_PDB_2019 0x140323bb0

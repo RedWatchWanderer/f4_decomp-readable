@@ -14,7 +14,6 @@
 
 // @f4 0x141cfe9e0  bsmain/BSLagBoneController.cpp:84
 namespace ns_BSLagBoneController_LoadBinary {
-extern const float real_3fc8f5c3;
 extern __declspec(thread) uint32_t etMemContextS;
 
 class NiStream;
@@ -72,7 +71,7 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
     stream = ((NiStreamLocal*)&arStream)->stream;
     stream->m_uiAbsoluteCurrentPos += stream->Read(&fRotVelocity, 4);
 
-    float minimum = real_3fc8f5c3;
+    float minimum = 1.57f;
     fRotVelocity = fRotVelocity > minimum ? minimum : fRotVelocity;
 
     stream = ((NiStreamLocal*)&arStream)->stream;

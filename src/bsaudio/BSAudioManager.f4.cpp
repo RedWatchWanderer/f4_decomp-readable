@@ -1349,7 +1349,6 @@ class BSSoundMessage;
 enum SOUND_MSG { SOUND_MSG_DUMMY };
 
 extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
-extern float real_447a0000;     // 1000.0f
 extern BSSpinLock MessageSpinLock;    // MessageSpinLock
 
 class SoundMessageList
@@ -1379,7 +1378,7 @@ void BSAudioManager::SetFrequency(unsigned int auiSoundID, float afNewFrequency)
     if (uiStateFlags & 1)
     {
         BSAutoLock<BSSpinLock> lock(MessageSpinLock);
-        afNewFrequency *= real_447a0000;
+        afNewFrequency *= 1000.0f;
         BSSoundMessage* msg = AcquireMessage((SOUND_MSG)15, auiSoundID, (int)afNewFrequency, 0, 0, NiPoint3_ZERO);
         pMessages[iMessageListIndex]->AddTail(msg);
     }

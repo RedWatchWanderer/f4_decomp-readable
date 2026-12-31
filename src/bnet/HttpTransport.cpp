@@ -334,13 +334,12 @@ public:
     virtual void Unk04();
     virtual bool IsSet();  // slot 5
 };
-extern float real_3f800000;
 
 // 1 (the constant at 0x142c48d60) when the object 0x18 bytes before is set, otherwise 0.
 float bnet_HttpTransport_GetProgress(char* member)
 {
     Object* object = reinterpret_cast<Object*>(member - 0x18);
-    return object->IsSet() ? real_3f800000 : 0.0f;
+    return object->IsSet() ? 1.0f : 0.0f;
 }
 }   // namespace ns_bnet_HttpTransport_GetProgress
 

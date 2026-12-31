@@ -314,9 +314,6 @@ CheckParameterReachedFunctor* CheckParameterReachedFunctor_ctor(CheckParameterRe
 namespace ns_CheckParameterReachedFunctor_IsEndReached {
 // src: PC_PDB_2019 0x142503c90
 
-extern float real_40a00000;
-extern float real_3dcccccd;
-extern float real_3f800000;
 
 class __declspec(align(16)) NiPoint3A {
 public:
@@ -370,8 +367,8 @@ bool CheckParameterReachedFunctor::IsEndReached(PathFollowerStateUpdateData cons
 {
     bool bReached = !(fParameter > arUpdateData.fCurrentParameter);
     if (!bReached) {
-        if (!(arUpdateData.rMovementState->DoGetMovementSpeed() >= real_40a00000)) {
-            bool bClose = !((fParameter - real_3dcccccd) > arUpdateData.fCurrentParameter);
+        if (!(arUpdateData.rMovementState->DoGetMovementSpeed() >= 5.0f)) {
+            bool bClose = !((fParameter - 0.1f) > arUpdateData.fCurrentParameter);
             if (bClose)
                 return bClose;
 
@@ -387,7 +384,7 @@ bool CheckParameterReachedFunctor::IsEndReached(PathFollowerStateUpdateData cons
                 vD = _mm_mul_ss(vD, vD);
                 __m128 vSum = _mm_add_ss(vX, vD);
                 float fDist = _mm_cvtss_f32(vSum);
-                if (fDist >= real_3f800000) return false; return true;
+                if (fDist >= 1.0f) return false; return true;
             }
 
             __m128 vD = _mm_sub_ps(_mm_load_ps((const float*)&parameterLocation),
@@ -398,7 +395,7 @@ bool CheckParameterReachedFunctor::IsEndReached(PathFollowerStateUpdateData cons
             vShuf = _mm_shuffle_ps(vShuf, vShuf, 0x55);
             vSqr = _mm_add_ss(vSqr, vShuf);
             float fDist3 = _mm_cvtss_f32(vSqr);
-            if (fDist3 >= real_3f800000) return false; return true;
+            if (fDist3 >= 1.0f) return false; return true;
         }
     }
     return bReached;
@@ -528,7 +525,6 @@ ConstructedObject* CheckStoppedMovingFunctor_ctor(ConstructedObject* object)
 namespace ns_CheckStoppedMovingFunctor_IsEndReached {
 struct CheckStoppedMovingFunctor;
 
-extern const float real_40a00000;  // a float threshold
 
 struct IMovementState {
     virtual void Unused0();
@@ -543,7 +539,7 @@ struct IMovementState {
 // the context's mover (+0x30) reports is below the threshold real_40a00000.
 bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* object, char* arUpdateData)
 {
-    return !((*reinterpret_cast<IMovementState**>(arUpdateData + 0x30))->DoGetMovementSpeed() >= real_40a00000);
+    return !((*reinterpret_cast<IMovementState**>(arUpdateData + 0x30))->DoGetMovementSpeed() >= 5.0f);
 }
 }   // namespace ns_CheckStoppedMovingFunctor_IsEndReached
 
@@ -1942,8 +1938,6 @@ struct PathCurve
     uint32_t pointCount;        // 0xa0
 };
 
-extern const float real_3f800000;
-extern const float real_bf800000;
 
 bool BSPathingSolution_FindPointOnPath(PathCurve* curve, float t, float length, bool flags, float* distance, Point3* point, float scale) throw();
 
@@ -1973,8 +1967,8 @@ bool MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_FindPo
         PathCurve* c = curve;
         if (c && c->pointCount != 0)
         {
-            float fretParameter = real_bf800000;
-            result = BSPathingSolution_FindPointOnPath(curve, currentT, afDistance, true, &fretParameter, arRetPoint, real_3f800000);
+            float fretParameter = -1.0f;
+            result = BSPathingSolution_FindPointOnPath(curve, currentT, afDistance, true, &fretParameter, arRetPoint, 1.0f);
         }
     }
     return result;
@@ -2906,7 +2900,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(MovementHandlerAgentUpd
     MovementAgentUpdateContext* context = (MovementAgentUpdateContext*)((char*)this - 0x30);
     context->pController->DoGetRotationSpeed(&rotationSpeed);
 
-    if (arUpdateData.rUpdateData.bUnkAC && arUpdateData.rUpdateData.fUnk90 >= real_40a00000)
+    if (arUpdateData.rUpdateData.bUnkAC && arUpdateData.rUpdateData.fUnk90 >= 5.0f)
     {
         MovementPathUpdater* updater = (MovementPathUpdater*)((char*)this - 0x18);
         if (updater->CalculateMaximumSpeedToFollowPath(arUpdateData.rUpdateData.fUnk90, rotationSpeed.fRotation,
@@ -5679,24 +5673,22 @@ void InitializeIMovementSetPathFollowingFixedString()
 // @f4 0x142b3ad60  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
-extern float real_42f00000;
 extern float DEG_120_MovementAgentPathFollowerStandard;
 
 void init_DEG_120_MovementAgentPathFollowerStandard()
 {
-	DEG_120_MovementAgentPathFollowerStandard = real_42f00000 * DEG_1_MovementAgentPathFollowerStandard;
+	DEG_120_MovementAgentPathFollowerStandard = 120.0f * DEG_1_MovementAgentPathFollowerStandard;
 }
 }   // namespace ns_init_DEG_120_MovementAgentPathFollowerStandard
 
 // @f4 0x142b3ad80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
-extern float real_41700000;
 extern float DEG_15_MovementAgentPathFollowerStandard;
 
 void init_DEG_15_MovementAgentPathFollowerStandard()
 {
-	DEG_15_MovementAgentPathFollowerStandard = real_41700000 * DEG_1_MovementAgentPathFollowerStandard;
+	DEG_15_MovementAgentPathFollowerStandard = 15.0f * DEG_1_MovementAgentPathFollowerStandard;
 }
 }   // namespace ns_init_DEG_15_MovementAgentPathFollowerStandard
 
@@ -5714,24 +5706,22 @@ void init_DEG_1_MovementAgentPathFollowerStandard()
 // @f4 0x142b3adc0  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
-extern float real_41f00000;
 extern float DEG_30_MovementAgentPathFollowerStandard;
 
 void init_DEG_30_MovementAgentPathFollowerStandard()
 {
-	DEG_30_MovementAgentPathFollowerStandard = real_41f00000 * DEG_1_MovementAgentPathFollowerStandard;
+	DEG_30_MovementAgentPathFollowerStandard = 30.0f * DEG_1_MovementAgentPathFollowerStandard;
 }
 }   // namespace ns_init_DEG_30_MovementAgentPathFollowerStandard
 
 // @f4 0x142b3ade0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
-extern float real_43b40000;
 extern float DEG_360_MovementAgentPathFollowerStandard;
 
 void init_DEG_360_MovementAgentPathFollowerStandard()
 {
-	DEG_360_MovementAgentPathFollowerStandard = real_43b40000 * DEG_1_MovementAgentPathFollowerStandard;
+	DEG_360_MovementAgentPathFollowerStandard = 360.0f * DEG_1_MovementAgentPathFollowerStandard;
 }
 }   // namespace ns_init_DEG_360_MovementAgentPathFollowerStandard
 

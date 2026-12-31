@@ -2156,12 +2156,11 @@ void BSTEventSource_WeaponFiredEvent_UnregisterSink(ObjectLists* lists, ListedOb
 // @f4 0x1429c6650  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectWEAP {
 extern float DEG_1_TESObjectWEAP;
-extern float real_41700000;
 extern float DEG_15_TESObjectWEAP;
 
 void init_DEG_15_TESObjectWEAP()
 {
-	DEG_15_TESObjectWEAP = real_41700000 * DEG_1_TESObjectWEAP;
+	DEG_15_TESObjectWEAP = 15.0f * DEG_1_TESObjectWEAP;
 }
 }   // namespace ns_init_DEG_15_TESObjectWEAP
 

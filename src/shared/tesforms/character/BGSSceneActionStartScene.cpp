@@ -1113,12 +1113,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartSc
 // @f4 0x1429c06a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionStartScene {
 extern float DEG_1_BGSSceneActionStartScene;
-extern float real_41700000;
 extern float DEG_15_BGSSceneActionStartScene;
 
 void init_DEG_15_BGSSceneActionStartScene()
 {
-	DEG_15_BGSSceneActionStartScene = real_41700000 * DEG_1_BGSSceneActionStartScene;
+	DEG_15_BGSSceneActionStartScene = 15.0f * DEG_1_BGSSceneActionStartScene;
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionStartScene
 

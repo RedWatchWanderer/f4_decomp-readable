@@ -10,8 +10,6 @@
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #define HKVOLATILE_SPECIAL_MEMBERS
 
-extern const float real_7f7fffee;
-extern const float real_3a83126f;
 static __forceinline void setDirection(const hkVector4f &direction, const hkSimdFloat32 &fraction,
                                        hkcdRay *ray) {
     hkVector4f dir;
@@ -114,7 +112,7 @@ struct hknpShapeCastQuery : hknpCollisionQuery {
     hkPadSpu<float> m_accuracy, m_startTolerance, m_hitTolerance;
     hkPadSpu<const void *> m_body;
     hknpShapeCastQuery(const hknpShape *shape, const hkVector4f &start, const hkVector4f &end)
-        : m_shape(shape), m_accuracy(real_3a83126f), m_body(0) {
+        : m_shape(shape), m_accuracy(0.001f), m_body(0) {
         m_hitTolerance = 0;
         m_startTolerance = 0;
         setEndPoints(m_ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
@@ -152,7 +150,7 @@ struct hknpCollisionResult {
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
-        m_fraction = real_7f7fffee;
+        m_fraction = 3.40282e+38f;
         m_queryBodyInfo.reset();
         m_hitBodyInfo.reset();
     }

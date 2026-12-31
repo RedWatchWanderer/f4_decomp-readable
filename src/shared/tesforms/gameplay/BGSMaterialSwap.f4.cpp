@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -13,7 +14,6 @@
 
 // @f4 0x1402d6ad0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:318
 namespace ns_BGSMaterialSwap_GetColorRemappingIndex {
-extern const float real_7f7fffff;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // BSCRC32::GenerateCRC
 
@@ -71,7 +71,7 @@ public:
 float BGSMaterialSwap::GetColorRemappingIndex(const BSFixedString& arcBaseMaterial) const
 {
     Entry kentry;
-    kentry.fRemappingIndex = real_7f7fffff;
+    kentry.fRemappingIndex = FLT_MAX;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(hash, (uint64_t)arcBaseMaterial.pData, 0);
     MapEntry* found = Find(arcBaseMaterial, hash);

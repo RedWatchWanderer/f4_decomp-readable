@@ -28,8 +28,6 @@ struct GlobalState
 
 extern "C" {
 extern GlobalState* pPlayer_2;
-extern float real_42c80000;
-extern float real_38d1b717;
 }
 
 namespace HUDMenuUtils
@@ -59,14 +57,14 @@ float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInf
     if (fAdjustedMaximumValue > 0.0f)
     {
         float magnitude = fabsf(fAdjustedMaximumValue);
-        if (magnitude > real_38d1b717)
-            result = current / fAdjustedMaximumValue * real_42c80000;
+        if (magnitude > 0.0001f)
+            result = current / fAdjustedMaximumValue * 100.0f;
         else
-            result = real_42c80000;
+            result = 100.0f;
     }
     else
     {
-        result = real_42c80000;
+        result = 100.0f;
     }
     return result;
 }

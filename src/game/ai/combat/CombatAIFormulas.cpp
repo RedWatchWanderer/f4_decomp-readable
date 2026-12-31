@@ -225,7 +225,6 @@ extern CombatTargetMap* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 extern const float real_3f800000;
 extern const float fCombatGroupOffensiveMultMinimumAngle_uValue_str;
 extern const float DEG_1_CombatAIFormulas;
-extern const float real_40000000;
 class CombatAIFormulas {
 public:
     static float CalcGroupOffensiveMult(const Actor* apActor);
@@ -237,7 +236,7 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
     if (apActor->uiProcessStamp == hPlayer_2 && pPlayer_2->uiGroupCount > 1) {
         TESCombatStyle* pStyle = Actor_GetCombatStyle(apActor);
         if (pStyle->fOffensiveMult < fMult) {
-            float fCone = DEG_1_CombatAIFormulas * fCombatGroupOffensiveMultMinimumAngle_uValue_str * real_40000000;
+            float fCone = DEG_1_CombatAIFormulas * fCombatGroupOffensiveMultMinimumAngle_uValue_str * 2.0f;
             if (Actor_IsPointInAimCone(pPlayer_2, apActor->kLocation, fCone)) {
                 ActorHandle kHandle;
                 uint32_t uiPlayerID = pPlayer_2->uiHandle;
@@ -558,12 +557,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas()
 
 // @f4 0x142ac17b0  bscore/bscoremath.h:47
 extern float DEG_1_CombatAIFormulas;
-extern float real_41700000;
 extern float DEG_15_CombatAIFormulas;
 
 void init_DEG_15_CombatAIFormulas()
 {
-	DEG_15_CombatAIFormulas = real_41700000 * DEG_1_CombatAIFormulas;
+	DEG_15_CombatAIFormulas = 15.0f * DEG_1_CombatAIFormulas;
 }
 
 // @f4 0x142ac17d0  bscore/bscoremath.h:44
@@ -580,12 +578,11 @@ void init_DEG_1_CombatAIFormulas()
 // @f4 0x142ac17f0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatAIFormulas {
 extern float DEG_1_CombatAIFormulas;
-extern float real_43b40000;
 extern float DEG_360_CombatAIFormulas;
 
 void init_DEG_360_CombatAIFormulas()
 {
-	DEG_360_CombatAIFormulas = real_43b40000 * DEG_1_CombatAIFormulas;
+	DEG_360_CombatAIFormulas = 360.0f * DEG_1_CombatAIFormulas;
 }
 }   // namespace ns_init_DEG_360_CombatAIFormulas
 

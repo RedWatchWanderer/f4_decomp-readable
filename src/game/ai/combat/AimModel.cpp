@@ -1295,12 +1295,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel()
 // @f4 0x142a70390  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AimModel {
 extern float DEG_1_AimModel;
-extern float real_41700000;
 extern float DEG_15_AimModel;
 
 void init_DEG_15_AimModel()
 {
-	DEG_15_AimModel = real_41700000 * DEG_1_AimModel;
+	DEG_15_AimModel = 15.0f * DEG_1_AimModel;
 }
 }   // namespace ns_init_DEG_15_AimModel
 

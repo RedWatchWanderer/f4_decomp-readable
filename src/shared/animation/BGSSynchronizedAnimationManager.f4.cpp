@@ -2043,7 +2043,7 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
         NiTransform animTransform;
         animTransform.m_fScale = real_3f800000;
         float ftime;
-        if (!((GetAnimTransformForCharacter(pLeadCharacter, animTransform, ftime) || fTotalSyncTime <= real_3dcccccd)
+        if (!((GetAnimTransformForCharacter(pLeadCharacter, animTransform, ftime) || fTotalSyncTime <= 0.1f)
             && ftime + 1.0f >= fTotalSyncTime)) {
             Actor* pActor = spleadRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spleadRef)) : 0;
             if (pActor)

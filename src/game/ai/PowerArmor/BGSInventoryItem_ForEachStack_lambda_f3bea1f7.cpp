@@ -13,9 +13,6 @@ class TBO_InstanceData;
 class TESBoundObject;
 
 // Constants and globals of the power armor damage model. // src: PDB 1.10.155
-extern const float real_3f800000;             // 1.0f
-extern const float real_3c23d70a;             // 0.01f
-extern const float real_42c80000;             // 100.0f
 extern const unsigned char BGSInventoryItem_CheckStackIDFunctor_vftable[];   // BGSInventoryItem::CheckStackIDFunctor vftable
 extern const unsigned char BGSInventoryItem_SetHealthFunctor_vftable[];   // BGSInventoryItem::SetHealthFunctor vftable
 extern const char str_UIPowerArmorPartStatusDestroyed[];            // "UIPowerArmorPartStatusDestroyed"
@@ -194,9 +191,9 @@ extern "C"
 
 unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apItem, const DamageExternalLimbFunctor* arFunctor)
 {
-    const float fOne = real_3f800000;                // 1.0f
-    const float fFractionOfPercent = real_3c23d70a;  // 0.01f
-    const float fPercent = real_42c80000;            // 100.0f
+    const float fOne = 1.0f;                // 1.0f
+    const float fFractionOfPercent = 0.01f;  // 0.01f
+    const float fPercent = 100.0f;            // 100.0f
     BGSInventoryItem::Stack* pStack = apItem->pStackData;
     BGSObjectInstance arObject;
     unsigned int uiResult = 1;

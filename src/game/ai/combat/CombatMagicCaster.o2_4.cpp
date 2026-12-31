@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatMagicCaster in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -3886,13 +3887,12 @@ protected:
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
 };
 
-extern "C" const float real_7f7fffff;
 extern "C" const float fCombatMagicTacticalDuration_uValue_str;
 
 // src: PC_PDB_2019 0x14107f500
 CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>::GetCategory() const
 {
-    const float score = pEffect->effectSetting->data.archetype == 0x2f ? real_7f7fffff : fDuration;
+    const float score = pEffect->effectSetting->data.archetype == 0x2f ? FLT_MAX : fDuration;
     return static_cast<CombatInventoryItem::CATEGORY>(4 + !(score >= fCombatMagicTacticalDuration_uValue_str));
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterReanimate
@@ -4196,13 +4196,12 @@ protected:
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
 };
 
-extern "C" const float real_7f7fffff;
 extern "C" const float fCombatMagicTacticalDuration_uValue_str;
 
 // src: PC_PDB_2019 0x14107f6f0
 CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>::GetCategory() const
 {
-    const float score = pEffect->effectSetting->data.archetype == 0x2f ? real_7f7fffff : fDuration;
+    const float score = pEffect->effectSetting->data.archetype == 0x2f ? FLT_MAX : fDuration;
     return static_cast<CombatInventoryItem::CATEGORY>(4 + !(score >= fCombatMagicTacticalDuration_uValue_str));
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterReanimate
@@ -4511,13 +4510,12 @@ protected:
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
 };
 
-extern "C" const float real_7f7fffff;
 extern "C" const float fCombatMagicTacticalDuration_uValue_str;
 
 // src: PC_PDB_2019 0x14107f8e0
 CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>::GetCategory() const
 {
-    const float score = pEffect->effectSetting->data.archetype == 0x2f ? real_7f7fffff : fDuration;
+    const float score = pEffect->effectSetting->data.archetype == 0x2f ? FLT_MAX : fDuration;
     return static_cast<CombatInventoryItem::CATEGORY>(4 + !(score >= fCombatMagicTacticalDuration_uValue_str));
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterReanimate
@@ -4800,13 +4798,12 @@ protected:
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
 };
 
-extern "C" const float real_7f7fffff;
 extern "C" const float fCombatMagicTacticalDuration_uValue_str;
 
 // src: PC_PDB_2019 0x14107fad0
 CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>::GetCategory() const
 {
-    const float score = pEffect->effectSetting->data.archetype == 0x2f ? real_7f7fffff : fDuration;
+    const float score = pEffect->effectSetting->data.archetype == 0x2f ? FLT_MAX : fDuration;
     return static_cast<CombatInventoryItem::CATEGORY>(4 + !(score >= fCombatMagicTacticalDuration_uValue_str));
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterReanimate

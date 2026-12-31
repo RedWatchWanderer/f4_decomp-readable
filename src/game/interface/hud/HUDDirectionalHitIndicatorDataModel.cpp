@@ -3808,12 +3808,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndic
 // @f4 0x142a79940  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDDirectionalHitIndicatorDataModel {
 extern float DEG_1_HUDDirectionalHitIndicatorDataModel;
-extern float real_41700000;
 extern float DEG_15_HUDDirectionalHitIndicatorDataModel;
 
 void init_DEG_15_HUDDirectionalHitIndicatorDataModel()
 {
-	DEG_15_HUDDirectionalHitIndicatorDataModel = real_41700000 * DEG_1_HUDDirectionalHitIndicatorDataModel;
+	DEG_15_HUDDirectionalHitIndicatorDataModel = 15.0f * DEG_1_HUDDirectionalHitIndicatorDataModel;
 }
 }   // namespace ns_init_DEG_15_HUDDirectionalHitIndicatorDataModel
 

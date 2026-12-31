@@ -1259,11 +1259,10 @@ void BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene(void*, void* apBl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene
 
 // @f4 0x1402c2060  shared/tesforms/character/BGSSceneAction.h:164
-extern float real_bf800000;
 
 float BGSSceneAction_GetActionPercentDone()
 {
-    return real_bf800000;
+    return -1.0f;
 }
 
 // @f4 0x1402c2070  bscore/BSTScatterTable.h:236
@@ -1897,12 +1896,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConvers
 // @f4 0x1429bff20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionConversationBase {
 extern float DEG_1_BGSSceneActionConversationBase;
-extern float real_41700000;
 extern float DEG_15_BGSSceneActionConversationBase;
 
 void init_DEG_15_BGSSceneActionConversationBase()
 {
-	DEG_15_BGSSceneActionConversationBase = real_41700000 * DEG_1_BGSSceneActionConversationBase;
+	DEG_15_BGSSceneActionConversationBase = 15.0f * DEG_1_BGSSceneActionConversationBase;
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionConversationBase
 

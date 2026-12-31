@@ -603,8 +603,6 @@ extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp[4];
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[4];
 extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
 extern NiTexture* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-extern float real_3f800000;
-extern float real_400ccccd;
 extern bool BSShaderManager_bDoLODTexBlend;
 extern uint8_t* BSShaderManager_St;
 
@@ -678,13 +676,13 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
         BindTextureOrDefault(5, apMaterial->GetTexture(0xc8), apMaterial);
         BSLightingShader_MaterialSetupVertexConstant_NiPoint3(vertex, 10, &apMaterial->GetFloat(0xd0));
         BSLightingShader_MaterialSetupVertexConstant_NiPoint3(vertex, 11, &apMaterial->GetFloat(0xdc));
-        SetPixelFloat2(pixel, 0x13, apMaterial->GetFloat(0xe8), apMaterial->GetTexture(0xc8) ? real_3f800000 : 0.0f);
+        SetPixelFloat2(pixel, 0x13, apMaterial->GetFloat(0xe8), apMaterial->GetTexture(0xc8) ? 1.0f : 0.0f);
         break;
     case 1:
         if (BSShaderMaterial* linked = apMaterial->GetLinkedMaterial()) {
             BSLightingShader_MaterialSetupTexture(4, linked->GetTexture(0xc0), apMaterial, true);
             BindTextureOrDefault(5, linked->GetTexture(0xc8), apMaterial);
-            SetPixelFloat2(pixel, 0x13, linked->GetFloat(0xd0), linked->GetTexture(0xc8) ? real_3f800000 : 0.0f);
+            SetPixelFloat2(pixel, 0x13, linked->GetFloat(0xd0), linked->GetTexture(0xc8) ? 1.0f : 0.0f);
         }
         break;
     case 3:
@@ -695,16 +693,16 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
         SetPixelFloat2(pixel, 0x14, apMaterial->GetFloat(0xcc), apMaterial->GetFloat(0xc8));
         break;
     case 5: {
-        float r = powf(apMaterial->GetFloat(0xc0), real_400ccccd);
-        float g = powf(apMaterial->GetFloat(0xc4), real_400ccccd);
-        float b = powf(apMaterial->GetFloat(0xc8), real_400ccccd);
+        float r = powf(apMaterial->GetFloat(0xc0), 2.2f);
+        float g = powf(apMaterial->GetFloat(0xc4), 2.2f);
+        float b = powf(apMaterial->GetFloat(0xc8), 2.2f);
         SetPixelFloat4(pixel, 0x15, r, g, b, apMaterial->GetFloat(0xcc));
         break;
     }
     case 6: {
-        float r = powf(apMaterial->GetFloat(0xc0), real_400ccccd);
-        float g = powf(apMaterial->GetFloat(0xc4), real_400ccccd);
-        float b = powf(apMaterial->GetFloat(0xc8), real_400ccccd);
+        float r = powf(apMaterial->GetFloat(0xc0), 2.2f);
+        float g = powf(apMaterial->GetFloat(0xc4), 2.2f);
+        float b = powf(apMaterial->GetFloat(0xc8), 2.2f);
         float* values = pixel->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0x15), BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
         values[0] = r;
         values[1] = g;
@@ -714,7 +712,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
     case 8:
     case 19:
         SetPixelFloat4(pixel, 0x18, apMaterial->GetFloat(0x180), apMaterial->GetFloat(0x184),
-                       BSShaderManager_bDoLODTexBlend ? real_3f800000 : 0.0f, apMaterial->GetFloat(0x188));
+                       BSShaderManager_bDoLODTexBlend ? 1.0f : 0.0f, apMaterial->GetFloat(0x188));
         BSLightingShader_MaterialSetupMultiTextureLandscapeTextures(apMaterial);
         if (NiTexture* texture = apMaterial->GetTexture(0x160))
             BSLightingShader_MaterialSetupTexture(15, texture, apMaterial, false);
@@ -723,7 +721,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
     case 9:
     case 18:
         SetPixelFloat4(pixel, 0x18, apMaterial->GetFloat(0xe0), apMaterial->GetFloat(0xe4),
-                       BSShaderManager_bDoLODTexBlend ? real_3f800000 : 0.0f, apMaterial->GetFloat(0xe8));
+                       BSShaderManager_bDoLODTexBlend ? 1.0f : 0.0f, apMaterial->GetFloat(0xe8));
         if ((GetFlags() & 0x3f00) == 0x1200) {
             if (NiTexture* texture = apMaterial->GetTexture(0xd0))
                 BSLightingShader_MaterialSetupTexture(15, texture, apMaterial, false);
@@ -1279,7 +1277,6 @@ extern "C"
 {
     extern PixelShaderLayout* BSShader_pCurrentPixelShader;
     extern AmbientMatrix BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
-    extern float real_3f800000;
 }
 
 class BSLightingShader
@@ -1307,7 +1304,7 @@ void BSLightingShader::GeometrySetupConstantDirectionalAmbientLight(BSGraphics::
     AmbientMatrix const* source = &BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
     AmbientMatrix modelToColor;
 
-    modelToColor.m[3][3] = real_3f800000;
+    modelToColor.m[3][3] = 1.0f;
 
     if (aeSpace == SPACE_MODEL)
     {
@@ -1603,7 +1600,6 @@ namespace BSGraphics
 
 extern BSGraphics::PixelShader* BSShader_pCurrentPixelShader; // src: reasoned, current pixel shader
 extern NiColor BSGraphics_Renderer_GetShaderConstantPointer_tmp_2; // src: PC_PDB_2019, tmp
-extern const float real_400ccccd; // src: reasoned, emissive color exponent
 
 class BSLightingShader
 {
@@ -1629,9 +1625,9 @@ void BSLightingShader::GeometrySetupConstantEmit(
     const float scale = apProperty->fEmitColorScale;
     color.r = _mm_cvtss_f32(_mm_mul_ss(_mm_load_ss(&source.r), _mm_set_ss(scale)));
     color.g = color.g * scale;
-    color.r = powf(color.r, real_400ccccd);
-    color.g = powf(color.g, real_400ccccd);
-    color.b = powf(source.b * scale, real_400ccccd);
+    color.r = powf(color.r, 2.2f);
+    color.g = powf(color.g, 2.2f);
+    color.b = powf(source.b * scale, 2.2f);
     *destination = color;
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantEmit
@@ -1695,7 +1691,6 @@ extern "C" float BSShaderManager_St_LoadedRange_r;
 extern "C" float BSShaderManager_St_LoadedRange_g;
 extern "C" float BSShaderManager_St_LoadedRange_b;
 extern "C" float BSShaderManager_St_LoadedRange_a;
-extern "C" float real_41700000;
 
 static inline BSGraphics::RendererShadowState* GetShadowState()
 {
@@ -1719,8 +1714,8 @@ void BSLightingShader::TechniqueSetupConstantHighDetailRange(BSGraphics::Constan
     BSGraphics::RendererShadowState* pState = GetShadowState();
     highdetailrange.r = BSShaderManager_St_LoadedRange_r - pState->fPosAdjustX;
     highdetailrange.g = BSShaderManager_St_LoadedRange_g - pState->fPosAdjustY;
-    highdetailrange.b = BSShaderManager_St_LoadedRange_b - real_41700000;
-    highdetailrange.a = BSShaderManager_St_LoadedRange_a - real_41700000;
+    highdetailrange.b = BSShaderManager_St_LoadedRange_b - 15.0f;
+    highdetailrange.a = BSShaderManager_St_LoadedRange_a - 15.0f;
 
     const unsigned char offset = BSShader_pCurrentVertexShader->ConstantTable[8];
     BSGraphics::Utility::CopyNiColorAToFloat(

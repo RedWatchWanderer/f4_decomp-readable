@@ -6950,12 +6950,11 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 // @f4 0x142a7f9f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDDataModel {
 extern float DEG_1_HUDDataModel;
-extern float real_41700000;
 extern float DEG_15_HUDDataModel;
 
 void init_DEG_15_HUDDataModel()
 {
-	DEG_15_HUDDataModel = real_41700000 * DEG_1_HUDDataModel;
+	DEG_15_HUDDataModel = 15.0f * DEG_1_HUDDataModel;
 }
 }   // namespace ns_init_DEG_15_HUDDataModel
 

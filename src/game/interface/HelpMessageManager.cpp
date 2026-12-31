@@ -1,4 +1,5 @@
 // Functions of game/interface/HelpMessageManager in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -446,7 +447,6 @@ public:
     unsigned int GetConvertedDescription(BSFixedString& arText) const;
 };
 
-extern const float real_7f7fffff;   // FLT_MAX
 
 class HelpMessageManager {
 public:
@@ -476,7 +476,7 @@ HelpMessageManager::Data::Data(const BGSMessage* apMsg, const BSFixedString& arE
       strEvent(arEvent),
       strMsg(),
       strContext(arContext),
-      fDuration(afDuration > 0.0f ? afDuration : real_7f7fffff),
+      fDuration(afDuration > 0.0f ? afDuration : FLT_MAX),
       fInterval(afInterval),
       fTimeElapsed(0.0f),
       uiShowingsLeft(aiMaxTimes > 0 ? aiMaxTimes : -1),

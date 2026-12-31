@@ -182,13 +182,12 @@ void init_DEG_75_BSHavokPCH()
 
 // @f4 0x142af9180  bscore/bscoremath.h:52
 extern float DEG_1_BSHavokPCH;
-extern const float real_42b40000;
 extern float DEG_90_BSHavokPCH;
 
 // src: reasoned name; dynamic initializer computing a scaled global from another global.
 void InitScaledGlobal()
 {
-    DEG_90_BSHavokPCH = real_42b40000 * DEG_1_BSHavokPCH;
+    DEG_90_BSHavokPCH = 90.0f * DEG_1_BSHavokPCH;
 }
 
 // @f4 0x142af91f0  bshavok/bhkconvert.h:58

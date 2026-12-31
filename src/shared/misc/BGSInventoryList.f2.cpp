@@ -122,7 +122,6 @@ struct BSAutoReadLock {
     }
 };
 
-extern const float real_bf800000;
 
 struct InventoryWeightFunctor {
     uint64_t vtable;
@@ -141,7 +140,7 @@ extern "C" void BSTArray_ForEach_InventoryWeightFunctor(const void* dataA, Inven
 
 // src: PC_PDB_2019 0x1401ac960
 float LocalFn(const BGSInventoryList* self, InventoryWeightFunctor& arFunc) {
-    if (self->fCachedWeight == real_bf800000) {
+    if (self->fCachedWeight == -1.0f) {
         {
             BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&self->RWLock));
             BSTArray_ForEach_InventoryWeightFunctor(&self->DataA, &arFunc);
@@ -163,7 +162,7 @@ uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t self)
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x74);
     if (!(value61 != value1)) {
         const float value111 = *reinterpret_cast<const float*>(self + 0x70);
-        const float value161 = real_bf800000;
+        const float value161 = -1.0f;
         if (!(value111 == value161)) {
             BGSInventoryList_fPreviousPlayerInventoryWeight = value111;
         }

@@ -469,7 +469,6 @@ inline void CopyPoint(NiPoint3& arDest, const NiPoint3& arSrc)
 }
 
 // Q14: the constant 100.0f in the image (__real@42c80000), which the shared symbol map does not name yet
-extern const float real_42c80000;
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
 extern const char str_empty[];
@@ -593,7 +592,7 @@ void TESNPC::InitializeData()
     }
     SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH, 0.0f);
     SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS, 0.0f);
-    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pSPEED_MULT, real_42c80000);
+    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pSPEED_MULT, 100.0f);
 }
 }   // namespace ns_TESNPC_InitializeData
 

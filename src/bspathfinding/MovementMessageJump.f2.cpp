@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142538c60  bspathfinding/MovementMessageJump.cpp:121
-extern float real_3f800000;
 extern float fDropDownLedgeMaxXYJumpDistance_uValue_str;
 
 struct Message {
@@ -75,7 +74,7 @@ static inline float Floor(float value)
 
 bool MovementMessageJump_Execute(Message* self, const PathFollowerStateUpdateData& arUpdateData, PathFollowerActionExecuteData& arOutPrepareData)
 {
-    __m128 one = _mm_load_ss(&real_3f800000);
+    __m128 one = _mm_set_ss(1.0f);
     bool useFallback = true;
 
     if (self->unk0c != 0) {

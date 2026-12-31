@@ -98,7 +98,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern bool bDebugMessages;
-extern const float real_3d2aaaab;
 void* ConditionCheckParams_ctor_TESForm(ConditionCheckParams*, TESObjectREFR*, TESObjectREFR*, const TESForm*);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);
 float Calendar_GetDaysPassedExact(void* calendar);
@@ -393,7 +392,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                       }
                   }
               } else {
-                  const float hoursToDays = real_3d2aaaab;
+                  const float hoursToDays = 0.041666668f;
                   for (uint32_t i = 0; !done && i < n; ++i) {
                       BGSStoryManagerTreeForm* child = node->children[i];
                       // Q14: Keep each eligible child in a single block across the ordered checks.

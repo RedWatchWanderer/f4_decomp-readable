@@ -2263,7 +2263,6 @@ public:
 	float fEnd;
 };
 
-extern const float real_ff7fffff;
 extern const float fCombatCoverChangePositionNarrowEnterDistance_uValue_str;
 extern const float fCombatCoverChangePositionEnterDistance_uValue_str;
 extern const float fCombatCoverChangePositionEnterTime_uValue_str;
@@ -2316,7 +2315,7 @@ void CombatBehaviorChangeCoverPosition::Update()
 		pThread->SetFailed(spPath->IsFailed());
 		pThread->Ascend();
 	}
-	else if (!(real_ff7fffff >= CheckCoverLocationTimer.fEnd) && CheckCoverLocationTimer.IsExpired())
+	else if (!(-FLT_MAX >= CheckCoverLocationTimer.fEnd) && CheckCoverLocationTimer.IsExpired())
 	{
 		CombatBehaviorContextCover* pCover = CombatBehaviorContextChild_GetContext_CombatBehaviorContextCover();
 		if (!pCover->CheckCoverLocation(spCoverLocation))
@@ -2554,7 +2553,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 extern float AITimer_fTimer;
-extern const float real_ff7fffff;
 extern const float fCombatCoverBlindFireSuppressUpdateTime_uValue_str;
 extern const BGSEquipIndex BGSEquipIndex_INVALID;
 
@@ -2620,7 +2618,7 @@ public:
 // src: PC_PDB_2019 0x1411c1780
 void CombatBehaviorBlindFireFromCover::Update()
 {
-	if (!(real_ff7fffff >= kBlindFireTimer.fDuration))
+	if (!(-FLT_MAX >= kBlindFireTimer.fDuration))
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		if (kBlindFireTimer.IsExpired())
@@ -3534,7 +3532,6 @@ struct CombatAimController {
   unsigned flags;
   bool canChange() const { return !!((flags >> 7) & 1); }
 };
-extern const float real_bf800000, real_3f800000;
 extern const float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z, fCombatCoverChangeDirectionAngle_uValue_str,
     DEG_1_CombatBehaviorUseCover, fCombatCoverChangeDirectionWaitTime_uValue_str;
 extern bool Actor_IsMirrored(const Actor *);
@@ -3568,7 +3565,7 @@ void CombatBehaviorChangeCoverDirection::Enter() {
           ->GetState()
           ->GetTargetLastSuspectedLocation(targetLocation)) {
     bool bcurrentDirection = Actor_IsMirrored(attacker);
-    float sign = bcurrentDirection ? real_bf800000 : real_3f800000;
+    float sign = bcurrentDirection ? -1.0f : 1.0f;
     CombatCoverLocation *cover = context->spCoverLocation;
     float angle = CombatCoverEdge_GetHeadingDelta(&cover->CoverEdge,
                                 cover->attacking() ? cover->AttackLocation

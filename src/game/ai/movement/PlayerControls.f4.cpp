@@ -1348,8 +1348,6 @@ void BSWrap(float& arValue, float afMin, float afMax);
 TESForm* TESForm_GetFormByNumericID(unsigned int aiFormID);          // TESForm::GetFormByNumericID
 bool Actor_UseScreenSpaceMovement(const Actor* apActor);               // Actor::UseScreenSpaceMovement
 unsigned char Actor_GetMobilityCrippled(const Actor* apActor);      // Actor::GetMobilityCrippled
-extern const float real_40490fdb;   // upper bound of the wrapped yaw
-extern const float real_c0490fdb;   // lower bound of the wrapped yaw
 extern float fPlayerMobilityOneLegCrippledSpeedMult_uValue_str;         // speed multiplier with one crippled leg
 extern float fPlayerMobilityBothLegsCrippledSpeedMult_uValue_str;         // speed multiplier with both legs crippled
 
@@ -1378,8 +1376,8 @@ void PlayerControls::GetControllerOutput(unsigned int aeNumericID, PlayerControl
                     pThirdPerson = spState ? static_cast<ThirdPersonState*>(spState.get()) : 0;
                 }
                 float fCameraYaw = pThirdPerson->fCurrentYaw;
-                float fWrapMax = real_40490fdb;
-                float fWrapMin = real_c0490fdb;
+                float fWrapMax = 3.1415927f;
+                float fWrapMin = -3.1415927f;
                 float& rfAngle = arNormalizedOutputData.MovementRotation.z;
                 rfAngle += fCameraYaw - currentOrientation_WS.z;
                 BSWrap(rfAngle, fWrapMin, fWrapMax);

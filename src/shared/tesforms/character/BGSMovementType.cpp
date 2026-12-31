@@ -2114,12 +2114,11 @@ void init_BGSMovementType_MovementTypeMap()
 // @f4 0x1429d3d00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSMovementType {
 extern float DEG_1_BGSMovementType;
-extern float real_41700000;
 extern float DEG_15_BGSMovementType;
 
 void init_DEG_15_BGSMovementType()
 {
-	DEG_15_BGSMovementType = real_41700000 * DEG_1_BGSMovementType;
+	DEG_15_BGSMovementType = 15.0f * DEG_1_BGSMovementType;
 }
 }   // namespace ns_init_DEG_15_BGSMovementType
 

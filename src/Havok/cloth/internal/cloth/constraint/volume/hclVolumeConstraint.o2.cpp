@@ -16,7 +16,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 
-extern "C" const float real_34000000;
 
 
 // src: PC_PDB_2019 0x142011070
@@ -94,7 +93,7 @@ void hclVolumeConstraint::_calculateFrameRotation(hkTransformf& instanceTransfor
     M.setMul(rigidTransformTrans, rigidTransform);
 
     hkVector4f eigenVal;
-    M.diagonalizeSymmetricWarmStart(cachedEigenVec, eigenVal, 20, real_34000000);
+    M.diagonalizeSymmetricWarmStart(cachedEigenVec, eigenVal, 20, 1.192092896e-07f);
 
     hkVector4f eigenValSq;
     eigenVal.setAbs(eigenVal);

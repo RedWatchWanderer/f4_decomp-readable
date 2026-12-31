@@ -33,7 +33,6 @@ struct ConeProjectile : Projectile
     bool ProcessImpacts() throw();
 };
 
-extern float real_3d086595;
 
 bool ConeProjectile::ProcessImpacts()
 {
@@ -42,7 +41,7 @@ bool ConeProjectile::ProcessImpacts()
     if (m_flagsLow & 1)
     {
         float radius = m_startRadius;
-        float delta = GetSpeed() * real_3d086595;
+        float delta = GetSpeed() * 0.0333f;
         if (m_speedThreshold > 0.0f)
         {
             radius -= fabsf(delta);

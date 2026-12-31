@@ -2115,12 +2115,11 @@ void** BSTObjectArena_Reserve_BSISoundOutputModel(BlockPool* pool)
 // @f4 0x1429d0880  shared/tesforms/gameplay/BGSSoundOutput.cpp:41
 namespace ns_init_fAbsoluteMaxDistC {
 extern float CELL_WIDTH_FLOAT;
-extern float real_41200000;
 extern float fAbsoluteMaxDistC;
 
 void init_fAbsoluteMaxDistC()
 {
-	fAbsoluteMaxDistC = real_41200000 * CELL_WIDTH_FLOAT;
+	fAbsoluteMaxDistC = 10.0f * CELL_WIDTH_FLOAT;
 }
 }   // namespace ns_init_fAbsoluteMaxDistC
 

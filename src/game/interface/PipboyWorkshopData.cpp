@@ -2266,12 +2266,11 @@ void InitializeWorkshopDataFixedString()
 // @f4 0x142a93d00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyWorkshopData {
 extern float DEG_1_PipboyWorkshopData;
-extern float real_41700000;
 extern float DEG_15_PipboyWorkshopData;
 
 void init_DEG_15_PipboyWorkshopData()
 {
-	DEG_15_PipboyWorkshopData = real_41700000 * DEG_1_PipboyWorkshopData;
+	DEG_15_PipboyWorkshopData = 15.0f * DEG_1_PipboyWorkshopData;
 }
 }   // namespace ns_init_DEG_15_PipboyWorkshopData
 

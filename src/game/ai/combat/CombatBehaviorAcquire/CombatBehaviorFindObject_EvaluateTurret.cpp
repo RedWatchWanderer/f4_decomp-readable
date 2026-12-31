@@ -102,7 +102,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-extern float real_bf800000;
 
 // src: PDB 1.10.155 (the constructors, members at their offsets, the size, 0x30)
 class CombatAcquireObject
@@ -113,7 +112,7 @@ public:
     {
     }
     CombatAcquireObject()
-        : Object(0, 0), fRadius(real_bf800000), Location(NiPoint3::ZERO), fAngle(-FLT_MAX)
+        : Object(0, 0), fRadius(-1.0f), Location(NiPoint3::ZERO), fAngle(-FLT_MAX)
     {
     }
 
@@ -510,10 +509,8 @@ float GetAngleDelta(float fFirst, float fSecond);
 extern float fCombatAcquireTurretTargetAngleThreshold_uValue_str;
 extern float DEG_1_CombatBehaviorAcquire;
 extern float fCombatAcquireTurretFindAmmoDistance_uValue_str;
-extern float real_3f800000;
 extern float fCombatAcquireObjectPickupSecondaryItemScoreMult_uValue_str;
 extern float fCombatAcquireObjectMinimumOffensiveScoreMult_uValue_str;
-extern float real_7f7fffff;
 extern float fCombatAcquireObjectScoreRatioMax_uValue_str;
 
 // src: PC_PDB_2019 0x1410ce5f0
@@ -568,12 +565,12 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
     }
     if (eResult == ACQUIRE_RESULT_VALID) {
     float fScore = arSearchData.pCombatController->GetCombatInventory()->CalculateItemScore(turretWeapon, pturretAmmo);
-    fScore *= ammoItem.hRef.iBits != 0 ? fCombatAcquireObjectPickupSecondaryItemScoreMult_uValue_str : real_3f800000;
+    fScore *= ammoItem.hRef.iBits != 0 ? fCombatAcquireObjectPickupSecondaryItemScoreMult_uValue_str : 1.0f;
     if (fScore <= fCombatAcquireObjectMinimumOffensiveScoreMult_uValue_str * arSearchData.fCurrentOffensiveScore) return;
     float fAdjustedRange = arSearchData.AcquireRange.fMaxRange;
-    float fRatio = arSearchData.fCurrentDefensiveScore > 0.0f ? fScore / arSearchData.fCurrentDefensiveScore : real_7f7fffff;
+    float fRatio = arSearchData.fCurrentDefensiveScore > 0.0f ? fScore / arSearchData.fCurrentDefensiveScore : FLT_MAX;
     if (fRatio < fCombatAcquireObjectScoreRatioMax_uValue_str)
-        fAdjustedRange = arSearchData.AcquireRange.Interpolate((fRatio - real_3f800000) / (fCombatAcquireObjectScoreRatioMax_uValue_str - real_3f800000));
+        fAdjustedRange = arSearchData.AcquireRange.Interpolate((fRatio - 1.0f) / (fCombatAcquireObjectScoreRatioMax_uValue_str - 1.0f));
     if (afDistanceSquared > fAdjustedRange * fAdjustedRange) return;
     const InteractionUtils::EntryPoint& rEntry = markerArray[0].EntriesA[0];
     CombatProjectileAimController aimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, pProjectile, turretWeapon, 0, fMaxRange, CombatAimController::NONE);

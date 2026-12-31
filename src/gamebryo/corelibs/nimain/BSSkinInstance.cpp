@@ -653,7 +653,6 @@ void* MemoryManager_UpdateInitState(void* cbuffer, void* pInitFence); // MemoryM
 void* MemoryManager_Allocate(void* cbuffer, unsigned __int64 size, unsigned int alignment, bool alignmentRequired); // MemoryManager::Allocate
 void NiPoint3_LoadBinary(NiPoint3A* pkPoint, NiStream& arStream); // NiPoint3::LoadBinary
 
-extern "C" const float real_3f800000;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -719,7 +718,7 @@ void BSSkin::Instance::LoadBinary(NiStream& arStream)
 
     if (arStream.m_BSStreamHeader.uiVersion < 0x71) {
         NiTransform rootParentToSkin;
-        rootParentToSkin.m_fScale = real_3f800000;
+        rootParentToSkin.m_fScale = 1.0f;
         NiTransform_LoadBinary(&rootParentToSkin, arStream);
     }
 

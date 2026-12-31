@@ -933,12 +933,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandl
 
 // @f4 0x1429be9d0  bscore/bscoremath.h:47
 extern float DEG_1_MovementHandlerAgentGraphDrivenAnimation;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentGraphDrivenAnimation;
 
 void init_DEG_15_MovementHandlerAgentGraphDrivenAnimation()
 {
-	DEG_15_MovementHandlerAgentGraphDrivenAnimation = real_41700000 * DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+	DEG_15_MovementHandlerAgentGraphDrivenAnimation = 15.0f * DEG_1_MovementHandlerAgentGraphDrivenAnimation;
 }
 
 // @f4 0x1429be9f0  bscore/bscoremath.h:44

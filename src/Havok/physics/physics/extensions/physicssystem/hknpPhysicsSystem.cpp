@@ -3208,12 +3208,10 @@ extern "C" hknpConstraintCinfo& hkArrayBase_hknpConstraintCinfo_expandOne(hkArra
 namespace ns_hkArrayBase_hknpMotionProperties_expandOne {
 struct hknpMotionPropertiesId { enum Preset { PRESET_0, PRESET_1 }; };
 
-extern const float real_3f800000;
-extern const float real_411cf5c3;
 
 class hknpMotionProperties {
 public:
-    hknpMotionProperties() throw() { float t = real_3f800000; float g = real_411cf5c3; m_isExclusive = 0; setPreset(hknpMotionPropertiesId::PRESET_1, g, t); }
+    hknpMotionProperties() throw() { float t = 1.0f; float g = 9.81f; m_isExclusive = 0; setPreset(hknpMotionPropertiesId::PRESET_1, g, t); }
     static void* operator new(size_t, void* p) { return p; }
     static void operator delete(void*, void*) {}
     void setPreset(hknpMotionPropertiesId::Preset preset, float a, float b) throw();
@@ -4436,8 +4434,6 @@ struct EntryArray
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
-extern float real_3f800000;
-extern float real_411cf5c3;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 void hknpMotionProperties_setPreset(hknpMotionProperties* entry, int flag, float gravity, float scale);
 
@@ -4449,8 +4445,8 @@ hknpMotionProperties* hkArray_hknpMotionProperties_hkContainerHeapAllocator_expa
     hknpMotionProperties* entry = array->data + array->size;
     if (entry != 0)
     {
-        float scale = real_3f800000;
-        float gravity = real_411cf5c3;
+        float scale = 1.0f;
+        float gravity = 9.81f;
         entry->unk00 = 0;
         hknpMotionProperties_setPreset(entry, hknpMotionPropertiesId::PRESET_DYNAMIC, gravity, scale);
     }

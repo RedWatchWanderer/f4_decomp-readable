@@ -221,8 +221,8 @@ private:
 };
 
 ConditionBoyFunctor::ConditionBoyFunctor() : BodyFlags(0), HeadFlags(0) {
-    BodyFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().LeftAttackCondition)) > real_38d1b717) ? 1u : 0u;
-    BodyFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().RightAttackCondition)) > real_38d1b717) ? 2u : 0u;
+    BodyFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().LeftAttackCondition)) > 0.0001f) ? 1u : 0u;
+    BodyFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().RightAttackCondition)) > 0.0001f) ? 2u : 0u;
     BodyFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().LeftMobilityCondition)) > real_38d1b717) ? 4u : 0u;
     BodyFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().RightMobilityCondition)) > real_38d1b717) ? 8u : 0u;
 
@@ -247,7 +247,7 @@ ConditionBoyFunctor::ConditionBoyFunctor() : BodyFlags(0), HeadFlags(0) {
 
     HeadFlags |= (BodyFlags != 0 ? 1u : 0u) | (hasDisease ? 4u : 0u) | (hasAddiction ? 2u : 0u);
     HeadFlags |= ShowConditionBoyIrradiated() ? 8 : 0;
-    HeadFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().PerceptionCondition)) > real_38d1b717) ? 0x10u : 0u;
+    HeadFlags |= !(AbsFloat(GetPlayerActorValue(BSTSingletonImplicit<ActorValue>::QInstance().PerceptionCondition)) > 0.0001f) ? 0x10u : 0u;
 }
 
 static inline bool ShowConditionBoyIrradiated() {

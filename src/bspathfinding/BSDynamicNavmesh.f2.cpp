@@ -90,7 +90,6 @@ public:
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
 };
 
-extern const float real_7f7fffff;  // the starting value (the largest float)
 
 // Reasoned layout: an element with its distance at +0xE8.
 struct NavmeshEntry {
@@ -113,7 +112,7 @@ struct NavmeshInjection {
 // src: inferred 0x1424e0880 (BSDynamicNavmesh.cpp, no symbol): the smallest entry distance.
 float NavmeshInjection::GetMinHeight() const
 {
-    float fMin = real_7f7fffff;
+    float fMin = FLT_MAX;
     BSTArray<NavmeshEntry*, BSTArrayHeapAllocator>& rEntries = pParentRecord->Entries;
     auto current = rEntries.begin();
     const auto last = rEntries.end();
@@ -206,7 +205,7 @@ bool AreEdgesConnectable(const BSFastNavmeshEdgeHandle& arEdgeA, const BSFastNav
             float maxB = MaxHeight(vertPosB0.z, vertPosB1.z);
             float zGap = MaxHeight(fabsf(maxA - minB), fabsf(maxB - minA));
 
-            if (zGap <= real_42800000 &&
+            if (zGap <= 64.0f &&
                 fabsf(Length(vertPosB1 - vertPosB0) - Length(vertPosA1 - vertPosA0)) <= 256.0f) {
                 float e0t = FLT_MAX, e1t = FLT_MAX;
                 NiPoint3 point0(FLT_MAX, FLT_MAX, FLT_MAX), point1(FLT_MAX, FLT_MAX, FLT_MAX);

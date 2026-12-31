@@ -550,12 +550,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadHeader()
 // @f4 0x142a9ca50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSaveLoadHeader {
 extern float DEG_1_BGSSaveLoadHeader;
-extern float real_41700000;
 extern float DEG_15_BGSSaveLoadHeader;
 
 void init_DEG_15_BGSSaveLoadHeader()
 {
-	DEG_15_BGSSaveLoadHeader = real_41700000 * DEG_1_BGSSaveLoadHeader;
+	DEG_15_BGSSaveLoadHeader = 15.0f * DEG_1_BGSSaveLoadHeader;
 }
 }   // namespace ns_init_DEG_15_BGSSaveLoadHeader
 

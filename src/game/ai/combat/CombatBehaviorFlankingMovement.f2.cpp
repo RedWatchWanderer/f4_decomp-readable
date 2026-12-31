@@ -414,7 +414,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyFlank_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -740,7 +740,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyFlank_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -1063,7 +1063,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyStandard_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -3642,7 +3642,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyDistract_Comb
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -4181,7 +4181,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlank_CombatP
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -4534,7 +4534,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlankDistant(
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

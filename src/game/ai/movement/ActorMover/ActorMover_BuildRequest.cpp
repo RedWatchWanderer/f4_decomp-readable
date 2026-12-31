@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 // src: PC_PDB_2019 0x140f219a0
+#include <float.h>
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
@@ -358,7 +359,6 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern const float DEG_TO_RAD_ActorMover;
 extern const float fSmallAngleS_ActorMover;
 extern float BSPathingRequest_fDefaultActorRadiusC;
-extern float real_7f7fffff;
 extern float fAvoidPreferredTriangleMultiplierSC_uValue_str;
 extern unsigned int hPlayer_2;
 
@@ -420,7 +420,7 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     if (!(afTargetRadius > 0.0f)) {
         float fRadius = BSPathingRequest_fDefaultActorRadiusC;
         if (!(fRadius > 0.0f))
-            fRadius = real_7f7fffff;
+            fRadius = FLT_MAX;
         rfGoalRadius = fRadius;
     } else {
         rfGoalRadius = afTargetRadius;

@@ -3,8 +3,6 @@
 #include "types/hkbRadialSelectorGenerator.h"
 
 // @f4 0x141f53f80  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:367
-extern float real_bf800000;
-extern float real_40c90fdb;
 
 float hkbRadialSelectorGenerator::computeFractionOfInterval(float angle, float minAngle, float maxAngle)
 {
@@ -12,13 +10,13 @@ float hkbRadialSelectorGenerator::computeFractionOfInterval(float angle, float m
     {
         if (angle == minAngle)
             return 0.0f;
-        return real_bf800000;
+        return -1.0f;
     }
     if (minAngle > maxAngle)
     {
-        maxAngle += real_40c90fdb;
+        maxAngle += 6.2831855f;
         if (angle < minAngle)
-            angle += real_40c90fdb;
+            angle += 6.2831855f;
     }
     return (angle - minAngle) / (maxAngle - minAngle);
 }

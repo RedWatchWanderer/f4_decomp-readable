@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementAgentPathFollowerStandard in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -49,7 +50,6 @@ public:
 
 extern NiPoint3 NiPoint3_ZERO;
 extern bool bShouldTurnBackToPathDuringFollowS_uValue_str;
-extern float real_7f7fffff;
 extern float fShortPathRadiusMult_uValue_str;
 extern uint32_t uiMaxFailedUpdatesWaitingForPath_uValue_str;
 
@@ -332,7 +332,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(const MovementPlannerUp
         if (!(maxParameter >= fLastParameter)) {
             fLastParameter = maxParameter;
         }
-        float distanceToStoppingPoint = real_7f7fffff;
+        float distanceToStoppingPoint = FLT_MAX;
         GetDistanceToStoppingPoint(distanceToStoppingPoint);
         PathFollowerStateUpdateData stateUpdateData(spRequest, spPath, *pState, pRegisterInterface, LastPointOnPath,
             fLastParameter, distanceToStoppingPoint, arUpdateData.fTimeDelta);

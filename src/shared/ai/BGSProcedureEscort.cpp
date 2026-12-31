@@ -3086,12 +3086,11 @@ void init_ActionEscortWaitDO_SC()
 // @f4 0x142a59750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureEscort {
 extern float DEG_1_BGSProcedureEscort;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureEscort;
 
 void init_DEG_15_BGSProcedureEscort()
 {
-	DEG_15_BGSProcedureEscort = real_41700000 * DEG_1_BGSProcedureEscort;
+	DEG_15_BGSProcedureEscort = 15.0f * DEG_1_BGSProcedureEscort;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureEscort
 

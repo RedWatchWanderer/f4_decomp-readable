@@ -264,7 +264,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
         pfilter && pfilter->DelayStart()) {
       if (StartMovementDelayTime > 0.0f) {
         StartMovementDelayTime -= arUpdateData.pContext->fTimeDelta;
-        if (normalizedInput.fMovementSpeed < real_3fc00000) {
+        if (normalizedInput.fMovementSpeed < 1.5f) {
           normalizedInput.fMovementSpeed = 0.0f;
           normalizedInput.TargetAngle_WS = lastFrameOrientation_WS;
         } else {
@@ -370,7 +370,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
     deceleration *= DampenAccelerationMultiplier;
     if (DampenTimeReducedTime > 0.0f) {
       const float reduced = DampenTimeReducedTime - arUpdateData.pContext->fTimeDelta;
-      deceleration *= real_40a00000;
+      deceleration *= 5.0f;
       DampenTimeReducedTime = reduced;
     }
     if (pfilter->IsAtFullSpeed() && dampenedOutput.fMovementSpeed >= maxSpeeds.Speeds[9] &&

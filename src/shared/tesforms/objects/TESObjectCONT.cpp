@@ -1693,12 +1693,11 @@ void init_CONTregister()
 
 // @f4 0x1429c5b40  bscore/bscoremath.h:47
 extern float DEG_1_TESObjectCONT;
-extern float real_41700000;
 extern float DEG_15_TESObjectCONT;
 
 void init_DEG_15_TESObjectCONT()
 {
-	DEG_15_TESObjectCONT = real_41700000 * DEG_1_TESObjectCONT;
+	DEG_15_TESObjectCONT = 15.0f * DEG_1_TESObjectCONT;
 }
 
 // @f4 0x1429c5b60  bscore/bscoremath.h:44

@@ -4927,12 +4927,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMessagesModel()
 // @f4 0x142a7ac60  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDMessagesModel {
 extern float DEG_1_HUDMessagesModel;
-extern float real_41700000;
 extern float DEG_15_HUDMessagesModel;
 
 void init_DEG_15_HUDMessagesModel()
 {
-	DEG_15_HUDMessagesModel = real_41700000 * DEG_1_HUDMessagesModel;
+	DEG_15_HUDMessagesModel = 15.0f * DEG_1_HUDMessagesModel;
 }
 }   // namespace ns_init_DEG_15_HUDMessagesModel
 

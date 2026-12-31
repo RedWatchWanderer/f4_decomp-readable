@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatTunnelPath in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
 
@@ -11,7 +12,6 @@ struct MovementMessage {
     ~MovementMessage() throw() {}
 };
 
-extern float real_ff7fffff;
 extern float fCombatPathingTunnelControllerUpdateTime_uValue_str;
 extern float AITimer_fTimer;
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void*, void*);
@@ -49,7 +49,7 @@ void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(__int64 a0, 
     if (!found) goto L_a7;
 L_77:
     {
-        float f = real_ff7fffff;
+        float f = -FLT_MAX;
         if (f < *(float*)(self + 0x3c)) goto end;
         if (f < *(float*)(self + 0x34)) goto end;
         float v1 = fCombatPathingTunnelControllerUpdateTime_uValue_str;
@@ -68,13 +68,12 @@ end:
 
 // @f4 0x1409bbb90  game/ai/AITimer.h:49
 
-extern float real_ff7fffff;  // the lower bound
 
 // src: reasoned name. Whether the value lies between real_ff7fffff and 0.
 bool AITimer::IsForced() const
 {
     float value = fTargetTime;
-    if (value > real_ff7fffff && value < 0.0f) {
+    if (value > -FLT_MAX && value < 0.0f) {
         return true;
     }
     return false;

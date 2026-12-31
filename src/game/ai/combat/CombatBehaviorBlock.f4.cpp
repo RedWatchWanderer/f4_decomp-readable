@@ -1076,8 +1076,6 @@ namespace BSRandom
 }
 
 extern float AITimer_fTimer;        // the current AI time
-extern const float real_3f800000;
-extern const float real_40000000;
 extern const float fCombatBlockStrikeAngleMult_uValue_str;
 
 // A start time and a duration.
@@ -1118,7 +1116,7 @@ void CombatBehaviorBlockAttack::Enter()
 				&& CombatUtilities::CalculateAnticipatedMeleeAttackResult(sptarget.pObject, spattacker.pObject))
 			{
 				CombatAnimation::Execute(spattacker.pObject, CombatAnimation::kBlock, ActionInput::Data());
-				BlockTimer.Start(BSRandom::Float(real_3f800000, real_40000000));
+				BlockTimer.Start(BSRandom::Float(1.0f, 2.0f));
 				BashTimer.Start(0.25f);
 				bBlocking = true;
 			}
@@ -2153,7 +2151,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 extern float AITimer_fTimer;        // current AI time
-extern const float real_ff7fffff;  // timer reset threshold
 
 class CombatAIFormulas
 {
@@ -2191,7 +2188,7 @@ void CombatBehaviorBlock::Update()
     Actor* pTarget = sptarget;
 
     bool bstop = false;
-    if (BashTimer.fTargetTime <= real_ff7fffff)
+    if (BashTimer.fTargetTime <= -FLT_MAX)
     {
         CombatBehaviorController_pCurrentThread->SetFailed(false);
         BashTimer.fStartTime = AITimer_fTimer;
@@ -2887,7 +2884,6 @@ public:
 };
 
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;  // the combat dialogue manager
-extern const float real_bf800000;
 
 class CombatBehaviorBash
 {
@@ -2902,7 +2898,7 @@ void CombatBehaviorBash::Enter()
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
     if (spattacker->CanBash() && CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bAllowBash
         && CombatBehaviorController_pCurrentThread->ContextPtr.QObject<CombatBehaviorContextMelee>()->StartAttack(*spattacker, *sptarget)) {
-        BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 27, false, real_bf800000);
+        BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 27, false, -1.0f);
     } else {
         CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
         pThread->SetFailed(true);

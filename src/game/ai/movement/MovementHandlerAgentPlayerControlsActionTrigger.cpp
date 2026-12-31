@@ -982,12 +982,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPl
 // @f4 0x142aaecd0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentPlayerControlsAction {
 extern float DEG_1_MovementHandlerAgentPlayerControlsAction;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentPlayerControlsAction;
 
 void init_DEG_15_MovementHandlerAgentPlayerControlsAction()
 {
-	DEG_15_MovementHandlerAgentPlayerControlsAction = real_41700000 * DEG_1_MovementHandlerAgentPlayerControlsAction;
+	DEG_15_MovementHandlerAgentPlayerControlsAction = 15.0f * DEG_1_MovementHandlerAgentPlayerControlsAction;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentPlayerControlsAction
 
@@ -1013,14 +1012,13 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentPlayerControls
 
 // @f4 0x142aaee40  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction {
-extern const float real_3f800000;
 extern const float fHk2BSScaleSC_MovementHandlerAgentPlayerControlsAction;
 extern float fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction;
 
 // Static initializer: stores the ratio of two constants in a global float.
 void init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction()
 {
-    fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction = real_3f800000 / fHk2BSScaleSC_MovementHandlerAgentPlayerControlsAction;
+    fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction = 1.0f / fHk2BSScaleSC_MovementHandlerAgentPlayerControlsAction;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction
 

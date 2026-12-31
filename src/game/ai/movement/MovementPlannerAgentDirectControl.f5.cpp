@@ -14,9 +14,6 @@
 
 extern float fBackPedalAngle_uValue_str;
 extern float DEG_TO_RAD_MovementPlannerAgentDirectControl;
-extern float real_40490fdb;
-extern float real_c0490fdb;
-extern float real_40c90fdb;
 
 
 
@@ -56,10 +53,10 @@ bool MovementPlannerAgentDirectControl::CanIgnoreFaceTarget() const
             this->faceTarget.ComputeTargetAngle(*this->movementState(), targetAngle);
 
             float targetAndAngleDifference = targetAngle.z - this->faceTargetAngle;
-            if (targetAndAngleDifference > real_40490fdb) {
-                targetAndAngleDifference = fmodf(targetAndAngleDifference - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-            } else if (targetAndAngleDifference < real_c0490fdb) {
-                targetAndAngleDifference = fmodf(targetAndAngleDifference - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+            if (targetAndAngleDifference > 3.1415927f) {
+                targetAndAngleDifference = fmodf(targetAndAngleDifference - -3.1415927f, 6.2831855f) - 3.1415927f;
+            } else if (targetAndAngleDifference < -3.1415927f) {
+                targetAndAngleDifference = fmodf(targetAndAngleDifference - -3.1415927f, 6.2831855f) + 3.1415927f;
             }
             bcanIgnore = maxAngle > fabsf(targetAndAngleDifference);
         }

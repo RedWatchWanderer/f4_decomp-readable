@@ -101,8 +101,7 @@ struct PlayerCharacter {
 extern PlayerCharacter *pPlayer_2;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern const char *sSplashParticles_uValue_str;
-extern const float fSplashSoundHeavy_uValue_str, fSplashSoundMedium_uValue_str, fSplashSoundLight_uValue_str, fSplashScale1_uValue_str,
-    fSplashScale2_uValue_str, fSplashScale3_uValue_str, real_3f800000, real_3c23d70a;
+extern const float fSplashSoundHeavy_uValue_str, fSplashSoundMedium_uValue_str, fSplashSoundLight_uValue_str, fSplashScale1_uValue_str, fSplashScale2_uValue_str, fSplashScale3_uValue_str;
 extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
 extern class BSAudio &BSAudioManager_QInstance();
 extern float BSAudioManager_GetListenerDistance(BSAudioManager const *self,
@@ -144,7 +143,7 @@ namespace BGSWaterCollisionManager {
 void PlaySplashEffects(float afSplashingBodySize,
                        const NiPoint3 &arSplashLocation) {
   BSSoundHandle waterSound;
-  float fscale = real_3f800000;
+  float fscale = 1.0f;
   float fdistance = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), arSplashLocation);
   if (afSplashingBodySize > fSplashSoundHeavy_uValue_str) {
     BSAudioManager_GetSoundHandleByName(&BSAudioManager_QInstance(), waterSound, "CWaterLarge", fdistance, 17, 0);
@@ -171,10 +170,10 @@ void PlaySplashEffects(float afSplashingBodySize,
     rotation.axes[0] = result.x;
     rotation.axes[1] = result.y;
     rotation.axes[2] = result.z;
-    BSTempEffectParticle_Spawn_NiMatrix3(pPlayer_2->GetParentCell(), real_3f800000, sSplashParticles_uValue_str,
+    BSTempEffectParticle_Spawn_NiMatrix3(pPlayer_2->GetParentCell(), 1.0f, sSplashParticles_uValue_str,
                   rotation, arSplashLocation, fscale, 1, 0);
   }
-  TaskQueueInterface_QueueAddRipple(TaskQueueInterface_pInstance, real_3c23d70a, arSplashLocation);
+  TaskQueueInterface_QueueAddRipple(TaskQueueInterface_pInstance, 0.01f, arSplashLocation);
 }
 } // namespace BGSWaterCollisionManager
 }   // namespace ns_BGSWaterCollisionManager_PlaySplashEffects_NiPoint3

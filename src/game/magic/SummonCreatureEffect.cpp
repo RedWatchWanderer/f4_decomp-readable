@@ -1688,7 +1688,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSLoadFormBuffer_vftable[];
 extern unsigned char AnimationStreamLoadGame_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern float real_bf800000;
 
 void ReferenceEffect_FinishLoadGame(void*, void*, void*, void*);
 void* BGSLoadFormData_ctor(void*);
@@ -1729,7 +1728,7 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
                 void* controllerManager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
                 if (controllerManager != 0)
                 {
-                    TESObjectREFR_LoadControllerManager(controllerManager, &lfb, real_bf800000);
+                    TESObjectREFR_LoadControllerManager(controllerManager, &lfb, -1.0f);
                 }
             }
         }

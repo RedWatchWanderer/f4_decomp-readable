@@ -18,7 +18,6 @@ struct BSAutoWriteLock
 };
 
 
-extern const float real_3c23d70a;
 
 class MovementHandlerAgentDirectControl
 {
@@ -37,7 +36,7 @@ public:
 void MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3& arRotationSpeedMult, float afTime)
 {
     BSAutoWriteLock guard(&lock);
-    if (afTime < real_3c23d70a)
+    if (afTime < 0.01f)
     {
         MovementHandlerAgentDirectControl_SetRotationSpeed(&arRotationSpeedMult);
     }

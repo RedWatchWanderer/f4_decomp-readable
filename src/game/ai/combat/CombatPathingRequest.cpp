@@ -576,7 +576,6 @@ public:
     virtual float GetMaxSpeed() const;
 };
 
-extern const float real_3f800000;
 
 // src: reasoned name from forwarding the value query or returning the default.
 float QueryPathValueOrDefault(const PathValueContext* context)
@@ -586,7 +585,7 @@ float QueryPathValueOrDefault(const PathValueContext* context)
     if (source) {
         return source->GetMaxSpeed();
     }
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x1411edc80  game/ai/combat/CombatPathingRequest.cpp:329
@@ -8091,12 +8090,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest()
 // @f4 0x142ac0790  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatPathingRequest {
 extern float DEG_1_CombatPathingRequest;
-extern float real_41700000;
 extern float DEG_15_CombatPathingRequest;
 
 void init_DEG_15_CombatPathingRequest()
 {
-	DEG_15_CombatPathingRequest = real_41700000 * DEG_1_CombatPathingRequest;
+	DEG_15_CombatPathingRequest = 15.0f * DEG_1_CombatPathingRequest;
 }
 }   // namespace ns_init_DEG_15_CombatPathingRequest
 

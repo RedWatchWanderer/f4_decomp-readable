@@ -183,7 +183,6 @@ extern const __m128 DirectX_g_XMNegateX;   // (-1, 1, 1, 1)
 extern const __m128 DirectX_g_XMIdentityR2;   // (0, 0, 1, 0)
 extern const __m128 xmm_80000000800000008000000080000000;   // the sign bit of each lane
 }
-extern const float real_44610000;    // 900.0f
 
 
 namespace DirectX
@@ -1040,7 +1039,7 @@ void Actor::Update(float afDelta)
     TESObjectCELL* pparent = this->pParentCell;
     if (!p3d || !pparent || pparent->cCellState != TESObjectCELL::CELL_STATE_ATTACHED)
         return;
-    if (afDelta >= real_44610000)
+    if (afDelta >= 900.0f)
     {
         if (pproc)
             AIProcess_SetForceNextUpdate(pproc, true);

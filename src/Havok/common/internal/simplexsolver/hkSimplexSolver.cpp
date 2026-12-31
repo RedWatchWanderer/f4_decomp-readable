@@ -505,12 +505,11 @@ void hkSimplexSolverSortInfo(hkSimplexSolverInfo& info)
 }   // namespace ns_hkSimplexSolverSortInfo
 
 // @f4 0x141a8c970  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:65
-extern const float real_ba83126f;
 
 // src: PC_PDB_2019 0x141a8c970
 int hkSimplexSolverSolveTest1d(const __m128* sci, const __m128* velocityIn)
 {
-    float eps = real_ba83126f;
+    float eps = -0.001f;
     __m128 e = _mm_shuffle_ps(_mm_load_ss(&eps), _mm_load_ss(&eps), 0);
     __m128 v = _mm_load_ps((const float*)velocityIn);
     v = _mm_mul_ps(_mm_sub_ps(v, sci[1]), sci[0]);

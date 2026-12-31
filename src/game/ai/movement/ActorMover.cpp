@@ -3588,12 +3588,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover()
 // @f4 0x142aae070  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorMover {
 extern float DEG_1_ActorMover;
-extern float real_41700000;
 extern float DEG_15_ActorMover;
 
 void init_DEG_15_ActorMover()
 {
-	DEG_15_ActorMover = real_41700000 * DEG_1_ActorMover;
+	DEG_15_ActorMover = 15.0f * DEG_1_ActorMover;
 }
 }   // namespace ns_init_DEG_15_ActorMover
 

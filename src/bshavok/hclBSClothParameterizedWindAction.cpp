@@ -54,8 +54,6 @@ void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindActi
 }
 
 // @f4 0x141dd6ed0  bshavok/hclBSClothParameterizedWindAction.cpp:56
-extern "C" float real_3f800000;
-extern "C" float real_3f000000;
 
 struct hclBSClothParameterizedWindAction {
     char pad0[0x10];
@@ -75,20 +73,17 @@ protected:
 // src: PC_PDB_2019 0x141dd6ed0
 void hclBSClothParameterizedWindAction::_updateAirVelocity() {
     float b = f20;
-    float currentSpeed = (real_3f800000 + cb(m_currentTime * m_windFrequency)) * real_3f000000 * (f24 - b) + b;
+    float currentSpeed = (1.0f + cb(m_currentTime * m_windFrequency)) * 0.5f * (f24 - b) + b;
     _mm_store_ps(out, _mm_mul_ps(_mm_load_ps(vec), _mm_set1_ps(currentSpeed)));
 }
 
 // @f4 0x141dd6f60  bshavok/hclBSClothParameterizedWindAction.cpp:26
-extern float real_40490fdb;
-extern float real_40400000;
-extern float real_40000000;
 
 float goodNoiseFunction(float angle)
 {
     float input = angle;
-    float thirdHarmonic = sinf(sinf(input) * real_40490fdb) * real_40400000;
-    float fundamental = cosf(cosf(input) * real_40490fdb) * real_40000000;
+    float thirdHarmonic = sinf(sinf(input) * 3.1415927f) * 3.0f;
+    float fundamental = cosf(cosf(input) * 3.1415927f) * 2.0f;
     return thirdHarmonic - fundamental;
 }
 

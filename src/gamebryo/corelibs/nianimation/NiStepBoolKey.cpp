@@ -120,11 +120,10 @@ void NiStepBoolKey_DeleteArray(void* apArg1)
 // @f4 0x141c50450  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:40
 namespace ns_NiStepBoolKey_Interpolate {
 struct Entry { unsigned unknown; unsigned char value; };
-extern const float real_3f800000;
 
 void NiStepBoolKey_Interpolate(float fTime, const Entry* pKey0, const Entry* pKey1, unsigned char* pResult)
 {
-    if (!(fTime >= real_3f800000))
+    if (!(fTime >= 1.0f))
         *pResult = pKey0->value;
     else
         *pResult = pKey1->value;

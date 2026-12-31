@@ -3,14 +3,11 @@
 #include "types/MenuTopicManager.h"
 
 // @f4 0x140ca3090  game/dialogue/MenuTopic.cpp:657
-extern "C" {
-    extern float real_c0000000;
-}
 
 
 extern "C" bool MenuTopicManager_StopRotation(MenuTopicManager* self)
 {
-    if (self->fReLookTimer == real_c0000000)
+    if (self->fReLookTimer == -2.0f)
     {
         return true;
     }

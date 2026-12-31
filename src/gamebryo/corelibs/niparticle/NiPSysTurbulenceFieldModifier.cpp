@@ -34,8 +34,6 @@ void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern const float real_38d1b717;
-extern const float real_3f800000;
 extern void* NiPSysTurbulenceFieldModifier_vftable;  // NiPSysTurbulenceFieldModifier vtable
 
 
@@ -74,12 +72,12 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 		clone = 0;
 	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
 	float frequency = self->frequency;
-	if (!(frequency >= real_38d1b717)) {
+	if (!(frequency >= 0.0001f)) {
 		clone->frequency = frequency;
 		clone->frequencyTimer = 10000.0f;
 	} else {
 		clone->frequency = frequency;
-		clone->frequencyTimer = real_3f800000 / frequency;
+		clone->frequencyTimer = 1.0f / frequency;
 	}
 	save.Restore();
 	return (NiObject*)clone;
@@ -117,8 +115,6 @@ struct NiPSysTurbulenceFieldModifier
 
 void NiPSysFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream* stream);
 
-extern const float real_38d1b717;
-extern const float real_3f800000;
 
 inline void StreamRead(NiStream* stream, float* value)
 {
@@ -131,10 +127,10 @@ void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* sel
     NiPSysFieldModifier_LoadBinary(self, &kStream);
     StreamRead(&kStream, &self->frequency);
     float frequency = self->frequency;
-    if (!(frequency >= real_38d1b717))
+    if (!(frequency >= 0.0001f))
         self->frequencyTimer = 10000.0f;
     else
-        self->frequencyTimer = real_3f800000 / frequency;
+        self->frequencyTimer = 1.0f / frequency;
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_LoadBinary
 

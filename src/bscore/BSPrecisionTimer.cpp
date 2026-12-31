@@ -40,8 +40,6 @@ long long BSPrecisionTimer_GetTimer()
 namespace ns_BSPrecisionTimerInitializer_ctor {
 class BSPrecisionTimerInitializer;
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* freq);
-extern "C" float real_3f800000;
-extern "C" float real_3a83126f;
 extern "C" float BSPrecisionTimer_fFrequencyMS;
 extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
 
@@ -50,8 +48,8 @@ extern "C" void* BSPrecisionTimerInitializer_ctor(BSPrecisionTimerInitializer* s
     long long freq;
     QueryPerformanceFrequency(&freq);
     float xmm1 = static_cast<float>(freq);
-    xmm1 = xmm1 * real_3a83126f;
-    float xmm0 = real_3f800000 / xmm1;
+    xmm1 = xmm1 * 0.001f;
+    float xmm0 = 1.0f / xmm1;
     BSPrecisionTimer_fFrequencyMS = xmm1;
     BSPrecisionTimer_fFrequencyMSRecip = xmm0;
     return self;
@@ -63,8 +61,6 @@ namespace ns_init_PrecisionTimerInitializer {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern float real_3f800000;
-extern float real_3a83126f;
 extern float BSPrecisionTimer_fFrequencyMS;
 extern float BSPrecisionTimer_fFrequencyMSRecip;
 
@@ -72,8 +68,8 @@ void init_PrecisionTimerInitializer()
 {
     LARGE_INTEGER frequency;
     QueryPerformanceFrequency(&frequency);
-    float ticks = (float)frequency.QuadPart * real_3a83126f;
-    float value = real_3f800000 / ticks;
+    float ticks = (float)frequency.QuadPart * 0.001f;
+    float value = 1.0f / ticks;
     BSPrecisionTimer_fFrequencyMS = ticks;
     BSPrecisionTimer_fFrequencyMSRecip = value;
 }

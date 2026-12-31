@@ -6245,12 +6245,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame()
 
 // @f4 0x142a9c3f0  bscore/bscoremath.h:47
 extern float DEG_1_BGSSaveLoadGame;
-extern float real_41700000;
 extern float DEG_15_BGSSaveLoadGame;
 
 void init_DEG_15_BGSSaveLoadGame()
 {
-	DEG_15_BGSSaveLoadGame = real_41700000 * DEG_1_BGSSaveLoadGame;
+	DEG_15_BGSSaveLoadGame = 15.0f * DEG_1_BGSSaveLoadGame;
 }
 
 // @f4 0x142a9c410  bscore/bscoremath.h:44

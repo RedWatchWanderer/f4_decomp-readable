@@ -11,48 +11,44 @@
 // @f4 0x142aa4e40  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_Actor {
 extern float DEG_1_Actor;
-extern float real_43b40000;
 extern float DEG_360_Actor;
 
 void init_DEG_360_Actor()
 {
-	DEG_360_Actor = real_43b40000 * DEG_1_Actor;
+	DEG_360_Actor = 360.0f * DEG_1_Actor;
 }
 }   // namespace ns_init_DEG_360_Actor
 
 // @f4 0x142aa4e60  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_Actor {
 extern float DEG_1_Actor;
-extern float real_42340000;
 extern float DEG_45_Actor;
 
 void init_DEG_45_Actor()
 {
-	DEG_45_Actor = real_42340000 * DEG_1_Actor;
+	DEG_45_Actor = 45.0f * DEG_1_Actor;
 }
 }   // namespace ns_init_DEG_45_Actor
 
 // @f4 0x142aa4e80  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_Actor {
 extern float DEG_1_Actor;
-extern float real_40a00000;
 extern float DEG_5_Actor;
 
 void init_DEG_5_Actor()
 {
-	DEG_5_Actor = real_40a00000 * DEG_1_Actor;
+	DEG_5_Actor = 5.0f * DEG_1_Actor;
 }
 }   // namespace ns_init_DEG_5_Actor
 
 // @f4 0x142aa4ea0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_Actor {
 extern float DEG_1_Actor;
-extern float real_42b40000;
 extern float DEG_90_Actor;
 
 void init_DEG_90_Actor()
 {
-	DEG_90_Actor = real_42b40000 * DEG_1_Actor;
+	DEG_90_Actor = 90.0f * DEG_1_Actor;
 }
 }   // namespace ns_init_DEG_90_Actor
 

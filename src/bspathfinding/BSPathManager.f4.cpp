@@ -1,5 +1,6 @@
 // Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -954,7 +955,7 @@ public:
     {
         if (iTargetTime != 0)
             return (float)(iStartTime + iTargetTime - GetTimer()) * BSPrecisionTimer_fFrequencyMSRecip;
-        return real_7f7fffff;
+        return FLT_MAX;
     }
 
     __int64 iStartTime;

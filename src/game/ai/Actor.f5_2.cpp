@@ -380,7 +380,6 @@ struct ReferenceMethods {
   void *beforeGet3D[140];
   void *(*Get3D)(const Actor *);
 };
-extern const float real_41c80000;
 static __forceinline AIProcess *GetCurrentProcess(const Actor *apActor) { return apActor->pCurrentProcess; }
 
 // src: PC_PDB_2019 0x140d87600
@@ -397,7 +396,7 @@ void Actor_CalculateMountPointClear(Actor *self) { // Actor::CalculateMountPoint
         __m128 diff = _mm_sub_ps(_mm_load_ps(&self->data.Location.x), _mm_load_ps(&entryA.x));
         NiPoint3 dir(diff.m128_f32[0], diff.m128_f32[1], diff.m128_f32[2]);
         dir.Unitize();
-        entryPoint = dir * real_41c80000 + entryPoint;
+        entryPoint = dir * 25.0f + entryPoint;
         if (!bhkCharacterController_CheckGoodPos(AIProcess_GetCharController(GetCurrentProcess(sprider)), entryPoint, checkGoodType, false))
           self->uiFlags &= ~4u;
         else
@@ -1047,15 +1046,10 @@ namespace DialogueMenuUtils
 }
 
 extern Setting fDialogueDefaultInterruptPercent;
-extern float real_3c23d70a;
-extern float real_3f800000;
 extern Setting fAIInDialogueModewithPlayerTimer;
-extern float real_3a83126f;
-extern float real_bf800000;
 extern float appTimer_fDelta;
 extern Setting fAIInDialogueModeWithPlayerDistance;
 extern Setting fAIInDialogueModeSlowDownPlayerDistance;
-extern float real_7f7fffff;
 extern Setting fAIDelayShowDialogueMenuonFocus;
 extern Setting fAICommentWaitingForPlayerInput;
 extern Setting fGameOutofDialogueCameraMenuTimer;
@@ -1097,7 +1091,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
             if (presponse && presponse->uiPercent)
             {
                 bUsePercent = false;
-                fVoiceScale = (float)presponse->uiPercent * real_3c23d70a;
+                fVoiceScale = (float)presponse->uiPercent * 0.01f;
             }
         }
     }
@@ -1172,7 +1166,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
 
         if (!pCurrentProcess->GetLipAnim() && !pCurrentProcess->GetLipFileFailed())
         {
-            if (pCurrentProcess->GetAwarePlayerTimer() > real_3f800000)
+            if (pCurrentProcess->GetAwarePlayerTimer() > 1.0f)
                 pCurrentProcess->ModAwarePlayerTimer(fAIInDialogueModewithPlayerTimer.Float() - pCurrentProcess->GetAwarePlayerTimer());
             else
                 pCurrentProcess->ModAwarePlayerTimer(fAIInDialogueModewithPlayerTimer.Float());
@@ -1181,7 +1175,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
             {
                 BSSoundHandle handle = PlayASound(*apResponse->pVoiceSound, true);
                 unsigned __int64 uiDuration = handle.GetDuration();
-                float fSeconds = (float)uiDuration * real_3a83126f;
+                float fSeconds = (float)uiDuration * 0.001f;
                 bPlaySpeech = false;
                 fVoiceTimer = fSeconds;
                 fVoiceLengthTotal = fSeconds;
@@ -1201,7 +1195,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
             unsigned int uiTextLength = apResponse->cText.QLength();
             float fSpeakResult = SpeakSoundFunction(pcVoiceText, phan, pArchType, (int)uiTextLength, true, 0, bLipEnabled, bSoundLipValue, false);
             BSSoundHandle handle = pCurrentProcess->GetSoundHandle(ACTOR_SOUND_HANDLE_0);
-            if (!bLipEnabled || pCurrentProcess->GetLipAnim() || pCurrentProcess->GetLipFileFailed() || fSpeakResult == real_bf800000 || (BSSoundHandle_IsValid(&handle) && handle.IsReady()))
+            if (!bLipEnabled || pCurrentProcess->GetLipAnim() || pCurrentProcess->GetLipFileFailed() || fSpeakResult == -1.0f || (BSSoundHandle_IsValid(&handle) && handle.IsReady()))
             {
                 SetBit(false, 8);
                 bResult = true;
@@ -1229,7 +1223,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         {
             goto greeting_done;
         }
-        pCurrentProcess->ModAwarePlayerTimer(appTimer_fDelta * real_bf800000);
+        pCurrentProcess->ModAwarePlayerTimer(appTimer_fDelta * -1.0f);
 
     greeting_done:
         ;
@@ -1286,7 +1280,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                         if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) <= fbreakdistance * fbreakdistance)
                         {
                             bool bWeaponDrawn = pPlayer_2->IsWeaponDrawn();   // Q14: the drawn test kept as a value for both restart-timer tests
-                            if (bWeaponDrawn && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus == real_7f7fffff)
+                            if (bWeaponDrawn && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus == FLT_MAX)
                             {
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fRestartMenuOnFocus = fAIDelayShowDialogueMenuonFocus.Float();
                             }
@@ -1641,8 +1635,6 @@ public:
 extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
 extern const float fAIHelloTimer_uValue_str; // hello timer value
-extern const float real_bf800000; // -1.0
-extern const float real_3a83126f; // milliseconds to seconds
 extern const float fAIDefaultSpeechMult_uValue_str; // seconds per character
 extern const float fDialoguePaddedAudioLengthMin_uValue_str;
 
@@ -1954,7 +1946,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
     }
     if (cSoundCallBackSet == 3) {
         if (!TestBit(BSAudioManager_QInstance().uiFlags, 5) && static_cast<unsigned char>(BSSoundHandle_IsValid(&handle)) &&
-            (!BSSoundHandle_IsReady(&handle) || (fVoiceTimer != real_bf800000 && Flags().Test(28)))) {
+            (!BSSoundHandle_IsReady(&handle) || (fVoiceTimer != -1.0f && Flags().Test(28)))) {
             if (static_cast<unsigned char>(BSSoundHandle_IsValid(&handle)))
                 return;
             if (Flags().Test(8) && Flags().Test(7) && (!TestBit(uiMoreFlags, 3) || !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip))
@@ -1963,7 +1955,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
         if (BSSoundHandle_NullHandle == handle.iSoundID)
             return;
         if (static_cast<unsigned char>(BSSoundHandle_IsValid(&handle)) && !TestBit(BSAudioManager_QInstance().uiFlags, 5)) {
-            fVoiceTimer = (float)BSSoundHandle_GetDuration(&handle) * real_3a83126f;
+            fVoiceTimer = (float)BSSoundHandle_GetDuration(&handle) * 0.001f;
             if (fVoiceLengthTotal > 0.0f)
                 fVoiceTimer = fVoiceLengthTotal + fVoiceTimer;
         }
@@ -4184,7 +4176,6 @@ public:
 };
 
 extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
-extern const float real_bf800000;
 TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* apThis);
 bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* apThis, const BSTSmartPointer<BSPathingRequest>& arspRequest);
 void Actor_BuildRequest_TESObjectCELL(Actor* apThis, const BSTSmartPointer<BSPathingRequest>& arspRequest, const NiPoint3& arGoal, TESObjectCELL* apCell, TESWorldSpace* apWorld, float afRadius, BSPathingAvoidNodeArray* apAvoid, bool abFurniture);
@@ -4206,7 +4197,7 @@ unsigned int Actor::SetPathfindingGoalWithEvent(TESObjectREFR& arReference, floa
     {
         BSTSmartPointer<BSPathingRequest> spBase(spRequest);
         TESObjectCELL* pCell = arReference.pParentCell;
-        Actor_BuildRequest_TESObjectCELL(this, spBase, arReference.kLocation, pCell, TESObjectREFR_GetWorldSpace(&arReference), real_bf800000, 0, false);
+        Actor_BuildRequest_TESObjectCELL(this, spBase, arReference.kLocation, pCell, TESObjectREFR_GetWorldSpace(&arReference), -1.0f, 0, false);
     }
     if (afSpeedPercent >= 0.0f && afSpeedPercent <= 1.0f)
     {

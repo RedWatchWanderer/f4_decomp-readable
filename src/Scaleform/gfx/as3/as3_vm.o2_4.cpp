@@ -2988,7 +2988,6 @@ LogState* MovieRoot::GetLogState()
 // @f4 0x1420a7eb0  Scaleform/gfx/as3/as3_gfxvalueimpl.cpp:964
 namespace ns_Scaleform_GFx_Value_ObjectInterface_GetMatrix3D {
 // The scale applied to the translation column of a 3D matrix value.
-extern const float real_3d4ccccd;
 
 namespace Scaleform
 {
@@ -3062,7 +3061,7 @@ bool Value::ObjectInterface::GetMatrix3D(void* pdata, Render::Matrix3x4<float>* 
     const MatrixProvider* psource = pvalue->pSource;
     const Render::Matrix3x4<float>* psrc = psource->pVtbl->GetMatrix(psource);
 
-    const float scale = real_3d4ccccd;
+    const float scale = 0.05f;
     Render::Matrix3x4<float> result = *psrc;
     result.M[0][3] = result.M[0][3] * scale;
     result.M[1][3] = result.M[1][3] * scale;
@@ -11258,7 +11257,6 @@ setNull:
 // @f4 0x1420af0d0  Scaleform/gfx/as3/as3_vm.cpp:1288
 namespace ns_Scaleform_GFx_AS3_GetVectorInd_Multiname {
 // Largest value that fits a 32-bit vector index.
-extern const double real_41efffffffe00000;
 
 struct CheckResult
 {
@@ -11322,7 +11320,7 @@ CheckResult* Scaleform_GFx_AS3_GetVectorInd_Multiname(CheckResult* result, const
                 double n;
                 if (modf_2(number, &n) == 0.0)
                 {
-                    if (number <= real_41efffffffe00000)
+                    if (number <= 4294967295.0)
                     {
                         ind = (unsigned long)(__int64)number;
                         ok = true;

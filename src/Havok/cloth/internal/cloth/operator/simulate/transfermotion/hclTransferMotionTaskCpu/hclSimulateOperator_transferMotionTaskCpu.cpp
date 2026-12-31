@@ -117,7 +117,6 @@ public:
     hkArray<hkVector4f> m_particlePositionsPrevious;   // 0x28
 };
 
-extern const hkReal real_42652ee0;
 
 class hclSimulateOperator
 {
@@ -169,7 +168,7 @@ void hclSimulateOperator::_transferMotionTaskCpu(hclSimClothInstance* simClothIn
 
     hkReal rotationBlend = 0.0f;
     if (simClothData->m_transferMotionData.m_transferRotationMotion) {
-        const hkReal angularSpeed = invTimeStep * deltaRotation.getAngleSr().getReal() * real_42652ee0;
+        const hkReal angularSpeed = invTimeStep * deltaRotation.getAngleSr().getReal() * 57.295776f;
         const hkReal minBlend = simClothData->m_transferMotionData.m_minRotationBlend;
         rotationBlend = minBlend;
         if (angularSpeed >= simClothData->m_transferMotionData.m_maxRotationSpeed) {

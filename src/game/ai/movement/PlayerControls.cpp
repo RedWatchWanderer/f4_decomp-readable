@@ -6944,9 +6944,6 @@ extern "C" void AttackBlockHandler_UpdateHeldStateActive(TargetStruct* self)
 // @f4 0x140f4d0b0  bspathfinding/MovementUtils.h:156
 float fmodf_2(float, float);
 
-extern float real_c0490fdb;
-extern float real_40490fdb;
-extern float real_40c90fdb;
 
 struct ObservedLayout1 {
     float field0;
@@ -6957,9 +6954,9 @@ struct ObservedLayout1 {
 float MovementUtils_WrapEulerAngleVector(ObservedLayout1* arAngleVector)
 {
     const float value61 = arAngleVector->field0;
-    const float value151 = real_c0490fdb;
-    const float value371 = real_40490fdb;
-    const float value451 = real_40c90fdb;
+    const float value151 = -3.1415927f;
+    const float value371 = 3.1415927f;
+    const float value451 = 6.2831855f;
     if (!(!(value61 > value371))) {
         const float callResult671 = fmodf_2((value61 - value151), value451);
         arAngleVector->field0 = (callResult671 - value371);

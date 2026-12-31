@@ -1380,8 +1380,6 @@ public:
 };
 
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
-extern float real_bf800000;
-extern float real_ff7fffff;
 extern float fCombatChargeAttackInitialUpdateTime_uValue_str;
 extern float AITimer_fTimer;
 
@@ -1453,9 +1451,9 @@ BSContainer::ForEachResult Lambda_6c9e92a3ac8059111caa1eac5ddce15f::operator()(A
                     3,
                     field10->attackData->pData->QB2() ? 26 : 25,
                     result,
-                    real_bf800000);
+                    -1.0f);
                 AttackHolder* pholder = field10;
-                const float fdelay = pholder->attackData->pData->QB3() ? fCombatChargeAttackInitialUpdateTime_uValue_str : real_ff7fffff;
+                const float fdelay = pholder->attackData->pData->QB3() ? fCombatChargeAttackInitialUpdateTime_uValue_str : -FLT_MAX;
                 const float fvalue = AITimer_fTimer;
                 pholder->field14 = fdelay;
                 pholder->field10 = fvalue;

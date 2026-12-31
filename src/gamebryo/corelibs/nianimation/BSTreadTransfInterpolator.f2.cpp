@@ -12,7 +12,6 @@ class NiObjectNET;
 
 
 
-extern const float real_3f800000;
 
 float __fastcall NiFloatKey_GenInterp(float afTime, void* pkKeys, int eType, unsigned int numKeys, unsigned int* pLastIdx, unsigned char ucSize); // NiFloatKey::GenInterp  // src: PDB 1.10.155
 
@@ -37,7 +36,7 @@ bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfIn
         {
             float curr = thisPtr->fCurrLerp;
             if (result < curr)
-                thisPtr->fDiffLerp = (real_3f800000 - curr) + result;
+                thisPtr->fDiffLerp = (1.0f - curr) + result;
             else
                 thisPtr->fDiffLerp = result - curr;
         }
@@ -52,27 +51,22 @@ bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfIn
 }
 
 // @f4 0x142af1e60  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator;
 
 // Dynamic initializer: the scale is the numerator over the square root of the base value.
 void init_ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator()
 {
-    ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator = real_3f800a31 / sqrtf(real_3f758559);
+    ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator = 1.000311f / sqrtf(0.959066f);
 }
 
 // @f4 0x142af1e80  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_BSTreadTransfInterpolator;
 
 void init_ISQRT_FACTOR_BSTreadTransfInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

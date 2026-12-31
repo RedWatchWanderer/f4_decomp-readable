@@ -347,7 +347,6 @@ extern float f3rdPersonAimDollySpeed_uValue_str;              // iron sights spe
 extern float fMouseWheelZoomSpeed_G_uValue_str;              // zoom speed
 extern float fShoulderDollySpeed_G_uValue_str;              // shoulder offset speed
 extern float fMinCurrentZoom_G_uValue_str;              // zoom into 1st threshold
-extern float real_3fc90fdb;              // PI
 extern float fChaseCameraSpeed_G_uValue_str;              // yaw speed
 extern float TWOPI_ThirdPersonState;              // 2PI
 extern float fChaseCameraMaxAngle_G_uValue_str;
@@ -369,7 +368,7 @@ void ThirdPersonState::UpdateOffsets()
     }
 
     if (fCurrentYaw != fTargetYaw) {
-        const float fPI = real_3fc90fdb;
+        const float fPI = 1.5707964f;
         const float fdelta = fChaseCameraSpeed_G_uValue_str * appTimer_fDelta;
         const float f2PI = TWOPI_ThirdPersonState;
         if (fCurrentYaw - fTargetYaw > fPI)
@@ -638,16 +637,13 @@ public:
 };
 
 extern const NiPoint3 NiPoint3_ZERO;
-extern const float real_3f800000;
-extern const float real_358637bd;
-extern const float real_41700000;
 
 inline float NiPoint3::Unitize()
 {
     float fLength = Length();
 
-    if (fLength > real_358637bd) {
-        float fRecip = real_3f800000 / fLength;
+    if (fLength > 0.000001f) {
+        float fRecip = 1.0f / fLength;
         x *= fRecip;
         y *= fRecip;
         z *= fRecip;
@@ -678,8 +674,8 @@ float CalcCameraDistanceFromSearchHitPoint(const NiPoint3& arCasterOrigin, const
     if (dotValue < 0.0f)
         dotValue = 0.0f;
     float t1 = 0.0f;
-    if (fdist >= real_41700000)
-        t1 = fdist - real_41700000;
-    return (fLineDist - real_41700000) * dotValue + (real_3f800000 - dotValue) * aCameraDist + t1 * 1.7f;
+    if (fdist >= 15.0f)
+        t1 = fdist - 15.0f;
+    return (fLineDist - 15.0f) * dotValue + (1.0f - dotValue) * aCameraDist + t1 * 1.7f;
 }
 }   // namespace ns_CalcCameraDistanceFromSearchHitPoint

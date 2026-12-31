@@ -1871,14 +1871,13 @@ namespace ns_HackingGame_ResetGuesses {
 // names unknown.
 
 struct Actor;
-extern const float real_40800000;
 extern Actor* pPlayer_2;
 extern uint32_t HackingGame_uiNumGuesses;
 void BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, Actor* perkOwner, float* value);
 
 void UpdateCount()
 {
-    float fnumguesses = real_40800000;
+    float fnumguesses = 4.0f;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_HACKING_GUESSES, pPlayer_2, &fnumguesses);
     uint32_t count = (uint32_t)fnumguesses;
     count = count > 5 ? 5 : count;
@@ -1999,7 +1998,6 @@ extern unsigned int HackingGame_uiNumGuesses;
 extern unsigned __int64 HackingGame_uiLockout;
 extern unsigned char HackingGame_ucFlags;
 extern Actor *pPlayer_2;
-extern const float real_40800000;
 // src: PC_PDB_2019 0x140bcbbd0
 void HackingGame::Reset() {
   HackingGame_GameWordMap.clear();
@@ -2008,7 +2006,7 @@ void HackingGame::Reset() {
   HackingGame_strGameBoard.Set(0, 624);
   HackingGame_uiCurIndex = 0;
   HackingGame_uiWordSize = 0;
-  float fGuesses = real_40800000;
+  float fGuesses = 4.0f;
   HackingGame_uiPasswordIndex = -1;
   HackingGame_uiCurWordIndex = -1;
   HackingGame_uiBonusEndIndex = -1;
@@ -2118,8 +2116,6 @@ void HackingGame_UpdateSelectionData() {
 
 // @f4 0x140bcdd40  game/interface/menus/TerminalMenu.cpp:1203
 namespace ns_HackingGame_SetSelection {
-extern "C" float real_3ccccccd;   // 0.025f
-extern "C" float real_40000000;   // 2.0f
 extern "C" uint8_t HackingGame_ucFlags;
 extern "C" int32_t HackingGame_uiCurIndex;
 
@@ -2128,7 +2124,7 @@ extern "C" int32_t HackingGame_uiCurIndex;
 void HackingGame_SetSelection(unsigned int auiIndex, unsigned int auiLine)
 {
     int32_t x = auiIndex - auiLine * 40;
-    uint32_t k = (uint32_t)((float)x * real_3ccccccd * real_40000000);
+    uint32_t k = (uint32_t)((float)x * 0.025f * 2.0f);
 
     int32_t low = k * 20 + 7;
     if (x - low < 0)
@@ -2152,7 +2148,6 @@ namespace ns_HackingGame_ConvertCharIndex {
 // addr: 0x140bcddc0
 // src: PC_PDB_2019 0x140bcddc0
 // src: public symbol name, PC_PDB_2019 0x140bcddc0
-extern "C" float real_3b2aaaab, real_40000000, real_3baaaaab, real_41800000;
 
 // HackingGame
 struct LocalHackingGame
@@ -2162,7 +2157,7 @@ struct LocalHackingGame
     {
         uint32_t uiResult = 0xffffffff;
         if (auiIndex < 0x180)
-            uiResult = (uint32_t)((float)auiIndex * real_3b2aaaab * real_40000000);
+            uiResult = (uint32_t)((float)auiIndex * 0.0026041667f * 2.0f);
         return uiResult;
     }
 
@@ -2171,7 +2166,7 @@ struct LocalHackingGame
     {
         uint32_t uiResult = 0xffffffff;
         if (auiIndex < 0x180)
-            uiResult = (uint32_t)((float)(auiIndex % 0xc0) * real_3baaaaab * real_41800000);
+            uiResult = (uint32_t)((float)(auiIndex % 0xc0) * 0.0052083335f * 16.0f);
         return uiResult;
     }
 
@@ -2189,8 +2184,6 @@ uint32_t LocalHackingGame::HackingGame_ConvertCharIndex(uint32_t auiIndex)
 
 // @f4 0x140bcde50  game/interface/menus/TerminalMenu.cpp:1234
 namespace ns_HackingGame_ConvertCharIndexInverse {
-extern float real_40000000;
-extern float real_3ccccccd;
 
 int HackingGame_ConvertCharIndexInverse(unsigned int auiIndex,unsigned int auiLine)
 {
@@ -2199,7 +2192,7 @@ int HackingGame_ConvertCharIndexInverse(unsigned int auiIndex,unsigned int auiLi
   int irowPosition;
 
   irowPosition = auiIndex + auiLine * -0x28;
-  value2 = (int)(int64_t)((float)irowPosition * real_3ccccccd * real_40000000);
+  value2 = (int)(int64_t)((float)irowPosition * 0.025f * 2.0f);
   istartCol = value2 * 0x14 + 7;
   if ((irowPosition - istartCol < 0) || ((istartCol - irowPosition) + 0xb < 0)) {
     return auiIndex;
@@ -2210,8 +2203,6 @@ int HackingGame_ConvertCharIndexInverse(unsigned int auiIndex,unsigned int auiLi
 
 // @f4 0x140bcdec0  game/interface/menus/TerminalMenu.cpp:1256
 namespace ns_HackingGame_GetRowNum {
-extern float real_3baaaaab;
-extern float real_41800000;
 
 int HackingGame_GetRowNum(uint32_t auiIndex)
 {
@@ -2219,8 +2210,8 @@ int HackingGame_GetRowNum(uint32_t auiIndex)
     {
         uint32_t remainder = auiIndex % 0xC0;
         float value = (float)remainder;
-        value = value * real_3baaaaab;
-        value = value * real_41800000;
+        value = value * 0.0052083335f;
+        value = value * 16.0f;
         return (uint32_t)value;
     }
     return -1;
@@ -2229,16 +2220,14 @@ int HackingGame_GetRowNum(uint32_t auiIndex)
 
 // @f4 0x140bcdf10  game/interface/menus/TerminalMenu.cpp:1270
 namespace ns_HackingGame_GetColNum {
-extern float real_3b2aaaab;
-extern float real_40000000;
 
 int HackingGame_GetColNum(uint32_t auiIndex)
 {
     if (auiIndex < 0x180)
     {
         float scaled = static_cast<float>(auiIndex);
-        scaled = scaled * real_3b2aaaab;
-        scaled = scaled * real_40000000;
+        scaled = scaled * 0.0026041667f;
+        scaled = scaled * 2.0f;
         return static_cast<int64_t>(scaled);
     }
     return -1;

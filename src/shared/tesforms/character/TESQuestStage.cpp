@@ -2155,12 +2155,11 @@ void init_StageItemFinishedCallback_sCallbackTypeC()
 // @f4 0x1429d75e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESQuestStage {
 extern float DEG_1_TESQuestStage;
-extern float real_41700000;
 extern float DEG_15_TESQuestStage;
 
 void init_DEG_15_TESQuestStage()
 {
-	DEG_15_TESQuestStage = real_41700000 * DEG_1_TESQuestStage;
+	DEG_15_TESQuestStage = 15.0f * DEG_1_TESQuestStage;
 }
 }   // namespace ns_init_DEG_15_TESQuestStage
 

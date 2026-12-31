@@ -866,12 +866,11 @@ OBJECT_TYPE GetObjectType(const BGSNoteObjectFactory*)
 
 // @f4 0x1429d3e50  bscore/bscoremath.h:47
 extern float DEG_1_BGSNote;
-extern float real_41700000;
 extern float DEG_15_BGSNote;
 
 void init_DEG_15_BGSNote()
 {
-	DEG_15_BGSNote = real_41700000 * DEG_1_BGSNote;
+	DEG_15_BGSNote = 15.0f * DEG_1_BGSNote;
 }
 
 // @f4 0x1429d3e70  bscore/bscoremath.h:44

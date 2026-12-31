@@ -284,9 +284,7 @@ void hknpBSCharacterRigidBody::BetweenPhysicsCollideAndSolve_Finish(const Comman
 
 // @f4 0x141e1eae0  bshavok/bhkCharacterRigidBody.cpp:294
 namespace ns_bhkCharacterRigidBody_AddContactConstraintImmediateMT {
-extern const float real_3f800000;               // 1.0f, the "unclipped impulse" fraction
 extern const unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];     // the allocator functor's vftable
-extern const float real_7f7fffee;               // the largest usable impulse
 
 // src: PDB 1.10.155
 struct hknpBodyId
@@ -460,8 +458,8 @@ void bhkCharacterRigidBody::AddContactConstraintImmediateMT(
         manifold.m_isNewSurface = 1;
         manifold.m_isNewManifold = 1;
 
-        material.m_maxImpulse = real_7f7fffee;
-        material.m_fractionOfClippedImpulseToApply = real_3f800000;
+        material.m_maxImpulse = 3.40282e+38f;
+        material.m_fractionOfClippedImpulseToApply = 1.0f;
 
         manifold.m_shapeKeyA = 0xFFFFFFFF;
         manifold.m_shapeKeyB = 0xFFFFFFFF;

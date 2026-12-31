@@ -24,7 +24,6 @@
 namespace ns_TES_GetLandNormal {
 class TES;
 extern "C" {
-extern float real_3f800000;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 }
@@ -52,7 +51,7 @@ static inline float floorFloat_1400fa0a0(float value)
     }
     else
     {
-        whole -= real_3f800000;
+        whole -= 1.0f;
     }
     return whole;
 }
@@ -84,7 +83,6 @@ bool TES_GetLandNormal(TES* context, Position_1400fa0a0* aCoord, NiPoint3& aNorm
 // addr: 0x1400fa190
 // src: reasoned name (looks up the land color at a world position)
 
-extern float real_3f800000;
 
 extern "C" void* TES_GetGridCellCell(void* rcx, int edx, int r8d);
 extern "C" void* TESObjectCELL_GetLand(void* rcx);
@@ -93,7 +91,7 @@ extern "C" bool TESObjectLAND_GetLandColor_NiPoint3(void* rcx, void* rdx, void* 
 bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
 {
     float x = acoord[0];
-    float one = real_3f800000;
+    float one = 1.0f;
     int xi = (int)x;
     float xf = (float)xi;
     float frac = x - xf;
@@ -128,7 +126,6 @@ bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
 // @f4 0x1400fa240  shared/fileio/TES.cpp:7278
 namespace ns_TES_GetLandGeometry {
 struct TESObjectCELL { uint8_t pad[0x44]; uint8_t kind; };
-extern "C" float real_3f800000;
 extern "C" TESObjectCELL* TES_GetGridCellCell(void* self, int x, int y);
 extern "C" TESObjectLAND* TESObjectCELL_GetLand(TESObjectCELL* self);
 extern "C" BSGeometry* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, const NiPoint3& coord);
@@ -142,13 +139,13 @@ BSGeometry* TES::GetLandGeometry(const NiPoint3& acoord)
     float tx = (float)(int)fx;
     float fracx = fx - tx;
     int ix;
-    if (fracx >= 0.0f) ix = (int)tx; else ix = (int)(tx - real_3f800000);
+    if (fracx >= 0.0f) ix = (int)tx; else ix = (int)(tx - 1.0f);
     int cx = ix >> 12;
     float fy = acoord.y;
     float ty = (float)(int)fy;
     float fracy = fy - ty;
     int iy;
-    if (fracy >= 0.0f) iy = (int)ty; else iy = (int)(ty - real_3f800000);
+    if (fracy >= 0.0f) iy = (int)ty; else iy = (int)(ty - 1.0f);
     int cy = iy >> 12;
     TESObjectCELL* ptestcell = TES_GetGridCellCell(this, cx, cy);
     if (!ptestcell) goto done;
@@ -179,7 +176,6 @@ struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
 extern float TESLandTexture_GetHavokFrictionValue(ValueProvider* provider);
-extern const float real_3e99999a;
 
 // src: reasoned name; reads the available provider or returns the shared default value.
 float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
@@ -187,7 +183,7 @@ float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
     ValueProvider* ptex = TES_GetLandTexture(owner);
     if (ptex)
         return TESLandTexture_GetHavokFrictionValue(ptex);
-    return real_3e99999a;
+    return 0.3f;
 }
 
 // @f4 0x1400fa450  shared/fileio/TES.cpp:7370
@@ -195,7 +191,6 @@ struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
 extern float TESLandTexture_GetHavokRestitutionValue(ValueProvider* provider);
-extern const float real_3e99999a;
 
 // src: reasoned name; reads the available provider or returns the shared default value.
 float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
@@ -203,7 +198,7 @@ float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
     ValueProvider* ptex = TES_GetLandTexture(owner);
     if (ptex)
         return TESLandTexture_GetHavokRestitutionValue(ptex);
-    return real_3e99999a;
+    return 0.3f;
 }
 
 // @f4 0x1400fa880  shared/fileio/TES.cpp:7431

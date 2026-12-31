@@ -158,7 +158,6 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" float IMovementState_NormalizeSpeed(void* target, float parameter);
 
 // The value reported when the form is missing.  src: reasoned name
-extern "C" const float real_3f800000;
 
 // The reference header every form carries at +0x20: the deleting virtual and the
 // reference count.  src: reasoned name (shared release code)
@@ -204,28 +203,26 @@ float MovementParametersFixed_GetMaxSpeed(MovementParametersFixed* self)
         return value;
     }
 
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_MovementParametersFixed_GetMaxSpeed
 
 // @f4 0x1409c3db0  game/ai/movement/MovementParametersFixed.cpp:75
 namespace ns_MovementParametersFixed_GetAcceleration {
-extern float real_40000000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
 float MovementParametersFixed_GetAcceleration()
 {
-    return real_40000000;
+    return 2.0f;
 }
 }   // namespace ns_MovementParametersFixed_GetAcceleration
 
 // @f4 0x1409c3dc0  game/ai/movement/MovementParametersFixed.cpp:80
-extern float real_40000000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
 float MovementParametersFixed_GetDeceleration()
 {
-    return real_40000000;
+    return 2.0f;
 }
 
 // @f4 0x1409c3dd0  game/ai/movement/MovementParametersFixed.cpp:85
@@ -240,7 +237,6 @@ void CopyDword10To0And14To4And18To8(const uint32_t* src, uint32_t* arOutMaxRotat
 namespace ns_MovementParametersFixed_GetAngleAcceleration {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
 extern "C" float IMovementState_NormalizeAngleAcceleration(void* self, float a);
-extern "C" float real_3f800000;
 
 struct MovementParametersFixed {
     uint8_t unk00[0x28];
@@ -259,7 +255,7 @@ extern "C" float MovementParametersFixed_GetAngleAcceleration(MovementParameters
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return r;
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_MovementParametersFixed_GetAngleAcceleration
 
@@ -519,12 +515,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixe
 
 // @f4 0x142a73c50  bscore/bscoremath.h:47
 extern float DEG_1_MovementParametersFixed;
-extern float real_41700000;
 extern float DEG_15_MovementParametersFixed;
 
 void init_DEG_15_MovementParametersFixed()
 {
-	DEG_15_MovementParametersFixed = real_41700000 * DEG_1_MovementParametersFixed;
+	DEG_15_MovementParametersFixed = 15.0f * DEG_1_MovementParametersFixed;
 }
 
 // @f4 0x142a73c70  bscore/bscoremath.h:44

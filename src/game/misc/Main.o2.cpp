@@ -461,12 +461,11 @@ void init_ComplexWatchRefsA()
 // @f4 0x142a9f660  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Main {
 extern float DEG_1_Main;
-extern float real_41700000;
 extern float DEG_15_Main;
 
 void init_DEG_15_Main()
 {
-	DEG_15_Main = real_41700000 * DEG_1_Main;
+	DEG_15_Main = 15.0f * DEG_1_Main;
 }
 }   // namespace ns_init_DEG_15_Main
 

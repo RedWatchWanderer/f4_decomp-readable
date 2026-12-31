@@ -1,4 +1,5 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
@@ -1747,7 +1748,6 @@ struct Outer
 };
 
 extern void* tes_2;
-extern float real_7f7fffff;
 
 void TES_ForEachLoadedCell_lambda_1b331e43(void* manager, Outer* functor, int flags);
 
@@ -1766,7 +1766,7 @@ void* TESObjectREFR::Workshop_FindNearestValidWorkshop()
     void* prefCell = this->pParentCell;
     if (prefCell) {
         NiPoint3A refPosition(data_Location);
-        float radius = real_7f7fffff;
+        float radius = FLT_MAX;
         Inner findNearestWorkshopFunctor = { &refPosition, &radius, this, &pnearestWorkshop };
         Outer outer = { &prefCell, &findNearestWorkshopFunctor };
         TES_ForEachLoadedCell_lambda_1b331e43(tes_2, &outer, 0);
@@ -4613,18 +4613,9 @@ extern uint8_t bWorkshopShaderOutlineByDefault_uValue_str;
 extern float fWorkshopShaderOutlineBurstAmount_uValue_str;
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern uint8_t bWorkshopForceGreenDefaultShader_uValue_str;
-extern float real_3ed70a3d;
-extern float real_3f7d70a4;
-extern float real_3efae148;
 extern float fWireConnectEffectColorG_uValue_str;
 extern float fWireConnectEffectColorR_uValue_str;
 extern float fWireConnectEffectColorB_uValue_str;
-extern float real_3dcccccd;
-extern float real_3e5ce076;
-extern float real_3eac8b44;
-extern float real_3f6e147b;
-extern float real_3f57ced9;
-extern float real_3f800000;
 extern unsigned char lambda_1472f570_operator_call_helper[];
 void ImageSpaceEffectVatsTarget_SetOverrideColor(float, float, float);
 void ImageSpaceEffectVatsTarget_ClearOverrideColor();
@@ -4645,7 +4636,7 @@ void SetVATShaderColor(int aeColor)
 
     case 0:
         if (bWorkshopForceGreenDefaultShader_uValue_str != 0) {
-            ImageSpaceEffectVatsTarget_SetOverrideColor(real_3efae148, real_3f7d70a4, real_3ed70a3d);
+            ImageSpaceEffectVatsTarget_SetOverrideColor(0.49f, 0.99f, 0.42f);
             return;
         }
         ImageSpaceEffectVatsTarget_ClearOverrideColor();
@@ -4655,7 +4646,7 @@ void SetVATShaderColor(int aeColor)
         return;
     case 4:
         {
-            float sub = real_3dcccccd;
+            float sub = 0.1f;
             float blue = fWireConnectEffectColorB_uValue_str;
             float green = fWireConnectEffectColorG_uValue_str;
             float red = fWireConnectEffectColorR_uValue_str;
@@ -4663,12 +4654,12 @@ void SetVATShaderColor(int aeColor)
             return;
         }
     case 3:
-        ImageSpaceEffectVatsTarget_SetOverrideColor(real_3f6e147b, real_3eac8b44, real_3e5ce076);
+        ImageSpaceEffectVatsTarget_SetOverrideColor(0.93f, 0.337f, 0.2157f);
         return;
     case 5:
         {
-            float green = real_3f57ced9;
-            float red = real_3f800000;
+            float green = 0.843f;
+            float red = 1.0f;
             float blue = 0.0f;
             ImageSpaceEffectVatsTarget_SetOverrideColor(red, green, blue);
             return;
@@ -6739,7 +6730,6 @@ int Workshop_lambda_054c0f92_operator_call(PowerAccumLambda* apThis, const Power
 namespace ns_Workshop_lambda_e0e04721_operator_call {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
-extern "C" float real_bf800000;
 
 extern "C" int32_t Workshop_lambda_e0e04721_operator_call(void* self, uint32_t* arNode)
 {
@@ -6756,7 +6746,7 @@ extern "C" int32_t Workshop_lambda_e0e04721_operator_call(void* self, uint32_t* 
             reinterpret_cast<void(*)(void*, void*, float)>(vtable2[9])(
                 reinterpret_cast<uint8_t*>(obj) + 0x58,
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr2) + 0x410),
-                real_bf800000);
+                -1.0f);
         }
     }
     return BSContainer::Continue;
@@ -6794,7 +6784,6 @@ struct ActorValues
     void* second;               // 0x410
 };
 
-extern float real_bf800000;
 
 Actor* TESForm_GetFormByNumericID(uint32_t handle);
 ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
@@ -6808,7 +6797,7 @@ int Workshop_lambda_e0e04721_helper_func_cdecl(uint32_t* arNode)
         if ((int)actor->owner.GetValue(first) != 0)
         {
             void* second = BSTSingletonImplicit_ActorValue_QInstance()->second;
-            actor->owner.ModValue(second, real_bf800000);
+            actor->owner.ModValue(second, -1.0f);
         }
     }
     return true;
@@ -7250,7 +7239,6 @@ struct VisitPowerLink
     int Workshop_lambda_8ba356db_operator_call(void* connector, int linkType) const;
 };
 
-extern float real_bf800000;
 extern int BSUntypedPointerHandle_21_5_hNull;
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -7302,7 +7290,7 @@ int VisitPowerLink::Workshop_lambda_8ba356db_operator_call(void* ahChild, int aL
                     _InterlockedIncrement(&scratch.spinputItem->refs);
                     GridSaveArray** __restrict array = (&output)[0];
                     Object* item = scratch.spinputItem;
-                    float weight = real_bf800000;
+                    float weight = -1.0f;
                     GridSaveArray* saveArray = *array;
                     (&scratch.itemArgument)[0] = item;
                     BSTArray_Add_BSTTuple3(saveArray, (void*)&scratch.itemArgument, weight, 0);
@@ -9173,7 +9161,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(NiAVObject* apAVObject,
 extern unsigned int Workshop_Budget_DrawCount;                // current workshop triangles
 extern unsigned int Workshop_Budget_TriangleCount;                // current workshop draws
 extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;   // the workshop being edited
-extern float real_3f800000;
 
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer, taking the raw out-pointer it fills.
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle<TESObjectREFR>& arHandle, TESObjectREFR*& arpObject) throw();
@@ -9206,7 +9193,7 @@ void RemoveObject(TESObjectREFR& arObject) throw()
 
     float fCeil = (float)(int)triangles;
     if (!(fCeil - triangles >= 0.0f))
-        fCeil += real_3f800000;
+        fCeil += 1.0f;
     float fTriangles = 0.0f;
     if (fCeil >= 0.0f)
         fTriangles = fCeil;
@@ -10397,7 +10384,6 @@ extern float Workshop_PlacementItemTranslLS_y;
 extern float Workshop_PlacementItemTranslLS_z;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_z;
-extern const float real_43960000;
 extern char MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -10501,7 +10487,7 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
     Workshop_bEditMode = true;
     Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
     Workshop_PlacementItemTranslLS_z = NiPoint3_ZERO_z;
-    Workshop_PlacementItemTranslLS_y = real_43960000;
+    Workshop_PlacementItemTranslLS_y = 300.0f;
     Workshop_bEnabled = true;
     fPlayerOutsideBuildAreaTimer = 0.0f;
 
@@ -10650,7 +10636,6 @@ void Workshop_UpdateItemVerticalDistance(void* arContext, bool abUp, float afGai
 namespace ns_Workshop_ResetItemLocalSpaceTransl {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_z;
-extern float real_43960000;
 extern float Workshop_PlacementItemTranslLS;
 extern float Workshop_PlacementItemTranslLS_z;
 extern float Workshop_PlacementItemTranslLS_y;
@@ -10659,7 +10644,7 @@ void Workshop_ResetItemLocalSpaceTransl()
 {
     Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
     Workshop_PlacementItemTranslLS_z = NiPoint3_ZERO_z;
-    Workshop_PlacementItemTranslLS_y = real_43960000;
+    Workshop_PlacementItemTranslLS_y = 300.0f;
 }
 }   // namespace ns_Workshop_ResetItemLocalSpaceTransl
 
@@ -12999,7 +12984,6 @@ int BSsprintf_char_uint64(char* apBuffer, size_t aSize, const char* apFormat, ..
 const char* TESFullName_GetFullName_TESForm(const TESForm* apForm);                              // TESFullName::GetFullName
 
 extern const char str_s_u[];
-extern float real_3f800000;
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
 struct WorkshopLambda
@@ -13021,7 +13005,7 @@ int WorkshopLambda::Workshop_lambda_c8d4f21b_operator_call(TESForm* apForm, unsi
         else
         {
             float scaled = (float)auiCount * Workshop_fWorkshopRepairComponentMult_uValue_str;
-            float value = real_3f800000;
+            float value = 1.0f;
             if (scaled >= value)
                 value = scaled;
             uiuseCount = (uint32_t)value;
@@ -13137,7 +13121,6 @@ public:
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 extern const float Workshop_fWorkshopRepairComponentMult_uValue_str;   // required-count scale
-extern const float real_3f800000;   // minimum required count
 extern const char str_s_u_u[];  // "name: have/need" line format
 
 // src: PC_PDB_2019 (the Workshop.cpp lambda that appends one "have/need" line per required item)
@@ -13154,7 +13137,7 @@ BSContainer::ForEachResult WorkshopRequirementLineFunctor::Workshop_lambda_6ce5c
 {
     if (apForm && auiCount) {
         float fRequired = auiCount * Workshop_fWorkshopRepairComponentMult_uValue_str;
-        float fMin = real_3f800000;
+        float fMin = 1.0f;
         if (fRequired >= fMin)
             fMin = fRequired;
         uint32_t uiRequired = (uint32_t)fMin;
@@ -14589,7 +14572,6 @@ TESForm* TESObjectREFR_FindReferenceFor3D(NiAVObject* object);
 bool Workshop_IsReferenceWithinBuildableArea(const void* filter, TESForm* form);
 void BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(NiAVObject* object, SceneMeasurements* measurements);
 
-extern const float real_3f800000;
 
 // src: reasoned name from the filtering and accumulation of scene measurements
 uint32_t AccumulateSceneObjectMeasurements(SceneTotals* totals, NiAVObject* object) {
@@ -14614,7 +14596,7 @@ uint32_t AccumulateSceneObjectMeasurements(SceneTotals* totals, NiAVObject* obje
 
     float rounded = static_cast<float>(static_cast<int32_t>(amount));
     if (!(rounded - amount >= 0.0f)) {
-        rounded += real_3f800000;
+        rounded += 1.0f;
     }
     float nonnegative = 0.0f;
     if (rounded >= 0.0f) {

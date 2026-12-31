@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -1069,7 +1070,6 @@ void ActorSounds_StopAllLoopingFireSounds(const Actor& self)
 
 // src: PC_PDB_2019 0x140d6e580 (declaration types; members are read and written at byte offsets)
 
-extern float real_3f800000;
 bool ExtraDataList_GetCreatureAwakeSound(uint8_t*, uint8_t*);
 void ExtraDataList_SetCreatureAwakeSound(uint8_t*, uint8_t*);
 void BSSoundHandle_Pause(uint8_t*);
@@ -1080,7 +1080,7 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
     float t0;
     uint64_t t1;
     bool bhasData;
-    t0 = real_3f800000;
+    t0 = 1.0f;
     t1 = *(uint64_t*)(arActor + 0x100);
     *(uint32_t*)(l28) = 0xffffffffu;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
@@ -1150,7 +1150,6 @@ namespace ns_ActorSounds_ResumeAwakeSound {
 
 // src: PC_PDB_2019 0x140d6e6a0 (declaration types; members are read and written at byte offsets)
 
-extern float real_3f800000;
 bool ExtraDataList_GetCreatureAwakeSound(uint8_t*, uint8_t*);
 void ExtraDataList_SetCreatureAwakeSound(uint8_t*, uint8_t*);
 void ActorSounds_UpdateAwakeSound(uint8_t*);
@@ -1162,7 +1161,7 @@ void ActorSounds_ResumeAwakeSound(uint8_t* arActor)
     uint64_t t1;
     bool bhasData;
     uint64_t t3;
-    t0 = real_3f800000;
+    t0 = 1.0f;
     t1 = *(uint64_t*)(arActor + 0x100);
     *(uint32_t*)(localData) = 0xffffffffu;
     *(uint8_t*)((uint8_t*)localData + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)localData + 0x4) + 1) = (uint8_t)0x0;
@@ -6239,8 +6238,6 @@ bool Actor::QDoubleGravity()
 // @f4 0x140d72290  game/ai/Actor.cpp:4806
 namespace ns_Actor_IsRunning {
 extern float fJogInterpolationBetweenWalkAndRun_uValue_str;
-extern float real_3f800000;
-extern float real_3f000000;
 extern char IMovementQueryDeltas_TypeString[];
 
 struct Query {
@@ -6287,8 +6284,8 @@ bool Actor::Actor_IsRunning()
     bool result = false;
     if (pqueryDelta && provider.DoGetCurrentMaxSpeeds(&currentMaxSpeeds)) {
         float a = fJogInterpolationBetweenWalkAndRun_uValue_str;
-        float one = real_3f800000;
-        float blend = (a + one) * real_3f000000;
+        float one = 1.0f;
+        float blend = (a + one) * 0.5f;
         float fjogrunThresholdSpeed = (one - blend) * currentMaxSpeeds.value[9] + currentMaxSpeeds.value[10] * blend;
         result = pqueryDelta->Value() >= fjogrunThresholdSpeed;
     }
@@ -12528,7 +12525,6 @@ extern "C" float bhkCharacterController_GetFallDistance(void* self);
 extern "C" float CalcFallingDamage(void* self, float a, float b);
 extern "C" void Actor_DoDamage(void* self, float a, uint32_t b);
 extern "C" void TESObjectREFR_Events_SendOnPlayerFallLongDistance(float value);
-extern "C" float real_3e800000;
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
 
@@ -12543,7 +12539,7 @@ extern "C" void Actor_TakeRagdollFallDamage(Actor* self)
         return;
     }
     float v = bhkCharacterController_GetFallDistance(pcon);
-    float ffallingDamage = CalcFallingDamage(self, v, real_3e800000);
+    float ffallingDamage = CalcFallingDamage(self, v, 0.25f);
     if (ffallingDamage > 0.0f) {
         Actor_DoDamage(self, ffallingDamage, 0);
         if (self == TESObjectREFR_pPlayerRefr) {
@@ -15642,7 +15638,6 @@ struct Globals
 
 extern Globals* pSaveLoadGame;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern const float real_459c4000;
 
 struct Target
 {
@@ -15876,7 +15871,7 @@ void Actor::Actor_UnlockLockDoorsProcedure()
     {
         void* ppack = ((Target*)p)->q;
         if (ppack && pParentCell && !TESPackage_IsInterruptPackage(ppack) && TESPackage_GetUnlockDoorsAtStart(ppack))
-            TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pParentCell, d0, real_459c4000, d0, real_459c4000, AIProcessUtils_UnLockDoorsatLocation, this);
+            TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pParentCell, d0, 5000.0f, d0, 5000.0f, AIProcessUtils_UnLockDoorsatLocation, this);
     }
 }
 }   // namespace ns_Actor_UnlockLockDoorsProcedure
@@ -17085,10 +17080,6 @@ namespace ns_Actor_GetFloatHeight {
 // addr: 0x140d86820
 // src: public symbol name, PC_PDB_2019 0x140d86820
 
-extern "C" {
-extern const float real_42c00000;
-extern const float real_3dcccccd;
-}
 
 
 struct TypeData
@@ -17139,7 +17130,7 @@ float Actor_GetFloatHeight(const Actor* self)
 		for (int i = 0; i < 7; ++i)
 			for (int j = 0; j < 4; ++j)
 				movementType.Speeds[i][j] = 0.0f;
-		movementType.fFlightAngleGain = real_3dcccccd;
+		movementType.fFlightAngleGain = 0.1f;
 		movementType.fFloatHeight = 0.0f;
 
 		AIProcess* process = self->pCurrentProcess;
@@ -17161,7 +17152,7 @@ float Actor_GetFloatHeight(const Actor* self)
 				height = movementType.fFloatHeight;
 			}
 			else
-				height = real_42c00000;
+				height = 96.0f;
 		}
 		BSFixedString_dtor(&movementType.TypeName);
 	}
@@ -20296,14 +20287,13 @@ bool Actor::IsMovementAnimationDriven() const
 // @f4 0x140d8a0d0  game/ai/Actor.cpp:19650
 namespace ns_Actor_SetRestrained {
 uint32_t Actor_StopMoving(char*, float);
-extern float real_3f800000;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_SetRestrained(char* self, bool abFlag)
 {
     if (abFlag != 0) {
         reinterpret_cast<Actor*>(self)->SetLifeState(6);
-        float value6 = real_3f800000;
+        float value6 = 1.0f;
         return Actor_StopMoving(self, value6);
     }
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x130));
@@ -21053,7 +21043,6 @@ struct Actor
 };
 
 extern Actor* pPlayer_2;
-extern float real_3f800000;
 extern float fIntimidateSpeechcraftCurve_uValue_str;
 extern float fIntimidateConfidenceMultCowardly_uValue_str;
 extern float fIntimidateConfidenceMultCautious_uValue_str;
@@ -21082,7 +21071,7 @@ extern "C" void BGSEntryPoint_HandleEntryPoint(int code, void* global, LocalResu
 // src: PC_PDB_2019 0x140d8bee0
 bool Actor::CalculateIntimidateSuccess()
 {
-    float famount = powf(real_3f800000, fIntimidateSpeechcraftCurve_uValue_str);
+    float famount = powf(1.0f, fIntimidateSpeechcraftCurve_uValue_str);
     uint16_t level = TESActorBaseData_GetLevel(&pPlayer_2->data_pObjectReference->unk68);
     famount *= (float)level;
 
@@ -21699,7 +21688,6 @@ uint32_t Actor::GetCurrentAmmoCount(BGSEquipIndex aEquipIndex)
 // @f4 0x140d8ea70  game/ai/Actor.cpp:36094
 namespace ns_Actor_GetAmmoClipPercentage {
 // The percentage reported when no loaded weapon is equipped there.
-extern const float real_3f800000;
 
 // src: PC_PDB_2019
 class TESObjectWEAP
@@ -21769,7 +21757,7 @@ public:
 // src: PC_PDB_2019 0x140d8ea70
 float Actor::GetAmmoClipPercentage(BGSEquipIndex aEquipIndex) const
 {
-    float fPercentage = real_3f800000;
+    float fPercentage = 1.0f;
     BGSObjectInstanceT<TESObjectWEAP> weapon = GetCurrentWeapon(aEquipIndex);
     if (weapon.pObject && weapon.GetAmmoCapacity())
     {
@@ -24432,7 +24420,6 @@ extern float AIProcess_GetEssentialDownTimer(AIProcess *) throw();
 extern void AIProcess_SetEssentialDownTimer(AIProcess *, float) throw();
 extern bool FleePackage_FindTeleportDoor(FleePackage *, Actor *, TESObjectREFR *) throw();
 extern void AIProcess_SavePackageToExtraData(AIProcess *, Actor *) throw();
-extern float real_41a00000;
 
 // src: PC_PDB_2019 0x140d956f0
 void Actor::InitiateFlee(TESObjectREFR *apFleeRef, bool abrunonce, bool abknows,
@@ -24482,7 +24469,7 @@ void Actor::InitiateFlee(TESObjectREFR *apFleeRef, bool abrunonce, bool abknows,
     RefSmartPointer spfleeDest(package->hRefFleeTo);
     if (!spfleeDest) {
       if (!(AIProcess_GetEssentialDownTimer(pCurrentProcess) > 0))
-        AIProcess_SetEssentialDownTimer(pCurrentProcess, real_41a00000);
+        AIProcess_SetEssentialDownTimer(pCurrentProcess, 20.0f);
       FleePackage_FindTeleportDoor(package, this, 0);
     }
   }
@@ -25000,7 +24987,6 @@ public:
 };
 
 extern TESObjectREFR *pPlayer_2;
-extern const float real_bf800000;
 
 class Actor {
 public:
@@ -25047,7 +25033,7 @@ void Actor::PutCreatedPackage(TESPackage *apPack, bool abTempPack, bool abIsaCre
       apPack->SetIsCreated(true);
     if (!abTempPack) {
       if (pCurrentProcess->GetAwarePlayerTimer() > 0.0f) {
-        pCurrentProcess->ModAwarePlayerTimer(pCurrentProcess->GetAwarePlayerTimer() * real_bf800000);
+        pCurrentProcess->ModAwarePlayerTimer(pCurrentProcess->GetAwarePlayerTimer() * -1.0f);
         pCurrentProcess->ClearRunOncePackage(*this);
         pCurrentProcess->SetActionHeadTrackTarget(this, pPlayer_2);
       }
@@ -29269,7 +29255,6 @@ FIGHT_REACTION Actor::CalculateFactionFightReaction(Actor *apActor, bool abIgnor
 // @f4 0x140da36e0  game/ai/Actor.cpp:23618
 extern "C" void* AIProcess_GetActorKnowledge(void* self);
 extern "C" void AIProcess_ForceDetectionUpdate(void* self);
-extern "C" float real_ff7fffff;
 
 
 extern "C" void Actor_ClearCachedFactionFightReaction(Actor* self)
@@ -29282,7 +29267,7 @@ extern "C" void Actor_ClearCachedFactionFightReaction(Actor* self)
     if (pknowledge == nullptr) {
         return;
     }
-    float value = real_ff7fffff;
+    float value = -FLT_MAX;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pknowledge) + 0x18) = 4;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pknowledge) + 0x1c) = *reinterpret_cast<uint32_t*>(&value);
     AIProcess_ForceDetectionUpdate(self->pCurrentProcess);
@@ -30576,9 +30561,6 @@ bool Actor::IsRagdollAtRest()
 
 // @f4 0x140da5e20  game/ai/Actor.cpp:10811
 namespace ns_Actor_CreateBloodOnWeapon {
-extern "C" const float real_3f800000;
-extern "C" const float real_3dcccccd;
-extern "C" const float real_3ecccccd;
 extern "C" float fMinBloodDamage_uValue_str;
 extern "C" unsigned char bDisableAllGore_uValue_str;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
@@ -30706,14 +30688,14 @@ void Actor::CreateBloodOnWeapon(float afDamage, const HitData& arHitData, Actor*
             goto release;
 
         float minBloodDamage = fMinBloodDamage_uValue_str;
-        float minDamage = real_3f800000;
+        float minDamage = 1.0f;
         if (minBloodDamage >= minDamage)
             minDamage = minBloodDamage;
         if (!(afDamage > minDamage))
             goto release;
 
         void* effect = BSTempEffectWeaponBlood_GetEffectForWeapon(boneObject);
-        float bloodSize = BSRandom_Float(real_3dcccccd, real_3ecccccd);
+        float bloodSize = BSRandom_Float(0.1f, 0.4f);
         BSTempEffectWeaponBlood_AddBlood(effect, bloodSize);
 
         if (this == TESObjectREFR_pPlayerRefr) {

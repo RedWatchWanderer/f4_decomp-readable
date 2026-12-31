@@ -68,7 +68,6 @@ void bnet_UnlinkAccountFlow_DoPump(TargetObject* self) {
 }
 
 // @f4 0x14265c580
-extern "C" float real_3f800000;
 
 struct VTable {
     void* unk00;
@@ -89,7 +88,7 @@ extern "C" float bnet_UnlinkAccountFlow_GetProgress(Obj* self)
     uint8_t* base = reinterpret_cast<uint8_t*>(self) - 0x120;
     VTable* vtbl = *reinterpret_cast<VTable**>(base);
     if (vtbl->func28(base)) {
-        return real_3f800000;
+        return 1.0f;
     }
     return self->unk44;
 }

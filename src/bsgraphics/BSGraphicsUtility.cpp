@@ -3375,7 +3375,6 @@ template <class C, int N, class Policy> class BSStringT {
 // the N=128 string has an unwind entry while the N=10 suffix does not; dropping this empty specialization
 // adds an extra cleanup-table state for suffix.
 template <> inline BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT() {}
-extern const float real_3f800000;
 extern const char str_empty[];
 extern const char str_Combined[];
 template <class C, int N, class P> inline const C *BSStringT<C, N, P>::c_str() const {
@@ -3472,7 +3471,7 @@ void CombineIntoTriShapes(NiNode *apNode, bool abDetachGeometries) {
             }
         }
         NiTransform localTransform;
-        localTransform.m_fScale = real_3f800000;
+        localTransform.m_fScale = 1.0f;
         InvertTransform(apNode->m_kWorld, localTransform);
         for (unsigned row = 0; row < 3; ++row) {
             const NiPoint4 &in = localTransform.m_Rotate.m_pEntry[row];

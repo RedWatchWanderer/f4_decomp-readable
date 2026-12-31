@@ -42,7 +42,6 @@ struct NiTransformInterpolator {
     bool poseOnly;
 };
 
-extern float real_ff7fffff;
 
 void NiKeyBasedInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* stream);
 void NiQuatTransform_LoadBinary(NiQuatTransform* pose, TransformStream* stream);
@@ -64,8 +63,8 @@ void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, Tran
     }
 
 
-    if (!transform->keyData && (transform->pose.m_fScale != real_ff7fffff ||
-        transform->pose.m_kRotate_m_fX != real_ff7fffff || transform->pose.m_kTranslate_x != real_ff7fffff)) {
+    if (!transform->keyData && (transform->pose.m_fScale != -FLT_MAX ||
+        transform->pose.m_kRotate_m_fX != -FLT_MAX || transform->pose.m_kTranslate_x != -FLT_MAX)) {
         transform->poseOnly = true;
     } else {
         transform->poseOnly = false;
@@ -189,7 +188,6 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fT
 }   // namespace ns_NiTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c20600  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:344
-extern "C" { extern float real_ff7fffff; }
 
 struct InterpBase {
     virtual void v0() = 0;
@@ -283,13 +281,13 @@ bool NiTransformInterpolator::GetChannelPosed(unsigned short usChannel) const
     {
     case 0:
         if (m_spData && IsPosed(usChannel)) return false;
-        return real_ff7fffff != m_kTransformValue.tx;
+        return -FLT_MAX != m_kTransformValue.tx;
     case 1:
         if (m_spData && IsPosed(usChannel)) return false;
-        return real_ff7fffff != m_kTransformValue.rx;
+        return -FLT_MAX != m_kTransformValue.rx;
     case 2:
         if (m_spData && IsPosed(usChannel)) return false;
-        return real_ff7fffff != m_kTransformValue.scale;
+        return -FLT_MAX != m_kTransformValue.scale;
     default:
         return false;
     }
@@ -530,38 +528,32 @@ bool NiQuaternion_operator_ne(const Vector4* first, const Vector4* second)
 // @f4 0x141c20fa0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:140
 // name: compares to -FLT_MAX
 
-extern float real_ff7fffff;
 
 // src: reasoned name (compares three floats of an object against a constant)
 bool IsBoundUnset(const float* values)
 {
-    float zero = real_ff7fffff;
+    float zero = -FLT_MAX;
     if (zero == values[7] && zero == values[4] && zero == values[0])
         return true;
     return false;
 }
 
 // @f4 0x142af0ae0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiTransformInterpolator;
 // Stores the ratio of the value to the square root of the base.
 void init_ISQRT_ADDITIVE_CONSTANT_NiTransformInterpolator()
 {
-    ISQRT_ADDITIVE_CONSTANT_NiTransformInterpolator = real_3f800a31 / sqrtf(real_3f758559);
+    ISQRT_ADDITIVE_CONSTANT_NiTransformInterpolator = 1.000311f / sqrtf(0.959066f);
 }
 
 // @f4 0x142af0b00  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiTransformInterpolator;
 
 void init_ISQRT_FACTOR_NiTransformInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

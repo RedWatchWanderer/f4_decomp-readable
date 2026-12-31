@@ -305,7 +305,6 @@ Object2* hkpFixedConstraintData_getInertiaStabilizationFactor(Object* apArg1, Ob
 // @f4 0x14192b820  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:139
 namespace ns_hkpFixedConstraintData_setInertiaStabilizationFactor {
 // The clamp bound is the shared one-float constant at this address.
-extern float real_3f800000;
 
 // A local pointer to a volatile float keeps the parameter's spill/reload visible.
 // The volatile qualification lives in this typedef, outside the function body.
@@ -347,7 +346,7 @@ struct hkpFixedConstraintData
 // src: PC_PDB_2019 0x14192b820
 int* hkpFixedConstraintData_setInertiaStabilizationFactor(hkpFixedConstraintData* object, int* result, float value)
 {
-    float one = real_3f800000;
+    float one = 1.0f;
     float zero = 0.0f;
     float tmp = value;
     volatile_float* source = &tmp;

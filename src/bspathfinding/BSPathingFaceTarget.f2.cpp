@@ -78,7 +78,7 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
                 arRetAngle.z = fsourceZOffsetC + yaw;
                 BSWrap(arRetAngle.z, -3.14159265f, pi);
             } else {
-                pi = real_40490fdb;
+                pi = 3.1415927f;
             }
             const unsigned &type = eType;
             if (type == FacePoint) {
@@ -103,9 +103,6 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
 
 // @f4 0x142534a00  bspathfinding/BSPathingFaceTarget.cpp:150
 namespace ns_BSPathingFaceTarget_IsWithinTolerance {
-extern float real_40490fdb;
-extern float real_c0490fdb;
-extern float real_40c90fdb;
 
 struct Vec {
     float x, y, z, w;
@@ -135,10 +132,10 @@ bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* 
     BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, arState, &targetAngle);
     arState->DoGetEulerAngles(&euler);
     float fdeltaAngle = targetAngle.z - euler.z;
-    if (fdeltaAngle > real_40490fdb)
-        fdeltaAngle = fmodf(fdeltaAngle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-    else if (fdeltaAngle < real_c0490fdb)
-        fdeltaAngle = fmodf(fdeltaAngle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+    if (fdeltaAngle > 3.1415927f)
+        fdeltaAngle = fmodf(fdeltaAngle - -3.1415927f, 6.2831855f) - 3.1415927f;
+    else if (fdeltaAngle < -3.1415927f)
+        fdeltaAngle = fmodf(fdeltaAngle - -3.1415927f, 6.2831855f) + 3.1415927f;
     if (-fAngleToleranceCCW > fdeltaAngle || fdeltaAngle > fAngleToleranceCW)
         return false;
     return true;

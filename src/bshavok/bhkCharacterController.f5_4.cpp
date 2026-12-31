@@ -516,14 +516,13 @@ class hknpShapeCollector
     int m_debugNumShapesStored;                                   // 0xc40
 };
 
-extern const float real_3c23d70a; // the convex radius of the collector's triangle
 
 // src: PC_PDB_2019 (hknpShapeCollectorWithInplaceTriangle: a collector with its own triangle)
 class hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 {
   public:
     hknpShapeCollectorWithInplaceTriangle()
-        : hknpShapeCollector(m_inplaceTriangle.getTriangleShape()), m_inplaceTriangle(real_3c23d70a)
+        : hknpShapeCollector(m_inplaceTriangle.getTriangleShape()), m_inplaceTriangle(0.01f)
     {
     }
 

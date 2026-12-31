@@ -65,8 +65,6 @@ void BSPathingSpline::FindTangentAndAccelerationOnSpline(float afParameter, NiPo
 
 // @f4 0x1424d64d0  bspathfinding/BSPathingSpline.cpp:124
 namespace ns_BSPathingSpline_FindCurvatureOnSpline {
-extern const float real_3dcccccd;
-extern const float real_3f800000;
 
 class NiPoint3 { public: float x, y, z; float Length() const { return sqrtf(x * x + y * y + z * z); } };
 
@@ -85,11 +83,11 @@ float BSPathingSpline::FindCurvatureOnSpline(float afParameter) const
     float second = tangent.y * acceleration.x;
     float first = acceleration.y * tangent.x;
     float det = first - second;
-    if (fabsf(det) > real_3dcccccd)
+    if (fabsf(det) > 0.1f)
     {
         float s = tangent.Length();
         float t = s * s * s / det;
-        return real_3f800000 / fabsf(t);
+        return 1.0f / fabsf(t);
     }
     return 0.0f;
 }

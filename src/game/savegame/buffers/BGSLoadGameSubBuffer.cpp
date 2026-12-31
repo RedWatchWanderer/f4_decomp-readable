@@ -2006,12 +2006,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer()
 // @f4 0x142a9db30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSLoadGameSubBuffer {
 extern float DEG_1_BGSLoadGameSubBuffer;
-extern float real_41700000;
 extern float DEG_15_BGSLoadGameSubBuffer;
 
 void init_DEG_15_BGSLoadGameSubBuffer()
 {
-	DEG_15_BGSLoadGameSubBuffer = real_41700000 * DEG_1_BGSLoadGameSubBuffer;
+	DEG_15_BGSLoadGameSubBuffer = 15.0f * DEG_1_BGSLoadGameSubBuffer;
 }
 }   // namespace ns_init_DEG_15_BGSLoadGameSubBuffer
 

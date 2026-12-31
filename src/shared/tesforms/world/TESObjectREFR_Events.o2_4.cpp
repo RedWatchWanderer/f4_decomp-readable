@@ -8492,12 +8492,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events()
 // @f4 0x1429ce260  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectREFR_Events {
 extern float DEG_1_TESObjectREFR_Events;
-extern float real_41700000;
 extern float DEG_15_TESObjectREFR_Events;
 
 void init_DEG_15_TESObjectREFR_Events()
 {
-	DEG_15_TESObjectREFR_Events = real_41700000 * DEG_1_TESObjectREFR_Events;
+	DEG_15_TESObjectREFR_Events = 15.0f * DEG_1_TESObjectREFR_Events;
 }
 }   // namespace ns_init_DEG_15_TESObjectREFR_Events
 

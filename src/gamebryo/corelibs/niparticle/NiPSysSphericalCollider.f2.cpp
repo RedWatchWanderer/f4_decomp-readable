@@ -132,14 +132,12 @@ NiPSysCollider* NiPSysSphericalCollider::Resolve(float fInitialTime, float& fCol
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af3dc0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -148,16 +146,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider()
 }
 
 // @f4 0x142af3de0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiPSysSphericalCollider;
 
 void init_ISQRT_FACTOR_NiPSysSphericalCollider()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

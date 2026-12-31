@@ -622,14 +622,12 @@ uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, 
 }
 
 // @f4 0x142af0bc0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -638,15 +636,12 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator()
 }
 
 // @f4 0x142af0be0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern float real_3f758559;
-extern float real_bf000000;
-extern float real_3f800a31;
 extern float ISQRT_FACTOR_NiBlendTransformInterpolator;
 
 void init_ISQRT_FACTOR_NiBlendTransformInterpolator()
 {
-    float value = real_3f758559;
-    float numerator = real_bf000000;
+    float value = 0.959066f;
+    float numerator = -0.5f;
     float denominator = sqrtf(value) * value;
-    ISQRT_FACTOR_NiBlendTransformInterpolator = (numerator / denominator) * real_3f800a31;
+    ISQRT_FACTOR_NiBlendTransformInterpolator = (numerator / denominator) * 1.000311f;
 }

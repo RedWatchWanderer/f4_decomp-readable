@@ -24,7 +24,6 @@ public:
   hkReal getConvexRadius() const { return m_convexRadius; }
   int getNumberOfVertices() const { return m_vertices.m_size; }
 };
-extern const float real_3fb33333;
 namespace hkcdGsk {
 enum GetClosestPointStatus : int;
 struct Cache {
@@ -37,7 +36,7 @@ struct GetClosestPointInput {
   hkPadSpu<float> m_terminationGrowthRate;
   GetClosestPointInput() {
     m_handlePenetration = 1;
-    m_terminationGrowthRate = real_3fb33333;
+    m_terminationGrowthRate = 1.4f;
     m_coreCollisionTolerance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
   }
 };
@@ -169,7 +168,6 @@ public:
   hkReal getConvexRadius() const { return m_convexRadius; }
   int getNumberOfVertices() const { return m_vertices.m_size; }
 };
-extern const float real_3fb33333;
 namespace hkcdGsk {
 enum GetClosestPointStatus : int;
 struct Cache {
@@ -191,7 +189,7 @@ struct GetClosestPointInput {
   GetClosestPointInput() {
     m_aTb.setIdentity();
     m_handlePenetration = 1;
-    m_terminationGrowthRate = real_3fb33333;
+    m_terminationGrowthRate = 1.4f;
     m_coreCollisionTolerance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
   }
 };

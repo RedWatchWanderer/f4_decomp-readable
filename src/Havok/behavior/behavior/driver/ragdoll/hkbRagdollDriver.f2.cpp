@@ -7,14 +7,13 @@
 #include "hkbContext.h"
 
 // @f4 0x1416ff770  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:93
-extern float real_3f800000;
 extern float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
 
 void hkbRagdollDriver_setPhysicsToAnimationScale(float afScale)
 {
     if (!(afScale == _mm_cvtss_f32(_mm_setzero_ps()))) {
-        const float value81 = real_3f800000;
+        const float value81 = 1.0f;
         hkbRagdollDriver_m_fPhysicsToAnimationScaleS = afScale;
         hkbRagdollDriver_m_fAnimationToPhysicsScaleS = (value81 / afScale);
     }

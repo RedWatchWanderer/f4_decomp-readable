@@ -242,7 +242,6 @@ CombatBehaviorContextCover::CombatBehaviorContextCover() throw()
 // @f4 0x1411ba900  game/ai/combat/CombatBehaviorUseCover.cpp:376
 namespace ns_CombatBehaviorContextCover_LeaveCoverLocation {
 extern void CombatCoverLocation_UnreserveCoverLocation(void* object);
-extern float real_ff7fffff;
 
 class CombatCoverLocation
 {
@@ -276,7 +275,7 @@ void CombatBehaviorContextCover::LeaveCoverLocation()
                 object->DeleteThis();
         }
     }
-    float defaultValue = real_ff7fffff;
+    float defaultValue = -FLT_MAX;
     uint32_t bits = *(uint32_t*)&defaultValue;
     fEnteredCoverTimeStamp = bits;
 }
@@ -301,7 +300,6 @@ struct CombatBehaviorContextCover
     void EnteredCoverLocation(CombatCoverLocation* source);
 };
 
-extern float real_ff7fffff;
 extern float AITimer_fTimer;
 
 void CombatBehaviorContextCover::EnteredCoverLocation(CombatCoverLocation* apCoverLocation)
@@ -318,7 +316,7 @@ void CombatBehaviorContextCover::EnteredCoverLocation(CombatCoverLocation* apCov
                 previous->DeleteThis();
         }
     }
-    float value = real_ff7fffff;
+    float value = -FLT_MAX;
     fAttackedFromCoverTimeStamp = *(uint32_t*)&value;
     value = AITimer_fTimer;
     fEnteredCoverTimeStamp = *(uint32_t*)&value;
@@ -722,7 +720,6 @@ struct CombatBehaviorContextCover
 extern "C" float CombatAIFormulas_CalcCoverChangeStanceChance();  // CombatAIFormulas::CalcCoverChangeStanceChance  // src: PDB 1.10.155
 extern "C" float CombatAIFormulas_Approach(float afValue, float afDesiredValue, float afPercent);  // CombatAIFormulas::Approach  // src: PDB 1.10.155
 
-extern "C" const float real_3f800000;
 extern "C" float fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str;
 
 // CombatBehaviorContextCover::CalcChangeStanceChance  // src: PDB 1.10.155
@@ -733,7 +730,7 @@ float CombatBehaviorContextCover::CalcChangeStanceChance()
   {
     chance = CombatAIFormulas_CalcCoverChangeStanceChance();
     if (chance > 0.0f && (bAttackLocationThreatened || bAttackLocationInvalid))
-      chance = CombatAIFormulas_Approach(chance, real_3f800000, fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str);
+      chance = CombatAIFormulas_Approach(chance, 1.0f, fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str);
   }
   return chance;
 }
@@ -1633,14 +1630,13 @@ public:
 };
 class CombatSuppressiveFireBehavior : public NiRefObject {};
 
-extern const float real_ff7fffff;
 extern float AITimer_fTimer;
 
 
 class AITimeStamp
 {
 public:
-    AITimeStamp() : fTime(real_ff7fffff) {}
+    AITimeStamp() : fTime(-FLT_MAX) {}
     AITimeStamp(float afTime) : fTime(afTime) {}
     static AITimeStamp Now() { return AITimeStamp(AITimer_fTimer); }
 
@@ -2149,7 +2145,6 @@ namespace ns_CombatBehaviorCoverRush_StartPath {
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-extern "C" const float real_ff7fffff;
 
 struct CombatController;
 extern "C" void CombatController_ClearStance(CombatController* pController);
@@ -2177,7 +2172,7 @@ struct CombatBehaviorContextUseCover {
             spCoverLocation->UnreserveCoverLocation();
             spCoverLocation = 0;
         }
-        kCoverTimeStamp = AITimeStamp(real_ff7fffff);
+        kCoverTimeStamp = AITimeStamp(-FLT_MAX);
     }
 };
 
@@ -2391,7 +2386,6 @@ namespace ns_CombatBehaviorCoverPairedRush_StartPath {
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-extern "C" const float real_ff7fffff;
 
 struct CombatController;
 extern "C" void CombatController_ClearStance(CombatController* pController);
@@ -2446,7 +2440,7 @@ struct CombatBehaviorContextUseCover {
             spCoverLocation->UnreserveCoverLocation();
             spCoverLocation = 0;
         }
-        kCoverTimeStamp = AITimeStamp(real_ff7fffff);
+        kCoverTimeStamp = AITimeStamp(-FLT_MAX);
     }
 };
 

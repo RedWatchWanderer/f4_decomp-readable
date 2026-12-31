@@ -836,11 +836,10 @@ float MagicUtilities_GetCooldownTimer(MagicItem* apSpell)
 }   // namespace ns_MagicUtilities_GetCooldownTimer
 
 // @f4 0x140c73c40  game/magic/MagicUtilities.cpp:336
-extern float real_49742400;
 
 float MagicUtilities_GetImmunityThreshold()
 {
-    return real_49742400;
+    return 1000000.0f;
 }
 
 // @f4 0x140c73c50  game/magic/MagicUtilities.cpp:344
@@ -1891,12 +1890,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicUtilities()
 // @f4 0x142a96fe0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MagicUtilities {
 extern float DEG_1_MagicUtilities;
-extern float real_41700000;
 extern float DEG_15_MagicUtilities;
 
 void init_DEG_15_MagicUtilities()
 {
-	DEG_15_MagicUtilities = real_41700000 * DEG_1_MagicUtilities;
+	DEG_15_MagicUtilities = 15.0f * DEG_1_MagicUtilities;
 }
 }   // namespace ns_init_DEG_15_MagicUtilities
 

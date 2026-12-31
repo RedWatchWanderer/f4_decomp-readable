@@ -5975,13 +5975,12 @@ void init_DEG_270_BSUserContent()
 // @f4 0x142b410a0  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSUserContent {
 extern float DEG_1_BSUserContent;
-extern const float real_41f00000;
 extern float DEG_30_BSUserContent;
 
 // Static initializer: the derived value is a scaled copy of the base value.
 void init_DEG_30_BSUserContent()
 {
-    DEG_30_BSUserContent = real_41f00000 * DEG_1_BSUserContent;
+    DEG_30_BSUserContent = 30.0f * DEG_1_BSUserContent;
 }
 }   // namespace ns_init_DEG_30_BSUserContent
 

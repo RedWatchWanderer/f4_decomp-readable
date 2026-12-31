@@ -1909,7 +1909,6 @@ struct Node {
   uint16_t m_type;
 };
 
-extern double real_3ff0000000000000;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(void*, void*, int);
 extern Node* getNodeAtSample_hkMonitorStreamAnalyzer_Node(Node*, Node*, double, int);
@@ -1957,7 +1956,7 @@ void outputStatsForFrame(Node* root, float frameStartTime, float timeInc, int ma
 
   double endTime = ((double)lastNode->m_value[absoluteTimeIndex] + lastNode->m_absoluteStartTime) - (double)frameStartTime;
   root->m_absoluteStartTime = firstNode->m_absoluteStartTime;
-  root->m_value[absoluteTimeIndex] = (float)(((double)frameStartTime + endTime - root->m_absoluteStartTime) + real_3ff0000000000000);
+  root->m_value[absoluteTimeIndex] = (float)(((double)frameStartTime + endTime - root->m_absoluteStartTime) + 1.0);
 
   Node* lastFound = 0;
   while (maxFrames != 0 && currentTime < endTime) {

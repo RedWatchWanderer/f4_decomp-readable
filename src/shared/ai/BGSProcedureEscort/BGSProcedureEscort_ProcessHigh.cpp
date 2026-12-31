@@ -559,12 +559,6 @@ extern float appTimer_fDelta;
 extern float AITimer_fTimer;
 extern float fAIEscortStartStopDelayTime_uValue_str;
 extern TESObjectREFR* ActionEscortWaitDO_SC_pForm;
-extern const float real_42c80000;
-extern const float real_7f7fffff;
-extern const float real_3f800000;
-extern const float real_00800000;
-extern const float real_437a0000;
-extern const float real_40000000;
 
 template<class Handle> class BSPointerHandleManager;
 template<>
@@ -736,9 +730,9 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             pParam = params->GetParam(4, arContext.rParams.key);
             float ffollowMin = pParam ? pParam->value : state.pDestination->GetRadius();
             pParam = params->GetParam(5, arContext.rParams.key);
-            float ffollowMax = pParam ? pParam->value : state.pDestination->GetRadius() + real_42c80000;
+            float ffollowMax = pParam ? pParam->value : state.pDestination->GetRadius() + 100.0f;
 
-            float fminDist = real_7f7fffff;
+            float fminDist = FLT_MAX;
             bool bpathDistancesComputed = false;
             uint32_t index = 0;
             HandleIterator iter(escorted.size == 0 ? 0 : static_cast<ActorHandle*>(escorted.data));
@@ -851,7 +845,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                     {
                         int type = state.spRequest->GetClassType();
                         if (type != PathingRequestStopMoving_GetClassType() && type != PathingRequestRotate_GetClassType())
-                            pActor->StopMoving(real_3f800000);
+                            pActor->StopMoving(1.0f);
                     }
                     else if (Actor_IsPathingComplete(pActor) && escorted.size > 0)
                     {
@@ -918,7 +912,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                                 sprequest->ucSpeedFlags &= ~8;
                                 sprequest->ucSpeedFlags |= 4;
                                 sprequest->fGoalSpeed = fspeed;
-                                if (fminSpeed != real_00800000)
+                                if (fminSpeed != 1.17549435e-38f)
                                     sprequest->fMinSpeed = fminSpeed;
                             }
                             bool ballowRun = state.pDestination->AllowRun();
@@ -949,7 +943,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                                 sprequest->bStartMoving = true;
                             }
                             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spdeferred(sprequest);
-                            if (state.DeferredPathHelper.BuildDeferredPath(*pActor, spdeferred, real_3f800000, false))
+                            if (state.DeferredPathHelper.BuildDeferredPath(*pActor, spdeferred, 1.0f, false))
                                 state.spRequest = sprequest;
                         }
                     }
@@ -965,7 +959,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurrentRequest;
             Actor_GetCurrentPathingRequest(pActor, spcurrentRequest);
             if (!Actor_IsPathingComplete(pActor) && spcurrentRequest == state.spRequest)
-                pActor->StopMoving(real_3f800000);
+                pActor->StopMoving(1.0f);
         }
     }
     else
@@ -979,13 +973,13 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
     ActorPackage* pRunning = pProcess->GetActorPackageThatIsRunning();
     const BGSProcedureBase::ParameterArray* params = &parameters;
     ProcedureParam* pParam = params->GetParam(8, arContext.rParams.key);
-    float fslowDist = pParam ? pParam->value : real_437a0000;
+    float fslowDist = pParam ? pParam->value : 250.0f;
     bool bforceWalkEscorted = bforceWalkForEscortedActor && state.fDistEscorterToGoal - state.fDistEscortedToGoal > fslowDist;
     pParam = params->GetParam(14, arContext.rParams.key);
     float frunDist = pParam ? pParam->value : 0.0f;
     bool bforceRun = bforceWalkForEscortedActor && frunDist > 0.0f && state.fDistEscortedToGoal - state.fDistEscorterToGoal > frunDist;
     float fspeed = state.pDestination ? state.pDestination->GetRadius() : 0.0f;
-    int emove = pProcess->CalculateMoveMode(pActor, 0.0f, fspeed, fspeed * real_40000000, false, false);
+    int emove = pProcess->CalculateMoveMode(pActor, 0.0f, fspeed, fspeed * 2.0f, false, false);
     if (bforceWalkEscorted)
         emove = (emove & ~0x40) | 0x80;
     else if (bforceRun)

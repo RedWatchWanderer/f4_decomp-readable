@@ -904,7 +904,6 @@ uint32_t CombatTargetSelectorPreferred_GetObjectType() {
 
 // @f4 0x1410a3f50  game/ai/combat/CombatTargetSelector.cpp:581
 namespace ns_CombatTargetSelectorPreferred_CalculateTargetScore {
-extern const float real_ff7fffff;
 extern const float fCombatTargetSelectorScorePreferredTarget_uValue_str;
 
 struct CombatTargetSelectorPreferred;
@@ -922,7 +921,7 @@ struct CombatTargetSelectorPreferred
 float CombatTargetSelectorPreferred::CombatTargetSelectorPreferred_CalculateTargetScore(void* apAttacker, const uint32_t* apCombatTarget)
 {
     float ftargetScore = CombatTargetSelectorStandard_CalculateTargetScore(this, apAttacker, apCombatTarget);
-    if (ftargetScore > real_ff7fffff && *apCombatTarget == hPreferredTarget)
+    if (ftargetScore > -FLT_MAX && *apCombatTarget == hPreferredTarget)
     {
         ftargetScore += fCombatTargetSelectorScorePreferredTarget_uValue_str;
     }

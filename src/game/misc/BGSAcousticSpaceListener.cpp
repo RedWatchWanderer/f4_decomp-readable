@@ -1541,12 +1541,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAcousticSpaceListen
 // @f4 0x142a9e300  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSAcousticSpaceListener {
 extern float DEG_1_BGSAcousticSpaceListener;
-extern float real_41700000;
 extern float DEG_15_BGSAcousticSpaceListener;
 
 void init_DEG_15_BGSAcousticSpaceListener()
 {
-	DEG_15_BGSAcousticSpaceListener = real_41700000 * DEG_1_BGSAcousticSpaceListener;
+	DEG_15_BGSAcousticSpaceListener = 15.0f * DEG_1_BGSAcousticSpaceListener;
 }
 }   // namespace ns_init_DEG_15_BGSAcousticSpaceListener
 

@@ -465,7 +465,6 @@ public:
 };
 
 float BSRandom_Float0To1Seed(uint32_t seed);
-extern const float real_3f800000;
 
 class TESNPC : public TESForm
 {
@@ -489,7 +488,7 @@ float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRac
     if (range != 0.0f)
         height += BSRandom_Float0To1Seed(arRef.formID) * range;
 
-    float scale = real_3f800000;
+    float scale = 1.0f;
     if (formID != 7)
     {
         if (!apOverrideRace)

@@ -1831,7 +1831,6 @@ struct ModelReferenceEffect {
 extern "C" {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern float real_bf800000;
 extern void* BGSLoadFormBuffer_vftable[];
 extern void* AnimationStreamLoadGame_vftable[];
 }
@@ -1862,7 +1861,7 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &loadStream.stream)) {
             void* obj = NiControllerManager_GetNiControllerManager(spArtObject3D);
             if (obj != 0)
-                TESObjectREFR_LoadControllerManager(obj, &loadStream.buffer, real_bf800000);
+                TESObjectREFR_LoadControllerManager(obj, &loadStream.buffer, -1.0f);
         }
 
         AnimationStreamLoadGame_dtor(&loadStream.stream);
@@ -2550,12 +2549,11 @@ void init_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect()
 
 // @f4 0x142a971d0  bscore/bscoremath.h:47
 extern float DEG_1_ModelReferenceEffect;
-extern float real_41700000;
 extern float DEG_15_ModelReferenceEffect;
 
 void init_DEG_15_ModelReferenceEffect()
 {
-	DEG_15_ModelReferenceEffect = real_41700000 * DEG_1_ModelReferenceEffect;
+	DEG_15_ModelReferenceEffect = 15.0f * DEG_1_ModelReferenceEffect;
 }
 
 // @f4 0x142a971f0  bscore/bscoremath.h:44

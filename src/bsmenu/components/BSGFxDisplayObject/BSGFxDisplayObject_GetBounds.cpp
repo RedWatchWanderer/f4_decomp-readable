@@ -118,7 +118,6 @@ typedef Scaleform::GFx::Matrix Matrix;
 typedef Scaleform::GFx::Rect Rect;
 typedef Scaleform::GFx::DisplayObjectBase DisplayObjectBase;
 extern const Matrix Scaleform_Render_Matrix2x4_float_Identity;
-extern const float real_3d4ccccd;
 // Value assignment takes the address of the callback argument followed by the source value.
 extern const Value& Scaleform_GFx_Value_operator_assign(Value*, const Value&);
 struct ScopedValue : Value
@@ -211,6 +210,6 @@ NiRect<float> BSGFxDisplayObject::GetBounds(const char* apTargetCoordinateSpace)
     Rect bounds;
     object->methods->GetBounds(object, &bounds, Scaleform_Render_Matrix2x4_float_Identity);
     matrix.EncloseTransform(&bounds, bounds);
-    bounds.Scale(real_3d4ccccd);
+    bounds.Scale(0.05f);
     return NiRect<float>(bounds.x1, bounds.x2, bounds.y1, bounds.y2);
 }

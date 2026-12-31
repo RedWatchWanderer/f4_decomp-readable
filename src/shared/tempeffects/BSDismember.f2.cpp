@@ -1,5 +1,6 @@
 // Functions of shared/tempeffects/BSDismember in the original source (src: PDB 1.10.155).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <cmath>
@@ -289,7 +290,6 @@ struct ResultData
     uint8_t* changed;
 };
 
-extern const float real_7f7fffff;
 
 float BSGeometrySegmentData_FindClosestValidCutOffset(void*, uint32_t, void*, float);
 
@@ -305,7 +305,7 @@ int BSDismember_lambda_49bfad98_operator_call(ResultData* apArg1, SourceObj** ar
 
     float fclosestValidOffset = BSGeometrySegmentData_FindClosestValidCutOffset(psegdata, data->i94, (uint8_t*)name + 0x10, (&data->f80)[0]);
 
-    if (fclosestValidOffset != real_7f7fffff)
+    if (fclosestValidOffset != FLT_MAX)
     {
         float* best = apArg1->best;
         float* threshold = apArg1->threshold;

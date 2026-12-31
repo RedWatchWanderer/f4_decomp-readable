@@ -195,7 +195,6 @@ struct Object4
     float m0;
 };
 
-extern float real_3f800000;
 extern "C" int BGSListForm_GetItemIndex(void*, void*);
 
 unsigned int TESConditionFunctions_lambda_4e813d3c_operator_call(Object* apArg1, Object2* arEquippedWeapon)
@@ -206,7 +205,7 @@ unsigned int TESConditionFunctions_lambda_4e813d3c_operator_call(Object* apArg1,
     float value;
     if (BGSListForm_GetItemIndex(item, form) >= 0)
     {
-        value = real_3f800000;
+        value = 1.0f;
     }
     else
     {
@@ -5483,24 +5482,22 @@ void init_BSAttachTechniques_AttachTechniqueM_TESConditionFunctions()
 // @f4 0x1429d0ef0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESConditionFunctions {
 extern float DEG_1_TESConditionFunctions;
-extern float real_41700000;
 extern float DEG_15_TESConditionFunctions;
 
 void init_DEG_15_TESConditionFunctions()
 {
-	DEG_15_TESConditionFunctions = real_41700000 * DEG_1_TESConditionFunctions;
+	DEG_15_TESConditionFunctions = 15.0f * DEG_1_TESConditionFunctions;
 }
 }   // namespace ns_init_DEG_15_TESConditionFunctions
 
 // @f4 0x1429d0f10  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_TESConditionFunctions {
 extern float DEG_1_TESConditionFunctions;
-extern float real_43340000;
 extern float DEG_180_TESConditionFunctions;
 
 void init_DEG_180_TESConditionFunctions()
 {
-	DEG_180_TESConditionFunctions = real_43340000 * DEG_1_TESConditionFunctions;
+	DEG_180_TESConditionFunctions = 180.0f * DEG_1_TESConditionFunctions;
 }
 }   // namespace ns_init_DEG_180_TESConditionFunctions
 
@@ -5518,49 +5515,45 @@ void init_DEG_1_TESConditionFunctions()
 // @f4 0x1429d0f50  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_TESConditionFunctions {
 extern float DEG_1_TESConditionFunctions;
-extern float real_43870000;
 extern float DEG_270_TESConditionFunctions;
 
 void init_DEG_270_TESConditionFunctions()
 {
-	DEG_270_TESConditionFunctions = real_43870000 * DEG_1_TESConditionFunctions;
+	DEG_270_TESConditionFunctions = 270.0f * DEG_1_TESConditionFunctions;
 }
 }   // namespace ns_init_DEG_270_TESConditionFunctions
 
 // @f4 0x1429d0f70  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_TESConditionFunctions {
 extern float DEG_1_TESConditionFunctions;
-extern float real_43b40000;
 extern float DEG_360_TESConditionFunctions;
 
 void init_DEG_360_TESConditionFunctions()
 {
-	DEG_360_TESConditionFunctions = real_43b40000 * DEG_1_TESConditionFunctions;
+	DEG_360_TESConditionFunctions = 360.0f * DEG_1_TESConditionFunctions;
 }
 }   // namespace ns_init_DEG_360_TESConditionFunctions
 
 // @f4 0x1429d0f90  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_TESConditionFunctions {
 // dynamic initializer for DEG_45  // src: PDB 1.10.155
-extern const float real_42340000;
 extern float DEG_1_TESConditionFunctions;
 extern float DEG_45_TESConditionFunctions;
 
 void init_DEG_45_TESConditionFunctions()
 {
-    DEG_45_TESConditionFunctions = real_42340000 * DEG_1_TESConditionFunctions;
+    DEG_45_TESConditionFunctions = 45.0f * DEG_1_TESConditionFunctions;
 }
 }   // namespace ns_init_DEG_45_TESConditionFunctions
 
 // @f4 0x1429d0fb0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_TESConditionFunctions {
 extern float DEG_1_TESConditionFunctions;
-extern float real_42b40000;
 extern float DEG_90_TESConditionFunctions;
 
 void init_DEG_90_TESConditionFunctions()
 {
-	DEG_90_TESConditionFunctions = real_42b40000 * DEG_1_TESConditionFunctions;
+	DEG_90_TESConditionFunctions = 90.0f * DEG_1_TESConditionFunctions;
 }
 }   // namespace ns_init_DEG_90_TESConditionFunctions
 

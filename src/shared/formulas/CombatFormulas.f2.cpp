@@ -417,11 +417,10 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
 }
 
 // @f4 0x140660b30  shared/formulas/CombatFormulas.cpp:1114
-extern float real_3f800000;
 
 float CombatFormulas_CalcExplosionPowerDistance(float afExplosionInnerRadius, float afExplosionOuterRadius, float afPower)
 {
-    float fresult = real_3f800000 - afPower;
+    float fresult = 1.0f - afPower;
     if (fresult < 0.0f)
         return 0.0f;
     return sqrtf(fresult) * (afExplosionOuterRadius - afExplosionInnerRadius) + afExplosionInnerRadius;
@@ -688,9 +687,6 @@ struct CalcLimbDamageLambda
 // src: reasoned name (the player character)
 extern Actor* TESObjectREFR_pPlayerRefr;
 // src: reasoned names (float constants and settings used by the formula)
-extern const float real_3c23d70a;
-extern const float real_3f800000;
-extern const float real_42c80000;
 extern float fCombatPlayerLimbDamageMult_uValue_str;
 
 // src: PC_PDB_2019 (CombatFormulas)
@@ -722,20 +718,20 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
 
     ActorValue& rActorValues = BSTSingletonImplicit<ActorValue>::QInstance();
     float fCondition = arTarget.GetPermanentActorValue(*rActorValues.pEnduranceCondition);
-    float fLimbHealth = static_cast<float>(arBodyPart.Data.ucDamageMult) * fCondition * real_3c23d70a;
+    float fLimbHealth = static_cast<float>(arBodyPart.Data.ucDamageMult) * fCondition * 0.01f;
 
     float fResult = fDamage;
     if (fLimbHealth == 0.0f) {
         fResult = 0.0f;
     } else {
         fResult /= fLimbHealth;
-        if (fResult > real_3f800000)
-            fResult = real_3f800000;
+        if (fResult > 1.0f)
+            fResult = 1.0f;
         else if (fResult < 0.0f)
             fResult = 0.0f;
     }
 
-    fResult *= real_42c80000;
+    fResult *= 100.0f;
     if (&arTarget == TESObjectREFR_pPlayerRefr)
         fResult *= fCombatPlayerLimbDamageMult_uValue_str;
     return fResult;
@@ -744,7 +740,6 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
 
 // @f4 0x140661ac0  shared/formulas/CombatFormulas.cpp:2621
 namespace ns_CombatFormulas_CalcWeaponRangeDamageMult {
-extern "C" const float real_3f800000;
 
 // src: PC_PDB_2019 0x140661ac0
 class TESObjectWEAP {
@@ -787,7 +782,7 @@ float CombatFormulas::CalcWeaponRangeDamageMult(
     BGSObjectInstanceT<TESObjectWEAP> const& arWeapon,
     float afDistance)
 {
-    float one = real_3f800000;
+    float one = 1.0f;
     float ffixedPct = 0.0f;
     float factor = one;
     if (arWeapon.object) {
@@ -840,7 +835,6 @@ public:
 	ActorValueOwner actorValueOwner;
 };
 
-extern const float real_3f800000; // 1.0f
 
 // Combat formula tuning values (initialised data; names unknown).
 extern float fLimbArmorFactor_uValue_str; // resistance scale (1.0)
@@ -871,8 +865,8 @@ float CombatFormulasResistanceLambda::CombatFormulas_lambda_a0c20160_operator_ca
 	if (fResistance > 0.0f)
 	{
 		float fMult = powf((fLimbDamageFactor_uValue_str * afPreResistDamage + fLimbDamageBase_uValue_str) / fResistance, fLimbArmorDmgReductionExp_uValue_str);
-		const float fMax = real_3f800000 - fLimbMinDamageReduction_uValue_str;
-		const float fMin = real_3f800000 - fLimbMaxDamageReduction_uValue_str;
+		const float fMax = 1.0f - fLimbMinDamageReduction_uValue_str;
+		const float fMin = 1.0f - fLimbMaxDamageReduction_uValue_str;
 		if (fMult > fMax)
 			fMult = fMax;
 		else if (fMult < fMin)

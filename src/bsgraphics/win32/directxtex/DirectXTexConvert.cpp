@@ -1818,7 +1818,6 @@ __m128 DirectX_PackedVector_XMLoadByte2(const int8_t* pSource)
 }   // namespace ns_DirectX_PackedVector_XMLoadByte2
 
 // @f4 0x141d45b80  WindowsKits/8.0/include/um/directxpackedvector.inl:377
-extern "C" float real_3c010204;
 
 extern "C" __m128 DirectX_PackedVector_XMLoadByteN2(const uint8_t* pSource)
 {
@@ -1826,12 +1825,12 @@ extern "C" __m128 DirectX_PackedVector_XMLoadByteN2(const uint8_t* pSource)
     if (pSource[0] == 0x80) {
         buf[0] = -1.0f;
     } else {
-        buf[0] = static_cast<float>(static_cast<int8_t>(pSource[0])) * real_3c010204;
+        buf[0] = static_cast<float>(static_cast<int8_t>(pSource[0])) * 0.007874016f;
     }
     if (pSource[1] == 0x80) {
         buf[1] = -1.0f;
     } else {
-        buf[1] = static_cast<float>(static_cast<int8_t>(pSource[1])) * real_3c010204;
+        buf[1] = static_cast<float>(static_cast<int8_t>(pSource[1])) * 0.007874016f;
     }
     buf[2] = 0.0f;
     buf[3] = 0.0f;
@@ -2173,7 +2172,6 @@ union ColorVector
 };
 
 // Converts a colour byte to the 0..1 range.  src: reasoned name
-extern "C" float real_3b808081;
 
 // Converts the first two colour bytes to floats and clears the other two
 // components.  src: reasoned name
@@ -2182,8 +2180,8 @@ __m128 DirectX_PackedVector_XMLoadUByteN2(const uint8_t* pSource)
     ColorVector vResult;
     vResult.f.z = 0.0f;
     vResult.f.w = 0.0f;
-    vResult.f.x = pSource[0] * real_3b808081;
-    vResult.f.y = pSource[1] * real_3b808081;
+    vResult.f.x = pSource[0] * 0.003921569f;
+    vResult.f.y = pSource[1] * 0.003921569f;
     return vResult.v;
 }
 

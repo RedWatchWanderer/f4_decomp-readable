@@ -72,7 +72,6 @@ void BSPathingSpline::Interpolate(float afParameter, float* arOutPoint) const
 }
 
 // @f4 0x1406c8120  bspathfinding/BSPathingRequest.h:166
-extern const float real_00800000;  // FLT_MIN, "no value" sentinel
 
 struct BSPathingRequest
 {
@@ -89,7 +88,7 @@ void BSPathingRequest::SetGoalAngleToFace(float afTargetAngle, float afTolerance
 {
     Goal_Location_uiClientData &= ~8;
     Goal_Location_uiClientData |= 4;
-    if (afTolerance != real_00800000)
+    if (afTolerance != 1.17549435e-38f)
     {
         Goal_TargetPoint_x = afTargetAngle;
         Goal_fTargetAngleTolerance = afTolerance;

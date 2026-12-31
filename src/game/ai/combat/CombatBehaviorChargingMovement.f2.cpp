@@ -468,13 +468,12 @@ extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 // AITimer::fTimer, the AI clock the timers are stamped from, and the target time that means
 // "not running" (-FLT_MAX), are static members of AITimer.
 extern float AITimer_fTimer;
-extern float real_ff7fffff;
 
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 class AITimer
 {
 public:
-    __forceinline bool Running() const { return real_ff7fffff < fTargetTime; }
+    __forceinline bool Running() const { return -FLT_MAX < fTargetTime; }
     __forceinline bool Elapsed() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 
     __forceinline void Reset(float afTime)
@@ -542,7 +541,6 @@ private:
 // The event the area attack reads its animation time from, the attack interval and the two
 // distance factors the reach is built from.
 extern const BSFixedString FixedStrings_strAttackStopEvent;
-extern float real_3f800000;
 extern float fCombatChargingAOEAttackRange_uValue_str;
 extern float fCombatChargingAOEAttackCloseEnoughRatio_uValue_str;
 extern float fCombatChargingAOEAttackRechargeTime_uValue_str;
@@ -881,7 +879,7 @@ void CombatBehaviorAOEAttack::Update()
                                                ActionInput::Data(0.0f));
                     if (attackAnim.Check())
                     {
-                        float ftime = real_3f800000;
+                        float ftime = 1.0f;
                         attackAnim.GetEventData(FixedStrings_strAttackStopEvent, ftime);
                         attackAnim.Execute();
                         fAOEAttackTimer.Reset(ftime);
@@ -1302,7 +1300,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyCharge_Comba
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment = CombatPathingSearchPolicyCharge_CalculateCost(search->policy, parent->location, goalNode,
                                   segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -1625,7 +1623,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyWithdraw_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -3366,7 +3364,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyCharge_Combat
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -3726,7 +3724,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyWithdraw_Comb
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

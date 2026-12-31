@@ -706,14 +706,12 @@ void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStri
 
 // @f4 0x142af3010  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier {
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -723,13 +721,10 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier()
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier
 
 // @f4 0x142af3030  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern const float real_3f758559;
-extern const float real_bf000000;
-extern const float real_3f800a31;
 extern float       ISQRT_FACTOR_NiPSysBoundUpdateModifier;
 
 // Static initialiser: scale / (base * sqrt(base)) * factor.
 void init_ISQRT_FACTOR_NiPSysBoundUpdateModifier()
 {
-    ISQRT_FACTOR_NiPSysBoundUpdateModifier = real_bf000000 / (sqrtf(real_3f758559) * real_3f758559) * real_3f800a31;
+    ISQRT_FACTOR_NiPSysBoundUpdateModifier = -0.5f / (sqrtf(0.959066f) * 0.959066f) * 1.000311f;
 }

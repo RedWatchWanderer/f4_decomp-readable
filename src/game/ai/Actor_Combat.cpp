@@ -4872,7 +4872,6 @@ class TESObjectREFR;
 // addr: 0x140e03ec0
 // src: reasoned name from call targets
 
-extern float real_42c80000;
 extern void* TESObjectREFR_pPlayerRefr;
 extern "C" void CombatSpellApplySuccessCallback();
 extern "C" float BSRandom_Float(float minValue, float maxValue);
@@ -5002,7 +5001,7 @@ void Actor::DoCombatSpellApply(MagicItem& spell, TESObjectREFR* target)
     bool bdisease = spell.GetSpellType() == 1;
     bool bapply = true;
     if (bdisease) {
-        float roll = BSRandom_Float(0.0f, real_42c80000);
+        float roll = BSRandom_Float(0.0f, 100.0f);
         bapply = MagicFormulas_CalcDiseaseTransferChance(100) > roll;
     }
     if (!bapply) {
@@ -6972,7 +6971,6 @@ bool Actor_Combat_lambda_2ed18b72_operator_call(uint64_t self, uint64_t arEquipp
 
 // @f4 0x140e08290  game/ai/Actor_Combat.cpp:2871
 namespace ns_Actor_Combat_lambda_f6564e63_operator_call {
-extern float real_3f800000; // the value used when the extra data is missing
 
 struct BSReadWriteLock
 {
@@ -7037,7 +7035,7 @@ int32_t Actor_Combat_lambda_f6564e63_operator_call_FindBest::Actor_Combat_lambda
         ReadLocker locker(&data->lock);
         pextraHealth = data->list.BaseExtraList_GetExtraData(0x25);
     }
-    float fstackhealth = pextraHealth ? pextraHealth->value : real_3f800000;
+    float fstackhealth = pextraHealth ? pextraHealth->value : 1.0f;
     if (fstackhealth > *best)
     {
         *best = fstackhealth;
@@ -13100,12 +13098,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Combat()
 // @f4 0x142aa6d50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Actor_Combat {
 extern float DEG_1_Actor_Combat;
-extern float real_41700000;
 extern float DEG_15_Actor_Combat;
 
 void init_DEG_15_Actor_Combat()
 {
-	DEG_15_Actor_Combat = real_41700000 * DEG_1_Actor_Combat;
+	DEG_15_Actor_Combat = 15.0f * DEG_1_Actor_Combat;
 }
 }   // namespace ns_init_DEG_15_Actor_Combat
 
@@ -13123,12 +13120,11 @@ void init_DEG_1_Actor_Combat()
 // @f4 0x142aa6d90  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_Actor_Combat {
 extern float DEG_1_Actor_Combat;
-extern float real_43b40000;
 extern float DEG_360_Actor_Combat;
 
 void init_DEG_360_Actor_Combat()
 {
-	DEG_360_Actor_Combat = real_43b40000 * DEG_1_Actor_Combat;
+	DEG_360_Actor_Combat = 360.0f * DEG_1_Actor_Combat;
 }
 }   // namespace ns_init_DEG_360_Actor_Combat
 

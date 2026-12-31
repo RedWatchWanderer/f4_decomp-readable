@@ -337,13 +337,6 @@ namespace MovementUtils
 
 extern "C" float fmodf_2(float, float);  // fmodf
 
-extern const float real_3f800000;      // 1.0
-extern const float real_34000000;      // minimum timer step
-extern const float real_3a83126f;      // 0.001
-extern const float real_3c23d70a;      // 0.01
-extern const float real_3f000000;      // 0.5
-extern const float real_bf800000;      // -1.0
-extern const float real_3dcccccd;      // 0.1
 extern float TWOPI_ActorAnimationChannels;            // TWOPI
 extern float fDirectionSmoothedMaxSpeedSC_uValue_str;            // max speed setting
 extern float fDirectionSmoothedAccelerationSC_uValue_str;            // acceleration setting
@@ -376,26 +369,26 @@ void PlayerDirectionSmoothedChannel<Actor, float>::operator()(
 
     float lastDirection = LastDirection;
     float normalized = wrapped / twoPi;
-    float one = real_3f800000;
-    if (fabsf(normalized - lastDirection) > real_3f000000)
+    float one = 1.0f;
+    if (fabsf(normalized - lastDirection) > 0.5f)
     {
         if (lastDirection < normalized)
-            normalized += real_bf800000;
+            normalized += -1.0f;
         else
             normalized += one;
     }
 
     float fDelta = appTimer_fDelta;
     float fspeed;
-    if (fDelta > real_34000000)
+    if (fDelta > 1.192092896e-07f)
         fspeed = (normalized - lastDirection) / fDelta;
     else
         fspeed = 0.0f;
 
     float smoothed = MovementUtils::QuadraticSmoothing(
         lastDirection, fspeed, normalized, 0.0f, fDelta,
-        real_3dcccccd, fDirectionSmoothedAccelerationSC_uValue_str, real_3a83126f,
-        real_3c23d70a * fDirectionSmoothedMaxSpeedSC_uValue_str);
+        0.1f, fDirectionSmoothedAccelerationSC_uValue_str, 0.001f,
+        0.01f * fDirectionSmoothedMaxSpeedSC_uValue_str);
 
     arfVariableToSet = smoothed;
     if (smoothed > one)

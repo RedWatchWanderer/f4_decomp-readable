@@ -110,7 +110,6 @@ void BSParticleShaderEmitter::InitParticleData()
 // @f4 0x14284a5e0  bsshader/shaders/BSParticleShaderEmitter.cpp:109
 extern "C"
 {
-    extern const float real_7f7fffff;
     extern const float NiParticles_fGlobalEmissionScaleS;
 }
 
@@ -182,7 +181,7 @@ void BSParticleShaderEmitter::UpdateParticles(float afDelta)
         maxParticleCount = particleLimit;
 
     const float absoluteDelta = fabsf(afDelta);
-    const float invalidPosition = real_7f7fffff;
+    const float invalidPosition = FLT_MAX;
     float fgenerate = ((absoluteDelta / pProperty->fLifetime) * (float)maxParticleCount) + fGenerateRemainder;
     __int64 particlesToGenerate = (__int64)fgenerate;
     fGenerateRemainder = fgenerate - (float)(unsigned int)particlesToGenerate;

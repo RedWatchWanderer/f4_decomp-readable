@@ -501,7 +501,6 @@ class NiCapsuleBV;
 class NiCapsuleBVView;
 extern CapsulePoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern CapsulePoint3 NiPoint3_UNIT_X;   // the default axis
-extern float real_3f800000;           // 1.0
 NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, CapsulePoint3 center, CapsulePoint3 axis);  // the constructor; returns it
 
 // src: RTTI (slot 6 of NiCapsuleBV's vtable) and Gamebryo (Create): a new unit capsule on the engine heap (radius
@@ -513,7 +512,7 @@ NiCapsuleBV* Create(NiCapsuleBVView* volume)
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (memory) {
-        return NiCapsuleBV_ctor_float(memory, real_3f800000, real_3f800000, NiPoint3_ZERO, NiPoint3_UNIT_X);
+        return NiCapsuleBV_ctor_float(memory, 1.0f, 1.0f, NiPoint3_ZERO, NiPoint3_UNIT_X);
     }
     return 0;
 }

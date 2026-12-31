@@ -116,8 +116,6 @@ void BSGFxShaderFXTarget::AppendShaderFXInfos(BSTArray<UIShaderFXInfo>* arColorF
 
 // @f4 0x1420f1c20  bsmenu/components/BSGFxShaderFXTarget.cpp:177
 namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes {
-extern const float real_3f800000;
-extern const float real_3f000000;
 
 struct UIShaderColors
 {
@@ -145,8 +143,8 @@ void BSGFxShaderFXTarget::BSGFxShaderFXTarget_EnableShadedBackground_BackgroundC
 {
     eBackgroundColorType = aeColorType;
     BSGFxShaderFXTarget_ApplyBackgroundColorFromType(this);
-    float one = real_3f800000;
-    float borderSize = (one - aBackgroundRectScale) * real_3f000000;
+    float one = 1.0f;
+    float borderSize = (one - aBackgroundRectScale) * 0.5f;
     p1.Set(borderSize, one);
     p2.Set(borderSize, one);
     ShaderFX_EnabledStates |= 1;
@@ -243,7 +241,6 @@ void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
 
 // @f4 0x1420f1d40  bsmenu/components/BSGFxShaderFXTarget.cpp:248
 namespace ns_BSGFxShaderFXTarget_SetToHUDColor {
-extern const float real_3f800000;
 
 struct BSGFxShaderFXTarget;
 
@@ -265,7 +262,7 @@ void BSGFxShaderFXTarget::BSGFxShaderFXTarget_SetToHUDColor(bool aUseWarningColo
     eHUDColorType = aUseWarningColor ? 5 : 2;
     Vector3 target;
     BSGFxShaderFXTarget_GetColorMultipliersFromType(this, &target);
-    BSGFxShaderFXTarget_EnableColorMultipliers(this, &target, real_3f800000);
+    BSGFxShaderFXTarget_EnableColorMultipliers(this, &target, 1.0f);
 }
 }   // namespace ns_BSGFxShaderFXTarget_SetToHUDColor
 
@@ -316,7 +313,6 @@ void BSGFxShaderFXTarget::CreateAndSetFiltersToColor()
 }   // namespace ns_BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor
 
 // @f4 0x1420f1e00  bsmenu/components/BSGFxShaderFXTarget.cpp:415
-extern float real_3b808081;
 
 struct Color4f {
     float r;
@@ -335,7 +331,7 @@ struct BSGFxShaderFXTarget {
 
 void BSGFxShaderFXTarget::CreateAndSetFiltersToColor(uint8_t aColorRed, uint8_t aColorGreen, uint8_t aColorBlue, float aBrightness)
 {
-    float scale = real_3b808081;
+    float scale = 0.003921569f;
     Color4f color;
     color.r = (float)aColorRed * scale;
     eHUDColorType = 7;
@@ -409,7 +405,6 @@ namespace ns_BSGFxShaderFXTarget_GetFlashObjectShadedBackgroundSettings {
 extern "C" bool BSGFxObject_HasMember(void* self, const char* name);
 extern "C" bool BSGFxObject_GetMemberBool(void* self, const char* name);
 extern "C" void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(void* self, int a, float b);
-extern "C" float real_3f800000;
 
 struct BSGFxShaderFXTarget {
     uint8_t unk00[8];
@@ -423,7 +418,7 @@ extern "C" void BSGFxShaderFXTarget_GetFlashObjectShadedBackgroundSettings(BSGFx
     if ((self->Type & 0x8f) == 0xa) {
         if (BSGFxObject_HasMember(&self->unk08, "bUseShadedBackground")) {
             if (BSGFxObject_GetMemberBool(&self->unk08, "bUseShadedBackground")) {
-                BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(self, GAMEPLAY_HUD_COLOR, real_3f800000);
+                BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(self, GAMEPLAY_HUD_COLOR, 1.0f);
             }
         }
     }

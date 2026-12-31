@@ -1014,7 +1014,6 @@ struct ExtraDataList
     BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
-extern const float real_bf800000;
 Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
 
 struct TESObjectREFR
@@ -1035,7 +1034,7 @@ float TESObjectREFR::TESObjectREFR_GetRadioMinWeakSignalDistance()
     }
     if (pextra)
         return pextra->value;
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_TESObjectREFR_GetRadioMinWeakSignalDistance
 

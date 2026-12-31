@@ -1,4 +1,5 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -24,7 +25,6 @@ template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
 
 // a .rdata float with no name in the shared map, read where the chosen goal carries no radius of its own
-extern const float real_7f7fffff;
 
 // src: PDB 1.10.155 (class template: the flag word)
 template <class T>
@@ -66,7 +66,7 @@ public:
 
     void SetGoalRadius(float afGoalRadius)
     {
-        fGoalRadius = afGoalRadius <= 0.0f ? real_7f7fffff : afGoalRadius;
+        fGoalRadius = afGoalRadius <= 0.0f ? FLT_MAX : afGoalRadius;
     }
 
     NiPoint3 TargetPoint;       // 00

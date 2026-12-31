@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorAvoidThreat in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
 #include "TESForm.h"
@@ -1358,7 +1359,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyStandard_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -1941,7 +1942,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_C
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

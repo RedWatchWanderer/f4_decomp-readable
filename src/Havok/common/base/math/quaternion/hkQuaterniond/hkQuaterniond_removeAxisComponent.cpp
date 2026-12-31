@@ -7,7 +7,6 @@
 #define g_vectordConstants g_vectordConstants_2
 #include "hkPlanarPrelude.h"
 
-extern const double real_3f50624de0000000;
 
 extern __declspec(align(16)) const hkInt64 linearLimit_hkQuaterniond[2];
 extern __declspec(align(16)) const hkInt64 limit_hkQuaterniond[2];
@@ -123,7 +122,7 @@ void removeQuaternionAxisComponent(hkQuaterniond* rotation, hkVector4dParameter 
     rotatedAxis._setRotatedDir(*rotation, axis);
     const hkSimdDouble64 alignment = rotatedAxis.dot<3>(axis);
     const hkSimdDouble64 one = hkSimdDouble64::getConstant<HK_QUADREAL_1>();
-    const hkSimdDouble64 tolerance = hkSimdDouble64::fromFloat(real_3f50624de0000000);
+    const hkSimdDouble64 tolerance = hkSimdDouble64::fromFloat(0.0010000000474974513);
 
     hkSimdDouble64 zero;
     zero.setZero();

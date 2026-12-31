@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedurePatrol in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -777,7 +778,6 @@ class BGSProcedurePatrol;
 extern __declspec(thread) int etMemContextS;   // thread-local memory context tag
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern const float real_7f7fffff;
 
 struct Actor;
 struct TESObjectREFR;
@@ -877,7 +877,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
             ((RequestDtor)previous->vtable[0])(previous, 1);
 
         int remaining = _InterlockedDecrement(&fly->refCount);
-        fradius = real_7f7fffff;
+        fradius = FLT_MAX;
         if (remaining == 0)
             ((RequestDtor)fly->vtable[0])((PathingRequest*)fly, 1);
     }
@@ -1856,7 +1856,6 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
 
 // @f4 0x1406f0fe0  shared/ai/BGSProcedurePatrol.cpp:807
 namespace ns_SetDesiredMoveModeAndPathingSpeed_AIProcess {
-extern "C" const float real_45800000;
 
 
 
@@ -1881,7 +1880,7 @@ void SetDesiredMoveModeAndPathingSpeed_AIProcess(Actor* arActor, AIProcess* arPr
     bool bcouldRun = false;
     if (modified)
     {
-        bcouldRun = afCurrentDistanceSqrC > real_45800000;
+        bcouldRun = afCurrentDistanceSqrC > 4096.0f;
         if (bcouldRun)
         {
             float fdistanceSq = afPatrolPointRadiusC * afPatrolPointRadiusC;
@@ -3470,12 +3469,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureP
 // @f4 0x142a5e0e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedurePatrol {
 extern float DEG_1_BGSProcedurePatrol;
-extern float real_41700000;
 extern float DEG_15_BGSProcedurePatrol;
 
 void init_DEG_15_BGSProcedurePatrol()
 {
-	DEG_15_BGSProcedurePatrol = real_41700000 * DEG_1_BGSProcedurePatrol;
+	DEG_15_BGSProcedurePatrol = 15.0f * DEG_1_BGSProcedurePatrol;
 }
 }   // namespace ns_init_DEG_15_BGSProcedurePatrol
 
@@ -3514,12 +3512,11 @@ float init_bhkConvert_fBS2HkScaleSC_BGSProcedurePatrol()
 // @f4 0x142a5e150  shared/ai/BGSProcedurePatrol.cpp:72
 namespace ns_init_fMaxAngleToBlendPathTangentsSC {
 extern float DEG_TO_RAD_BGSProcedurePatrol;
-extern float real_42e60000;
 extern float fMaxAngleToBlendPathTangentsSC;
 
 void init_fMaxAngleToBlendPathTangentsSC()
 {
-	fMaxAngleToBlendPathTangentsSC = real_42e60000 * DEG_TO_RAD_BGSProcedurePatrol;
+	fMaxAngleToBlendPathTangentsSC = 115.0f * DEG_TO_RAD_BGSProcedurePatrol;
 }
 }   // namespace ns_init_fMaxAngleToBlendPathTangentsSC
 

@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/BGSDestructibleObjectForm in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -1589,8 +1590,6 @@ extern "C" void BGSDestructibleObjectForm_UnloadReplacementModels(BGSDestructibl
 
 // @f4 0x14013ccc0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1364
 namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar {
-extern const float real_7f7fffff;
-extern const float real_3c23d70a;
 
 struct BGSExplosion {
     uint8_t pad0[0x120];
@@ -1622,7 +1621,7 @@ struct BGSDestructibleObjectForm {
 float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t acCurrentHealthPercentage, float afRequiredRadius, float afRequiredDamage, void** apOutExplosion)
 {
     DestructibleObjectData* table = pData;
-    float fdamage = real_7f7fffff;
+    float fdamage = FLT_MAX;
     uint32_t i = 0;
     uint32_t count = table->cNumStages;
     if (count != 0) {
@@ -1632,7 +1631,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t acCur
             if (pstage->cHealthPercentage < acCurrentHealthPercentage) {
                 BGSExplosion* item = pstage->pExplosion;
                 if (item && !(afRequiredRadius > item->Data_fOuterRadius) && !(afRequiredDamage > item->Data_fDamage)) {
-                    fdamage = (float)(int)(acCurrentHealthPercentage - pstage->cHealthPercentage) * real_3c23d70a * (float)table->iHealth;
+                    fdamage = (float)(int)(acCurrentHealthPercentage - pstage->cHealthPercentage) * 0.01f * (float)table->iHealth;
                     if (apOutExplosion)
                         *apOutExplosion = pstage->pExplosion;
                     break;
@@ -2129,8 +2128,6 @@ uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(PointerArray* ar
 
 // @f4 0x14013de50  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3 {
-extern float real_3f800000;
-extern const float real_3c23d70a;
 
 class ActorValueInfo;
 
@@ -2186,8 +2183,8 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3(const ApplyDamageResistan
         BSTArrayConstIterator<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> > current = apPairs->begin();
         const BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>* end = apPairs->end();
         if (current != end) {
-            float fScale = real_3c23d70a;
-            float fMax = real_3f800000;
+            float fScale = 0.01f;
+            float fMax = 1.0f;
             do {
                 const BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>& pair = *current;
                 TESForm* form = pair.first;

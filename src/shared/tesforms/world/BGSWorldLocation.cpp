@@ -193,12 +193,11 @@ struct Position
     void* cell;             // 0x10
 };
 
-extern float real_7f7fffff;
 
 float BGSWorldLocation_GetModifiedDistanceSquared(const Position* a, const Position* arWorldLocation, const Vec3* arCoordMult)
 {
     if (a->cell != arWorldLocation->cell)
-        return real_7f7fffff;
+        return FLT_MAX;
     float dx = (arWorldLocation->x - a->x) * arCoordMult->x;
     float dy = (arWorldLocation->y - a->y) * arCoordMult->y;
     float dz = (arWorldLocation->z - a->z) * arCoordMult->z;

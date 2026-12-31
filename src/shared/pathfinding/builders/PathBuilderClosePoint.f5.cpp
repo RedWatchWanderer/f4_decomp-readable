@@ -123,7 +123,6 @@ public:
 private:
     unsigned previous;
 };
-extern const float real_42800000;
 extern const NiPoint3 NiPoint3_ZERO;
 extern void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraversableFilter*, unsigned char, float, float);
 extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation*, FindTriangleForLocationFilter&);
@@ -150,7 +149,7 @@ bool PathBuilderClosePointPath::BuildPath(const RequestPointer& aspRequest, Solu
     MemoryContextScope pathingContext(0x47);
     bool result = false;
     FindTriangleForLocationTraversableFilter filter;
-    FindTriangleForLocationTraversableFilter_ctor(&filter, aspRequest.pPtr->traversalFlags, 0.0f, real_42800000);
+    FindTriangleForLocationTraversableFilter_ctor(&filter, aspRequest.pPtr->traversalFlags, 0.0f, 64.0f);
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&aspRequest.pPtr->Start, filter)) {
         MeshPointer spNavMesh;
         unsigned short stri = 0xffff;

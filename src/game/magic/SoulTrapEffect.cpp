@@ -931,12 +931,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect()
 // @f4 0x142a98770  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SoulTrapEffect {
 extern float DEG_1_SoulTrapEffect;
-extern float real_41700000;
 extern float DEG_15_SoulTrapEffect;
 
 void init_DEG_15_SoulTrapEffect()
 {
-	DEG_15_SoulTrapEffect = real_41700000 * DEG_1_SoulTrapEffect;
+	DEG_15_SoulTrapEffect = 15.0f * DEG_1_SoulTrapEffect;
 }
 }   // namespace ns_init_DEG_15_SoulTrapEffect
 

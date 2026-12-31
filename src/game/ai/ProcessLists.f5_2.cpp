@@ -1,6 +1,7 @@
 // Functions of game/ai/ProcessLists in the original source (src: PDB 1.10.155).
 #define BSSIMPLELIST_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSSimpleList.h"
@@ -141,7 +142,6 @@ extern BSSimpleList<ReferenceHandle> *TESObjectREFR_GetEnableStateChildList(TESO
 extern void TESForm_SetInGameFormFlags(TESForm *, unsigned short, bool);
 extern void AIProcess_FadeAndDisable(AIProcess *, Actor *);
 extern unsigned Main_iSceneIsComplex, iRemoveExcessDeadCount_uValue_str, iRemoveExcessDeadTotalActorCount_uValue_str, iRemoveExcessDeadComplexCount_uValue_str, iRemoveExcessDeadComplexTotalActorCount_uValue_str;
-extern const float real_7f7fffff;
 extern float fRemoveExcessDeadTime_uValue_str, fRemoveExcessDeadComplexTime_uValue_str;
 // The iterator survives the actor lookup in its own stack slot.
 struct IteratorBase {
@@ -202,7 +202,7 @@ static __forceinline void DisableSelectedActors(unsigned numDead, ActorList &dea
         }
     } else {
         Actor *oldest = 0;
-        float minTimer = real_7f7fffff;
+        float minTimer = FLT_MAX;
         for (ActorNode *n = &deadActors; n && (n->m_pkNext || n->m_item); n = n->m_pkNext) {
             Actor *actor = n->m_item;
             if (actor && (!oldest || AIProcess_GetGreetingTimer(actor->pCurrentProcess) < minTimer)) {
@@ -835,7 +835,6 @@ extern bool Actor_StartGreetingPlayer(Actor *self, TESTopicInfo *apTopicInfo, bo
 
 // The predicate receives a copy of the handle by address.
 extern bool CheckCanComment(ActorHandle);
-extern const float real_481c4000;
 
 static inline bool GetFlag(const Actor *actor, unsigned bit) { return (actor->uiFlags >> bit) & 1; }
 struct PickedReference : NiPointer<TESObjectREFR> {
@@ -878,7 +877,7 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
           (Methods(speaker).IsTalking(speaker) && AIProcess_GetGreetingFlag(speaker->pCurrentProcess) &&
            Actor_RequestDetectionLevel(speaker, pPlayer_2, DETECTION_PRIORITY_NORMAL) <= 0) ||
           Actor_ShouldSkipFallOutBehavior(speaker, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) ||
-          TESObjectREFR_GetDistanceSqFromReference(speaker, pPlayer_2, false, false, true) > real_481c4000 ||
+          TESObjectREFR_GetDistanceSqFromReference(speaker, pPlayer_2, false, false, true) > 160000.0f ||
           Methods(speaker).IsDead(speaker, false) || Methods(speaker).IsInCombat(speaker))
         speaker = 0;
     }

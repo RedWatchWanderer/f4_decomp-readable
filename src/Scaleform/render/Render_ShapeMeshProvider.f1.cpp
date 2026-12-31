@@ -421,7 +421,6 @@ namespace ns_Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_floa
 // src: PC_PDB_2019 0x1421d22a0
 // Scaleform/Render/Render_ShapeMeshProvider.cpp
 
-extern float real_3f800000;
 
 namespace Scaleform {
 namespace Render {
@@ -490,7 +489,7 @@ void ExpandBoundsToFill(const ShapeDataInterface& shape, const Matrix2x4<float>&
     pos.f1 = 0; pos.f2 = 0; pos.f3 = 0; pos.f4 = 0; pos.f5 = 0;
     pos.f6 = 0; pos.f7 = 0; pos.f8 = 0; pos.f9 = 0; pos.f10 = 0;
     pos.f11 = 0;
-    pos.f12 = real_3f800000;
+    pos.f12 = 1.0f;
     pos.f13 = 0;
 
     while (shape.ReadPathInfo(&pos, &pos.coord, &pos.x))

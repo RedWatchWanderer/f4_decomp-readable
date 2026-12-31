@@ -2985,7 +2985,6 @@ struct ValueItem
     void* base;
 };
 
-extern float real_3f800000;
 
 ValueObject* ExtraDataList_GetInstanceData(void* a_base);
 float CombatFormulas_GetWeaponDisplayRateOfFire(TESObjectWEAP* a_actor, ValueObject* a_object);
@@ -3008,14 +3007,13 @@ float ValueEvaluator::InventoryUserUIInterface_lambda_e1ea9bd4_operator_call(TES
         }
         return CombatFormulas_GetWeaponDisplayRateOfFire(pweap, object);
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_e1ea9bd4_operator_call
 
 // @f4 0x140af1f50  game/interface/InventoryUserUIInterface.cpp:560
 namespace ns_InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl {
 // The default value.  src: reasoned name
-extern "C" float real_3f800000;
 
 // The object's vtable, with the entry this function uses.  src: reasoned name
 struct VTable
@@ -3064,7 +3062,7 @@ float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(BGSInventoryIte
 
         return CombatFormulas_GetWeaponDisplayRateOfFire(p, r);
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl
 
@@ -3757,7 +3755,6 @@ struct Object5
 };
 
 extern "C" {
-extern float real_7f7fffff;
 extern void* pPlayer_2;
 float EffectItem_GetMagnitude(Object*);
 unsigned char EffectSetting_CheckConditions(void*, void*, void*);
@@ -3814,7 +3811,7 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Obje
                                 (*(double*)&value8->m10) = (double)magnitude;
                                 Object3* result6 = ActorValueInfo_QAbbreviation(value3);
                                 void* result7 = BSFixedStringCS_ctor_char(&tmp, result6);
-                                IUUIIUtils_AddItemCardInfoEntry(apArg1->m8, apArg1->m10, result7, apArg1->m0, 0.0f, real_7f7fffff, real_7f7fffff);
+                                IUUIIUtils_AddItemCardInfoEntry(apArg1->m8, apArg1->m10, result7, apArg1->m0, 0.0f, FLT_MAX, FLT_MAX);
                                 BSFixedStringCS_dtor(&tmp);
                                 value13 = value8;
                             }
@@ -3871,7 +3868,6 @@ uint32_t Visitor::InventoryUserUIInterface_lambda_232f0e82_operator_call(Item* a
 
 // @f4 0x140af2c70  game/interface/InventoryUserUIInterface.cpp:1228
 namespace ns_InventoryUserUIInterface_lambda_18b00a79_operator_call {
-extern float real_3f800000;
 
 struct Header {
     uint8_t unk00[0x1a];
@@ -3904,7 +3900,7 @@ int InventoryUserUIInterface_lambda_18b00a79_operator_call(Source* source, Objec
     uint32_t value = BGSInventoryItem_GetEquippedStackID(arItem);
     void* pitemStack = BGSInventoryItem_GetStackAt(arItem, value);
 
-    float scale = real_3f800000;
+    float scale = 1.0f;
     PipboyInventoryUtils_FillResistTypeInfo(arItem, pitemStack, source->unk00, scale);
 
     for (uint32_t slotIdx = 0; slotIdx < 9; ++slotIdx) {

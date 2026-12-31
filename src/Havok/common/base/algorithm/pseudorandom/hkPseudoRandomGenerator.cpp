@@ -12,7 +12,6 @@
 #include "shared/hkPseudoRandomGenerator.h"
 
 // @f4 0x141891cc0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:16
-extern float real_2f800000;
 
 float hkPseudoRandomGenerator_getRandReal01(int64_t self)
 {
@@ -20,7 +19,7 @@ float hkPseudoRandomGenerator_getRandReal01(int64_t self)
 
   value1 = *(int *)&((fields::hkPseudoRandomGenerator *)self)->m_current * 0x19660d + 0x3c6ef35f;
   ((fields::hkPseudoRandomGenerator *)self)->m_current = value1;
-  return (float)value1 * real_2f800000;
+  return (float)value1 * 2.3283064e-10f;
 }
 
 // @f4 0x141891cf0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:22
@@ -276,10 +275,8 @@ void hkPseudoRandomGenerator::getRandomPointInTriangle(hkVector4f const& A, hkVe
 }
 
 // @f4 0x141892240  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.h:87
-extern const float real_40000000;   // 2.0f
-extern const float real_3f800000;   // 1.0f
 
 // src: PC_PDB_2019 0x141892240
 float hkPseudoRandomGenerator::getRandReal11() {
-    return getRandReal01() * real_40000000 - real_3f800000;
+    return getRandReal01() * 2.0f - 1.0f;
 }

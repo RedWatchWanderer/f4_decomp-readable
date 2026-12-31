@@ -215,7 +215,6 @@ public:
 #include "ActorValue.h"
 
 extern BGSKeyword *PowerUtils_PowerConnectionKeyword_pForm;
-extern const float real_3dcccccd, real_3f800000;
 extern const NiTransform NiTransform_IDENTITY;
 extern const __m128 vBS2HkScaleSC_Workshop;
 namespace DirectX {
@@ -254,7 +253,7 @@ TESObjectREFR *lambda_7c2ec60caa6c4cd46aa73dd0e48fa526::operator()(
   TESObjectREFR *linked = 0;
   __declspec(align(16)) char shapeBuffer[256];
   hknpSphereShape *sphere = hknpSphereShape::createInPlace(
-      hkVector4f::getZero(), real_3dcccccd, shapeBuffer);
+      hkVector4f::getZero(), 0.1f, shapeBuffer);
   hknpAllHitsCollector collector;
   hknpClosestPointsQuery query(sphere);
   hknpBSCustomCollisionFilter customFilter;
@@ -265,7 +264,7 @@ TESObjectREFR *lambda_7c2ec60caa6c4cd46aa73dd0e48fa526::operator()(
   query.m_filter = &customFilter;
 
   NiTransform ksnapPointTransform;
-  ksnapPointTransform.m_fScale = real_3f800000;
+  ksnapPointTransform.m_fScale = 1.0f;
   _mm_store_ps(&ksnapPointTransform.m_Translate.x,
                _mm_load_ps(&NiTransform_IDENTITY.m_Translate.x));
   ksnapPointTransform.m_Rotate = NiTransform_IDENTITY.m_Rotate;

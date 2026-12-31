@@ -1398,12 +1398,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentSp
 // @f4 0x142aaef90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentSprintActionTrigger {
 extern float DEG_1_MovementHandlerAgentSprintActionTrigger;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentSprintActionTrigger;
 
 void init_DEG_15_MovementHandlerAgentSprintActionTrigger()
 {
-	DEG_15_MovementHandlerAgentSprintActionTrigger = real_41700000 * DEG_1_MovementHandlerAgentSprintActionTrigger;
+	DEG_15_MovementHandlerAgentSprintActionTrigger = 15.0f * DEG_1_MovementHandlerAgentSprintActionTrigger;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentSprintActionTrigger
 

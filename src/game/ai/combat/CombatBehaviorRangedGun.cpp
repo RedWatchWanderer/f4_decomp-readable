@@ -1672,7 +1672,6 @@ public:
     CombatAimController* pPrevFire;
 };
 
-extern float real_ff7fffff;
 
 class CombatBehaviorGunBurstFire
 {
@@ -1690,7 +1689,7 @@ public:
 // src: PC_PDB_2019 0x140890b60
 void CombatBehaviorGunSuppressiveBurstFire::Exit()
 {
-    if (!(fBurstTime <= real_ff7fffff))
+    if (!(fBurstTime <= -FLT_MAX))
     {
         CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
         uint32_t uiIndex = pThread->kCurrentObject.uiIndex;
@@ -2362,13 +2361,12 @@ public:
 
 extern "C" __declspec(thread) char tls_pad_0[0x8f0];
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-extern "C" const float real_ff7fffff;
 extern "C" const float AITimer_fTimer;
 extern "C" const float fcombatRangedGunFireChargeUpdateTime_uValue_str;
 
 static __forceinline bool TimerIsSet(const AITimer& timer)
 {
-    return timer.m_end > real_ff7fffff;
+    return timer.m_end > -FLT_MAX;
 }
 
 static __forceinline bool TimerIsExpired(const AITimer& timer)
@@ -10159,24 +10157,22 @@ void init_CombatEventT_CombatAnimationEvent_uiEventID()
 // @f4 0x142a718c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
-extern float real_41700000;
 extern float DEG_15_CombatBehaviorRangedGun;
 
 void init_DEG_15_CombatBehaviorRangedGun()
 {
-	DEG_15_CombatBehaviorRangedGun = real_41700000 * DEG_1_CombatBehaviorRangedGun;
+	DEG_15_CombatBehaviorRangedGun = 15.0f * DEG_1_CombatBehaviorRangedGun;
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorRangedGun
 
 // @f4 0x142a718e0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
-extern float real_43340000;
 extern float DEG_180_CombatBehaviorRangedGun;
 
 void init_DEG_180_CombatBehaviorRangedGun()
 {
-	DEG_180_CombatBehaviorRangedGun = real_43340000 * DEG_1_CombatBehaviorRangedGun;
+	DEG_180_CombatBehaviorRangedGun = 180.0f * DEG_1_CombatBehaviorRangedGun;
 }
 }   // namespace ns_init_DEG_180_CombatBehaviorRangedGun
 
@@ -10194,12 +10190,11 @@ void init_DEG_1_CombatBehaviorRangedGun()
 // @f4 0x142a71920  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
-extern float real_42340000;
 extern float DEG_45_CombatBehaviorRangedGun;
 
 void init_DEG_45_CombatBehaviorRangedGun()
 {
-	DEG_45_CombatBehaviorRangedGun = real_42340000 * DEG_1_CombatBehaviorRangedGun;
+	DEG_45_CombatBehaviorRangedGun = 45.0f * DEG_1_CombatBehaviorRangedGun;
 }
 }   // namespace ns_init_DEG_45_CombatBehaviorRangedGun
 

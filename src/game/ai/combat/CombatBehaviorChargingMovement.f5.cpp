@@ -1108,7 +1108,6 @@ public:
 extern float AITimer_fTimer;  // the current AI time
 extern const float fCombatChargingAOEAttackRange_uValue_str;
 extern const float fCombatChargingAOEAttackZRange_uValue_str;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x140847270
 float CombatBehaviorContextChargingMovement::CalcAOEAttackChance() const
@@ -1124,7 +1123,7 @@ float CombatBehaviorContextChargingMovement::CalcAOEAttackChance() const
             const NiPoint3& targetLoc = sptarget.pPointer->GetLocationOnActor();
             const NiPoint3& attackerLoc = spattacker.pPointer->GetLocationOnActor();
             if (!(fabsf(targetLoc.z - attackerLoc.z) > fCombatChargingAOEAttackZRange_uValue_str))
-                fChance = real_3f800000;
+                fChance = 1.0f;
         }
     }
     return fChance;

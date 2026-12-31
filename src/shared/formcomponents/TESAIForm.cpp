@@ -463,8 +463,6 @@ float TESAIForm::GetConfidenceLevel(uint8_t acConfidence)
 
 // @f4 0x14014cb50  shared/formcomponents/TESAIForm.cpp:216
 namespace ns_TESAIForm_GetConfidenceLevel_float {
-extern const float real_40800000;  // maximum
-extern const float real_3f800000;  // 1.0
 
 struct CurveKey
 {
@@ -477,21 +475,21 @@ extern CurveKey* pConfidenceLevelsA[];
 inline float FloorValue(float a_value)
 {
 	float truncated = static_cast<float>(static_cast<int32_t>(a_value));
-	return a_value - truncated >= 0.0f ? truncated : truncated - real_3f800000;
+	return a_value - truncated >= 0.0f ? truncated : truncated - 1.0f;
 }
 
 inline float CeilValue(float a_value)
 {
 	float result = static_cast<float>(static_cast<int32_t>(a_value));
 	if (!(result - a_value >= 0.0f))
-		result += real_3f800000;
+		result += 1.0f;
 	return result;
 }
 
 float TESAIForm_GetConfidenceLevel_float(float afConfidence)
 {
-	if (afConfidence > real_40800000)
-		afConfidence = real_40800000;
+	if (afConfidence > 4.0f)
+		afConfidence = 4.0f;
 	else if (!(afConfidence >= 0.0f))
 		afConfidence = 0.0f;
 	uint32_t low = static_cast<uint32_t>(FloorValue(afConfidence));

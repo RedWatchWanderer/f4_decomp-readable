@@ -778,7 +778,6 @@ struct hkaQuantizedAnimationBuilder
     void appendRangeSpans(const hkArrayDynamicScalar& data);
 };
 
-extern "C" float real_37800080;
 extern "C" void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(void* self, int align);
 extern "C" void hkaQuantizedAnimationBuilder_appendData_float(void* self, const float* value);
 
@@ -786,7 +785,7 @@ extern "C" void hkaQuantizedAnimationBuilder_appendData_float(void* self, const 
 void hkaQuantizedAnimationBuilder::appendRangeSpans(const hkArrayDynamicScalar& data)
 {
     hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(this, 4);
-    float value = real_37800080;
+    float value = 0.000015259022f;
     __m128 first = _mm_load_ss(&value);
     __m128 scale = _mm_shuffle_ps(first, first, 0);
     for (int i = 0; i < data.count; ++i)

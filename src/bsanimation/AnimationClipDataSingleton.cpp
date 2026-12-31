@@ -2180,8 +2180,6 @@ public:
 };
 
 extern NiQuaternion NiQuaternion_IDENTITY;
-extern float real_3f800000;
-extern float real_34000000;
 
 extern "C" float BSUtilities_ConvertHalfToFloat(unsigned short);
 
@@ -2263,12 +2261,12 @@ search_done:
         }
         else
         {
-            float fpercent = real_3f800000;
+            float fpercent = 1.0f;
             float ftimeFirst = 0.0f;
             if (uifirstGreater)
                 ftimeFirst = BSUtilities_ConvertHalfToFloat(*(const unsigned short*)(timeBase + (uint64_t)(uifirstGreater - 1) * 2));
             float fdelta = endTime - ftimeFirst;
-            if (fdelta > real_34000000)
+            if (fdelta > 1.192092896e-07f)
                 fpercent = (time - ftimeFirst) / fdelta;
 
             uintptr_t localBase = arData.InterpolatorDataA & ~uintptr_t(1);

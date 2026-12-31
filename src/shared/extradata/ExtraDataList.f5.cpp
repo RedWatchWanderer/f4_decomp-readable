@@ -319,7 +319,6 @@ void ExtraDataList::SetNorthRotation(float afVal)
 
 // @f4 0x1400979b0  shared/extradata/ExtraDataList.cpp:15738
 extern __declspec(thread) uint32_t etMemContextS;
-extern const float real_3f800000;
 
 class BSExtraData
 {
@@ -382,7 +381,7 @@ void ExtraDataList::SetHeadTrackingWeight(float afWeight)
 {
     MemoryManagerAutoContext autoContext(0x5e);
 
-    if (afWeight == real_3f800000)
+    if (afWeight == 1.0f)
     {
         RemoveExtra(0x94);
     }

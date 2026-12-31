@@ -1763,7 +1763,6 @@ public:
 };
 
 extern BSFixedString FixedStrings_strAttackWinStart;
-extern float real_bf800000;
 
 // src: PC_PDB_2019 0x140606ba0
 float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
@@ -1792,7 +1791,7 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 
     if (uiattackCount)
         return ftotalAttackTime / uiattackCount;
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_TESRace_CalculateMeleeAttackTime
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

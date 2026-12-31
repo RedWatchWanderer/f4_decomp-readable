@@ -357,12 +357,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTween
 // @f4 0x1429bf180  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerAnimationUtils {
 extern float DEG_1_MovementTweenerAnimationUtils;
-extern float real_41700000;
 extern float DEG_15_MovementTweenerAnimationUtils;
 
 void init_DEG_15_MovementTweenerAnimationUtils()
 {
-	DEG_15_MovementTweenerAnimationUtils = real_41700000 * DEG_1_MovementTweenerAnimationUtils;
+	DEG_15_MovementTweenerAnimationUtils = 15.0f * DEG_1_MovementTweenerAnimationUtils;
 }
 }   // namespace ns_init_DEG_15_MovementTweenerAnimationUtils
 

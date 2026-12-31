@@ -644,10 +644,6 @@ void CombatPath_SetSearchRadius(CombatPath* apPath, float afSearchRadius);
 void CombatPath_SetSearchDistance(CombatPath* apPath, float afSearchDistance);
 
 // The degree, the right angle, the half turn, and the zero vector the search normal starts from.
-extern const float real_3f800000;       // one
-extern const float real_bf800000;       // minus one
-extern const float real_40490fdb;       // pi
-extern const float real_c0490fdb;       // minus pi
 extern const float TWOPI_CombatBehaviorUseCover;       // two pi
 extern const float DEG_1_CombatBehaviorUseCover;       // DEG_1
 extern const float DEG_90_CombatBehaviorUseCover;       // DEG_90
@@ -834,14 +830,14 @@ void CombatBehaviorCoverAdvance::Enter()
 
                     if (fHeadingDelta != 0.0f)
                     {
-                        fSearchDirection = real_3f800000;
+                        fSearchDirection = 1.0f;
 
                         if (fHeadingDelta < 0.0f)
                         {
-                            if (fHeadingDelta > real_c0490fdb)
+                            if (fHeadingDelta > -3.1415927f)
                             {
                                 fHeadingDelta = -fHeadingDelta;
-                                fSearchDirection = real_bf800000;
+                                fSearchDirection = -1.0f;
                             }
                             else
                             {
@@ -850,10 +846,10 @@ void CombatBehaviorCoverAdvance::Enter()
                         }
                         else
                         {
-                            if (fHeadingDelta > real_40490fdb)
+                            if (fHeadingDelta > 3.1415927f)
                             {
                                 fHeadingDelta = TWOPI_CombatBehaviorUseCover - fHeadingDelta;
-                                fSearchDirection = real_bf800000;
+                                fSearchDirection = -1.0f;
                             }
                         }
                     }

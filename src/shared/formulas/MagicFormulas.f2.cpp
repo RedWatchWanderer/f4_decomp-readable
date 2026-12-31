@@ -19,14 +19,13 @@ int MagicFormulas::CalcWortcraftMagnitude(float afEffectStrength, int aiEffectCo
 
 // @f4 0x140665f80  shared/formulas/MagicFormulas.cpp:427
 extern float fMagicCEEnchantMagOffset_uValue_str;
-extern float real_3f000000;
 extern float real_3f800000;
 
 float MagicFormulas_CalcConstantEffectMagnitude(float afEffectBaseCost, float afConstantEffectEnchantFactor)
 {
     float v = afEffectBaseCost * afConstantEffectEnchantFactor;
     v = v + fMagicCEEnchantMagOffset_uValue_str;
-    v = v + real_3f000000;
+    v = v + 0.5f;
     int truncated = (int)v;
     float fresult = (float)truncated;
     float frac = v - fresult;

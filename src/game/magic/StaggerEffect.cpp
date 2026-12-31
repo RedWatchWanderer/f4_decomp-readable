@@ -313,12 +313,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StaggerEffect()
 // @f4 0x142a98940  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_StaggerEffect {
 extern float DEG_1_StaggerEffect;
-extern float real_41700000;
 extern float DEG_15_StaggerEffect;
 
 void init_DEG_15_StaggerEffect()
 {
-	DEG_15_StaggerEffect = real_41700000 * DEG_1_StaggerEffect;
+	DEG_15_StaggerEffect = 15.0f * DEG_1_StaggerEffect;
 }
 }   // namespace ns_init_DEG_15_StaggerEffect
 

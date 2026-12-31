@@ -3720,8 +3720,6 @@ struct StackObj78
 {
 };
 
-extern float real_3f800000;
-extern float real_00800000;
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern unsigned char str_has_no_AI_process_and_cannot_have_its_lo[];
 extern unsigned char str_Cannot_look_at_a_None_target[];
@@ -3748,7 +3746,7 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Objec
         {
             if (arg2 != 0)
             {
-                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, real_00800000, real_3f800000, real_3f800000);
+                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, 1.17549435e-38f, 1.0f, 1.0f);
                 void* value2 = apSelf->m300;
                 void* result2 = TESObjectREFR_GetHandle(apArg4, &tmp);
                 AIProcess_SetPathLookAtTarget(value2, result2);
@@ -4076,7 +4074,6 @@ struct Actor {
     AIProcess* pCurrentProcess;
 };
 
-extern float real_bf800000;
 
 void SetTargetHandler(HandlerOwner* owner, void* target);
 void Actor_SetUnconscious(Actor* actor, bool value);
@@ -4096,7 +4093,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
             Actor_SetUnconscious(apSelf, true);
             Actor_ClearPath(apSelf);
             if (apSelf->pCurrentProcess != 0) {
-                AIProcess_SetIdleTimer(apSelf->pCurrentProcess, real_bf800000);
+                AIProcess_SetIdleTimer(apSelf->pCurrentProcess, -1.0f);
             }
         } else {
             if ((apSelf->flags_130 & 0x1e0000) == 0x60000 && apSelf->pCurrentProcess != 0) {

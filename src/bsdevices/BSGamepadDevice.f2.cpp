@@ -95,7 +95,6 @@ void ThumbstickDirectionHandler::HandleThumbstickEvent(float afPollDelta, float 
 
 // @f4 0x141b2e160  bsdevices/BSGamepadDevice.cpp:245
 extern uint32_t uRepeatsUntilShort_uValue_str;
-extern float real_3f800000;
 
 
 bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float afHeldDownSecs)
@@ -108,11 +107,11 @@ bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float afHeldDownSecs)
         {
             ++uiNumRepeats;
             float ratio = (float)uiNumRepeats / (float)uRepeatsUntilShort_uValue_str;
-            frepeatRatio = ratio < real_3f800000 ? ratio : real_3f800000;
+            frepeatRatio = ratio < 1.0f ? ratio : 1.0f;
         }
         else
         {
-            frepeatRatio = real_3f800000;
+            frepeatRatio = 1.0f;
         }
         fRepeatTimer = (fShortRepeatRate - fLongRepeatRate) * frepeatRatio + fLongRepeatRate + current;
         return true;
@@ -124,7 +123,6 @@ bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float afHeldDownSecs)
 namespace ns_BSGamepadDevice_ProcessThumbstickValue {
 // src: PC_PDB_2019 0x141b2e400
 
-extern const float real_3f800000;
 
 // Limits a value to [low, high].
 inline float Clamp(float value, float low, float high)
@@ -172,7 +170,7 @@ void BSGamepadDevice::ProcessThumbstickValue(int aiXHardware, int aiYHardware, f
     float fScale = 0.0f;
     if (fLength > 0.0f) {
         float fRatio = (fLength - afMinDeadzone) / (afMaxDeadzone - afMinDeadzone);
-        fScale = Clamp(fRatio, 0.0f, real_3f800000) / fLength;
+        fScale = Clamp(fRatio, 0.0f, 1.0f) / fLength;
     }
     arfXOut = fScale * fxNorm;
     arfYOut = fScale * fyNorm;
@@ -200,13 +198,12 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
 }
 
 // @f4 0x141b2e560  bsdevices/BSGamepadDevice.cpp:132
-extern "C" float real_437f0000;
 
 float BSGamepadDevice_NormalizeTriggerValue(uint64_t self,int aiValue,float afDeadZoneThreshold)
 {
-  afDeadZoneThreshold = afDeadZoneThreshold * real_437f0000;
-  if (((float)aiValue >= afDeadZoneThreshold) && (afDeadZoneThreshold != real_437f0000)) {
-    return ((float)aiValue - afDeadZoneThreshold) / (real_437f0000 - afDeadZoneThreshold);
+  afDeadZoneThreshold = afDeadZoneThreshold * 255.0f;
+  if (((float)aiValue >= afDeadZoneThreshold) && (afDeadZoneThreshold != 255.0f)) {
+    return ((float)aiValue - afDeadZoneThreshold) / (255.0f - afDeadZoneThreshold);
   }
   return 0.0;
 }

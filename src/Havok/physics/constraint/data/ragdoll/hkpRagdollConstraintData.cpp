@@ -823,7 +823,6 @@ Object2* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, 
 }   // namespace ns_hkpRagdollConstraintData_getInertiaStabilizationFactor
 
 // @f4 0x141930580  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:408
-extern float real_3f800000;
 
 struct State
 {
@@ -837,7 +836,7 @@ uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, u
     float high;
     float current;
 
-    high = real_3f800000;
+    high = 1.0f;
     low = 0.0f;
     current = value;
 

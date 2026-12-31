@@ -595,12 +595,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere(void) {
 // @f4 0x1429da100  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Atmosphere {
 extern float DEG_1_Atmosphere;
-extern float real_41700000;
 extern float DEG_15_Atmosphere;
 
 void init_DEG_15_Atmosphere()
 {
-	DEG_15_Atmosphere = real_41700000 * DEG_1_Atmosphere;
+	DEG_15_Atmosphere = 15.0f * DEG_1_Atmosphere;
 }
 }   // namespace ns_init_DEG_15_Atmosphere
 

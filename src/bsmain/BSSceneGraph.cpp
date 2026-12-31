@@ -215,7 +215,6 @@ void BSSceneGraph::SetCameraScene()
 }   // namespace ns_BSSceneGraph_SetCameraScene
 
 // @f4 0x141cde7b0  bsmain/BSSceneGraph.cpp:137
-extern float real_46a00000;
 extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistancePct_uValue_str;
@@ -224,7 +223,7 @@ extern float BSSceneGraph_fNoLODFarDistancePct_uValue_str;
 float BSSceneGraph_GetFarDistance(BSSceneGraph* object)
 {
     if (object->bMenuSceneGraph != 0)
-        return real_46a00000;
+        return 20480.0f;
 
     return (BSSceneGraph_fNoLODFarDistanceMax_uValue_str - BSSceneGraph_fNoLODFarDistanceMin_uValue_str) * BSSceneGraph_fNoLODFarDistancePct_uValue_str + BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
 }

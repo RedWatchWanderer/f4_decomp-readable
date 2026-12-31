@@ -761,7 +761,6 @@ extern TESBoundObject* pLockpick;
 extern PlayerCharacter* pPlayer_2;
 extern TESImageSpaceModifier* TransitionCellExitEffect_pForm;
 extern TESImageSpaceModifier* TransitionCellEnterEffect_pForm;
-extern float real_3f800000;
 extern TES* tes_2;
 
 class TESObjectDOOR : public TESBoundObject
@@ -951,13 +950,13 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
                 ReleaseTransitionCell(*ptelData->pTransitionCell);
                 pdoor->RemoveTeleport();
                 if (TransitionCellExitEffect_pForm)
-                    ImageSpaceModifierInstanceForm::Trigger(TransitionCellExitEffect_pForm, real_3f800000, 0);
+                    ImageSpaceModifierInstanceForm::Trigger(TransitionCellExitEffect_pForm, 1.0f, 0);
             }
         }
         else if (BGSOpenCloseForm::GetOpenState(apItemActivated) == BGSOpenCloseForm::OBJECT_OPEN || BGSOpenCloseForm::GetOpenState(apItemActivated) == BGSOpenCloseForm::OBJECT_CLOSING)
         {
             if (IsRefInTransitionCell(*pPlayer_2, *apItemActivated) && TransitionCellEnterEffect_pForm)
-                ImageSpaceModifierInstanceForm::Trigger(TransitionCellEnterEffect_pForm, real_3f800000, 0);
+                ImageSpaceModifierInstanceForm::Trigger(TransitionCellEnterEffect_pForm, 1.0f, 0);
         }
         else
             AttachTransitionCell(*apItemActivated);
@@ -2554,7 +2553,6 @@ void* NiObjectNET_GetOrCreateExtraData_lambda_8cce1953(void* object, void* self,
 
 extern NiRTTI BSPlayerDistanceCheckController_ms_RTTI;
 extern uint8_t BSXFlags_TagS;
-extern float real_3f800000;
 extern float fAutoDoorActivateDistance_uValue_str;
 extern float fAutoDoorDisplayDistance_uValue_str;
 
@@ -2582,7 +2580,7 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
 
     if (arsp3d.m_pObject)
     {
-        float scale = apRequester ? apRequester->GetScale() : real_3f800000;
+        float scale = apRequester ? apRequester->GetScale() : 1.0f;
         NiTimeController* controller = ((NiObjectNET*)arsp3d.m_pObject)->GetController(&BSPlayerDistanceCheckController_ms_RTTI);
 
         if ((*(uint8_t*)((uint8_t*)this + 0x130) & 2) != 0 &&

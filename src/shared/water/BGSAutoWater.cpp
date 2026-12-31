@@ -1139,12 +1139,11 @@ void init_fInclusiveSpanC()
 // @f4 0x142a67eb0  shared/water/BGSAutoWater.cpp:37
 namespace ns_init_fVertSpanC {
 extern float CELL_WIDTH_FLOAT;
-extern float real_3d000000;
 extern float fVertSpanC;
 
 void init_fVertSpanC()
 {
-	fVertSpanC = real_3d000000 * CELL_WIDTH_FLOAT;
+	fVertSpanC = 0.03125f * CELL_WIDTH_FLOAT;
 }
 }   // namespace ns_init_fVertSpanC
 

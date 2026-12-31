@@ -6050,18 +6050,16 @@ void Scaleform::GFx::AS3::Instances::FunctionBase::RetrieveResult(Scaleform::GFx
 
 // @f4 0x14219db40  Scaleform/gfx/as3/obj/as3_obj_date.cpp:858
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_SecFromTime {
-extern double real_404e000000000000;
-extern double real_408f400000000000;
 
 double floor_2(double value);
 double fmod_2(double value, double divisor);
 
 double Scaleform_GFx_AS3_Instances_fl_Date_SecFromTime(double time)
 {
-    double result = fmod_2(floor_2(time / real_408f400000000000), real_404e000000000000);
+    double result = fmod_2(floor_2(time / 1000.0), 60.0);
 
     if (0.0 > result)
-        result += real_404e000000000000;
+        result += 60.0;
 
     return result;
 }
@@ -8962,7 +8960,6 @@ double POSITIVE_INFINITY();
 extern "C" double fabs(double);
 extern "C" double ceil(double);
 extern "C" double floor(double);
-extern double real_433eb208c2dc0000;
 
 double Scaleform_GFx_AS3_Instances_fl_Date_TimeClip(double x)
 {
@@ -8972,7 +8969,7 @@ double Scaleform_GFx_AS3_Instances_fl_Date_TimeClip(double x)
     } bx;
     bx.value = x;
     if ((bx.bits & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL ||
-        fabs(x) > real_433eb208c2dc0000)
+        fabs(x) > 8.64e15)
         return Scaleform::GFx::NumberUtil::POSITIVE_INFINITY();
     if (x > 0.0)
         return floor(x);
@@ -8994,14 +8991,13 @@ double Scaleform_GFx_AS3_Instances_fl_Date_TimeFromYear(double year)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_TimeWithinDay {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-extern double real_4194997000000000;
 extern "C" double fmod(double, double);
 
 double Scaleform_GFx_AS3_Instances_fl_Date_TimeWithinDay(double time)
 {
-    double remainder = fmod(time, real_4194997000000000);
+    double remainder = fmod(time, 86400000.0);
     if (remainder < 0.0)
-        remainder += real_4194997000000000;
+        remainder += 86400000.0;
     return remainder;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_TimeWithinDay
@@ -9887,13 +9883,10 @@ void Date::UTC(Value& result, unsigned int argc, const Value* const argv)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Date_UTC
 
 // @f4 0x1421a3bb0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:716
-extern double real_4194997000000000;
-extern double real_401c000000000000;
-extern double real_4010000000000000;
 
 int Scaleform_GFx_AS3_Instances_fl_Date_WeekDay(double value)
 {
-    int result = (int)fmod(floor(value / real_4194997000000000) + real_4010000000000000, real_401c000000000000);
+    int result = (int)fmod(floor(value / 86400000.0) + 4.0, 7.0);
     if (result < 0)
         result += 7;
     return result;
@@ -14494,7 +14487,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsSet(void* self, double a, d
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsUTCGet {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern double real_408f400000000000;
 
 double fmod_2(double value, double modulus);
 
@@ -14517,9 +14509,9 @@ void Date::millisecondsUTCGet(double& result)
         result = value;
         return;
     }
-    value = fmod_2(value, real_408f400000000000);
+    value = fmod_2(value, 1000.0);
     if (0.0 > value)
-        value += real_408f400000000000;
+        value += 1000.0;
     result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsUTCGet
@@ -15177,8 +15169,6 @@ void Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP::parseInt(
 
 // @f4 0x1421a7040  Scaleform/gfx/as3/obj/as3_obj_math.cpp:161
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_pow {
-extern double real_3ff0000000000000;
-extern double real_bff0000000000000;
 
 extern "C" double __cdecl pow(double x, double y);
 
@@ -15218,7 +15208,7 @@ void Math_1a7040::pow(double& result, double x, double y)
         return;
     }
 
-    if (x == real_3ff0000000000000 || x == real_bff0000000000000)
+    if (x == 1.0 || x == -1.0)
     {
         DoubleBits exponent;
         exponent.value = y;
@@ -15635,7 +15625,6 @@ void GlobalObjectCPP::registerClassAlias(const Value&, const ASString&, Class*)
 
 // @f4 0x1421a73b0  Scaleform/gfx/as3/obj/as3_obj_math.cpp:132
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_round {
-extern double real_3fe0000000000000;
 
 extern "C" double __cdecl floor_2(double value);
 
@@ -15674,7 +15663,7 @@ void Math::round(double& result, double x)
         return;
     }
 
-    x = x + real_3fe0000000000000;
+    x = x + 0.5;
     result = floor_2(x);
 }
 

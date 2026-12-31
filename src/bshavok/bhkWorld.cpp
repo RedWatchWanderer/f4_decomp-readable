@@ -3641,13 +3641,7 @@ private:
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-extern const float real_3c888889;
-extern const float real_40800000;
-extern const float real_3f800000;
 extern float bhkWorld_fStepTimeS;
-extern const float real_3f7fbe77;
-extern const float real_3f19999a;
-extern const float real_3e800000;
 
 // src: reasoned name for the scoped physics world lock
 class ScopedPhysicsWorldLock
@@ -3702,19 +3696,19 @@ void bhkWorld::ScaleSolverInfo()
     hknpBSWorld* world = spWorldNP.val();
     ScopedPhysicsWorldLock lock(world, ScopedPhysicsWorldLock::Write);
 
-    const float baseStep = real_3c888889;
-    const float targetTime = real_40800000;
-    const float damping = real_3f800000;
+    const float baseStep = 0.016666668f;
+    const float targetTime = 4.0f;
+    const float damping = 1.0f;
     const uint32_t minSteps = 4;
     const float stepTime = baseStep / bhkWorld_fStepTimeS;
-    const float targetSteps = targetTime / stepTime + real_3f7fbe77;
+    const float targetSteps = targetTime / stepTime + 0.999f;
     uint32_t numSteps = static_cast<uint32_t>(targetSteps);
     if (numSteps < minSteps)
         numSteps = minSteps;
 
     hknpSolverInfo& solverInfo = world->m_solverInfo;
     const float simulatedTime = static_cast<float>(numSteps) * stepTime;
-    const float tau = real_3f19999a / (simulatedTime * real_3e800000);
+    const float tau = 0.6f / (simulatedTime * 0.25f);
     solverInfo.setTauAndDamping(tau, damping);
     solverInfo.m_numSteps = numSteps;
 }

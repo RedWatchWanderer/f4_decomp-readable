@@ -68,12 +68,11 @@ void init_ChargenOptionSortedList_DO()
 // @f4 0x1429d7bb0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESRace {
 extern float DEG_1_TESRace;
-extern float real_41700000;
 extern float DEG_15_TESRace;
 
 void init_DEG_15_TESRace()
 {
-	DEG_15_TESRace = real_41700000 * DEG_1_TESRace;
+	DEG_15_TESRace = 15.0f * DEG_1_TESRace;
 }
 }   // namespace ns_init_DEG_15_TESRace
 

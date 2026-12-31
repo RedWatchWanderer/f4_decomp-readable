@@ -416,7 +416,7 @@ public:
 };
 
 extern const NiPoint3 NiPoint3_UNIT_Z;
-extern "C" const float real_3f000000, fCombatCoverMidPointMaxThreatAngle_uValue_str, DEG_1_CombatCoverUtilities;
+extern "C" const float fCombatCoverMidPointMaxThreatAngle_uValue_str, DEG_1_CombatCoverUtilities;
 extern "C" float GetAngleDelta_BGSProcedureActivate(float afAngleFrom, float afAngleTo);
 
 // src: PC_PDB_2019 0x141008410
@@ -424,7 +424,7 @@ bool CombatNavmeshCoverEdge::CheckThreatDirection(const NiPoint3& arThreatLocati
 {
     const NiPoint3 edgeVec = VertexArray[1] - VertexArray[0];
     const NiPoint3 edgeNormal = edgeVec.Cross(-NiPoint3_UNIT_Z);
-    const NiPoint3 threatVec = arThreatLocation - (VertexArray[0] + VertexArray[1]) * real_3f000000;
+    const NiPoint3 threatVec = arThreatLocation - (VertexArray[0] + VertexArray[1]) * 0.5f;
 
     const float fDelta = GetAngleDelta_BGSProcedureActivate(threatVec.GetZAngleFromVector(),
                                        edgeNormal.GetZAngleFromVector());
@@ -985,7 +985,6 @@ extern "C" uint8_t CombatCoverSearchData_GetCoverHeight(const CombatCoverSearchD
 
 // @f4 0x141009b70  game/ai/combat/CombatCoverUtilities.cpp:624
 namespace ns_CombatCoverSearchData_GetCoverType {
-extern const float real_40000000;   // distance scale for the near band
 extern const uint8_t BSNavmeshCoverEdgeBase_LEDGE_COVER_HEIGHT; // the special level
 
 struct CombatCoverSearchData {
@@ -1006,7 +1005,7 @@ struct CombatCoverSearchData {
 uint32_t CombatCoverSearchData::CombatCoverSearchData_GetCoverType(uint8_t aucCoverHeight, float afCoverWidth) const
 {
     uint32_t etype = 0;
-    if (afCoverWidth >= fActorRadius * real_40000000)
+    if (afCoverWidth >= fActorRadius * 2.0f)
     {
         if (aucCoverHeight == BSNavmeshCoverEdgeBase_LEDGE_COVER_HEIGHT)
         {
@@ -3158,11 +3157,10 @@ bool CombatCoverUtilities::CheckCoverAngle(CombatCoverEdge const& arCoverEdge, N
 // @f4 0x14100d3b0  game/ai/combat/CombatCoverUtilities.cpp:2377
 
 extern const float fCombatCoverReservationRadius_uValue_str;
-extern const float real_40000000;
 
 float CombatCoverUtilities::CalculateReservationWidth(float afActorWidth)
 {
-    return (real_40000000 * fCombatCoverReservationRadius_uValue_str) + afActorWidth;
+    return (2.0f * fCombatCoverReservationRadius_uValue_str) + afActorWidth;
 }
 
 
@@ -3611,7 +3609,6 @@ float ComputeCoverSamplePoints(const CoverSlot* arCoverEdge, const CoverEdge* ar
 
 // @f4 0x141010c20  game/ai/combat/CombatCoverUtilities.cpp:2249
 namespace ns_CombatCoverUtilities_CheckThreatLOS {
-extern float real_4a800000;
 
 template <class T>
 struct BSTArray
@@ -3638,7 +3635,7 @@ bool CombatCoverUtilities::CheckThreatLOS(BSPathingLocation& arCoverLocation, co
     bool result = false;
     if (arThreatArray.size > i)
     {
-        float maxDistSq = real_4a800000;
+        float maxDistSq = 4194304.0f;
         do
         {
             const NiPoint3& threat = arThreatArray.data[i];
@@ -3663,7 +3660,6 @@ bool CombatCoverUtilities::CheckThreatLOS(BSPathingLocation& arCoverLocation, co
 
 // @f4 0x1410110b0  game/ai/combat/CombatCoverUtilities.cpp:2712
 namespace ns_CombatCoverActorUtilities_CalculateActorCoverRadius {
-extern const float real_3f000000;
 
 struct Actor {
     float Actor_GetWidth();
@@ -3674,7 +3670,7 @@ struct Actor {
 // The larger of the base value and the scaled secondary value.
 float Actor::CombatCoverActorUtilities_CalculateActorCoverRadius() {
     float base = Actor_GetForwardLength();
-    float scaled = Actor_GetWidth() * real_3f000000;
+    float scaled = Actor_GetWidth() * 0.5f;
     return scaled > base ? scaled : base;
 }
 }   // namespace ns_CombatCoverActorUtilities_CalculateActorCoverRadius
@@ -3825,7 +3821,6 @@ extern const float DEG_1_CombatCoverUtilities;  // DEG_1
 extern const float fCombatCoverCheckCoverPartialNarrowCoverAngleOffset_uValue_str;
 extern const float fCombatCoverCheckCoverAngleOffset_uValue_str;
 extern const float fCombatCoverLedgePartialCheckHeightMult_uValue_str;
-extern const float real_3f800000;
 
 namespace CombatCoverActorUtilities {
 
@@ -3851,7 +3846,7 @@ bool CheckCoverSafe(const Actor* apActor, const CombatCoverLocation* apCoverLoca
     } else if (apCoverLocation->Flags.IsFlagSet(1)) {
         const float height = apActor->CanSneak() ? apActor->GetSneakHeight(false) : apActor->GetHeight();
         const unsigned int uiFlags = apCoverLocation->Flags.Flags;
-        const float ledgeHeight = (((uiFlags >> 10) & 1) ? fCombatCoverLedgePartialCheckHeightMult_uValue_str : real_3f800000) * height;
+        const float ledgeHeight = (((uiFlags >> 10) & 1) ? fCombatCoverLedgePartialCheckHeightMult_uValue_str : 1.0f) * height;
         if (!CombatCoverUtilities::CheckLedgeCover(apCoverLocation->CoverEdge, apCoverLocation->QStanceLocation(),
                 arThreatLocation, ledgeHeight) != ((unsigned char)(uiFlags >> 10) & 1))
             bresult = false;
@@ -4731,7 +4726,6 @@ extern "C" float CombatPath_CalculateSpeed_Actor(Actor* apActor, int aeSpeed);
 extern "C" bool CombatUtilities_CheckStraightPath(TESObjectREFR* apRef, const NiPoint3& arStart, NiPoint3& arEnd, float afSpeed, float afTolerance);
 class CombatEnterCoverPathController;
 extern "C" bool CombatEnterCoverPathController_EnterCoverLocation(CombatEnterCoverPathController* apSelf, Actor* apActor, CombatPath* apPath);
-extern const float real_bf800000;
 
 class CombatEnterCoverPathController
 {
@@ -4758,7 +4752,7 @@ void CombatEnterCoverPathController::Start(CombatPath* apPath)
         case 2: case 3: case 4: case 5: {
             float fDistanceSq = CombatUtilities_CalculateDistanceSquared_NiPoint3(pActor, spCoverLocation->GetLocation());
             if (!(fDistanceSq >= fEnterCoverDistance * fEnterCoverDistance)) {
-                if (CombatUtilities_CheckStraightPath(pActor, pActor->Location, coverLocation, CombatPath_CalculateSpeed_Actor(pActor, 5), real_bf800000)) {
+                if (CombatUtilities_CheckStraightPath(pActor, pActor->Location, coverLocation, CombatPath_CalculateSpeed_Actor(pActor, 5), -1.0f)) {
                     CombatEnterCoverPathController_EnterCoverLocation(this, pActor, apPath);
                     bEntered = true;
                 }

@@ -1033,7 +1033,6 @@ public:
     int iType;
 };
 
-extern const float real_43000000;
 
 class AIProcess
 {
@@ -1052,7 +1051,7 @@ extern int* Procedure_Action[];
 
 float AIProcess::AIProcess_GetCurrentDestinationRadius(Actor* apActor)
 {
-    float fRadius = real_43000000;
+    float fRadius = 128.0f;
     TESPackage* pPackage = pCurrentPackage;
     if (pPackage)
     {
@@ -3777,7 +3776,6 @@ class UI;
 
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern float real_3f800000;
 
 bool Actor_GetCommandState(Actor* actor);
 int TESPackage_QInterruptOverrideType(TESPackage* package);
@@ -3810,7 +3808,7 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
             UI* ui = (UI*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QMultiActivateMenu()))
             {
-                Actor_StopMoving(apActor, real_3f800000);
+                Actor_StopMoving(apActor, 1.0f);
                 result = false;
             }
         }
@@ -4713,7 +4711,6 @@ void AIProcess_ProcessLand_Low(AIProcess* apArg1, Actor* apActor)
 // @f4 0x140e30010  game/ai/AIProcess.cpp:4039
 namespace ns_AIProcess_ProcessUseItem_Low_Generic {
 class Actor;
-extern float real_bf800000;
 
 void AIProcess_AddToProcedureIndexRunning(void* self, void* arg, int mode);
 
@@ -4814,7 +4811,7 @@ bool AIProcess::ProcessUseItem_Low_Generic(Actor* apActor)
     TESPackage* sub = CurrentPackage_pPackage;
     if (sub != 0)
     {
-        if (!sub->IsActorAtLocation(apActor, 0, real_bf800000, 0))
+        if (!sub->IsActorAtLocation(apActor, 0, -1.0f, 0))
         {
             AIProcess_AddToProcedureIndexRunning(this, apActor, -1);
             return false;
@@ -8357,12 +8354,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess()
 // @f4 0x142aa7dc0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AIProcess {
 extern float DEG_1_AIProcess;
-extern float real_41700000;
 extern float DEG_15_AIProcess;
 
 void init_DEG_15_AIProcess()
 {
-	DEG_15_AIProcess = real_41700000 * DEG_1_AIProcess;
+	DEG_15_AIProcess = 15.0f * DEG_1_AIProcess;
 }
 }   // namespace ns_init_DEG_15_AIProcess
 

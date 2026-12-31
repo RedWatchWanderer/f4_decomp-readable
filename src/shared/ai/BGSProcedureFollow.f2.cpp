@@ -396,7 +396,6 @@ public:
     T* pObject;
 };
 
-extern float real_bf800000;
 extern NiPoint3 NiPoint3_ZERO;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureFollow;
 
@@ -434,7 +433,7 @@ bool BGSProcedureFollowExecState::ValidateTargetNotFollowingPathRequest(BGSProce
                     BSNavmeshMath::SqrDistanceFromLine(targetPosition, lastPoint, NiPoint3A(pgoalNode->direction)) > aMinRadiusSqr) {
                     NiPoint3A closestPointOnPath;
                     NiPoint3A closestPointTangent;
-                    float closestParameter = real_bf800000;
+                    float closestParameter = -1.0f;
                     spTargetNotFollowingPathNextPath->FindClosestPointOnPath(targetPosition, 0.0f, closestParameter, closestPointOnPath);
                     if (spTargetNotFollowingPathNextPath->FindTangentOnPath(closestParameter, closestPointTangent)) {
                         if (closestParameter == float(spTargetNotFollowingPathNextPath->GetPointCount() - 1)) {
@@ -460,7 +459,7 @@ namespace ns_CalculateAnticipatedTargetLocation {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern const float real_40a00000, fSmallAngleSpeedS_BGSProcedureFollow, TWOPI_BGSProcedureFollow;
+extern const float fSmallAngleSpeedS_BGSProcedureFollow, TWOPI_BGSProcedureFollow;
 extern const __m128 DirectX_g_XMInfinity, DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
 
 // The movement interface leaves slots 5 and 8 untyped. They return speed and fill a rotation vector.
@@ -514,7 +513,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
         float speed = methods->speed(&motion);
         float required = aMinDistance / aTimeDelta;
         speed = speed > required ? speed : required;
-        if (speed >= real_40a00000)
+        if (speed >= 5.0f)
         {
             __declspec(align(16)) NiPoint3A angular(NiPoint3::ZERO);
             methods->angularVelocity(&motion, angular);

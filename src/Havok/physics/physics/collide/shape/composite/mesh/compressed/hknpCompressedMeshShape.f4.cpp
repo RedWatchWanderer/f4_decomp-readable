@@ -14,7 +14,6 @@
 
 // @f4 0x141e13cf0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:17
 namespace ns_hknpCompressedMeshShape_ctor_hknpCompressedMeshShapeCinfo {
-extern const float real_3f9c61aa;  // interior-triangle angle threshold
 
 template <class T> struct hkArrayStorage
 {
@@ -80,7 +79,7 @@ hknpCompressedMeshShape::hknpCompressedMeshShape(const hknpCompressedMeshShapeCi
 	if (cInfo.m_mergeCoplanarTriangles)
 		mergeCoplanarTriangles(cInfo.m_coplanarityTolerance);
 	if (cInfo.m_flagInteriorTriangles)
-		flagInteriorTriangles(real_3f9c61aa);
+		flagInteriorTriangles(1.2217305f);
 	if (cInfo.m_optimizeForSpeed)
 		optimizeForSpeed(true);
 	computeRuntimeInfo();

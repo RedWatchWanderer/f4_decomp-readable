@@ -224,8 +224,6 @@ extern SettingT<INISettingCollection> fPercentOfPathToJumpForCompanionWarping;
 extern BSFixedString IMovementMessageInterface_TypeString; // IMovementMessageInterface type key
 extern BSFixedString IMovementQueryPathFollowing_TypeString; // IMovementQueryPathFollowing type key
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity;
-extern const float real_41200000;
-extern const float real_43c80000;
 
 class CompanionWarpUtil
 {
@@ -354,7 +352,7 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
                 {
                     float fWaterHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetWaterHeight(warpNodeLocation.Get());
                     float fSurface = warpPoint.z > fWaterHeight ? warpPoint.z : fWaterHeight;
-                    warpPoint.z = aWarpSubject.GetFloatHeight() + fSurface + real_41200000;
+                    warpPoint.z = aWarpSubject.GetFloatHeight() + fSurface + 10.0f;
                 }
 
                 haveResults = true;
@@ -373,7 +371,7 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
             }
             else
             {
-                NiPoint3A offsetVector = MakeRearOffsetVector(aWarpToTarget, real_43c80000);
+                NiPoint3A offsetVector = MakeRearOffsetVector(aWarpToTarget, 400.0f);
                 haveResults = ProcessWarpRequestInternal(aWarpSubject, aWarpToTarget, offsetVector, false);
             }
         }

@@ -169,8 +169,6 @@ public:
 };
 
 extern unsigned char bDrawShaderGrass_uValue_str;   // bDrawShaderGrass
-extern const float real_3f000000;     // 0.5f
-extern const float real_40000000;     // 2.0f
 extern float fGrassMinStartFadeDistance_uValue_str;           // fGrassStartFadeDistance
 extern float fGrassStartFadeDistance_uValue_str;           // fGrassMinStartFadeDistance
 extern int iGrassCellRadiusINI_uValue_str;             // iGrassCellRadius (ini)
@@ -259,7 +257,7 @@ BGSGrassManager::BGSGrassManager()
     spGrassNode.m_pObject = 0;
 
     AutoMemContext memContext(MC_LOD_LAND, true, "", 0);
-    bEnabled = bDrawShaderGrass_uValue_str && fGrassStartFadeDistance_uValue_str >= real_3f000000 + fGrassMinStartFadeDistance_uValue_str;
+    bEnabled = bDrawShaderGrass_uValue_str && fGrassStartFadeDistance_uValue_str >= 0.5f + fGrassMinStartFadeDistance_uValue_str;
     BGSGrassManager_iGrassCellRadius = iGrassCellRadiusINI_uValue_str;
 
     spGrassNode = new NiNode(64);
@@ -281,7 +279,7 @@ BGSGrassManager::BGSGrassManager()
         fFarStart = fGrassRadius;
     BSGrassShaderProperty::SetFadeParameters(0.0f, 0.0f, fFarStart, fGrassRadius);
 
-    unsigned int uiGrassPerSide = static_cast<unsigned int>(static_cast<float>(uiEvalChunkRadius) * real_40000000 / static_cast<float>(iMinGrassSize_uValue_str));
+    unsigned int uiGrassPerSide = static_cast<unsigned int>(static_cast<float>(uiEvalChunkRadius) * 2.0f / static_cast<float>(iMinGrassSize_uValue_str));
     if (bAllowCreateGrass_uValue_str)
         pInstanceData = new unsigned short[NUM_FLOATS_PER_INSTANCE * uiGrassPerSide * uiGrassPerSide];
     else

@@ -1478,12 +1478,11 @@ void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(ValueSourceFields8* sourc
 // @f4 0x142a78690  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDAmmoCountModel {
 extern float DEG_1_HUDAmmoCountModel;
-extern float real_41700000;
 extern float DEG_15_HUDAmmoCountModel;
 
 void init_DEG_15_HUDAmmoCountModel()
 {
-	DEG_15_HUDAmmoCountModel = real_41700000 * DEG_1_HUDAmmoCountModel;
+	DEG_15_HUDAmmoCountModel = 15.0f * DEG_1_HUDAmmoCountModel;
 }
 }   // namespace ns_init_DEG_15_HUDAmmoCountModel
 

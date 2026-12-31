@@ -50,7 +50,6 @@ namespace ns_NavMeshSearchHide_BuildNodePath {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-extern const float real_3eaaaa9f;   // 0x3eaaaa9f (0.333333f)
 
 class BSNavmesh;
 
@@ -576,7 +575,7 @@ bool NavMeshSearchHide::BuildNodePath(const BSFastNavmeshTriLocation& arStartNod
     NiPoint3 center = pVertices[pTriangle->GetVert(0)].Location;
     center += pVertices[pTriangle->GetVert(1)].Location;
     center += pVertices[pTriangle->GetVert(2)].Location;
-    startNode.Location = center * real_3eaaaa9f;
+    startNode.Location = center * 0.333333f;
     float fDistanceToCenter = (startNode.Location - AvoidNodeCenter).Length();
     float fClampedDistance = fDistanceUpperBound - fDistanceToCenter;
     if (fClampedDistance > fDistanceUpperBound) {

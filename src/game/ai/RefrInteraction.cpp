@@ -2599,12 +2599,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction()
 // @f4 0x142aadd00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_RefrInteraction {
 extern float DEG_1_RefrInteraction;
-extern float real_41700000;
 extern float DEG_15_RefrInteraction;
 
 void init_DEG_15_RefrInteraction()
 {
-	DEG_15_RefrInteraction = real_41700000 * DEG_1_RefrInteraction;
+	DEG_15_RefrInteraction = 15.0f * DEG_1_RefrInteraction;
 }
 }   // namespace ns_init_DEG_15_RefrInteraction
 

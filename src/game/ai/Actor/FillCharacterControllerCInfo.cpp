@@ -161,7 +161,6 @@ extern NiPoint3& Actor_GetActorRotation(const Actor* self, NiPoint3& arRotation)
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern BGSKeyword* ScaleCustomCharController_DO_pForm;
 extern const __m128 vBS2HkScaleSC_Actor;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x140dcb200
 void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerCinfo& arInfo,
@@ -206,7 +205,7 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
     bool bnpc = keywords->HasKeyword(defaults.pKeyword, 0);
     float scale;
     if (bnpc && !view->IsChild())
-        scale = real_3f800000;
+        scale = 1.0f;
     else
         scale = TESObjectREFR_GetScale(self);
     arInfo.fScale = scale;

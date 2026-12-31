@@ -857,7 +857,6 @@ struct HUDNotificationsModel {
 extern uint8_t bCanPlayAnotherSoundIfAlreadyDisplaying_uValue_str;
 extern uint32_t uDelayBeforePlayingXPSoundMS_uValue_str;
 extern uint64_t appTimer_uiLastTime;
-extern float real_3a83126f;
 
 void HUDNotificationsModel::OnNextExperienceDisplayed(bool aExperienceMeterCurrentlyDisplaying)
 {
@@ -875,7 +874,7 @@ void HUDNotificationsModel::OnNextExperienceDisplayed(bool aExperienceMeterCurre
     if (ExperienceSoundDelayTimer_IsActive == 0 || ExperienceSoundDelayTimer_TimeRemaining <= 0.0f) {
         uint32_t ticks = uDelayBeforePlayingXPSoundMS_uValue_str;
         ExperienceSoundDelayTimer_IsActive = 1;
-        float seconds = (float)(int64_t)ticks * real_3a83126f;
+        float seconds = (float)(int64_t)ticks * 0.001f;
         ExperienceSoundDelayTimer_TimeRemaining = seconds;
         ExperienceSoundDelayTimer_CountdownDuration = seconds;
     }
@@ -884,7 +883,6 @@ void HUDNotificationsModel::OnNextExperienceDisplayed(bool aExperienceMeterCurre
 
 // @f4 0x140a66d00  game/interface/hud/HUDNotificationsModel.cpp:648
 namespace ns_HUDNotificationsModel_SetSyncedXPUpdate {
-extern float real_3a83126f;
 
 struct HUDNotificationsModel
 {
@@ -912,7 +910,7 @@ void HUDNotificationsModel::SetSyncedXPUpdate(const float* arXPChange, unsigned 
         CurrentSyncedXP_hasValue = 1;
 
     ExperienceDisplayCooldownTimer_IsActive = 1;
-    float seconds = (float)(int64_t)aStartDelayMS * real_3a83126f;
+    float seconds = (float)(int64_t)aStartDelayMS * 0.001f;
     ExperienceDisplayCooldownTimer_TimeRemaining = seconds;
     ExperienceDisplayCooldownTimer_CountdownDuration = seconds;
 }

@@ -22,7 +22,6 @@ public:
 };
 
 extern "C" const NiPoint3 NiPSysAirFieldModifier_m_ckUninitializePosition;
-extern "C" const float real_3f800000;
 
 class NiPSysFieldModifier {
 public:
@@ -79,7 +78,7 @@ NiPSysAirFieldModifier::NiPSysAirFieldModifier(const char* pcName, NiAVObject* p
       m_inheritRotation(bInheritRotation), m_componentOnly(bComponentOnly), m_enableSpread(bEnableSpread)
 {
     SetDirection(kDirection);
-    const float upperBound = real_3f800000;
+    const float upperBound = 1.0f;
     m_airFriction = ClampUnit(fAirFriction, upperBound);
     m_inheritedVelocity = ClampUnit(fInheritVelocity, upperBound);
     m_spread = ClampUnit(fSpread, upperBound);

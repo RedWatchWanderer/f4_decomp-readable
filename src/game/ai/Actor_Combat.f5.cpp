@@ -1742,7 +1742,6 @@ extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern TESImageSpaceModifier *CombatGunButtImageSpaceModifier_DO_pForm;
 extern float fVATSCriticalChargeLimit_uValue_str;
-extern float real_3f800000;
 
 // src: PC_PDB_2019 0x140e05a30
 void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *apProjectile)
@@ -1853,7 +1852,7 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
                 BGSSynchronizedAnimationManager *pSyncManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 if (!pSyncManager->IsReferenceInSynchronizedScene(pPlayer_2->GetHandle())) {
                     ImageSpaceModifierInstanceForm *pimod =
-                        ImageSpaceModifierInstanceForm::Trigger(CombatGunButtImageSpaceModifier_DO_pForm, real_3f800000, 0);
+                        ImageSpaceModifierInstanceForm::Trigger(CombatGunButtImageSpaceModifier_DO_pForm, 1.0f, 0);
                     if (pimod)
                         pimod->uiFlags |= 8;
                 }

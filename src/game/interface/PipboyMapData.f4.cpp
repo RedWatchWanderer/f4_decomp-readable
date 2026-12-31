@@ -1641,7 +1641,6 @@ public:
 extern BSPointerHandle<TESObjectREFR> hPlayer_2;
 extern TESObjectREFR* pPlayer_2;
 // src: reasoned name (the scale of the player markers)
-extern float real_7f7fffff;
 
 // src: PC_PDB_2019 0x140c257e0
 // Moves the player's markers on the local and the world map of the Pip-Boy to where the player is now.
@@ -1666,8 +1665,8 @@ void PipboyMapData::UpdatePlayerMarkerPosition()
 
     // Move both markers while the map data is locked.
     BSAutoLock<BSCriticalSection> lock(DataLock);
-    UpdateMarkerPosition(*pLocalPlayerMarker, PlayerLastLocalPosition, real_7f7fffff);
-    UpdateMarkerPosition(*pWorldPlayerMarker, PlayerLastWorldPosition, real_7f7fffff);
+    UpdateMarkerPosition(*pLocalPlayerMarker, PlayerLastLocalPosition, FLT_MAX);
+    UpdateMarkerPosition(*pWorldPlayerMarker, PlayerLastWorldPosition, FLT_MAX);
 }
 }   // namespace ns_PipboyMapData_UpdatePlayerMarkerPosition
 

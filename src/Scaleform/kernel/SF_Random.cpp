@@ -65,7 +65,6 @@ extern "C" {
 extern uint32_t Generator_1_I;      // ring index
 extern uint32_t Generator_1[8];   // ring of saved generator values
 extern uint32_t Generator_1_C;      // multiplier/seed accumulator
-extern float real_4b7fffff;         // normalization divisor
 }
 
 // Scaleform_Alg_Random_GetUnitFloat: 108 bytes.
@@ -88,7 +87,7 @@ float Scaleform_Alg_Random_GetUnitFloat(void)
 
     uint32_t next = (uint32_t)-2 - mixed;
     Generator_1[index] = next;
-    return (float)(next >> 8) / real_4b7fffff;
+    return (float)(next >> 8) / 16777215.0f;
 }
 
 // @f4 0x142355880  Scaleform/kernel/SF_Random.cpp:100

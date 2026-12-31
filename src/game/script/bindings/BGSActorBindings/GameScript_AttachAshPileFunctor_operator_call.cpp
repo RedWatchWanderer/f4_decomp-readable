@@ -13,8 +13,6 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-extern float real_42000000;
-extern float real_43800000;
 extern const float fHk2BSScaleSC_BGSActorBindings;
 extern const __m128 hkVector4fComparison_maskToComparison_4_BGSActorBindings;
 extern const __m128 hkVector4fComparison_maskToComparison_8_BGSActorBindings;
@@ -352,10 +350,10 @@ BSScript::Variable AttachAshPileFunctor::operator()()
             float fRotZ = ptargetActor->data.Angle.z;
             NiPoint3 kloc(ptargetActor->data.Location.x, ptargetActor->data.Location.y, ptargetActor->data.Location.z);
             NiPoint3 kfrom(kloc);
-            kfrom.z += real_42000000;
+            kfrom.z += 32.0f;
             NiPoint3 krotation(0.0f, 0.0f, fRotZ);
             NiPoint3 kto(kloc);
-            kto.z -= real_43800000;
+            kto.z -= 256.0f;
 
             bool bHit = false;
             bhkPickData kpickData(0x60000, kfrom, kto);

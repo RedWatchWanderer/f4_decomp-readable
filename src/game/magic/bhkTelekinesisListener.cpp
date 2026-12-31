@@ -427,12 +427,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_bhkTelekinesisListener
 // @f4 0x142a947b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_bhkTelekinesisListener {
 extern float DEG_1_bhkTelekinesisListener;
-extern float real_41700000;
 extern float DEG_15_bhkTelekinesisListener;
 
 void init_DEG_15_bhkTelekinesisListener()
 {
-	DEG_15_bhkTelekinesisListener = real_41700000 * DEG_1_bhkTelekinesisListener;
+	DEG_15_bhkTelekinesisListener = 15.0f * DEG_1_bhkTelekinesisListener;
 }
 }   // namespace ns_init_DEG_15_bhkTelekinesisListener
 

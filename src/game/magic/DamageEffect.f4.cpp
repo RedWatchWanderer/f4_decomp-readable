@@ -199,7 +199,6 @@ public:
   Actor *GetTargetAsActor();
 };
 extern bool BGSEntryPoint_HandleEntryPoint(int arg0, Actor *arg1, ...);
-extern const float real_3f800000;
 
 class ActiveEffect {
 public:
@@ -243,7 +242,7 @@ void DamageEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
     if (apCaster && ((DamageTypeForm *)damageType)->spell)
       apCaster->GetMagicCaster(3)->CastSpellImmediate(
           ((DamageTypeForm *)damageType)->spell, false, (TESObjectREFR *)apTargetActor,
-          real_3f800000, false, 0.0f, 0);
+          1.0f, false, 0.0f, 0);
   }
 }
 }   // namespace ns_DamageEffect_AdjustForPerks

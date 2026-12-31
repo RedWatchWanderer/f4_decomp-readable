@@ -79,10 +79,6 @@ struct Actor
     CombatController* pCombatController;    // 0x328
 };
 
-extern const float real_3f800000;   // 1.0f
-extern const float real_40490fdb;   // pi
-extern const float real_c0490fdb;   // -pi
-extern const float real_358637bd;   // 1.0e-6f
 extern float TWOPI_CombatUtilities;         // two pi
 
 struct CombatUtilities
@@ -108,9 +104,9 @@ float CombatUtilities::GetAngleToTarget(Actor* apAttacker, Actor* apTarget, floa
     float fLength = sqrtf(dy2 + dx2 + dz2);
 
     NiPoint3 movedir;
-    if (fLength > real_358637bd)
+    if (fLength > 0.000001f)
     {
-        float fInvLength = real_3f800000 / fLength;
+        float fInvLength = 1.0f / fLength;
         movedir.x = dx * fInvLength;
         movedir.y = dy * fInvLength;
         movedir.z = dz * fInvLength;
@@ -127,10 +123,10 @@ float CombatUtilities::GetAngleToTarget(Actor* apAttacker, Actor* apTarget, floa
         return fangledelta;
     if (fangledelta < 0.0f)
     {
-        if (fangledelta <= real_c0490fdb)
+        if (fangledelta <= -3.1415927f)
             fangledelta += TWOPI_CombatUtilities;
     }
-    else if (fangledelta > real_40490fdb)
+    else if (fangledelta > 3.1415927f)
     {
         fangledelta = TWOPI_CombatUtilities - fangledelta;
     }
@@ -466,7 +462,6 @@ public:
     BGSProjectileData Data;  // c0
 };
 
-extern float real_3f800000;
 extern float CombatUtilities_fWorldGravity;
 
 class CombatUtilities
@@ -483,7 +478,7 @@ float CombatUtilities::GetProjectileMaximumRange(BGSProjectile* apProjectile, fl
     {
         float fgravity;
         if (apProjectile->Data.IsLobber())
-            fgravity = real_3f800000;
+            fgravity = 1.0f;
         else
         {
             fgravity = apProjectile->Data.fGravity;
@@ -905,7 +900,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;
 extern const BSFixedString FixedStrings_strProjectileNode;
-extern const float real_00800000;
 extern const float DEG_1_CombatUtilities;
 extern const float RAD_TO_DEG_CombatUtilities;
 extern const float fCombatHitConeAngle_uValue_str;
@@ -955,7 +949,7 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR
         NiAVObject* pprojectile3D = BSUtilities::GetObjectByName(pPlayer_2->Get3D(false),
                                                             FixedStrings_strProjectileNode, true, true);
         pPlayer_2->ApplyAutoAimActor(nullptr, pprojectile3D, heading, pitch, nullptr,
-                                         real_00800000, real_00800000);
+                                         1.17549435e-38f, 1.17549435e-38f);
         NiPointer<Actor> spautoAimActor;
         pPlayer_2->GetAutoAimActor(spautoAimActor);
         if (spautoAimActor)
@@ -1003,7 +997,7 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR
 namespace ns_CombatUtilities_IsTargetWithinFiringArc {
 
 
-extern const float TWOPI_CombatUtilities, real_c0490fdb, real_40490fdb;
+extern const float TWOPI_CombatUtilities;
 extern float DEG_360_CombatUtilities;
 
 class CombatUtilities {
@@ -1023,12 +1017,12 @@ static __forceinline float NormalizeAngle(float afAngle) {
 static __forceinline float AngleDifference(float afDifference) {
     if (afDifference != 0.0f) {
         if (afDifference < 0.0f) {
-            if (afDifference > real_c0490fdb) {
+            if (afDifference > -3.1415927f) {
                 afDifference = -afDifference;
             } else {
                 afDifference += TWOPI_CombatUtilities;
             }
-        } else if (afDifference > real_40490fdb) {
+        } else if (afDifference > 3.1415927f) {
             afDifference = TWOPI_CombatUtilities - afDifference;
         }
     }
@@ -1211,10 +1205,6 @@ namespace ns_CombatUtilities_CalculateAnticipatedLocationAndHeading {
 // src: PC_PDB_2019 0x1410b27a0
 
 extern float fCombatAnticipatedLocationMinTime_uValue_str;
-extern float real_3f800000;
-extern float real_bf800000;
-extern float real_c0490fdb;
-extern float real_40490fdb;
 extern float TWOPI_CombatUtilities;
 
 
@@ -1499,17 +1489,17 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
         float diff = fdesiredHeading - fcurrentHeading;
         float fdir = 0.0f;
         if (diff != 0.0f) {
-            fdir = real_3f800000;
+            fdir = 1.0f;
             if (diff < 0.0f) {
-                if (diff > real_c0490fdb) {
+                if (diff > -3.1415927f) {
                     diff = -diff;
-                    fdir = real_bf800000;
+                    fdir = -1.0f;
                 } else {
                     diff += TWOPI_CombatUtilities;
                 }
-            } else if (diff > real_40490fdb) {
+            } else if (diff > 3.1415927f) {
                 diff = TWOPI_CombatUtilities - diff;
-                fdir = real_bf800000;
+                fdir = -1.0f;
             }
         }
         float absDiff = diff < 0.0f ? -diff : diff;
@@ -1557,7 +1547,7 @@ public:
 };
 extern NiPoint3 NiPoint3_ZERO;
 extern NiPoint2 NiPoint2_ZERO;
-extern float fCombatAnticipatedLocationMinTime_uValue_str,real_c0490fdb,real_40490fdb,TWOPI_CombatUtilities;
+extern float fCombatAnticipatedLocationMinTime_uValue_str, TWOPI_CombatUtilities;
 extern class NiPoint3 & Actor_GetActorRotation(Actor const *self, class NiPoint3 & arRotation);
 extern bool Actor_GetCurrentAimAngles(Actor const *self, float & arfHeading, float & arfLooking);
 extern bool Actor_GetLookAtTarget(Actor const *self, class NiPoint3 & arPoint);
@@ -1612,9 +1602,9 @@ void CombatUtilities::CalculateAnticipatedLocationAndAim(Actor *apActor,float af
     if(delta!=0) {
       fdir=1;
       if(delta<0) {
-        if(delta>real_c0490fdb) {delta=-delta;fdir=-1;}
+        if(delta>-3.1415927f) {delta=-delta;fdir=-1;}
         else delta+=TWOPI_CombatUtilities;
-      } else if(delta>real_40490fdb) {delta=TWOPI_CombatUtilities-delta;fdir=-1;}
+      } else if(delta>3.1415927f) {delta=TWOPI_CombatUtilities-delta;fdir=-1;}
     }
     delta=fabsf(delta);
     if(!Actor_IsPathing(apActor) && delta <= (fdir<0?maxAimHeadingAngles.x:maxAimHeadingAngles.y))
@@ -1761,7 +1751,6 @@ public:
     }
   }
 };
-extern const float real_42800000;
 class CombatUtilities {
 public:
   static bool CheckNavmeshLocation(BSPathingLocation &, float,
@@ -1773,7 +1762,7 @@ bool CombatUtilities::CheckNavmeshLocation(
     BSPathingLocation &arLocation, float afRadius,
     unsigned char aucTraversalFlags) throw() {
   FindTriangleForLocationTraversableFilter filter(aucTraversalFlags, 0,
-                                                  real_42800000);
+                                                  64.0f);
   BSFastNavmeshTriLocation location;
   if (!arLocation.ResolveNavMeshInfo(filter) ||
       !arLocation.GetFastNavMeshTriLocation(location))
@@ -2409,7 +2398,6 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
 namespace ns_CombatUtilities_CalculateItemAccurateRange {
 extern "C" void CombatUtilities_CalculateItemRanges(void* self, void* a, void* out);
 extern "C" float CombatAIFormulas_CalcRangedGunAccurateRange(void* self, void* a, void* b);
-extern "C" float real_7f7fffff;
 
 struct Actor {
     uint8_t unk00[0x1a];
@@ -2432,7 +2420,7 @@ extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, v
             goto done;
         }
     }
-    result = real_7f7fffff;
+    result = FLT_MAX;
 done:
     float xmm1 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(&local) + 4);
     if (xmm1 < result) {
@@ -2508,7 +2496,7 @@ extern "C" bool CombatUtilities_CheckMovementAngle(float afMovementAngle, float 
     }
     else
     {
-        float pi = real_40490fdb;
+        float pi = 3.1415927f;
         float diff = pi - afMaxAngle;
         if (v0 > diff)
         {
@@ -2527,10 +2515,6 @@ namespace ns_CombatUtilities_GetAimAnglesFromVector {
 // src: reasoned layout from PC_PDB_2019 0x1410b8990, CombatUtilities GetAimAnglesFromVector
 
 extern const float NI_HALF_PI_CombatUtilities;
-extern const float real_c0490fdb;
-extern const float real_bf800000;
-extern const float real_3f800000;
-extern const float real_40c90fdb;
 
 struct NiPoint3
 {
@@ -2552,9 +2536,9 @@ void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arf
     const float fSin = fZ / sqrtf(arVector.x * arVector.x + arVector.y * arVector.y + fZ * fZ);
 
     float fPitch;
-    if (fSin > real_bf800000)
+    if (fSin > -1.0f)
     {
-        if (fSin < real_3f800000)
+        if (fSin < 1.0f)
             fPitch = asinf(fSin);
         else
             fPitch = NI_HALF_PI_CombatUtilities;
@@ -2566,9 +2550,9 @@ void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arf
     arfVerticalAngle = -fPitch;
 
     if (arfHorizontalAngle > 3.14159265f)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - real_c0490fdb, real_40c90fdb) - 3.14159265f;
-    else if (arfHorizontalAngle < real_c0490fdb)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - real_c0490fdb, real_40c90fdb) + 3.14159265f;
+        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) - 3.14159265f;
+    else if (arfHorizontalAngle < -3.1415927f)
+        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) + 3.14159265f;
 }
 }   // namespace ns_CombatUtilities_GetAimAnglesFromVector
 
@@ -2578,8 +2562,6 @@ extern "C" {
     float fmodf(float, float);
     extern float TWOPI_CombatUtilities;
     extern float DEG_360_CombatUtilities;
-    extern const float real_40490fdb;
-    extern const float real_c0490fdb;
 }
 
 void CombatUtilities_GetAngleToProjectedPoint(NiPoint3* result, const NiPoint3& a, const NiPoint3& b);
@@ -2617,14 +2599,14 @@ bool CombatUtilities::CheckFiringArc(const NiPoint3& arFireLocation, const NiPoi
         {
             if (diff < 0.0f)
             {
-                if (diff > real_c0490fdb)
+                if (diff > -3.1415927f)
                     diff = -diff;
                 else
                     diff += TWOPI_CombatUtilities;
             }
             else
             {
-                if (diff > real_40490fdb)
+                if (diff > 3.1415927f)
                     diff = TWOPI_CombatUtilities - diff;
             }
         }

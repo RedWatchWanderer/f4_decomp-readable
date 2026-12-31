@@ -228,7 +228,6 @@ namespace ns_MovementHandlerAgentStairsHelper_UpdateSmallDelta {
 extern char IMovementSetStaticAvoider_TypeString;
 extern char IMovementQueryStaticAvoider_TypeString;
 extern float fMinStairSpeedSC_uValue_str;
-extern float real_40a00000;
 
 class IMovementQueryStaticAvoider
 {
@@ -312,7 +311,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
     {
         float fminStairSpeed = fMinStairSpeedSC_uValue_str;
         float v = (*arUpdateData)->f90;
-        if (v >= real_40a00000 && !(v >= fminStairSpeed))
+        if (v >= 5.0f && !(v >= fminStairSpeed))
             (*arUpdateData)->f90 = fminStairSpeed;
         if (owner)
         {
@@ -1017,12 +1016,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentSt
 // @f4 0x142aaf3a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentStairsHelper {
 extern float DEG_1_MovementHandlerAgentStairsHelper;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentStairsHelper;
 
 void init_DEG_15_MovementHandlerAgentStairsHelper()
 {
-	DEG_15_MovementHandlerAgentStairsHelper = real_41700000 * DEG_1_MovementHandlerAgentStairsHelper;
+	DEG_15_MovementHandlerAgentStairsHelper = 15.0f * DEG_1_MovementHandlerAgentStairsHelper;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentStairsHelper
 

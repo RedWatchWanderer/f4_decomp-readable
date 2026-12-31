@@ -1156,7 +1156,6 @@ void BGSCharacterTint_Entry_CopyData(Entry* apThis, Arg1* arCopy)
 
 // @f4 0x1402a56d0  shared/tesforms/character/BGSCharacterTint.cpp:187
 namespace ns_BGSCharacterTint_Entry_SetFromTemplateDefault {
-extern float real_42c80000;
 
 struct Entry
 {
@@ -1172,7 +1171,7 @@ struct BGSCharacterTint_Entry_SetFromTemplateDefault_Source
 
 void BGSCharacterTint_Entry_SetFromTemplateDefault(Entry* object, BGSCharacterTint_Entry_SetFromTemplateDefault_Source* arTemplate)
 {
-    object->unknown012 = static_cast<uint8_t>(static_cast<int64_t>(arTemplate->GetDefaultValue() * real_42c80000));
+    object->unknown012 = static_cast<uint8_t>(static_cast<int64_t>(arTemplate->GetDefaultValue() * 100.0f));
 }
 }   // namespace ns_BGSCharacterTint_Entry_SetFromTemplateDefault
 
@@ -1447,7 +1446,6 @@ struct PaletteEntry
     uint16_t usSwatchID;
 };
 
-extern float real_42c80000;
 
 // BGSCharacterTint::PaletteEntry::SetFromTemplateDefault
 void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, TemplateEntry_1402a59d0& arTemplate)
@@ -1458,7 +1456,7 @@ void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, Te
     }
     if (self->GetType() != kind) return;
 
-    self->alpha = (uint8_t)(uint32_t)(arTemplate.GetDefaultValue() * real_42c80000);
+    self->alpha = (uint8_t)(uint32_t)(arTemplate.GetDefaultValue() * 100.0f);
 
     uint32_t color = 0xffffff;
     if (arTemplate.index < arTemplate.count) {
@@ -7345,12 +7343,11 @@ ret:
 // @f4 0x1429bf990  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSCharacterTint {
 extern float DEG_1_BGSCharacterTint;
-extern float real_41700000;
 extern float DEG_15_BGSCharacterTint;
 
 void init_DEG_15_BGSCharacterTint()
 {
-	DEG_15_BGSCharacterTint = real_41700000 * DEG_1_BGSCharacterTint;
+	DEG_15_BGSCharacterTint = 15.0f * DEG_1_BGSCharacterTint;
 }
 }   // namespace ns_init_DEG_15_BGSCharacterTint
 

@@ -480,12 +480,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse()
 // @f4 0x142a9a900  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DialogueResponse {
 extern float DEG_1_DialogueResponse;
-extern float real_41700000;
 extern float DEG_15_DialogueResponse;
 
 void init_DEG_15_DialogueResponse()
 {
-	DEG_15_DialogueResponse = real_41700000 * DEG_1_DialogueResponse;
+	DEG_15_DialogueResponse = 15.0f * DEG_1_DialogueResponse;
 }
 }   // namespace ns_init_DEG_15_DialogueResponse
 

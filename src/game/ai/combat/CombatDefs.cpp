@@ -410,12 +410,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDefs()
 // @f4 0x142a72200  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatDefs {
 extern float DEG_1_CombatDefs;
-extern float real_41700000;
 extern float DEG_15_CombatDefs;
 
 void init_DEG_15_CombatDefs()
 {
-	DEG_15_CombatDefs = real_41700000 * DEG_1_CombatDefs;
+	DEG_15_CombatDefs = 15.0f * DEG_1_CombatDefs;
 }
 }   // namespace ns_init_DEG_15_CombatDefs
 

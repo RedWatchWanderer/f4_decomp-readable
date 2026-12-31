@@ -2337,7 +2337,6 @@ void hkbClipGenerator::computeFinalFrameTimes(float timestep, hkUint32 lastFrame
 
 // @f4 0x1418ad890  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1603
 namespace ns_hkbClipGenerator_computeSpeed {
-extern float real_3f800000;
 
 float hkbClipGenerator_getDurationLocalTime(void* self);
 
@@ -2359,7 +2358,7 @@ float hkbClipGenerator::computeSpeed()
     if (ratio > 0.0f && m_enforcedDuration > 0.0f)
         ratio /= m_enforcedDuration;
     else
-        ratio = real_3f800000;
+        ratio = 1.0f;
 
     float result = ratio * m_playbackSpeed;
 

@@ -43,7 +43,6 @@ void bnet_RetrieveExternalAccountJob_Cancel_Inner::bnet_RetrieveExternalAccountJ
 }
 
 // @f4 0x142662470
-extern "C" float real_3f800000;
 
 struct VTable {
     void* unk00;
@@ -59,7 +58,7 @@ extern "C" float bnet_RetrieveExternalAccountJob_GetProgress(void* self)
     uint8_t* base = static_cast<uint8_t*>(self) - 0x198;
     VTable* vtbl = *reinterpret_cast<VTable**>(base);
     if (vtbl->func28(base)) {
-        return real_3f800000;
+        return 1.0f;
     }
     return 0.0f;
 }

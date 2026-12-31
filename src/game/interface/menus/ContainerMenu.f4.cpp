@@ -186,7 +186,6 @@ struct ContainerMenuCounters {
 };
 extern ContainerMenuCounters* ImageSpaceManager_pInstance;
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // The container menu.  src: PC_PDB_2019 (class name and field names)
 class ContainerMenu : public ContainerMenuBase {
@@ -210,7 +209,7 @@ ContainerMenu::ContainerMenu(const UIMessage&)
       bAddedTempItems(false), bPlantedExplosiveWeapon(false), ContainerIsAnimatingOpen(false)
 {
     BSGFxObject::make_unique_ptr(pPickpocketInfo_mc, *uiMovie.pObject, "root1.FilterHolder_mc.Menu_mc.PickpocketInfo_mc");
-    pPickpocketInfo_mc->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    pPickpocketInfo_mc->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(pPickpocketInfo_mc.get());
     ++ImageSpaceManager_pInstance->uiContainerMenusOpened;
 }

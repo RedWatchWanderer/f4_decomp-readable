@@ -2697,69 +2697,63 @@ extern "C" void std_Ref_count_base_Decref(RefCounted* self)
 // @f4 0x142b42f90  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_41200000;
 extern float DEG_10_BSCoreServicesManager;
 
 void init_DEG_10_BSCoreServicesManager()
 {
-	DEG_10_BSCoreServicesManager = real_41200000 * DEG_1_BSCoreServicesManager;
+	DEG_10_BSCoreServicesManager = 10.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_10_BSCoreServicesManager
 
 // @f4 0x142b42fb0  bscore/bscoremath.h:53
 extern float DEG_1_BSCoreServicesManager;
-extern float real_42f00000;
 extern float DEG_120_BSCoreServicesManager;
 
 void init_DEG_120_BSCoreServicesManager()
 {
-	DEG_120_BSCoreServicesManager = real_42f00000 * DEG_1_BSCoreServicesManager;
+	DEG_120_BSCoreServicesManager = 120.0f * DEG_1_BSCoreServicesManager;
 }
 
 // @f4 0x142b42fd0  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_43070000;
 extern float DEG_135_BSCoreServicesManager;
 
 void init_DEG_135_BSCoreServicesManager()
 {
-	DEG_135_BSCoreServicesManager = real_43070000 * DEG_1_BSCoreServicesManager;
+	DEG_135_BSCoreServicesManager = 135.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_135_BSCoreServicesManager
 
 // @f4 0x142b42ff0  bscore/bscoremath.h:55
 namespace ns_init_DEG_150_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_43160000;
 extern float DEG_150_BSCoreServicesManager;
 
 void init_DEG_150_BSCoreServicesManager()
 {
-	DEG_150_BSCoreServicesManager = real_43160000 * DEG_1_BSCoreServicesManager;
+	DEG_150_BSCoreServicesManager = 150.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_150_BSCoreServicesManager
 
 // @f4 0x142b43010  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_41700000;
 extern float DEG_15_BSCoreServicesManager;
 
 void init_DEG_15_BSCoreServicesManager()
 {
-	DEG_15_BSCoreServicesManager = real_41700000 * DEG_1_BSCoreServicesManager;
+	DEG_15_BSCoreServicesManager = 15.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_15_BSCoreServicesManager
 
 // @f4 0x142b43030  bscore/bscoremath.h:56
 extern float DEG_1_BSCoreServicesManager;
-extern float real_43340000;
 extern float DEG_180_BSCoreServicesManager;
 
 void init_DEG_180_BSCoreServicesManager()
 {
-	DEG_180_BSCoreServicesManager = real_43340000 * DEG_1_BSCoreServicesManager;
+	DEG_180_BSCoreServicesManager = 180.0f * DEG_1_BSCoreServicesManager;
 }
 
 // @f4 0x142b43050  bscore/bscoremath.h:44
@@ -2776,92 +2770,84 @@ void init_DEG_1_BSCoreServicesManager()
 // @f4 0x142b43070  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_43870000;
 extern float DEG_270_BSCoreServicesManager;
 
 void init_DEG_270_BSCoreServicesManager()
 {
-	DEG_270_BSCoreServicesManager = real_43870000 * DEG_1_BSCoreServicesManager;
+	DEG_270_BSCoreServicesManager = 270.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_270_BSCoreServicesManager
 
 // @f4 0x142b43090  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_41f00000;
 extern float DEG_30_BSCoreServicesManager;
 
 void init_DEG_30_BSCoreServicesManager()
 {
-	DEG_30_BSCoreServicesManager = real_41f00000 * DEG_1_BSCoreServicesManager;
+	DEG_30_BSCoreServicesManager = 30.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_30_BSCoreServicesManager
 
 // @f4 0x142b430b0  bscore/bscoremath.h:58
 extern float DEG_1_BSCoreServicesManager;
-extern float real_43b40000;
 extern float DEG_360_BSCoreServicesManager;
 
 void init_DEG_360_BSCoreServicesManager()
 {
-	DEG_360_BSCoreServicesManager = real_43b40000 * DEG_1_BSCoreServicesManager;
+	DEG_360_BSCoreServicesManager = 360.0f * DEG_1_BSCoreServicesManager;
 }
 
 // @f4 0x142b430d0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_42340000;
 extern float DEG_45_BSCoreServicesManager;
 
 void init_DEG_45_BSCoreServicesManager()
 {
-	DEG_45_BSCoreServicesManager = real_42340000 * DEG_1_BSCoreServicesManager;
+	DEG_45_BSCoreServicesManager = 45.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_45_BSCoreServicesManager
 
 // @f4 0x142b430f0  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_40a00000;
 extern float DEG_5_BSCoreServicesManager;
 
 void init_DEG_5_BSCoreServicesManager()
 {
-	DEG_5_BSCoreServicesManager = real_40a00000 * DEG_1_BSCoreServicesManager;
+	DEG_5_BSCoreServicesManager = 5.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_5_BSCoreServicesManager
 
 // @f4 0x142b43110  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_42700000;
 extern float DEG_60_BSCoreServicesManager;
 
 void init_DEG_60_BSCoreServicesManager()
 {
-	DEG_60_BSCoreServicesManager = real_42700000 * DEG_1_BSCoreServicesManager;
+	DEG_60_BSCoreServicesManager = 60.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_60_BSCoreServicesManager
 
 // @f4 0x142b43130  bscore/bscoremath.h:51
 extern float DEG_1_BSCoreServicesManager;
-extern float real_42960000;
 extern float DEG_75_BSCoreServicesManager;
 
 void init_DEG_75_BSCoreServicesManager()
 {
-	DEG_75_BSCoreServicesManager = real_42960000 * DEG_1_BSCoreServicesManager;
+	DEG_75_BSCoreServicesManager = 75.0f * DEG_1_BSCoreServicesManager;
 }
 
 // @f4 0x142b43150  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
-extern float real_42b40000;
 extern float DEG_90_BSCoreServicesManager;
 
 void init_DEG_90_BSCoreServicesManager()
 {
-	DEG_90_BSCoreServicesManager = real_42b40000 * DEG_1_BSCoreServicesManager;
+	DEG_90_BSCoreServicesManager = 90.0f * DEG_1_BSCoreServicesManager;
 }
 }   // namespace ns_init_DEG_90_BSCoreServicesManager
 

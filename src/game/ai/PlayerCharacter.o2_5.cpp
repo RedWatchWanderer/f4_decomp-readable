@@ -1988,7 +1988,6 @@ public:
 
 extern const float fPlayerMaxLookDown_uValue_str;
 extern const float fPlayerMaxLookUp_uValue_str;
-extern const float real_3a83126f;
 extern const float fDialogueMenuPlayerSlowDownMult_uValue_str;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
@@ -1999,7 +1998,7 @@ void PlayerCharacter::FilterDampenedOutput(const MovementData&, MovementData& ar
     const float radiansPerDegree = 0.01745329252f;
     const float pitch = arInOutData.MovementRotation.x;
     const float lowerPitch = lowestPitchDegrees * radiansPerDegree;
-    const float angleTolerance = real_3a83126f;
+    const float angleTolerance = 0.001f;
     const bool atLowerLimit = pitch > lowerPitch
         ? !(pitch - lowerPitch >= angleTolerance)
         : !(lowerPitch - pitch >= angleTolerance);
@@ -4287,7 +4286,6 @@ extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiSize;
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiFree;
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiLastFree;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" float real_3f800000;
 extern "C" float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern "C" float ImageSpaceEffectVatsTarget_fBrightness;
 extern "C" HighlightEntry* PerkUtilities_HighlightedObjectMap_pTable;
@@ -4302,7 +4300,7 @@ void ClearHighlightedObjects()
     // Only do work when the table holds targets that have not been processed yet.
     if (PerkUtilities_HighlightedObjectMap_uiSize - PerkUtilities_HighlightedObjectMap_uiFree != 0) {
         ImageSpaceEffectVatsTarget_fBurstAmount = 0.0f;
-        ImageSpaceEffectVatsTarget_fBrightness = real_3f800000;
+        ImageSpaceEffectVatsTarget_fBrightness = 1.0f;
         VatsEffectControl::Disable(true);
 
         HighlightEntry* entry = PerkUtilities_HighlightedObjectMap_pTable;

@@ -1073,8 +1073,6 @@ extern Object BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty;
-extern const float real_3f800000;
-extern const float real_bf800000;
 
 void BSFixedString_ctor_char(Object* name, const char* text);
 void atexit_atonexit(void* arg);
@@ -1112,8 +1110,8 @@ void ThirdPersonState::SetAnimatedBone(NiAVObject* apBone, bool abBlendAnimation
     BSFixedString_operator_assign(&AnimatedBoneName, name);
 
     current = spAnimatedBone;
-    float one = real_3f800000;
-    fAnimationBlendDirection = (current != 0) ? one : real_bf800000;
+    float one = 1.0f;
+    fAnimationBlendDirection = (current != 0) ? one : -1.0f;
     if (!abBlendAnimation)
     {
         fAnimationBlend = (current != 0) ? one : 0.0f;
@@ -1631,7 +1629,6 @@ namespace CameraCaster {
 
 extern volatile float real_3e99999a;   // power armor side cast blend
 extern volatile float real_3f000000;   // side cast blend
-extern float real_41800000;   // side cast radius
 
 class ThirdPersonState {
 public:
@@ -1649,7 +1646,7 @@ void ThirdPersonState::GetSideCastPosition(NiPoint3& arSideOffset, NiPoint3& arC
     sideCastEndPoint.y = kDiff.y * fBlend + arCasterEnd.y;
     sideCastEndPoint.x = kDiff.x * fBlend + arCasterEnd.x;
     const NiPoint3 kCastEnd = sideCastEndPoint;
-    if (CameraCaster::Pick(apWorld, arCasterOrigin, sideCastEndPoint, unusedActor, real_41800000) && !aUseScreenSpaceMovement)
+    if (CameraCaster::Pick(apWorld, arCasterOrigin, sideCastEndPoint, unusedActor, 16.0f) && !aUseScreenSpaceMovement)
         arSideOffset = sideCastEndPoint - kCastEnd;
     arCasterOrigin = sideCastEndPoint;
 }
@@ -1971,24 +1968,22 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState()
 // @f4 0x142ac4f60  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ThirdPersonState {
 extern float DEG_1_ThirdPersonState;
-extern float real_41700000;
 extern float DEG_15_ThirdPersonState;
 
 void init_DEG_15_ThirdPersonState()
 {
-	DEG_15_ThirdPersonState = real_41700000 * DEG_1_ThirdPersonState;
+	DEG_15_ThirdPersonState = 15.0f * DEG_1_ThirdPersonState;
 }
 }   // namespace ns_init_DEG_15_ThirdPersonState
 
 // @f4 0x142ac4f80  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_ThirdPersonState {
 extern float DEG_1_ThirdPersonState;
-extern float real_43340000;
 extern float DEG_180_ThirdPersonState;
 
 void init_DEG_180_ThirdPersonState()
 {
-	DEG_180_ThirdPersonState = real_43340000 * DEG_1_ThirdPersonState;
+	DEG_180_ThirdPersonState = 180.0f * DEG_1_ThirdPersonState;
 }
 }   // namespace ns_init_DEG_180_ThirdPersonState
 
@@ -2006,24 +2001,22 @@ void init_DEG_1_ThirdPersonState()
 // @f4 0x142ac4fc0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_ThirdPersonState {
 extern float DEG_1_ThirdPersonState;
-extern float real_43b40000;
 extern float DEG_360_ThirdPersonState;
 
 void init_DEG_360_ThirdPersonState()
 {
-	DEG_360_ThirdPersonState = real_43b40000 * DEG_1_ThirdPersonState;
+	DEG_360_ThirdPersonState = 360.0f * DEG_1_ThirdPersonState;
 }
 }   // namespace ns_init_DEG_360_ThirdPersonState
 
 // @f4 0x142ac4fe0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_ThirdPersonState {
 extern float DEG_1_ThirdPersonState;
-extern float real_42b40000;
 extern float DEG_90_ThirdPersonState;
 
 void init_DEG_90_ThirdPersonState()
 {
-	DEG_90_ThirdPersonState = real_42b40000 * DEG_1_ThirdPersonState;
+	DEG_90_ThirdPersonState = 90.0f * DEG_1_ThirdPersonState;
 }
 }   // namespace ns_init_DEG_90_ThirdPersonState
 

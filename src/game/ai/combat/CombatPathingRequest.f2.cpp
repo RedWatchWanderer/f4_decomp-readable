@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -711,7 +712,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyMultiGoal_Co
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment = CombatPathingSearchPolicyStandard_CalculateCost(search->policy, parent->location, goalNode,
                                   segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -1348,7 +1349,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyMultiGoal_Com
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

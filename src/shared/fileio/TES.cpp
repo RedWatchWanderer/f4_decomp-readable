@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "NiPoint3.h"
@@ -292,8 +293,6 @@ class NiNode;
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
-extern const float real_3f800000;
-extern const float real_3f000000;
 extern const float CELL_WIDTH_FLOAT;
 extern float BSShaderManager_St_fTimerValues_5;
 extern unsigned long long BSShaderManager_St_kOldGridArrayCenter_x;
@@ -348,7 +347,7 @@ void TES::InitGridCells(const NiPoint3& arPos, bool abFullreload)
     }
     else
     {
-        const float one = real_3f800000;
+        const float one = 1.0f;
         const float zero = 0.0f;
         float fx = arPos.x;
         float integral = (float)(int)fx;
@@ -376,8 +375,8 @@ void TES::InitGridCells(const NiPoint3& arPos, bool abFullreload)
     iCurrentQueuedY = queuedY;
 
     float coords[2];
-    coords[0] = ((float)queuedX + real_3f000000) * CELL_WIDTH_FLOAT;
-    coords[1] = ((float)queuedY + real_3f000000) * CELL_WIDTH_FLOAT;
+    coords[0] = ((float)queuedX + 0.5f) * CELL_WIDTH_FLOAT;
+    coords[1] = ((float)queuedY + 0.5f) * CELL_WIDTH_FLOAT;
     unsigned long long both = *(unsigned long long*)coords;
     BSShaderManager_St_kGridArrayCenter_x = both;
     BSShaderManager_St_kOldGridArrayCenter_x = both;
@@ -488,7 +487,7 @@ extern bool TES_bLODFadeInProgress, BSShaderManager_St_bLODFadeInProgress, bOnly
     bQueuedGridShift;
 extern unsigned iInteriorBufferSize_uValue_str, uGridsToLoad_uValue_str;
 extern NiPoint3 QueuedGridShiftPosition;
-extern const float CELL_WIDTH_FLOAT, real_be4ccccd, real_3f800000;
+extern const float CELL_WIDTH_FLOAT;
 extern int TESObjectCELL_GetQueuedRefCount(TESObjectCELL const* self);
 
 namespace BSTextureDB
@@ -507,7 +506,7 @@ inline void TES::QueueLoadedAreaShift(const NiPoint3& arPos, bool abAllowQueue)
 static inline int FloorCoordinate(float position)
 {
     float truncated = static_cast<float>(static_cast<int>(position));
-    truncated = position - truncated >= 0.0f ? truncated : truncated - real_3f800000;
+    truncated = position - truncated >= 0.0f ? truncated : truncated - 1.0f;
     return static_cast<int>(truncated);
 }
 // src: PC_PDB_2019 0x1400f57c0
@@ -611,7 +610,7 @@ void TES::UpdateCurrentGridCell(const NiPoint3& arPos, bool abAllowQueue,
     else
     {
         if (pInteriorCell || TES_bLoadingMenuOpen || !pExteriorCellLoader->QueuedCellCount() ||
-            pSaveLoadGame->IsLoading() || (cellSize *= real_be4ccccd) >= fCell_delta_x ||
+            pSaveLoadGame->IsLoading() || (cellSize *= -0.2f) >= fCell_delta_x ||
             cellSize >= fCell_delta_y)
             QueueLoadedAreaShift(arPos, abAllowQueue);
     }
@@ -1620,7 +1619,6 @@ namespace ns_TES_GetCellForPoint {
 class TESObjectCELL;
 // src: PC_PDB_2019 0x1400f8c40
 
-extern "C" float real_3f800000;
 extern "C" void* TES_GetGridCellCell(void* self, int32_t x, int32_t y);
 
 struct Point { float x, y; };
@@ -1629,7 +1627,7 @@ struct Cell { uint8_t pad[0x44]; uint8_t flags; };
 
 void* GetCellForPoint(TES* self, const Point* aLocation) {
     if (self->cachedCell) return self->cachedCell;
-    float one = real_3f800000;
+    float one = 1.0f;
     float xv = aLocation->x;
     float xi = (float)(int32_t)xv;
     float xf = xv - xi;
@@ -5808,7 +5806,6 @@ namespace ns_TES_FindClosestReferenceOfBaseObjectWithinRadius {
 // src: PC_PDB_2019 0x1400fee20 (bool TES::FindClosestReferenceOfBaseObjectWithinRadius(const TESBoundObject& arBaseObject)), skeleton-driven port.
 // Stand-ins: the closest-reference state, the base-object filter, the radius filter and the functor wrapper.
 
-extern float real_7f7fffff;
 
 struct NiPointerStub {
     void* m_pObject;
@@ -5845,7 +5842,7 @@ bool TES_FindClosestReferenceOfBaseObjectWithinRadius(const void* self, const vo
 {
     FindClosestRefStub closestRef;
     closestRef.m_center = *arCenter;
-    closestRef.m_fBestDistSq = real_7f7fffff;
+    closestRef.m_fBestDistSq = FLT_MAX;
 
     FilterBaseObjectStub filterBaseObject;
     filterBaseObject.m_pBaseObjects = arBaseObject;
@@ -6103,7 +6100,6 @@ namespace ns_TES_FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius {
 // src: PC_PDB_2019 0x1400ff130 (TES::FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius), skeleton-driven port.
 // Stand-ins: the closest-reference state, the base-object filter, the radius filter and the functor wrapper.
 
-extern float real_7f7fffff;
 
 struct NiPointerStub {
     void* m_pObject;
@@ -6140,7 +6136,7 @@ bool TES_FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(const void* self, 
 {
     FindClosestRefStub closestRef;
     closestRef.m_center = *arCenter;
-    closestRef.m_fBestDistSq = real_7f7fffff;
+    closestRef.m_fBestDistSq = FLT_MAX;
 
     FilterBaseObjectStub filterBaseObject;
     filterBaseObject.m_pBaseObjects = arBaseObjectsA;
@@ -6286,7 +6282,6 @@ namespace ns_TES_FindClosestReferenceWithKeywordsWithinRadius {
 // src: PC_PDB_2019 0x1400ff360 (bool TES::FindClosestReferenceWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword *>& arKeywordA)), skeleton-driven port.
 // Stand-ins: the closest-reference state, the base-object filter, the radius filter and the functor wrapper.
 
-extern float real_7f7fffff;
 
 struct NiPointerStub {
     void* m_pObject;
@@ -6323,7 +6318,7 @@ bool TES_FindClosestReferenceWithKeywordsWithinRadius(const void* self, const vo
 {
     FindClosestRefStub closestRef;
     closestRef.m_center = *arCenter;
-    closestRef.m_fBestDistSq = real_7f7fffff;
+    closestRef.m_fBestDistSq = FLT_MAX;
 
     FilterBaseObjectStub filterBaseObject;
     filterBaseObject.m_pBaseObjects = arKeywordA;

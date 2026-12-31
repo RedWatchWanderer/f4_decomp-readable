@@ -388,12 +388,11 @@ bool BSIMusicTrack_TestCanPlay(const BSIMusicTrack*)
 // @f4 0x1429d0500  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSMusicTrack {
 extern float DEG_1_BGSMusicTrack;
-extern float real_41700000;
 extern float DEG_15_BGSMusicTrack;
 
 void init_DEG_15_BGSMusicTrack()
 {
-	DEG_15_BGSMusicTrack = real_41700000 * DEG_1_BGSMusicTrack;
+	DEG_15_BGSMusicTrack = 15.0f * DEG_1_BGSMusicTrack;
 }
 }   // namespace ns_init_DEG_15_BGSMusicTrack
 

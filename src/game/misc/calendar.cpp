@@ -339,7 +339,6 @@ float Calendar::Calendar_GetDaysPassedExact() const
 
 // @f4 0x140d1dba0  game/misc/Calendar.cpp:322
 namespace ns_Calendar_GetHoursPassedExact {
-extern float real_41c00000;
 extern float real_3f800000;
 
 struct TESGlobal
@@ -360,11 +359,11 @@ float Calendar::GetHoursPassedExact()
 {
     if (pGameDaysPassed) {
         __m128 value = _mm_load_ss(&pGameDaysPassed->fValue);
-        __m128 scale = _mm_load_ss(&real_41c00000);
+        __m128 scale = _mm_set_ss(24.0f);
         return _mm_cvtss_f32(_mm_mul_ss(value, scale));
     }
     __m128 fallback = _mm_load_ss(&real_3f800000);
-    __m128 scale = _mm_load_ss(&real_41c00000);
+    __m128 scale = _mm_set_ss(24.0f);
     return _mm_cvtss_f32(_mm_mul_ss(fallback, scale));
 }
 }   // namespace ns_Calendar_GetHoursPassedExact
@@ -395,7 +394,6 @@ int Calendar_GetMidnightsPassed(const UnknownRecord* record)
 
 // @f4 0x140d1dbe0  game/misc/Calendar.cpp:337
 namespace ns_Calendar_GetDayOfTheWeek {
-extern float real_3f800000;
 
 struct TESGlobal
 {
@@ -417,7 +415,7 @@ uint32_t Calendar::GetDayOfTheWeek() const
     if (data != NULL)
         value = data->fValue;
     else
-        value = real_3f800000;
+        value = 1.0f;
     int64_t index = static_cast<int64_t>(value);
     return static_cast<uint32_t>(index) % 7;
 }
@@ -444,7 +442,6 @@ struct DayEntry
     const char* name;
 };
 
-extern float real_3f800000;
 extern DayEntry* pGSDay[];
 
 const char* Calendar::GetDayOfWeekString()
@@ -454,7 +451,7 @@ const char* Calendar::GetDayOfWeekString()
     if (holder != 0)
         value = holder->fValue;
     else
-        value = real_3f800000;
+        value = 1.0f;
 
     int64_t raw = (int64_t)value;
     int day = (int)((uint32_t)raw % 7);
@@ -539,15 +536,13 @@ float Calendar_GetHourFromDaysPassed(float afDaysPassed)
 // @f4 0x140d1dfb0  game/misc/Calendar.cpp:522
 
 extern "C" float real_3f800000;
-extern "C" float real_41c00000;
-extern "C" float real_42700000;
 
 float Calendar::GetMinutesFromDaysPassed(float afDaysPassed)
 {
-    float a = fmodf(afDaysPassed, real_3f800000);
-    float fhour = a * real_41c00000;
-    float c = fmodf(fhour, real_3f800000);
-    return c * real_42700000;
+    float a = fmodf(afDaysPassed, 1.0f);
+    float fhour = a * 24.0f;
+    float c = fmodf(fhour, 1.0f);
+    return c * 60.0f;
 }
 
 

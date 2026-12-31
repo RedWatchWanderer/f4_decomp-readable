@@ -6116,12 +6116,11 @@ void init_ConditionLock()
 
 // @f4 0x1429d4080  bscore/bscoremath.h:47
 extern float DEG_1_BGSPerk;
-extern float real_41700000;
 extern float DEG_15_BGSPerk;
 
 void init_DEG_15_BGSPerk()
 {
-	DEG_15_BGSPerk = real_41700000 * DEG_1_BGSPerk;
+	DEG_15_BGSPerk = 15.0f * DEG_1_BGSPerk;
 }
 
 // @f4 0x1429d40a0  bscore/bscoremath.h:44

@@ -234,8 +234,6 @@ extern float appTimer_fDelta;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern float real_457a0000;
-extern float real_3f800000;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern BSFixedString FixedStrings_strWeapon;
 extern __m128 DirectX_g_XMMask3;
@@ -284,7 +282,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                     }
                     MovementUtils::ComputeDirectionFromEulerAngles(angles, dir);
                     NiPoint3 offset;
-                    offset = dir * real_457a0000;
+                    offset = dir * 4000.0f;
                     __declspec(align(16)) NiPoint3A offsetA;
                     offsetA.x = offset.x;
                     offsetA.y = offset.y;
@@ -346,7 +344,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
         }
     }
     __declspec(align(16)) NiTransform characterNiTransform;
-    characterNiTransform.scale = real_3f800000;
+    characterNiTransform.scale = 1.0f;
     if (actor)
         actor->GetActorTransform(characterNiTransform);
     else

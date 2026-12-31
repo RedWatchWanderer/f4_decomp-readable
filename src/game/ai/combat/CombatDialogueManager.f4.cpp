@@ -242,7 +242,6 @@ extern CombatDialogueTopicData CombatDialogueTopicDataArray[]; // CombatDialogue
 extern CombatDialogueTopicData DetectionDialogueTopicDataArray[]; // DetectionDialogueTopicDataArray
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;            // CombatManager::pinstanceS
 extern Actor* TESObjectREFR_pPlayerRefr;                    // Actor::pPlayerRefr
-extern const float real_bf800000;               // -1.0f
 
 // Starts a combat dialogue line: picks the topic entry for the dialogue type, takes the group and manager locks,
 // honours the dialogue timer and reports the result.
@@ -305,7 +304,7 @@ bool CombatDialogueManager::StartDialogue(Actor* apSpeaker, TESObjectREFR* apTar
     }
 
     bool bDialogueStarted = dialogueResult == 7;
-    SetDialogueTimer(apSpeaker->pCombatController, pTopicData, bDialogueStarted, real_bf800000);
+    SetDialogueTimer(apSpeaker->pCombatController, pTopicData, bDialogueStarted, -1.0f);
 
     if (dialogueResult == 7 && pTopicData != nullptr && pTopicData->pGlobalTimeSetting != nullptr)
     {

@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureUseIdleMarker in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -710,9 +711,7 @@ struct RefPtr
 
 bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, RefPtr* out) throw();
 
-extern "C" float real_ff7fffff;
 extern "C" float AITimer_fTimer;     // current game time
-extern "C" float real_bf800000;
 
 struct TESPickNewIdleEvent
 {
@@ -753,14 +752,14 @@ int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* arEvt,
             RefPtr sptarget;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&actorHandle, &sptarget);
             float gameTime;
-                    if (sptarget.ptr && nextTime > real_ff7fffff && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
+                    if (sptarget.ptr && nextTime > -FLT_MAX && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
             {
                 TESObjectREFR* furniture = markerRef->cFormType == 0x41 ? markerRef : 0;
                 if (furniture)
                 {
                     float idleMarkTimer = sptarget.ptr->data_pObjectReference ? sptarget.ptr->data_pObjectReference->delay : 0.0f;
                     std::atomic_signal_fence(std::memory_order_seq_cst);
-                    nextTime = (idleMarkTimer > 0.0f ? idleMarkTimer : real_bf800000) + gameTime;
+                    nextTime = (idleMarkTimer > 0.0f ? idleMarkTimer : -1.0f) + gameTime;
                 }
             }
             pending = 0;

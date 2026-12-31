@@ -4268,12 +4268,11 @@ void InitializeTorsoConditionFixedString()
 // @f4 0x142a93560  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyStatsData {
 extern float DEG_1_PipboyStatsData;
-extern float real_41700000;
 extern float DEG_15_PipboyStatsData;
 
 void init_DEG_15_PipboyStatsData()
 {
-	DEG_15_PipboyStatsData = real_41700000 * DEG_1_PipboyStatsData;
+	DEG_15_PipboyStatsData = 15.0f * DEG_1_PipboyStatsData;
 }
 }   // namespace ns_init_DEG_15_PipboyStatsData
 

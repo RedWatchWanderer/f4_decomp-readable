@@ -731,7 +731,6 @@ public:
 typedef BSPointerHandleSmartPointer<RefrHandleManager> RefrSmartPointer;
 
 extern float fAIActivateReach_uValue_str;
-extern float real_3f733333;
 extern float fAIMarkerDestinationRadius_uValue_str;
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
 extern float fFurnitureMarkerAngleTolerance_uValue_str;
@@ -1228,7 +1227,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               const BSPathingSolutionNode& rend = pnodes[lastIdx + 1];
               BSPathingSpline_SetKeys_NiPoint3(&spline, rstart.pos, rstart.tangent, rend.pos, rend.tangent, false);
               NiPoint3 vnearPathEnd;
-              BSPathingSpline_Interpolate(&spline, real_3f733333, vnearPathEnd);
+              BSPathingSpline_Interpolate(&spline, 0.95f, vnearPathEnd);
               BSPathingSolutionNode* pend = (sppathSolution.ptr->uiNumNodes == 0) ? 0 : &sppathSolution.ptr->pNodes[sppathSolution.ptr->uiNumNodes - 1];
               NiPoint3 vpathEnd = pend->pos;
               NiPoint3 vpathEndDir;

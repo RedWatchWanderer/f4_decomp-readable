@@ -216,7 +216,7 @@ struct RequestPtr {
 };
 class TaskQueueInterface;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern const float real_38d1b717, fConstraintTargetDynamicMassScaleInv;
+extern const float fConstraintTargetDynamicMassScaleInv;
 extern const NiPoint3 NiPoint3_ZERO;
 extern const BSFixedString FixedStrings_strConstraintOffset;
 extern bool Actor_GetCurrentPathingRequest(Actor const *self, void *aspRetPathingSolution);
@@ -287,7 +287,7 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
         TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface_pInstance, 0, &arActor, target, attachA, pattachNodeB,
                       constraintOffsetA, constraintOffsetB,
                       request->uiTargetCollisionGroup,
-                      abAdd ? real_38d1b717 : fConstraintTargetDynamicMassScaleInv, abAdd);
+                      abAdd ? 0.0001f : fConstraintTargetDynamicMassScaleInv, abAdd);
       }
     }
   }

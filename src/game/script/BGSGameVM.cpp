@@ -387,7 +387,6 @@ struct Obj_1371c50 {
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
-extern float real_46ea6000;
 extern float fVMUpdateBudgetMS_uValue_str;
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern const char str_Warning_Aborting_shutdown_freeze_timer_e[];
@@ -405,7 +404,7 @@ void __fastcall LocalTarget(Obj_1371c50* self) {
         self->flag600 = 1;
     }
     int64_t t0 = BSPrecisionTimer_GetTimer();
-    int64_t timeout = static_cast<int64_t>(real_46ea6000 * BSPrecisionTimer_fFrequencyMS);
+    int64_t timeout = static_cast<int64_t>(30000.0f * BSPrecisionTimer_fFrequencyMS);
     uint8_t logged = 0;
     while (!self->vobj->IsCompletelyFrozen()) {
         if (logged) {
@@ -590,7 +589,6 @@ namespace ns_GameVM_DispatchRenderSafeCalls {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spin);
 extern "C" void GameVM_DispatchFunctors(void* self, void* a, void* b, BSSpinLock* lock, float f);
 extern float fVMUpdateBudgetMS_uValue_str;
-extern float real_3d4ccccd;
 
 struct SpinGuard {
     BSSpinLock* l;
@@ -635,7 +633,7 @@ void GameVM::DispatchRenderSafeCalls(float afDispatchBudgetMS)
     }
     if (!flag) {
         if (!(afDispatchBudgetMS > 0.0f))
-            afDispatchBudgetMS = real_3d4ccccd * fVMUpdateBudgetMS_uValue_str;
+            afDispatchBudgetMS = 0.05f * fVMUpdateBudgetMS_uValue_str;
         GameVM_DispatchFunctors(this, &pRenderSafeQueueToReadFrom, &pRenderSafeQueueToWriteTo, a, afDispatchBudgetMS);
     }
 }
@@ -646,7 +644,6 @@ namespace ns_GameVM_DispatchPostRenderCalls {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spin);
 extern "C" void GameVM_DispatchFunctors(void* self, void* a, void* b, BSSpinLock* lock, float f);
 extern float fVMUpdateBudgetMS_uValue_str;
-extern float real_3d4ccccd;
 
 struct SpinGuard {
     BSSpinLock* l;
@@ -691,7 +688,7 @@ void GameVM::DispatchPostRenderCalls(float afDispatchBudgetMS)
     }
     if (!flag) {
         if (!(afDispatchBudgetMS > 0.0f))
-            afDispatchBudgetMS = real_3d4ccccd * fVMUpdateBudgetMS_uValue_str;
+            afDispatchBudgetMS = 0.05f * fVMUpdateBudgetMS_uValue_str;
         GameVM_DispatchFunctors(this, &pPostRenderQueueToReadFrom, &pPostRenderQueueToWriteTo, a, afDispatchBudgetMS);
     }
 }
@@ -1685,7 +1682,6 @@ struct GameVM
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
-extern float real_46ea6000;
 extern const char str_error_VM_timed_out_while_waiting_to_free_2[];
 extern const char str_empty_25[];
 
@@ -1731,7 +1727,7 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
     ErrorOrCapture errorOrCapture;
     GameVM_Freeze(this, true);
     int64_t startTime = BSPrecisionTimer_GetTimer();
-    int64_t timeout = (int64_t)(real_46ea6000 * BSPrecisionTimer_fFrequencyMS);
+    int64_t timeout = (int64_t)(30000.0f * BSPrecisionTimer_fFrequencyMS);
     bool timedOut = false;
 
     if (!GameVM_IsCompletelyFrozen(this))
@@ -4130,7 +4126,6 @@ extern "C" float Calendar_GetDaysPassedExact(void* pObject);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // Milliseconds per second.  src: data in the executable (1000.0f)
-extern "C" const float real_447a0000;
 
 // The object holding the converted time.  src: reasoned name
 struct GameVM {
@@ -4148,7 +4143,7 @@ struct GameVM {
 void GameVM::UpdateGameTimeImpl()
 {
     uiCurrentGameTime =
-        (int32_t)(int64_t)(Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * real_447a0000);
+        (int32_t)(int64_t)(Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * 1000.0f);
 }
 }   // namespace ns_GameVM_UpdateGameTimeImpl
 

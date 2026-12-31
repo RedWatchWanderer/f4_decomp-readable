@@ -326,7 +326,6 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;
 
 extern const RefrHandle BSUntypedPointerHandle_21_5_hNull;
-extern const float real_7f7fffff;
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -385,7 +384,7 @@ RefrHandle BGSProcedureStayAwayExecState::GetClosestAvoidedRef(RefrHandle ahRef)
   NiPointer<TESObjectREFR> spfromref;
   RefrHandles::GetSmartPointer(ahRef, spfromref);
   RefrHandle hClosest = BSUntypedPointerHandle_21_5_hNull;
-  float fClosestDistSq = real_7f7fffff;
+  float fClosestDistSq = FLT_MAX;
   uint32_t uiIndex = 0;
   for (RefrHandle href : AvoidRefsA) {
     NiPointer<TESObjectREFR> spref;

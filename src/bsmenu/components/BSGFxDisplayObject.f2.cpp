@@ -4,7 +4,6 @@
 
 // @f4 0x14210ddb0  bsmenu/components/BSGFxDisplayObject.cpp:252
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetX {
-extern float real_38d1b717[4];
 
 struct BSGFxDisplayObjectScopedUpdate
 {
@@ -22,7 +21,7 @@ void BSGFxDisplayObjectScopedUpdate::SetX(float x)
     float stored = (float)BeginningDisplayInfo_X;
     float difference = x - stored;
     float magnitude = fabsf(difference);
-    if (magnitude > real_38d1b717[0]) {
+    if (magnitude > 0.0001f) {
         DisplayInfoUpdate_VarsSet |= 1;
         DisplayInfoUpdate_X = (double)x;
     }
@@ -42,12 +41,11 @@ struct BSGFxDisplayObjectScopedUpdate
     void SetY(float value);
 };
 
-extern float real_38d1b717[4];
 
 void BSGFxDisplayObjectScopedUpdate::SetY(float y)
 {
     float difference = y - (float)BeginningDisplayInfo_Y;
-    if (fabsf(difference) > real_38d1b717[0])
+    if (fabsf(difference) > 0.0001f)
     {
         DisplayInfoUpdate_VarsSet |= 2;
         DisplayInfoUpdate_Y = y;
@@ -57,7 +55,6 @@ void BSGFxDisplayObjectScopedUpdate::SetY(float y)
 
 // @f4 0x14210de70  bsmenu/components/BSGFxDisplayObject.cpp:294
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetXScale {
-extern float real_38d1b717;
 
 struct BSGFxDisplayObjectScopedUpdate {
     char pad0[0x28];
@@ -71,7 +68,7 @@ struct BSGFxDisplayObjectScopedUpdate {
 
 void BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate_SetXScale(float xscale)
 {
-    if (fabsf(xscale - (float)BeginningDisplayInfo_XScale) > real_38d1b717) {
+    if (fabsf(xscale - (float)BeginningDisplayInfo_XScale) > 0.0001f) {
         DisplayInfoUpdate_VarsSet |= 8;
         DisplayInfoUpdate_XScale = xscale;
     }
@@ -183,7 +180,6 @@ void BSGFxDisplayObjectScopedUpdate::SetAlpha(float alpha)
 // @f4 0x14210e020  bsmenu/components/BSGFxDisplayObject.cpp:384
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetYRotation {
 // Tolerance used when deciding whether the incoming value changed.
-extern "C" const float real_38d1b717;
 
 // Object whose cached scalar value is compared against the incoming one.
 struct BSGFxDisplayObjectScopedUpdate {
@@ -200,7 +196,7 @@ void BSGFxDisplayObjectScopedUpdate::SetYRotation(float degrees)
 {
     float ref = (float)BeginningDisplayInfo_YRotation;
     float diff = fabsf(degrees - ref);
-    if (diff > real_38d1b717) {
+    if (diff > 0.0001f) {
         DisplayInfoUpdate_VarsSet |= 0x200;
         DisplayInfoUpdate_YRotation = (double)degrees;
     }
@@ -209,7 +205,6 @@ void BSGFxDisplayObjectScopedUpdate::SetYRotation(float degrees)
 
 // @f4 0x14210e070  bsmenu/components/BSGFxDisplayObject.cpp:398
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetZScale {
-extern "C" float real_38d1b717;
 
 struct BSGFxDisplayObjectScopedUpdate
 {
@@ -224,7 +219,7 @@ struct BSGFxDisplayObjectScopedUpdate
 
 void BSGFxDisplayObjectScopedUpdate::SetZScale(float zscale)
 {
-    if (fabsf(zscale - (float)BeginningDisplayInfo_ZScale) > real_38d1b717)
+    if (fabsf(zscale - (float)BeginningDisplayInfo_ZScale) > 0.0001f)
     {
         DisplayInfoUpdate_VarsSet |= 0x0400u;
         DisplayInfoUpdate_ZScale = (double)zscale;
@@ -234,7 +229,6 @@ void BSGFxDisplayObjectScopedUpdate::SetZScale(float zscale)
 
 // @f4 0x14210e0c0  bsmenu/components/BSGFxDisplayObject.cpp:412
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetFOV {
-extern "C" float real_38d1b717;
 
 struct BSGFxDisplayObjectScopedUpdate
 {
@@ -249,7 +243,7 @@ struct BSGFxDisplayObjectScopedUpdate
 
 void BSGFxDisplayObjectScopedUpdate::SetFOV(float fov)
 {
-    if (fabsf(fov - (float)BeginningDisplayInfo_FOV) > real_38d1b717)
+    if (fabsf(fov - (float)BeginningDisplayInfo_FOV) > 0.0001f)
     {
         DisplayInfoUpdate_VarsSet |= 0x0800u;
         DisplayInfoUpdate_FOV = (double)fov;
@@ -390,7 +384,6 @@ void BSGFxDisplayObjectScopedUpdate::AlignVertical(VERTICAL_ALIGNMENT eAlignment
 // @f4 0x14210e3b0  bsmenu/components/BSGFxDisplayObject.cpp:477
 // Adds a delta to the stored progress (kept as a double), clamps the result to [0, max], applies it and returns it.
 
-extern const float real_42c80000;  // the maximum
 
 struct ProgressValue
 {
@@ -411,8 +404,8 @@ float ProgressValue::BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta)
 {
 	float result = (float)value + a_delta;
 	float clamped;
-	if (result > real_42c80000)
-		clamped = real_42c80000;
+	if (result > 100.0f)
+		clamped = 100.0f;
 	else if (result < 0.0f)
 		clamped = 0.0f;
 	else

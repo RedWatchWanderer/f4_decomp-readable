@@ -501,7 +501,6 @@ uint32_t ReadBitsPortalRay(const uint32_t* words, int index, uint32_t count)
 }
 
 // @f4 0x14290bc10
-extern float real_3f800000;
 
 struct State90bc10
 {
@@ -534,7 +533,7 @@ bool Umbra_QueryContext_getGateCost_caller(State90bc10* actor, const FlagData90b
             float value = Umbra_QueryContext_getGateCost();
             void* rootAgain = actor->unk00;
             if (*(uint8_t*)((uint8_t*)rootAgain + 0x28) == 0) {
-                float one = real_3f800000;
+                float one = 1.0f;
                 if (one > value) {
                     actor->mode = 3;
                     return false;

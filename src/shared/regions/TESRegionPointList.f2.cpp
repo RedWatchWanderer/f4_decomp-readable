@@ -663,7 +663,6 @@ struct TESRegionPointList
     TESRegionPointList* m_pkNext;  // 0x08
 };
 
-extern const float real_7f7fffff;
 
 float TESRegionPoint_GetDistanceSquared(Point* from, Point* to);
 
@@ -671,7 +670,7 @@ float TESRegionPoint_GetDistanceSquared(Point* from, Point* to);
 Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point* apTest)
 {
     Point* pclosest = 0;
-    float fcurrentMin = real_7f7fffff;
+    float fcurrentMin = FLT_MAX;
     if (!apTest)
         return 0;
     for (; node && node->m_item; node = node->m_pkNext)
@@ -692,8 +691,6 @@ Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point*
 
 // @f4 0x140298890  shared/regions/TESRegionPointList.cpp:981
 namespace ns_TESRegionPointList_CalcDistanceToPoint {
-extern float real_7f7fffff;
-extern float real_40000000;
 
 float TESRegionPoint_GetDistanceSquared(void* first, void* second);
 float TESRegionPoint_GetDistance(void* first, void* second);
@@ -704,8 +701,8 @@ float TESRegionPoint_GetDistance(void* first, void* second);
 
 float TESRegionPointList::CalcDistanceToPoint(void* apTest)
 {
-    float fminDistPI = real_7f7fffff;
-    float two = real_40000000;
+    float fminDistPI = FLT_MAX;
+    float two = 2.0f;
     bool bQuit = false;
     TESRegionPointList* pcurrent = this;
     do

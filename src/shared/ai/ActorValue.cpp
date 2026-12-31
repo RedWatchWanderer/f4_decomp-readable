@@ -4397,12 +4397,11 @@ void std_allocator_deallocate_Actor(void*, void* _Ptr)
 // @f4 0x142a55900  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorValue {
 extern float DEG_1_ActorValue;
-extern float real_41700000;
 extern float DEG_15_ActorValue;
 
 void init_DEG_15_ActorValue()
 {
-	DEG_15_ActorValue = real_41700000 * DEG_1_ActorValue;
+	DEG_15_ActorValue = 15.0f * DEG_1_ActorValue;
 }
 }   // namespace ns_init_DEG_15_ActorValue
 

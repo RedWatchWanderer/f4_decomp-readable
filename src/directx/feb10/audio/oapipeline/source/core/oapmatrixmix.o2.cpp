@@ -5,27 +5,24 @@
 #include <xmmintrin.h>
 
 // @f4 0x141b05830  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:5190
-extern const float real_30000000;
 
 float OAPIPELINE_ConvertFromInt32(const int* pu8Src)
 {
-    return _mm_cvtss_f32(_mm_cvtsi32_ss(_mm_setzero_ps(), *pu8Src)) * real_30000000;
+    return _mm_cvtss_f32(_mm_cvtsi32_ss(_mm_setzero_ps(), *pu8Src)) * 4.656613e-10f;
 }
 
 // @f4 0x141b05840  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:5185
-extern const float real_34000000;
 
 float OAPIPELINE_ConvertFromInt24In32(const int* pu8Src)
 {
-    return _mm_cvtss_f32(_mm_cvtsi32_ss(_mm_setzero_ps(), *pu8Src >> 8)) * real_34000000;
+    return _mm_cvtss_f32(_mm_cvtsi32_ss(_mm_setzero_ps(), *pu8Src >> 8)) * 1.192092896e-07f;
 }
 
 // @f4 0x141b05860  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:5180
-extern const float real_36000000;
 
 float OAPIPELINE_ConvertFromInt20In32(const int* pu8Src)
 {
-    return _mm_cvtss_f32(_mm_cvtsi32_ss(_mm_setzero_ps(), *pu8Src >> 12)) * real_36000000;
+    return _mm_cvtss_f32(_mm_cvtsi32_ss(_mm_setzero_ps(), *pu8Src >> 12)) * 1.9073486e-6f;
 }
 
 // @f4 0x141b05880  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:5174

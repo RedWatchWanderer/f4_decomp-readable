@@ -2932,15 +2932,13 @@ struct TESGlobal : TESForm
 extern Actor* pPlayer_2;
 extern char str_MAG[];
 extern char str_DUR[];
-extern const float real_42c80000;
-extern const float real_3f000000;
 
 TESForm* TESForm_GetFormByEditorID_char(const char* editorID);
 
 inline float RoundToNearest(float value)
 {
     int whole = static_cast<int>(value);
-    return static_cast<float>(whole + (value - static_cast<float>(whole) >= real_3f000000));
+    return static_cast<float>(whole + (value - static_cast<float>(whole) >= 0.5f));
 }
 
 struct ActiveEffectReplaceTagsFunc
@@ -2969,7 +2967,7 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_ca
                     if (activeEffect->effect->setting->ShouldNegateMagnitude(*pinfo))
                         fmagnitude = -fmagnitude;
                     if (pinfo->IsPercentage())
-                        fmagnitude *= real_42c80000;
+                        fmagnitude *= 100.0f;
                 }
                 if (ActorValue::QInstance().health == pinfo && activeEffect->effect->IsHostile() &&
                     !activeEffect->effect->setting->IsDetrimental())
@@ -3660,12 +3658,11 @@ void init_BSAttachTechniques_AttachTechniqueM_ActiveEffect()
 // @f4 0x142a94390  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActiveEffect {
 extern float DEG_1_ActiveEffect;
-extern float real_41700000;
 extern float DEG_15_ActiveEffect;
 
 void init_DEG_15_ActiveEffect()
 {
-	DEG_15_ActiveEffect = real_41700000 * DEG_1_ActiveEffect;
+	DEG_15_ActiveEffect = 15.0f * DEG_1_ActiveEffect;
 }
 }   // namespace ns_init_DEG_15_ActiveEffect
 

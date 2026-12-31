@@ -843,7 +843,6 @@ public:
     uint64_t unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8;
 };
 
-extern float real_7f7fffff;
 bool BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(const BSTArrayHeapAllocator* a_source, void* a_dest) throw();
 
 class CombatPathingRequest;
@@ -863,7 +862,7 @@ struct CombatRayCastPath
 void CombatRayCastPath::BuildPath(BSRayCastPathRequest& arRequest)
 {
     BSRayCastPath rayCastPath;
-    BSPathingSearchRayCast rayCastSearch(real_7f7fffff);
+    BSPathingSearchRayCast rayCastSearch(FLT_MAX);
     eResult = RAYCASTPATH_NONE;
     while (eResult == RAYCASTPATH_NONE)
         eResult = rayCastSearch.BuildPath(arRequest, rayCastPath);
@@ -945,7 +944,6 @@ struct Pathing {
 };
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern char CombatPathBuilder_vftable[];
-extern float real_42800000;
 
 struct BadLinkArrayType {
     BSTArrayHeapAllocator allocator;
@@ -999,7 +997,7 @@ CombatPathBuilder::CombatPathBuilder(
     spRequest.pPtr->goal.ClearTriangleData();
     CombatPathingRequest* pRequest = spRequest.pPtr;
     unsigned char waterFlag = pRequest->waterFlag;
-    FindTriangleForLocationWaterFilter filter(BSTSingletonSDMBase_pinstanceS_Pathing->query.GetWaterHeight(pRequest->start), waterFlag, 0.0f, real_42800000);
+    FindTriangleForLocationWaterFilter filter(BSTSingletonSDMBase_pinstanceS_Pathing->query.GetWaterHeight(pRequest->start), waterFlag, 0.0f, 64.0f);
     BSPathingLocation* start = &pRequest->start;
     start->ResolveNavMeshInfo(filter);
     StartLocation = spRequest.pPtr->start;
@@ -1194,7 +1192,6 @@ bool CombatPathBuilder::BuildPath()
 // @f4 0x1411e3e90  game/ai/combat/CombatPathBuilder.cpp:662
 namespace ns_CombatPathBuilder_CheckPathingDistance {
 extern "C" float CombatUtilities_CalculatePathingDistanceSquared(void* a, void* b, float c, float d);
-extern "C" float real_41200000;
 
 struct CombatPathingRequest {
     uint8_t unk00[0xc4];
@@ -1219,7 +1216,7 @@ extern "C" bool CombatPathBuilder_CheckPathingDistance(const CombatPathBuilder* 
     BSPathingSolution* p = self->spSolution;
     float radius;
     if (p->fieldAD != 0) {
-        radius = real_41200000;
+        radius = 10.0f;
     } else {
         radius = self->spRequest->fTargetHeight;
     }
@@ -1419,7 +1416,6 @@ struct Pathing
 };
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;  // Pathing::pinstanceS
-extern const float real_42800000;
 
 struct CombatPathingRequest
 {
@@ -1441,7 +1437,7 @@ bool CombatPathBuilder::ResolvePathingLocation(BSPathingLocation& arLocation, bo
 {
     Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
     unsigned char flag = spRequest->ucFlag;
-    FindTriangleForLocationWaterFilter filter(pPathing->sub.GetValue(), flag, 0.0f, real_42800000);
+    FindTriangleForLocationWaterFilter filter(pPathing->sub.GetValue(), flag, 0.0f, 64.0f);
     if (abResolveHeight)
         return arLocation.ResolveNavMeshLocation(filter);
     return arLocation.ResolveNavMeshInfo(filter);
@@ -2128,14 +2124,13 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 
 // @f4 0x1411e50e0  game/ai/combat/CombatPathBuilder.cpp:643
 namespace ns_CombatPathBuilder_GetTargetRadius {
-extern float real_41200000;
 
 float CombatPathBuilder_GetTargetRadius(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xad);
     if (!(value2 == 0)) {
-        const float value3 = real_41200000;
+        const float value3 = 10.0f;
         return value3;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -2214,7 +2209,6 @@ struct Actor
     float unkBC;
 };
 
-extern float real_41200000;
 
 float CombatPathBuilderStandard_GetGoalRadius(Actor* actor)
 {
@@ -2222,7 +2216,7 @@ float CombatPathBuilderStandard_GetGoalRadius(Actor* actor)
     if (result > 0.0f)
         return result;
     if (actor->base->unkAD != 0)
-        return real_41200000;
+        return 10.0f;
     return actor->data->unk8C;
 }
 }   // namespace ns_CombatPathBuilderStandard_GetGoalRadius
@@ -2958,7 +2952,6 @@ public:
     static float CalculatePathingDistanceSquared(NiPoint3 const& arFrom, NiPoint3 const& arTo, float aScale, float aRadius);
 };
 
-extern "C" float real_41200000;
 
 class CombatPathBuilder {
 public:
@@ -2986,7 +2979,7 @@ protected:
 bool CombatPathBuilderStandard::CheckGoalRadius(NiPoint3 const& arLocation) const
 {
     float goalRadius = GetGoalRadius();
-    float radius = m_pkState->bRequestGoalUnused ? real_41200000 : m_pkQuery->fTargetHeight;
+    float radius = m_pkState->bRequestGoalUnused ? 10.0f : m_pkQuery->fTargetHeight;
     float distSquared = CombatUtilities::CalculatePathingDistanceSquared(arLocation, GoalRadiusLocation, m_pkQuery->ActorAttributes_fHeight, radius);
     return distSquared < goalRadius * goalRadius;
 }
@@ -8383,7 +8376,6 @@ private:
 
 
 extern float BSPrecisionTimer_fFrequencyMSRecip;
-extern float real_7f7fffff;
 
 // src: PC_PDB_2019 0x1411ebd10
 float BSPathManager::QUpdateTimeRemaining() const
@@ -8393,7 +8385,7 @@ float BSPathManager::QUpdateTimeRemaining() const
         const int64_t remaining = UpdateTimer.Remaining();
         return static_cast<float>(remaining) * BSPrecisionTimer_fFrequencyMSRecip;
     }
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 }   // namespace ns_BSPathManager_QUpdateTimeRemaining
 
@@ -8837,12 +8829,11 @@ void init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatPathBuilder()
 // @f4 0x142ac03f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatPathBuilder {
 extern float DEG_1_CombatPathBuilder;
-extern float real_41700000;
 extern float DEG_15_CombatPathBuilder;
 
 void init_DEG_15_CombatPathBuilder()
 {
-	DEG_15_CombatPathBuilder = real_41700000 * DEG_1_CombatPathBuilder;
+	DEG_15_CombatPathBuilder = 15.0f * DEG_1_CombatPathBuilder;
 }
 }   // namespace ns_init_DEG_15_CombatPathBuilder
 

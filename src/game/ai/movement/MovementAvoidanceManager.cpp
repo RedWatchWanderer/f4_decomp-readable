@@ -708,7 +708,6 @@ class MovementAvoidanceManager;
 extern "C" bool Actor_ShouldBeAvoided(void* self);
 extern "C" void* Actor_QMovementControllerNPC(void* self);
 extern "C" bool MovementControllerNPC_GetAIDriven(void* self);
-extern "C" float real_40a00000;
 extern "C" uint32_t MovementAvoidancePriority_MaxPrioritySC;
 extern "C" uint32_t MovementAvoidancePriority_MaxPrioritySC_iTieBreaker;
 extern "C" uint32_t MovementAvoidancePriority_StaticPrioritySC;
@@ -729,7 +728,7 @@ extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const Moveme
                     void* movementControllerNPC = Actor_QMovementControllerNPC(arActorC);
                     uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(movementControllerNPC)) + 0x128;
                     bool r3 = reinterpret_cast<IMovementMotionDrivenControl*>(base)->GetMotionDriven();
-                    if (r3 && aSpeedC >= real_40a00000) {
+                    if (r3 && aSpeedC >= 5.0f) {
                         arRetPriority.iPriority = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
                         arRetPriority.iTieBreaker = aFormIDC;
                         return;
@@ -2216,12 +2215,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManag
 // @f4 0x142aae630  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementAvoidanceManager {
 extern float DEG_1_MovementAvoidanceManager;
-extern float real_41700000;
 extern float DEG_15_MovementAvoidanceManager;
 
 void init_DEG_15_MovementAvoidanceManager()
 {
-	DEG_15_MovementAvoidanceManager = real_41700000 * DEG_1_MovementAvoidanceManager;
+	DEG_15_MovementAvoidanceManager = 15.0f * DEG_1_MovementAvoidanceManager;
 }
 }   // namespace ns_init_DEG_15_MovementAvoidanceManager
 

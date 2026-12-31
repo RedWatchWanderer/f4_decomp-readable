@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureFlightGrab in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -393,7 +394,6 @@ public:
 };
 
 extern uint8_t IMovementQueryPathingState_TypeString;
-extern const float real_bf800000;
 
 class MovementControllerNPC : public BSIntrusiveRefCounted
 {
@@ -820,7 +820,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
             MemoryContextScope context(0x4a);
             BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
             BSTSmartPointer<PathingRequestFlyAction> sprequest(new PathingRequestFlyAction());
-            actor->BuildRequest(sprequest, actor->location, actor->GetParentCell(), actor->GetWorldspace(), real_bf800000, 0, false);
+            actor->BuildRequest(sprequest, actor->location, actor->GetParentCell(), actor->GetWorldspace(), -1.0f, 0, false);
             sprequest->hActor = actor->GetHandle();
             sprequest->eFlyActionType = 0x3b;
             sprequest->hTarget = sptarget->GetHandle();
@@ -1140,7 +1140,6 @@ struct BSAutoMemoryContext {
 };
 
 // Q14: the default flight pathing radius
-extern const float real_7f7fffff;
 
 class TESQuest;
 struct BGSProcessParams {
@@ -1216,7 +1215,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
                 sprequest->hActor = ractor->GetHandle();
                 rExec.spRequest = sprequest;
                 BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
-                ractor->BuildRequest(rExec.spRequest, sptarget->location, sptarget->GetParentCell(), sptarget->GetWorldspace(), real_7f7fffff, 0, false);
+                ractor->BuildRequest(rExec.spRequest, sptarget->location, sptarget->GetParentCell(), sptarget->GetWorldspace(), FLT_MAX, 0, false);
                 rExec.spRequest->SetFlightFlags();
                 ractor->SetPathfindingGoal(rExec.spRequest);
             }

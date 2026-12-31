@@ -476,70 +476,64 @@ void init_std_num_put_id_char_AppPCH()
 // @f4 0x142a9de80  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_41200000;
 extern float DEG_10_AppPCH;
 
 void init_DEG_10_AppPCH()
 {
-	DEG_10_AppPCH = real_41200000 * DEG_1_AppPCH;
+	DEG_10_AppPCH = 10.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_10_AppPCH
 
 // @f4 0x142a9dea0  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_42f00000;
 extern float DEG_120_AppPCH;
 
 void init_DEG_120_AppPCH()
 {
-	DEG_120_AppPCH = real_42f00000 * DEG_1_AppPCH;
+	DEG_120_AppPCH = 120.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_120_AppPCH
 
 // @f4 0x142a9dec0  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_43070000;
 extern float DEG_135_AppPCH;
 
 void init_DEG_135_AppPCH()
 {
-	DEG_135_AppPCH = real_43070000 * DEG_1_AppPCH;
+	DEG_135_AppPCH = 135.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_135_AppPCH
 
 // @f4 0x142a9dee0  bscore/bscoremath.h:55
 extern float DEG_1_AppPCH;
-extern float real_43160000;
 extern float DEG_150_AppPCH;
 
 void init_DEG_150_AppPCH()
 {
-	DEG_150_AppPCH = real_43160000 * DEG_1_AppPCH;
+	DEG_150_AppPCH = 150.0f * DEG_1_AppPCH;
 }
 
 // @f4 0x142a9df00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_41700000;
 extern float DEG_15_AppPCH;
 
 void init_DEG_15_AppPCH()
 {
-	DEG_15_AppPCH = real_41700000 * DEG_1_AppPCH;
+	DEG_15_AppPCH = 15.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_15_AppPCH
 
 // @f4 0x142a9df20  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_43340000;
 extern float DEG_180_AppPCH;
 
 void init_DEG_180_AppPCH()
 {
-	DEG_180_AppPCH = real_43340000 * DEG_1_AppPCH;
+	DEG_180_AppPCH = 180.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_180_AppPCH
 
@@ -557,94 +551,86 @@ void init_DEG_1_AppPCH()
 // @f4 0x142a9df60  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_43870000;
 extern float DEG_270_AppPCH;
 
 void init_DEG_270_AppPCH()
 {
-	DEG_270_AppPCH = real_43870000 * DEG_1_AppPCH;
+	DEG_270_AppPCH = 270.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_270_AppPCH
 
 // @f4 0x142a9df80  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_41f00000;
 extern float DEG_30_AppPCH;
 
 void init_DEG_30_AppPCH()
 {
-	DEG_30_AppPCH = real_41f00000 * DEG_1_AppPCH;
+	DEG_30_AppPCH = 30.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_30_AppPCH
 
 // @f4 0x142a9dfa0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_43b40000;
 extern float DEG_360_AppPCH;
 
 void init_DEG_360_AppPCH()
 {
-	DEG_360_AppPCH = real_43b40000 * DEG_1_AppPCH;
+	DEG_360_AppPCH = 360.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_360_AppPCH
 
 // @f4 0x142a9dfc0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_42340000;
 extern float DEG_45_AppPCH;
 
 void init_DEG_45_AppPCH()
 {
-	DEG_45_AppPCH = real_42340000 * DEG_1_AppPCH;
+	DEG_45_AppPCH = 45.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_45_AppPCH
 
 // @f4 0x142a9dfe0  bscore/bscoremath.h:45
 extern float DEG_1_AppPCH;
-extern float real_40a00000;
 extern float DEG_5_AppPCH;
 
 void init_DEG_5_AppPCH()
 {
-	DEG_5_AppPCH = real_40a00000 * DEG_1_AppPCH;
+	DEG_5_AppPCH = 5.0f * DEG_1_AppPCH;
 }
 
 // @f4 0x142a9e000  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_42700000;
 extern float DEG_60_AppPCH;
 
 void init_DEG_60_AppPCH()
 {
-	DEG_60_AppPCH = real_42700000 * DEG_1_AppPCH;
+	DEG_60_AppPCH = 60.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_60_AppPCH
 
 // @f4 0x142a9e020  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_42960000;
 extern float DEG_75_AppPCH;
 
 void init_DEG_75_AppPCH()
 {
-	DEG_75_AppPCH = real_42960000 * DEG_1_AppPCH;
+	DEG_75_AppPCH = 75.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_75_AppPCH
 
 // @f4 0x142a9e040  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_AppPCH {
 extern float DEG_1_AppPCH;
-extern float real_42b40000;
 extern float DEG_90_AppPCH;
 
 void init_DEG_90_AppPCH()
 {
-	DEG_90_AppPCH = real_42b40000 * DEG_1_AppPCH;
+	DEG_90_AppPCH = 90.0f * DEG_1_AppPCH;
 }
 }   // namespace ns_init_DEG_90_AppPCH
 

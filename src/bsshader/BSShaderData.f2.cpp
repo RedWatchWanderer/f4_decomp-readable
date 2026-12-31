@@ -558,7 +558,6 @@ void BSLightingShaderProperty_SetRefractionPower(ShaderProperty* apProperty, flo
 // @f4 0x1427ca270  bsshader/shaders/BSLightingShaderProperty.h:469
 namespace ns_BSLightingShaderProperty_SetWetnessControl_EnvMapScale {
 // The value that means "leave the sink alone".  src: reasoned name
-extern "C" float real_bf800000;
 
 // The object the new value is written into.  src: reasoned name
 struct FloatSink {
@@ -577,7 +576,7 @@ struct BSLightingShaderProperty {
 // src: reasoned name
 void BSLightingShaderProperty::SetWetnessControl_EnvMapScale(float afWetnessControl_EnvMapScale)
 {
-    if (afWetnessControl_EnvMapScale == real_bf800000)
+    if (afWetnessControl_EnvMapScale == -1.0f)
         return;
     pMaterial->value = afWetnessControl_EnvMapScale;
 }
@@ -585,7 +584,6 @@ void BSLightingShaderProperty::SetWetnessControl_EnvMapScale(float afWetnessCont
 
 // @f4 0x1427ca290  bsshader/shaders/BSLightingShaderProperty.h:478
 namespace ns_BSLightingShaderProperty_SetWetnessControl_FresnelPower {
-extern float real_bf800000;
 struct Target {
     char pad00[0xa4];
     float value;  // A4
@@ -599,7 +597,7 @@ struct BSLightingShaderProperty {
 // Stores the value at +0xa4 of the target unless it is the sentinel at 0x142c4b1f0.
 void BSLightingShaderProperty::SetWetnessControl_FresnelPower(float afWetnessControl_FresnelPower)
 {
-    if (afWetnessControl_FresnelPower != real_bf800000) {
+    if (afWetnessControl_FresnelPower != -1.0f) {
         pMaterial->value = afWetnessControl_FresnelPower;
     }
 }
@@ -618,18 +616,16 @@ struct BSLightingShaderProperty {
     void SetWetnessControl_Metalness(float v);
 };
 
-extern float real_bf800000;
 
 void BSLightingShaderProperty::SetWetnessControl_Metalness(float afWetnessControl_Metalness)
 {
-    if (afWetnessControl_Metalness != real_bf800000)
+    if (afWetnessControl_Metalness != -1.0f)
         pMaterial->value = afWetnessControl_Metalness;
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_Metalness
 
 // @f4 0x1427ca2f0  bsshader/shaders/BSLightingShaderProperty.h:460
 namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecMin {
-extern float real_bf800000;
 struct Target {
     char pad00[0x9c];
     float value;  // 9C
@@ -643,7 +639,7 @@ struct BSLightingShaderProperty {
 // Stores the value at +0x9c of the target unless it is the sentinel at 0x142c4b1f0.
 void BSLightingShaderProperty::SetWetnessControl_SpecMin(float afWetnessControl_SpecMin)
 {
-    if (afWetnessControl_SpecMin != real_bf800000) {
+    if (afWetnessControl_SpecMin != -1.0f) {
         pMaterial->value = afWetnessControl_SpecMin;
     }
 }
@@ -651,7 +647,6 @@ void BSLightingShaderProperty::SetWetnessControl_SpecMin(float afWetnessControl_
 
 // @f4 0x1427ca310  bsshader/shaders/BSLightingShaderProperty.h:451
 namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecPowerScale {
-extern float real_bf800000;
 struct Target {
     char pad00[0x98];
     float value;  // 98
@@ -665,7 +660,7 @@ struct BSLightingShaderProperty {
 // Stores the value at +0x98 of the target unless it is the sentinel at 0x142c4b1f0.
 void BSLightingShaderProperty::SetWetnessControl_SpecPowerScale(float afWetnessControl_SpecPowerScale)
 {
-    if (afWetnessControl_SpecPowerScale != real_bf800000) {
+    if (afWetnessControl_SpecPowerScale != -1.0f) {
         pMaterial->value = afWetnessControl_SpecPowerScale;
     }
 }
@@ -673,7 +668,6 @@ void BSLightingShaderProperty::SetWetnessControl_SpecPowerScale(float afWetnessC
 
 // @f4 0x1427ca330  bsshader/shaders/BSLightingShaderProperty.h:442
 namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecScale {
-extern float real_bf800000;
 struct Target {
     char pad00[0x94];
     float value;  // 94
@@ -687,7 +681,7 @@ struct BSLightingShaderProperty {
 // Stores the value at +0x94 of the target unless it is the sentinel at 0x142c4b1f0.
 void BSLightingShaderProperty::SetWetnessControl_SpecScale(float afWetnessControl_SpecScale)
 {
-    if (afWetnessControl_SpecScale != real_bf800000) {
+    if (afWetnessControl_SpecScale != -1.0f) {
         pMaterial->value = afWetnessControl_SpecScale;
     }
 }

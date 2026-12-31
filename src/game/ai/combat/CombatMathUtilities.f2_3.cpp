@@ -18,7 +18,6 @@ namespace ns_CombatMathUtilities_CalculateSupport_Capsule {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 extern const float real_3f800000;
-extern const float real_358637bd;
 
 inline float Dot(const NiPoint3 &a, const NiPoint3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline NiPoint3 CopyPoint(const NiPoint3 &a) {
@@ -29,7 +28,7 @@ inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
 inline void Unitize(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -84,8 +83,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
-extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -94,8 +91,8 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -108,8 +105,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -799,9 +796,8 @@ public:
   T Shape;
   NiPoint3 Sweep;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -1253,8 +1249,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
 extern const float real_38d1b717;
-extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
@@ -1264,8 +1258,8 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -1463,11 +1457,10 @@ inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -1672,8 +1665,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
 extern const float real_38d1b717;
-extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
@@ -1683,8 +1674,8 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -1877,8 +1868,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
 extern const float real_38d1b717;
-extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
@@ -1888,8 +1877,8 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -2446,8 +2435,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
-extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -2456,8 +2443,8 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -2470,8 +2457,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -3051,7 +3038,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
-extern const float real_3f800000;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -3129,7 +3115,7 @@ public:
   NiPoint3 Sweep;
 };
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -3233,7 +3219,6 @@ inline float Length(const NiPoint3 &a) { return sqrtf(a.y * a.y + a.x * a.x + a.
 
 extern const float real_38d1b717;
 extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -3242,7 +3227,7 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -3432,16 +3417,14 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
 extern const float real_38d1b717;
-extern const float real_358637bd;
-extern const float real_3f800000;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
   return NiPoint3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -3540,7 +3523,7 @@ public:
   NiPoint3 Sweep;
 };
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -3718,9 +3701,8 @@ public:
   T Shape;
   NiPoint3 Sweep;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -4054,9 +4036,8 @@ public:
   NiPoint3 Min;
   NiPoint3 Max;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -4138,7 +4119,6 @@ inline float Length(const NiPoint3 &a) { return sqrtf(a.y * a.y + a.x * a.x + a.
 
 extern const float real_38d1b717;
 extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -4147,7 +4127,7 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -4161,8 +4141,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -4415,9 +4395,8 @@ public:
   NiPoint3 Min;
   NiPoint3 Max;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -4574,9 +4553,8 @@ public:
   NiPoint3 Min;
   NiPoint3 Max;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -4738,9 +4716,8 @@ public:
   NiPoint3 Min;
   NiPoint3 Max;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -4829,7 +4806,6 @@ inline float Length(const NiPoint3 &a) { return sqrtf(a.y * a.y + a.x * a.x + a.
 
 extern const float real_38d1b717;
 extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -4838,7 +4814,7 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -4852,8 +4828,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -4952,7 +4928,7 @@ public:
   float fRadius;
 };
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
 // CalculateSupport(Box): the box centre plus, per axis, the axis scaled by its half extent towards the direction.
@@ -5059,7 +5035,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
 extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -5068,7 +5043,7 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -5082,8 +5057,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -5295,8 +5270,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -5478,8 +5453,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 inline float Length(const NiPoint3 &a) { return sqrtf(Dot(a, a)); }
 
 extern const float real_38d1b717;
-extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -5488,8 +5461,8 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -5668,7 +5641,6 @@ inline float Length(const NiPoint3 &a) { return sqrtf(a.y * a.y + a.x * a.x + a.
 
 extern const float real_38d1b717;
 extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -5677,7 +5649,7 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -5691,8 +5663,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -5968,9 +5940,8 @@ public:
   NiPoint3 Min;
   NiPoint3 Max;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -6047,7 +6018,6 @@ inline float Dot(const NiPoint3 &a, const NiPoint3 &b) {
 inline float Length(const NiPoint3 &a) { return sqrtf(a.y * a.y + a.x * a.x + a.z * a.z); }
 
 extern const float real_3f800000;
-extern const float real_358637bd;
 inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline NiPoint3 operator*(const NiPoint3 &a, float s) { return NiPoint3(a.x * s, a.y * s, a.z * s); }
@@ -6056,7 +6026,7 @@ inline NiPoint3 Cross(const NiPoint3 &a, const NiPoint3 &b) {
 }
 inline void Unitize(NiPoint3 &a) {
   float fLength = Length(a);
-  if (fLength > real_358637bd) {
+  if (fLength > 0.000001f) {
     float fRecip = real_3f800000 / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
@@ -6070,8 +6040,8 @@ inline void Unitize(NiPoint3 &a) {
 
 inline void UnitizeYX(NiPoint3 &a) {
   float fLength = sqrtf(a.y * a.y + a.x * a.x + a.z * a.z);
-  if (fLength > real_358637bd) {
-    float fRecip = real_3f800000 / fLength;
+  if (fLength > 0.000001f) {
+    float fRecip = 1.0f / fLength;
     a.x *= fRecip;
     a.y *= fRecip;
     a.z *= fRecip;
@@ -6337,9 +6307,8 @@ public:
   T Shape;
   NiPoint3 Sweep;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }
@@ -6514,9 +6483,8 @@ public:
   T Shape;
   NiPoint3 Sweep;
 };
-extern const float real_3f800000;
 extern const float real_bf800000;
-inline float Sign(float v) { return v > 0.0f ? real_3f800000 : (v < 0.0f ? real_bf800000 : 0.0f); }
+inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
 inline NiPoint3 operator*(const NiPoint3 &a, float f) { return NiPoint3(a.x * f, a.y * f, a.z * f); }
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast<const NiPoint3 *>(m.m_pEntry[i]); }

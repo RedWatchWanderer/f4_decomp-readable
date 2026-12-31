@@ -3004,12 +3004,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction(
 // @f4 0x1429d3970  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSEntryPointFunction {
 extern float DEG_1_BGSEntryPointFunction;
-extern float real_41700000;
 extern float DEG_15_BGSEntryPointFunction;
 
 void init_DEG_15_BGSEntryPointFunction()
 {
-	DEG_15_BGSEntryPointFunction = real_41700000 * DEG_1_BGSEntryPointFunction;
+	DEG_15_BGSEntryPointFunction = 15.0f * DEG_1_BGSEntryPointFunction;
 }
 }   // namespace ns_init_DEG_15_BGSEntryPointFunction
 

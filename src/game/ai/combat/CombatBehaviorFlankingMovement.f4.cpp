@@ -480,7 +480,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 
 
-extern const float real_3f800000;
 
 class CombatTargetLocation
 {
@@ -518,7 +517,7 @@ bool CombatBehaviorContextFlankingMovement::CheckShouldStop(float afDistance)
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
 		if (!sptarget.pPointer->GetMoving() && !(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, sptarget.pPointer) >= afDistance * afDistance))
 		{
-			if (spTargetLocation->CheckAngle(sptarget.pPointer->GetPosition(), spattacker.pPointer->GetPosition(), real_3f800000))
+			if (spTargetLocation->CheckAngle(sptarget.pPointer->GetPosition(), spattacker.pPointer->GetPosition(), 1.0f))
 				bresult = true;
 			else if (CombatTargetMapUtilities::ReserveCurrentLocation(spattacker.pPointer, sptarget.pPointer, spTargetLocation))
 				bresult = true;
@@ -1741,13 +1740,12 @@ CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlankDis
   path->Initialize(aParameters);
   return path;
 }
-extern const float real_41200000;
 struct BSPathingAvoidNode {
   NiPoint3 Point1, Point2;
   float fRadius, fCost;
   unsigned eType;
   BSPathingAvoidNode(const NiPoint3 &p, float radius)
-      : Point1(p), fRadius(radius), fCost(real_41200000), eType(0) {}
+      : Point1(p), fRadius(radius), fCost(10.0f), eType(0) {}
 };
 extern void CombatPath_AddAvoidNode(CombatPath *, const BSPathingAvoidNode &);
 extern bool Actor_IsMovementAnimationDriven(const Actor *);
@@ -2164,7 +2162,7 @@ public:
   }
 };
 extern float AITimer_fTimer;
-extern const float CombatPath_DEFAULT_RADIUS, real_ff7fffff, fCombatFlankingDistractUpdateTime_uValue_str;
+extern const float CombatPath_DEFAULT_RADIUS, fCombatFlankingDistractUpdateTime_uValue_str;
 class CombatBehaviorDistract {
 public:
   NiPointer<CombatPath> spPath;
@@ -2195,7 +2193,7 @@ void CombatBehaviorDistract::Enter() {
     spPath = path;
     CombatPath *currentPath = spPath.ptr;
     currentPath->AddAvoidNode(
-        CombatPathUtilities::CreateActorAvoidNode(*sptarget.actor, real_ff7fffff));
+        CombatPathUtilities::CreateActorAvoidNode(*sptarget.actor, -FLT_MAX));
     spPath.ptr->Start();
     spAimController =
         new CombatDisableAimController(CurrentController(), CombatAimController::kDistract, 0);
@@ -3870,7 +3868,6 @@ public:
 };
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern float real_7f7fffff;
 extern float fCombatPathingTunnelHavokSearchDistance_uValue_str;
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
@@ -4093,7 +4090,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
     const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode,
     BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray)
 {
-    if (!bTunneled && fTunnelCost < real_7f7fffff)
+    if (!bTunneled && fTunnelCost < FLT_MAX)
     {
         BSNavmesh* pNodeNavmesh = apNode->NodeData.pNavmesh;
         if (pNodeNavmesh->Triangles[apNode->NodeData.usTriangle].IsFound())

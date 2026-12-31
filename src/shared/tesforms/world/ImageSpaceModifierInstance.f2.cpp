@@ -103,7 +103,6 @@ extern float ImageSpaceModifierInstanceForm_fCrossFadeAge;
 extern float BSShaderManager_St_fTimerValues_1;
 extern float appTimer_fRealTimeDelta;
 extern TES* tes_2;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x140397090
 void ImageSpaceModifierInstanceForm::UpdateCrossFade()
@@ -118,8 +117,8 @@ void ImageSpaceModifierInstanceForm::UpdateCrossFade()
         if (ImageSpaceModifierInstanceForm_fCrossFadeAge > ImageSpaceModifierInstanceForm_fCrossFadeDuration)
             ImageSpaceModifierInstanceForm_fCrossFadeAge = ImageSpaceModifierInstanceForm_fCrossFadeDuration;
 
-        float fFadeIn = ImageSpaceModifierInstanceForm_fCrossFadeDuration > 0.0f ? ImageSpaceModifierInstanceForm_fCrossFadeAge / ImageSpaceModifierInstanceForm_fCrossFadeDuration : real_3f800000;
-        float fFadeOut = real_3f800000 - fFadeIn;
+        float fFadeIn = ImageSpaceModifierInstanceForm_fCrossFadeDuration > 0.0f ? ImageSpaceModifierInstanceForm_fCrossFadeAge / ImageSpaceModifierInstanceForm_fCrossFadeDuration : 1.0f;
+        float fFadeOut = 1.0f - fFadeIn;
         if (pPrev) {
             if (fFadeOut == 0.0f) {
                 NiPointer<ImageSpaceModifierInstance> spPrev(pPrev);

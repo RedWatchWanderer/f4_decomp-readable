@@ -1,3 +1,4 @@
+#include <float.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -110,7 +111,6 @@ public:
 };
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
-extern const float real_7f7fffff;
 class CombatUtilities {
 public:
   static float CalculateMeleeDistanceSquared(const Actor *, const Actor *);
@@ -163,7 +163,7 @@ private:
     } else
       distance = reference->GetDistanceFromReference(target, false, false);
     if (!(distance > reach)) {
-      float delta = real_7f7fffff;
+      float delta = FLT_MAX;
       if ((!actor || CombatUtilities::IsTargetWithinStrikeAngle(
                          actor, target, 0, real_3f800000, &delta, false)) &&
           !(delta > *closestDelta)) {
@@ -191,7 +191,7 @@ MagicTarget *MagicCaster::FindTouchTarget() throw() {
       result = target->GetMagicTarget();
   } else {
     Actor *pclosestTarget = 0;
-    float fclosestDelta = real_7f7fffff;
+    float fclosestDelta = FLT_MAX;
     CheckPotentialTouchTarget(pPlayer_2, &pclosestTarget, &fclosestDelta);
     for (unsigned i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size; ++i) {
       NiPointer<Actor> sptargetActor;

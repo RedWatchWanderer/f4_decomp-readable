@@ -292,7 +292,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -514,7 +513,7 @@ PauseMenu::PauseMenu(const UIMessage&)
     shaderFXObjects.push_back(pHelpScrollUp.get());
     BSGFxObject::make_unique_ptr(pHelpScrollDown, MenuObj, "BackgroundAndBracketsHelpTopic_mc.ScrollDown");
     shaderFXObjects.push_back(pHelpScrollDown.get());
-    float alpha = real_3f800000;
+    float alpha = 1.0f;
     pHelpTopicList->CreateAndSetFiltersToHUD(kHUDColor3, alpha);
     pHelpPanelBrackets->CreateAndSetFiltersToHUD(kHUDColor3, alpha);
     pHelpPanelBackground->CreateAndSetFiltersToHUD(kHUDColor3, alpha);

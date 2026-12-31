@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureSandbox in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSPathingLocation.h"
@@ -2097,7 +2098,6 @@ public:
     float HeightDown;                       // b4
 };
 
-extern const float real_3f800000;  // 1.0f
 
 // src: PC_PDB_2019 0x1406f67c0
 bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
@@ -2126,7 +2126,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
         }
     }
     if (!bAtLocation)
-        AtLocationLongEnough.SetTime(real_3f800000);
+        AtLocationLongEnough.SetTime(1.0f);
     return bAtLocation;
 }
 }   // namespace ns_BGSProcedureSandboxExecState_UpdateIsActorAtLocation
@@ -2700,7 +2700,6 @@ struct AITimeStamp
     float time;
 };
 
-extern float real_ff7fffff;
 
 class BSPathingRequest;
 class BGSProcedureSandboxExecState : public IProcedureTreeExecState
@@ -2822,7 +2821,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         bShouldPickNewProcedure = true;
         if (targetLost) {
             AITimeStamp nextScan;
-            nextScan.time = real_ff7fffff;
+            nextScan.time = -FLT_MAX;
             NextTimeToScanWorld = nextScan;
         }
     }

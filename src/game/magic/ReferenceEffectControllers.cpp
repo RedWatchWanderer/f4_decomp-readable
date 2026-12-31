@@ -151,11 +151,10 @@ float ReferenceEffectController_GetElapsedTime()
 
 // @f4 0x140c7cf70  game/magic/ReferenceEffectControllers.cpp:91
 namespace ns_ReferenceEffectController_GetScale {
-extern float real_3f800000;
 
 float ReferenceEffectController_GetScale()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_ReferenceEffectController_GetScale
 
@@ -1125,7 +1124,6 @@ namespace ns_ActiveEffectReferenceEffectController_GetScale {
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 
-extern float real_3f800000;
 
 float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReferenceEffectController* self)
 {
@@ -1140,10 +1138,10 @@ float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReference
             const float value7 = *reinterpret_cast<const float*>(callResult3 + 0x128);
             return value7;
         }
-        const float value5 = real_3f800000;
+        const float value5 = 1.0f;
         return value5;
     }
-    const float value3 = real_3f800000;
+    const float value3 = 1.0f;
     return value3;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetScale
@@ -2938,12 +2936,11 @@ void init_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers()
 // @f4 0x142a97f70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ReferenceEffectControllers {
 extern float DEG_1_ReferenceEffectControllers;
-extern float real_41700000;
 extern float DEG_15_ReferenceEffectControllers;
 
 void init_DEG_15_ReferenceEffectControllers()
 {
-	DEG_15_ReferenceEffectControllers = real_41700000 * DEG_1_ReferenceEffectControllers;
+	DEG_15_ReferenceEffectControllers = 15.0f * DEG_1_ReferenceEffectControllers;
 }
 }   // namespace ns_init_DEG_15_ReferenceEffectControllers
 

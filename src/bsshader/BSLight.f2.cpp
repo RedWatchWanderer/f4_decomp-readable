@@ -1013,14 +1013,13 @@ protected:
 extern const NiRTTI BSMultiBoundRoom_ms_RTTI;
 // src: PDB 1.10.155 (BSPortalSharedNode::ms_RTTI)
 extern const NiRTTI BSPortalSharedNode_ms_RTTI;
-extern float real_3f800000;
 
 // src: PC_PDB_2019 0x14285d4f0
 void BSLight::ParseObjectAddRadiusRec(NiAVObject* apObject, BSCullingProcess* apCullingProcess, bool abActiveOnly)
 {
     if (!apObject->m_uFlags.GetBit(NiAVObject::ALWAYS_DRAW))
     {
-        if (!BoundWithinLightRadius(apObject->m_kWorldBound, spLight, real_3f800000))
+        if (!BoundWithinLightRadius(apObject->m_kWorldBound, spLight, 1.0f))
             return;
     }
 

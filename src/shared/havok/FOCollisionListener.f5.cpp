@@ -378,7 +378,6 @@ private:
 extern "C" float bhkNPCollisionObject_GetMass(const bhkNPCollisionObject* body);
 extern "C" float TESHavokUtilities_GetDamageForImpact(float mass, float velocity);
 extern "C" void ActorCause_DecRefCount(ActorCause* cause);
-extern const float real_461c4000;
 
 class CollisionObjectPtr
 {
@@ -458,7 +457,7 @@ void FOCollisionListener::StoreObjectDamageHelper(float fvelocity, bhkNPCollisio
 
     float mass = apBodyB ? bhkNPCollisionObject_GetMass(apBodyB) : 0.0f;
     if (mass == 0.0f)
-        mass = real_461c4000;
+        mass = 10000.0f;
     const float damage = TESHavokUtilities_GetDamageForImpact(mass, fvelocity);
     if (damage > 0.0f)
     {

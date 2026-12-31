@@ -547,8 +547,6 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 
 // @f4 0x141be40f0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:533
 namespace ns_NiBoxBV_BoxCapsuleTestIntersect {
-extern float real_38d1b717;
-extern float real_3a83126f;
 
 static inline float AbsValue(float value)
 {
@@ -609,7 +607,7 @@ bool NiBoxBV_BoxCapsuleTestIntersect(float fTime, NiBoxBV* kBV0, void* kV0,
     }
 
     Intersector kIntersector;
-    NiBoxCapsuleIntersector_ctor(&kIntersector, kBV0, kBV1, fTime, real_3a83126f, real_38d1b717, 0x20);
+    NiBoxCapsuleIntersector_ctor(&kIntersector, kBV0, kBV1, fTime, 0.001f, 0.0001f, 0x20);
     NiIntersector_Test(&kIntersector, kV0, kV1);
     bool result = NiIntersector_GetIntersectionType(&kIntersector) == 3 || NiIntersector_GetIntersectionType(&kIntersector) == 2;
     NiIntersector_dtor(&kIntersector);

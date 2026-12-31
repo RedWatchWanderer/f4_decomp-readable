@@ -2334,12 +2334,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair()
 // @f4 0x142a796e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDCrosshair {
 extern float DEG_1_HUDCrosshair;
-extern float real_41700000;
 extern float DEG_15_HUDCrosshair;
 
 void init_DEG_15_HUDCrosshair()
 {
-	DEG_15_HUDCrosshair = real_41700000 * DEG_1_HUDCrosshair;
+	DEG_15_HUDCrosshair = 15.0f * DEG_1_HUDCrosshair;
 }
 }   // namespace ns_init_DEG_15_HUDCrosshair
 

@@ -9049,12 +9049,11 @@ void UIntVector::std_vector_float_std_allocator_float_push_back(const uint32_t& 
 // @f4 0x142a54320  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSFaceGenUtils {
 extern float DEG_1_BSFaceGenUtils;
-extern float real_41700000;
 extern float DEG_15_BSFaceGenUtils;
 
 void init_DEG_15_BSFaceGenUtils()
 {
-	DEG_15_BSFaceGenUtils = real_41700000 * DEG_1_BSFaceGenUtils;
+	DEG_15_BSFaceGenUtils = 15.0f * DEG_1_BSFaceGenUtils;
 }
 }   // namespace ns_init_DEG_15_BSFaceGenUtils
 

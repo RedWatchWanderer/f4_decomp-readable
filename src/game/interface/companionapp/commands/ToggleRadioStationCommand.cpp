@@ -721,12 +721,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ToggleRadioS
 
 // @f4 0x142a76f30  bscore/bscoremath.h:47
 extern float DEG_1_ToggleRadioStationCommand;
-extern float real_41700000;
 extern float DEG_15_ToggleRadioStationCommand;
 
 void init_DEG_15_ToggleRadioStationCommand()
 {
-	DEG_15_ToggleRadioStationCommand = real_41700000 * DEG_1_ToggleRadioStationCommand;
+	DEG_15_ToggleRadioStationCommand = 15.0f * DEG_1_ToggleRadioStationCommand;
 }
 
 // @f4 0x142a76f50  bscore/bscoremath.h:44

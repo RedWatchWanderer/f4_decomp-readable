@@ -6343,12 +6343,11 @@ bool SmartPtrArray::BSTArray_SetSize_BSPathingDoor(uint32_t aiNewSize) {
 // @f4 0x142b388b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPathfind {
 extern float DEG_1_BSPathfind;
-extern float real_41700000;
 extern float DEG_15_BSPathfind;
 
 void init_DEG_15_BSPathfind()
 {
-	DEG_15_BSPathfind = real_41700000 * DEG_1_BSPathfind;
+	DEG_15_BSPathfind = 15.0f * DEG_1_BSPathfind;
 }
 }   // namespace ns_init_DEG_15_BSPathfind
 

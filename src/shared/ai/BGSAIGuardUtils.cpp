@@ -898,12 +898,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils(void)
 // @f4 0x142a55af0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSAIGuardUtils {
 extern float DEG_1_BGSAIGuardUtils;
-extern float real_41700000;
 extern float DEG_15_BGSAIGuardUtils;
 
 void init_DEG_15_BGSAIGuardUtils()
 {
-	DEG_15_BGSAIGuardUtils = real_41700000 * DEG_1_BGSAIGuardUtils;
+	DEG_15_BGSAIGuardUtils = 15.0f * DEG_1_BGSAIGuardUtils;
 }
 }   // namespace ns_init_DEG_15_BGSAIGuardUtils
 

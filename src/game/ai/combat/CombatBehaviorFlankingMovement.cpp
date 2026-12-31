@@ -1594,7 +1594,6 @@ private:
 extern "C" const float fCombatFlankingDirectionOffsetCostMult_uValue_str;
 extern "C" const float fCombatFlankingAngleOffsetCostMult_uValue_str;
 extern "C" const float fCombatFlankingLocationGridSize_uValue_str;
-extern "C" const float real_3f800000;
 
 struct FlankGridKey {
     unsigned int tier : 4;
@@ -1621,7 +1620,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(const CombatNavmeshSearchNod
     if (scaledTier != 0)
         fcost *= ((scaledTier + 1) / 2) * fCombatFlankingDirectionOffsetCostMult_uValue_str;
 
-    const float inverseGridSize = real_3f800000 / fCombatFlankingLocationGridSize_uValue_str;
+    const float inverseGridSize = 1.0f / fCombatFlankingLocationGridSize_uValue_str;
     const NiPoint3& position = arEndLocation.GetPosition();
     const unsigned int x = static_cast<int>(inverseGridSize * position.x);
     const unsigned int y = static_cast<int>(inverseGridSize * position.y);
@@ -2376,8 +2375,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorWatchTarget {
 // the new record and constructs it in place with the default values (CombatBehaviorWatchTarget_ctor with the constants
 // real_3e800000 and real_7f7fffff and 0; skipped for a null address like a placement new). Real names unknown.
 
-extern const float real_3e800000;
-extern const float real_7f7fffff;
 
 struct Record
 {
@@ -2414,7 +2411,7 @@ RecordRef ByteBuffer::Append()
     size = newSize;
     Record* record = (Record*)(data + ref.offset);
     if (record)
-        record->CombatBehaviorWatchTarget_ctor(real_3e800000, real_7f7fffff, 0);
+        record->CombatBehaviorWatchTarget_ctor(0.25f, FLT_MAX, 0);
     return ref;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorWatchTarget

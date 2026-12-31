@@ -496,7 +496,6 @@ namespace BSRandom {
     unsigned int UnsignedInt(unsigned int aMax);
 }
 
-extern const float real_3f800000;
 extern float fAISocialchanceForConversation_uValue_str;
 extern float fAISpectatorCommentTimer_uValue_str;
 extern float appTimer_fDelta;
@@ -542,7 +541,7 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
 {
     if (!bflag) {
         apActor->currentProcess->SetGreetingFlag(false);
-        apActor->StopMoving(real_3f800000);
+        apActor->StopMoving(1.0f);
         return;
     }
     if (ThreatInfoList.size > 0) {

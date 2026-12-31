@@ -327,7 +327,6 @@ void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(const hkp1
 namespace ns_hk1dLinearBilateralConstraintUserTauBuildJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern "C" const float real_3f800000; // real_3f800000
 extern "C" const float real_34000000; // real_34000000
 
 // src: Havok 2014.1.0 SDK, hkpVelocityAccumulator.h
@@ -448,7 +447,7 @@ void hk1dLinearBilateralConstraintUserTauBuildJacobian(const hkp1dLinearBilatera
     const hkpVelocityAccumulator* accuA = in.m_bodyA;
     const hkpVelocityAccumulator* accuB = in.m_bodyB;
     const hkpVelocityAccumulator* const* ppAccuA = &accuA; // Q14: pointer to accuA, kept for the bytes (the PDB lists no such local); 462 B with it and 462 B without, the same size, where the two accumulator registers swap places without it
-    hkJacobianBuilder::buildLinearJacobianTwoPivots(*ppAccuA, accuB, info.m_pivotA, info.m_pivotB, info.m_constrainedDofW, real_3f800000, &sc->m_jac);
+    hkJacobianBuilder::buildLinearJacobianTwoPivots(*ppAccuA, accuB, info.m_pivotA, info.m_pivotB, info.m_constrainedDofW, 1.0f, &sc->m_jac);
 
     hkVector4f rel; rel.setSub(info.m_pivotB, info.m_pivotA);
     sc->m_jac.setRHS(rel.dot<3>(info.m_constrainedDofW) * hkSimdFloat32::fromFloat(in.m_rhsFactor.ref()));

@@ -187,7 +187,6 @@ public:
                                             const hkVector4f& up, hkVector4f& displacement);
 };
 
-extern "C" const float real_3db2b8c3;
 
 // src: PC_PDB_2019 0x141f9de00
 void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame* baseReferenceFrame)
@@ -207,7 +206,7 @@ void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame
     hkVector4f radiusDir;
     const hkBool wasCircleComputed = hkaParameterizeAnimationUtil::computeTurnParameters(
         baseReferenceFrame, sampleInterval, side, forward, up, m_angle, m_radius, radiusDir);
-    if (wasCircleComputed && hkMath::fabs(m_angle) >= real_3db2b8c3)
+    if (wasCircleComputed && hkMath::fabs(m_angle) >= 0.08726647f)
         return;
 
     hkVector4f movementDir;

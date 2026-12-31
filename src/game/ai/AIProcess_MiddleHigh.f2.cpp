@@ -23,7 +23,6 @@ unsigned int GetStanceKey(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeModifie
 // AnimationStanceNodeLocationData<NiPoint3>'s unset location
 extern "C" NiPoint3 NiPoint3_ZERO;
 // the stance height used when an actor has no data for a stance
-extern "C" float real_bf800000;
 
 template <class T>
 class AnimationStanceNodeLocationData {
@@ -278,7 +277,7 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
         } else {
             fBase = 0.0f;
         }
-        float fDefault = real_bf800000;
+        float fDefault = -1.0f;
         pMiddleHigh->fStanceBaseHeight = fBase;
         for (unsigned int uistance = 0; uistance < ACTOR_STANCE_COUNT; ++uistance) {
             for (unsigned int uiModifier = 0; uiModifier < ACTOR_STANCE_MODIFIER_COUNT; ++uiModifier) {
@@ -437,7 +436,6 @@ struct Settings
 };
 
 extern FixedString FixedStrings_strBip01Spine;
-extern const float real_bf800000;
 extern const float fExplosionKnockStateExplodeDownTime_uValue_str;
 extern float appTimer_fDelta;
 extern Settings* pPlayer_2;
@@ -508,9 +506,9 @@ void AIProcess::UpdateKnockState(Actor& arActor)
                         CollisionObject* collision = TESObjectREFR_GetActorBone(&arActor, root, name);
                         if (collision && bhkUtilFunctions_GetFaceUp(collision, 0))
                         {
-                            movedir.x *= real_bf800000;
-                            movedir.y *= real_bf800000;
-                            movedir.z *= real_bf800000;
+                            movedir.x *= -1.0f;
+                            movedir.y *= -1.0f;
+                            movedir.z *= -1.0f;
                         }
                     }
                     arActor.SetKnockState(0);

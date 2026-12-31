@@ -138,7 +138,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -242,7 +241,7 @@ StreamingInstallMenu::StreamingInstallMenu(const UIMessage&)
         shaderFXObjects.push_back(pLoadingIcon.get());
         BSGFxObject::make_unique_ptr(pBackgroundScreen, MenuObj, "Background_mc");
         shaderFXObjects.push_back(pBackgroundScreen.get());
-        float alpha = real_3f800000;
+        float alpha = 1.0f;
         pProgressTextTextbox->CreateAndSetFiltersToHUD(kGameplayHUDColor, alpha);
         pProgressNumberTextbox->CreateAndSetFiltersToHUD(kGameplayHUDColor, alpha);
         pProgressPercentCharTextbox->CreateAndSetFiltersToHUD(kGameplayHUDColor, alpha);

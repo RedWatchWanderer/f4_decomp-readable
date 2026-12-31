@@ -303,12 +303,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState()
 // @f4 0x142ac43d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_IronSightsState {
 extern float DEG_1_IronSightsState;
-extern float real_41700000;
 extern float DEG_15_IronSightsState;
 
 void init_DEG_15_IronSightsState()
 {
-	DEG_15_IronSightsState = real_41700000 * DEG_1_IronSightsState;
+	DEG_15_IronSightsState = 15.0f * DEG_1_IronSightsState;
 }
 }   // namespace ns_init_DEG_15_IronSightsState
 

@@ -930,7 +930,6 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
 namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex {
 
 extern const NiPoint2 NiPoint2_ZERO;   // NiPoint2::ZERO
-extern const float real_7f7fffff;
 
 
 
@@ -963,7 +962,7 @@ bool CombatProjectileAimController::CalculateFireLocation(const Actor* apActor, 
     aimVec.z -= apActor->GetStanceLookingHeight(arStance);
     NiPoint2 aimAngles = NiPoint2_ZERO;
     NiPoint3 actorRotation = arActorRotation;
-    if (actorRotation.z == real_7f7fffff)
+    if (actorRotation.z == FLT_MAX)
         CombatUtilities::GetAimAnglesFromVector(aimVec, actorRotation.z, aimAngles.y);
     else
         CombatUtilities::GetAimAnglesFromVector(aimVec, actorRotation, aimAngles.x, aimAngles.y);

@@ -226,7 +226,6 @@ struct MoviePlayer {
 };
 extern MoviePlayer* pMoviePlayer;
 extern bool Main_bGameDataLoaded;
-extern float real_bf800000;
 extern const char* sStartingConsoleCommand_uValue_str;
 extern char Main_lambda_ae04aed5_helper_func_cdecl;
 
@@ -696,7 +695,7 @@ bool Main_StartUp()
         } else {
             StreamingInstallMenu_OpenStreamingInstallMenu();
         }
-        TES_HideLoadingMenu(tes_2, 0, 0, real_bf800000, false);
+        TES_HideLoadingMenu(tes_2, 0, 0, -1.0f, false);
     }
     MoviePlayer_WaitForSequenceToEnd(pMoviePlayer);
     NVFlex_Initialize();
@@ -839,8 +838,6 @@ extern uint8_t iCameraPathTake;
 extern const char* sCameraPathDir_uValue_str;
 extern uint32_t iCameraPathFPS_uValue_str;
 extern float appTimer_fClamp;
-extern float real_447a0000;
-extern float real_3f800000;
 extern uint8_t bEnableBoundingVolumeOcclusion_uValue_str;
 extern uint8_t bDisplayBoundingVolumes_uValue_str;
 extern uint8_t BSShaderAccumulator_bRunBoundingSphereOcclusion;
@@ -944,7 +941,7 @@ void Main::Swap()
         BSThreadStagesManager_SetThreadStage(4);
         BSThreadStagesManager_SetThreadStage(5);
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
-        BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, real_3f800000);
+        BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 1.0f);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0, BSGraphics::SRTM_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
         BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
@@ -974,7 +971,7 @@ void Main::Swap()
             CreateDirectoryA(message, 0);
             uint32_t interval = iCameraPathFPS_uValue_str;
             if (interval != 0)
-                appTimer_fClamp = real_447a0000 / static_cast<float>(interval);
+                appTimer_fClamp = 1000.0f / static_cast<float>(interval);
             else
                 appTimer_fClamp = 0.0f;
         }

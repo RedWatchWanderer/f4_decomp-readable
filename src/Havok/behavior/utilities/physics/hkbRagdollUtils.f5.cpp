@@ -4,7 +4,6 @@
 #include "types/hkbPhysicsInterface.h"
 
 // @f4 0x1418a8610  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:457
-extern "C" const float real_3f800000;
 
 struct hkaBone;
 class hkaSkeleton : public hkReferencedObject {
@@ -89,7 +88,7 @@ float hkbRagdollUtils::computeRagdollSubtreeCenterOfMassFromModelPose(int subtre
     }
 
     if (mass != 0.0f) {
-        __m128 factor = _mm_set1_ps(real_3f800000 / mass);
+        __m128 factor = _mm_set1_ps(1.0f / mass);
         com.m_quad = _mm_mul_ps(factor, com.m_quad);
     }
 

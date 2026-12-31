@@ -1380,7 +1380,6 @@ void TESActorBaseData::SetFlag(uint32_t aiFlag, bool abVal, bool abAddChange)
 namespace ns_TESActorBaseData_GetLevel {
 // src: PC_PDB_2019 0x1401497f0
 
-extern float real_3a83126f;                   // level multiplier
 extern struct PlayerCharacter* pPlayer_2; // player singleton
 
 struct TESNPC;
@@ -1419,7 +1418,7 @@ unsigned short TESActorBaseData::GetLevel() const
     unsigned short level = this->level;
 
     if (pcLevelMult) {
-        float mult = (float)level * real_3a83126f;
+        float mult = (float)level * 0.001f;
 
         TESNPC* npc = pPlayer_2->actorBase;
         TESActorBaseData* base = npc;

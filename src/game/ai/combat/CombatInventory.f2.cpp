@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatInventory in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -57,7 +58,6 @@ bool CombatEquipment::CheckItemRange(CombatInventoryItem* apItem) const
 // @f4 0x141045050  game/ai/combat/CombatInventory.cpp:1191
 extern "C" float CombatInventory_CalculateModifiedOptimalRange(void* self, void* obj);
 extern "C" float fCombatRangedDistance_uValue_str;
-extern "C" float real_7f7fffff;
 
 struct Cls {
     uint8_t unk00[0x1bc];
@@ -87,7 +87,7 @@ extern "C" bool CombatInventory_CheckMinimumRange(Cls* self, void* obj)
         }
         xmm0 += self->unk1bc;
     } else {
-        xmm0 = real_7f7fffff;
+        xmm0 = FLT_MAX;
     }
     return xmm0 > self->unk1d4;
 }

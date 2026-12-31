@@ -217,7 +217,6 @@ bool HUDActionPointMeter::HUDActionPointMeter_CanBeVisible()
 }   // namespace ns_HUDActionPointMeter_CanBeVisible
 
 // @f4 0x140a03900  game/interface/hud/HUDActionPointMeter.cpp:140
-extern float real_3f800000;
 
 class AnimationGraph;
 void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* channel, int32_t channels, float value);
@@ -236,7 +235,7 @@ struct FaceAnimation {
 
 // Resets every face channel to the default value.
 void FaceAnimation::HUDActionPointMeter_SetColor() {
-    float value = real_3f800000;
+    float value = 1.0f;
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(eyes, GAMEPLAY_HUD_COLOR, value);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(brows, GAMEPLAY_HUD_COLOR, value);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(mouth, GAMEPLAY_HUD_COLOR, value);
@@ -322,11 +321,10 @@ struct ActionPointSource {
 extern ActionPointSource* BSTSingletonImplicit_ActorValue_QInstance(ActionPointMeter*);
 extern float HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(void* values);
 extern void HUDMeter_SetPercent(ActionPointMeter*, bool);
-extern const float real_42c80000;
 
 void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
 {
-    bool visible = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= real_42c80000);
+    bool visible = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= 100.0f);
     HUDMeter_SetPercent(meter, visible);
 }
 
@@ -3185,12 +3183,11 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 // @f4 0x142a77d40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDActionPointMeter {
 extern float DEG_1_HUDActionPointMeter;
-extern float real_41700000;
 extern float DEG_15_HUDActionPointMeter;
 
 void init_DEG_15_HUDActionPointMeter()
 {
-	DEG_15_HUDActionPointMeter = real_41700000 * DEG_1_HUDActionPointMeter;
+	DEG_15_HUDActionPointMeter = 15.0f * DEG_1_HUDActionPointMeter;
 }
 }   // namespace ns_init_DEG_15_HUDActionPointMeter
 

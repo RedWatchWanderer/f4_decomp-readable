@@ -1780,7 +1780,6 @@ extern uint64_t appTimer_uiLastTime;
 extern bool LoginFunctions_bIsDownloadingEULA;
 extern bool LoginFunctions_bNeedEula;
 extern float LoginFunctions_fEULATimeStamp;
-extern const float real_3a83126f;
 
 void LoginFunctions_ShowSpinnerText(const char* text);
 
@@ -1789,7 +1788,7 @@ void LoginFunctions_RequestEulaDocs()
     LoginFunctions_ShowSpinnerText("$Loading EULA...");
     BSTSingletonSDMBase_pinstanceS_BSPlatform->BSPlatform_BSBethesdaPlatform_GetLegalDocumentsListAsync(true, LegalDocumentsCallback());
     LoginFunctions_bIsDownloadingEULA = true;
-    LoginFunctions_fEULATimeStamp = appTimer_uiLastTime * real_3a83126f;
+    LoginFunctions_fEULATimeStamp = appTimer_uiLastTime * 0.001f;
     LoginFunctions_bNeedEula = false;
 }
 }   // namespace ns_LoginFunctions_RequestEulaDocs
@@ -5036,12 +5035,11 @@ void init_MainMenu_ValidateUserFinishedFS()
 
 // @f4 0x142acdc90  bscore/bscoremath.h:47
 extern float DEG_1_MainMenu;
-extern float real_41700000;
 extern float DEG_15_MainMenu;
 
 void init_DEG_15_MainMenu()
 {
-	DEG_15_MainMenu = real_41700000 * DEG_1_MainMenu;
+	DEG_15_MainMenu = 15.0f * DEG_1_MainMenu;
 }
 
 // @f4 0x142acdcb0  bscore/bscoremath.h:44

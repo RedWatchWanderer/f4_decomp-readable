@@ -9,10 +9,6 @@
 namespace ns_hkbAlignBoneModifier_modify {
 // src: PC_PDB_2019 0x141f42c70
 
-extern "C" {
-extern const float real_3f800000;
-extern const float real_3b8efa35;
-}
 
 
 class __declspec(align(16)) hkQuaternionf {
@@ -67,7 +63,7 @@ void hkbAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput&
     }
     else
     {
-        weight = real_3f800000;
+        weight = 1.0f;
     }
 
     hkQuaternionf alignTarget;
@@ -87,7 +83,7 @@ void hkbAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput&
     if (m_alignSingleAxis)
     {
         hkbUtils::alignLocalAxis(alignTarget, alignFrom, m_alignTargetAxis, m_alignAxis,
-                                 alignTo, weight, real_3b8efa35);
+                                 alignTo, weight, 0.004363323f);
     }
     else
     {

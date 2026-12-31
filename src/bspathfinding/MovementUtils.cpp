@@ -55,21 +55,17 @@ float MovementUtils_ComputePitchFromVector(const float* aVector)
 // @f4 0x1424e9ff0  bspathfinding/MovementUtils.cpp:160
 namespace ns_MovementUtils_ComputeHeadingOffsetBetweenVectors {
 extern "C" float atan2f_2(float y, float x);
-extern "C" float real_c0490fdb;
-extern "C" float real_40c90fdb;
-extern "C" float real_40490fdb;
-extern "C" float real_c0c90fdb;
 
 
 extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3& aVectorFrom, const NiPoint3& aVectorTo)
 {
     float angle = atan2f_2(aVectorTo.x, aVectorTo.y);
     float headingOffset = angle - atan2f_2(aVectorFrom.x, aVectorFrom.y);
-    if (headingOffset < real_c0490fdb) {
-        headingOffset += real_40c90fdb;
+    if (headingOffset < -3.1415927f) {
+        headingOffset += 6.2831855f;
     }
-    if (headingOffset > real_40490fdb) {
-        headingOffset += real_c0c90fdb;
+    if (headingOffset > 3.1415927f) {
+        headingOffset += -6.2831855f;
     }
     return headingOffset;
 }
@@ -77,10 +73,6 @@ extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3
 
 // @f4 0x1424ea060  bspathfinding/MovementUtils.cpp:174
 namespace ns_MovementUtils_ComputePitchOffsetBetweenVectors {
-extern const float real_c0490fdb;
-extern const float real_40c90fdb;
-extern const float real_40490fdb;
-extern const float real_c0c90fdb;
 
 namespace MovementUtils
 {
@@ -92,10 +84,10 @@ float ComputePitchOffsetBetweenVectors(const NiPoint3& aVectorFrom, const NiPoin
     float toPitch = atan2f(aVectorTo.z, sqrtf(aVectorTo.x * aVectorTo.x + aVectorTo.y * aVectorTo.y));
     float fromPitch = atan2f(aVectorFrom.z, sqrtf(aVectorFrom.x * aVectorFrom.x + aVectorFrom.y * aVectorFrom.y));
     float pitchOffset = toPitch - fromPitch;
-    if (pitchOffset < real_c0490fdb)
-        pitchOffset += real_40c90fdb;
-    if (pitchOffset > real_40490fdb)
-        pitchOffset += real_c0c90fdb;
+    if (pitchOffset < -3.1415927f)
+        pitchOffset += 6.2831855f;
+    if (pitchOffset > 3.1415927f)
+        pitchOffset += -6.2831855f;
     return pitchOffset;
 }
 }
@@ -129,7 +121,6 @@ struct MaxSpeeds {
 }
 
 extern const __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
-extern const float real_40000000;
 extern const float real_3f800000;
 
 // src: reasoned name for the absolute directional component
@@ -154,7 +145,7 @@ float ComputeCurrentSpeedForNormalizedDirection(
         float x = arSpeedVector.x * inverseLength;
         float y = arSpeedVector.y * inverseLength;
         float walkWeight, runWeight;
-        if (length >= real_40000000) {
+        if (length >= 2.0f) {
             walkWeight = 0.0f;
             runWeight = real_3f800000;
         } else if (!(length > real_3f800000)) {
@@ -420,7 +411,6 @@ bool SolveAcceleratedMove(float afDeceleration, float afDistance, float afTarget
 namespace ns_MovementUtils_ComputeSpeedForDistanceAndTargetSpeed {
 // src: PC_PDB_2019 0x1424eab50
 
-extern "C" const float real_40a00000;
 
 namespace MovementUtils {
 
@@ -435,7 +425,7 @@ bool ComputeSpeedForDistanceAndTargetSpeed(
     bool abValidateAcceleration)
 {
     float facc = (afCurrentSpeed > afTargetSpeed) ? -afDeceleration : afAcceleration;
-    if (abValidateAcceleration && fabsf(facc) < real_40a00000) {
+    if (abValidateAcceleration && fabsf(facc) < 5.0f) {
         return false;
     }
 

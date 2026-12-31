@@ -388,12 +388,11 @@ void* BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE(Source1425
 
 // @f4 0x142b3c5a0  bscore/bscoremath.h:47
 extern float DEG_1_MovementCorrection;
-extern float real_41700000;
 extern float DEG_15_MovementCorrection;
 
 void init_DEG_15_MovementCorrection()
 {
-	DEG_15_MovementCorrection = real_41700000 * DEG_1_MovementCorrection;
+	DEG_15_MovementCorrection = 15.0f * DEG_1_MovementCorrection;
 }
 
 // @f4 0x142b3c5c0  bscore/bscoremath.h:44

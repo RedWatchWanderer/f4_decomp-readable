@@ -360,12 +360,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EtherealizationEffect(
 
 // @f4 0x142a95e10  bscore/bscoremath.h:47
 extern float DEG_1_EtherealizationEffect;
-extern float real_41700000;
 extern float DEG_15_EtherealizationEffect;
 
 void init_DEG_15_EtherealizationEffect()
 {
-	DEG_15_EtherealizationEffect = real_41700000 * DEG_1_EtherealizationEffect;
+	DEG_15_EtherealizationEffect = 15.0f * DEG_1_EtherealizationEffect;
 }
 
 // @f4 0x142a95e30  bscore/bscoremath.h:44

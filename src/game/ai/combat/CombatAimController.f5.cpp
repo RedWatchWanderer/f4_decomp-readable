@@ -886,7 +886,7 @@ protected:
     void CalculateSuppressiveFireLocation();
 };
 
-extern const float real_ff7fffff, fCombatAimProjectileGroundMinRadius_uValue_str;
+extern const float fCombatAimProjectileGroundMinRadius_uValue_str;
 extern const float fCombatAimProjectileSuppressiveFirePullbackDistance_uValue_str, fCombatAimProjectileSuppressiveFireLastVisibleHeightMult_uValue_str;
 static inline float HeightOffset(Actor *actor) {
     float scale = fCombatAimProjectileSuppressiveFireLastVisibleHeightMult_uValue_str;
@@ -909,7 +909,7 @@ void CombatProjectileAimController::CalculateSuppressiveFireLocation() {
     CalculateFireLocation(attacker, AnticipatedLocation, AnticipatedRotation, AnticipatedAimAngles,
                           AnticipatedFireLocation);
     ACTOR_LOS_LOCATION location;
-    if (fCombatAimProjectileGroundMinRadius_uValue_str < fProjectileRadius && fBlockedTimeStamp.fTimeStamp <= real_ff7fffff)
+    if (fCombatAimProjectileGroundMinRadius_uValue_str < fProjectileRadius && fBlockedTimeStamp.fTimeStamp <= -FLT_MAX)
         location = LOS_ALTERNATE;
     else
         location = LOS_DEFAULT;

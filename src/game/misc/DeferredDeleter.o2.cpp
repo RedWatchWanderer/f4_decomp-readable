@@ -3317,12 +3317,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter()
 // @f4 0x142a9f080  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DeferredDeleter {
 extern float DEG_1_DeferredDeleter;
-extern float real_41700000;
 extern float DEG_15_DeferredDeleter;
 
 void init_DEG_15_DeferredDeleter()
 {
-	DEG_15_DeferredDeleter = real_41700000 * DEG_1_DeferredDeleter;
+	DEG_15_DeferredDeleter = 15.0f * DEG_1_DeferredDeleter;
 }
 }   // namespace ns_init_DEG_15_DeferredDeleter
 

@@ -951,7 +951,6 @@ struct AmmoStackVisitor {
     TESAmmo*& ammo;
     float& healthMult;
 };
-extern const float real_3f800000;
 bool BGSInventoryItem_ForEachStack_lambda_6d0ff646(const BGSInventoryItem*, const AmmoStackVisitor&);
 class TESObjectREFR : public TESForm {
 public:
@@ -991,7 +990,7 @@ unsigned int TESAmmo::GetInventoryAmmoTotal(TESObjectREFR& arRef, TESAmmo* apAmm
             if (pinvItem) {
                 Actor* actor = arRef.formType == 0x41 ? static_cast<Actor*>(&arRef) : nullptr;
                 BGSObjectInstance ammoInstance(apAmmo, nullptr);
-                float fammoHealthMult = real_3f800000;
+                float fammoHealthMult = 1.0f;
                 if (actor)
                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModAmmoHealthMult, actor, &ammoInstance, &fammoHealthMult);
                 AmmoStackVisitor visitor = { uitotalAmmo, apAmmo, fammoHealthMult };
@@ -1207,7 +1206,6 @@ void* TESAmmo_lambda_6d0ff646_ctor(void* rcx, void* rdx, void* r8, void* r9)
 
 // @f4 0x14030d390  shared/tesforms/objects/TESAmmo.cpp:263
 namespace ns_TESAmmo_lambda_6d0ff646_operator_call {
-extern const float real_3f800000;  // 1.0f
 
 class ExtraDataList {
 public:
@@ -1247,7 +1245,7 @@ BSContainer::ForEachResult lambda_6d0ff64618133919ea31a0498591426b::operator()(c
     ExtraDataList* pExtra = arStack.pExtra;
     float fstackHealth = pExtra->GetHealthPerc();
     if (!(fstackHealth >= 0.0f))
-        fstackHealth = real_3f800000;
+        fstackHealth = 1.0f;
     unsigned int uiValue = pObject->uiValue;
     uiTotal += (unsigned int)(((float)uiValue) * (arStack.uiCount * fstackHealth) * fMult);
     return BSContainer::kContinue;

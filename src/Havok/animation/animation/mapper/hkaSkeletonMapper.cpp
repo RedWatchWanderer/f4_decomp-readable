@@ -388,12 +388,11 @@ public:
     static bool checkTransform(hkaSkeletonMapperData::MappingType type, const hkQsTransformf& q);
 };
 
-extern "C" const float real_3a83126f;
 
 // src: PC_PDB_2019 0x1418753e0
 bool hkaSkeletonMapper::checkTransform(hkaSkeletonMapperData::MappingType, const hkQsTransformf& q)
 {
-    if (!q.getRotation().isOk(real_3a83126f))
+    if (!q.getRotation().isOk(0.001f))
         return false;
 
     if (!q.getTranslation().isOk<3>())

@@ -961,12 +961,11 @@ void VisitArrayElements(FormIDArray* items, void* aFunctor)
 // @f4 0x142a97450  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_NonActorMagicCaster {
 extern float DEG_1_NonActorMagicCaster;
-extern float real_41700000;
 extern float DEG_15_NonActorMagicCaster;
 
 void init_DEG_15_NonActorMagicCaster()
 {
-	DEG_15_NonActorMagicCaster = real_41700000 * DEG_1_NonActorMagicCaster;
+	DEG_15_NonActorMagicCaster = 15.0f * DEG_1_NonActorMagicCaster;
 }
 }   // namespace ns_init_DEG_15_NonActorMagicCaster
 

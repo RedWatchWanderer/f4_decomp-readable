@@ -1197,7 +1197,6 @@ extern uint32_t iLevelUpReminder_uValue_str;
 extern bool nsLevelUpMenu_LevelUpReminderTimer_IsActive;
 extern float nsLevelUpMenu_LevelUpReminderTimer;
 extern float nsLevelUpMenu_LevelUpReminderTimer_CountdownDuration;
-extern const float real_3a83126f;
 
 void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 {
@@ -1221,7 +1220,7 @@ void nsLevelUpMenu_OnLevelUpMessageDisplayed()
     nsLevelUpMenu::LevelUpPromptRequest* request = memory ? new (memory) nsLevelUpMenu::LevelUpPromptRequest() : 0;
     nsPromptMenu::ShowMenu(request);
     nsLevelUpMenu_LevelUpReminderTimer_IsActive = true;
-    float value = (float)iLevelUpReminder_uValue_str * real_3a83126f;
+    float value = (float)iLevelUpReminder_uValue_str * 0.001f;
     nsLevelUpMenu_LevelUpReminderTimer = value;
     nsLevelUpMenu_LevelUpReminderTimer_CountdownDuration = value;
 }

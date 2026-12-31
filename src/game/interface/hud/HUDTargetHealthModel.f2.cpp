@@ -137,7 +137,6 @@ struct lambda_0369d9403e711b80996fe54eab096c63 {
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Player* volatile pPlayer_2;
 extern const float RAD_TO_DEG_HUDTargetHealthModel;
-extern const float real_3f800000;
 
 extern Actor* GetAsActor_TESForm(void* reference);
 extern void** BSTCachedCalculation_lambda_bf069a7c_operator_call(void* source);
@@ -175,7 +174,7 @@ int lambda_0369d9403e711b80996fe54eab096c63::operator()() const
     float degrees = angle * RAD_TO_DEG_HUDTargetHealthModel;
     float rounded = static_cast<float>(static_cast<int>(degrees));
     if (rounded - degrees < 0.0f)
-        rounded = rounded + real_3f800000;
+        rounded = rounded + 1.0f;
     int heading = static_cast<int>(rounded);
     (void)delta;
 

@@ -276,7 +276,6 @@ struct hkRefPtr
     }
 };
 
-extern const float real_3c23d70a;
 extern hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern hkRefPtr spUnitBoxShapeS;
 
@@ -292,7 +291,7 @@ void LocalLoadedAreaBound::LoadedAreaBound_InitSDM()
     hknpConvexShape_BuildConfig_ctor(&shapeBuildConfig);
     shapeBuildConfig.m_buildFaces = true;
     shapeBuildConfig.m_buildMassProperties = false;
-    spUnitBoxShapeS = hknpConvexShape_createFromHalfExtents(g_vectorfConstants_3_m128_f32_0, real_3c23d70a, shapeBuildConfig);
+    spUnitBoxShapeS = hknpConvexShape_createFromHalfExtents(g_vectorfConstants_3_m128_f32_0, 0.01f, shapeBuildConfig);
 }
 }   // namespace ns_LoadedAreaBound_InitSDM
 
@@ -2532,12 +2531,11 @@ void init_LoadedAreaBound_MinExtent()
 // @f4 0x1429d98f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LoadedAreaBound {
 extern float DEG_1_LoadedAreaBound;
-extern float real_41700000;
 extern float DEG_15_LoadedAreaBound;
 
 void init_DEG_15_LoadedAreaBound()
 {
-	DEG_15_LoadedAreaBound = real_41700000 * DEG_1_LoadedAreaBound;
+	DEG_15_LoadedAreaBound = 15.0f * DEG_1_LoadedAreaBound;
 }
 }   // namespace ns_init_DEG_15_LoadedAreaBound
 

@@ -3709,12 +3709,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction()
 // @f4 0x142a73e90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PassengerInteraction {
 extern float DEG_1_PassengerInteraction;
-extern float real_41700000;
 extern float DEG_15_PassengerInteraction;
 
 void init_DEG_15_PassengerInteraction()
 {
-	DEG_15_PassengerInteraction = real_41700000 * DEG_1_PassengerInteraction;
+	DEG_15_PassengerInteraction = 15.0f * DEG_1_PassengerInteraction;
 }
 }   // namespace ns_init_DEG_15_PassengerInteraction
 

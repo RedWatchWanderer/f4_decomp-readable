@@ -180,7 +180,6 @@ bool PointInFrustum(NiPoint3 kPoint, NiCamera* pCamera, float fRadius);
 NiCamera* Main_WorldRootCamera();
 
 extern const float Workshop_fPointInFrustumRadius_uValue_str;
-extern const float real_40800000;
 extern const float DEG_180_Workshop;
 extern TESForm* WorkshopIgnoreNonRefOccupiedSnapPoint_pForm;
 
@@ -281,7 +280,7 @@ ForEachResult ChildSnapPointVisitor::operator()(const ParentPointer& arChildSnap
             SnappedReferencePointStatus kStatus;
             kStatus.eStatus = 4;
             kStatus.spPoint.pPtr = 0;
-            TESObjectREFR* pSnapped = GetSnappedReference(*rpRef, childPointWS, *rSearch.pWorld, kStatus, real_40800000);
+            TESObjectREFR* pSnapped = GetSnappedReference(*rpRef, childPointWS, *rSearch.pWorld, kStatus, 4.0f);
             bool bNotSnapped = kStatus.eStatus != 3;
             ActorValueInfo* pInfo = 0;
             if ((rpRef && WorkshopIgnoreNonRefOccupiedSnapPoint_pForm && WorkshopIgnoreNonRefOccupiedSnapPoint_pForm->cFormType == 0x62 && (pInfo = reinterpret_cast<ActorValueInfo*>(WorkshopIgnoreNonRefOccupiedSnapPoint_pForm)) != 0

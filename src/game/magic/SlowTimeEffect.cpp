@@ -165,7 +165,6 @@ extern "C" void* SlowTimeEffect_vftable_BSTEventSink;
 extern "C" void* BSTEventSink_MenuOpenCloseEvent_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern "C" float real_3f800000;
 extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* self, void* sink);
 extern "C" void VATS_SetMagicTimeSlowdown(void* self, float a, float b);
 extern "C" void ScriptEffect_dtor(void* self);
@@ -181,7 +180,7 @@ extern "C" void SlowTimeEffect_dtor(SlowTimeEffect* self)
     self->vtable = &SlowTimeEffect_vftable_ScriptEffect;
     self->vtableA8 = &SlowTimeEffect_vftable_BSTEventSink;
     BSTEventSource_MenuOpenCloseEvent_UnregisterSink(static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer) + 0x18, &self->vtableA8);
-    VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_VATS, 0.0f, real_3f800000);
+    VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_VATS, 0.0f, 1.0f);
     self->vtableA8 = &BSTEventSink_MenuOpenCloseEvent_vftable;
     ScriptEffect_dtor(self);
 }
@@ -466,7 +465,6 @@ void SlowTimeEffect_Start(SlowTimeEffect* state)
 
 // @f4 0x140c83540  game/magic/SlowTimeEffect.cpp:114
 namespace ns_SlowTimeEffect_Finish {
-extern const float real_3f800000;
 
 struct BSSoundHandle
 {
@@ -509,7 +507,7 @@ void SlowTimeEffect::Finish()
 {
     loopSound.Stop();
     loopSound.Release(true);
-    BSTSingletonSDMBase_pinstanceS_VATS->VATS_SetMagicTimeSlowdown(0.0f, real_3f800000);
+    BSTSingletonSDMBase_pinstanceS_VATS->VATS_SetMagicTimeSlowdown(0.0f, 1.0f);
     BSSoundHandle finishSound;
     BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByName(finishSound, "MAGShoutSlowTimeOut", 0.0f, 0x12, 0);
     finishSound.BSSoundHandle_Play();
@@ -755,12 +753,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect()
 // @f4 0x142a98590  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SlowTimeEffect {
 extern float DEG_1_SlowTimeEffect;
-extern float real_41700000;
 extern float DEG_15_SlowTimeEffect;
 
 void init_DEG_15_SlowTimeEffect()
 {
-	DEG_15_SlowTimeEffect = real_41700000 * DEG_1_SlowTimeEffect;
+	DEG_15_SlowTimeEffect = 15.0f * DEG_1_SlowTimeEffect;
 }
 }   // namespace ns_init_DEG_15_SlowTimeEffect
 

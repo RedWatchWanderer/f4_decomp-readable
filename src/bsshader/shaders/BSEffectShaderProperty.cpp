@@ -1393,7 +1393,6 @@ struct BSShaderProperty {
 float BSShaderProperty::GetFadeAlpha() { return *(float*)(pFadeNode + 0x1a0); }
 
 // @f4 0x1427cc000  bsshader/shaders/BSEffectShaderMaterial.h:82
-extern float real_3b808081;
 struct BSEffectShaderMaterial {
     char pad00[0xb5];
     uint8_t ucLightingInfluence;  // B5
@@ -1403,7 +1402,7 @@ struct BSEffectShaderMaterial {
 // The byte at +0xb5 as a float, scaled by the constant at 0x142c5b73c.
 float BSEffectShaderMaterial::GetLightingInfluence()
 {
-    return static_cast<float>(ucLightingInfluence) * real_3b808081;
+    return static_cast<float>(ucLightingInfluence) * 0.003921569f;
 }
 
 // @f4 0x1427cc020  bsshader/shaders/BSEffectShaderProperty.h:342

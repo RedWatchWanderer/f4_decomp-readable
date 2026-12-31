@@ -104,8 +104,6 @@ float BSTempEffectParticle::GetControllerLifetime(NiAVObject* apAVObject)
 namespace ns_BSTempEffectParticle_Init {
 extern "C" __declspec(thread) int etMemContextS;
 
-extern "C" const float real_bf800000;
-extern "C" const float real_3dcccccd;
 extern "C" const __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -210,10 +208,10 @@ void BSTempEffectParticle::Init()
         if ((uiFlags & 4) != 0)
         {
             float fcontrollerLifetime = BSTempEffectParticle_GetControllerLifetime(this, spParticleObject);
-            if (fcontrollerLifetime != real_bf800000)
+            if (fcontrollerLifetime != -1.0f)
             {
-                if (fcontrollerLifetime < real_3dcccccd)
-                    fcontrollerLifetime = real_3dcccccd;
+                if (fcontrollerLifetime < 0.1f)
+                    fcontrollerLifetime = 0.1f;
                 fLifetime = fcontrollerLifetime;
             }
         }

@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
@@ -122,7 +123,6 @@ extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_C
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hCurrentWorkshop;
 
 extern bool Workshop_bAdjustMode;
-extern const float real_ff7fffff;
 extern float Workshop_PlacementItemTranslLS;
 extern float Workshop_PlacementItemTranslLS_y;
 extern float Workshop_PlacementItemTranslLS_z;
@@ -153,7 +153,7 @@ namespace Workshop
         bool bValid = true;
         if (fLowerZ < fItemLowerZ)
         {
-            if (Workshop_kLastGroundInfo_GroundHeight > real_ff7fffff)
+            if (Workshop_kLastGroundInfo_GroundHeight > -FLT_MAX)
             {
                 if (Workshop_CurrentPlacementItemData_SinkDepth > 0.0f)
                 {

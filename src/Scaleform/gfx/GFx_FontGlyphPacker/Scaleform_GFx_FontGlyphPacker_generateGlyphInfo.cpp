@@ -193,7 +193,6 @@ public:
 
 UInt32 ComputeGeometryHash(const Render::ShapeDataInterface& sh);
 
-extern const float real_44c00000;
 
 class FontGlyphPacker
 {
@@ -332,7 +331,7 @@ void FontGlyphPacker::generateGlyphInfo(Array<GlyphInfo, 2, ArrayDefaultPolicy>*
     ptextureGlyphData->SetTextureConfig(PackTextureConfig);
     font->GetFont()->SetTextureGlyphData(ptextureGlyphData.GetPtr());
 
-    float    glyphToPix = PackTextureConfig.NominalSize / real_44c00000;
+    float    glyphToPix = PackTextureConfig.NominalSize / 1536.0f;
     unsigned i;
     unsigned n = font->GetGlyphShapeCount();
 

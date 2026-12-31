@@ -253,7 +253,6 @@ protected:
     ActorValueInfo* pActorValue;
 };
 
-extern "C" float real_bf800000;
 extern "C" void Actor_SetMaxWardPower(Actor* actor, float max);
 
 class AccumulatingValueModifierEffect : public ValueModifierEffect {
@@ -268,7 +267,7 @@ void AccumulatingValueModifierEffect::Start()
         Actor* ptargetActor = this->pTarget->GetTargetAsActor();
         if (ptargetActor) {
             if (this->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
-                float fMax = real_bf800000;
+                float fMax = -1.0f;
                 ActiveEffectList* pList = this->pTarget->GetActiveEffectList();
                 if (pList) {
                     ++pList->lockCount;
@@ -1147,12 +1146,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModif
 // @f4 0x142a94150  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AccumulatingValueModifierEffect {
 extern float DEG_1_AccumulatingValueModifierEffect;
-extern float real_41700000;
 extern float DEG_15_AccumulatingValueModifierEffect;
 
 void init_DEG_15_AccumulatingValueModifierEffect()
 {
-	DEG_15_AccumulatingValueModifierEffect = real_41700000 * DEG_1_AccumulatingValueModifierEffect;
+	DEG_15_AccumulatingValueModifierEffect = 15.0f * DEG_1_AccumulatingValueModifierEffect;
 }
 }   // namespace ns_init_DEG_15_AccumulatingValueModifierEffect
 

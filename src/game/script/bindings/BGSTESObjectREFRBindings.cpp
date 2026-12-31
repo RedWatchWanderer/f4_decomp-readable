@@ -8848,7 +8848,6 @@ struct RadioQuery {
     uint8_t field_11;
 };
 
-extern float real_3f800000;
 
 bool TESObjectREFR_GetCurrentReceiverData(void* object, RadioQuery* query);
 void GameScript_LogFormError_TESForm(void* form, const char* message, VirtualMachine* virtualMachine, unsigned int stackId, int severity);
@@ -8859,7 +8858,7 @@ bool GameScript_mem_ObjectReference_IsRadioOn(VirtualMachine* apVM, unsigned int
     RadioQuery receiverData;
     receiverData.field_00 = 0;
     receiverData.field_08 = 0.0f;
-    receiverData.field_0c = real_3f800000;
+    receiverData.field_0c = 1.0f;
     receiverData.isRadioOn = true;
     receiverData.field_11 = 0;
     if (TESObjectREFR_GetCurrentReceiverData(apSelf, &receiverData)) {

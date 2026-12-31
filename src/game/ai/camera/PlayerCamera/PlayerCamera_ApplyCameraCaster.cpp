@@ -103,8 +103,6 @@ extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;   // VATS singleton
 extern "C" float fCameraCasterSize_G_uValue_str;   // default caster reach
 extern "C" float fCameraCasterBleedOutSize_G_uValue_str;   // caster reach, first state / VATS
 extern "C" float fCameraCasterDialogueSize_G_uValue_str;   // caster reach, second state
-extern "C" float real_3c23d70a;   // divisor used when the camera x distance is zero
-extern "C" float real_3f800000;   // 1.0f
 
 
 class PlayerCamera
@@ -185,9 +183,9 @@ bool PlayerCamera::ApplyCameraCaster(const NiPoint3& arFrom, NiPoint3& arCameraP
                 arCameraPos = arCameraPos + cameraAtVec * fDot;
                 float fPercent = arFrom.x - arCameraPos.x;
                 if (fCameraDistX == 0.0f)
-                    fCameraDistX = real_3c23d70a;
+                    fCameraDistX = 0.01f;
                 fPercent /= fCameraDistX;
-                fCollisionDistPercent = fPercent > real_3f800000 ? real_3f800000 : (fPercent < 0.0f ? 0.0f : fPercent);
+                fCollisionDistPercent = fPercent > 1.0f ? 1.0f : (fPercent < 0.0f ? 0.0f : fPercent);
             }
         }
     }

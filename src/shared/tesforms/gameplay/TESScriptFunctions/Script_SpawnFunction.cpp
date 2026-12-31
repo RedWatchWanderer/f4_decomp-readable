@@ -201,7 +201,6 @@ namespace ScriptUtil
 void Script_PutNumericIDInFloat(const unsigned int& iid, float& afReturnValue); // Script::PutNumericIDInFloat
 
 extern Actor* pPlayer_2;
-extern float real_3f800000;
 
 bool Script::SpawnFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) // src: PC_PDB_2019 0x1404f7010
 {
@@ -242,7 +241,7 @@ bool Script::SpawnFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
         rot.FromEulerAnglesXYZ(0.0f, 0.0f, angle.z);
         angle = rot * angle;
     }
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(ScriptUtil::PlaceAtMeFunctionBase(pPlayer_2, pitem, static_cast<unsigned int>(icount), origin, angle, real_3f800000, iforcepersist != 0, false));
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(ScriptUtil::PlaceAtMeFunctionBase(pPlayer_2, pitem, static_cast<unsigned int>(icount), origin, angle, 1.0f, iforcepersist != 0, false));
     if (spplacedref)
     {
         unsigned int iid = spplacedref->GetFormID();

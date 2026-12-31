@@ -8728,22 +8728,19 @@ void* jReadTypeToString(int32_t index)
 
 // @f4 0x1426e0f30
 namespace ns_jRead_atof {
-extern double real_3ff0000000000000;
-extern double real_bff0000000000000;
-extern double real_4024000000000000;
 
 const char* jRead_atof(const char* text, double* result)
 {
-    double sign = real_3ff0000000000000;
+    double sign = 1.0;
     int8_t ch = static_cast<int8_t>(text[0]);
     if (static_cast<uint8_t>(ch) == '-') {
-        sign = real_bff0000000000000;
+        sign = -1.0;
         ++text;
     } else if (static_cast<uint8_t>(ch) == '+') {
         ++text;
     }
 
-    const double base = real_4024000000000000;
+    const double base = 10.0;
     double value = 0.0;
 
     ch = static_cast<int8_t>(text[0]);

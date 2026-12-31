@@ -11,7 +11,6 @@
 // @f4 0x141c2b8c0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:147
 namespace ns_BSBlendTreadTransfInterpolator_StoreSingleValue {
 extern const float NiBlendInterpolator_INVALID_TIME;
-extern const float real_ff7fffff;
 class NiQuatTransform {
 public:
     NiPoint3 m_kTranslate;
@@ -47,7 +46,7 @@ bool BSBlendTreadTransfInterpolator::StoreSingleValue(float fTime, NiObjectNET* 
         fCurrLerp += SingleInterpolator()->GetLerpDelta();
         if (fCurrLerp > 1.0f) fCurrLerp -= 1.0f;
         else if (fCurrLerp < 0.0f) fCurrLerp += 1.0f;
-        if (real_ff7fffff != kValue.m_kRotate.x) {
+        if (-FLT_MAX != kValue.m_kRotate.x) {
             NiQuaternion q = kValue.m_kRotate;
             float inv = 1.0f / sqrtf(q.w*q.w + q.x*q.x + q.y*q.y + q.z*q.z);
             q.w *= inv; q.x *= inv; q.y *= inv; q.z *= inv;
@@ -176,14 +175,12 @@ bool BSBlendTreadTransfInterpolator::BlendValues(float fTime, NiObjectNET *pkInt
 #pragma pop_macro("VF")
 
 // @f4 0x142af1060  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator;
 
 void init_ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -192,16 +189,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator()
 }
 
 // @f4 0x142af1080  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_BSBlendTreadTransfInterpolator;
 
 void init_ISQRT_FACTOR_BSBlendTreadTransfInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

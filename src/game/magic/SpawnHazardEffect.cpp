@@ -786,12 +786,11 @@ void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 // @f4 0x142aa3c10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SpawnHazardEffect {
 extern float DEG_1_SpawnHazardEffect;
-extern float real_41700000;
 extern float DEG_15_SpawnHazardEffect;
 
 void init_DEG_15_SpawnHazardEffect()
 {
-	DEG_15_SpawnHazardEffect = real_41700000 * DEG_1_SpawnHazardEffect;
+	DEG_15_SpawnHazardEffect = 15.0f * DEG_1_SpawnHazardEffect;
 }
 }   // namespace ns_init_DEG_15_SpawnHazardEffect
 

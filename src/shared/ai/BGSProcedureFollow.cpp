@@ -4219,12 +4219,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFol
 
 // @f4 0x142a5b100  bscore/bscoremath.h:47
 extern float DEG_1_BGSProcedureFollow;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureFollow;
 
 void init_DEG_15_BGSProcedureFollow()
 {
-	DEG_15_BGSProcedureFollow = real_41700000 * DEG_1_BGSProcedureFollow;
+	DEG_15_BGSProcedureFollow = 15.0f * DEG_1_BGSProcedureFollow;
 }
 
 // @f4 0x142a5b120  bscore/bscoremath.h:44
@@ -4241,12 +4240,11 @@ void init_DEG_1_BGSProcedureFollow()
 // @f4 0x142a5b140  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BGSProcedureFollow {
 extern float DEG_1_BGSProcedureFollow;
-extern float real_42340000;
 extern float DEG_45_BGSProcedureFollow;
 
 void init_DEG_45_BGSProcedureFollow()
 {
-	DEG_45_BGSProcedureFollow = real_42340000 * DEG_1_BGSProcedureFollow;
+	DEG_45_BGSProcedureFollow = 45.0f * DEG_1_BGSProcedureFollow;
 }
 }   // namespace ns_init_DEG_45_BGSProcedureFollow
 

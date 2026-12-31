@@ -21,7 +21,6 @@
 
 // @f4 0x140dfe680  game/ai/Actor_Combat.cpp:3190
 namespace ns_Actor_GetDamagePerSecond {
-extern const float real_ff7fffff;
 
 struct CachedValue {
     float ActorKnowledge_CalculateDamagePerSecond();
@@ -45,7 +44,7 @@ float Actor::GetDamagePerSecond(ValueSource* apTarget)
         CachedValue* pactorKnowledge = Actor_CreateActorKnowledge(apTarget);
         if (pactorKnowledge) {
             value = pactorKnowledge->GetValue();
-            if (value == real_ff7fffff) {
+            if (value == -FLT_MAX) {
                 value = pactorKnowledge->ActorKnowledge_CalculateDamagePerSecond();
             }
         } else {
@@ -92,7 +91,6 @@ public:
     Curve curve;      // 0x58
 };
 
-extern float real_ff7fffff;
 Source* BSTSingletonImplicit_ActorValue_QInstance();
 float ActorKnowledge_CalculateDamagePerSecond(Item* item);
 
@@ -105,7 +103,7 @@ float Actor::Actor_CalculateCombatStrength(Actor* apTarget)
         if (item)
         {
             base = item->value;
-            if (base == real_ff7fffff)
+            if (base == -FLT_MAX)
                 base = ActorKnowledge_CalculateDamagePerSecond(item);
         }
         else

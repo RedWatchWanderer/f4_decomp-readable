@@ -566,9 +566,7 @@ bool TESObjectREFR_IsMarker(const TESObjectREFR* apThis);
 TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR* apThis, BGSKeyword* apKeyword);
 ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR* apThis, ObjectRefHandle* apOut);
 
-extern const float real_43fa0000;
 extern const float fBS2HkScaleSC_Workshop;
-extern const float real_3dcccccd;
 extern float Workshop_UpdateForegroundReference_fcastLen_FindMagnetismRefrenceAlongLook;
 extern unsigned int Workshop_UpdateForegroundReference_local_static_guard_FindMagnetismRefrenceAlongLook;
 extern COL_LAYER Workshop_UpdateForegroundReference_enavCutLayer_FindMagnetismRefrenceAlongLook;
@@ -592,7 +590,7 @@ namespace Workshop
 
         __forceinline float QCastDistance() const
         {
-            return real_43fa0000;
+            return 500.0f;
         }
     };
 
@@ -636,7 +634,7 @@ namespace Workshop
         unsigned char shapeBuffer[256];
         hknpSphereShape* pSphere = hknpSphereShape::createInPlace(
             hkVector4f::getConstant<HK_QUADREAL_0>(),
-            real_3dcccccd,
+            0.1f,
             shapeBuffer,
             sizeof(shapeBuffer));
 

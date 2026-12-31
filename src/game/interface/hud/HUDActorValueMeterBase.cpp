@@ -777,12 +777,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase
 
 // @f4 0x142a78370  bscore/bscoremath.h:47
 extern float DEG_1_HUDActorValueMeterBase;
-extern float real_41700000;
 extern float DEG_15_HUDActorValueMeterBase;
 
 void init_DEG_15_HUDActorValueMeterBase()
 {
-	DEG_15_HUDActorValueMeterBase = real_41700000 * DEG_1_HUDActorValueMeterBase;
+	DEG_15_HUDActorValueMeterBase = 15.0f * DEG_1_HUDActorValueMeterBase;
 }
 
 // @f4 0x142a78390  bscore/bscoremath.h:44

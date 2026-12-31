@@ -118,7 +118,6 @@ void hkbDockingGenerator::getChildren(int flags, ChildrenInfo& childrenInfo) {
 }   // namespace ns_hkbDockingGenerator_getChildren
 
 // @f4 0x141ecfbc0  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:118
-extern float real_3a83126f;
 extern const char str_The_model_space_offset_position_is_inval[];
 extern const char str_The_model_space_offset_rotation_is_inval[];
 extern const char str_There_needs_to_be_a_child_generator[];
@@ -161,7 +160,7 @@ bool hkbDockingGenerator_isValid(GeneratorData* data, void* unused, void* contex
         return false;
     }
 
-    if (!hkQuaternionf_isOk(data->rotation, real_3a83126f)) {
+    if (!hkQuaternionf_isOk(data->rotation, 0.001f)) {
         hkStringPtr_operator_assign_char(context, str_The_model_space_offset_rotation_is_inval);
         return false;
     }

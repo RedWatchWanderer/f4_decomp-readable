@@ -557,12 +557,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions()
 // @f4 0x142a74920  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_VATSEmotions {
 extern float DEG_1_VATSEmotions;
-extern float real_41700000;
 extern float DEG_15_VATSEmotions;
 
 void init_DEG_15_VATSEmotions()
 {
-	DEG_15_VATSEmotions = real_41700000 * DEG_1_VATSEmotions;
+	DEG_15_VATSEmotions = 15.0f * DEG_1_VATSEmotions;
 }
 }   // namespace ns_init_DEG_15_VATSEmotions
 

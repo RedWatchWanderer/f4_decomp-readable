@@ -1,4 +1,5 @@
 // Functions of shared/formulas/AiFormulas in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "Setting.h"
 #include "TESForm.h"
@@ -11,16 +12,15 @@
 
 // @f4 0x14065c080  shared/formulas/AiFormulas.cpp:806
 extern "C" float BSRandom_Float(float, float);
-extern "C" float real_41c00000;
 
 extern "C" float AiFormulas_RandomHour(float afMin, float afMax)
 {
     if (afMin > afMax) {
-        afMax += real_41c00000;
+        afMax += 24.0f;
     }
     float fhour = BSRandom_Float(afMin, afMax);
     float orig = fhour;
-    float fadjustedHour = fhour - real_41c00000;
+    float fadjustedHour = fhour - 24.0f;
     if (fadjustedHour < 0.0f) {
         fadjustedHour = orig;
     }
@@ -296,9 +296,7 @@ void AiFormulas::CalculateDetectionFormula(
 // @f4 0x14065ca10  shared/formulas/AiFormulas.cpp:1204
 namespace ns_AiFormulas_CalculateDetectionRange {
 extern float fSneakVisualBaseValue_uValue_str;
-extern float real_3f800000;
 extern float fSneakDistanceAttenuationExponent_uValue_str;
-extern float real_ff7fffff;
 
 struct DetectionFormulaData {
     uint32_t eLOSLocation;
@@ -337,7 +335,7 @@ float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& arDetection
         if (fdesiredOffset > 0.0f) {
             float maxValue = arDetectionData.fVisualDetectionDistance;
             float ratio = fdesiredOffset / ((rangeEnd - threshold) + rangeStart);
-            float exponent = real_3f800000 / fSneakDistanceAttenuationExponent_uValue_str;
+            float exponent = 1.0f / fSneakDistanceAttenuationExponent_uValue_str;
             float scaled = (float)powf(ratio, exponent);
             float fresult = maxValue - (scaled * (maxValue - arDetectionData.fTargetDistance));
             if (fresult < maxValue) {
@@ -347,16 +345,14 @@ float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& arDetection
         }
         return arDetectionData.fVisualDetectionDistance;
     }
-    return real_ff7fffff;
+    return -FLT_MAX;
 }
 }   // namespace ns_AiFormulas_CalculateDetectionRange
 
 // @f4 0x14065cac0  shared/formulas/AiFormulas.cpp:1232
 namespace ns_AiFormulas_CalculateSoundDetectionRange {
 extern float fSneakSoundBaseValue_uValue_str;
-extern float real_3f800000;
 extern float fSneakDistanceAttenuationExponent_uValue_str;
-extern float real_ff7fffff;
 
 extern "C" float powf(float x, float y);
 
@@ -387,7 +383,7 @@ float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDet
         if (fdesiredOffset > 0.0f)
         {
             float fbaseOffset = soundLevel - threshold;
-            float exponent = real_3f800000 / fSneakDistanceAttenuationExponent_uValue_str;
+            float exponent = 1.0f / fSneakDistanceAttenuationExponent_uValue_str;
             float base = arDetectionData.fSoundDetectionDistance;
             float ratio = fdesiredOffset / fbaseOffset;
             float factor = powf(ratio, exponent);
@@ -403,7 +399,7 @@ float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDet
         return arDetectionData.fSoundDetectionDistance;
     }
 
-    return real_ff7fffff;
+    return -FLT_MAX;
 }
 }   // namespace ns_AiFormulas_CalculateSoundDetectionRange
 

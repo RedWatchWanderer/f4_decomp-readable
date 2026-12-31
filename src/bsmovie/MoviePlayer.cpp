@@ -378,7 +378,6 @@ uint32_t Movie_GetPreloadSizeLimit()
 namespace ns_Movie_ProcessEvent {
 extern "C" __declspec(dllimport) void __stdcall BinkSetVolume(void* bink, uint32_t track, int32_t volume);
 
-extern const float real_47000000; // volume scale
 
 float BSAudioUtil_AudioVolumeToSlider(float volume);
 
@@ -397,7 +396,7 @@ struct Movie
 // Sets the movie's track volume from a 0..1 value.
 int Movie::Movie_ProcessEvent(const float* arEvt)
 {
-    BinkSetVolume(bink, track, (int32_t)(BSAudioUtil_AudioVolumeToSlider(*arEvt) * real_47000000));
+    BinkSetVolume(bink, track, (int32_t)(BSAudioUtil_AudioVolumeToSlider(*arEvt) * 32768.0f));
     return Continue;
 }
 }   // namespace ns_Movie_ProcessEvent
@@ -440,7 +439,6 @@ void Movie::Movie_SetupAudioHandler(uint32_t aTrackID)
 namespace ns_Movie_SetSoundVolume {
 extern "C" __declspec(dllimport) void __stdcall BinkSetVolume(void* bink, unsigned long trackID, long volume);
 
-extern float real_47000000; // the Bink volume scale (32768)
 
 float BSAudioUtil_AudioVolumeToSlider(float volume); // the curved volume
 
@@ -459,7 +457,7 @@ struct Movie
 // Sets the movie's sound track volume.
 void Movie::Movie_SetSoundVolume(float aVolume)
 {
-    BinkSetVolume(pBink, PreferredAudioTrack, (long)(BSAudioUtil_AudioVolumeToSlider(aVolume) * real_47000000));
+    BinkSetVolume(pBink, PreferredAudioTrack, (long)(BSAudioUtil_AudioVolumeToSlider(aVolume) * 32768.0f));
 }
 }   // namespace ns_Movie_SetSoundVolume
 

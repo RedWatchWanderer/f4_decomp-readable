@@ -210,14 +210,12 @@ void UpdateCameraState(GraphicsState* state, CameraState& arCameraStateData, con
 }
 
 // @f4 0x142af67e0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSGraphicsState;
 
 void init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsState()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;

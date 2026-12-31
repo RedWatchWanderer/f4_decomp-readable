@@ -3708,70 +3708,64 @@ void bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset(OwnerSlot58A* self)
 // @f4 0x142b42d30  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_41200000;
 extern float DEG_10_BSCreationClubManager;
 
 void init_DEG_10_BSCreationClubManager()
 {
-	DEG_10_BSCreationClubManager = real_41200000 * DEG_1_BSCreationClubManager;
+	DEG_10_BSCreationClubManager = 10.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_10_BSCreationClubManager
 
 // @f4 0x142b42d50  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_42f00000;
 extern float DEG_120_BSCreationClubManager;
 
 void init_DEG_120_BSCreationClubManager()
 {
-	DEG_120_BSCreationClubManager = real_42f00000 * DEG_1_BSCreationClubManager;
+	DEG_120_BSCreationClubManager = 120.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_120_BSCreationClubManager
 
 // @f4 0x142b42d70  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_43070000;
 extern float DEG_135_BSCreationClubManager;
 
 void init_DEG_135_BSCreationClubManager()
 {
-	DEG_135_BSCreationClubManager = real_43070000 * DEG_1_BSCreationClubManager;
+	DEG_135_BSCreationClubManager = 135.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_135_BSCreationClubManager
 
 // @f4 0x142b42d90  bscore/bscoremath.h:55
 namespace ns_init_DEG_150_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_43160000;
 extern float DEG_150_BSCreationClubManager;
 
 void init_DEG_150_BSCreationClubManager()
 {
-	DEG_150_BSCreationClubManager = real_43160000 * DEG_1_BSCreationClubManager;
+	DEG_150_BSCreationClubManager = 150.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_150_BSCreationClubManager
 
 // @f4 0x142b42db0  bscore/bscoremath.h:47
 extern float DEG_1_BSCreationClubManager;
-extern float real_41700000;
 extern float DEG_15_BSCreationClubManager;
 
 void init_DEG_15_BSCreationClubManager()
 {
-	DEG_15_BSCreationClubManager = real_41700000 * DEG_1_BSCreationClubManager;
+	DEG_15_BSCreationClubManager = 15.0f * DEG_1_BSCreationClubManager;
 }
 
 // @f4 0x142b42dd0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_43340000;
 extern float DEG_180_BSCreationClubManager;
 
 void init_DEG_180_BSCreationClubManager()
 {
-	DEG_180_BSCreationClubManager = real_43340000 * DEG_1_BSCreationClubManager;
+	DEG_180_BSCreationClubManager = 180.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_180_BSCreationClubManager
 
@@ -3801,60 +3795,55 @@ void init_DEG_270_BSCreationClubManager()
 // @f4 0x142b42e30  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_41f00000;
 extern float DEG_30_BSCreationClubManager;
 
 void init_DEG_30_BSCreationClubManager()
 {
-	DEG_30_BSCreationClubManager = real_41f00000 * DEG_1_BSCreationClubManager;
+	DEG_30_BSCreationClubManager = 30.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_30_BSCreationClubManager
 
 // @f4 0x142b42e50  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_43b40000;
 extern float DEG_360_BSCreationClubManager;
 
 void init_DEG_360_BSCreationClubManager()
 {
-	DEG_360_BSCreationClubManager = real_43b40000 * DEG_1_BSCreationClubManager;
+	DEG_360_BSCreationClubManager = 360.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_360_BSCreationClubManager
 
 // @f4 0x142b42e70  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_42340000;
 extern float DEG_45_BSCreationClubManager;
 
 void init_DEG_45_BSCreationClubManager()
 {
-	DEG_45_BSCreationClubManager = real_42340000 * DEG_1_BSCreationClubManager;
+	DEG_45_BSCreationClubManager = 45.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_45_BSCreationClubManager
 
 // @f4 0x142b42e90  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_40a00000;
 extern float DEG_5_BSCreationClubManager;
 
 void init_DEG_5_BSCreationClubManager()
 {
-	DEG_5_BSCreationClubManager = real_40a00000 * DEG_1_BSCreationClubManager;
+	DEG_5_BSCreationClubManager = 5.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_5_BSCreationClubManager
 
 // @f4 0x142b42eb0  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_42700000;
 extern float DEG_60_BSCreationClubManager;
 
 void init_DEG_60_BSCreationClubManager()
 {
-	DEG_60_BSCreationClubManager = real_42700000 * DEG_1_BSCreationClubManager;
+	DEG_60_BSCreationClubManager = 60.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_60_BSCreationClubManager
 
@@ -3873,12 +3862,11 @@ void init_DEG_75_BSCreationClubManager()
 // @f4 0x142b42ef0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
-extern float real_42b40000;
 extern float DEG_90_BSCreationClubManager;
 
 void init_DEG_90_BSCreationClubManager()
 {
-	DEG_90_BSCreationClubManager = real_42b40000 * DEG_1_BSCreationClubManager;
+	DEG_90_BSCreationClubManager = 90.0f * DEG_1_BSCreationClubManager;
 }
 }   // namespace ns_init_DEG_90_BSCreationClubManager
 

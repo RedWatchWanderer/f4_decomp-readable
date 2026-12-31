@@ -1045,7 +1045,6 @@ inline PlayerCharacter* PlayerCharacter::GetSingleton() { return pPlayer_2; }
 extern TES* tes_2;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern const float real_3f800000;
 
 inline ActorHandle Actor::GetHandle() {
     if ((m_uiRefCount & 0x3ff) == 0)
@@ -1111,7 +1110,7 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
         if (ppack && ppack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_ESCORT_ACTOR &&
             pCurrentProcess->GetTarget().get() == PlayerCharacter::GetSingleton()) {
             GetCurrentActorMover();
-            StopMoving(real_3f800000);
+            StopMoving(1.0f);
         }
     }
 

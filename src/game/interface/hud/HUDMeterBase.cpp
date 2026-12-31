@@ -231,12 +231,11 @@ HUDMeter* HUDMeter_ctor(HUDMeter* apThis)
 }
 
 // @f4 0x140a4e6f0  game/interface/hud/HUDMeterBase.cpp:130
-extern float real_42c80000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
 float HUDMeter_CalculatePercent()
 {
-    return real_42c80000;
+    return 100.0f;
 }
 
 // @f4 0x140a4e700  game/interface/hud/HUDMeterBase.cpp:135

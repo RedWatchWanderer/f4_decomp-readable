@@ -254,7 +254,6 @@ extern bool BSGraphics_gState_bLetterbox;
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
-extern const float real_3f800000;
 
 int ImageSpaceTexture_GetRenderTarget(ImageSpaceEffect::EffectInput* input);
 
@@ -266,7 +265,7 @@ void BSImagespaceShader::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* a
     const bool backBuffer = ImageSpaceTexture_GetRenderTarget(renderTargets.elements[0]) == 0;
     bool clearColor = pCurrentParam->useClearColor;
     if (backBuffer && BSGraphics_gState_bLetterbox) {
-        const float alpha = real_3f800000;
+        const float alpha = 1.0f;
         clearColor = true;
         BSGraphics_gRenderer.SetClearColor(0.0f, 0.0f, 0.0f, alpha);
     } else if (clearColor) {

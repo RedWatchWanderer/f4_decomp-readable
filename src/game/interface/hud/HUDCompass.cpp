@@ -249,7 +249,6 @@ struct HUDCompass {
     void* part;  // f8
 };
 
-extern float real_3f800000;  // the value passed
 
 void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* part, uint32_t mode, float value);  // sets the part
 void HUDCompassBase_SetColor(HUDCompass* record);  // the follow-up
@@ -257,7 +256,7 @@ void HUDCompassBase_SetColor(HUDCompass* record);  // the follow-up
 // src: reasoned name. Sets the part at +0xf8 (mode 2, real_3f800000), then runs 0x140a1bd20.
 void HUDCompass_SetColor(HUDCompass* record)
 {
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&record->part, 2, real_3f800000);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&record->part, 2, 1.0f);
     HUDCompassBase_SetColor(record);
 }
 }   // namespace ns_HUDCompass_SetColor
@@ -4213,12 +4212,11 @@ QueuePositionA80 ChunkedQueueA80Reader::BSTObjectArena_HUDMarkerData_BSTObjectAr
 // @f4 0x142a787e0  game/interface/hud/HUDCompass.cpp:32
 namespace ns_init_HUDCompassBase_CompassViewAngle_SC {
 extern float DEG_1_HUDCompass;
-extern float real_42480000;
 extern float HUDCompassBase_CompassViewAngle_SC;
 
 void init_HUDCompassBase_CompassViewAngle_SC()
 {
-	HUDCompassBase_CompassViewAngle_SC = real_42480000 * DEG_1_HUDCompass;
+	HUDCompassBase_CompassViewAngle_SC = 50.0f * DEG_1_HUDCompass;
 }
 }   // namespace ns_init_HUDCompassBase_CompassViewAngle_SC
 
@@ -4321,24 +4319,22 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompass()
 // @f4 0x142a788e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDCompass {
 extern float DEG_1_HUDCompass;
-extern float real_41700000;
 extern float DEG_15_HUDCompass;
 
 void init_DEG_15_HUDCompass()
 {
-	DEG_15_HUDCompass = real_41700000 * DEG_1_HUDCompass;
+	DEG_15_HUDCompass = 15.0f * DEG_1_HUDCompass;
 }
 }   // namespace ns_init_DEG_15_HUDCompass
 
 // @f4 0x142a78900  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_HUDCompass {
 extern float DEG_1_HUDCompass;
-extern float real_43340000;
 extern float DEG_180_HUDCompass;
 
 void init_DEG_180_HUDCompass()
 {
-	DEG_180_HUDCompass = real_43340000 * DEG_1_HUDCompass;
+	DEG_180_HUDCompass = 180.0f * DEG_1_HUDCompass;
 }
 }   // namespace ns_init_DEG_180_HUDCompass
 
@@ -4354,24 +4350,22 @@ void init_DEG_1_HUDCompass()
 // @f4 0x142a78940  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_HUDCompass {
 extern float DEG_1_HUDCompass;
-extern float real_43870000;
 extern float DEG_270_HUDCompass;
 
 void init_DEG_270_HUDCompass()
 {
-	DEG_270_HUDCompass = real_43870000 * DEG_1_HUDCompass;
+	DEG_270_HUDCompass = 270.0f * DEG_1_HUDCompass;
 }
 }   // namespace ns_init_DEG_270_HUDCompass
 
 // @f4 0x142a78960  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_HUDCompass {
 extern float DEG_1_HUDCompass;
-extern float real_42b40000;
 extern float DEG_90_HUDCompass;
 
 void init_DEG_90_HUDCompass()
 {
-	DEG_90_HUDCompass = real_42b40000 * DEG_1_HUDCompass;
+	DEG_90_HUDCompass = 90.0f * DEG_1_HUDCompass;
 }
 }   // namespace ns_init_DEG_90_HUDCompass
 

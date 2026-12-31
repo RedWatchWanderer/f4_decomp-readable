@@ -1654,7 +1654,7 @@ struct hknpCsContactJacInjector {
   hknpStreamContactSolverTypes::BuildConfig m_buildConfig;
   hknpStreamContactSolverTypes::BuildState m_buildState;
 };
-extern const float StreamContactSolver_kLinearRhs_ExpRecoveryVel, StreamContactSolver_kLinearRhs_LinRecoveryVel, real_437f0000;
+extern const float StreamContactSolver_kLinearRhs_ExpRecoveryVel, StreamContactSolver_kLinearRhs_LinRecoveryVel;
 class hknpStreamContactSolver {
 public:
   static void buildJacobian(const hknpSolverInfo &, const hknpManifold *,
@@ -1757,7 +1757,7 @@ void hknpStreamContactSolver::injectJacobian(
     float fraction = hkMath::min2(a->m_fractionOfClippedImpulseToApply,
                                   a->m_fractionOfClippedImpulseToApply);
     unsigned char quantized =
-        static_cast<unsigned char>(fraction * real_437f0000);
+        static_cast<unsigned char>(fraction * 255.0f);
     hknpCollisionFlags flags = {0};
     buildJacobianCacheless(*manifold, solverInfo, tc->m_modifierManager,
                            friction, maxImpulse, float(quantized), flags, 0,

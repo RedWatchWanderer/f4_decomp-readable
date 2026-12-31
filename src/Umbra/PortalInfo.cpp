@@ -33,8 +33,6 @@ void* Umbra_PortalInfo_operator_assign(void* dst, const void* src)
 }
 
 // @f4 0x1428ad130
-extern const float real_7f7fffff;
-extern const float real_ff7fffff;
 
 namespace Umbra {
 class Vector3 {
@@ -104,8 +102,8 @@ class PortalInfo {
 void PortalInfo::getAABB(Vector3 &minimum, Vector3 &maximum) const {
     const PortalGeometry *geometry = geometryFor(m_mem);
     if (geometry->userPortal) {
-        PortalBounds bounds = {Vector3(real_7f7fffff, real_7f7fffff, real_7f7fffff),
-                               Vector3(real_ff7fffff, real_ff7fffff, real_ff7fffff)};
+        PortalBounds bounds = {Vector3(FLT_MAX, FLT_MAX, FLT_MAX),
+                               Vector3(-FLT_MAX, -FLT_MAX, -FLT_MAX)};
         const int count = geometry->numVertices;
         const VertexOffset offset = geometry->tome->gateVertices;
         for (int i = 0; i < count; ++i) {

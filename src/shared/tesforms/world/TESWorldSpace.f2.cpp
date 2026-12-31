@@ -174,7 +174,6 @@ void TESWorldSpace::GetMaximumCellCoord(int32_t* arOutCellX, int32_t* arOutCellY
 }   // namespace ns_TESWorldSpace_GetMaximumCellCoord
 
 // @f4 0x140493650  shared/tesforms/world/TESWorldSpace.cpp:2638
-extern "C" float real_bf800000;
 
 struct TESWorldSpace_GetHideMapMarkers_Struct {
     uint8_t unk000[0x1bc];
@@ -192,7 +191,7 @@ extern "C" bool TESWorldSpace_GetHideMapMarkers(TESWorldSpace_GetHideMapMarkers_
         goto fail;
     if (self->unk1c8 != 0.0f)
         goto fail;
-    if (self->unk1bc != real_bf800000)
+    if (self->unk1bc != -1.0f)
         goto fail;
     return true;
 fail:
@@ -212,8 +211,6 @@ struct WORLD_MAP_OFFSET_DATA {
 	float fOffsetZ;
 };
 
-extern const float real_3f800000;
-extern const float real_3f000000;
 
 class TESWorldSpace {
 public:
@@ -236,20 +233,20 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 	}
 
 	float fScale = WorldMapOffsetData.fMapScale;
-	if (fScale != real_3f800000 && fScale != 0.0f) {
+	if (fScale != 1.0f && fScale != 0.0f) {
 		NiPoint3 kCenter;
 		kCenter.x = MinimumCoords.x + MaximumCoords.x;
 		kCenter.y = MinimumCoords.y + MaximumCoords.y;
 		kCenter.z = 0.0f;
-		kCenter.x *= real_3f000000;
-		kCenter.y *= real_3f000000;
+		kCenter.x *= 0.5f;
+		kCenter.y *= 0.5f;
 
 		NiPoint3 diff;
 		diff.x = aMapCoord.x - kCenter.x;
 		diff.y = aMapCoord.y - kCenter.y;
 		diff.z = aMapCoord.z - kCenter.z;
 
-		float fFactor = abInverse ? (real_3f800000 / fScale) : fScale;
+		float fFactor = abInverse ? (1.0f / fScale) : fScale;
 		diff.x *= fFactor;
 		diff.y *= fFactor;
 		diff.z *= fFactor;

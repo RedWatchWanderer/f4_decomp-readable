@@ -2801,7 +2801,6 @@ void Scaleform_Render_Text_TextFormat_SetFontName_wchar_t(uint64_t self,uint64_t
 
 // @f4 0x142271840  Scaleform/render/text/Text_Core.h:282
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontSize {
-extern float real_454ccccd;
 extern float real_41a00000;
 
 struct TextFormat
@@ -2815,7 +2814,7 @@ struct TextFormat
 
 void TextFormat::SetFontSize(float fontSize)
 {
-    if (real_454ccccd > fontSize)
+    if (3276.8f > fontSize)
     {
         fontSize = fontSize * real_41a00000;
         flags4a |= 8;

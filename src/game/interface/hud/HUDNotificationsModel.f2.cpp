@@ -172,13 +172,12 @@ extern SettingT<INISettingCollection> uDelayBetweenLastObjectiveAndQuestComplete
 extern SettingT<INISettingCollection> uNotificationSyncedXPStartDelayMS;
 extern SettingT<INISettingCollection> uQuestVignetteDisplayTime_Max;
 extern SettingT<INISettingCollection> uQuestVignetteDisplayTime_Min;
-extern const float real_3a83126f;
 extern float appTimer_fRealTimeDelta;
 
 inline void ManualCountdownTimer::Start(unsigned int milliseconds)
 {
     running = true;
-    remaining = static_cast<float>(milliseconds) * real_3a83126f;
+    remaining = static_cast<float>(milliseconds) * 0.001f;
     duration = remaining;
 }
 

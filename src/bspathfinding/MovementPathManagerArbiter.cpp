@@ -3662,12 +3662,11 @@ void InitializeIMovementSetGoalFixedString()
 // @f4 0x142b3a8b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPathManagerArbiter {
 extern float DEG_1_MovementPathManagerArbiter;
-extern float real_41700000;
 extern float DEG_15_MovementPathManagerArbiter;
 
 void init_DEG_15_MovementPathManagerArbiter()
 {
-	DEG_15_MovementPathManagerArbiter = real_41700000 * DEG_1_MovementPathManagerArbiter;
+	DEG_15_MovementPathManagerArbiter = 15.0f * DEG_1_MovementPathManagerArbiter;
 }
 }   // namespace ns_init_DEG_15_MovementPathManagerArbiter
 

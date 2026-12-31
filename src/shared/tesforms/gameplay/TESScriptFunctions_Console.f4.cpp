@@ -1305,7 +1305,6 @@ extern const char str_Furniture_Tester_cannot_use_s_08x_becaus[];
 extern const char str_The_NPC_s_08x_was_created_as_a_ref_s_08x[];
 extern const char str_Please_select_or_PRID_the_furniture_ref[];
 extern const char str_PlaceFurnitureTest_the_parameter_s_08x_s[];
-extern float real_3f800000;
 
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER *arg0, const char *arg1,
                           unsigned &arg2, TESObjectREFR *arg3,
@@ -1352,7 +1351,7 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
     if (sptarget.ptr) {
       if (sptarget.ptr->IsFurniture()) {
         ReferencePointer spplacedref(
-            ScriptUtil_PlaceAtMeFunctionBase_int(pPlayer_2, pitem, 1, 0, 0, real_3f800000, false));
+            ScriptUtil_PlaceAtMeFunctionBase_int(pPlayer_2, pitem, 1, 0, 0, 1.0f, false));
         if (spplacedref.ptr) {
           Actor *actor = spplacedref.ptr->formType == 0x41
                              ? static_cast<Actor *>(spplacedref.ptr)

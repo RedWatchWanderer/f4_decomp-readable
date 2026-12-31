@@ -20,25 +20,23 @@ bool ContainerItemExtra_Compare(SEA90* x, SEA90* apCompare)
 
 // @f4 0x14007eaf0  shared/extradata/ContainerItemExtra.cpp:192
 namespace ns_ContainerItemExtra_IsDefault {
-extern "C" float real_3f800000;
     struct ContainerItemExtra { void* p; char pad[8]; float f;
     bool IsDefault();
 };
 
 bool ContainerItemExtra::IsDefault()
 {
-    return p == 0 && f == real_3f800000;
+    return p == 0 && f == 1.0f;
 }
 }   // namespace ns_ContainerItemExtra_IsDefault
 
 // @f4 0x14007eb10  shared/extradata/ContainerItemExtra.cpp:199
 
-extern const float real_3f800000;
 
 // True when the entry has no owner and its value equals the default.
 bool ContainerItemExtra::IsEmpty() const
 {
-    return !pOwnerForm && fHealthMult == real_3f800000;
+    return !pOwnerForm && fHealthMult == 1.0f;
 }
 
 // @f4 0x14007ec90  shared/extradata/ContainerItemExtra.cpp:301

@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMelee in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -488,7 +489,6 @@ public:
 };
 
 extern const float fCombatBashReach_uValue_str;
-extern const float real_3f800000;
 extern const float fCombatMeleeTrackTargetDistanceMin_uValue_str;
 extern const float fCombatMeleeTrackTargetDistanceMax_uValue_str;
 
@@ -531,7 +531,7 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 	else
 		fReach = apEquippedItem->GetMaxRange();
 	float fSpeed;
-	fSpeedMult = (eType != ATTACK_TYPE_1 && (fSpeed = CombatFormulas::CalcWeaponAnimationSpeed(spattacker.pPointer, weapon, EquipIndex)) > 0.0f) ? real_3f800000 / fSpeed : real_3f800000;
+	fSpeedMult = (eType != ATTACK_TYPE_1 && (fSpeed = CombatFormulas::CalcWeaponAnimationSpeed(spattacker.pPointer, weapon, EquipIndex)) > 0.0f) ? 1.0f / fSpeed : 1.0f;
 	if (eType != ATTACK_TYPE_1)
 	{
 		spAimController = new CombatMeleeAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_3, fReach + fCombatMeleeTrackTargetDistanceMin_uValue_str, fReach + fCombatMeleeTrackTargetDistanceMax_uValue_str);
@@ -1928,8 +1928,6 @@ public:
 };
 
 extern float AITimer_fTimer;
-extern const float real_bf800000;
-extern const float real_ff7fffff;
 extern const float fCombatChargeAttackInitialUpdateTime_uValue_str;
 extern const float fCombatContinuousAttackInitialUpdateTime_uValue_str;
 
@@ -1990,14 +1988,14 @@ void CombatBehaviorAttack::Enter()
 		pAttackData = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextMelee>()->StartAttack(*spattacker.pPointer, *sptarget.pPointer);
 		if (pAttackData)
 		{
-			BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pTree->pController, 3, pAttackData->pAttackData->QFlag(2) ? 0x1a : 0x19, false, real_bf800000);
+			BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pTree->pController, 3, pAttackData->pAttackData->QFlag(2) ? 0x1a : 0x19, false, -1.0f);
 			float fTime;
 			if (pAttackData->pAttackData->QFlag(3))
 				fTime = fCombatChargeAttackInitialUpdateTime_uValue_str;
 			else if (pAttackData->pAttackData->QFlag(5))
 				fTime = fCombatContinuousAttackInitialUpdateTime_uValue_str;
 			else
-				fTime = real_ff7fffff;
+				fTime = -FLT_MAX;
 			Timer.Start(fTime);
 		}
 	}
@@ -2231,7 +2229,6 @@ public:
 };
 
 extern float AITimer_fTimer;
-extern const float real_ff7fffff;
 extern const float fCombatContinuousAttackUpdateTime_uValue_str;
 extern const float fCombatChargeAttackUpdateTime_uValue_str;
 extern const float DEG_180_CombatBehaviorMelee;
@@ -2294,7 +2291,7 @@ void CombatBehaviorAttack::Update()
 		CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextMelee>()->FinishedAttack(pAttackData);
 		CombatBehaviorController_pCurrentThread->Ascend();
 	}
-	else if (!(real_ff7fffff >= Timer.fEnd) && Timer.IsExpired())
+	else if (!(-FLT_MAX >= Timer.fEnd) && Timer.IsExpired())
 	{
 		if (pAttackData && pAttackData->pAttackData->QFlag(5))
 		{

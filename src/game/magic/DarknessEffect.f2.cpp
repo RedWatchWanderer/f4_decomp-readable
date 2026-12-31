@@ -170,8 +170,6 @@ struct DarknessEffect {
     ActorValueInfo* pWhichActorValue;           // 98 (the value looked up)
 };
 
-extern float real_3f800000;   // 1.0
-extern float real_3c23d70a;   // the scale
 TESObjectREFR* MagicTarget_GetTargetAsActor(MagicTarget* target);  // the target's actor
 void ValueModifierEffect_Start(DarknessEffect* effect);           // the base effect's finish
 void BSShaderManager_RecursiveSetForcedDarkness(NiAVObject* node, float value);        // sets the node's value
@@ -183,11 +181,11 @@ void DarknessEffect_Start(DarknessEffect* effect)
     TESObjectREFR* actor = effect->pTarget ? MagicTarget_GetTargetAsActor(effect->pTarget) : 0;
     ValueModifierEffect_Start(effect);
     if (actor && actor->Get3D()) {
-        float value = real_3f800000 - actor->values.GetFormComponentType(effect->pWhichActorValue) * real_3c23d70a;
+        float value = 1.0f - actor->values.GetFormComponentType(effect->pWhichActorValue) * 0.01f;
         if (value < 0.0f) {
             value = 0.0f;
-        } else if (value > real_3f800000) {
-            value = real_3f800000;
+        } else if (value > 1.0f) {
+            value = 1.0f;
         }
         BSShaderManager_RecursiveSetForcedDarkness(actor->Get3D(), value);
     }

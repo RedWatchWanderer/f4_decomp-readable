@@ -850,12 +850,11 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput(void*, Mov
 
 // @f4 0x142b3f480  bscore/bscoremath.h:47
 extern float DEG_1_MovementHandlerAgentStorePlannerOutput;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentStorePlannerOutput;
 
 void init_DEG_15_MovementHandlerAgentStorePlannerOutput()
 {
-	DEG_15_MovementHandlerAgentStorePlannerOutput = real_41700000 * DEG_1_MovementHandlerAgentStorePlannerOutput;
+	DEG_15_MovementHandlerAgentStorePlannerOutput = 15.0f * DEG_1_MovementHandlerAgentStorePlannerOutput;
 }
 
 // @f4 0x142b3f4a0  bscore/bscoremath.h:44

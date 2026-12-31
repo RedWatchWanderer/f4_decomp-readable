@@ -826,8 +826,6 @@ Render::Rect<float> DisplayObjectBase::GetBoundsIn3D() const
 
 // @f4 0x1421e5c80  Scaleform/gfx/GFx_DisplayObject.cpp:1343
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetHeight {
-extern const double real_3fe0000000000000;
-extern const double real_3fa999999999999a;
 
 namespace Scaleform {
 namespace Render {
@@ -931,7 +929,7 @@ double DisplayObjectBase::GetHeight() const
         const DisplayMethods* methods = *reinterpret_cast<const DisplayMethods* const*>(this);
         bounds = (this->*methods->GetBounds)((this->*methods->GetMatrix)());
     }
-    return floor(double(bounds.Height()) + real_3fe0000000000000) * real_3fa999999999999a;
+    return floor(double(bounds.Height()) + 0.5) * 0.05;
 }
 }
 }
@@ -1883,8 +1881,6 @@ Double DisplayObject::GetMouseY() const
 
 // @f4 0x1421e6820  Scaleform/gfx/GFx_DisplayObject.cpp:1332
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetWidth {
-extern const double real_3fe0000000000000;
-extern const double real_3fa999999999999a;
 
 namespace Scaleform {
 namespace Render {
@@ -1988,7 +1984,7 @@ double DisplayObjectBase::GetWidth() const
         const DisplayMethods* methods = *reinterpret_cast<const DisplayMethods* const*>(this);
         bounds = (this->*methods->GetBounds)((this->*methods->GetMatrix)());
     }
-    return floor(double(bounds.Width()) + real_3fe0000000000000) * real_3fa999999999999a;
+    return floor(double(bounds.Width()) + 0.5) * 0.05;
 }
 }
 }

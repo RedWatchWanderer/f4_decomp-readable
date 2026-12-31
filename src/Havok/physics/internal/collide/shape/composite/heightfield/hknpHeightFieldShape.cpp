@@ -2366,7 +2366,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -2497,7 +2496,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
@@ -3410,7 +3409,6 @@ public:
 };
 
 // src: initial fraction used in an AABB hit
-extern const hkReal real_7f7fffee;
 
 // src: collision result passed to the hit collector
 struct hknpCollisionQueryType
@@ -3442,7 +3440,7 @@ struct hknpCollisionResult
     __forceinline hknpCollisionResult()
         : m_position(_mm_setzero_ps()),
           m_normal(_mm_setzero_ps()),
-          m_fraction(real_7f7fffee),
+          m_fraction(3.40282e+38f),
           m_hitFlags(0)
     {}
 

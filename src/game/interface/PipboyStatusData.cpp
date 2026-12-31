@@ -3764,12 +3764,11 @@ void InitializeEffectColorFixedString()
 // @f4 0x142a93a10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyStatusData {
 extern float DEG_1_PipboyStatusData;
-extern float real_41700000;
 extern float DEG_15_PipboyStatusData;
 
 void init_DEG_15_PipboyStatusData()
 {
-	DEG_15_PipboyStatusData = real_41700000 * DEG_1_PipboyStatusData;
+	DEG_15_PipboyStatusData = 15.0f * DEG_1_PipboyStatusData;
 }
 }   // namespace ns_init_DEG_15_PipboyStatusData
 

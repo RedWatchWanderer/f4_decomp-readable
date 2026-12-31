@@ -822,7 +822,7 @@ void CombatBehaviorHover::Enter()
             CombatController* const pAimCombatController =
                 CombatBehaviorAccessors::GetCombatController();
             pAimController = new (pStorage) CombatTrackTargetAimController(
-                pAimCombatController, CombatAimController::PRIORITY_HIGH, real_7f7fffff, true);
+                pAimCombatController, CombatAimController::PRIORITY_HIGH, FLT_MAX, true);
         }
         else
         {

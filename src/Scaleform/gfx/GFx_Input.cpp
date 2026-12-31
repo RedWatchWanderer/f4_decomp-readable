@@ -298,13 +298,12 @@ struct InputEventsQueue {
     Object* AddMouseButtonEvent(unsigned int index, float* pos, unsigned int buttonsSt, uint8_t flags);
 };
 
-extern float real_00800000;
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
 Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, float* pos, unsigned int buttonsSt, uint8_t flags)
 {
     float x = pos[0];
-    if (x != real_00800000)
+    if (x != 1.17549435e-38f)
         mask &= ~(1 << mouseIndex);
 
     Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));
@@ -346,7 +345,6 @@ void Scaleform_GFx_InputEventsQueue_AddMouseMove(Container* container, uint32_t 
 namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseWheel {
 struct RingBuffer;
 
-extern float real_00800000;
 
 struct Object {
     uint32_t unk00;
@@ -369,7 +367,7 @@ uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 Object* InputEventsQueue::AddMouseWheel(unsigned int mouseIndex, const float* pos, int delta)
 {
     float v = pos[0];
-    if (v != real_00800000)
+    if (v != 1.17549435e-38f)
         mask &= ~(1u << mouseIndex);
 
     Object* entry = reinterpret_cast<Object*>(Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(reinterpret_cast<RingBuffer*>(this)));

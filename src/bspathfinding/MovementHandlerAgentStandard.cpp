@@ -1387,24 +1387,22 @@ bool MovementHandlerUpdateDataSmallDelta_GetDataForActionOrGoal(Object* object, 
 // @f4 0x142b3f640  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentStandard;
 
 void init_DEG_15_MovementHandlerAgentStandard()
 {
-	DEG_15_MovementHandlerAgentStandard = real_41700000 * DEG_1_MovementHandlerAgentStandard;
+	DEG_15_MovementHandlerAgentStandard = 15.0f * DEG_1_MovementHandlerAgentStandard;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentStandard
 
 // @f4 0x142b3f660  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
-extern float real_43340000;
 extern float DEG_180_MovementHandlerAgentStandard;
 
 void init_DEG_180_MovementHandlerAgentStandard()
 {
-	DEG_180_MovementHandlerAgentStandard = real_43340000 * DEG_1_MovementHandlerAgentStandard;
+	DEG_180_MovementHandlerAgentStandard = 180.0f * DEG_1_MovementHandlerAgentStandard;
 }
 }   // namespace ns_init_DEG_180_MovementHandlerAgentStandard
 
@@ -1422,12 +1420,11 @@ void init_DEG_1_MovementHandlerAgentStandard()
 // @f4 0x142b3f6a0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
-extern float real_42b40000;
 extern float DEG_90_MovementHandlerAgentStandard;
 
 void init_DEG_90_MovementHandlerAgentStandard()
 {
-	DEG_90_MovementHandlerAgentStandard = real_42b40000 * DEG_1_MovementHandlerAgentStandard;
+	DEG_90_MovementHandlerAgentStandard = 90.0f * DEG_1_MovementHandlerAgentStandard;
 }
 }   // namespace ns_init_DEG_90_MovementHandlerAgentStandard
 

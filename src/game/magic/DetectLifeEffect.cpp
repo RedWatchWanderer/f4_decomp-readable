@@ -356,12 +356,11 @@ void init_DetectLifeEffect_Registrar()
 // @f4 0x142a95530  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DetectLifeEffect {
 extern float DEG_1_DetectLifeEffect;
-extern float real_41700000;
 extern float DEG_15_DetectLifeEffect;
 
 void init_DEG_15_DetectLifeEffect()
 {
-	DEG_15_DetectLifeEffect = real_41700000 * DEG_1_DetectLifeEffect;
+	DEG_15_DetectLifeEffect = 15.0f * DEG_1_DetectLifeEffect;
 }
 }   // namespace ns_init_DEG_15_DetectLifeEffect
 

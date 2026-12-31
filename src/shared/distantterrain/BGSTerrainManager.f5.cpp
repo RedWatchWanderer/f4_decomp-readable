@@ -85,7 +85,6 @@ class BSDistantObjectInstanceRenderer { public:
 };
 
 extern NiMatrix3 NiMatrix3_IDENTITY;
-extern float real_00800000;
 extern float fCameraAboveMaxHeightThreshold_uValue_str;
 extern uint8_t BSSubIndexTriShape_bDisableSegmentedTriShapes;
 extern uint8_t BGSTerrainManager_bLoadScreen;
@@ -198,7 +197,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
         if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3)) {
             TESObjectCELL* pcell = pPlayer_2->parentCell;
             if (pcell) {
-                fmaxHeight = real_00800000;
+                fmaxHeight = 1.17549435e-38f;
                 if (pcell->GetMaxHeightAtPoint(aViewPos, fmaxHeight)) {
                     BGSTerrainManager_bCameraAboveMaxHeight = (fCameraAboveMaxHeightThreshold_uValue_str + fmaxHeight < aViewPos.z) ? 1 : BGSTerrainManager_bCameraAboveMaxHeight;
                 }

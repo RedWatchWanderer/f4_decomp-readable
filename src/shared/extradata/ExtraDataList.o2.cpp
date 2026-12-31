@@ -423,7 +423,6 @@ struct ExtraDataList {
 };
 
 extern "C" {
-    extern const float real_41200000;
     extern const unsigned int NiPoint3_ZERO;
 }
 
@@ -436,7 +435,7 @@ bool ExtraDataList::GetBendableSplineInfo(float* apfThickness, float* apfSlack, 
         if (extra)
             t = extra->thickness;
         else
-            t = real_41200000;
+            t = 10.0f;
         *apfThickness = t;
     }
 
@@ -741,22 +740,22 @@ void ExtraDataList_GetDirectAtTarget(void* unused, int32_t* arhTarget)
 // @f4 0x14009af00  shared/extradata/ExtraDataList.cpp:17227
 namespace ns_ExtraDataList_GetProjectedDecalWidthScale {
 class ExtraDataList;
-extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
+extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetProjectedDecalWidthScale(void* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0xbe);
-    return p ? *(float*)((char*)p + 0x18) : real_3f800000;
+    return p ? *(float*)((char*)p + 0x18) : 1.0f;
 }
 }   // namespace ns_ExtraDataList_GetProjectedDecalWidthScale
 
 // @f4 0x14009af30  shared/extradata/ExtraDataList.cpp:17235
 namespace ns_ExtraDataList_GetProjectedDecalHeightScale {
 class ExtraDataList;
-extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
+extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetProjectedDecalHeightScale(void* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0xbe);
-    return p ? *(float*)((char*)p + 0x1c) : real_3f800000;
+    return p ? *(float*)((char*)p + 0x1c) : 1.0f;
 }
 }   // namespace ns_ExtraDataList_GetProjectedDecalHeightScale
 

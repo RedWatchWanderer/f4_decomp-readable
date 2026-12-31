@@ -146,7 +146,6 @@ struct CollisionGroups {
 extern CollisionGroups* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern float real_3f800000;
 extern float fMineAgeMax_uValue_str;
 extern float fGrenadeAgeMax_uValue_str;
 
@@ -199,7 +198,7 @@ void GrenadeProjectile::UpdateImpl(float afDelta)
     if (IsDeleted())
         return;
 
-    if (!collisionGroupReset && !(elapsedTime <= real_3f800000)
+    if (!collisionGroupReset && !(elapsedTime <= 1.0f)
         && HasActiveCollision()) {
         bhkWorld* world = parentCell ? TESObjectCELL_GetbhkWorld(parentCell) : 0;
         WorldLock lock;

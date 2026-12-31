@@ -480,7 +480,6 @@ void VelocityObstacle_ObstaclePolygon_dtor(char* object)
 
 // @f4 0x142563ed0  bspathfinding/VelocityObstacle.cpp:425
 namespace ns_VelocityObstacle_ObstaclePolygon_CheckVelocity {
-extern const float real_3c23d70b;
 
 namespace VelocityObstacle {
 
@@ -519,7 +518,7 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
   arfRetFirstIntersection = FLT_MAX;
   arfRetLastIntersection = FLT_MAX;
   bool bResult = true;
-  if (!(arVector.x * arVector.x + arVector.y * arVector.y >= real_3c23d70b)) {
+  if (!(arVector.x * arVector.x + arVector.y * arVector.y >= 0.010000001f)) {
     switch (eType) {
     case 0:
       if (IsPointInside(arActorPos)) {

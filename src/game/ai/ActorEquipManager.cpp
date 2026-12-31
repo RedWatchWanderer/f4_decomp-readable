@@ -3800,12 +3800,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipMa
 // @f4 0x142aa7510  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorEquipManager {
 extern float DEG_1_ActorEquipManager;
-extern float real_41700000;
 extern float DEG_15_ActorEquipManager;
 
 void init_DEG_15_ActorEquipManager()
 {
-	DEG_15_ActorEquipManager = real_41700000 * DEG_1_ActorEquipManager;
+	DEG_15_ActorEquipManager = 15.0f * DEG_1_ActorEquipManager;
 }
 }   // namespace ns_init_DEG_15_ActorEquipManager
 

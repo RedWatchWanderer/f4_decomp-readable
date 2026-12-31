@@ -174,12 +174,7 @@ struct ObjectstoAcquire
 };
 #include "AIProcess.h"
 
-extern const float real_00800000;
 extern const __m128 DirectX_g_XMInfinity;
-extern const float real_40a00000;
-extern const float real_41a00000;
-extern const float real_48afc800;
-extern const float real_491c4000;
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
 extern float fAIDistanceRadiusMinLocation_uValue_str;
 extern float fFurnitureMarkerAngleTolerance_uValue_str;
@@ -451,7 +446,7 @@ static __forceinline void ConfigureFurnitureGoal(const BSTSmartPointer<PathingRe
         TESObjectCELL *cell = targetCell;
         TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
         Actor_BuildRequest_TESObjectCELL(actor, base, process->pMiddleHigh->furniturePosition, cell, world,
-                      useEntryMarker ? real_41a00000 : real_40a00000, nullptr, false);
+                      useEntryMarker ? 20.0f : 5.0f, nullptr, false);
     }
     float turn = fFurnitureMarkerAngleTolerance_uValue_str * DEG_TO_RAD_AIProcess_High;
     const float movementSpeed = process->pMiddleHigh->moveSpeed;
@@ -536,10 +531,10 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         if (target == pPlayer_2 && pHigh != nullptr && pHigh->b574 != 0)
         {
             if (TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, apActor, false, false, true) >
-                    real_491c4000 &&
+                    640000.0f &&
                 Actor_IsPathingComplete(pPlayer_2) && packageExtra != nullptr)
             {
-                if (TESObjectREFR_GetDistanceSqFromPoint(apActor, packageExtra->GetLocationCoord(apActor)) > real_48afc800)
+                if (TESObjectREFR_GetDistanceSqFromPoint(apActor, packageExtra->GetLocationCoord(apActor)) > 360000.0f)
                 {
                     Actor_EndInterruptPackage(apActor, false);
                     return false;
@@ -563,7 +558,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
         bool moveMode = false;
         float packageRadius = package->GetPackageRadiusActorToRefTarget(apActor, false);
         bool isFurniture = TESObjectREFR_IsFurniture(target);
-        minimumRotation = real_00800000;
+        minimumRotation = 1.17549435e-38f;
 
         if (isFurniture)
         {

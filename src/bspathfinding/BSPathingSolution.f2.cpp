@@ -648,7 +648,6 @@ bool BSPathingSolution::BSPathingSolution_FindPointOnVirtualPath(float afCurrent
 
 // @f4 0x14249f330  bspathfinding/BSPathingSolution.cpp:1195
 namespace ns_BSPathingSolution_ComputeDistanceFromPathAndGoal {
-extern const float real_7f7fffff;
 
 struct PathSpaceRef;
 
@@ -720,7 +719,7 @@ bool BSPathingSolution::BSPathingSolution_ComputeDistanceFromPathAndGoal(const B
         BSPathingCell* space = arLocation.BSPathingLocation_GetCell().object;
         const PathSpaceRef& other = GetLocations().GetData()->BSPathingLocation_GetCell();
         if (space->IsInSameSpace(other)) {
-            float fprojectedPointParameter = real_7f7fffff;
+            float fprojectedPointParameter = FLT_MAX;
             BSPathingSolution_FindClosestPointOnPathImpl(FindClosestPointFunctor, arLocation, 0.0f, &fprojectedPointParameter, arRetInfo);
             float dx = arRetInfo.x - arLocation.x;
             float dy = arRetInfo.y - arLocation.y;

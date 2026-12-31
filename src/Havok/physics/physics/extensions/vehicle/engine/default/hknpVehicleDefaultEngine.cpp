@@ -200,8 +200,6 @@ struct hknpBodyIdBaseDiscriminant
 {
 };
 // ref: Havok vehicle default engine, the game's flow (hkpVehicleDefaultEngine::calcEngineInfo)
-extern const float real_3f000000;
-extern const float real_3f800000;
 
 void hknpVehicleDefaultEngine::calcEngineInfo(float deltaTime, hknpVehicleInstance const * vehicle, hknpVehicleDriverInput::FilteredDriverInputOutput const & filteredDriverInputInfo, hknpVehicleTransmission::TransmissionOutput const & transmissionInfo, hknpVehicleEngine::EngineOutput & engineOutput)
 {
@@ -210,7 +208,7 @@ void hknpVehicleDefaultEngine::calcEngineInfo(float deltaTime, hknpVehicleInstan
     float throttle = filteredDriverInputInfo.m_acceleratorPedalInput;
     if (rpm0 < m_minRPM)
     {
-        float slipStart = m_minRPM * real_3f000000;
+        float slipStart = m_minRPM * 0.5f;
         float slip = throttle * m_clutchSlipRPM;
         if (rpm0 < slipStart)
             engineOutput.m_rpm = m_minRPM + slip;
@@ -223,17 +221,17 @@ void hknpVehicleDefaultEngine::calcEngineInfo(float deltaTime, hknpVehicleInstan
     float resistance;
     if (diff < 0.0f)
     {
-        float inv = real_3f800000 / (m_minRPM - m_optRPM);
+        float inv = 1.0f / (m_minRPM - m_optRPM);
         resistance = (((m_resistanceFactorAtMinRPM - m_resistanceFactorAtOptRPM) * inv * diff) + m_resistanceFactorAtOptRPM) * m_maxTorque;
-        torque = ((m_torqueFactorAtMinRPM - real_3f800000) * inv * inv * (diff * diff) + real_3f800000) * m_maxTorque;
+        torque = ((m_torqueFactorAtMinRPM - 1.0f) * inv * inv * (diff * diff) + 1.0f) * m_maxTorque;
         if (transmissionInfo.m_transmissionRPM < m_minRPM)
             resistance *= transmissionInfo.m_transmissionRPM / m_minRPM;
     }
     else if (rpm < m_maxRPM)
     {
-        float inv = real_3f800000 / (m_maxRPM - m_optRPM);
+        float inv = 1.0f / (m_maxRPM - m_optRPM);
         resistance = (((m_resistanceFactorAtMaxRPM - m_resistanceFactorAtOptRPM) * inv * diff) + m_resistanceFactorAtOptRPM) * m_maxTorque;
-        torque = ((m_torqueFactorAtMaxRPM - real_3f800000) * inv * inv * (diff * diff) + real_3f800000) * m_maxTorque;
+        torque = ((m_torqueFactorAtMaxRPM - 1.0f) * inv * inv * (diff * diff) + 1.0f) * m_maxTorque;
     }
     else
     {

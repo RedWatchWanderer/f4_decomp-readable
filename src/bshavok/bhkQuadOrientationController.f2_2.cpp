@@ -7,7 +7,6 @@
 extern "C"
 {
     extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_bhkQuadOrientationController[16 * 4];   // comparison masks
-    extern const float real_00800000;                               // smallest positive float
 }
 
 // @f4 0x141e169a0  bshavok/bhkQuadOrientationController.cpp:205
@@ -61,7 +60,7 @@ void bhkQuadOrientationController::AddToClosestSupportImpl(const hkVector4f& arP
 
     // A support height that still holds the reset value has not been
     // accumulated yet.
-    if ( SupportHeight[closest].getComponent(2).getReal() == real_00800000 )
+    if ( SupportHeight[closest].getComponent(2).getReal() == 1.17549435e-38f )
         SupportHeight[closest] = arPosC;
     else
         SupportHeight[closest].add(arPosC);

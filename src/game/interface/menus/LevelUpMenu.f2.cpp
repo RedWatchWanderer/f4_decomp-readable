@@ -27,8 +27,6 @@ struct LevelUpMenu {
     void HandleEvent(ButtonEvent* apEvent); // src: PDB 1.10.155
 };
 
-extern const float real_3f800000;
-extern const float real_bf800000;
 extern const unsigned char str_empty[];
 extern const char str_ZoomIn[];
 extern const char str_ZoomOut[];
@@ -98,7 +96,7 @@ zoomKey:
             if (strCurrZoomDirection.pData != BSFixedString_QEmptyString_empty.pData)
                 goto heldBranch;
             firstZoomDirection = UserEvents_QZoomOut();
-            step = (userEvent(apEvent)->pData == firstZoomDirection->pData) ? real_bf800000 : real_3f800000;
+            step = (userEvent(apEvent)->pData == firstZoomDirection->pData) ? -1.0f : 1.0f;
             LevelUpMenu_ZoomGrid(this - 16, step);
             source = userEvent(apEvent);
             goto assignSource;
@@ -109,7 +107,7 @@ heldBranch:
                 (strCurrZoomDirection.pData == userEvent(apEvent)->pData ||
                  strCurrZoomDirection.pData == BSFixedString_QEmptyString()->pData)) {
                 secondZoomDirection = UserEvents_QZoomOut();
-                step = (userEvent(apEvent)->pData == secondZoomDirection->pData) ? real_bf800000 : real_3f800000;
+                step = (userEvent(apEvent)->pData == secondZoomDirection->pData) ? -1.0f : 1.0f;
                 LevelUpMenu_ZoomGrid(this - 16, step);
                 goto setHandled;
             }
@@ -141,7 +139,6 @@ extern bool nsLevelUpMenu_LevelUpReminderTimer_IsActive;
 extern float nsLevelUpMenu_LevelUpReminderTimer;
 extern float nsLevelUpMenu_LevelUpReminderTimer_CountdownDuration;
 extern float appTimer_fRealTimeDelta;
-extern float real_3a83126f;
 extern const char* sLevelUpAvailable_uValue_str;
 extern unsigned int iLevelUpReminder_uValue_str;
 
@@ -164,7 +161,7 @@ void TickLevelUpReminder()
     {
         SendHUDMessage::ShowHUDMessage(sLevelUpAvailable_uValue_str, nullptr, true, true);
         nsLevelUpMenu_LevelUpReminderTimer_IsActive = true;
-        float fDuration = (float)iLevelUpReminder_uValue_str * real_3a83126f;
+        float fDuration = (float)iLevelUpReminder_uValue_str * 0.001f;
         nsLevelUpMenu_LevelUpReminderTimer = fDuration;
         nsLevelUpMenu_LevelUpReminderTimer_CountdownDuration = fDuration;
     }

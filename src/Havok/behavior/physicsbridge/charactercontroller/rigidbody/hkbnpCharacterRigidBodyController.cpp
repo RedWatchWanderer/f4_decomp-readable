@@ -339,7 +339,6 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterR
 }   // namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity
 
 // @f4 0x1419c0690  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:78
-extern float real_3f800000;
 
 struct SubObject0600
 {
@@ -386,7 +385,7 @@ bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32
     VirtualTarget0600* target = context->target50;
     Params0600 params;
     params.scale = scale;
-    params.invScale = real_3f800000 / scale;
+    params.invScale = 1.0f / scale;
     target->checkSupport(&params, &context->sub20);
 
     bool enabled = context->sub20.enabled != 0;

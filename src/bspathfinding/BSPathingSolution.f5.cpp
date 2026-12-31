@@ -611,7 +611,6 @@ inline void operator delete(void* apPtr)
 }
 
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-extern "C" const float real_45800000; // 0x142c5bf78
 
 // Q14: the difference of a point and an aligned point, through a copy of the first one; the statement order
 // (x, y, then z after the first two differences) is the one the game's code compiles from.
@@ -642,7 +641,7 @@ void BSPathingSolution::SpliceStart(const float afSplicePoint, const BSTSmartPoi
             if (pPreviousNode && pPreviousNode->Location.GetIsValid())
             {
                 bool bInsertPreviousNode = true; // Q14: whether the previous node is inserted (the PDB lists no such local)
-                if (PathingPointDifference(pPreviousNode->Location.Location, newNodePos).SqrLength() >= real_45800000)
+                if (PathingPointDifference(pPreviousNode->Location.Location, newNodePos).SqrLength() >= 4096.0f)
                 {
                     BSPathingLocation newNodeLocation(newNodePos, pPreviousNode->Location);
                     if (newNodeLocation.GetIsValid())

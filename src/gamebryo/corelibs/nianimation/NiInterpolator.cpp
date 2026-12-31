@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiInterpolator in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -347,14 +348,13 @@ const NiRTTI* NiInterpolator::GetRTTI() const
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern "C" float real_ff7fffff;
 extern "C" unsigned char NiInterpolator_INVALID_QUATERNION[];
 
 extern "C" void NiQuaternion_ctor(void* object, float first, float second, float third, float fourth);
 
 void init_NiInterpolator_INVALID_QUATERNION()
 {
-    float value = real_ff7fffff;
+    float value = -FLT_MAX;
     NiQuaternion_ctor(NiInterpolator_INVALID_QUATERNION, value, value, value, value);
 }
 

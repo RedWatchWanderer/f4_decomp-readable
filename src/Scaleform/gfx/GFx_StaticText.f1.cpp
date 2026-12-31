@@ -112,7 +112,6 @@ void* Scaleform_GFx_StaticTextCharacter_GetRectBounds(Object* apArg1, void* apAr
 // @f4 0x142301120  Scaleform/gfx/GFx_StaticText.cpp:438
 // src: PC_PDB_2019 0x142301120 (declaration types; members are read and written at byte offsets)
 
-extern float real_3f800000;
 extern uint8_t Scaleform_Render_Text_TextFilter_vftable[];
 uint64_t Scaleform_Render_FilterSet_GetFilterCount(uint8_t*);
 uint8_t* Scaleform_Render_FilterSet_GetFilter(uint8_t*, uint64_t);
@@ -131,7 +130,7 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filter
     uint8_t* filter;
     uint64_t filterCount2;
     if (((uint64_t)filters != (uint64_t)0)) {
-        t0 = real_3f800000;
+        t0 = 1.0f;
         *(uint32_t*)(l68 + 0x8) = 1;
         *(uint64_t*)(l68) = (uint64_t)Scaleform_Render_Text_TextFilter_vftable;
         *(uint32_t*)(l68 + 0x20) = 1;

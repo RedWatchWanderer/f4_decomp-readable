@@ -2947,7 +2947,6 @@ public:
 
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // The base of the container menus.  src: PC_PDB_2019 (class name)
 class ContainerMenuBase {
@@ -2974,7 +2973,7 @@ ContainerMenuBase::FXQuantityMenu::FXQuantityMenu(const BSGFxDisplayObject& arFl
       Value_tf(GetMember("Value_tf")),
       QuantityBracketHolder_mc(GetMember("QuantityBracketHolder_mc"))
 {
-    QuantityBracketHolder_mc.EnableShadedBackground(kBackgroundColor_HUD, real_3f800000);
+    QuantityBracketHolder_mc.EnableShadedBackground(kBackgroundColor_HUD, 1.0f);
     ShaderFXObjectsA.push_back(&Label_tf);
     ShaderFXObjectsA.push_back(&Value_tf);
     ShaderFXObjectsA.push_back(&QuantityBracketHolder_mc);

@@ -20,9 +20,6 @@
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern const char str_empty[];
-extern float real_ff7fffff;
-extern float real_7f7fffff;
-extern float real_bf800000;
 
 class MemoryManager {
 public:
@@ -495,21 +492,21 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
                         strlastFinishedSequence.Set(BGSOpenCloseForm_CloseStringSC.QString(), 0);
                         if (data.pObjectReference->cFormType == 0x20)
                             BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen(uiFormID, true);
-                        fposition = real_ff7fffff;
+                        fposition = -FLT_MAX;
                     } else if (BGSOpenCloseForm_CloseStringSC == strlastFinishedSequence.c_str()) {
                         strlastFinishedSequence.Set(BGSOpenCloseForm_OpenStringSC.QString(), 0);
                         if (data.pObjectReference->cFormType == 0x20)
                             BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen(uiFormID, false);
-                        fposition = real_ff7fffff;
+                        fposition = -FLT_MAX;
                     } else {
-                        fposition = real_7f7fffff;
+                        fposition = FLT_MAX;
                     }
                 } else {
-                    fposition = real_7f7fffff;
+                    fposition = FLT_MAX;
                 }
                 SetSequencePosition(pmanager, strlastFinishedSequence.c_str(), fposition);
             }
-            if (LoadControllerManager(pmanager, apLoadGameBuffer, real_bf800000))
+            if (LoadControllerManager(pmanager, apLoadGameBuffer, -1.0f))
                 TESObjectCELL::QueueAnimatedRefOperation(this, true);
         }
         if (IsAnimationQueued()) {

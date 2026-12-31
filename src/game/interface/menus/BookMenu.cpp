@@ -1967,12 +1967,11 @@ void init_BookMovement()
 // @f4 0x142ac6610  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BookMenu {
 extern float DEG_1_BookMenu;
-extern float real_41700000;
 extern float DEG_15_BookMenu;
 
 void init_DEG_15_BookMenu()
 {
-	DEG_15_BookMenu = real_41700000 * DEG_1_BookMenu;
+	DEG_15_BookMenu = 15.0f * DEG_1_BookMenu;
 }
 }   // namespace ns_init_DEG_15_BookMenu
 

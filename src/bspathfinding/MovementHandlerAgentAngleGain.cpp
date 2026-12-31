@@ -451,24 +451,22 @@ void BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Destroy(void*
 // @f4 0x142b3dec0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentAngleGain;
 
 void init_DEG_15_MovementHandlerAgentAngleGain()
 {
-	DEG_15_MovementHandlerAgentAngleGain = real_41700000 * DEG_1_MovementHandlerAgentAngleGain;
+	DEG_15_MovementHandlerAgentAngleGain = 15.0f * DEG_1_MovementHandlerAgentAngleGain;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentAngleGain
 
 // @f4 0x142b3dee0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
-extern float real_43340000;
 extern float DEG_180_MovementHandlerAgentAngleGain;
 
 void init_DEG_180_MovementHandlerAgentAngleGain()
 {
-	DEG_180_MovementHandlerAgentAngleGain = real_43340000 * DEG_1_MovementHandlerAgentAngleGain;
+	DEG_180_MovementHandlerAgentAngleGain = 180.0f * DEG_1_MovementHandlerAgentAngleGain;
 }
 }   // namespace ns_init_DEG_180_MovementHandlerAgentAngleGain
 
@@ -485,23 +483,21 @@ void init_DEG_1_MovementHandlerAgentAngleGain()
 
 // @f4 0x142b3df20  bscore/bscoremath.h:58
 extern float DEG_1_MovementHandlerAgentAngleGain;
-extern float real_43b40000;
 extern float DEG_360_MovementHandlerAgentAngleGain;
 
 void init_DEG_360_MovementHandlerAgentAngleGain()
 {
-	DEG_360_MovementHandlerAgentAngleGain = real_43b40000 * DEG_1_MovementHandlerAgentAngleGain;
+	DEG_360_MovementHandlerAgentAngleGain = 360.0f * DEG_1_MovementHandlerAgentAngleGain;
 }
 
 // @f4 0x142b3df40  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
-extern float real_42b40000;
 extern float DEG_90_MovementHandlerAgentAngleGain;
 
 void init_DEG_90_MovementHandlerAgentAngleGain()
 {
-	DEG_90_MovementHandlerAgentAngleGain = real_42b40000 * DEG_1_MovementHandlerAgentAngleGain;
+	DEG_90_MovementHandlerAgentAngleGain = 90.0f * DEG_1_MovementHandlerAgentAngleGain;
 }
 }   // namespace ns_init_DEG_90_MovementHandlerAgentAngleGain
 

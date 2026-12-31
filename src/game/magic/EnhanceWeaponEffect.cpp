@@ -1829,11 +1829,10 @@ void* EnhanceWeaponEffect_GetNoWeaponString()
 }
 
 // @f4 0x140d23cb0  game/magic/EnhanceWeaponEffect.cpp:228
-extern float real_3f800000;
 
 float EnhanceWeaponEffect_GetSecondaryAVWeight()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x140d23cc0  game/magic/EnhanceWeaponEffect.cpp:249
@@ -2257,12 +2256,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect()
 // @f4 0x142a9ee50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_EnhanceWeaponEffect {
 extern float DEG_1_EnhanceWeaponEffect;
-extern float real_41700000;
 extern float DEG_15_EnhanceWeaponEffect;
 
 void init_DEG_15_EnhanceWeaponEffect()
 {
-	DEG_15_EnhanceWeaponEffect = real_41700000 * DEG_1_EnhanceWeaponEffect;
+	DEG_15_EnhanceWeaponEffect = 15.0f * DEG_1_EnhanceWeaponEffect;
 }
 }   // namespace ns_init_DEG_15_EnhanceWeaponEffect
 

@@ -246,7 +246,6 @@ namespace std {
 
 extern "C" {
     extern const double real_41efffffffe00000;
-    extern const double real_3ff0000000000000;
 }
 
 struct RandomRange {
@@ -257,7 +256,7 @@ struct RandomRange {
 double std_uniform_real_double_operator_call(RandomRange* self)
 {
     const unsigned int r = std::_Random_device();
-    const double divisor = real_41efffffffe00000 - 0.0 + real_3ff0000000000000;
+    const double divisor = real_41efffffffe00000 - 0.0 + 1.0;
     return self->minValue + (self->maxValue - self->minValue) * (static_cast<double>(r) / divisor);
 }
 }   // namespace ns_std_uniform_real_double_operator_call

@@ -1401,7 +1401,6 @@ extern TESBoundObject* pRoomMarker;
 extern TESBoundObject* pPortalMarker;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 // The length of the enchantment shader.
-extern const float real_bf800000;
 // The reference whose 3D is being set up on this thread, and that 3D.
 extern __declspec(thread) TESObjectREFR* TESObjectREFR_pBackgroundLoadingRef;
 extern __declspec(thread) NiAVObject* TESObjectREFR_pBackgroundLoading3D;
@@ -1448,7 +1447,7 @@ void TESObjectREFR::Set3DSimple(NiAVObject* ap3D, bool abQueue3DTasks)
             {
                 TESEffectShader* pShader = pEffect->pEnchantVisuals ? pEffect->pEnchantVisuals->pEffectShader : pEffect->pEnchantEffect;
                 if (pShader)
-                    ReferenceEffect::InstantiateTransientHitEffect<TESEffectShader, ShaderReferenceEffect>(this, pShader, real_bf800000, 0, false, false, 0, false);
+                    ReferenceEffect::InstantiateTransientHitEffect<TESEffectShader, ShaderReferenceEffect>(this, pShader, -1.0f, 0, false, false, 0, false);
             }
         }
     }
@@ -1663,7 +1662,6 @@ static inline ReferenceMethods* GetMethods(TESObjectREFR* ref)
 extern float fBS2HkScaleSC_TESObjectREFR; // World units to physics units.
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 
-extern double real_3ff0000000000000;
 extern BGSPrimitive* ExtraDataList_GetPrimitive(const ExtraDataList*);
 extern bhkWorld* TESObjectCELL_GetbhkWorld(const TESObjectCELL*);
 extern void TESObjectREFR_SetScale(TESObjectREFR*, float);
@@ -1734,7 +1732,7 @@ void InitHavokForPrimitiveTrigger(TESObjectREFR* self)
     if (!world || !primitive)
         return;
     TESObjectREFR_SetScale(self, 1.0f);
-    GetMethods(self)->Get3D(self)->scale = (float)fabs(real_3ff0000000000000);
+    GetMethods(self)->Get3D(self)->scale = (float)fabs(1.0);
     NiUpdateData UpdateData;
     NiAVObject_Update(GetMethods(self)->Get3D(self), UpdateData);
     hknpShape* shape = 0;

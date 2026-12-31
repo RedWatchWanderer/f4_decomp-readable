@@ -11,7 +11,6 @@ class NiAVObject;
 
 extern void BSFixedString_dtor(BSFixedString *self);   // BSFixedString::~BSFixedString (not in the PDB mapping; named from the call site)
 
-extern const float real_3f800000;   // the pool constant 1.0f, bound by address
 extern BSFixedString BSConnectPoint_Parents_TagS;   // the connect-point extra data key GetExtraData is asked for, bound by address
 
 class NiMatrix3 {
@@ -22,7 +21,7 @@ public:
 
 class NiTransform {
 public:
-    NiTransform() { m_fScale = real_3f800000; }
+    NiTransform() { m_fScale = 1.0f; }
     NiMatrix3 m_Rotate;      // 0x00
     NiPoint3 m_Translate;    // 0x30
     float m_fScale;          // 0x3c

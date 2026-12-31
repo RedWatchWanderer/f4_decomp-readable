@@ -557,7 +557,6 @@ extern float NiTransform_PlayerAdjust;
 extern float NiTransform_PlayerAdjust_y;
 extern float NiTransform_PlayerAdjust_z;
 extern void* BSShaderManager_St;
-extern float real_3f800000;
 
 void* ShadowSceneNode_GetLight_NiLight(void*, void*);
 NiLight* ShadowSceneNode_AddLight_NiLight(void*, void*, unsigned char);
@@ -584,7 +583,7 @@ void MuzzleFlash::UpdateLight(bool abPlayerAdjust)
         }
     }
 
-    spLight->m_fDimmer = bEnabled ? real_3f800000 : 0.0f;
+    spLight->m_fDimmer = bEnabled ? 1.0f : 0.0f;
 }
 }   // namespace ns_MuzzleFlash_UpdateLight
 

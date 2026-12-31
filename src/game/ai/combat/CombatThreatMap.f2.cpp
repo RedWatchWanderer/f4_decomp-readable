@@ -262,7 +262,6 @@ float NiPoint3_GetUnclampedZAngleFromVector(NiPoint3 const* v);
 
 extern float fCombatThreatViewCone_uValue_str;
 extern float DEG_1_CombatThreatMap;
-extern float real_3f000000;
 
 class CombatThreat
 {
@@ -296,7 +295,7 @@ bool CombatThreat::CheckDetection(NiPoint3 const& arActorLocation, float afActor
         angle = afActorHeading;
 
     float delta = GetAngleDelta_BGSProcedureActivate(afActorHeading, angle);
-    float limit = DEG_1_CombatThreatMap * fCombatThreatViewCone_uValue_str * real_3f000000;
+    float limit = DEG_1_CombatThreatMap * fCombatThreatViewCone_uValue_str * 0.5f;
     return limit > (delta >= 0.0f ? delta : -delta);
 }
 }   // namespace ns_CombatThreat_CheckDetection

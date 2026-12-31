@@ -1239,12 +1239,11 @@ bool ScrapPointerArray::BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve(uin
 
 // @f4 0x1429c2fb0  bscore/bscoremath.h:47
 extern float DEG_1_DoorLock;
-extern float real_41700000;
 extern float DEG_15_DoorLock;
 
 void init_DEG_15_DoorLock()
 {
-	DEG_15_DoorLock = real_41700000 * DEG_1_DoorLock;
+	DEG_15_DoorLock = 15.0f * DEG_1_DoorLock;
 }
 
 // @f4 0x1429c2fd0  bscore/bscoremath.h:44

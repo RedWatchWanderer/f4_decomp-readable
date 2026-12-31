@@ -562,12 +562,11 @@ bool BSPathingNode::BSPathingNode_GetActionAtNode(MovementMessage** aspRetAction
 
 // @f4 0x142b39120  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingNode;
-extern float real_41700000;
 extern float DEG_15_BSPathingNode;
 
 void init_DEG_15_BSPathingNode()
 {
-	DEG_15_BSPathingNode = real_41700000 * DEG_1_BSPathingNode;
+	DEG_15_BSPathingNode = 15.0f * DEG_1_BSPathingNode;
 }
 
 // @f4 0x142b39140  bscore/bscoremath.h:44

@@ -51,7 +51,6 @@ static inline CFilter CollisionFilter(Actor *actor) {
 extern const __m128 hkVector4fComparison_maskToComparison_4_Actor, hkVector4fComparison_maskToComparison_8_Actor, hkVector4fComparison_maskToComparison_16_Actor;
 extern float fHk2BSScaleSC_Actor;
 extern float fCheckPositionFallDistance_uValue_str;
-extern const float real_42000000;
 static inline float MaskedComponent(const __m128 &mask, __m128 v) {
   __m128 a = _mm_and_ps(mask, v);
   __m128 b = _mm_or_ps(_mm_shuffle_ps(a, a, 0x4e), a);
@@ -71,7 +70,7 @@ bool IsLocationSafe(Actor *self, NiPoint3 &aLocation) {
     float top, bottom;
   } heights = {footPoint.z, footPoint.z};
   float height = Actor_GetHeight(self) * 0.25f;
-  heights.top += height < real_42000000 ? height : real_42000000;
+  heights.top += height < 32.0f ? height : 32.0f;
   heights.bottom -= fCheckPositionFallDistance_uValue_str;
   from.z = heights.top;
   to.z = heights.bottom;

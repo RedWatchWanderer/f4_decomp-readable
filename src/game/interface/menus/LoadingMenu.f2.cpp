@@ -227,8 +227,6 @@ public:
   char animationState[0x46];
   bool AutoRotateInvert;
 };
-extern const float real_c3340000, real_43340000;
-extern const double real_3f1a36e2eb1c432d;
 extern float RAD_TO_DEG_LoadingMenu, DEG_TO_RAD_LoadingMenu;
 
 class bhkNPCollisionObject {
@@ -244,14 +242,14 @@ void LoadingMenu::RotateModel(float afDelta) {
   if (!current->model)
     return;
   float degrees = (angle + afDelta) * RAD_TO_DEG_LoadingMenu;
-  if (afDelta < 0 && fModelMinAggregateRotation > real_c3340000) {
+  if (afDelta < 0 && fModelMinAggregateRotation > -180.0f) {
     if (degrees < fModelMinAggregateRotation)
       afDelta = fModelMinAggregateRotation * DEG_TO_RAD_LoadingMenu - angle;
-  } else if (afDelta > 0 && fModelMaxAggregateRotation < real_43340000 &&
+  } else if (afDelta > 0 && fModelMaxAggregateRotation < 180.0f &&
              degrees > fModelMaxAggregateRotation) {
     afDelta = fModelMaxAggregateRotation * DEG_TO_RAD_LoadingMenu - angle;
   }
-  if (fabsf(afDelta) > real_3f1a36e2eb1c432d) {
+  if (fabsf(afDelta) > 0.0001) {
     angle += afDelta;
     BasisMatrix rotation;
     rotation.set(XMMatrixRotationZ(-angle));

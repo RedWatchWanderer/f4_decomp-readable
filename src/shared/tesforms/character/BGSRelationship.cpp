@@ -2332,12 +2332,11 @@ void* init_BGSRelationship_RelationshipMap(void) {
 
 // @f4 0x1429d4a00  bscore/bscoremath.h:47
 extern float DEG_1_BGSRelationship;
-extern float real_41700000;
 extern float DEG_15_BGSRelationship;
 
 void init_DEG_15_BGSRelationship()
 {
-	DEG_15_BGSRelationship = real_41700000 * DEG_1_BGSRelationship;
+	DEG_15_BGSRelationship = 15.0f * DEG_1_BGSRelationship;
 }
 
 // @f4 0x1429d4a20  bscore/bscoremath.h:44

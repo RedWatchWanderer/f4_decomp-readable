@@ -2107,12 +2107,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureKee
 // @f4 0x142a5d1e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureKeepAnEyeOn {
 extern float DEG_1_BGSProcedureKeepAnEyeOn;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureKeepAnEyeOn;
 
 void init_DEG_15_BGSProcedureKeepAnEyeOn()
 {
-	DEG_15_BGSProcedureKeepAnEyeOn = real_41700000 * DEG_1_BGSProcedureKeepAnEyeOn;
+	DEG_15_BGSProcedureKeepAnEyeOn = 15.0f * DEG_1_BGSProcedureKeepAnEyeOn;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureKeepAnEyeOn
 

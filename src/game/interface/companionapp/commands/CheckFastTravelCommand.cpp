@@ -327,12 +327,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CheckFastTravelCommand
 
 // @f4 0x142a75c60  bscore/bscoremath.h:47
 extern float DEG_1_CheckFastTravelCommand;
-extern float real_41700000;
 extern float DEG_15_CheckFastTravelCommand;
 
 void init_DEG_15_CheckFastTravelCommand()
 {
-	DEG_15_CheckFastTravelCommand = real_41700000 * DEG_1_CheckFastTravelCommand;
+	DEG_15_CheckFastTravelCommand = 15.0f * DEG_1_CheckFastTravelCommand;
 }
 
 // @f4 0x142a75c80  bscore/bscoremath.h:44

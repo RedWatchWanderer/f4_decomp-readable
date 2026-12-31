@@ -2655,11 +2655,10 @@ uint32_t* BGSLoadFormData_GetOldChangeFlags(CountSource1c* source, uint32_t* des
 
 // @f4 0x140077100  shared/magic/IngredientItem.h:152
 // src: reasoned name (returns a global float constant)
-extern float real_bf800000;
 
 float IngredientItem_GetSkillUseModifierUseDefaultValue()
 {
-    return real_bf800000;
+    return -1.0f;
 }
 
 // @f4 0x140077110  shared/magic/IngredientItem.h:89

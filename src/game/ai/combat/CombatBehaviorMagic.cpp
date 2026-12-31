@@ -1105,7 +1105,6 @@ struct CombatBehaviorCastImmediateSpell
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the running behaviour thread
 extern float AITimer_fTimer;                                      // AITimer::fTimer
 extern float fCombatMagicProjectileFiringArc_uValue_str;                                      // fCombatMagicProjectileFiringArc
-extern const float real_ff7fffff;                                // -FLT_MAX
 
 void CombatBehaviorThread_Ascend(CombatBehaviorThread* pThread);                             // CombatBehaviorThread::Ascend
 void CombatBehaviorThread_SetFailed(CombatBehaviorThread* pThread, bool bFailed);               // CombatBehaviorThread::SetFailed
@@ -1128,7 +1127,7 @@ void CombatBehaviorCastImmediateSpell::Update()
     CombatBehaviorContextMagic* pContext = reinterpret_cast<CombatBehaviorContextMagic*>(
         pContextThread->Stack.pBuffer + pFrames[pThread->ContextPtr.uiStackIndex].uiOffset);
 
-    if (!(HoldTimer.fTargetTime > real_ff7fffff))
+    if (!(HoldTimer.fTargetTime > -FLT_MAX))
     {
         MagicCaster::State eState = pContext->pMagicCaster->eState;
         if (eState == (MagicCaster::CHARGE | MagicCaster::REQUEST))

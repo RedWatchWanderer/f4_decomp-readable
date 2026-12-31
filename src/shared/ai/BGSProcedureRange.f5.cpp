@@ -243,7 +243,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
           BGSProcedureRangeExecState_AddInvalidWaypoint(&state, state.CurrentWaypoint, currentTime);
         if (state.CurrentWaypoint.usTriangleIndex != 0xffff &&
             state.spRequest.pObject &&
-            !(speedSquared > real_3c23d70a &&
+            !(speedSquared > 0.01f &&
               currentTime - state.fLastWaypointEvalTime > fRangingRetainCurrentWaypointTimeoutSC_uValue_str) &&
             currentTime - state.fLastWaypointEvalTime < 3.f) {
           guided = true;

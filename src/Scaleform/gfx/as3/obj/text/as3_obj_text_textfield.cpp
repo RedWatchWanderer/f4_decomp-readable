@@ -15401,13 +15401,12 @@ struct TextField
     double GetHScrollOffset();
 };
 
-extern double real_3fa999999999999a;
 
 uint32_t Scaleform_Render_Text_DocView_GetHScrollOffset(uint64_t value);
 
 double TextField::GetHScrollOffset()
 {
-    return (double)Scaleform_Render_Text_DocView_GetHScrollOffset(unknown0e0) * real_3fa999999999999a;
+    return (double)Scaleform_Render_Text_DocView_GetHScrollOffset(unknown0e0) * 0.05;
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetHScrollOffset
 
@@ -15430,8 +15429,6 @@ double PlaybackState::Scaleform_GFx_TextField_GetMaxHScroll()
 
 // @f4 0x1423aff30  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:482
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat {
-extern const float real_41a00000;
-extern const float real_454ccccd;
 extern const double real_4086800000000000;
 extern const double real_c086800000000000;
 
@@ -15667,7 +15664,7 @@ void TextFormat::GetTextFormat(ParagraphFormat* parafmt, RenderTextFormat* fmt)
         if (value >= 0) {
             if (value < 128) {
                 float pixels = static_cast<float>(static_cast<unsigned>(value));
-                __int64 twips = pixels < real_454ccccd ? static_cast<__int64>(pixels * 20.0f) : 65535;
+                __int64 twips = pixels < 3276.8f ? static_cast<__int64>(pixels * 20.0f) : 65535;
                 fmt->PresentMask |= 8;
                 fmt->FontSize = static_cast<unsigned short>(twips);
             } else {
@@ -15701,7 +15698,7 @@ void TextFormat::GetTextFormat(ParagraphFormat* parafmt, RenderTextFormat* fmt)
         else if (pixels > real_4086800000000000)
             pixels = real_4086800000000000;
         fmt->PresentMask |= 2;
-        fmt->LetterSpacing = static_cast<short>(static_cast<float>(pixels) * real_41a00000);
+        fmt->LetterSpacing = static_cast<short>(static_cast<float>(pixels) * 20.0f);
     } else {
         fmt->LetterSpacing = 0;
         fmt->PresentMask &= 0xfffd;
@@ -15948,7 +15945,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance {
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_CreateStageObject(void* self);
 void Scaleform_GFx_TextField_SetTextValue(void* target, const char* name, uint8_t flag, uint8_t value);
 extern const char str_empty[];
-extern double real_4059000000000000;
 
 struct TextField
 {
@@ -16014,8 +16010,8 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance(TextField* node,
         return;
     Scaleform_GFx_AS3_Instances_fl_text_TextField_CreateStageObject(node);
     DisplayObject* target = node->target;
-    target->SetWidth(real_4059000000000000);
-    target->SetHeight(real_4059000000000000);
+    target->SetWidth(100.0);
+    target->SetHeight(100.0);
     Scaleform_GFx_TextField_SetTextValue(target, str_empty, 1, 1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance

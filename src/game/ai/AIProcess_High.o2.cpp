@@ -115,7 +115,6 @@
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
 extern "C" float fWarningTimer_uValue_str;
-extern "C" float real_3dcccccd;
 
 // src: reasoned name
 struct Out
@@ -139,7 +138,7 @@ void AIProcess_ProcessGuardInit(void* self, void* apActor, Out* apData)
     struct Zero { uint64_t m_v; };
     Zero zero = Zero();
     apData->m_uField10 = zero.m_v;
-    apData->m_fField14 = fWarningTimer_uValue_str - real_3dcccccd;
+    apData->m_fField14 = fWarningTimer_uValue_str - 0.1f;
 }
 
 // @f4 0x140e5d4b0  game/ai/AIProcess_High.cpp:14707
@@ -739,7 +738,6 @@ void AIProcess::ProcessWarning_High(Actor *apActor) throw() {
 // @f4 0x140e601b0  game/ai/AIProcess_High.cpp:17003
 namespace ns_AIProcess_ProcessSleepOneHour_High {
 class AIProcess;
-extern "C" float real_bf800000;
 
 struct Interface {
     virtual void unk00();
@@ -833,7 +831,7 @@ bool AIProcess_ProcessSleepOneHour_High(AIProcess* owner, Actor* apActor)
     Interface* obj = AIProcess_GetPackageThatIsRunning_2(owner, apActor);
     if (obj == 0)
         return false;
-    if (obj->IsActorAtLocation(apActor, 0, real_bf800000, false) || apActor->target.DoGetSitSleepState() == 7)
+    if (obj->IsActorAtLocation(apActor, 0, -1.0f, false) || apActor->target.DoGetSitSleepState() == 7)
     {
         AIProcess_SetCurrentActionComplete(owner, true);
         return false;
@@ -12295,12 +12293,11 @@ void init_AttractionKeywordDelayMap()
 // @f4 0x142aa81b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AIProcess_High {
 extern float DEG_1_AIProcess_High;
-extern float real_41700000;
 extern float DEG_15_AIProcess_High;
 
 void init_DEG_15_AIProcess_High()
 {
-	DEG_15_AIProcess_High = real_41700000 * DEG_1_AIProcess_High;
+	DEG_15_AIProcess_High = 15.0f * DEG_1_AIProcess_High;
 }
 }   // namespace ns_init_DEG_15_AIProcess_High
 
@@ -12394,14 +12391,13 @@ int RegisterExitDestructor_RandomDialogueStoryEventProcessor()
 // @f4 0x142aa8360  bshavok/bhkconvert.h:58
 // Ratio of two globals stored into a third global (leaf function).
 extern "C" {
-extern float real_3f800000;
 extern float fHk2BSScaleSC_AIProcess_High;
 extern float fBS2HkScaleSC_AIProcess_High;
 }
 
 void init_bhkConvert_fBS2HkScaleSC_AIProcess_High()
 {
-    fBS2HkScaleSC_AIProcess_High = real_3f800000 / fHk2BSScaleSC_AIProcess_High;
+    fBS2HkScaleSC_AIProcess_High = 1.0f / fHk2BSScaleSC_AIProcess_High;
 }
 
 // @f4 0x142aa83f0  game/ai/AIProcess_High.cpp:341

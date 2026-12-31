@@ -1646,7 +1646,6 @@ public:
 };
 
 template <class T> inline T NiMax(T a, T b) { return a > b ? a : b; }
-extern const float real_3c23d70b;
 class NavMesh {
 public:
   char pad00[0x38];
@@ -1660,7 +1659,7 @@ bool NavMesh::CheckCollinear(unsigned short ausVertex1, unsigned short ausVertex
   NiPoint3 edge2 = pVertices[ausVertex3] - pVertices[ausVertex1];
   NiPoint3 vec23 = pVertices[ausVertex3] - pVertices[ausVertex2];
   float fMaxLength = NiMax(NiMax(edge1.SqrLength(), edge2.SqrLength()), vec23.SqrLength());
-  return !(edge1.Cross(edge2).SqrLength() / fMaxLength >= real_3c23d70b);
+  return !(edge1.Cross(edge2).SqrLength() / fMaxLength >= 0.010000001f);
 }
 }   // namespace ns_NavMesh_CheckCollinear
 

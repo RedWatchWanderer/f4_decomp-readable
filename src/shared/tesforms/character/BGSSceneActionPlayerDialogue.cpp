@@ -819,7 +819,6 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
 // @f4 0x1402c63c0  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:1030
 // src: PC_PDB_2019 0x1402c63c0 (declaration types; members are read and written at byte offsets)
 
-extern float real_42c80000;
 extern uint64_t pPlayer_2;
 bool DialogueItem_HasNextResponse(uint8_t*);
 float Actor_GetPercentVoiceDone(uint8_t*);
@@ -846,13 +845,13 @@ float BGSSceneActionPlayerDialogue_GetActionPercentDone(uint8_t* self, uint8_t* 
                     return 0.0f;
                 }
             } else {
-                return real_42c80000;
+                return 100.0f;
             }
         } else {
             return 0.0f;
         }
     } else {
-        return real_42c80000;
+        return 100.0f;
     }
 }
 
@@ -1547,12 +1546,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerD
 // @f4 0x1429c0310  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionPlayerDialogue {
 extern float DEG_1_BGSSceneActionPlayerDialogue;
-extern float real_41700000;
 extern float DEG_15_BGSSceneActionPlayerDialogue;
 
 void init_DEG_15_BGSSceneActionPlayerDialogue()
 {
-	DEG_15_BGSSceneActionPlayerDialogue = real_41700000 * DEG_1_BGSSceneActionPlayerDialogue;
+	DEG_15_BGSSceneActionPlayerDialogue = 15.0f * DEG_1_BGSSceneActionPlayerDialogue;
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionPlayerDialogue
 

@@ -138,7 +138,6 @@ float bhkCharacterController_ApplyRotationModifier(Object* object, float afOldRo
 // Movement update step of a Havok-side controller object (bhk code area; class and name unknown, so the class here is
 // a descriptive stand-in and the function keeps its placeholder name). Clamps the speed and notifies the listener.
 
-extern const float real_3f800000;
 
 struct CharacterControllerListener;
 
@@ -178,7 +177,7 @@ bool CharacterController::bhkCharacterController_CalculatePitchAndRoll()
 {
     if ((timer > 0.0f && active) || IsForced()) {
         if ((flags & 0x6000000) || velocityX != 0.0f || velocityY != 0.0f) {
-            speed = speed < real_3f800000 ? speed : real_3f800000;
+            speed = speed < 1.0f ? speed : 1.0f;
             listener->CalculatePitchAndRollImpl(this);
             return true;
         }

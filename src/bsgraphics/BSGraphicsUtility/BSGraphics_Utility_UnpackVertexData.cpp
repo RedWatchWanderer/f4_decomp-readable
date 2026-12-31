@@ -15,7 +15,6 @@ float XMConvertHalfToFloat(uint16_t value);
 __declspec(align(16)) extern const float xmm_437f0000437f0000437f0000437f0000[4];   // 255.0f in every lane
 extern const __m128 xmm_40000000400000004000000040000000;   // 2.0f in every lane
 extern const __m128 xmm_3f8000003f8000003f8000003f800000;   // 1.0f in every lane
-extern const float real_3b808081;    // 1/255
 
 namespace BSGraphics {
 namespace Utility {
@@ -104,7 +103,7 @@ void UnpackVertexData(const unsigned char* apVertices, unsigned short auiIndex, 
 
     if (((auiVertexDesc >> 22) & 0x3C) > 0)
     {
-        const float fColorScale = real_3b808081;
+        const float fColorScale = 0.003921569f;
         const unsigned int uiColorOffset = static_cast<unsigned int>(auiVertexDesc >> 22) & 0x3C;
         const unsigned int uiColor = *reinterpret_cast<const unsigned int*>(apVertices + uiVertexOffset + uiColorOffset);
         arColor.r = static_cast<float>(uiColor & 0xFF) * fColorScale;

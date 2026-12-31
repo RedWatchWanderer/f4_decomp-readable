@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_CTOR_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -292,7 +293,7 @@ public:
 extern float fCombatFleeUseDoorChance_uValue_str, fCombatFleeLastDoorRestrictTime_uValue_str, fCombatFleeDoorDistanceMax_uValue_str, AITimer_fTimer, fCombatFleeDoorTargetCheckDistance_uValue_str;
 extern bool bEncounterZoneTargetRestrict_uValue_str;
 extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
-extern const float real_7f7fffff, CombatPath_DEFAULT_RADIUS;
+extern const float CombatPath_DEFAULT_RADIUS;
 
 inline bool RandomChance(float afChance) { return !(BSRandom_Float0To1() > afChance); }
 
@@ -372,7 +373,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         movement->movementFlags |= 2;
       else
         movement->movementFlags &= ~2;
-      CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath.ptr, real_7f7fffff);
+      CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath.ptr, FLT_MAX);
       spPath.ptr->Start();
       spAim = new CombatDisableAimController(CurrentController(), CombatDisableAimController::FleePriority,
                                              CommandFlag(0));

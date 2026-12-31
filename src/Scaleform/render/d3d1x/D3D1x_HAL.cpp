@@ -9513,11 +9513,10 @@ public:
 
 }
 
-extern float real_3f800000;
 
 bool Scaleform_Render_Cxform_RequiresBlend(const Scaleform::Render::Cxform* object)
 {
-    return real_3f800000 > object->M[0][3];
+    return 1.0f > object->M[0][3];
 }
 }   // namespace ns_Scaleform_Render_Cxform_RequiresBlend
 
@@ -11672,8 +11671,6 @@ void Scaleform_Render_HAL_SetStereoImpl(HAL* apArg1, void* simpl)
 
 // @f4 0x142151f20  Scaleform/render/Render_HAL.h:659
 namespace ns_Scaleform_Render_HAL_SetStereoParams {
-extern float real_3f800000;
-extern float real_40228f5c;
 
 struct Param {
     float value;
@@ -11701,10 +11698,10 @@ void Scaleform_Render_HAL_SetStereoParams(HAL* owner, Param* sParams)
 {
     if (sParams->value == 0.0f)
     {
-        float one = real_3f800000;
+        float one = 1.0f;
         float d = sParams->unk0c;
         float root = sqrtf(one / d / d + one);
-        sParams->value = sParams->unk08 / root * real_40228f5c;
+        sParams->value = sParams->unk08 / root * 2.54f;
     }
 
     Inner* inner = (Inner*)owner->unk28;
@@ -11937,7 +11934,6 @@ namespace Scaleform
 }
 
 // 1.0f
-extern const float real_3f800000;
 // Scaleform::Render::D3D1x::Uniform::UniformFlags
 extern const Scaleform::UByte Scaleform_Render_D3D1x_Uniform_UniformFlags[];
 
@@ -11990,7 +11986,7 @@ namespace Scaleform
         void ShaderInterfaceBase<Uniform, ShaderPair>::SetUserUniforms(const ShaderPair& sd, const MatrixPoolImpl::HMatrix& m, int batch)
         {
             const float* userData = !m.HasUserData() ? 0 : m.GetUserDataFloat();
-            const float one = real_3f800000;
+            const float one = 1.0f;
             for (int i = 0; i < Uniform::SU_Count; i++)
             {
                 UByte flags = Scaleform_Render_D3D1x_Uniform_UniformFlags[i];

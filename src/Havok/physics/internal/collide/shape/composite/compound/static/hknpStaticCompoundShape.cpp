@@ -866,7 +866,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -997,7 +996,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
@@ -33692,7 +33691,6 @@ namespace ns_hknpCompoundShapeInternals_AabbOverlaps_processLeafNmp_1_hknpCollis
 
 extern "C" {
 	extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[33];
-	extern const float real_7f7fffee;
 	extern __declspec(align(16)) const unsigned int hkcdStaticTree_Codec3Axis_v_mask[4];
 }
 
@@ -34114,7 +34112,7 @@ struct hknpCollisionResult
 	{
 		m_position.setZero();
 		m_normal.setZero();
-		m_fraction = real_7f7fffee;
+		m_fraction = 3.40282e+38f;
 		m_queryType = hknpCollisionQueryType::QUERY_AABB;
 		m_hitResult = 0;
 	}

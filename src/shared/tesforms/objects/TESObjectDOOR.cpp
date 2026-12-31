@@ -1165,7 +1165,6 @@ public:
     TESRace* pRace;
     bool HasObjects(TESBoundObject*, PACKAGE_OBJECT_TYPE, int, unsigned, PACKAGE_OBJECT_TYPE&) const;
 };
-extern const float real_40000000;
 extern TESObjectREFR* pPlayer_2;
 extern TESBoundObject* pLockpick;
 
@@ -1184,7 +1183,7 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
     if (apActor->pRace->Data.GetFlag(20)) {
         eUseItem = CannotUseDoor;
     } else if (pLock && (pLock->cFlags & 1)) {
-        if (abOwned && afMoralityMult > real_40000000) {
+        if (abOwned && afMoralityMult > 2.0f) {
             apActor->pCurrentProcess->ProcessGreet(apActor, CommandDialogue, RefuseOwned, pPlayer_2, 0, false, false, true, false);
             eUseItem = RefuseCrime;
             goto done;
@@ -2489,7 +2488,6 @@ namespace ns_MoveRefToLinkedCell {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class TESWorldSpace;
-extern const float real_3f800000;
 
 static inline void SetRow(NiPoint4& dst, float x, float y, float z, float w)
 {
@@ -2565,7 +2563,7 @@ void MoveRefToLinkedCell(const NiMatrix3& arDeltaRot, TESObjectREFR& arHereDoor,
                          TESObjectREFR& arMoveRef)
 {
     NiTransform reftrans;
-    reftrans.m_fScale = real_3f800000;
+    reftrans.m_fScale = 1.0f;
     TESObjectREFR_GetTransform(&arMoveRef, reftrans);
     // Only the first three lanes contribute to the rotated displacement.
     NiPoint4 delta;
@@ -6832,12 +6830,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR()
 // @f4 0x1429c5e50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectDOOR {
 extern float DEG_1_TESObjectDOOR;
-extern float real_41700000;
 extern float DEG_15_TESObjectDOOR;
 
 void init_DEG_15_TESObjectDOOR()
 {
-	DEG_15_TESObjectDOOR = real_41700000 * DEG_1_TESObjectDOOR;
+	DEG_15_TESObjectDOOR = 15.0f * DEG_1_TESObjectDOOR;
 }
 }   // namespace ns_init_DEG_15_TESObjectDOOR
 

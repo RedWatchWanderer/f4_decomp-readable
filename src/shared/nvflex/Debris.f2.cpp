@@ -95,7 +95,6 @@ namespace NVFlex
 }
 
 extern NVFlex::DebrisTypeInfo* NVFlex_debrisTemplates;
-extern const float real_3f800000;
 
 namespace NVFlex
 {
@@ -110,7 +109,7 @@ DebrisTemplate* GetDebrisFromType(DebrisType type)
     if (!count)
         return 0;
 
-    float chance = BSRandom::Float(0.0f, real_3f800000);
+    float chance = BSRandom::Float(0.0f, 1.0f);
     unsigned int index = 0;
     for (; index < count; ++index)
     {

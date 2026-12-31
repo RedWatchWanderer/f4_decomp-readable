@@ -2056,7 +2056,6 @@ public:
 
 
 
-extern const float real_3c23d70a;
 
 class TESCombatStyle;
 
@@ -2130,7 +2129,7 @@ float CombatInventoryItemTorch::CalculateScore(CombatController* apCombatControl
 {
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
     ActorValue& rActorValues = ActorValue::QInstance();
-    return spattacker.pPointer->GetActorValue(*rActorValues.pBLOCK) * real_3c23d70a;
+    return spattacker.pPointer->GetActorValue(*rActorValues.pBLOCK) * 0.01f;
 }
 }   // namespace ns_CombatInventoryItemTorch_CalculateScore_TESObjectLIGH
 

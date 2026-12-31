@@ -1533,7 +1533,6 @@ struct __timeb64
 extern "C" void __cdecl _ftime64(struct __timeb64* timeptr);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTimeZoneInformation(void* lpTimeZoneInformation);
 
-extern const double real_408f400000000000;
 
 namespace Scaleform { namespace GFx {
 
@@ -1610,7 +1609,7 @@ static inline double GetCurrentTimeValue(int& tza)
     TimeZoneInformation tz;
     GetTimeZoneInformation(&tz);
     tza = tz.Bias * -60000;
-    return (double)tb.time * real_408f400000000000 + (double)tb.millitm;
+    return (double)tb.time * 1000.0 + (double)tb.millitm;
 }
 
 // src: PC_PDB_2019 0x142181340
@@ -1631,7 +1630,6 @@ void Date::Call(const Value&, Value& result, unsigned int argc, const Value* con
 
 // @f4 0x142192360  Scaleform/gfx/as3/obj/as3_obj_date.cpp:1423
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_GetCurrentTimeValue {
-extern double real_408f400000000000;
 
 extern void ftime64(void* timeptr);
 
@@ -1683,7 +1681,7 @@ void Scaleform::GFx::AS3::Instances::fl::Date::GetCurrentTimeValue(double* timeV
     double value = (double)*(int64_t*)&t;
     bias = bias * 0xffff15a0;
     *localTZA = bias;
-    value = value * real_408f400000000000 + (double)(uint32_t)*(uint16_t*)((uint8_t*)&t + 8);
+    value = value * 1000.0 + (double)(uint32_t)*(uint16_t*)((uint8_t*)&t + 8);
     *timeValue = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_GetCurrentTimeValue

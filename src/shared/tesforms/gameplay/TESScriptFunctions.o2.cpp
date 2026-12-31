@@ -9778,8 +9778,6 @@ public:
 };
 
 extern TESObjectREFR* pPlayer_2;  // the player
-extern float real_3f000000;  // default shake strength
-extern float real_3f800000;  // 1.0f
 
 void ShakeCamera(float afStrength, const NiPoint3& arPos, float afDuration, float afFrequency);
 
@@ -9795,14 +9793,14 @@ public:
 bool Script::CameraShakeFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    float fstrength = real_3f000000;
+    float fstrength = 0.5f;
     float fduration = 0.0f;
     if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
             &fstrength, &fduration)) {
         if (!(fstrength >= 0.0f))
             fstrength = 0.0f;
-        else if (fstrength > real_3f800000)
-            fstrength = real_3f800000;
+        else if (fstrength > 1.0f)
+            fstrength = 1.0f;
 
         NiPoint3 shakepos;
         if (apRefObject) {
@@ -9814,7 +9812,7 @@ bool Script::CameraShakeFunction(const SCRIPT_PARAMETER* apParameters, const cha
             shakepos.y = pPlayer_2->data.location.y;
             shakepos.z = pPlayer_2->data.location.z;
         }
-        ShakeCamera(fstrength, shakepos, fduration, real_3f800000);
+        ShakeCamera(fstrength, shakepos, fduration, 1.0f);
         return true;
     }
     return false;

@@ -527,7 +527,6 @@ struct ScopedMemoryTag {
 };
 extern float fAIMoveDistanceToRecalcTravelToActor_uValue_str;
 extern float fAIMoveDistanceToRecalcTravelPath_uValue_str;
-extern float real_3f800000;
 
 // src: PC_PDB_2019 0x140703d40
 void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext, bool abRideHorse) {
@@ -617,7 +616,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
         } else {
             if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading)
                 pActor->SetHeading(pDestination->GetOrientation());
-            pActor->StopMoving(real_3f800000);
+            pActor->StopMoving(1.0f);
             if (bAtDestination) {
                 arContext.SetNodeSucceeded();
             } else if (bPathFailed) {

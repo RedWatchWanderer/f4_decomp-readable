@@ -1449,7 +1449,6 @@ public:
 // The terminal reference, if a terminal is shown.  src: reasoned
 extern void* TerminalMenuUtils_spTerminalRef;
 // The alpha of the button bar.  src: reasoned
-extern float real_3f800000;
 
 // The button bar of the terminal menu.  src: PC_PDB_2019 (class name)
 class TerminalMenuButtons : public GameMenuBase {
@@ -1468,7 +1467,7 @@ TerminalMenuButtons::TerminalMenuButtons(const UIMessage&)
         BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "TerminalButtons", "root1.TerminalMenuButtons_mc",
             Scaleform::GFx::Movie::SM_ShowAll, 0.0f);
         BSGFxObject::make_unique_ptr(buttonHintBar, menuObj);
-        buttonHintBar->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+        buttonHintBar->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
         shaderFXObjects.push_back(buttonHintBar.get());
         SetUpButtonBar(*buttonHintBar, "ButtonHintBar_mc", kGameplayHUDColor);
     }

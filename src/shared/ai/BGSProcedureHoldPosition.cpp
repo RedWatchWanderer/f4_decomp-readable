@@ -1836,12 +1836,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureHol
 // @f4 0x142a5c940  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureHoldPosition {
 extern float DEG_1_BGSProcedureHoldPosition;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureHoldPosition;
 
 void init_DEG_15_BGSProcedureHoldPosition()
 {
-	DEG_15_BGSProcedureHoldPosition = real_41700000 * DEG_1_BGSProcedureHoldPosition;
+	DEG_15_BGSProcedureHoldPosition = 15.0f * DEG_1_BGSProcedureHoldPosition;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureHoldPosition
 

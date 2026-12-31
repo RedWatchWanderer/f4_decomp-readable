@@ -140,11 +140,10 @@ void bhkCharProxyControllerCinfo_SetOrientationImpl(bhkCharProxyControllerCinfo*
 }   // namespace ns_bhkCharProxyControllerCinfo_SetOrientationImpl
 
 // @f4 0x141dc2900  bshavok/bhkCharProxyController.cpp:105
-extern float real_3f800000;
 
 float bhkCharProxyControllerCinfo_GetStepHeightMultiplier()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x141dc2910  bshavok/bhkCharProxyController.cpp:112
@@ -1857,11 +1856,10 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
 }   // namespace ns_bhkCharProxyController_GetWorldImpl
 
 // @f4 0x141dc5600  bshavok/bhkCharProxyController.cpp:1109
-extern float real_3f400000;
 
 float bhkCharProxyController_GetVDBAlpha()
 {
-    return real_3f400000;
+    return 0.75f;
 }
 
 // @f4 0x141dc5610  bshavok/bhkCharProxyController.cpp:1133

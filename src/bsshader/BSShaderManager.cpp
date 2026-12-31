@@ -1239,8 +1239,6 @@ void BSShaderManager::ClearAllShaderPassStages()
 
 // @f4 0x1427d70e0  bsshader/BSShaderManager.cpp:1188
 
-extern float real_3c8efa2e;  // degrees to radians
-extern float real_3f278d36;  // reference half angle, radians
 extern float BSParticleShader_fFOVAdjust;  // field-of-view scale
 
 // Tangent from sine and cosine.
@@ -1250,8 +1248,8 @@ inline float TangentOf(float angle) {
 
 // Sets the field-of-view scale: tan of half the new angle relative to the reference half angle.
 void BSShaderManager::SetFOV(float afFOV) {
-    float a = afFOV * 0.5f * real_3c8efa2e;
-    BSParticleShader_fFOVAdjust = TangentOf(a) / TangentOf(real_3f278d36);
+    float a = afFOV * 0.5f * 0.01745328f;
+    BSParticleShader_fFOVAdjust = TangentOf(a) / TangentOf(0.65449846f);
 }
 
 
@@ -1346,7 +1344,6 @@ extern void* BSShaderManager_pTimerFunction;
 extern bool BSShaderManager_bInitialized,BSShaderManager_bImageSpaceEffects,BSShaderManager_bOcclusionQuery,BSShaderManager_St_cSceneGraph;
 extern unsigned int BSShaderManager_iSelfIllumCount;
 extern NiPointer<NiTexture> BSShaderManager_pspShader[13];
-extern const float real_3f278d2e,real_3f278d36;
 extern float BSParticleShader_fFOVAdjust;
 extern void* BSShaderManager_spCamera;
 extern void* ImageSpaceManager_pInstance;
@@ -1360,7 +1357,7 @@ BSShaderManager::BSShaderManager() {
     BSShaderManager_bImageSpaceEffects=true;
     BSShaderManager_iSelfIllumCount=0;
     BSShaderManager_bOcclusionQuery=false;
-    BSParticleShader_fFOVAdjust=(sinf(real_3f278d2e)/cosf(real_3f278d2e))/(sinf(real_3f278d36)/cosf(real_3f278d36));
+    BSParticleShader_fFOVAdjust=(sinf(0.654498f)/cosf(0.654498f))/(sinf(0.65449846f)/cosf(0.65449846f));
     BSShaderManager_spCamera=0;
     ImageSpaceManager_pInstance=0;
     SetFlatAmbientColor(NiColor_WHITE);

@@ -179,8 +179,6 @@ Rectangle Box::Umbra_AABB_getFaceRect(int32_t face) const
 
 // @f4 0x14291d5e0
 namespace ns_Umbra_AABB_getPlaneEq {
-extern const float real_bf800000;
-extern const float real_3f800000;
 
 struct Vec3
 {
@@ -206,7 +204,7 @@ Quat* Umbra_AABB_getPlaneEq(Vec3* axes, Quat* out, int flags)
     out->v[1] = 0.0f;
     out->v[2] = 0.0f;
     out->v[3] = 0.0f;
-    out->v[index] = flip ? real_bf800000 : real_3f800000;
+    out->v[index] = flip ? -1.0f : 1.0f;
     out->v[3] = flip ? value : -value;
     return out;
 }

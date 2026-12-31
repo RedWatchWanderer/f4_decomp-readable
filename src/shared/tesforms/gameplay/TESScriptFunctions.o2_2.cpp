@@ -3445,24 +3445,22 @@ void init_BSAttachTechniques_AttachTechniqueM_TESScriptFunctions()
 // @f4 0x1429d1ac0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESScriptFunctions {
 extern float DEG_1_TESScriptFunctions;
-extern float real_41700000;
 extern float DEG_15_TESScriptFunctions;
 
 void init_DEG_15_TESScriptFunctions()
 {
-	DEG_15_TESScriptFunctions = real_41700000 * DEG_1_TESScriptFunctions;
+	DEG_15_TESScriptFunctions = 15.0f * DEG_1_TESScriptFunctions;
 }
 }   // namespace ns_init_DEG_15_TESScriptFunctions
 
 // @f4 0x1429d1ae0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_TESScriptFunctions {
 extern float DEG_1_TESScriptFunctions;
-extern float real_43340000;
 extern float DEG_180_TESScriptFunctions;
 
 void init_DEG_180_TESScriptFunctions()
 {
-	DEG_180_TESScriptFunctions = real_43340000 * DEG_1_TESScriptFunctions;
+	DEG_180_TESScriptFunctions = 180.0f * DEG_1_TESScriptFunctions;
 }
 }   // namespace ns_init_DEG_180_TESScriptFunctions
 
@@ -3478,24 +3476,22 @@ void init_DEG_1_TESScriptFunctions()
 // @f4 0x1429d1b20  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_TESScriptFunctions {
 extern float DEG_1_TESScriptFunctions;
-extern float real_43b40000;
 extern float DEG_360_TESScriptFunctions;
 
 void init_DEG_360_TESScriptFunctions()
 {
-	DEG_360_TESScriptFunctions = real_43b40000 * DEG_1_TESScriptFunctions;
+	DEG_360_TESScriptFunctions = 360.0f * DEG_1_TESScriptFunctions;
 }
 }   // namespace ns_init_DEG_360_TESScriptFunctions
 
 // @f4 0x1429d1b40  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_TESScriptFunctions {
 extern float DEG_1_TESScriptFunctions;
-extern float real_42340000;
 extern float DEG_45_TESScriptFunctions;
 
 void init_DEG_45_TESScriptFunctions()
 {
-	DEG_45_TESScriptFunctions = real_42340000 * DEG_1_TESScriptFunctions;
+	DEG_45_TESScriptFunctions = 45.0f * DEG_1_TESScriptFunctions;
 }
 }   // namespace ns_init_DEG_45_TESScriptFunctions
 

@@ -7,7 +7,6 @@
 // @f4 0x142122800  Scaleform/kernel/SF_Timer.cpp:57
 extern uint64_t StartTime;
 extern uint32_t S1_SF_Timer;
-extern double real_3eb0c6f7a0b5ed8d;
 
 uint64_t Scaleform_Timer_GetProfileTicks();
 
@@ -19,7 +18,7 @@ double Scaleform_Timer_GetProfileSeconds()
         StartTime = Scaleform_Timer_GetProfileTicks();
     }
     uint64_t elapsed = Scaleform_Timer_GetProfileTicks() - StartTime;
-    return (double)elapsed * real_3eb0c6f7a0b5ed8d;
+    return (double)elapsed * 1.0e-6;
 }
 
 // @f4 0x142122850  Scaleform/kernel/SF_Timer.cpp:53

@@ -3738,12 +3738,11 @@ void* init_BSAttachTechniques_AttachTechniqueM_TESTrapListener(void) {
 // @f4 0x1429d9e50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESTrapListener {
 extern float DEG_1_TESTrapListener;
-extern float real_41700000;
 extern float DEG_15_TESTrapListener;
 
 void init_DEG_15_TESTrapListener()
 {
-	DEG_15_TESTrapListener = real_41700000 * DEG_1_TESTrapListener;
+	DEG_15_TESTrapListener = 15.0f * DEG_1_TESTrapListener;
 }
 }   // namespace ns_init_DEG_15_TESTrapListener
 

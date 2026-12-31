@@ -887,7 +887,6 @@ void ActorCCNormDotUpChannel_Actor_float_operator_call(void* unused1, void* unus
 
 // @f4 0x140f63620  game/ai/animation/ActorAnimationChannels.cpp:495
 namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_operator_call {
-extern const float real_3f800000;
 
 float RotationSpeedQuadraticSmoother(float current, float target, float* p0, float* p1, float a, float b, float c) throw();
 
@@ -911,7 +910,7 @@ void Obj::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unus
     float result = RotationSpeedQuadraticSmoother(value, fmovementDelta, &ZeroOutMovementDeltaStart, &ZeroOutTime, DampenMaxSpeedC, DampenMaxAccelC, DampenBlendOutTimeC);
     *arfVariableToSet = result;
     float a = result < 0.0f ? -result : result;
-    if (!(a >= real_3f800000))
+    if (!(a >= 1.0f))
         *arfVariableToSet = 0.0f;
     value = *arfVariableToSet;
 }
@@ -1409,7 +1408,6 @@ public:
 };
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;   // PlayerControls::GetSingleton()
-extern const float real_c3340000;   // -180: the most the player looks down
 
 // src: PC_PDB_2019 (ActorMovementDeltaSmoothedChannel<T, V>: the smoothed value at 0x08)
 template <class T, class V>
@@ -1454,8 +1452,8 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
             fResult = fDelta + this->kValue;
             if (fResult > 180.0f)
                 fResult = 180.0f;
-            else if (!(fResult >= real_c3340000))
-                fResult = real_c3340000;
+            else if (!(fResult >= -180.0f))
+                fResult = -180.0f;
         }
     }
     return fResult;

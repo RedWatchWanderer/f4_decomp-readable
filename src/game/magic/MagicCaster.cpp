@@ -1198,7 +1198,6 @@ void MagicCaster_InterruptCast(char* self)
 
 // @f4 0x140c63980  game/magic/MagicCaster.cpp:2053
 namespace ns_MagicCaster_ProcessQuickRelease {
-extern "C" float real_3f800000;
 extern "C" bool MagicItem_IsPermanent(void* target);
 extern "C" void MagicCaster_SetDesiredTarget(void* self, void* source);
 extern "C" bool MagicTarget_IsSpellTarget(void* object, void* target);
@@ -1283,7 +1282,7 @@ void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* 
             goto failure;
         bool flag = params->unk24;
         void* data = params->unk10;
-        float scale = real_3f800000;
+        float scale = 1.0f;
         int state = (int)zero;
         if (MagicCaster_FindTargets_uint(self, scale, &state, data, flag, zero != 0))
             goto accepted;
@@ -4905,12 +4904,11 @@ bool MagicItem::UsesFixedCastDuration(float* apfCastDurationOut) const
 // @f4 0x142a96a50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MagicCaster {
 extern float DEG_1_MagicCaster;
-extern float real_41700000;
 extern float DEG_15_MagicCaster;
 
 void init_DEG_15_MagicCaster()
 {
-	DEG_15_MagicCaster = real_41700000 * DEG_1_MagicCaster;
+	DEG_15_MagicCaster = 15.0f * DEG_1_MagicCaster;
 }
 }   // namespace ns_init_DEG_15_MagicCaster
 

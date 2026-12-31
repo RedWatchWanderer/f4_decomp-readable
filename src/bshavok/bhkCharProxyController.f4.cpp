@@ -1047,7 +1047,6 @@ public:
     uint64_t unk448;
 };
 
-extern float real_43fa0000;
 
 // bhkCharacterProxy::ClearCollectorCollisionData  src: PC_PDB_2019 0x141e1d100
 void bhkCharacterProxy_GatherCollectorCollisionObjects(bhkCharacterProxy* proxy, Unknown_ReleaseArray* apDeferredReleaseColObjs);
@@ -1074,7 +1073,7 @@ bool bhkCharProxyController::IntegrateStepImpl(Unknown_ReleaseArray* apDeferredR
     __m128 xySum = _mm_add_ps(_mm_shuffle_ps(squared, squared, _MM_SHUFFLE(1, 1, 1, 1)), _mm_shuffle_ps(squared, squared, _MM_SHUFFLE(0, 0, 0, 0)));
     __m128 z = _mm_shuffle_ps(squared, squared, _MM_SHUFFLE(2, 2, 2, 2));
     __m128 lengthSquared = _mm_add_ps(xySum, z);
-    bNoStairFixup = _mm_cvtss_f32(lengthSquared) > real_43fa0000;
+    bNoStairFixup = _mm_cvtss_f32(lengthSquared) > 500.0f;
     if (!(StepInfo.m_deltaTime <= 0.0f)) {
         if (apDeferredReleaseColObjs) {
             bhkCharacterProxy_GatherCollectorCollisionObjects(&Proxy, apDeferredReleaseColObjs);

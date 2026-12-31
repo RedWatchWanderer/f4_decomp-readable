@@ -196,9 +196,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint32_t iCombatUnloadedActorLastSeenTimeLimit_uValue_str;
 extern Actor* pPlayer_2;
 extern SaveLoadManager* pSaveLoadGame;
-extern const float real_3f000000;
-extern const float real_40a00000;
-extern const float real_42960000;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint8_t FixedStrings_strLimbNodeName;
@@ -416,7 +413,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                     if ((bool)((pSaveLoadGame->uiFlags >> 1) & 1)) {
                         if (r == 2) Actor_MovetoMiddleLow(a);
                         else Actor_MovetoLow(a, 0);
-                        AIProcess_SetLastTimeProcessed(a->pCurrentProcess, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - real_3f000000, 0);
+                        AIProcess_SetLastTimeProcessed(a->pCurrentProcess, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 0.5f, 0);
                         ProcessLists_RemoveActorFromTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, a);
                     } else {
                         ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, a);
@@ -426,7 +423,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         }
         if (State(a) == 7) {
             if (a->pCurrentProcess && (bool)((a->uiFlags >> 8) & 1))
-                AIProcess_SetSleepingTimer(a->pCurrentProcess, real_40a00000);
+                AIProcess_SetSleepingTimer(a->pCurrentProcess, 5.0f);
             else
                 a->uiFlags |= 0x20000;
         }
@@ -708,7 +705,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (CombatFormulas_IsConditionCrippled(a, BSTSingletonImplicit_ActorValue_QInstance()->pAV_C8)) {
             ActorValueSingleton* av2 = BSTSingletonImplicit_ActorValue_QInstance();
             ActorValueOwnerSub* owner = &a->actorValueOwner;
-            owner->ModActorValue(1, av2->pAV_2B0, real_42960000);
+            owner->ModActorValue(1, av2->pAV_2B0, 75.0f);
         }
     }
 }

@@ -661,7 +661,6 @@ struct BSTSmartPointer
     T* pPtr;
 };
 
-extern const float real_3f000000;    // src: PDB 1.10.155
 extern float fNavmeshBoundsActorRadiusMultiplierSC_uValue_str;          // src: PDB 1.10.155
 extern void* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;          // src: PDB 1.10.155
 
@@ -707,7 +706,7 @@ char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(BSPathingLocation* ar
 {
     BSPathingLocation_operator_assign(&spPendingObstacles.pPtr->Location, arLocation);
     spPendingObstacles.pPtr->fDistance = afDistance;
-    spPendingObstacles.pPtr->fOffset = pMovementState->DoGetMovementWidth() * real_3f000000 * fNavmeshBoundsActorRadiusMultiplierSC_uValue_str;
+    spPendingObstacles.pPtr->fOffset = pMovementState->DoGetMovementWidth() * 0.5f * fNavmeshBoundsActorRadiusMultiplierSC_uValue_str;
     spPendingObstacles.pPtr->eResult = NavmeshBoundsBuildObstacleOperation::BOR_INVALID;
 
     BSTSmallArray<ObstaclePolygon, 4>& polygons = spPendingObstacles.pPtr->Polygons;
@@ -2242,12 +2241,11 @@ bool BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Write(char* arStream
 // @f4 0x142b3e820  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPlannerAgentNavmeshBounds {
 extern float DEG_1_MovementPlannerAgentNavmeshBounds;
-extern float real_41700000;
 extern float DEG_15_MovementPlannerAgentNavmeshBounds;
 
 void init_DEG_15_MovementPlannerAgentNavmeshBounds()
 {
-	DEG_15_MovementPlannerAgentNavmeshBounds = real_41700000 * DEG_1_MovementPlannerAgentNavmeshBounds;
+	DEG_15_MovementPlannerAgentNavmeshBounds = 15.0f * DEG_1_MovementPlannerAgentNavmeshBounds;
 }
 }   // namespace ns_init_DEG_15_MovementPlannerAgentNavmeshBounds
 
@@ -2263,12 +2261,11 @@ void init_DEG_1_MovementPlannerAgentNavmeshBounds()
 // @f4 0x142b3e860  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementPlannerAgentNavmeshBounds {
 extern float DEG_1_MovementPlannerAgentNavmeshBounds;
-extern float real_43b40000;
 extern float DEG_360_MovementPlannerAgentNavmeshBounds;
 
 void init_DEG_360_MovementPlannerAgentNavmeshBounds()
 {
-	DEG_360_MovementPlannerAgentNavmeshBounds = real_43b40000 * DEG_1_MovementPlannerAgentNavmeshBounds;
+	DEG_360_MovementPlannerAgentNavmeshBounds = 360.0f * DEG_1_MovementPlannerAgentNavmeshBounds;
 }
 }   // namespace ns_init_DEG_360_MovementPlannerAgentNavmeshBounds
 

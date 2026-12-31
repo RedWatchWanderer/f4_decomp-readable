@@ -4985,9 +4985,7 @@ namespace GFx {
 
 extern __declspec(align(16)) const float xmm_0000000000000000000000003f800000[4];
 extern __declspec(align(16)) const float xmm_00000000000000003f80000000000000[4];
-extern const double real_4059000000000000;
 extern __declspec(align(16)) const double xmm_40590000000000000000000000000000[2];
-extern const double real_3fa999999999999a;
 
 class DisplayObjectBase {
 public:
@@ -5018,7 +5016,7 @@ double DisplayObjectBase::GetY() const
     geomData.y = 0;
     geomData.matrix = m;
     geomData.color = c;
-    double v = real_4059000000000000;
+    double v = 100.0;
     geomData.top = v;
     geomData.left = v;
     __m128 z = _mm_setzero_ps();
@@ -5026,7 +5024,7 @@ double DisplayObjectBase::GetY() const
     __m128d b = _mm_load_pd(xmm_40590000000000000000000000000000);
     geomData.padding = z;
     geomData.bounds = b;
-    return (double)GetGeomData(geomData).y * real_3fa999999999999a;
+    return (double)GetGeomData(geomData).y * 0.05;
 }
 
 } // namespace GFx
@@ -7076,7 +7074,6 @@ namespace GFx {
 
 extern __declspec(align(16)) const float xmm_0000000000000000000000003f800000[4];
 extern __declspec(align(16)) const float xmm_00000000000000003f80000000000000[4];
-extern const double real_4059000000000000;
 extern __declspec(align(16)) const double xmm_40590000000000000000000000000000[2];
 
 struct ForeignState {
@@ -7157,7 +7154,7 @@ void DisplayObject::SetAcceptAnimMoves(bool accept)
         geomData.source = 0;
         geomData.matrix = m;
         geomData.color = c;
-        double v = real_4059000000000000;
+        double v = 100.0;
         geomData.top = v;
         geomData.left = v;
         c = _mm_setzero_ps();

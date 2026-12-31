@@ -446,12 +446,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_OpenEffect()
 // @f4 0x142a97680  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_OpenEffect {
 extern float DEG_1_OpenEffect;
-extern float real_41700000;
 extern float DEG_15_OpenEffect;
 
 void init_DEG_15_OpenEffect()
 {
-	DEG_15_OpenEffect = real_41700000 * DEG_1_OpenEffect;
+	DEG_15_OpenEffect = 15.0f * DEG_1_OpenEffect;
 }
 }   // namespace ns_init_DEG_15_OpenEffect
 

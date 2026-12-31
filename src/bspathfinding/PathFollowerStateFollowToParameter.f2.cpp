@@ -2,6 +2,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -166,15 +167,7 @@ namespace IPathFollowerStateUtils {
 float GetDistanceToParameter(const PathFollowerStateUpdateData &arDataC, float afNextNodeParameter);
 }
 
-extern const float real_3f800000;
-extern const float real_40490fdb;
-extern const float real_c0490fdb;
-extern const float real_40c90fdb;
 extern const float MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC;
-extern const float real_3d088889;
-extern const float real_3dcccccd;
-extern const float real_3d072b02;
-extern const float real_7f7fffff;
 extern const bool bPathFollowerTweenBackToPathCenter_uValue_str;
 extern const __m128 DirectX_g_XMInfinity;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -231,7 +224,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       desired.EulerAngles.y = 0;
       desired.EulerAngles.z = atan2f(movementDirection.x, movementDirection.y);
       WeightedMotion command;
-      command.weight = real_3f800000;
+      command.weight = 1.0f;
       command.motion = desired;
       arReturnPlannerData.movement = command;
       WeightedParameters weighted(arData.request->spDefaultParameters, 1.f);
@@ -270,13 +263,13 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       float heading = IMovementState_GetMovementHeading(arData.pState);
       float fdeltaRequestToLastFrameYaw;
       if (movementDirection.x == 0 && movementDirection.y == 0)
-        fdeltaRequestToLastFrameYaw = real_40490fdb;
+        fdeltaRequestToLastFrameYaw = 3.1415927f;
       else {
         fdeltaRequestToLastFrameYaw = movementDirection.GetZAngleFromVector() - heading;
-        if (fdeltaRequestToLastFrameYaw > real_40490fdb)
-          fdeltaRequestToLastFrameYaw = fmodf(fdeltaRequestToLastFrameYaw - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-        else if (fdeltaRequestToLastFrameYaw < real_c0490fdb)
-          fdeltaRequestToLastFrameYaw = fmodf(fdeltaRequestToLastFrameYaw - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+        if (fdeltaRequestToLastFrameYaw > 3.1415927f)
+          fdeltaRequestToLastFrameYaw = fmodf(fdeltaRequestToLastFrameYaw - -3.1415927f, 6.2831855f) - 3.1415927f;
+        else if (fdeltaRequestToLastFrameYaw < -3.1415927f)
+          fdeltaRequestToLastFrameYaw = fmodf(fdeltaRequestToLastFrameYaw - -3.1415927f, 6.2831855f) + 3.1415927f;
       }
       if (!bActorVectorToPathContributing && fabsf(fdeltaRequestToLastFrameYaw) < MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC && bPathFollowerTweenBackToPathCenter_uValue_str) {
         PathVector actorToPathVector;
@@ -292,7 +285,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
         v = _mm_div_ps(v, length);
         __m128 nonzero = _mm_cmpneq_ps(length, _mm_setzero_ps());
 
-        float threshold = real_3d088889 / arData.fDeltaTime * real_3dcccccd;
+        float threshold = 0.033333335f / arData.fDeltaTime * 0.1f;
         v = _mm_and_ps(v, nonzero);
         v = _mm_and_ps(v, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
         length = _mm_and_ps(length, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
@@ -300,7 +293,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
         if (magnitude > threshold) {
           float fmaxDelta = (*reinterpret_cast<const MovementStateMethods *const *>(arData.pState))
                             ->GetMaxSpeed(arData.pState) *
-                        real_3d072b02 * arData.fDeltaTime;
+                        0.033f * arData.fDeltaTime;
           if (!(magnitude < fmaxDelta))
             magnitude = fmaxDelta;
           v = _mm_mul_ps(v, _mm_set1_ps(magnitude));
@@ -325,7 +318,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
           projection.bits = 0x7f7fffff;
           query->ProjectToEnd(speed, arReturnPlannerData.distanceToParameter,
                               &spAnimationAtEndParameter->fEndParameter, projection.result);
-          if (projection.result < real_7f7fffff) {
+          if (projection.result < FLT_MAX) {
             __m128 delta =
                 _mm_mul_ps(_mm_set1_ps((projection.result - speed) * arData.fDeltaTime), movementDirection);
             float deltaY = _mm_cvtss_f32(_mm_shuffle_ps(delta, delta, 0x55));

@@ -48,12 +48,11 @@ bool BSPathingSpline::FindPointOnSpline(float afStartParameter, float afDistance
 
 // @f4 0x142b39370  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingSpline;
-extern float real_41700000;
 extern float DEG_15_BSPathingSpline;
 
 void init_DEG_15_BSPathingSpline()
 {
-	DEG_15_BSPathingSpline = real_41700000 * DEG_1_BSPathingSpline;
+	DEG_15_BSPathingSpline = 15.0f * DEG_1_BSPathingSpline;
 }
 
 // @f4 0x142b39390  bscore/bscoremath.h:44

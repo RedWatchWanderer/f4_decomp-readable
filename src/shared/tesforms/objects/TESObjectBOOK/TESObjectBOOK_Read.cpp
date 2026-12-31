@@ -159,7 +159,6 @@ public:
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
-extern float real_3f800000;
 extern SettingT<GameSettingCollection> sSpellAdded;
 extern SettingT<GameSettingCollection> sAlreadyKnown;
 
@@ -175,7 +174,7 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             ActorValueInfo* pSkill = GetSkill();
             if (TeachesSkill() && pSkill)
             {
-                float fdelta = real_3f800000;
+                float fdelta = 1.0f;
                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_BOOK_ACTOR_VALUE_BONUS, pPlayer_2, &fdelta);
                 pPlayer_2->ModActorValue(ACTOR_VALUE_MODIFIER_PERMANENT, *pSkill, fdelta);
                 SetDoesNotTeach();

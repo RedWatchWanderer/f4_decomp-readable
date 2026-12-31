@@ -959,7 +959,7 @@ bool Script::TestAimFunction(const SCRIPT_PARAMETER* apParameters, const char* a
         NiPoint3 vec;
         CombatUtilities::CalculateHeadingVector(pactor->GetHeading() + DEG_1_TESScriptFunctions_Console * fheadingAngle,
                                                 -(DEG_1_TESScriptFunctions_Console * flookingAngle), vec);
-        NiPoint3 location = pactor->data.Location + NiPoint3(0.0f, 0.0f, pactor->GetLookingHeight()) + vec * (fdistance == real_7f7fffff ? 8192.0f : fdistance);
+        NiPoint3 location = pactor->data.Location + NiPoint3(0.0f, 0.0f, pactor->GetLookingHeight()) + vec * (fdistance == FLT_MAX ? 8192.0f : fdistance);
         float ftoleranceCCW = 0.0f;
         float ftoleranceCW = 0.0f;
 

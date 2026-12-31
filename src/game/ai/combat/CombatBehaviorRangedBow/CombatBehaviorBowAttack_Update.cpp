@@ -112,8 +112,6 @@ extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 // AI clock, timer sentinel, and dialogue delay.
 extern float AITimer_fTimer;
-extern float real_ff7fffff;
-extern float real_bf800000;
 extern SettingT<GameSettingCollection> fCombatRangedBowAttackMaximumHoldTime;
 extern SettingT<GameSettingCollection> fCombatRangedBowProjectileFiringArc;
 
@@ -456,7 +454,7 @@ void CombatBehaviorBowAttack::Update()
     {
         CombatBehaviorController_pCurrentThread->Ascend();
     }
-    else if (HoldBowTimer.fTargetTime > real_ff7fffff)
+    else if (HoldBowTimer.fTargetTime > -FLT_MAX)
     {
         if (AITimer_fTimer - BowDrawnTimeStamp.fTimeStamp > fCombatRangedBowAttackMaximumHoldTime.uValue.f)
         {
@@ -475,7 +473,7 @@ void CombatBehaviorBowAttack::Update()
                 if (pcontext->ReleaseBow())
                 {
                     BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 25,
-                                                 false, real_bf800000);
+                                                 false, -1.0f);
                     HoldBowTimer.fStartTime = -FLT_MAX;
                     HoldBowTimer.fTargetTime = -FLT_MAX;
                 }

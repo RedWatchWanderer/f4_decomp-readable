@@ -703,7 +703,6 @@ struct BSAudioCallbacks
     BSAudioCallbacks() : pGetSoundByID(0), pGetSoundByName(0), pPostProcess(BSAudioCallbacks_DoNothingPostProcessFunc) {}
 };
 
-extern const float real_3f800000;
 
 struct BSAudioInit
 {
@@ -722,7 +721,7 @@ struct BSAudioInit
     bool bAsyncLoads;
     BSAudioInit()
         : pUserData(0), uiAudioCacheSize(0), uiMaxAudioCacheSize(0), uiMaxSizeForCachedSound(0),
-          uiAudioHWThread(0), uiStreamingThreshold(0xffffffff), fMasterVolume(real_3f800000),
+          uiAudioHWThread(0), uiStreamingThreshold(0xffffffff), fMasterVolume(1.0f),
           bUseNullImpl(false), bDisableAudioCache(false), bAsyncLoads(false) {}
 };
 
@@ -1950,7 +1949,6 @@ extern NiPointer<NiNode> Main_spWorldRoot;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern bool Main_bDoneNewOrLoad;
 extern __declspec(thread) unsigned int etMemContextS;
-extern const float real_bf800000;
 
 // Detaches the player's 3D from its parent and clears its sync controller.  src: reasoned name (inline helper used
 // for both the first- and third-person 3D)
@@ -2097,7 +2095,7 @@ void Main::PerformGameReset()
 		bFullReset = false;
 	}
 	MainMenu::OpenMainMenu(false);
-	tes_2->HideLoadingMenu(0, false, real_bf800000, false);
+	tes_2->HideLoadingMenu(0, false, -1.0f, false);
 	BSPathManager::QInstance().Resume();
 	CleanUpWorld();
 	Main_bDoneNewOrLoad = false;
@@ -3280,7 +3278,6 @@ struct CountRef
 extern "C" {
 extern uint8_t bUsePlayerFlyMountSpeedScale_uValue_str;
 extern float fPlayerFlyMountMinSpeed_uValue_str;
-extern float real_3f800000;
 extern int32_t iPlayerFlyMountHighQueuedRefCount_uValue_str;
 extern void* tes_2;
 float Actor_GetNormalizedSpeedFromMoveMode(void* provider, uint32_t first, uint32_t second);
@@ -3307,7 +3304,7 @@ void ApplyPlayerFlyMountSpeedScaling(Source* aspMount, Holder* aspRequest)
     int32_t maxCount = iPlayerFlyMountHighQueuedRefCount_uValue_str;
     queuedRefCount = queuedRefCount < static_cast<uint32_t>(maxCount) ? queuedRefCount : static_cast<uint32_t>(maxCount);
 
-    float factor = real_3f800000;
+    float factor = 1.0f;
     float delta = value - fPlayerFlyMountMinSpeed_uValue_str;
     float ratio = static_cast<float>(queuedRefCount) / static_cast<float>(maxCount);
     float blend = (factor - ratio) * delta + fPlayerFlyMountMinSpeed_uValue_str;

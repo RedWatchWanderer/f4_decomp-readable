@@ -3,7 +3,6 @@
 
 namespace Scaleform { class MemoryHeap; }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
-extern float real_477fff00;                    // 65535.0f
 
 namespace Scaleform {
 
@@ -370,7 +369,7 @@ void PlaceObject3Tag::Unpack(GFxPlaceObjectBase::UnpackedData& data)
     if (po2Flags & PlaceObject2Tag::PO2_HasRatio)
     {
         data.Pos.SetRatioFlag();
-        data.Pos.Ratio = (float)sc.ReadU16() / real_477fff00;
+        data.Pos.Ratio = (float)sc.ReadU16() / 65535.0f;
     }
     if (po2Flags & PlaceObject2Tag::PO2_HasName)
     {

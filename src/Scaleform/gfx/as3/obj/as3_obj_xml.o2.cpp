@@ -14592,9 +14592,6 @@ public:
     unsigned char m_internals[0x40];
 };
 
-extern double real_40ed4c0000000000;
-extern double real_404e000000000000;
-extern double real_408f400000000000;
 
 class Date : public Object
 {
@@ -14627,9 +14624,9 @@ void Date::AS3getMilliseconds(double& result)
         return;
     }
 
-    double value = fmod(TimeValue + GetLocalTZA(), real_408f400000000000);
+    double value = fmod(TimeValue + GetLocalTZA(), 1000.0);
     if (value < 0)
-        value += real_408f400000000000;
+        value += 1000.0;
     result = value;
 }
 
@@ -14661,8 +14658,6 @@ public:
     unsigned char m_internals[0x40];
 };
 
-extern double real_40ed4c0000000000;
-extern double real_404e000000000000;
 
 class Date : public Object
 {
@@ -14695,9 +14690,9 @@ void Date::AS3getMinutes(double& result)
         return;
     }
 
-    double value = fmod(floor((TimeValue + GetLocalTZA()) / real_40ed4c0000000000), real_404e000000000000);
+    double value = fmod(floor((TimeValue + GetLocalTZA()) / 60000.0), 60.0);
     if (value < 0)
-        value += real_404e000000000000;
+        value += 60.0;
     result = value;
 }
 
@@ -14729,8 +14724,6 @@ public:
     unsigned char m_internals[0x40];
 };
 
-extern double real_40ed4c0000000000;
-extern double real_404e000000000000;
 
 class Date : public Object
 {
@@ -14794,8 +14787,6 @@ public:
     unsigned char m_internals[0x40];
 };
 
-extern double real_408f400000000000;
-extern double real_404e000000000000;
 
 class Date : public Object
 {
@@ -14828,9 +14819,9 @@ void Date::AS3getSeconds(double& result)
         return;
     }
 
-    double value = fmod(floor((TimeValue + GetLocalTZA()) / real_408f400000000000), real_404e000000000000);
+    double value = fmod(floor((TimeValue + GetLocalTZA()) / 1000.0), 60.0);
     if (value < 0)
-        value += real_404e000000000000;
+        value += 60.0;
     result = value;
 }
 
@@ -14879,7 +14870,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getTimezoneOffset {
 // src: PC_PDB_2019 0x1421754f0
 
 // Milliseconds per minute.
-extern const double real_40ed4c0000000000;
 
 namespace Scaleform
 {
@@ -14929,7 +14919,7 @@ void Date::AS3getTimezoneOffset(double& result)
     }
 
     const double localTime = TimeValue + GetLocalTZA();
-    result = (TimeValue - localTime) / real_40ed4c0000000000;
+    result = (TimeValue - localTime) / 60000.0;
 }
 
 } // namespace fl
@@ -15002,9 +14992,6 @@ extern "C" double __cdecl floor(double v);
 extern "C" double __cdecl fmod(double x, double y);
 
 // Milliseconds per day, days per week, and the weekday of day zero.
-extern const double real_4194997000000000;
-extern const double real_401c000000000000;
-extern const double real_4010000000000000;
 
 namespace Scaleform
 {
@@ -15051,7 +15038,7 @@ void Date::AS3getUTCDay(double& result)
         return;
     }
 
-    int day = (int)::fmod(::floor(TimeValue / real_4194997000000000) + real_4010000000000000, real_401c000000000000);
+    int day = (int)::fmod(::floor(TimeValue / 86400000.0) + 4.0, 7.0);
     if (day < 0)
         day += 7;
     result = day;
@@ -15127,8 +15114,6 @@ extern "C" double __cdecl floor(double v);
 extern "C" double __cdecl fmod(double x, double y);
 
 // Milliseconds per hour, and hours per day.
-extern const double real_414b774000000000;
-extern const double real_4038000000000000;
 
 namespace Scaleform
 {
@@ -15175,10 +15160,10 @@ void Date::AS3getUTCHours(double& result)
         return;
     }
 
-    double hours = ::floor(TimeValue / real_414b774000000000);
-    hours = ::fmod(hours, real_4038000000000000);
+    double hours = ::floor(TimeValue / 3600000.0);
+    hours = ::fmod(hours, 24.0);
     if (hours < 0)
-        hours += real_4038000000000000;
+        hours += 24.0;
     result = hours;
 }
 
@@ -15193,7 +15178,6 @@ void Date::AS3getUTCHours(double& result)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMilliseconds {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern double real_408f400000000000;
 
 double fmod_2(double value, double modulus);
 
@@ -15216,9 +15200,9 @@ void Date::AS3getUTCMilliseconds(double& result)
         result = value;
         return;
     }
-    value = fmod_2(value, real_408f400000000000);
+    value = fmod_2(value, 1000.0);
     if (0.0 > value)
-        value += real_408f400000000000;
+        value += 1000.0;
     result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMilliseconds
@@ -15315,8 +15299,6 @@ extern "C" double __cdecl floor(double v);
 extern "C" double __cdecl fmod(double x, double y);
 
 // Milliseconds per second, and seconds per minute.
-extern const double real_408f400000000000;
-extern const double real_404e000000000000;
 
 namespace Scaleform
 {
@@ -15363,10 +15345,10 @@ void Date::AS3getUTCSeconds(double& result)
         return;
     }
 
-    double seconds = ::floor(TimeValue / real_408f400000000000);
-    seconds = ::fmod(seconds, real_404e000000000000);
+    double seconds = ::floor(TimeValue / 1000.0);
+    seconds = ::fmod(seconds, 60.0);
     if (seconds < 0)
-        seconds += real_404e000000000000;
+        seconds += 60.0;
     result = seconds;
 }
 

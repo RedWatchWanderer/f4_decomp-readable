@@ -23,15 +23,15 @@ typedef BSTArray<Entry, BSTArrayHeapAllocator> HeapDirections;
 typedef BSTArray<Entry, BSScrapArrayAllocator> ScrapDirections;
 typedef TupleUtils::FirstObjectSortingFunctor<float, RequestedSpeed> SpeedOrder;
 
-extern const float real_40490fdb, real_c0490fdb, real_40c90fdb, fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
+extern const float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 // AreDirectionsAligned uses the tighter angle tolerance.
 // @f4-second-body 0x1416ec020
 bool AreDirectionsAligned(float afDirection1C, float afDirection2C) {
   float difference = afDirection1C - afDirection2C;
-  if (difference > real_40490fdb)
-    difference = fmodf(difference - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-  else if (difference < real_c0490fdb)
-    difference = fmodf(difference - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+  if (difference > 3.1415927f)
+    difference = fmodf(difference - -3.1415927f, 6.2831855f) - 3.1415927f;
+  else if (difference < -3.1415927f)
+    difference = fmodf(difference - -3.1415927f, 6.2831855f) + 3.1415927f;
   return fabsf(difference) < fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 }
 
@@ -40,10 +40,10 @@ extern const float fMaxDirectionAngleDifferenceToConsiderForSpeedSC;
 // @f4-second-body 0x1416ebf90
 bool AreDirectionsCloseEnough(float afDirection1C, float afDirection2C) {
   float difference = afDirection1C - afDirection2C;
-  if (difference > real_40490fdb)
-    difference = fmodf(difference - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-  else if (difference < real_c0490fdb)
-    difference = fmodf(difference - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+  if (difference > 3.1415927f)
+    difference = fmodf(difference - -3.1415927f, 6.2831855f) - 3.1415927f;
+  else if (difference < -3.1415927f)
+    difference = fmodf(difference - -3.1415927f, 6.2831855f) + 3.1415927f;
   return fabsf(difference) < fMaxDirectionAngleDifferenceToConsiderForSpeedSC;
 }
 
@@ -101,7 +101,7 @@ public:
     return result;
   }
 };
-extern const float TWOPI_AnimationSpeedInformation, DEG_120_AnimationSpeedInformation, real_34000000, real_3f800000;
+extern const float TWOPI_AnimationSpeedInformation, DEG_120_AnimationSpeedInformation;
 static inline void wrapPositive(float &angle, float period) {
   if (period >= 0) {
     if (angle > period)
@@ -123,10 +123,10 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
       found = true;
     }
   } else if (arDirectionAC.size) {
-    if (afDirectionC > real_40490fdb)
-      afDirectionC = fmodf(afDirectionC - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-    else if (afDirectionC < real_c0490fdb)
-      afDirectionC = fmodf(afDirectionC - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+    if (afDirectionC > 3.1415927f)
+      afDirectionC = fmodf(afDirectionC - -3.1415927f, 6.2831855f) - 3.1415927f;
+    else if (afDirectionC < -3.1415927f)
+      afDirectionC = fmodf(afDirectionC - -3.1415927f, 6.2831855f) + 3.1415927f;
     SortedDirections directionA(arDirectionAC);
     Entry *buffer = static_cast<Entry *>(directionA.data);
     const float period = TWOPI_AnimationSpeedInformation;
@@ -162,7 +162,7 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
         wrapPositive(fdirectionDiff, period);
         float offset = afDirectionC - entries[lower].first;
         wrapPositive(offset, period);
-        float weight = fdirectionDiff > real_34000000 ? offset / fdirectionDiff : real_3f800000;
+        float weight = fdirectionDiff > 1.192092896e-07f ? offset / fdirectionDiff : 1.0f;
         arDirectionalSpeed.fSpeed =
             entries[lower].second.fSpeed +
             (entries[upper].second.fSpeed - entries[lower].second.fSpeed) * weight;

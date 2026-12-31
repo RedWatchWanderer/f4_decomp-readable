@@ -106,7 +106,6 @@ struct ActorRef {
 
 
 extern float AITimer_fTimer, fCombatFleeDistanceInterior_uValue_str, fCombatFleeDistanceExterior_uValue_str;
-extern const float real_40800000;
 extern bool TESObjectREFR_GetInterior(const TESObjectREFR *);
 extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(const TESObjectREFR *, const TESObjectREFR *);
 extern bool Actor_DoesSwim(const Actor *);
@@ -269,7 +268,7 @@ void CombatBehaviorFlee::Enter() {
       ActorSource(state->spCachedTarget, ActorHandle(state->hTarget)));
   float range = TESObjectREFR_GetInterior(spattacker.actor) ? fCombatFleeDistanceInterior_uValue_str : fCombatFleeDistanceExterior_uValue_str;
   float dist2 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(spattacker.actor, sptarget.actor);
-  if (dist2 > range * range * real_40800000) {
+  if (dist2 > range * range * 4.0f) {
     CombatBehaviorController_pCurrentThread->Ascend();
   } else {
     CombatPathingGoalPolicyFlee fleePolicy(sptarget.actor->data.Location,

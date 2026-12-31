@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlankingMovement in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSPathingLocation.h"
@@ -7012,8 +7013,6 @@ struct CombatBehaviorThread
     uint32_t uiStackPosition;   // 0x120
 };
 
-extern const float real_7f7fffff;
-extern const float real_3e800000;
 
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* buffer, uint32_t size) throw();
 void CombatBehaviorWatchTarget_ctor(void* obj, float a, float b, uint32_t c) throw();
@@ -7027,7 +7026,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_LoadGame(void* s
     apThread->Stack_uiSize = end;
     void* obj = apThread->Stack_pBuffer + start;
     if (obj) {
-        CombatBehaviorWatchTarget_ctor(obj, real_3e800000, real_7f7fffff, 0);
+        CombatBehaviorWatchTarget_ctor(obj, 0.25f, FLT_MAX, 0);
     }
     CombatBehaviorWatchTarget_LoadGame(apThread->Stack_pBuffer + apThread->uiStackPosition, apLoadGameBuffer);
 }

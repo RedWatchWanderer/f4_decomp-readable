@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include <new>
@@ -323,7 +324,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyStandard_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -635,7 +636,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyReturnToComb
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment = CombatPathingSearchPolicyStandard_CalculateCost(search->policy, parent->location, goalNode,
                                   segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -1492,7 +1493,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindValidLoca
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -1849,7 +1850,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyReturnToComba
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -1906,7 +1907,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyReturnToComba
 extern "C" void AutoSetCurrentCombatBehaviorThread_ctor(void* out, void* arg);
 extern "C" void* CombatPtr_GetObjectA(void* self);
 extern "C" void AutoSetCurrentCombatBehaviorThread_dtor(void* self);
-extern "C" float real_ff7fffff;
 
 struct Cls {
     void* unk00;
@@ -1922,7 +1922,7 @@ extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatAreaChangedEv
     uint8_t local[8];
     AutoSetCurrentCombatBehaviorThread_ctor(local, self->unk00);
     Cls_b* obj = static_cast<Cls_b*>(CombatPtr_GetObjectA(self));
-    if (real_ff7fffff < obj->unk44) {
+    if (-FLT_MAX < obj->unk44) {
         obj->unk44 = -1.0f;
     }
     AutoSetCurrentCombatBehaviorThread_dtor(local);

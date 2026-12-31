@@ -312,7 +312,6 @@ public:
     static BGSAIWorldLocationRefRadius* Allocate(const NiPointer<TESObjectREFR>& aspRef, float afRadius);
 };
 
-extern float real_43000000;
 
 class BGSProcedureDialogueActivateExecState : public IProcedureTreeExecState
 {
@@ -345,7 +344,7 @@ void BGSProcedureDialogueActivateExecState::Init(BSPointerHandle<Actor> ahActorT
     {
         MemoryContextScope kContext(0x70);
         NiPointer<TESObjectREFR> refPtr(spactorToSpeakTo);
-        pWaitLocation = BGSAIWorldLocationRefRadius::Allocate(refPtr, real_43000000);
+        pWaitLocation = BGSAIWorldLocationRefRadius::Allocate(refPtr, 128.0f);
     }
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_Init

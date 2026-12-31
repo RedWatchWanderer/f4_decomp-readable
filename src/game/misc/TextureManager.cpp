@@ -467,7 +467,6 @@ extern volatile unsigned int TextureUpdateStage_uiTextureBatchTag;
 extern unsigned int TextureUpdateStage_uiTextureBatchTagValue;
 extern BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pTextureBatchForce;
-extern const float real_47c35000;
 
 void ResetAllToggles();
 
@@ -506,7 +505,7 @@ void Main::ForceUpdateTextures()
     BSTextureStreamer::TextureModifyBatch* saved = TextureUpdateStage_pCurTextureBatch;
     TextureUpdateStage_pCurTextureBatch = TextureUpdateStage_pTextureBatchForce;
     ResetAllToggles();
-    Main::UpdateTextures(real_47c35000);
+    Main::UpdateTextures(100000.0f);
     bool submitted = BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
     TextureUpdateStage_bBatchSubmitted = TextureUpdateStage_bBatchSubmitted | submitted;
     TextureUpdateStage::WaitBatch();
@@ -4036,12 +4035,11 @@ int RegisterExitDestructor_CellDetachWatcher()
 // @f4 0x142aa4680  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TextureManager {
 extern float DEG_1_TextureManager;
-extern float real_41700000;
 extern float DEG_15_TextureManager;
 
 void init_DEG_15_TextureManager()
 {
-	DEG_15_TextureManager = real_41700000 * DEG_1_TextureManager;
+	DEG_15_TextureManager = 15.0f * DEG_1_TextureManager;
 }
 }   // namespace ns_init_DEG_15_TextureManager
 

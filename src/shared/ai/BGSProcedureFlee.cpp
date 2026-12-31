@@ -2243,7 +2243,6 @@ public:
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler singleton
-extern float real_457a0000;             // search radius for teleport doors
 
 // TESObjectREFR::GetPersistFlagValue in the symbol map.
 bool TESObjectREFR_GetRefPersists(TESObjectREFR* apRef);
@@ -2278,8 +2277,8 @@ bool BGSProcedureFleeExecState::FindTeleportDoor(Actor* apActor, TESObjectREFR* 
 
     pcombatActor_BGSProcedureFlee = apThreat;
     if (TESObjectREFR_GetRefPersists(apActor)) {
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->Location, real_457a0000, apActor->Location,
-                                                  real_457a0000, (bool (*)(TESObjectREFR*, __int64))BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor, (__int64)apActor);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->Location, 4000.0f, apActor->Location,
+                                                  4000.0f, (bool (*)(TESObjectREFR*, __int64))BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor, (__int64)apActor);
     }
 
     hTeleportDoor = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(spstaticTeleportDoor_BGSProcedureFlee);
@@ -2558,8 +2557,6 @@ extern TESObjectREFR* pcombatActor_BGSProcedureFlee;
 extern TESObjectREFR* spstaticTeleportDoor_BGSProcedureFlee;
 extern TESObjectCELL* pJailMarker;
 extern ReferenceQuery* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern const float real_43000000;
-extern const float real_44480000;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -2593,7 +2590,7 @@ bool TrySetReferenceTarget(TESObjectREFR* reference, TESObjectREFR* aiFilterData
         return false;
     }
 
-    float radius = pcombatActor_BGSProcedureFlee && TESObjectREFR_GetInterior(pcombatActor_BGSProcedureFlee) ? real_43000000 : real_44480000;
+    float radius = pcombatActor_BGSProcedureFlee && TESObjectREFR_GetInterior(pcombatActor_BGSProcedureFlee) ? 128.0f : 800.0f;
     float targetDistanceSquared = TESObjectREFR_GetDistanceSqFromReference(reference, aiFilterData, false, false, true);
     float playerDistanceSquared = TESObjectREFR_GetDistanceSqFromReference(reference, pcombatActor_BGSProcedureFlee, false, false, true);
     if (!(playerDistanceSquared > radius * radius || playerDistanceSquared > targetDistanceSquared)) {
@@ -4365,12 +4362,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFle
 // @f4 0x142a5a5d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureFlee {
 extern float DEG_1_BGSProcedureFlee;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureFlee;
 
 void init_DEG_15_BGSProcedureFlee()
 {
-	DEG_15_BGSProcedureFlee = real_41700000 * DEG_1_BGSProcedureFlee;
+	DEG_15_BGSProcedureFlee = 15.0f * DEG_1_BGSProcedureFlee;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureFlee
 

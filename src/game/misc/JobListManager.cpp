@@ -859,13 +859,12 @@ void JobListManager_VMPostRender()
 namespace ns_JobListManager_VMTasksToJobsPostRender {
 extern "C" void GameVM_DispatchPostRenderCalls(void* self, float value);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_GameVM;
-extern "C" float real_3f000000;
 extern "C" uint32_t JobListManager_DynamicJobListIndex;
 extern "C" void** JobListManager_pJobListA;
 
 extern "C" void JobListManager_VMTasksToJobsPostRender()
 {
-    GameVM_DispatchPostRenderCalls(BSTSingletonSDMBase_pinstanceS_GameVM, real_3f000000);
+    GameVM_DispatchPostRenderCalls(BSTSingletonSDMBase_pinstanceS_GameVM, 0.5f);
     void* rax = BSTSingletonSDMBase_pinstanceS_GameVM;
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xb0);
     void* rbx = nullptr;
@@ -3232,12 +3231,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager(
 // @f4 0x142a9b5f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_JobListManager {
 extern float DEG_1_JobListManager;
-extern float real_41700000;
 extern float DEG_15_JobListManager;
 
 void init_DEG_15_JobListManager()
 {
-	DEG_15_JobListManager = real_41700000 * DEG_1_JobListManager;
+	DEG_15_JobListManager = 15.0f * DEG_1_JobListManager;
 }
 }   // namespace ns_init_DEG_15_JobListManager
 

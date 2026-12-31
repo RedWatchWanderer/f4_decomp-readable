@@ -360,7 +360,6 @@ extern float fWaterKnockdownSizeSmall_uValue_str;  // fWaterKnockdownSizeSmall
 extern float fWaterKnockdownSizeNormal_uValue_str;  // fWaterKnockdownSizeNormal
 extern float fWaterKnockdownSizeLarge_uValue_str;  // fWaterKnockdownSizeLarge
 extern float fWaterKnockdownSizeVeryLarge_uValue_str;  // fWaterKnockdownSizeHuge
-extern const float real_3f800000;  // 1.0f
 
 namespace AiFormulas
 {
@@ -369,7 +368,7 @@ namespace AiFormulas
 	// src: PC_PDB_2019 0x14065cf60
 	float GetWaterKnockdownMult(RACE_SIZE aeSize)
 	{
-		float fMult = real_3f800000;
+		float fMult = 1.0f;
 		switch (aeSize) {
 		case RACE_SIZE_SMALL:
 			fMult = fWaterKnockdownSizeSmall_uValue_str;
@@ -419,11 +418,10 @@ float AiFormulas_GetFollowRadiusSlow(float afbasePackRadius)
 // @f4 0x14065cff0  shared/formulas/AiFormulas.cpp:1453
 
 extern const float fFollowMatchSpeedZoneWidth_uValue_str;
-extern const float real_3f000000;
 
 float AiFormulas::GetFollowRadiusStartMoving(float afbasePackRadius)
 {
-    return (real_3f000000 * fFollowMatchSpeedZoneWidth_uValue_str) + afbasePackRadius;
+    return (0.5f * fFollowMatchSpeedZoneWidth_uValue_str) + afbasePackRadius;
 }
 
 
@@ -460,7 +458,6 @@ extern float fPickPocketWeightMult_uValue_str;
 extern float fPickPocketMinChance_uValue_str;
 extern float fPickPocketMaxChance_uValue_str;
 extern float fPickPocketPlaceChanceMult_uValue_str;
-extern float real_3f000000;
 
 struct TBO_InstanceData
 {
@@ -510,7 +507,7 @@ int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32
           : (value >= fPickPocketMinChance_uValue_str ? value : fPickPocketMinChance_uValue_str);
 
     int truncated = static_cast<int>(value);
-    int adjusted = truncated + (value - static_cast<float>(truncated) >= real_3f000000 ? 1 : 0);
+    int adjusted = truncated + (value - static_cast<float>(truncated) >= 0.5f ? 1 : 0);
     float rounded = static_cast<float>(adjusted);
     int result = static_cast<int>(rounded);
     if (itemInstance.spInstanceData) itemInstance.spInstanceData->DecRef();
@@ -524,14 +521,13 @@ namespace ns_AiFormulas_ComputeTimeTillNextWander {
 extern "C" float fAIMaxWanderTime_uValue_str;
 extern "C" float fAIEnergyLevelMult_uValue_str;
 extern "C" float fAIEnergyLevelBase_uValue_str;
-extern "C" float real_3f000000;
 extern "C" float BSRandom_Float(float a, float b);
 
 float AiFormulas_ComputeTimeTillNextWander(int aiEngergyLevel)
 {
     float xf = (float)aiEngergyLevel;
     float v = fAIMaxWanderTime_uValue_str - (xf * fAIEnergyLevelMult_uValue_str + fAIEnergyLevelBase_uValue_str);
-    v *= real_3f000000;
+    v *= 0.5f;
     return BSRandom_Float(0.0f, v);
 }
 }   // namespace ns_AiFormulas_ComputeTimeTillNextWander
@@ -1990,12 +1986,11 @@ void init_DEG_1_AiFormulas()
 // @f4 0x1429dc1b0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_AiFormulas {
 extern float DEG_1_AiFormulas;
-extern float real_42b40000;
 extern float DEG_90_AiFormulas;
 
 void init_DEG_90_AiFormulas()
 {
-	DEG_90_AiFormulas = real_42b40000 * DEG_1_AiFormulas;
+	DEG_90_AiFormulas = 90.0f * DEG_1_AiFormulas;
 }
 }   // namespace ns_init_DEG_90_AiFormulas
 

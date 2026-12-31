@@ -2702,7 +2702,6 @@ void GameVM::GameVM_Revert()
 namespace ns_GameVM_DumpRunningStacksToLog {
 // src: reasoned timer factors and timeout diagnostic referenced by the stack dump.
 extern const float BSPrecisionTimer_fFrequencyMS;
-extern const float real_46ea6000;
 extern const char str_error_VM_timed_out_while_waiting_to_free[];
 
 // src: PC_PDB_2019 0x141b158f0
@@ -2862,7 +2861,7 @@ void GameVM::DumpRunningStacksToLog() {
 
     const int64_t startTime = BSPrecisionTimer::GetTimer();
     bool timedOut = false;
-    const int64_t timeout = static_cast<int64_t>(real_46ea6000 * BSPrecisionTimer_fFrequencyMS);
+    const int64_t timeout = static_cast<int64_t>(30000.0f * BSPrecisionTimer_fFrequencyMS);
     BSSpinLock* freezeLock = &kFreezeLock;
     for (;;) {
         bool frozen = false;

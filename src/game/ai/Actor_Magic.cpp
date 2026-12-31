@@ -678,7 +678,6 @@ void Actor_SetAlpha(Actor* self, float afNewAlpha) {
 
 // @f4 0x140e10dd0  game/ai/Actor_Magic.cpp:1607
 namespace ns_Actor_GetAlpha {
-extern float real_3f800000;
 
 int Actor_GetProcessLevel(void* self);
 float AIProcess_QMaxAlpha(void* object);
@@ -694,7 +693,7 @@ float Actor_GetAlpha(Actor* self)
     if (Actor_GetProcessLevel(self) == 0) {
         return AIProcess_QMaxAlpha(self->pCurrentProcess);
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_GetAlpha
 
@@ -702,9 +701,6 @@ float Actor_GetAlpha(Actor* self)
 namespace ns_Actor_GetAlphaMult {
 extern "C" float AIProcess_GetAlphaMult(void* rcx);
 
-extern "C" {
-    extern float real_3f800000;
-}
 
 class AIProcess;
 struct Actor {
@@ -720,7 +716,7 @@ extern "C" float Actor_GetAlphaMult(Actor* self)
         return AIProcess_GetAlphaMult(ptr);
     }
 
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_GetAlphaMult
 
@@ -921,7 +917,6 @@ public:
 };
 namespace MagicUtilities { const ActorValueInfo* GetSpellResistance(const MagicItem& s); }
 struct CombatFormulas { static float CalcResistedPercentage(const ActorValueInfo& av, float mag, float cur); };
-extern const float real_3f800000;
 class Actor
 {
 public:
@@ -936,12 +931,12 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
         {
             EffectSetting* es = apEffect->pEffectSetting;
             if (es && es->data_eCastingType == 0 && es->data_eDelivery == 0 && apSource && ((const TESObjectREFR*)(this - 0x110))->WearingObject(apSource, 0))
-                return real_3f800000;
+                return 1.0f;
         }
         if (apSpell->GetSpellType() != 8 || !apSpell->IsFood())
         {
             const ActorValueInfo* av = MagicUtilities::GetSpellResistance(*apSpell);
-            const float one = real_3f800000;
+            const float one = 1.0f;
             float a;
             if (av)
             {
@@ -960,7 +955,7 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
             return b * a;
         }
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_CheckResistance
 
@@ -3638,7 +3633,6 @@ public:
     void ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSource);
 };
 
-extern float real_3f800000;   // the default effectiveness
 
 // src: PC_PDB_2019 0x140e13ba0
 void Actor::ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSource)
@@ -3652,7 +3646,7 @@ void Actor::ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSo
             return;
         }
         MagicCaster* pcaster = vtbl->GetMagicCaster(this, 3);
-        pcaster->vtbl->CastSpellImmediate(pcaster, apSpell, false, this, real_3f800000, false, 0.0f, 0);
+        pcaster->vtbl->CastSpellImmediate(pcaster, apSpell, false, this, 1.0f, false, 0.0f, 0);
     }
 }
 }   // namespace ns_Actor_ApplySpell
@@ -3924,7 +3918,6 @@ Actor_GetSelectedSpellPower_Form* Actor_GetSelectedSpellPower_Owner::Actor_GetSe
 // @f4 0x140e13fa0  game/ai/Actor_Magic.cpp:3353
 namespace ns_Actor_IsImmune {
 extern "C" float MagicUtilities_GetImmunityThreshold();
-extern "C" float real_42c80000;
 
 struct Actor {
     uint8_t unk00[0x58];
@@ -3942,7 +3935,7 @@ extern "C" int Actor_IsImmune(Actor* self, Obj* arDamageType)
     if (pinfo != nullptr) {
         float fresistance = reinterpret_cast<ActorValueOwner*>(&self->vtable58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(pinfo));
         if (pinfo->flags16f & 1) {
-            return fresistance >= real_42c80000;
+            return fresistance >= 100.0f;
         }
         return fresistance >= MagicUtilities_GetImmunityThreshold();
     }
@@ -14334,12 +14327,11 @@ void init_BSAttachTechniques_AttachTechniqueM_Actor_Magic()
 // @f4 0x142aa72b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Actor_Magic {
 extern float DEG_1_Actor_Magic;
-extern float real_41700000;
 extern float DEG_15_Actor_Magic;
 
 void init_DEG_15_Actor_Magic()
 {
-	DEG_15_Actor_Magic = real_41700000 * DEG_1_Actor_Magic;
+	DEG_15_Actor_Magic = 15.0f * DEG_1_Actor_Magic;
 }
 }   // namespace ns_init_DEG_15_Actor_Magic
 

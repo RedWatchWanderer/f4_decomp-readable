@@ -585,12 +585,11 @@ float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
 }   // namespace ns_ImageSpaceEffectNoise_ImprovedNoise3
 
 // @f4 0x1428d6320  bsshader/ImageSpaceEffectNoise.cpp:261
-extern float real_bfb8aa3b;
 
 // base raised to log(x) times the constant at 0x14309e188.
 float ImageSpaceEffectNoise_Bias(void* unused, float base, float b)
 {
-    return powf(base, logf(b) * real_bfb8aa3b);
+    return powf(base, logf(b) * -1.442695f);
 }
 
 // @f4 0x1428d6430

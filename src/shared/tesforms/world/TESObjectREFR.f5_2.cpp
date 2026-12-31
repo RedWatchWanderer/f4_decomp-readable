@@ -182,7 +182,6 @@ static inline ReferenceMethods* GetMethods(TESObjectREFR* ref)
 }
 extern float fBS2HkScaleSC_TESObjectREFR; // World units to physics units.
 
-extern double real_3ff0000000000000;
 extern BGSPrimitive* ExtraDataList_GetPrimitive(const ExtraDataList*);
 extern bhkWorld* TESObjectCELL_GetbhkWorld(const TESObjectCELL*);
 extern void TESObjectREFR_SetScale(TESObjectREFR*, float);
@@ -264,7 +263,7 @@ void InitHavokForAcousticSpace(TESObjectREFR* self)
     if (!world || !primitive)
         return;
     TESObjectREFR_SetScale(self, 1.0f);
-    GetMethods(self)->Get3D(self)->scale = (float)fabs(real_3ff0000000000000);
+    GetMethods(self)->Get3D(self)->scale = (float)fabs(1.0);
     NiUpdateData UpdateData;
     NiAVObject_Update(GetMethods(self)->Get3D(self), UpdateData);
 

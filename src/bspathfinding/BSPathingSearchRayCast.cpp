@@ -1332,12 +1332,11 @@ void init_BSPathingSearchRayCast_spRootDrawNode()
 
 // @f4 0x142b3fc50  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingSearchRayCast;
-extern float real_41700000;
 extern float DEG_15_BSPathingSearchRayCast;
 
 void init_DEG_15_BSPathingSearchRayCast()
 {
-	DEG_15_BSPathingSearchRayCast = real_41700000 * DEG_1_BSPathingSearchRayCast;
+	DEG_15_BSPathingSearchRayCast = 15.0f * DEG_1_BSPathingSearchRayCast;
 }
 
 // @f4 0x142b3fc70  bscore/bscoremath.h:44
@@ -1350,13 +1349,12 @@ void init_DEG_1_BSPathingSearchRayCast()
 }
 
 // @f4 0x142b3fc90  bshavok/bhkconvert.h:58
-extern float real_3f800000;
 extern float fHk2BSScaleSC_BSPathingSearchRayCast;
 extern float fBS2HkScaleSC_BSPathingSearchRayCast;
 
 void init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast()
 {
-	fBS2HkScaleSC_BSPathingSearchRayCast = real_3f800000 / fHk2BSScaleSC_BSPathingSearchRayCast;
+	fBS2HkScaleSC_BSPathingSearchRayCast = 1.0f / fHk2BSScaleSC_BSPathingSearchRayCast;
 }
 
 // @f4 0x142b3fcb0  bspathfinding/MovementDefines.h:247

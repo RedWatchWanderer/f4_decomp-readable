@@ -1133,8 +1133,6 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern NiPointer<PlayerCharacter> pPlayer_2;
 
 // .rdata floats (src: PC_PDB_2019 0x140d83530)
-extern const float real_bf800000;
-extern const float real_42c80000;
 
 // the Calendar and ProcessLists singletons, read through their placeholders (src: PDB 1.10.155)
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -1232,7 +1230,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
             if (pPackage && pPackage->PackData.cPackType == PTYPE_PICKPOCKET_WARNING)
                 return;
         }
-        pRefActor->ForceDetect(this, false, real_bf800000);
+        pRefActor->ForceDetect(this, false, -1.0f);
     }
 
     unsigned int uiCrimeGold = 1;
@@ -1259,7 +1257,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
 
     if (this != pPlayer_2)
     {
-        if (GetClampedActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pSNEAK) == real_42c80000 && IsSneaking())
+        if (GetClampedActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pSNEAK) == 100.0f && IsSneaking())
             return;
     }
 
@@ -1269,7 +1267,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spcrimeRef(pcrime->GetCrimeTarget());
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcriminal(pcrime->GetCriminal());
 
-    ForceDetect(pRefActor, false, real_bf800000);
+    ForceDetect(pRefActor, false, -1.0f);
 
     if (pRefActor)
     {

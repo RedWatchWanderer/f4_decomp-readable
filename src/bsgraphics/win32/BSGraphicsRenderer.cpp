@@ -20356,7 +20356,6 @@ extern ID3D11Buffer *BSGraphics_pAlphaTestZPrePassConstantBufferPS;
 extern ID3D11RasterizerState *BSGraphics_RasterStateObject[2][3][9][2];
 extern ID3D11SamplerState *BSGraphics_SamplerStateObject_0_3_0[][80];
 extern bool BSSubIndexTriShape_bDisableSegmentedTriShapes;
-extern float real_3b808081, real_3b80802c, real_461c4000;
 
 __forceinline void DrawSegments(BSGeometrySegmentData *segments, unsigned indexCount) {
     if (segments && !BSSubIndexTriShape_bDisableSegmentedTriShapes) {
@@ -20403,8 +20402,8 @@ void RenderAlphaTestZPrePass(const BSGraphics::RendererShadowState &rshadowState
     pf[19] = aZPreData.TexCoordTransform.a;
     BSGraphics_pContext->Unmap(BSGraphics_pZPrePassConstantBuffer, 0);
     BSGraphics_pContext->Map(BSGraphics_pAlphaTestZPrePassConstantBufferPS, 0, 4, 0, &mappedData);
-    static_cast<float *>(mappedData.pData)[0] = material->m_ucAlphaTestRef * real_3b808081 + real_3b80802c;
-    static_cast<float *>(mappedData.pData)[1] = sso ? 0.0f : real_461c4000;
+    static_cast<float *>(mappedData.pData)[0] = material->m_ucAlphaTestRef * 0.003921569f + 0.00392152928f;
+    static_cast<float *>(mappedData.pData)[1] = sso ? 0.0f : 10000.0f;
     BSGraphics_pContext->Unmap(BSGraphics_pAlphaTestZPrePassConstantBufferPS, 0);
     BSGraphics_pContext->PSSetShaderResources(0, 1, &texture->pSRView);
     ID3D11SamplerState *sampler = BSGraphics_SamplerStateObject_0_3_0[aZPreData.ClampMode][texture->uiMinLOD];

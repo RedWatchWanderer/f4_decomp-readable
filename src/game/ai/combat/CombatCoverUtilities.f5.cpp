@@ -311,7 +311,7 @@ CombatCoverSearchData::CombatCoverSearchData(CombatController *apCombatControlle
   Flags.Set(0x10000, bcanEnterCover);
   BGSEquipIndex equipIndex;
   Actor_GetRangedWeaponEquipIndex(spattacker.actor, equipIndex);
-  fActorHighAttackOffset = bcanEnterCover ? GetHorizontalAttackOffset(spattacker.actor, equipIndex, 5) : real_7f7fffff;
+  fActorHighAttackOffset = bcanEnterCover ? GetHorizontalAttackOffset(spattacker.actor, equipIndex, 5) : FLT_MAX;
   fActorLowAttackOffset = bcanEnterCover ? GetHorizontalAttackOffset(spattacker.actor, equipIndex, 4) : real_7f7fffff;
   float fmidHeight = bcanEnterCover ? GetVerticalAttackOffset(spattacker.actor, equipIndex, 3) : real_7f7fffff;
   float fveryLowHeight = GetVerticalAttackOffset(spattacker.actor, equipIndex, 1);

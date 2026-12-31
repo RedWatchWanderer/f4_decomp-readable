@@ -109,7 +109,6 @@ extern bool bInitialized_2;
 extern bool bAudioRumbleEnabled_uValue_str;
 extern float fAudioRumbleSmallExponent_uValue_str;
 extern float fAudioRumbleBigExponent_uValue_str;
-extern const float real_3c23d70a;
 extern float* smallAmp;
 extern float* bigAmp;
 extern float* SidechainMR;
@@ -124,12 +123,12 @@ void BGSAudioMonitors_Update(float afExponentAdjustment) {
     if (bInitialized_2) {
         if (bAudioRumbleEnabled_uValue_str) {
             float fsmallAdjust = fAudioRumbleSmallExponent_uValue_str + afExponentAdjustment;
-            if (!(fsmallAdjust > real_3c23d70a)) {
-                fsmallAdjust = real_3c23d70a;
+            if (!(fsmallAdjust > 0.01f)) {
+                fsmallAdjust = 0.01f;
             }
             float fbigAdjust = fAudioRumbleBigExponent_uValue_str + afExponentAdjustment;
-            if (!(fbigAdjust > real_3c23d70a)) {
-                fbigAdjust = real_3c23d70a;
+            if (!(fbigAdjust > 0.01f)) {
+                fbigAdjust = 0.01f;
             }
             Rumble_ModifyContinuous(uiSmallRumbleID, powf(*smallAmp, fsmallAdjust));
             Rumble_ModifyContinuous(uiBigRumbleID, powf(*bigAmp, fbigAdjust));

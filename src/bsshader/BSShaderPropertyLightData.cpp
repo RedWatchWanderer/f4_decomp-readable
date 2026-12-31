@@ -50,7 +50,6 @@ bool BSShaderPropertyLightData_IsAttachedToLight(PointerList* list, void* value,
 class Track;
 float BSLight_GetLuminanceToBound(Track* track, void* time);
 
-extern float real_c47a0000;
 
 struct TrackSet {
     uint32_t count;
@@ -64,7 +63,7 @@ struct TrackSet {
 // True when the last two present tracks decrease at time (or when fewer than two are present).
 bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
     uint32_t count = set->limit < set->count ? set->limit : set->count;
-    float previous = real_c47a0000;
+    float previous = -1000.0f;
     bool decreasing = true;
     for (uint32_t i = 0; i < count; ++i) {
         Track* track = set->tracks[i];

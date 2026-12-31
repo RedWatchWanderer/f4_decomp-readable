@@ -456,7 +456,6 @@ protected:
 };
 
 extern void hkString_memCpy(void* dst, const void* src, int numBytes);
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x1416fdc30
 void hkbRagdollDriver::setRagdollPoseFromHighResLocal(const hkQsTransformf* highResPoseLocal, int numTransforms)
@@ -473,7 +472,7 @@ void hkbRagdollDriver::setRagdollPoseFromHighResLocal(const hkQsTransformf* high
         mapHighResPoseLocalToLowResPoseWorld(highResPoseLocal, m_lastWorldFromModel, lowResPoseWorld);
 
         hkQsTransformf* ragdollPose = hkAllocateStack<hkQsTransformf>(numTransforms);
-        scalePose(true, numTransforms, lowResPoseWorld, ragdollPose, real_3f800000);
+        scalePose(true, numTransforms, lowResPoseWorld, ragdollPose, 1.0f);
 
         m_ragdollInterface->setPoseWorldSpace(ragdollPose);
 

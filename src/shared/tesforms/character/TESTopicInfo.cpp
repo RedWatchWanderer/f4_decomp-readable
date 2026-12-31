@@ -14918,12 +14918,11 @@ void* init_AllSuccessChallengeMap(void) {
 // @f4 0x1429d8a10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESTopicInfo {
 extern float DEG_1_TESTopicInfo;
-extern float real_41700000;
 extern float DEG_15_TESTopicInfo;
 
 void init_DEG_15_TESTopicInfo()
 {
-    DEG_15_TESTopicInfo = real_41700000 * DEG_1_TESTopicInfo;
+    DEG_15_TESTopicInfo = 15.0f * DEG_1_TESTopicInfo;
 }
 }   // namespace ns_init_DEG_15_TESTopicInfo
 

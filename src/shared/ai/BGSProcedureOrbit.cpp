@@ -2405,12 +2405,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureOrb
 // @f4 0x142a5db20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureOrbit {
 extern float DEG_1_BGSProcedureOrbit;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureOrbit;
 
 void init_DEG_15_BGSProcedureOrbit()
 {
-	DEG_15_BGSProcedureOrbit = real_41700000 * DEG_1_BGSProcedureOrbit;
+	DEG_15_BGSProcedureOrbit = 15.0f * DEG_1_BGSProcedureOrbit;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureOrbit
 

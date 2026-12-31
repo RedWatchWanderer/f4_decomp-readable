@@ -342,8 +342,6 @@ void* InterfaceStrings_QPowerArmorModMenu();
 bool UI_GetMenuOpen_BSFixedString(void*,void*);
 inline bool IsPowerArmorModMenuOpen() { void* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; return UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QPowerArmorModMenu()); }
 void PipboyInventoryUtils_FillResistTypeInfo(const BGSInventoryItem*, const Stack*, BSScrapArray<Stat>*, float);
-extern const float real_3f800000; // 1.0
-extern const float real_7f7fffff; // maximum finite float
 extern const float real_3f000000; // 0.5
 void PipboyInventoryUtils_FillDamageTypeInfo(const BGSInventoryItem*, const Stack*, BSScrapArray<Stat>*);
 bool PipboyInventoryUtils_DoSlotsOverlap(TESForm*,TESForm*);
@@ -398,8 +396,8 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
     if ((itemCardArray.type & MovieValue::Mask)==9) itemCardArray.ClearElements();
     else pmovie->CreateArray(&itemCardArray);
     if (form) {
-        const float notCompared = real_7f7fffff;
-        const float unitScale = real_3f800000;
+        const float notCompared = FLT_MAX;
+        const float unitScale = 1.0f;
         switch (form->cFormType) {
         case 0x1d: {
             BSScrapArray<Stat> itemResistInfo;

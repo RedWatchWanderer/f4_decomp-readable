@@ -2729,12 +2729,11 @@ float Projectile::GetPowerSpeedMult() const
 }   // namespace ns_Projectile_GetPowerSpeedMult
 
 // @f4 0x140fce850  game/ai/combat/Projectile.cpp:663
-extern "C" float real_3f800000;
 
 // src: reasoned - getter for a global float
 float Projectile_GetWeaponSpeedMult()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x140fce860  game/ai/combat/Projectile.cpp:641
@@ -6551,7 +6550,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -6681,7 +6679,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;

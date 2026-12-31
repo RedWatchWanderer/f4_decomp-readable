@@ -953,7 +953,6 @@ extern SettingT<GameSettingCollection> fCombatAcquireObjectAvoidTargetRadius;
 extern SettingT<GameSettingCollection> fCombatAcquireObjectScoreCostMult;
 extern SettingT<GameSettingCollection> fCombatAcquireObjectSearchDistanceBuffer;
 extern SettingT<GameSettingCollection> fCombatAcquireObjectSearchRadiusBuffer;
-extern const float real_7f7fffff;
 
 // GetRadius takes the actor as its only argument.
 extern float Actor_GetRadius(const Actor* self);
@@ -1082,7 +1081,7 @@ public:
   float fRadius, fCost;
   int eType;
   BSPathingAvoidNode(const NiPoint3 &center, float radius)
-      : Point1(center), fRadius(radius), fCost(real_7f7fffff), eType(0) {}
+      : Point1(center), fRadius(radius), fCost(FLT_MAX), eType(0) {}
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ReferenceHandle;

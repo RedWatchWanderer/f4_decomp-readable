@@ -1354,7 +1354,6 @@ void NiCamera::BSTArray_NiColorA_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 // @f4 0x141ce4e70  bsmain/BSShapeConstructor.h:234
 namespace ns_BSSupportedShapeConstructor_CreateTriangleData {
 extern "C" void* BSSphereConstructor_vftable;
-extern "C" float real_3f800000;
 extern "C" void BSSphereConstructor_CreateTriangleData(void* self);
 extern "C" void BSRoundedConeSupportFunctor_operator_call(void* self, void* item);
 extern "C" void BSShapeConstructor_dtor(void* self);
@@ -1376,7 +1375,7 @@ extern "C" bool BSSupportedShapeConstructor_CreateTriangleData(void* self, List*
 {
     SphereConstructor sphereConstructor;
     sphereConstructor.vtable = &BSSphereConstructor_vftable;
-    sphereConstructor.radius = real_3f800000;
+    sphereConstructor.radius = 1.0f;
     sphereConstructor.unk0c = 3;
     BSSphereConstructor_CreateTriangleData(&sphereConstructor);
 
@@ -1399,7 +1398,6 @@ extern "C" bool BSSupportedShapeConstructor_CreateTriangleData(void* self, List*
 // @f4 0x141ce4f00  bsmain/BSShapeConstructor.h:252
 namespace ns_BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWireData {
 extern "C" void* BSSphereConstructor_vftable;
-extern "C" float real_3f800000;
 extern "C" void BSShapeConstructor_CreateWireData(void* self);
 extern "C" void BSRoundedConeSupportFunctor_operator_call(void* self, void* item);
 extern "C" void BSShapeConstructor_dtor(void* self);
@@ -1421,7 +1419,7 @@ extern "C" bool BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWi
 {
     SphereConstructor sphereConstructor;
     sphereConstructor.vtable = &BSSphereConstructor_vftable;
-    sphereConstructor.radius = real_3f800000;
+    sphereConstructor.radius = 1.0f;
     sphereConstructor.unk0c = 3;
     BSShapeConstructor_CreateWireData(&sphereConstructor);
 

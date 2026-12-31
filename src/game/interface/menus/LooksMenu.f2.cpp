@@ -4,7 +4,6 @@
 
 // @f4 0x140b42800  game/interface/menus/LooksMenu.cpp:2500
 extern BSFixedString BodyCameraRotationSC;     // BodyCameraRotationSC
-extern const float real_3f800000;       // 1.0f
 
 class IAnimationGraphManagerHolder
 {
@@ -44,8 +43,8 @@ void LooksMenu::MoveAroundBody(float aDelta)
     float frotation;
     player->animGraphHolder.GetGraphVariableFloat(BodyCameraRotationSC, frotation);
     frotation += aDelta;
-    if (frotation > real_3f800000)
-        frotation = real_3f800000;
+    if (frotation > 1.0f)
+        frotation = 1.0f;
     else if (frotation < 0.0f)
         frotation = 0.0f;
     player->animGraphHolder.SetGraphVariable(BodyCameraRotationSC, frotation);

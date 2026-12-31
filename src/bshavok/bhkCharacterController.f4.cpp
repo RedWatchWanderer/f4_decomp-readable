@@ -1198,8 +1198,6 @@ struct hknpMotionPropertiesId
     hkUint16 m_value;
 };
 
-extern const float real_3f800000;   // 1.0f
-extern const float real_411cf5c3;   // default gravity
 
 class hknpMotionProperties
 {
@@ -1210,7 +1208,7 @@ public:
         setPreset(hknpMotionPropertiesId::DYNAMIC);
     }
 
-    void setPreset(hknpMotionPropertiesId::Preset preset, float gravity = real_411cf5c3, float unitScale = real_3f800000);
+    void setPreset(hknpMotionPropertiesId::Preset preset, float gravity = 9.81f, float unitScale = 1.0f);
 
     hkUint32 m_isExclusive;   // 00
     hkUint8 pad04[0x40 - 0x04];
@@ -2225,7 +2223,6 @@ extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_4
 extern __m128 vHk2BSScaleSC_bhkCharacterController;
 
 extern const char str_L_CHARBUMPER[];  // L_CHARBUMPER
-extern const float real_3f800000;
 
 static __forceinline float component(__m128 v, __m128 mask) {
     __m128 lane = _mm_and_ps(mask, v);
@@ -2282,7 +2279,7 @@ hknpShape *AddBumperShape(bhkNPCollisionObject *apBumperObj, hknpShape *apCharCo
             NiTransform transf;
             transf.m_Rotate = scene->m_kLocal.m_Rotate;
             // The packed translation copy overwrites the initial scale with the scene scale.
-            transf.m_fScale = real_3f800000;
+            transf.m_fScale = 1.0f;
             _mm_store_ps(&transf.m_Translate.x, _mm_load_ps(&scene->m_kLocal.m_Translate.x));
             transf.m_Translate.x -= x;
             transf.m_Translate.y -= y;

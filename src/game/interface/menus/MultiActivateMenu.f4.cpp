@@ -1009,7 +1009,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -1085,7 +1084,7 @@ MultiActivateMenu::MultiActivateMenu(const UIMessage&)
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, name, "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
     BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_MultiActivate);
     BSGFxObject::make_unique_ptr(filterHolder, menuObj);
-    filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(filterHolder.get());
 }
 }   // namespace ns_MultiActivateMenu_ctor

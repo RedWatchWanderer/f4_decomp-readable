@@ -692,7 +692,7 @@ extern "C" {
     extern float fVATSCameraMissDist_uValue_str, fVATSSafetyMaxAttackTime_uValue_str, fVATSSafetyMaxSyncAttackTime_uValue_str, fVATSSafetyMaxReloadTime_uValue_str, fVATSCommandIntroTime_uValue_str,
         fVATSCamTransRBStrengthCap_uValue_str, fVATSCameraDollyMin_uValue_str, fVATSCameraCutAwayDistance_uValue_str, fVATSStrangerMaxHPPerc_uValue_str, appTimer_fRealTimeDelta;
     extern const unsigned char BGSActionData_vftable[], TESActionData_vftable[];
-    extern const float real_3f800000, real_40000000, real_3a83126f, real_3f000000, real_40400000;
+    extern const float real_3a83126f, real_3f000000;
     extern const float NiPoint3_INFINITY_POINT3, NiPoint3_INFINITY_POINT3_y, NiPoint3_INFINITY_POINT3_z;
     extern const char str_UIVATSCameraIn[], str_MUSMysteriousStrangerA[], str_UIPerkMenuMysteriousStranger[], str_Components_VaultBoys_Perks_PerkClip_4c92[];
     extern Actor* pPlayer_2;
@@ -884,7 +884,7 @@ void VATS::Update() {
     CommandPtr spcurrentCommand;
     bool closeMenu = false;
     const bool playbackInput = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x800);
-    const float normalTime = real_3f800000;
+    const float normalTime = 1.0f;
     if (!playbackInput || !BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x10)) {
         {
             BSAutoLock<BSSpinLock> queueLock(vats->spinLock);
@@ -953,7 +953,7 @@ void VATS::Update() {
                     command->bAllowWarp = true;
                     vats->commands.Add(command);
                     if (VATSMysteriousStrangerSoundCategorySnapshot_pForm)
-                        TESAudio_PushCategorySnapshot(VATSMysteriousStrangerSoundCategorySnapshot_pForm, real_40000000);
+                        TESAudio_PushCategorySnapshot(VATSMysteriousStrangerSoundCategorySnapshot_pForm, 2.0f);
                     UIUtils_PlayMenuSound_char(str_MUSMysteriousStrangerA);
                     const BGSSoundDescriptorForm* sound = BGSAudio_GetSoundDescriptor_char(str_UIPerkMenuMysteriousStranger);
                     FixedString perkMovie;
@@ -1091,7 +1091,7 @@ void VATS::Update() {
                 spcurrentCommand->bAllowWarp = false;
                 VATSUtils_MoveToPathPosition(&attacker, &target);
                 if (vats->wantsStranger && vats->stranger && Actor_GetAlphaMult(vats->stranger) != normalTime) {
-                    Actor_SetAlphaMult(vats->stranger, real_40400000);
+                    Actor_SetAlphaMult(vats->stranger, 3.0f);
                     SceneFlags* p3d = vats->stranger->methods->get3D(vats->stranger);
                     if (p3d) {
                         p3d->flags |= 0x8000;
@@ -1475,7 +1475,7 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
                     if (ctx->dollyPercentage == 0.0f && !ctx->playCameraZoomSounds)
                         UIUtils_PlayMenuSound_char(str_UIVATSCameraIn);
                     ctx->dollyPercentage = (playbackTimer - ctx->dollyStartTime) / ctx->dollyTime;
-                    if (ctx->dollyPercentage < real_3f800000) {
+                    if (ctx->dollyPercentage < 1.0f) {
                         NiPoint3 interp;
                         interp.x = dx * ctx->dollyPercentage + ctx->dollyStartingPos.x;
                         interp.y = dy * ctx->dollyPercentage + ctx->dollyStartingPos.y;
@@ -1493,11 +1493,11 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
             if (ctx->transitionImagespaceMod) {
                 float pct = ctx->dollyPercentage;
                 if (pct > real_3f000000)
-                    pct = real_3f800000 - pct;
+                    pct = 1.0f - pct;
                 ctx->transitionImagespaceMod->strength = fVATSCamTransRBStrengthCap_uValue_str * pct;
             }
         } else {
-            BSTimer_SetGlobalTimeMultiplier(&appTimer, real_3f800000, false);
+            BSTimer_SetGlobalTimeMultiplier(&appTimer, 1.0f, false);
         }
     }
 

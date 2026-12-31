@@ -50,7 +50,6 @@ extern uint32_t Workshop_Budget_TriangleCount;
 extern uint32_t Workshop_Budget_MaxTriangles;
 extern uint32_t Workshop_Budget_DrawCount;
 extern uint32_t Workshop_Budget_MaxDraws;
-extern float real_3f800000;
 
 float Workshop_GetBudgetFraction()
 {
@@ -58,7 +57,7 @@ float Workshop_GetBudgetFraction()
     float ratio2 = (float)Workshop_Budget_DrawCount / (float)Workshop_Budget_MaxDraws;
     if (ratio2 <= ratio1)
         ratio2 = ratio1;
-    float result = real_3f800000;
+    float result = 1.0f;
     if (ratio2 < result)
         result = ratio2;
     return result;
@@ -1049,7 +1048,6 @@ extern class TESObjectREFR* GetSnappedReference_Workshop(class TESObjectREFR con
 
 extern const float DEG_180_Workshop;
 extern const float real_3c23d70a;
-extern const float real_40800000;
 
 struct lambda_251b328ca0810e9aa5057e781d3511e9
 {
@@ -1140,7 +1138,7 @@ BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
         diffRot.ToEulerAnglesZXY(eulerDiff.z, eulerDiff.x, eulerDiff.y);
         *pResult = diff.Dot(diff) <= *pMaxDistSq &&
                    fabsf(eulerDiff.z - DEG_180_Workshop - pItemEuler->z) < real_3c23d70a &&
-                   !GetSnappedReference_Workshop(*refr, targetPointWS, **ppWorld, real_40800000);
+                   !GetSnappedReference_Workshop(*refr, targetPointWS, **ppWorld, 4.0f);
         if (!*pResult)
             ++*pRejectedMatches;
     }
@@ -1153,7 +1151,6 @@ BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
 
 // @f4 0x1401ffdb0  shared/misc/Workshop.cpp:1326
 namespace ns_Workshop_lambda_0c7c8bb8_operator_call {
-extern "C" float real_3f800000;
 extern "C" float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
 class TESBoundObject : public TESForm {};
@@ -1181,7 +1178,7 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
 {
     unsigned int requiredCount;
     if (useScaledCount) {
-        float minimum = real_3f800000;
+        float minimum = 1.0f;
         float scaledCount = static_cast<float>(auiCount) * Workshop_fWorkshopRepairComponentMult_uValue_str;
         if (scaledCount >= minimum)
             minimum = scaledCount;
@@ -1217,7 +1214,6 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
 
 // @f4 0x1401fff50  shared/misc/Workshop.cpp:1446
 extern float fWorkshopWireMaxLength_uValue_str;
-extern float real_3f800000;
 extern float fWorkshopSplineMaxSlack_uValue_str;
 extern float fWorkshopSplineMinSlack_uValue_str;
 
@@ -1229,9 +1225,9 @@ float SplineUtils_GetSplineSlack(float afLengthSquared)
         fcurrentLength = fmaxLength;
     float f;
     if (fmaxLength != 0.0f)
-        f = real_3f800000 - (fmaxLength - fcurrentLength) / fmaxLength;
+        f = 1.0f - (fmaxLength - fcurrentLength) / fmaxLength;
     else
-        f = real_3f800000;
+        f = 1.0f;
     return (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * f + fWorkshopSplineMinSlack_uValue_str;
 }
 
@@ -1734,7 +1730,6 @@ extern "C" bool Workshop_lambda_188a7328_operator_call(Cls* self, Arg* arGridCon
 
 // @f4 0x1402038f0  shared/misc/Workshop.cpp:3791
 namespace ns_PowerUtils_UpdateReferencePower {
-extern const float real_3f800000;
 extern unsigned char FixedStrings_strPowered[];
 extern unsigned char FixedStrings_strUnpowered[];
 extern unsigned __int64 CanBePowered_pForm;
@@ -1893,7 +1888,7 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
         if (navActor == nullptr)
         {
             NiTransform parentXF;
-            parentXF.m_fScale = real_3f800000;
+            parentXF.m_fScale = 1.0f;
             TESObjectREFR_GetTransform(ref, &parentXF);
             void* navmesh = (void*)BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
             unsigned char layer = Workshop_GetNavmeshLayer(ref);

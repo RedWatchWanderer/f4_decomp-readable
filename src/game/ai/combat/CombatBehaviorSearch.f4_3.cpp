@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "Actor.h"
 #include "AITimeStamp.h"
@@ -147,7 +148,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
 extern const NiPoint3 NiPoint3_ZERO;
-extern const float real_ff7fffff;
 template <class T> class CombatFlagsT {
 public:
     T Flags;
@@ -168,7 +168,7 @@ public:
     AITimeStamp fTimeStamp;
     float fRadius;
     CombatFlagsT<int> Flags;
-    CombatSearchLocation() { fTimeStamp.fTimeStamp = real_ff7fffff; }
+    CombatSearchLocation() { fTimeStamp.fTimeStamp = -FLT_MAX; }
 };
 class CombatCoverSearchData {
 public:
@@ -246,7 +246,7 @@ extern bool CombatGroup_FindSearchLocation(const CombatGroup *, Actor *, unsigne
 extern void CombatBehaviorThread_SetFailed(CombatBehaviorThread *, bool);
 extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *);
 extern float AITimer_fTimer;
-extern const float fCombatSearchTakeCoverReactionTime_uValue_str, real_7f7fffff, fCombatSearchTakeCoverSearchDistance_uValue_str;
+extern const float fCombatSearchTakeCoverReactionTime_uValue_str, fCombatSearchTakeCoverSearchDistance_uValue_str;
 extern CombatRange CombatRange_INFINITE_RANGE;
 
 template <class T> inline void *AllocateObject() {
@@ -273,7 +273,7 @@ void CombatBehaviorSearchTakeCover::Enter() {
     CombatSearchLocation searchLocation;
     if (Actor_CanUseCover(attacker) &&
         CombatGroup_FindSearchLocation(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetGroup(), attacker, 3, searchLocation,
-                      AITimer_fTimer - fCombatSearchTakeCoverReactionTime_uValue_str, real_7f7fffff) &&
+                      AITimer_fTimer - fCombatSearchTakeCoverReactionTime_uValue_str, FLT_MAX) &&
         searchLocation.eType == ::CombatSearchLocation::ATTACK_LOCATION) {
         CombatController *targetController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
         ActorRef sptarget(ActorSource(targetController->spCachedTarget, ActorHandle(targetController->hTarget)));

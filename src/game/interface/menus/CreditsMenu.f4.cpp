@@ -123,7 +123,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -176,12 +175,12 @@ CreditsMenu::CreditsMenu(const UIMessage&)
     BSGFxShaderFXTarget& rfilterHolder = *filterHolder;
     SetUpButtonBar(rfilterHolder, "ButtonHintBar_mc", kGameplayHUDColor);
     BSGFxObject::make_unique_ptr(pCreditsContainer, rfilterHolder, "CreditsContainer");
-    pCreditsContainer->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    pCreditsContainer->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(pCreditsContainer.get());
     BSGFxObject::make_unique_ptr(pBackground, rfilterHolder, "Background_mc");
     shaderFXObjects.push_back(pBackground.get());
     NiColor background(0.1f, 0.1f, 0.1f);
-    pBackground->EnableShadedBackground(background, real_3f800000);
+    pBackground->EnableShadedBackground(background, 1.0f);
 }
 }   // namespace ns_CreditsMenu_ctor
 

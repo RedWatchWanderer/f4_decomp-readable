@@ -1693,12 +1693,11 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_RemoveLast(Array* array)
 
 // @f4 0x142b3fff0  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingNodeGenerator;
-extern float real_41700000;
 extern float DEG_15_BSPathingNodeGenerator;
 
 void init_DEG_15_BSPathingNodeGenerator()
 {
-	DEG_15_BSPathingNodeGenerator = real_41700000 * DEG_1_BSPathingNodeGenerator;
+	DEG_15_BSPathingNodeGenerator = 15.0f * DEG_1_BSPathingNodeGenerator;
 }
 
 // @f4 0x142b40010  bscore/bscoremath.h:44

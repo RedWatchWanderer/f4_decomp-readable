@@ -132,7 +132,6 @@ BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell::Clone() const {
 
 // @f4 0x140007380  shared/ai/BGSAIWorldLocationCell.cpp:66
 namespace ns_BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom {
-extern float real_7f7fffff;
 
 struct BGSAIWorldLocationInteriorCell {
     char pad00[8];
@@ -144,7 +143,7 @@ float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocati
 {
     if (apThatRef->pParentCell == self->ptr8)
         return 0.0f;
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom
 

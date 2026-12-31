@@ -854,12 +854,11 @@ void init_PipboySpecialData_SpecialValueKeySC()
 // @f4 0x142a92f60  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboySpecialData {
 extern float DEG_1_PipboySpecialData;
-extern float real_41700000;
 extern float DEG_15_PipboySpecialData;
 
 void init_DEG_15_PipboySpecialData()
 {
-	DEG_15_PipboySpecialData = real_41700000 * DEG_1_PipboySpecialData;
+	DEG_15_PipboySpecialData = 15.0f * DEG_1_PipboySpecialData;
 }
 }   // namespace ns_init_DEG_15_PipboySpecialData
 

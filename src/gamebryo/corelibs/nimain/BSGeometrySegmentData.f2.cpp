@@ -12,7 +12,6 @@
 
 // @f4 0x141b9dd10  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:519
 // src: PC_PDB_2019 0x141b9dd10
-extern float real_7f7fffff;
 struct BSGeometrySegmentSharedData {
     unsigned int uiRefCount; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14;
     unsigned int* piSegmentStarts; // +0x18
@@ -49,7 +48,7 @@ unsigned int BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry(unsigned int au
     size_t idx = entry;
     float* p = (float*)((char*)spSharedData->pfCutOffsets + (idx * 5 + 1) * 8);
     for (unsigned int i = 0; i < 8; i++) {
-        if (real_7f7fffff == p[i]) return i;
+        if (FLT_MAX == p[i]) return i;
     }
     return 0xFFFFFFFF;
 }
@@ -189,29 +188,24 @@ template BSContainer::ForEachResult IndexArena::ForEach(
 }   // namespace ns_BSTObjectArena_ForEach_lambda_b81da4bb
 
 // @f4 0x142aeeb00  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData;
 
 // Stores the factor globals' ratio, scaled by the square root of the first.
 void init_ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData()
 {
-    float divisor = real_3f758559;
-    float factor = real_3f800a31;
+    float divisor = 0.959066f;
+    float factor = 1.000311f;
     ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData = factor / sqrtf(divisor);
 }
 
 // @f4 0x142aeeb20  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_BSGeometrySegmentData;
 
 void init_ISQRT_FACTOR_BSGeometrySegmentData()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

@@ -668,12 +668,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AutoVanityState()
 // @f4 0x142ac26c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AutoVanityState {
 extern float DEG_1_AutoVanityState;
-extern float real_41700000;
 extern float DEG_15_AutoVanityState;
 
 void init_DEG_15_AutoVanityState()
 {
-	DEG_15_AutoVanityState = real_41700000 * DEG_1_AutoVanityState;
+	DEG_15_AutoVanityState = 15.0f * DEG_1_AutoVanityState;
 }
 }   // namespace ns_init_DEG_15_AutoVanityState
 

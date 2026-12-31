@@ -407,12 +407,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect()
 // @f4 0x142a94f00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CureEffect {
 extern float DEG_1_CureEffect;
-extern float real_41700000;
 extern float DEG_15_CureEffect;
 
 void init_DEG_15_CureEffect()
 {
-	DEG_15_CureEffect = real_41700000 * DEG_1_CureEffect;
+	DEG_15_CureEffect = 15.0f * DEG_1_CureEffect;
 }
 }   // namespace ns_init_DEG_15_CureEffect
 

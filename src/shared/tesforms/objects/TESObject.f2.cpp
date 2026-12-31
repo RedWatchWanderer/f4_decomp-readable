@@ -405,7 +405,6 @@ struct TESBoundObject
     float GetBoundSize() const;
 };
 
-extern float real_3f000000;
 
 float TESBoundObject::GetBoundSize() const
 {
@@ -413,13 +412,12 @@ float TESBoundObject::GetBoundSize() const
     int16_t deltaY = BoundData_BoundMin_y - BoundData_BoundMax_y;
     int16_t deltaZ = BoundData_BoundMin_z - BoundData_BoundMax_z;
     int squaredDistance = deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ;
-    return sqrtf((float)squaredDistance) * real_3f000000;
+    return sqrtf((float)squaredDistance) * 0.5f;
 }
 }   // namespace ns_TESBoundObject_GetBoundSize
 
 // @f4 0x1403251c0  shared/tesforms/objects/TESObject.cpp:1108
 namespace ns_TESBoundObject_GetBoundXYSize {
-extern "C" float real_3f000000;
 
 // src: reasoned name
 struct TESBoundObject
@@ -439,6 +437,6 @@ float TESBoundObject::GetBoundXYSize()
     int16_t dx = (int16_t)(BoundData_BoundMin_x - BoundData_BoundMax_x);
     int16_t dy = (int16_t)(BoundData_BoundMin_y - BoundData_BoundMax_y);
     int d2 = dx * dx + dy * dy;
-    return sqrtf((float)d2) * real_3f000000;
+    return sqrtf((float)d2) * 0.5f;
 }
 }   // namespace ns_TESBoundObject_GetBoundXYSize

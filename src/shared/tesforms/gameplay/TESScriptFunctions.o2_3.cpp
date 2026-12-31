@@ -42,7 +42,6 @@ public:
   float x, y, z;
 };
 extern NiPoint3 WorldUpS;
-extern float real_44000000;
 extern const char str_Unable_to_find_the_reference_or_the_refe[];
 extern BGSImpactManager *BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -68,7 +67,7 @@ bool Script::PlayImpactEffectFunction(
   char pstring[260];
   char pnodeString[128] = "";
   NiPoint3 pickDir = {-WorldUpS.x, -WorldUpS.y, -WorldUpS.z};
-  float fpickLength = real_44000000;
+  float fpickLength = 512.0f;
   unsigned uiapplyNodeRotation = 0, uiuseNodeLocalRotation = 0;
   bool bresult;
   if (ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject,

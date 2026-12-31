@@ -1106,12 +1106,11 @@ void Destroy(BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>
 // @f4 0x142aaeaa0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentDirectControl {
 extern float DEG_1_MovementHandlerAgentDirectControl;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentDirectControl;
 
 void init_DEG_15_MovementHandlerAgentDirectControl()
 {
-	DEG_15_MovementHandlerAgentDirectControl = real_41700000 * DEG_1_MovementHandlerAgentDirectControl;
+	DEG_15_MovementHandlerAgentDirectControl = 15.0f * DEG_1_MovementHandlerAgentDirectControl;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentDirectControl
 

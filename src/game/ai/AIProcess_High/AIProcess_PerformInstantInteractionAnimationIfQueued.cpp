@@ -60,7 +60,6 @@ private:
 extern TES* tes_2;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull;
-extern const float real_3e4ccccd;
 
 IO_TASK_PRIORITY TES_GetCellPriority(TES*, const TESObjectCELL*, NiPoint3*);
 ActorHandle* Actor_GetActorHandle(Actor*, ActorHandle*);
@@ -122,7 +121,7 @@ bool AIProcess::PerformInstantInteractionAnimationIfQueued(Actor& arActor, bool 
                             const ActorState& rState = arActor;
                             const auto* pSleepQueries = *reinterpret_cast<const SitSleepQueries* const*>(&rState);
                             if (pSleepQueries->GetSitSleepState(&rState) == kSleeping) {
-                                AIProcess_SetSleepingTimer(this, real_3e4ccccd);
+                                AIProcess_SetSleepingTimer(this, 0.2f);
                             }
                             bPerformed = true;
                             const BGSKeyword* pKeyword = PowerArmor_GetFurnitureKeyword();

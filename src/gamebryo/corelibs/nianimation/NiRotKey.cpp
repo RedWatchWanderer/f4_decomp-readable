@@ -134,7 +134,6 @@ void NiRotKey_SaveBinary(unsigned __int64 stream, Arg1* pkKey)
 // @f4 0x141c2ddc0  gamebryo/corelibs/nianimation/NiRotKey.cpp:146
 // src: PC_PDB_2019 0x141c2ddc0
 
-extern float real_3f800000;
 
 class NiQuaternion
 {
@@ -159,7 +158,7 @@ protected:
 void NiRotKey::Interpolate(float fTime, const NiAnimationKey* pKey0,
                            const NiAnimationKey* pKey1, void* pResult)
 {
-    *static_cast<NiQuaternion*>(pResult) = NiQuaternion(real_3f800000, 0.0f, 0.0f, 0.0f);
+    *static_cast<NiQuaternion*>(pResult) = NiQuaternion(1.0f, 0.0f, 0.0f, 0.0f);
 }
 
 // @f4 0x141c2e340  gamebryo/corelibs/nianimation/NiRotKey.cpp:118

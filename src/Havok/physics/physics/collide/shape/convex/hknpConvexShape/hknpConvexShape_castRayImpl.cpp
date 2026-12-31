@@ -16,7 +16,6 @@
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
 extern const char str_Et[];
-extern const float real_7f7fffee;
 
 class hkMonitorStream {
 public:
@@ -562,7 +561,7 @@ struct hknpCollisionResult {
   explicit hknpCollisionResult(hknpCollisionQueryType::Enum type) {
     m_position.setZero();
     m_normal.setZero();
-    m_fraction = real_7f7fffee;
+    m_fraction = 3.40282e+38f;
     m_queryBodyInfo.reset();
     m_hitBodyInfo.reset();
     m_queryType = type;

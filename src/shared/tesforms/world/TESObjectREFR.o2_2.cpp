@@ -5517,8 +5517,6 @@ void BSTScatterTableKernel_ConstructEntry_RefrAudioUtils(Entry* apEntry, void* a
 namespace ns_TESObjectREFR_ConvertScale {
 // Factor that turns an incoming scale into the game's scaled units, and the
 // fractional part at or above which the scaled value is rounded up.
-extern float real_42c80000;
-extern float real_3f000000;
 
 // Holder for the converted scale. The scale is a 16-bit value, so the rounding
 // addition is carried out in 16 bits and wraps there.
@@ -5536,10 +5534,10 @@ public:
 // src: PC_PDB_2019 0x14042a670
 unsigned short TESObjectREFR::ConvertScale(float afScale) const
 {
-    afScale *= real_42c80000;
+    afScale *= 100.0f;
 
     int iScaled = (int)afScale;
-    int iRound = afScale - (float)iScaled >= real_3f000000 ? 1 : 0;
+    int iRound = afScale - (float)iScaled >= 0.5f ? 1 : 0;
 
     ScaleField scaled;
     scaled.uValue = (unsigned short)(iRound + (unsigned short)iScaled);

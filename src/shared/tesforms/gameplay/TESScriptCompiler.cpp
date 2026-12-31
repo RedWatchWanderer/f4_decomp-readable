@@ -4256,12 +4256,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler()
 // @f4 0x1429d1870  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESScriptCompiler {
 extern float DEG_1_TESScriptCompiler;
-extern float real_41700000;
 extern float DEG_15_TESScriptCompiler;
 
 void init_DEG_15_TESScriptCompiler()
 {
-	DEG_15_TESScriptCompiler = real_41700000 * DEG_1_TESScriptCompiler;
+	DEG_15_TESScriptCompiler = 15.0f * DEG_1_TESScriptCompiler;
 }
 }   // namespace ns_init_DEG_15_TESScriptCompiler
 

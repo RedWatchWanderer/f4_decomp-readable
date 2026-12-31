@@ -201,7 +201,6 @@ extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* s
 // @f4 0x140837a60  game/ai/BGSProcedureCompanionUtils.cpp:276
 namespace ns_CompanionWarpUtil_CalculatePathToStraightLineRatio {
 extern const __m128 DirectX_g_XMInfinity;
-extern const float real_41200000;
 extern BSFixedString IMovementQueryPathFollowing_TypeString;
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -259,7 +258,7 @@ float CompanionWarpUtil::CalculatePathToStraightLineRatio(const Actor& aActor, c
     if (apDistanceToGoal) *apDistanceToGoal = distance;
     NiPoint3A subjectLocation(aActor.GetLocationOnActor());
     float directDistance = subjectLocation.Distance(aGoalPoint);
-    if (!(directDistance > real_41200000)) directDistance = real_41200000;
+    if (!(directDistance > 10.0f)) directDistance = 10.0f;
     if (apDirectDistanceToGoal) *apDirectDistanceToGoal = directDistance;
     return distance > 0.0f ? distance / directDistance : 0.0f;
 }
@@ -345,9 +344,6 @@ void CompanionWarpUtil_CheckIsOutOfLos(void* owner, MeasuredWithPart* object)
 
 // @f4 0x1408389c0  game/ai/BGSProcedureCompanionUtils.cpp:619
 namespace ns_CompanionWarpUtil_CheckSphereOutOfLos {
-extern const float real_3f800000;
-extern const float real_bf800000;
-extern const float real_3727c5ac;
 extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
@@ -403,13 +399,13 @@ bool CompanionWarpUtil::CheckSphereOutOfLos(const NiPoint3A& arPoint, float aRad
     NiPoint3 screenSpaceBoundMax;
 
     NiCamera* camera = Main_WorldRootCamera();
-    camera->ScreenSpaceBoundBoundNoClip(warpToBound, screenSpaceBoundMin, screenSpaceBoundMax, real_3727c5ac);
+    camera->ScreenSpaceBoundBoundNoClip(warpToBound, screenSpaceBoundMin, screenSpaceBoundMax, 0.00001f);
 
-    if (screenSpaceBoundMin.x >= real_3f800000 ||
-        screenSpaceBoundMin.y >= real_3f800000 ||
-        screenSpaceBoundMin.z >= real_3f800000 ||
-        !(screenSpaceBoundMax.x > real_bf800000) ||
-        !(screenSpaceBoundMax.y > real_bf800000) ||
+    if (screenSpaceBoundMin.x >= 1.0f ||
+        screenSpaceBoundMin.y >= 1.0f ||
+        screenSpaceBoundMin.z >= 1.0f ||
+        !(screenSpaceBoundMax.x > -1.0f) ||
+        !(screenSpaceBoundMax.y > -1.0f) ||
         !(screenSpaceBoundMax.y > 0.0f)) {
         return true;
     }

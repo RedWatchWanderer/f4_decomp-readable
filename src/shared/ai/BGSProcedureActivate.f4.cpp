@@ -367,7 +367,6 @@ public:
 // Q14: the player singleton has no name in the symbol map
 extern PlayerCharacter* pPlayer_2;
 // Q14: the default pathing radius
-extern const float real_bf800000;
 
 namespace PowerArmor {
 bool QActorInPowerArmor(const Actor& arActor);
@@ -533,7 +532,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                             bDone = true;
                     }
                 } else if (pActor->IsPathingComplete()) {
-                    if (!pActor->SetPathfindingGoal(sptarget, real_bf800000, 0))
+                    if (!pActor->SetPathfindingGoal(sptarget, -1.0f, 0))
                         bFindNewTarget = true;
                     pActor->GetCurrentPathingRequest(spRequest);
                 }

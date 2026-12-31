@@ -75,7 +75,6 @@ namespace ns_BSStripPSysData_UpdatePoints {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern const float real_3c888889;
 class NiPSysData {
   public:
     char particleData[0x48];
@@ -120,7 +119,7 @@ void BSStripPSysData::UpdatePoints(unsigned short ausParticle, float afTime, NiP
     StripPoint *points = strip.points;
     const NiParticleInfo &pkCurrentParticle = m_pkParticleInfo[ausParticle];
     if (pkCurrentParticle.m_fAge <= pkCurrentParticle.m_fLifeSpan) {
-        if ((afTime - strip.lastTime > real_3c888889 || strip.count < 2) && strip.count < usMaxPointCount - 1)
+        if ((afTime - strip.lastTime > 0.016666668f || strip.count < 2) && strip.count < usMaxPointCount - 1)
             strip.lastTime = afTime;
         else {
             strip.end = strip.Wrap(strip.end - 1);
@@ -334,14 +333,12 @@ bool PackParticleStripUtil_GetVerts(const SectionFrame *aPreviousDir, const NiPo
 }   // namespace ns_PackParticleStripUtil_GetVerts
 
 // @f4 0x142af3f10  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSStripPSysData;
 
 void init_ISQRT_ADDITIVE_CONSTANT_BSStripPSysData()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -350,16 +347,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSStripPSysData()
 }
 
 // @f4 0x142af3f30  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_BSStripPSysData;
 
 void init_ISQRT_FACTOR_BSStripPSysData()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

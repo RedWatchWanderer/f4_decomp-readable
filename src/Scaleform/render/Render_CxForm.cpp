@@ -271,12 +271,11 @@ int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt
 
 // @f4 0x1421adbd0  Scaleform/render/Render_CxForm.cpp:130
-extern float real_3f800000;
 
 uint8_t Scaleform_Render_Cxform_IsIdentity(float *self)
 {
-  if (((((*self == real_3f800000) && (self[1] == real_3f800000)) &&
-       (self[2] == real_3f800000)) && ((self[3] == real_3f800000 && (self[4] == 0.0)))) &&
+  if (((((*self == 1.0f) && (self[1] == 1.0f)) &&
+       (self[2] == 1.0f)) && ((self[3] == 1.0f && (self[4] == 0.0)))) &&
      ((self[5] == 0.0 && ((self[6] == 0.0 && (self[7] == 0.0)))))) {
     return 1;
   }

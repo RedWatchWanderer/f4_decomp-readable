@@ -798,7 +798,6 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
 
 // @f4 0x14282d770  bsshader/BSShaderAccumulator.cpp:776
 namespace ns_BSShaderAccumulator_RegisterObject_LocalMap {
-extern const float real_42c80000;
 
 struct BSShaderProperty
 {
@@ -886,7 +885,7 @@ bool BSShaderAccumulator_RegisterObject_Standard(Context* context, BSGeometry* t
 
 bool BSShaderAccumulator_RegisterObject_LocalMap(Context* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
-    if (apGeometry->kModelBound_m_fRadius < real_42c80000)
+    if (apGeometry->kModelBound_m_fRadius < 100.0f)
         return true;
 
     if (apShaderProp->QShader() == 0)
@@ -2839,8 +2838,6 @@ namespace ns_BSShaderAccumulator_EvaluateSunOcclusionResults {
 // result code and a weight that falls with the code (1.0 for a zero code).
 
 extern char BSGraphics_gRenderer;
-extern const float real_3f800000;
-extern const float real_3a2ec33e;
 
 int32_t BSGraphics_Renderer_GetOcclusionQueryResults(void* manager, void* handle, uint32_t flags, bool wait);
 
@@ -2871,7 +2868,7 @@ void BSShaderAccumulator::BSShaderAccumulator_EvaluateSunOcclusionResults(uint32
 				if (code == 0)
 					request.fPercentOccluded = 1.0f;
 				else
-					request.fPercentOccluded = real_3f800000 - (float)(code > 1500 ? 1500 : code) * real_3a2ec33e;
+					request.fPercentOccluded = 1.0f - (float)(code > 1500 ? 1500 : code) * 0.00066666666f;
 				request.uiPixelCount = code;
 				request.bWaiting = false;
 			}

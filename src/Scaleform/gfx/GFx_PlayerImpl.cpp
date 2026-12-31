@@ -8603,7 +8603,6 @@ uint64_t Scaleform_GFx_StateBag_GetAccelerometerInterface(uint64_t arg1, uint64_
 
 // @f4 0x1421003a0  Scaleform/gfx/GFx_PlayerImpl.h:779
 namespace ns_Scaleform_GFx_MovieImpl_GetBackgroundAlpha {
-extern const float real_437f0000;
 
 struct MovieImpl  // src: PDB 1.10.155
 {
@@ -8614,7 +8613,7 @@ struct MovieImpl  // src: PDB 1.10.155
 // src: PDB 1.10.155 Scaleform::GFx::MovieImpl::GetBackgroundAlpha
 float Scaleform_GFx_MovieImpl_GetBackgroundAlpha(MovieImpl* thisPtr)
 {
-    return (float)thisPtr->alpha / real_437f0000;
+    return (float)thisPtr->alpha / 255.0f;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetBackgroundAlpha
 

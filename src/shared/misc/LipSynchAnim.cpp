@@ -34,7 +34,6 @@
 // @f4 0x1401d5180  shared/misc/LipSynchAnim.cpp:294
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
 extern float pOldPhonemeTranslationTable[];
-extern const float real_3f800000;
 
 // src: REASONED copies and clamps one row in a grouped sample table.
 void UpdateClampedSampleRow(uint32_t auiPhoneme, const float* apData, int aeSex) {
@@ -48,12 +47,12 @@ void UpdateClampedSampleRow(uint32_t auiPhoneme, const float* apData, int aeSex)
     const auto pend = destination + samplesPerRow;
     for (; destination != pend; ++destination, ++apData) {
         float sample = *apData;
-        if (!(sample >= real_3f800000)) {
+        if (!(sample >= 1.0f)) {
             if (!(sample >= 0.0f)) {
                 sample = 0.0f;
             }
         } else {
-            sample = real_3f800000;
+            sample = 1.0f;
         }
         *destination = sample;
     }

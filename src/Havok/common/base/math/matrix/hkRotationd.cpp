@@ -52,14 +52,13 @@ void hkRotationd_setAxisAngle_hkSimdDouble64(hkRotationd* self, const hkVector4d
 namespace ns_hkRotationd_isOk {
 struct Object;
 
-extern double real_3ee7119480000000;
 
 bool hkRotationd_isOrthonormal(Object* object, double tolerance);
 bool hkMatrix3d_isOk(Object* object);
 
 bool hkRotationd_isOk(Object* object)
 {
-    return hkRotationd_isOrthonormal(object, real_3ee7119480000000) && hkMatrix3d_isOk(object);
+    return hkRotationd_isOrthonormal(object, 0.000011000000085914508) && hkMatrix3d_isOk(object);
 }
 }   // namespace ns_hkRotationd_isOk
 

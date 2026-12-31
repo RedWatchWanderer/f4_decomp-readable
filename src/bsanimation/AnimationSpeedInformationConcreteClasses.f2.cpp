@@ -106,9 +106,6 @@ struct RequestedSpeed
 }
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 template <class T, class A> unsigned int AddUnique(BSTArray<T, A>& array, const T& value);
-extern const float real_40490fdb;
-extern const float real_c0490fdb;
-extern const float real_40c90fdb;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationConcreteClasses;
 class IndividualClipAnimationSpeedContour
 {
@@ -125,10 +122,10 @@ bool IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float
     if (0.0f == movement.x && 0.0f == movement.y)
         return false;
     float angle = afDirectionC - movement.GetZAngleFromVector();
-    if (angle > real_40490fdb)
-        angle = fmodf(angle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-    else if (!(angle >= real_c0490fdb))
-        angle = fmodf(angle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+    if (angle > 3.1415927f)
+        angle = fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
+    else if (!(angle >= -3.1415927f))
+        angle = fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
     const float magnitude = static_cast<float>(fabs(angle));
     if (!(magnitude >= fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationConcreteClasses))
     {
@@ -529,8 +526,6 @@ public:
 };
 
 extern const float real_40490fdb;
-extern const float real_c0490fdb;
-extern const float real_40c90fdb;
 
 // src: PC_PDB_2019 0x1416efa20
 bool SpeedSampledAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(RequestedSpeedArray& arDirectionMinA, RequestedSpeedArray& arDirectionMaxA) const
@@ -776,7 +771,6 @@ struct BSTObjectArena : BSTObjectArenaScrapAlloc
 typedef BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> AdjustmentArena;
 
 
-extern float real_7f7fffff;
 extern float real_3d4ccccd;
 
 extern "C" float AnimationSpeedContour_CompareSpeedToContour(const AnimationSpeedContour* contour,
@@ -816,7 +810,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
     int fallback = -1;
     unsigned int index = 0;
     bool negativeFound = false;
-    float bestDelta = real_7f7fffff;
+    float bestDelta = FLT_MAX;
 
     if (ContourA.size > 0)
     {

@@ -1,5 +1,6 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include <math.h>
@@ -186,7 +187,7 @@ void ReceiverData::SetCurrFreq(float afFreq)
     }
     float delta = fabsf(afFreq - prevFreq);
     float speed = BGSAudio_QRadioFuzzyRange();
-    float ratio = real_3f800000;
+    float ratio = 1.0f;
     if (delta < speed)
     {
         float zero = _mm_cvtss_f32(_mm_setzero_ps());
@@ -626,7 +627,7 @@ float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
     float f2;
     f = (x - aOuterRad) / (aInnerRad - aOuterRad);
     if (!(f <= (float)0)) {
-        result = real_3f800000;
+        result = 1.0f;
         if (f < result) goto done;
         goto done2;
     }
@@ -684,7 +685,6 @@ float BGSAudio_QRadioFuzzyRange();
 RangeInfo* ReceiverData_UpdateRangeInfo(ReceiverData* receiver, TransmitterHandle* transRef, RADIO_DATA* radioData, TransmitterHandle* sourceRef, void* unused);
 void ReceiverData_SetTunedFreq(ReceiverData* receiver, float freq);
 
-extern const float real_7f7fffff;       // FLT_MAX in the low dword
 extern const unsigned char xmm_7fffffff7fffffff7fffffff7fffffff;  // 0x7fffffff sign mask
 
 // src: PDB 1.10.155  <lambda_5df70e840502a2f2058f94d7a9b24da0>::operator()
@@ -702,7 +702,7 @@ int RadioManager_lambda_5df70e84_operator_call(RadioRegisterContext* context, Re
             float tunedFreq = receiver->fTunedFreq;
             float tunedDist;
             if (tunedFreq == 0.0f)
-                tunedDist = real_7f7fffff;
+                tunedDist = FLT_MAX;
             else
                 tunedDist = fabsf(receiver->fCurrFreq - tunedFreq);
 
@@ -1603,7 +1603,6 @@ bool BSTScatterTableBase::GetAtImpl(float const& aKey, int& aValue) const
 
 // @f4 0x140cd2210  game/misc/RadioManager.cpp:311
 namespace ns_ReceiverData_GetTunedFreqDist {
-extern float real_7f7fffff;
 
 struct ReceiverData
 {
@@ -1617,7 +1616,7 @@ float ReceiverData::GetTunedFreqDist()
 {
     float value = fTunedFreq;
     if (value == 0.0f)
-        return real_7f7fffff;
+        return FLT_MAX;
     return fabsf(fCurrFreq - value);
 }
 }   // namespace ns_ReceiverData_GetTunedFreqDist

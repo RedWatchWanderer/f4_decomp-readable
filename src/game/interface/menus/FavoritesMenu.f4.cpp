@@ -1785,7 +1785,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -1894,7 +1893,7 @@ FavoritesMenu::FavoritesMenu(const UIMessage&)
     const char* name = InterfaceStrings::QFavoritesMenu().QString();
     if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, name, "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f)) {
         BSGFxObject::make_unique_ptr(filterHolder, menuObj);
-        filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+        filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
         shaderFXObjects.push_back(filterHolder.get());
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer_3, "Favorites Menu Input Layer");
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer_3, 0xffffffff, false, UserEvents::kSender_Menu);

@@ -334,12 +334,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect(
 
 // @f4 0x142a94d30  bscore/bscoremath.h:47
 extern float DEG_1_CommandSummonedEffect;
-extern float real_41700000;
 extern float DEG_15_CommandSummonedEffect;
 
 void init_DEG_15_CommandSummonedEffect()
 {
-	DEG_15_CommandSummonedEffect = real_41700000 * DEG_1_CommandSummonedEffect;
+	DEG_15_CommandSummonedEffect = 15.0f * DEG_1_CommandSummonedEffect;
 }
 
 // @f4 0x142a94d50  bscore/bscoremath.h:44

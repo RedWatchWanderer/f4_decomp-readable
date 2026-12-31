@@ -777,7 +777,6 @@ protected:
 
 
 void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(BSGFxShaderFXTarget_ctor_Scaleform_Value_*, unsigned, float);
-extern const float real_3f800000;
 
 extern const char str_BracketContainer_mc[], str_CaravanList_mc[], str_ConfirmMessage_tf[], str_Header_tf[];
 
@@ -801,7 +800,7 @@ FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& arMenuObj)
       secondDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_CaravanList_mc)),
       thirdDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_ConfirmMessage_tf)),
       fourthDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_Header_tf)) {
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&firstDisplay, GAMEPLAY_HUD_COLOR, real_3f800000);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&firstDisplay, GAMEPLAY_HUD_COLOR, 1.0f);
     children.Add(&firstDisplay);
     children.Add(&secondDisplay);
     children.Add(&thirdDisplay);

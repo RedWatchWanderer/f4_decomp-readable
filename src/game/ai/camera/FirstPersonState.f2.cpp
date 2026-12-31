@@ -8,8 +8,6 @@
 #include "types/VATS.h"
 
 // @f4 0x141244140  game/ai/camera/FirstPersonState.cpp:558
-extern float real_bf800000;
-extern float real_3f800000;
 extern float NI_HALF_PI_FirstPersonState;
 
 struct Inner {
@@ -32,8 +30,8 @@ float FirstPersonState_GetCameraPitchFromNode(Holder* self)
     float z = obj->z;
     float len = sqrtf(x * x + y * y + z * z);
     float ratio = z / len;
-    if (ratio > real_bf800000) {
-        if (ratio < real_3f800000) {
+    if (ratio > -1.0f) {
+        if (ratio < 1.0f) {
             return -asinf(ratio);
         }
         return -NI_HALF_PI_FirstPersonState;

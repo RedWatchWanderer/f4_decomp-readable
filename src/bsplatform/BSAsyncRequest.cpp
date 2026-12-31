@@ -2737,72 +2737,66 @@ int RegisterExitDestructor_std_Iostream_error_category()
 // @f4 0x142b433c0  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_41200000;
 extern float DEG_10_BSAsyncRequest;
 
 void init_DEG_10_BSAsyncRequest()
 {
-	DEG_10_BSAsyncRequest = real_41200000 * DEG_1_BSAsyncRequest;
+	DEG_10_BSAsyncRequest = 10.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_10_BSAsyncRequest
 
 // @f4 0x142b433e0  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_42f00000;
 extern float DEG_120_BSAsyncRequest;
 
 void init_DEG_120_BSAsyncRequest()
 {
-	DEG_120_BSAsyncRequest = real_42f00000 * DEG_1_BSAsyncRequest;
+	DEG_120_BSAsyncRequest = 120.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_120_BSAsyncRequest
 
 // @f4 0x142b43400  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_43070000;
 extern float DEG_135_BSAsyncRequest;
 
 void init_DEG_135_BSAsyncRequest()
 {
-	DEG_135_BSAsyncRequest = real_43070000 * DEG_1_BSAsyncRequest;
+	DEG_135_BSAsyncRequest = 135.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_135_BSAsyncRequest
 
 // @f4 0x142b43420  bscore/bscoremath.h:55
 namespace ns_init_DEG_150_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_43160000;
 extern float DEG_150_BSAsyncRequest;
 
 void init_DEG_150_BSAsyncRequest()
 {
-	DEG_150_BSAsyncRequest = real_43160000 * DEG_1_BSAsyncRequest;
+	DEG_150_BSAsyncRequest = 150.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_150_BSAsyncRequest
 
 // @f4 0x142b43440  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_41700000;
 extern float DEG_15_BSAsyncRequest;
 
 void init_DEG_15_BSAsyncRequest()
 {
-	DEG_15_BSAsyncRequest = real_41700000 * DEG_1_BSAsyncRequest;
+	DEG_15_BSAsyncRequest = 15.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_15_BSAsyncRequest
 
 // @f4 0x142b43460  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_43340000;
 extern float DEG_180_BSAsyncRequest;
 
 void init_DEG_180_BSAsyncRequest()
 {
-	DEG_180_BSAsyncRequest = real_43340000 * DEG_1_BSAsyncRequest;
+	DEG_180_BSAsyncRequest = 180.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_180_BSAsyncRequest
 
@@ -2820,94 +2814,86 @@ void init_DEG_1_BSAsyncRequest()
 // @f4 0x142b434a0  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_43870000;
 extern float DEG_270_BSAsyncRequest;
 
 void init_DEG_270_BSAsyncRequest()
 {
-	DEG_270_BSAsyncRequest = real_43870000 * DEG_1_BSAsyncRequest;
+	DEG_270_BSAsyncRequest = 270.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_270_BSAsyncRequest
 
 // @f4 0x142b434c0  bscore/bscoremath.h:48
 extern float DEG_1_BSAsyncRequest;
-extern float real_41f00000;
 extern float DEG_30_BSAsyncRequest;
 
 void init_DEG_30_BSAsyncRequest()
 {
-	DEG_30_BSAsyncRequest = real_41f00000 * DEG_1_BSAsyncRequest;
+	DEG_30_BSAsyncRequest = 30.0f * DEG_1_BSAsyncRequest;
 }
 
 // @f4 0x142b434e0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_43b40000;
 extern float DEG_360_BSAsyncRequest;
 
 void init_DEG_360_BSAsyncRequest()
 {
-	DEG_360_BSAsyncRequest = real_43b40000 * DEG_1_BSAsyncRequest;
+	DEG_360_BSAsyncRequest = 360.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_360_BSAsyncRequest
 
 // @f4 0x142b43500  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_42340000;
 extern float DEG_45_BSAsyncRequest;
 
 void init_DEG_45_BSAsyncRequest()
 {
-	DEG_45_BSAsyncRequest = real_42340000 * DEG_1_BSAsyncRequest;
+	DEG_45_BSAsyncRequest = 45.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_45_BSAsyncRequest
 
 // @f4 0x142b43520  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_40a00000;
 extern float DEG_5_BSAsyncRequest;
 
 void init_DEG_5_BSAsyncRequest()
 {
-	DEG_5_BSAsyncRequest = real_40a00000 * DEG_1_BSAsyncRequest;
+	DEG_5_BSAsyncRequest = 5.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_5_BSAsyncRequest
 
 // @f4 0x142b43540  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_42700000;
 extern float DEG_60_BSAsyncRequest;
 
 void init_DEG_60_BSAsyncRequest()
 {
-	DEG_60_BSAsyncRequest = real_42700000 * DEG_1_BSAsyncRequest;
+	DEG_60_BSAsyncRequest = 60.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_60_BSAsyncRequest
 
 // @f4 0x142b43560  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_42960000;
 extern float DEG_75_BSAsyncRequest;
 
 void init_DEG_75_BSAsyncRequest()
 {
-	DEG_75_BSAsyncRequest = real_42960000 * DEG_1_BSAsyncRequest;
+	DEG_75_BSAsyncRequest = 75.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_75_BSAsyncRequest
 
 // @f4 0x142b43580  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
-extern float real_42b40000;
 extern float DEG_90_BSAsyncRequest;
 
 void init_DEG_90_BSAsyncRequest()
 {
-	DEG_90_BSAsyncRequest = real_42b40000 * DEG_1_BSAsyncRequest;
+	DEG_90_BSAsyncRequest = 90.0f * DEG_1_BSAsyncRequest;
 }
 }   // namespace ns_init_DEG_90_BSAsyncRequest
 

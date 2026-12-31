@@ -1536,12 +1536,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone()
 // @f4 0x1429ca940  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSEncounterZone {
 extern float DEG_1_BGSEncounterZone;
-extern float real_41700000;
 extern float DEG_15_BGSEncounterZone;
 
 void init_DEG_15_BGSEncounterZone()
 {
-	DEG_15_BGSEncounterZone = real_41700000 * DEG_1_BGSEncounterZone;
+	DEG_15_BGSEncounterZone = 15.0f * DEG_1_BGSEncounterZone;
 }
 }   // namespace ns_init_DEG_15_BGSEncounterZone
 
@@ -1567,14 +1566,13 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone()
 
 // @f4 0x1429ca990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone {
-extern float real_3f800000;
 extern float fHk2BSScaleSC_BGSEncounterZone;
 extern float fBS2HkScaleSC_BGSEncounterZone;
 
 // Splits the stored amount by the divisor constant.
 void init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone()
 {
-    fBS2HkScaleSC_BGSEncounterZone = real_3f800000 / fHk2BSScaleSC_BGSEncounterZone;
+    fBS2HkScaleSC_BGSEncounterZone = 1.0f / fHk2BSScaleSC_BGSEncounterZone;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone
 

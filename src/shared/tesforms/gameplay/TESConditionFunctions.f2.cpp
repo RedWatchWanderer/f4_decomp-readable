@@ -2630,25 +2630,21 @@ const PathPoint2* AIProcess_QPathingCurrentMovementSpeed(void* process);
 const PathPoint3* AIProcess_QPathingDesiredMovementSpeed(void* process);
 float NiPoint3_GetZAngleFromVector(const PathPoint2* point);
 
-extern const float real_bf800000;
-extern const float real_3f800000;
-extern const float real_40490fdb;
 extern const char str_GetPathingTargetSpeedAngle_No_reference[];
 extern const char str_GetPathingTargetSpeedAngle_Reference_is[];
 extern const char str_GetPathingTargetSpeedAngle_actor_is_not[];
 extern const char str_GetPathingTargetSpeedAngle_Wrong_axis_va[];
 extern const char str_GetPathingTargetSpeedAngle_c_0_2f[];
-extern const float real_43b40000;
 
 static float SafeAcos(float value)
 {
-	if (value > real_bf800000)
+	if (value > -1.0f)
 	{
-		if (value < real_3f800000)
+		if (value < 1.0f)
 			return acosf(value);
 		return 0.0f;
 	}
-	return real_40490fdb;
+	return 3.1415927f;
 }
 bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, size_t apParam1, void* apParam2, float* afReturnValue)
 {
@@ -2692,10 +2688,10 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 			value = 0.0f;
 			goto store;
 		}
-		if (value > real_43b40000)
-			value = fmodf(value, real_43b40000);
+		if (value > 360.0f)
+			value = fmodf(value, 360.0f);
 		else if (value < 0.0f)
-			value = fmodf(value, real_43b40000) + real_43b40000;
+			value = fmodf(value, 360.0f) + 360.0f;
 	store:
 		*afReturnValue = value;
 		if (Script_m_bSystemOutput)
@@ -3807,7 +3803,6 @@ bool Cmd_IsPlayerListening_Eval(ConditionCheckParams& params, void* param1, void
 // @f4 0x1404daf60  shared/tesforms/gameplay/TESConditionFunctions.cpp:7301
 namespace ns_TESConditionFunctions_lambda_b0a38f99_operator_call {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern float real_3f800000;
 
 uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(uint64_t *self,int64_t *arItem)
 {
@@ -3821,7 +3816,7 @@ uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(uint64_t *self,int6
       *(uint32_t *)self[1] = 0x3f800000;
     }
   }
-  if (real_3f800000 == *(float *)self[1]) {
+  if (1.0f == *(float *)self[1]) {
     return BSContainer::Stop;
   }
   return BSContainer::Continue;
@@ -3837,7 +3832,6 @@ struct Item
 };
 
 bool TESObjectREFR_WornHasKeyword(void* p);
-extern float real_3f800000;
 
 class Functor
 {
@@ -3852,7 +3846,7 @@ int Functor::TESConditionFunctions_lambda_9c3f4dc8_operator_call(Item* apForm)
 {
     if (apForm->type == 4 && TESObjectREFR_WornHasKeyword(*owner))
         *value = 1.0f;
-    if (*value == real_3f800000)
+    if (*value == 1.0f)
         return BSContainer::Stop;
     return BSContainer::Continue;
 }
@@ -3886,7 +3880,6 @@ struct Values
     float* value;
 };
 
-extern const float real_3f800000;
 bool BGSInventoryItem_IsEquipped_uint(Ref* ref, void* arg) throw();
 
 struct Cond
@@ -3907,7 +3900,7 @@ int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
         if (actor->sub.Check(*v->id))
             *v->value = 1.0f;
     }
-    if (real_3f800000 == *v->value)
+    if (1.0f == *v->value)
         return BSContainer::Stop;
     return BSContainer::Continue;
 }
@@ -3917,7 +3910,6 @@ int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
 namespace ns_TESConditionFunctions_lambda_b85d3c7a_operator_call {
 // src: PC_PDB_2019 0x1404dbb50 (declaration types; members are read and written at byte offsets)
 
-extern float real_3f800000;
 int32_t BGSListForm_GetItemIndex(uint8_t*, uint8_t*);
 
 uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* self, uint8_t* arEquippedItem)
@@ -3937,7 +3929,7 @@ uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* self, uint
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         itemIndex = BGSListForm_GetItemIndex((uint8_t*)t4, (uint8_t*)t0);
         if (((int32_t)itemIndex >= 0)) {
-            v0 = real_3f800000;
+            v0 = 1.0f;
         } else {
             v0 = 0.0f;
         }
@@ -4210,9 +4202,6 @@ void BGSListForm::ForEachInList(const WornKeywordVisitor& arFunc)
 
 // @f4 0x1404de550  shared/sky/Sky.h:681
 namespace ns_Sky_IsRaining {
-extern const float real_3b808081;
-extern const float real_3f7fbe77;
-extern const float real_3a83126f;
 
 struct Node {
     uint8_t pad0[0xa72];
@@ -4235,12 +4224,12 @@ struct Owner {
 bool Owner::Check()
 {
     if (first && (first->flags & 4)) {
-        float a = (float)first->b72 * real_3b808081 * real_3f7fbe77;
+        float a = (float)first->b72 * 0.003921569f * 0.999f;
         if (a < value)
             goto yes;
     }
     if (second && (second->flags & 4)) {
-        float b = (float)second->b73 * real_3b808081 * real_3f7fbe77 + real_3a83126f;
+        float b = (float)second->b73 * 0.003921569f * 0.999f + 0.001f;
         if (b > value)
             goto yes;
     }
@@ -4251,9 +4240,6 @@ yes:
 }   // namespace ns_Sky_IsRaining
 
 // @f4 0x1404de670  shared/sky/Sky.h:693
-extern const float real_3b808081;
-extern const float real_3f7fbe77;
-extern const float real_3a83126f;
 
 // Source of the two byte values checked below.
 struct TESWeather
@@ -4280,25 +4266,22 @@ bool Sky::IsSnowing()
 {
     TESWeather* nearSource = pCurrentWeather;
     return (nearSource && (nearSource->flags & 8) &&
-            nearSource->nearValue * real_3b808081 * real_3f7fbe77 < fCurrentWeatherPct) ||
+            nearSource->nearValue * 0.003921569f * 0.999f < fCurrentWeatherPct) ||
            (pLastWeather && (pLastWeather->flags & 8) &&
-            pLastWeather->farValue * real_3b808081 * real_3f7fbe77 + real_3a83126f > fCurrentWeatherPct);
+            pLastWeather->farValue * 0.003921569f * 0.999f + 0.001f > fCurrentWeatherPct);
 }
 
 // @f4 0x1404de750  gamebryo/corelibs/nimain/win32/NiMath.inl:25
-extern const float real_bf800000;
-extern const float real_3f800000;
-extern const float real_40490fdb;
 float acosf_2(float x);
 
 // Reasoned: piecewise: a constant up to the lower limit, the curve below the upper limit, 0 above.
 float NiACos(float fValue)
 {
-    if (fValue > real_bf800000)
+    if (fValue > -1.0f)
     {
-        if (fValue < real_3f800000)
+        if (fValue < 1.0f)
             return acosf_2(fValue);
         return 0.0f;
     }
-    return real_40490fdb;
+    return 3.1415927f;
 }

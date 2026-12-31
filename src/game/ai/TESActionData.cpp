@@ -482,12 +482,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActionData()
 
 // @f4 0x142aadec0  bscore/bscoremath.h:47
 extern float DEG_1_TESActionData;
-extern float real_41700000;
 extern float DEG_15_TESActionData;
 
 void init_DEG_15_TESActionData()
 {
-	DEG_15_TESActionData = real_41700000 * DEG_1_TESActionData;
+	DEG_15_TESActionData = 15.0f * DEG_1_TESActionData;
 }
 
 // @f4 0x142aadee0  bscore/bscoremath.h:44

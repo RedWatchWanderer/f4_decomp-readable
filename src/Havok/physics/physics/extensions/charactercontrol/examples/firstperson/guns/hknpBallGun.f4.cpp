@@ -695,7 +695,6 @@ public:
   static void calcVelocityToTarget(const hkVector4f &, const hkVector4f &, const hkVector4f &,
                                    float, hkVector4f &);
 };
-extern const float real_43480000;
 class hknpBallGun : public hknpFirstPersonGun {
 public:
   virtual void fireGun(hknpWorld *, const hkTransformf &);
@@ -714,7 +713,7 @@ void hknpBallGun::fireGun(hknpWorld *world, const hkTransformf &viewTransform) {
   hkVector4f direction = viewTransform.getColumn<0>();
   hkVector4f sweepStart, sweepEnd;
   sweepStart.setAdd(from, direction);
-  const float distance = real_43480000;
+  const float distance = 200.0f;
   sweepEnd.setAddMul(sweepStart, direction, hkSimdReal::fromFloat(distance));
   if (!m_materialId.isValid()) {
     hknpMaterial mtl;

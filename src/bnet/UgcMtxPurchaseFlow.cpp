@@ -271,7 +271,6 @@ void bnet_UgcMtxPurchaseFlow_DoPump(Object* object)
 }
 
 // @f4 0x1426896d0
-extern float real_3f800000;
 class Base {
 public:
     virtual void Unk00();
@@ -287,7 +286,7 @@ float bnet_UgcMtxPurchaseFlow_GetProgress(char* part)
 {
     Base* owner = reinterpret_cast<Base*>(part - 0x120);
     if (owner->IsFull()) {
-        return real_3f800000;
+        return 1.0f;
     }
     return *reinterpret_cast<float*>(part + 0x1bc);
 }

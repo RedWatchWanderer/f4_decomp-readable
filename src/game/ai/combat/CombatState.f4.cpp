@@ -1812,7 +1812,6 @@ public:
 };
 
 
-extern const float real_ff7fffff;
 
 // Stand-in: what a group knows about one of its targets.
 class CombatTarget {
@@ -1846,7 +1845,7 @@ public:
     AITimeStamp GetLastDetectedTimeStamp() const { return fLastDetectedTimeStamp; }
     bool IsSuspected() const
     {
-        return GetLastSeenTimeStamp().fTimeStamp > real_ff7fffff || GetLastDetectedTimeStamp().fTimeStamp > real_ff7fffff;
+        return GetLastSeenTimeStamp().fTimeStamp > -FLT_MAX || GetLastDetectedTimeStamp().fTimeStamp > -FLT_MAX;
     }
     const NiPoint3& GetLastKnownLocation() const
     {

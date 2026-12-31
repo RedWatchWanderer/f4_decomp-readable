@@ -586,11 +586,9 @@ extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t hknpBSCustomCollisionFilter_QueryFilterValueSC, hkMonitorStream_m_instance;
 extern int iMaxViewCasterPicksHavok_uValue_str, iMaxViewCasterPicksFuzzy_uValue_str;
 extern bool bApplyCameraNodeAnimations_G_uValue_str, bUseFuzzyPicking_uValue_str;
-extern float fCommandActivatePickRadius_G_uValue_str, fCommandRequestPickDistance_uValue_str, fActivatePickRadius_G_uValue_str, fActivatePickLength_G_uValue_str, f3rdPersonCameraBoneHeightMult_G_uValue_str, real_3f800000, f3rdPersonCameraPickBoost_G_uValue_str,
-    fVanityModeMaxDist_G_uValue_str, fVanityModeMinDist_G_uValue_str, fLargeActivatePickLength_G_uValue_str;
+extern float fCommandActivatePickRadius_G_uValue_str, fCommandRequestPickDistance_uValue_str, fActivatePickRadius_G_uValue_str, fActivatePickLength_G_uValue_str, f3rdPersonCameraBoneHeightMult_G_uValue_str, f3rdPersonCameraPickBoost_G_uValue_str, fVanityModeMaxDist_G_uValue_str, fVanityModeMinDist_G_uValue_str, fLargeActivatePickLength_G_uValue_str;
 extern const float fHk2BSScaleSC_ViewCaster;                        // fHk2BSScaleSC
 static const float fBS2HkScaleSC_ViewCaster = 1.0f / fHk2BSScaleSC_ViewCaster; // fBS2HkScaleSC
-extern const float real_3a83126f;
 extern __m128 xmm_3f8000003f8000003f8000003f800000, g_vectorfConstants_29_m128_f32_0;
 extern __declspec(thread) int etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -712,7 +710,7 @@ __forceinline void SetRayEndPoints(hkcdRay& ray, const hkVector4f& start, const 
 }
 struct ShapeCast : CollisionQuery {
     __forceinline ShapeCast(Sphere* apShape, const hkVector4f& start, const hkVector4f& end)
-        : shape(apShape), accuracy(real_3a83126f), context(0) {
+        : shape(apShape), accuracy(0.001f), context(0) {
         startTolerance = 0;
         hitTolerance = 0;
         SetRayEndPoints(ray, start, end);
@@ -1100,7 +1098,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                     cameraPosition.z -= pPlayer_2->cameraHeight;
 
                     heightAdjustment = cameraPosition.x - cameraPosition.y +
-                                       cameraPosition.z * (cameraPosition.z > 0 ? f3rdPersonCameraBoneHeightMult_G_uValue_str : real_3f800000) +
+                                       cameraPosition.z * (cameraPosition.z > 0 ? f3rdPersonCameraBoneHeightMult_G_uValue_str : 1.0f) +
                                        f3rdPersonCameraPickBoost_G_uValue_str;
                 }
                 Camera* camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;

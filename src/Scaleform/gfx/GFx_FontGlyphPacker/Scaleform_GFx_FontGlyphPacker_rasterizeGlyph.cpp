@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 extern "C" float floorf(float);
-extern const float real_44c00000;
 
 class IMemoryHeap {
 public:
@@ -238,7 +237,7 @@ void FontGlyphPacker::rasterizeGlyph(Render::RawImage* texImage, GlyphInfo* gi)
     {
         ToleranceParams param;
 
-        float scale = PackTextureConfig.NominalSize / real_44c00000;
+        float scale = PackTextureConfig.NominalSize / 1536.0f;
 
         ShapePosInfo pos(sh->GetStartingPos());
         ShapePathType pathType;

@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -1011,7 +1012,6 @@ struct RangeIter_140cc1d40
 
 extern BSReadWriteLock RadioStateLock;
 extern RangeMap_140cc1d40* pPipboyReceiver;
-extern const float real_7f7fffff;
 
 namespace RadioManager
 {
@@ -1023,7 +1023,7 @@ float RadioManager::GetPlayerDistanceToTransmitter(BSPointerHandle<TESObjectREFR
 {
     ReadGuard_140cc1d40 guard(&RadioStateLock);
     RangeMap_140cc1d40* map = pPipboyReceiver;
-    float fDistance = real_7f7fffff;
+    float fDistance = FLT_MAX;
     if (map)
     {
         RangeIter_140cc1d40 it(map->Find(aTransmitterRef.iBits));
@@ -2217,7 +2217,6 @@ struct ReceiverMap
 
 extern ReceiverMap ReceiverMap_2;
 extern BSReadWriteLock RadioStateLock;   // RadioStateLock
-extern const float real_3f800000;       // 1.0f
 
 namespace RadioManager
 {
@@ -2227,8 +2226,8 @@ namespace RadioManager
 // src: PC_PDB_2019 0x140cc3260
 bool RadioManager::SetReceiverVolume(BSPointerHandle<TESObjectREFR> ahReceiverRef, float afVolume)
 {
-	if (afVolume > real_3f800000)
-		afVolume = real_3f800000;
+	if (afVolume > 1.0f)
+		afVolume = 1.0f;
 	else if (!(afVolume >= 0.0f))
 		afVolume = 0.0f;
 
@@ -3599,7 +3598,6 @@ extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern float fRadioPathSearchInterval_uValue_str;
 extern float fRadioPathSearchFailTimeMult_uValue_str;
-extern float real_3f800000;
 extern ReceiverData* pPipboyReceiver;
 extern PipboyRadioManager* pPlayer_2;
 
@@ -3776,11 +3774,11 @@ bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apRec
                     {
                         if (apCurrRange->bPrevInRange && telpathdistance > arRadioData.fMaxWeakSignalRange)
                         {
-                            telpathdistance = arRadioData.fMaxWeakSignalRange - real_3f800000;
+                            telpathdistance = arRadioData.fMaxWeakSignalRange - 1.0f;
                         }
                         else if (!apCurrRange->bPrevInRange && !(telpathdistance > arRadioData.fMaxWeakSignalRange))
                         {
-                            telpathdistance = arRadioData.fMaxWeakSignalRange + real_3f800000;
+                            telpathdistance = arRadioData.fMaxWeakSignalRange + 1.0f;
                         }
                     }
                 }

@@ -424,8 +424,6 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
 // @f4 0x141afbc90  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1076
 namespace ns_BSXAudio2GameSound_DoApplyFrequency {
 // Largest and smallest frequency ratios passed to the source voice.
-extern const float real_40000000;
-extern const float real_3a800000;
 
 // BSGameSound: base frequency of the sound (output model and static modifiers).
 float BSGameSound_UpdateFrequencyModifier(void* sound);
@@ -468,13 +466,13 @@ void BSXAudio2GameSound::UpdateFrequency()
         {
             fmultiplier *= dopplerFactor;
         }
-        if (fmultiplier > real_40000000)
+        if (fmultiplier > 2.0f)
         {
-            fmultiplier = real_40000000;
+            fmultiplier = 2.0f;
         }
-        else if (fmultiplier < real_3a800000)
+        else if (fmultiplier < 0.0009765625f)
         {
-            fmultiplier = real_3a800000;
+            fmultiplier = 0.0009765625f;
         }
         sourceVoice->SetFrequencyRatio(fmultiplier, 0);
     }

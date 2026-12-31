@@ -944,12 +944,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager()
 // @f4 0x142acf000  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SubtitleManager {
 extern float DEG_1_SubtitleManager;
-extern float real_41700000;
 extern float DEG_15_SubtitleManager;
 
 void init_DEG_15_SubtitleManager()
 {
-	DEG_15_SubtitleManager = real_41700000 * DEG_1_SubtitleManager;
+	DEG_15_SubtitleManager = 15.0f * DEG_1_SubtitleManager;
 }
 }   // namespace ns_init_DEG_15_SubtitleManager
 

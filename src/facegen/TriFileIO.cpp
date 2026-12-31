@@ -1725,62 +1725,56 @@ void init_std_num_put_id_wchar_t_TriFileIO()
 
 // @f4 0x142b50fe0  bscore/bscoremath.h:46
 extern float DEG_1_TriFileIO;
-extern float real_41200000;
 extern float DEG_10_TriFileIO;
 
 void init_DEG_10_TriFileIO()
 {
-	DEG_10_TriFileIO = real_41200000 * DEG_1_TriFileIO;
+	DEG_10_TriFileIO = 10.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51000  bscore/bscoremath.h:53
 extern float DEG_1_TriFileIO;
-extern float real_42f00000;
 extern float DEG_120_TriFileIO;
 
 void init_DEG_120_TriFileIO()
 {
-	DEG_120_TriFileIO = real_42f00000 * DEG_1_TriFileIO;
+	DEG_120_TriFileIO = 120.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51020  bscore/bscoremath.h:54
 extern float DEG_1_TriFileIO;
-extern float real_43070000;
 extern float DEG_135_TriFileIO;
 
 void init_DEG_135_TriFileIO()
 {
-	DEG_135_TriFileIO = real_43070000 * DEG_1_TriFileIO;
+	DEG_135_TriFileIO = 135.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51040  bscore/bscoremath.h:55
 extern float DEG_1_TriFileIO;
-extern float real_43160000;
 extern float DEG_150_TriFileIO;
 
 void init_DEG_150_TriFileIO()
 {
-	DEG_150_TriFileIO = real_43160000 * DEG_1_TriFileIO;
+	DEG_150_TriFileIO = 150.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51060  bscore/bscoremath.h:47
 extern float DEG_1_TriFileIO;
-extern float real_41700000;
 extern float DEG_15_TriFileIO;
 
 void init_DEG_15_TriFileIO()
 {
-	DEG_15_TriFileIO = real_41700000 * DEG_1_TriFileIO;
+	DEG_15_TriFileIO = 15.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51080  bscore/bscoremath.h:56
 extern float DEG_1_TriFileIO;
-extern float real_43340000;
 extern float DEG_180_TriFileIO;
 
 void init_DEG_180_TriFileIO()
 {
-	DEG_180_TriFileIO = real_43340000 * DEG_1_TriFileIO;
+	DEG_180_TriFileIO = 180.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b510a0  bscore/bscoremath.h:44
@@ -1794,82 +1788,74 @@ void init_DEG_1_TriFileIO()
 
 // @f4 0x142b510c0  bscore/bscoremath.h:57
 extern float DEG_1_TriFileIO;
-extern float real_43870000;
 extern float DEG_270_TriFileIO;
 
 void init_DEG_270_TriFileIO()
 {
-	DEG_270_TriFileIO = real_43870000 * DEG_1_TriFileIO;
+	DEG_270_TriFileIO = 270.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b510e0  bscore/bscoremath.h:48
 extern float DEG_1_TriFileIO;
-extern float real_41f00000;
 extern float DEG_30_TriFileIO;
 
 void init_DEG_30_TriFileIO()
 {
-	DEG_30_TriFileIO = real_41f00000 * DEG_1_TriFileIO;
+	DEG_30_TriFileIO = 30.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51100  bscore/bscoremath.h:58
 extern float DEG_1_TriFileIO;
-extern float real_43b40000;
 extern float DEG_360_TriFileIO;
 
 void init_DEG_360_TriFileIO()
 {
-	DEG_360_TriFileIO = real_43b40000 * DEG_1_TriFileIO;
+	DEG_360_TriFileIO = 360.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51120  bscore/bscoremath.h:49
 extern float DEG_1_TriFileIO;
-extern float real_42340000;
 extern float DEG_45_TriFileIO;
 
 void init_DEG_45_TriFileIO()
 {
-	DEG_45_TriFileIO = real_42340000 * DEG_1_TriFileIO;
+	DEG_45_TriFileIO = 45.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51140  bscore/bscoremath.h:45
 extern float DEG_1_TriFileIO;
-extern float real_40a00000;
 extern float DEG_5_TriFileIO;
 
 void init_DEG_5_TriFileIO()
 {
-	DEG_5_TriFileIO = real_40a00000 * DEG_1_TriFileIO;
+	DEG_5_TriFileIO = 5.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51160  bscore/bscoremath.h:50
 extern float DEG_1_TriFileIO;
-extern float real_42700000;
 extern float DEG_60_TriFileIO;
 
 void init_DEG_60_TriFileIO()
 {
-	DEG_60_TriFileIO = real_42700000 * DEG_1_TriFileIO;
+	DEG_60_TriFileIO = 60.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b51180  bscore/bscoremath.h:51
 extern float DEG_1_TriFileIO;
-extern float real_42960000;
 extern float DEG_75_TriFileIO;
 
 void init_DEG_75_TriFileIO()
 {
-	DEG_75_TriFileIO = real_42960000 * DEG_1_TriFileIO;
+	DEG_75_TriFileIO = 75.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142b511a0  bscore/bscoremath.h:52
 extern float DEG_1_TriFileIO;
-extern float real_42b40000;
 extern float DEG_90_TriFileIO;
 
 void init_DEG_90_TriFileIO()
 {
-	DEG_90_TriFileIO = real_42b40000 * DEG_1_TriFileIO;
+	DEG_90_TriFileIO = 90.0f * DEG_1_TriFileIO;
 }
 
 // @f4 0x142c0bee0

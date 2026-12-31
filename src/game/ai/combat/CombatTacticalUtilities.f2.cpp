@@ -347,7 +347,6 @@ extern const float fCombatSuppressiveFireReloadCheckCoverTime_uValue_str;
 extern const float fCombatSuppressiveFireReloadImmediateScoreMult_uValue_str;
 extern const float fCombatSuppressiveFireReloadScoreMult_uValue_str;
 extern const float fCombatSuppressiveFireScoreSelf_uValue_str;
-extern const float real_3f800000;
 extern float DEG_1_CombatTacticalUtilities;
 
 // src: PDB 1.10.155 (base CombatEventT over CombatEvent, members, CalculateSuppressorScore with its parameters; the size, 0x50)
@@ -400,9 +399,9 @@ float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor
                             fReloadFactor = fCombatSuppressiveFireReloadScoreMult_uValue_str;
                     }
                     else
-                        fReloadFactor = real_3f800000;
+                        fReloadFactor = 1.0f;
                     fScore *= fReloadFactor;
-                    fScore *= (apSuppressor == pActor ? fCombatSuppressiveFireScoreSelf_uValue_str : real_3f800000);
+                    fScore *= (apSuppressor == pActor ? fCombatSuppressiveFireScoreSelf_uValue_str : 1.0f);
                 }
             }
         }

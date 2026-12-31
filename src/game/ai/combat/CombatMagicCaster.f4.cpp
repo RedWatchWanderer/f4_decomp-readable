@@ -2006,13 +2006,12 @@ public:
     static float CalcCastOffensiveConcentrationMagicWaitTime(Actor*, const MagicItem*);
 };
 
-extern const float real_ff7fffff;
 extern float AITimer_fTimer;
 
 // src: PC_PDB_2019 0x141055250
 void CombatMagicCasterOffensive::NotifyStopCast(const CombatController* apCombatController)
 {
-    if (CastTimer.fDuration <= real_ff7fffff)
+    if (CastTimer.fDuration <= -FLT_MAX)
         return;
 
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(

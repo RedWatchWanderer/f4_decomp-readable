@@ -10,7 +10,6 @@
 #include "shared/Vector3.h"
 
 // @f4 0x141ba9920  gamebryo/corelibs/nimain/NiColor.cpp:61
-extern float real_3f800000;
 
 void NiColor_Scale(Vector3* vector)
 {
@@ -19,9 +18,9 @@ void NiColor_Scale(Vector3* vector)
         fMax = vector->y;
     if (vector->z > fMax)
         fMax = vector->z;
-    if (fMax > real_3f800000)
+    if (fMax > 1.0f)
     {
-        float fInvMax = real_3f800000 / fMax;
+        float fInvMax = 1.0f / fMax;
         vector->x *= fInvMax;
         vector->y *= fInvMax;
         vector->z *= fInvMax;

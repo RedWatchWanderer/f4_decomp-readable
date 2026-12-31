@@ -84,7 +84,6 @@ Scaleform::Render::Rect<float> Scaleform::GFx::DrawTextImpl::GetRect() const
 
 // @f4 0x1422ed1d0  Scaleform/gfx/GFx_DrawText.cpp:156
 namespace ns_Scaleform_GFx_DrawTextImpl_SetMatrix {
-extern const float real_41a00000;
 
 namespace Scaleform {
 
@@ -138,8 +137,8 @@ void DrawTextImpl::SetMatrix(const Render::Matrix2x4<float>& matrix)
     Render::Matrix2x4<float> m;
     m.M[0][0]=matrix.M[0][0]; m.M[0][1]=matrix.M[0][1]; m.M[0][2]=matrix.M[0][2]; m.M[0][3]=matrix.M[0][3];
     m.M[1][0]=matrix.M[1][0]; m.M[1][1]=matrix.M[1][1]; m.M[1][2]=matrix.M[1][2]; m.M[1][3]=matrix.M[1][3];
-    m.Tx() *= real_41a00000;
-    m.Ty() *= real_41a00000;
+    m.Tx() *= 20.0f;
+    m.Ty() *= 20.0f;
     pTextNode->SetMatrix(m);
 }
 }

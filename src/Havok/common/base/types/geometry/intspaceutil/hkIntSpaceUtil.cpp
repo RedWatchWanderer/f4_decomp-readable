@@ -12,8 +12,6 @@
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 
-extern const float real_38000100;
-extern const float real_46fffe00;
 
 class hkIntSpaceUtil
 {
@@ -37,10 +35,10 @@ void hkIntSpaceUtil::set(const hkAabb& aabb)
     hkVector4f inverseRange;
     inverseRange.setReciprocal3(range);
 
-    float cells = real_38000100;
+    float cells = 0.00003051851f;
     hkVector4f cellSize;
     cellSize.setMul(hkSimdFloat32::fromFloat(cells), range);
-    cells = real_46fffe00;
+    cells = 32767.0f;
     m_scale.setMul(hkSimdFloat32::fromFloat(cells), inverseRange);
     m_offsetLow.setNeg<4>(aabb.m_min);
     m_offsetHigh.setAdd(cellSize, m_offsetLow);

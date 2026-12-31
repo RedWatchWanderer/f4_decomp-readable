@@ -1547,7 +1547,6 @@ extern "C" {
     extern uint32_t BSUntypedPointerHandle_21_5_hNull;
     extern uint64_t appTimer_uiLastTime;
     extern uint64_t uiAutoSaveTime;
-    extern float real_378bcf65;
     extern float fAutosaveEveryXMins_uValue_str;
     extern uint64_t strForceClose;
     extern uint64_t strPowerArmorClose;
@@ -1586,7 +1585,7 @@ void match(Target0C1FB30* self) {
         bSaveOnPause_uValue_str != 0 &&
         self->m1b8 == BSUntypedPointerHandle_21_5_hNull) {
         uint64_t diff = appTimer_uiLastTime - uiAutoSaveTime;
-        if ((float)diff * real_378bcf65 > fAutosaveEveryXMins_uValue_str && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6) {
+        if ((float)diff * 0.000016666667f > fAutosaveEveryXMins_uValue_str && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6) {
             self->m1e1 = 1;
         }
     }

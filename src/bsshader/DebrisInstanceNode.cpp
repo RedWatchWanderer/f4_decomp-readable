@@ -457,15 +457,12 @@ namespace NVFlex
     };
 }
 
-extern const float real_400ccccd;
-extern const float real_3b808081;
-extern const float real_3b80802c;
 extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
 
 // Converts a gamma-space color to linear space; alpha is kept.
 inline NiColorA ToLinear(const NiColorA& color)
 {
-    return NiColorA(powf(color.r, real_400ccccd), powf(color.g, real_400ccccd), powf(color.b, real_400ccccd),
+    return NiColorA(powf(color.r, 2.2f), powf(color.g, 2.2f), powf(color.b, 2.2f),
         color.a);
 }
 
@@ -493,8 +490,8 @@ void NVFlex::DebrisInstanceNode::CacheProperties()
     NiAlphaProperty* alphaProp = (NiAlphaProperty*)(NiProperty*)pGeometry->spProperties[0];
     if (alphaProp != nullptr && alphaProp->GetAlphaTesting())
     {
-        const float kAlphaScale = real_3b808081;
-        m_data.emissive.a = alphaProp->m_ucAlphaTestRef * kAlphaScale + real_3b80802c;
+        const float kAlphaScale = 0.003921569f;
+        m_data.emissive.a = alphaProp->m_ucAlphaTestRef * kAlphaScale + 0.00392152928f;
         if (alphaProp->m_ucAlphaTestRef == 4)
         {
             m_data.emissive.a += kAlphaScale;

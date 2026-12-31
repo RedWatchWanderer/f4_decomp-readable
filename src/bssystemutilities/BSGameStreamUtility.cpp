@@ -59,11 +59,10 @@ void BSGameStreamUtility_doDestroy(BSGameStreamUtility*)
 }
 
 // @f4 0x14292d7a0  bssystemutilities/BSGameStreamUtility.cpp:95
-extern float real_3f800000;
 
 float BSGameStreamUtility_doGetInstallProgress()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x14292d7b0  bssystemutilities/BSGameStreamUtility.cpp:120
@@ -83,12 +82,11 @@ struct BSGameStreamUtility : Interface
     uint8_t SkipStreamInstall;
 };
 
-extern float real_3f800000;
 
 uint8_t BSGameStreamUtility_doGetAllGameDataAvailable(BSGameStreamUtility* object)
 {
     if (object->SkipStreamInstall != 0)
         return 1;
-    return object->doGetInstallProgress() >= real_3f800000;
+    return object->doGetInstallProgress() >= 1.0f;
 }
 }   // namespace ns_BSGameStreamUtility_doGetAllGameDataAvailable

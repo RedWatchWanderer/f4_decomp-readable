@@ -462,7 +462,6 @@ bool BGSSoundCategory::Matches(const BSISoundCategory* apToCheck, bool abExclusi
 // addr: 0x1404bd570
 // src: reasoned from field usage (volume product over a parent chain)
 
-extern "C" const float real_37800080;
 
 // One link in the chain of parent categories.
 struct SoundCategoryLink
@@ -498,9 +497,9 @@ struct SoundCategory
 
 float SoundCategory::BGSSoundCategory_GetCategoryVolume() const
 {
-    float volume = (float)usCategoryValue * real_37800080 * fVolumeScale;
+    float volume = (float)usCategoryValue * 0.000015259022f * fVolumeScale;
     for (SoundCategoryLink* pparentCat = pParents; pparentCat != nullptr; pparentCat = pparentCat->pNext)
-        volume *= (float)pparentCat->usValue * real_37800080 * pparentCat->fVolume;
+        volume *= (float)pparentCat->usValue * 0.000015259022f * pparentCat->fVolume;
 
     float base = pSnapshotData != nullptr ? pSnapshotData->fVolume : fDefaultVolume;
     return base * fFinalMultiplier * volume;

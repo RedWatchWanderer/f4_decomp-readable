@@ -142,7 +142,6 @@ struct ViewHolder {
 };
 
 extern ModeEntry BSGraphics_gRenderTargetManager[];
-extern float real_3f800000;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
 extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 extern float ImageSpaceEffectVatsTarget_fVScanState;
@@ -170,7 +169,7 @@ bool ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_UpdateParams() {
     ImageSpaceTexture_SetFilterMode(holder->source, 1);
     void* stage = *pEffectParamList_m_pBase;
     int uidest = ImageSpaceTexture_GetRenderTarget(holder->mode);
-    float one = real_3f800000;
+    float one = 1.0f;
     uint32_t h = (uint32_t)((float)BSGraphics_gRenderTargetManager[uidest].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     uint32_t w = (uint32_t)((float)BSGraphics_gRenderTargetManager[uidest].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     float ftexelSizeY = one / (float)h;

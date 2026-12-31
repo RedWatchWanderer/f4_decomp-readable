@@ -188,10 +188,9 @@ NiQuaternion NiQuaternion::Intermediate(const NiQuaternion& q0,
 // @f4 0x141ba9290  gamebryo/corelibs/nimain/NiQuaternion.cpp:109
 namespace ns_NiQuaternion_ToAngleAxis {
 // Reference: FNV niquaternion.cpp GetAngleAndAxis; target has native float math and no volatile intermediates.
-extern const float real_3a83126f,real_bf800000,real_40490fdb;
 extern float acosf_2(float);
 struct NiQuaternion {float w,x,y,z;void NiQuaternion_ToAngleAxis(float* angle,float* axis);};
-void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<real_3a83126f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>real_bf800000){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=real_40490fdb;*angle=half*2.0f;float invLength=1.0f/length;axis[0]=invLength*x;axis[1]=invLength*y;axis[2]=invLength*z;}
+void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<0.001f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>-1.0f){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=3.1415927f;*angle=half*2.0f;float invLength=1.0f/length;axis[0]=invLength*x;axis[1]=invLength*y;axis[2]=invLength*z;}
 }   // namespace ns_NiQuaternion_ToAngleAxis
 
 // @f4 0x141ba94c0  gamebryo/corelibs/nimain/NiQuaternion.cpp:131
@@ -247,15 +246,13 @@ void NiQuaternion::FromRotation(const NiMatrix3& rot)
 
 // @f4 0x142aeee90  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion {
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiQuaternion;
 
 // Stores the factor globals' ratio, scaled by the square root of the first.
 void init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion()
 {
-    float divisor = real_3f758559;
-    float factor = real_3f800a31;
+    float divisor = 0.959066f;
+    float factor = 1.000311f;
     ISQRT_ADDITIVE_CONSTANT_NiQuaternion = factor / sqrtf(divisor);
 }
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion
@@ -264,12 +261,9 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion()
 // Static initializer: ISQRT_FACTOR_NiQuaternion = -0.5 / (a * sqrt(a)) * b for the constants a (real_3f758559) and b
 // (real_3f800a31).
 
-extern const float real_3f758559;
-extern const float real_3f800a31;
-extern const float real_bf000000;  // -0.5
 extern float ISQRT_FACTOR_NiQuaternion;
 
 void init_ISQRT_FACTOR_NiQuaternion()
 {
-	ISQRT_FACTOR_NiQuaternion = real_bf000000 / (sqrtf(real_3f758559) * real_3f758559) * real_3f800a31;
+	ISQRT_FACTOR_NiQuaternion = -0.5f / (sqrtf(0.959066f) * 0.959066f) * 1.000311f;
 }

@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSPathingLocation.h"
@@ -329,7 +330,6 @@ public:
 };
 
 // src: reasoned name (the time the AI timers compare against)
-extern float real_ff7fffff;
 
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
@@ -369,7 +369,7 @@ bool CombatBehaviorContextCover::ShouldMoveInCover() const
     if (spSuppressiveFireBehavior && spSuppressiveFireBehavior->HasSuppressor())
         return false;
     // Stay put when the attack from cover was stamped at the current time.
-    if (real_ff7fffff == fAttackedFromCoverTimeStamp.fTime)
+    if (-FLT_MAX == fAttackedFromCoverTimeStamp.fTime)
         return false;
     // Stay put while the attacker is in state 4.
     if (attacker.GetPointer()->GetStateNumber() == 4)
@@ -3670,7 +3670,6 @@ public:
 // The largest float there is, the smallest cover band worth searching, the radius connected cover
 // is collected in, the direction the actor leans while it runs, and the search distance of the
 // path to cover on another edge.
-extern const float real_7f7fffff;
 extern const float fCombatCoverMinimumRangeSize_uValue_str;
 extern const float fCombatCoverChangePositionRadius_uValue_str;
 extern const float fCombatCoverChangePositionSearchDistanceMult_uValue_str;
@@ -3741,9 +3740,9 @@ void CombatBehaviorChangeCoverPosition::Enter()
             fMaximumRange > coverRange.fMaxRange ? fMaximumRange : coverRange.fMaxRange;
         maximumCoverRange.fMinRange = coverRange.fMinRange;
 
-        coverRange.LimitTo(pCombatState->bTargetKnown ? real_7f7fffff : fDistance);
+        coverRange.LimitTo(pCombatState->bTargetKnown ? FLT_MAX : fDistance);
         {
-            float fLim = pCombatState->bTargetKnown ? real_7f7fffff : fDistance;
+            float fLim = pCombatState->bTargetKnown ? FLT_MAX : fDistance;
             float fMax = maximumCoverRange.fMaxRange;
             if (fMax >= fLim)
                 fMax = fLim;

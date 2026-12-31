@@ -3628,13 +3628,12 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureGua
 // @f4 0x142a5c2c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureGuard {
 extern float DEG_1_BGSProcedureGuard;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureGuard;
 
 // Scales the stored value by the shared factor.
 void init_DEG_15_BGSProcedureGuard()
 {
-    DEG_15_BGSProcedureGuard = real_41700000 * DEG_1_BGSProcedureGuard;
+    DEG_15_BGSProcedureGuard = 15.0f * DEG_1_BGSProcedureGuard;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureGuard
 

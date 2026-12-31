@@ -543,12 +543,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect()
 // @f4 0x142a956d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DisarmEffect {
 extern float DEG_1_DisarmEffect;
-extern float real_41700000;
 extern float DEG_15_DisarmEffect;
 
 void init_DEG_15_DisarmEffect()
 {
-	DEG_15_DisarmEffect = real_41700000 * DEG_1_DisarmEffect;
+	DEG_15_DisarmEffect = 15.0f * DEG_1_DisarmEffect;
 }
 }   // namespace ns_init_DEG_15_DisarmEffect
 

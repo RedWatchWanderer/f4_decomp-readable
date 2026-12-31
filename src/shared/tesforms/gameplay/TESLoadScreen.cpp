@@ -1051,12 +1051,11 @@ unsigned ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectType() co
 
 // @f4 0x1429d1360  bscore/bscoremath.h:47
 extern float DEG_1_TESLoadScreen;
-extern float real_41700000;
 extern float DEG_15_TESLoadScreen;
 
 void init_DEG_15_TESLoadScreen()
 {
-	DEG_15_TESLoadScreen = real_41700000 * DEG_1_TESLoadScreen;
+	DEG_15_TESLoadScreen = 15.0f * DEG_1_TESLoadScreen;
 }
 
 // @f4 0x1429d1380  bscore/bscoremath.h:44

@@ -477,7 +477,7 @@ void CombatBehaviorDodgeThreat::Enter() {
         float fminDistanceArray[3] = {
             MaxFloat(fThreatRadius - fSideOffset + fActorWidth, fHalfWidth),
             MaxFloat(fThreatRadius + fSideOffset + fActorWidth, fHalfWidth),
-            real_7f7fffff};
+            FLT_MAX};
 
         NiPoint3 dodgeLocationArray[3] = {
             location - leftVector * (fminDistanceArray[0] + fCombatDodgeBufferDistance.Float()),
@@ -750,7 +750,6 @@ extern float CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(const Co
 extern float CombatThreatMap_CalculateThreatScore_BSPointerHandle(const CombatThreatMap *, HandleArgument<ActorHandle>, const NiPoint3 &, float,
                            float, float, float);
 extern float AITimer_fTimer;
-extern const float real_ff7fffff, real_bf800000;
 extern float fCombatAvoidThreatThreatScorePercentage_uValue_str, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str, fCombatAvoidThreatCheckThreatTime_uValue_str, fCombatAvoidThreatSprintChance_uValue_str, fCombatAvoidThreatSprintHealthPercentage_uValue_str, fCombatAvoidThreatSprintMinDistance_uValue_str,
     fCombatAvoidThreatGlanceTime_uValue_str, fCombatAvoidThreatCheckThreatInitialTime_uValue_str, fCombatAvoidThreatWaitTime_uValue_str, fCombatAvoidThreatSprintStopDistance_uValue_str;
 static inline CombatController *Controller() { return CombatBehaviorController_pCurrentThread->pController->pCombatController; }
@@ -798,7 +797,7 @@ class CombatBehaviorAvoidThreat : public CombatBehaviorAvoidThreatBase {
 };
 // src: PC_PDB_2019 0x1410e30d0
 void CombatBehaviorAvoidThreat::Update() {
-    if (WaitTimer.fTargetTime > real_ff7fffff) {
+    if (WaitTimer.fTargetTime > -FLT_MAX) {
         if (WaitTimer.Elapsed() || CheckThreatTimer.Elapsed()) {
             CombatController *controller = Controller();
             ActorRef spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
@@ -822,7 +821,7 @@ void CombatBehaviorAvoidThreat::Update() {
         bool failed = CombatPath_QBuildingFailed(spPath);
         Finish(failed);
     } else if (spPath->eLastState == 7 && spPath->CanResumePath()) {
-        CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, Controller(), 3, 31, false, real_bf800000);
+        CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, Controller(), 3, 31, false, -1.0f);
         CombatController_ClearStance(Controller());
         CombatController *controller = Controller();
         ActorRef spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));

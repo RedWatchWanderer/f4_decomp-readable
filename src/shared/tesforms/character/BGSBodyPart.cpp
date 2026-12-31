@@ -2141,12 +2141,11 @@ void init_BSAttachTechniques_AttachTechniqueM_BGSBodyPart()
 // @f4 0x1429d2b50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSBodyPart {
 extern float DEG_1_BGSBodyPart;
-extern float real_41700000;
 extern float DEG_15_BGSBodyPart;
 
 void init_DEG_15_BGSBodyPart()
 {
-	DEG_15_BGSBodyPart = real_41700000 * DEG_1_BGSBodyPart;
+	DEG_15_BGSBodyPart = 15.0f * DEG_1_BGSBodyPart;
 }
 }   // namespace ns_init_DEG_15_BGSBodyPart
 

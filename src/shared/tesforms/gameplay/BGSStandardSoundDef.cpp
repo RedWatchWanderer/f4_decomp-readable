@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSStandardSoundDef in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
 #include <utility>
@@ -229,7 +230,6 @@ unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuati
 
 // @f4 0x1404c1f90  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:318
 namespace ns_BGSStandardSoundDef_DoGetMaxAudibleDistance {
-extern float real_7f7fffff;
 
 struct DynamicAttenuationCharacteristics
 {
@@ -254,7 +254,7 @@ struct BGSStandardSoundDef
 float BGSStandardSoundDef_DoGetMaxAudibleDistance(const BGSStandardSoundDef* outer)
 {
     BGSSoundOutput* inner = outer->pOutputModel;
-    float result = real_7f7fffff;
+    float result = FLT_MAX;
     if (inner != NULL && (inner->unknown040 & 1) != 0)
     {
         DynamicAttenuationCharacteristics* object = inner->pAttenuation;
@@ -925,14 +925,13 @@ struct BGSSoundOutput
     float GetMaxAudibleDistance();
 };
 
-extern float real_7f7fffff;
 
 float BGSSoundOutput::GetMaxAudibleDistance()
 {
     DynamicAttenuationCharacteristics* child = pAttenuation;
     if (child != 0)
         return child->GetMaxDistance();
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 }   // namespace ns_BGSSoundOutput_GetMaxAudibleDistance
 
@@ -1076,12 +1075,11 @@ unsigned int BGSStandardSoundDef::QSmallRumbleSend() const
 
 // @f4 0x1429d0940  bscore/bscoremath.h:47
 extern float DEG_1_BGSStandardSoundDef;
-extern float real_41700000;
 extern float DEG_15_BGSStandardSoundDef;
 
 void init_DEG_15_BGSStandardSoundDef()
 {
-	DEG_15_BGSStandardSoundDef = real_41700000 * DEG_1_BGSStandardSoundDef;
+	DEG_15_BGSStandardSoundDef = 15.0f * DEG_1_BGSStandardSoundDef;
 }
 
 // @f4 0x1429d0960  bscore/bscoremath.h:44

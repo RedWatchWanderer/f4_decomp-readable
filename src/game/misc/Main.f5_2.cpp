@@ -1142,7 +1142,6 @@ struct NearbyActorList
 // src: reasoned name (the player character)
 extern "C" Actor* pPlayer_2;
 // src: reasoned name (the smallest distance kept)
-extern "C" float real_3f800000;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
@@ -1206,8 +1205,8 @@ BSContainer::ForEachResult lambda_774c312478e3f5808debc6c3e76528a0::operator()(B
             // Never below the smallest distance kept.
             // Q14: the result starts at the minimum and takes the distance when it is not below it; raising the
             // distance to the minimum in place compiles to a different branch.
-            float fClamped = real_3f800000;
-            if (fDistance >= real_3f800000)
+            float fClamped = 1.0f;
+            if (fDistance >= 1.0f)
                 fClamped = fDistance;
 
             // Actors closer than the largest distance are added to the list with their distance.

@@ -917,12 +917,11 @@ int RegisterILevCharLevelDifferenceMax() {
 // @f4 0x1429c3ee0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESLevCharacter {
 extern float DEG_1_TESLevCharacter;
-extern float real_41700000;
 extern float DEG_15_TESLevCharacter;
 
 void init_DEG_15_TESLevCharacter()
 {
-	DEG_15_TESLevCharacter = real_41700000 * DEG_1_TESLevCharacter;
+	DEG_15_TESLevCharacter = 15.0f * DEG_1_TESLevCharacter;
 }
 }   // namespace ns_init_DEG_15_TESLevCharacter
 

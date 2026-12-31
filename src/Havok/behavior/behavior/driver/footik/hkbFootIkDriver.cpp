@@ -563,7 +563,6 @@ void hkbFootIkDriver::calcCentroid(const hkVector4f* const points, int numPoints
 // @f4 0x141728c80  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:1334
 namespace ns_hkbFootIkDriver_computeError {
 // src: PC_PDB_2019 0x141728c80
-extern "C" { extern float real_3f800000; }
 struct Leg { char pad[0x28]; float field; char pad2[4]; };
 struct Arr { Leg* data; int size; int cap; };
 class hkbFootIkDriver { char pad[16]; Arr m_legs; float computeError(float); };
@@ -580,7 +579,7 @@ float hkbFootIkDriver::computeError(float errorUpDownBias) {
         lo = mn2(lo, v);
         hi = mx2(hi, v);
     }
-    return (real_3f800000 - errorUpDownBias) * hi + lo * errorUpDownBias;
+    return (1.0f - errorUpDownBias) * hi + lo * errorUpDownBias;
 }
 }   // namespace ns_hkbFootIkDriver_computeError
 

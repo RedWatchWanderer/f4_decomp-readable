@@ -1,4 +1,5 @@
 // Functions of shared/magic/MagicSystem in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -614,7 +615,6 @@ void Char_VoidArray::BSTArray()
 namespace ns_GetMagicItemDescriptionFunctor_operator_call {
 // src: PC_PDB_2019 0x14007c480 (declaration types; members are read and written at byte offsets)
 
-extern float real_7f7fffff;
 extern uint8_t str_empty[];
 extern uint8_t str_empty_11[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -641,7 +641,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
     uint64_t t6;
     uint8_t* assign2;
     uint64_t t8;
-    t0 = real_7f7fffff;
+    t0 = FLT_MAX;
     t1 = *(uint64_t*)(self + 0x20);
     t2 = *(uint64_t*)(self + 0x18);
     ((uint64_t*)(cbuf))[0] = (uint64_t)0;

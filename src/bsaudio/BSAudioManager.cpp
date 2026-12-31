@@ -3191,7 +3191,6 @@ bool BSAudioManager::BSAudioManager_IsInCache(uint64_t auiSoundHash)
 // @f4 0x141acd530  bsaudio/BSAudioManager.cpp:3818
 namespace ns_BSAudioManager_SetSpeedOfSound {
 extern BSSpinLock MessageSpinLock;
-extern const float real_447a0000;        // 1000.0f
 extern const NiPoint3 NiPoint3_ZERO;     // zero point
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t unused);   // BSSpinLock lock
@@ -3219,9 +3218,9 @@ struct BSAudioManager {
 // Stores the frame time for a rate above 1000 and queues a rate command.
 void BSAudioManager::BSAudioManager_SetSpeedOfSound(float afSpeedInUnitsPerSecond)
 {
-    if (afSpeedInUnitsPerSecond > real_447a0000) {
+    if (afSpeedInUnitsPerSecond > 1000.0f) {
         CommandState& state = GetState();
-        state.frameTime = real_447a0000 / afSpeedInUnitsPerSecond;
+        state.frameTime = 1000.0f / afSpeedInUnitsPerSecond;
         if (state.flags & 1) {
             BSSpinLock_Lock(&MessageSpinLock, 0);
             void* command = BSAudioManager_AcquireMessage(MSET_SPEED_OF_SOUND, 0, static_cast<int>(afSpeedInUnitsPerSecond), 0, 0, &NiPoint3_ZERO);
@@ -4338,9 +4337,6 @@ namespace BSRandom {
 unsigned int UnsignedInt(unsigned int value);
 }
 
-extern float const real_3c23d70a;
-extern float const real_3f800000;
-extern float const real_42c80000;
 
 namespace {
 void ApplyResolutionToGameSound(
@@ -4357,13 +4353,13 @@ void ApplyResolutionToGameSound(
     if (arResolution.pPlayback) {
         apSound->ucFreqBase = arResolution.pPlayback->GetFrequencyBase();
         signed char variance = arResolution.pPlayback->GetFrequencyShift();
-        apSound->SetFrequency((float)variance * real_3c23d70a + real_3f800000);
+        apSound->SetFrequency((float)variance * 0.01f + 1.0f);
 
         unsigned short usstatAttn = arResolution.pPlayback->GetStaticAttenuation();
         unsigned char ucstatAttnVar = arResolution.pPlayback->GetStaticAttenuationVariancedB();
         if (ucstatAttnVar) {
             unsigned int random = BSRandom::UnsignedInt(
-                (unsigned int)((float)ucstatAttnVar * real_42c80000));
+                (unsigned int)((float)ucstatAttnVar * 100.0f));
             unsigned int maximum = 0xffffu;
             unsigned int value = random + usstatAttn;
             usstatAttn = (unsigned short)((value < maximum) ? value : maximum);

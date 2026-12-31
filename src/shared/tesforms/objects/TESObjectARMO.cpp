@@ -5904,12 +5904,11 @@ void init_ARMOregister()
 // @f4 0x1429c51c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectARMO {
 extern float DEG_1_TESObjectARMO;
-extern float real_41700000;
 extern float DEG_15_TESObjectARMO;
 
 void init_DEG_15_TESObjectARMO()
 {
-	DEG_15_TESObjectARMO = real_41700000 * DEG_1_TESObjectARMO;
+	DEG_15_TESObjectARMO = 15.0f * DEG_1_TESObjectARMO;
 }
 }   // namespace ns_init_DEG_15_TESObjectARMO
 

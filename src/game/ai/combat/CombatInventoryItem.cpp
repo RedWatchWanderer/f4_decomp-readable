@@ -382,12 +382,11 @@ float CombatInventoryItem_GetOptimalRange()
 }
 
 // @f4 0x14104dbe0  game/ai/combat/CombatInventoryItem.cpp:71
-extern "C" float real_7f7fffff;
 
 // src: reasoned — getter for a global float
 float CombatInventoryItem_GetEquipRange()
 {
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 
 // @f4 0x14104dbf0  game/ai/combat/CombatInventoryItem.cpp:205
@@ -3835,7 +3834,6 @@ float CombatInventoryItemMagic::CalculateScore(CombatController* apCombatControl
 
 // @f4 0x1410504a0  game/ai/combat/CombatInventoryItem.cpp:796
 namespace ns_CombatInventoryItemMagic_CalculateScoreMult {
-extern float real_3f800000;
 extern float fCombatRangedDistance_uValue_str[4];
 extern float fCombatInventoryRangedScoreMult_uValue_str;
 
@@ -3855,7 +3853,7 @@ struct CombatController
 
 float CombatInventoryItemMagic_CalculateScoreMult(CombatController* apCombatController, float value, uint32_t aeType, float afMaxRange)
 {
-    float result = real_3f800000;
+    float result = 1.0f;
     switch (aeType)
     {
     case 4:

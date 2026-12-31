@@ -190,8 +190,6 @@ extern const float real_40490fdb;          //  3.1415927f
 extern const float real_c0490fdb;          // -3.1415927f
 extern const float real_40c90fdb;          //  6.2831855f
 extern const float real_43340000;          // 180.0f
-extern const float real_3fc90fdb;          //  1.5707964f
-extern const float real_bfc90fdb;          // -1.5707964f
 extern const char str_reverseDirection[];         // "reverseDirection"
 extern float DEG_TO_RAD_PlayerControls;                // DEG_TO_RAD
 extern float fReverseDirThreshold_G_uValue_str;                // fReverseDirThreshold_G.uValue.f
@@ -277,18 +275,18 @@ void PlayerControls::HandleMovementInput()
     {
         float heading = Actor_GetDirection((void*)pPlayer_2);
         float facing2 = heading;
-        if (heading > real_40490fdb)
-            facing2 = fmodf(heading - negPi, 6.2831855f) - real_40490fdb;
+        if (heading > 3.1415927f)
+            facing2 = fmodf(heading - negPi, 6.2831855f) - 3.1415927f;
         else if (heading >= negPi)
             facing2 = heading;
         else
-            facing2 = fmodf(heading - negPi, 6.2831855f) + real_40490fdb;
+            facing2 = fmodf(heading - negPi, 6.2831855f) + 3.1415927f;
 
         if (facing2 >= 0)
             uiNewMoveMode |= 4;
         else
             uiNewMoveMode |= 8;
-        if (facing2 <= real_bfc90fdb || facing2 >= real_3fc90fdb)
+        if (facing2 <= -1.5707964f || facing2 >= 1.5707964f)
             uiNewMoveMode |= 1;
         else
             uiNewMoveMode |= 2;
@@ -459,9 +457,7 @@ private:
 extern const float DEG_180_PlayerControls;
 extern const float DEG_90_PlayerControls;
 extern const NiPoint2 NiPoint2_ZERO;
-extern const float real_358637bd;
 extern const float real_3f800000;
-extern const float real_40000000;
 extern bool bForceFirstPersonLerpGraph_G_uValue_str;
 extern const Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCamera* pPlayer_2;
@@ -489,7 +485,7 @@ void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerC
     if (moveInputVec.x != NiPoint2_ZERO.x || moveInputVec.y != NiPoint2_ZERO.y) {
         arNormalizedOutputData.heading = atan2f(moveInputVec.x, moveInputVec.y);
         float len = sqrtf(moveInputVec.y * moveInputVec.y + moveInputVec.x * moveInputVec.x);
-        if (!(len > real_358637bd)) {
+        if (!(len > 0.000001f)) {
             len = 0.0f;
         }
         if (len > real_3f800000) {
@@ -501,7 +497,7 @@ void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerC
         bool useGraph = bForceFirstPersonLerpGraph_G_uValue_str || (&arActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsMovementBlocked());
         LERP_GRAPH eGraph = useGraph ? LERP_GRAPH_1 : LERP_GRAPH_0;
         float v = GetLerpGraphValue(eGraph, len);
-        float scale = (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || Data.bAutoMove) ? real_40000000 : real_3f800000;
+        float scale = (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || Data.bAutoMove) ? 2.0f : 1.0f;
         arNormalizedOutputData.scale = scale * v;
     }
 }
@@ -588,9 +584,7 @@ extern const float DEG_TO_RAD_PlayerControls;   // DEG_TO_RAD
 extern const float fSmallAngleS_PlayerControls;   // fSmallAngleS
 extern float MaxAngleToConsiderFullInputSC_uValue_str;
 extern float FirstToThirdPersonAngularScalarSC_uValue_str;
-extern float real_358637bd;
 extern float real_3c23d70a;
-extern float real_40000000;
 extern const float real_3f800000;
 
 
@@ -604,11 +598,11 @@ void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerCo
     GetOrientation const* methods = *reinterpret_cast<GetOrientation const* const*>(&state);
     methods[4](state, currentOrientation_WS);
     NiPoint2 moveInputVec = MoveInput();
-    float inputLimit = real_3f800000; // Q14: retain the input limit across the heading branch
+    float inputLimit = 1.0f; // Q14: retain the input limit across the heading branch
     arNormalizedOutputData.TargetAngle_WS = currentOrientation_WS;
 
     float fLength = sqrtf(moveInputVec.y * moveInputVec.y + moveInputVec.x * moveInputVec.x);
-    if (fLength > real_358637bd)
+    if (fLength > 0.000001f)
     {
         float fInv = inputLimit / fLength;
         moveInputVec.x *= fInv;
@@ -645,7 +639,7 @@ void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerCo
     bool bRun = bForceFirstPersonLerpGraph_G_uValue_str || (&arActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->UseWalkGraph());
     float fSpeed = GetLerpGraphValue(bRun ? LG_RUN : LG_WALK, fLength);
     const float speedScale = (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && !UsingGamepadSpeed())
-        ? real_3f800000 : real_40000000;
+        ? real_3f800000 : 2.0f;
     arNormalizedOutputData.fMovementSpeed = speedScale * fSpeed;
     arNormalizedOutputData.MovementRotation.x = NiPoint3::ZERO.x;
     arNormalizedOutputData.MovementRotation.y = NiPoint3::ZERO.y;
@@ -1639,9 +1633,6 @@ extern void* UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern uint8_t atexit_UserEvents_QSprint_SprintStr;
 extern uint8_t atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern void* pPlayer_2;
-extern float real_3f800000;
-extern float real_bf800000;
-extern float real_3d4ccccd;
 extern char str_Sprint[];
 extern char str_PrimaryAttack[];
 void BSFixedString_ctor_char(void* str, const char* value);
@@ -1674,8 +1665,8 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
         }
 
         StringRef* other = apEvent->QUserEvent();
-        float scale = (other->value == UserEvents_QPrimaryAttack_PrimaryAttackStr) ? real_3f800000 : real_bf800000;
-        PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->ucCurrentGrabRotAxis, scale * apEvent->fValue * real_3d4ccccd);
+        float scale = (other->value == UserEvents_QPrimaryAttack_PrimaryAttackStr) ? 1.0f : -1.0f;
+        PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->ucCurrentGrabRotAxis, scale * apEvent->fValue * 0.05f);
     }
 
     apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
@@ -3853,7 +3844,6 @@ extern "C" float TESObjectWEAP_GetShotsPerSecond(const Weapon* weapon, const Wea
 extern Actor* pPlayer_2;
 extern float appTimer_fRealTimeDelta;
 extern EquipIndex BGSEquipIndex_DEFAULT;
-extern float real_3f800000;
 
 // src: PC_PDB_2019 0x140f4cec0
 void AttackBlockHandler_UpdateAttackTimer(AttackHandler* h)
@@ -3885,7 +3875,7 @@ void AttackBlockHandler_UpdateAttackTimer(AttackHandler* h)
                 if (delay > 0.0f)
                 {
                     const float rate = TESObjectWEAP_GetShotsPerSecond(weapon.object, inst);
-                    t = (rate > 0.0f) ? (real_3f800000 / rate) : 0.0f;
+                    t = (rate > 0.0f) ? (1.0f / rate) : 0.0f;
                     inst = weapon.instance;
                     h->attackTimer = t;
                 }

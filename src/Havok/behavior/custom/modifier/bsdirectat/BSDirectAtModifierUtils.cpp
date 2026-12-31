@@ -18,11 +18,10 @@ struct Source {
     float angleB;
 };
 
-extern float real_43340000;
 
 Result* HasHeadingLimits(Result* result, Source* arMod)
 {
-    float limit = real_43340000;
+    float limit = 180.0f;
     if (limit > arMod->angleA || limit > arMod->angleB)
         result->value = true;
     else
@@ -353,14 +352,13 @@ void SetOutputVariables(void* arCharacterDir, void* arSourceDir, State* arMod)
 }   // namespace ns_SetOutputVariables
 
 // @f4 0x142008a50  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:391
-extern float real_41700000;
 
 void BSCustomUtils_DrawDebugTripod(void* arg, float value);
 
 void DrawDebugVisuals(uint8_t* object, void* arg)
 {
     if (object[0xb0] != 0)
-        BSCustomUtils_DrawDebugTripod(arg, real_41700000);
+        BSCustomUtils_DrawDebugTripod(arg, 15.0f);
 }
 
 // @f4 0x142008a80  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:405

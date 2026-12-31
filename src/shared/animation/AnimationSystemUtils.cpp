@@ -591,7 +591,6 @@ void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* arClipDataC
 // @f4 0x1408011d0  shared/animation/AnimationSystemUtils.cpp:676
 namespace ns_AnimationSystemUtils_GetRotSpeedFromClipData {
 extern "C" {
-extern float real_3d08850a;
 extern unsigned NiQuaternion_IDENTITY;
 extern unsigned NiQuaternion_IDENTITY_m_fX;
 extern unsigned NiQuaternion_IDENTITY_m_fY;
@@ -652,13 +651,13 @@ void GetRotSpeedFromClipData(const ClipDataArray* arClipDataC, float afTime, NiP
     arOut->z = NiPoint3_ZERO_z;
 
     const float endTime = AnimationSystemUtils_GetAnimationEndTime(arClipDataC);
-    if (endTime >= real_3d08850a) {
+    if (endTime >= 0.03333f) {
         if (afTime > endTime)
             afTime = endTime;
-        else if (!(afTime >= real_3d08850a))
-            afTime = real_3d08850a;
+        else if (!(afTime >= 0.03333f))
+            afTime = 0.03333f;
 
-        const float elapsed = afTime - real_3d08850a;
+        const float elapsed = afTime - 0.03333f;
 
         for (uint32_t i = 0; i < arClipDataC->size; ++i) {
             uint64_t slot = 32ULL * i;

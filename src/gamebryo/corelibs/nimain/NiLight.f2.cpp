@@ -222,14 +222,12 @@ void NiLight::UpdateWorldBound()
 }   // namespace ns_NiLight_UpdateWorldBound
 
 // @f4 0x142aef270  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLight;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiLight()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -238,12 +236,9 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLight()
 }
 
 // @f4 0x142aef290  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern float real_3f758559;
-extern float real_bf000000;
-extern float real_3f800a31;
 extern float ISQRT_FACTOR_NiLight;
 
 void init_ISQRT_FACTOR_NiLight()
 {
-    ISQRT_FACTOR_NiLight = real_bf000000 / (sqrtf(real_3f758559) * real_3f758559) * real_3f800a31;
+    ISQRT_FACTOR_NiLight = -0.5f / (sqrtf(0.959066f) * 0.959066f) * 1.000311f;
 }

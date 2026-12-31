@@ -1727,12 +1727,11 @@ void InitializeIMovementSetWarpFixedString()
 // @f4 0x142aaf920  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPlannerAgentWarp {
 extern float DEG_1_MovementPlannerAgentWarp;
-extern float real_41700000;
 extern float DEG_15_MovementPlannerAgentWarp;
 
 void init_DEG_15_MovementPlannerAgentWarp()
 {
-	DEG_15_MovementPlannerAgentWarp = real_41700000 * DEG_1_MovementPlannerAgentWarp;
+	DEG_15_MovementPlannerAgentWarp = 15.0f * DEG_1_MovementPlannerAgentWarp;
 }
 }   // namespace ns_init_DEG_15_MovementPlannerAgentWarp
 

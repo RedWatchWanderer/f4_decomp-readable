@@ -16290,9 +16290,9 @@ void* field2e8;
 void* pEditorLocForm;
 void* pEditorLocation;
 };
-class Actor:public TESObjectREFR {public:void* process;};extern TESObjectREFR* pPlayer_2;extern const float real_bf800000;
+class Actor:public TESObjectREFR {public:void* process;};extern TESObjectREFR* pPlayer_2;
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
-bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->process && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,real_bf800000,real_bf800000);}return true;}
+bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer_2 && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->process && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,-1.0f,-1.0f);}return true;}
 }   // namespace ns_Script_ForceFleeFunction
 
 // @f4 0x1405013a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12087

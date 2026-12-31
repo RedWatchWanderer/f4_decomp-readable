@@ -313,7 +313,6 @@ void BSFadeNode::OnVisibleFadeInOnly()
 
 // @f4 0x1427d1870  bsshader/BSFadeNode.cpp:1123
 namespace ns_BSFadeNode_GetMeshLODFadeDistances {
-extern const float real_3f800000;     // 1.0f
 extern const float BSFadeNode_fMeshLODFadeBound;
 extern const float BSFadeNode_fMeshLODFadePercent;
 extern const float fInvLog2;
@@ -343,7 +342,7 @@ public:
 
 void BSFadeNode::BSFadeNode_GetMeshLODFadeDistances(float* afL1Dist, float* afL2Dist)
 {
-    float scale = real_3f800000;
+    float scale = 1.0f;
     if ((uint8_t)(m_uFlags >> 32) & 1)
         scale = powf(BSFadeNode_fMeshLODFadePercent, logf(level / BSFadeNode_fMeshLODFadeBound) * fInvLog2);
     uint32_t index;
@@ -1986,14 +1985,12 @@ void InitINISetting_bMeshLODRenderAllLevels_LOD()
 
 // @f4 0x142b4a760  bsshader/BSFadeNode.cpp:1118
 namespace ns_init_fInvLog2 {
-extern float real_40000000;
-extern float real_3f800000;
 extern float fInvLog2;
 
 // Stores 1 / ln of the constant at 0x142c49180.
 void init_fInvLog2()
 {
-    fInvLog2 = real_3f800000 / logf(real_40000000);
+    fInvLog2 = 1.0f / logf(2.0f);
 }
 }   // namespace ns_init_fInvLog2
 

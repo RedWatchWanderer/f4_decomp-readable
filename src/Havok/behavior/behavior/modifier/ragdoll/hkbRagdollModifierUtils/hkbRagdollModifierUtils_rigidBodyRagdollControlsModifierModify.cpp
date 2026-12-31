@@ -119,7 +119,6 @@ enum TrackFlags
     TRACK_DISABLED = 16
 };
 
-extern const float real_3f800000;
 
 void hkbGeneratorOutputUtils_overlayPaletteTrack(const ConstTrack& trackIn, Track& trackInOut);
 
@@ -192,7 +191,7 @@ void hkbRagdollModifierUtils::rigidBodyRagdollControlsModifierModify(
         }
 
         TrackHeader header;
-        header.m_onFraction = real_3f800000;
+        header.m_onFraction = 1.0f;
         header.m_capacity = static_cast<hkInt16>(capacity);
         header.m_dataLayout.m_elementSizeBytes = sizeof(hkbRigidBodyRagdollControlData);
         header.m_dataLayout.m_offset = 0;

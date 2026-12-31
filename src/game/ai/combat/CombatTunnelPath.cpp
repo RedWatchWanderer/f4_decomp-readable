@@ -2383,12 +2383,11 @@ int init_CombatTunnelPathRestrictTimerKey() {
 // @f4 0x142a73660  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatTunnelPath {
 extern float DEG_1_CombatTunnelPath;
-extern float real_41700000;
 extern float DEG_15_CombatTunnelPath;
 
 void init_DEG_15_CombatTunnelPath()
 {
-	DEG_15_CombatTunnelPath = real_41700000 * DEG_1_CombatTunnelPath;
+	DEG_15_CombatTunnelPath = 15.0f * DEG_1_CombatTunnelPath;
 }
 }   // namespace ns_init_DEG_15_CombatTunnelPath
 

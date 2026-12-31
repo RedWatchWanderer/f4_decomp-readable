@@ -283,7 +283,6 @@ void* INavmeshSearchFilterSet::INavmeshSearchFilterSet_scalar_deleting_dtor(unsi
 }   // namespace ns_INavmeshSearchFilterSet_scalar_deleting_dtor
 
 // @f4 0x14251a270  bspathfinding/BSNavmeshSearchFilters.h:319
-extern const float real_3f800000;  // the base factor
 
 float BSPathingAvoidNodeArray_GetCostForPoint(void* source, const void* point);
 
@@ -292,7 +291,7 @@ float BSPathingAvoidNodeArray_GetCostForPoint(void* source, const void* point);
 bool NavmeshSearchAvoidNodeFilter_CanCrossEdge(void** holder, const char* arTraversalData, float* arfInOutCost)
 {
     if (*holder) {
-        *arfInOutCost = (BSPathingAvoidNodeArray_GetCostForPoint(*holder, arTraversalData + 0xC) + real_3f800000) * *arfInOutCost;
+        *arfInOutCost = (BSPathingAvoidNodeArray_GetCostForPoint(*holder, arTraversalData + 0xC) + 1.0f) * *arfInOutCost;
     }
     return true;
 }

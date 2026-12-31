@@ -386,7 +386,6 @@ struct Movie
 
 extern GlobalState* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern float real_42c80000;
 
 Singleton* InterfaceStrings_QPauseMenu();
 void* HUDMode_QVATS();
@@ -422,7 +421,7 @@ int VATSMenu_ProcessEvent(VATSMenu* context, Target* arEvent)
         Panel* panel = context->panel;
         float intensity;
         if (!inPlayback)
-            intensity = real_42c80000;
+            intensity = 100.0f;
         else
             intensity = 0.0f;
         BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(&panel->unk280, intensity);
@@ -2156,14 +2155,13 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_PlayCriticalEffects {
 void SendHUDMessage_ShowVATSCritAppliedAnimation();
 char* ImageSpaceModifierInstanceForm_Trigger(char*, float, uint32_t);
 extern char* VATSCriticalButtonImageSpaceModifier_pForm;
-extern float real_3f800000;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void VATSMenuPrivate_VatsMenuObj_PlayCriticalEffects()
 {
     SendHUDMessage_ShowVATSCritAppliedAnimation();
     char* value2 = VATSCriticalButtonImageSpaceModifier_pForm;
-    float value3 = real_3f800000;
+    float value3 = 1.0f;
     char* pimod = ImageSpaceModifierInstanceForm_Trigger(value2, value3, 0);
     if (pimod != 0) {
         *reinterpret_cast<uint32_t*>((pimod + 0x24)) |= 0x8;

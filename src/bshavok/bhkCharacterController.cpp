@@ -2826,7 +2826,6 @@ struct bhkCharacterController {
     void SetVelocityModifier(const __m128* arVelocity, float afTime);
 };
 
-extern float real_3f800000;
 extern __m128 vBS2HkScaleSC_bhkCharacterController;
 extern __m128 DirectX_g_XMMask3;
 
@@ -2843,7 +2842,7 @@ static inline __m128 SumOfSquares(__m128 v)
 void bhkCharacterController::SetVelocityModifier(const __m128* arVelocity, float afTime)
 {
     if (afTime > 0.0f) {
-        __m128 scale = _mm_set1_ps(real_3f800000 / afTime);
+        __m128 scale = _mm_set1_ps(1.0f / afTime);
         __m128 nvm = _mm_and_ps(_mm_mul_ps(*arVelocity, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
         nvm = _mm_mul_ps(nvm, scale);
         if (_mm_ucomigt_ss(SumOfSquares(nvm), SumOfSquares(velocity))) {
@@ -3973,7 +3972,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -4103,7 +4101,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;

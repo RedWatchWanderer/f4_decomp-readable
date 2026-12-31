@@ -1029,7 +1029,6 @@ namespace ns_BGSSaveLoadManager_IsAutosaveTimerUp {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
 extern const float fAutosaveEveryXMins_uValue_str;
-extern const float real_476a6000;
 
 struct BGSSaveLoadManager
 {
@@ -1041,7 +1040,7 @@ struct BGSSaveLoadManager
 
 bool BGSSaveLoadManager::BGSSaveLoadManager_IsAutosaveTimerUp() const
 {
-    return (float)(GetTickCount64() - uiLastSaveTime) > real_476a6000 * fAutosaveEveryXMins_uValue_str;
+    return (float)(GetTickCount64() - uiLastSaveTime) > 60000.0f * fAutosaveEveryXMins_uValue_str;
 }
 }   // namespace ns_BGSSaveLoadManager_IsAutosaveTimerUp
 
@@ -10311,12 +10310,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoadM
 // @f4 0x142a9cf70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSaveLoadManager {
 extern float DEG_1_BGSSaveLoadManager;
-extern float real_41700000;
 extern float DEG_15_BGSSaveLoadManager;
 
 void init_DEG_15_BGSSaveLoadManager()
 {
-	DEG_15_BGSSaveLoadManager = real_41700000 * DEG_1_BGSSaveLoadManager;
+	DEG_15_BGSSaveLoadManager = 15.0f * DEG_1_BGSSaveLoadManager;
 }
 }   // namespace ns_init_DEG_15_BGSSaveLoadManager
 

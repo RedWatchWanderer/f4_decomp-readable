@@ -4084,8 +4084,6 @@ int BGSChargenUtils_GetSkinToneColorIndex(__int64 obj)
 // @f4 0x140caf980  game/misc/ChargenUtils.cpp:1203
 namespace ns_BGSChargenUtils_SetSkinToneColorIndex {
 extern void* TESObjectREFR_pPlayerRefr;
-extern const float real_3c23d70a;
-extern const float real_3f800000;
 
 
 template <class T>
@@ -4230,7 +4228,7 @@ void BGSChargenUtils::SetSkinToneColorIndex(unsigned int auiIndex)
         pTintEntries = pTargetNPC->pTintEntries;
 
     BGSCharacterTint::Entry* pskinTone = pTintEntries ? pTintEntries->GetEntryByID(usid) : 0;
-    float fTintValue = pskinTone ? static_cast<float>(pskinTone->cTintingValue) * real_3c23d70a : real_3f800000;
+    float fTintValue = pskinTone ? static_cast<float>(pskinTone->cTintingValue) * 0.01f : 1.0f;
 
     pTargetNPC->SetTintingData(usid, fTintValue, uiExtra);
 
@@ -4729,7 +4727,6 @@ struct BGSChargenUtils
 extern "C" void* BGSCharacterTint_Entries_GetEntryByID(void* pTable, uint16_t uiKey);
 
 // The scale applied to the looked-up byte.  src: reasoned name
-extern "C" float real_3c23d70a;
 
 // Returns the element's scaled value or its virtual fallback.  src: reasoned name
 float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex, uint32_t auiEntryIndex)
@@ -4747,7 +4744,7 @@ float BGSChargenUtils::GetFacePartCustomizationEntryValue(uint32_t auiGroupIndex
         {
             void* pentry = BGSCharacterTint_Entries_GetEntryByID(pTable, pElement->m_uiAt1C);
             if (pentry != NULL)
-                return (float)*(uint8_t*)((char*)pentry + 0x12) * real_3c23d70a;
+                return (float)*(uint8_t*)((char*)pentry + 0x12) * 0.01f;
         }
 
         return pElement->GetDefaultValue();
@@ -5432,8 +5429,6 @@ struct BGSChargenUtils
 };
 
 extern Object* pPlayer_2;
-extern float real_bf800000;
-extern float real_3c23d70a;
 
 TESNPC* Actor_GetNPC(Object* actor);
 TintEntry* BGSCharacterTint_Entries_GetEntryByID(TintEntries* entries, uint16_t id);
@@ -5469,9 +5464,9 @@ float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEnt
                 if (tintEntry != 0)
                 {
                     if ((entry->flags & 1) > 0)
-                        fret = real_bf800000;
+                        fret = -1.0f;
                     else
-                        fret = (float)tintEntry->intensity * real_3c23d70a;
+                        fret = (float)tintEntry->intensity * 0.01f;
                 }
                 else
                 {
@@ -16448,12 +16443,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ChargenUtils()
 // @f4 0x142a9b120  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ChargenUtils {
 extern float DEG_1_ChargenUtils;
-extern float real_41700000;
 extern float DEG_15_ChargenUtils;
 
 void init_DEG_15_ChargenUtils()
 {
-	DEG_15_ChargenUtils = real_41700000 * DEG_1_ChargenUtils;
+	DEG_15_ChargenUtils = 15.0f * DEG_1_ChargenUtils;
 }
 }   // namespace ns_init_DEG_15_ChargenUtils
 

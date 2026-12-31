@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorBlock in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -173,7 +174,6 @@ public:
     enum ANIM { };
     static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
 };
-extern float real_ff7fffff;
 class CombatBehaviorBlockAttack
 {
 public:
@@ -184,7 +184,7 @@ public:
 // src: PC_PDB_2019 0x1410f2020
 void CombatBehaviorBlockAttack::Exit()
 {
-    if (BlockTimer.fTargetTime > real_ff7fffff) {
+    if (BlockTimer.fTargetTime > -FLT_MAX) {
         ActionInput::Data aData;
         Actor* pAttacker = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker();
         CombatAnimation::Execute(pAttacker, (CombatAnimation::ANIM)7, aData);
@@ -346,7 +346,6 @@ public:
     enum ANIM { };
     static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
 };
-extern float real_ff7fffff;
 class CombatBehaviorBlockThreat
 {
 public:
@@ -357,7 +356,7 @@ public:
 // src: PC_PDB_2019 0x1410f2430
 void CombatBehaviorBlockThreat::Exit()
 {
-    if (BlockTimer.fTargetTime > real_ff7fffff) {
+    if (BlockTimer.fTargetTime > -FLT_MAX) {
         ActionInput::Data aData;
         Actor* pAttacker = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker();
         CombatAnimation::Execute(pAttacker, (CombatAnimation::ANIM)7, aData);

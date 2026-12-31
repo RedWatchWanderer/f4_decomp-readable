@@ -1,6 +1,7 @@
 // Functions of bsmain/BSMultiStreamInstanceTriShape in the original source (src: PDB 1.10.155).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
@@ -877,8 +878,6 @@ public:
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern const float real_7f7fffff;   // FLT_MAX
-extern const float real_ff7fffff;   // -FLT_MAX
 
 // src: PC_PDB_2019 (NiPoint3A: an aligned NiPoint3, 16 bytes)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -1031,8 +1030,8 @@ extern BSNonReentrantSpinLock BSMultiStreamInstanceTriShape_AddGroupLock;   // i
 void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount, unsigned short* apfInstanceData,
     unsigned int auiFloatsPerInstance, BSTArray<unsigned int, BSTArrayHeapAllocator>& arHandles, float afBoundRadius)
 {
-    NiPoint3 kMin(real_7f7fffff, real_7f7fffff, real_7f7fffff);
-    NiPoint3 kMax(real_ff7fffff, real_ff7fffff, real_ff7fffff);
+    NiPoint3 kMin(FLT_MAX, FLT_MAX, FLT_MAX);
+    NiPoint3 kMax(-FLT_MAX, -FLT_MAX, -FLT_MAX);
 
     unsigned short* pfData = apfInstanceData;
     for (unsigned int i = 0; i < auiInstanceCount; ++i)

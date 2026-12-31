@@ -80,7 +80,6 @@ namespace PerkUtilities
     void RemoveGrenadeTrajectory();
 }
 
-extern float real_3f800000;
 extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern NiPoint3 NiPoint3_ZERO;
 extern unsigned char ImageSpaceEffectModMenu_UsePowerArmorColor;
@@ -112,7 +111,6 @@ extern float DialogueRotationInterp_fDuration;
 extern float DialogueRotationInterp_fStartTime;
 extern bool DialogueRotationInterp_bFinished;
 extern unsigned __int64 appTimer_uiLastTime;
-extern const float real_5f800000;
 
 struct RevertHandle
 {
@@ -161,7 +159,7 @@ static __forceinline void ResetPlayerActions(PlayerCharacter& player)
             const __int64 rawTicks = static_cast<__int64>(appTimer_uiLastTime);
             float ticks = static_cast<float>(rawTicks);
             if (rawTicks < 0)
-                ticks += real_5f800000;
+                ticks += 1.8446744e19f;
             const float expireTime = DialogueRotationInterp_fStartTime + DialogueRotationInterp_fDuration;
             DialogueRotationInterp_bFinished = ticks >= expireTime;
         }
@@ -873,7 +871,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* loadBuffer)
     PlayerCharacter& player = *this;
     Actor_Revert(reinterpret_cast<Actor*>(&player), loadBuffer);
     if (static_cast<bool>((loadBuffer->revertingChangeFlags >> 4) & 1))
-        TESObjectREFR_SetScale(reinterpret_cast<TESObjectREFR*>(&player), real_3f800000);
+        TESObjectREFR_SetScale(reinterpret_cast<TESObjectREFR*>(&player), 1.0f);
     BSTSingletonSDMBase_pinstanceS_ViewCaster->ResetViewCaster();
     ResetPlayerCommand(player);
     ResetPlayerActions(player);

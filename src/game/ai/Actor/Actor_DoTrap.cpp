@@ -142,7 +142,6 @@ extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;                // pPlayerRefr
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern hkVector4f vHk2BSScaleSC_Actor;
-extern const float real_3c23d70a;
 
 
 // One slot of the handle table: in-use, age and index bits, and the object.
@@ -349,7 +348,7 @@ void Actor_DoTrap(Actor* apThis, TrapEntry* apTrap, TargetEntry* apTarget)
                     if ((body->m_flags & 0x7f) == 0x10)
                     {
                         ActorValue* values = &ActorValue::QInstance();
-                        float resist = apThis->GetActorValue(*values->pPOISON_RESISTANCE) * real_3c23d70a;
+                        float resist = apThis->GetActorValue(*values->pPOISON_RESISTANCE) * 0.01f;
                         if (resist >= 1.0f)
                             resist = 1.0f;
                         float fMult = 0.0f;

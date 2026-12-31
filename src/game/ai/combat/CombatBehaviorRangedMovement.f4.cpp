@@ -704,7 +704,6 @@ inline CheckDistanceProxy CheckDist(const TESObjectREFR* a, const TESObjectREFR*
         CombatUtilities::CalculateDistanceSquared(a, b),
         CombatUtilities::GetAttackerTargetExtents(a, b));
 }
-extern const float real_ff7fffff;
 
 class CombatAIFormulas
 {
@@ -781,7 +780,7 @@ void CombatBehaviorCrouch::Enter()
             }
         }
     }
-    if (CrouchTimer.fTargetTime <= real_ff7fffff) {
+    if (CrouchTimer.fTargetTime <= -FLT_MAX) {
         CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
         pThread->SetFailed(true);
         pThread->Ascend();
@@ -862,14 +861,13 @@ private:
 // address is not in the shared symbol map, so it keeps its placeholder name.  The bound an unarmed
 // timer's target time sits at is the same -FLT_MAX the timer's constructor writes.
 extern float AITimer_fTimer;
-extern const float real_ff7fffff;
 
 // src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
 
 class AITimer
 {
 public:
-    bool IsRunning() const { return fTargetTime > real_ff7fffff; }
+    bool IsRunning() const { return fTargetTime > -FLT_MAX; }
     float ElapsedTime() const { return AITimer_fTimer - fStartTime; }
     bool Elapsed() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 
@@ -2127,7 +2125,6 @@ inline uint32_t& FrameOffset(CombatBehaviorStack* stack) {
 void CombatBehaviorIdle_LoadGame(BehaviorFrame* frame, void* context);
 void AITimer_LoadGame(void* state, void* context);
 
-extern float real_3e800000;
 
 // Pushes a fresh 16-byte timer onto the stack, then starts the current frame with context.
 void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget(void* node, CombatBehaviorStack* apThread, void* apLoadGameBuffer) {
@@ -2137,7 +2134,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_Combat
     apThread->top = newTop;
     void* memory = apThread->data + offset;
     if (memory) {
-        new (memory) BehaviorTimer(real_3e800000);
+        new (memory) BehaviorTimer(0.25f);
     }
     BehaviorFrame* frame = reinterpret_cast<BehaviorFrame*>(apThread->data + FrameOffset(apThread));
     CombatBehaviorIdle_LoadGame(frame, apLoadGameBuffer);

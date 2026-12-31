@@ -1734,12 +1734,11 @@ void init_CurrentNameSubTag()
 // @f4 0x1429d42e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSQuestInstanceText {
 extern float DEG_1_BGSQuestInstanceText;
-extern float real_41700000;
 extern float DEG_15_BGSQuestInstanceText;
 
 void init_DEG_15_BGSQuestInstanceText()
 {
-	DEG_15_BGSQuestInstanceText = real_41700000 * DEG_1_BGSQuestInstanceText;
+	DEG_15_BGSQuestInstanceText = 15.0f * DEG_1_BGSQuestInstanceText;
 }
 }   // namespace ns_init_DEG_15_BGSQuestInstanceText
 

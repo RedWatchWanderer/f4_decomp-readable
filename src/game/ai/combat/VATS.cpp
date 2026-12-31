@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/VATS in the original source (src: PDB 1.10.155).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -1448,7 +1449,6 @@ namespace ns_VATS_GetPlayerDamageTakenMult {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" float fVATSPlayerDamageMult_uValue_str;
 extern "C" float fVATSPlayerMenuDamageMult_uValue_str;
-extern "C" float real_3f800000;
 extern "C" void* InterfaceStrings_QVATSMenu();
 extern "C" bool UI_GetMenuOpen_BSFixedString(void* a, void* b);
 
@@ -1467,7 +1467,7 @@ extern "C" float VATS_GetPlayerDamageTakenMult(const VATS* self)
     if (UI_GetMenuOpen_BSFixedString(rbx, rax)) {
         return fVATSPlayerMenuDamageMult_uValue_str;
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_VATS_GetPlayerDamageTakenMult
 
@@ -3959,9 +3959,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BGSDeferredPathHelper VATSUtils_DeferredPathHelper;
 extern bool VATSUtils_bWaitingForPath;
-extern const float real_42800000;
-extern const float real_43340000;
-extern const float real_3f800000;
 extern float VATSUtils_fDesiredWarpRadius;
 extern float VATSUtils_fPathGenerationTimer;
 extern NiPoint3 VATSUtils_DeferredPathLoc;
@@ -3989,7 +3986,7 @@ bool VATSUtils::SetupDeferredPath(const NiPointer<Actor>& aspVATSAttacker,
         if (targetActor)
         {
             FindTriangleForLocationTraversableFilter filter(
-                targetActor->GetTraversalFlags(), real_43340000, real_42800000);
+                targetActor->GetTraversalFlags(), 180.0f, 64.0f);
             goalLocation.ResolveToClosestNavmeshAndTriangle(filter);
         }
 
@@ -4008,7 +4005,7 @@ bool VATSUtils::SetupDeferredPath(const NiPointer<Actor>& aspVATSAttacker,
                                      goalLocation, VATSUtils_fDesiredWarpRadius, 0, false);
 
         BSTSmartPointer<BSPathingRequest> deferredRequest(bsspRequest);
-        if (VATSUtils_DeferredPathHelper.BuildDeferredPath(*aspVATSAttacker, deferredRequest, real_3f800000, true))
+        if (VATSUtils_DeferredPathHelper.BuildDeferredPath(*aspVATSAttacker, deferredRequest, 1.0f, true))
         {
             pathDeferred = true;
             VATSUtils_bWaitingForPath = pathDeferred;
@@ -8766,7 +8763,6 @@ extern void* VATSUtils_CameraContext_spPreviousCommand_pPtr;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern float real_bf800000;
 extern void* VATSUtils_CameraContext_pCamera;
 extern uint64_t VATSUtils_CameraContext_fDollyPercentage;
 extern uint16_t VATSUtils_CameraContext_bDollyToNewPos;
@@ -8779,7 +8775,6 @@ extern __m128 VATSUtils_CameraContext_fDynamicCamCutTime;
 extern void* VATSUtils_CameraContext_pImagespaceMod;
 extern uint64_t VATSUtils_CameraContext_fCameraTimer;
 extern uint32_t VATSUtils_CameraContext_fDynamicCamOutroTime;
-extern float real_7f7fffff;
 extern float VATSUtils_CameraContext_fNextHitFrameSec;
 extern uint64_t VATSUtils_CameraContext_pCameraPath;
 extern uint64_t VATSUtils_CameraContext_pCameraList;
@@ -8823,7 +8818,7 @@ void init_VATSUtils_CameraContext()
     VATSUtils_CameraContext_DollyStartingPos_x = NiPoint3_ZERO;
     VATSUtils_CameraContext_DollyStartingPos_y = NiPoint3_ZERO_y;
     VATSUtils_CameraContext_DollyStartingPos_z = NiPoint3_ZERO_z;
-    VATSUtils_CameraContext_fDollyStartTime = real_bf800000;
+    VATSUtils_CameraContext_fDollyStartTime = -1.0f;
     if (camera) {
         BGSCameraShot_FreeCamera(camera);
     }
@@ -8833,7 +8828,7 @@ void init_VATSUtils_CameraContext()
     VATSUtils_CameraContext_pCamera = 0;
     VATSUtils_CameraContext_fCameraTimer = 0;
     VATSUtils_CameraContext_fDynamicCamOutroTime = 0;
-    VATSUtils_CameraContext_fNextHitFrameSec = real_7f7fffff;
+    VATSUtils_CameraContext_fNextHitFrameSec = FLT_MAX;
     VATSUtils_CameraContext_pCameraPath = 0;
     VATSUtils_CameraContext_pCameraList = 0;
     VATSUtils_CameraContext_bAdvanceCameraShot = 0;

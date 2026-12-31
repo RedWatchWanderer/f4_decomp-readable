@@ -341,7 +341,6 @@ struct AvoidBoxPathRef {
 };
 
 extern bool bUseActorAvoidBox_uValue_str;
-extern const float real_40000000;
 
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* dest, void* source) throw();
 
@@ -374,7 +373,7 @@ void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& aspRequest,
         Reset();
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path, aspSolution);
         IMovementParameters* shape = aspRequest.data->shape;
-        radius = shape ? shape->GetDeceleration() : real_40000000;
+        radius = shape ? shape->GetDeceleration() : 2.0f;
         active = (aspRequest.data->flags & 0xc) != 8;
         avoidObject = aspRequest.data->avoidObject;
     }
@@ -1717,12 +1716,11 @@ bool Stream::BSTPathingFactoryManager_Write_BSPathingLockData(Item** item)
 // @f4 0x142b3eae0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPathManagerAgentAvoidBox {
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
-extern float real_41700000;
 extern float DEG_15_MovementPathManagerAgentAvoidBox;
 
 void init_DEG_15_MovementPathManagerAgentAvoidBox()
 {
-	DEG_15_MovementPathManagerAgentAvoidBox = real_41700000 * DEG_1_MovementPathManagerAgentAvoidBox;
+	DEG_15_MovementPathManagerAgentAvoidBox = 15.0f * DEG_1_MovementPathManagerAgentAvoidBox;
 }
 }   // namespace ns_init_DEG_15_MovementPathManagerAgentAvoidBox
 
@@ -1738,34 +1736,31 @@ void init_DEG_1_MovementPathManagerAgentAvoidBox()
 // @f4 0x142b3eb20  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementPathManagerAgentAvoidBox {
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
-extern float real_43b40000;
 extern float DEG_360_MovementPathManagerAgentAvoidBox;
 
 void init_DEG_360_MovementPathManagerAgentAvoidBox()
 {
-	DEG_360_MovementPathManagerAgentAvoidBox = real_43b40000 * DEG_1_MovementPathManagerAgentAvoidBox;
+	DEG_360_MovementPathManagerAgentAvoidBox = 360.0f * DEG_1_MovementPathManagerAgentAvoidBox;
 }
 }   // namespace ns_init_DEG_360_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3eb40  bscore/bscoremath.h:49
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
-extern float real_42340000;
 extern float DEG_45_MovementPathManagerAgentAvoidBox;
 
 void init_DEG_45_MovementPathManagerAgentAvoidBox()
 {
-	DEG_45_MovementPathManagerAgentAvoidBox = real_42340000 * DEG_1_MovementPathManagerAgentAvoidBox;
+	DEG_45_MovementPathManagerAgentAvoidBox = 45.0f * DEG_1_MovementPathManagerAgentAvoidBox;
 }
 
 // @f4 0x142b3eb60  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_MovementPathManagerAgentAvoidBox {
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
-extern float real_42b40000;
 extern float DEG_90_MovementPathManagerAgentAvoidBox;
 
 void init_DEG_90_MovementPathManagerAgentAvoidBox()
 {
-	DEG_90_MovementPathManagerAgentAvoidBox = real_42b40000 * DEG_1_MovementPathManagerAgentAvoidBox;
+	DEG_90_MovementPathManagerAgentAvoidBox = 90.0f * DEG_1_MovementPathManagerAgentAvoidBox;
 }
 }   // namespace ns_init_DEG_90_MovementPathManagerAgentAvoidBox
 

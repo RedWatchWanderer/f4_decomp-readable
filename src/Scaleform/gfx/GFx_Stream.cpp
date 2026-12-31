@@ -1769,7 +1769,6 @@ namespace Scaleform
 }
 
 // 1.0f / 65536.0f (16.16 fixed point)
-extern const float real_37800000;
 
 // Reads a SWF MATRIX record: optional 16.16 scale, optional 16.16 rotate/skew, then the translation in twips.
 // src: PC_PDB_2019 0x1422faf60
@@ -1779,7 +1778,7 @@ void Scaleform::GFx::Stream::ReadMatrix(Render::Matrix2x4<float>* pm)
     pm->SetIdentity();
 
     int hasScale = ReadUInt1();
-    const float fixedToFloat = real_37800000;
+    const float fixedToFloat = 0.000015258789f;
     if (hasScale)
     {
         unsigned scaleNbits = ReadUInt(5);

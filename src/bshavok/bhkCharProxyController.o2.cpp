@@ -32,8 +32,6 @@ namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate {
 // flat controller stand-ins are the smallest forms this function needs.
 
 extern unsigned long hkMonitorStream_m_instance;
-extern float real_3f800000;
-extern float real_3d4ccccd;
 extern hkVector4f g_vectorfConstants_33_m128_f32_0;
 extern char str_Et;
 
@@ -462,8 +460,8 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate(BSTArray<NiPointer<bhkNPCo
                 if (outLength.getReal() > 0.0f && bsupported && IsFlagSet(1u << 9) && !(fMaxSlope > hkSupportNorm(2)))
                 {
                     hkVector4f scaledOutVelocity;
-                    scaledOutVelocity.setMul(outVelocity, hkSimdFloat32(real_3f800000 / outLength.getReal()));
-                    if (!(scaledOutVelocity.dot3(hkSupportNorm).getReal() > real_3d4ccccd))
+                    scaledOutVelocity.setMul(outVelocity, hkSimdFloat32(1.0f / outLength.getReal()));
+                    if (!(scaledOutVelocity.dot3(hkSupportNorm).getReal() > 0.05f))
                         ClearFlag(1u << 13);
                 }
             }

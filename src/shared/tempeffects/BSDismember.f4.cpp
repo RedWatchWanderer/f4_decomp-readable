@@ -1229,7 +1229,6 @@ namespace ns_FixRootBoneCollision {
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern const float real_3f800000;
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
 
@@ -1387,7 +1386,7 @@ void FixRootBoneCollision(NiPointer<NiNode> &arspRootBone) {
     NiTransform newRootTransfLS;
     {
       NiTransform colObjTransfInv;
-      colObjTransfInv.m_fScale = real_3f800000;
+      colObjTransfInv.m_fScale = 1.0f;
       InvertTransform(colObjTransfInv, node->m_kWorld);
       const NiTransform product = colObjTransfInv * arspRootBone->m_kWorld;
       newRootTransfLS = product;

@@ -33,8 +33,6 @@ struct QueryContext {
 };
 
 // Loop step and limit are file-scope constants in the image (hoisted into xmm10/xmm11 in the listing).
-extern const float real_3dcccccd; // 0.01f step
-extern const float real_3f800000; // 1.0f limit
 
 static inline UmbraVec3 operator-(const UmbraVec3 &a, const UmbraVec3 &b) { return UmbraVec3(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline UmbraVec3 operator*(const UmbraVec3 &a, float t) { return UmbraVec3(a.x * t, a.y * t, a.z * t); }
@@ -52,8 +50,8 @@ void Umbra_QueryContext_addQueryDebugAABB(QueryContext *self, const UmbraVec3 &m
       box.mx = mx;
       UmbraVec3 c[4];
       // Step and limit are read once before the face loop (xmm10/xmm11 in the listing).
-      const float step = real_3dcccccd;
-      const float limit = real_3f800000;
+      const float step = 0.1f;
+      const float limit = 1.0f;
       for (int face = 0; face < 6; ++face) {
         UmbraAABBGetFaceCorners(&box, face, c);
         renderer->addLine(c[0], c[1], color);

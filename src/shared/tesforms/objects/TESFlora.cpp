@@ -430,7 +430,6 @@ struct Source
     void* unknown300;
 };
 
-extern float real_40000000;
 extern void* pPlayer_2;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
@@ -439,7 +438,7 @@ uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled
 {
     if (enabled != 0)
     {
-        if (value > real_40000000)
+        if (value > 2.0f)
         {
             AIProcess_ProcessGreet_DIALOGUE_TYPE(source->unknown300, source, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
             return 3;
@@ -903,12 +902,11 @@ void TESProduceForm::SetHarvestSound(BGSSoundDescriptorForm* apSound) {
 // @f4 0x1429c34b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESFlora {
 extern float DEG_1_TESFlora;
-extern float real_41700000;
 extern float DEG_15_TESFlora;
 
 void init_DEG_15_TESFlora()
 {
-	DEG_15_TESFlora = real_41700000 * DEG_1_TESFlora;
+	DEG_15_TESFlora = 15.0f * DEG_1_TESFlora;
 }
 }   // namespace ns_init_DEG_15_TESFlora
 

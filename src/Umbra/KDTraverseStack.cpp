@@ -463,7 +463,6 @@ struct Segment {
     int value;
 };
 
-extern float real_3f000000;
 
 struct SampleBuffer {
     char* data;
@@ -486,7 +485,7 @@ struct Walker {
         if (pos < samples.count)
             return samples.Get(pos);
         unsigned a = s.axis;
-        return (s.to[a] + s.from[a]) * real_3f000000;
+        return (s.to[a] + s.from[a]) * 0.5f;
     }
     void Advance(unsigned arg);
 };

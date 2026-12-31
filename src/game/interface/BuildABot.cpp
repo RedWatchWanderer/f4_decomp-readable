@@ -10916,7 +10916,6 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call(uint64_
 
 // @f4 0x1409f3630  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_d84a282d_operator_call {
-extern float real_3f800000;  // the value passed
 
 void BSShaderUtil_SetMaterialAlpha(void* object, float value, uint32_t flags);  // the call
 
@@ -10924,7 +10923,7 @@ void BSShaderUtil_SetMaterialAlpha(void* object, float value, uint32_t flags);  
 // 0x14281a880 on the item with real_3f800000 and 0; asks to continue.
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_d84a282d_operator_call(void* functor, void* const* akKey)
 {
-    BSShaderUtil_SetMaterialAlpha(*akKey, real_3f800000, 0);
+    BSShaderUtil_SetMaterialAlpha(*akKey, 1.0f, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_d84a282d_operator_call
@@ -15331,12 +15330,11 @@ void init_BuildABot_CurieReplacementA()
 // @f4 0x142a758e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BuildABot {
 extern float DEG_1_BuildABot;
-extern float real_41700000;
 extern float DEG_15_BuildABot;
 
 void init_DEG_15_BuildABot()
 {
-	DEG_15_BuildABot = real_41700000 * DEG_1_BuildABot;
+	DEG_15_BuildABot = 15.0f * DEG_1_BuildABot;
 }
 }   // namespace ns_init_DEG_15_BuildABot
 

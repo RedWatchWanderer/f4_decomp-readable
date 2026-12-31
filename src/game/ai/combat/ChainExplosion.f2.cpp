@@ -137,16 +137,12 @@ namespace ns_ActorTargetCheck_IsValid_ChainExplosion {
 // src: PC_PDB_2019 0x140d21e00
 
 // NiPoint3::Unitize's minimum length and 1.0f
-extern "C" float real_358637bd;
-extern "C" float real_3f800000;
 // the fraction of an actor's height aimed at, and how far the line-of-sight origin moves toward the target
-extern "C" float real_3f000000;
-extern "C" float real_42000000;
 
 __forceinline float Unitize(NiPoint3& arPoint) {
     float fLength = sqrtf(arPoint.x * arPoint.x + arPoint.y * arPoint.y + arPoint.z * arPoint.z);
-    if (fLength > real_358637bd) {
-        float fRecip = real_3f800000 / fLength;
+    if (fLength > 0.000001f) {
+        float fRecip = 1.0f / fLength;
         arPoint.x *= fRecip;
         arPoint.y *= fRecip;
         arPoint.z *= fRecip;
@@ -438,12 +434,12 @@ namespace {
         NiPoint3 origin = *pOrigin;
         if (apActor) {
             NiPoint3 direction = apActor->Location;
-            direction.z += apActor->GetHeight() * real_3f000000;
+            direction.z += apActor->GetHeight() * 0.5f;
             direction.x -= origin.x;
             direction.y -= origin.y;
             direction.z -= origin.z;
             Unitize(direction);
-            float fDistance = real_42000000;
+            float fDistance = 32.0f;
             direction.x *= fDistance;
             direction.y *= fDistance;
             direction.z *= fDistance;

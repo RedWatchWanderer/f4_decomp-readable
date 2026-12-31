@@ -1,4 +1,5 @@
 // Functions of shared/regions/TESRegion in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
@@ -1246,7 +1247,6 @@ extern "C" bool TESRegion_UsesWeather(const TESRegion* self, void* apWeather)
 
 // @f4 0x14028b8f0  shared/regions/TESRegion.cpp:337
 namespace ns_TESRegion_GetRegionMaxX {
-extern float real_ff7fffff;
 
 float TESRegionPointList_GetMaxX(void* object);
 
@@ -1265,7 +1265,7 @@ struct TESRegion
 
 float TESRegion::GetRegionMaxX()
 {
-    float fxMax = real_ff7fffff;
+    float fxMax = -FLT_MAX;
     for (Node* pcurrent = pPointLists; pcurrent; pcurrent = pcurrent->unknown008) {
         void* entry = pcurrent->unknown000;
         if (!entry)
@@ -1281,7 +1281,6 @@ float TESRegion::GetRegionMaxX()
 // @f4 0x14028b9b0  shared/regions/TESRegion.cpp:377
 namespace ns_TESRegion_GetRegionMaxY {
 extern "C" float TESRegionPointList_GetMaxY(void* self);
-extern "C" float real_ff7fffff;
 
 struct Node {
     void* unk00;
@@ -1296,7 +1295,7 @@ struct TESRegion {
 extern "C" float TESRegion_GetRegionMaxY(TESRegion* self)
 {
     Node* pcurrent = self->pPointLists;
-    float fyMax = real_ff7fffff;
+    float fyMax = -FLT_MAX;
     if (pcurrent != nullptr) {
         do {
             void* item = pcurrent->unk00;

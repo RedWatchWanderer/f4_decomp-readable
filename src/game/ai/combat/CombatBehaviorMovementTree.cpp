@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMovementTree in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <stdint.h>
@@ -349,13 +350,12 @@ namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float {
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
-extern float real_7f7fffff;
 
 uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float(uint64_t self, uint64_t arArg)
 {
     const float value1 = *reinterpret_cast<const float*>(arArg);
     CombatBehaviorIdle_ctor(self, value1);
-    const float value3 = real_7f7fffff;
+    const float value3 = FLT_MAX;
     CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
     return self;
 }
@@ -964,8 +964,6 @@ uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
-extern float real_3e800000;
-extern float real_7f7fffff;
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementTree(uint64_t arg1, uint64_t arg2)
 {
@@ -979,9 +977,9 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementTree(uint64_t arg1, 
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
-    const float value8 = real_3e800000;
+    const float value8 = 0.25f;
     CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), value8);
-    const float value10 = real_7f7fffff;
+    const float value10 = FLT_MAX;
     CombatBehaviorTrackTarget_ctor((static_cast<uint64_t>(value3) + value7) + 0x8, value10, 1);
     return arg2;
 }
@@ -992,7 +990,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorComposite_CombatBehavior
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorIdle_ctor(void* self, float value);
 extern "C" void CombatBehaviorTrackTarget_ctor(void* self, float value, bool flag);
-extern "C" float real_7f7fffff;
 
 struct Cls {
     void* data;
@@ -1012,7 +1009,7 @@ extern "C" void* CombatBehaviorStack_Allocate_CombatBehaviorComposite_CombatBeha
     uint8_t* ptr = static_cast<uint8_t*>(self->data) + prev;
     if (ptr != nullptr) {
         CombatBehaviorIdle_ctor(ptr, *arData1);
-        CombatBehaviorTrackTarget_ctor(ptr + 8, real_7f7fffff, true);
+        CombatBehaviorTrackTarget_ctor(ptr + 8, FLT_MAX, true);
     }
     return out;
 }
@@ -1623,14 +1620,12 @@ namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget {
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
-extern float real_3e800000;
-extern float real_7f7fffff;
 
 uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget(uint64_t self)
 {
-    const float value1 = real_3e800000;
+    const float value1 = 0.25f;
     CombatBehaviorIdle_ctor(self, value1);
-    const float value3 = real_7f7fffff;
+    const float value3 = FLT_MAX;
     CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
     return self;
 }
@@ -2453,7 +2448,6 @@ extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorIdle_ctor(void* self, float value);
 extern "C" void CombatBehaviorTrackTarget_ctor(void* self, float value, bool flag);
 extern "C" void CombatBehaviorMovementIdle_Enter(void* self);
-extern "C" float real_7f7fffff;
 
 struct CombatBehaviorThread {
     void* Stack_pBuffer;
@@ -2477,7 +2471,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget(Cl
     uint8_t* rbx = reinterpret_cast<uint8_t*>(apThread->Stack_pBuffer) + eax;
     if (rbx != nullptr) {
         CombatBehaviorIdle_ctor(rbx, self->unk28);
-        CombatBehaviorTrackTarget_ctor(rbx + 8, real_7f7fffff, true);
+        CombatBehaviorTrackTarget_ctor(rbx + 8, FLT_MAX, true);
     }
     CombatBehaviorMovementIdle_Enter(reinterpret_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition);
 }
@@ -3051,8 +3045,6 @@ void CombatBehaviorComposite_LoadGame_CombatBehaviorTrackTarget(char* apThis, vo
 
 // @f4 0x1411881b0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorTrackTarget {
-extern float real_3e800000;
-extern float real_7f7fffff;
 
 void CombatBehaviorStack_CheckBuffer(void* context, uint32_t size);
 void CombatBehaviorIdle_ctor(void* object, float scale);
@@ -3078,8 +3070,8 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorTrackTarget(void* c
 
     uint8_t* slot = oldCount + apThread->Stack_pBuffer;
     if (slot != 0) {
-        CombatBehaviorIdle_ctor(slot, real_3e800000);
-        CombatBehaviorTrackTarget_ctor(slot + 8, real_7f7fffff, true);
+        CombatBehaviorIdle_ctor(slot, 0.25f);
+        CombatBehaviorTrackTarget_ctor(slot + 8, FLT_MAX, true);
     }
 
     uint8_t* other = apThread->uiStackPosition + apThread->Stack_pBuffer;

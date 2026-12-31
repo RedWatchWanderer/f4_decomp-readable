@@ -395,14 +395,13 @@ int png_get_y_pixels_per_inch(__int64 value, __int64 obj)
 }
 
 // @f4 0x142466360
-extern double real_3ee4f8b588e368f1;
 
 uint64_t png_get_gAMA(int64_t argument1,int64_t argument2,double *argument3)
 {
   if (((argument1 == 0) || (argument2 == 0)) || ((*(uint8_t *)(argument2 + 8) & 1) == 0)) {
     return 0;
   }
-  *argument3 = (double)*(int *)(argument2 + 0x34) * real_3ee4f8b588e368f1;
+  *argument3 = (double)*(int *)(argument2 + 0x34) * 0.00001;
   return 1;
 }
 

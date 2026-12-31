@@ -71,7 +71,6 @@ void PackageSchedule_dtor()
 }
 
 // @f4 0x140728f00  shared/ai/PackageSchedule.cpp:201
-extern "C" float real_3c888889;
 
 struct PackageSchedule_GetPackageStartTime_Struct {
     uint8_t unk00[0x03];
@@ -81,7 +80,7 @@ struct PackageSchedule_GetPackageStartTime_Struct {
 
 float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_Struct* self)
 {
-    float a = (float)self->unk04 * real_3c888889;
+    float a = (float)self->unk04 * 0.016666668f;
     float b = (float)self->unk03;
     return a + b;
 }

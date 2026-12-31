@@ -233,7 +233,6 @@ namespace ns_hkpLinearParametricCurve_getBinormal {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
-extern float real_3f7ae148;
 extern const __declspec(align(16)) int hkMath_hkSse_floatThree[4];
 extern const __declspec(align(16)) int hkMath_hkSse_floatHalf[4];
 
@@ -257,7 +256,7 @@ void hkpLinearParametricCurve::getBinormal(float t, hkVector4f& up) const
 	__m128 projection = _mm_add_ps(_mm_shuffle_ps(scaled, scaled, 0x55), _mm_shuffle_ps(scaled, scaled, 0x00));
 	projection = _mm_add_ps(projection, _mm_shuffle_ps(scaled, scaled, 0xaa));
 
-	if (!(_mm_cvtss_f32(projection) >= real_3f7ae148))
+	if (!(_mm_cvtss_f32(projection) >= 0.98f))
 	{
 
 		__m128 dir = m_dirNotParallelToTangentAlongWholePath.m_quad;

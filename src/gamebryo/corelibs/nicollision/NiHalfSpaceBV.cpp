@@ -401,8 +401,6 @@ NiHalfSpaceBV* NiHalfSpaceBV_ctor(NiHalfSpaceBV* apThis, Arg1* kABV)
 
 // @f4 0x141bf0550  gamebryo/corelibs/nicollision/NiHalfSpaceBV.inl:25
 namespace ns_NiHalfSpaceBV_ctor_NiPoint3 {
-extern const float real_358637bd;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x141bf0550
 class NiPoint3
@@ -457,8 +455,8 @@ NiHalfSpaceBV::NiHalfSpaceBV(const NiPoint3& kPoint, const NiPoint3& kNormal)
     const __m128 squareXY = _mm_add_ss(_mm_mul_ss(vectorY, vectorY), _mm_mul_ss(vectorX, vectorX));
     const __m128 square = _mm_add_ss(squareXY, _mm_mul_ss(vectorZ, vectorZ));
     __m128 length = _mm_sqrt_ps(square);
-    if (_mm_cvtss_f32(length) > real_358637bd) {
-        const __m128 inverseLength = _mm_div_ss(_mm_load_ss(&real_3f800000), length);
+    if (_mm_cvtss_f32(length) > 0.000001f) {
+        const __m128 inverseLength = _mm_div_ss(_mm_set_ss(1.0f), length);
         vectorX = _mm_mul_ss(vectorX, inverseLength);
         vectorY = _mm_mul_ss(vectorY, inverseLength);
         vectorZ = _mm_mul_ss(vectorZ, inverseLength);

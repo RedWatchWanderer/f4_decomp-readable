@@ -75,7 +75,6 @@ public:
   }
 };
 
-extern const float real_3f800000;
 class hkInertiaTensorComputer {
 public:
   static hkResult computeBoxVolumeMassPropertiesDiagonalized(const hkVector4f &,
@@ -162,7 +161,7 @@ hknpConvexShape *hknpConvexShape::createFromAabb(const hkAabb &aabbIn,
     halfExtents.setAdd(halfExtents,
                        hkSimdFloat32::convert(_mm_set1_ps(radius)));
     hkInertiaTensorComputer::computeBoxVolumeMassPropertiesDiagonalized(
-        halfExtents, real_3f800000, massProperties.m_inertiaTensor,
+        halfExtents, 1.0f, massProperties.m_inertiaTensor,
         massProperties.m_volume);
     float weight = config.m_massConfig.calcMass(massProperties.m_volume);
     massProperties.m_mass = weight;

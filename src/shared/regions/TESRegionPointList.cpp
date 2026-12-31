@@ -19,7 +19,6 @@
 // @f4 0x140296fa0  shared/regions/TESRegionPointList.cpp:32
 namespace ns_TESRegionPointList_ScaleResult_Matches {
 class TESRegionPoint;
-extern float real_3a83126f;
 extern bool TESRegionPoint_operator_eq(void* a, void* b);
 
 struct ScaleResult {
@@ -37,10 +36,10 @@ bool ScaleResult::Matches(void* apPoint, float afDistance)
     bool inRange;
     if (afDistance > fdist) {
         float diff = afDistance - fdist;
-        inRange = !(diff >= real_3a83126f);
+        inRange = !(diff >= 0.001f);
     } else {
         float diff = fdist - afDistance;
-        inRange = !(diff >= real_3a83126f);
+        inRange = !(diff >= 0.001f);
     }
     if (inRange) {
         if (TESRegionPoint_operator_eq(apPoint, this)) {
@@ -242,7 +241,6 @@ void TESRegionPointList::RecalculateExtents()
 
 // @f4 0x140297b10  shared/regions/TESRegionPointList.cpp:467
 namespace ns_TESRegionPointList_GetMinX {
-extern float real_7f7fffff;
 
 struct TESRegionPoint {
     float Point_x;
@@ -259,7 +257,7 @@ struct TESRegionPointList {
 
 float TESRegionPointList::GetMinX()
 {
-    float m = real_7f7fffff;
+    float m = FLT_MAX;
     float b = Minimums_y;
     if (!(b >= m))
         return b;
@@ -279,11 +277,10 @@ float TESRegionPointList::GetMinX()
 
 // @f4 0x140297b50  shared/regions/TESRegionPointList.cpp:489
 namespace ns_TESRegionPointList_GetMaxX {
-extern const float real_ff7fffff;
 // src: reasoned cached maximum over an optional chain of scalar entries.
 float GetMaximumLinkedScalar(const void *owner) {
   const uint8_t *pcurrent = static_cast<const uint8_t *>(owner);
-  float maximum = real_ff7fffff;
+  float maximum = -FLT_MAX;
   float cached = *reinterpret_cast<const float *>(pcurrent + 0x24);
   if (cached > maximum)
     return cached;
@@ -301,7 +298,6 @@ float GetMaximumLinkedScalar(const void *owner) {
 
 // @f4 0x140297b90  shared/regions/TESRegionPointList.cpp:511
 namespace ns_TESRegionPointList_GetMinY {
-extern float real_7f7fffff;
 
 struct TESRegionPoint {
     float x;
@@ -318,7 +314,7 @@ struct TESRegionPointList {
 
 float TESRegionPointList::GetMinY()
 {
-    float m = real_7f7fffff;
+    float m = FLT_MAX;
     float b = bound;
     if (!(b >= m))
         return b;
@@ -338,7 +334,6 @@ float TESRegionPointList::GetMinY()
 
 // @f4 0x140297bd0  shared/regions/TESRegionPointList.cpp:533
 namespace ns_TESRegionPointList_GetMaxY {
-extern float real_ff7fffff;
 
 struct TESRegionPoint
 {
@@ -357,7 +352,7 @@ struct TESRegionPointList
 
 float TESRegionPointList::GetMaxY()
 {
-    float best = real_ff7fffff;
+    float best = -FLT_MAX;
     float value = unknown028;
     if (value > best)
         return value;

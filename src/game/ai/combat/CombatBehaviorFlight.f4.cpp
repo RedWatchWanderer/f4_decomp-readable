@@ -2335,7 +2335,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // src: reasoned name (the current game time the combat timers compare against)
-extern float real_ff7fffff;
 
 // src: PC_PDB_2019 (AITimer; 8 bytes)
 // src: reasoned name (the two times the timer keeps)
@@ -2343,7 +2342,7 @@ class AITimer
 {
 public:
     // src: reasoned name (true once the current time has reached the target time)
-    bool IsExpired() const { return real_ff7fffff >= fTargetTime; }
+    bool IsExpired() const { return -FLT_MAX >= fTargetTime; }
 
     float fStartTime;           // 00
     float fTargetTime;          // 04

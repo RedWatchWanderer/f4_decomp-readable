@@ -5099,12 +5099,11 @@ void init_BSFaceGenManager_uiNumActorsAllowedToMorph()
 // @f4 0x142a537c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSFaceGenManager {
 extern float DEG_1_BSFaceGenManager;
-extern float real_41700000;
 extern float DEG_15_BSFaceGenManager;
 
 void init_DEG_15_BSFaceGenManager()
 {
-	DEG_15_BSFaceGenManager = real_41700000 * DEG_1_BSFaceGenManager;
+	DEG_15_BSFaceGenManager = 15.0f * DEG_1_BSFaceGenManager;
 }
 }   // namespace ns_init_DEG_15_BSFaceGenManager
 

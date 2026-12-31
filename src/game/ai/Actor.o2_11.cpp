@@ -25,7 +25,6 @@ extern "C" void BSFixedString_ctor(BSFixedString*);
 extern "C" void BSFixedString_dtor(BSFixedString*);
 extern "C" BSFixedString& BSFixedString_operator_assign(BSFixedString*, const BSFixedString&);
 extern "C" unsigned int PathingRequestFlyHover_GetClassType();
-extern const float real_7f7fffff;
 
 // src: PC_PDB_2019 0x14016a990, with the layout from Actor::StopHover.
 class ActionInput {
@@ -246,7 +245,7 @@ extern "C" void Actor_StartHover(Actor* actor)
 
         const BSPathingGoal& goal = sprequest->goal;
         const NiPoint3 targetRotation = {
-            0.0f, 0.0f, goal.GetZAngle(goal.destination.Location, real_7f7fffff)
+            0.0f, 0.0f, goal.GetZAngle(goal.destination.Location, FLT_MAX)
         };
         Actor_SetupGraphTweener(actor, hover->hoverPosition, targetRotation);
     }

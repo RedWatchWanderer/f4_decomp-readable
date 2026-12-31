@@ -577,8 +577,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern float real_40490fdb;
-extern float real_c0490fdb;
 extern const float TWOPI_ViewCaster;
 extern const float fTeammateCommandMenuDegrees_uValue_str;
 extern float DEG_1_ViewCaster;
@@ -588,9 +586,9 @@ bool ViewCaster_TargetPositionIsWithinCommandCone(ViewCaster*, const NiPoint3& a
 	float fLooking = pPlayer_2->GetLooking();
 	rot.x -= fLooking;
 	rot.z -= BSTSingletonSDMBase_pinstanceS_PlayerCamera->fYaw;
-	if (rot.z > real_40490fdb)
+	if (rot.z > 3.1415927f)
 		rot.z -= TWOPI_ViewCaster;
-	else if (rot.z >= real_c0490fdb) {
+	else if (rot.z >= -3.1415927f) {
 	} else {
 		rot.z += TWOPI_ViewCaster;
 	}
@@ -810,7 +808,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -940,7 +937,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
@@ -4564,24 +4561,22 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster()
 // @f4 0x142a74bd0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ViewCaster {
 extern float DEG_1_ViewCaster;
-extern float real_41700000;
 extern float DEG_15_ViewCaster;
 
 void init_DEG_15_ViewCaster()
 {
-	DEG_15_ViewCaster = real_41700000 * DEG_1_ViewCaster;
+	DEG_15_ViewCaster = 15.0f * DEG_1_ViewCaster;
 }
 }   // namespace ns_init_DEG_15_ViewCaster
 
 // @f4 0x142a74bf0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_ViewCaster {
 extern float DEG_1_ViewCaster;
-extern float real_43340000;
 extern float DEG_180_ViewCaster;
 
 void init_DEG_180_ViewCaster()
 {
-	DEG_180_ViewCaster = real_43340000 * DEG_1_ViewCaster;
+	DEG_180_ViewCaster = 180.0f * DEG_1_ViewCaster;
 }
 }   // namespace ns_init_DEG_180_ViewCaster
 

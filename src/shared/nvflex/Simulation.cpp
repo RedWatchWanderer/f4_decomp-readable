@@ -3360,12 +3360,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation(void) {
 // @f4 0x1429bdd90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Simulation {
 extern float DEG_1_Simulation;
-extern float real_41700000;
 extern float DEG_15_Simulation;
 
 void init_DEG_15_Simulation()
 {
-	DEG_15_Simulation = real_41700000 * DEG_1_Simulation;
+	DEG_15_Simulation = 15.0f * DEG_1_Simulation;
 }
 }   // namespace ns_init_DEG_15_Simulation
 
@@ -3391,58 +3390,53 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Simulation()
 
 // @f4 0x1429bdde0  shared/nvflex/defaults.h:22
 extern float default_radius_Simulation;
-extern float real_3f000000;
 extern float default_collisionDistance_Simulation;
 
 void init_NVFlex_default_collisionDistance_Simulation()
 {
-	default_collisionDistance_Simulation = real_3f000000 * default_radius_Simulation;
+	default_collisionDistance_Simulation = 0.5f * default_radius_Simulation;
 }
 
 // @f4 0x1429bde00  shared/nvflex/defaults.h:37
 namespace ns_init_NVFlex_default_gravity_Simulation {
 extern float fHk2BSScaleSC_Simulation;
-extern float real_c11cf5c3;
 extern float default_gravity_Simulation;
 
 void init_NVFlex_default_gravity_Simulation()
 {
-	default_gravity_Simulation = real_c11cf5c3 * fHk2BSScaleSC_Simulation;
+	default_gravity_Simulation = -9.81f * fHk2BSScaleSC_Simulation;
 }
 }   // namespace ns_init_NVFlex_default_gravity_Simulation
 
 // @f4 0x1429bde20  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_Simulation {
 extern float fHk2BSScaleSC_Simulation;
-extern float real_42480000;
 extern float default_maxSpeed_Simulation;
 
 void init_NVFlex_default_maxSpeed_Simulation()
 {
-	default_maxSpeed_Simulation = real_42480000 * fHk2BSScaleSC_Simulation;
+	default_maxSpeed_Simulation = 50.0f * fHk2BSScaleSC_Simulation;
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_Simulation
 
 // @f4 0x1429bde40  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_Simulation {
 extern float fHk2BSScaleSC_Simulation;
-extern float real_3d4ccccd;
 extern float default_radius_Simulation;
 
 void init_NVFlex_default_radius_Simulation()
 {
-	default_radius_Simulation = real_3d4ccccd * fHk2BSScaleSC_Simulation;
+	default_radius_Simulation = 0.05f * fHk2BSScaleSC_Simulation;
 }
 }   // namespace ns_init_NVFlex_default_radius_Simulation
 
 // @f4 0x1429bde60  shared/nvflex/defaults.h:32
 extern float default_radius_Simulation;
-extern float real_3e99999a;
 extern float default_sleepThreshold_Simulation;
 
 void init_NVFlex_default_sleepThreshold_Simulation()
 {
-	default_sleepThreshold_Simulation = real_3e99999a * default_radius_Simulation;
+	default_sleepThreshold_Simulation = 0.3f * default_radius_Simulation;
 }
 
 // @f4 0x1429bde80  shared/nvflex/defaults.h:33

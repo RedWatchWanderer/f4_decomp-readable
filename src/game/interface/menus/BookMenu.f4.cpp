@@ -509,9 +509,6 @@ extern NiMatrix3 BookMenu_BookRot;
 extern float BookMenu_fScale;
 extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern float real_c1b80000;
-extern float real_43fa8000;
-extern float real_42700000;
 extern TESObjectREFR *pPlayer_2;
 
 struct MemoryContext {
@@ -553,9 +550,9 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
         PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, 1);
     } else {
         UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        BookMenu_BookLoc.x = real_c1b80000;
-        BookMenu_BookLoc.y = real_43fa8000;
-        BookMenu_BookLoc.z = real_42700000;
+        BookMenu_BookLoc.x = -23.0f;
+        BookMenu_BookLoc.y = 501.0f;
+        BookMenu_BookLoc.z = 60.0f;
         UIMessageQueue_AddMessage(queue, InterfaceStrings_QBookMenu(), UIMT_SHOW);
     }
     unsigned short usuniqueID = 0;
@@ -1018,8 +1015,6 @@ public:
 }  // namespace Scaleform
 
 // One and two pages.  src: reasoned
-extern const double real_3ff0000000000000;
-extern const double real_4000000000000000;
 
 // The game's helpers for menus.  src: PC_PDB_2019 (namespace name)
 namespace UIUtils {
@@ -1095,7 +1090,7 @@ void BookMenu::AnimatePageFlip(bool abNextPage)
     if (!banimating) {
         Scaleform::GFx::Value bshouldAnimate;
         Scaleform::GFx::Value pageTurn[1];
-        double fpages = bNote ? real_3ff0000000000000 : real_4000000000000000;
+        double fpages = bNote ? 1.0 : 2.0;
         if (!abNextPage) {
             fpages = -fpages;
         }

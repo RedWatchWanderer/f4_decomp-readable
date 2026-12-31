@@ -3928,7 +3928,6 @@ public:
 
 extern TES *tes_2;
 extern TESObjectREFR *pPlayer_2;
-extern float real_bf800000;
 
 class Script {
 public:
@@ -3945,7 +3944,7 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
                                  TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
                                  ScriptLocals *apScriptLocals, float &afReturnValue, unsigned &auiOffset) {
   BGSReferenceEffect *peffect = 0;
-  float ftime = real_bf800000;
+  float ftime = -1.0f;
   TESObjectREFR *pfacingTarget = 0;
   if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                        apScriptLocals, &peffect, &ftime, &pfacingTarget))

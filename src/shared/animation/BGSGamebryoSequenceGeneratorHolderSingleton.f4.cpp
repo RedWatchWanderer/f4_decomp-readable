@@ -463,7 +463,6 @@ struct NiControllerSequence
     uint32_t m_uState;
 };
 
-extern float real_3f800000;
 void* BSFixedString_ctor_char(void*, const char*);
 void BSFixedString_dtor(void*);
 
@@ -507,7 +506,7 @@ int Lambda::BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_ca
             }
         }
         _InterlockedIncrement(&seq->refCount);
-        NiControllerSequence_Activate(seq, 0, 1, real_3f800000, 0.0f, 0, 0);
+        NiControllerSequence_Activate(seq, 0, 1, 1.0f, 0.0f, 0, 0);
         seq->m_uState = 0;
         pGen->seq = seq;
         pGen->m_bLooping = (seq->m_eCycleType == NiTimeController::LOOP);

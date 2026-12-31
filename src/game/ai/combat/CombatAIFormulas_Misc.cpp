@@ -394,12 +394,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Misc(
 // @f4 0x142ac2190  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatAIFormulas_Misc {
 extern float DEG_1_CombatAIFormulas_Misc;
-extern float real_41700000;
 extern float DEG_15_CombatAIFormulas_Misc;
 
 void init_DEG_15_CombatAIFormulas_Misc()
 {
-	DEG_15_CombatAIFormulas_Misc = real_41700000 * DEG_1_CombatAIFormulas_Misc;
+	DEG_15_CombatAIFormulas_Misc = 15.0f * DEG_1_CombatAIFormulas_Misc;
 }
 }   // namespace ns_init_DEG_15_CombatAIFormulas_Misc
 

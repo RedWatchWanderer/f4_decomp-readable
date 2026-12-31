@@ -916,12 +916,11 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
 // @f4 0x142aa7760  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorPackage {
 extern float DEG_1_ActorPackage;
-extern float real_41700000;
 extern float DEG_15_ActorPackage;
 
 void init_DEG_15_ActorPackage()
 {
-	DEG_15_ActorPackage = real_41700000 * DEG_1_ActorPackage;
+	DEG_15_ActorPackage = 15.0f * DEG_1_ActorPackage;
 }
 }   // namespace ns_init_DEG_15_ActorPackage
 

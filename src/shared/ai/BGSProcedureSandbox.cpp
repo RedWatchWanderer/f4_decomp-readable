@@ -914,7 +914,6 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
 // BGSProcedureSandboxExecState::IsActivityFinished  // src: PDB 1.10.155
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
-extern const float real_41c00000;  // 24.0f
 extern const float real_c1c00000;  // -24.0f
 
 uint32_t Calendar_GetMidnightsPassed(Calendar* calendar);
@@ -932,7 +931,7 @@ bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
 
     unsigned int iactivityEndDay = iActivityStartDay;
     float factivityEndHour = fActivityDuration + fActivityStartHour;
-    while (factivityEndHour >= real_41c00000)
+    while (factivityEndHour >= 24.0f)
     {
         factivityEndHour = factivityEndHour + real_c1c00000;
         ++iactivityEndDay;
@@ -957,7 +956,6 @@ bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
 
 // @f4 0x1406f6500  shared/ai/BGSProcedureSandbox.cpp:503
 namespace ns_BGSProcedureSandboxExecState_IsActivityActive {
-extern const float real_41c00000;   // 24.0f
 extern const float real_c1c00000;   // -24.0f
 class Calendar {
 public:
@@ -1010,7 +1008,7 @@ bool BGSProcedureSandboxExecState::IsActivityActive() const {
     float fStart = fStartHour;
     uint32_t iactivityEndDay = uiStartDay;
     float factivityEndHour = fStart + fDuration;
-    while (factivityEndHour >= real_41c00000) {
+    while (factivityEndHour >= 24.0f) {
         factivityEndHour += real_c1c00000;
         ++iactivityEndDay;
     }
@@ -4856,12 +4854,11 @@ __int64 init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandb
 // @f4 0x142a5ed30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureSandbox {
 extern float DEG_1_BGSProcedureSandbox;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureSandbox;
 
 void init_DEG_15_BGSProcedureSandbox()
 {
-	DEG_15_BGSProcedureSandbox = real_41700000 * DEG_1_BGSProcedureSandbox;
+	DEG_15_BGSProcedureSandbox = 15.0f * DEG_1_BGSProcedureSandbox;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureSandbox
 

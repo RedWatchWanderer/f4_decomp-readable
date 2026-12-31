@@ -526,15 +526,13 @@ done:
 // @f4 0x1406195e0  shared/tesforms/character/TESTopic.cpp:537
 namespace ns_TESTopic_SetTopicPriority {
 class TESTopic;
-extern "C" float real_42c80000;
-extern "C" float real_3f800000;
 
 extern "C" void TESTopic_SetTopicPriority(TESTopic* self, float afPriority)
 {
     uint32_t eax = 0;
-    if (afPriority > real_42c80000) {
+    if (afPriority > 100.0f) {
         eax = 0xFF;
-    } else if (afPriority >= real_3f800000) {
+    } else if (afPriority >= 1.0f) {
         eax = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
     }
     uint32_t* field = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x34);
@@ -4255,12 +4253,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic(void) {
 // @f4 0x1429d8490  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESTopic {
 extern float DEG_1_TESTopic;
-extern float real_41700000;
 extern float DEG_15_TESTopic;
 
 void init_DEG_15_TESTopic()
 {
-	DEG_15_TESTopic = real_41700000 * DEG_1_TESTopic;
+	DEG_15_TESTopic = 15.0f * DEG_1_TESTopic;
 }
 }   // namespace ns_init_DEG_15_TESTopic
 

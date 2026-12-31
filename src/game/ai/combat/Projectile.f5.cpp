@@ -1843,8 +1843,6 @@ extern void Actor_Kill(Actor *self, Actor *apAttacker, float afDamage, bool abSe
 extern void AIProcess_SetActorsDetectionEvent(AIProcess *self, Actor *apActor, const NiPoint3 &arLocation, int aiSoundLevel, TESObjectREFR *apRef);
 
 extern int BGSExplosion_GetSoundLevelValue(const BGSExplosion *self);
-extern const float real_7f7fffff;
-extern const float real_3f800000;
 extern SettingT<GameSettingCollection> fMinesBlinkMax;
 extern SettingT<GameSettingCollection> fMinesBlinkSlow;
 extern SettingT<GameSettingCollection> fMinesBlinkFast;
@@ -1912,7 +1910,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
         if (!Flag(30)) {
             BGSProjectile *base = reinterpret_cast<BGSProjectile*>(data.pObjectReference);
             if (base->Flag(2) || Flag(10)) {
-                if (fExplosionTimer == real_7f7fffff && base->proximity != 0.0f && !Projectile_CheckExplosionProximity(this)) {
+                if (fExplosionTimer == FLT_MAX && base->proximity != 0.0f && !Projectile_CheckExplosionProximity(this)) {
                     BSSoundHandle_Stop(&hSndCountdown);
                     bExplode = false;
                 } else {
@@ -1962,7 +1960,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
             data.pSpell = 0;
             data.pEffect = 0;
             data.pUnk = 0;
-            data.scale = real_3f800000;
+            data.scale = 1.0f;
             data.pTarget = target;
             data.pCell = pCell;
             if (Flag(13) && ImpactsA.size) {

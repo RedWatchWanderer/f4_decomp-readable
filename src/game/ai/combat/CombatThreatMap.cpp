@@ -1260,7 +1260,7 @@ extern float CombatFormulas_CalcExplosionDamageDistance(float afExplosionInnerRa
                            float afBaseExplosionDamage, float afActualDamage);
 extern unsigned CombatObjectBase_GenerateClassType(const char *apClassName);
 extern unsigned CombatThreatExplosion_GetClassType_uiclassType, CombatThreatExplosion_GetClassType_local_static_guard;
-extern float fCombatThreatExplosionMinimumDamage_uValue_str, fCombatThreatExplosionMinimumRadius_uValue_str, real_3f800000;
+extern float fCombatThreatExplosionMinimumDamage_uValue_str, fCombatThreatExplosionMinimumRadius_uValue_str;
 class CombatThreatMap {
 public:
   void AddThreat(TESObjectREFR *apRef, BGSExplosion *apExplosion, float afTime);
@@ -1283,7 +1283,7 @@ void CombatThreatMap::AddThreat(TESObjectREFR *apRef, BGSExplosion *apExplosion,
       }
       CombatThreatData threatData = {CombatThreatExplosion_GetClassType_uiclassType, apRef, damage, radius,
                                      0.0f, afTime, 0.0f, 0.0f,
-                                     0.0f, real_3f800000, 0};
+                                     0.0f, 1.0f, 0};
       CombatThreatMap_AddThreat_CombatThreatData(this, threatData);
     }
   }
@@ -1331,7 +1331,6 @@ extern float fCombatThreatBufferRadius_uValue_str;
 extern unsigned int CombatThreatExplosion_GetClassType_uiclassType;
 extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;
 extern const char str_CombatThreatExplosion[];
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x1410a83e0
 void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDamage, float afTime)
@@ -1360,7 +1359,7 @@ void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDa
     threatData.fLength = 0.0f;
     threatData.fHeight = 0.0f;
     threatData.fAngle = 0.0f;
-    threatData.fGravity = real_3f800000;
+    threatData.fGravity = 1.0f;
     threatData.uiFlags = 0;
 
     AddThreat(threatData);
@@ -1372,7 +1371,6 @@ namespace ns_CombatThreatMap_AddThreat_Actor {
 class Actor;
 // src: PC_PDB_2019 0x1410a84d0
 
-extern float real_3f800000;
 extern float fCombatThreatMeleeExpireTime_uValue_str;
 extern uint32_t CombatThreatMelee_GetClassType_local_static_guard;
 extern uint32_t CombatThreatMelee_GetClassType_uiclassType;
@@ -1451,7 +1449,7 @@ void CombatThreatMap_AddThreat_Actor(CombatThreatMap* manager, Actor* apActor, C
             target = 0;
     }
 
-    float calcWeaponDamage = CombatFormulas_CalcWeaponDamage(apActor, target, real_3f800000, radius);
+    float calcWeaponDamage = CombatFormulas_CalcWeaponDamage(apActor, target, 1.0f, radius);
     float value20 = Actor_GetAttackReach(apActor, arWeapon) + Actor_GetForwardLength(apActor);
     float half = fCombatThreatMeleeExpireTime_uValue_str;
     float value28 = arspAttackData->unk00->Data_fStrikeAngle;
@@ -2888,7 +2886,6 @@ namespace ns_CombatThreatMap_CalculateExplosionThreatRadius {
 float CombatFormulas_CalcExplosionDamageDistance(float, float, float, float);
 
 extern float fCombatThreatExplosionMinimumDamage_uValue_str;
-extern float real_bf800000;
 extern float fCombatThreatExplosionMinimumRadius_uValue_str;
 
 float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, uint64_t apExplosion)
@@ -2896,7 +2893,7 @@ float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, uint64_t apE
     const float fdamage = *reinterpret_cast<const float*>(apExplosion + 0x120);
     const float value2 = fCombatThreatExplosionMinimumDamage_uValue_str;
     if (!(fdamage > value2)) {
-        const float value3 = real_bf800000;
+        const float value3 = -1.0f;
         return value3;
     }
     const float value3 = *reinterpret_cast<const float*>(apExplosion + 0x128);
@@ -2906,7 +2903,7 @@ float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, uint64_t apE
     if (fradius > value6) {
         return fradius;
     }
-    const float value7 = real_bf800000;
+    const float value7 = -1.0f;
     return value7;
 }
 }   // namespace ns_CombatThreatMap_CalculateExplosionThreatRadius

@@ -5728,12 +5728,11 @@ void init_BSAttachTechniques_AttachTechniqueM_ActorMagicCaster()
 // @f4 0x142a945c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorMagicCaster {
 extern float DEG_1_ActorMagicCaster;
-extern float real_41700000;
 extern float DEG_15_ActorMagicCaster;
 
 void init_DEG_15_ActorMagicCaster()
 {
-	DEG_15_ActorMagicCaster = real_41700000 * DEG_1_ActorMagicCaster;
+	DEG_15_ActorMagicCaster = 15.0f * DEG_1_ActorMagicCaster;
 }
 }   // namespace ns_init_DEG_15_ActorMagicCaster
 

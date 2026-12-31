@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAIFormulas_CloseMovement in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -345,7 +346,6 @@ extern SettingT<GameSettingCollection> fCombatAdvanceOuterRadiusMid;
 extern SettingT<GameSettingCollection> fCombatAdvanceOuterRadiusMax;
 extern SettingT<GameSettingCollection> fCombatAdvanceRadiusStaggerMult;
 extern SettingT<GameSettingCollection> fCombatAdvanceLastAttackedThreshold;
-extern float real_ff7fffff;  // default time stamp when there is no combat controller
 extern float AITimer_fTimer;  // current AI time
 
 // Not bound in the symbol map: CombatAIFormulas::CalcDefensiveMult and
@@ -378,7 +378,7 @@ void CombatAIFormulas::CalcAdvanceRanges(Actor* apActor, Actor* apTarget, Combat
         float ftargetAttackRange = CombatUtilities_CalculateAttackRange(apTarget, apActor);
         AITimeStamp flastAttackedTimestamp = apActor->pCombatController
             ? apActor->pCombatController->pCombatState->kLastAttackedTimestamp
-            : AITimeStamp(real_ff7fffff);
+            : AITimeStamp(-FLT_MAX);
 
         if (ftargetAttackRange > arRange.fMinRange + foptimalRange
             || foptimalRange > arRange.fMinRange + ftargetAttackRange
@@ -452,13 +452,12 @@ extern "C" float CombatAIFormulas_Interpolate(float a, float b, float c);
 extern "C" float Actor_GetRadius(void* self);
 extern "C" float fCombatFallbackDistanceMax_uValue_str;
 extern "C" float fCombatFallbackDistanceMin_uValue_str;
-extern "C" float real_40000000;
 
 extern "C" float CombatAIFormulas_CalcFallbackDistance(Actor* apActor)
 {
     void* pcombatStyle = Actor_GetCombatStyle(apActor);
     float xmm6 = CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatStyle) + 0x80), fCombatFallbackDistanceMin_uValue_str, fCombatFallbackDistanceMax_uValue_str);
-    float xmm0 = Actor_GetRadius(apActor) * real_40000000;
+    float xmm0 = Actor_GetRadius(apActor) * 2.0f;
     if (xmm6 > xmm0) {
         xmm0 = xmm6;
     }
@@ -568,7 +567,6 @@ extern float fCombatFlankingDistanceMax_uValue_str;
 extern float fCombatFlankingDistanceMin_uValue_str;
 extern float fCombatFlankingVarianceMax_uValue_str;
 extern float fCombatFlankingVarianceMin_uValue_str;
-extern float real_3f800000;
 
 struct Settings
 {
@@ -587,7 +585,7 @@ float CombatAIFormulas_CalcFlankDistance()
     Settings* pcombatStyle = Actor_GetCombatStyle();
     float a = CombatAIFormulas_Interpolate(pcombatStyle->first, fCombatFlankingDistanceMin_uValue_str, fCombatFlankingDistanceMax_uValue_str);
     float fvariance = CombatAIFormulas_Interpolate(pcombatStyle->second, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
-    return (BSRandom_Float(-fvariance, fvariance) + real_3f800000) * a;
+    return (BSRandom_Float(-fvariance, fvariance) + 1.0f) * a;
 }
 }   // namespace ns_CombatAIFormulas_CalcFlankDistance
 
@@ -682,7 +680,6 @@ extern const float fCombatFlankingDistractDistanceMax_uValue_str;
 extern const float fCombatFlankingDistractDistanceMin_uValue_str;
 extern const float fCombatFlankingVarianceMax_uValue_str;
 extern const float fCombatFlankingVarianceMin_uValue_str;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x14123c540
 float CombatAIFormulas::CalcDistractDistance(Actor* apActor, Actor* apTarget)
@@ -690,7 +687,7 @@ float CombatAIFormulas::CalcDistractDistance(Actor* apActor, Actor* apTarget)
     TESCombatStyle* pcombatStyle = apActor->GetCombatStyle();
     float fdistance = LerpByFactor(pcombatStyle->fDistractMin, fCombatFlankingDistractDistanceMin_uValue_str, fCombatFlankingDistractDistanceMax_uValue_str);
     float fvariance = LerpByFactor(pcombatStyle->fDistractVariance, fCombatFlankingVarianceMin_uValue_str, fCombatFlankingVarianceMax_uValue_str);
-    fdistance *= BSRandom_Float(-fvariance, fvariance) + real_3f800000;
+    fdistance *= BSRandom_Float(-fvariance, fvariance) + 1.0f;
     return apTarget->GetRadius() + fdistance;
 }
 
@@ -981,12 +978,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Close
 
 // @f4 0x142ac1970  bscore/bscoremath.h:47
 extern float DEG_1_CombatAIFormulas_CloseMovement;
-extern float real_41700000;
 extern float DEG_15_CombatAIFormulas_CloseMovement;
 
 void init_DEG_15_CombatAIFormulas_CloseMovement()
 {
-	DEG_15_CombatAIFormulas_CloseMovement = real_41700000 * DEG_1_CombatAIFormulas_CloseMovement;
+	DEG_15_CombatAIFormulas_CloseMovement = 15.0f * DEG_1_CombatAIFormulas_CloseMovement;
 }
 
 // @f4 0x142ac1990  bscore/bscoremath.h:44

@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorCloseMovement in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -446,10 +447,7 @@ public:
 
 void NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>* apThis, CombatPath* apObject) throw();
 extern const float DEG_60_CombatBehaviorCloseMovement;  // 60 degrees
-extern const float real_358637bd;
-extern const float real_3f800000;
 extern const float fCombatRangedDistance_uValue_str;
-extern const float real_bf800000;
 extern const float CombatPath_DEFAULT_RADIUS;
 extern const float AITimer_fTimer;  // the current AI time
 
@@ -479,9 +477,9 @@ void CombatBehaviorFallbackToRanged::Enter()
     {
         NiPoint3 direction = Private::Loc(spattacker.pPointer) - Private::Loc(sptarget.pPointer);
         float fLength = sqrtf(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
-        if (fLength > real_358637bd)
+        if (fLength > 0.000001f)
         {
-            float fInv = real_3f800000 / fLength;
+            float fInv = 1.0f / fLength;
             if (spPath)
             {
                 direction.x *= fInv;
@@ -520,7 +518,7 @@ void CombatBehaviorFallbackToRanged::Enter()
             const Private::NiPoint3A step(direction.x, direction.y, direction.z);
             NiPoint3 destination = Private::Loc(spattacker.pPointer) + step;
             float fspeed = CombatPath::CalculateSpeed(spattacker.pPointer, CombatPath::SPEED_SPRINT, CombatPath::DIRECTION_BACKWARD);
-            if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(destination, fspeed, real_bf800000, 1))
+            if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(destination, fspeed, -1.0f, 1))
             {
                 NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateStraightPath(spattacker.pPointer, destination, CombatPath_DEFAULT_RADIUS, 2));
                 spPath->Start();
@@ -847,7 +845,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyStandard_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -1468,7 +1466,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyRetreat_Comba
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

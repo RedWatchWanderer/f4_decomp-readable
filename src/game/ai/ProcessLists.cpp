@@ -15813,12 +15813,11 @@ void init_BSAttachTechniques_AttachTechniqueM_ProcessLists()
 // @f4 0x142aad2b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ProcessLists {
 extern float DEG_1_ProcessLists;
-extern float real_41700000;
 extern float DEG_15_ProcessLists;
 
 void init_DEG_15_ProcessLists()
 {
-	DEG_15_ProcessLists = real_41700000 * DEG_1_ProcessLists;
+	DEG_15_ProcessLists = 15.0f * DEG_1_ProcessLists;
 }
 }   // namespace ns_init_DEG_15_ProcessLists
 

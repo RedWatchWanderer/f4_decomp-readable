@@ -959,7 +959,6 @@ struct VATS {
 };
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern float fVATSSmartCameraCheckHeightOffset_uValue_str, fVATSSmartCameraCheckHeightMin_uValue_str, fDialogueSmartCameraCheckHeightOffset_uValue_str;
-extern const float real_461c4000;
 extern unsigned __int64 GetVATSPickFilter() throw();
 
 // src: PC_PDB_2019 0x140da7720
@@ -977,7 +976,7 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
   NiPoint3A delta = direction * 10000.0f;
   NiPoint3 toPos;
   toPos = fromPos + delta;
-  float maxDistance = real_461c4000;
+  float maxDistance = 10000.0f;
   float distance = maxDistance;
   bool blocked = false;
   bhkPickData pd(CFilter(GetCollisionGroup() << 16), fromPos, toPos);
@@ -1832,7 +1831,6 @@ public:
 };
 
 extern PlayerCharacter* pPlayer_2;
-extern const float real_3f400000; // Face-morph reset transition.
 
 inline Actor* TESObjectREFR::AsActor()
 {
@@ -1947,7 +1945,7 @@ void Actor::StopCurrentDialogue(bool abForce)
             }
 
             if (Get3D())
-                currentProcess->ResetFaceData(*this, real_3f400000);
+                currentProcess->ResetFaceData(*this, 0.75f);
         }
         currentProcess->ClearLipAnim(this);
         AIProcess_SetPCapLineFailed(currentProcess, false);

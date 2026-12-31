@@ -89,7 +89,6 @@ namespace DirectX
 // The vector whose components are all infinite, used to drop a normalized vector whose length
 // overflowed; the mask that keeps the magnitude of a float; one in every component; and a half.
 extern const __m128 DirectX_g_XMInfinity;
-extern const float real_3f800000;
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
@@ -1275,7 +1274,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
         const __m128& kMask3 = DirectX::g_XMMask3.v;
 
         NiTransform wTransform;
-        wTransform.m_fScale = real_3f800000;
+        wTransform.m_fScale = 1.0f;
         wTransform.m_Rotate.m_pEntry[0] = DirectX::XMVectorAndInt(hktransform.getRotation().getColumn<0>().m_quad, kMask3);
         wTransform.m_Rotate.m_pEntry[1] = DirectX::XMVectorAndInt(hktransform.getRotation().getColumn<1>().m_quad, kMask3);
         wTransform.m_Rotate.m_pEntry[2] = DirectX::XMVectorAndInt(hktransform.getRotation().getColumn<2>().m_quad, kMask3);

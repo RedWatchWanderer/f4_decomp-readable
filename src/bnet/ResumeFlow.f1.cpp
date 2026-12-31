@@ -161,7 +161,6 @@ struct Service {
     volatile long progress;
 };
 extern Service* bnet_g_bnet;
-extern const float real_3f800000;
 struct ResultCallback {
     char state[0x18];
     unsigned __int64 error;
@@ -203,7 +202,7 @@ void Flow::bnet_ResumeFlow_PushResumeSteps(RequestContext* context) {
         HttpResponseInfo info;
         callback->info.moveFrom(info);
     } else {
-        progressPerJob = real_3f800000 / jobCount;
+        progressPerJob = 1.0f / jobCount;
     }
     _InterlockedExchange(&pending, jobCount);
 }

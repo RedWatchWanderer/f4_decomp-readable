@@ -226,14 +226,13 @@ public:
   static CombatPath *CreatePath(Actor *, const NiPoint3 &, float,
                                 CombatFlagsT<__int64>);
 };
-extern const float real_358637bd, real_3f800000;
 extern float fCombatAnticipateTime_uValue_str, fCombatDiveBombOffsetPercent_uValue_str;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 inline NiPoint3 UnitVector(const NiPoint3 &direction) {
   float length = sqrtf(direction.x * direction.x + direction.y * direction.y +
                        direction.z * direction.z);
-  if (length > real_358637bd) {
-    float recip = real_3f800000 / length;
+  if (length > 0.000001f) {
+    float recip = 1.0f / length;
     return direction * recip;
   }
   return NiPoint3(0, 0, 0);

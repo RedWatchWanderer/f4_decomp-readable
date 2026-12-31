@@ -1413,10 +1413,6 @@ void BSSoundHandle_Stop(BSSoundHandle*);
 __declspec(noalias) void BSSimpleList_SkySound_dtor(SkySoundList*);
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
-extern const float real_3f800000;
-extern const float real_3a83126f;
-extern const float real_3b808081;
-extern const float real_3f7fbe77;
 extern uint8_t SkySound_ucThunderCount;
 extern bool bCleanList;
 extern WeatherSoundState* pSaveLoadGame;
@@ -1524,10 +1520,10 @@ void Sky::UpdateSound()
         ActivateWeatherSounds(pCurrentWeather);
 
     if (link) {
-        const float fullVolume = real_3f800000;
-        const float fadeOutOffset = real_3a83126f;
-        const float fadeScale = real_3b808081;
-        const float fadeMultiplier = real_3f7fbe77;
+        const float fullVolume = 1.0f;
+        const float fadeOutOffset = 0.001f;
+        const float fadeScale = 0.003921569f;
+        const float fadeMultiplier = 0.999f;
 
         do {
             SkySound* sound = link->m_item;
@@ -2843,7 +2839,6 @@ public:
 
 extern const float fWeatherDurationMax_uValue_str;  // 23.0f
 extern const float fWeatherDurationMin_uValue_str;  // 1.0f
-extern const float real_3b808081;  // 1/255
 
 float Sky::GetCurrentWeatherDuration() const
 {
@@ -2856,7 +2851,7 @@ float Sky::GetCurrentWeatherDuration() const
         else if (fadjustedVolatility < 0.0f)
             fadjustedVolatility = 0.0f;
 
-        fduration = (fWeatherDurationMax_uValue_str - fWeatherDurationMin_uValue_str) * (255.0f - fadjustedVolatility) * real_3b808081 + fWeatherDurationMin_uValue_str;
+        fduration = (fWeatherDurationMax_uValue_str - fWeatherDurationMin_uValue_str) * (255.0f - fadjustedVolatility) * 0.003921569f + fWeatherDurationMin_uValue_str;
     }
 
     if (fduration < 0.1f)
@@ -2868,7 +2863,6 @@ float Sky::GetCurrentWeatherDuration() const
 // @f4 0x140656300  shared/sky/Sky.cpp:2551
 namespace ns_Sky_GetCurrentWeatherTimeElapsed {
 // Hours in a day.
-extern const float real_41c00000;
 
 // Start and end hour of a daily window.
 struct HourWindow {
@@ -2886,7 +2880,7 @@ struct Sky {
 float Sky::Sky_GetCurrentWeatherTimeElapsed() const
 {
     const HourWindow& window = GetWindow();
-    float wrap = window.startHour < window.endHour ? real_41c00000 : 0.0f;
+    float wrap = window.startHour < window.endHour ? 24.0f : 0.0f;
     return window.startHour + wrap - window.endHour;
 }
 }   // namespace ns_Sky_GetCurrentWeatherTimeElapsed
@@ -3044,7 +3038,6 @@ void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& aOut) {
 
 // @f4 0x140658090  shared/sky/Sky.h:762
 namespace ns_Sky_GetBeginSunriseColors {
-extern float real_3e2aaaab;
 extern float Sky_fDaytimeColorExtension_uValue_str;
 extern float Sky_GetSunriseBegin_fcache;
 extern float Sky_GetBeginSunriseColors_fcache;
@@ -3071,7 +3064,7 @@ float Sky::Sky_GetBeginSunriseColors()
     {
         if ((flags & 0x200) && source)
         {
-            Sky_GetSunriseBegin_fcache = (float)source->value * real_3e2aaaab;
+            Sky_GetSunriseBegin_fcache = (float)source->value * 0.16666667f;
             flags &= ~0x200;
         }
         float t = Sky_GetSunriseBegin_fcache - Sky_fDaytimeColorExtension_uValue_str;

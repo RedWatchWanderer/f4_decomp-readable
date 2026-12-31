@@ -31,7 +31,6 @@
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* self, int a, float b);
 extern "C" void BSGFxShaderFXTarget_SetUseAlphaForDropshadow(void* self, bool a);
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(void* self, int a, int b, int c, float d);
-extern "C" float real_3f800000;
 extern "C" int uSubtitleB_uValue_str;
 extern "C" int uSubtitleG_uValue_str;
 extern "C" int uSubtitleR_uValue_str;
@@ -44,7 +43,7 @@ struct Cls {
 
 extern "C" void HUDSubtitleText_SetColor(Cls* self)
 {
-    float f = real_3f800000;
+    float f = 1.0f;
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&self->unk_f8, 2, f);
     BSGFxShaderFXTarget_SetUseAlphaForDropshadow(&self->unk_f8, true);
     BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(&self->unk_1a8, uSubtitleR_uValue_str, uSubtitleG_uValue_str, uSubtitleB_uValue_str, f);

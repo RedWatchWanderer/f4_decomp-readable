@@ -235,7 +235,6 @@ void bhkQuadOrientationController::ClearSupportHeight()
 }   // namespace ns_bhkQuadOrientationController_ClearSupportHeight
 
 // @f4 0x141e170d0  bshavok/bhkQuadOrientationController.cpp:406
-extern "C" float real_3f800000;
 
 extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self, uint32_t index, __m128* out)
 {
@@ -246,7 +245,7 @@ extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self
 
     uint32_t uicount = *reinterpret_cast<uint32_t*>(base + static_cast<uint64_t>(index) * 4 + 0xD0);
     if (uicount > 1) {
-        __m128 scale = _mm_set1_ps(real_3f800000 / static_cast<float>(uicount));
+        __m128 scale = _mm_set1_ps(1.0f / static_cast<float>(uicount));
         *out = _mm_mul_ps(scale, value);
     }
     return uicount != 0;

@@ -317,8 +317,6 @@ static inline bool TestFlagBit(const unsigned int& auiFlags, unsigned int auiBit
 
 extern PlayerCharacter* pPlayer_2;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
-extern float real_43960000;
-extern float real_bf800000;
 
 bool TESObjectREFR_ActivateRef(TESObjectREFR* apRef, TESObjectREFR* apActivator, TESBoundObject* apObject, int aiCount, bool abA, bool abB, bool abC);
 float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR* apRef, const TESObjectREFR* apOther, bool abA, bool abB, bool abC);
@@ -370,14 +368,14 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
     PackageTarget* ptarg = pPackage->pPackTarg;
     if (ptarg->GetTargType() == PACK_TARG_TYPE_REF || ptarg->GetTargType() == PACK_TARG_TYPE_ALIAS)
         iNumberItemsActivate = 0;
-    if (pPackage->PackData.cPackType == 9 && !pPackage->IsActorAtLocation(apActor, false, real_43960000, false))
+    if (pPackage->PackData.cPackType == 9 && !pPackage->IsActorAtLocation(apActor, false, 300.0f, false))
         AddToProcedureIndexRunning(apActor, -2);
 
     float fRadius = CurrentPackage.pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
     bool bProcessChanged = false;
     if (TESObjectREFR_GetDistanceSqFromReference(apActor, sptarget, false, false, true) > fRadius * fRadius && !Actor_IsPathing(apActor)) {
         PROCESS_TYPE eProcessType = Actor_GetCurrentProcessType(apActor);
-        if (!Actor_SetPathfindingGoal_TESObjectREFR(apActor, sptarget, real_bf800000, 0))
+        if (!Actor_SetPathfindingGoal_TESObjectREFR(apActor, sptarget, -1.0f, 0))
             goto fail;
         if (Actor_GetCurrentProcessType(apActor) != eProcessType)
             bProcessChanged = true;

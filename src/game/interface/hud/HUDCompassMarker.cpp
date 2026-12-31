@@ -1193,24 +1193,22 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker()
 // @f4 0x142a78bf0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDCompassMarker {
 extern float DEG_1_HUDCompassMarker;
-extern float real_41700000;
 extern float DEG_15_HUDCompassMarker;
 
 void init_DEG_15_HUDCompassMarker()
 {
-	DEG_15_HUDCompassMarker = real_41700000 * DEG_1_HUDCompassMarker;
+	DEG_15_HUDCompassMarker = 15.0f * DEG_1_HUDCompassMarker;
 }
 }   // namespace ns_init_DEG_15_HUDCompassMarker
 
 // @f4 0x142a78c10  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_HUDCompassMarker {
 extern float DEG_1_HUDCompassMarker;
-extern float real_43340000;
 extern float DEG_180_HUDCompassMarker;
 
 void init_DEG_180_HUDCompassMarker()
 {
-	DEG_180_HUDCompassMarker = real_43340000 * DEG_1_HUDCompassMarker;
+	DEG_180_HUDCompassMarker = 180.0f * DEG_1_HUDCompassMarker;
 }
 }   // namespace ns_init_DEG_180_HUDCompassMarker
 

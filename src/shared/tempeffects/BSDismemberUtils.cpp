@@ -7291,12 +7291,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils(void
 // @f4 0x1429bf810  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSDismemberUtils {
 extern float DEG_1_BSDismemberUtils;
-extern float real_41700000;
 extern float DEG_15_BSDismemberUtils;
 
 void init_DEG_15_BSDismemberUtils()
 {
-	DEG_15_BSDismemberUtils = real_41700000 * DEG_1_BSDismemberUtils;
+	DEG_15_BSDismemberUtils = 15.0f * DEG_1_BSDismemberUtils;
 }
 }   // namespace ns_init_DEG_15_BSDismemberUtils
 

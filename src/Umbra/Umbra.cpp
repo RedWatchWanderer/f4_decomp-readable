@@ -570,7 +570,6 @@ __m128 Umbra_SIMDLoad(uint32_t x, uint32_t y, uint32_t z, uint32_t w)
 
 // @f4 0x1428a9e10
 namespace ns_Umbra_SIMDLoadW1 {
-extern float real_3f800000;
 union Vector {
     float f[4];
     __m128 v;
@@ -583,7 +582,7 @@ __m128 Umbra_SIMDLoadW1(const float* point)
     result.f[0] = point[0];
     result.f[1] = point[1];
     result.f[2] = point[2];
-    result.f[3] = real_3f800000;
+    result.f[3] = 1.0f;
     return result.v;
 }
 }   // namespace ns_Umbra_SIMDLoadW1
@@ -778,13 +777,11 @@ const void* Umbra_getAllocator()
 }
 
 // @f4 0x1428e3be0
-extern float real_3f800000;
-extern float real_37800080;
 
 float Umbra_fixedLerp(int value, float scale, float factor)
 {
-    float result = real_3f800000;
-    float converted = (float)value * real_37800080;
+    float result = 1.0f;
+    float converted = (float)value * 0.000015259022f;
     result = (result - converted) * scale + converted * factor;
     return result;
 }
@@ -1276,7 +1273,6 @@ Vector4 Umbra_operator_add(const Vector4& left, const Vector4& right)
 
 // @f4 0x1428fbd20
 namespace ns_Umbra_operator_div {
-extern float real_3f800000;
 struct Vector {
     float x;
     float y;
@@ -1286,7 +1282,7 @@ struct Vector {
 // The vector divided by divisor.
 Vector Umbra_operator_div(const Vector& vector, float divisor)
 {
-    float scale = real_3f800000 / divisor;
+    float scale = 1.0f / divisor;
     Vector result;
     result.x = vector.x * scale;
     result.y = vector.y * scale;
@@ -1385,9 +1381,8 @@ void Umbra_SIMDStore(const __m128& src, float* dst)
 // @f4 0x14291b080
 // Reference: FNV niquaternion.cpp; target normalizes a separate input, preserving zero length.
 extern float sqrtf_2(float);
-extern const double real_3ff0000000000000;
 struct Quaternion {float x,y,z,w;Quaternion(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}Quaternion(const Quaternion& b):x(b.x),y(b.y),z(b.z),w(b.w){}Quaternion& operator=(const Quaternion& b){x=b.x;y=b.y;z=b.z;w=b.w;return *this;}Quaternion operator*(float scale)const{return Quaternion(scale*x,scale*y,scale*z,scale*w);}Quaternion& Umbra_normalize(const Quaternion&);};
-Quaternion& Quaternion::Umbra_normalize(const Quaternion& other){Quaternion value(other);float length=sqrtf_2(value.y*value.y+value.x*value.x+value.z*value.z+value.w*value.w);if(length!=0.0f){float scale=(float)(real_3ff0000000000000/(double)length);value=value*scale;}*this=value;return *this;}
+Quaternion& Quaternion::Umbra_normalize(const Quaternion& other){Quaternion value(other);float length=sqrtf_2(value.y*value.y+value.x*value.x+value.z*value.z+value.w*value.w);if(length!=0.0f){float scale=(float)(1.0/(double)length);value=value*scale;}*this=value;return *this;}
 
 // @f4 0x14291bdf0
 extern void (*imp_DeleteCriticalSection)(void);

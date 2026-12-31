@@ -101,8 +101,6 @@ void bnet_ListLegalDocumentsFlow_DoPump(TargetObject* self) {
 
 // @f4 0x14264f250
 namespace ns_bnet_ListLegalDocumentsFlow_GetProgress {
-extern "C" float real_3f800000;
-extern "C" float real_3f733333;
 
 struct VTable {
     void* pTraits;
@@ -123,10 +121,10 @@ extern "C" float bnet_ListLegalDocumentsFlow_GetProgress(Obj* self)
     uint8_t* base = reinterpret_cast<uint8_t*>(self) - 0x120;
     VTable* vtbl = *reinterpret_cast<VTable**>(base);
     if (vtbl->unk28(base)) {
-        return real_3f800000;
+        return 1.0f;
     }
     float value = self->unk44;
-    float limit = real_3f733333;
+    float limit = 0.95f;
     if (value > limit) {
         value = limit;
     }
@@ -211,8 +209,6 @@ namespace ns_bnet_ListLegalDocumentsFlow_OnLegalDocumentsDownloaded {
 extern "C" {
     void bnet_Job_Abort(void* self);
     void bnet_Callback_SetStatus_UniquePtr_FixedVector_LegalDocument(void* self, void* arg);
-    extern float real_3f000000;
-    extern float real_3f800000;
 }
 
 struct StreamProcessor {
@@ -264,7 +260,7 @@ extern "C" void OnLegalDocumentsDownloaded(ListLegalDocumentsFlow* self,
         unsigned __int64 total = state->count;
         unsigned __int64 refs = self->refs.load();
         if (--refs != 0)
-            self->progress = real_3f800000 - float(refs) / float(total) * real_3f000000;
+            self->progress = 1.0f - float(refs) / float(total) * 0.5f;
         else
             self->progress = 1.0f;
     } else {

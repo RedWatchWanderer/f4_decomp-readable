@@ -12,12 +12,7 @@
 // @f4 0x1417647c0  Havok/physics/physics/dynamics/solver/hknpSolverInfo.cpp:18
 namespace ns_hknpSolverInfo_ctor {
 
-extern "C" float real_3f666666;
-extern "C" float real_3f000000;
 extern "C" __m128 xmm_0000000000000000c11cf5c300000000;
-extern "C" float real_3c83126f;
-extern "C" float real_3dcccccd;
-extern "C" float real_42c80000;
 
 void hknpSolverInfo_setTauAndDamping(hknpSolverInfo* object, float weight, float minimum);
 void hknpSolverInfo_setStepInfo(hknpSolverInfo* object, const void* config, float scale, float delta, int count, int flags);
@@ -25,13 +20,13 @@ void hknpSolverInfo_setMaxTimDistance(hknpSolverInfo* object, float threshold);
 
 hknpSolverInfo* hknpSolverInfo_ctor(hknpSolverInfo* __restrict object)
 {
-    hknpSolverInfo_setTauAndDamping(object, real_3f000000, real_3f666666);
+    hknpSolverInfo_setTauAndDamping(object, 0.5f, 0.9f);
 
     __m128 gravity = xmm_0000000000000000c11cf5c300000000;
-    hknpSolverInfo_setStepInfo(object, &gravity, real_3dcccccd, real_3c83126f, 4, 1);
+    hknpSolverInfo_setStepInfo(object, &gravity, 0.1f, 0.016f, 4, 1);
 
     object->m_maxApproachSpeedForHighQualitySolver = 0.1f;
-    hknpSolverInfo_setMaxTimDistance(object, real_42c80000);
+    hknpSolverInfo_setMaxTimDistance(object, 100.0f);
     object->m_stepSolveCount = 0;
 
     return object;
@@ -86,7 +81,6 @@ void hknpSolverInfo_setStepInfo(hknpSolverInfo* solverInfo, const hkVector4f& gr
 
 // @f4 0x141764b90  Havok/physics/physics/dynamics/solver/hknpSolverInfo.cpp:31
 namespace ns_hknpSolverInfo_setMaxTimDistance {
-extern float real_46fffe00;
 extern __m128 hkMath_hkSse_floatTwo;
 
 struct hknpSolverInfo
@@ -107,7 +101,7 @@ struct SimdFloat4
 
 void hknpSolverInfo::setMaxTimDistance(float d)
 {
-    float inv = real_46fffe00 / d;
+    float inv = 32767.0f / d;
     SimdFloat4 v(inv);
     __m128 r = _mm_rcp_ps(v);
     _mm_store_ps(invValue, v);

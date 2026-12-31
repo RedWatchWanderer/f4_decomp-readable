@@ -2675,7 +2675,6 @@ public:
 };
 
 // a .data global with no name in the shared map, read through its placeholder at its use
-extern float real_3f800000;
 
 // src: PDB 1.10.155 (class, CheckPreferredLocation and its parameters)
 class CombatPathingSearchArea
@@ -2787,7 +2786,7 @@ unsigned int lambda_b88b80e0adc4c0d35a57bdfba70d6777::operator()(const BSFastNav
     CombatPathingRequest* pRequest = navmeshSearch.QRequest().GetPtr();
     int preferred = 0;
     preferred = pRequest->QSearchArea() && pRequest->QSearchArea()->CheckPreferredLocation(arLocation.Location, pRequest->ActorAttributes.QRadius());
-    psearchNode = navmeshSearch.GetOrAddNode(CombatNavmeshSearchNode(arLocation, 0.0f, 0, 0, (char)preferred ? 4 : 0), arEdge, psearchNode, real_3f800000);
+    psearchNode = navmeshSearch.GetOrAddNode(CombatNavmeshSearchNode(arLocation, 0.0f, 0, 0, (char)preferred ? 4 : 0), arEdge, psearchNode, 1.0f);
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* addedNode = psearchNode;
     BSTArray<CombatNavmeshSearchNode, BSScrapArrayAllocator>* nodeArray = &segmentNodeArray;
     unsigned int uiIndex = nodeArray->AddUninitialized();
@@ -2955,7 +2954,6 @@ struct BSNavmeshEdgeSearchContext
     int* piEdgeIndex;                               // 0x20
 };
 
-extern const float real_3eaaaa9f;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -3008,9 +3006,9 @@ bool CombatCoveredPath_lambda_154e0a9a_operator_call(const BSNavmeshEdgeSearchCo
         center.x += pVertex->Location.x;
         center.y += pVertex->Location.y;
         center.z += pVertex->Location.z;
-        center.x *= real_3eaaaa9f;
-        center.y *= real_3eaaaa9f;
-        center.z *= real_3eaaaa9f;
+        center.x *= 0.333333f;
+        center.y *= 0.333333f;
+        center.z *= 0.333333f;
 
         if (BSNavmeshMath_Find2DIntersection_NiPoint3(edgeVertexArray, &edgeVertexArray[1], &pSearch->pQueryLocation->Location,
                           &pSearch->pStartLocation->Location, &intersection))
@@ -16115,12 +16113,11 @@ void init_CombatEventT_CombatSuppressiveFireRequest_uiEventID_CombatCoveredPath(
 // @f4 0x142a723c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatCoveredPath {
 extern float DEG_1_CombatCoveredPath;
-extern float real_41700000;
 extern float DEG_15_CombatCoveredPath;
 
 void init_DEG_15_CombatCoveredPath()
 {
-	DEG_15_CombatCoveredPath = real_41700000 * DEG_1_CombatCoveredPath;
+	DEG_15_CombatCoveredPath = 15.0f * DEG_1_CombatCoveredPath;
 }
 }   // namespace ns_init_DEG_15_CombatCoveredPath
 
@@ -16138,12 +16135,11 @@ void init_DEG_1_CombatCoveredPath()
 // @f4 0x142a72400  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_CombatCoveredPath {
 extern float DEG_1_CombatCoveredPath;
-extern float real_42340000;
 extern float DEG_45_CombatCoveredPath;
 
 void init_DEG_45_CombatCoveredPath()
 {
-	DEG_45_CombatCoveredPath = real_42340000 * DEG_1_CombatCoveredPath;
+	DEG_45_CombatCoveredPath = 45.0f * DEG_1_CombatCoveredPath;
 }
 }   // namespace ns_init_DEG_45_CombatCoveredPath
 

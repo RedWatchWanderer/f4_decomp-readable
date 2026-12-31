@@ -3992,12 +3992,11 @@ bool DynArray::BSTArray_SetSize_BSPathBuilder(uint32_t aiNewSize) {
 // @f4 0x142b3b8e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPathBuilder {
 extern float DEG_1_BSPathBuilder;
-extern float real_41700000;
 extern float DEG_15_BSPathBuilder;
 
 void init_DEG_15_BSPathBuilder()
 {
-	DEG_15_BSPathBuilder = real_41700000 * DEG_1_BSPathBuilder;
+	DEG_15_BSPathBuilder = 15.0f * DEG_1_BSPathBuilder;
 }
 }   // namespace ns_init_DEG_15_BSPathBuilder
 

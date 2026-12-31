@@ -16,19 +16,17 @@
 #include "types/hkRefCountedProperties.h"
 
 // @f4 0x141da5810  bshavok/DecalCaster.cpp:35
-extern float real_43800000;
 
 float DecalCaster_QLargeDecalWidth()
 {
-    return real_43800000;
+    return 256.0f;
 }
 
 // @f4 0x141da5820  bshavok/DecalCaster.cpp:36
-extern float real_42000000;
 
 float DecalCaster_QSmallDecalWidth()
 {
-    return real_42000000;
+    return 32.0f;
 }
 
 // @f4 0x141da5830  bshavok/DecalCaster.cpp:46
@@ -63,7 +61,6 @@ extern const __m128 vBS2HkScaleSC_DecalCaster;
 // Filter info the shape cast asks for.  // src: reasoned
 extern const unsigned int hknpBSCustomCollisionFilter_QueryFilterValueSC;
 // Start value of the cast's float after the ray.  // src: reasoned
-extern const float real_3a83126f;
 // Set while this thread already holds the physics world's lock.  // src: reasoned
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;   // set while this thread already holds the physics world lock
 
@@ -236,7 +233,7 @@ struct hkcdRay
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
     hknpShapeCastQuery(const hknpShape& arShape, hkVector4fParameter arStart, hkVector4fParameter arEnd)
-        : m_shape(&arShape), m_accuracy(real_3a83126f), m_body(0)
+        : m_shape(&arShape), m_accuracy(0.001f), m_body(0)
     {
         m_extra0 = 0;
         m_extra1 = 0;

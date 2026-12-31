@@ -30,7 +30,6 @@ extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   
 extern float AITimer_fTimer;
 extern float fCombatFlankingDisableAttackTime_uValue_str;
 extern float fCombatFlankingStalkRange_uValue_str;
-extern float real_ff7fffff;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 
 class TESForm
@@ -635,7 +634,7 @@ void CombatBehaviorFlank::Enter()
 		CombatPathingSearchPolicyFlank searchPolicy(spSearchData, spTargetLocationSearch);
 		spPath = CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank, CombatPathDestinationActor>(spattacker.pPointer, goalPolicy, searchPolicy, destination, 0xd0004);
 		spPath->AddPathController(new CombatApproachTargetPathController(CombatBehaviorController_pCurrentThread->pController->pCombatController->hTarget, foptimalRange, fCombatFlankingStalkRange_uValue_str));
-		spPath->AddAvoidNode(CombatPathUtilities::CreateActorAvoidNode(*sptarget.pPointer, real_ff7fffff));
+		spPath->AddAvoidNode(CombatPathUtilities::CreateActorAvoidNode(*sptarget.pPointer, -FLT_MAX));
 		spPath->Start();
 		spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, static_cast<CombatAimController::PRIORITY>(5), 0xc0000000);
 		spAimController->SetUpdateTimer(AITimer_fTimer, fCombatFlankingDisableAttackTime_uValue_str);

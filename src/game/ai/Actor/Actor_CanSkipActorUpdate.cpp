@@ -141,7 +141,6 @@ int AIProcess_GetProcedureIndexRunning(const AIProcess* apProcess);            /
 bool AIProcess_GetForceNextUpdate(const AIProcess* apProcess);           // AIProcess::GetForceNextUpdate
 void AIProcess_SetForceNextUpdate(AIProcess* apProcess, bool abValue);   // AIProcess::SetIsSummonedCreature
 NiCamera* Main_WorldRootCamera();                                // Main::MenuRootCamera
-extern float real_3f4ccccd;
 
 // src: PC_PDB_2019 0x140d740d0
 bool Actor::CanSkipActorUpdate()
@@ -169,7 +168,7 @@ bool Actor::CanSkipActorUpdate()
         BSFadeNode* pfn;
         return static_cast<bool>((p3D->m_uFlags >> 14) & 1)
             && (pfn = p3D->IsFadeNode()) != nullptr
-            && !pfn->ShouldUpdate(Main_WorldRootCamera(), real_3f4ccccd);
+            && !pfn->ShouldUpdate(Main_WorldRootCamera(), 0.8f);
     }
     return false;
 }

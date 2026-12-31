@@ -452,12 +452,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector
 // @f4 0x1429d9ab0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SpecificItemCollector {
 extern float DEG_1_SpecificItemCollector;
-extern float real_41700000;
 extern float DEG_15_SpecificItemCollector;
 
 void init_DEG_15_SpecificItemCollector()
 {
-	DEG_15_SpecificItemCollector = real_41700000 * DEG_1_SpecificItemCollector;
+	DEG_15_SpecificItemCollector = 15.0f * DEG_1_SpecificItemCollector;
 }
 }   // namespace ns_init_DEG_15_SpecificItemCollector
 
@@ -480,14 +479,13 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector()
 }
 
 // @f4 0x1429d9b00  bshavok/bhkconvert.h:58
-extern float real_3f800000;
 extern float fHk2BSScaleSC_SpecificItemCollector;
 extern float fBS2HkScaleSC_SpecificItemCollector;
 
 // Publishes the ratio of the two constants.
 void init_bhkConvert_fBS2HkScaleSC_SpecificItemCollector()
 {
-    fBS2HkScaleSC_SpecificItemCollector = real_3f800000 / fHk2BSScaleSC_SpecificItemCollector;
+    fBS2HkScaleSC_SpecificItemCollector = 1.0f / fHk2BSScaleSC_SpecificItemCollector;
 }
 
 // @f4 0x1429d9b20  bspathfinding/MovementDefines.h:247

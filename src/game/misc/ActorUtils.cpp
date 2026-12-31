@@ -2481,10 +2481,6 @@ int ActorUtils_lambda_bfa7a2eb_operator_call(void** self, void* arItem) {
 
 // @f4 0x140ca7ca0  game/misc/ActorUtils.h:61
 namespace ns_ActorUtils_lambda_a2a3701d_operator_call {
-extern "C" {
-    extern float real_3f800000;
-    extern float real_bf800000;
-}
 
 struct ActorUtils_lambda_a2a3701d_operator_call_Inner {
     uint8_t unk00[0x58];
@@ -2507,9 +2503,9 @@ extern "C" int32_t ActorUtils_lambda_a2a3701d_operator_call(ActorUtils_lambda_a2
     if (apForm != nullptr && apForm->type == 0x62 && auiValue != 0) {
         float scale;
         if (*self->flag != 0) {
-            scale = real_3f800000;
+            scale = 1.0f;
         } else {
-            scale = real_bf800000;
+            scale = -1.0f;
         }
         ActorUtils_lambda_a2a3701d_operator_call_Inner* inner = self->inner;
         void** vtable = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(inner) + 0x58);
@@ -2523,10 +2519,6 @@ extern "C" int32_t ActorUtils_lambda_a2a3701d_operator_call(ActorUtils_lambda_a2
 
 // @f4 0x140ca7d30  game/misc/ActorUtils.h:61
 namespace ns_ActorUtils_lambda_acc8e3ff_operator_call {
-extern "C" {
-    extern float real_3f800000;
-    extern float real_bf800000;
-}
 
 struct ActorUtils_lambda_a2a3701d_operator_call_Inner {
     uint8_t unk00[0x58];
@@ -2549,9 +2541,9 @@ extern "C" int32_t ActorUtils_lambda_acc8e3ff_operator_call(ActorUtils_lambda_a2
     if (apForm != nullptr && apForm->type == 0x62 && auiValue != 0) {
         float scale;
         if (*self->flag != 0) {
-            scale = real_3f800000;
+            scale = 1.0f;
         } else {
-            scale = real_bf800000;
+            scale = -1.0f;
         }
         ActorUtils_lambda_a2a3701d_operator_call_Inner* inner = self->inner;
         void** vtable = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(inner) + 0x58);
@@ -3659,7 +3651,6 @@ struct PairVal { void* form; uint32_t value; };
 template <class T, class Alloc> struct BSTArray { T* data; uint64_t _pad; uint32_t size; };
 struct Lambda { void* p0; void* p8; };
 struct FormHeader { char _pad[0x1a]; unsigned char formType; };
-extern "C" { extern const float real_3f800000; extern const float real_bf800000; }
 struct Range { PairVal* it; PairVal* end; };
 
 // The target's indirect call takes four arguments: this(+0x58), 1, the form
@@ -3671,7 +3662,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Lambda const& arFunc, BST
     if (apPairs->size) { r.it = apPairs->data; r.end = r.it + apPairs->size; }
     PairVal* it = r.it; PairVal* end = r.end;
     if (it != end) {
-        float f0 = real_3f800000; float f1 = real_bf800000;
+        float f0 = 1.0f; float f1 = -1.0f;
         do {
             void* form = it->form;
             uint32_t value = it->value;
@@ -5584,12 +5575,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils()
 // @f4 0x142a9ae10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorUtils {
 extern float DEG_1_ActorUtils;
-extern float real_41700000;
 extern float DEG_15_ActorUtils;
 
 void init_DEG_15_ActorUtils()
 {
-	DEG_15_ActorUtils = real_41700000 * DEG_1_ActorUtils;
+	DEG_15_ActorUtils = 15.0f * DEG_1_ActorUtils;
 }
 }   // namespace ns_init_DEG_15_ActorUtils
 

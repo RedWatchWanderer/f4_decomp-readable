@@ -3246,7 +3246,6 @@ class hkgpConvexHull
 };
 
 extern const __m128 xmm_0000000040490fdb000000007f7fffee;
-extern const float real_33d6bf95, real_b8d1b717, real_3727c5ac, real_7f7fffee, real_3f800000;
 struct hkgpCgo
 {
     struct Tracker;
@@ -3260,7 +3259,7 @@ struct hkgpCgo
             m_combinator = 0;
             _mm_store_ps(&m_maxAngle, xmm_0000000040490fdb000000007f7fffee);
             m_updateThreshold = 0;
-            m_degenerateTolerance = real_33d6bf95;
+            m_degenerateTolerance = 1.0e-7f;
             m_inverseOrientation = false;
             m_proportionalShrinking = false;
             m_multiPass = false;
@@ -3269,9 +3268,9 @@ struct hkgpCgo
             m_protectMaterialBoundaries = false;
             m_decimateComponents = false;
             m_tracker = nullptr;
-            m_minDistance = real_b8d1b717;
-            m_minConvergence = real_3727c5ac;
-            m_maxDistance = real_7f7fffee;
+            m_minDistance = -0.0001f;
+            m_minConvergence = 0.00001f;
+            m_maxDistance = 3.40282e+38f;
             m_project = true;
             m_buildClusters = true;
             m_useAccumulatedError = false;
@@ -3753,7 +3752,7 @@ bool hkgpConvexHullImpl::decimateVertices(int numVerticesToKeep, bool containmen
                 }
                 else
                 {
-                    cgoConfig.m_maxShrink = real_3f800000;
+                    cgoConfig.m_maxShrink = 1.0f;
                 }
                 cgoConfig.m_solverAccuracy = 0x40;
                 hkgpCgo::optimize(cgoConfig, geometry, nullptr, nullptr);

@@ -1970,8 +1970,6 @@ void* hkgpConvexHull_getEdgeLengths(Object* apArg1, void* apArg2)
 // @f4 0x141819f60  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2240
 namespace ns_hkgpConvexHull_getSphericity {
 // src: PC_PDB_2019 0x141819f60
-extern float real_3f2aaaab;
-extern float real_409ac050;
 
 
 class hkgpConvexHull
@@ -1990,9 +1988,9 @@ __forceinline __m128 splat(float value)
 
 hkSimdFloat32 hkgpConvexHull::getSphericity() const
 {
-    float power = powf(getVolume().m_real.m128_f32[0], real_3f2aaaab);
+    float power = powf(getVolume().m_real.m128_f32[0], 0.6666667f);
     hkSimdFloat32 result;
-    result.m_real = _mm_mul_ps(splat(real_409ac050), splat(power));
+    result.m_real = _mm_mul_ps(splat(4.8359756f), splat(power));
     result.m_real = _mm_div_ps(result.m_real, getSurfaceArea().m_real);
     return result;
 }

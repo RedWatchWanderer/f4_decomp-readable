@@ -1394,12 +1394,11 @@ bool BGSSaveLoadInitialData_lambda_73d13b16_helper_func_cdecl(ManagedObject* con
 // @f4 0x142a9cd30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSaveLoadInitialData {
 extern float DEG_1_BGSSaveLoadInitialData;
-extern float real_41700000;
 extern float DEG_15_BGSSaveLoadInitialData;
 
 void init_DEG_15_BGSSaveLoadInitialData()
 {
-	DEG_15_BGSSaveLoadInitialData = real_41700000 * DEG_1_BGSSaveLoadInitialData;
+	DEG_15_BGSSaveLoadInitialData = 15.0f * DEG_1_BGSSaveLoadInitialData;
 }
 }   // namespace ns_init_DEG_15_BGSSaveLoadInitialData
 

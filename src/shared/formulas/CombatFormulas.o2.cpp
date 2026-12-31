@@ -606,7 +606,6 @@ float CombatFormulas_CalcArmorSkillFactor(ActorValueOwner* apActor, float afArmo
 namespace ns_CombatFormulas_CalcBlock {
 extern float fArmorRatingMax_uValue_str;
 extern float fArmorRatingBase_uValue_str;
-extern float real_3c23d70a;
 extern float fShieldScalingFactor_uValue_str;
 extern float fShieldBaseFactor_uValue_str;
 extern float fBlockWeaponScaling_uValue_str;
@@ -615,7 +614,7 @@ extern float fBlockPowerAttackMult_uValue_str;
 
 float CombatFormulas_CalcBlock(float afRating, float afBlockSkill, float afShieldPerks, bool abUsingWeapon, bool abUsingHands, bool abIncomingPowerAttack)
 {
-    float value = (fArmorRatingMax_uValue_str - fArmorRatingBase_uValue_str) * afBlockSkill * real_3c23d70a + fArmorRatingBase_uValue_str;
+    float value = (fArmorRatingMax_uValue_str - fArmorRatingBase_uValue_str) * afBlockSkill * 0.01f + fArmorRatingBase_uValue_str;
 
     if (!abUsingHands && !abUsingWeapon) {
         value = (value + afShieldPerks) * afRating * fShieldScalingFactor_uValue_str + fShieldBaseFactor_uValue_str;
@@ -888,7 +887,6 @@ STAGGER_MAGNITUDE CombatFormulas::CalcStagger(ActorValueOwner* apAttacker, Actor
 
 // @f4 0x140660370  shared/formulas/CombatFormulas.cpp:2264
 namespace ns_CombatFormulas_CalcAttackActionPointsDrain {
-extern const float real_3f800000;
 extern float fActionPointsBashBase_uValue_str;
 extern float fActionPointsPowerBashBase_uValue_str;
 extern float fActionPointsAttackWeaponBase_uValue_str;
@@ -967,7 +965,7 @@ float CombatFormulas::CalcAttackActionPointsDrain(ActorValueOwner* apActor, BGSA
 		BGSObjectInstance unarmedInstance;
 
 		float fweaponWeight = TESWeightForm_GetFormWeight(arWeapon.pObject, arWeapon.spInstanceData.pPtr);
-		fweaponWeight = fweaponWeight > 0.0f ? fweaponWeight : real_3f800000;
+		fweaponWeight = fweaponWeight > 0.0f ? fweaponWeight : 1.0f;
 		fresult = (fActionPointsAttackWeaponMult_uValue_str * fweaponWeight + fActionPointsAttackWeaponBase_uValue_str) * fPowerAttackActionPointsPenalty_uValue_str;
 
 		const BGSObjectInstanceT<TESObjectWEAP>* pUnarmedWeapon = Actor_GetUnarmedWeapon(pActor, &weaponInstance);
@@ -1016,7 +1014,6 @@ extern float fKnockdownCurrentHealthThreshold_uValue_str;
 extern float fKnockdownDamageMult_uValue_str;
 extern float fKnockdownAgilMult_uValue_str;
 extern float fKnockdownChance_uValue_str;
-extern float real_42480000;
 extern float fKnockdownDamageBase_uValue_str;
 extern float fKnockdownAgilBase_uValue_str;
 extern float real_447a0000;
@@ -1075,7 +1072,7 @@ bool CombatFormulas_CheckKnockdown(ActorValueOwner* apActor, int aiDamage)
             bresult = true;
         } else if (static_cast<float>(aiDamage) / fcurrentHealth * real_42c80000 > fKnockdownCurrentHealthThreshold_uValue_str) {
             float chance = (static_cast<float>(aiDamage) * fKnockdownDamageMult_uValue_str + fKnockdownDamageBase_uValue_str) /
-                           (real_42480000 * fKnockdownAgilMult_uValue_str + fKnockdownAgilBase_uValue_str);
+                           (50.0f * fKnockdownAgilMult_uValue_str + fKnockdownAgilBase_uValue_str);
             if (chance >= fKnockdownChance_uValue_str)
                 (&chance)[0] = fKnockdownChance_uValue_str;
             unsigned int roll = BSRandom_UnsignedInt_uint(0xFFFFFFFFu) % 1000;
@@ -1091,14 +1088,13 @@ bool CombatFormulas_CheckKnockdown(ActorValueOwner* apActor, int aiDamage)
 // @f4 0x140660660  shared/formulas/CombatFormulas.cpp:1945
 namespace ns_CombatFormulas_GetKnockbackSpeed {
 extern float fKnockbackAgilMult_uValue_str;
-extern const float real_42480000;
 extern float fKnockbackAgilBase_uValue_str;
 extern float fKnockbackDamageMult_uValue_str;
 extern float fKnockbackDamageBase_uValue_str;
 // src: reasoned — evaluates an integer-scaled value with shared affine factors.
 float EvaluateScaledIntegerValue(void *context, int32_t aiDamage) {
   (void)context;
-  float factor = real_42480000 * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
+  float factor = 50.0f * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
   float fdamage = static_cast<float>(aiDamage) * fKnockbackDamageMult_uValue_str + fKnockbackDamageBase_uValue_str;
   return fdamage * factor;
 }
@@ -1108,12 +1104,11 @@ float EvaluateScaledIntegerValue(void *context, int32_t aiDamage) {
 namespace ns_CombatFormulas_GetArrowGravity {
 extern "C" float fArrowGravityMult_uValue_str;
 extern "C" float fArrowGravityBase_uValue_str;
-extern "C" float real_3f800000;
 extern "C" float fArrowWeakGravity_uValue_str;
 
 extern "C" float CombatFormulas_GetArrowGravity(float afArrowPower, float afMarksmanSkill)
 {
-    float fgravity = (fArrowGravityBase_uValue_str - fArrowGravityMult_uValue_str * afMarksmanSkill) * afArrowPower + (real_3f800000 - afArrowPower) * fArrowWeakGravity_uValue_str;
+    float fgravity = (fArrowGravityBase_uValue_str - fArrowGravityMult_uValue_str * afMarksmanSkill) * afArrowPower + (1.0f - afArrowPower) * fArrowWeakGravity_uValue_str;
     return fgravity >= 0.0f ? fgravity : 0.0f;
 }
 }   // namespace ns_CombatFormulas_GetArrowGravity
@@ -1151,12 +1146,11 @@ float CombatFormulas_CalcArrowPower(float afButtonHeldSecs, float afWeaponSpeedM
 // @f4 0x140660790  shared/formulas/CombatFormulas.cpp:2033
 namespace ns_CombatFormulas_GetArrowPowerSpeedMult {
 extern float fArrowMinPower_uValue_str;
-extern float real_3f800000;
 extern float fArrowMinVelocity_uValue_str;
 
 float CombatFormulas_GetArrowPowerSpeedMult(float afProjectilePower)
 {
-    return (afProjectilePower - fArrowMinPower_uValue_str) / (real_3f800000 - fArrowMinPower_uValue_str) * (real_3f800000 - fArrowMinVelocity_uValue_str) + fArrowMinVelocity_uValue_str;
+    return (afProjectilePower - fArrowMinPower_uValue_str) / (1.0f - fArrowMinPower_uValue_str) * (1.0f - fArrowMinVelocity_uValue_str) + fArrowMinVelocity_uValue_str;
 }
 }   // namespace ns_CombatFormulas_GetArrowPowerSpeedMult
 
@@ -1166,14 +1160,13 @@ extern uint32_t S5_CombatFormulas;
 extern float fconst;
 extern float fArrowBowFastMult_uValue_str;
 extern float fArrowBowSlowMult_uValue_str;
-extern float real_3f800000;
 extern float fArrowMinBowVelocity_uValue_str;
 
 float CombatFormulas_GetArrowWeaponSpeedMult(float afWeaponSpeed)
 {
     float upper = fArrowBowFastMult_uValue_str;
     float lower = fArrowBowSlowMult_uValue_str;
-    float one = real_3f800000;
+    float one = 1.0f;
     float clamped = afWeaponSpeed;
     float scale;
 
@@ -1207,15 +1200,13 @@ extern "C" float powf(float, float);
 extern "C" float fCombatDistanceMin_uValue_str;
 extern "C" float fCombatVulnerabilityMod_uValue_str;
 extern "C" float fCombatRelativeDamageMod_uValue_str;
-extern "C" float real_3c23d70a;
-extern "C" float real_3f800000;
 extern "C" float fCombatDamageScale_uValue_str;
 float CombatFormulas_GetInitialTargetValue(float afTargetBaseHealth, float afTargetCurrentHealth, float afActorBaseHealth, float afTargetModfiedDamage, float afDistance) {
     float fvulnerability = (afTargetBaseHealth - afTargetCurrentHealth) * fCombatVulnerabilityMod_uValue_str;
     float fthreat = (afTargetModfiedDamage / afActorBaseHealth) * fCombatRelativeDamageMod_uValue_str;
     float fdistancefactor = afDistance - fCombatDistanceMin_uValue_str;
-    float fScaled = (fdistancefactor > 0.0f ? fdistancefactor : 0.0f) * real_3c23d70a;
-    return powf(real_3f800000 / (fScaled + real_3f800000), fCombatDamageScale_uValue_str) * (fthreat + fvulnerability);
+    float fScaled = (fdistancefactor > 0.0f ? fdistancefactor : 0.0f) * 0.01f;
+    return powf(1.0f / (fScaled + 1.0f), fCombatDamageScale_uValue_str) * (fthreat + fvulnerability);
 }
 }   // namespace ns_CombatFormulas_GetInitialTargetValue
 
@@ -1239,18 +1230,17 @@ float EvaluateOptionalObjectInterface(void *apActor) {
 // @f4 0x140660af0  shared/formulas/CombatFormulas.cpp:1091
 namespace ns_CombatFormulas_CalcExplosionPower {
 // The unit value.  src: reasoned name
-extern "C" float real_3f800000;
 
 // Blends a value between two bounds and returns the falloff weight.
 // src: reasoned name
 float CombatFormulas_CalcExplosionPower(float afExplosionInnerRadius, float afExplosionOuterRadius, float afDistance)
 {
     if (afExplosionInnerRadius >= afDistance)
-        return real_3f800000;
+        return 1.0f;
 
     if (afExplosionOuterRadius >= afDistance) {
         float t = (afDistance - afExplosionInnerRadius) / (afExplosionOuterRadius - afExplosionInnerRadius);
-        return real_3f800000 - t * t;
+        return 1.0f - t * t;
     }
 
     return 0.0f;
@@ -1977,7 +1967,6 @@ int CombatFormulas_GetNumCrippledAttackConditions(void* arActor)
 namespace ns_CombatFormulas_CalcWeaponRanges {
 class Actor;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int a, void* b, void* c, float* d);
-extern "C" float real_3f800000;
 
 struct Cls {
     void* unk00;
@@ -1991,7 +1980,7 @@ extern "C" void CombatFormulas_CalcWeaponRanges(Actor* apActor, Cls* b, float* a
     if (b->unk00 == nullptr) {
         return;
     }
-    float scale = real_3f800000;
+    float scale = 1.0f;
     if (apActor != nullptr) {
         BGSEntryPoint_HandleEntryPoint(0x8d, apActor, b, &scale);
     }
@@ -2022,7 +2011,7 @@ bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject,
 
 float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* arActor, float afDeltaSec)
 {
-    float fdrainMult = real_3f800000;
+    float fdrainMult = 1.0f;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SCOPE_HOLD_BREATH_AP_DRAIN_MULT, arActor, &fdrainMult);
     return -(fScopeSteadyAPDrainPerSec_uValue_str * fdrainMult * afDeltaSec);
 }
@@ -2123,7 +2112,6 @@ public:
                                ...) throw();
 };
 
-extern const float real_3f800000;
 
 class CombatFormulas {
 public:
@@ -2150,7 +2138,7 @@ float CombatFormulas::GetWeaponDisplayDamage(
       pPlayer_2,
       static_cast<const TESObjectWEAP::InstanceData *>(
           arWeapon.GetInstanceData()),
-      apAmmo, aCondition, real_3f800000);
+      apAmmo, aCondition, 1.0f);
   if (arWeapon.pObject) {
     BGSObjectInstance playerInstance(pPlayer_2, 0);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_WEAPON_DAMAGE,
@@ -2342,7 +2330,6 @@ extern "C" const uint64_t IgnoreWeapAccBonusInUI_pForm;
 
 // Per-unit conversion factors: -0.01 and 100.  src: reasoned name
 extern "C" const float real_bc23d70a;
-extern "C" const float real_42c80000;
 
 // The embedded object the node exposes at +0x08.  src: reasoned name
 struct BGSKeywordForm
@@ -2402,7 +2389,7 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Unit* arWeapon)
     }
 
     float& refValue = fValue;
-    refValue *= real_42c80000;
+    refValue *= 100.0f;
     return fValue;
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayAccuracy
@@ -5008,12 +4995,11 @@ void init_CombatGunButtImageSpaceModifier_DO()
 // @f4 0x142a14b90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatFormulas {
 extern float DEG_1_CombatFormulas;
-extern float real_41700000;
 extern float DEG_15_CombatFormulas;
 
 void init_DEG_15_CombatFormulas()
 {
-	DEG_15_CombatFormulas = real_41700000 * DEG_1_CombatFormulas;
+	DEG_15_CombatFormulas = 15.0f * DEG_1_CombatFormulas;
 }
 }   // namespace ns_init_DEG_15_CombatFormulas
 

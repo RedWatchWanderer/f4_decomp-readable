@@ -173,7 +173,7 @@ inline float FloorFloat(float afValue)
     float fResult = (float)(int)afValue;
     if (afValue - fResult >= 0.0f)
         return fResult;
-    return fResult - real_3f800000;
+    return fResult - 1.0f;
 }
 
 extern bool bQueuedGridShift;                                    // bQueuedGridShift
@@ -793,7 +793,7 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
   acollisionPoint -= step;
   int x = TES::coordinate(astop.x);
   int y = TES::coordinate(astop.y);
-  elevation = real_c5000000;
+  elevation = -2048.0f;
   Cell *cell = world.cellAtGrid(x, y);
   bool found = false;
   if (cell) {
@@ -3059,8 +3059,6 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 
 // @f4 0x14010d960  gamebryo/corelibs/nimain/NiPoint3.h:534
 namespace ns_NiPoint3_UnitizeGetLength {
-extern const float real_358637bd;
-extern const float real_3f800000;
 
 class NiPoint3
 {
@@ -3076,9 +3074,9 @@ public:
 float NiPoint3::UnitizeGetLength()
 {
     float length = sqrtf(x * x + y * y + z * z);
-    if (length > real_358637bd)
+    if (length > 0.000001f)
     {
-        float scale = real_3f800000 / length;
+        float scale = 1.0f / length;
         x *= scale;
         y *= scale;
         z *= scale;

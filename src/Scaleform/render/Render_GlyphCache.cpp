@@ -4057,7 +4057,6 @@ void* Scaleform_List_GetFirst_TextMeshProvider(UnkObject* self) {
 }   // namespace ns_Scaleform_List_GetFirst_TextMeshProvider
 
 // @f4 0x142434ec0  Scaleform/render/render_glyphparam.h:114
-extern "C" float real_3d800000;
 
 float Scaleform_Render_GlyphParam_GetFontSize(uint8_t* obj)
 {
@@ -4066,7 +4065,7 @@ float Scaleform_Render_GlyphParam_GetFontSize(uint8_t* obj)
         uint16_t val;
     };
     Target* target = (Target*)obj;
-    float factor = real_3d800000;
+    float factor = 0.0625f;
     float fval = (float)target->val;
     return fval * factor;
 }
@@ -4531,8 +4530,6 @@ int Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayLH_POD(const Record_142
 }
 
 // @f4 0x142435170  Scaleform/render/render_glyphparam.h:118
-extern "C" float real_40200000;
-extern "C" float real_3f800000;
 
 struct Obj_142435170 {
     uint8_t unk00[0xc];
@@ -4542,9 +4539,9 @@ struct Obj_142435170 {
 extern "C" float Scaleform_Render_GlyphParam_GetStretch(Obj_142435170* self)
 {
     if (self->flags & 0x4) {
-        return real_40200000;
+        return 2.5f;
     }
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x142435190  Scaleform/render/render_shapedatapacked.h:449

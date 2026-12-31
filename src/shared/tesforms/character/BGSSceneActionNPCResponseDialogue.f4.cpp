@@ -1816,7 +1816,6 @@ public:
     TESQuest* pParentQuest;     // a8
 };
 
-extern const float real_42c80000;                   // 1.0, a finished action
 
 // src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
 class BGSSceneAction
@@ -1871,7 +1870,7 @@ float BGSSceneActionNPCResponseDialogue::GetActionPercentDone(const BGSScene* ap
                 if (!pItem)
                     pItem = pActor->pExtraList->GetExtraSayToTopicDialogueItem();
                 if (!pItem)
-                    fPercent = real_42c80000;
+                    fPercent = 100.0f;
                 else if (!pItem->HasNextResponse())
                     fPercent = pActor->GetPercentVoiceDone();
             } else {
@@ -1880,11 +1879,11 @@ float BGSSceneActionNPCResponseDialogue::GetActionPercentDone(const BGSScene* ap
                 if (pSayTo && !pSayTo->bDone) {
                     DialogueItem* pItem = spref->pExtraList->GetExtraSayToTopicDialogueItem();
                     if (pItem && !pItem->GetCurrentResponse() && pSayTo->fDuration > 0.0f)
-                        fPercent = real_42c80000 - pSayTo->fElapsed / pSayTo->fDuration * real_42c80000;
+                        fPercent = 100.0f - pSayTo->fElapsed / pSayTo->fDuration * 100.0f;
                     else
-                        fPercent = real_42c80000;
+                        fPercent = 100.0f;
                 } else {
-                    fPercent = real_42c80000;
+                    fPercent = 100.0f;
                 }
             }
         }

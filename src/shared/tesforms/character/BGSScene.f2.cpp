@@ -297,7 +297,6 @@ extern void MenuTopicManager_ComputeCenterPoint(MenuTopicManager *);
 extern BGSScene *PlayerCharacter_QSceneAllowsDialogueCamera(PlayerCharacter *);
 extern float TESObjectREFR_GetDistanceFromPoint(const TESObjectREFR *, const NiPoint3 &);
 extern bool BGSScene_QPlayerDialogueScene(const BGSScene *);
-extern const float real_7f7fffff;
 extern float appTimer_fDelta;
 extern const BSTArray<unsigned> &BGSScene_GetActors(const BGSScene *);
 class BGSScene : public TESForm {
@@ -351,7 +350,7 @@ void BGSScene::RunScene() throw() {
     iStartPhase = ~0u;
   }
   if (iCurrentActivePhase >= PhasesA.size) {
-    if (fRandomSceneTimer > 0 && fRandomSceneTimer != real_7f7fffff) {
+    if (fRandomSceneTimer > 0 && fRandomSceneTimer != FLT_MAX) {
       fRandomSceneTimer -= appTimer_fDelta;
     } else {
       fRandomSceneTimer = FLT_MAX;
@@ -689,12 +688,11 @@ public:
 
 extern "C" PlayerCharacter* pPlayer_2;
 extern "C" const NiPoint3 NiPoint3_ZERO;
-extern "C" const float real_00800000;
 
 inline BGSScene::FindCenterPointFunctor::FindCenterPointFunctor(BGSScene* scene, bool ignoreParentScene)
     : pScene(scene),
       minimum(FLT_MAX, FLT_MAX, FLT_MAX),
-      maximum(real_00800000, real_00800000, real_00800000),
+      maximum(1.17549435e-38f, 1.17549435e-38f, 1.17549435e-38f),
       actorCount(0),
       bIgnoreParentScene(ignoreParentScene)
 {

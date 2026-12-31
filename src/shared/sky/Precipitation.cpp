@@ -251,7 +251,6 @@ extern void BSGraphics_Renderer_Unlock(BSGraphics::Renderer *self);
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 extern bool Precipitation_bRainOcclusion;
-extern const float real_3f800000;
 extern bool Precipitation_bClearOcclusionMap;
 extern PrecipSettings *BSShaderManager_St;
 
@@ -271,7 +270,7 @@ void Precipitation::RenderOcclusionMap() {
   } else {
     if (Precipitation_bClearOcclusionMap) {
       BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
-      BSGraphics_gRenderer.SetClearColor(real_3f800000, real_3f800000, real_3f800000, real_3f800000);
+      BSGraphics_gRenderer.SetClearColor(1.0f, 1.0f, 1.0f, 1.0f);
       BSGraphics_gRenderTargetManager.AcquireRenderTarget(0x56);
       BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 0x56, (BSGraphics::SetRenderTargetMode)0);
       BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(8, (BSGraphics::SetRenderTargetMode)0, 0, false);

@@ -757,7 +757,6 @@ bool ReferenceEffect::GetAttached() const
 // @f4 0x140c7c710  game/magic/ReferenceEffect.cpp:385
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
 
-extern const float real_3f000000; // 0.5f
 
 class NiAVObject
 {
@@ -994,7 +993,7 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
         }
         else if (!pactor->IsDead(false))
         {
-            arEndPointOut.z += pactor->GetHeight() * real_3f000000;
+            arEndPointOut.z += pactor->GetHeight() * 0.5f;
         }
     }
 }
@@ -1533,12 +1532,11 @@ void init_BSAttachTechniques_AttachTechniqueM_ReferenceEffect()
 // @f4 0x142a97d80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ReferenceEffect {
 extern float DEG_1_ReferenceEffect;
-extern float real_41700000;
 extern float DEG_15_ReferenceEffect;
 
 void init_DEG_15_ReferenceEffect()
 {
-	DEG_15_ReferenceEffect = real_41700000 * DEG_1_ReferenceEffect;
+	DEG_15_ReferenceEffect = 15.0f * DEG_1_ReferenceEffect;
 }
 }   // namespace ns_init_DEG_15_ReferenceEffect
 

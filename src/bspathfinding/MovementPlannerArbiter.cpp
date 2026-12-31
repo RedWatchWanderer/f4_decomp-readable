@@ -3447,12 +3447,11 @@ void InitializeIMovementPlannerSetArbitrationFixedString()
 // @f4 0x142b3cb70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
-extern float real_41700000;
 extern float DEG_15_MovementPlannerArbiter;
 
 void init_DEG_15_MovementPlannerArbiter()
 {
-	DEG_15_MovementPlannerArbiter = real_41700000 * DEG_1_MovementPlannerArbiter;
+	DEG_15_MovementPlannerArbiter = 15.0f * DEG_1_MovementPlannerArbiter;
 }
 }   // namespace ns_init_DEG_15_MovementPlannerArbiter
 
@@ -3470,36 +3469,33 @@ void init_DEG_1_MovementPlannerArbiter()
 // @f4 0x142b3cbb0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
-extern float real_43b40000;
 extern float DEG_360_MovementPlannerArbiter;
 
 void init_DEG_360_MovementPlannerArbiter()
 {
-	DEG_360_MovementPlannerArbiter = real_43b40000 * DEG_1_MovementPlannerArbiter;
+	DEG_360_MovementPlannerArbiter = 360.0f * DEG_1_MovementPlannerArbiter;
 }
 }   // namespace ns_init_DEG_360_MovementPlannerArbiter
 
 // @f4 0x142b3cbd0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
-extern float real_42340000;
 extern float DEG_45_MovementPlannerArbiter;
 
 void init_DEG_45_MovementPlannerArbiter()
 {
-	DEG_45_MovementPlannerArbiter = real_42340000 * DEG_1_MovementPlannerArbiter;
+	DEG_45_MovementPlannerArbiter = 45.0f * DEG_1_MovementPlannerArbiter;
 }
 }   // namespace ns_init_DEG_45_MovementPlannerArbiter
 
 // @f4 0x142b3cbf0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
-extern float real_42b40000;
 extern float DEG_90_MovementPlannerArbiter;
 
 void init_DEG_90_MovementPlannerArbiter()
 {
-	DEG_90_MovementPlannerArbiter = real_42b40000 * DEG_1_MovementPlannerArbiter;
+	DEG_90_MovementPlannerArbiter = 90.0f * DEG_1_MovementPlannerArbiter;
 }
 }   // namespace ns_init_DEG_90_MovementPlannerArbiter
 

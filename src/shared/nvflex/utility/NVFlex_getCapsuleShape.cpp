@@ -96,8 +96,6 @@ static_assert(sizeof(BSTArray<NiPoint4,NVFlex::PinnedArrayAllocator>)==24,"sizeo
 static_assert(sizeof(FlexCollisionGeometry)==16,"sizeof(FlexCollisionGeometry)==16");
 
 extern float fHk2BSScaleSC_utility;
-extern const float real_3f800000;
-extern const double real_3eb0c6f7a0b5ed8d;
 extern const hkVector4f xmm_0000000000000000000000003f800000,xmm_3f0000003f0000003f0000003f000000,g_vectorfConstants_29_m128_f32_0,g_vectorfConstants_30_m128_f32_0,g_vectorfConstants_31_m128_f32_0;
 
 // Q14: the library's out-of-line hkQuaternionf::set, its SDK body, so the caller sees that it only writes this
@@ -160,8 +158,8 @@ void getCapsuleShape(const hknpCapsuleShape& s,const hkTransformf& trans,float s
     float len=tangent.length<3>().getReal();
     hkRotationf rotate;
     rotate.setCols(g_vectorfConstants_29_m128_f32_0,g_vectorfConstants_30_m128_f32_0,g_vectorfConstants_31_m128_f32_0);
-    if (len>real_3eb0c6f7a0b5ed8d) {
-        float inverseLength=real_3f800000/len;
+    if (len>1.0e-6) {
+        float inverseLength=1.0f/len;
         tangent.mul(hkSimdFloat32(inverseLength));
         hkVector4f third;
         third.setCross(axis,tangent);

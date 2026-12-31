@@ -486,8 +486,6 @@ class CombatMagicItemData
 };
 
 extern "C" float fCombatMagicConcentrationScoreDuration_uValue_str;
-extern "C" const float real_3f800000;
-extern "C" const float real_3f000000;
 extern "C" int EffectItem_GetDuration(EffectItem* apEffect);
 
 // src: PC_PDB_2019 0x141054140
@@ -503,7 +501,7 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
     else
     {
         weight = (float)EffectItem_GetDuration(apEffect);
-        weight = (weight > real_3f800000) ? weight : real_3f800000;
+        weight = (weight > 1.0f) ? weight : 1.0f;
     }
 
     MagicItem* setting = apEffect->pEffectSetting;
@@ -516,7 +514,7 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
             float listOfEffects_iAllocSize = 0.0f;
             if ((settingAgain->flags & 0x600) == 0)
                 listOfEffects_iAllocSize = settingAgain->listOfEffects_iAllocSize;
-            weight += listOfEffects_iAllocSize * ftaperDuration * real_3f000000;
+            weight += listOfEffects_iAllocSize * ftaperDuration * 0.5f;
         }
     }
     weight *= feffectMagnitude;
@@ -1083,21 +1081,19 @@ bool CombatMagicCaster_CheckStopCast(const CombatMagicCaster*)
 }
 
 // @f4 0x1410545b0  game/ai/combat/CombatMagicCaster.cpp:122
-extern "C" float real_3f800000;
 
 // src: reasoned — getter for a global float
 float CombatMagicCaster_CalcCastMagicChance()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x1410545c0  game/ai/combat/CombatMagicCaster.cpp:123
-extern "C" float real_3c23d70a;
 
 // src: reasoned — getter for a global float
 float CombatMagicCaster_CalcMagicHoldTime()
 {
-    return real_3c23d70a;
+    return 0.01f;
 }
 
 // @f4 0x1410545d0  game/ai/combat/CombatMagicCaster.cpp:654

@@ -731,7 +731,6 @@ struct MovieClip
     void BSGFxShaderFXTarget_SetBackgroundEnabled(bool a_flag);
 };
 
-extern float real_3f800000;
 
 struct ClipList
 {
@@ -755,7 +754,7 @@ void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* a_clip)
         uint32_t index = list->base.AddUninitialized(functor, list->allocator.capacity, sizeof(MovieClip*));
         new (static_cast<MovieClip**>(list->allocator.data) + index) MovieClip*(a_clip);
     }
-    a_clip->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(PLAYER_SET_COLOR, real_3f800000);
+    a_clip->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(PLAYER_SET_COLOR, 1.0f);
     a_clip->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
 }
 

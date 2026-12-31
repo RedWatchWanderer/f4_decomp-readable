@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include <functional>
@@ -152,7 +153,6 @@ struct VATS
     void SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult);
 };
 
-extern float real_3f800000;
 
 // src: PC_PDB_2019 0x140fe39f0
 void VATS::SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult)
@@ -167,7 +167,7 @@ void VATS::SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult)
 
     if (magicTimeSlowdown > 0.0f)
     {
-        appTimer.SetGlobalTimeMultiplier(real_3f800000, false);
+        appTimer.SetGlobalTimeMultiplier(1.0f, false);
         magicTimeSlowdown = afTimeMult;
         magicPlayerSlowdown = afPlayerMult;
         return;
@@ -728,7 +728,6 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
 
 // @f4 0x140fe7450  game/ai/combat/VATS.cpp:236
 namespace ns_GetTimesForClipFromEventOnActor {
-extern float real_7f7fffff;
 
 void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 void BSTArrayBase_dtor(BSTArrayBase* self) throw();
@@ -852,7 +851,7 @@ bool GetTimesForClipFromEventOnActor(const NiPointer<Actor>& arActor, const BSFi
             arCurrentClipTimeSec = fcurrentTime;
         }
     }
-    return feventTime != real_7f7fffff;
+    return feventTime != FLT_MAX;
 }
 
 }
@@ -1114,8 +1113,6 @@ extern float VATSUtils_fDesiredWarpRadius;
 extern const float NiPoint3_INFINITY_POINT3;
 extern const float NiPoint3_INFINITY_POINT3_y;
 extern const float NiPoint3_INFINITY_POINT3_z;
-extern const float real_7f7fffff;
-extern const float real_3f800000;
 extern PathSource* VATSUtils_DeferredPathHelper_spRequest_pPtr;
 extern char VATSUtils_DeferredPathHelper;
 extern bool VATSUtils_bWaitingForPath;
@@ -1159,14 +1156,14 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 	BSPathingSolution* curve = spsolution.ptr;
 	if (curve && waiting)
 	{
-		if (VATSUtils_fDesiredWarpRadius != real_7f7fffff)
+		if (VATSUtils_fDesiredWarpRadius != FLT_MAX)
 		{
 			if (curve->ComputeTotalPathLength() > VATSUtils_fDesiredWarpRadius)
 			{
 				float funused;
 				NiPoint3A newPos;
 
-				if (spsolution.ptr->FindPointOnPath((float)(spsolution.ptr->GetCount() - 1), VATSUtils_fDesiredWarpRadius, false, funused, newPos, real_3f800000))
+				if (spsolution.ptr->FindPointOnPath((float)(spsolution.ptr->GetCount() - 1), VATSUtils_fDesiredWarpRadius, false, funused, newPos, 1.0f))
 
 				{
 					VATSUtils_DeferredPathLoc = newPos.x;

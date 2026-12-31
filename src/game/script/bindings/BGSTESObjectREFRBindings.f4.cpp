@@ -2123,7 +2123,6 @@ public:
 // Pathing::pinstanceS (no decorated name in the shared symbol map)
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
-extern const float real_42800000;   // the traversable filter's height limit
 
 // GameScript::`anonymous namespace'::MoveObjectTo (no decorated name in the shared symbol map)
 void GameScript_MoveObjectTo(TESObjectREFR* apObj, const BSPointerHandle<TESObjectREFR>& arTarget, TESObjectCELL* apCell, TESWorldSpace* apWorld, const BSPathingLocation& arLocation, const NiPoint3& arAngle);
@@ -2173,7 +2172,7 @@ extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
 BSScript::Variable GameScript::MoveToNearestNavmeshLocFunctor::MoveObject(TESObjectREFR& arObj)
 {
     BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(&arObj);
-    FindTriangleForLocationTraversableFilter filter(1, 0.0f, real_42800000);
+    FindTriangleForLocationTraversableFilter filter(1, 0.0f, 64.0f);
     if (location.ResolveToClosestNavmeshAndTriangle(filter))
     {
         BSPointerHandle<TESObjectREFR> hNone;
@@ -8738,7 +8737,6 @@ namespace GameScript {
                       unsigned int stackID, BSScript::ErrorLogger::Severity severity);
 }
 
-extern float real_7f7fffff;
 
 float mem_ObjectReference_GetTransmitterDistance(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf) {
     bool has = false;
@@ -8756,7 +8754,7 @@ float mem_ObjectReference_GetTransmitterDistance(BSScript::IVirtualMachine* apVM
         if (!has) {
             GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "is not a radio transmitter",
                                      apVM, auiStackID, BSScript::ErrorLogger::SEVERITY_ERROR);
-            return real_7f7fffff;
+            return FLT_MAX;
         }
     }
     return RadioManager::GetPlayerDistanceToTransmitter(apSelf->GetHandle());

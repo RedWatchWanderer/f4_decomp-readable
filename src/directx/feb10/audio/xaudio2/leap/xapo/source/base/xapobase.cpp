@@ -15,7 +15,6 @@
 
 // @f4 0x141b00e8c  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:855
 namespace ns_CXAPOBase_ProcessThru {
-extern float real_3f800000;
 
 struct PackedU64
 {
@@ -60,7 +59,7 @@ void CXAPOBase::ProcessThru(void* pInputBuffer, void* pOutputBuffer,
     CXAPOBase& self = *this;
     if (pInputBuffer != pOutputBuffer)
     {
-        float fl32Volume = real_3f800000;
+        float fl32Volume = 1.0f;
         MixParameters MatrixParameters;
         MatrixParameters.pInputBuffer = pInputBuffer;
         MatrixParameters.pOutputBuffer = pOutputBuffer;
@@ -1716,7 +1715,6 @@ namespace XAPOBaseWaveHlpNameSpace
     WORD TagFromWaveFormat(const WAVEFORMATEX* pFormat);
 }
 
-extern const float real_00000000;
 extern const UINT32 ChannelMaskTable[8];
 
 // src: PC_PDB_2019 0x141b02058
@@ -1803,7 +1801,7 @@ long CXAPOBase::LockForProcess(UINT32 InputLockedParameterCount, const XAPO_LOCK
                         {
                             if (uInput != uOutput)
                             {
-                                if (m_pfl32MatrixCoefficients[uOutput * nInputChannels + uInput] != real_00000000)
+                                if (m_pfl32MatrixCoefficients[uOutput * nInputChannels + uInput] != 0.0f)
                                     uMatrixFlags &= ~3;
                             }
                             else if (m_pfl32MatrixCoefficients[uOutput * nInputChannels + uInput] != m_pfl32MatrixCoefficients[0])

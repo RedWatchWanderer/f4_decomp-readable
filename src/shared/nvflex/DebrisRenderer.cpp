@@ -1488,59 +1488,54 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DebrisRenderer()
 // @f4 0x1429bd6e0  shared/nvflex/defaults.h:22
 namespace ns_init_NVFlex_default_collisionDistance_DebrisRenderer {
 extern float default_radius_DebrisRenderer;
-extern float real_3f000000;
 extern float default_collisionDistance_DebrisRenderer;
 
 void init_NVFlex_default_collisionDistance_DebrisRenderer()
 {
-	default_collisionDistance_DebrisRenderer = real_3f000000 * default_radius_DebrisRenderer;
+	default_collisionDistance_DebrisRenderer = 0.5f * default_radius_DebrisRenderer;
 }
 }   // namespace ns_init_NVFlex_default_collisionDistance_DebrisRenderer
 
 // @f4 0x1429bd700  shared/nvflex/defaults.h:37
 namespace ns_init_NVFlex_default_gravity_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
-extern float real_c11cf5c3;
 extern float default_gravity_DebrisRenderer;
 
 void init_NVFlex_default_gravity_DebrisRenderer()
 {
-	default_gravity_DebrisRenderer = real_c11cf5c3 * fHk2BSScaleSC_DebrisRenderer;
+	default_gravity_DebrisRenderer = -9.81f * fHk2BSScaleSC_DebrisRenderer;
 }
 }   // namespace ns_init_NVFlex_default_gravity_DebrisRenderer
 
 // @f4 0x1429bd720  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
-extern float real_42480000;
 extern float default_maxSpeed_DebrisRenderer;
 
 void init_NVFlex_default_maxSpeed_DebrisRenderer()
 {
-	default_maxSpeed_DebrisRenderer = real_42480000 * fHk2BSScaleSC_DebrisRenderer;
+	default_maxSpeed_DebrisRenderer = 50.0f * fHk2BSScaleSC_DebrisRenderer;
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_DebrisRenderer
 
 // @f4 0x1429bd740  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
-extern float real_3d4ccccd;
 extern float default_radius_DebrisRenderer;
 
 void init_NVFlex_default_radius_DebrisRenderer()
 {
-	default_radius_DebrisRenderer = real_3d4ccccd * fHk2BSScaleSC_DebrisRenderer;
+	default_radius_DebrisRenderer = 0.05f * fHk2BSScaleSC_DebrisRenderer;
 }
 }   // namespace ns_init_NVFlex_default_radius_DebrisRenderer
 
 // @f4 0x1429bd760  shared/nvflex/defaults.h:32
 extern float default_radius_DebrisRenderer;
-extern float real_3e99999a;
 extern float default_sleepThreshold_DebrisRenderer;
 
 void init_NVFlex_default_sleepThreshold_DebrisRenderer()
 {
-	default_sleepThreshold_DebrisRenderer = real_3e99999a * default_radius_DebrisRenderer;
+	default_sleepThreshold_DebrisRenderer = 0.3f * default_radius_DebrisRenderer;
 }
 
 // @f4 0x1429bd780  shared/nvflex/defaults.h:33

@@ -9369,12 +9369,11 @@ void* init_AllForcedVoiceMap(void) {
 // @f4 0x1429d4830  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSRefAlias {
 extern float DEG_1_BGSRefAlias;
-extern float real_41700000;
 extern float DEG_15_BGSRefAlias;
 
 void init_DEG_15_BGSRefAlias()
 {
-	DEG_15_BGSRefAlias = real_41700000 * DEG_1_BGSRefAlias;
+	DEG_15_BGSRefAlias = 15.0f * DEG_1_BGSRefAlias;
 }
 }   // namespace ns_init_DEG_15_BGSRefAlias
 

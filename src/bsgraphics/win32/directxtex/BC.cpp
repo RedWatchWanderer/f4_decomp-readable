@@ -18,11 +18,6 @@ void DirectX_D3DXDecodeBC1(void)
 // @f4 0x141d559b0  bsgraphics/win32/directxtex/BC.cpp:731
 namespace ns_DirectX_D3DXEncodeBC1 {
 extern "C" void DirectX_EncodeBC1(unsigned char* pBC, const __m128* colors, unsigned char quantize, float alpha, unsigned long flags);
-extern "C" float real_3ee00000;
-extern "C" float real_3e400000;
-extern "C" float real_3d800000;
-extern "C" float real_3f000000;
-extern "C" float real_3ea00000;
 namespace DirectX {
 // src: PC_PDB_2019 0x141d559b0
 void D3DXEncodeBC1(unsigned char* pBC, const __m128* pColor, float alphaRef, unsigned long flags)
@@ -31,11 +26,11 @@ void D3DXEncodeBC1(unsigned char* pBC, const __m128* pColor, float alphaRef, uns
     union { uint64_t q[8]; float fError[16]; } err;
     if (flags & (1UL << 17))
     {
-        const float rnd = real_3f000000;
-        const float wright = real_3ee00000;
-        const float wdown = real_3e400000;
-        const float wdown2 = real_3ea00000;
-        const float wdiag = real_3d800000;
+        const float rnd = 0.5f;
+        const float wright = 0.4375f;
+        const float wdown = 0.1875f;
+        const float wdown2 = 0.3125f;
+        const float wdiag = 0.0625f;
         memset(err.q, 0, sizeof(err.q));
         for (size_t i = 0; i < 16; ++i)
         {

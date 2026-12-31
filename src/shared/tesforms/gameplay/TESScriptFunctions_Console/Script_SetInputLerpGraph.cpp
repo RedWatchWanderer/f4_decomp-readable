@@ -68,8 +68,6 @@ public:
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;  // src: player controls singleton
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // src: console log singleton
-extern const float real_7f7fffff;  // src: unparsed graph coordinate sentinel
-extern const float real_3f800000;  // src: upper bound for graph coordinates
 extern const char str_Invalid_value_in_pair_u_Values_must_be_b[];  // src: pair range error format
 
 // src: PC_PDB_2019 0x140520e40
@@ -96,8 +94,8 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
         unsigned int pair = 1;
         parser << pcgraphPointsA;
 
-        const float unparsedValue = real_7f7fffff;
-        const float upperBound = real_3f800000;
+        const float unparsedValue = FLT_MAX;
+        const float upperBound = 1.0f;
         const auto atEnd = &std::ios_base::eof;  // Q14: Use the imported stream status query.
         while (!(parser.*atEnd)())
         {

@@ -19,7 +19,6 @@ extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 
-extern "C" const float real_3db851ec;
 
 
 hkResult hkaParameterizeAnimationUtil::fitCircle(const hkVector4f* points, int numPoints,
@@ -73,7 +72,7 @@ hkResult hkaParameterizeAnimationUtil::fitCircle(const hkVector4f* points, int n
 
     // src: reasoned name for the determinant of the circle fit's normal equations.
     const hkSimdFloat32 determinant = sumYY * sumXX - sumXY * sumXY;
-    const float determinantTolerance = real_3db851ec;
+    const float determinantTolerance = 0.09f;
     hkResult result;
     if (!determinant.isGreaterEqual(hkSimdFloat32::fromFloat(determinantTolerance)))
     {

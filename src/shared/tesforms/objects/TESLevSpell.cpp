@@ -1235,12 +1235,11 @@ void BSSimpleList_SpellItem_RemoveAll(ItemList* list, NodeCallback apDeallocateF
 // @f4 0x1429c40d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESLevSpell {
 extern float DEG_1_TESLevSpell;
-extern float real_41700000;
 extern float DEG_15_TESLevSpell;
 
 void init_DEG_15_TESLevSpell()
 {
-	DEG_15_TESLevSpell = real_41700000 * DEG_1_TESLevSpell;
+	DEG_15_TESLevSpell = 15.0f * DEG_1_TESLevSpell;
 }
 }   // namespace ns_init_DEG_15_TESLevSpell
 

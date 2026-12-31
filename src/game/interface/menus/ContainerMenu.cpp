@@ -3222,12 +3222,11 @@ void Unknown::BSTEventSource_OpenContainerMenuEventData_Notify(const UnknownEven
 // @f4 0x142ac78e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ContainerMenu {
 extern float DEG_1_ContainerMenu;
-extern float real_41700000;
 extern float DEG_15_ContainerMenu;
 
 void init_DEG_15_ContainerMenu()
 {
-	DEG_15_ContainerMenu = real_41700000 * DEG_1_ContainerMenu;
+	DEG_15_ContainerMenu = 15.0f * DEG_1_ContainerMenu;
 }
 }   // namespace ns_init_DEG_15_ContainerMenu
 

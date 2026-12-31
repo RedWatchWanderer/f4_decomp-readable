@@ -5,14 +5,6 @@
 
 // @f4 0x1424cb880  bspathfinding/IMovementState.cpp:172
 
-extern float real_407b53d2;
-extern float real_40afede0;
-extern float real_bf490fdb;
-extern float real_40c90fdb;
-extern float real_3f490fdb;
-extern float real_4016cbe4;
-extern float real_bf800000;
-extern float real_3f800000;
 
 struct MaxSpeeds {
     float speed[7][4];
@@ -47,26 +39,26 @@ bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& a
         NiPoint3 movementEuler;
         GetEulerAngles(movementEuler);
 
-        if (movementEuler.z > real_40afede0) {
-            movementEuler.z = fmodf(movementEuler.z - real_bf490fdb, real_40c90fdb) - real_3f490fdb;
-        } else if (movementEuler.z < real_bf490fdb) {
-            movementEuler.z = fmodf(movementEuler.z - real_bf490fdb, real_40c90fdb) + real_40afede0;
+        if (movementEuler.z > 5.4977875f) {
+            movementEuler.z = fmodf(movementEuler.z - -0.7853982f, 6.2831855f) - 0.7853982f;
+        } else if (movementEuler.z < -0.7853982f) {
+            movementEuler.z = fmodf(movementEuler.z - -0.7853982f, 6.2831855f) + 5.4977875f;
         }
 
         float speed = GetMovementSpeed();
         int dir;
-        if (movementEuler.z < real_3f490fdb) {
+        if (movementEuler.z < 0.7853982f) {
             dir = 2;
             speed *= cosf(movementEuler.z);
-        } else if (movementEuler.z < real_4016cbe4) {
+        } else if (movementEuler.z < 2.3561945f) {
             dir = 1;
             speed *= sinf(movementEuler.z);
-        } else if (movementEuler.z < real_407b53d2) {
+        } else if (movementEuler.z < 3.926991f) {
             dir = 3;
-            speed = cosf(movementEuler.z) * speed * real_bf800000;
+            speed = cosf(movementEuler.z) * speed * -1.0f;
         } else {
             dir = 0;
-            speed = sinf(movementEuler.z) * speed * real_bf800000;
+            speed = sinf(movementEuler.z) * speed * -1.0f;
         }
 
         float fwalkSpeed = speeds.speed[dir][1];
@@ -80,7 +72,7 @@ bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& a
                 arfRetRunPercent = speed / frunSpeed;
             } else {
                 float t = (speed - fwalkSpeed) / (frunSpeed - fwalkSpeed);
-                float w = real_3f800000 - t;
+                float w = 1.0f - t;
                 arfRetRunPercent = t;
                 arfRetWalkPercent = w;
             }

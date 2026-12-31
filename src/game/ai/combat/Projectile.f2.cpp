@@ -2,6 +2,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "NiTransform.h"
@@ -416,7 +417,6 @@ void Projectile::SetProjectileOrientation(const NiMatrix3& aRot)
 extern "C" float DEG_1_Projectile;
 
 // The scale applied to the limit.  src: reasoned name
-extern "C" float real_42b20000;
 
 // Applies the clamped value.  src: reasoned name
 extern "C" float TESObjectREFR_SetAngleOnReferenceX(void* aSelf, float aValue);
@@ -425,7 +425,7 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceX(void* aSelf, float aValue);
 // src: reasoned name
 float Projectile_SetLooking(void* self, float afAngle)
 {
-    float fmaxLookingDown = real_42b20000 * DEG_1_Projectile;
+    float fmaxLookingDown = 89.0f * DEG_1_Projectile;
     if (afAngle < -fmaxLookingDown)
         return TESObjectREFR_SetAngleOnReferenceX(self, -fmaxLookingDown);
 
@@ -780,7 +780,6 @@ void Projectile::AimAtPoint(const NiPoint3& arTargetLocation) {
 }   // namespace ns_Projectile_AimAtPoint
 
 // @f4 0x140fd3b20  game/ai/combat/Projectile.cpp:5569
-extern float real_3f800000;
 extern unsigned char ProjectilePowerStr[];
 extern unsigned char ProjectilePowerStrFloat[];
 unsigned char BShkbAnimationGraph_SetVariableImpl_float(__int64, __int64, float);
@@ -804,7 +803,7 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
         } else {
             f2 = *(float*)(ptr + 0x294);
         }
-        f3 = real_3f800000;
+        f3 = 1.0f;
         f4 = (f - f2) / (f3 - f2);
         if (!(f4 <= (float)0)) {
             if (f4 < f3) goto done;
@@ -909,7 +908,6 @@ struct Projectile  // src: PDB 1.10.155
                        float afEffectiveness, float afAreaOverride);
 };
 
-extern const float real_7f7fffff;
 extern float fDeathForceSpellImpactMult_uValue_str;
 
 MagicCaster *__fastcall Projectile_DetermineMagicCaster(const Projectile *);  // Projectile::DetermineMagicCaster  // src: PDB 1.10.155
@@ -952,7 +950,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
                     shooter = (Actor *)m_pObject;
 
 
-                float fwhen = real_7f7fffff;
+                float fwhen = FLT_MAX;
                 float fdamage = 0.0f;
 
                 bool bkill = Actor_WouldSpellKill(target, shooter, this->pSpell,

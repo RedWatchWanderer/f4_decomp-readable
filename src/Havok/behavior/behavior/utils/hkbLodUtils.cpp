@@ -343,11 +343,10 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(
 }   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_bool
 
 // @f4 0x1418a6e70  Havok/behavior/behavior/utils/hkbLodUtils.cpp:308
-extern float real_3f800000;
 
 void hkbLodUtils_fillWeights(int count, float* dest)
 {
-    float value = real_3f800000;
+    float value = 1.0f;
     int64_t offset = (int64_t)count * sizeof(float);
     size_t n = (size_t)offset / sizeof(float);
     int m = (int)n - 1;

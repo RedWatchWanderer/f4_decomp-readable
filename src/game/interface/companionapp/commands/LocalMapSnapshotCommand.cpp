@@ -235,12 +235,11 @@ void* LocalMapSnapshotCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142a761f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LocalMapSnapshotCommand {
 extern float DEG_1_LocalMapSnapshotCommand;
-extern float real_41700000;
 extern float DEG_15_LocalMapSnapshotCommand;
 
 void init_DEG_15_LocalMapSnapshotCommand()
 {
-	DEG_15_LocalMapSnapshotCommand = real_41700000 * DEG_1_LocalMapSnapshotCommand;
+	DEG_15_LocalMapSnapshotCommand = 15.0f * DEG_1_LocalMapSnapshotCommand;
 }
 }   // namespace ns_init_DEG_15_LocalMapSnapshotCommand
 

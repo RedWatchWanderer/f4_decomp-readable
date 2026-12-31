@@ -18,7 +18,6 @@ struct PackedBlendWeights {
 };
 
 extern __m128 Umbra_g_intScale;
-extern float real_3f800000;
 
 // Blends two float triples with packed weights, writing the two offset results.
 void Umbra_Portal_getMinMax_Umbra_Vector3(const PackedBlendWeights* packed, const float* from, const float* to, float offset,
@@ -30,7 +29,7 @@ void Umbra_Portal_getMinMax_Umbra_Vector3(const PackedBlendWeights* packed, cons
     int a = (int)(packed->header >> 29 & 6) >> 1;
     _mm_store_ss(&offset, _mm_mul_ps(_mm_cvtepi32_ps(_mm_set1_epi32(packed->baseWeight)), Umbra_g_intScale));
     __m128 w = _mm_mul_ps(_mm_cvtepi32_ps(_mm_set_epi32(packed->weightsHigh & 0xffff, packed->weightsHigh >> 16, packed->weightsLow & 0xffff, packed->weightsLow >> 16)), Umbra_g_intScale);
-    const float one = real_3f800000;
+    const float one = 1.0f;
     float base = offset;
     float r = (one - base) * from[a] + base * to[a];
     outPlus[a] = r;
@@ -184,7 +183,6 @@ struct PackedBlendWeights {
 };
 
 extern __m128 Umbra_g_intScale;
-extern float real_3f800000;
 
 // Blends two float triples with packed weights, writing the two offset results.
 void Umbra_Portal_getMinMax_Umbra_Vector4(const PackedBlendWeights* packed, const float* from, const float* to, float offset,
@@ -196,7 +194,7 @@ void Umbra_Portal_getMinMax_Umbra_Vector4(const PackedBlendWeights* packed, cons
     int a = (int)(packed->header >> 29 & 6) >> 1;
     _mm_store_ss(&offset, _mm_mul_ps(_mm_cvtepi32_ps(_mm_set1_epi32(packed->baseWeight)), Umbra_g_intScale));
     __m128 w = _mm_mul_ps(_mm_cvtepi32_ps(_mm_set_epi32(packed->weightsHigh & 0xffff, packed->weightsHigh >> 16, packed->weightsLow & 0xffff, packed->weightsLow >> 16)), Umbra_g_intScale);
-    const float one = real_3f800000;
+    const float one = 1.0f;
     float base = offset;
     float r = (one - base) * from[a] + base * to[a];
     outPlus[a] = r;

@@ -752,7 +752,6 @@ uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(uint64_t, uint64_t, uint64_t);
 
-extern float real_3f800000;
 extern unsigned char str_SetButtonHintData[];
 
 void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
@@ -765,7 +764,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     };
     LocalHelperState1 localState1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
-    const float value2 = real_3f800000;
+    const float value2 = 1.0f;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arSourceButtonBar + 0xa8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x90);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(value4, value3, value2);

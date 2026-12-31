@@ -76,7 +76,6 @@ extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBuf
 extern unsigned SAVEGAME_SCREENSHOT_DIMS, SAVEGAME_SCREENSHOT_DIMS_y, SAVEGAME_SCREENSHOT_DIMS_WS, SAVEGAME_SCREENSHOT_DIMS_WS_y;
 extern unsigned MAX_LENSFLARE_LIGHTS, uPipboyTargetWidth_uValue_str, uPipboyTargetHeight_uValue_str, iShadowMapResolution_uValue_str, BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
 extern bool BSShaderManager_St_bDeferredRGBEmit, BSShaderManager_St_bDeferredRGBSpec, bComputeShaderDeferredTiledLighting_uValue_str, bNVGodraysEnable_uValue_str;
-extern const float real_3f400000;
 void ImageSpaceTexture_ClearTexture(RenderSettings*);
 void BSGraphics_RenderTargetManager_CreateRenderTarget(TargetManager*, unsigned, const ColorTarget*, unsigned char);
 void BSGraphics_RenderTargetManager_CreateDepthStencilTarget(TargetManager*, unsigned, const DepthTarget*, unsigned char);
@@ -121,7 +120,7 @@ void BSShaderRenderTargets_Create() {
         prop4.Create(8);
     }
     {
-        bool bwideScreen = !((float)height / (float)width >= real_3f400000);
+        bool bwideScreen = !((float)height / (float)width >= 0.75f);
         ColorTarget t(bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS : SAVEGAME_SCREENSHOT_DIMS, bwideScreen ? SAVEGAME_SCREENSHOT_DIMS_WS_y : SAVEGAME_SCREENSHOT_DIMS_y, 28, 0, 0, 0, 1, -1,
                       0, false);
         t.Create(3);

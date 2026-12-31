@@ -232,7 +232,6 @@ enum HUDColorTypes {
     kHUDColor_Cursor = 2,   // src: reasoned
 };
 // The default alpha of a HUD filter.  src: reasoned
-extern const float real_3f800000;
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
@@ -316,7 +315,7 @@ UI_MESSAGE_RESULTS CursorMenu::ProcessMessage(UIMessage& arMessage)
                 }
             }
         }
-        pCursor_mc->CreateAndSetFiltersToHUD(kHUDColor_Cursor, real_3f800000);
+        pCursor_mc->CreateAndSetFiltersToHUD(kHUDColor_Cursor, 1.0f);
         shaderFXObjects.push_back(pCursor_mc);
     } else if (arMessage.eType == kMessage_Reshow) {
         if (BSUIMessageData* data = static_cast<BSUIMessageData*>(arMessage.QData())) {

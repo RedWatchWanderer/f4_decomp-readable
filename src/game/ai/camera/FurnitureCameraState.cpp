@@ -961,12 +961,11 @@ bool FurnitureCameraState_lambda_558d7aa4_helper_func_cdecl(ManagedObject* const
 // @f4 0x142ac3950  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FurnitureCameraState {
 extern float DEG_1_FurnitureCameraState;
-extern float real_41700000;
 extern float DEG_15_FurnitureCameraState;
 
 void init_DEG_15_FurnitureCameraState()
 {
-	DEG_15_FurnitureCameraState = real_41700000 * DEG_1_FurnitureCameraState;
+	DEG_15_FurnitureCameraState = 15.0f * DEG_1_FurnitureCameraState;
 }
 }   // namespace ns_init_DEG_15_FurnitureCameraState
 
@@ -984,12 +983,11 @@ void init_DEG_1_FurnitureCameraState()
 // @f4 0x142ac3990  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_FurnitureCameraState {
 extern float DEG_1_FurnitureCameraState;
-extern float real_43b40000;
 extern float DEG_360_FurnitureCameraState;
 
 void init_DEG_360_FurnitureCameraState()
 {
-	DEG_360_FurnitureCameraState = real_43b40000 * DEG_1_FurnitureCameraState;
+	DEG_360_FurnitureCameraState = 360.0f * DEG_1_FurnitureCameraState;
 }
 }   // namespace ns_init_DEG_360_FurnitureCameraState
 

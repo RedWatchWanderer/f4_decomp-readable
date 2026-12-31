@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include "BSTArray.h"
@@ -1314,9 +1315,6 @@ struct SourceEvent
     Source* source;
 };
 
-extern const float real_41200000;
-extern const float real_3f000000;
-extern const float real_3f800000;
 
 struct NoiseVisitor
 {
@@ -1337,15 +1335,15 @@ int NoiseVisitor::CombatTargetMap_lambda_cbda6858_operator_call(SourceEvent& arA
         float x = anchor->GetPosition().x + source->offset.x;
         float y = anchor->GetPosition().y + source->offset.y;
         float z = anchor->GetPosition().z + source->offset.z;
-        float radius = length * arArc.scale * real_3f000000;
-        if (radius <= real_41200000)
-            radius = real_41200000;
+        float radius = length * arArc.scale * 0.5f;
+        if (radius <= 10.0f)
+            radius = 10.0f;
         SoundRequest request;
         request.position.x = x;
         request.position.y = y;
         request.position.z = z;
         request.radius = radius;
-        request.volume = real_3f800000;
+        request.volume = 1.0f;
         request.type = 3;
         target->CombatPathingRequest_AddAvoidNode(&request);
     }
@@ -1770,7 +1768,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindTargetLo
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment = CombatPathingSearchPolicyStandard_CalculateCost(search->policy, parent->location, goalNode,
                                   segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -2446,7 +2444,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindTargetLoc
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

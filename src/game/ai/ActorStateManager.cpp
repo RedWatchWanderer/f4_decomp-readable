@@ -661,7 +661,6 @@ struct BGSObjectInstance
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
-extern float real_3f800000;
 bool TESAmmo_GetReloadsWithAmmoRef(CountTarget* target);
 void* TESObjectREFR_GetInventoryItem(void* actor, CountTarget* target);
 void BGSInventoryItem_ForEachStack_lambda_81e8e7cb(void* entry, FloatSink* sink);
@@ -695,7 +694,7 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
             FloatSink sink;
             sink.value = &scale;
             BGSInventoryItem_ForEachStack_lambda_81e8e7cb(pinvItem, &sink);
-            float multiplier = real_3f800000;
+            float multiplier = 1.0f;
             BGSObjectInstance ammoInstance;
             BGSObjectInstance_ctor_TESForm(&ammoInstance, pammo, 0);
             BGSEntryPoint_HandleEntryPoint(0x7d, *self->actor, &ammoInstance, &multiplier);
@@ -739,7 +738,6 @@ struct StackEntry {
     ExtraDataList* extra;
 };
 
-extern const float real_3f800000;
 
 // Raises the tracked maximum health percentage.  src: PC_PDB_2019 0x140e24da0
 struct HealthMaxFunctor {
@@ -749,7 +747,7 @@ struct HealthMaxFunctor {
     {
         float health = entry->extra->GetHealthPerc();
         if (!(health >= 0.0f)) {
-            health = real_3f800000;
+            health = 1.0f;
         }
         float current = *maxHealth;
         *maxHealth = (health > current) ? health : current;
@@ -1478,12 +1476,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorStateMa
 // @f4 0x142aa79f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorStateManager {
 extern float DEG_1_ActorStateManager;
-extern float real_41700000;
 extern float DEG_15_ActorStateManager;
 
 void init_DEG_15_ActorStateManager()
 {
-	DEG_15_ActorStateManager = real_41700000 * DEG_1_ActorStateManager;
+	DEG_15_ActorStateManager = 15.0f * DEG_1_ActorStateManager;
 }
 }   // namespace ns_init_DEG_15_ActorStateManager
 

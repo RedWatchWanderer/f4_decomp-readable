@@ -69,7 +69,6 @@ struct ThrottleMessageData {
     bool ThrottleTimer_IsActive;   // 10
 };
 
-extern float real_3a83126f;  // the scale per unit
 
 void BSFixedString_ctor_2(void* name, const void* source);  // builds the name
 
@@ -79,7 +78,7 @@ ThrottleMessageData* ThrottleMessageData_ctor_uint(ThrottleMessageData* object, 
 {
     BSFixedString_ctor_2(&object->MessageText, arMessageText);
     object->ThrottleTimer_IsActive = true;
-    float scaled = static_cast<float>(aThrottleTime) * real_3a83126f;
+    float scaled = static_cast<float>(aThrottleTime) * 0.001f;
     object->ThrottleTimer_TimeRemaining = scaled;
     object->ThrottleTimer_CountdownDuration = scaled;
     return object;

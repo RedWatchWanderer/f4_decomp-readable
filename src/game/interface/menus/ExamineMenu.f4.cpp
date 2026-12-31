@@ -8238,7 +8238,6 @@ public:
 };
 
 // The alpha of a shaded background (1.0).  src: reasoned
-extern const float real_3f800000;
 // A movie path.  src: reasoned
 extern const char str_VaultBoySafeRectGroup_mc_FeaturedItemVau[];
 // "InventoryBase_mc"  src: reasoned (the movie clip name)
@@ -8322,7 +8321,7 @@ ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& arFlashOb
 {
     BSGFxShaderFXTarget* sub = &inventoryBase;
     shaderFXObjects.Add(sub);
-    const float alpha = real_3f800000;
+    const float alpha = 1.0f;
     perkPanel0.EnableShadedBackground(kBackgroundColorStandard, alpha);
     perkPanel1.EnableShadedBackground(kBackgroundColorStandard, alpha);
     perkPanelPath.EnableShadedBackground(kBackgroundColorStandard, alpha);
@@ -8620,7 +8619,6 @@ public:
 };
 
 // The alpha of a shaded background (1.0).  src: reasoned
-extern const float real_3f800000;
 // "Brackets_mc"  src: reasoned (the movie clip name)
 extern const char str_Brackets_mc[];
 
@@ -8644,7 +8642,7 @@ ExamineMenu::FXExamineMenu::FXExamineSubMenu::FXExamineSubMenu(const Scaleform::
     : BSGFxShaderFXTarget(arFlashObject),
       brackets(*GetChildElement(this, GFxValue(), str_Brackets_mc))
 {
-    brackets.EnableShadedBackground(kBackgroundColorStandard, real_3f800000);
+    brackets.EnableShadedBackground(kBackgroundColorStandard, 1.0f);
     shaderFXObjects.Add(&brackets);
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_ctor

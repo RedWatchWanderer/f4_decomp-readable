@@ -56,7 +56,6 @@ struct Object {
 
 extern Object* pPlayer_2;
 extern float fLethalRads_uValue_str;
-extern float real_3f800000;
 
 Source* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -66,7 +65,7 @@ float nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal()
     float divisor = fLethalRads_uValue_str;
     Source* source = BSTSingletonImplicit_ActorValue_QInstance();
     float value = object->unknown058.GetActorValue(source->unknown1d0);
-    float maxValue = real_3f800000;
+    float maxValue = 1.0f;
     float quotient = value / divisor;
     if (quotient > maxValue)
         quotient = maxValue;

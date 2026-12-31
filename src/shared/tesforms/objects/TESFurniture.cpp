@@ -5870,12 +5870,11 @@ void init_CantWaitKeyword_DO()
 // @f4 0x1429c3790  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESFurniture {
 extern float DEG_1_TESFurniture;
-extern float real_41700000;
 extern float DEG_15_TESFurniture;
 
 void init_DEG_15_TESFurniture()
 {
-	DEG_15_TESFurniture = real_41700000 * DEG_1_TESFurniture;
+	DEG_15_TESFurniture = 15.0f * DEG_1_TESFurniture;
 }
 }   // namespace ns_init_DEG_15_TESFurniture
 

@@ -3,7 +3,6 @@
 
 // @f4 0x1402fbe60  shared/tesforms/objects/BGSMod_Property.cpp:197
 // Tolerance inside which two float values count as the same value.
-extern const float real_3a83126f;
 
 namespace BGSMod
 {
@@ -66,9 +65,9 @@ namespace Property
                 float fThis = Data.fValue;
                 bool bClose;
                 if (fThis > fOther)
-                    bClose = !(fThis - fOther >= real_3a83126f);
+                    bClose = !(fThis - fOther >= 0.001f);
                 else
-                    bClose = !(fOther - fThis >= real_3a83126f);
+                    bClose = !(fOther - fThis >= 0.001f);
                 bDifferent = !bClose;
                 break;
             }

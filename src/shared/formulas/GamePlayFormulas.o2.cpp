@@ -156,19 +156,18 @@ float GamePlayFormulas_GetMovementSpeedBase(ActorValueOwner* apActor, float afMo
 namespace ns_GamePlayFormulas_GetHavokMovementMult {
 // addr: 0x140663bc0
 // src: public symbols, PC_PDB_2019 0x140663bc0 GamePlayFormulas::GetHavokMovementMult
-extern float real_3f800000;
 extern float fMoveWeightMax_uValue_str;
 extern float fMoveWeightMin_uValue_str;
 extern float fMoveWeightFactorSpeedPercentageMin_uValue_str;
 float GamePlayFormulas_GetHavokMovementMult(float afDrawnWeaponWeight) {
-    float fresult = real_3f800000;
+    float fresult = 1.0f;
     if (afDrawnWeaponWeight > 0.0f) {
         float hi = fMoveWeightMax_uValue_str;
         float fweightC = afDrawnWeaponWeight;
         if (fweightC >= hi) fweightC = hi;
         float lo = fMoveWeightMin_uValue_str;
         if (!(fweightC > lo)) fweightC = lo;
-        fresult = (real_3f800000 - (fweightC - lo) / (hi - lo)) * (real_3f800000 - fMoveWeightFactorSpeedPercentageMin_uValue_str) + fMoveWeightFactorSpeedPercentageMin_uValue_str;
+        fresult = (1.0f - (fweightC - lo) / (hi - lo)) * (1.0f - fMoveWeightFactorSpeedPercentageMin_uValue_str) + fMoveWeightFactorSpeedPercentageMin_uValue_str;
     }
     return fresult;
 }
@@ -493,7 +492,6 @@ float GamePlayFormulas_SwimBreathDamage(int32_t aiMaxHealth)
 // @f4 0x140664750  shared/formulas/GamePlayFormulas.cpp:1046
 namespace ns_GamePlayFormulas_CalcImpactShaderAmount {
 extern "C" float fImpactShaderMaxDistance_uValue_str;
-extern "C" float real_3f800000;
 extern "C" float fImpactShaderMaxMagnitude_uValue_str;
 extern "C" float fImpactShaderMinMagnitude_uValue_str;
 
@@ -504,7 +502,7 @@ extern "C" float GamePlayFormulas_CalcImpactShaderAmount(float afDistance)
         return 0.0f;
     }
     float t = afDistance / limit;
-    float result = (real_3f800000 - t) * (fImpactShaderMaxMagnitude_uValue_str - fImpactShaderMinMagnitude_uValue_str) + fImpactShaderMinMagnitude_uValue_str;
+    float result = (1.0f - t) * (fImpactShaderMaxMagnitude_uValue_str - fImpactShaderMinMagnitude_uValue_str) + fImpactShaderMinMagnitude_uValue_str;
     return result;
 }
 }   // namespace ns_GamePlayFormulas_CalcImpactShaderAmount
@@ -513,7 +511,6 @@ extern "C" float GamePlayFormulas_CalcImpactShaderAmount(float afDistance)
 extern "C" float fLockSkillMult_uValue_str;
 extern "C" float fLockSkillBase_uValue_str;
 extern "C" float fLockMaxChance_uValue_str;
-extern "C" float real_3c23d70a;
 extern "C" float fLockMinChance_uValue_str;
 
 extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, int aiLockLevel)
@@ -521,7 +518,7 @@ extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, i
     float v = fLockSkillMult_uValue_str * afPlayerPerception;
     v = v + fLockSkillBase_uValue_str;
     v = v - static_cast<float>(aiLockLevel);
-    v = v * real_3c23d70a;
+    v = v * 0.01f;
     if (v >= fLockMaxChance_uValue_str) {
         v = fLockMaxChance_uValue_str;
     }
@@ -534,14 +531,13 @@ extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, i
 
 // @f4 0x1406647f0  shared/formulas/GamePlayFormulas.cpp:1314
 namespace ns_GamePlayFormulas_CanPickLockGateCheck {
-extern float real_bf800000;
 extern void* pPlayer_2;
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, float* value);
 
 bool GamePlayFormulas_CanPickLockGateCheck(uint32_t aeLockLevel)
 {
-    float fplayerLevel = real_bf800000;
+    float fplayerLevel = -1.0f;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_LOCKPICK, pPlayer_2, &fplayerLevel);
     return fplayerLevel >= (float)(int)aeLockLevel;
 }
@@ -558,12 +554,11 @@ unsigned int GetClampedSlot(unsigned int aeLockLevel, bool abHighEnd)
 // @f4 0x1406648f0  shared/formulas/GamePlayFormulas.cpp:1364
 namespace ns_GamePlayFormulas_CanHackGateCheck {
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id, void* param, float* out);
-extern "C" float real_bf800000;
 extern "C" void* pPlayer_2;
 
 extern "C" bool GamePlayFormulas_CanHackGateCheck(int aeLockLevel)
 {
-    float fplayerLevel = real_bf800000;
+    float fplayerLevel = -1.0f;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_HACKING, pPlayer_2, &fplayerLevel);
     return fplayerLevel >= static_cast<float>(aeLockLevel);
 }
@@ -630,7 +625,6 @@ void GamePlayFormulas_SetBarterSelling(char abBarterSelling)
 // @f4 0x140664b30  shared/formulas/GamePlayFormulas.cpp:1065
 extern int iXPBumpBase_uValue_str;
 extern int iXPBase_uValue_str;
-extern float real_3f000000;
 
 // src: reasoned name - quadratic response curve
 float GamePlayFormulas_GetRequiredExperiencePoints(unsigned int x) {
@@ -639,7 +633,7 @@ float GamePlayFormulas_GetRequiredExperiencePoints(unsigned int x) {
     float x2 = (float)(x - 2);
     unsigned int product = (x - 1) * iXPBase_uValue_str;
     float extra = (float)product;
-    return base * real_3f000000 * x1 * x2 + extra;
+    return base * 0.5f * x1 * x2 + extra;
 }
 
 // @f4 0x140664c50  shared/formulas/GamePlayFormulas.cpp:1159
@@ -648,7 +642,6 @@ extern void** BSTSingletonImplicit_ActorValue_QInstance();
 extern Setting* pDiffMultHPToPC[];
 extern Setting* pDiffMultHPByPC[];
 extern Setting* pDiffMultXP[];
-extern float real_3f800000;
 
 float GamePlayFormulas_GetDifficultyMultiplier(int aeDifficulty, void* arInfo, bool abToPC)
 {
@@ -659,7 +652,7 @@ float GamePlayFormulas_GetDifficultyMultiplier(int aeDifficulty, void* arInfo, b
     }
     if (arInfo == BSTSingletonImplicit_ActorValue_QInstance()[26])
         return pDiffMultXP[aeDifficulty]->uValue.f;
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_GamePlayFormulas_GetDifficultyMultiplier
 
@@ -857,11 +850,10 @@ extern float fEnchantingSkillCostBase_uValue_str;
 extern float fEnchantingSkillCostScale_uValue_str;
 extern float fEnchantingCostExponent_uValue_str;
 extern float fEnchantingSkillCostMult_uValue_str;
-extern const float real_3f800000;
 
 // Falloff curve: (1 - (k0 * distance)^k1) * strength^k2 * k3.
 float GamePlayFormulas_CalculateEnchantingCost(float afBaseCost, float afEnchantingSkill) {
-    float falloff = real_3f800000 - powf(fEnchantingSkillCostBase_uValue_str * afEnchantingSkill, fEnchantingSkillCostScale_uValue_str);
+    float falloff = 1.0f - powf(fEnchantingSkillCostBase_uValue_str * afEnchantingSkill, fEnchantingSkillCostScale_uValue_str);
     return falloff * (powf(afBaseCost, fEnchantingCostExponent_uValue_str) * fEnchantingSkillCostMult_uValue_str);
 }
 
@@ -1371,12 +1363,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFor
 // @f4 0x142a298d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_GamePlayFormulas {
 extern float DEG_1_GamePlayFormulas;
-extern float real_41700000;
 extern float DEG_15_GamePlayFormulas;
 
 void init_DEG_15_GamePlayFormulas()
 {
-	DEG_15_GamePlayFormulas = real_41700000 * DEG_1_GamePlayFormulas;
+	DEG_15_GamePlayFormulas = 15.0f * DEG_1_GamePlayFormulas;
 }
 }   // namespace ns_init_DEG_15_GamePlayFormulas
 

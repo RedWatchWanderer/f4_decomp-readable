@@ -867,10 +867,9 @@ void init_DEG_1_BSNavmeshMath()
 
 // @f4 0x142b39100  bscore/bscoremath.h:58
 extern float DEG_1_BSNavmeshMath;
-extern float real_43b40000;
 extern float DEG_360_BSNavmeshMath;
 
 void init_DEG_360_BSNavmeshMath()
 {
-	DEG_360_BSNavmeshMath = real_43b40000 * DEG_1_BSNavmeshMath;
+	DEG_360_BSNavmeshMath = 360.0f * DEG_1_BSNavmeshMath;
 }

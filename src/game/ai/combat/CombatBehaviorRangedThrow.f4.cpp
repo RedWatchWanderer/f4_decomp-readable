@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorRangedThrow in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "AITimeStamp.h"
 #include "TESForm.h"
@@ -386,14 +387,12 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 
 extern float AITimer_fTimer;
-extern const float real_ff7fffff;
 extern const float fCombatRangedThrowChanceMultMin_uValue_str;
 extern const float fCombatRangedThrowChanceMultMax_uValue_str;
 extern const float fCombatRangedThrowChanceMultInitial_uValue_str;
 extern const float fCombatRangedThrowChanceMultTimeMin_uValue_str;
 extern const float fCombatRangedThrowChanceMultTimeMax_uValue_str;
 extern const float fCombatRangedThrowChanceMultLimited_uValue_str;
-extern const float real_3f800000;
 
 class AITimeStamp
 {
@@ -430,12 +429,12 @@ float CombatBehaviorContextThrow::CalcThrowChance() const
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 	float fChance = CombatAIFormulas_CalcRangedThrowChance(spattacker);
 	float fTimeMult;
-	if (fLastThrowTimeStamp.fTime > real_ff7fffff)
+	if (fLastThrowTimeStamp.fTime > -FLT_MAX)
 		fTimeMult = MapRangeClamped(AITimer_fTimer - fLastThrowTimeStamp.fTime, fCombatRangedThrowChanceMultTimeMin_uValue_str, fCombatRangedThrowChanceMultTimeMax_uValue_str, fCombatRangedThrowChanceMultMin_uValue_str, fCombatRangedThrowChanceMultMax_uValue_str);
 	else
 		fTimeMult = fCombatRangedThrowChanceMultInitial_uValue_str;
 	fTimeMult *= fChance;
-	float fAmmoMult = spattacker.pPointer->ShouldUseAmmo(Weapon) ? fCombatRangedThrowChanceMultLimited_uValue_str : real_3f800000;
+	float fAmmoMult = spattacker.pPointer->ShouldUseAmmo(Weapon) ? fCombatRangedThrowChanceMultLimited_uValue_str : 1.0f;
 	return fAmmoMult * fTimeMult;
 }
 }   // namespace ns_CombatBehaviorContextThrow_CalcThrowChance

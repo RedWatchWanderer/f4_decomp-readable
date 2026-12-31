@@ -155,7 +155,6 @@ uint32_t GetDurationMS(const BSXAudio2DataSrc* source)
 // @f4 0x141af5e40  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:790
 namespace ns_BSXAudio2DataSrc_GetDecayMS {
 extern "C" unsigned int BSXAudio2DataSrc_GetTotalSamples(void*);
-extern const float real_447a0000;
 
 struct BSXAudio2DataSrc
 {
@@ -227,7 +226,7 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
         {
             float f = (float)(unsigned __int64)(unsigned int)self->f24;
             float t = (float)(unsigned __int64)(unsigned int)total;
-            float k = real_447a0000 / f;
+            float k = 1000.0f / f;
             result = (unsigned int)(k * t) + 1;
         }
         else

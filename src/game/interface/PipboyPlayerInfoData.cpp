@@ -4098,12 +4098,11 @@ void init_PipboyPlayerInfoData_ValueKeySC()
 // @f4 0x142a929a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyPlayerInfoData {
 extern float DEG_1_PipboyPlayerInfoData;
-extern float real_41700000;
 extern float DEG_15_PipboyPlayerInfoData;
 
 void init_DEG_15_PipboyPlayerInfoData()
 {
-	DEG_15_PipboyPlayerInfoData = real_41700000 * DEG_1_PipboyPlayerInfoData;
+	DEG_15_PipboyPlayerInfoData = 15.0f * DEG_1_PipboyPlayerInfoData;
 }
 }   // namespace ns_init_DEG_15_PipboyPlayerInfoData
 

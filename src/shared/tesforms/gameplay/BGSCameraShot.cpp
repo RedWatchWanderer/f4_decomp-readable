@@ -2342,12 +2342,11 @@ void init_CamShotContext() {
 // @f4 0x1429cf750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSCameraShot {
 extern float DEG_1_BGSCameraShot;
-extern float real_41700000;
 extern float DEG_15_BGSCameraShot;
 
 void init_DEG_15_BGSCameraShot()
 {
-	DEG_15_BGSCameraShot = real_41700000 * DEG_1_BGSCameraShot;
+	DEG_15_BGSCameraShot = 15.0f * DEG_1_BGSCameraShot;
 }
 }   // namespace ns_init_DEG_15_BGSCameraShot
 

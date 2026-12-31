@@ -727,8 +727,6 @@ struct BSDynamicTriShape {
     void UpdateDynamicLandPositionsNormalsColors(NiPoint3* apPositions, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, bool abComputeBound);
 };
 
-extern float real_3f800000;
-extern float real_bf800000;
 
 unsigned short* DirectX_PackedVector_XMConvertFloatToHalfStream(unsigned short*, unsigned __int64, const float*, unsigned __int64, unsigned __int64);
 void BSGraphics_Utility_ConvertFloatToHalfStream(unsigned short*, unsigned int, float*, unsigned int, unsigned int, unsigned short*);
@@ -754,8 +752,8 @@ void BSDynamicTriShape::UpdateDynamicLandPositionsNormalsColors(NiPoint3* apPosi
         DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)(pdata + 2), posOff, (const float*)apPositions + 1, 12, VertexCount);
         DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)(pdata + 4), posOff, (const float*)apPositions + 2, 12, VertexCount);
     }
-    float hi = real_3f800000;
-    float lo = real_bf800000;
+    float hi = 1.0f;
+    float lo = -1.0f;
     if (apNormals) {
         unsigned int off = AttrOffset(uiVertexDesc, 3);
         float* in = (float*)apNormals;

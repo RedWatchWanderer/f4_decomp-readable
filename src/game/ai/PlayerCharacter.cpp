@@ -2130,7 +2130,6 @@ struct Target {
 
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
-extern float real_3d2aaaab;
 extern uint8_t bSleepInterruptedS;
 extern uint8_t bsleep;
 float Calendar_GetDaysPassedExact(void* p);
@@ -2140,7 +2139,7 @@ void TESObjectREFR_Events_SendWaitStartEvent(float a, float b);
 extern "C" void PlayerCharacter_Wait(Target* owner, int aiHours)
 {
     float f = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
-    TESObjectREFR_Events_SendWaitStartEvent(f, (float)aiHours * real_3d2aaaab + f);
+    TESObjectREFR_Events_SendWaitStartEvent(f, (float)aiHours * 0.041666668f + f);
 
     int t = aiHours * 3600;
     bSleepInterruptedS = 0;
@@ -10388,7 +10387,6 @@ void PlayerCharacter::ResetPlayerGreetFlag()
 }   // namespace ns_PlayerCharacter_ResetPlayerGreetFlag
 
 // @f4 0x140ea6990  game/ai/PlayerCharacter.cpp:7743
-extern float real_40a00000;
 
 void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
 {
@@ -10396,7 +10394,7 @@ void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
     if ((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 16) == 0) {
         return;
     }
-    const float value2 = real_40a00000;
+    const float value2 = 5.0f;
     const float value3 = *reinterpret_cast<const float*>(self + 0xb94);
     if (value2 >= value3) {
         return;
@@ -11441,12 +11439,11 @@ long long PlayerCharacter_CalculateClassCharGen(void* self)
 
 // @f4 0x140ead9d0  game/ai/PlayerCharacter.cpp:12173
 namespace ns_PlayerCharacter_ExpireAIControlTimer {
-extern "C" float real_4f800000;
 extern "C" float fAiControlTimer;
 
 void PlayerCharacter_ExpireAIControlTimer()
 {
-    float val = real_4f800000;
+    float val = 4.2949673e9f;
     fAiControlTimer = val;
 }
 }   // namespace ns_PlayerCharacter_ExpireAIControlTimer
@@ -13418,7 +13415,6 @@ public:
 };
 extern BSTEventSource<WeaponAttack::Event>& WeaponAttack_QEventSource();
 extern unsigned BSFixedString_QLength(const BSFixedString*);
-extern const float real_bf800000;
 extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
@@ -13434,7 +13430,7 @@ void PlayerCharacter::OnPlayerAction(DEFAULT_OBJECT aeAction, TESActionData* apA
     case kActionRightPowerAttack:
     case kActionDualPowerAttack:
         if (GetAttackState(BGSEquipIndex_DEFAULT) == 6)
-            BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(this, 0, 3, 27, false, real_bf800000);
+            BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(this, 0, 3, 27, false, -1.0f);
     case kActionLeftAttack:
     case kActionRightAttack:
         if (GetAttackState(BGSEquipIndex_DEFAULT) >= 1 && GetAttackState(BGSEquipIndex_DEFAULT) <= 2 &&
@@ -19103,7 +19099,6 @@ public:
 };
 
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
-extern const float real_bf800000;
 
 BSTEventSource<WeaponAttack::Event>* WeaponAttack_QEventSource();
 
@@ -19156,7 +19151,7 @@ void PlayerCharacter::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
         }
         CombatDialogueManager* mgr = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
         int arg4 = IsPowerAttacking() ? 26 : 25;
-        mgr->StartDialogue(this, 0, 3, arg4, false, real_bf800000);
+        mgr->StartDialogue(this, 0, 3, arg4, false, -1.0f);
         WeaponAttack::Event ev;
         ev.weapon = weap;
         WeaponAttack_QEventSource()->Notify(ev);
@@ -20507,10 +20502,9 @@ public:
   unsigned QSize() const { return this->size; }
 };
 
-extern float real_bf800000;
 class FindReplacementSlotFunctor {
 public:
-  FindReplacementSlotFunctor() : uiSlot(0xffffffff), fValue(real_bf800000) {}
+  FindReplacementSlotFunctor() : uiSlot(0xffffffff), fValue(-1.0f) {}
   unsigned uiSlot;
   float fValue;
 };
@@ -26382,7 +26376,6 @@ public:
     unsigned char eState;
 };
 
-extern const float real_3f800000;
 
 // src: PDB 1.10.155 (the nested enumeration State with its enumerators, the members and the default constructor)
 struct BGSAwakeSoundData
@@ -26394,7 +26387,7 @@ struct BGSAwakeSoundData
         ASD_STOPPED = 2,
         ASD_COUNT = 3
     };
-    BGSAwakeSoundData() : uiSoundFormID(0), fVolume(real_3f800000), eState(ASD_PLAYING) {}
+    BGSAwakeSoundData() : uiSoundFormID(0), fVolume(1.0f), eState(ASD_PLAYING) {}
     BSSoundHandle hSound;
     unsigned int uiSoundFormID;
     float fVolume;

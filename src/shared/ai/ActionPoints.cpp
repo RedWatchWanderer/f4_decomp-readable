@@ -371,12 +371,11 @@ bool ActionPoints_lambda_f4dc0614_helper_func_cdecl(ManagedObject* const& aHandl
 // @f4 0x142a54d10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActionPoints {
 extern float DEG_1_ActionPoints;
-extern float real_41700000;
 extern float DEG_15_ActionPoints;
 
 void init_DEG_15_ActionPoints()
 {
-	DEG_15_ActionPoints = real_41700000 * DEG_1_ActionPoints;
+	DEG_15_ActionPoints = 15.0f * DEG_1_ActionPoints;
 }
 }   // namespace ns_init_DEG_15_ActionPoints
 

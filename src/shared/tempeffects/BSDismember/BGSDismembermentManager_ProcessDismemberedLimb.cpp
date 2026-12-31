@@ -21,7 +21,6 @@ public:
 
 extern BSFixedString FixedStrings_strLimbNodeName;
 extern BSFixedString FixedStrings_strWeapon;
-extern float real_3f800000;
 extern float fCombatDismemberedHomeRunHeadLift_uValue_str;
 extern float fCombatDismemberedHomeRunHeadVelocity_uValue_str;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -61,7 +60,7 @@ public:
     NiPoint3 translate;
     float scale;
 
-    NiTransform() : scale(real_3f800000) {}
+    NiTransform() : scale(1.0f) {}
     void InvertNonUniform(NiTransform& out) const;
     NiTransform operator*(const NiTransform& rhs) const;
 };

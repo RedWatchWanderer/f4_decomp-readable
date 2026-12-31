@@ -2196,12 +2196,11 @@ void InitializeIMovementQueryTweenerFixedString()
 // @f4 0x142b3a0c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerArbiter {
 extern float DEG_1_MovementTweenerArbiter;
-extern float real_41700000;
 extern float DEG_15_MovementTweenerArbiter;
 
 void init_DEG_15_MovementTweenerArbiter()
 {
-	DEG_15_MovementTweenerArbiter = real_41700000 * DEG_1_MovementTweenerArbiter;
+	DEG_15_MovementTweenerArbiter = 15.0f * DEG_1_MovementTweenerArbiter;
 }
 }   // namespace ns_init_DEG_15_MovementTweenerArbiter
 

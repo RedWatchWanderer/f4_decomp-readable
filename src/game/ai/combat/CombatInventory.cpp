@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatInventory in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1550,7 +1551,6 @@ bool CombatInventory::CheckCanEquip(const BGSObjectInstance& arItem) const
 
 // @f4 0x14103ede0  game/ai/combat/CombatInventory.cpp:1203
 namespace ns_CombatInventory_CalculateDesiredEquipmentScore {
-extern float real_bf800000;
 extern float fCombatInventoryEquippedScoreBonus_uValue_str;
 
 struct CombatInventory
@@ -1574,7 +1574,7 @@ bool CombatInventory_IsItemEquipped_CombatInventoryItem(CombatInventory* object,
 
 float CombatInventory_CalculateDesiredEquipmentScore(CombatInventory* object, CombatInventoryItem* apItem)
 {
-    float fscore = real_bf800000;
+    float fscore = -1.0f;
     if (CombatInventory_IsItemValid(object, apItem)) {
         uint32_t mask = 1u << ((apItem->Flags >> 4) & 0xf);
         if ((mask & object->uiItemRestrictions) <= 0u) {
@@ -1593,7 +1593,6 @@ namespace ns_CombatInventory_CalculateCurrentEquipmentScore {
 struct ObjectA;
 struct ObjectB;
 
-extern float real_bf800000;
 extern float fCombatInventoryMinRangeUnequippedBonus_uValue_str;
 extern float fCombatInventoryMaxRangeEquippedBonus_uValue_str;
 extern float fCombatInventoryMaxRangeScoreMult_uValue_str;
@@ -1695,7 +1694,7 @@ bool CombatInventory_IsItemEquipped_CombatInventoryItem(ObjectA*,ObjectB*);
 
 float CombatInventory_CalculateCurrentEquipmentScore(const CombatInventory* target, CombatInventoryItem* apItem)
 {
-    float fscore = real_bf800000;
+    float fscore = -1.0f;
 
     if (!CombatInventory_IsItemValid((ObjectA*)target, (ObjectB*)apItem))
         goto done;
@@ -4132,7 +4131,6 @@ struct Owner {
     uint8_t list[8];            // 0x118
 };
 
-extern float real_7f7fffff;
 
 void* ExtraDataList_GetInstanceData(Object* object);
 float ExtraDataList_GetCurrentCharge(Object* object);
@@ -4157,7 +4155,7 @@ int Visitor::CombatInventory_lambda_50067714_operator_call(Item* arStack)
             if (!(fcharge > 0.0f))
                 goto add;
         } else {
-            fcharge = real_7f7fffff;
+            fcharge = FLT_MAX;
         }
         if (fcharge >= *threshold) {
 add:
@@ -11650,13 +11648,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventory()
 
 // @f4 0x142ab90e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatInventory {
-extern const float real_3f800000;
 extern float fHk2BSScaleSC_CombatInventory;
 extern float fBS2HkScaleSC_CombatInventory;
 
 void init_bhkConvert_fBS2HkScaleSC_CombatInventory(void)
 {
-	fBS2HkScaleSC_CombatInventory = real_3f800000 / fHk2BSScaleSC_CombatInventory;
+	fBS2HkScaleSC_CombatInventory = 1.0f / fHk2BSScaleSC_CombatInventory;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatInventory
 

@@ -248,7 +248,6 @@ struct PlayerCombatStrengthCapture
     float& fplayerCombatStrength;
 };
 
-extern float real_ff7fffff;
 extern float real_7f7fffff;
 extern float fCombatMusicNearCombatInnerRadius_uValue_str;
 extern float fCombatMusicNearCombatOuterRadius_uValue_str;
@@ -347,7 +346,7 @@ static float CalculatePlayerCombatStrength(CombatGroup* pGroup, bool bRequireDet
 bool CombatManager::ShouldPlayCombatMusic() const
 {
     bool bplayCombatMusic = false;
-    bool bmusicPlaying = real_ff7fffff != fCombatMusicStartedTimeStamp.fTimeStamp;
+    bool bmusicPlaying = -FLT_MAX != fCombatMusicStartedTimeStamp.fTimeStamp;
     float fnearbyThreatRatio = 0.0f;
     bool bPlayerDetected = false;
     for (unsigned int i = 0; i < CombatGroups.m_usSize; ++i)
@@ -415,7 +414,6 @@ bool CombatManager::ShouldPlayCombatMusic() const
 
 // @f4 0x141086db0  game/ai/combat/CombatManager.cpp:1428
 namespace ns_CombatManager_Revert {
-extern const float real_ff7fffff;   // -FLT_MAX (unset time stamp)
 
 
 class BGSMusicType {
@@ -741,7 +739,7 @@ public:
 
 // src: PC_PDB_2019 0x141086db0
 void CombatManager::Revert(BGSLoadGameBuffer*) {
-    if (fCombatMusicStartedTimeStamp != real_ff7fffff)
+    if (fCombatMusicStartedTimeStamp != -FLT_MAX)
         BSMusicEvent::ProcessEvent(BSMusicEvent(AsMusicType(BGSAudio_QBattleMusic()), BSMusicEvent::MUSIC_MESSAGE_STOP));
     fCombatMusicStartedTimeStamp = -3.402823466e+38f;
     CombatMusicStopTimer.Reset();
@@ -760,11 +758,10 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
 }   // namespace ns_CombatManager_Revert
 
 // @f4 0x141089e40  game/ai/combat/CombatManager.h:94
-extern float real_ff7fffff;
 
 uint8_t CombatManager_QCombatMusicStarted(uint64_t self)
 {
-    const float value1 = real_ff7fffff;
+    const float value1 = -FLT_MAX;
     const float value81 = *reinterpret_cast<const float*>(self + 0x40);
     if (!(value1 == value81)) {
         return 1;

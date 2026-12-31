@@ -115,7 +115,6 @@ unsigned int hclUpdateSomeVertexFramesOperator_spuElfsSupported(const hclUpdateS
 
 // @f4 0x141e2f950  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:763
 namespace ns_hclUpdateSomeVertexFramesOperator_spuSupported {
-extern const float real_3f8ccccd;
 struct hkBool { char m_bool; };
 
 template <typename T>
@@ -158,7 +157,7 @@ hkBool hclUpdateSomeVertexFramesOperator::spuSupported(const hclClothInstance*) 
         int sz = m_involvedVertexToNormalID.m_size
                + 2 * (m_involvedVertices.m_size + m_selectionVertexToInvolvedVertex.m_size + 4 * (m_numUniqueNormalIDs + 0x540))
                + 3 * m_involvedTriangles.m_size;
-        normalsSize = (int)((float)(m_triangleFlips.m_size + 2 * sz) * real_3f8ccccd);
+        normalsSize = (int)((float)(m_triangleFlips.m_size + 2 * sz) * 1.1f);
     }
     if (m_updateTangents.m_bool)
     {
@@ -166,7 +165,7 @@ hkBool hclUpdateSomeVertexFramesOperator::spuSupported(const hclClothInstance*) 
                       + m_selectionVertexToInvolvedVertex.m_size + m_involvedVertices.m_size) + 0x8400;
         if (m_updateBiTangents.m_bool)
             sz += 4 * m_biTangentFlip.m_size + 0x3800;
-        tangentsSize = (int)((float)sz * real_3f8ccccd);
+        tangentsSize = (int)((float)sz * 1.1f);
     }
     int total = normalsSize > tangentsSize ? normalsSize : tangentsSize;
     hkBool result;

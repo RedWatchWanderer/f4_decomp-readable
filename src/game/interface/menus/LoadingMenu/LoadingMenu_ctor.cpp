@@ -145,7 +145,6 @@ extern const char str_root1_FilterHolder_mc_Menu_mc[], str_LoadingMenu[];
 extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-extern const float real_3f800000, real_3fcccccd;
 extern bool LoadingMenu_bSetToSpinnerOnly_S, ImageSpaceEffectTemporalAA_HandleSceneChangeS, Main_bGameDataLoaded;
 extern const char* sLoadScreenLUT_uValue_str;
 extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
@@ -285,7 +284,7 @@ LoadingMenu::LoadingMenu(const UIMessage&)
     inputContext = 3;
     depthPriority = 14;
     if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, str_LoadingMenu, str_root1_FilterHolder_mc_Menu_mc, static_cast<Movie::ScaleModeType>(1), 0.0f)) {
-        if (fabsf(real_3fcccccd - float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight)) <= 0.0001f) {
+        if (fabsf(1.6f - float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight)) <= 0.0001f) {
             ScopedValue blackBackground;
             if (Scaleform_GFx_Value_ObjectInterface_GetMember(menuObj.pObjectInterface, menuObj.mValue.pData, "BlackRect_mc", &blackBackground, displayObject(menuObj))) {
                 blackBackground.setNumber("height", 800.0);
@@ -293,7 +292,7 @@ LoadingMenu::LoadingMenu(const UIMessage&)
             }
         }
         BSGFxObject_make_unique_ptr_Movie_22(filterHolder, *uiMovie, "root1.FilterHolder_mc");
-        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder, PLAYER_SET_COLOR, real_3f800000);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder, PLAYER_SET_COLOR, 1.0f);
         addShaderTarget(shaderFXObjects, filterHolder);
     }
     SendHUDMessage_PushHudMode(HUDMode_QLoading());

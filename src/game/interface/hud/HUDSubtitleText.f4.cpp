@@ -179,7 +179,6 @@ namespace ns_HUDSubtitleText_UpdateDisplayObject {
 extern SettingT<INISettingCollection> uMidSubtitleFontSize;
 extern SettingT<INISettingCollection> uMinSubtitleFontSize;
 extern SettingT<INISettingCollection> fMaxSubtitleWidth;
-extern const float real_3f000000; // Half of the width increase, applied to the text origin.
 extern const float real_42c80000; // Maximum width increase per pass.
 
 class BSFixedStringCS {
@@ -461,7 +460,7 @@ void HUDSubtitleText::UpdateDisplayObject() {
                 maxScroll = text.GetMemberInt("maxScrollV");
             }
             if (maxScroll > 1) {
-                const float centerShiftPerUnit = real_3f000000;
+                const float centerShiftPerUnit = 0.5f;
                 do {
                     const float maxWidth = fMaxSubtitleWidth.uValue.f;
                     if (width >= maxWidth) {

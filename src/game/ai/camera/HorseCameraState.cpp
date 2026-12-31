@@ -1131,12 +1131,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState()
 // @f4 0x142ac3e90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HorseCameraState {
 extern float DEG_1_HorseCameraState;
-extern float real_41700000;
 extern float DEG_15_HorseCameraState;
 
 void init_DEG_15_HorseCameraState()
 {
-	DEG_15_HorseCameraState = real_41700000 * DEG_1_HorseCameraState;
+	DEG_15_HorseCameraState = 15.0f * DEG_1_HorseCameraState;
 }
 }   // namespace ns_init_DEG_15_HorseCameraState
 

@@ -14,7 +14,6 @@
 // @f4 0x14123dfc0  game/ai/combat/CombatAIFormulas_Melee.cpp:68
 namespace ns_CombatAIFormulas_CalcMeleeAttackChance {
 extern float AITimer_fTimer;
-extern const float real_3f800000;
 
 class AITimeStamp {
 public:
@@ -90,7 +89,7 @@ static inline float GetCrippledMult(Actor *apActor) {
     if (uiCrippled)
       return fCombatAttackChanceCrippledSingleMult.uValue.f;
   }
-  return real_3f800000;
+  return 1.0f;
 }
 
 class CombatAIFormulas {
@@ -124,7 +123,7 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
     float flastAttackTime = lastAttack.GetAge();
     float fBonusTime = fCombatAttackChanceLastAttackBonusTime.uValue.f;
     flastAttackTime = flastAttackTime < fBonusTime ? flastAttackTime : fBonusTime;
-    fChance *= CombatAIFormulas_Interpolate_2(flastAttackTime, 0.0f, fBonusTime, real_3f800000, fCombatAttackChanceLastAttackBonus.uValue.f);
+    fChance *= CombatAIFormulas_Interpolate_2(flastAttackTime, 0.0f, fBonusTime, 1.0f, fCombatAttackChanceLastAttackBonus.uValue.f);
   }
   return fChance;
 }

@@ -513,7 +513,6 @@ bool IMovementState_CanStrafe(ValueOwner* self)
 
 // @f4 0x1424cbac0  bspathfinding/IMovementState.cpp:267
 namespace ns_IMovementState_RequestedMoving {
-extern const float real_40a00000;  // a float threshold
 
 struct IMovementState {
     virtual void Unused0();
@@ -528,13 +527,12 @@ struct IMovementState {
 // Answers whether the value the object reports (its virtual function at +0x28) reaches the threshold real_40a00000.
 bool IMovementState::RequestedMoving()
 {
-    return GetValue() >= real_40a00000;
+    return GetValue() >= 5.0f;
 }
 }   // namespace ns_IMovementState_RequestedMoving
 
 // @f4 0x1424cbae0  bspathfinding/IMovementState.cpp:273
 namespace ns_IMovementState_CurrentlyMoving {
-extern const float real_40a00000;  // a float threshold
 
 struct IMovementState {
     virtual void Unused0();
@@ -551,7 +549,7 @@ struct IMovementState {
 // Answers whether the value the object reports (its virtual function at +0x38) reaches the threshold real_40a00000.
 bool IMovementState::CurrentlyMoving()
 {
-    return GetValue() >= real_40a00000;
+    return GetValue() >= 5.0f;
 }
 }   // namespace ns_IMovementState_CurrentlyMoving
 
@@ -3059,12 +3057,11 @@ void MovementStateTransformOverride_DoIsHovering(MovementStateTransformOverride*
 // @f4 0x142b391c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_IMovementState {
 extern float DEG_1_IMovementState;
-extern float real_41700000;
 extern float DEG_15_IMovementState;
 
 void init_DEG_15_IMovementState()
 {
-	DEG_15_IMovementState = real_41700000 * DEG_1_IMovementState;
+	DEG_15_IMovementState = 15.0f * DEG_1_IMovementState;
 }
 }   // namespace ns_init_DEG_15_IMovementState
 

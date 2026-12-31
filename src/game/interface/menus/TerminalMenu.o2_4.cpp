@@ -62,8 +62,6 @@ namespace HackingGame
     void MoveSelection(DIRECTION_VAL aeDirection);
 }
 
-extern float real_3b2aaaab;
-extern float real_40000000;
 
 // src: PC_PDB_2019 0x140bcdb50 (MoveSelection and its parameter)
 void HackingGame::MoveSelection(DIRECTION_VAL aeDirection)
@@ -102,7 +100,7 @@ void HackingGame::MoveSelection(DIRECTION_VAL aeDirection)
         {
             if (uiCurIndex >= 0x180)
                 return;
-            if (static_cast<unsigned int>(uiCurIndex * real_3b2aaaab * real_40000000) >= 1)
+            if (static_cast<unsigned int>(uiCurIndex * 0.0026041667f * 2.0f) >= 1)
                 return;
             iDelta = 181;
         }
@@ -141,7 +139,7 @@ void HackingGame::MoveSelection(DIRECTION_VAL aeDirection)
         }
         else
         {
-            if (uiCurIndex < 0x180 && static_cast<unsigned int>(uiCurIndex * real_3b2aaaab * real_40000000) == 0)
+            if (uiCurIndex < 0x180 && static_cast<unsigned int>(uiCurIndex * 0.0026041667f * 2.0f) == 0)
                 return;
             iDelta = -181;
         }

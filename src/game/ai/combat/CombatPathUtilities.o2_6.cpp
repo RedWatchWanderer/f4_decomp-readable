@@ -1329,12 +1329,11 @@ void init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatPathUtilities()
 
 // @f4 0x142ac0bc0  bscore/bscoremath.h:47
 extern float DEG_1_CombatPathUtilities;
-extern float real_41700000;
 extern float DEG_15_CombatPathUtilities;
 
 void init_DEG_15_CombatPathUtilities()
 {
-	DEG_15_CombatPathUtilities = real_41700000 * DEG_1_CombatPathUtilities;
+	DEG_15_CombatPathUtilities = 15.0f * DEG_1_CombatPathUtilities;
 }
 
 // @f4 0x142ac0be0  bscore/bscoremath.h:44
@@ -1351,12 +1350,11 @@ void init_DEG_1_CombatPathUtilities()
 // @f4 0x142ac0c00  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatPathUtilities {
 extern float DEG_1_CombatPathUtilities;
-extern float real_43b40000;
 extern float DEG_360_CombatPathUtilities;
 
 void init_DEG_360_CombatPathUtilities()
 {
-	DEG_360_CombatPathUtilities = real_43b40000 * DEG_1_CombatPathUtilities;
+	DEG_360_CombatPathUtilities = 360.0f * DEG_1_CombatPathUtilities;
 }
 }   // namespace ns_init_DEG_360_CombatPathUtilities
 

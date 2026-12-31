@@ -97,7 +97,6 @@ class RuntimeTomeGenerator {
 };
 }
 extern const __m128 Umbra_RuntimeTomeGenerator_copyLeafPortals_data;
-extern const float real_477fff00;
 extern void MergeLinkedRectangles(RectList &links, int &head, int index, int tag, int layer, __m128i &low,
                                   __m128i &high);
 
@@ -138,7 +137,7 @@ void Umbra::RuntimeTomeGenerator::copyLeafPortals(int tile, int node, int depth,
         const float highZ = world.high[2], highY = world.high[1], highX = world.high[0];
         const float lowZ = world.low[2], lowY = world.low[1], lowX = world.low[0];
 
-        const float coordinateScale = real_477fff00;
+        const float coordinateScale = 65535.0f;
         do {
             const Portal *first = tiles[tileIndex].portals + ranges[cell].first;
             for (int j = 0; j < ranges[cell].count; ++j) {

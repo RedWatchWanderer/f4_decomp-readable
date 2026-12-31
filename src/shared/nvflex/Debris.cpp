@@ -3350,60 +3350,55 @@ void init_NVFlex_debrisTemplates()
 // @f4 0x1429bd420  shared/nvflex/defaults.h:22
 namespace ns_init_NVFlex_default_collisionDistance_Debris {
 extern float default_radius_Debris;
-extern float real_3f000000;
 extern float default_collisionDistance_Debris;
 
 void init_NVFlex_default_collisionDistance_Debris()
 {
-	default_collisionDistance_Debris = real_3f000000 * default_radius_Debris;
+	default_collisionDistance_Debris = 0.5f * default_radius_Debris;
 }
 }   // namespace ns_init_NVFlex_default_collisionDistance_Debris
 
 // @f4 0x1429bd440  shared/nvflex/defaults.h:37
 namespace ns_init_NVFlex_default_gravity_Debris {
 extern float fHk2BSScaleSC_Debris;
-extern float real_c11cf5c3;
 extern float default_gravity_Debris;
 
 void init_NVFlex_default_gravity_Debris()
 {
-	default_gravity_Debris = real_c11cf5c3 * fHk2BSScaleSC_Debris;
+	default_gravity_Debris = -9.81f * fHk2BSScaleSC_Debris;
 }
 }   // namespace ns_init_NVFlex_default_gravity_Debris
 
 // @f4 0x1429bd460  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_Debris {
 extern float fHk2BSScaleSC_Debris;
-extern float real_42480000;
 extern float default_maxSpeed_Debris;
 
 void init_NVFlex_default_maxSpeed_Debris()
 {
-	default_maxSpeed_Debris = real_42480000 * fHk2BSScaleSC_Debris;
+	default_maxSpeed_Debris = 50.0f * fHk2BSScaleSC_Debris;
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_Debris
 
 // @f4 0x1429bd480  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_Debris {
 extern float fHk2BSScaleSC_Debris;
-extern float real_3d4ccccd;
 extern float default_radius_Debris;
 
 void init_NVFlex_default_radius_Debris()
 {
-	default_radius_Debris = real_3d4ccccd * fHk2BSScaleSC_Debris;
+	default_radius_Debris = 0.05f * fHk2BSScaleSC_Debris;
 }
 }   // namespace ns_init_NVFlex_default_radius_Debris
 
 // @f4 0x1429bd4a0  shared/nvflex/defaults.h:32
 namespace ns_init_NVFlex_default_sleepThreshold_Debris {
 extern float default_radius_Debris;
-extern float real_3e99999a;
 extern float default_sleepThreshold_Debris;
 
 void init_NVFlex_default_sleepThreshold_Debris()
 {
-	default_sleepThreshold_Debris = real_3e99999a * default_radius_Debris;
+	default_sleepThreshold_Debris = 0.3f * default_radius_Debris;
 }
 }   // namespace ns_init_NVFlex_default_sleepThreshold_Debris
 

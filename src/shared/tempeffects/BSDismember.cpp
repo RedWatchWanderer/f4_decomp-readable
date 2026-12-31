@@ -1,6 +1,7 @@
 // Functions of shared/tempeffects/BSDismember in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -1189,7 +1190,6 @@ namespace ns_BGSDismembermentManager_FindValidOffset {
 class BGSDismembermentManager;
 class NiNode;
 // Shared float constant read at the start of the function.
-extern float real_7f7fffff;
 
 // Callee taking a context pointer, a parameter record and a value.
 void BSTArray_ForEach_lambda_49bfad98(void* context, void* record, uint64_t value);
@@ -1198,7 +1198,7 @@ void BSTArray_ForEach_lambda_49bfad98(void* context, void* record, uint64_t valu
 // and returns the flag the callee sets.
 bool BGSDismembermentManager_FindValidOffset(BGSDismembermentManager* unused, const NiNode* apBone, uint64_t arInput, void* arShapeArray, uint64_t aOffset)
 {
-    float flastdiff = real_7f7fffff;
+    float flastdiff = FLT_MAX;
     bool done = false;
 
     uint64_t args[5] = {
@@ -4651,7 +4651,6 @@ struct StackObj28
     void* m20;
 };
 
-extern float real_7f7fffff;
 extern "C" void* BSDismember_GetReferencePoseForBone_Actor(void*, void*, void*);
 extern "C" void* BSTArray_ForEach_lambda_49bfad98(void*, void*);
 
@@ -4662,7 +4661,7 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
     float tmp3;
     unsigned char tmp4;
     tmp.m0 = apArg1->m10;
-    tmp3 = real_7f7fffff;
+    tmp3 = FLT_MAX;
     tmp.m8 = &tmp2;
     void* value = apArg1->m18;
     tmp.m10 = apArg1->m20;
@@ -15057,12 +15056,11 @@ void init_BSDismembermentLimbExtraData_sTag()
 // @f4 0x1429bfcd0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSDismember {
 extern float DEG_1_BSDismember;
-extern float real_41700000;
 extern float DEG_15_BSDismember;
 
 void init_DEG_15_BSDismember()
 {
-	DEG_15_BSDismember = real_41700000 * DEG_1_BSDismember;
+	DEG_15_BSDismember = 15.0f * DEG_1_BSDismember;
 }
 }   // namespace ns_init_DEG_15_BSDismember
 
@@ -15080,12 +15078,11 @@ void init_DEG_1_BSDismember()
 // @f4 0x1429bfd10  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSDismember {
 extern float DEG_1_BSDismember;
-extern float real_42b40000;
 extern float DEG_90_BSDismember;
 
 void init_DEG_90_BSDismember()
 {
-	DEG_90_BSDismember = real_42b40000 * DEG_1_BSDismember;
+	DEG_90_BSDismember = 90.0f * DEG_1_BSDismember;
 }
 }   // namespace ns_init_DEG_90_BSDismember
 

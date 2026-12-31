@@ -32,20 +32,16 @@ const NiPoint3& Actor_GetLocationOnActor(const Actor* actor);
 
 extern uint64_t appTimer_uiLastTime;
 extern unsigned int uDirectionalHitIndicatorLifespan_uValue_str;
-extern const float real_3f000000;
-extern const float real_42c80000;
-extern const float real_3f800000;
-extern const float real_40800000;
 
 void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndicatorLambda* self, HitIndicatorData* arHit, ActorPtr* arspActor)
 {
     float ratio = (float)(appTimer_uiLastTime - arHit->uiTimestamp) / (float)uDirectionalHitIndicatorLifespan_uValue_str;
     float alpha;
-    if (!(ratio >= real_3f000000)) {
-        alpha = real_42c80000;
+    if (!(ratio >= 0.5f)) {
+        alpha = 100.0f;
     } else {
-        float t = ratio - real_3f000000;
-        alpha = (real_3f800000 - t * t * real_40800000) * real_42c80000;
+        float t = ratio - 0.5f;
+        alpha = (1.0f - t * t * 4.0f) * 100.0f;
     }
     arHit->fAlpha = alpha;
 

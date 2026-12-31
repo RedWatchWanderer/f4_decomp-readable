@@ -1,3 +1,4 @@
+#include <float.h>
 #include "BSTArray_inst.h"
 #include <new>
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
@@ -483,7 +484,6 @@ struct WorldVisitor {
 
 extern Obj BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, BSTSingletonSDMBase_pinstanceS_PlayerControls, BSTSingletonSDMBase_pinstanceS_PipboyManager, BSTSingletonSDMBase_pinstanceS_VATS, BSTSingletonSDMBase_pinstanceS_AnimationObjects, BSTSingletonSDMBase_pinstanceS_ConsoleLog, BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const char str_Workshop_Budget_Details[], str_References_Scrapped_u_Stored_u[], str_Draws_Before_u_After_u_From_Scrap_Store[], str_Triangles_Before_u_After_u_From_Scrap_St[];
-extern const float real_7f7fffff;
 extern U8 NiSwitchNode_ms_RTTI[];
 inline Obj magicTarget(Obj ref) {
 	return ref ? vcall<0x3e8, Obj>(ref) : 0;
@@ -1673,7 +1673,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		Obj node = arTask.pTaskDataA[1].pData;
 		U8 update = arTask.pTaskDataA[4].bData, upgrade = arTask.pTaskDataA[5].bData;
 		if (node) {
-			BGSModelMaterialSwap_Apply(node,arTask.pTaskDataA[2].pData,arTask.pTaskDataA[3].fData,real_7f7fffff,0);
+			BGSModelMaterialSwap_Apply(node,arTask.pTaskDataA[2].pData,arTask.pTaskDataA[3].fData,FLT_MAX,0);
 			if (update) vcall<0x168, void>(node,false);
 			if (upgrade) Main_ForceUpgradeTextures(node,false,false);
 			decNi(node);

@@ -268,7 +268,6 @@ public:
     T* m_pObject;
 };
 
-extern "C" float real_ff7fffff;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle* apHandle, NiPointer<Actor>* apOut);
 extern "C" void Actor_RequestStopHover(Actor* apActor);
@@ -358,7 +357,7 @@ public:
 // src: PC_PDB_2019 0x14114fe60
 void CombatBehaviorHover::Exit()
 {
-    if (real_ff7fffff >= m_kHoverTimer.fEndTime)
+    if (-FLT_MAX >= m_kHoverTimer.fEndTime)
         return;
 
     CombatController* pController = CombatBehaviorController_pCurrentThread->m_pContext->pCombatController;

@@ -377,12 +377,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand()
 // @f4 0x142a76b30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SortInventoryCommand {
 extern float DEG_1_SortInventoryCommand;
-extern float real_41700000;
 extern float DEG_15_SortInventoryCommand;
 
 void init_DEG_15_SortInventoryCommand()
 {
-	DEG_15_SortInventoryCommand = real_41700000 * DEG_1_SortInventoryCommand;
+	DEG_15_SortInventoryCommand = 15.0f * DEG_1_SortInventoryCommand;
 }
 }   // namespace ns_init_DEG_15_SortInventoryCommand
 

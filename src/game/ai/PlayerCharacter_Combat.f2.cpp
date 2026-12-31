@@ -76,7 +76,6 @@ struct DialogueData {
 };
 extern DialogueData *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern float fPlayerCoverGunBlockedDistance_uValue_str;
-extern float real_3f800000;
 extern float fPlayerDialogueGunDownAimConeAngle_uValue_str;
 extern float DEG_1_PlayerCharacter_Combat;
 extern const float fPlayerDialogueGunDownDistance_uValue_str;
@@ -382,7 +381,7 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
     vector.z *= range;
     location = CoverData.peekTimer >= 0.0f ? GetCoverPos(location.z)
         : location;
-    bool bblocked = !(CalculatePickHitFraction(location, vector, true) >= real_3f800000);
+    bool bblocked = !(CalculatePickHitFraction(location, vector, true) >= 1.0f);
     if (!bblocked && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active) {
         unsigned hRef = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->handle;
         SmartPtr spdialogueRef(&hRef);

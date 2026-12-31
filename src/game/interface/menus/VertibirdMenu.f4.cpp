@@ -130,7 +130,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -190,7 +189,7 @@ VertibirdMenu::VertibirdMenu(const UIMessage&)
     SetMenuHUDMode(HUDMode::QVertibirdMode());
     BSGFxObject::make_unique_ptr(filterHolder, menuObj);
     BSGFxShaderFXTarget& rfilterHolder = *filterHolder;
-    rfilterHolder.CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    rfilterHolder.CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(filterHolder.get());
     SetUpButtonBar(rfilterHolder, "ButtonHintBar_mc", kGameplayHUDColor);
 }

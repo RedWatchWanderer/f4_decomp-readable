@@ -494,8 +494,6 @@ public:
 };
 
 // .rdata floats with no name in the shared map, read through their placeholders
-extern float real_42800000;
-extern float real_3eaaaa9f;
 
 // The BSPathing singleton instance pointer (the shared map has no name for the read): BSTSingletonExplicit's
 // instance pointer, read here where the code asks the singleton for its services.
@@ -511,7 +509,7 @@ bool BuildFleePathNoNavMesh(const BSTSmartPointer<PathingRequestFlee, BSTSmartPo
 bool BuildFleePath(const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>& aspRequest,
                    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution)
 {
-    FindTriangleForLocationTraversableFilter filter(aspRequest->ActorAttributes.ucTraversalFlags, 0.0f, real_42800000);
+    FindTriangleForLocationTraversableFilter filter(aspRequest->ActorAttributes.ucTraversalFlags, 0.0f, 64.0f);
     if (!aspRequest->Start.Location.ResolveToClosestNavmeshAndTriangle(filter))
         return BuildFleePathNoNavMesh(aspRequest, aspSolution);
 
@@ -555,7 +553,7 @@ bool BuildFleePath(const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntr
     endLocation = endNode.pNavMesh->Vertices[triangle.Vertices[0]].Location;
     endLocation += endNode.pNavMesh->Vertices[triangle.Vertices[1]].Location;
     endLocation += endNode.pNavMesh->Vertices[triangle.Vertices[2]].Location;
-    endLocation *= real_3eaaaa9f;
+    endLocation *= 0.333333f;
 
     BSPathingLocation goalLoc(endLocation, endNode.pNavMesh->QNavmeshInfo());
     BSNavmeshEdgeLocation edgeLoc;

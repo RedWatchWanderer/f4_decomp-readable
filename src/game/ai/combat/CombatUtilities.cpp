@@ -3970,7 +3970,6 @@ struct __declspec(align(16)) NiPoint3A
 };
 
 // The squared horizontal speed below which an actor counts as standing still.
-extern const float real_322bcc76;
 
 // src: PC_PDB_2019 (Actor; only the parts used here)
 class Actor
@@ -4168,7 +4167,7 @@ bool CombatUtilities::IsActorMovingToward(Actor* apActor, const NiPoint3& arLoca
     if (apActor) {
         NiPoint3A velocity;
         apActor->GetLinearVelocity(velocity);
-        if (velocity.y * velocity.y + velocity.x * velocity.x > real_322bcc76) {
+        if (velocity.y * velocity.y + velocity.x * velocity.x > 9.999999e-9f) {
             NiPoint3A locationVec(arLocation.x - apActor->kLocation.x, arLocation.y - apActor->kLocation.y, 0.0f);
             velocity.z = 0.0f;
             if (velocity.Dot(locationVec) > 0.0f)
@@ -5174,7 +5173,7 @@ public:
 float CombatUtilities::CalculateDesiredAttackRange(Actor* apAttacker, TESObjectREFR* apTarget)
 {
     float frange = 0.0f;
-    frange = real_7f7fffff;
+    frange = FLT_MAX;
     if (apAttacker->QCombatController())
         return apAttacker->QCombatController()->QInventory()->QOptimalMaxRange();
     {
@@ -5279,18 +5278,16 @@ float fmodf_2(float x, float y);   // fmodf
 
 extern float DEG_45_CombatUtilities;     // bucket width
 extern float DEG_360_CombatUtilities;     // period
-extern float real_3f000000;     // half
-extern float real_3f800000;     // one
 
 int CombatUtilities_GetCombatDirection(float afDirection)
 {
-    float a = fmodf_2(afDirection + real_3f000000 * DEG_45_CombatUtilities, DEG_360_CombatUtilities);
+    float a = fmodf_2(afDirection + 0.5f * DEG_45_CombatUtilities, DEG_360_CombatUtilities);
     if (!(a >= 0.0f))
         a += DEG_360_CombatUtilities;
     float scaled = a / DEG_45_CombatUtilities;
     float whole = (float)(int)scaled;
     if (!(scaled - whole >= 0.0f))
-        whole -= real_3f800000;
+        whole -= 1.0f;
     return (int)whole;
 }
 }   // namespace ns_CombatUtilities_GetCombatDirection
@@ -5459,7 +5456,6 @@ Actor* GetControllingActor(Actor* apActor)
 namespace ns_CombatNavmeshUtilities_CalculateStraightPathDistanceSquared {
 uint64_t CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
 
-extern float real_7f7fffff;
 
 float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocation* arStartLocation, uint64_t arEndLocation, BSPathingLocation* arIntersection)
 {
@@ -5471,14 +5467,13 @@ float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocat
         const float value5 = arIntersection->Location.x;
         return (((value3 - value4) * (value3 - value4)) + ((value2 - value5) * (value2 - value5)));
     }
-    const float value2 = real_7f7fffff;
+    const float value2 = FLT_MAX;
     return value2;
 }
 }   // namespace ns_CombatNavmeshUtilities_CalculateStraightPathDistanceSquared
 
 // @f4 0x1410b9710  game/ai/combat/CombatUtilities.cpp:2470
 namespace ns_CombatUtilities_lambda_5d91e673_operator_call {
-extern float real_bf800000;
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Sphere;
 extern float NiPoint3_ZERO;
@@ -5543,7 +5538,7 @@ struct AvoidLambda {
 
 int AvoidLambda::CombatUtilities_lambda_5d91e673_operator_call(const AvoidNode& arAvoidNode) const
     {
-        float fintersectionMult = real_bf800000;
+        float fintersectionMult = -1.0f;
         if (arAvoidNode.flags & 1) {
             ShapeSetup f;
             f.flags.a = 0;
@@ -5993,7 +5988,6 @@ bool CombatUtilities_IsOffensiveItem(const BGSObjectInstance& arItem);
 // CombatUtilities::CalculateItemRanges
 void CombatUtilities_CalculateItemRanges(Actor* apActor, const BGSObjectInstance& arItem, LocalCombatRange& arRange, TESForm* apAmmo);
 
-extern float real_7f7fffff;
 
 // Captures of the lambda, both by reference.
 struct Lambda
@@ -6017,7 +6011,7 @@ int Lambda::CombatUtilities_lambda_e3ac6f6d_operator_call(const BGSObjectInstanc
     if (CombatUtilities_IsOffensiveItem(arEquippedItem)) {
         fitemRange = GetMaxItemRange(*ppActor, arEquippedItem);
     } else {
-        fitemRange = real_7f7fffff;
+        fitemRange = FLT_MAX;
     }
     float* pfMin = pfMinRange;
     *pfMin = !(*pfMin >= fitemRange) ? *pfMin : fitemRange;
@@ -10526,14 +10520,13 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatUtilities()
 
 // @f4 0x142abb550  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatUtilities {
-extern const float real_3f800000;
 extern const float fHk2BSScaleSC_CombatUtilities;
 extern float fBS2HkScaleSC_CombatUtilities;
 
 // Static initializer: stores the ratio of two constants in a global float.
 void init_bhkConvert_fBS2HkScaleSC_CombatUtilities()
 {
-    fBS2HkScaleSC_CombatUtilities = real_3f800000 / fHk2BSScaleSC_CombatUtilities;
+    fBS2HkScaleSC_CombatUtilities = 1.0f / fHk2BSScaleSC_CombatUtilities;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatUtilities
 

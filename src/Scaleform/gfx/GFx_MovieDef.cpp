@@ -16137,12 +16137,11 @@ struct MovieDefImpl
     BindTaskData* outer;
 };
 
-extern float real_3d4ccccd;
 
 float Scaleform_GFx_MovieDefImpl_GetHeight(MovieDefImpl* root)
 {
     LoadTaskData* inner = root->outer->middle->inner;
-    return ceilf((inner->high - inner->low) * real_3d4ccccd);
+    return ceilf((inner->high - inner->low) * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetHeight
 
@@ -17586,7 +17585,6 @@ void Scaleform_GFx_MovieDefImpl_GetVersion(MovieDefImpl* outer)
 
 // @f4 0x1421fb980  Scaleform/gfx/GFx_MovieDef.h:855
 namespace ns_Scaleform_GFx_MovieDataDef_GetWidth {
-extern float real_3d4ccccd;
 
 struct LoadTaskData
 {
@@ -17606,7 +17604,7 @@ struct MovieDataDef
 float MovieDataDef::GetWidth()
 {
     LoadTaskData* inner = pData;
-    return ceilf((inner->Header_FrameRect_x2 - inner->Header_FrameRect_x1) * real_3d4ccccd);
+    return ceilf((inner->Header_FrameRect_x2 - inner->Header_FrameRect_x1) * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetWidth
 
@@ -17638,13 +17636,12 @@ struct MovieDefImpl
     BindTaskData* pBindData;
 };
 
-extern float real_3d4ccccd;
 
 float Scaleform_GFx_MovieDefImpl_GetWidth(MovieDefImpl* outer)
 {
     LoadTaskData* inner = outer->pBindData->pDataDef->pData;
     float span = inner->Header_FrameRect_x2 - inner->Header_FrameRect_x1;
-    return ceilf(span * real_3d4ccccd);
+    return ceilf(span * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetWidth
 

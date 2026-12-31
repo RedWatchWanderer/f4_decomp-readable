@@ -11976,12 +11976,11 @@ void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType()
 // @f4 0x142a72dc0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatMathUtilities {
 extern float DEG_1_CombatMathUtilities;
-extern float real_41700000;
 extern float DEG_15_CombatMathUtilities;
 
 void init_DEG_15_CombatMathUtilities()
 {
-	DEG_15_CombatMathUtilities = real_41700000 * DEG_1_CombatMathUtilities;
+	DEG_15_CombatMathUtilities = 15.0f * DEG_1_CombatMathUtilities;
 }
 }   // namespace ns_init_DEG_15_CombatMathUtilities
 
@@ -11999,12 +11998,11 @@ void init_DEG_1_CombatMathUtilities()
 // @f4 0x142a72e00  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatMathUtilities {
 extern float DEG_1_CombatMathUtilities;
-extern float real_43b40000;
 extern float DEG_360_CombatMathUtilities;
 
 void init_DEG_360_CombatMathUtilities()
 {
-	DEG_360_CombatMathUtilities = real_43b40000 * DEG_1_CombatMathUtilities;
+	DEG_360_CombatMathUtilities = 360.0f * DEG_1_CombatMathUtilities;
 }
 }   // namespace ns_init_DEG_360_CombatMathUtilities
 

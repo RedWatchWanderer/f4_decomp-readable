@@ -962,7 +962,6 @@ extern "C" float Actor_GetActorValuePercentage(Target_141059e00* target, void* f
 extern "C" Player_141059e00* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" bool CombatUtilities_IsActorUsingMelee(Target_141059e00* target);
 
-extern "C" float real_3e4ccccd;
 
 float GetEffectScoreDamageStaminaMagicka(CombatMagicItemData* apMagicItem, void* apEffect, CombatMagicEffectData* apEffectData)
 {
@@ -975,7 +974,7 @@ float GetEffectScoreDamageStaminaMagicka(CombatMagicItemData* apMagicItem, void*
         Target_141059e00* target = apMagicItem->spTarget;
         if (target)
         {
-            if (!pinfo || Actor_GetActorValuePercentage(target, pinfo) > real_3e4ccccd)
+            if (!pinfo || Actor_GetActorValuePercentage(target, pinfo) > 0.2f)
             {
                 if (BSTSingletonImplicit_ActorValue_QInstance()->unk08->id != apEffectData->id &&
                     BSTSingletonImplicit_ActorValue_QInstance()->unk240->id != apEffectData->id)

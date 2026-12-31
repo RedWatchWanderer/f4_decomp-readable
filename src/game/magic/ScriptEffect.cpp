@@ -1008,12 +1008,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScriptEffect()
 // @f4 0x142a98130  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ScriptEffect {
 extern float DEG_1_ScriptEffect;
-extern float real_41700000;
 extern float DEG_15_ScriptEffect;
 
 void init_DEG_15_ScriptEffect()
 {
-	DEG_15_ScriptEffect = real_41700000 * DEG_1_ScriptEffect;
+	DEG_15_ScriptEffect = 15.0f * DEG_1_ScriptEffect;
 }
 }   // namespace ns_init_DEG_15_ScriptEffect
 

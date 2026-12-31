@@ -6388,12 +6388,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCamera()
 // @f4 0x142ac45f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PlayerCamera {
 extern float DEG_1_PlayerCamera;
-extern float real_41700000;
 extern float DEG_15_PlayerCamera;
 
 void init_DEG_15_PlayerCamera()
 {
-	DEG_15_PlayerCamera = real_41700000 * DEG_1_PlayerCamera;
+	DEG_15_PlayerCamera = 15.0f * DEG_1_PlayerCamera;
 }
 }   // namespace ns_init_DEG_15_PlayerCamera
 

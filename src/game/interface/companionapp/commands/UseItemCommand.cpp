@@ -626,12 +626,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UseItemComma
 
 // @f4 0x142a77140  bscore/bscoremath.h:47
 extern float DEG_1_UseItemCommand;
-extern float real_41700000;
 extern float DEG_15_UseItemCommand;
 
 void init_DEG_15_UseItemCommand()
 {
-	DEG_15_UseItemCommand = real_41700000 * DEG_1_UseItemCommand;
+	DEG_15_UseItemCommand = 15.0f * DEG_1_UseItemCommand;
 }
 
 // @f4 0x142a77160  bscore/bscoremath.h:44

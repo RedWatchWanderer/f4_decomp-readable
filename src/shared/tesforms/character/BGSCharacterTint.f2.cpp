@@ -133,8 +133,6 @@ extern void BGSCharacterTint_Entries_Add(void *self, BGSCharacterTint::Entry *ap
                           const BGSCharacterTint::Template::Groups *apSortTemplate);
 extern void BGSCharacterTint_Entries_RemoveAt(void *self, unsigned auiIndex);
 
-extern const float real_3f800000;
-extern const float real_42c80000;
 
 using namespace BGSCharacterTint;
 
@@ -168,9 +166,9 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
 
   if (!bIsDefault) {
     pEntry->value = (uint8_t)(((pTemplateEntry->flags & 1) > 0
-                                   ? (afValue > 0.0f ? real_3f800000 : 0.0f)
+                                   ? (afValue > 0.0f ? 1.0f : 0.0f)
                                    : afValue) *
-                              real_42c80000);
+                              100.0f);
     if (pPalette) {
       pEntry->color = auiColor;
       pEntry->colorIndex = 0xFFFF;

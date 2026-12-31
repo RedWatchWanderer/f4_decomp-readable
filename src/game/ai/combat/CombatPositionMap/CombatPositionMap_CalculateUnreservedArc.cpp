@@ -235,7 +235,7 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
   float fOuterDistance = position.Radius() + afDistance;
   float fRadiusAngle = position.Radius() * fInvDistance + fCombatPositionAngleBuffer.Float() * DEG_1_CombatPositionMap;
   float fWidthAngle =
-      Actor_GetWidth(apActor) * real_3f000000 * fInvDistance + fCombatPositionAngleBuffer.Float() * DEG_1_CombatPositionMap;
+      Actor_GetWidth(apActor) * 0.5f * fInvDistance + fCombatPositionAngleBuffer.Float() * DEG_1_CombatPositionMap;
   BSAutoReadLock lock(Lock);
   PositionIterator it = Map.begin();
   Actor *pActor = apActor;

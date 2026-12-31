@@ -199,7 +199,6 @@ namespace Scaleform
 using namespace Scaleform;
 
 // Twips per pixel (20.0f).
-extern const float real_41a00000;
 
 // src: PC_PDB_2019 0x14230abd0 (Scaleform/GFx/GFx_FontResource.cpp)
 // The glyph's bounds: from the advance table when present (in twips), else from its shape.
@@ -213,7 +212,7 @@ Render::Rect<float>& GFx::FontData::GetGlyphBounds(unsigned glyphIndex, Render::
     }
     else if (glyphIndex < AdvanceTableSize)
     {
-        const float fTwips = real_41a00000;
+        const float fTwips = 20.0f;
         const AdvanceEntry& e = pAdvanceTable[glyphIndex];
         float w = float(e.Width) / fTwips;
         if (w == 0)

@@ -343,9 +343,6 @@ int64_t FadeMessageInterface::FadeMessageInterface_GetAttenuationAt(uint64_t aui
 }
 
 // @f4 0x141aeaa10  bsaudio/BSGameSound.h:375
-extern float real_40000000;
-extern float real_3dcccccd;
-extern float real_42c80000;
 void BSGameSound_CalcInitialFrequency(void* self);
 
 struct Obj {
@@ -358,8 +355,8 @@ struct Obj {
 };
 void Obj::BSGameSound_SetFrequency(float afNewFrequency)
 {
-    float scale = real_42c80000;
-    float flimitedFreq = afNewFrequency > real_40000000 ? real_40000000 : (afNewFrequency < real_3dcccccd ? real_3dcccccd : afNewFrequency);
+    float scale = 100.0f;
+    float flimitedFreq = afNewFrequency > 2.0f ? 2.0f : (afNewFrequency < 0.1f ? 0.1f : afNewFrequency);
     value = (uint8_t)(int64_t)(flimitedFreq * scale);
     if (IsBit7()) {
         BSGameSound_CalcInitialFrequency(this);

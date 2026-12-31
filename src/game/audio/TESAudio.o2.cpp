@@ -2425,12 +2425,11 @@ void init_CurrentRegionSounds()
 // @f4 0x142a997d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESAudio {
 extern float DEG_1_TESAudio;
-extern float real_41700000;
 extern float DEG_15_TESAudio;
 
 void init_DEG_15_TESAudio()
 {
-	DEG_15_TESAudio = real_41700000 * DEG_1_TESAudio;
+	DEG_15_TESAudio = 15.0f * DEG_1_TESAudio;
 }
 }   // namespace ns_init_DEG_15_TESAudio
 
@@ -2915,12 +2914,11 @@ void InitINISetting_fRegionLoopFadeOutTime_Audio()
 
 // @f4 0x142a9a410  game/audio/TESAudio.cpp:67
 extern float fSecondsPerMillisecondC_TESAudio;
-extern float real_43fa0000;
 extern float fRegionUpdateTimeSecC;
 
 void init_fRegionUpdateTimeSecC()
 {
-	fRegionUpdateTimeSecC = real_43fa0000 * fSecondsPerMillisecondC_TESAudio;
+	fRegionUpdateTimeSecC = 500.0f * fSecondsPerMillisecondC_TESAudio;
 }
 
 // @f4 0x142a9a4a0  bspathfinding/MovementDefines.h:205

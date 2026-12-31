@@ -550,12 +550,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect()
 
 // @f4 0x142a94b90  bscore/bscoremath.h:47
 extern float DEG_1_CommandEffect;
-extern float real_41700000;
 extern float DEG_15_CommandEffect;
 
 void init_DEG_15_CommandEffect()
 {
-	DEG_15_CommandEffect = real_41700000 * DEG_1_CommandEffect;
+	DEG_15_CommandEffect = 15.0f * DEG_1_CommandEffect;
 }
 
 // @f4 0x142a94bb0  bscore/bscoremath.h:44

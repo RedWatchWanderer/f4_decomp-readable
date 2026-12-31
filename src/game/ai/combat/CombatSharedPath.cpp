@@ -701,12 +701,11 @@ void init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatSharedPath()
 // @f4 0x142a73140  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatSharedPath {
 extern float DEG_1_CombatSharedPath;
-extern float real_41700000;
 extern float DEG_15_CombatSharedPath;
 
 void init_DEG_15_CombatSharedPath()
 {
-	DEG_15_CombatSharedPath = real_41700000 * DEG_1_CombatSharedPath;
+	DEG_15_CombatSharedPath = 15.0f * DEG_1_CombatSharedPath;
 }
 }   // namespace ns_init_DEG_15_CombatSharedPath
 

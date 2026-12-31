@@ -109,7 +109,6 @@ struct StoredPosition
     void* unk00;
     Vector3 position;
 };
-extern float real_3f800000;
 float NiSqrDistance_Compute_NiPoint3_NiTrigon(const Vector3*, const FloatMatrix3*, void*, void*);
 struct CollisionGeometry
 {
@@ -131,7 +130,7 @@ float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const 
     adjustedBasis.m01 = scaledTranslation.y + adjustedBasis.m01;
     adjustedBasis.m02 = scaledTranslation.z + adjustedBasis.m02;
     return (float)(NiSqrDistance_Compute_NiPoint3_NiTrigon(&offsetPoint, &adjustedBasis, &param64, &param68) * scaling -
-                   real_3f800000);
+                   1.0f);
 }
 
 // @f4 0x141c029e0  gamebryo/corelibs/nicollision/NiSphereTriIntersector.cpp:52

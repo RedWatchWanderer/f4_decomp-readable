@@ -27,7 +27,6 @@ extern const hkQuadFloat32 coeff3_hkbUtils;
 extern const hkQuadFloat32 coeff2_hkbUtils;
 extern const hkQuadFloat32 coeff1_hkbUtils;
 extern const hkQuadFloat32 coeff0_hkbUtils;
-extern float real_40490fdb;
 
 // HELD DEVICES: QX wrapper derived from hkQuaternionf (static_cast) so the ported setMul runs as a member; q1Real taken from q1Imag instead of q1.getRealPart()
 struct QX : public hkQuaternionf
@@ -95,7 +94,7 @@ void hkbUtils::alignLocalAxis(const hkQuaternionf& a, const hkQuaternionf& b, co
 		bAligned = b;
 		return;
 	}
-	if (angle >= real_40490fdb - minAngle)
+	if (angle >= 3.1415927f - minAngle)
 	{
 		bAligned = a;
 		return;

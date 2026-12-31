@@ -81,7 +81,6 @@ public:
     static void Stop(TESImageSpaceModifier*);  // 0x140396c50
 };
 
-extern float real_3f800000;
 
 class UIBlurManager {
 public:
@@ -100,7 +99,7 @@ BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEv
     switch (arEvent.eEventType) {
     case BlurEvent::kStart:
         if (uiBlurCount == 0)
-            ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, real_3f800000, nullptr);
+            ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, 1.0f, nullptr);
         ++uiBlurCount;
         break;
     case BlurEvent::kStop:
@@ -150,7 +149,6 @@ void UIBlurManager::EndSaveGame() const
 
 // @f4 0x1412b8430  game/interface/UIBlurManager.cpp:60
 namespace ns_UIBlurManager_IncrementBlurCount {
-extern float real_3f800000;
 
 void ImageSpaceModifierInstanceForm_Trigger(void* target, float a, bool b);
 
@@ -169,7 +167,7 @@ void UIBlurManager::IncrementBlurCount()
 {
     if (uiBlurCount == 0)
     {
-        ImageSpaceModifierInstanceForm_Trigger(pBlurEffect, real_3f800000, false);
+        ImageSpaceModifierInstanceForm_Trigger(pBlurEffect, 1.0f, false);
     }
     uiBlurCount++;
 }

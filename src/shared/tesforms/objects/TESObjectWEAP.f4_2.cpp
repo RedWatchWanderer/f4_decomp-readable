@@ -129,7 +129,6 @@ public:
 
 enum DEFAULT_OBJECT { DEFAULT_OBJECT_0 };
 
-extern const float real_bf800000;
 
 namespace WeaponUtils
 {
@@ -141,7 +140,7 @@ namespace WeaponUtils
 float WeaponUtils::CalculateWeaponAnimationTime(TESNPC& arNPC, TESObjectREFR* apActor, const TESObjectWEAP& arWeapon, BGSKeywordForm* apWeaponKeywords,
                                                 DEFAULT_OBJECT aeAction, const char* apQueryReasonForWarning, const BSFixedString& arEventName)
 {
-    float factionAnimTime = real_bf800000;
+    float factionAnimTime = -1.0f;
     TESRace* prace = arNPC.pRace;
     if (prace) {
         if (!arWeapon.IsMelee()) {

@@ -3049,12 +3049,11 @@ void RegisterType_ShaderReferenceEffect()
 // @f4 0x142a98370  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ShaderReferenceEffect {
 extern float DEG_1_ShaderReferenceEffect;
-extern float real_41700000;
 extern float DEG_15_ShaderReferenceEffect;
 
 void init_DEG_15_ShaderReferenceEffect()
 {
-	DEG_15_ShaderReferenceEffect = real_41700000 * DEG_1_ShaderReferenceEffect;
+	DEG_15_ShaderReferenceEffect = 15.0f * DEG_1_ShaderReferenceEffect;
 }
 }   // namespace ns_init_DEG_15_ShaderReferenceEffect
 

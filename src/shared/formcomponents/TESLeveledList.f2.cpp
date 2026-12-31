@@ -64,7 +64,6 @@ public:
 		const char* apOverrideName);
 };
 
-extern float real_3f800000;
 
 void TESLeveledList::CalculateCurrentFormListForRef(
 	TESObjectREFR* apRef,
@@ -74,7 +73,7 @@ void TESLeveledList::CalculateCurrentFormListForRef(
 	if (!apRef)
 		return;
 
-	float flevmult = real_3f800000;
+	float flevmult = 1.0f;
 	LeveledListAllBelowForce eallbelowforce = kLeveledListAllBelowForce_None;
 	if (!abLegendary)
 		apRef->spExtraList->GetLevCreaMultiplier(flevmult, eallbelowforce);

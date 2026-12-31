@@ -3039,12 +3039,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream(void) {
 // @f4 0x1429d9490  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HavokStream {
 extern float DEG_1_HavokStream;
-extern float real_41700000;
 extern float DEG_15_HavokStream;
 
 void init_DEG_15_HavokStream()
 {
-	DEG_15_HavokStream = real_41700000 * DEG_1_HavokStream;
+	DEG_15_HavokStream = 15.0f * DEG_1_HavokStream;
 }
 }   // namespace ns_init_DEG_15_HavokStream
 

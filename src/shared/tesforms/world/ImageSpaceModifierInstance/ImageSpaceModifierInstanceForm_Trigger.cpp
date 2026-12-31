@@ -33,7 +33,6 @@ public:
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;     // TESDataHandler singleton
-extern const float real_3f800000;         // 1.0f
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceModifierInstanceForm {
@@ -56,5 +55,5 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(const BS
             break;
         }
     }
-    return Trigger(pIMod, real_3f800000, nullptr);
+    return Trigger(pIMod, 1.0f, nullptr);
 }

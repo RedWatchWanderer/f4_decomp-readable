@@ -1678,8 +1678,6 @@ namespace ns_hkcdConvexPenetrationUtil_tryToExpandPolytope {
 #define g_vectorfConstants g_vectorfConstants_2
 
 
-extern const float real_33d6bf95;
-extern const float real_7f7fffee;
 class hkcdWingedEdge {
 public:
   struct Vertex;
@@ -1738,12 +1736,12 @@ protected:
     delta.setSub(pointOfView, nearestTriangle->m_edge[0].m_vertex->m_position);
     float d = delta.dot<3>(nearestTriangle->m_normal).getReal();
     Triangle::TriangleState state = Triangle::Visible;
-    if (d > real_33d6bf95) {
-      if (!(d >= real_7f7fffee))
+    if (d > 1.0e-7f) {
+      if (!(d >= 3.40282e+38f))
         m_previousMinimumDistance = d;
     } else {
-      if (d + real_33d6bf95 > real_33d6bf95)
-        m_toleranceBorder = d + real_33d6bf95;
+      if (d + 1.0e-7f > 1.0e-7f)
+        m_toleranceBorder = d + 1.0e-7f;
       state = hkcdWingedEdge::Triangle::Hidden;
     }
     if (!(m_previousMinimumDistance > m_toleranceBorder))

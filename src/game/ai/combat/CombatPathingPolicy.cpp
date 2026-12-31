@@ -132,7 +132,6 @@ int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, uns
 }   // namespace ns_CombatPathingPolicy_lambda_9decd87b_operator_call
 
 // @f4 0x1411ec750  game/ai/combat/CombatPathingPolicy.cpp:35
-extern float real_42800000;
 
 extern "C" void FindTriangleForLocationTraversableFilter_ctor(void* filter, uint8_t flags, float height, float radius);
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(void* location, void* filter);
@@ -166,7 +165,7 @@ public:
 void CombatPathingGoalPolicyLocation::SetupGoal(CombatPathingRequest* apRequest)
 {
     FindTriangleForLocationTraversableFilter filter;
-    FindTriangleForLocationTraversableFilter_ctor(&filter, apRequest->flagsByte, 0.0f, real_42800000);
+    FindTriangleForLocationTraversableFilter_ctor(&filter, apRequest->flagsByte, 0.0f, 64.0f);
 
     void* location = reinterpret_cast<uint8_t*>(apRequest) + 0x58;
     if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(location, &filter) || !BSPathingLocation_GetFastNavMeshTriLocation(location, &Goal)) {
@@ -799,12 +798,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy()
 
 // @f4 0x142ac05f0  bscore/bscoremath.h:47
 extern float DEG_1_CombatPathingPolicy;
-extern float real_41700000;
 extern float DEG_15_CombatPathingPolicy;
 
 void init_DEG_15_CombatPathingPolicy()
 {
-	DEG_15_CombatPathingPolicy = real_41700000 * DEG_1_CombatPathingPolicy;
+	DEG_15_CombatPathingPolicy = 15.0f * DEG_1_CombatPathingPolicy;
 }
 
 // @f4 0x142ac0610  bscore/bscoremath.h:44

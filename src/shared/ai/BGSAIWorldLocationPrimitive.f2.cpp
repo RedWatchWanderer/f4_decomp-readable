@@ -89,7 +89,6 @@ float BGSAIWorldLocationPrimitive::GetOuterBoundRadius() const
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
 extern const NiTransform NiTransform_IDENTITY;
-extern const float real_3f800000;
 
 // GetTransform takes a reference object as its implicit first argument.
 extern void TESObjectREFR_GetTransform(const TESObjectREFR* self, NiTransform& arOutTransform);
@@ -214,7 +213,7 @@ void BGSAIWorldLocationPrimitive::Setup() throw() {
     if (pPrim) {
       NiTransform primTransform;
       primTransform.m_Rotate = NiTransform_IDENTITY.m_Rotate;
-      primTransform.m_fScale = real_3f800000;
+      primTransform.m_fScale = 1.0f;
       _mm_store_ps(&primTransform.m_Translate.x, _mm_load_ps(&NiTransform_IDENTITY.m_Translate.x));
       TESObjectREFR_GetTransform(spref, primTransform);
       InvertTransform(primTransform, InvTransform);

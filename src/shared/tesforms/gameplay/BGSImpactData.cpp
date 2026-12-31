@@ -609,15 +609,12 @@ void BGSImpactData::InitItemImpl()
 }   // namespace ns_BGSImpactData_InitItemImpl
 
 // @f4 0x1404ac130  shared/tesforms/gameplay/BGSImpactData.cpp:254
-extern "C" {
-    extern float real_3f800000;
-}
 
 extern "C" void AiFormulas_GetSoundLevelValue(uint32_t ecx, float xmm1);
 
 void BGSImpactData_GetSoundLevelValue(uint64_t* rcx) {
     uint32_t val = (uint32_t)rcx[0x60 / 8];
-    float f_val = real_3f800000;
+    float f_val = 1.0f;
 
     AiFormulas_GetSoundLevelValue(val, f_val);
 }

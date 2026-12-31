@@ -577,7 +577,6 @@ void BSShaderUtil_AccumulateSceneArray(SceneGroup *apCamera, SceneBatch *arScene
 // @f4 0x14281b340  bsshader/BSShaderUtil.cpp:2210
 namespace ns_BSShaderUtil_RenderScene {
 class NiCamera;
-extern float real_3f800000;
 extern uint8_t BSGraphics_gState;
 extern void* BSShaderManager_spCamera;
 
@@ -640,7 +639,7 @@ void* BSShaderUtil_RenderScene(NiCamera* apCamera, BSShaderAccumulator* apAccumu
 {
     if (apCamera != 0)
     {
-        BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, abAddTemporalAAJitter, 0.0f, real_3f800000);
+        BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, abAddTemporalAAJitter, 0.0f, 1.0f);
         BSShaderManager_spCamera = apCamera;
         BSShaderManager_SetCurrentAccumulator(apAccumulator);
         apAccumulator->StartAccumulating(apCamera);
@@ -717,8 +716,6 @@ void* BSShaderUtil_FindBloodDecalGeometry(void* apRoot)
 // @f4 0x14281cc70  bsshader/BSShaderUtil.cpp:2458
 namespace ns_BSShaderUtil_SetWeaponBloodAmount {
 class NiAVObject;
-extern "C" float real_3f800000;
-extern "C" float real_437f0000;
 extern "C" void* GeomTestFuncs_IsDecal;
 extern "C" void BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(void* self, void* param);
 
@@ -732,7 +729,7 @@ extern "C" void BSShaderUtil_SetWeaponBloodAmount(NiAVObject* apRoot, float afAm
 {
     BSShaderUtil_SetWeaponBloodAmount_Struct setAlphaTestRefFunctor;
     setAlphaTestRefFunctor.unk00 = &GeomTestFuncs_IsDecal;
-    setAlphaTestRefFunctor.unk08 = static_cast<uint32_t>(static_cast<int64_t>((real_3f800000 - afAmount) * real_437f0000));
+    setAlphaTestRefFunctor.unk08 = static_cast<uint32_t>(static_cast<int64_t>((1.0f - afAmount) * 255.0f));
     setAlphaTestRefFunctor.unk0c = 1;
     BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(apRoot, &setAlphaTestRefFunctor);
 }

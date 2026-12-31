@@ -3366,12 +3366,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSSaveLoadGlob
 // @f4 0x142a9c790  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSaveLoadGlobalData {
 extern float DEG_1_BGSSaveLoadGlobalData;
-extern float real_41700000;
 extern float DEG_15_BGSSaveLoadGlobalData;
 
 void init_DEG_15_BGSSaveLoadGlobalData()
 {
-	DEG_15_BGSSaveLoadGlobalData = real_41700000 * DEG_1_BGSSaveLoadGlobalData;
+	DEG_15_BGSSaveLoadGlobalData = 15.0f * DEG_1_BGSSaveLoadGlobalData;
 }
 }   // namespace ns_init_DEG_15_BGSSaveLoadGlobalData
 

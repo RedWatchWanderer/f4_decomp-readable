@@ -5,7 +5,6 @@
 #include "types/TESRegionPoint.h"
 
 // @f4 0x140296b30  shared/regions/TESRegionPoint.cpp:199
-extern "C" float real_bf800000;
 
 // Computes the Euclidean distance between two 2D points, or returns a default if the second point is null.
 // src: reasoned name
@@ -13,7 +12,7 @@ float Distance2D(float* p1, float* apOther)
 {
     if (apOther == 0)
     {
-        return real_bf800000;
+        return -1.0f;
     }
 
     float dx = p1[0] - apOther[0];

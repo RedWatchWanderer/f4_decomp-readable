@@ -1107,12 +1107,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect()
 // @f4 0x142a99290  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TelekinesisEffect {
 extern float DEG_1_TelekinesisEffect;
-extern float real_41700000;
 extern float DEG_15_TelekinesisEffect;
 
 void init_DEG_15_TelekinesisEffect()
 {
-	DEG_15_TelekinesisEffect = real_41700000 * DEG_1_TelekinesisEffect;
+	DEG_15_TelekinesisEffect = 15.0f * DEG_1_TelekinesisEffect;
 }
 }   // namespace ns_init_DEG_15_TelekinesisEffect
 

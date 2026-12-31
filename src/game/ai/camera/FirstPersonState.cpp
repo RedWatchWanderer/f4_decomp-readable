@@ -1688,12 +1688,11 @@ void init_DEG_1_FirstPersonState()
 // @f4 0x142ac2c90  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_FirstPersonState {
 extern float DEG_1_FirstPersonState;
-extern float real_42b40000;
 extern float DEG_90_FirstPersonState;
 
 void init_DEG_90_FirstPersonState()
 {
-	DEG_90_FirstPersonState = real_42b40000 * DEG_1_FirstPersonState;
+	DEG_90_FirstPersonState = 90.0f * DEG_1_FirstPersonState;
 }
 }   // namespace ns_init_DEG_90_FirstPersonState
 

@@ -16338,18 +16338,16 @@ bool Scaleform_GFx_AS3_Instances_fl_XMLText_HasSimpleContent()
 
 // @f4 0x142194cb0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:844
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_HourFromTime {
-extern double real_4038000000000000;
-extern double real_414b774000000000;
 
 double floor_2(double value);
 double fmod_2(double value, double divisor);
 
 double Scaleform_GFx_AS3_Instances_fl_Date_HourFromTime(double time)
 {
-    double result = fmod_2(floor_2(time / real_414b774000000000), real_4038000000000000);
+    double result = fmod_2(floor_2(time / 3600000.0), 24.0);
 
     if (0.0 > result)
-        result += real_4038000000000000;
+        result += 24.0;
 
     return result;
 }
@@ -19232,7 +19230,6 @@ struct TimeHolder
 };
 
 extern "C" double real_4194997000000000;
-extern "C" double real_433eb208c2dc0000;
 
 extern "C" double Scaleform_GFx_AS3_Instances_fl_Date_MakeTime(double a, double b, double c, double d);
 extern "C" double Scaleform_GFx_NumberUtil_NaN();
@@ -19250,7 +19247,7 @@ double TimeHolder::MakeDate()
 
     union { double d; uint64_t u; } bits;
     bits.d = scaled;
-    if ((bits.u & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL || fabs(scaled) > real_433eb208c2dc0000)
+    if ((bits.u & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL || fabs(scaled) > 8.64e15)
         return Scaleform_GFx_NumberUtil_NaN();
 
     return scaled > 0.0 ? floor(scaled) : ceil(scaled);
@@ -23150,18 +23147,16 @@ Pickable<XMLList> XML::MakeXMLListInstance()
 
 // @f4 0x1421991c0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:851
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_MinFromTime {
-extern double real_404e000000000000;
-extern double real_40ed4c0000000000;
 
 double floor_2(double value);
 double fmod_2(double value, double divisor);
 
 double Scaleform_GFx_AS3_Instances_fl_Date_MinFromTime(double time)
 {
-    double result = fmod_2(floor_2(time / real_40ed4c0000000000), real_404e000000000000);
+    double result = fmod_2(floor_2(time / 60000.0), 60.0);
 
     if (0.0 > result)
-        result += real_404e000000000000;
+        result += 60.0;
 
     return result;
 }
@@ -23215,14 +23210,13 @@ namespace Scaleform
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_MsFromTime {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-extern double real_408f400000000000;
 extern "C" double fmod(double, double);
 
 double Scaleform_GFx_AS3_Instances_fl_Date_MsFromTime(double time)
 {
-    double remainder = fmod(time, real_408f400000000000);
+    double remainder = fmod(time, 1000.0);
     if (remainder < 0.0)
-        remainder += real_408f400000000000;
+        remainder += 1000.0;
     return remainder;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_MsFromTime

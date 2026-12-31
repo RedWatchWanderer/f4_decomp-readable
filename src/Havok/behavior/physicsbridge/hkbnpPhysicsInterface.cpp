@@ -1907,7 +1907,6 @@ void* hkbnpPhysicsInterface_castRay(hkbnpPhysicsInterface* apArg1, void* apArg2,
 
 // @f4 0x1418d5570  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:590
 namespace ns_hkbnpPhysicsInterface_castRay_uint {
-extern const float real_7f7fffee;
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 struct hkMonitorStream {
@@ -2014,7 +2013,7 @@ public:
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     m_hit.m_position.setZero();
     m_hit.m_normal.setZero();
-    m_hit.m_fraction = real_7f7fffee;
+    m_hit.m_fraction = 3.40282e+38f;
     m_hit.m_queryBodyInfo.m_bodyId = 0x7fffffff;
     m_hit.m_queryBodyInfo.m_shapeKey = 0xffffffff;
     m_hit.m_queryBodyInfo.m_shapeMaterialId = 0xffff;
@@ -2168,7 +2167,6 @@ struct StackObj68
 extern "C" hknpSphereShape* hknpSphereShape_createSphereShape(void*, float, int, int);
 extern "C" void hkString_memSet(void*, int, int);
 
-extern float real_3f800000;
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 void* hkbnpPhysicsInterface_isCollisionEnabled(Object* apArg1, Object6* apArg2, int collisionFilterA, int collisionFilterB)
@@ -2177,7 +2175,7 @@ void* hkbnpPhysicsInterface_isCollisionEnabled(Object* apArg1, Object6* apArg2, 
     StackObj30 cB;
     if (apArg1->m18 != 0 && apArg1->m18->m150->m5e8 != 0)
     {
-        hknpSphereShape* result = hknpSphereShape_createSphereShape(&g_vectorfConstants_2_m128_f32_0, real_3f800000, collisionFilterA, collisionFilterB);
+        hknpSphereShape* result = hknpSphereShape_createSphereShape(&g_vectorfConstants_2_m128_f32_0, 1.0f, collisionFilterA, collisionFilterB);
         cA.m0 = 0xffff;
         cA.m4 = 0;
         cA.m8 = 0;

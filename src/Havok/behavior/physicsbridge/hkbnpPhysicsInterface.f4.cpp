@@ -507,7 +507,6 @@ namespace ns_hkbnpPhysicsInterface_createCharacterController {
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0;
-extern const float real_bf800000, real_3fc00000;
 extern const hkClass hknpCharacterProxyCinfoClass,hknpCharacterRigidBodyCinfoClass;
 class hkVtableClassRegistry;
 class hkBuiltinTypeRegistry;
@@ -699,8 +698,8 @@ static __forceinline hkbCharacterController* buildController(const hkbnpPhysicsI
         vertexB.mul(radius);
         hknpCapsuleShape* capsule=hknpCapsuleShape::createCapsuleShape(vertexA,vertexB,desc.m_capsuleRadius);
         hknpShape::MassConfig config;
-        config.m_massOrNegativeDensity=real_bf800000;
-        config.m_inertiaFactor=real_3fc00000;
+        config.m_massOrNegativeDensity=-1.0f;
+        config.m_inertiaFactor=1.5f;
         config.m_quality=0;
         capsule->setMassProperties(config);
         shape.setAndDontIncrementRefCount(capsule);

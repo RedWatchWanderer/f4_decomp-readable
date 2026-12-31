@@ -1938,7 +1938,6 @@ void CombatBehaviorStack_CheckBuffer(void* buffer, uint32_t byteCount);
 void CombatBehaviorTrackTarget_ctor(void* slot, float seed, bool flag);
 
 // Float seed stored alongside the other curve constants in the image.
-extern float real_7f7fffff;
 
 // Growable byte arena: data pointer at +0, capacity at +8, byte count at +0xC.
 struct Arena
@@ -1969,7 +1968,7 @@ ArenaHandle* CombatBehaviorStack_Allocate_CombatBehaviorTrackTarget(Arena* __res
     arena->count = next;
 
     if (slot)
-        CombatBehaviorTrackTarget_ctor((void*)slot, real_7f7fffff, true);
+        CombatBehaviorTrackTarget_ctor((void*)slot, FLT_MAX, true);
 
     return out;
 }

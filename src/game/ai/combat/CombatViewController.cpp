@@ -2541,12 +2541,11 @@ void init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatViewController
 
 // @f4 0x142a73840  bscore/bscoremath.h:47
 extern float DEG_1_CombatViewController;
-extern float real_41700000;
 extern float DEG_15_CombatViewController;
 
 void init_DEG_15_CombatViewController()
 {
-	DEG_15_CombatViewController = real_41700000 * DEG_1_CombatViewController;
+	DEG_15_CombatViewController = 15.0f * DEG_1_CombatViewController;
 }
 
 // @f4 0x142a73860  bscore/bscoremath.h:44

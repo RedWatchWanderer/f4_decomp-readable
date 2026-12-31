@@ -489,7 +489,6 @@ void hknpCompressedMeshShape::castShapeImpl(
 namespace ns_hknpCompressedMeshShape_buildInternalData {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern float real_7f7fffee;
 
 
 
@@ -583,7 +582,7 @@ struct hkcdStaticMeshTreeBase
             , uiUnknown1C(0.0f)
             , uiUnknown20(0.0f)
             , uiUnknown24(0.0f)
-            , uiUnknown28(real_7f7fffee)
+            , uiUnknown28(3.40282e+38f)
         {
         }
 

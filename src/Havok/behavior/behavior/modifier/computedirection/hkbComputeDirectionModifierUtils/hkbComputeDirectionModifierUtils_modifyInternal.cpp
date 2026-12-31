@@ -7,7 +7,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-extern const float real_42652ee1;
 extern __declspec(align(16)) const hkInt32 linearLimit_hkbComputeDirectionModifierUtils[4];
 extern __declspec(align(16)) const hkInt32 coeff4_hkbComputeDirectionModifierUtils[4];
 extern __declspec(align(16)) const hkInt32 coeff3_hkbComputeDirectionModifierUtils[4];
@@ -114,14 +113,14 @@ void hkbComputeDirectionModifierUtils::modifyInternal(const hkVector4f &modelUpM
   mod.m_pointOut.addMul(hkSimdFloat32::fromFloat(mod.m_verticalOffset), modelUpMS);
   const hkReal right = mod.m_pointOut.dot<3>(modelRightMS).getReal();
   const hkReal forward = mod.m_pointOut.dot<3>(modelForwardMS).getReal();
-  const hkReal groundAngle = atan2f(right, forward) * real_42652ee1;
+  const hkReal groundAngle = atan2f(right, forward) * 57.29578f;
   mod.m_groundAngleOut = groundAngle;
   const hkSimdFloat32 length = mod.m_pointOut.length<3>();
   if (length.getReal() == 0.0f) {
     mod.m_upAngleOut = 0.0f;
   } else {
     const hkReal s = mod.m_pointOut.dot<3>(modelUpMS).getReal() / length.getReal();
-    mod.m_upAngleOut = asinApprox(s) * real_42652ee1;
+    mod.m_upAngleOut = asinApprox(s) * 57.29578f;
   }
   if (mod.m_reverseGroundAngle)
     mod.m_groundAngleOut = -groundAngle;

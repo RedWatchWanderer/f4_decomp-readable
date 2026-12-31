@@ -2778,12 +2778,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective(voi
 
 // @f4 0x1429d4510  bscore/bscoremath.h:47
 extern float DEG_1_BGSQuestObjective;
-extern float real_41700000;
 extern float DEG_15_BGSQuestObjective;
 
 void init_DEG_15_BGSQuestObjective()
 {
-	DEG_15_BGSQuestObjective = real_41700000 * DEG_1_BGSQuestObjective;
+	DEG_15_BGSQuestObjective = 15.0f * DEG_1_BGSQuestObjective;
 }
 
 // @f4 0x1429d4530  bscore/bscoremath.h:44

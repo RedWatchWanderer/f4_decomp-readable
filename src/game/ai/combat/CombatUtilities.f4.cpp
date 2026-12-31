@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatUtilities in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -165,8 +166,6 @@ class CombatFormulas {
 public:
   static float GetArrowWeaponSpeedMult(float afWeaponSpeed) throw();
 };
-extern const float real_3f800000;
-extern const float real_7f7fffff;
 
 class CombatUtilities {
 public:
@@ -181,12 +180,12 @@ float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *a
     ActorValueInfo *pInfo = ActorValue::QInstance().pProjectileSpeedValue;
     float fmult = apActor->actorValueOwner.GetActorValue(*pInfo);
     if (!(fmult > 0.0f))
-      fmult = real_3f800000;
+      fmult = 1.0f;
     float fWeaponSpeed = weapon.pInstanceData ? weapon.pInstanceData->fSpeed : static_cast<TESObjectWEAP *>(weapon.pObject)->fSpeed;
     fSpeed *= CombatFormulas::GetArrowWeaponSpeedMult(fWeaponSpeed * fmult);
   }
   if ((apProjectile->uiFlags & 0x7f0000) == 0x40000 || (apProjectile->uiFlags & 0x7f0000) == 0x80000)
-    fSpeed = real_7f7fffff;
+    fSpeed = FLT_MAX;
   return fSpeed;
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileSpeed

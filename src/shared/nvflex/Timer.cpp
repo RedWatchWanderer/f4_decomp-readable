@@ -20,7 +20,6 @@
 namespace ns_NVFlex_setupTimer {
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* lpFrequency);
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* lpPerformanceCount);
-extern "C" double real_408f400000000000;
 extern "C" long long NVFlex_win_ticks_per_sec;
 extern "C" long long NVFlex_win_PerformanceTimerStart;
 extern "C" double NVFlex_win_msecs_per_tick;
@@ -30,7 +29,7 @@ extern "C" void NVFlex_setupTimer()
     QueryPerformanceFrequency(&NVFlex_win_ticks_per_sec);
     QueryPerformanceCounter(&NVFlex_win_PerformanceTimerStart);
     double freq = static_cast<double>(NVFlex_win_ticks_per_sec);
-    double result = real_408f400000000000 / freq;
+    double result = 1000.0 / freq;
     float f = static_cast<float>(result);
     NVFlex_win_msecs_per_tick = static_cast<double>(f);
 }
@@ -45,7 +44,6 @@ extern bool NVFlex_timerInitialized;           // timer initialised
 extern int64_t NVFlex_win_ticks_per_sec;        // counter frequency
 extern double NVFlex_win_msecs_per_tick;         // seconds per counter tick
 extern int64_t NVFlex_win_PerformanceTimerStart;        // counter value at initialisation
-extern const double real_408f400000000000;   // 1.0
 
 // Seconds elapsed since the first call, from the high-resolution performance counter.
 double NVFlex_getTimeDouble()
@@ -55,7 +53,7 @@ double NVFlex_getTimeDouble()
         NVFlex_timerInitialized = true;
         QueryPerformanceFrequency(&NVFlex_win_ticks_per_sec);
         QueryPerformanceCounter(&NVFlex_win_PerformanceTimerStart);
-        NVFlex_win_msecs_per_tick = static_cast<float>(real_408f400000000000 / static_cast<double>(NVFlex_win_ticks_per_sec));
+        NVFlex_win_msecs_per_tick = static_cast<float>(1000.0 / static_cast<double>(NVFlex_win_ticks_per_sec));
     }
     int64_t time;
     QueryPerformanceCounter(&time);

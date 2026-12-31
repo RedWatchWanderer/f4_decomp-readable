@@ -6306,7 +6306,6 @@ int lua_State::hkQuaternion_hasValidAxis(hkbInternal::lua_State* L)
 namespace ns_hkbLuaBase_hkQuaternion_isOk {
 struct Quaternion;
 
-extern "C" float real_3a83126f;
 extern "C" const char str_hkQuaternion_isOk[];
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
@@ -6317,7 +6316,7 @@ int hkbLuaBase_hkQuaternion_isOk(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 1, str_hkQuaternion_isOk);
     void* quaternion = hkbLuaBase_hkQuaternion_check(L, 1);
-    int valid = hkQuaternionf_isOk(quaternion, real_3a83126f);
+    int valid = hkQuaternionf_isOk(quaternion, 0.001f);
     hkbLuaBase_bool_push(L, valid != 0);
     return 1;
 }
@@ -7382,7 +7381,6 @@ int hkbLuaBase::hkQsTransform_setMulEq(hkbInternal::lua_State* L)
 
 // @f4 0x141a00670  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:26
 namespace ns_hkbLuaBase_hkQsTransform_isOk {
-extern const float real_3a83126f;   // epsilon
 namespace hkbInternal { struct lua_State; }
 class hkbLuaBase {
 private:
@@ -7395,7 +7393,7 @@ private:
 // src: PC_PDB_2019 0x141a00670
 int hkbLuaBase::hkQsTransform_isOk(hkbInternal::lua_State* L) {
     checkNumArgs(L, 1, "hkQsTransform:isOk");
-    bool_push(L, hkQsTransform_check(L, 1).isOk(real_3a83126f));
+    bool_push(L, hkQsTransform_check(L, 1).isOk(0.001f));
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_isOk
@@ -7819,7 +7817,6 @@ private:
 };
 
 extern const unsigned int hkColor_BLACK;     // default point color
-extern const float real_40000000;            // star size
 extern hkDebugDisplay* hkSingleton_hkDebugDisplay_s_instance;        // hkDebugDisplay singleton
 extern int hkDebugDisplayProcess_m_tag;                    // debug display tag
 
@@ -7850,7 +7847,7 @@ int hkbLuaBase::hkDebugDisplay_showPoint(lua_State* L)
         break;
     }
 
-    hkSingleton_hkDebugDisplay_s_instance->displayStar(reinterpret_cast<const hkVector4f&>(pos), real_40000000, color | 0xff000000, 0, hkDebugDisplayProcess_m_tag);
+    hkSingleton_hkDebugDisplay_s_instance->displayStar(reinterpret_cast<const hkVector4f&>(pos), 2.0f, color | 0xff000000, 0, hkDebugDisplayProcess_m_tag);
     return 1;
 }
 }   // namespace ns_hkbLuaBase_hkDebugDisplay_showPoint

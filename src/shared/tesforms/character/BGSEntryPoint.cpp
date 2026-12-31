@@ -854,12 +854,11 @@ void init_BGSEntryPoint_EntryPoints() {
 
 // @f4 0x1429d37d0  bscore/bscoremath.h:47
 extern float DEG_1_BGSEntryPoint;
-extern float real_41700000;
 extern float DEG_15_BGSEntryPoint;
 
 void init_DEG_15_BGSEntryPoint()
 {
-	DEG_15_BGSEntryPoint = real_41700000 * DEG_1_BGSEntryPoint;
+	DEG_15_BGSEntryPoint = 15.0f * DEG_1_BGSEntryPoint;
 }
 
 // @f4 0x1429d37f0  bscore/bscoremath.h:44

@@ -262,7 +262,6 @@ struct BSInvMarker {
     uint16_t Mark_usZRot;
 };
 
-extern float real_3f800000;
 
 struct Payload {
     float value;
@@ -270,7 +269,7 @@ struct Payload {
     uint16_t second;
     uint16_t third;
 
-    Payload() : value(real_3f800000), first(0), second(0), third(0) {}
+    Payload() : value(1.0f), first(0), second(0), third(0) {}
 };
 
 void NiExtraData_LoadBinary(BSInvMarker* self, NiStream* stream);

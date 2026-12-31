@@ -411,12 +411,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand()
 // @f4 0x142a76390  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyCommand {
 extern float DEG_1_PipboyCommand;
-extern float real_41700000;
 extern float DEG_15_PipboyCommand;
 
 void init_DEG_15_PipboyCommand()
 {
-	DEG_15_PipboyCommand = real_41700000 * DEG_1_PipboyCommand;
+	DEG_15_PipboyCommand = 15.0f * DEG_1_PipboyCommand;
 }
 }   // namespace ns_init_DEG_15_PipboyCommand
 

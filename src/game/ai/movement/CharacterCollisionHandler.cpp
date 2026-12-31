@@ -308,12 +308,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHand
 // @f4 0x142aae490  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CharacterCollisionHandler {
 extern float DEG_1_CharacterCollisionHandler;
-extern float real_41700000;
 extern float DEG_15_CharacterCollisionHandler;
 
 void init_DEG_15_CharacterCollisionHandler()
 {
-	DEG_15_CharacterCollisionHandler = real_41700000 * DEG_1_CharacterCollisionHandler;
+	DEG_15_CharacterCollisionHandler = 15.0f * DEG_1_CharacterCollisionHandler;
 }
 }   // namespace ns_init_DEG_15_CharacterCollisionHandler
 

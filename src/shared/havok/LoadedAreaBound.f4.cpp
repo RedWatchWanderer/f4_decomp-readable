@@ -949,7 +949,7 @@ class bhkWorldReadLock {
         }
     }
 };
-extern const float real_43480000, real_c1f00000;
+extern const float real_c1f00000;
 extern float fBS2HkScaleSC_LoadedAreaBound;
 struct CellBoundUpdate {
     hkAabb &worldAabb;
@@ -1013,7 +1013,7 @@ bool LoadedAreaBound::GetBoundFromCell(TESObjectCELL *apCell, GridCellArray *apC
                 }
             }
             BSTArray_ForEach_GridCellArray(&apCellGrid->QueuedDetachA, queuedUpdate);
-            worldAabb.m_max(2) += real_43480000;
+            worldAabb.m_max(2) += 200.0f;
             worldAabb.m_min(2) += real_c1f00000;
         }
         arBound = worldAabb;

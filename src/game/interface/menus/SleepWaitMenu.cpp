@@ -1517,12 +1517,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu()
 // @f4 0x142aced40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SleepWaitMenu {
 extern float DEG_1_SleepWaitMenu;
-extern float real_41700000;
 extern float DEG_15_SleepWaitMenu;
 
 void init_DEG_15_SleepWaitMenu()
 {
-	DEG_15_SleepWaitMenu = real_41700000 * DEG_1_SleepWaitMenu;
+	DEG_15_SleepWaitMenu = 15.0f * DEG_1_SleepWaitMenu;
 }
 }   // namespace ns_init_DEG_15_SleepWaitMenu
 
@@ -1547,14 +1546,13 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SleepWaitMenu()
 }
 
 // @f4 0x142aced90  bshavok/bhkconvert.h:58
-extern const float real_3f800000;
 extern float fHk2BSScaleSC_SleepWaitMenu;
 extern float fBS2HkScaleSC_SleepWaitMenu;
 
 // Initializes the cached scale from the configured divisor.
 void init_bhkConvert_fBS2HkScaleSC_SleepWaitMenu()
 {
-    fBS2HkScaleSC_SleepWaitMenu = real_3f800000 / fHk2BSScaleSC_SleepWaitMenu;
+    fBS2HkScaleSC_SleepWaitMenu = 1.0f / fHk2BSScaleSC_SleepWaitMenu;
 }
 
 // @f4 0x142acedb0  bspathfinding/MovementDefines.h:247

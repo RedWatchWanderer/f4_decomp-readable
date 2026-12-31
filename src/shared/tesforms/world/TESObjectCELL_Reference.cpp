@@ -9600,12 +9600,11 @@ void init_ChildLockLock()
 // @f4 0x1429ccc50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectCELL_Reference {
 extern float DEG_1_TESObjectCELL_Reference;
-extern float real_41700000;
 extern float DEG_15_TESObjectCELL_Reference;
 
 void init_DEG_15_TESObjectCELL_Reference()
 {
-	DEG_15_TESObjectCELL_Reference = real_41700000 * DEG_1_TESObjectCELL_Reference;
+	DEG_15_TESObjectCELL_Reference = 15.0f * DEG_1_TESObjectCELL_Reference;
 }
 }   // namespace ns_init_DEG_15_TESObjectCELL_Reference
 

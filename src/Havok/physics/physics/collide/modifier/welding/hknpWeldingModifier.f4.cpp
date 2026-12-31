@@ -136,7 +136,6 @@ struct ManifoldData {
     unsigned short m_weldedBy;
 };
 }
-extern const float real_3d4ccccd;
 class hkcdWeldingUtil {
   public:
     struct MotionWeldConfig {
@@ -155,7 +154,7 @@ class hkcdWeldingUtil {
     };
     struct Config {
         float m_radiusA, m_tolerance;
-        Config(float radius) : m_radiusA(radius), m_tolerance(real_3d4ccccd) {}
+        Config(float radius) : m_radiusA(radius), m_tolerance(0.05f) {}
     };
 };
 template <class T> class hkFixedArray {

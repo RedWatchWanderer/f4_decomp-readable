@@ -973,7 +973,6 @@ class PlayerCharacter : public Actor
 };
 extern PlayerCharacter* pPlayer_2;
 
-extern const float real_3f800000;
 
 class PipboyValue
 {
@@ -1084,7 +1083,7 @@ void PipboyPlayerInfoData::FillWeaponData()
         pInventory->ForEachItem(kCollect);
     if (DamageValuesPerType.size == 0)
     {
-        DamageValuesPerType.emplace_back(1u, CombatFormulas::GetWeaponDisplayDamage(pPlayer_2->GetUnarmedWeapon(), 0, real_3f800000));
+        DamageValuesPerType.emplace_back(1u, CombatFormulas::GetWeaponDisplayDamage(pPlayer_2->GetUnarmedWeapon(), 0, 1.0f));
     }
 
     LockDataGroup();

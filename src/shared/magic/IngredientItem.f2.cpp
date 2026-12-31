@@ -49,7 +49,6 @@ struct SingletonObj {
 
 extern "C" {
 extern float IngredientItem_fSkillUseModifier;
-extern float real_bf800000;
 extern float fDefaultIngredientSkillUseModifier_uValue_str;
 SingletonObj* BSTSingletonImplicit_ActorValue_QInstance();
 float MagicItem_GetCost(IngredientItem* self, uint32_t arg);
@@ -59,7 +58,7 @@ bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* arData) {
     if (!IsInvalid()) {
         arData->pSkill = BSTSingletonImplicit_ActorValue_QInstance()->unk28;
         float scale = IngredientItem_fSkillUseModifier;
-        if (scale == real_bf800000) {
+        if (scale == -1.0f) {
             scale = fDefaultIngredientSkillUseModifier_uValue_str;
         }
         arData->fMagnitude = MagicItem_GetCost(this, 0) * scale;

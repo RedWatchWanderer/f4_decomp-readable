@@ -13039,24 +13039,22 @@ void init_CurrentSayOnceInfosMapLock()
 // @f4 0x142aa9c90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
-extern float real_41700000;
 extern float DEG_15_PlayerCharacter;
 
 void init_DEG_15_PlayerCharacter()
 {
-	DEG_15_PlayerCharacter = real_41700000 * DEG_1_PlayerCharacter;
+	DEG_15_PlayerCharacter = 15.0f * DEG_1_PlayerCharacter;
 }
 }   // namespace ns_init_DEG_15_PlayerCharacter
 
 // @f4 0x142aa9cb0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
-extern float real_43340000;
 extern float DEG_180_PlayerCharacter;
 
 void init_DEG_180_PlayerCharacter()
 {
-	DEG_180_PlayerCharacter = real_43340000 * DEG_1_PlayerCharacter;
+	DEG_180_PlayerCharacter = 180.0f * DEG_1_PlayerCharacter;
 }
 }   // namespace ns_init_DEG_180_PlayerCharacter
 
@@ -13074,36 +13072,33 @@ void init_DEG_1_PlayerCharacter()
 // @f4 0x142aa9cf0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
-extern float real_43b40000;
 extern float DEG_360_PlayerCharacter;
 
 void init_DEG_360_PlayerCharacter()
 {
-	DEG_360_PlayerCharacter = real_43b40000 * DEG_1_PlayerCharacter;
+	DEG_360_PlayerCharacter = 360.0f * DEG_1_PlayerCharacter;
 }
 }   // namespace ns_init_DEG_360_PlayerCharacter
 
 // @f4 0x142aa9d10  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
-extern float real_42340000;
 extern float DEG_45_PlayerCharacter;
 
 void init_DEG_45_PlayerCharacter()
 {
-	DEG_45_PlayerCharacter = real_42340000 * DEG_1_PlayerCharacter;
+	DEG_45_PlayerCharacter = 45.0f * DEG_1_PlayerCharacter;
 }
 }   // namespace ns_init_DEG_45_PlayerCharacter
 
 // @f4 0x142aa9d30  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
-extern float real_42b40000;
 extern float DEG_90_PlayerCharacter;
 
 void init_DEG_90_PlayerCharacter()
 {
-	DEG_90_PlayerCharacter = real_42b40000 * DEG_1_PlayerCharacter;
+	DEG_90_PlayerCharacter = 90.0f * DEG_1_PlayerCharacter;
 }
 }   // namespace ns_init_DEG_90_PlayerCharacter
 

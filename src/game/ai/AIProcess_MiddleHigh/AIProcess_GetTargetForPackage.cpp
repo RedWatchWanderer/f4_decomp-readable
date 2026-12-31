@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 0x140e7ad20
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
 #include "BSPointerHandle.h"
@@ -370,7 +371,6 @@ public:
 inline bool TestFormFlag(const TESForm* apForm, unsigned int auiBit) { return ((apForm->iFormFlags >> auiBit) & 1) != 0; }
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler instance (src: PDB 1.10.155)
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists instance (src: PDB 1.10.155)
-extern float real_7f7fffff;   // a search radius (src: PDB 1.10.155)
 extern float fAIAcquireObjectDistance_uValue_str;   // the default acquire radius (src: PDB 1.10.155)
 
 // Resolves the package target for the actor under the given package.
@@ -587,7 +587,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                         if (uiRadius)
                             facquireDist = static_cast<float>(uiRadius);
                         else
-                            facquireDist = (pCell->unknown040 & 1) ? real_7f7fffff : fAIAcquireObjectDistance_uValue_str;
+                            facquireDist = (pCell->unknown040 & 1) ? FLT_MAX : fAIAcquireObjectDistance_uValue_str;
                         BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist, &AIProcessPriv::EvaluateReferenceforAcquire, reinterpret_cast<__int64>(&results));
                     }
                     else

@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -184,7 +185,6 @@ TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* apProc
 TESContainer* TESObjectREFR_HasContainer(const TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_d139ecb7(TESContainer* apContainer, const lambda_d139ecb72b1447dc518c60580302c69a& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
 
-extern const float real_7f7fffff;
 extern SettingT<GameSettingCollection> fAIAcquireObjectDistance; // src: PC_PDB_2019 0x14371a8f0
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
 
@@ -262,7 +262,7 @@ void AIProcess_BuildMultiTargetObjectList(AIProcess* process, Actor* apActor, TE
             if (iradius != 0)
                 facquireDist = (float)iradius;
             else if (pCell->IsInterior())
-                facquireDist = real_7f7fffff;
+                facquireDist = FLT_MAX;
             else
                 facquireDist = fAIAcquireObjectDistance.uValue.f;
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist, AIProcessPriv::EvaluateReferenceforAcquire, (__int64)&results);

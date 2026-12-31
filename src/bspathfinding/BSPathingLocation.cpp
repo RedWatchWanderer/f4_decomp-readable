@@ -1,6 +1,7 @@
 // Functions of bspathfinding/BSPathingLocation in the original source (src: PDB 1.10.155).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -1439,7 +1440,6 @@ public:
 typedef BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> SmartPtr;
 class BSNavmeshInfo { public: char pad[0x40]; void* x; bool GetNavMesh(SmartPtr& out) const throw(); };
 extern unsigned char* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-extern float real_7f7fffff;
 class BSPathingLocation {
 public:
     NiPoint3 Location; int pad; const BSNavmeshInfo* pNavMesh; const void* pNavMeshes; void* spCell; unsigned short usTriangle;
@@ -1448,7 +1448,7 @@ public:
 };
 
 float BSPathingLocation::GetNavMeshHeightOffset() {
-    float fresult = real_7f7fffff;
+    float fresult = FLT_MAX;
     SmartPtr spnavmesh; spnavmesh.p = 0;
     if (ResolveNavMeshInfo(*(FindTriangleForLocationFilter*)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8)) && pNavMesh && pNavMesh->x && usTriangle != 0xffff) {
         if (spnavmesh) spnavmesh = (BSNavmesh*)0;

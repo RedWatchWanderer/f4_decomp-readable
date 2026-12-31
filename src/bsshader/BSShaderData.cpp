@@ -2556,7 +2556,6 @@ void BSShaderData::BSShaderData_CopyTemplateData(const BSShaderData& arRhs)
 
 // @f4 0x1427c4da0  bsshader/BSShaderData.cpp:777
 namespace ns_ParseColorHelper {
-extern float real_3b808081;
 
 float ParseColorHelper(const uint8_t* apColorDef)
 {
@@ -2577,7 +2576,7 @@ float ParseColorHelper(const uint8_t* apColorDef)
         sixteens = (uint8_t)(sixteens + 0xD0);
 
     int value = ((int8_t)sixteens << 4) + (int8_t)ones;
-    return (float)value * real_3b808081;
+    return (float)value * 0.003921569f;
 }
 }   // namespace ns_ParseColorHelper
 

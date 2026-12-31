@@ -363,12 +363,11 @@ void init_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions()
 // @f4 0x1429d0ca0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FOScriptFunctions {
 extern float DEG_1_FOScriptFunctions;
-extern float real_41700000;
 extern float DEG_15_FOScriptFunctions;
 
 void init_DEG_15_FOScriptFunctions()
 {
-	DEG_15_FOScriptFunctions = real_41700000 * DEG_1_FOScriptFunctions;
+	DEG_15_FOScriptFunctions = 15.0f * DEG_1_FOScriptFunctions;
 }
 }   // namespace ns_init_DEG_15_FOScriptFunctions
 

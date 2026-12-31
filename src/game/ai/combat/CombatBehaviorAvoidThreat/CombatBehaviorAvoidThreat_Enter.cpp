@@ -298,8 +298,7 @@ extern CombatViewControllerGlance *CombatViewControllerGlance_ctor(void *, Comba
                                                  CombatViewController::PRIORITY, const RefHandle &,
                                                  float, float);
 extern void CombatController_AddCombatObject(CombatController *, CombatObject *);
-extern const float fCombatAvoidThreatPathingTargetDistance_uValue_str, fCombatAvoidThreatPathingAnticipateTime_uValue_str, real_3f800000, fCombatAvoidThreatGlanceTime_uValue_str, fCombatAvoidThreatDecelerationMult_uValue_str,
-    fCombatAvoidThreatAccelerationMult_uValue_str, fCombatAvoidThreatSearchDistance_uValue_str, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str, fCombatAvoidThreatStraightPathMinimumDistance_uValue_str, fCombatAvoidThreatStraightPathBufferDistance_uValue_str, fCombatAvoidThreatThreatScorePercentage_uValue_str;
+extern const float fCombatAvoidThreatPathingTargetDistance_uValue_str, fCombatAvoidThreatPathingAnticipateTime_uValue_str, fCombatAvoidThreatGlanceTime_uValue_str, fCombatAvoidThreatDecelerationMult_uValue_str, fCombatAvoidThreatAccelerationMult_uValue_str, fCombatAvoidThreatSearchDistance_uValue_str, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str, fCombatAvoidThreatStraightPathMinimumDistance_uValue_str, fCombatAvoidThreatStraightPathBufferDistance_uValue_str, fCombatAvoidThreatThreatScorePercentage_uValue_str;
 
 struct CombatBehaviorAvoidThreatBase {
   NiPointer<CombatPath> spPath;
@@ -357,7 +356,7 @@ void CombatBehaviorAvoidThreat::Enter() {
       if (bFailed)
         Actor_ForceRepath(spattacker.actor);
       else
-        Actor_StopMoving(spattacker.actor, real_3f800000);
+        Actor_StopMoving(spattacker.actor, 1.0f);
       void *mem = CombatViewControllerGlance::operator new(sizeof(CombatViewControllerGlance));
       CombatViewControllerGlance *glance =
           mem ? CombatViewControllerGlance_ctor(mem, CurrentController(), CombatViewController::kGlance,

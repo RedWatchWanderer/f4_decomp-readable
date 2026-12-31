@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#include <float.h>
 #include "Actor.h"
 #include "NiPointer.h"
 #include "AITimer.h"
@@ -147,7 +148,7 @@ public:
 extern void CombatEventSource_Register(CombatController*, unsigned, const CombatDelegateBase&);
 extern bool CombatCoverActorUtilities_CheckCoverLocation(const Actor*, const CombatCoverLocation*, const CombatRange&);
 extern unsigned CombatEventT_CombatSuppressiveFireRequest_uiEventID;
-extern const float fCombatCoveredPathPeekWaitTime_uValue_str, fCombatCoveredPathWaitTime_uValue_str, fCombatCoveredPathCheckCoverLocationTime_uValue_str, fCombatCoveredPathCheckCoverLocationMinRange_uValue_str, real_7f7fffff;
+extern const float fCombatCoveredPathPeekWaitTime_uValue_str, fCombatCoveredPathWaitTime_uValue_str, fCombatCoveredPathCheckCoverLocationTime_uValue_str, fCombatCoveredPathCheckCoverLocationMinRange_uValue_str;
 
 // The height query returns a float through movement slot 16 after both bases.
 struct ActorMovementView {
@@ -220,7 +221,7 @@ void CombatCoveredPath::UpdateCoveredPath() {
         ResolvedActor spactor(hActor);
         Actor* actor = spactor.actor;
         if (actor && spCoverLocation) {
-            CombatRange range = { fCombatCoveredPathCheckCoverLocationMinRange_uValue_str, real_7f7fffff };
+            CombatRange range = { fCombatCoveredPathCheckCoverLocationMinRange_uValue_str, FLT_MAX };
             if (!CombatCoverActorUtilities_CheckCoverLocation(actor, spCoverLocation, range)) {
                 spCoveredPath = 0;
                 Repath();

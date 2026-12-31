@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint2.h"
@@ -152,7 +153,6 @@ bool CombatCoveredPath::GetPathDistance(float& arfPathDistance) const
 namespace ns_CombatCoveredPath_StartCoveredPath {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern float real_ff7fffff;
 extern float fCombatCoveredPathCheckCoverLocationTime_uValue_str;
 extern float AITimer_fTimer;
 
@@ -241,7 +241,7 @@ bool CombatCoveredPath::StartCoveredPath()
     CombatPathController* controller = 0;
     if (spCoverSearchResult.m_pObject->GetResult(spCoverLocation))
     {
-        controller = new CombatEnterCoverPathController(spCoverLocation.m_pObject, real_ff7fffff, real_ff7fffff, 0.0f, 0.0f);
+        controller = new CombatEnterCoverPathController(spCoverLocation.m_pObject, -FLT_MAX, -FLT_MAX, 0.0f, 0.0f);
         spCoveredPath.m_pObject->AddPathController(controller);
         spCoveredPath.m_pObject->Start();
     }
@@ -2157,7 +2157,6 @@ public:
   virtual bool GetAllLoadedNavmeshes(BSTScrapHashMap<unsigned, MeshPtr> &);
 };
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
-extern const float real_7f7fffff;
 extern float fCombatPathingTunnelHavokSearchDistance_uValue_str;
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
@@ -2205,7 +2204,7 @@ template <>
 // src: PC_PDB_2019 0x1408bb3b0
 bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::GetNodeConnections(
     const SearchNode *apNode, ConnectionArray &arConnectionArray) {
-  if (!bTunneled && fTunnelCost < real_7f7fffff &&
+  if (!bTunneled && fTunnelCost < FLT_MAX &&
       apNode->NodeData.pNavMesh->GetTriangle(apNode->NodeData.usTriangle).CanTunnel()) {
     CombatPathingRequest *request = pSearch->spRequest;
     if (!(request->SearchParameters.CheckGoal() && (request->Goal.Location.uiFlags & 2u) > 0)) {

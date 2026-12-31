@@ -7090,9 +7090,6 @@ void AIProcess::AIProcess_SetFurnitureEntryAngle(float afAngle)
 
 // @f4 0x140e756b0  game/ai/AIProcess_MiddleHigh.cpp:4800
 namespace ns_AIProcess_GetFurnitureEntryFootstepDeltaTarget {
-extern "C" {
-extern float real_bf800000;
-}
 
 struct MiddleHighProcessData {
     char precedingFields[0x41c];
@@ -7112,7 +7109,7 @@ float AIProcess::GetFurnitureEntryFootstepDeltaTarget()
     MiddleHighProcessData* owner = pMiddleHigh;
     if (owner)
         return owner->fFurnitureEntryFootstepDeltaTarget;
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_AIProcess_GetFurnitureEntryFootstepDeltaTarget
 
@@ -12827,9 +12824,6 @@ void AIProcess::AIProcess_StartRangeWaypointIdleTimer()
 }   // namespace ns_AIProcess_StartRangeWaypointIdleTimer
 
 // @f4 0x140e79e40  game/ai/AIProcess_MiddleHigh.cpp:6619
-extern "C" {
-    extern float real_ff7fffff;
-}
 
 struct AIProcess_ClearRangeWaypointIdleTimer_Object {
     uint64_t unk00;
@@ -12840,7 +12834,7 @@ extern "C" void AIProcess_ClearRangeWaypointIdleTimer(AIProcess_ClearRangeWaypoi
     uint64_t rdx_val = self->target_ptr;
 
     if (rdx_val != 0) {
-        float val = real_ff7fffff;
+        float val = -FLT_MAX;
         uint32_t* target = reinterpret_cast<uint32_t*>(rdx_val);
         target[0x464 / 4] = *reinterpret_cast<uint32_t*>(&val);
     }
@@ -13929,7 +13923,6 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern SettingT<GameSettingCollection> fAIFindBedChairsDistance;
-extern const float real_7f7fffff;
 
 typedef BSSimpleList<TESObjectREFR*> FurnitureList;
 void BSSimpleList_TESObjectREFR_RemoveAll(FurnitureList* list, void (*callback)(FurnitureList*, void*), void* context);
@@ -13994,12 +13987,12 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
     float facquireDist = 0.0f;
     if (pPack->packageType == kEat) {
         if (pLocation && pLocation->GetAsInteriorCell(*apActor))
-            facquireDist = real_7f7fffff;
+            facquireDist = FLT_MAX;
         else
             facquireDist = static_cast<float>(pPack->GetLocationRadius(apActor));
     } else if (!pPack->GetAcquireRadius(apActor, facquireDist)) {
         if (pLocation && pLocation->GetAsInteriorCell(*apActor))
-            facquireDist = real_7f7fffff;
+            facquireDist = FLT_MAX;
         else
             facquireDist = fAIFindBedChairsDistance.uValue.f;
     }
@@ -15677,7 +15670,6 @@ public:
 };
 
 extern TESObjectREFR* pPlayer_2;   // the player
-extern const float real_bf800000;   // extra radius
 extern float fAISocialTimerToWaitForEvent_uValue_str;   // wait timer
 extern unsigned int BGSDialogueEvent_uiIndex;   // event index
 
@@ -15720,7 +15712,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
 
                 if (apActor == pStartedActor)
                 {
-                    if (!pcurrent->vtable->IsActorAtLocation(pcurrent, pStartedActor, false, real_bf800000, true))
+                    if (!pcurrent->vtable->IsActorAtLocation(pcurrent, pStartedActor, false, -1.0f, true))
                     {
                         ProcessTravel(apActor, false, false, -1, false);
                     }
@@ -17716,7 +17708,6 @@ extern "C" float fLightLevelMuzzleFlashRadiusMin_uValue_str;
 extern "C" float fLightLevelMuzzleFlashRadiusMax_uValue_str;
 extern "C" float fLightLevelMuzzleFlashRadiusMultMin_uValue_str;
 extern "C" float fLightLevelMuzzleFlashRadiusMultMax_uValue_str;
-extern "C" const float real_3ea8f5c3;
 
 float CombatAIFormulas_Interpolate_2(float a, float b, float c, float d, float e);
 
@@ -17773,7 +17764,7 @@ int AIProcess_MiddleHigh_lambda_de09f20b_operator_call(float** accum, ChainRoot*
     float b = src->f130;
     float c = src->f134;
     *dst += CombatAIFormulas_Interpolate_2(src->f138, fLightLevelMuzzleFlashRadiusMin_uValue_str, fLightLevelMuzzleFlashRadiusMax_uValue_str, fLightLevelMuzzleFlashRadiusMultMin_uValue_str, fLightLevelMuzzleFlashRadiusMultMax_uValue_str)
-            * ((b + a + c) * real_3ea8f5c3);
+            * ((b + a + c) * 0.33f);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_de09f20b_operator_call

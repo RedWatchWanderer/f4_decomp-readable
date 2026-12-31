@@ -1682,7 +1682,6 @@ struct Owner
     void* unknown1c0;
 };
 
-extern float real_3f800000;
 
 bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
 {
@@ -1691,7 +1690,7 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
     ResultObject* result = source->GetMagicCaster(3);
     if (result == NULL)
         return false;
-    result->unknown010(owner->unknown1c0, 0, 0, real_3f800000, true, 0.0f, NULL);
+    result->unknown010(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);
     return true;
 }
 
@@ -2214,18 +2213,17 @@ int BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer(uint32_t* block) { retur
 // @f4 0x14048ba10  gamebryo/corelibs/nimain/NiColor.inl:307
 float powf_2(float, float);
 
-extern float real_400ccccd;
 
 uint64_t NiColorA_Linearize(uint64_t arg1, uint64_t arg2)
 {
-    const float value1 = real_400ccccd;
+    const float value1 = 2.2f;
     const float value2 = *reinterpret_cast<const float*>(arg1);
     const float callResult1 = powf_2(value2, value1);
-    const float value4 = real_400ccccd;
+    const float value4 = 2.2f;
     *reinterpret_cast<float*>(arg2) = callResult1;
     const float value6 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float callResult2 = powf_2(value6, value4);
-    const float value8 = real_400ccccd;
+    const float value8 = 2.2f;
     *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
     const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
     const float callResult3 = powf_2(value10, value8);

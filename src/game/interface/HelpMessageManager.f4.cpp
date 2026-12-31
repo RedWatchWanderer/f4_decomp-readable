@@ -1,4 +1,5 @@
 // Functions of game/interface/HelpMessageManager in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -47,7 +48,6 @@ extern void HelpMessageManager_ShowHelpMessage(HelpMessageManager *self, unsigne
 extern bool bShowTutorials_uValue_str;
 extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern const float real_7f7fffff;
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
@@ -68,7 +68,7 @@ public:
     Data(const BGSMessage *m, const BSFixedString &e, const BSFixedString &c,
          float d, float i, int max, int g)
         : pMessageForm(m), strEvent(e), strContext(c),
-          fDuration(d > 0 ? d : real_7f7fffff), fInterval(i), fTimeElapsed(0),
+          fDuration(d > 0 ? d : FLT_MAX), fInterval(i), fTimeElapsed(0),
           uiShowingsLeft(max > 0 ? static_cast<unsigned>(max) : ~0u),
           uiMessageConversionFailures(0), iGroup(g), bActive(true),
           bGenerateCompletionEvent(true) {}

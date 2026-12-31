@@ -293,8 +293,6 @@ void LogoutFlow::Update() {
 }   // namespace ns_bnet_ResumeFlow_DoPump
 
 // @f4 0x1426000b0
-extern "C" float real_3f7d70a4;
-extern "C" float real_3f800000;
 
 struct TargetStruct
 {
@@ -312,11 +310,11 @@ struct TargetStruct
 extern "C" float bnet_ResumeFlow_GetProgress(TargetStruct* self)
 {
     float val = self->unk40;
-    float threshold = real_3f7d70a4;
+    float threshold = 0.99f;
 
     if (val > threshold)
     {
-        return real_3f800000;
+        return 1.0f;
     }
 
     return val;

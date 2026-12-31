@@ -682,7 +682,6 @@ extern bool BSGraphics_gState_bLetterbox;
 extern char BSGraphics_gRenderer;
 extern char BSGraphics_gRenderTargetManager;
 extern void* BSShader_pCurrentComputeShader;
-extern const float real_3f800000;
 
 int ImageSpaceTexture_GetRenderTarget(void* target);
 void BSGraphics_Renderer_SetClearColor(void* renderer, float r, float g, float b, float a);
@@ -701,7 +700,7 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 	if (uiMainRenderTarget == 0 && BSGraphics_gState_bLetterbox)
 	{
 		clear = true;
-		BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, real_3f800000);
+		BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 1.0f);
 	}
 	else if (pCurrentParam->clearTarget)
 	{

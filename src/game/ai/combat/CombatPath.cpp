@@ -330,7 +330,6 @@ public:
 };
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;   // the combat path manager
-extern const float real_bf800000;          // the time to stop over
 
 // Moves the path on by its state.
 // src: PC_PDB_2019 0x1411d8f80
@@ -348,7 +347,7 @@ void CombatPath::Update()
         }
         else
         {
-            StopMoving(real_bf800000);
+            StopMoving(-1.0f);
         }
     }
     else if (eCurrentState == STATE_WAITING)
@@ -698,13 +697,12 @@ struct CombatPathStateChangeEvent
     int uiNewState;
 };
 
-extern float real_bf800000;
 
 void CombatPath::Stop()
 {
     if (((unsigned int)(this->eState - 1)) <= 3)
     {
-        CombatPath_StopMoving(this, real_bf800000);
+        CombatPath_StopMoving(this, -1.0f);
     }
     int eLastState = this->eState;
     if (eLastState != 5)
@@ -1251,11 +1249,10 @@ struct CombatPath {
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const unsigned *, OwnerRef *) throw();
 void CombatPath_StopMoving(CombatPath *obj, float value);
 void CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(void *listener, Event *event);
-extern float real_bf800000;
 
 void CombatPath::CombatPath_Fail() {
   if (eState - 1 <= 3)
-    CombatPath_StopMoving(this, real_bf800000);
+    CombatPath_StopMoving(this, -1.0f);
   uint32_t oldState = eState;
   if (oldState != 6) {
     eState = 6;
@@ -2467,12 +2464,11 @@ class CombatObject
     : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
 extern float AITimer_fTimer;
-extern const float real_ff7fffff;
 extern const float fCombatPathingRetryWaitTime_uValue_str;
 
 class AITimer {
 public:
-    bool IsRunning() const { return startTime > real_ff7fffff; }
+    bool IsRunning() const { return startTime > -FLT_MAX; }
     bool IsExpired() const { return AITimer_fTimer - startTime >= duration; }
     void Start() { startTime = AITimer_fTimer; }
     void Start(float interval) {
@@ -2498,7 +2494,7 @@ protected:
 
 // src: PC_PDB_2019 0x1411dbea0
 bool CombatPath::StartRetryWaitTimer() {
-    if (retryTimer.duration <= real_ff7fffff || (retryTimer.IsRunning() && retryTimer.IsExpired()))
+    if (retryTimer.duration <= -FLT_MAX || (retryTimer.IsRunning() && retryTimer.IsExpired()))
         return false;
     if (!retryTimer.IsRunning())
         retryTimer.Start();
@@ -3993,7 +3989,6 @@ namespace ns_CombatPathDestinationLocation_SetupRequest {
 // non-negative (else the current one), replaced by the maximum float when not positive.
 
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern float real_7f7fffff;
 
 struct ProcessBlock
 {
@@ -4061,7 +4056,7 @@ void CombatPathDestinationLocation::CombatPathDestinationLocation_SetupRequest(C
         value = prequest->radius;
     }
     if (!(value > 0.0f)) {
-        value = real_7f7fffff;
+        value = FLT_MAX;
     }
     prequest->radius = value;
 }
@@ -9821,12 +9816,11 @@ void init_CombatEventT_CombatPathStateChangeEvent_uiEventID()
 
 // @f4 0x142ac01f0  bscore/bscoremath.h:47
 extern float DEG_1_CombatPath;
-extern float real_41700000;
 extern float DEG_15_CombatPath;
 
 void init_DEG_15_CombatPath()
 {
-	DEG_15_CombatPath = real_41700000 * DEG_1_CombatPath;
+	DEG_15_CombatPath = 15.0f * DEG_1_CombatPath;
 }
 
 // @f4 0x142ac0210  bscore/bscoremath.h:44
@@ -9843,12 +9837,11 @@ void init_DEG_1_CombatPath()
 // @f4 0x142ac0230  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_CombatPath {
 extern float DEG_1_CombatPath;
-extern float real_40a00000;
 extern float DEG_5_CombatPath;
 
 void init_DEG_5_CombatPath()
 {
-	DEG_5_CombatPath = real_40a00000 * DEG_1_CombatPath;
+	DEG_5_CombatPath = 5.0f * DEG_1_CombatPath;
 }
 }   // namespace ns_init_DEG_5_CombatPath
 

@@ -1314,12 +1314,11 @@ bool ScrapPointerArray::BSTArray_InitialReserve_HUDFloatingQuestMarkers(uint32_t
 
 // @f4 0x142a7a500  bscore/bscoremath.h:47
 extern float DEG_1_HUDFloatingQuestMarkers;
-extern float real_41700000;
 extern float DEG_15_HUDFloatingQuestMarkers;
 
 void init_DEG_15_HUDFloatingQuestMarkers()
 {
-	DEG_15_HUDFloatingQuestMarkers = real_41700000 * DEG_1_HUDFloatingQuestMarkers;
+	DEG_15_HUDFloatingQuestMarkers = 15.0f * DEG_1_HUDFloatingQuestMarkers;
 }
 
 // @f4 0x142a7a520  bscore/bscoremath.h:44

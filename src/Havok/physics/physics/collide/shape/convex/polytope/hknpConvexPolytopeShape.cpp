@@ -487,7 +487,6 @@ int hknpConvexPolytopeShape::getSupportingFace(const hkVector4f &direction, cons
 namespace ns_hknpConvexPolytopeShape_calcMinAngleBetweenFaces {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern float real_3bc9d9b5;
 
 struct FaceData
 {
@@ -539,7 +538,7 @@ float hknpConvexPolytopeShape::calcMinAngleBetweenFaces() const
         minAngle = (minAngle < angleValue) ? minAngle : angleValue;
     }
 
-    return (float)(minAngle + minAngle) * real_3bc9d9b5;
+    return (float)(minAngle + minAngle) * 0.006159986f;
 }
 }   // namespace ns_hknpConvexPolytopeShape_calcMinAngleBetweenFaces
 

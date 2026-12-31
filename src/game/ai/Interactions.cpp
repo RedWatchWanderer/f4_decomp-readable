@@ -1836,12 +1836,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions()
 
 // @f4 0x142aa98c0  bscore/bscoremath.h:47
 extern float DEG_1_Interactions;
-extern float real_41700000;
 extern float DEG_15_Interactions;
 
 void init_DEG_15_Interactions()
 {
-	DEG_15_Interactions = real_41700000 * DEG_1_Interactions;
+	DEG_15_Interactions = 15.0f * DEG_1_Interactions;
 }
 
 // @f4 0x142aa98e0  bscore/bscoremath.h:44

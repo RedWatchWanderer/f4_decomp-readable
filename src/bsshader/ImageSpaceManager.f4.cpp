@@ -72,7 +72,6 @@ extern void ImageSpaceManager_InitEffects(ImageSpaceManager* self);
 extern void ImageSpaceManager_InitGeometry(ImageSpaceManager* self);
 extern void ImageSpaceManager_ResetToBaseData(ImageSpaceManager* self);
 extern void *BSImagespaceShader_DefaultParam_pfVertexConstantGroup, *BSImagespaceShader_DefaultParam_pfPixelConstantGroup;
-extern float real_3f800000;
 extern ImageSpaceBaseData ImageSpaceManager_kInitBaseData;
 extern int ImageSpaceManager_iSwapTarget;
 
@@ -99,7 +98,7 @@ void ImageSpaceManager::Initialize() {
     kRefractionTint.b = 0.0f;
     kRefractionTint.a = 0.3f;
     memset(&ImageSpaceManager_kInitBaseData, 0, sizeof(ImageSpaceManager_kInitBaseData));
-    ImageSpaceManager_kInitBaseData.fHDRDataA[6] = real_3f800000;
+    ImageSpaceManager_kInitBaseData.fHDRDataA[6] = 1.0f;
     pBaseData = &ImageSpaceManager_kInitBaseData;
     ImageSpaceManager_ResetToBaseData(this);
     for (int i = 0; i < 4; ++i) {

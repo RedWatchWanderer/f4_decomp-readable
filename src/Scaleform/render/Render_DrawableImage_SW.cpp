@@ -104,8 +104,6 @@ extern "C" ImageSwizzlerContext* Scaleform_Render_ImageSwizzlerContext_ctor(Imag
 }   // namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor
 
 // @f4 0x1423fb960  Scaleform/render/Render_DrawableImage_SW.cpp:777
-extern const float real_3f800000;  // 1.0f
-extern const float real_3f000000;  // 0.5f
 
 // Interpolator that eases between two values along half a cosine wave.
 class CosineInterpolator
@@ -117,8 +115,8 @@ public:
 // src: reasoned name (blend weight (1 - cos(t * pi)) / 2 between from and to).
 float CosineInterpolator::Interpolate(float from, float to, float t) const
 {
-    float weight = (real_3f800000 - cosf(t * 3.14159265f)) * real_3f000000;
-    return (real_3f800000 - weight) * from + weight * to;
+    float weight = (1.0f - cosf(t * 3.14159265f)) * 0.5f;
+    return (1.0f - weight) * from + weight * to;
 }
 
 // @f4 0x1423fb9e0  Scaleform/render/Render_DrawableImage_SW.cpp:51

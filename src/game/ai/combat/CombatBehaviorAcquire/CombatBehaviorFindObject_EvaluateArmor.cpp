@@ -137,11 +137,8 @@ struct MarkerData
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-extern const float real_bf800000;
 extern const NiPoint3 NiPoint3_ZERO;
 extern SettingT<GameSettingCollection> fCombatAcquireArmorFindBatteryDistance;
-extern const float real_3f800000;
-extern const float real_7f7fffff;
 extern SettingT<GameSettingCollection> fCombatAcquireObjectPickupSecondaryItemScoreMult;
 extern SettingT<GameSettingCollection> fCombatAcquireObjectMinimumDefensiveScoreMult;
 extern SettingT<GameSettingCollection> fCombatAcquireObjectScoreRatioMax;
@@ -157,7 +154,7 @@ class CombatAcquireObject
 {
 public:
     CombatAcquireObject()
-        : hObject(EmptyObjectRefHandle()), Object(nullptr, nullptr), fRadius(real_bf800000),
+        : hObject(EmptyObjectRefHandle()), Object(nullptr, nullptr), fRadius(-1.0f),
           Position(NiPoint3_ZERO), fHeading(-FLT_MAX)
     {
     }
@@ -581,7 +578,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
     }
 
     fScore += visitor.fArmorRating;
-    const float fOne = real_3f800000;
+    const float fOne = 1.0f;
     fScore *= batteryItem.hObject.iBits
         ? fCombatAcquireObjectPickupSecondaryItemScoreMult.uValue.f
         : fOne;
@@ -589,7 +586,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
     if (fScore > fCurrent * fCombatAcquireObjectMinimumDefensiveScoreMult.uValue.f)
     {
         float fRange = arSearchData.AcquireRange.fMax;
-        float fRatio = fCurrent > 0.0f ? fScore / fCurrent : real_7f7fffff;
+        float fRatio = fCurrent > 0.0f ? fScore / fCurrent : FLT_MAX;
         const float fFullRangeScoreRatio = fCombatAcquireObjectScoreRatioMax.uValue.f;
         if (fRatio < fFullRangeScoreRatio)
         {

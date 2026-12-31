@@ -89,7 +89,6 @@ unsigned int hclUpdateAllVertexFramesOperator_spuElfsSupported(const hclUpdateAl
 }
 
 // @f4 0x141e27ec0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:802
-extern "C" float real_3f8ccccd;
 
 struct Cls {
     uint8_t unk00[0x28];
@@ -113,7 +112,7 @@ struct Cls {
 
 extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uint8_t* out)
 {
-    float scale = real_3f8ccccd;
+    float scale = 1.1f;
     uint32_t r8d = 0;
     uint32_t r10d = 0;
     if (self->unk88 != 0) {

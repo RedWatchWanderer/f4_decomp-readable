@@ -213,13 +213,12 @@ public:
     float m_effMass;
 };
 
-extern const float real_3f800000; // 1.0f (game float constant table)
 
 void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& directionOfConstraint, const hkVector4f& pivot, const hkpConstraintQueryIn& in, hkp1Lin2AngJacobian* __restrict jac, hkp1dBilateralConstraintStatus& statusOut);
 
 void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& directionOfConstraint, const hkVector4f& pivot, const hkpConstraintQueryIn& in, hkp1Lin2AngJacobian* __restrict jac, hkp1dBilateralConstraintStatus& statusOut)
 {
-    const float oneF = real_3f800000;
+    const float oneF = 1.0f;
     const hkpVelocityAccumulator* bodyA = in.m_bodyA;
     const hkpVelocityAccumulator* bodyB = in.m_bodyB;
     jac->m_linear0 = directionOfConstraint;

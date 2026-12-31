@@ -4294,7 +4294,6 @@ uint32_t HasNonpositiveType25Value(void* self)
 namespace ns_ExtraDataList_IsDamaged {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(void* owner, uint8_t id);
-extern float real_3f800000;
 }
 
 // src: reasoned name
@@ -4302,7 +4301,7 @@ bool IsEntry25ValueBelowThreshold(void* owner)
 {
     const uint8_t* entry = ExtraDataList_GetExtraData(owner, 0x25);
     if (entry)
-        return real_3f800000 > *reinterpret_cast<const float*>(entry + 0x18);
+        return 1.0f > *reinterpret_cast<const float*>(entry + 0x18);
     return false;
 }
 }   // namespace ns_ExtraDataList_IsDamaged
@@ -4313,7 +4312,6 @@ extern "C" {
 void* ExtraDataList_GetInstanceData(void* owner);
 uint32_t TESHealthForm_GetFormHealth(void* context, void* object);
 const void* ExtraDataList_GetExtraData(void* owner, uint8_t type);
-extern const float real_bf800000;
 }
 
 // src: reasoned name
@@ -4328,16 +4326,15 @@ float GetScaledCount(void* owner, void* apObj)
                 static_cast<const uint8_t*>(modifier) + 0x18);
         return value;
     }
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_ExtraDataList_GetHealth
 
 // @f4 0x14008b320  shared/extradata/ExtraDataList.cpp:6233
 namespace ns_ExtraDataList_GetHealthPerc {
 class ExtraDataList;
-extern float real_bf800000;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
-float ExtraDataList_GetHealthPerc(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x25); if (r) return *(float*)((char*)r + 0x18); else return real_bf800000; }
+float ExtraDataList_GetHealthPerc(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x25); if (r) return *(float*)((char*)r + 0x18); else return -1.0f; }
 }   // namespace ns_ExtraDataList_GetHealthPerc
 
 // @f4 0x14008b350  shared/extradata/ExtraDataList.cpp:6260
@@ -4357,22 +4354,22 @@ int32_t GetExtraDataStackCount(const void* extraDataList)
 // @f4 0x14008b380  shared/extradata/ExtraDataList.cpp:6268
 namespace ns_ExtraDataList_GetTimeLeft {
 class ExtraDataList;
-extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_bf800000; }
+extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetTimeLeft(void* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0x27);
-    return p ? *(float*)((char*)p + 0x18) : real_bf800000;
+    return p ? *(float*)((char*)p + 0x18) : -1.0f;
 }
 }   // namespace ns_ExtraDataList_GetTimeLeft
 
 // @f4 0x14008b3b0  shared/extradata/ExtraDataList.cpp:6275
 namespace ns_ExtraDataList_GetCurrentCharge {
 class ExtraDataList;
-extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_bf800000; }
+extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetCurrentCharge(void* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0x28);
-    return p ? *(float*)((char*)p + 0x18) : real_bf800000;
+    return p ? *(float*)((char*)p + 0x18) : -1.0f;
 }
 }   // namespace ns_ExtraDataList_GetCurrentCharge
 
@@ -4390,30 +4387,30 @@ int ExtraDataList_GetSoul(ExtraDataList* unused)
 // @f4 0x14008b410  shared/extradata/ExtraDataList.cpp:6323
 namespace ns_ExtraDataList_GetCached3DScale {
 class ExtraDataList;
-extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
+extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetCached3DScale(ExtraDataList* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0xb0);
-    return p ? *(float*)((char*)p + 0x18) : real_3f800000;
+    return p ? *(float*)((char*)p + 0x18) : 1.0f;
 }
 }   // namespace ns_ExtraDataList_GetCached3DScale
 
 // @f4 0x14008b440  shared/extradata/ExtraDataList.cpp:6331
-extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
+extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetCachedRefScale(void* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0xb0);
-    return p ? *(float*)((char*)p + 0x1c) : real_3f800000;
+    return p ? *(float*)((char*)p + 0x1c) : 1.0f;
 }
 
 // @f4 0x14008b470  shared/extradata/ExtraDataList.cpp:6315
 namespace ns_ExtraDataList_GetScale {
 class ExtraDataList;
-extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
+extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetScale(void* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0x2f);
-    return p ? *(float*)((char*)p + 0x18) : real_3f800000;
+    return p ? *(float*)((char*)p + 0x18) : 1.0f;
 }
 }   // namespace ns_ExtraDataList_GetScale
 
@@ -7661,7 +7658,6 @@ void SetType53ExtraDataValue(void* owner, float afTimer)
 namespace ns_ExtraDataList_GetActivateChildrenTimer {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(const void* form, uint8_t type);
-extern float real_bf800000;
 }
 
 // src: reasoned name from the extra-data type and fallback value
@@ -7671,7 +7667,7 @@ float GetExtraData53Float(const void* form)
     if (extra)
         return *reinterpret_cast<const float*>(extra + 0x28);
 
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_ExtraDataList_GetActivateChildrenTimer
 
@@ -9190,14 +9186,13 @@ float ExtraDataList_GetLightEndDistanceCap(void* self)
 // @f4 0x140092ac0  shared/extradata/ExtraDataList.cpp:15636
 namespace ns_ExtraDataList_GetLightShadowDepthBias {
 class ExtraDataList;
-extern float real_3f800000;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
 float ExtraDataList_GetLightShadowDepthBias(void* self)
 {
     void* p = ExtraDataList_GetExtraData(self, 0x91);
     if (p)
         return *(float*)((char*)p + 0x24);
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_ExtraDataList_GetLightShadowDepthBias
 
@@ -11851,11 +11846,10 @@ namespace ns_ExtraDataList_GetObjectHealth {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 
-extern "C" float real_bf800000;
 float ExtraDataList_GetObjectHealth(ExtraDataList* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0x55);
-    return p ? *(float*)((char*)p + 0x18) : real_bf800000;
+    return p ? *(float*)((char*)p + 0x18) : -1.0f;
 }
 }   // namespace ns_ExtraDataList_GetObjectHealth
 
@@ -12521,9 +12515,8 @@ bool ContainsIgnoredBySandboxExtraData(const ExtraDataList* list)
 // @f4 0x140097ac0  shared/extradata/ExtraDataList.cpp:15760
 namespace ns_ExtraDataList_GetHeadTrackingWeight {
 class ExtraDataList;
-extern float real_3f800000;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
-float ExtraDataList_GetHeadTrackingWeight(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x94); if (r) return *(float*)((char*)r + 0x18); else return real_3f800000; }
+float ExtraDataList_GetHeadTrackingWeight(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x94); if (r) return *(float*)((char*)r + 0x18); else return 1.0f; }
 }   // namespace ns_ExtraDataList_GetHeadTrackingWeight
 
 // @f4 0x140097bf0  shared/extradata/ExtraDataList.cpp:15788

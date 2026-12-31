@@ -124,7 +124,6 @@ uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
 
 // @f4 0x140296870  shared/regions/TESRegionPoint.cpp:116
 namespace ns_TESRegionPoint_operator_eq {
-extern float real_3a83126f;
 
 struct V2 {
     float x;
@@ -137,17 +136,17 @@ bool TESRegionPoint_operator_eq(V2* a, V2* aRP)
     float ax = a->x;
     bool xok;
     if (ax > bx)
-        xok = !((ax - bx) >= real_3a83126f);
+        xok = !((ax - bx) >= 0.001f);
     else
-        xok = !((bx - ax) >= real_3a83126f);
+        xok = !((bx - ax) >= 0.001f);
     if (xok) {
         float by = aRP->y;
         float ay = a->y;
         bool yok;
         if (ay > by)
-            yok = !((ay - by) >= real_3a83126f);
+            yok = !((ay - by) >= 0.001f);
         else
-            yok = !((by - ay) >= real_3a83126f);
+            yok = !((by - ay) >= 0.001f);
         if (yok)
             return true;
     }
@@ -157,7 +156,6 @@ bool TESRegionPoint_operator_eq(V2* a, V2* aRP)
 
 // @f4 0x1402968d0  shared/regions/TESRegionPoint.cpp:127
 namespace ns_TESRegionPoint_operator_eq_NiPoint2 {
-extern float real_3a83126f;
 
 struct V2 {
     float x;
@@ -170,17 +168,17 @@ bool TESRegionPoint_operator_eq_NiPoint2(V2* a, V2* aNP2)
     float bx = aNP2->x;
     bool xok;
     if (ax > bx)
-        xok = !((ax - bx) >= real_3a83126f);
+        xok = !((ax - bx) >= 0.001f);
     else
-        xok = !((bx - ax) >= real_3a83126f);
+        xok = !((bx - ax) >= 0.001f);
     if (xok) {
         float ay = a->y;
         float by = aNP2->y;
         bool yok;
         if (ay > by)
-            yok = !((ay - by) >= real_3a83126f);
+            yok = !((ay - by) >= 0.001f);
         else
-            yok = !((by - ay) >= real_3a83126f);
+            yok = !((by - ay) >= 0.001f);
         if (yok)
             return true;
     }
@@ -190,7 +188,6 @@ bool TESRegionPoint_operator_eq_NiPoint2(V2* a, V2* aNP2)
 
 // @f4 0x140296930  shared/regions/TESRegionPoint.cpp:138
 namespace ns_TESRegionPoint_operator_eq_NiPoint3 {
-extern float real_3a83126f;
 
 struct V2 {
     float x;
@@ -203,17 +200,17 @@ bool TESRegionPoint_operator_eq_NiPoint3(V2* a, V2* aNP3)
     float bx = aNP3->x;
     bool xok;
     if (ax > bx)
-        xok = !((ax - bx) >= real_3a83126f);
+        xok = !((ax - bx) >= 0.001f);
     else
-        xok = !((bx - ax) >= real_3a83126f);
+        xok = !((bx - ax) >= 0.001f);
     if (xok) {
         float ay = a->y;
         float by = aNP3->y;
         bool yok;
         if (ay > by)
-            yok = !((ay - by) >= real_3a83126f);
+            yok = !((ay - by) >= 0.001f);
         else
-            yok = !((by - ay) >= real_3a83126f);
+            yok = !((by - ay) >= 0.001f);
         if (yok)
             return true;
     }
@@ -251,7 +248,6 @@ bool TESRegionPoint_operator_ne(const Point2* point, const Point2* aRP)
 
 // @f4 0x1402969f0  shared/regions/TESRegionPoint.cpp:160
 namespace ns_TESRegionPoint_operator_ne_NiPoint2 {
-extern float real_3a83126f;
 
 struct V2 {
     float x;
@@ -264,17 +260,17 @@ bool TESRegionPoint_operator_ne_NiPoint2(V2* a, V2* aNP2)
     float bx = aNP2->x;
     bool xok;
     if (ax > bx)
-        xok = !((ax - bx) >= real_3a83126f);
+        xok = !((ax - bx) >= 0.001f);
     else
-        xok = !((bx - ax) >= real_3a83126f);
+        xok = !((bx - ax) >= 0.001f);
     if (xok) {
         float ay = a->y;
         float by = aNP2->y;
         bool yok;
         if (ay > by)
-            yok = !((ay - by) >= real_3a83126f);
+            yok = !((ay - by) >= 0.001f);
         else
-            yok = !((by - ay) >= real_3a83126f);
+            yok = !((by - ay) >= 0.001f);
         if (yok)
             return false;
     }
@@ -284,7 +280,6 @@ bool TESRegionPoint_operator_ne_NiPoint2(V2* a, V2* aNP2)
 
 // @f4 0x140296a50  shared/regions/TESRegionPoint.cpp:171
 namespace ns_TESRegionPoint_operator_ne_NiPoint3 {
-extern float real_3a83126f;
 
 struct V2 {
     float x;
@@ -297,17 +292,17 @@ bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* aNP3)
     float bx = aNP3->x;
     bool xok;
     if (ax > bx)
-        xok = !((ax - bx) >= real_3a83126f);
+        xok = !((ax - bx) >= 0.001f);
     else
-        xok = !((bx - ax) >= real_3a83126f);
+        xok = !((bx - ax) >= 0.001f);
     if (xok) {
         float ay = a->y;
         float by = aNP3->y;
         bool yok;
         if (ay > by)
-            yok = !((ay - by) >= real_3a83126f);
+            yok = !((ay - by) >= 0.001f);
         else
-            yok = !((by - ay) >= real_3a83126f);
+            yok = !((by - ay) >= 0.001f);
         if (yok)
             return false;
     }
@@ -343,7 +338,6 @@ IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* apCopyInto)
 }
 
 // @f4 0x140296b70  shared/regions/TESRegionPoint.cpp:212
-extern float real_bf800000;
 
 struct TESRegionPoint {
     float Point_x;
@@ -354,7 +348,7 @@ struct TESRegionPoint {
 float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
 {
     if (!apOther)
-        return real_bf800000;
+        return -1.0f;
     float dx = Point_x - apOther->Point_x;
     float fyDiff = Point_y - apOther->Point_y;
     return fyDiff * fyDiff + dx * dx;

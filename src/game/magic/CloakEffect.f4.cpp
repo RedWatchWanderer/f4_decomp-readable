@@ -43,7 +43,6 @@ enum Delivery { kDeliveryCloak = 5 };
 class Actor;
 
 extern NiPoint3 NiPoint3_ZERO;
-extern float real_41aaaaab;
 extern float fCloakEffectUpdateInterval_uValue_str;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -375,7 +374,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
           target->formType == 0x41 ? static_cast<Actor *>(target) : 0;
       ActorArray ActorsInRange;
       ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-      ProcessLists_GetActorsWithinRangeOfReference(processLists, target, GetMagnitude() * real_41aaaaab,
+      ProcessLists_GetActorsWithinRangeOfReference(processLists, target, GetMagnitude() * 21.333334f,
                     &ActorsInRange);
       for (unsigned i = 0; i < ActorsInRange.size; ++i) {
         Actor *actor = static_cast<Actor **>(ActorsInRange.data)[i];

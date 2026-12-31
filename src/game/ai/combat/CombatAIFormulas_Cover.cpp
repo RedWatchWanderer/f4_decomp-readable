@@ -201,14 +201,13 @@ extern float fCombatCoverAttackTimeMax_uValue_str;
 extern float fCombatCoverAttackTimeMid_uValue_str;
 extern float fCombatCoverAttackTimeMin_uValue_str;
 extern float fCombatCoverAttackTimeVariance_uValue_str;
-extern float real_3f800000;
 
 // Scales a value drawn from the symmetric range [-r, r] (plus an offset)
 // by a factor computed from the current state.
 float CombatAIFormulas_CalcCoverAttackTime()
 {
     float scale = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcModifiedOffensiveMultOffset(), fCombatCoverAttackTimeMin_uValue_str, fCombatCoverAttackTimeMid_uValue_str, fCombatCoverAttackTimeMax_uValue_str);
-    return (BSRandom_Float(-fCombatCoverAttackTimeVariance_uValue_str, fCombatCoverAttackTimeVariance_uValue_str) + real_3f800000) * scale;
+    return (BSRandom_Float(-fCombatCoverAttackTimeVariance_uValue_str, fCombatCoverAttackTimeVariance_uValue_str) + 1.0f) * scale;
 }
 }   // namespace ns_CombatAIFormulas_CalcCoverAttackTime
 
@@ -507,12 +506,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Cover
 // @f4 0x142ac1b10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatAIFormulas_Cover {
 extern float DEG_1_CombatAIFormulas_Cover;
-extern float real_41700000;
 extern float DEG_15_CombatAIFormulas_Cover;
 
 void init_DEG_15_CombatAIFormulas_Cover()
 {
-	DEG_15_CombatAIFormulas_Cover = real_41700000 * DEG_1_CombatAIFormulas_Cover;
+	DEG_15_CombatAIFormulas_Cover = 15.0f * DEG_1_CombatAIFormulas_Cover;
 }
 }   // namespace ns_init_DEG_15_CombatAIFormulas_Cover
 

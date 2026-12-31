@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDExplosivesDataModel in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -275,7 +276,6 @@ enum ForEachResult
     kContinue
 };
 
-extern const float real_7f7fffff;
 
 // Adds a HUD indicator for each live explosive near the player.  src: reasoned (lambda in the HUD explosives data model)
 struct ExplosiveIndicatorCollector
@@ -297,7 +297,7 @@ ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRe
         return kContinue;
 
     float timer = pProjectile->GetProjectileBase()->GetExplosion() == 0 ? 0.0f : pProjectile->GetExplosionTimer();
-    if (!(timer > 0.0f) || timer >= real_7f7fffff)
+    if (!(timer > 0.0f) || timer >= FLT_MAX)
         return kContinue;
 
     __m128 kDelta = _mm_sub_ps(_mm_load_ps(&pProjectile->GetLocation().x), _mm_load_ps(&kPlayerPos.x));

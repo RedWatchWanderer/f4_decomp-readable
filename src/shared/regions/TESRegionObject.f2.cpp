@@ -103,12 +103,11 @@ void TESRegionObject::ConvertOldToNew(TESRegionObject::REGION_OBJECT_DATA_OLD& a
 }   // namespace ns_TESRegionObject_ConvertOldToNew
 
 // @f4 0x140294d00  shared/regions/TESRegionObject.cpp:261
-extern "C" float real_42c80000;
 extern "C" void TESRegionObject_ConstrainData(void* self);
 
 extern "C" bool TESRegionObject_SetDensity(void* self, float afDensity)
 {
-    if (!(afDensity < 0.0f) && !(afDensity > real_42c80000) && afDensity != *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10)) {
+    if (!(afDensity < 0.0f) && !(afDensity > 100.0f) && afDensity != *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10)) {
         *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10) = afDensity;
         TESRegionObject_ConstrainData(self);
         return true;

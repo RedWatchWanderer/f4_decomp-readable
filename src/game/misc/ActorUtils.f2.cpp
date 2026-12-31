@@ -102,8 +102,6 @@ struct AngleScratch {
 
 extern float NiPoint2_ZERO;
 extern float NiPoint2_ZERO_y;
-extern float real_bf800000;
-extern float real_3f800000;
 extern float NI_HALF_PI_ActorUtils;
 extern void CombatUtilities_CalculateHeadingVector_3(float x, float y, Vec2* v, AngleScratch* out);
 
@@ -120,8 +118,8 @@ float ActorUtils_GetActorAimLooking(Vec2* arActorRotation, Vec2* arAimAngles)
     float t = aimVector.c;
 
     float result;
-    if (t > real_bf800000) {
-        if (t < real_3f800000)
+    if (t > -1.0f) {
+        if (t < 1.0f)
             result = asinf(t);
         else
             result = NI_HALF_PI_ActorUtils;
@@ -499,17 +497,15 @@ BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(T
 }   // namespace ns_ActorUtils_lambda_3150f22a_operator_call
 
 // @f4 0x140caa470  gamebryo/corelibs/nimain/win32/NiMath.inl:40
-extern "C" float real_bf800000;
-extern "C" float real_3f800000;
 extern "C" float NI_HALF_PI_ActorUtils;
 extern "C" __m128 xmm_80000000800000008000000080000000;
 extern "C" float asinf_2(float x);
 
 extern "C" float NiASin(float fValue)
 {
-    if (fValue > real_bf800000)
+    if (fValue > -1.0f)
     {
-        if (fValue < real_3f800000)
+        if (fValue < 1.0f)
         {
             return asinf_2(fValue);
         }

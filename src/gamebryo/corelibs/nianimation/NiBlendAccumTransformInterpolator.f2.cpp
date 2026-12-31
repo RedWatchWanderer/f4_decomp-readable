@@ -83,16 +83,15 @@ bool NiBlendAccumTransformInterpolator::Update(float fTime, NiObjectNET* pkInter
 
 // @f4 0x141c27de0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:98
 namespace ns_NiBlendAccumTransformInterpolator_GetValue {
-extern "C" { extern float real_ff7fffff; }
 
 class NiQuatTransform
 {
 public:
     NiQuatTransform HierApply(const NiQuatTransform& kAccum) const;
 
-    bool IsTranslateValid() const { return real_ff7fffff != m_kTranslate[0]; }
-    bool IsRotateValid() const { return real_ff7fffff != m_kRotate[1]; }
-    bool IsScaleValid() const { return real_ff7fffff != m_fScale; }
+    bool IsTranslateValid() const { return -FLT_MAX != m_kTranslate[0]; }
+    bool IsRotateValid() const { return -FLT_MAX != m_kRotate[1]; }
+    bool IsScaleValid() const { return -FLT_MAX != m_fScale; }
     bool IsTransformInvalid() const
     {
         return !IsScaleValid() && !IsRotateValid() && !IsTranslateValid();
@@ -157,7 +156,6 @@ bool NiBlendAccumTransformInterpolator::GetValue(NiQuatTransform& kValue) const
 namespace ns_NiBlendAccumTransformInterpolator_AddInterpInfo {
 extern "C" {
     extern unsigned char NiBlendInterpolator_INVALID_INDEX;
-    extern float real_ff7fffff;
 }
 
 
@@ -166,9 +164,9 @@ class NiQuatTransform
 public:
     NiQuatTransform HierApply(const NiQuatTransform& kAccum) const;
 
-    bool IsTranslateValid() const { return real_ff7fffff != m_kTranslate[0]; }
-    bool IsRotateValid() const { return real_ff7fffff != m_kRotate[1]; }
-    bool IsScaleValid() const { return real_ff7fffff != m_fScale; }
+    bool IsTranslateValid() const { return -FLT_MAX != m_kTranslate[0]; }
+    bool IsRotateValid() const { return -FLT_MAX != m_kRotate[1]; }
+    bool IsScaleValid() const { return -FLT_MAX != m_fScale; }
     bool IsTransformInvalid() const
     {
         return !IsScaleValid() && !IsRotateValid() && !IsTranslateValid();
@@ -239,7 +237,6 @@ unsigned char NiBlendAccumTransformInterpolator::AddInterpInfo(
 
 // @f4 0x141c27ff0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:68
 namespace ns_NiBlendAccumTransformInterpolator_RemoveInterpInfo {
-extern const float real_ff7fffff;
 
 
 
@@ -250,7 +247,7 @@ struct NiQuatTransform {
 
     bool IsValid() const
     {
-        return real_ff7fffff != scale || real_ff7fffff != rotation.x || real_ff7fffff != translation.x;
+        return -FLT_MAX != scale || -FLT_MAX != rotation.x || -FLT_MAX != translation.x;
     }
 
     NiQuatTransform& operator=(const NiQuatTransform& source)
@@ -862,14 +859,12 @@ void NiBlendAccumTransformInterpolator::CalculateValue(unsigned char index, floa
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af0f80  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendAccumTransformInterpolator;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiBlendAccumTransformInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -878,16 +873,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendAccumTransformInterpolator()
 }
 
 // @f4 0x142af0fa0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiBlendAccumTransformInterpolator;
 
 void init_ISQRT_FACTOR_NiBlendAccumTransformInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

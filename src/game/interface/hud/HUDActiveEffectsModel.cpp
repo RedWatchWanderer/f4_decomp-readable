@@ -3639,12 +3639,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel(
 // @f4 0x142a78120  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDActiveEffectsModel {
 extern float DEG_1_HUDActiveEffectsModel;
-extern float real_41700000;
 extern float DEG_15_HUDActiveEffectsModel;
 
 void init_DEG_15_HUDActiveEffectsModel()
 {
-	DEG_15_HUDActiveEffectsModel = real_41700000 * DEG_1_HUDActiveEffectsModel;
+	DEG_15_HUDActiveEffectsModel = 15.0f * DEG_1_HUDActiveEffectsModel;
 }
 }   // namespace ns_init_DEG_15_HUDActiveEffectsModel
 

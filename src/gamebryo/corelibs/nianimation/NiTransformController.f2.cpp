@@ -180,7 +180,6 @@ void NiTransformController::Update(NiUpdateData& UpdateData)
 }   // namespace ns_NiTransformController_Update
 
 // @f4 0x141c26cf0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:175
-extern float real_ff7fffff;
 extern void NiTransformData_ReplaceRotAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void NiTransformData_ReplacePosAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void NiTransformData_ReplaceScaleAnim(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -190,8 +189,8 @@ void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
   float value1;
   float value2;
 
-  value1 = real_ff7fffff;
-  if (real_ff7fffff != kPoseValue[4]) {
+  value1 = -FLT_MAX;
+  if (-FLT_MAX != kPoseValue[4]) {
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fW = kPoseValue[3];
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fX = kPoseValue[4];
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fY = kPoseValue[5];
@@ -220,14 +219,12 @@ void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
 }
 
 // @f4 0x142af0ce0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiTransformController;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiTransformController()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -236,16 +233,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTransformController()
 }
 
 // @f4 0x142af0d00  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiTransformController;
 
 void init_ISQRT_FACTOR_NiTransformController()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

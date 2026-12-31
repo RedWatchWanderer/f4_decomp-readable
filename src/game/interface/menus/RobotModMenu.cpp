@@ -2752,7 +2752,6 @@ struct State {
 
 extern "C" {
     extern void* pPlayer_2;
-    extern float real_3f800000;
 }
 
 // src: PC_PDB_2019 0x140bb0a60
@@ -2761,7 +2760,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
     State damageTypeInstance;
     ((BGSObjectInstance*)&damageTypeInstance)->BGSObjectInstance::BGSObjectInstance((TESForm*)apForm, 0);
 
-    float factor = real_3f800000;
+    float factor = 1.0f;
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_DUMMY,
                                     (Actor*)pPlayer_2, source->unk00,
                                     &damageTypeInstance, 0ULL, &factor);

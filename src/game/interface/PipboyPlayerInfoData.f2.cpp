@@ -87,7 +87,6 @@ public:
   virtual void ModActorValue(unsigned, const ActorValueInfo &, float);
   virtual float GetModifier(unsigned, const ActorValueInfo &) const;
 };
-extern const float real_bf800000;
 class PlayerCharacter {
 public:
   char actorData[0x58];
@@ -154,7 +153,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
     else if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pEXPERIENCE) {
       PipboyDataGroup_LockDataGroup(this);
       rPlayerInfoObject.SetFloat(
-          PipboyPlayerInfoData_ExperiencePercentKeySC, pPlayer_2->GetLevelProgressPct(real_bf800000));
+          PipboyPlayerInfoData_ExperiencePercentKeySC, pPlayer_2->GetLevelProgressPct(-1.0f));
       PipboyDataGroup_UnlockDataGroup(this);
     } else if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pCARRY_WEIGHT) {
       UpdateCarryWeightData();
@@ -200,7 +199,6 @@ public:
         }
     }
 };
-extern const float real_426fffff;
 namespace BSCRC32 { void GenerateCRC(unsigned&, uint64_t, unsigned); }
 struct MemberEntry {
     BSFixedString key;
@@ -270,7 +268,7 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const HourPassed::Event&, BSTEventSource<HourPassed::Event>*);
 };
 static inline int MinuteOfHour(float hour) {
-    float minutes = (hour - floorf(hour)) * real_426fffff;
+    float minutes = (hour - floorf(hour)) * 59.999996f;
     float truncated = static_cast<float>(static_cast<int>(minutes));
     return static_cast<int>(minutes - truncated >= 0.0f ? truncated : truncated - 1.0f);
 }
@@ -310,7 +308,6 @@ namespace BSCRC32
 }
 
 extern const char* PipboyPlayerInfoData_CurrentHPGainKeySC;
-extern const float real_38d1b717;
 
 namespace Json { class Value; }
 
@@ -443,12 +440,12 @@ bool PipboyPlayerInfoData::UpdateHPGain()
 
     const float oldGain = gainMember->value;
     if (gain == oldGain || gain != gain || oldGain != oldGain)
-        return (gain >= 0.0f ? gain : -gain) > real_38d1b717;
+        return (gain >= 0.0f ? gain : -gain) > 0.0001f;
 
     gainMember->value = gain;
     gainMember->OnValueChanged();
 
-    return (gain >= 0.0f ? gain : -gain) > real_38d1b717;
+    return (gain >= 0.0f ? gain : -gain) > 0.0001f;
 }
 }   // namespace ns_PipboyPlayerInfoData_UpdateHPGain
 

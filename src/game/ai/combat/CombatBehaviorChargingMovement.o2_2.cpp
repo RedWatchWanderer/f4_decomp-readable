@@ -3162,7 +3162,6 @@ struct TriangleRef
     uint16_t index;             // 0x08
 };
 
-extern float real_3eaaaa9f;
 
 Vec3 BSNavmesh_GetCenter(TriangleRef* ref)
 {
@@ -3172,7 +3171,7 @@ Vec3 BSNavmesh_GetCenter(TriangleRef* ref)
     const Vec3& a = verts[t.v0];
     const Vec3& b = verts[t.v1];
     const Vec3& c = verts[t.v2];
-    return Vec3((b.x + a.x + c.x) * real_3eaaaa9f, (b.y + a.y + c.y) * real_3eaaaa9f, (b.z + a.z + c.z) * real_3eaaaa9f);
+    return Vec3((b.x + a.x + c.x) * 0.333333f, (b.y + a.y + c.y) * 0.333333f, (b.z + a.z + c.z) * 0.333333f);
 }
 
 // @f4 0x140870b20  game/ai/combat/CombatBehaviorTreeNode.h:231
@@ -4595,12 +4594,11 @@ void* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst(const Fiel
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst
 
 // @f4 0x140872630  game/ai/combat/CombatPathingPolicy.h:38
-extern float real_7f7fffff;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
 float CombatPathingGoalPolicy_GetGoalHeuristic()
 {
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 
 // @f4 0x140872640  game/ai/combat/CombatBehaviorChargingMovement.cpp:1916
@@ -8587,7 +8585,6 @@ void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorIdle_ctor(void* element, float value);
 void CombatBehaviorIdle_LoadGame(void* pointer, void* source);
 
-extern float real_3e800000;
 
 struct Element
 {
@@ -8612,7 +8609,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_LoadGame(void* context,
     Element* element = (Element*)(apThread->Stack_pBuffer + currentOffset);
     if (element != nullptr)
     {
-        CombatBehaviorIdle_ctor(element, real_3e800000);
+        CombatBehaviorIdle_ctor(element, 0.25f);
     }
     CombatBehaviorIdle_LoadGame(apThread->Stack_pBuffer + apThread->uiStackPosition, apLoadGameBuffer);
 }

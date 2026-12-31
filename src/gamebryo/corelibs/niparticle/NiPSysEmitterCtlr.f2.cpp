@@ -23,8 +23,6 @@ inline long AtomicDecrement(volatile long* value)
 
 
 extern int (*imp_rand)(void);
-extern const float real_38000100;
-extern const float real_42c80000;
 
 class NiInterpolator
 {
@@ -104,7 +102,7 @@ void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* pkDest, void* kClon
         }
     }
     if (!(pkDest->flags & 6) && 0.0f == pkDest->m_fPhase)
-        pkDest->m_fPhase = (float)imp_rand() * real_38000100 * real_42c80000;
+        pkDest->m_fPhase = (float)imp_rand() * 0.00003051851f * 100.0f;
 }
 }   // namespace ns_NiPSysEmitterCtlr_CopyMembers
 
@@ -933,14 +931,12 @@ float NiFloor(float fValue)
 }
 
 // @f4 0x142af2500  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -949,16 +945,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr()
 }
 
 // @f4 0x142af2520  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiPSysEmitterCtlr;
 
 void init_ISQRT_FACTOR_NiPSysEmitterCtlr()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

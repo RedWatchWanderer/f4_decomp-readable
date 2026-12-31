@@ -72,7 +72,6 @@ void hkbGeneratorOutputUtils::zeroTracks(hkbGeneratorOutput &output)
 namespace ns_hkbGeneratorOutputUtils_overlayPaletteTrack {
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(int);
-extern float real_3f800000;
 
 struct hkLifoAllocator;
 
@@ -129,7 +128,7 @@ void hkbGeneratorOutputUtils::overlayPaletteTrack(const hkbGeneratorOutput::Cons
     else
         allocator->m_cur = end;
 
-    hkbGeneratorOutputUtils_blendInPaletteTrack(trackIn, real_3f800000, trackInOut, (float*)block, true);
+    hkbGeneratorOutputUtils_blendInPaletteTrack(trackIn, 1.0f, trackInOut, (float*)block, true);
 
     allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (rounded + 0xf) & 0xfffffff0;

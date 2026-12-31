@@ -481,7 +481,6 @@ void Rasterizer::Scaleform_Render_Rasterizer_LineTo(float x, float y)
 }   // namespace ns_Scaleform_Render_Rasterizer_LineTo
 
 // @f4 0x142452450  Scaleform/render/Render_Rasterizer.cpp:106
-extern "C" float real_43800000;
 
 struct Scaleform_Render_Rasterizer_MoveTo_Struct
 {
@@ -497,9 +496,9 @@ struct Scaleform_Render_Rasterizer_MoveTo_Struct
 extern "C" void Scaleform_Render_Rasterizer_MoveTo(Scaleform_Render_Rasterizer_MoveTo_Struct* self, float x, float y)
 {
     self->unk2c8 = x;
-    x *= real_43800000;
+    x *= 256.0f;
     self->unk2cc = y;
-    y *= real_43800000;
+    y *= 256.0f;
     int32_t ix = static_cast<int32_t>(x);
     self->unk2c0 = ix;
     self->unk2b8 = ix;

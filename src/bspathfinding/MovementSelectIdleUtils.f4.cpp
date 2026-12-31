@@ -157,7 +157,6 @@ void ComputeRotationFromEulerAngles(float afX, float afY, float afZ, NiMatrix3& 
 }
 
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity;   // DirectX::g_XMInfinity
-extern const float real_41200000;
 extern const NiPoint3 NiPoint3_ZERO;               // NiPoint3::ZERO
 extern MovementManager* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;             // MovementManager::pInstanceS
 extern const float fMinMoveSpeedSqrS_MovementSelectIdleUtils;                  // fMinMoveSpeedSqrS
@@ -225,7 +224,7 @@ bool MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(IMovementState c
         closestPointOnPath.x = NiPoint3_ZERO.x;
         closestPointOnPath.y = NiPoint3_ZERO.y;
         closestPointOnPath.z = NiPoint3_ZERO.z;
-        if (!(fDistance > real_41200000) || arPathFollowingInterfaceC.GetPointAlongPath(fDistance, closestPointOnPath))
+        if (!(fDistance > 10.0f) || arPathFollowingInterfaceC.GetPointAlongPath(fDistance, closestPointOnPath))
         {
             bPlayed = true;
             __declspec(align(16)) NiPoint3A orientationAngleCorrection;

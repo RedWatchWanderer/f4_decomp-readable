@@ -11,7 +11,6 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
 
-extern const float real_42b230df; // Scale from the retained component range to signed seven-bit units.
 extern const hkVector4f hkIntVector_setConvertF32toS32_two31; // Broadcast signed-integer overflow threshold.
 extern const hkIntVector xmm_0000003f0000003f0000003f0000003f; // Broadcast quantization bias for seven-bit components.
 
@@ -21,7 +20,7 @@ void hkaSignedQuaternion::packSignedQuaternion24(const hkQuaternionf* quaternion
 {
     const hkVector4f& components = quaternion->getImag();
     const int dropped = components.getIndexOfMaxAbsComponent<4>();
-    const float scale = real_42b230df;
+    const float scale = 89.09545f;
     hkVector4f scaled;
     scaled.setMul(hkSimdFloat32::fromFloat(scale), components);
 

@@ -5377,9 +5377,7 @@ struct Sky
     float GetEndSunsetColors();
 };
 
-extern float real_3e2aaaab;
 extern float Sky_fDaytimeColorExtension_uValue_str;
-extern float real_41bfeb85;
 extern float Sky_GetSunsetEnd_fcache;
 extern float Sky_GetEndSunsetColors_fcache;
 
@@ -5392,12 +5390,12 @@ float Sky::GetEndSunsetColors()
     if ((flags & 0x1000) != 0 && pCurrentClimate != 0)
     {
         uint8_t value = pCurrentClimate[0x83];
-        Sky_GetSunsetEnd_fcache = (float)(int)value * real_3e2aaaab;
+        Sky_GetSunsetEnd_fcache = (float)(int)value * 0.16666667f;
         uiFlags &= 0xffffefff;
     }
 
     float total = Sky_fDaytimeColorExtension_uValue_str + Sky_GetSunsetEnd_fcache;
-    if (total > real_41bfeb85)
+    if (total > 23.99f)
     {
         *(uint32_t*)&Sky_GetEndSunsetColors_fcache = 0x41bfeb85u;
         uiFlags &= 0xffffbfff;
@@ -5878,12 +5876,11 @@ void* init_BSAttachTechniques_AttachTechniqueM_Sky(void) {
 // @f4 0x1429da6d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Sky {
 extern float DEG_1_Sky;
-extern float real_41700000;
 extern float DEG_15_Sky;
 
 void init_DEG_15_Sky()
 {
-	DEG_15_Sky = real_41700000 * DEG_1_Sky;
+	DEG_15_Sky = 15.0f * DEG_1_Sky;
 }
 }   // namespace ns_init_DEG_15_Sky
 

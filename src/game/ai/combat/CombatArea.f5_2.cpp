@@ -111,7 +111,6 @@ extern const float fCombatAreaStandardAttackedBufferDistance_uValue_str;
 extern const float fCombatAreaStandardBufferDistance_uValue_str;
 extern const float fCombatAreaStandardMinimumRadius_uValue_str;
 extern const float fCombatAreaStandardFlyingRadiusMult_uValue_str;
-extern const float real_3f800000;
 extern const float fCombatAreaStandardUpdateTime_uValue_str;
 extern float DEG_30_CombatArea;
 extern float AITimer_fTimer;
@@ -194,7 +193,7 @@ void CombatAreaStandard::Update() {
         if (!(fRadius > fCombatAreaStandardMinimumRadius_uValue_str))
             fRadius = fCombatAreaStandardMinimumRadius_uValue_str;
         const unsigned flyState = spattacker.actor->nFlyState;
-        fRadius *= (flyState == 0 || flyState == 5) ? real_3f800000 : fCombatAreaStandardFlyingRadiusMult_uValue_str;
+        fRadius *= (flyState == 0 || flyState == 5) ? 1.0f : fCombatAreaStandardFlyingRadiusMult_uValue_str;
         if (center != Shape.center || fRadius != Shape.radius) {
             DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, center, fRadius};
             SetShape(GenericShape(sphere));

@@ -112,7 +112,6 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
         IgnoreNoCollisionFlag = false;
     }
 };
-extern const float real_3a83126f;
 class hknpBody;
 struct hknpShapeCastQuery : hknpCollisionQuery {
     const hknpShape *m_shape;
@@ -120,7 +119,7 @@ struct hknpShapeCastQuery : hknpCollisionQuery {
     float m_accuracy, m_startTolerance, m_hitTolerance;
     const hknpBody* m_body;
     hknpShapeCastQuery(const hknpShape *shape, const hkVector4f &start, const hkVector4f &end)
-        : m_shape(shape), m_accuracy(real_3a83126f), m_body(0) {
+        : m_shape(shape), m_accuracy(0.001f), m_body(0) {
         m_startTolerance = m_hitTolerance = 0;
         setEndPoints(m_ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
     }

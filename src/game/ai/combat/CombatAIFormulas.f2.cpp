@@ -16,7 +16,6 @@ float MapRangeClamped(float afValue, float afInputRangeMin, float afInputRangeMa
 }
 
 // @f4 0x14123bad0  game/ai/combat/CombatAIFormulas.cpp:169
-extern float real_3f800000;
 
 float CombatAIFormulas::Interpolate(float afValue, float afMinValue, float afMidValue, float afMaxValue,
                     float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax)
@@ -26,8 +25,8 @@ float CombatAIFormulas::Interpolate(float afValue, float afMinValue, float afMid
     if (afValue > afMidValue)
     {
         factor = (afValue - afMidValue) / (afMaxValue - afMidValue);
-        if (factor > real_3f800000)
-            factor = real_3f800000;
+        if (factor > 1.0f)
+            factor = 1.0f;
         else if (factor < 0.0f)
             factor = 0.0f;
         return (afOutputRangeMax - afOutputRangeMid) * factor + afOutputRangeMid;
@@ -35,8 +34,8 @@ float CombatAIFormulas::Interpolate(float afValue, float afMinValue, float afMid
     else
     {
         factor = (afValue - afMinValue) / (afMidValue - afMinValue);
-        if (factor > real_3f800000)
-            factor = real_3f800000;
+        if (factor > 1.0f)
+            factor = 1.0f;
         else if (factor < 0.0f)
             factor = 0.0f;
         return (afOutputRangeMid - afOutputRangeMin) * factor + afOutputRangeMin;

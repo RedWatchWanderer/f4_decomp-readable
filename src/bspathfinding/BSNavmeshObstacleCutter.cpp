@@ -212,8 +212,6 @@ bool BSNavmeshObstacleCutter::ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstac
 // @f4 0x14255ced0  bspathfinding/BSNavmeshObstacleCutter.cpp:173
 namespace ns_BSNavmeshObstacleCutter_Plane_GetIntersection {
 extern const __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
-extern const float real_3c23d70a;
-extern const float real_3f800000;
 
 struct NiPoint3 {
     float x;
@@ -257,11 +255,11 @@ bool BSNavmeshObstacleCutter_Plane_GetIntersection(const Plane* plane, const Seg
                           + plane->normal.z * dP.z;
         float absDenominator = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(fdotDPN), xmm_7fffffff7fffffff7fffffff7fffffff));
 
-        if (absDenominator > real_3c23d70a)
+        if (absDenominator > 0.01f)
         {
             float t = (plane->distance - fdotP0N) / fdotDPN;
 
-            if (t >= 0.0f && !(t > real_3f800000))
+            if (t >= 0.0f && !(t > 1.0f))
             {
                 arOutIntersection.x = t * dP.x + arSegment->start.x;
                 arOutIntersection.y = t * dP.y + arSegment->start.y;

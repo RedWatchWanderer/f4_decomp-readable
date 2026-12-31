@@ -755,8 +755,6 @@ unsigned int GetOptionalDataValue(const Record* record)
 
 // @f4 0x1403ab6b0  shared/tesforms/world/TESLandTexture.cpp:322
 namespace ns_TESLandTexture_GetHavokFrictionValue {
-extern float real_3f800000;
-extern float real_3c23d70a;
 
 // Reasoned: the byte level (0x28) scaled, capped at the limit.
 struct TESLandTexture
@@ -769,9 +767,9 @@ struct TESLandTexture
 
 float TESLandTexture::TESLandTexture_GetHavokFrictionValue() const
 {
-    float fretval = HavokData_cFriction * real_3c23d70a;
-    if (fretval > real_3f800000)
-        fretval = real_3f800000;
+    float fretval = HavokData_cFriction * 0.01f;
+    if (fretval > 1.0f)
+        fretval = 1.0f;
     return fretval;
 }
 }   // namespace ns_TESLandTexture_GetHavokFrictionValue
@@ -784,14 +782,12 @@ struct TESLandTexture {
     float GetHavokRestitutionValue();
 };
 
-extern const float real_3ffeb852;
-extern const float real_3c23d70a;
 
 // The level scaled by a constant, capped at the maximum.
 float TESLandTexture::GetHavokRestitutionValue()
 {
-    float maximum = real_3ffeb852;
-    float fretval = HavokData_cRestitution * real_3c23d70a;
+    float maximum = 1.99f;
+    float fretval = HavokData_cRestitution * 0.01f;
     if (fretval > maximum)
         return maximum;
     return fretval;

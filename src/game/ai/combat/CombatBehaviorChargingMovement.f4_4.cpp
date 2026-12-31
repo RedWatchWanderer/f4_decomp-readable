@@ -781,7 +781,6 @@ public:
 float CombatAIFormulas_CalcChargeDistance(Actor* aspattacker, Actor* apTarget);
 
 extern const float CombatPath_DEFAULT_RADIUS;
-extern const float real_41200000;
 
 // src: PC_PDB_2019 0x1408499f0
 class CombatBehaviorWithdraw
@@ -828,7 +827,7 @@ void CombatBehaviorWithdraw::Initialize()
         CombatPathingSearchPolicyWithdraw(spattacker->GetHeading()),
         destination, eSpeed | 0x10000i64);
 
-    spPath->AddAvoidNode(BSPathingAvoidNode(sptarget->Position, fDistance, real_41200000,
+    spPath->AddAvoidNode(BSPathingAvoidNode(sptarget->Position, fDistance, 10.0f,
         BSPathingAvoidNode::kDefault));
 
     spPath->GetPathingRequest()->fSpeed = CombatPath::GetNormalizedSpeed(eGoalSpeed);

@@ -43,10 +43,7 @@ struct CombatSearchLocation
     float CombatSearchLocation_GetModifiedScore(void* other);
 };
 
-extern float real_ff7fffff;
-extern float real_7f7fffff;
 extern float AITimer_fTimer;
-extern float real_bf800000;
 extern float fCombatSearchLocationScoreMaxRadius_uValue_str;
 extern float fCombatSearchLocationScoreRadius_uValue_str;
 extern Entry* pCombatSearchLocationScoreArray[];
@@ -57,10 +54,10 @@ float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* arMember
 {
     float a = fTimeStamp;
     float base;
-    if (a > real_ff7fffff && a < real_7f7fffff)
+    if (a > -FLT_MAX && a < FLT_MAX)
         base = pCombatSearchLocationScoreArray[index]->value - (AITimer_fTimer - a);
     else
-        base = real_bf800000;
+        base = -1.0f;
     float d = BGSWorldLocation_GetDistanceSquared(arMemberWorldLoc, this);
     float m = fCombatSearchLocationScoreMaxRadius_uValue_str * fCombatSearchLocationScoreMaxRadius_uValue_str;
     if (d >= m)
@@ -734,7 +731,7 @@ extern "C" bool CombatGroup_GetTargetHostile(void* self, void* arg)
         if (pcombatTarget == nullptr) {
             goto fail;
         }
-        if (real_ff7fffff == *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xB4)) {
+        if (-FLT_MAX == *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(pcombatTarget) + 0xB4)) {
             goto fail;
         }
     }
@@ -1178,7 +1175,6 @@ public:
     Actor* FindClosestMemberToLocation(BGSWorldLocation const& arWorldLoc, Actor* apIgnoreMember, float afMaxDistance) const;
 };
 
-extern float real_7f7fffff;
 extern Actor* pPlayer_2;
 
 static inline void ReleaseActor(Actor* apActor) throw()
@@ -1193,8 +1189,8 @@ static inline void ReleaseActor(Actor* apActor) throw()
 Actor* CombatGroup::FindClosestMemberToLocation(BGSWorldLocation const& arWorldLoc, Actor* apIgnoreMember, float afMaxDistance) const
 {
     float fMaxDistanceSquared;
-    if (afMaxDistance == real_7f7fffff)
-        fMaxDistanceSquared = real_7f7fffff;
+    if (afMaxDistance == FLT_MAX)
+        fMaxDistanceSquared = FLT_MAX;
     else
         fMaxDistanceSquared = afMaxDistance * afMaxDistance;
 
@@ -1342,8 +1338,6 @@ struct StackObj20
     void* m10;
 };
 
-extern float real_43000000;
-extern float real_45800000;
 
 void CombatGroup_UpdateSearchLocations(CombatGroup*);
 void CombatGroup_ComputeSearchArea(CombatGroup*);
@@ -1364,9 +1358,9 @@ bool CombatGroup::UpdateSearchArea()
     oldCenter.m4 = value6;
     oldCenter.m8 = value4;
     CombatGroup_ComputeSearchArea(this);
-    if (foldRadius > fSearchRadius + real_43000000 ||
-        foldRadius < fSearchRadius - real_43000000 ||
-        BGSWorldLocation_GetDistanceSquared(&oldCenter, (CombatGroup*)(&SearchCenter_Point_x), real_43000000) > real_45800000)
+    if (foldRadius > fSearchRadius + 128.0f ||
+        foldRadius < fSearchRadius - 128.0f ||
+        BGSWorldLocation_GetDistanceSquared(&oldCenter, (CombatGroup*)(&SearchCenter_Point_x), 128.0f) > 4096.0f)
     {
         CombatGroup_BuildSearchTeleportDoorArray(this);
         return true;

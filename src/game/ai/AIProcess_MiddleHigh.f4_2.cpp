@@ -731,7 +731,6 @@ inline bool TestFlag(unsigned int auiFlags)
     return ((auiFlags >> Bit) & 1) != 0;
 }
 
-extern const float real_bf800000;
 void *TESObjectREFR_InitDefaultWorn(TESObjectREFR* apRef, bool abA, bool abB);
 
 struct BSHandleEntry {
@@ -847,7 +846,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                 else
                     AddToProcedureIndexRunning(apActor, 1);
             }
-            else if (pPack->IsActorAtLocation(apActor, false, real_bf800000, false)
+            else if (pPack->IsActorAtLocation(apActor, false, -1.0f, false)
                 || pPack->PackData.cPackType == 2)
             {
                 if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
@@ -916,7 +915,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                     else
                         AddToProcedureIndexRunning(apActor, 1);
                 }
-                else if (pPack->IsActorAtLocation(apActor, false, real_bf800000, false)
+                else if (pPack->IsActorAtLocation(apActor, false, -1.0f, false)
                     || pPack->PackData.cPackType == 2)
                 {
                     if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)

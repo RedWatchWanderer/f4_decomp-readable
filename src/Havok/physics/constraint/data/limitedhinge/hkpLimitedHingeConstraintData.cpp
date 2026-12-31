@@ -573,7 +573,6 @@ Object2* hkpLimitedHingeConstraintData_getInertiaStabilizationFactor(Object* apA
 
 // @f4 0x14192aee0  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:260
 namespace ns_hkpLimitedHingeConstraintData_setInertiaStabilizationFactor {
-extern const float real_3f800000;
 
 class hkpLimitedHingeConstraintData
 {
@@ -592,7 +591,7 @@ inline float ClampFloat(float value, float lo, float hi)
 // src: PC_PDB_2019 0x14192aee0
 hkResult hkpLimitedHingeConstraintData::setInertiaStabilizationFactor(float inertiaStabilizationFactorIn)
 {
-    float value = ClampFloat(inertiaStabilizationFactorIn, 0.0f, real_3f800000);
+    float value = ClampFloat(inertiaStabilizationFactorIn, 0.0f, 1.0f);
     *((float*)((uint8_t*)this + 0x124)) = value;
     hkResult result;
     result.m_enum = (hkResultEnum)0;
@@ -824,7 +823,6 @@ hkUFloat8::hkUFloat8(float f)
 
 // @f4 0x14192b150  Havok/physics/constraint/atom/hkpConstraintAtom.h:374
 namespace ns_hkpBallSocketConstraintAtom_ctor {
-extern float real_3f800000;
 
 struct hkpBallSocketConstraintAtom {
     uint32_t flags;
@@ -838,7 +836,7 @@ void hkUFloat8_operator_assign_float(void* context, float* value);
 
 hkpBallSocketConstraintAtom* hkpBallSocketConstraintAtom_ctor(hkpBallSocketConstraintAtom* config)
 {
-    float initial = real_3f800000;
+    float initial = 1.0f;
     config->flags = 0x10005;
     hkUFloat8_operator_assign_float((uint8_t*)config + 4, &initial);
     config->m_enableLinearImpulseLimit = 0;

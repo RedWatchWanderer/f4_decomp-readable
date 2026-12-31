@@ -368,7 +368,6 @@ class Pathing;
 
 extern BSFixedString IMovementQueryPathingState_TypeString; // IMovementQueryPathingState
 extern BSFixedString IMovementSetGoal_TypeString; // IMovementSetGoal
-extern const float real_00800000;   // FLT_MIN
 extern const float DEG_TO_RAD_ActorMover;   // DEG_TO_RAD
 extern const float fDefaultAngleTolerance_uValue_str;   // 5.0f
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;      // Pathing::pinstanceS
@@ -658,7 +657,7 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, BSTSmartPointer<BSPathi
                 IMovementSetGoal* pSetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
                 if (pSetGoal)
                 {
-                    if (afAngleTolerance == real_00800000)
+                    if (afAngleTolerance == 1.17549435e-38f)
                     {
                         afAngleTolerance = reinterpret_cast<ActorRaceVtableView*>(pActor)->GetVisualsRace()
                             ? DEG_TO_RAD_ActorMover * reinterpret_cast<ActorRaceVtableView*>(pActor)->GetVisualsRace()->Data.fAngleTolerance
@@ -696,7 +695,6 @@ class Pathing;
 
 extern BSFixedString IMovementQueryPathingState_TypeString; // IMovementQueryPathingState
 extern BSFixedString IMovementSetGoal_TypeString; // IMovementSetGoal
-extern const float real_00800000;   // FLT_MIN
 extern const float DEG_TO_RAD_ActorMover;   // DEG_TO_RAD
 extern const float fDefaultAngleTolerance_uValue_str;   // 5.0f
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;      // Pathing::pinstanceS
@@ -998,7 +996,7 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, BSTSmartPointer<BSPat
                 IMovementSetGoal* pSetGoal = static_cast<IMovementSetGoal*>(spController->GetInterface(IMovementSetGoal_TypeString));
                 if (pSetGoal)
                 {
-                    if (afAngleTolerance == real_00800000)
+                    if (afAngleTolerance == 1.17549435e-38f)
                     {
                         afAngleTolerance = pActor->GetVisualsRace()
                             ? DEG_TO_RAD_ActorMover * pActor->GetVisualsRace()->Data.fAngleTolerance

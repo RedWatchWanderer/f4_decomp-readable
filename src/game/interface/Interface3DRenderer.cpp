@@ -2729,7 +2729,6 @@ public:
 };
 
 
-extern float real_3f800000;
 extern float BSShaderManager_St_MenuScreenBlendParams_r;
 extern bool BSShaderManager_St_bMenuScreenPremultAlpha;
 extern float BSShaderManager_St_fMenuScreenAlpha;
@@ -2797,7 +2796,7 @@ void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode
     if (pGeom)
     {
         float fBlend = 0.0f;
-        float fOne = real_3f800000;
+        float fOne = 1.0f;
         BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, false, fBlend, fOne);
         if (eMenuBlend != 0)
             fBlend = fOne;

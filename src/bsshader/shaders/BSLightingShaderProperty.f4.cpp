@@ -164,7 +164,6 @@ class BSShaderAccumulator;
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
 
-extern const float real_3f800000;
 extern uint8_t BSGraphics_gRenderer;
 extern void* BSUtilityShader_pInstance;
 
@@ -240,7 +239,7 @@ RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* 
     RenderPassArray* result = 0;
     GeometryProperty* property = apGeom->property;
     float fade = fadeNode->fCurrentFade * material->alpha;
-    if (!(flags & 0x8002) && !(property && (property->flags & 1)) && fade >= real_3f800000) {
+    if (!(flags & 0x8002) && !(property && (property->flags & 1)) && fade >= 1.0f) {
         uint32_t state = auiRenderMode << 8;
         if (lastRenderState != state) {
             lastRenderState = state;

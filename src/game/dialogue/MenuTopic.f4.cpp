@@ -1217,7 +1217,6 @@ extern Actor* pPlayer_2;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern BGSSaveLoadGame* pSaveLoadGame;
 // How long the speaker keeps track of the player after the menu closes.
-extern const float real_bf800000;
 
 // src: PC_PDB_2019 0x140ca3f50
 void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrentScene, bool abShutMenu)
@@ -1248,7 +1247,7 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
     {
         pActor->m_uFlags &= ~0x1000;
         pActor->ResetGreetingTimer();
-        pActor->ForceDetect(pPlayer_2, false, real_bf800000);
+        pActor->ForceDetect(pPlayer_2, false, -1.0f);
         if (!pActor->IsInCombat() && !static_cast<bool>((pActor->uiFlags2 >> 4) & 1) && pActor->pCurrentProcess->CheckforNewPackage(pActor, true))
         {
             pActor->pCurrentProcess->ClearCurrentDataforProcess(pActor);

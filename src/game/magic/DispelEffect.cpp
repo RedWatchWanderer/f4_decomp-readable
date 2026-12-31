@@ -567,12 +567,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect()
 // @f4 0x142a95a70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DispelEffect {
 extern float DEG_1_DispelEffect;
-extern float real_41700000;
 extern float DEG_15_DispelEffect;
 
 void init_DEG_15_DispelEffect()
 {
-	DEG_15_DispelEffect = real_41700000 * DEG_1_DispelEffect;
+	DEG_15_DispelEffect = 15.0f * DEG_1_DispelEffect;
 }
 }   // namespace ns_init_DEG_15_DispelEffect
 

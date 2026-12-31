@@ -70,10 +70,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern uint32_t StartMenuBase_DLC_DataVersion;
 extern uint32_t BSGraphics_gState_uiBackBufferWidth;
 extern uint32_t BSGraphics_gState_uiBackBufferHeight;
-extern const float real_3fcccccd;
-extern const float real_38d1b717;
-extern const double real_4089100000000000;
-extern const double real_c044000000000000;
 extern "C" const char str_y[];
 extern "C" const char str_BackgroundAndBracketsHelpTopic_mc_HelpPa[];
 
@@ -200,11 +196,11 @@ void MainMenu::StartMenuBase_InitializeMovie()
     StartMenuBase_DLC_DataVersion = gotVersion ? dataVersionVal.data.uintValue : StartMenuBase_DLC_DataVersion;
 
     float aspect = (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight;
-    if (fabsf(real_3fcccccd - aspect) <= real_38d1b717) {
+    if (fabsf(1.6f - aspect) <= 0.0001f) {
         Value blackBackground;
         if (GetMember(&menuObj, "BlackLoading_mc", &blackBackground)) {
-            SetNumber(&blackBackground, "height", real_4089100000000000);
-            SetNumber(&blackBackground, str_y, real_c044000000000000);
+            SetNumber(&blackBackground, "height", 802.0);
+            SetNumber(&blackBackground, str_y, -40.0);
         }
         ReleaseValue(&blackBackground);
     }

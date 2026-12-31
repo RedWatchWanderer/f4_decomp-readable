@@ -225,16 +225,14 @@ struct NiMatrix3
 };
 
 extern float NI_HALF_PI_NiMatrix3;		// half pi
-extern float real_bf800000;		// -1
-extern float real_3f800000;		// 1
 
 float NiFastATan2_float(float y, float x);
 
 static inline float ClampedASin(float value, float halfPi)
 {
-	if (value > real_bf800000)
+	if (value > -1.0f)
 	{
-		if (value < real_3f800000)
+		if (value < 1.0f)
 			return asinf(value);
 		return halfPi;
 	}
@@ -319,8 +317,6 @@ bool NiMatrix3::ToEulerAnglesZYX(float& rfZAngle, float& rfYAngle, float& rfXAng
 
 // @f4 0x141b90cb0  gamebryo/corelibs/nimain/NiMatrix3.cpp:1212
 extern const float NI_HALF_PI_NiMatrix3;  // pi/2
-extern const float real_bf800000;  // -1.0f
-extern const float real_3f800000;  // 1.0f
 extern const float xmm_80000000800000008000000080000000;  // sign bit
 
 class NiMatrix3
@@ -350,9 +346,9 @@ bool NiMatrix3::SlowToEulerAngleZXY(NiPoint3& aOutAngle) const
 
     float v = m12;
     float x;
-    if (v > real_bf800000)
+    if (v > -1.0f)
     {
-        if (v < real_3f800000)
+        if (v < 1.0f)
             x = asinf(v);
         else
             x = _mm_cvtss_f32(halfPi);

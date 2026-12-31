@@ -4713,12 +4713,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSPackageProcedureS
 // @f4 0x142a57890  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSPackageProcedureSDM {
 extern float DEG_1_BGSPackageProcedureSDM;
-extern float real_41700000;
 extern float DEG_15_BGSPackageProcedureSDM;
 
 void init_DEG_15_BGSPackageProcedureSDM()
 {
-	DEG_15_BGSPackageProcedureSDM = real_41700000 * DEG_1_BGSPackageProcedureSDM;
+	DEG_15_BGSPackageProcedureSDM = 15.0f * DEG_1_BGSPackageProcedureSDM;
 }
 }   // namespace ns_init_DEG_15_BGSPackageProcedureSDM
 

@@ -1116,12 +1116,11 @@ void* ActorValue_QENERGY()
 
 // @f4 0x1429d57e0  bscore/bscoremath.h:47
 extern float DEG_1_TESActorBase;
-extern float real_41700000;
 extern float DEG_15_TESActorBase;
 
 void init_DEG_15_TESActorBase()
 {
-	DEG_15_TESActorBase = real_41700000 * DEG_1_TESActorBase;
+	DEG_15_TESActorBase = 15.0f * DEG_1_TESActorBase;
 }
 
 // @f4 0x1429d5800  bscore/bscoremath.h:44

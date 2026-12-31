@@ -154,7 +154,6 @@ extern const char str_Spell_is_permanent_e_g_an_ability_addict[];
 extern const char str_Ref_is_in_an_unloaded_cell_so_it_cannot[];
 extern const char str_Ref_does_not_have_capacity_to_cast_spell[];
 extern const char str_Cannot_cast_a_spell_from_a_None_source[];
-extern const float real_3f800000;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
@@ -181,7 +180,7 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
             if (pparentCell && TES_IsCellLoaded(tes_2, pparentCell, true) && TES_IsCellLoaded(tes_2, pparentCell, false))
             {
                 MagicCaster_InterruptCast(pcaster, 0);
-                pcaster->vt->CastSpellImmediate(pcaster, apSpell, false, apTarget, real_3f800000, false, 0.0f, apBlameActor);
+                pcaster->vt->CastSpellImmediate(pcaster, apSpell, false, apTarget, 1.0f, false, 0.0f, apBlameActor);
             }
             else
             {

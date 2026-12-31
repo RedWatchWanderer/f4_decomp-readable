@@ -4329,9 +4329,6 @@ namespace Umbra // src: PDB 1.10.155
     };
 }
 
-extern float real_3f4ccccd;
-extern float real_3f000000;
-extern float real_3f800000;
 
 
 // src: PDB 1.10.155
@@ -4340,23 +4337,23 @@ void Umbra::PortalCuller::visualizePortal(const Portal& arPortal, bool highlight
     Umbra::Vector4 color;
     if (isOccluded)
     {
-        color.components[0] = real_3f4ccccd;
+        color.components[0] = 0.8f;
         color.components[1] = 0.0f;
         color.components[2] = 0.0f;
     }
     else if (highlight)
     {
         color.components[0] = 0.6f;
-        color.components[1] = real_3f4ccccd;
+        color.components[1] = 0.8f;
         color.components[2] = 0.6f;
     }
     else
     {
         color.components[0] = 0.6f;
         color.components[1] = 0.6f;
-        color.components[2] = real_3f4ccccd;
+        color.components[2] = 0.8f;
     }
-    color.components[3] = real_3f000000;
+    color.components[3] = 0.5f;
 
     Umbra::Vector4 drawColor = color;
     Umbra::Vector3 minimum;
@@ -4369,7 +4366,7 @@ void Umbra::PortalCuller::visualizePortal(const Portal& arPortal, bool highlight
         Umbra::Vector3 margin(boundsExpansion.m128_f32[0], boundsExpansion.m128_f32[1], boundsExpansion.m128_f32[2]);
         const Umbra::GridData* grid = pGridData;
         int boundsIndex = arPortal.secondSpan >> 12;
-        drawColor.components[0] = real_3f800000;
+        drawColor.components[0] = 1.0f;
         Umbra::PortalBounds bounds = Umbra::ReadPortalBounds(grid, boundsIndex);
         minimum = Umbra::Vector3(bounds.coordinates.minX - margin.x, bounds.coordinates.minY - margin.y, bounds.coordinates.minZ - margin.z);
         maximum = Umbra::Vector3(bounds.coordinates.maxX + margin.x, bounds.coordinates.maxY + margin.y, bounds.coordinates.maxZ + margin.z);

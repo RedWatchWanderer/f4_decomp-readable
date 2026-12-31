@@ -1,4 +1,5 @@
 // BSPathfinding/BSDynamicNavmesh.cpp
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include "BSTArray.h"
@@ -34,9 +35,6 @@ public:
     const_iterator end() const { return const_iterator(empty() ? nullptr : static_cast<Obstacle* const*>(data) + size); }
 };
 
-extern "C" const float real_ff7fffff;
-extern "C" const float real_3f800000;
-extern "C" const float real_7f7fffff;
 
 // The record one navmesh injection refers to; its obstacles are compared by extent
 struct OperationRecord
@@ -46,7 +44,7 @@ struct OperationRecord
 
     float QMaxF() const
     {
-        float fValue = real_ff7fffff;
+        float fValue = -FLT_MAX;
         for (Obstacle* pObstacle : obstacles) {
             if (pObstacle->unk0F8 > fValue)
                 fValue = pObstacle->unk0F8;
@@ -56,7 +54,7 @@ struct OperationRecord
 
     float QMinG() const
     {
-        float fValue = real_7f7fffff;
+        float fValue = FLT_MAX;
         for (Obstacle* pObstacle : obstacles) {
             if (!(pObstacle->unk0E8 >= fValue))
                 fValue = pObstacle->unk0E8;
@@ -78,7 +76,7 @@ int NavmeshInjection::CompareScores(const NavmeshInjection& arInjectionA, const 
 {
     const float fMaxA = arInjectionA.record->QMaxF();
     const float fMaxB = arInjectionB.record->QMaxF();
-    if (fabsf(fMaxA - fMaxB) > real_3f800000)
+    if (fabsf(fMaxA - fMaxB) > 1.0f)
         return fMaxA > fMaxB ? 1 : -1;
     const float fMinA = arInjectionA.record->QMinG();
     const float fMinB = arInjectionB.record->QMinG();

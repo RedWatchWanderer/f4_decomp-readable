@@ -1,3 +1,4 @@
+#include <float.h>
 #include "f4_common.h"
 #include "TESForm.h"
 #include "ActorValueOwner.h"
@@ -11,7 +12,6 @@ class CombatController;
 class CombatInventory;
 class CombatInventoryItem;
 
-extern float real_7f7fffff;
 
 class ActorValueInfo : public TESForm
 {
@@ -181,7 +181,7 @@ CombatInventoryResourceManager::ActorValueEntry& CombatInventoryResourceManager:
                     : BSTSingletonImplicit<ActorValue>::QInstance().pActionPoints;
                 uiIndex = ActorValueArray.Add(nullptr, pOwner->avOwner.GetActorValue(*pAV), 0.0f);
             } else {
-                uiIndex = ActorValueArray.Add(nullptr, real_7f7fffff, 0.0f);
+                uiIndex = ActorValueArray.Add(nullptr, FLT_MAX, 0.0f);
             }
         } else {
             uiIndex = ActorValueArray.Find(apActorValue);

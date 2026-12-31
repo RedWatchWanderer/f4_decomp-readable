@@ -439,14 +439,13 @@ struct Owner {
     Settings* settings;
 };
 
-extern const float real_3f800000;
 
 // The value from the owner's settings, or the default when it has none.
 float BGSComponent_GetModScrapItemScalar(Owner* owner)
 {
     if (owner->settings)
         return owner->settings->value;
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x1402cd8b0  shared/tesforms/gameplay/BGSComponent.cpp:31
@@ -966,12 +965,11 @@ void init_CMPOregister()
 // @f4 0x1429c0990  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSComponent {
 extern float DEG_1_BGSComponent;
-extern float real_41700000;
 extern float DEG_15_BGSComponent;
 
 void init_DEG_15_BGSComponent()
 {
-	DEG_15_BGSComponent = real_41700000 * DEG_1_BGSComponent;
+	DEG_15_BGSComponent = 15.0f * DEG_1_BGSComponent;
 }
 }   // namespace ns_init_DEG_15_BGSComponent
 

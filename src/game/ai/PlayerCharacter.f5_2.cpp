@@ -1143,7 +1143,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             if (localTargetLoc.bAllowAutoSave && bSaveOnTravel_uValue_str && GetDifficultyLevel() != DifficultyLevelUnknown6)
                 pSaveLoadManager->Autosave();
             ploadlocation = spfastTravel->GetCurrentLocation();
-            float fBestPathLength = real_7f7fffff;
+            float fBestPathLength = FLT_MAX;
             TESObjectREFR* pCandidate = spfastTravel->GetLinkedRef(0);
             TESObjectREFR* pDest = spfastTravel->GetLinkedRef(0);
             while (pDest)
@@ -3456,11 +3456,7 @@ extern bool bStartPipboyLight;
 extern bool bPipboyEffectColorOnLight_uValue_str;
 extern float fPipboyEffectColorG_uValue_str;
 extern float fPipboyEffectColorB_uValue_str;
-extern float real_437f0000;
 extern float fPipboyEffectColorR_uValue_str;
-extern float real_3f400000;
-extern float real_3f63d70a;
-extern float real_3f4ccccd;
 extern float fPipboyEffectColorSaturationOnLight_uValue_str;
 extern float fPipboyLightShadowDepthBias_uValue_str;
 extern ShadowSceneNode* BSShaderManager_St;
@@ -3692,13 +3688,13 @@ void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
                 {
                     if (bPipboyEffectColorOnLight_uValue_str && bDefaultLight)
                     {
-                        float fScale = real_437f0000;
+                        float fScale = 255.0f;
                         float fBlue = fPipboyEffectColorG_uValue_str * fScale;
                         float fGreen = fPipboyEffectColorB_uValue_str * fScale;
                         float fRed = fPipboyEffectColorR_uValue_str * fScale;
-                        float fLength = fBlue * fBlue * real_3f63d70a;
-                        fLength += fRed * fRed * real_3f400000;
-                        fLength += fGreen * fGreen * real_3f4ccccd;
+                        float fLength = fBlue * fBlue * 0.89f;
+                        fLength += fRed * fRed * 0.75f;
+                        fLength += fGreen * fGreen * 0.8f;
                         fLength = sqrtf(fLength);
                         fRed = (fRed - fLength) * fPipboyEffectColorSaturationOnLight_uValue_str + fLength;
                         fBlue = (fBlue - fLength) * fPipboyEffectColorSaturationOnLight_uValue_str + fLength;

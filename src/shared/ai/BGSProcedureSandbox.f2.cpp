@@ -348,7 +348,6 @@ extern float TESObjectREFR_GetDistanceSqFromPoint(const TESObjectREFR *, const N
 extern ActorHandle hPlayer_2;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern float fSandboxGoalTooCloseToPlayer_uValue_str;
-extern const float real_41c00000;
 extern int BGSProcedureSandboxExecState_ProceduresForActivities[];
 struct AITimeStamp {
   float fTimeStamp;
@@ -465,7 +464,7 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(
   bool result = false;
   float elapsed = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - fLastTimeChanged;
   if (elapsed < 0)
-    elapsed += real_41c00000;
+    elapsed += 24.0f;
   if (elapsed > fProcedureDuration)
     result = true;
   return result;

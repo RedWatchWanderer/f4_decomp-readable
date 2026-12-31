@@ -364,8 +364,6 @@ bool bnet_ChunkedUploadFlow_DoIsCompleted(Object* apArg1)
 }   // namespace ns_bnet_ChunkedUploadFlow_DoIsCompleted
 
 // @f4 0x1426176f0
-extern const float real_3f800000;
-extern const float real_3f733333;
 
 struct LoadTimer {
     float bnet_AsyncOperationProxy_GetProgress();
@@ -387,11 +385,11 @@ struct LoadProgress {
 // Fraction of loading done, capped at the maximum.
 float LoadProgress::bnet_ChunkedUploadFlow_GetProgress() {
     if (finished) {
-        return real_3f800000;
+        return 1.0f;
     }
     float progress = (timer.bnet_AsyncOperationProxy_GetProgress() * static_cast<float>(loaded) + static_cast<float>(base)) / static_cast<float>(total);
-    if (progress > real_3f733333) {
-        progress = real_3f733333;
+    if (progress > 0.95f) {
+        progress = 0.95f;
     }
     return progress;
 }

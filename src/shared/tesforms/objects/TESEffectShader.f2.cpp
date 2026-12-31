@@ -10,7 +10,6 @@
 
 // @f4 0x140311dd0  shared/tesforms/objects/TESEffectShader.cpp:612
 namespace ns_TESEffectShader_AnimateEffectShader {
-extern const float real_3b808081;
 static float NI_TWO_PI_TESEffectShader = 6.28318548f;
 extern SettingT<GameSettingCollection> fEffectShaderFillEdgeMinFadeRate;
 
@@ -122,11 +121,11 @@ void TESEffectShader::AnimateEffectShader(BSEffectShaderData* apData, float afTi
 
     NiColorA fillColorA[3];
     fillColorA[0] = NiColorA(Data.uiFillColor1);
-    fillColorA[0] *= real_3b808081;
+    fillColorA[0] *= 0.003921569f;
     fillColorA[1] = NiColorA(Data.uiFillColor2);
-    fillColorA[1] *= real_3b808081;
+    fillColorA[1] *= 0.003921569f;
     fillColorA[2] = NiColorA(Data.uiFillColor3);
-    fillColorA[2] *= real_3b808081;
+    fillColorA[2] *= 0.003921569f;
     NiColorA newFillColor = AnimateValueT_NiColorA(Data.fFillColorTimeA, fillColorA, 3, afTime);
     apData->FillColor = newFillColor;
     apData->fBaseFillScale = animateKeys(Data.fFillColorTimeA, Data.fFillColorScaleA, 3, afTime);

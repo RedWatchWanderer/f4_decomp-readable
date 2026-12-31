@@ -412,7 +412,6 @@ void BGSProcedureRange_ProcessHigh(FormProcessor* processor, FormContext* arCont
 
 // @f4 0x140014d60  shared/ai/BGSProcedureRange.cpp:503
 namespace ns_BGSProcedureRange_ProcessLow {
-extern const float real_44000000;
 extern float NormalRangingSettingsSC_MaxRangingSpeed;
 extern float DefaultRotationSpeedMultS_BGSProcedureRange;
 extern float DefaultRotationSpeedMultS_y_BGSProcedureRange;
@@ -519,7 +518,7 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 			if (param != 0) {
 				targetRadius = *(float*)((char*)param + 0x10);
 			} else {
-				targetRadius = real_44000000;
+				targetRadius = 512.0f;
 			}
 
 			void* location;
@@ -615,7 +614,6 @@ struct Arguments {
 };
 
 extern "C" {
-extern float real_40a00000;
 extern void* pPlayer_2;
 Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
 void AIProcess_StartRangeWaypointIdleTimer(void* state);
@@ -628,7 +626,7 @@ void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const Arguments* arConte
     if (pleader) {
         Actor* ractor = *arContext->source;
         if (ractor->pCurrentProcess) {
-            if (pleader->subobject.DoGetMovementSpeed() > real_40a00000 ||
+            if (pleader->subobject.DoGetMovementSpeed() > 5.0f ||
                 ractor->vtable[0xFE](ractor) ||
                 pleader->vtable[0xFE](pleader) ||
                 PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) == ractor) {
@@ -1389,7 +1387,6 @@ namespace ns_BGSProcedureRangeExecState_InitLoadGame {
 extern unsigned int uRangingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern float fRangingCompanionFailsAtDistanceRatio_uValue_str;
 extern NiPoint3 NiPoint3_ZERO;
-extern float real_42800000;
 
 class BGSLoadFormBuffer;
 class NiNode;
@@ -1667,7 +1664,7 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
 
     CurrentTargetLocation.ClearTriangleData();
     if (BSPathingRequest* currentRequest = spRequest.ptr) {
-        FindTriangleForLocationTraversableFilter filter(currentRequest->traversal, 0.0f, real_42800000);
+        FindTriangleForLocationTraversableFilter filter(currentRequest->traversal, 0.0f, 64.0f);
         CurrentTargetLocation.ResolveNavMeshInfo(filter);
     }
 
@@ -1750,7 +1747,6 @@ namespace ns_BGSProcedureRangeExecState_ProcessEvent {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" float BSPathingSolution_ComputeDistanceBetweenNodes(const void* path, uint32_t a, uint32_t b);
 extern "C" void SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(void* self, float value);
-extern "C" float real_34000000;
 
 struct BGSProcedureRangeExecState {
     uint8_t unk00[0x94];
@@ -1771,7 +1767,7 @@ extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecStat
     if (ptr != nullptr) {
         if (self->unk_b8 == 4U) {
             float len = BSPathingSolution_ComputeDistanceBetweenNodes(arEvent->spPath, 0, 0xFFFFFFFFU);
-            if (len > real_34000000) {
+            if (len > 1.192092896e-07f) {
                 SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(ptr, len);
             }
         }
@@ -1786,7 +1782,6 @@ extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecStat
 namespace ns_BGSProcedureRangeExecState_SelectBestWaypointForActor {
 class Actor;
 extern uint64_t appTimer_uiLastTime;     // tick counter
-extern const float real_3a83126f;  // tick scale
 extern const float fRangingSearchDistanceSC_uValue_str;
 extern const float fRangingearchHeightSC_uValue_str;
 
@@ -1851,7 +1846,7 @@ public:
 bool BGSProcedureRangeExecState::BGSProcedureRangeExecState_SelectBestWaypointForActor(void* apActor, BSNavmeshWaypoint* arOutWaypoint)
 {
 	bool found = false;
-	fLastWaypointEvalTime = static_cast<float>(appTimer_uiLastTime) * real_3a83126f;
+	fLastWaypointEvalTime = static_cast<float>(appTimer_uiLastTime) * 0.001f;
 	BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor(apActor, target->position, fRangingSearchDistanceSC_uValue_str, fRangingearchHeightSC_uValue_str);
 	if (candidates.size != 0) {
 		float best = 0.0f;
@@ -3322,7 +3317,6 @@ uint32_t Find_BSTEventSink_MovementMessageUpdateRequestImmediate(BSTEventSinkMov
 
 // @f4 0x14001cf90  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSProcedureRangeExecState {
-extern const float real_3c23d70a;  // squared position tolerance
 
 struct NiPoint3 {
     float x, y, z;
@@ -3348,7 +3342,7 @@ struct WaypointRecord {
 struct LocationEqual {
     bool operator()(const BSNavmeshWaypoint& lhs, const BSNavmeshWaypoint& rhs) const {
         if (lhs.usTriangleIndex == rhs.usTriangleIndex) {
-            if (!(lhs.Position.DistanceSquared(rhs.Position) >= real_3c23d70a))
+            if (!(lhs.Position.DistanceSquared(rhs.Position) >= 0.01f))
                 return true;
         }
         return false;
@@ -8753,7 +8747,6 @@ public:
     BSNavmeshTriangle* Triangles;       // 0x28
 };
 
-extern const float real_3eaaaa9f;      // 1/3
 
 // src: PC_PDB_2019 0x1400232b0
 NiPoint3 BSNavmesh::GetCenter(uint16_t ausTriangle) const
@@ -8762,7 +8755,7 @@ NiPoint3 BSNavmesh::GetCenter(uint16_t ausTriangle) const
     const NiPoint3& a = Vertices[tri.usVertex[0]];
     const NiPoint3& b = Vertices[tri.usVertex[1]];
     const NiPoint3& c = Vertices[tri.usVertex[2]];
-    return NiPoint3((b.x + a.x + c.x) * real_3eaaaa9f, (b.y + a.y + c.y) * real_3eaaaa9f, (b.z + a.z + c.z) * real_3eaaaa9f);
+    return NiPoint3((b.x + a.x + c.x) * 0.333333f, (b.y + a.y + c.y) * 0.333333f, (b.z + a.z + c.z) * 0.333333f);
 }
 }   // namespace ns_BSNavmesh_GetCenter_ushort
 

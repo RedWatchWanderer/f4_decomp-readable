@@ -659,7 +659,6 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 inline Pathing* Pathing::QInstance() { return BSTSingletonSDMBase_pinstanceS_Pathing; }
 
 extern float fSummonedCreatureSearchRadius_uValue_str;         // summon search distance (512.0)
-extern const float real_3f000000;   // 0.5f
 extern const float fPathingLargeActorRadius_uValue_str;   // 80.0f
 
 class ActiveEffect
@@ -688,7 +687,7 @@ bool SummonCreatureEffect::GetBestSummonLocation(Actor* apOwnerActor, NiPoint3& 
         float fangle = apOwnerActor->GetHeading();
         float fsin = sinf(fangle);
         float fcos = cosf(fangle);
-        NiPoint3 searchLocation = NiPoint3(fsin, fcos, 0.0f) * (real_3f000000 * fSummonedCreatureSearchRadius_uValue_str + (fsummonRadius + fownerRadius)) + ownerPathingLocation.Location;
+        NiPoint3 searchLocation = NiPoint3(fsin, fcos, 0.0f) * (0.5f * fSummonedCreatureSearchRadius_uValue_str + (fsummonRadius + fownerRadius)) + ownerPathingLocation.Location;
 
         BSPathingLocation searchPathingLocation;
         CheckLineOfSightFilterMisc filter(fsummonRadius > fPathingLargeActorRadius_uValue_str);

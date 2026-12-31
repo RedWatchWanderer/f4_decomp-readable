@@ -1428,7 +1428,6 @@ struct Context
     float* second;
 };
 
-extern float real_7f7fffff;
 extern char TransmitterMap_at_8;
 
 void BSTScatterTableBase_ForEachImpl_lambda_a8e809a9(void* target, Context* context);
@@ -1437,7 +1436,7 @@ void ReceiverData_SetTunedFreq(Object* self, float value);
 float ReceiverData_RecalcTunedFreq(Object* self)
 {
     float second = 0.0f;
-    float fclosestFreqDist = real_7f7fffff;
+    float fclosestFreqDist = FLT_MAX;
     Context context;
     context.self = self;
     context.first = &fclosestFreqDist;

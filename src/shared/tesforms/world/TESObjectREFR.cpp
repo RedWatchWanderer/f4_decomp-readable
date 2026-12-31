@@ -10280,12 +10280,11 @@ public:
 
 float TESNPC_GetHeight(TESNPC* form, TESObjectREFR* actor, void* weapon);
 
-extern const float real_3c23d70a;
 
 // Scales the actor's level by a constant, and by the form's modifier when it is of type 0x2d.
 float TESObjectREFR::GetScale()
 {
-    float fscale = (float)usRefScale * real_3c23d70a;
+    float fscale = (float)usRefScale * 0.01f;
     TESNPC* form = data_pObjectReference;
     if (form && form->cFormType == 0x2d) {
         fscale *= TESNPC_GetHeight(form, this, GetWeapon());
@@ -10849,9 +10848,6 @@ bool TESObjectREFR::HasLight()
 namespace ns_TESObjectREFR_SetLight {
 // src: PC_PDB_2019 0x1403f8b90
 
-extern "C" {
-    extern const float real_3f800000;
-}
 
 struct NiRefObject {
     void**        vptr;
@@ -10916,7 +10912,7 @@ void TESObjectREFR::SetLight(NiLight* pLight, BSLight* pBSLight) throw()
         if (old) releaseRef(old);
     }
 
-    l.fDimmer = real_3f800000;
+    l.fDimmer = 1.0f;
     ExtraDataList_SetLight(spExtraList, &l);
 }
 }   // namespace ns_TESObjectREFR_SetLight
@@ -11954,7 +11950,6 @@ struct PlayerCharacter
 };
 
 extern PlayerCharacter* pPlayer_2;
-extern float real_3c23d70a;  // 0.01: percent to fraction
 void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* state, bool keep);
 
 int32_t ExtraDataList_GetAmmoCount(ExtraDataList* extra);
@@ -12052,7 +12047,7 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
             copy.Release();
         }
         if (apObject->data_pObjectReference->formType != 0x2c && !(npc && (npc->category == 10 || npc->category == 11)))
-            ExtraDataList_SetScale(extra.list, apObject->usRefScale * real_3c23d70a);
+            ExtraDataList_SetScale(extra.list, apObject->usRefScale * 0.01f);
         ExtraDataList_CreateInstanceData(extra.list, apObject->data_pObjectReference, true);
     }
     if (persistent)
@@ -17109,7 +17104,6 @@ struct TESObjectREFR
     TESBoundObject* ref;         // 0xe0
 };
 
-extern float real_442f0000;
 float TESBoundObject_GetBoundSize(TESBoundObject* ref) throw();
 
 bool TESObjectREFR::TESObjectREFR_Is3DHighPriority()
@@ -17119,7 +17113,7 @@ bool TESObjectREFR::TESObjectREFR_Is3DHighPriority()
         bretval = true;
     if (!bretval && !(type == 0x41 ? this : 0) && !(ref && ref->IsMarker()))
     {
-        if (TESBoundObject_GetBoundSize(ref) > real_442f0000)
+        if (TESBoundObject_GetBoundSize(ref) > 700.0f)
             bretval = true;
     }
     return bretval;
@@ -18990,9 +18984,6 @@ void* TESObjectREFR::GetModel() {
 namespace ns_TESObjectREFR_GetModelBoundSize {
 extern "C" float TESBoundObject_GetBoundSize(void* rcx);
 
-extern "C" {
-    extern float real_3f800000;
-}
 
 class TESBoundObject;
 struct TESObjectREFR {
@@ -19007,7 +18998,7 @@ extern "C" float TESObjectREFR_GetModelBoundSize(const TESObjectREFR* self)
     {
         return TESBoundObject_GetBoundSize(ptr);
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESObjectREFR_GetModelBoundSize
 
@@ -19015,9 +19006,6 @@ extern "C" float TESObjectREFR_GetModelBoundSize(const TESObjectREFR* self)
 namespace ns_TESObjectREFR_GetModelBoundXYSize {
 extern "C" float TESBoundObject_GetBoundXYSize(void* rcx);
 
-extern "C" {
-    extern float real_3f800000;
-}
 
 class TESBoundObject;
 struct TESObjectREFR {
@@ -19032,7 +19020,7 @@ extern "C" float TESObjectREFR_GetModelBoundXYSize(const TESObjectREFR* self)
     {
         return TESBoundObject_GetBoundXYSize(ptr);
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESObjectREFR_GetModelBoundXYSize
 
@@ -19045,7 +19033,6 @@ public:
     NiPoint3 TESBoundObject_GetBoundMin() const;     // minimum corner
 };
 
-extern float real_3f800000;             // 1.0
 
 class TESObjectREFR
 {
@@ -19062,7 +19049,7 @@ float TESObjectREFR::TESObjectREFR_GetModelBoundHeight() const
     TESBoundObject* box = data_pObjectReference;
     if (box)
         return box->TESBoundObject_GetBoundMax().z - box->TESBoundObject_GetBoundMin().z;
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESObjectREFR_GetModelBoundHeight
 
@@ -20843,7 +20830,6 @@ struct TESObjectREFR;
 extern "C" __declspec(thread) TESObjectREFR* TESObjectREFR_pBackgroundLoadingRef;
 extern "C" __declspec(thread) NiObjectNET* TESObjectREFR_pBackgroundLoading3D;
 
-extern "C" const float real_3f800000;
 
 
 // src: PDB 1.10.155
@@ -20914,7 +20900,7 @@ void TESObjectREFR::TalkingSequenceStart()
         return;
 
     const bool immediate = true;
-    NiControllerSequence_Activate(pSequence, immediate, immediate, real_3f800000, 0.0f, nullptr, false);
+    NiControllerSequence_Activate(pSequence, immediate, immediate, 1.0f, 0.0f, nullptr, false);
     NiControllerSequence_Update(psayextra->pTalkingSequence, 0.0f, true);
 }
 }   // namespace ns_TESObjectREFR_TalkingSequenceStart
@@ -20967,7 +20953,6 @@ public:
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* apList);
 
 extern float appTimer_fDelta;         // seconds since the last frame
-extern const float real_3a83126f;   // 0.001f, milliseconds to seconds
 extern bool bdirectionUp;          // bdirectionUp
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
@@ -20994,7 +20979,7 @@ void TESObjectREFR::TalkingSequenceUpdate()
             if (psayextra->pLipEntry->IsLoaded())
             {
                 LipSynchAnim* pdata = psayextra->pLipEntry->pData;
-                float fPosition = psayextra->SoundHandle.GetPlaybackPosition() * real_3a83126f;
+                float fPosition = psayextra->SoundHandle.GetPlaybackPosition() * 0.001f;
                 unsigned int inumTargets = pdata->uiNumPhonemes;
                 if (fPosition >= 0.0f)
                 {
@@ -24320,7 +24305,6 @@ public:
     bool IsReferenceQueued(const TESObjectREFR* reference) const;
 };
 extern const ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern const float real_ff7fffff;
 
 class TESForm {
 public:
@@ -24413,7 +24397,7 @@ void TESObjectREFR::SetParentCell(TESObjectCELL* apCell)
         if (apCell->HasWater()) {
             waterHeight = apCell->GetExteriorWaterHeight();
         } else {
-            waterHeight = real_ff7fffff;
+            waterHeight = -FLT_MAX;
         }
         loadedData->fRelevantWaterHeight = waterHeight;
     }
@@ -24538,7 +24522,6 @@ namespace ns_TESObjectREFR_GetDistanceSqFromReference {
 // src: public symbol name, PC_PDB_2019 0x14040f6f0
 // TESObjectREFR::GetDistanceSqFromReference(apRef, abDisabled, abSameSpace, abDiffZHeight)
 
-extern const float real_7f7fffff;
 
 struct TESObjectREFR
 {
@@ -24556,7 +24539,7 @@ bool TESObjectREFR_Util_ExistInSameSpace(const TESObjectREFR* apA, const TESObje
 float TESObjectREFR::GetDistanceSqFromReference(const TESObjectREFR* apRef,
                     bool abDisabled, bool abSameSpace, bool abDiffZHeight) const
 {
-    float result = real_7f7fffff;
+    float result = FLT_MAX;
 
     if (apRef != 0) {
         do {
@@ -25461,7 +25444,6 @@ class BSMultiBoundAABB;
 
 
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-extern float real_7f7fffff;
 
 namespace BSPreCulledObjects
 {
@@ -25726,7 +25708,7 @@ void TESObjectREFR::AddWaterRefToWaterSystem()
     TESBoundObject* pBase = pObjectReference;
     bool bFlag1 = IsWaterObject_() ? ((pObjectReference->ucWaterFlags >> 2) & 1) != 0 : false;
     TESWaterSystem* pWaterSystem = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-    pWaterSystem->AddWaterRecurse(Get3D(), pBase->GetWaterType(), real_7f7fffff, nullptr, (pBase->ucWaterFlags & 1) != 0, bFlag1);
+    pWaterSystem->AddWaterRecurse(Get3D(), pBase->GetWaterType(), FLT_MAX, nullptr, (pBase->ucWaterFlags & 1) != 0, bFlag1);
     if (pLoadedData)
         pLoadedData->usFlags |= 8;
     if (UsesStaticVisibility(nullptr))
@@ -27009,7 +26991,6 @@ struct RefrLoopingSoundTable
 };
 
 
-extern const float real_3f8ccccd;                    // 1.1f
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;  // the null reference handle
 extern BSSpinLock RefrAudioUtils_RefrLoopLock;                     // RefrAudioUtils::RefrLoopLock
 extern unsigned char MemoryManager_Instance_cbuffer[];                // MemoryManager::Instance()'s buffer
@@ -27108,7 +27089,7 @@ void RefrAudioUtils::InitRefrLoopingSound(TESObjectREFR& arRef)
         const BGSSoundDescriptorForm* pSound = GetSoundForBaseObj(arRef);
         if (pSound != nullptr)
         {
-            float fMaxAudibleDistance = pSound->GetMaxAudibleDistance() * real_3f8ccccd;
+            float fMaxAudibleDistance = pSound->GetMaxAudibleDistance() * 1.1f;
             float fMaxDistSq = fMaxAudibleDistance * fMaxAudibleDistance;
             bool bActive = fMaxDistSq >= BSAudioManager_QInstance()->GetListenerDistanceSq(arRef.data.Location);
 
@@ -27525,7 +27506,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -27654,7 +27634,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;

@@ -526,12 +526,11 @@ void RegisterType_BSPlayerDistanceCheckController()
 // @f4 0x142aa9520  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPlayerDistanceCheckController {
 extern float DEG_1_BSPlayerDistanceCheckController;
-extern float real_41700000;
 extern float DEG_15_BSPlayerDistanceCheckController;
 
 void init_DEG_15_BSPlayerDistanceCheckController()
 {
-	DEG_15_BSPlayerDistanceCheckController = real_41700000 * DEG_1_BSPlayerDistanceCheckController;
+	DEG_15_BSPlayerDistanceCheckController = 15.0f * DEG_1_BSPlayerDistanceCheckController;
 }
 }   // namespace ns_init_DEG_15_BSPlayerDistanceCheckController
 

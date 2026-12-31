@@ -2190,7 +2190,6 @@ void CombatProjectileAimController::CombatProjectileAimController_CheckFiringArc
 
 // @f4 0x140ff2630  game/ai/combat/CombatAimController.cpp:917
 namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController {
-extern const float real_7f7fffff;
 
 // A 3D point.
 struct Point
@@ -2226,7 +2225,7 @@ void CombatProjectileAimController::CombatProjectileAimController_CheckAim(void*
     Point point;
     point.x = 0.0f;
     point.y = 0.0f;
-    point.z = real_7f7fffff;
+    point.z = FLT_MAX;
     Handle(arStance, arLocation, &point, data);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController

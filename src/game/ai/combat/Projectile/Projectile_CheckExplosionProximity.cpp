@@ -48,7 +48,6 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor* pPlayer_2;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const float fMineExteriorRadiusMult_uValue_str;
-extern const float real_42c80000;
 extern const float fMinesDelayMin_uValue_str;
 
 class Projectile;
@@ -152,7 +151,7 @@ bool Projectile::CheckExplosionProximity()
         if (!TestFlag(14) && !bretVal &&
             SquaredDistance(pPlayer_2->data.Location, data.Location) < fsqrProximity &&
             Projectile_GetMineReactsToTarget(this, pPlayer_2, shooter, pownerFaction)) {
-            float ftriggerChance = real_42c80000;
+            float ftriggerChance = 100.0f;
             BGSObjectInstance projectileBaseInstance(data.pObjectReference, 0);
             BGSEntryPoint_HandleEntryPoint(3, pPlayer_2, &projectileBaseInstance, &ftriggerChance);
             if (BSRandom_UnsignedInt_uint(UINT_MAX) % 100 < static_cast<unsigned int>(ftriggerChance)) {

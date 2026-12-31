@@ -148,7 +148,6 @@ struct ActorMover {
     void SetLookAtTarget(void* target, float radius, float minValue, float maxValue);
 };
 
-extern const float real_00800000;
 extern const float DEG_TO_RAD_ActorMover;
 extern const float fDefaultAngleTolerance_uValue_str;
 
@@ -158,7 +157,7 @@ void ActorMover_SetLookAtTarget_NiPoint3_2(ActorMover* query, void* target, floa
 // src: reasoned name
 void ActorMover::SetLookAtTarget(void* arPoint, float afTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
-    if (afTolerance == real_00800000) {
+    if (afTolerance == 1.17549435e-38f) {
         if (pActor->vtbl->GetRadiusSource(pActor)) {
             afTolerance = DEG_TO_RAD_ActorMover * pActor->vtbl->GetRadiusSource(pActor)->baseRadius;
         } else {
@@ -225,7 +224,6 @@ public:
 };
 
 extern "C" {
-    extern float real_00800000;
     extern float fDefaultAngleTolerance_uValue_str;
     extern float DEG_TO_RAD_ActorMover;
     extern float NiPoint3_INFINITY_POINT3;
@@ -239,7 +237,7 @@ void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
                                  float afNormalizedRotationAcceleration) throw()
 {
     float ft = afTolerance;
-    if (afTolerance == real_00800000)
+    if (afTolerance == 1.17549435e-38f)
     {
         void* p = ((::Actor *)pActor)->GetVisualsRace();
         if (p)

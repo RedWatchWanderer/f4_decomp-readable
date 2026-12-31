@@ -647,7 +647,6 @@ void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPo
 
 // @f4 0x14254e0c0  bspathfinding/MovementStateTweener.cpp:244
 namespace ns_MovementStateTweener_DoGetMovementRotation {
-extern const float real_3f800000;
 
 static inline __m128 loadRow(const NiPoint4 &row) {
     return _mm_load_ps(row.m_pt);
@@ -744,7 +743,7 @@ void MovementStateTweener::DoGetMovementRotation(NiPoint3 &arRetMovementRotation
       reinterpret_cast<const IMovementState *>(pMovementState)->DoGetMovementRotation(actorMovementRotEuler);
       MovementUtils::ComputeRotationFromEulerAngles(actorMovementRotEuler.z, actorMovementRotEuler.x, actorMovementRotEuler.y, actorMovementRot);
       NiTransform tweenerXForm;
-      tweenerXForm.m_fScale = real_3f800000;
+      tweenerXForm.m_fScale = 1.0f;
       pTweener->GetTransform(tweenerXForm);
       untweenedMovementRot = multiply(actorMovementRot, tweenerXForm.m_Rotate);
       untweenedMovementRot.ToEulerAnglesZXY(arRetMovementRotation.z, arRetMovementRotation.x, arRetMovementRotation.y);
@@ -1140,12 +1139,11 @@ void BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy(void*, Movemen
 // @f4 0x142b3eec0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementStateTweener {
 extern float DEG_1_MovementStateTweener;
-extern float real_41700000;
 extern float DEG_15_MovementStateTweener;
 
 void init_DEG_15_MovementStateTweener()
 {
-	DEG_15_MovementStateTweener = real_41700000 * DEG_1_MovementStateTweener;
+	DEG_15_MovementStateTweener = 15.0f * DEG_1_MovementStateTweener;
 }
 }   // namespace ns_init_DEG_15_MovementStateTweener
 

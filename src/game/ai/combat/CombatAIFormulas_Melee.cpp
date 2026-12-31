@@ -43,7 +43,6 @@ bool CombatAIFormulas_Melee_lambda_4b841932_operator_call(void* context, Managed
 
 // @f4 0x14123e160  game/ai/combat/CombatAIFormulas_Melee.cpp:152
 namespace ns_CombatAIFormulas_CalcAttackChance {
-extern float real_3f800000;
 
 class BGSAttackData
 {
@@ -95,7 +94,7 @@ float CombatAIFormulas::CalcAttackChance(Actor* apActor, Actor* apTarget, BGSAtt
     }
     else if (apAttackData->IsBlockable())
     {
-        if (apTarget->GetBlocking() && CombatUtilities::IsTargetWithinStrikeAngle(apTarget, apActor, 0, real_3f800000, 0, false))
+        if (apTarget->GetBlocking() && CombatUtilities::IsTargetWithinStrikeAngle(apTarget, apActor, 0, 1.0f, 0, false))
             fchance *= apActor->GetCombatStyle()->fMultC;
     }
     return fchance;
@@ -104,7 +103,6 @@ float CombatAIFormulas::CalcAttackChance(Actor* apActor, Actor* apTarget, BGSAtt
 
 // @f4 0x14123e230  game/ai/combat/CombatAIFormulas_Melee.cpp:118
 namespace ns_CombatAIFormulas_CalcMeleeRetargetAttackChance {
-extern const float real_3f800000;
 extern float fCombatRetargetAttackChanceMax_uValue_str;
 extern float fCombatRetargetAttackChanceMin_uValue_str;
 extern float fCombatAttackChanceCrippledMultipleMult_uValue_str;
@@ -244,7 +242,7 @@ inline float GetCrippleAttackChanceMult(const Actor* apActor) {
             return fCombatAttackChanceCrippledSingleMult_uValue_str;
         }
     }
-    return real_3f800000;
+    return 1.0f;
 }
 
 // src: PC_PDB_2019 0x14123e230
@@ -261,7 +259,7 @@ float CombatAIFormulas::CalcMeleeRetargetAttackChance(Actor* apActor) {
             if (flastAttackTime >= fMaxTime) {
                 flastAttackTime = fMaxTime;
             }
-            fchance *= MapRangeClamped(flastAttackTime, 0.0f, fMaxTime, real_3f800000, fCombatAttackChanceLastAttackBonus_uValue_str);
+            fchance *= MapRangeClamped(flastAttackTime, 0.0f, fMaxTime, 1.0f, fCombatAttackChanceLastAttackBonus_uValue_str);
         }
     }
     return fchance;
@@ -431,7 +429,6 @@ struct Actor
 };
 
 extern int BGSEquipIndex_INVALID;
-extern float real_3f800000;
 extern float fCombatBashTargetBlockingMult_uValue_str;
 
 Result* Actor_GetCombatStyle(void* first, Actor* second);
@@ -452,7 +449,7 @@ float CombatAIFormulas::CalcBashChanceMult(Actor* first, Actor* second)
     else if (Actor_IsAttacking(second, BGSEquipIndex_INVALID))
         fmult *= pcombatStyle->unk64;
     else if (Actor_GetBlocking(second))
-        if (CombatUtilities_IsTargetWithinStrikeAngle(second, first, 0, real_3f800000, 0, false))
+        if (CombatUtilities_IsTargetWithinStrikeAngle(second, first, 0, 1.0f, 0, false))
             fmult *= fCombatBashTargetBlockingMult_uValue_str;
 
     return fmult;
@@ -614,12 +611,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Melee
 // @f4 0x142ac1ff0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatAIFormulas_Melee {
 extern float DEG_1_CombatAIFormulas_Melee;
-extern float real_41700000;
 extern float DEG_15_CombatAIFormulas_Melee;
 
 void init_DEG_15_CombatAIFormulas_Melee()
 {
-	DEG_15_CombatAIFormulas_Melee = real_41700000 * DEG_1_CombatAIFormulas_Melee;
+	DEG_15_CombatAIFormulas_Melee = 15.0f * DEG_1_CombatAIFormulas_Melee;
 }
 }   // namespace ns_init_DEG_15_CombatAIFormulas_Melee
 

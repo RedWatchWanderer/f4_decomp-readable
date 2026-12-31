@@ -199,7 +199,6 @@ public:
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager::pinstanceS
 
-extern float real_7f7fffff;    // initial comparison distance
 extern Setting bGeneralSubtitles_G;   // a bool setting, name not known
 extern Setting bDialogueSubtitles_G;   // a bool setting, name not known
 
@@ -275,7 +274,7 @@ void SubtitleManager::ShowSubtitle(TESObjectREFR* apSpeaker, const BSFixedString
     nsSubtitleMgr_SubtitleLock.LockForWrite();
     {
         SubtitleInfo newInfo = {
-            SpeakerHandle(GetHandle(apSpeaker)), arSubtitleText, apTopicInfo, priority, real_7f7fffff };
+            SpeakerHandle(GetHandle(apSpeaker)), arSubtitleText, apTopicInfo, priority, FLT_MAX };
         if (priority > 0) {
             RemoveLowPriority kRemoveTest;
             SubtitlePriorityArray.ConditionalRemove(kRemoveTest, false);

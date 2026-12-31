@@ -5,7 +5,6 @@
 
 // @f4 0x141d44d50  bsgraphics/win32/directxtex/DirectXTexConvert.cpp:1704
 // Scale applied to the squared component before the table lookup.
-extern float real_437e0000;
 // Lookup table of 256 values, linearly interpolated.
 extern float g_fDecodeGamma22[];
 
@@ -16,7 +15,7 @@ __m128 DirectX_TableDecodeGamma22(const float* v)
     float f[4];
     _mm_storeu_ps(f, _mm_loadu_ps(v));
     for (int i = 0; i < 4; ++i) {
-        float f2 = f[i] * f[i] * real_437e0000;
+        float f2 = f[i] * f[i] * 254.0f;
         uint32_t i2 = static_cast<uint32_t>(f2);
         i2 = std::min(i2, 254u);
         float fS = f2 - static_cast<float>(i2);

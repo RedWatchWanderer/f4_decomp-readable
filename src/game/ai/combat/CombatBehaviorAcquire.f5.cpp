@@ -703,7 +703,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 extern const float DEG_1_CombatBehaviorAcquire;
 extern const float CombatPath_DEFAULT_RADIUS;
-extern const float real_00800000;
 
 // src: PC_PDB_2019 PathingRequest
 class PathingRequest
@@ -713,7 +712,7 @@ public:
     {
         cFlags &= ~0x8;
         cFlags |= 0x4;
-        if (afAngle != real_00800000)
+        if (afAngle != 1.17549435e-38f)
         {
             fGoalDistance = afDistance;
             fGoalAngle = afAngle;

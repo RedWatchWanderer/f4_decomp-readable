@@ -10,7 +10,6 @@
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
 
-extern const float real_5f7ffff0;
 
 // Q14: Local type declarations cover the fields used here. Keep the scalar solver ID and body flags.
 // Our helper names are calcLinEffMass and calcAngEffMass (the PDB has calcEffMass for both) and the el0 to el3 bodies.
@@ -1016,7 +1015,7 @@ namespace StreamContactSolver
                     entries.m_entries[i].m_modifier->postContactJacobianSetup(
                         *tl, si, cdBodyA, cdBodyB, cache, manifold, reinterpret_cast<hknpContactJacobian*>(jac), 0);
             } while (++i < entries.m_numModifiers);
-            if (jac->m_clipMaxImpulse <= real_5f7ffff0)
+            if (jac->m_clipMaxImpulse <= 1.8446726e+019f)
                 jac->m_type &= ~JH_PURE;
         }
     }

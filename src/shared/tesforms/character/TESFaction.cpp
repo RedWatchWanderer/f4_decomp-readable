@@ -262,7 +262,6 @@ void TESFaction_Destructor(TESFaction* object)
 
 // @f4 0x1405a4630  shared/tesforms/character/TESFaction.cpp:74
 namespace ns_TESFaction_InitializeData {
-extern float real_ff7fffff;
 
 
 struct FACTION_CRIME_DATA {
@@ -325,7 +324,7 @@ public:
 // src: PC_PDB_2019 0x1405a4630
 void TESFaction::InitializeData()
 {
-    float initTime = real_ff7fffff;
+    float initTime = -FLT_MAX;
     iMajorCrime = 0;
     iMinorCrime = 0;
     memset(&data, 0, 4);
@@ -1499,7 +1498,6 @@ class BGSLoadFormBuffer;
 void TESForm_Revert(TESForm* pThis, BGSLoadFormBuffer* apLoadGameBuffer);
 
 // The -FLT_MAX constant the original reads from the image's constant pool.
-extern const float real_ff7fffff;
 
 // The load buffer a form is reverted from. Only the flag word this function
 // reads is modelled.
@@ -1555,7 +1553,7 @@ void TESFaction::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 
     if (apLoadGameBuffer->iOldChangeFlags_iFlags & 0x80000000u)
     {
-        AITimeStamp fResist(real_ff7fffff);
+        AITimeStamp fResist(-FLT_MAX);
         fPCEnemyFlagTimeStamp = FLT_MAX;
         iMajorCrime = 0;
         iMinorCrime = 0;
@@ -2043,7 +2041,6 @@ void TESFaction::SetUpResistArrestTimeStamp()
 
 // @f4 0x1405a60d0  shared/tesforms/character/TESFaction.cpp:577
 namespace ns_TESFaction_RemoveResistArrestTimeStamp {
-extern float real_ff7fffff; // the default value
 
 
 // Reasoned: resets the value at 0xf8 to the default.
@@ -2057,7 +2054,7 @@ struct TESFaction
 
 void TESFaction::TESFaction_RemoveResistArrestTimeStamp()
 {
-    AITimeStamp v = { real_ff7fffff };
+    AITimeStamp v = { -FLT_MAX };
     value = v;
 }
 }   // namespace ns_TESFaction_RemoveResistArrestTimeStamp
@@ -4379,12 +4376,11 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableHeapAllocator(Hash
 
 // @f4 0x1429d5a30  bscore/bscoremath.h:47
 extern float DEG_1_TESFaction;
-extern float real_41700000;
 extern float DEG_15_TESFaction;
 
 void init_DEG_15_TESFaction()
 {
-	DEG_15_TESFaction = real_41700000 * DEG_1_TESFaction;
+	DEG_15_TESFaction = 15.0f * DEG_1_TESFaction;
 }
 
 // @f4 0x1429d5a50  bscore/bscoremath.h:44

@@ -538,7 +538,6 @@ struct ActorRef {
       actor = source.direct;
   }
 };
-extern const float real_4c800000;
 class CombatSearchLocation {
 public:
   BGSWorldLocation WorldLoc;
@@ -764,7 +763,7 @@ void CombatBehaviorSearch::Enter() {
   CombatGroup *pcombatGroup = CurrentController()->pCombatGroup;
   BGSWorldLocation attackerWorldLoc = spattacker.actor->GetWorldLocation();
   if (!pcombatGroup->spPathingLOSGridMap || attackerWorldLoc.GetDistanceSquared(
-                                         pcombatGroup->SearchCenter) > real_4c800000) {
+                                         pcombatGroup->SearchCenter) > 67108864.0f) {
     CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
     thread->SetFailed(true);
     thread->Ascend();

@@ -278,14 +278,13 @@ struct BSFrustumFOVController {
 };
 
 // The angle scale.  src: data in the executable
-extern "C" float real_40000000;
 
 // Writes the controller's vertical half-angle.  src: RTTI (BSFrustumFOVController,
 // virtual function slot 64)
 void BSFrustumFOVController_GetTargetFloatValue(BSFrustumFOVController* self, float* fValue)
 {
     Camera* pCamera = self->m_pField38;
-    *fValue = atanf(pCamera->m_fField164) * real_40000000;
+    *fValue = atanf(pCamera->m_fField164) * 2.0f;
 }
 }   // namespace ns_BSFrustumFOVController_GetTargetFloatValue
 

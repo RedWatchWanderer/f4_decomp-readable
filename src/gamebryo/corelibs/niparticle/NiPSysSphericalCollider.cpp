@@ -147,7 +147,6 @@ struct AllocContext
 	int32_t saved;
 };
 
-extern const float real_3f800000;  // 1.0f
 
 struct NiPSysSpawnModifier;
 struct NiPSysSphericalCollider;
@@ -164,7 +163,7 @@ NiObject* NiPSysSphericalColliderFactory::CreateObject()
 {
 	AllocContext context(62);
 	void* mem = MemoryManager::GetSingleton().Allocate(0xE0, 0, false);
-	NiObject* result = mem ? reinterpret_cast<NiObject*>(InitializeSphericalCollider(static_cast<NiPSysSphericalCollider*>(mem), real_3f800000, false, false, 0, 0, real_3f800000)) : 0;
+	NiObject* result = mem ? reinterpret_cast<NiObject*>(InitializeSphericalCollider(static_cast<NiPSysSphericalCollider*>(mem), 1.0f, false, false, 0, 0, 1.0f)) : 0;
 	context.Restore();
 	return result;
 }

@@ -399,7 +399,6 @@ namespace DirectX
 
 // Per-thread flag read by the world lock (thread-local storage, offset 0x1539)
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern const float real_3a83126f;
 extern const unsigned int hknpBSCustomCollisionFilter_QueryFilterValueSC;
 extern const hkRotationf g_vectorfConstants_29_m128_f32_0;
 extern const float fBS2HkScaleSC_HeightFieldCaster;
@@ -486,7 +485,7 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
         query.enableLod = false;
         const __m128 origin = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&arPoint.x), vBS2HkScaleSC_HeightFieldCaster),
                                          DirectX::g_XMMask3.value);
-        query.maxFraction = real_3a83126f;
+        query.maxFraction = 0.001f;
         query.shape = spShape;
         query.targetUserData = 0;
         query.flags = 0;

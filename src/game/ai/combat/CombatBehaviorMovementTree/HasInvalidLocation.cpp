@@ -297,7 +297,7 @@ bool HasInvalidLocation(Actor* apActor)
     {
         invalid = true;
     }
-    else if (!(foffNavmeshTime >= real_7f7fffff)
+    else if (!(foffNavmeshTime >= FLT_MAX)
              && foffNavmeshTime > fCombatQuestActorOffNavmeshTimeThreshold.Float()
              && TESObjectREFR_GetQuestObject(apActor))
     {

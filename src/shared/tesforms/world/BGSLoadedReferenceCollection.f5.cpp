@@ -320,7 +320,6 @@ public:
 // CheckCanAccess
 bool CheckCanAccess(TESObjectREFR* apRef, TESObjectREFR* apActivator);
 
-extern "C" float real_ff7fffff;
 
 namespace BSContainer {
 enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
@@ -355,7 +354,7 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
             if (0.0f < pIterator->fRadius) {
                 fdistanceSquared = pRef->GetDistanceSqFromPoint(pIterator->Position);
             } else {
-                fdistanceSquared = real_ff7fffff;
+                fdistanceSquared = -FLT_MAX;
             }
             if (fdistanceSquared < arSelf.pIterator->fRadius * arSelf.pIterator->fRadius) {
                 if (arSelf.rpLastObject != *arSelf.rList.ppFirst) {
@@ -508,7 +507,6 @@ namespace BSContainer
 }
 
 // src: reasoned name (FLT_MAX, the radius that means no limit)
-extern const float real_7f7fffff;
 
 namespace
 {
@@ -545,8 +543,8 @@ BSContainer::ForEachResult RunEnumRefsFunc::operator()(unsigned int, BSPointerHa
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spfound);
     if (spfound) {
         BSScopedHandleRef<TESObjectREFR> spref(spfound);
-        if (fRadius == real_7f7fffff || GetSquaredDistance(spref->location, *pCenter) < fRadius * fRadius) {
-            if (fSecondRadius == real_7f7fffff
+        if (fRadius == FLT_MAX || GetSquaredDistance(spref->location, *pCenter) < fRadius * fRadius) {
+            if (fSecondRadius == FLT_MAX
                 || (fRadius == fSecondRadius && *pCenter == *pSecondCenter)
                 || GetSquaredDistance(spref->location, *pSecondCenter) < fSecondRadius * fSecondRadius) {
                 if (!pCallback || pCallback(spref, pCallbackData))

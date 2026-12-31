@@ -1,7 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-extern const float real_2edbe6ff;
 extern const __m128 hkMath_hkSse_floatTwo;
 extern const __m128 xmm_0000000000000000000000003f800000;
 
@@ -9,7 +8,7 @@ extern const __m128 xmm_0000000000000000000000003f800000;
 hkSimdFloat32 hkVectorNf::normalize()
 {
     hkSimdFloat32 len = length();
-    if (_mm_cvtss_f32(len.m_real) > real_2edbe6ff)
+    if (_mm_cvtss_f32(len.m_real) > 1.0e-10f)
     {
         hkSimdFloat32 invLen;
         __m128 estimate = _mm_rcp_ps(len.m_real);

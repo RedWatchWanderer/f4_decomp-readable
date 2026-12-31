@@ -192,7 +192,6 @@ extern Actor* pPlayer_2;
 extern TESBoundObject* pXMarker;
 extern const float fAIEscortWaitDistanceInterior_uValue_str;
 extern const float fAIEscortWaitDistanceExterior_uValue_str;
-extern const float real_bf800000;
 
 TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 TESBoundObject* Actor_GetObjectBeingEscorted(Actor*, unsigned int*);
@@ -326,7 +325,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
             fRadius = static_cast<float>(iRadius) * fAIEscortWaitDistanceExterior_uValue_str;
     }
 
-    if (pPack->pPackLoc && (*reinterpret_cast<const PackageVirtuals* const*>(pPack))->IsActorAtLocation(pPack, apActor, false, real_bf800000, false)) {
+    if (pPack->pPackLoc && (*reinterpret_cast<const PackageVirtuals* const*>(pPack))->IsActorAtLocation(pPack, apActor, false, -1.0f, false)) {
         if (!pTargetActor) {
             PackageLocation* ppackloc = pPack->pPackLoc;
             PackageTarget* pTarget = pPack->pPackTarg;

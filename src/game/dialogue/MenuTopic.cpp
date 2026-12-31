@@ -1993,12 +1993,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuTopic()
 // @f4 0x142a9ab20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MenuTopic {
 extern float DEG_1_MenuTopic;
-extern float real_41700000;
 extern float DEG_15_MenuTopic;
 
 void init_DEG_15_MenuTopic()
 {
-	DEG_15_MenuTopic = real_41700000 * DEG_1_MenuTopic;
+	DEG_15_MenuTopic = 15.0f * DEG_1_MenuTopic;
 }
 }   // namespace ns_init_DEG_15_MenuTopic
 

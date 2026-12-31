@@ -419,12 +419,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Range
 
 // @f4 0x142ac2500  bscore/bscoremath.h:47
 extern float DEG_1_CombatAIFormulas_RangedMovement;
-extern float real_41700000;
 extern float DEG_15_CombatAIFormulas_RangedMovement;
 
 void init_DEG_15_CombatAIFormulas_RangedMovement()
 {
-	DEG_15_CombatAIFormulas_RangedMovement = real_41700000 * DEG_1_CombatAIFormulas_RangedMovement;
+	DEG_15_CombatAIFormulas_RangedMovement = 15.0f * DEG_1_CombatAIFormulas_RangedMovement;
 }
 
 // @f4 0x142ac2520  bscore/bscoremath.h:44
@@ -440,12 +439,11 @@ void init_DEG_1_CombatAIFormulas_RangedMovement()
 
 // @f4 0x142ac2540  bscore/bscoremath.h:52
 extern float DEG_1_CombatAIFormulas_RangedMovement;
-extern float real_42b40000;
 extern float DEG_90_CombatAIFormulas_RangedMovement;
 
 void init_DEG_90_CombatAIFormulas_RangedMovement()
 {
-	DEG_90_CombatAIFormulas_RangedMovement = real_42b40000 * DEG_1_CombatAIFormulas_RangedMovement;
+	DEG_90_CombatAIFormulas_RangedMovement = 90.0f * DEG_1_CombatAIFormulas_RangedMovement;
 }
 
 // @f4 0x142ac2560  bsanimation/BSSubGraphDataTypes.h:71

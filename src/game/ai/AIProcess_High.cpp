@@ -7081,7 +7081,6 @@ public:
 };
 
 // Data the unit reads, by address.
-extern "C" const float real_bf800000;          // -1.0f
 extern "C" const char str_s_s[];         // "%s%s"
 extern "C" const char str_AnimFaceArchetypeAfraid[];         // "AnimFaceArchetypeAfraid"
 extern "C" unsigned __int64 sexName_1;     // the female entry of the sex-name table
@@ -7129,7 +7128,7 @@ void AIProcess::StartCombatFleePackage(Actor* apActor, Actor* apTarget)
 	}
 
 	apActor->pVtbl->InitiateFlee(apActor, apTarget, true, true, false, nullptr, nullptr,
-		real_bf800000, real_bf800000);
+		-1.0f, -1.0f);
 
 	BSFixedString_ctor_char(&sAfraid, str_AnimFaceArchetypeAfraid);
 
@@ -7784,7 +7783,6 @@ class Calendar;
 class bhkWorld;
 extern "C" float Calendar_GetHour(void* p);
 extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
-extern "C" const float real_3a03126f;
 class TESObjectREFR { public: virtual NiAVObject* Get3D() const; };
 class TESForm { public: void SetHavokDeath(bool b); };
 class ExtraDataList { public: void SetRagDollData(TESObjectREFR* p); };
@@ -7819,7 +7817,7 @@ void AIProcess::FinishDying(Actor* apActor)
                 elapsed = ftime + 23.0f - fcurrent;
             else
                 elapsed = fcurrent - ftime;
-            float threshold = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * real_3a03126f;
+            float threshold = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * 0.0005f;
             bool skip = threshold > elapsed;
             bool* pskip = &skip;
             if (*pskip)
@@ -8577,8 +8575,6 @@ void AIProcess::DisableLookAt(Actor& arActor)
 namespace ns_AIProcess_SetHeadTrackPathingFaceTarget {
 uint64_t Actor_SetLookAtTarget_NiPoint3(uint64_t, uint64_t, float, float, float);
 
-extern float real_3f800000;
-extern float real_00800000;
 
 uint64_t AIProcess_SetHeadTrackPathingFaceTarget(uint64_t self, uint64_t arActor, uint64_t arTarget)
 {
@@ -8586,8 +8582,8 @@ uint64_t AIProcess_SetHeadTrackPathingFaceTarget(uint64_t self, uint64_t arActor
     if (value1 == 0) {
         return arActor;
     }
-    const float value2 = real_3f800000;
-    const float value3 = real_00800000;
+    const float value2 = 1.0f;
+    const float value3 = 1.17549435e-38f;
     Actor_SetLookAtTarget_NiPoint3(arActor, arTarget, value3, value2, value2);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint8_t*>(value5 + 0x4bb) = 1;
@@ -8786,7 +8782,6 @@ struct AIProcess // src: PDB 1.10.155
     bool CanForceGreet(Actor* apActor); // src: PDB 1.10.155 - AIProcess::CanForceGreet
 };
 
-extern const float real_3f600000;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor* pPlayer_2;
 
@@ -8819,7 +8814,7 @@ bool AIProcess::CanForceGreet(Actor* apActor)
     if (esitSleepState != SIT_SLEEP_NORMAL && esitSleepState != SIT_SLEEP_IS_SITTING)
         return false;
 
-    if (Actor_IsPointDeepUnderWater(pPlayer_2, &pPlayer_2->data.location, pPlayer_2->pParentCell, nullptr) >= real_3f600000)
+    if (Actor_IsPointDeepUnderWater(pPlayer_2, &pPlayer_2->data.location, pPlayer_2->pParentCell, nullptr) >= 0.875f)
         return false;
 
     SIT_SLEEP_STATE v5 = apActor->ActorState.DoGetSitSleepState();
@@ -12721,9 +12716,6 @@ void AIProcess::AIProcess_FillBumpTimer()
 }   // namespace ns_AIProcess_FillBumpTimer
 
 // @f4 0x140e44900  game/ai/AIProcess_High.cpp:8332
-extern "C" {
-    extern float real_ff7fffff;
-}
 
 struct AIProcess_ClearBumpTimer_Object {
     uint64_t unk00;
@@ -12735,7 +12727,7 @@ extern "C" void AIProcess_ClearBumpTimer(AIProcess_ClearBumpTimer_Object* self) 
     uint64_t rdx_val = self->unk10;
 
     if (rdx_val != 0) {
-        float val = real_ff7fffff;
+        float val = -FLT_MAX;
         uint32_t* target = reinterpret_cast<uint32_t*>(rdx_val);
         target[0x2c4 / 4] = *reinterpret_cast<uint32_t*>(&val);
     }
@@ -12789,7 +12781,6 @@ bool AIProcess::DoesFadeProhibitAction()
 
 // @f4 0x140e44b20  game/ai/AIProcess_High.cpp:8424
 namespace ns_AIProcess_FadeIn {
-extern float real_3f800000;
 
 void AIProcess_FadeIn(uint64_t self, uint64_t arg2, uint64_t abTeleport)
 {
@@ -12801,7 +12792,7 @@ void AIProcess_FadeIn(uint64_t self, uint64_t arg2, uint64_t abTeleport)
     if ((value2 - 5) <= 1) {
         return;
     }
-    const float value3 = real_3f800000;
+    const float value3 = 1.0f;
     *reinterpret_cast<uint32_t*>(value1 + 0x220) = (static_cast<uint8_t>(abTeleport) != 0) ? 3 : 1;
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint64_t*>(value5 + 0x228) = static_cast<uint64_t>(0);
@@ -17498,7 +17489,6 @@ void AIProcess::AIProcess_SetAnimationGraphAngleMod(const Point3& arAnimAngleMod
 
 // @f4 0x140e48540  game/ai/AIProcess_High.cpp:8285
 namespace ns_AIProcess_EndBumpTimer {
-extern float real_ff7fffff;
 
 struct HighProcessData
 {
@@ -17519,7 +17509,7 @@ void AIProcess::AIProcess_EndBumpTimer()
 {
     if (pHigh)
     {
-        float value = real_ff7fffff;
+        float value = -FLT_MAX;
         pHigh->bits = *(uint32_t*)&value;
     }
 }

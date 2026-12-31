@@ -8,9 +8,6 @@
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 
-extern const float real_3f800000;
-extern const float real_bf800000;
-extern const float real_3f000000;
 
 extern "C" float BSRandom_Float(float fMin, float fMax);
 extern "C" unsigned int BSRandom_UnsignedInt_uint_2(unsigned int uiMin, unsigned int uiMax);
@@ -63,8 +60,8 @@ public:
 void BSParticleShaderEmitter::InitParticle(unsigned int auiIndex, NiPoint3& arPos, NiPoint3& arVel)
 {
     ParticleData& rparticle = InstanceDataA[auiIndex];
-    float fRandom = BSRandom_Float(real_bf800000, real_3f800000);
-    float fSpeed = fRandom * pProperty->fSpeedVariance * real_3f000000 + pProperty->fInitialSpeed;
+    float fRandom = BSRandom_Float(-1.0f, 1.0f);
+    float fSpeed = fRandom * pProperty->fSpeedVariance * 0.5f + pProperty->fInitialSpeed;
     NiPoint3 birthOffset = arVel * fSpeed;
     rparticle.kPosition.x = birthOffset.x + arPos.x;
     rparticle.kPosition.y = birthOffset.y + arPos.y;

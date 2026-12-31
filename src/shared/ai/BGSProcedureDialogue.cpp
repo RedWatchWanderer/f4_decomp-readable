@@ -1506,7 +1506,6 @@ namespace ns_BSFadeNode_IsFullyVisible {
 // when its current fade has reached the threshold in real_3f800000.
 
 extern "C" uint8_t BSFadeNode_bFadeEnabled;    // fade system enabled
-extern "C" float real_3f800000;      // fade level counted as fully visible
 
 // The fade node's own state, on top of the NiNode it extends: the object flags at 0x108 and the
 // per-frame fade bookkeeping from 0x1A0.
@@ -1527,7 +1526,7 @@ bool BSFadeNode::IsFullyVisible() const
 	if (((unsigned char)u) & 1)
 		return true;
 	if (BSFadeNode_bFadeEnabled) {
-		if (real_3f800000 > fCurrentFade)
+		if (1.0f > fCurrentFade)
 			return false;
 	}
 	return true;
@@ -1902,12 +1901,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureDia
 // @f4 0x142a588d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureDialogue {
 extern float DEG_1_BGSProcedureDialogue;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureDialogue;
 
 void init_DEG_15_BGSProcedureDialogue()
 {
-	DEG_15_BGSProcedureDialogue = real_41700000 * DEG_1_BGSProcedureDialogue;
+	DEG_15_BGSProcedureDialogue = 15.0f * DEG_1_BGSProcedureDialogue;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureDialogue
 

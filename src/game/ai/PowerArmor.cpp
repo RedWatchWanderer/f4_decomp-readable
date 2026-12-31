@@ -427,7 +427,6 @@ extern "C" void BSReadWriteLock_LockForRead(void* arg);
 extern "C" void BSReadWriteLock_UnlockRead(void* arg);
 extern "C" float ExtraDataList_GetHealthPerc(void* arg);
 
-extern float real_42c80000;
 
 struct BGSKeywordForm
 {
@@ -564,9 +563,9 @@ extern "C" void PowerArmor_HandleAddWornItem(Actor& arWearer, TESObjectARMO* arA
             BSReadWriteLock_UnlockRead(slot);
         float value;
         if (flag)
-            value = ExtraDataList_GetHealthPerc(arExtra) * real_42c80000;
+            value = ExtraDataList_GetHealthPerc(arExtra) * 100.0f;
         else
-            value = real_42c80000;
+            value = 100.0f;
         value2 = value;
         arWearer.target.SetActorValue(handle, value2);
     }
@@ -3088,7 +3087,6 @@ class TESBoundObject {
 };
 
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
-extern const float real_bf800000;
 
 
 class TESForm {
@@ -3140,7 +3138,7 @@ namespace PowerArmor {
             }
         } else if (apArmorFurniture) {
             ActorValue& rValue3 = BSTSingletonImplicit<ActorValue>::QInstance();
-            arActor.SetActorValue(rValue3.index, real_bf800000);
+            arActor.SetActorValue(rValue3.index, -1.0f);
         }
     }
 }
@@ -5122,7 +5120,6 @@ namespace
 
 // @f4 0x1409d4b50  game/ai/PowerArmor.cpp:2520
 namespace ns_PowerArmor_lambda_2fc8e0af_operator_call {
-extern "C" float real_3f800000;
 
 struct Cls {
     void* unk00;
@@ -5154,7 +5151,7 @@ extern "C" uint32_t PowerArmor_lambda_2fc8e0af_operator_call(Cls* self, void* ar
     if (!(val > 0.0f)) {
         void* obj2 = self->unk10;
         Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(reinterpret_cast<uint8_t*>(obj2) + 0x58);
-        float f = real_3f800000 - val;
+        float f = 1.0f - val;
         reinterpret_cast<void(*)(void*, int, void*, float)>(vtbl2->fn30)(reinterpret_cast<uint8_t*>(obj2) + 0x58, 2, arInfo, f);
     }
 
@@ -5194,7 +5191,6 @@ struct FloatList
     float* values;  // 0x08
 };
 
-extern const float real_3f800000;
 
 // Walks items alongside a list of values, reporting each non-positive value (offset) to the owner.
 struct ValueVisitor
@@ -5210,7 +5206,7 @@ uint32_t ValueVisitor::PowerArmor_lambda_a360cf6a_operator_call(Item* arInfo)
 {
     float value = list->values[*index];
     if (!(value > 0.0f))
-        owner->sink.SetValue(2, arInfo, value - real_3f800000);
+        owner->sink.SetValue(2, arInfo, value - 1.0f);
     ++*index;
     return BSContainer::Continue;
 }
@@ -15735,12 +15731,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor()
 // @f4 0x142a74330  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PowerArmor {
 extern float DEG_1_PowerArmor;
-extern float real_41700000;
 extern float DEG_15_PowerArmor;
 
 void init_DEG_15_PowerArmor()
 {
-	DEG_15_PowerArmor = real_41700000 * DEG_1_PowerArmor;
+	DEG_15_PowerArmor = 15.0f * DEG_1_PowerArmor;
 }
 }   // namespace ns_init_DEG_15_PowerArmor
 

@@ -1,6 +1,7 @@
 // Functions of shared/water/TESWater in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
@@ -2227,7 +2228,6 @@ struct TESWaterReflections
 
 TESWaterReflections* TESWaterSystem_FindWaterReflectionSkyOnly(void* output);
 
-extern float real_7f7fffff;
 extern Queue* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, ExtraData* extra);
@@ -2262,7 +2262,7 @@ void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, 
     }
     else
     {
-        float fheight = real_7f7fffff;
+        float fheight = FLT_MAX;
         TESWaterReflections* preflect = TESWaterSystem_FindWaterReflectionSkyOnly(output);
         if (preflect)
             fheight = preflect->weight;
@@ -3064,7 +3064,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -3194,7 +3193,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;

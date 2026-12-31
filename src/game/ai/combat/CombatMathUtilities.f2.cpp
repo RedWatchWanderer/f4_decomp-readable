@@ -27,21 +27,18 @@ struct Box
     float mx[3];
 };
 
-extern float real_ff7fffff;
-extern float real_7f7fffff;
-extern float real_3f800000;
 
 bool CombatMathUtilities_CheckIntersection_Line(const Line* arLine, const Box* arAABB)
 {
-    float tmin = real_ff7fffff;
-    float tmax = real_7f7fffff;
+    float tmin = -FLT_MAX;
+    float tmax = FLT_MAX;
     bool ok = true;
     for (uint32_t i = 0; i < 3 && ok; ++i)
     {
         float d = arLine->dir[i];
         if (d != 0.0f)
         {
-            float inv = real_3f800000 / d;
+            float inv = 1.0f / d;
             float t1 = (arAABB->mn[i] - arLine->origin[i]) * inv;
             float t2 = (arAABB->mx[i] - arLine->origin[i]) * inv;
             float lo = t1 < t2 ? t1 : t2;
@@ -116,7 +113,6 @@ bool CombatMathUtilities::CheckIntersection(LineSegment const& arLineSegment, Pl
 
 // @f4 0x1408c50c0  game/ai/combat/CombatMathUtilities.cpp:148
 namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_AABB {
-extern float real_3f800000;
 
 struct LineSegment {
     float origin[3];
@@ -131,7 +127,7 @@ struct AABB {
 
 bool CombatMathUtilities_CheckIntersection_LineSegment_AABB(const LineSegment* arLineSegment, const AABB* arAABB)
 {
-    const float one = real_3f800000;
+    const float one = 1.0f;
     float upper = 0.0f;
     float lower = one;
     bool cont = true;
@@ -845,9 +841,6 @@ bool CombatMathUtilities::CalculateIntersection(Line const& arLine, HalfSpace co
 
 // @f4 0x1408c7fb0  game/ai/combat/CombatMathUtilities.cpp:1121
 namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace {
-extern float real_ff7fffff;
-extern float real_7f7fffff;
-extern float real_3f800000;
 
 // src: PC_PDB_2019 0x1408c7fb0
 namespace CombatMathUtilities
@@ -882,9 +875,9 @@ bool CalculateIntersection(const LineSegment& arSegment, const HalfSpace& arHalf
         return false;
 
     {
-        float fintersection1 = fDot >= 0.0f ? real_ff7fffff : (arHalfSpace.Distance - fStartDot) / fDot;
-        float fintersection2 = fDot <= 0.0f ? real_7f7fffff : (arHalfSpace.Distance - fStartDot) / fDot;
-        float fMaxT = real_3f800000;
+        float fintersection1 = fDot >= 0.0f ? -FLT_MAX : (arHalfSpace.Distance - fStartDot) / fDot;
+        float fintersection2 = fDot <= 0.0f ? FLT_MAX : (arHalfSpace.Distance - fStartDot) / fDot;
+        float fMaxT = 1.0f;
 
         if (fintersection1 > fMaxT || fintersection2 < 0.0f)
             return false;
@@ -1275,8 +1268,6 @@ bool CombatMathUtilities_CalculateIntersectionInternal(const LineSegment* arSegm
 
 // @f4 0x1408cb7c0  game/ai/combat/CombatMathUtilities.cpp:1509
 namespace ns_CombatMathUtilities_CalculateSupport_Sphere {
-extern float real_358637bd;
-extern float real_3f800000;
 
 class NiPoint3 {
 public:
@@ -1289,8 +1280,8 @@ public:
     float Length() const { return sqrtf(x * x + y * y + z * z); }
     void Unitize() {   // same body as the game's out-of-line NiPoint3::Unitize (0x1400269b0)
         float fLength = Length();
-        if (fLength > real_358637bd) {
-            float fInv = real_3f800000 / fLength;
+        if (fLength > 0.000001f) {
+            float fInv = 1.0f / fLength;
             x *= fInv; y *= fInv; z *= fInv;
         } else {
             x = 0.0f; y = 0.0f; z = 0.0f;
@@ -34965,7 +34956,6 @@ public:
   }
 };
 
-extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -35092,7 +35082,7 @@ float CalculateDistance(const Capsule &arShape1, const Box &arShape2) {
     const float projection = previous.dot(simplex.back()) / distance;
     fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * 0.0001f)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -35177,7 +35167,6 @@ public:
   }
 };
 
-extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -35304,7 +35293,7 @@ float CalculateDistance(const Capsule &arShape1, const Cone &arShape2) {
     const float projection = previous.dot(simplex.back()) / distance;
     fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * 0.0001f)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);
@@ -35389,7 +35378,6 @@ public:
   }
 };
 
-extern const float real_38d1b717;
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -35516,7 +35504,7 @@ float CalculateDistance(const Capsule &arShape1, const HalfSpace &arShape2) {
     const float projection = previous.dot(simplex.back()) / distance;
     fdistanceThreshold = fdistanceThreshold > projection ? fdistanceThreshold : projection;
     if (distance < 0.01 ||
-        previous.Length() < fdistanceThreshold + previous.Length() * real_38d1b717)
+        previous.Length() < fdistanceThreshold + previous.Length() * 0.0001f)
       result = Separated;
     else {
       const bool containsOrigin = UpdateClosestPoint(simplex, currentPoint);

@@ -647,7 +647,6 @@ bool BSNavmesh::AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& aspDoor,
 namespace ns_BSNavmesh_GetGridIndicesForTriangle {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern "C" const float real_3f800000;
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
@@ -729,8 +728,8 @@ unsigned int BSNavmesh::GetGridIndicesForTriangle(unsigned short ausTriangleInde
     const BSNavmeshGrid& grid = MeshGrid;
     const float originY = grid.GridBoundsMin.y;
     const float originX = grid.GridBoundsMin.x;
-    const float invHeight = real_3f800000 / grid.fRowSectionLen;
-    const float invWidth = real_3f800000 / grid.fColumnSectionLen;
+    const float invHeight = 1.0f / grid.fRowSectionLen;
+    const float invWidth = 1.0f / grid.fColumnSectionLen;
     const int lastCell = static_cast<int>(grid.uiGridSize) - 1;
 
     for (size_t remaining = 3; remaining != 0; --remaining, ++vertexIndex)

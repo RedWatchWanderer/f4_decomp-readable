@@ -2474,7 +2474,6 @@ void TESObjectCELL_SetDataDirectionalZ(uint64_t self, uint64_t aiVal)
 namespace ns_TESObjectCELL_GetDataDirectionalFade {
 extern "C" float BGSLightingTemplate_GetDataDirectionalFade(void* self);
 
-extern "C" float real_3f800000;
 
 class INTERIOR_DATA;
 class BGSLightingTemplate;
@@ -2508,7 +2507,7 @@ extern "C" float TESObjectCELL_GetDataDirectionalFade(TESObjectCELL* self)
             return sub->value1c;
         }
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalFade
 
@@ -2912,7 +2911,6 @@ uint32_t TESObjectCELL::TESObjectCELL_GetDataFogHighFar()
 namespace ns_TESObjectCELL_GetDataFogHighNearColor {
 extern "C" int BGSLightingTemplate_GetDataFogHighNear(void* self);
 extern "C" float BGSLightingTemplate_GetDataFogHighNearColorScale(void* self);
-extern "C" float real_3b808081;
 
 class INTERIOR_DATA;
 class BGSLightingTemplate;
@@ -2939,7 +2937,7 @@ extern "C" void TESObjectCELL_GetDataFogHighNearColor(TESObjectCELL* self, float
         iColor = 0;
     }
 
-    const float scale = real_3b808081;
+    const float scale = 0.003921569f;
     uint32_t c = iColor;
     uint32_t b0 = c & 0xff;
     uint16_t w = static_cast<uint16_t>(c);
@@ -3473,7 +3471,6 @@ extern "C" void TESObjectCELL_SetDataFogFarHeightRange(TESObjectCELL_SetDataFogF
 
 // @f4 0x1403b0da0  shared/tesforms/world/TESObjectCELL.cpp:3565
 namespace ns_TESObjectCELL_GetDataFogPower {
-extern float real_3f800000;
 extern float BGSLightingTemplate_GetDataFogPower(void* arg);
 
 struct RefrData
@@ -3511,7 +3508,7 @@ float TESObjectCELL_GetDataFogPower(TESObjectREFR* pRefr)
         }
     }
 
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESObjectCELL_GetDataFogPower
 
@@ -3562,7 +3559,6 @@ struct TESObjectCELL {
     float GetDataFogClamp();
 };
 
-extern float real_3f800000;
 float BGSLightingTemplate_GetDataFogClamp(Provider* p);
 
 float TESObjectCELL::GetDataFogClamp()
@@ -3578,7 +3574,7 @@ float TESObjectCELL::GetDataFogClamp()
             return src->value;
         }
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESObjectCELL_GetDataFogClamp
 
@@ -10230,7 +10226,6 @@ struct TESObjectCELL {
 };
 
 // The base world position adjustment.  src: reasoned name
-extern "C" float real_45000000;
 // The default rotation components.  src: reasoned name
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
@@ -10264,8 +10259,8 @@ void UpdateWorldPosition(TESObjectCELL* self, NiPoint3* aOutPos, NiPoint3* aOutR
         y = 0.0f;
     }
 
-    x += real_45000000;
-    y += real_45000000;
+    x += 2048.0f;
+    y += 2048.0f;
 
     aOutPos->z = 0.0f;
     aOutPos->x = x;
@@ -13917,7 +13912,6 @@ struct TESObjectCELL {
 TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(TESObjectCELL* parent, LOADED_CELL_DATA** owner) throw();
 
 extern float BSFadeNode_fFadeInTime;
-extern const float real_447a0000;
 extern uint64_t appTimer_uiLastTime;
 
 // Walks up through active nodes to the first one that stops being active, then counts one activity off its owner.
@@ -13937,7 +13931,7 @@ void TESObjectCELL::TESObjectCELL_DecQueuedDistantRefCount(TESObjectCELL* apRef)
                 node->pLoadedData->iQueuedDistantRefCount = 0;
             }
             if (node->pLoadedData->iQueuedDistantRefCount == 0) {
-                node->pLoadedData->uiVisibleDistantFadeInTime = static_cast<uint32_t>(real_447a0000 * BSFadeNode_fFadeInTime) + appTimer_uiLastTime;
+                node->pLoadedData->uiVisibleDistantFadeInTime = static_cast<uint32_t>(1000.0f * BSFadeNode_fFadeInTime) + appTimer_uiLastTime;
             }
             return;
         }
@@ -15532,7 +15526,6 @@ extern "C"
     extern unsigned int TESObjectCELL_iNodeCullFlags;
     extern void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
     extern void* pExteriorCellSingleton;
-    extern float real_45000000;
     extern char TESObjectCELL_fSeenDataUpdateRadius[]; // TESObjectCELL::fSeenDataUpdateRadius
 }
 
@@ -15578,7 +15571,7 @@ void TESObjectCELL::InitStatics()
         pExteriorCellSingleton = 0;
     }
 
-    if (*(float*)(TESObjectCELL_fSeenDataUpdateRadius + 8) > real_45000000)
+    if (*(float*)(TESObjectCELL_fSeenDataUpdateRadius + 8) > 2048.0f)
     {
         *(unsigned int*)(TESObjectCELL_fSeenDataUpdateRadius + 8) = 0x45000000;
         SettingHandlerMap_SettingUpdated(TESObjectCELL_fSeenDataUpdateRadius);
@@ -16229,7 +16222,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -16359,7 +16351,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
@@ -19807,7 +19799,6 @@ namespace BSContainer
 	};
 }
 
-extern const float real_3f800000;   // 1.0f
 
 class TESObjectREFR
 {
@@ -19857,7 +19848,7 @@ inline int FloorToInt(float v)
 {
 	float r = (float)(int)v;
 	if (!(v - r >= 0.0f))
-		r -= real_3f800000;
+		r -= 1.0f;
 	return (int)r;
 }
 

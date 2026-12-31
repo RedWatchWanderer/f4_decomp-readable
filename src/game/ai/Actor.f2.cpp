@@ -163,14 +163,13 @@ uint64_t ActorState_DoGetMoveModeBits(uint64_t, uint32_t);
 float TESObjectREFR_GetRelevantWaterHeight(uint64_t);
 uint64_t AIProcess_GetLocationOffsetByWaterLevel(uint64_t, uint64_t);
 
-extern float real_ff7fffff;
 
 uint64_t Actor_GetLocationOnActor(uint64_t self)
 {
     const uint64_t callResult211 = ActorState_DoGetMoveModeBits((self + 0x128), 0x400);
     if (!(static_cast<uint8_t>(callResult211) == 0)) {
         const float callResult331 = TESObjectREFR_GetRelevantWaterHeight(self);
-        const float value381 = real_ff7fffff;
+        const float value381 = -FLT_MAX;
         if (!(callResult331 == value381)) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0x300);
             if (!(value471 == 0)) {
@@ -830,7 +829,6 @@ float Actor_GetActorValuePercentage(WeightHolder *holder, const ShareKey *key)
 
 // @f4 0x140d7a170  game/ai/Actor.cpp:12051
 namespace ns_Actor_GetActorValuePercentage_float {
-extern const float real_3f800000; // 1.0
 
 // An embedded scale source: slot 2 returns the divisor.
 struct Scale
@@ -856,7 +854,7 @@ float Actor::Actor_GetActorValuePercentage_float(void* arInfo, float afValue)
     {
         return afValue / d;
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_GetActorValuePercentage_float
 
@@ -936,7 +934,6 @@ float Actor::GetStaminaPercentage() throw()
 
 // @f4 0x140d7a290  game/ai/Actor.cpp:12066
 namespace ns_Actor_GetHealthPercentage {
-extern const float real_3f800000;
 
 class ActorValueInfo;
 
@@ -973,7 +970,7 @@ float Actor::GetHealthPercentage() const
     float max = owner->GetPermanentActorValue(health);
     if (max != 0.0f)
         return owner->GetActorValue(health) / max;
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_GetHealthPercentage
 
@@ -991,7 +988,6 @@ struct ActorValueOwner {
     virtual float GetPermanentActorValue(const void* actorValue) const;
 };
 
-extern float real_3f800000;
 void* BSTSingletonImplicit_ActorValue_QInstance(void);
 
 float Actor::GetHealthPercentage(float afValue) const
@@ -1004,12 +1000,11 @@ float Actor::GetHealthPercentage(float afValue) const
     if (value != 0.0f) {
         return afValue / value;
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_GetHealthPercentage_float
 
 // @f4 0x140d7a4e0  game/ai/Actor.cpp:16372
-extern "C" float real_42c80000;
 
 extern "C" float Actor_GetPercentVoiceDone(void* self)
 {
@@ -1019,7 +1014,7 @@ extern "C" float Actor_GetPercentVoiceDone(void* self)
     if (a > zero) {
         float b = *reinterpret_cast<float*>(p + 0x38C);
         if (b > zero && b < a) {
-            return ((a - b) / a) * real_42c80000;
+            return ((a - b) / a) * 100.0f;
         }
     }
     return zero;
@@ -1027,8 +1022,6 @@ extern "C" float Actor_GetPercentVoiceDone(void* self)
 
 // @f4 0x140d7a5d0  game/ai/Actor.cpp:2901
 namespace ns_Actor_GetSpeedMult {
-extern const float real_3c23d70a; // scale
-extern const float real_3f800000; // 1.0
 
 struct Data
 {
@@ -1058,12 +1051,12 @@ struct Actor
 float Actor::Actor_GetSpeedMult()
 {
     Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
-    float v = fabsf(evaluator.GetActorValue(data->key)) * real_3c23d70a;
+    float v = fabsf(evaluator.GetActorValue(data->key)) * 0.01f;
     if (v != 0.0f)
     {
         return v;
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_GetSpeedMult
 
@@ -1312,7 +1305,6 @@ private:
     unsigned char processLevel;
 };
 
-extern "C" const float real_bf800000;
 
 class Actor : public TESObjectREFR {
 public:
@@ -1378,11 +1370,11 @@ private:
     }
     float GetLastTimeProcessed() const
     {
-        return currentProcess ? currentProcess->GetLastTimeProcessed() : real_bf800000;
+        return currentProcess ? currentProcess->GetLastTimeProcessed() : -1.0f;
     }
     float GetAdjustedLastTimeProcessed() const
     {
-        return currentProcess ? currentProcess->GetAdjustedLastTimeProcessed() : real_bf800000;
+        return currentProcess ? currentProcess->GetAdjustedLastTimeProcessed() : -1.0f;
     }
     BSPointerHandle<Actor> GetHandle()
     {
@@ -1469,7 +1461,6 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern TES* tes_2;
 extern float appTimer_fDelta;
 extern float AIProcess_fCurrentGameHour;
-extern const float real_3f800000;
 extern bool bUseMovementBlockedPackage_uValue_str;
 }
 
@@ -1478,7 +1469,7 @@ void Actor::Process(float afDelta)
 {
     if (IsInitiallyDisabled() || !HasAI() ||
         (IsFollowing(pPlayer_2) && (pPlayer_2->scheduleFlags & 0x10)))
-        return StopMoving(real_3f800000);
+        return StopMoving(1.0f);
 
     CanSpeak();
     if (this != TESObjectREFR_pPlayerRefr || !pPlayer_2->QHoloTapeScene()) {
@@ -1547,7 +1538,7 @@ void Actor::Process(float afDelta)
     if (!IsDeleted()) {
         if (StopsWithoutPackage() && !ForcesPackageUpdate() && GetMoving() && !vtable->IsInActiveCombat(this) &&
             (!GetPackage() || GetPackage()->GetType() == kInGameDialogue)) {
-            StopMoving(real_3f800000);
+            StopMoving(1.0f);
         }
         if (NeedsPackageEvaluation())
             EvaluatePackage(true, NeedsImmediateEvaluation());
@@ -2857,7 +2848,6 @@ float Actor::GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) 
 
 // @f4 0x140d87570  game/ai/Actor.cpp:14466
 namespace ns_Actor_GetNormalizedAcceleration {
-extern float real_3f800000;
 
 struct TESRace
 {
@@ -2874,7 +2864,7 @@ struct Actor
 
 float Actor::GetNormalizedAcceleration()
 {
-    float result = real_3f800000;
+    float result = 1.0f;
     TESRace* prace = pRace;
     if (prace != nullptr)
     {
@@ -2902,11 +2892,10 @@ struct Actor
     float GetNormalizedDeceleration();
 };
 
-extern float real_3f800000;
 
 float Actor::GetNormalizedDeceleration()
 {
-    float result = real_3f800000;
+    float result = 1.0f;
     TESRace* prace = pRace;
     if (prace != nullptr && prace->Data_fDecelerate != 0.0f)
     {
@@ -2931,11 +2920,10 @@ struct Actor
     float GetNormalizedAngleAcceleration();
 };
 
-extern float real_3f800000;
 
 float Actor::GetNormalizedAngleAcceleration()
 {
-    float result = real_3f800000;
+    float result = 1.0f;
     TESRace* prace = unknown418;
     if (prace != NULL)
     {
@@ -3250,7 +3238,6 @@ extern "C" uint32_t Actor_ModifyMoveModeForFollow(Actor* self, Actor* arLeader, 
 // @f4 0x140d984d0  game/ai/Actor.cpp:28250
 namespace ns_Actor_SetBanking {
 // The default value.  src: reasoned name
-extern "C" float real_42b40000;
 
 // The scale.  src: reasoned name
 extern "C" float DEG_TO_RAD_Actor;
@@ -3284,7 +3271,7 @@ float Actor::SetBanking(float afAngle)
     if (m_p418 != NULL)
         v = m_p418->Data_fMaxRoll;
     else
-        v = real_42b40000;
+        v = 90.0f;
     v *= DEG_TO_RAD_Actor;
 
     float lo = -v;
@@ -3301,7 +3288,6 @@ float Actor::SetBanking(float afAngle)
 namespace ns_Actor_ModBanking {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-extern float real_42b40000;
 extern float DEG_TO_RAD_Actor;
 
 class TESObjectREFR
@@ -3335,7 +3321,7 @@ void Actor::ModBanking(float afModAngleC)
     if (object)
         limit = object->unknown274;
     else
-        limit = real_42b40000;
+        limit = 90.0f;
     limit *= DEG_TO_RAD_Actor;
     float negLimit = -limit;
     if (afModAngleC > limit)
@@ -6288,8 +6274,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern bool bAllowGraphDrivenS_uValue_str;
-extern float real_3c23d70a;
-extern float real_3f800000;
 }
 
 namespace {
@@ -6344,9 +6328,9 @@ void Actor_ModifyMovementData(Entity* obj, void* unused, VecOut* arMoveDelta)
     void** vtable = obj->unk58.vtable;
     SubObject* sub = &obj->unk58;
     __m128 raw = ((ScaleFn)vtable[1])(sub, global->unk30);
-    float scale = fabsf(_mm_cvtss_f32(raw)) * real_3c23d70a;
+    float scale = fabsf(_mm_cvtss_f32(raw)) * 0.01f;
     if (scale == 0.0f)
-        scale = real_3f800000;
+        scale = 1.0f;
     (&arMoveDelta->x)[0] = (&arMoveDelta->x)[0] * scale;
     (&arMoveDelta->y)[0] = (&arMoveDelta->y)[0] * scale;
     (&arMoveDelta->z)[0] = (&arMoveDelta->z)[0] * scale;
@@ -7018,12 +7002,11 @@ void Actor::UpdateSprinting() {
 }   // namespace ns_Actor_UpdateSprinting
 
 // @f4 0x140dc30e0  game/ai/Actor.cpp:6958
-extern float real_7f7fffff;
 
 uint32_t Actor_DoGetEulerAngles(uint64_t self, uint64_t arRetAngles)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self - 0x68);
-    const float value31 = real_7f7fffff;
+    const float value31 = FLT_MAX;
     *reinterpret_cast<uint32_t*>(arRetAngles) = value1;
     const uint32_t value131 = *reinterpret_cast<const uint32_t*>(self - 0x64);
     const float value161 = *reinterpret_cast<const float*>(arRetAngles);
@@ -7400,9 +7383,6 @@ public:
 
 extern "C"
 {
-    extern const float real_3f800000;
-    extern const float real_3c23d70a;
-    extern const float real_42c80000;
     extern unsigned uiNumLegsToConsiderFullyCrippledSC;
     extern float fRotSpeedCondScaleMinSC_uValue_str;
     extern Actor* TESObjectREFR_pPlayerRefr;
@@ -7428,13 +7408,13 @@ void Actor::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arIn
 {
     Actor_ModifyMovementTypeBasedOnAnimationState(this, arInOutMovementTypeData);
 
-    float fweightFactor = real_42c80000;
+    float fweightFactor = 100.0f;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_DRAWN_WEAPON_WEIGHT_SPEED_EFFECT, const_cast<Actor*>(this), &fweightFactor);
-    fweightFactor = fweightFactor * real_3c23d70a;
+    fweightFactor = fweightFactor * 0.01f;
 
     const float drawnWeaponWeight = ActorUtils_GetDrawnWeaponWeight(this);
     const float havokMovementMultiplier = GamePlayFormulas_GetHavokMovementMult(drawnWeaponWeight);
-    float v6 = real_3f800000;
+    float v6 = 1.0f;
     const float runSpeedFactor = (v6 - havokMovementMultiplier) * (v6 - fweightFactor) + havokMovementMultiplier;
     Movement_MaxSpeeds_ModifyRunTranslationSpeeds(&arInOutMovementTypeData.DefaultData, runSpeedFactor);
 
@@ -7443,7 +7423,7 @@ void Actor::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arIn
 
     ActorValue* actorValues = BSTSingletonImplicit_ActorValue_QInstance();
     const float speedValue = GetActorValue(*actorValues->pSPEED_MULT);
-    const float speedValueFactor = fabsf(speedValue) * real_3c23d70a;
+    const float speedValueFactor = fabsf(speedValue) * 0.01f;
     if (speedValueFactor != 0.0f)
         v6 = speedValueFactor;
     Movement_MaxSpeeds_ModifyTranslationSpeeds(&arInOutMovementTypeData.DefaultData, v6);
@@ -7467,7 +7447,7 @@ void Actor::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arIn
 
     actorValues = BSTSingletonImplicit_ActorValue_QInstance();
     float rotationSpeedFactor = fRotSpeedCondScaleMinSC_uValue_str;
-    const float rotationSpeedValue = GetActorValue(*actorValues->pROTATION_SPEED_CONDITION) * real_3c23d70a;
+    const float rotationSpeedValue = GetActorValue(*actorValues->pROTATION_SPEED_CONDITION) * 0.01f;
     if (rotationSpeedFactor <= rotationSpeedValue)
         rotationSpeedFactor = rotationSpeedValue;
     Movement_MaxSpeeds_ModifyRotationSpeeds(&arInOutMovementTypeData.DefaultData, rotationSpeedFactor);
@@ -7822,12 +7802,8 @@ public:
 };
 
 extern "C" {
-extern const float real_3f800000;                        // 1.0f
-extern const float real_7f7fffff;                        // FLT_MAX
 extern const unsigned char BGSActionData_vftable[];              // BGSActionData vftable
 extern const unsigned char TESActionData_vftable[];              // TESActionData vftable
-extern const float real_358637bd;                        // 0.000001f
-extern const float real_3dcccccd;                        // 0.1f
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorMediator;                   // ActorMediator* pinstanceS
 
 ActorMover* Actor_GetCurrentActorMover(Actor* apActor);               // Actor::GetCurrentActorMover  // src: PDB 1.10.155
@@ -7889,13 +7865,13 @@ extern "C" void Actor_StartFlightActionEntry(Actor* apActor)
                     const float x = vecDelta.m128_f32[0];
                     const float y = vecDelta.m128_f32[1];
                     float fLength = sqrtf(x * x + y * y);
-                    if (fLength > real_358637bd)
+                    if (fLength > 0.000001f)
                     {
-                        float fReciprocal = real_3f800000 / fLength;
+                        float fReciprocal = 1.0f / fLength;
                         vecToTarget.x = vecDelta.m128_f32[0] * fReciprocal;
                         vecToTarget.y = vecDelta.m128_f32[1] * fReciprocal;
                         vecToTarget.z = 0.0f * fReciprocal;
-                        if (fLength > real_3dcccccd)
+                        if (fLength > 0.1f)
                             fheading = MovementUtils_ComputeHeadingFromVector(&vecToTarget);
                     }
                     else
@@ -7909,7 +7885,7 @@ extern "C" void Actor_StartFlightActionEntry(Actor* apActor)
                 else
                 {
                     BSPathingGoal& goal = sprequest.pPtr->Goal;
-                    const float angle = BSPathingGoal_GetZAngle(&goal, goal.Location.Location, real_7f7fffff);
+                    const float angle = BSPathingGoal_GetZAngle(&goal, goal.Location.Location, FLT_MAX);
                     Actor_SetupGraphTweener(apActor, &pFlyAction->TargetLocation, NiPoint3(0.0f, 0.0f, angle));
                 }
                 ActorMediator_DoAction((void*)BSTSingletonSDMBase_pinstanceS_ActorMediator, &actionData);
@@ -7994,7 +7970,6 @@ void StoreMovementDeltaDerivedInfoOnProcess(const Actor &arActor,
 
 // @f4 0x140dc8150  game/ai/Actor.cpp:14311
 namespace ns_Actor_lambda_e91425d5_operator_call {
-extern float real_3f800000;
 
 class Actor
 {
@@ -8033,7 +8008,7 @@ int Actor_lambda_e91425d5_operator_call(Object* object, void* arInfo)
     object->result->value = value;
     if (0.0f > value)
     {
-        float remainder = real_3f800000 - value;
+        float remainder = 1.0f - value;
         object->context->calculator.unknown040(arInfo, remainder);
     }
     return BSContainer::Continue;
@@ -8433,9 +8408,6 @@ namespace
 // @f4 0x140dd1830  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_8485bb64 {
 extern const float TWOPI_Actor;
-extern const float real_40490fdb;
-extern const float real_c0490fdb;
-extern const float real_40c90fdb;
 extern const float DEG_180_Actor;
 extern const float fSmallAngleS_Actor;
 
@@ -8463,9 +8435,9 @@ uint32_t Find_lambda_8485bb64(Array* arArray, const float* arValue, uint32_t aiS
     if (aiStartIndex < count)
     {
         const float period = TWOPI_Actor;
-        const float pi = real_40490fdb;
-        const float negPi = real_c0490fdb;
-        const float twoPi = real_40c90fdb;
+        const float pi = 3.1415927f;
+        const float negPi = -3.1415927f;
+        const float twoPi = 6.2831855f;
         const float zero = 0.0f;
         const float sentinel = DEG_180_Actor;
         const float tolerance = fSmallAngleS_Actor;
@@ -8732,7 +8704,6 @@ struct GetClothingValueVisitor
     float fAddition;
 };
 
-extern float real_3f800000;
 float ExtraDataList_GetHealthPerc(ExtraDataList*);
 void* BGSInventoryItem_GetInstanceData(void*, int);
 int32_t TESValueForm_GetFormValue(void*, const void*);
@@ -8745,7 +8716,7 @@ int GetClothingValueVisitor_operator_call(GetClothingValueVisitor* self, const B
         void* pInstanceData = arItem->pInstanceData;
         ExtraDataList* pExtraData = *(ExtraDataList**)((uint8_t*)pInstanceData + 0x18);
         float healthPerc = ExtraDataList_GetHealthPerc(pExtraData);
-        float maxHealthPerc = real_3f800000;
+        float maxHealthPerc = 1.0f;
         if (healthPerc <= maxHealthPerc)
             healthPerc = maxHealthPerc;
 

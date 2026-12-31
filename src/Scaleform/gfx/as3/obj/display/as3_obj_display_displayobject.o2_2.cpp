@@ -153,7 +153,6 @@ void Stage::addEventListener(void* result, ASString* type, void* listener, bool 
 
 // @f4 0x142256dd0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:205
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_alphaGet {
-extern double real_4059000000000000;
 
 struct DisplayObject {
     uint8_t unk00[0x60];
@@ -166,7 +165,7 @@ double Scaleform_GFx_DisplayObjectBase_GetAlpha(void* obj);
 void DisplayObject::alphaGet(double* result)
 {
     double value = Scaleform_GFx_DisplayObjectBase_GetAlpha(unk60);
-    *result = value / real_4059000000000000;
+    *result = value / 100.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_alphaGet
 
@@ -3509,7 +3508,6 @@ namespace Scaleform
 
 // @f4 0x142258be0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.h:194
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Graphics_curveTo_AS3_Obj_Display_All {
-extern const float real_41a00000;
 
 void Scaleform_GFx_AS3_Value_GetUndefined(void* self);
 void Scaleform_GFx_DrawingContext_CurveTo(void* target, float x, float y, float z, float w);
@@ -3526,7 +3524,7 @@ void Graphics::curveTo(double controlX, double controlY, double anchorX, double 
 {
     Scaleform_GFx_AS3_Value_GetUndefined(this);
 
-    float scale = real_41a00000;
+    float scale = 20.0f;
     float fx = (float)controlX * scale;
     float fy = (float)controlY * scale;
     float fz = (float)anchorX * scale;
@@ -12325,7 +12323,6 @@ void DisplayObject::scaleXSet(const Value&, double value)
 
 // @f4 0x142262900  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:686
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleYGet {
-extern double real_4059000000000000;
 
 class DisplayObjectBase
 {
@@ -12373,7 +12370,7 @@ struct DisplayObject
 void DisplayObject::scaleYGet(double& result)
 {
     DisplayObjectBase* object = this->object;
-    result = object->GetYScale() / real_4059000000000000;
+    result = object->GetYScale() / 100.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleYGet
 
@@ -12429,7 +12426,6 @@ void DisplayObject::scaleYSet(const Value&, double value)
 
 // @f4 0x142262950  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:702
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleZGet {
-extern double real_4059000000000000;
 
 // Inner Scaleform display object; the getter is vtable slot 32 (byte 0x100).
 class DisplayObjectBase {
@@ -12478,7 +12474,7 @@ struct DisplayObject {
 // src: PC_PDB_2019 0x142262950
 void DisplayObject::scaleZGet(double* result) const
 {
-    *result = m_pDispObj->GetZScale() / real_4059000000000000;
+    *result = m_pDispObj->GetZScale() / 100.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleZGet
 
@@ -16704,7 +16700,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ySet(Binding* self, vo
 
 // @f4 0x1422650d0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:875
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zGet {
-extern double real_3fa999999999999a;
 
 // Interface whose slot 26 (0xd0) returns the object's z value.
 class DisplayObjectBase {
@@ -16746,7 +16741,7 @@ struct LocalDisplayObject {
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zGet(LocalDisplayObject* self, double& result)
 {
-    result = self->pDispObj->GetZ() * real_3fa999999999999a;
+    result = self->pDispObj->GetZ() * 0.05;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zGet
 

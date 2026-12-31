@@ -404,7 +404,6 @@ extern float HUDMarkerData_fMarkerRevealDistSqr;
 extern float fMapMarkerMaxPercentSize_uValue_str;
 extern float fMapMarkerMinPercentSize_uValue_str;
 extern float fCompMarkerHeight_uValue_str;
-extern float real_3c23d70a;
 
 struct HUDMarkerData {
     uint32_t hRef;
@@ -432,7 +431,7 @@ float HUDMarkerData::CalculateLocationMarkerScale() const
     } else {
         scale = fMapMarkerMaxPercentSize_uValue_str;
     }
-    return real_3c23d70a * fCompMarkerHeight_uValue_str * scale;
+    return 0.01f * fCompMarkerHeight_uValue_str * scale;
 }
 }   // namespace ns_HUDMarkerData_CalculateLocationMarkerScale
 
@@ -567,7 +566,7 @@ private:
 
 // src: PC_PDB_2019 0x140a392c0
 float HUDMarkerData::CalculateFloatingQuestMarkerAlpha() const {
-    const float fullAlpha = real_42c80000;
+    const float fullAlpha = 100.0f;
     if (eMarkerIconType == kQuestMarker || eMarkerIconType == kDoorQuestMarker) {
         const float alpha = (std::sqrt(fDistanceToPlayerSqr) - fFloatQuestMarkerMaxDistance_uValue_str) /
                             (fFloatQuestMarkerMinDistance_uValue_str - fFloatQuestMarkerMaxDistance_uValue_str) * fullAlpha;

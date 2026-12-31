@@ -1266,7 +1266,6 @@ void UpdatePlayerHeartbeatSound(float);
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
 extern "C" PlayerCharacter* pPlayer_2;
-extern "C" const float real_3f800000;
 extern "C" const float fEssentialCompanionDeathTime_uValue_str;
 extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*);
 extern "C" void AIProcess_SetEssentialDownTimer(AIProcess*, float);
@@ -1277,7 +1276,7 @@ void Actor::HealthModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo,
     CheckActorValueDamaged(apActor, arInfo, afOriginalValue, afDelta);
     if (apActor->state.life == kBleedout) {
         apActor->HandleBleedoutHealthModification(afOriginalValue, afDelta);
-    } else if (apActor->state.life == kEssentialDown && afDelta > 0.0f && afOriginalValue + afDelta >= real_3f800000 &&
+    } else if (apActor->state.life == kEssentialDown && afDelta > 0.0f && afOriginalValue + afDelta >= 1.0f &&
                apActor->IsEssential() && !(AIProcess_GetEssentialDownTimer(apActor->currentProcess) > 0.0f)) {
         AIProcess_SetEssentialDownTimer(apActor->currentProcess, fEssentialCompanionDeathTime_uValue_str);
     }
@@ -3312,7 +3311,6 @@ namespace
 
 // @f4 0x140df9f30  game/ai/Actor_ActorValueOwner.cpp:1207
 namespace ns_BrainConditionModified {
-extern const float real_40400000;
 
 struct Manager
 {
@@ -3352,7 +3350,7 @@ void SinkOwner::BrainConditionModified(bool abCrippleStatusChanged, float afNewV
         else
         {
             void* owner = BSTSingletonImplicit_ActorValue_QInstance()->unk10;
-            sink.SetBaseActorValue(owner, real_40400000);
+            sink.SetBaseActorValue(owner, 3.0f);
         }
     }
 }
@@ -6156,12 +6154,11 @@ void init_BSAttachTechniques_AttachTechniqueM_Actor_ActorValueOwner()
 // @f4 0x142aa6ab0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Actor_ActorValueOwner {
 extern float DEG_1_Actor_ActorValueOwner;
-extern float real_41700000;
 extern float DEG_15_Actor_ActorValueOwner;
 
 void init_DEG_15_Actor_ActorValueOwner()
 {
-	DEG_15_Actor_ActorValueOwner = real_41700000 * DEG_1_Actor_ActorValueOwner;
+	DEG_15_Actor_ActorValueOwner = 15.0f * DEG_1_Actor_ActorValueOwner;
 }
 }   // namespace ns_init_DEG_15_Actor_ActorValueOwner
 

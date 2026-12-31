@@ -290,7 +290,7 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
         }
         else
         {
-            float fsegmentOffset = (arCoverEdgeSegment.fOffsetArray[0] + fStep) - real_38d1b717;
+            float fsegmentOffset = (arCoverEdgeSegment.fOffsetArray[0] + fStep) - 0.0001f;
             float fInvStep = real_3f800000 / fStep;
             int iStart = (int)CeilFloat((arCoverEdgeSegment.fOffsetArray[0] - fsegmentOffset) * fInvStep);
             int iEnd = (int)FloorFloat((arCoverEdgeSegment.fOffsetArray[1] - fsegmentOffset) * fInvStep);
@@ -556,7 +556,6 @@ struct CombatCoverLocation;
 
 
 
-extern "C" float real_3f000000;
 
 // src: PC_PDB_2019 0x141004de0
 bool CombatCoverReservation::FindSegmentIntersection(const CombatCoverSegment& arSegment1,
@@ -564,7 +563,7 @@ bool CombatCoverReservation::FindSegmentIntersection(const CombatCoverSegment& a
                                                      float afWidth,
                                                      CombatCoverSegment& arIntersectionSegment) const
 {
-    afWidth *= real_3f000000;
+    afWidth *= 0.5f;
     float start = arSegment1.fStart;
     float lower = afWidth + arSegment2.fStart;
     if (!(start > lower))

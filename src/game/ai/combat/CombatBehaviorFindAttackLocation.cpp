@@ -258,7 +258,6 @@ class CombatController { public: unsigned char unknown00[72]; CombatState* pComb
 class CombatBehaviorController { public: unsigned char unknown00[104]; CombatController* pCombatController; };
 class CombatBehaviorThread { public: unsigned char unknown00[344]; CombatBehaviorController* pController; };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-extern const float real_7f7fffff;
 class CombatBehaviorContextFindAttackLocation { public: static bool CheckTargetVisible(); };
 // src: PC_PDB_2019 0x1411079c0
 bool CombatBehaviorContextFindAttackLocation::CheckTargetVisible() {
@@ -266,7 +265,7 @@ bool CombatBehaviorContextFindAttackLocation::CheckTargetVisible() {
     bool visible=false;
     if(pcombatController->pCombatState->bTarget360LOS) {
         CombatAimController* pactiveAimController=pcombatController->pActiveAimController;
-        if(!pactiveAimController || !pactiveAimController->Flags.QFlag(5) || pactiveAimController->HasTargetLOS(real_7f7fffff)) visible=true;
+        if(!pactiveAimController || !pactiveAimController->Flags.QFlag(5) || pactiveAimController->HasTargetLOS(FLT_MAX)) visible=true;
     }
     return visible;
 }
@@ -671,7 +670,6 @@ void PointerAndTwoValues::CombatPathingGoalPolicyFindAttackLocation_operator_ass
 namespace ns_CombatPathingGoalPolicyFindAttackLocation_CalculateKey {
 extern "C" void CombatUtilities_GetAimAnglesFromVector(float* out, float* a, float* b);
 extern "C" float RAD_TO_DEG_CombatBehaviorFindAttackLocation;
-extern "C" float real_3f800000;
 extern "C" float fCombatFindAttackLocationKeyAngle_uValue_str;
 
 struct CombatPathingGoalPolicyFindAttackLocation {
@@ -695,7 +693,7 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
     in[1] = y;
     in[2] = z;
     CombatUtilities_GetAimAnglesFromVector(in, &out0, &flookingAngle);
-    float scale = real_3f800000 / fCombatFindAttackLocationKeyAngle_uValue_str;
+    float scale = 1.0f / fCombatFindAttackLocationKeyAngle_uValue_str;
     float q = RAD_TO_DEG_CombatBehaviorFindAttackLocation;
     float a = q * out0 * scale;
     float b = q * flookingAngle * scale;

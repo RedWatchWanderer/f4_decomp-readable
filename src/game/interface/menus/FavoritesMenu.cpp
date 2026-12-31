@@ -6191,12 +6191,11 @@ bool IntArraySmall48::SetSize(uint32_t aiNewSize)
 // @f4 0x142ac8a90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FavoritesMenu {
 extern float DEG_1_FavoritesMenu;
-extern float real_41700000;
 extern float DEG_15_FavoritesMenu;
 
 void init_DEG_15_FavoritesMenu()
 {
-	DEG_15_FavoritesMenu = real_41700000 * DEG_1_FavoritesMenu;
+	DEG_15_FavoritesMenu = 15.0f * DEG_1_FavoritesMenu;
 }
 }   // namespace ns_init_DEG_15_FavoritesMenu
 

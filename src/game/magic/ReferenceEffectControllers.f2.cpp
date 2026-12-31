@@ -1,4 +1,5 @@
 // Functions of game/magic/ReferenceEffectControllers in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
@@ -83,7 +84,6 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
 };
 
-extern const float real_7f7fffff;
 
 static inline float GetDistance(const NiPoint3& arA, const NiPoint3& arB)
 {
@@ -122,5 +122,5 @@ float WeaponEnchantmentController::GetParticleAttachExtent()
             return GetDistance(pnode->m_kWorldBound.m_kCenter, pnode->m_kWorld.m_Translate) + pnode->m_kWorldBound.m_fRadius;
         }
     }
-    return real_7f7fffff;
+    return FLT_MAX;
 }

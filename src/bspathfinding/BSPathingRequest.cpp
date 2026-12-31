@@ -2741,12 +2741,11 @@ bool Listener::BSTPathingFactoryManager_Write_IMovementParameters(Source** sourc
 // @f4 0x142b38ff0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPathingRequest {
 extern float DEG_1_BSPathingRequest;
-extern float real_41700000;
 extern float DEG_15_BSPathingRequest;
 
 void init_DEG_15_BSPathingRequest()
 {
-	DEG_15_BSPathingRequest = real_41700000 * DEG_1_BSPathingRequest;
+	DEG_15_BSPathingRequest = 15.0f * DEG_1_BSPathingRequest;
 }
 }   // namespace ns_init_DEG_15_BSPathingRequest
 

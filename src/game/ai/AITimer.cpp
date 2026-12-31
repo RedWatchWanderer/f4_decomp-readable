@@ -77,8 +77,6 @@ namespace ns_AITimer_LoadGame {
 class AITimer;
 class BGSLoadGameBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dst, uint32_t a, uint32_t b);
-extern "C" float real_7f7fffff;
-extern "C" float real_ff7fffff;
 extern "C" float AITimer_fTimer;
 
 extern "C" void AITimer_LoadGame(void* self, void* apLoadGameBuffer)
@@ -86,7 +84,7 @@ extern "C" void AITimer_LoadGame(void* self, void* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, static_cast<uint8_t*>(self) + 4, 4, 4);
     float* p = reinterpret_cast<float*>(self);
-    if (*p < real_7f7fffff && *p > real_ff7fffff) {
+    if (*p < FLT_MAX && *p > -FLT_MAX) {
         *p = *p + AITimer_fTimer;
     }
 }
@@ -95,13 +93,11 @@ extern "C" void AITimer_LoadGame(void* self, void* apLoadGameBuffer)
 // @f4 0x140e8f200  game/ai/AITimer.cpp:57
 struct SaveStream;
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
-extern const float real_7f7fffff;
-extern const float real_ff7fffff;
 extern const float AITimer_fTimer;
 
 void AITimeStamp_LoadGame(float* value, SaveStream* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, value, 4, 4);
-    if (*value < real_7f7fffff && *value > real_ff7fffff)
+    if (*value < FLT_MAX && *value > -FLT_MAX)
         *value += AITimer_fTimer;
 }

@@ -4170,7 +4170,6 @@ struct Holder
 
 extern HandleManager hPlayer_2;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern float real_42c80000;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void ActorPackage_ApplyFlagOverrides(ActorPackage* package, BGSPackageFlagOverrides* overrides);
@@ -4222,7 +4221,7 @@ void ApplyFlagOverrides(Holder* holder, IProcedureTreeItem* package)
             TaskQueueInterface* queue = TaskQueueInterface_pInstance;
             uint32_t handle2;
             uint64_t returned = Actor_GetActorHandle(actor, &handle2);
-            TaskQueueInterface_QueueAddFollower(queue, &handle1, returned, real_42c80000);
+            TaskQueueInterface_QueueAddFollower(queue, &handle1, returned, 100.0f);
             uint32_t value = hPlayer_2.unk00;
             AIProcess_SetFollowTarget(pproc, &value);
         }

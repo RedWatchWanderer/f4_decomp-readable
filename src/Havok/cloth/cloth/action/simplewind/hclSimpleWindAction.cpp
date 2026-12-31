@@ -195,10 +195,6 @@ extern const __m128 hkMath_hkSse_DP3;
 extern const __m128 hkMath_hkSse_floatOne;
 extern const hkVector4f hkMath_hkSse_floatHalf;
 extern const __m128 hkMath_hkSse_intOne;
-extern const float real_3f800000;
-extern const float real_40000000;
-extern const float real_40490fdb;
-extern const float real_3f000000;
 
 // hclSimpleWindAction::_updateAirVelocity
 // src: PC_PDB_2019 0x141e24ef0
@@ -221,7 +217,7 @@ private:
 void hclSimpleWindAction::_updateAirVelocity()
 {
     // Angle of the wind oscillation at the current time.
-    float phase = m_currentTime * m_windFrequency * real_40000000 * real_40490fdb;
+    float phase = m_currentTime * m_windFrequency * 2.0f * 3.1415927f;
 
     __m128 input = _mm_load_ss(&phase);
     __m128 signMask = hkMath_hkSse_signMask;
@@ -285,7 +281,7 @@ void hclSimpleWindAction::_updateAirVelocity()
     trig = _mm_xor_ps(trig, resultSign);
 
     // Map the oscillation onto the wind speed range.
-    float speed = (_mm_cvtss_f32(trig) + real_3f800000) * real_3f000000;
+    float speed = (_mm_cvtss_f32(trig) + 1.0f) * 0.5f;
     speed = speed * (m_windMaxSpeed - m_windMinSpeed) + m_windMinSpeed;
     m_airVelocity.m_quad = _mm_mul_ps(_mm_set1_ps(speed), m_windDirection.m_quad);
 }

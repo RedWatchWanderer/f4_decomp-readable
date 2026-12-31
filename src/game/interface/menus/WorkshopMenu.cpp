@@ -409,7 +409,6 @@ extern unsigned short Workshop_uiCurrentRow;
 extern Actor* pPlayer_2;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > Workshop_hPlacementItem;
 extern bool Workshop_bEditMode;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x140bf2130
 void WorkshopMenu::CheckAndSetItemForPlacement()
@@ -418,7 +417,7 @@ void WorkshopMenu::CheckAndSetItemForPlacement()
     Workshop::WorkshopMenuNode* pnode = Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
     if (Workshop::HasActiveEditItem() && !Workshop::CanScrapPlacementRef(true))
         return;
-    if (pnode && pnode->pForm && !(Workshop::GetBudgetFraction() >= real_3f800000))
+    if (pnode && pnode->pForm && !(Workshop::GetBudgetFraction() >= 1.0f))
     {
         Workshop::ContextData workshopContext(*pPlayer_2);
         NiPointer<TESObjectREFR> spref;
@@ -8380,8 +8379,6 @@ void BSTArray<LoadEntry, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex
 // @f4 0x140c00710  game/interface/menus/WorkshopMenu.h:233
 namespace ns_WorkshopMenuGeometry_Update {
 extern int64_t appTimer_uiLastTime;
-extern const float real_5f800000;
-extern const float real_3a83126f;
 
 void* NiAVObject_Update(void*, void*);
 
@@ -8411,8 +8408,8 @@ void WorkshopMenuGeometry::Update(float afDeltaTime)
     UpdateData updateData;
     updateData.m0 = (float)appTimer_uiLastTime;
     if (appTimer_uiLastTime < 0)
-        updateData.m0 += real_5f800000;
-    updateData.m0 *= real_3a83126f;
+        updateData.m0 += 1.8446744e19f;
+    updateData.m0 *= 0.001f;
     updateData.m10 = 1;
     updateData.m8 = 0;
     updateData.m18 = 0;

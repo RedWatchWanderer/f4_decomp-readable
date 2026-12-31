@@ -6,7 +6,6 @@
 
 // @f4 0x1407392b0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:133
 namespace ns_BSTempEffectWeaponBlood_SetBlood {
-extern const float real_3f800000;
 extern const float fWeaponBloodLifetime_uValue_str;
 extern const float fWeaponBloodFalloffThreshold_uValue_str;
 extern const float fWeaponBloodAlphaToRGBScale_uValue_str;
@@ -29,8 +28,8 @@ struct BSTempEffectWeaponBlood {
 
 // Sets the fade amount (clamped to 0..1).
 void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float afStrength, bool abResetLifetime) {
-    if (afStrength > real_3f800000) {
-        afStrength = real_3f800000;
+    if (afStrength > 1.0f) {
+        afStrength = 1.0f;
     } else if (!(afStrength >= 0.0f)) {
         afStrength = 0.0f;
     }
@@ -49,7 +48,6 @@ void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float afStrength,
 namespace ns_BSTempEffectWeaponBlood_AddBlood {
 extern "C" void BSShaderUtil_SetWeaponBloodAmount(void* self, float amount);
 extern "C" void BSEffectShader_SetBloodParams(float a, float b);
-extern "C" float real_3f800000;
 extern "C" float fWeaponBloodAlphaToRGBScale_uValue_str;
 extern "C" float fWeaponBloodFalloffThreshold_uValue_str;
 extern "C" float fWeaponBloodLifetime_uValue_str;
@@ -58,7 +56,7 @@ extern "C" float fWeaponBloodLifetime_uValue_str;
 extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, float afAmount)
 {
     float v = afAmount + self->fBloodAmount;
-    float one = real_3f800000;
+    float one = 1.0f;
     if (v > one) {
         v = one;
     } else if (v < 0.0f) {
@@ -73,7 +71,6 @@ extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, 
 
 // @f4 0x140739410  shared/tempeffects/BSTempEffectWeaponBlood.cpp:161
 namespace ns_BSTempEffectWeaponBlood_Update {
-extern const float real_3f800000;
 extern unsigned char BSTempEffectWeaponBlood_EffectMap_at_8[];
 extern unsigned __int64 BSTempEffectWeaponBlood_EffectMap_pTable;
 extern float fWeaponBloodFadeDuration_uValue_str;
@@ -115,7 +112,7 @@ char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float afTime
         float fFade = fWeaponBloodFadeDuration_uValue_str;
         if (fDiff <= fFade) {
             float fAlpha = (fFade - fDiff) / fFade;
-            float fBound = real_3f800000;
+            float fBound = 1.0f;
             if (fAlpha > fBound || (fBound = 0.0f, fAlpha < fBound))
                 fAlpha = fBound;
 

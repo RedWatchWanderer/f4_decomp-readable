@@ -643,7 +643,6 @@ public:
 };
 
 extern TESObjectREFR* pPlayer_2;
-extern const float real_3f800000;
 bool BGSScene_QPlayerDialogueScene(BGSScene* apScene);
 
 template <class T, class Owner> class NiTFlags {
@@ -771,7 +770,7 @@ void BGSSceneActionStartScene::StartAction(BGSScene* apParentScene)
             const unsigned int actorCount = apParentScene->GetActorCount();
             const float maxDistance = apParentScene->GetMaxDialogueDistance();
             BGSScene* const scene = pScene;
-            const float distanceLimit = (static_cast<float>(actorCount) + real_3f800000) * maxDistance;
+            const float distanceLimit = (static_cast<float>(actorCount) + 1.0f) * maxDistance;
             if (scene->IsPlayerDialogue() && !scene->IgnoresDialogueDistance())
             {
                 const TESObjectREFR* player = pPlayer_2;

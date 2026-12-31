@@ -996,12 +996,11 @@ public:
 class hknpAction : public hkReferencedObject { void* unknown10; };
 class hknpUnaryAction : public hknpAction { public: hknpBodyId m_bodyId; };
 class hknpVehicleInstance : public hknpUnaryAction { public: hknpWorld* m_world; virtual float calcKMPH() const; };
-extern const float real_3a83126f,real_45610000;
 // src: PC_PDB_2019 0x141f98350
 float hknpVehicleInstance::calcKMPH() const {
     const hknpBody& body=m_world->getBody(m_bodyId);
     const hknpMotion& motion=m_world->getMotion(body.m_motionId);
-    return motion.m_linearVelocity.length<3>().getReal()*real_3a83126f*real_45610000;
+    return motion.m_linearVelocity.length<3>().getReal()*0.001f*3600.0f;
 }
 }   // namespace ns_hknpVehicleInstance_calcKMPH
 #pragma pop_macro("hkSse_floatHalf")
@@ -1032,12 +1031,11 @@ public:
 class hknpAction : public hkReferencedObject { void* unknown10; };
 class hknpUnaryAction : public hknpAction { public: hknpBodyId m_bodyId; };
 class hknpVehicleInstance : public hknpUnaryAction { public: hknpWorld* m_world; virtual float calcMPH() const; };
-extern const float real_3a22e4a7,real_45610000;
 // src: PC_PDB_2019 0x141f98440
 float hknpVehicleInstance::calcMPH() const {
     const hknpBody& body=m_world->getBody(m_bodyId);
     const hknpMotion& motion=m_world->getMotion(body.m_motionId);
-    return motion.m_linearVelocity.length<3>().getReal()*real_3a22e4a7*real_45610000;
+    return motion.m_linearVelocity.length<3>().getReal()*0.00062138814f*3600.0f;
 }
 }   // namespace ns_hknpVehicleInstance_calcMPH
 #pragma pop_macro("hkSse_floatHalf")
@@ -4744,7 +4742,6 @@ void hknpVehicleInstance::applyDampingToChassisAccumulator(float deltaTime,
 
 // @f4 0x141f9a9d0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:612
 namespace ns_hknpVehicleInstance_applyFrictionSolver {
-extern const float real_3f800000;
 struct hkpVehicleStepInfo { float m_deltaTime; float m_invDeltaTime; };
 struct hkpVehicleFrictionDescription { char unk[8]; };
 struct hkpVehicleFrictionSolverParams { char unk[8]; };
@@ -4767,7 +4764,7 @@ void hknpVehicleInstance::applyFrictionSolver(float deltaTime, hkpVehicleFrictio
 {
     hkpVehicleStepInfo vehStepInfo;
     vehStepInfo.m_deltaTime = deltaTime;
-    vehStepInfo.m_invDeltaTime = real_3f800000 / deltaTime;
+    vehStepInfo.m_invDeltaTime = 1.0f / deltaTime;
     hkVehicleFrictionApplyVehicleFriction(vehStepInfo, m_data->m_frictionDescription, frictionParams, m_frictionStatus);
 }
 }   // namespace ns_hknpVehicleInstance_applyFrictionSolver

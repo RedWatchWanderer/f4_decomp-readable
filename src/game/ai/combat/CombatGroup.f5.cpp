@@ -741,7 +741,6 @@ bool CombatGroup::CheckMemberTargetIntersection() const
 namespace ns_CombatGroup_ComputeMemberBoundingBox {
 extern "C" {
 extern const float real_7f7fffff;
-extern const float real_ff7fffff;
 extern const bool BoundingBoxCoordinateHigh[8][3];
 }
 
@@ -855,7 +854,7 @@ void CombatGroup::ComputeMemberBoundingBox(NiPoint3* apCorners, bool abAlreadyIn
 {
     if (!abAlreadyInitialized) {
         float lower = real_7f7fffff;
-        float upper = real_ff7fffff;
+        float upper = -FLT_MAX;
         unsigned int i = 0;
         do {
             apCorners[i].x = BoundingBoxCoordinateHigh[i][0] ? upper : lower;
@@ -992,7 +991,6 @@ public:
 };
 
 extern "C" float AITimer_fTimer;
-extern "C" const float real_ff7fffff;
 
 __forceinline AITimeStamp MakeTimeStamp(float f)
 {
@@ -1069,7 +1067,7 @@ void CombatGroup::StartSearch()
 {
     const unsigned int targetCount = TargetArray.size;
     UpdateSearchLocations();
-    const float invalidTime = real_ff7fffff;
+    const float invalidTime = -FLT_MAX;
 
     for (unsigned int index = 0; index < targetCount; ++index) {
         const CombatTarget& target = TargetArray[index];

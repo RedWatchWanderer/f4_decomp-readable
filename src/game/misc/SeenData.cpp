@@ -415,10 +415,9 @@ void* SeenData::SeenData_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x142aa3b20  game/misc/SeenData.cpp:33
 extern float CELL_WIDTH_FLOAT;
-extern float real_3d800000;
 extern float SeenData_fPosSize;
 
 void init_SeenData_fPosSize()
 {
-	SeenData_fPosSize = real_3d800000 * CELL_WIDTH_FLOAT;
+	SeenData_fPosSize = 0.0625f * CELL_WIDTH_FLOAT;
 }

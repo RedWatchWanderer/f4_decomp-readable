@@ -168,7 +168,6 @@ typedef BSResource::Entry<BGSDistantObjectBlock*, int> BlockEntry;
 
 extern bool bEnableCrossfading_uValue_str;
 extern bool BGSTerrainManager_bLoadScreen;
-extern float real_3f800000;
 extern BGSTerrainManager* BGSTerrainManager_pActiveManager;
 
 class BGSTerrainNode
@@ -222,7 +221,7 @@ void BGSTerrainNode::StartFade(NodeState aeFadeState)
     {
         uiNodeState &= ~(NS_FADE_IN | NS_FADE_OUT | NS_FADE_OUT_UNLOAD);
         uiNodeState |= aeFadeState;
-        fFade = (aeFadeState == NS_FADE_IN) ? 0.0f : real_3f800000;
+        fFade = (aeFadeState == NS_FADE_IN) ? 0.0f : 1.0f;
         BlockHandle.GetEntry()->Data->UpdateLODFade(fFade, !(uiNodeState & NS_FADE_IN));
         BGSTerrainManager_pActiveManager->AddFadeNode(this);
     }

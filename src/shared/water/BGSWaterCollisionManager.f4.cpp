@@ -1178,7 +1178,6 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
 // @f4 0x1407d9390  shared/water/BGSWaterCollisionManager.cpp:799
 namespace ns_BGSWaterCollisionManager_lambda_7caa45bb_operator_call {
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-extern const float real_7f7fffff;
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -1255,7 +1254,7 @@ public:
 unsigned int WaterCollisionCleanup::operator()(RefInWater* apRefInWater) const
 {
     if (apRefInWater->waterState != 0x7fffffff)
-        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetUnderwaterVariables(false, real_7f7fffff);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetUnderwaterVariables(false, FLT_MAX);
     SmartPtr resolved;
     ResolveHandle(&apRefInWater->handle, resolved);
     AdoptedRef spref(resolved.pointer);

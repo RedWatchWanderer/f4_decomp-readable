@@ -131,13 +131,12 @@ struct hkQTransformf
     bool isOk() const;
 };
 
-extern float real_3a83126f;
 
 bool hkQTransformf::isOk() const
 {
     __m128 ordered = _mm_cmpord_ps(translation, translation);
     int mask = _mm_movemask_ps(ordered);
-    if ((mask & 7) == 7 && rotation.isOk(real_3a83126f))
+    if ((mask & 7) == 7 && rotation.isOk(0.001f))
         return true;
     return false;
 }

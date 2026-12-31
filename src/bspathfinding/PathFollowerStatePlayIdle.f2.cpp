@@ -14,14 +14,13 @@ public:
   __declspec(align(16)) float entry[3][4];
 };
 
-extern const float real_3f800000;
 
 class NiTransform {
 public:
   NiMatrix3 m_Rotate;
   NiPoint3 m_Translate;
   float m_fScale;
-  NiTransform() : m_fScale(real_3f800000) {}
+  NiTransform() : m_fScale(1.0f) {}
 };
 
 class MovementCorrection {

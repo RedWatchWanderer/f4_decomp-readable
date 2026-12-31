@@ -396,12 +396,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter(void) {
 // @f4 0x142a55cb0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSAIOpsMeter {
 extern float DEG_1_BGSAIOpsMeter;
-extern float real_41700000;
 extern float DEG_15_BGSAIOpsMeter;
 
 void init_DEG_15_BGSAIOpsMeter()
 {
-	DEG_15_BGSAIOpsMeter = real_41700000 * DEG_1_BGSAIOpsMeter;
+	DEG_15_BGSAIOpsMeter = 15.0f * DEG_1_BGSAIOpsMeter;
 }
 }   // namespace ns_init_DEG_15_BGSAIOpsMeter
 

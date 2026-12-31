@@ -5180,7 +5180,6 @@ LocalLAB:
 namespace ns_CameraShakeHandler_executeHandler {
 void ShakeCamera(float afStrength, const NiPoint3& arPosition, float afDuration, float afFrequency);
 
-extern const float real_3f800000;   // 1.0
 
 // src: PC_PDB_2019 (CameraShakeHandler: an animation event handler)
 class CameraShakeHandler
@@ -5200,7 +5199,7 @@ bool CameraShakeHandler::executeHandler(Actor& arActor, const BSFixedString& arP
     {
         const float fmult = static_cast<float>(atof(arPayload.QString()));
         float fduration = 0.0f;
-        float fdisanceMult = real_3f800000;
+        float fdisanceMult = 1.0f;
         const char* pDuration = strchr(arPayload.QString(), ',');
         if (pDuration)
         {

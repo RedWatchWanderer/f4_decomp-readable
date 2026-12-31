@@ -1536,7 +1536,6 @@ void Inventory3DManager::GetModelInitialRotation(NiMatrix3& arMatrix)
 
 // @f4 0x14128b5e0  game/interface/Inventory3DManager.cpp:337
 namespace ns_Inventory3DManager_GetModelScale {
-extern const float real_3f800000; // 1.0
 
 struct Data
 {
@@ -1580,7 +1579,7 @@ float Inventory3DManager::Inventory3DManager_GetModelScale() const
 {
     if (spLoadTask || entries.empty() || bQueueShowItem)
     {
-        return real_3f800000;
+        return 1.0f;
     }
     return entries.back().data->value;
 }
@@ -9402,12 +9401,11 @@ void init_nsInventory3DManager_Active3DManagers()
 // @f4 0x142ac9ef0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Inventory3DManager {
 extern float DEG_1_Inventory3DManager;
-extern float real_41700000;
 extern float DEG_15_Inventory3DManager;
 
 void init_DEG_15_Inventory3DManager()
 {
-	DEG_15_Inventory3DManager = real_41700000 * DEG_1_Inventory3DManager;
+	DEG_15_Inventory3DManager = 15.0f * DEG_1_Inventory3DManager;
 }
 }   // namespace ns_init_DEG_15_Inventory3DManager
 

@@ -356,7 +356,6 @@ extern "C" void HavokSystem_SetupEventSinks();
 extern "C" void Workshop_InitSDM();
 extern "C" void InteractionUtils_InitSDM();
 
-extern "C" float real_447a0000;
 extern "C" float appTimer_fClamp;
 extern "C" uint32_t iFPSClamp_uValue_str;
 
@@ -476,7 +475,7 @@ void Main::InitTES(NiNode* pScene)
     uint32_t value = iFPSClamp_uValue_str;
     if ((uint32_t)(value - 1) <= 0xc6) {
         if (value)
-            appTimer_fClamp = real_447a0000 / (float)value;
+            appTimer_fClamp = 1000.0f / (float)value;
         else
             *(uint32_t*)&appTimer_fClamp = 0;
     }

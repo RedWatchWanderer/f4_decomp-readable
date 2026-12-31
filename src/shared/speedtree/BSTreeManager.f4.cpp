@@ -868,8 +868,6 @@ public:
 
 extern int64_t BSTreeNodeUtils_kTreeAnimationTimer;
 extern int64_t BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime;
-extern float real_358637bd;
-extern float real_3f800000;
 extern NiPoint3 RotWindDir;
 extern BSTreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 
@@ -890,8 +888,8 @@ void BSTreeManager::UpdateTreeAnimations(float afTime)
     kCuller.m_pkCamera = cam;
 
     float len = _mm_cvtss_f32(_mm_sqrt_ps(_mm_add_ss(_mm_mul_ss(vy, vy), _mm_mul_ss(vx, vx))));
-    if (len > real_358637bd) {
-        float inv = real_3f800000 / len;
+    if (len > 0.000001f) {
+        float inv = 1.0f / len;
         RotWindDir.x = _mm_cvtss_f32(vx) * inv;
         RotWindDir.y = _mm_cvtss_f32(vy) * inv;
         RotWindDir.z = inv * 0.0f;

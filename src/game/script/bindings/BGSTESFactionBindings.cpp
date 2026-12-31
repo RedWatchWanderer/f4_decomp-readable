@@ -4376,12 +4376,11 @@ bool BSScript::NativeFunction3<TESFaction, void, TESFaction*, bool, bool>::Marsh
 
 // @f4 0x142ada480  bscore/bscoremath.h:47
 extern float DEG_1_BGSTESFactionBindings;
-extern float real_41700000;
 extern float DEG_15_BGSTESFactionBindings;
 // src: reasoned name; initializes a scaled floating-point setting.
 void InitializeScaledFloatSetting()
 {
-    DEG_15_BGSTESFactionBindings = real_41700000 * DEG_1_BGSTESFactionBindings;
+    DEG_15_BGSTESFactionBindings = 15.0f * DEG_1_BGSTESFactionBindings;
 }
 
 // @f4 0x142ada4a0  bscore/bscoremath.h:44

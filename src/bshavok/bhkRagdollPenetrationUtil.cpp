@@ -62,7 +62,6 @@ __m128 hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil(const Vector4* 
 
 // @f4 0x141db5f70  bshavok/bhkRagdollPenetrationUtil.cpp:496
 namespace ns_bhkRagdollPenetrationUtil_ResetSystems {
-extern const float real_447a0000;
 extern float BSPrecisionTimer_fFrequencyMS;
 extern float bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec_uValue_str;
 
@@ -105,7 +104,7 @@ void bhkRagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
         hkaNpRagdollPenetrationDetector_resetBoneStates(((RagdollConstrainedSystem**)ActiveSystems.data)[ui]->pDetectionUtil);
     }
 
-    float scaledUpdateTime = real_447a0000 * bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec_uValue_str;
+    float scaledUpdateTime = 1000.0f * bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec_uValue_str;
     DetectionTimer_iStartTime = BSPrecisionTimer_GetTimer();
     DetectionTimer_iTargetTime = (int64_t)(BSPrecisionTimer_fFrequencyMS * scaledUpdateTime);
 }
@@ -639,7 +638,6 @@ struct hknpRagdollPenetrationHitCollector
 };
 
 extern const hkVector4f g_vectorfConstants_34_m128_f32_0;
-extern const float real_7f7fffee;
 extern void* hknpRagdollPenetrationHitCollector_vftable[];
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 
@@ -649,7 +647,7 @@ bool CastRay(hknpBSWorld const& arWorld, hknpRayCastQuery const& arQuery, hkVect
     hknpRagdollPenetrationHitCollector rayCollector;
     rayCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     rayCollector.__vftable = hknpRagdollPenetrationHitCollector_vftable;
-    rayCollector.m_hit.m_fraction = real_7f7fffee;
+    rayCollector.m_hit.m_fraction = 3.40282e+38f;
     rayCollector.m_hit.m_position.setZero();
     rayCollector.m_hit.m_normal.setZero();
     rayCollector.m_hints = 0;

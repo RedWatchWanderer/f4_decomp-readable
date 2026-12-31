@@ -9715,7 +9715,6 @@ public:
 };
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 
-extern float real_3e800000;
 
 struct CombatBehaviorThread {
     uint64_t Stack_pBuffer;
@@ -9733,7 +9732,7 @@ uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestiga
     typed2->Stack_uiSize = (value151 + 16);
     const uint64_t value451 = typed2->Stack_pBuffer;
     if (!((static_cast<uint64_t>(value371) + value451) == 0)) {
-        const float value501 = real_3e800000;
+        const float value501 = 0.25f;
         CombatBehaviorIdle_ctor((static_cast<uint64_t>(value371) + value451), value501);
         *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value371) + value451) + 0x8) = 0;
     }

@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Animation in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -15,7 +16,6 @@ namespace ns_PlaySequenceSounds {
 
 // src: PC_PDB_2019 0x140431d00 (TESObjectREFR_Animation.obj)
 // Pooled sentinel and globals the retail listing reads.
-extern float real_ff7fffff;
 extern uint64_t PlaySoundNoteLen;
 extern BSFixedString FixedStrings_strAttachSound;
 
@@ -341,7 +341,7 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
     {
         NiAVObject* pkObject = apRef != nullptr ? apRef->Get3D() : nullptr;
         float fStartTime = apSeq->m_fStartTime;
-        float fInvalidTime = real_ff7fffff;
+        float fInvalidTime = -FLT_MAX;
         float fLastScaledTime = apSeq->m_fLastScaledTime;
 
         if (fStartTime != fInvalidTime && fLastScaledTime != fInvalidTime && fStartTime != fLastScaledTime && pkObject != nullptr)

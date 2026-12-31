@@ -235,16 +235,12 @@ int png_muldiv_warn(uint64_t a1,int a2,int a3,int a4)
 // @f4 0x14245a3d0
 namespace ns_png_product2 {
 extern "C" double floor_2(double x);
-extern "C" double real_3ee4f8b588e368f1;
-extern "C" double real_3fe0000000000000;
-extern "C" double real_41dfffffffc00000;
-extern "C" double real_c1e0000000000000;
 
 extern "C" int png_product2(int a, int b)
 {
-    double d = static_cast<double>(a) * real_3ee4f8b588e368f1 * static_cast<double>(b) + real_3fe0000000000000;
+    double d = static_cast<double>(a) * 0.00001 * static_cast<double>(b) + 0.5;
     d = floor_2(d);
-    if (real_41dfffffffc00000 >= d && d >= real_c1e0000000000000) {
+    if (2.147483647e9 >= d && d >= -2147483648.0) {
         return static_cast<int>(d);
     }
     return 0;

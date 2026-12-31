@@ -370,7 +370,6 @@ extern uint8_t VatsEffectControl_bDebugModeEnabled;
 extern uint8_t VatsEffectControl_bDepthTestMask;
 extern uint32_t VatsEffectControl_Targets_iSize;
 extern void* ImageSpaceManager_pInstance;
-extern float real_3f800000;
 
 void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, float c);
 void ImageSpaceEffectVatsTarget_ClearOverrideColor();
@@ -389,7 +388,7 @@ void VatsEffectControl::Enable(bool abDebugMode, bool abDepthTestMask)
 
     if (abDebugMode != VatsEffectControl_bDebugModeEnabled) {
         if (abDebugMode) {
-            float one = real_3f800000;
+            float one = 1.0f;
             ImageSpaceEffectVatsTarget_SetOverrideColor(one, one, one);
         } else {
             ImageSpaceEffectVatsTarget_ClearOverrideColor();

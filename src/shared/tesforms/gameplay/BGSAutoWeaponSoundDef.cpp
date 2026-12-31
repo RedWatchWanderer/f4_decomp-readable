@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSAutoWeaponSoundDef in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
@@ -226,7 +227,6 @@ int BGSAutoWeaponSoundDef_DoGetType()
 namespace ns_BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance {
 extern "C" float BGSSoundDescriptorForm_GetMaxAudibleDistance(void* rcx);
 
-extern "C" float real_7f7fffff;
 
 class BGSSoundDescriptorForm;
 struct BGSAutoWeaponSoundDef {
@@ -241,7 +241,7 @@ extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(const BGSAutoWeap
     {
         return BGSSoundDescriptorForm_GetMaxAudibleDistance(ptr);
     }
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance
 

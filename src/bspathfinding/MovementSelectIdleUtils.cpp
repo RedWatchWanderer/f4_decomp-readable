@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementSelectIdleUtils in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -182,7 +183,6 @@ bool PickPathStartIdle(const IMovementState &arState,
 // @f4 0x1424f3d30  bspathfinding/MovementSelectIdleUtils.cpp:653
 namespace ns_MovementSelectIdleUtils_PickLargeDeltaWithPathIdle {
 extern __m128 DirectX_g_XMInfinity;
-extern float real_3f800000;
 extern float fTweeningMaxPercentSpeedDeltaSC_uValue_str;
 
 bool MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(float distance, float speed, float speedFactor, float targetSpeed, float adjustment, float& outA, float& outB, bool flag);
@@ -238,7 +238,7 @@ static inline float Length(const float* values, __m128 mask)
 
 static inline float ScaledLength(const float* values, __m128 mask)
 {
-    return Length(values, mask) * (real_3f800000 - fTweeningMaxPercentSpeedDeltaSC_uValue_str);
+    return Length(values, mask) * (1.0f - fTweeningMaxPercentSpeedDeltaSC_uValue_str);
 }
 
 bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
@@ -279,7 +279,6 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
 
 // @f4 0x1424f4290  bspathfinding/MovementSelectIdleUtils.cpp:755
 namespace ns_MovementSelectIdleUtils_PickAndPlayLargeDeltaWithoutPathIdle {
-extern const float real_7f7fffff;
 extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 extern const __m128 DirectX_g_XMInfinity;
@@ -424,7 +423,7 @@ public:
   SelectClosestIdleToMovementSelectionData(
       const IdleSelectionMovementData &data, const IMovementState &state)
       : rIdleSelectionMovementDataC(data), rStateC(state),
-        pPathFollowingInterfaceC(0), fDistanceToGoalC(real_7f7fffff),
+        pPathFollowingInterfaceC(0), fDistanceToGoalC(FLT_MAX),
         bCheckFinalHeadingC(false), bCheckFinalMovementRotationC(false) {}
   virtual const IdleResultMovementData *operator()(const IdleResultArena &);
 };
@@ -722,7 +721,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   void set(__m128 value) { _mm_store_ps(&x, value); }
 };
 extern const NiPoint3 NiPoint3_ZERO;
-extern const float real_3c23d70b;
 extern __declspec(align(16)) const float DirectX_g_XMInfinity[4];
 extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
 
@@ -830,7 +828,7 @@ bool PathStartIdleSelector::BuildCorrectionData(
       float fHeading = fStartHeading;
       if (tangentAtPoint.y * tangentAtPoint.y +
               tangentAtPoint.x * tangentAtPoint.x >
-          real_3c23d70b)
+          0.010000001f)
         fHeading = MovementUtils_ComputeHeadingFromVector(tangentAtPoint);
       MovementCorrection_SetupCorrectionFixedDelta(&arOutCorrection, arResultData, NiPoint3_ZERO,
                     NiPoint3(0, 0,
@@ -1102,12 +1100,11 @@ Position PagedBuffer::BSTObjectArena_begin_IdleResultMovementData() const
 
 // @f4 0x142b39ae0  bscore/bscoremath.h:47
 extern float DEG_1_MovementSelectIdleUtils;
-extern float real_41700000;
 extern float DEG_15_MovementSelectIdleUtils;
 
 void init_DEG_15_MovementSelectIdleUtils()
 {
-	DEG_15_MovementSelectIdleUtils = real_41700000 * DEG_1_MovementSelectIdleUtils;
+	DEG_15_MovementSelectIdleUtils = 15.0f * DEG_1_MovementSelectIdleUtils;
 }
 
 // @f4 0x142b39b00  bscore/bscoremath.h:44
@@ -1121,22 +1118,20 @@ void init_DEG_1_MovementSelectIdleUtils()
 
 // @f4 0x142b39b20  bscore/bscoremath.h:49
 extern float DEG_1_MovementSelectIdleUtils;
-extern float real_42340000;
 extern float DEG_45_MovementSelectIdleUtils;
 
 void init_DEG_45_MovementSelectIdleUtils()
 {
-	DEG_45_MovementSelectIdleUtils = real_42340000 * DEG_1_MovementSelectIdleUtils;
+	DEG_45_MovementSelectIdleUtils = 45.0f * DEG_1_MovementSelectIdleUtils;
 }
 
 // @f4 0x142b39b40  bscore/bscoremath.h:45
 extern float DEG_1_MovementSelectIdleUtils;
-extern float real_40a00000;
 extern float DEG_5_MovementSelectIdleUtils;
 
 void init_DEG_5_MovementSelectIdleUtils()
 {
-	DEG_5_MovementSelectIdleUtils = real_40a00000 * DEG_1_MovementSelectIdleUtils;
+	DEG_5_MovementSelectIdleUtils = 5.0f * DEG_1_MovementSelectIdleUtils;
 }
 
 // @f4 0x142b39b60  bspathfinding/MovementSelectIdleUtils.cpp:35

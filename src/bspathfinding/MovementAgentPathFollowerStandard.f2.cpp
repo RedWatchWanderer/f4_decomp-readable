@@ -44,7 +44,6 @@
 namespace ns_CheckGoalReachedFunctor_IsEndReached {
 extern "C" {
     extern const __m128 DirectX_g_XMInfinity;    // g_XMInfinity
-    extern const float real_40a00000;
 }
 namespace DirectX
 {
@@ -370,7 +369,7 @@ bool CheckGoalReachedFunctor::IsEndReached(const PathFollowerStateUpdateData& ar
                 ? (((arUpdateData.rMovementState.IsCharacterStateGroundBased() &&
                     IsWithinGroundRange(arUpdateData)) ||
                    (arUpdateData.rMovementState.CanMoveVertical() && IsWithinVerticalRange(arUpdateData)) ||
-                   (arUpdateData.rMovementState.GetMovementSpeed() < real_40a00000)))
+                   (arUpdateData.rMovementState.GetMovementSpeed() < 5.0f)))
                 : true);
 }
 }   // namespace ns_CheckGoalReachedFunctor_IsEndReached

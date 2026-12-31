@@ -1774,7 +1774,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehav
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 
-extern float real_3e800000;
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget(uint64_t arg1, uint64_t arg2)
 {
@@ -1788,7 +1787,7 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorC
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
-    const float value8 = real_3e800000;
+    const float value8 = 0.25f;
     CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), value8);
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0xff7fffffu;
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0xc) = 0xff7fffffu;

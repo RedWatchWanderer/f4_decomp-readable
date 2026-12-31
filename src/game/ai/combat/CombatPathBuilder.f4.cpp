@@ -550,7 +550,6 @@ struct PathingSystem {
     Pathing water;
 };
 extern PathingSystem* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern const float real_42800000, real_41200000;
 extern NiPoint3 NiPoint3_ZERO;
 class CombatUtilities {
 public:
@@ -563,14 +562,14 @@ CombatPathBuilderStandard::CombatPathBuilderStandard(const BSTSmartPointer<Comba
     RayCastPathArray[1].spRequest = spRequest;
     BSPathingLocation& goal = spRequest.pObject->GetGoalLocation();
     Pathing& water = BSTSingletonSDMBase_pinstanceS_Pathing->water;
-    FindTriangleForLocationWaterFilter filter(water.GetWaterHeight(goal), spRequest.pObject->GetTraversalFlags(), 0, real_42800000);
+    FindTriangleForLocationWaterFilter filter(water.GetWaterHeight(goal), spRequest.pObject->GetTraversalFlags(), 0, 64.0f);
     goal.ResolveNavMeshInfo(filter);
     GoalLocation = spRequest.pObject->goalLocation;
     AssignPosition(GoalRadiusLocation, GoalLocation.Location);
     NiPoint3 goalNavmeshLocation = CopyPosition(GoalRadiusLocation);
     if (GoalLocation.HasNavMeshData() && GoalLocation.pNavMesh->GetNavMesh()->ComputeTriangleZForLocation(GoalLocation.usTriangle, goalNavmeshLocation, goalNavmeshLocation.z)) {
         float radius = QueryGoalRadius();
-        float height = spSolution.pObject->bRequestGoalUnused ? real_41200000 : spRequest.pObject->goalHeight;
+        float height = spSolution.pObject->bRequestGoalUnused ? 10.0f : spRequest.pObject->goalHeight;
         if (CombatUtilities::CalculatePathingDistanceSquared(goalNavmeshLocation, GoalRadiusLocation, spRequest.pObject->fHeight, height) >= radius * radius) {
             spRequest.pObject->goalLocation.ClearTriangleData();
             GoalLocation.ClearTriangleData();

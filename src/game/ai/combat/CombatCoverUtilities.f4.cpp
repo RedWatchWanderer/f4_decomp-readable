@@ -816,7 +816,6 @@ class BSNavmesh {public:bool GetObstacleForTriangle(unsigned short,NiPointer<BSN
 class AITimeStamp {public:float fTimeStamp;AITimeStamp():fTimeStamp(-FLT_MAX){}};
 extern unsigned __int64 appTimer_uiLastTime;
 extern float AITimer_fTimer;
-extern const float real_3a83126f;
 class CombatCoverUtilities {protected:static AITimeStamp GetDynamicCoverUpdateTimeStamp(const BSNavmesh*,unsigned short);};
 // src: PC_PDB_2019 0x141010ce0
 AITimeStamp CombatCoverUtilities::GetDynamicCoverUpdateTimeStamp(const BSNavmesh*apNavmesh,unsigned short ausTriangle){
@@ -824,7 +823,7 @@ AITimeStamp CombatCoverUtilities::GetDynamicCoverUpdateTimeStamp(const BSNavmesh
  NiPointer<BSNavmeshObstacleData> spObstacle;
  if(apNavmesh->GetObstacleForTriangle(ausTriangle,spObstacle)&&spObstacle->LastUpdateTime()!=0){
   unsigned __int64 elapsed=appTimer_uiLastTime-spObstacle->LastUpdateTime();
-  timestamp.fTimeStamp=AITimer_fTimer-static_cast<float>(elapsed)*real_3a83126f;
+  timestamp.fTimeStamp=AITimer_fTimer-static_cast<float>(elapsed)*0.001f;
  }
  return timestamp;
 }

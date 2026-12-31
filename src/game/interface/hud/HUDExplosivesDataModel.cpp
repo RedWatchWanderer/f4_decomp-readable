@@ -3117,12 +3117,11 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel(
 // @f4 0x142a7a030  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDExplosivesDataModel {
 extern float DEG_1_HUDExplosivesDataModel;
-extern float real_41700000;
 extern float DEG_15_HUDExplosivesDataModel;
 
 void init_DEG_15_HUDExplosivesDataModel()
 {
-	DEG_15_HUDExplosivesDataModel = real_41700000 * DEG_1_HUDExplosivesDataModel;
+	DEG_15_HUDExplosivesDataModel = 15.0f * DEG_1_HUDExplosivesDataModel;
 }
 }   // namespace ns_init_DEG_15_HUDExplosivesDataModel
 

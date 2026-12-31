@@ -1425,7 +1425,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_LoadGame
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorTrackTarget_ctor(void* ptr, float value, bool flag);
 extern "C" void CombatBehaviorTrackTarget_LoadGame(void* ptr, void* arg);
-extern "C" float real_7f7fffff;
 
 struct Cls {
     uint8_t unk00[8];
@@ -1443,7 +1442,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_LoadG
     apThread->unk0c = ebx;
     void* ptr = static_cast<uint8_t*>(*reinterpret_cast<void**>(apThread)) + ecx;
     if (ptr != nullptr) {
-        CombatBehaviorTrackTarget_ctor(ptr, real_7f7fffff, true);
+        CombatBehaviorTrackTarget_ctor(ptr, FLT_MAX, true);
     }
     void* ptr2 = static_cast<uint8_t*>(*reinterpret_cast<void**>(apThread)) + apThread->unk120;
     CombatBehaviorTrackTarget_LoadGame(ptr2, apLoadGameBuffer);

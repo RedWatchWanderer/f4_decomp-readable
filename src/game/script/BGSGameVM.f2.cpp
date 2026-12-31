@@ -30,10 +30,8 @@ struct StatsEvent {
 };
 
 extern "C" float fVMUpdateBudgetMS_uValue_str;
-extern "C" float real_3f666666;
 extern "C" float BSPrecisionTimer_fFrequencyMS;
 extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
-extern "C" float real_3dcccccd;
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
@@ -77,7 +75,7 @@ struct GameVM {
 void GameVM::Update(float dt) {
     bUpdateHasBeenRun = true;
     if (dt <= 0.0f) {
-        dt = real_3f666666 * fVMUpdateBudgetMS_uValue_str;
+        dt = 0.9f * fVMUpdateBudgetMS_uValue_str;
     }
     int64_t startTime = BSPrecisionTimer::GetTimer();
     int64_t maxCycles = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * dt);
@@ -117,9 +115,9 @@ void GameVM::Update(float dt) {
     }
     if (pImpl) {
         int64_t remCycles = (maxCycles + startTime) - BSPrecisionTimer::GetTimer();
-        float rem = static_cast<float>(remCycles) * BSPrecisionTimer_fFrequencyMSRecip * real_3f666666;
-        if (rem <= real_3dcccccd) {
-            rem = real_3dcccccd;
+        float rem = static_cast<float>(remCycles) * BSPrecisionTimer_fFrequencyMSRecip * 0.9f;
+        if (rem <= 0.1f) {
+            rem = 0.1f;
         }
         pImpl->Update(rem);
     }

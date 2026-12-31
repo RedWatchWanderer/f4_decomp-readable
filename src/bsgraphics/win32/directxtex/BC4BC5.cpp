@@ -393,8 +393,6 @@ void DirectX::D3DXEncodeBC5S(uint8_t* pBC, const XMVECTOR* pColor, unsigned long
 // @f4 0x141d59850  bsgraphics/win32/directxtex/BC4BC5.cpp:163
 extern const float real_3f800000;  // upper bound
 extern const float real_bf800000;  // lower bound
-extern const float real_42fe0000;  // scale
-extern const float real_3f000000;  // rounding for positive values
 extern const float real_bf000000;  // rounding for negative values
 
 // Packs a normalised float into a signed byte: NaN becomes 0, the value is clamped, scaled and rounded.
@@ -406,9 +404,9 @@ void DirectX_FloatToSNorm(float fVal, int8_t* piSNorm)
         fVal = real_3f800000;
     else if (!(fVal >= real_bf800000))
         fVal = real_bf800000;
-    fVal *= real_42fe0000;
+    fVal *= 127.0f;
     if (fVal >= 0.0f)
-        fVal += real_3f000000;
+        fVal += 0.5f;
     else
         fVal += real_bf000000;
     *piSNorm = static_cast<int8_t>(fVal);

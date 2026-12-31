@@ -129,7 +129,6 @@ struct MovementLocationQueries {
 };
 extern char IMovementMessageInterface_TypeString[], IMovementQueryDeltas_TypeString[];
 extern SettingT<INISettingCollection> bStaticAvoidanceTriggerMovementBlockedSC, fAcceptableErrorRatioC, fDefaultAvoidNodeCostC, fDefaultStaticAvoidNodeRadiusSC;
-extern const float real_40a00000;
 
 struct MovementPathManagerUpdateData {
     float fFrameDelta;
@@ -177,7 +176,7 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(
     if (pRegisterInterface) {
         IMovementQueryDesiredDeltas *prediction =
             static_cast<IMovementQueryDesiredDeltas *>(pRegisterInterface->GetInterface(IMovementQueryDeltas_TypeString));
-        if (prediction && prediction->GetMovementSpeed() > real_40a00000)
+        if (prediction && prediction->GetMovementSpeed() > 5.0f)
             prediction->GetPredictedLocation(lastPredictedLocation);
     }
     ErrorTracker.AddFrame(lastPredictedLocation, currentLocation, arUpdateData.fFrameDelta);

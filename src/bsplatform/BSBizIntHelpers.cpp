@@ -1286,36 +1286,33 @@ int RegisterExitDestructor_std_Iostream_error_category()
 // @f4 0x142b41e00  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_41200000;
 extern float DEG_10_BSBizIntHelpers;
 
 void init_DEG_10_BSBizIntHelpers()
 {
-	DEG_10_BSBizIntHelpers = real_41200000 * DEG_1_BSBizIntHelpers;
+	DEG_10_BSBizIntHelpers = 10.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_10_BSBizIntHelpers
 
 // @f4 0x142b41e20  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_42f00000;
 extern float DEG_120_BSBizIntHelpers;
 
 void init_DEG_120_BSBizIntHelpers()
 {
-	DEG_120_BSBizIntHelpers = real_42f00000 * DEG_1_BSBizIntHelpers;
+	DEG_120_BSBizIntHelpers = 120.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_120_BSBizIntHelpers
 
 // @f4 0x142b41e40  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_43070000;
 extern float DEG_135_BSBizIntHelpers;
 
 void init_DEG_135_BSBizIntHelpers()
 {
-	DEG_135_BSBizIntHelpers = real_43070000 * DEG_1_BSBizIntHelpers;
+	DEG_135_BSBizIntHelpers = 135.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_135_BSBizIntHelpers
 
@@ -1334,24 +1331,22 @@ void init_DEG_150_BSBizIntHelpers()
 // @f4 0x142b41e80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_41700000;
 extern float DEG_15_BSBizIntHelpers;
 
 void init_DEG_15_BSBizIntHelpers()
 {
-	DEG_15_BSBizIntHelpers = real_41700000 * DEG_1_BSBizIntHelpers;
+	DEG_15_BSBizIntHelpers = 15.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_15_BSBizIntHelpers
 
 // @f4 0x142b41ea0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_43340000;
 extern float DEG_180_BSBizIntHelpers;
 
 void init_DEG_180_BSBizIntHelpers()
 {
-	DEG_180_BSBizIntHelpers = real_43340000 * DEG_1_BSBizIntHelpers;
+	DEG_180_BSBizIntHelpers = 180.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_180_BSBizIntHelpers
 
@@ -1370,96 +1365,88 @@ void init_DEG_1_BSBizIntHelpers()
 // @f4 0x142b41ee0  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_43870000;
 extern float DEG_270_BSBizIntHelpers;
 
 void init_DEG_270_BSBizIntHelpers()
 {
-	DEG_270_BSBizIntHelpers = real_43870000 * DEG_1_BSBizIntHelpers;
+	DEG_270_BSBizIntHelpers = 270.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_270_BSBizIntHelpers
 
 // @f4 0x142b41f00  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_41f00000;
 extern float DEG_30_BSBizIntHelpers;
 
 void init_DEG_30_BSBizIntHelpers()
 {
-	DEG_30_BSBizIntHelpers = real_41f00000 * DEG_1_BSBizIntHelpers;
+	DEG_30_BSBizIntHelpers = 30.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_30_BSBizIntHelpers
 
 // @f4 0x142b41f20  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_43b40000;
 extern float DEG_360_BSBizIntHelpers;
 
 void init_DEG_360_BSBizIntHelpers()
 {
-	DEG_360_BSBizIntHelpers = real_43b40000 * DEG_1_BSBizIntHelpers;
+	DEG_360_BSBizIntHelpers = 360.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_360_BSBizIntHelpers
 
 // @f4 0x142b41f40  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_42340000;
 extern float DEG_45_BSBizIntHelpers;
 
 void init_DEG_45_BSBizIntHelpers()
 {
-	DEG_45_BSBizIntHelpers = real_42340000 * DEG_1_BSBizIntHelpers;
+	DEG_45_BSBizIntHelpers = 45.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_45_BSBizIntHelpers
 
 // @f4 0x142b41f60  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_40a00000;
 extern float DEG_5_BSBizIntHelpers;
 
 void init_DEG_5_BSBizIntHelpers()
 {
-	DEG_5_BSBizIntHelpers = real_40a00000 * DEG_1_BSBizIntHelpers;
+	DEG_5_BSBizIntHelpers = 5.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_5_BSBizIntHelpers
 
 // @f4 0x142b41f80  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_42700000;
 extern float DEG_60_BSBizIntHelpers;
 
 void init_DEG_60_BSBizIntHelpers()
 {
-	DEG_60_BSBizIntHelpers = real_42700000 * DEG_1_BSBizIntHelpers;
+	DEG_60_BSBizIntHelpers = 60.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_60_BSBizIntHelpers
 
 // @f4 0x142b41fa0  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_42960000;
 extern float DEG_75_BSBizIntHelpers;
 
 void init_DEG_75_BSBizIntHelpers()
 {
-	DEG_75_BSBizIntHelpers = real_42960000 * DEG_1_BSBizIntHelpers;
+	DEG_75_BSBizIntHelpers = 75.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_75_BSBizIntHelpers
 
 // @f4 0x142b41fc0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
-extern float real_42b40000;
 extern float DEG_90_BSBizIntHelpers;
 
 void init_DEG_90_BSBizIntHelpers()
 {
-	DEG_90_BSBizIntHelpers = real_42b40000 * DEG_1_BSBizIntHelpers;
+	DEG_90_BSBizIntHelpers = 90.0f * DEG_1_BSBizIntHelpers;
 }
 }   // namespace ns_init_DEG_90_BSBizIntHelpers
 

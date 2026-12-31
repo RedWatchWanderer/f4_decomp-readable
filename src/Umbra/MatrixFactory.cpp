@@ -5,13 +5,12 @@
 #include <xmmintrin.h>
 
 // @f4 0x1428f8ea0
-extern float real_3f800000;
 void Umbra_MatrixFactory_frustum_2(void* result, float a, float b, float c, float d);
 
 // Builds the result through Umbra_MatrixFactory_frustum_2 with 1 as the third value.
 void* Umbra_MatrixFactory_frustum(void* result, float a, float b, float d)
 {
-    Umbra_MatrixFactory_frustum_2(result, a, real_3f800000, b, d);
+    Umbra_MatrixFactory_frustum_2(result, a, 1.0f, b, d);
     return result;
 }
 

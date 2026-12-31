@@ -1983,7 +1983,6 @@ struct TESObjectACTI
 };
 
 extern Table RadioReceiverDataMap_at_8;
-extern float real_3f800000;
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -2022,7 +2021,7 @@ float TESObjectACTI::TESObjectACTI_QRadioVolume()
         value = found->value;
     if (ok)
         return value->amount;
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESObjectACTI_QRadioVolume
 
@@ -6664,13 +6663,12 @@ void* init_ConditionsMap(void) {
 // @f4 0x1429c4bf0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectACTI {
 extern float DEG_1_TESObjectACTI;
-extern const float real_41700000;
 extern float DEG_15_TESObjectACTI;
 
 // Static initialiser: derives one value from another by a constant scale.
 void init_DEG_15_TESObjectACTI()
 {
-    DEG_15_TESObjectACTI = real_41700000 * DEG_1_TESObjectACTI;
+    DEG_15_TESObjectACTI = 15.0f * DEG_1_TESObjectACTI;
 }
 }   // namespace ns_init_DEG_15_TESObjectACTI
 

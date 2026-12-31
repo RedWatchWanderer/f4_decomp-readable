@@ -14789,7 +14789,6 @@ __int64 Scaleform_GFx_AS3_GetArrayInd_Multiname(__int64 obj, __int64 obj2)
 namespace ns_Scaleform_GFx_AS3_GetArrayInd_ASStringNode {
 #pragma warning(suppress: 4273)
 extern "C" double __cdecl strtod(const char* str, char** endptr);
-extern const double real_41efffffffe00000; // 4294967295.0
 
 // src: PC_PDB_2019 0x1420a1da0
 namespace Scaleform { namespace GFx {
@@ -14836,7 +14835,7 @@ CheckResult GetArrayInd(ASStringNode* sn, unsigned long& ind)
             }
             char* end;
             double d = strtod(str, &end);
-            if (d <= real_41efffffffe00000)
+            if (d <= 4294967295.0)
             {
                 ind = (unsigned long)d;
                 return true;

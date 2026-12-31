@@ -120,12 +120,11 @@ void QuestPathingRequest_AddOptionalStart()
 
 // @f4 0x140288a60  shared/pathfinding/pathing/QuestPathingRequest.cpp:85
 extern "C" void BSPathingRequest_AddOptionalStart(void* self, void* a, uint32_t b, float c, uint8_t d);
-extern "C" float real_bf800000;
 
 extern "C" void QuestPathingRequest_SetFallbackStartAndEnd(void* self, void* aFallbackStart, void* aFallbackEnd)
 {
-    BSPathingRequest_AddOptionalStart(self, aFallbackStart, 0, real_bf800000, 0);
-    BSPathingRequest_AddOptionalStart(self, aFallbackEnd, 0, real_bf800000, 0);
+    BSPathingRequest_AddOptionalStart(self, aFallbackStart, 0, -1.0f, 0);
+    BSPathingRequest_AddOptionalStart(self, aFallbackEnd, 0, -1.0f, 0);
 }
 
 // @f4 0x140288ac0  shared/pathfinding/pathing/QuestPathingRequest.cpp:93
@@ -2006,12 +2005,11 @@ void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(char* a_map, const uint
 // @f4 0x1429bf4b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_QuestPathingRequest {
 extern float DEG_1_QuestPathingRequest;
-extern float real_41700000;
 extern float DEG_15_QuestPathingRequest;
 
 void init_DEG_15_QuestPathingRequest()
 {
-	DEG_15_QuestPathingRequest = real_41700000 * DEG_1_QuestPathingRequest;
+	DEG_15_QuestPathingRequest = 15.0f * DEG_1_QuestPathingRequest;
 }
 }   // namespace ns_init_DEG_15_QuestPathingRequest
 

@@ -330,7 +330,6 @@ void MovementAgentPathFollowerFlight_GetPathManagerAgentType_Inner::MovementAgen
 }
 
 // @f4 0x1425400b0  bspathfinding/MovementAgentPathFollowerFlight.cpp:747
-extern const float real_3f800000;  // a float constant passed twice
 
 struct Self {
     virtual void Unused0();
@@ -341,7 +340,7 @@ struct Self {
 // second virtual function with the context it is given and the constant real_3f800000 for both float arguments.
 void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* arNewFaceTargetC)
 {
-    object->SetFaceTarget(arNewFaceTargetC, real_3f800000, real_3f800000);
+    object->SetFaceTarget(arNewFaceTargetC, 1.0f, 1.0f);
 }
 
 // @f4 0x1425400d0  bspathfinding/MovementAgentPathFollowerFlight.cpp:758
@@ -1637,12 +1636,11 @@ void init_AtGoalAngleDeltaC()
 // @f4 0x142b3d150  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementAgentPathFollowerFlight {
 extern float DEG_1_MovementAgentPathFollowerFlight;
-extern float real_41700000;
 extern float DEG_15_MovementAgentPathFollowerFlight;
 
 void init_DEG_15_MovementAgentPathFollowerFlight()
 {
-	DEG_15_MovementAgentPathFollowerFlight = real_41700000 * DEG_1_MovementAgentPathFollowerFlight;
+	DEG_15_MovementAgentPathFollowerFlight = 15.0f * DEG_1_MovementAgentPathFollowerFlight;
 }
 }   // namespace ns_init_DEG_15_MovementAgentPathFollowerFlight
 
@@ -1660,12 +1658,11 @@ void init_DEG_1_MovementAgentPathFollowerFlight()
 // @f4 0x142b3d190  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementAgentPathFollowerFlight {
 extern float DEG_1_MovementAgentPathFollowerFlight;
-extern float real_43b40000;
 extern float DEG_360_MovementAgentPathFollowerFlight;
 
 void init_DEG_360_MovementAgentPathFollowerFlight()
 {
-	DEG_360_MovementAgentPathFollowerFlight = real_43b40000 * DEG_1_MovementAgentPathFollowerFlight;
+	DEG_360_MovementAgentPathFollowerFlight = 360.0f * DEG_1_MovementAgentPathFollowerFlight;
 }
 }   // namespace ns_init_DEG_360_MovementAgentPathFollowerFlight
 

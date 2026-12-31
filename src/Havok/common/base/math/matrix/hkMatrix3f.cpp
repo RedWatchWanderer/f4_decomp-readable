@@ -424,7 +424,6 @@ void hkMatrix3f_invertSymmetric_3(void)
 }
 
 // @f4 0x14169dd70  Havok/common/base/math/matrix/hkMatrix3f.cpp:281
-extern float real_3f800000;
 extern __m128 hkMath_hkSse_floatOne;
 
 struct SchurMatrix
@@ -438,7 +437,7 @@ struct SchurMatrix
 
 void constructSchurMatrixUnchecked_hkMatrix3f(const hkMatrix3f& M, int p, int q, SchurMatrix& S)
 {
-    float one = real_3f800000;
+    float one = 1.0f;
     const float* matrix = (const float*)&M;
     S.q = q;
     S.p = p;

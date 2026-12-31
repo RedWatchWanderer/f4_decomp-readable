@@ -12620,8 +12620,6 @@ void DropShadowFilter::angleGet(double& result)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet {
 extern "C" float cosf_2(float x);
 extern "C" float sinf_2(float x);
-extern "C" double real_400921fb54442d18;
-extern "C" double real_4066800000000000;
 
 struct BevelFilter {
     virtual void* FUN_0000();
@@ -12660,7 +12658,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(Beve
 {
     Sub* p = static_cast<Sub*>((void *)((Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter *)self)->GetBevelFilterData());
     float f8 = p->unk3c;
-    float f7 = static_cast<float>(static_cast<double>(static_cast<float>(value)) * real_400921fb54442d18 / real_4066800000000000);
+    float f7 = static_cast<float>(static_cast<double>(static_cast<float>(value)) * 3.14159265358979323846 / 180.0);
     Sub* q = static_cast<Sub*>((void *)((Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter *)self)->GetBevelFilterData());
     q->unk40 = f7;
     q->unk3c = f8;
@@ -12672,8 +12670,6 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(Beve
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet
 
 // @f4 0x1423dec50  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:110
-extern double real_400921fb54442d18;
-extern double real_4066800000000000;
 float cosf_2(float, double);
 float sinf_2(float);
 
@@ -12681,9 +12677,9 @@ float Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 o
 {
     __int64 target = *(__int64*)(obj + 0x40);
     float scale = *(float*)(target + 0x3c);
-    double ratio = (double)(float)value * real_400921fb54442d18;
+    double ratio = (double)(float)value * 3.14159265358979323846;
     *(float*)(*(__int64*)(obj + 0x40) + 0x3c) = scale;
-    ratio = ratio / real_4066800000000000;
+    ratio = ratio / 180.0;
     float f = (float)ratio;
     *(float*)(target + 0x40) = f;
     float x = cosf_2(f, ratio) * scale;
@@ -12940,11 +12936,10 @@ void BlurFilter::blurXSet(const Value&, double value)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet {
 struct Data { unsigned char unknown[0x20]; float value; };
 struct Binding { unsigned char unknown[0x40]; Data* data; };
-extern const float real_41a00000;
 
 void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet(Binding* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * real_41a00000;
+    self->data->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet
 
@@ -12952,11 +12947,10 @@ void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurXSet(Binding* s
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet {
 struct Data { unsigned char unknown[0x20]; float value; };
 struct Binding { unsigned char unknown[0x40]; Data* data; };
-extern const float real_41a00000;
 
 void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet(Binding* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * real_41a00000;
+    self->data->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurXSet
 
@@ -13168,11 +13162,10 @@ void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet(BevelFilter* ap
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet {
 struct Data { unsigned char unknown[0x24]; float value; };
 struct Binding { unsigned char unknown[0x40]; Data* data; };
-extern const float real_41a00000;
 
 void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet(Binding* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * real_41a00000;
+    self->data->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet
 
@@ -13180,11 +13173,10 @@ void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_blurYSet(Binding* self, v
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet {
 struct Data { unsigned char unknown[0x24]; float value; };
 struct Binding { unsigned char unknown[0x40]; Data* data; };
-extern const float real_41a00000;
 
 void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet(Binding* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * real_41a00000;
+    self->data->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet
 
@@ -13192,11 +13184,10 @@ void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_blurYSet(Binding* s
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet {
 struct Data { unsigned char unknown[0x24]; float value; };
 struct Binding { unsigned char unknown[0x40]; Data* data; };
-extern const float real_41a00000;
 
 void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet(Binding* self, void*, double value)
 {
-    self->data->value = static_cast<float>(value) * real_41a00000;
+    self->data->value = static_cast<float>(value) * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet
 
@@ -14552,7 +14543,6 @@ void DropShadowFilter::distanceGet(double& result)
 
 // @f4 0x1423e0090  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:140
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceSet {
-extern float real_41a00000;
 
 extern "C" float cosf_2(float);
 extern "C" float sinf_2(float);
@@ -14605,7 +14595,7 @@ void BevelFilter::distanceSet(const Value& result, double value)
 {
     BevelFilterData* data = getData();
     float angle = data->angle;
-    float magnitude = (float)value * real_41a00000;
+    float magnitude = (float)value * 20.0f;
     data = getData();
     data->angle = angle;
     data->magnitude = magnitude;
@@ -14625,7 +14615,6 @@ void BevelFilter::distanceSet(const Value& result, double value)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_distanceSet {
 extern "C" float cosf_2(float x);
 extern "C" float sinf_2(float x);
-extern "C" float real_41a00000;
 
 struct DropShadowFilter {
     uint8_t unk00[0x40];
@@ -14646,7 +14635,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_distance
     Cls_inner* rbx = static_cast<Cls_inner*>(self->unk40);
     float xmm7 = rbx->unk40;
     rbx->unk40 = xmm7;
-    float xmm8 = static_cast<float>(value) * real_41a00000;
+    float xmm8 = static_cast<float>(value) * 20.0f;
     rbx->unk3c = xmm8;
     float xmm6 = cosf_2(xmm7) * xmm8;
     float s = sinf_2(xmm7) * xmm8;
@@ -14803,7 +14792,6 @@ void BevelFilter::highlightAlphaGet(double* result)
 
 // @f4 0x1423e0200  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:153
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightAlphaSet {
-extern double real_406fe00000000000;
 
 struct Result
 {
@@ -14839,7 +14827,7 @@ struct BevelFilter
 
 void BevelFilter::highlightAlphaSet(uint32_t index, double scale)
 {
-    scale *= real_406fe00000000000;
+    scale *= 255.0;
     int64_t value = (int64_t)scale;
     Result* result = unknown0a0(index, scale);
     result->unknown03b = (uint8_t)value;

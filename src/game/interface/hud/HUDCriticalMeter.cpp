@@ -280,12 +280,11 @@ void* HUDCriticalMeter_scalar_deleting_dtor(HUDCriticalMeter* object, unsigned i
 // @f4 0x142a794f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDCriticalMeter {
 extern float DEG_1_HUDCriticalMeter;
-extern float real_41700000;
 extern float DEG_15_HUDCriticalMeter;
 
 void init_DEG_15_HUDCriticalMeter()
 {
-	DEG_15_HUDCriticalMeter = real_41700000 * DEG_1_HUDCriticalMeter;
+	DEG_15_HUDCriticalMeter = 15.0f * DEG_1_HUDCriticalMeter;
 }
 }   // namespace ns_init_DEG_15_HUDCriticalMeter
 

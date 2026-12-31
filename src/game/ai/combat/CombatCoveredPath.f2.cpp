@@ -455,7 +455,6 @@ extern "C" {
 extern const float fCombatCoveredPathBacktrackDistance_uValue_str;
 extern const float fCombatCoveredPathBacktrackAngle_uValue_str;
 extern const float DEG_1_CombatCoveredPath;
-extern const float real_7f7fffff;
 }
 
 class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
@@ -493,7 +492,7 @@ float CombatPathingSearchPolicyCovered::CalculateCost(
         if (vec.x != 0.0f || vec.y != 0.0f)
             fDelta = GetAngleDelta(vec.GetZAngleFromVector(), fDirection);
         if (fabsf(fDelta) > DEG_1_CombatCoveredPath * fCombatCoveredPathBacktrackAngle_uValue_str)
-            return real_7f7fffff;
+            return FLT_MAX;
     }
     return fcost;
 }
@@ -855,7 +854,7 @@ SearchNode *CombatNavmeshSearchT<
   location.position = arLocation;
   float scale = arNode.location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   float cost = this->heuristic(location) * scale;
-  if (cost < real_7f7fffff) {
+  if (cost < FLT_MAX) {
     SearchNode *parent = arNode.parent ? arNode.parent : &arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
@@ -1032,7 +1031,7 @@ template<> SearchNode *CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, Comb
   location.position = arLocation;
   float scale = arNode.location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   float cost = this->heuristic(location) * scale;
-  if (cost < real_7f7fffff) {
+  if (cost < FLT_MAX) {
     SearchNode *parent = arNode.parent ? arNode.parent : &arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
@@ -1365,7 +1364,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment =
         CombatPathingSearchPolicyStandard_CalculateCost(*search, parent->location, goalNode, segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -2438,7 +2437,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingSearchPolicyCovered(Nav
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -2616,7 +2615,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyCovered_Comba
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -2973,7 +2972,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyStandard_Comb
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

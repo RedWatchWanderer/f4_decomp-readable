@@ -541,7 +541,6 @@ extern float NiPoint3_INFINITY_POINT3_z;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // Pathing singleton instance
-extern float real_3f000000;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > MapMarker_hPlayerMarkerLoc_S;
 
 bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWorldSpace, NiAVObject* apCameraRoot)
@@ -610,8 +609,8 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
             WORLD_MAP_DATA* pmapData = apWorldSpace->GetWorldMapData();
             if (pmapData)
             {
-                mapCenter.x = ((float)(pmapData->sSECellX << 12) + (float)(pmapData->sNWCellX << 12)) * real_3f000000;
-                mapCenter.y = ((float)(pmapData->sSECellY << 12) + (float)(pmapData->sNWCellY << 12)) * real_3f000000;
+                mapCenter.x = ((float)(pmapData->sSECellX << 12) + (float)(pmapData->sNWCellX << 12)) * 0.5f;
+                mapCenter.y = ((float)(pmapData->sSECellY << 12) + (float)(pmapData->sNWCellY << 12)) * 0.5f;
             }
             float fmaxHeight = 0.0f;
             apWorldSpace->GetMaxHeightAtPoint(mapCenter, fmaxHeight);

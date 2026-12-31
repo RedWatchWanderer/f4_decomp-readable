@@ -198,7 +198,6 @@ bool TimedOwner::ActorKnowledge_CheckUpdateDetectionState()
 // @f4 0x140f5d7b0  game/ai/detection/ActorKnowledge.cpp:151
 namespace ns_ActorKnowledge_UpdateDetectionState {
 extern "C" void ActorKnowledge_QueueDetectionListenerUpdate(void* self);
-extern "C" float real_ff7fffff;
 
 struct DetectionState {
     void** vtable;
@@ -228,7 +227,7 @@ extern "C" void ActorKnowledge_UpdateDetectionState(ActorKnowledge* self, Detect
             }
         }
     }
-    float f = real_ff7fffff;
+    float f = -FLT_MAX;
     self->fDetectionQueuedTimeStamp = *reinterpret_cast<uint32_t*>(&f);
     if (self->ListenerArray_iSize != 0) {
         ActorKnowledge_QueueDetectionListenerUpdate(self);

@@ -7433,11 +7433,10 @@ TextField* TextField::TextDocumentListener::GetTextField() const
 
 // @f4 0x142294950  Scaleform/gfx/GFx_TextField.cpp:183
 namespace ns_Scaleform_GFx_TextField_GetTextHeight {
-extern const float real_3d4ccccd;   // 1/20 (twips -> pixels)
 namespace Scaleform {
 namespace Render { namespace Text { class DocView { public: float GetTextHeight(); }; } }
 namespace GFx {
-inline float TwipsToPixels(float x) { return x * real_3d4ccccd; }
+inline float TwipsToPixels(float x) { return x * 0.05f; }
 class TextField {
 public:
     double GetTextHeight() const;
@@ -7475,7 +7474,7 @@ public:
 
 // src: PC_PDB_2019 0x142294950
 double Scaleform::GFx::TextField::GetTextHeight() const {
-    return pDocument->GetTextHeight() * real_3d4ccccd;
+    return pDocument->GetTextHeight() * 0.05f;
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetTextHeight
 

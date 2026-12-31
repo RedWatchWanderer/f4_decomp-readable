@@ -2076,7 +2076,6 @@ struct FormatState {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
-extern float real_3a83126f;
 extern const char str_s_ID_u_2f_seconds_left[];
 extern const char str_empty[];
 
@@ -2091,7 +2090,7 @@ void BGSGameScriptTimerEventHandler_lambda_7b9ecf76_operator_call(Context* conte
 
     Node* node = context->holder->node;
     int64_t delta = node->unk04 - GameVM_GetCurrentVMTime(BSTSingletonSDMBase_pinstanceS_GameVM);
-    float elapsed = (float)delta * real_3a83126f;
+    float elapsed = (float)delta * 0.001f;
 
     BSScript_Object_CastToString(context->holder->node->unk10, sobjectName, 0x400, 0);
 
@@ -2676,7 +2675,6 @@ void BSScript_Object_CastToString(void* a_owner, char* a_out, unsigned int a_siz
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TimerFormatBuffer* a_buffer, const char* a_format, ...);
 void BSFixedString_operator_shl(void* a_out, const char* a_text);
 
-extern float real_3a83126f;
 
 struct TimerMessageCapture
 {
@@ -2698,7 +2696,7 @@ void TimerMessageCapture::BGSGameScriptTimerEventHandler_lambda_a066242f_operato
     buffer.text = 0;
     buffer.length = 0;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s %s timer (ID %u) with %.2f %s left", prefix, objectName, kind, timer->id,
-                  static_cast<double>(static_cast<float>(remaining) * real_3a83126f), unit);
+                  static_cast<double>(static_cast<float>(remaining) * 0.001f), unit);
     BSFixedString_operator_shl(arMessage, buffer.text ? buffer.text : "");
 }
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_a066242f_operator_call

@@ -456,7 +456,6 @@ class ModelReferenceEffect : public ReferenceEffect
 // TESObjectREFR::pPlayerRefr (static)
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern NiPointer<NiNode> Main_spWorldRoot;
-extern float real_c2800000;
 namespace DirectX
 {
 struct XMVECTORF32
@@ -536,7 +535,7 @@ void ModelReferenceEffect::UpdatePosition()
                     }
                     kSourcePoint = pkTarget3D->m_kWorld.m_Translate;
                     if (bUseAimLocation)
-                        kSourcePoint.z += real_c2800000;
+                        kSourcePoint.z += -64.0f;
                 }
                 else
                 {

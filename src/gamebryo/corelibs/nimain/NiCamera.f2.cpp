@@ -275,29 +275,24 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
 }
 
 // @f4 0x142aef060  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiCamera;
 
 // Stores the factor globals' ratio, scaled by the square root of the first.
 void init_ISQRT_ADDITIVE_CONSTANT_NiCamera()
 {
-    float divisor = real_3f758559;
-    float factor = real_3f800a31;
+    float divisor = 0.959066f;
+    float factor = 1.000311f;
     ISQRT_ADDITIVE_CONSTANT_NiCamera = factor / sqrtf(divisor);
 }
 
 // @f4 0x142aef080  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiCamera;
 
 void init_ISQRT_FACTOR_NiCamera()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

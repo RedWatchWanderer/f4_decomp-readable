@@ -1289,12 +1289,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils()
 // @f4 0x142a7a9b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDMarkerUtils {
 extern float DEG_1_HUDMarkerUtils;
-extern float real_41700000;
 extern float DEG_15_HUDMarkerUtils;
 
 void init_DEG_15_HUDMarkerUtils()
 {
-	DEG_15_HUDMarkerUtils = real_41700000 * DEG_1_HUDMarkerUtils;
+	DEG_15_HUDMarkerUtils = 15.0f * DEG_1_HUDMarkerUtils;
 }
 }   // namespace ns_init_DEG_15_HUDMarkerUtils
 

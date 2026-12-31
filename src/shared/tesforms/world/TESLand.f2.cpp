@@ -1077,8 +1077,6 @@ struct Object {
     Bounds* bounds;
 };
 
-extern float real_7f7fffff;
-extern float real_ff7fffff;
 extern float real_c5000000;
 
 void TESObjectLAND_GetMinMaxBlockHeight(Object* obj, FloatPair* out, int index);
@@ -1092,7 +1090,7 @@ FloatPair* TESObjectLAND_GetMinMaxLandHeight(Object* obj, FloatPair* out)
         out->max = -3.4028234663852886e38f;
         return out;
     }
-    if (real_7f7fffff == obj->bounds->extent.min || real_ff7fffff == obj->bounds->extent.max)
+    if (FLT_MAX == obj->bounds->extent.min || -FLT_MAX == obj->bounds->extent.max)
     {
         if (obj->flags & 1)
         {
@@ -1179,7 +1177,6 @@ public:
     TESWorldSpace* pWorldSpace;
 };
 
-extern const float real_c5000000;
 extern float pXOffsetBLOCK[4];
 extern float pYOffsetBLOCK[4];
 
@@ -1264,7 +1261,7 @@ void TESObjectLAND::GetVertex(int aiBlock, int aiVertidx, NiPoint3& arVertex) co
 {
     if (!pLoadedData)
     {
-        float fHeight = real_c5000000;
+        float fHeight = -2048.0f;
         if (pParentCell && !(pParentCell->cCellFlags & 1) && pParentCell->pWorldSpace)
             fHeight = pParentCell->pWorldSpace->GetDefaultLandHeight();
         arVertex.x = 0.0f;

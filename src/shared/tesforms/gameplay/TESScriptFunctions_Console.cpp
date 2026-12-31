@@ -6441,7 +6441,6 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 // The water shader settings block.  src: reasoned name
 extern "C" float appTimer[];
 // The modifier value used when the effect is disabled.  src: reasoned name
-extern "C" float real_3f800000;
 // The delta time applied after the change.  src: reasoned name
 extern "C" float appTimer_fDelta;
 
@@ -6481,7 +6480,7 @@ bool Script_ToggleFXCam(void* apParameters, void* apCompiledParams, void* apRefO
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(bFXCam_RestorePlayerCamState);
     }
 
-    BSTimer_SetGlobalTimeMultiplier(appTimer, bFXCamEnabled != 0 ? 0.0f : real_3f800000, true);
+    BSTimer_SetGlobalTimeMultiplier(appTimer, bFXCamEnabled != 0 ? 0.0f : 1.0f, true);
     bhkWorld_SetDeltaTime(appTimer_fDelta, 0, 0);
 
     return true;

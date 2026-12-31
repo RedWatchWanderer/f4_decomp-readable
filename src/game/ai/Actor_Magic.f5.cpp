@@ -325,11 +325,6 @@ public:
 };
 
 // The engine's float constants this function reads.
-extern const float real_3f800000;   // 1.0
-extern const float real_3c23d70a;   // 0.01
-extern const float real_3fc00000;   // 1.5
-extern const float real_40000000;   // 2.0
-extern const float real_c0000000;   // -2.0
 
 // Applies refraction, or the alpha from invisibility, fading and the process's alpha multiplier.
 // src: PC_PDB_2019 0x140e10bc0
@@ -345,24 +340,24 @@ void Actor::UpdateAlpha()
         return SetRefraction(true, static_cast<ExtraRefractionProperty*>(GetRefractionPropertyExtraData(QExtraList()))->fRefraction);
     }
 
-    float fInvisible = real_3f800000 - QActorValueOwner()->GetActorValue(BSTSingletonImplicit<ActorValue>::QInstance().QInvisibility()) * real_3c23d70a;
+    float fInvisible = 1.0f - QActorValueOwner()->GetActorValue(BSTSingletonImplicit<ActorValue>::QInstance().QInvisibility()) * 0.01f;
     if (fInvisible < 0.0f)
         fInvisible = 0.0f;
-    else if (fInvisible > real_3f800000)
-        fInvisible = real_3f800000;
+    else if (fInvisible > 1.0f)
+        fInvisible = 1.0f;
 
-    float fFade = real_3f800000;
-    float fextra = real_3f800000;
+    float fFade = 1.0f;
+    float fextra = 1.0f;
     float fBase = 0.0f;
     if (!GetProcessLevel()) {
         fextra = QCurrentProcess()->GetAlphaMult();
-        if (fextra > real_3fc00000) {
-            fBase = real_40000000;
-            fextra += real_c0000000;
+        if (fextra > 1.5f) {
+            fBase = 2.0f;
+            fextra += -2.0f;
         }
         fFade = QCurrentProcess()->GetFadeAlpha();
     }
     SetAlpha(fFade * fInvisible * fextra + fBase);
-    if (fBase == real_40000000)
+    if (fBase == 2.0f)
         QCurrentProcess()->SetAlphaMult(fextra);
 }

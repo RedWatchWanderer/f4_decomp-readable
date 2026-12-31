@@ -114,7 +114,6 @@ extern BSFixedStringCS NoneStr;
 extern void atexit_nsFlashCrosshair_QCSNone_NoneStr();
 extern uint32_t BSGraphics_gState_uiScreenWidth;
 extern float fCrosshairAlphaPercent_uValue_str;
-extern float real_42c80000;
 extern uint8_t bCrosshairEnabled_uValue_str;
 
 const void* nsHUDModes_QCrosshairModesA(HUDCrosshair* self, const Value& value, const char* name);
@@ -171,7 +170,7 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, 
     self->fOldRadius = 10.0f;
 
     float currentScale = fCrosshairAlphaPercent_uValue_str;
-    float maxScale = real_42c80000;
+    float maxScale = 100.0f;
     float resultScale;
     if (currentScale > maxScale)
         resultScale = maxScale;
@@ -221,7 +220,6 @@ extern "C" void BSGFxDisplayObjectScopedUpdate_ctor(void* self, void* src);
 extern "C" void BSGFxDisplayObjectScopedUpdate_SetAlpha(void* self, float value);
 extern "C" void BSGFxDisplayObjectScopedUpdate_dtor(void* self);
 extern "C" float fCrosshairAlphaPercent_uValue_str;
-extern "C" float real_42c80000;
 
 struct HUDCrosshair {
     uint8_t unk00[0xf8];
@@ -235,7 +233,7 @@ extern "C" void HUDCrosshair_UpdateCrosshairAlpha(HUDCrosshair* self)
     if (xmm1 == self->CrosshairAlphaPercent) {
         return;
     }
-    float xmm0 = real_42c80000;
+    float xmm0 = 100.0f;
     if (!(xmm1 > xmm0)) {
         xmm0 = 0.0f;
         if (!(xmm1 < xmm0)) {
@@ -283,7 +281,6 @@ private:
     float fOldRadius;                           // 0x624
 };
 
-extern const float real_3f800000;               // 1.0f
 extern const char str_Standard[];              // "Standard"
 extern const char str_requestedRadius[];              // "requestedRadius"
 extern float RAD_TO_DEG_HUDCrosshair;                     // RAD_TO_DEG
@@ -335,7 +332,7 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
         if (fRadius != this->fOldRadius)
         {
             float width = this->BottomRight.x - this->TopLeft.x;
-            float k = real_3f800000 / this->fScreenWidth;
+            float k = 1.0f / this->fScreenWidth;
             this->fMinRadius = Lerp(this->TopLeft.x, width, k * fminRadius);
             this->fMaxRadius = Lerp(this->TopLeft.x, width, k * fmaxRadius);
             float fRequestedRadius = Lerp(this->TopLeft.x, width, k * fRadius);

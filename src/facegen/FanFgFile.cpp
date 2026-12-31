@@ -1742,62 +1742,56 @@ void init_std_num_put_id_wchar_t_FanFgFile()
 
 // @f4 0x142b50db0  bscore/bscoremath.h:46
 extern float DEG_1_FanFgFile;
-extern float real_41200000;
 extern float DEG_10_FanFgFile;
 
 void init_DEG_10_FanFgFile()
 {
-	DEG_10_FanFgFile = real_41200000 * DEG_1_FanFgFile;
+	DEG_10_FanFgFile = 10.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50dd0  bscore/bscoremath.h:53
 extern float DEG_1_FanFgFile;
-extern float real_42f00000;
 extern float DEG_120_FanFgFile;
 
 void init_DEG_120_FanFgFile()
 {
-	DEG_120_FanFgFile = real_42f00000 * DEG_1_FanFgFile;
+	DEG_120_FanFgFile = 120.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50df0  bscore/bscoremath.h:54
 extern float DEG_1_FanFgFile;
-extern float real_43070000;
 extern float DEG_135_FanFgFile;
 
 void init_DEG_135_FanFgFile()
 {
-	DEG_135_FanFgFile = real_43070000 * DEG_1_FanFgFile;
+	DEG_135_FanFgFile = 135.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50e10  bscore/bscoremath.h:55
 extern float DEG_1_FanFgFile;
-extern float real_43160000;
 extern float DEG_150_FanFgFile;
 
 void init_DEG_150_FanFgFile()
 {
-	DEG_150_FanFgFile = real_43160000 * DEG_1_FanFgFile;
+	DEG_150_FanFgFile = 150.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50e30  bscore/bscoremath.h:47
 extern float DEG_1_FanFgFile;
-extern float real_41700000;
 extern float DEG_15_FanFgFile;
 
 void init_DEG_15_FanFgFile()
 {
-	DEG_15_FanFgFile = real_41700000 * DEG_1_FanFgFile;
+	DEG_15_FanFgFile = 15.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50e50  bscore/bscoremath.h:56
 extern float DEG_1_FanFgFile;
-extern float real_43340000;
 extern float DEG_180_FanFgFile;
 
 void init_DEG_180_FanFgFile()
 {
-	DEG_180_FanFgFile = real_43340000 * DEG_1_FanFgFile;
+	DEG_180_FanFgFile = 180.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50e70  bscore/bscoremath.h:44
@@ -1821,43 +1815,39 @@ void init_DEG_270_FanFgFile()
 
 // @f4 0x142b50eb0  bscore/bscoremath.h:48
 extern float DEG_1_FanFgFile;
-extern float real_41f00000;
 extern float DEG_30_FanFgFile;
 
 void init_DEG_30_FanFgFile()
 {
-	DEG_30_FanFgFile = real_41f00000 * DEG_1_FanFgFile;
+	DEG_30_FanFgFile = 30.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50ed0  bscore/bscoremath.h:58
 extern float DEG_1_FanFgFile;
-extern float real_43b40000;
 extern float DEG_360_FanFgFile;
 
 void init_DEG_360_FanFgFile()
 {
-	DEG_360_FanFgFile = real_43b40000 * DEG_1_FanFgFile;
+	DEG_360_FanFgFile = 360.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50ef0  bscore/bscoremath.h:49
 extern float DEG_1_FanFgFile;
-extern float real_42340000;
 extern float DEG_45_FanFgFile;
 
 void init_DEG_45_FanFgFile()
 {
-	DEG_45_FanFgFile = real_42340000 * DEG_1_FanFgFile;
+	DEG_45_FanFgFile = 45.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50f10  bscore/bscoremath.h:45
 extern float DEG_5_FanFgFile;
 extern float DEG_1_FanFgFile;
-extern const float real_40a00000;
 
 // Initialises the scaled value from its base setting.
 void init_DEG_5_FanFgFile()
 {
-    DEG_5_FanFgFile = real_40a00000 * DEG_1_FanFgFile;
+    DEG_5_FanFgFile = 5.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50f30  bscore/bscoremath.h:50
@@ -1872,22 +1862,20 @@ void init_DEG_60_FanFgFile()
 
 // @f4 0x142b50f50  bscore/bscoremath.h:51
 extern float DEG_1_FanFgFile;
-extern float real_42960000;
 extern float DEG_75_FanFgFile;
 
 void init_DEG_75_FanFgFile()
 {
-	DEG_75_FanFgFile = real_42960000 * DEG_1_FanFgFile;
+	DEG_75_FanFgFile = 75.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142b50f70  bscore/bscoremath.h:52
 extern float DEG_1_FanFgFile;
-extern float real_42b40000;
 extern float DEG_90_FanFgFile;
 
 void init_DEG_90_FanFgFile()
 {
-	DEG_90_FanFgFile = real_42b40000 * DEG_1_FanFgFile;
+	DEG_90_FanFgFile = 90.0f * DEG_1_FanFgFile;
 }
 
 // @f4 0x142c0beb0

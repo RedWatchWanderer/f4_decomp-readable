@@ -141,7 +141,6 @@ public:
   }
   bool IsCruising() const { return GetFlyState() == Cruising; }
 };
-extern const float real_00800000;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
@@ -180,7 +179,7 @@ public:
     uiClientData &= ~8;
     uiClientData |= 4;
     TargetPoint.x = heading;
-    if (tolerance != real_00800000)
+    if (tolerance != 1.17549435e-38f)
       fTargetAngleTolerance = tolerance;
   }
 };
@@ -542,7 +541,6 @@ public:
   ReferenceHandle GetCurrentReference() throw();
 };
 
-extern const float real_00800000;
 class BSPathingGoal {
 public:
   NiPoint3 TargetPoint;
@@ -560,7 +558,7 @@ public:
     uiClientData &= ~8;
     uiClientData |= 4;
     TargetPoint.x = heading;
-    if (tolerance != real_00800000)
+    if (tolerance != 1.17549435e-38f)
       fTargetAngleTolerance = tolerance;
   }
 };

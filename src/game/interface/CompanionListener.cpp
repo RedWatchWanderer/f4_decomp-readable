@@ -1521,12 +1521,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionLis
 // @f4 0x142a77640  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CompanionListener {
 extern float DEG_1_CompanionListener;
-extern float real_41700000;
 extern float DEG_15_CompanionListener;
 
 void init_DEG_15_CompanionListener()
 {
-	DEG_15_CompanionListener = real_41700000 * DEG_1_CompanionListener;
+	DEG_15_CompanionListener = 15.0f * DEG_1_CompanionListener;
 }
 }   // namespace ns_init_DEG_15_CompanionListener
 

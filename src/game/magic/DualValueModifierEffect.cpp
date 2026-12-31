@@ -293,7 +293,6 @@ void* DualValueModifierEffect_GetAdditionalActorValue(Obj* self) { return self->
 
 // @f4 0x140c5cd50  game/magic/DualValueModifierEffect.cpp:105
 namespace ns_DualValueModifierEffect_GetSecondaryMagnitude {
-extern float real_3f800000;
 
 class EffectSetting
 {
@@ -359,7 +358,7 @@ float DualValueModifierEffect::GetSecondaryMagnitude() const
     uint32_t shifted = flags >> 10;
     uint8_t bit = static_cast<uint8_t>(shifted);
     if (bit & 1)
-        return real_3f800000;
+        return 1.0f;
     return GetPrimaryMagnitude() * GetMagnitude();
 }
 }   // namespace ns_DualValueModifierEffect_GetSecondaryMagnitude
@@ -718,12 +717,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DualValueModifierEffec
 // @f4 0x142a95c40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DualValueModifierEffect {
 extern float DEG_1_DualValueModifierEffect;
-extern float real_41700000;
 extern float DEG_15_DualValueModifierEffect;
 
 void init_DEG_15_DualValueModifierEffect()
 {
-	DEG_15_DualValueModifierEffect = real_41700000 * DEG_1_DualValueModifierEffect;
+	DEG_15_DualValueModifierEffect = 15.0f * DEG_1_DualValueModifierEffect;
 }
 }   // namespace ns_init_DEG_15_DualValueModifierEffect
 

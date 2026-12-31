@@ -406,8 +406,6 @@ void WorkshopMenu::ConvertToPlacedRowColumn(unsigned short auiRow, unsigned shor
 namespace ns_WorkshopMenu_lambda_09f6a210_operator_call {
 // src: PC_PDB_2019 0x140bf7e60
 
-extern const float real_3f800000;
-extern const float real_3c23d70a;
 extern const uint16_t Workshop_uiCurrentRow;
 
 struct MenuRowRecord
@@ -457,8 +455,8 @@ bool WorkshopMenu_lambda_09f6a210_operator_call(RowPredicate* self, BaseLoadedIn
     WorkshopDisplayState* state = self->state;
     uint16_t first = *self->firstValue;
 
-    float diff = state->anchor - real_3f800000;
-    uint16_t index = (uint16_t)((!(fabsf(diff) > real_3c23d70a) ? 2u : 1u)
+    float diff = state->anchor - 1.0f;
+    uint16_t index = (uint16_t)((!(fabsf(diff) > 0.01f) ? 2u : 1u)
                                 - Workshop_uiCurrentRow + (uint32_t)auiRow);
 
     unsigned int auiOut = 0;
@@ -469,7 +467,7 @@ bool WorkshopMenu_lambda_09f6a210_operator_call(RowPredicate* self, BaseLoadedIn
     {
         if (state->rows[index].y != 0.0f)
         {
-            if (fabsf(state->rows[index].x) > real_3c23d70a)
+            if (fabsf(state->rows[index].x) > 0.01f)
             {
                 expected = 6;
             }
@@ -649,7 +647,6 @@ struct GlassAnimationInterpolator
     bool bFinished;
 };
 
-extern float real_3f800000;
 extern unsigned short Workshop_uiCurrentRow;
 
 struct lambda_433b68d9b9a2d8f3d384ee7d2f831cca;
@@ -686,7 +683,7 @@ BSContainer::ForEachResult lambda_433b68d9b9a2d8f3d384ee7d2f831cca::operator()(
     unsigned int uitotal = 0;
 
     const GlassAnimationInterpolator& rGlass = pThis->UpDownGlassAnimationInterpolator;
-    unsigned int uiRowOffset = (rGlass.fStartTime != 0.0f && rGlass.Finish != real_3f800000) ? 1 : 2;
+    unsigned int uiRowOffset = (rGlass.fStartTime != 0.0f && rGlass.Finish != 1.0f) ? 1 : 2;
     unsigned short usRow = static_cast<unsigned short>(uiRowOffset - Workshop_uiCurrentRow + auiRow);
     unsigned int uiPos = auiColumn - uiselectedIndexOffset + ((auiRow == Workshop_uiCurrentRow) ? (bFlag ? 5 : 6) : 5);
     pThis->AddLoadTask(arLoadTaskA, apForm, usRow, uiPos,

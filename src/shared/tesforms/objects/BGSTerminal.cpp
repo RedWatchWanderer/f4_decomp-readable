@@ -2756,12 +2756,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal(void) {
 // @f4 0x1429c2bb0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSTerminal {
 extern float DEG_1_BGSTerminal;
-extern float real_41700000;
 extern float DEG_15_BGSTerminal;
 
 void init_DEG_15_BGSTerminal()
 {
-	DEG_15_BGSTerminal = real_41700000 * DEG_1_BGSTerminal;
+	DEG_15_BGSTerminal = 15.0f * DEG_1_BGSTerminal;
 }
 }   // namespace ns_init_DEG_15_BGSTerminal
 

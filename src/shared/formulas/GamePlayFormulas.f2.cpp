@@ -23,9 +23,7 @@ ActorValue& BSTSingletonImplicit_ActorValue_QInstance(void);
 extern const float fMoveWeightMax_uValue_str;
 extern const float fMoveCharWalkBase_uValue_str;
 extern const float fMoveWeightMin_uValue_str;
-extern const float real_3f800000;
 extern const float fMoveEncumEffect_uValue_str;
-extern const float real_3c23d70a;
 
 class GamePlayFormulas
 {
@@ -45,11 +43,11 @@ float GamePlayFormulas::GetActorWalkSpeed(ActorValueOwner* apActor, float afEqui
 
     float range = maxWeight - fMoveWeightMin_uValue_str;
     float ratio = (fMoveWeightMin_uValue_str + weight) / range;
-    speed *= real_3f800000 - ratio * fMoveEncumEffect_uValue_str;
+    speed *= 1.0f - ratio * fMoveEncumEffect_uValue_str;
 
     ActorValue& actorValue = BSTSingletonImplicit_ActorValue_QInstance();
     float value = apActor->GetActorValue(actorValue.value);
-    value *= real_3c23d70a;
+    value *= 0.01f;
 
     if (value > 0.0f)
         speed *= value;
@@ -95,7 +93,6 @@ uint32_t GamePlayFormulas_GetHackingWordCount(float afPlayerIntelligence) {
 namespace ns_GamePlayFormulas_GetExperienceReward {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
-extern "C" float real_3f800000;
 extern "C" uint8_t lambda_1472f570_operator_call_helper[];
 
 struct Cls {
@@ -115,7 +112,7 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int aeActivity, int aeDiff
         }
     }
     void* instance = BSTSingletonImplicit_ActorValue_QInstance();
-    float xmm6 = real_3f800000;
+    float xmm6 = 1.0f;
     void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance) + 0xd0);
     void* instance2 = BSTSingletonImplicit_ActorValue_QInstance();
     if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance2) + 0xd8)) {
@@ -145,13 +142,12 @@ struct Item8 {
     float val8;
 };
 
-extern "C" float real_3f800000;
 extern "C" Item8* pDiffMultEffectMagnitude[];
 extern "C" Item8* pDiffMultEffectDuration[];
 
 // src: PC_PDB_2019 0x140664d40
 void target(int32_t aDifficulty, bool aHostile, float* arfMagnitudeMult, float* arfDurationMult) {
-    float one = real_3f800000;
+    float one = 1.0f;
     float val82 = pDiffMultEffectMagnitude[aDifficulty]->val8;
     *arfMagnitudeMult = (aHostile && val82 != 0.0f) ? (one / val82) : val82;
     float val83 = pDiffMultEffectDuration[aDifficulty]->val8;

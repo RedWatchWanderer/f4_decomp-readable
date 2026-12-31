@@ -23,9 +23,6 @@ bnet_AccountQuickCreateFlow_dtor::~bnet_AccountQuickCreateFlow_dtor()
 }
 
 // @f4 0x142653260
-extern float real_3f800000;
-extern float real_3f28f5c3;
-extern float real_3ea8f5c3;
 float bnet_AuthenticationFlow_GetProgress(void *self);
 
 float bnet_AccountQuickCreateFlow_GetProgress(void *self)
@@ -35,10 +32,10 @@ float bnet_AccountQuickCreateFlow_GetProgress(void *self)
     void **vtbl = *static_cast<void ***>(sub);
     typedef bool (*Slot5)(void *);
     if (reinterpret_cast<Slot5>(vtbl[5])(sub))
-        return real_3f800000;
+        return 1.0f;
     float f = *reinterpret_cast<float *>(base + 0x64);
-    if (f >= real_3f28f5c3)
-        f = bnet_AuthenticationFlow_GetProgress(self) * real_3ea8f5c3 + *reinterpret_cast<float *>(base + 0x64);
+    if (f >= 0.66f)
+        f = bnet_AuthenticationFlow_GetProgress(self) * 0.33f + *reinterpret_cast<float *>(base + 0x64);
     return f;
 }
 

@@ -30,7 +30,6 @@ void GenerateCRC(unsigned int& ruiHash, unsigned __int64 uiKey, unsigned int uiS
 BSAudioManager& BSAudioManager_QInstance();
 bool BGSSoundDescriptorForm_GetIsLoop(const BGSSoundDescriptorForm* pDescriptor);
 
-extern float real_3f8ccccd;
 extern unsigned char BSTScatterTableKernel_deadbeef_AnimSoundEntry;
 
 
@@ -352,7 +351,7 @@ namespace {
 void PlayAnimSound(TESObjectREFR& arRef, const BSFixedString& arSoundKey, const BSFixedString& arNodeName, NiAVObject& arToFollow, BGSSoundDescriptorForm& arDescriptor, bool aIsPlayer)
 {
     float fMaxDistanceSqr = arDescriptor.GetMaxAudibleDistance();
-    fMaxDistanceSqr *= real_3f8ccccd;
+    fMaxDistanceSqr *= 1.1f;
     fMaxDistanceSqr *= fMaxDistanceSqr;
 
     float fListenerDistanceSqr = aIsPlayer ? 0.0f : BSAudioManager_QInstance().GetListenerDistanceSq(arToFollow.m_kWorld.m_Translate);

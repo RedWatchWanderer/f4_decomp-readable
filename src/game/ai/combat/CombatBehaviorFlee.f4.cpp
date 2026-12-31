@@ -1161,7 +1161,6 @@ struct VisitReferenceHandle
 	const FleeToAllyVisitor* pVisitor;
 };
 
-extern const float real_7f7fffff;
 
 class CombatBehaviorFleeToAlly : public CombatBehaviorFleeBase
 {
@@ -1192,7 +1191,7 @@ void CombatBehaviorFleeToAlly::Enter()
 		{
 			spPath = CombatPathUtilities::CreatePath(spattacker.pPointer, allyLocationArray, CombatFlagsT<__int64>(7));
 			spPath->GetRequest()->SetFlag2(spattacker.pPointer->DoesSwim());
-			CombatBehaviorContextFlee::AddFleeAvoidNodes(spPath, real_7f7fffff);
+			CombatBehaviorContextFlee::AddFleeAvoidNodes(spPath, FLT_MAX);
 			spPath->Start();
 			spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_5, CombatFlagsT<int>());
 			if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
@@ -1935,7 +1934,6 @@ public:
 	NiPointer<CombatCoverSearchResult> spCoverSearchResult;
 };
 
-extern const float real_ff7fffff;
 
 // src: PC_PDB_2019 0x14113bcc0
 void CombatBehaviorFleeToCover::Update()
@@ -1947,7 +1945,7 @@ void CombatBehaviorFleeToCover::Update()
 	{
 		spCoverSearch = 0;
 		spCoverSearchResult = 0;
-		spPath->AddPathController(new CombatEnterCoverPathController(spCoverLocation, real_ff7fffff, real_ff7fffff, real_ff7fffff, real_ff7fffff));
+		spPath->AddPathController(new CombatEnterCoverPathController(spCoverLocation, -FLT_MAX, -FLT_MAX, -FLT_MAX, -FLT_MAX));
 		spPath->Start();
 		spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_5, CombatFlagsT<int>());
 		if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())

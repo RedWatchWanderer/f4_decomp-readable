@@ -54,9 +54,6 @@ float Target::BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) con
 namespace ns_BSPathingGoal_ComputeTargetAngle {
 extern float const NI_HALF_PI_BSPathingGoal;
 extern float const real_40490fdb;
-extern float const real_c0490fdb;
-extern float const real_bf800000;
-extern float const real_3f800000;
 
 void BSWrap(float&, float, float);
 
@@ -94,16 +91,16 @@ void BSPathingGoal::ComputeTargetAngle(const NiPoint3& arLocation, const NiPoint
         float upper;
         if (vec.x != 0.0f || vec.y != 0.0f) {
             float angle = vec.GetZAngleFromVector();
-            float lo = real_c0490fdb;
+            float lo = -3.1415927f;
             upper = real_40490fdb;
             StoreAndWrap(arRetAngle.z, angle, lo, upper);
         } else {
-            upper = real_40490fdb;
+            upper = 3.1415927f;
         }
         if ((Location.flags & 12) == 8) {
             float sine = vec.z / vec.Length();
-            float pitch = sine > real_bf800000 ? (sine < real_3f800000 ? asinf(sine) : NI_HALF_PI_BSPathingGoal) : -NI_HALF_PI_BSPathingGoal;
-            StoreAndWrap(arRetAngle.x, -pitch, real_c0490fdb, upper);
+            float pitch = sine > -1.0f ? (sine < 1.0f ? asinf(sine) : NI_HALF_PI_BSPathingGoal) : -NI_HALF_PI_BSPathingGoal;
+            StoreAndWrap(arRetAngle.x, -pitch, -3.1415927f, upper);
         }
         break;
     }

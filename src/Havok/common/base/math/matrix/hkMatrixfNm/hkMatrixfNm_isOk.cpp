@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 extern const hkVector4ComparisonMask::Mask hkMatrixfNm_s_zeroMask[4];
-extern const float real_3a83126f;
 
 // src: PC_PDB_2019 0x1418c9130
 hkBool hkMatrixfNm::isOk() const
@@ -27,7 +26,7 @@ hkBool hkMatrixfNm::isOk() const
         zero.setZero();
         if (lastInColumn < end)
         {
-            const float tolerance = real_3a83126f;
+            const float tolerance = 0.001f;
             hkSimdFloat32 epsilon;
             epsilon.setFromFloat(tolerance);
             do

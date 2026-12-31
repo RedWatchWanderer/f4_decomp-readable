@@ -670,12 +670,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPlayerMusicChanger(
 // @f4 0x142aa92d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSPlayerMusicChanger {
 extern float DEG_1_BGSPlayerMusicChanger;
-extern float real_41700000;
 extern float DEG_15_BGSPlayerMusicChanger;
 
 void init_DEG_15_BGSPlayerMusicChanger()
 {
-	DEG_15_BGSPlayerMusicChanger = real_41700000 * DEG_1_BGSPlayerMusicChanger;
+	DEG_15_BGSPlayerMusicChanger = 15.0f * DEG_1_BGSPlayerMusicChanger;
 }
 }   // namespace ns_init_DEG_15_BGSPlayerMusicChanger
 

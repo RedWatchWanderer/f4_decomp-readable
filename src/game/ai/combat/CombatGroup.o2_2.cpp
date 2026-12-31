@@ -33,7 +33,7 @@ public:
     template <class U> unsigned int Add(U item);
 };
 
-extern "C" { extern float fCombatClusterHeadingLookAtTargetWeight_uValue_str; extern float real_3f800000; }
+extern "C" { extern float fCombatClusterHeadingLookAtTargetWeight_uValue_str; }
 
 struct Ctx {
     NiPoint3* m_accum;     // +0x00
@@ -43,7 +43,7 @@ struct Ctx {
 };
 
 int lambda(Ctx* ctx, const Actor* arMember) {
-    float fweight = arMember->HasLookAtTarget() ? fCombatClusterHeadingLookAtTargetWeight_uValue_str : real_3f800000;
+    float fweight = arMember->HasLookAtTarget() ? fCombatClusterHeadingLookAtTargetWeight_uValue_str : 1.0f;
     float heading = arMember->GetAimHeading();
     NiPoint3& hp = CombatUtilities::CalculateHeadingVector(heading, *ctx->m_hevec);
     NiPoint3 scaled;

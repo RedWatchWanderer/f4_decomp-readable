@@ -126,17 +126,15 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization
 
 // @f4 0x141ec4070  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:152
-extern const float real_3c000000;  // the value for kind 0
-extern const float real_38000000;  // the value for kind 1
 
 // Returns the constant for kind 0 or 1, and 0 for every other kind.
 float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(int kind)
 {
     switch (kind) {
     case 0:
-        return real_3c000000;
+        return 0.0078125f;
     case 1:
-        return real_38000000;
+        return 0.000030517578f;
     }
     return 0.0f;
 }

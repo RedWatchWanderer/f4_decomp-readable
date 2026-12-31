@@ -87,7 +87,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int&, unsigned __int64, unsigned int);
 }
 
-extern const float real_3f8ccccd;
 extern unsigned __int64 AddonLoopingSoundMap_at_8;
 extern unsigned int AddonLoopingSoundMap_uiSize;
 extern ScatterTableEntry* AddonLoopingSoundMap_pTerminator;
@@ -117,7 +116,7 @@ inline unsigned int GetAddonHash(BGSAddonNodeSoundHandleExtra* pKey)
 void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra& arNodeExtra, NiAVObject& arRoot, const BGSSoundDescriptorForm& arSound)
 {
     BGSAddonNodeSoundHandleExtra* pExtra = &arNodeExtra;  // Q14: the extra as a pointer, kept for the bytes (the PDB lists no such local); 756 B with it (the game's size), 768 B without
-    float maxDist = arSound.GetMaxAudibleDistance() * real_3f8ccccd;
+    float maxDist = arSound.GetMaxAudibleDistance() * 1.1f;
     float maxDistSq = maxDist * maxDist;
 
     AddonLoopLock.Lock(0);

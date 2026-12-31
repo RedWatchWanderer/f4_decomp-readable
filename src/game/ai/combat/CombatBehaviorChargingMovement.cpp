@@ -755,7 +755,6 @@ struct CombatContext
 
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern const float real_3f800000;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, CombatActor** actor) throw();
 float CombatAIFormulas_CalcFlipThrowProbability(CombatActor* actor) throw();
@@ -805,7 +804,7 @@ float CombatBehaviorContextChargingMovement::CombatBehaviorContextChargingMoveme
     CombatActor* selected = spattacker.actor;
     if (selected)
     {
-        const float remainder = real_3f800000 - CombatAIFormulas_CalcFlipThrowProbability(selected);
+        const float remainder = 1.0f - CombatAIFormulas_CalcFlipThrowProbability(selected);
         ratio = CombatAIFormulas_CalcSprintChargeProbability(selected) / remainder;
     }
     spattacker.Release(owned);
@@ -974,7 +973,6 @@ float CombatBehaviorContextChargingMovement::CalcFlipDynamicObjectChance()
 // @f4 0x140847470  game/ai/combat/CombatBehaviorChargingMovement.cpp:678
 namespace ns_CombatBehaviorContextChargingMovement_CalcFlipVeryNearDynamicObjectChance {
 class CombatBehaviorContextChargingMovement;
-extern float real_3f800000;  // the value when the test passes
 
 bool CombatBehaviorContextChargingMovement_CheckShouldFlipThrow(void* object, bool flag);  // the test
 
@@ -982,7 +980,7 @@ bool CombatBehaviorContextChargingMovement_CheckShouldFlipThrow(void* object, bo
 float CombatBehaviorContextChargingMovement_CalcFlipVeryNearDynamicObjectChance(CombatBehaviorContextChargingMovement* object)
 {
     if (CombatBehaviorContextChargingMovement_CheckShouldFlipThrow(object, true)) {
-        return real_3f800000;
+        return 1.0f;
     }
     return 0.0f;
 }
@@ -5042,7 +5040,6 @@ namespace ns_CombatPathingSearchPolicyCharge_CalculateCost {
 // CombatPathingSearchPolicyCharge::CalculateCost: the standard cost, scaled up by the searcher's charge level and by
 // how often the destination cell was already used (NodeMap, keyed by level and the quantized position).
 
-extern const float real_3f800000;   // 1.0f
 extern const float fCombatChargingDirectionOffsetCostMult_uValue_str;   // cost scale per charge level
 extern const float fCombatChargingAngleOffsetCostMult_uValue_str;   // cost scale per node use
 extern const float fCombatChargingLocationGridSize_uValue_str;   // node cell size
@@ -5188,7 +5185,7 @@ float CombatPathingSearchPolicyCharge::CalculateCost(const CombatNavmeshSearchNo
     if (uiLevel / 2)
         fcost *= (float)((uiLevel / 2 + 1) / 2) * fCombatChargingDirectionOffsetCostMult_uValue_str;
 
-    float fScale = real_3f800000 / fCombatChargingLocationGridSize_uValue_str;
+    float fScale = 1.0f / fCombatChargingLocationGridSize_uValue_str;
     int iX = (int)(fScale * arEndLocation.Location.x);
     int iY = (int)(fScale * arEndLocation.Location.y);
     unsigned int uiKey = ((iX & 0x3FFF) << 18) | ((iY & 0x3FFF) << 4) | (uiLevel & 0xF);

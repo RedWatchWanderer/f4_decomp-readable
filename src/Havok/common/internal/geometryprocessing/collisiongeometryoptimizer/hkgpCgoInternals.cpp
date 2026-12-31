@@ -269,7 +269,6 @@ void hkgpCgoInternal::reset()
 
 // @f4 0x1419f15a0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:506
 namespace ns_hkgpCgoInternal_getBestEdge {
-extern float real_7f7fffee;
 
 struct hkgpCgoInternal
 {
@@ -315,7 +314,7 @@ hkgpCgoInternal::EdgeInfo* hkgpCgoInternal::getBestEdge()
             node = left;
         }
         EdgeInfo* best = m_edgesTree.m_nodes[node].m_key;
-        if (real_7f7fffee > best->m_error)
+        if (3.40282e+38f > best->m_error)
             return best;
     }
     return 0;
@@ -1587,7 +1586,6 @@ void quickSortRecursive(
 
 // @f4 0x1419f53a0  Havok/common/base/container/tree/hksortedtree.inl:224
 namespace ns_hkSortedTree_traverseMinMax {
-extern const float real_7f7fffee;
 
 namespace hkgpCgoInternal
 {
@@ -1626,7 +1624,7 @@ typedef hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkgpCgoInternal::EdgeInfo, int,
 
 void hkSortedTree_traverseMinMax(const Tree* tree, hkgpCgoInternal::ErrorCollector* functor, int root)
 {
-    const float maxError = real_7f7fffee;
+    const float maxError = 3.40282e+38f;
 
     for (;;)
     {
@@ -1949,12 +1947,11 @@ struct FloatHolder {
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
-extern float real_7f7fffee;
 void hkArrayUtil_reserveMore(void*,LocalPtrArray*,int32_t);
 
 void hkgpCgoInternal_ErrorCollector_operator_call(IntArray* array, uint32_t index, FloatHolder* ei)
 {
-    if (real_7f7fffee > *(float*)&ei->value)
+    if (3.40282e+38f > *(float*)&ei->value)
     {
         if (array->size == (array->capacity & 0x3fffffff))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalPtrArray*)array, 4);

@@ -758,12 +758,11 @@ void init_StimpakEffect_stimpakRegistrar()
 
 // @f4 0x142a98b40  bscore/bscoremath.h:47
 extern float DEG_1_StimpakEffect;
-extern float real_41700000;
 extern float DEG_15_StimpakEffect;
 
 void init_DEG_15_StimpakEffect()
 {
-	DEG_15_StimpakEffect = real_41700000 * DEG_1_StimpakEffect;
+	DEG_15_StimpakEffect = 15.0f * DEG_1_StimpakEffect;
 }
 
 // @f4 0x142a98b60  bscore/bscoremath.h:44

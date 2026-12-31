@@ -1843,7 +1843,6 @@ bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& a
 namespace ns_TESBoundObject_CalculateDoFavor {
 class TESBoundObject;
 
-extern float real_40000000;
 extern void* pPlayer_2;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
@@ -1852,7 +1851,7 @@ uint32_t TESBoundObject_CalculateDoFavor(const TESBoundObject* object, Actor* ap
 {
     if (abOwned != 0)
     {
-        if (afMoralityMult > real_40000000)
+        if (afMoralityMult > 2.0f)
         {
             AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
             return COMMAND_REFUSAL_MORAL;
@@ -2506,12 +2505,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObject(void) {
 // @f4 0x1429c4a00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObject {
 extern float DEG_1_TESObject;
-extern float real_41700000;
 extern float DEG_15_TESObject;
 
 void init_DEG_15_TESObject()
 {
-	DEG_15_TESObject = real_41700000 * DEG_1_TESObject;
+	DEG_15_TESObject = 15.0f * DEG_1_TESObject;
 }
 }   // namespace ns_init_DEG_15_TESObject
 

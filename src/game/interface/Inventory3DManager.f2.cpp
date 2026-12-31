@@ -36,7 +36,6 @@ extern "C" const NiPoint2 NiPoint2_ZERO;
 extern "C" const float fInventory3DItemRotMouseSpeed_uValue_str;
 extern "C" float appTimer_fRealTimeDelta;
 extern "C" bool bInvertYValues_G_uValue_str;
-extern "C" const float real_bf800000;
 
 class InputEvent {
     unsigned char eventState[0x24];
@@ -94,7 +93,7 @@ void Inventory3DManager::HandleEvent(const MouseMoveEvent* apEvent)
         input.y *= scale;
         BSTSingletonSDMBase_pinstanceS_PlayerControls->ProcessLookInput(input, nullptr);
         if (bInvertYValues_G_uValue_str)
-            input.y *= real_bf800000;
+            input.y *= -1.0f;
         RotateModel(input);
         apEvent->MarkHandled();
     }

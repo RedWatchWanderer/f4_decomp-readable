@@ -4091,12 +4091,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuControls
 // @f4 0x142ace500  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MenuControls {
 extern float DEG_1_MenuControls;
-extern float real_41700000;
 extern float DEG_15_MenuControls;
 
 void init_DEG_15_MenuControls()
 {
-	DEG_15_MenuControls = real_41700000 * DEG_1_MenuControls;
+	DEG_15_MenuControls = 15.0f * DEG_1_MenuControls;
 }
 }   // namespace ns_init_DEG_15_MenuControls
 

@@ -457,9 +457,6 @@ extern const float fLockMaxAngle_uValue_str;
 extern unsigned int LockpickingMenu_uiPickDamageRumbleID_S;
 extern unsigned int LockpickingMenu_uiRotateLockRumbleID_S;
 // The angles at which the cylinder squeaks, and the rumble while turning.
-extern const float real_41f00000;
-extern const float real_42700000;
-extern const float real_3dcccccd;
 
 // src: PC_PDB_2019 0x14129e830
 void LockpickingMenu::RotateLock(float afAngleDelta)
@@ -493,15 +490,15 @@ void LockpickingMenu::RotateLock(float afAngleDelta)
             RotateLockpickModel(fPickAngle);
         }
 
-        if ((fLockAngle < real_41f00000 && fOldAngle >= real_41f00000) || (fLockAngle > real_41f00000 && fOldAngle <= real_41f00000))
+        if ((fLockAngle < 30.0f && fOldAngle >= 30.0f) || (fLockAngle > 30.0f && fOldAngle <= 30.0f))
             UIUtils::PlayMenuSound("UILockpickingCylinderSqueakA");
-        else if ((fLockAngle < real_42700000 && fOldAngle >= real_42700000) || (fLockAngle > real_42700000 && fOldAngle <= real_42700000))
+        else if ((fLockAngle < 60.0f && fOldAngle >= 60.0f) || (fLockAngle > 60.0f && fOldAngle <= 60.0f))
             UIUtils::PlayMenuSound("UILockpickingCylinderSqueakB");
 
         if (fLockAngle == 0.0f && fOldAngle > 0.0f)
             Rumble::ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
         else if (fLockAngle > 0.0f && (fOldAngle == 0.0f || fOldAngle == fLockMaxAngle_uValue_str))
-            Rumble::ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, real_3dcccccd);
+            Rumble::ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.1f);
 
         Scaleform::GFx::Value param(fLockAngle);
         menuObj.Invoke("UpdateLockAngle", 0, &param, 1);

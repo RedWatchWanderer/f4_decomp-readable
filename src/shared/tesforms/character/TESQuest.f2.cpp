@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/ReferenceHandle.h"
@@ -64,7 +65,6 @@ struct ReferenceComparisonContext {
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle& handle, NiPointer<TESObjectREFR>& reference);
 __declspec(noalias) float TESObjectREFR_GetDistanceFromReference(TESObjectREFR* reference, TESObjectREFR* origin, bool useCenter, bool ignoreHeight);
-extern const float real_7f7fffff;
 
 // src: reasoned name from comparing the results for two references
 int CompareReferenceDistances(const ReferenceComparisonContext& context,
@@ -74,7 +74,7 @@ int CompareReferenceDistances(const ReferenceComparisonContext& context,
     NiPointer<TESObjectREFR> spref1;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(firstHandle, spref1);
 
-    const float unavailable = real_7f7fffff;
+    const float unavailable = FLT_MAX;
     float firstDistance = spref1.pointer
         ? TESObjectREFR_GetDistanceFromReference(spref1.pointer, context.origin, false, false)
         : unavailable;

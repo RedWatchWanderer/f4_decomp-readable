@@ -62,7 +62,6 @@ void hkDisplaySerializeIStream::readQuadVector4(hkVector4f& v)
 // @f4 0x141a94ea0  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:38
 namespace ns_hkDisplaySerializeIStream_readTransform {
 // src: PC_PDB_2019 0x141a94ea0
-extern const float real_3f800000;
 class hkTransformf {
 public:
   hkRotationf m_rotation;
@@ -80,7 +79,7 @@ void hkDisplaySerializeIStream::readTransform(hkTransformf& t)
 {
   hkVector4f position;
   readArrayGeneric(&position, 4, 3);
-  ((float*)&position)[3] = real_3f800000;
+  ((float*)&position)[3] = 1.0f;
   hkQuaternionf orientation;
   readArrayGeneric(&orientation, 4, 4);
   _mm_store_ps((float*)&t.m_translation, _mm_load_ps((float*)&position));

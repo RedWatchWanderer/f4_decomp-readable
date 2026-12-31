@@ -25,7 +25,6 @@ void hkpBallAndSocketConstraintData::setMaximumLinearImpulse(float maxLinearImpu
 }
 
 // @f4 0x14192d5f0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:77
-extern float real_7f7fffee;
 
 struct ConstraintData {
     unsigned char pad00[0x68];  // +0x00 .. +0x67
@@ -40,7 +39,7 @@ struct RuntimeInfo {
 // src: PC_PDB_2019 0x14192d5f0
 void hkpBallAndSocketConstraintData_getRuntimeInfo(const ConstraintData* self, bool wantRuntime, RuntimeInfo* infoOut)
 {
-    if (wantRuntime || real_7f7fffee != self->m_sentinel) {
+    if (wantRuntime || 3.40282e+38f != self->m_sentinel) {
         infoOut->padding = 3;
         infoOut->size = 0x18;
     } else {

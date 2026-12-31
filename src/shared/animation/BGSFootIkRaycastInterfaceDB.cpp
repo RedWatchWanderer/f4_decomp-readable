@@ -746,12 +746,11 @@ hkbSpatialQueryInterface* BGSFootIkRaycastInterfaceDB::RequestImpl(const hkbChar
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
 // @f4 0x140807f00  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:521
-extern float real_3f800000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
 float BGSFootIkRaycastInterfaceDB_GetPhysicsToAnimConversionImpl()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x140808250  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:280

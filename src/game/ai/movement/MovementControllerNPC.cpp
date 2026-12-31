@@ -9568,12 +9568,11 @@ void InitializeIMovementPlannerDirectControlFixedString()
 // @f4 0x142aae8b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementControllerNPC {
 extern float DEG_1_MovementControllerNPC;
-extern float real_41700000;
 extern float DEG_15_MovementControllerNPC;
 
 void init_DEG_15_MovementControllerNPC()
 {
-	DEG_15_MovementControllerNPC = real_41700000 * DEG_1_MovementControllerNPC;
+	DEG_15_MovementControllerNPC = 15.0f * DEG_1_MovementControllerNPC;
 }
 }   // namespace ns_init_DEG_15_MovementControllerNPC
 

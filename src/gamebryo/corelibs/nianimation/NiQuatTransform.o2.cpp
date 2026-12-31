@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiQuatTransform in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -77,13 +78,12 @@ void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* kStream)
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern "C" float real_ff7fffff;
 extern "C" unsigned char NiQuatTransform_INVALID_ROTATE[];
 
 extern "C" void NiQuaternion_ctor(void* object, float first, float second, float third, float fourth);
 
 void init_NiQuatTransform_INVALID_ROTATE()
 {
-    float value = real_ff7fffff;
+    float value = -FLT_MAX;
     NiQuaternion_ctor(NiQuatTransform_INVALID_ROTATE, value, value, value, value);
 }

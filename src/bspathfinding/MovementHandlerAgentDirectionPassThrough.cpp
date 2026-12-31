@@ -583,12 +583,11 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentDirectionPassThrough(void*, M
 // @f4 0x142b3e540  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentDirectionPassThrough {
 extern float DEG_1_MovementHandlerAgentDirectionPassThrough;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentDirectionPassThrough;
 
 void init_DEG_15_MovementHandlerAgentDirectionPassThrough()
 {
-	DEG_15_MovementHandlerAgentDirectionPassThrough = real_41700000 * DEG_1_MovementHandlerAgentDirectionPassThrough;
+	DEG_15_MovementHandlerAgentDirectionPassThrough = 15.0f * DEG_1_MovementHandlerAgentDirectionPassThrough;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentDirectionPassThrough
 

@@ -248,12 +248,11 @@ void* RemoveCustomMapMarkerCommand_scalar_deleting_dtor(void* apArg1, int apArg2
 // @f4 0x142a76590  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_RemoveCustomMapMarkerCommand {
 extern float DEG_1_RemoveCustomMapMarkerCommand;
-extern float real_41700000;
 extern float DEG_15_RemoveCustomMapMarkerCommand;
 
 void init_DEG_15_RemoveCustomMapMarkerCommand()
 {
-	DEG_15_RemoveCustomMapMarkerCommand = real_41700000 * DEG_1_RemoveCustomMapMarkerCommand;
+	DEG_15_RemoveCustomMapMarkerCommand = 15.0f * DEG_1_RemoveCustomMapMarkerCommand;
 }
 }   // namespace ns_init_DEG_15_RemoveCustomMapMarkerCommand
 

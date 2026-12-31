@@ -435,7 +435,6 @@ struct UnkEventQueue;
 extern UnkFilter* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern UnkTimer* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern UnkEventQueue* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
-extern const float real_3d2aaaab;
 
 bool BGSStoryTeller_GetIsQuestStarted(UnkFilter* filter, UnkSlotEntry* entry);
 float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(BGSStoryManagerQuestNode* owner, UnkSlotEntry* entry);
@@ -455,13 +454,13 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int32_t auiQueryID, uint32_t auiIn
         return false;
     }
 
-    if (BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry) * real_3d2aaaab > 0.0f)
+    if (BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry) * 0.041666668f > 0.0f)
     {
         float startTime = ChildrenLastRunA_pBuffer[auiIndex];
         if (startTime != 0.0f)
         {
             UnkTimer* timer = BSTSingletonSDMBase_pinstanceS_Calendar;
-            float limit = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry) * real_3d2aaaab;
+            float limit = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(this, entry) * 0.041666668f;
             if (Calendar_GetDaysPassedExact(timer) - startTime < limit)
             {
                 UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;

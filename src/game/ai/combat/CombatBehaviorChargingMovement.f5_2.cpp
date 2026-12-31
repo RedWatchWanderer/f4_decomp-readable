@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_CombatBehaviorChargingMovement
+#include <float.h>
 #include "f4_common.h"
 #include "AITimeStamp.h"
 #include "Setting.h"
@@ -957,7 +958,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 // the degrees to radians scale and one degree in radians.
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 extern const float AITimer_fTimer;
-extern const float real_ff7fffff;
 extern const float DEG_TO_RAD_CombatBehaviorChargingMovement;
 extern const float DEG_1_CombatBehaviorChargingMovement;
 
@@ -976,7 +976,6 @@ extern SettingT<GameSettingCollection> fCombatChargingFlipThrowMaxDegrees;  // a
 extern SettingT<GameSettingCollection> fCombatAngleTolerance;  // a game setting
 extern SettingT<GameSettingCollection> fCombatChargingFlipThrowRechargeMinTime;  // a game setting
 extern SettingT<GameSettingCollection> fCombatChargingFlipThrowRechargeMaxTime;  // a game setting
-extern const float real_3f843958;
 
 // The animation event the flip's duration is read from.
 extern const BSFixedString FixedStrings_strHitFrame;
@@ -1005,7 +1004,7 @@ class CombatBehaviorEventSink
 class AITimer
 {
 public:
-    bool IsRunning() const { return real_ff7fffff < fTargetTime; }
+    bool IsRunning() const { return -FLT_MAX < fTargetTime; }
     bool IsFinished() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 
     void Start(float afTargetTime)
@@ -1364,7 +1363,7 @@ void CombatBehaviorFlipDynamicObject::Update()
                 CheckInProximityForFlip())
             {
                 if (ftime <= 0.0f)
-                    ftime = real_3f843958;
+                    ftime = 1.033f;
                 flipAnim.Execute();
                 fFlipTimer.Start(ftime);
                 GetContext()->AllowFlipDynamicObject.fTimeStamp =

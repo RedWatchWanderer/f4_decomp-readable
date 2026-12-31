@@ -2177,12 +2177,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureDia
 // @f4 0x142a58e20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureDialogueActivate {
 extern float DEG_1_BGSProcedureDialogueActivate;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureDialogueActivate;
 
 void init_DEG_15_BGSProcedureDialogueActivate()
 {
-	DEG_15_BGSProcedureDialogueActivate = real_41700000 * DEG_1_BGSProcedureDialogueActivate;
+	DEG_15_BGSProcedureDialogueActivate = 15.0f * DEG_1_BGSProcedureDialogueActivate;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureDialogueActivate
 

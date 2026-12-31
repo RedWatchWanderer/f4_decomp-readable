@@ -337,7 +337,6 @@ public:
 
 extern const unsigned char IMovementQueryPathingState_TypeString[];
 extern IMovementAvoidanceManager* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
-extern const float real_3f800000;
 extern const float real_40a00000;
 extern const float fAvoidNodeRadiusAddSC_uValue_str;
 extern const float fAvoidNodeCostSC_uValue_str;
@@ -413,7 +412,7 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(
     // Keep the default movement parameters alive while the request is updated.
     MovementAvoidancePriority pathPriority;
     BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spParameters(aspRequest->spDefaultParameters);
-    float fSpeed = spParameters ? spParameters->GetMaxSpeed() : real_3f800000;
+    float fSpeed = spParameters ? spParameters->GetMaxSpeed() : 1.0f;
     const IMovementState* pState = pMovementState;
     IMovementAvoidanceManager* pManager = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
     float fHeight = pState->GetMovementHeight();

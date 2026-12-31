@@ -1192,7 +1192,6 @@ public:
 };
 
 // Hours-to-seconds scale factor used when initializing per-quest reset intervals.
-extern float real_3d2aaaab;
 
 // src: PC_PDB_2019 0x1407f59a0
 void BGSStoryManagerQuestNode::InitItemImpl()
@@ -1254,7 +1253,7 @@ void BGSStoryManagerQuestNode::InitItemImpl()
     unsigned int uiChild = 0;
     if (uiChild < Children.QSize())
     {
-        const float fFactor = real_3d2aaaab;
+        const float fFactor = 0.041666668f;
         do
         {
             float ftime;

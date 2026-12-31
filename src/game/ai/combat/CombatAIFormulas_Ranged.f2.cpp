@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAIFormulas_Ranged in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -13,8 +14,6 @@
 // @f4 0x14123f570  game/ai/combat/CombatAIFormulas_Ranged.cpp:132
 namespace ns_CombatAIFormulas_CalcRangedModifiedOffensiveMult {
 // Tuning constants and bounds used by the ranged offensive multiplier.
-extern const float real_3f800000;
-extern const float real_7f7fffff;
 extern float fCombatRangedTargetCloseOffsensiveMult_uValue_str;
 extern float fCombatRangedTargetCloseDistanceMin_uValue_str;
 extern float fCombatRangedTargetCloseDistanceMax_uValue_str;
@@ -36,9 +35,9 @@ float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
         if (arActor->pCombatController != nullptr)
             effectiveMin = arActor->pCombatController->pCombatInventory->fEffectiveDistanceMin;
         else
-            effectiveMin = real_7f7fffff;
+            effectiveMin = FLT_MAX;
 
-        float fdistancePercent = CombatAIFormulas_Interpolate_2(effectiveMin, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, real_3f800000, 0.0f);
+        float fdistancePercent = CombatAIFormulas_Interpolate_2(effectiveMin, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, 1.0f, 0.0f);
         return CombatAIFormulas_Approach(fmodifiedOffensiveMult, fCombatRangedTargetCloseOffsensiveMult_uValue_str, fdistancePercent);
     }
     return fmodifiedOffensiveMult;
@@ -55,7 +54,6 @@ namespace BSRandom {
 float LerpByFactor(float, float, float);
 
 extern float fCombatRangedBowAttackHoldTimeMinDistance_uValue_str;
-extern float real_3f800000;
 extern float fCombatRangedBowAttackHoldTimeMin_uValue_str;
 extern float fCombatRangedBowAttackHoldTimeMax_uValue_str;
 extern float fCombatRangedBowAttackHoldTimeAbsoluteMin_uValue_str;
@@ -71,7 +69,7 @@ float CombatAIFormulas::CalcRangedBowAttackHoldTime(Actor* apActor, Actor* apTar
     threshold = threshold * threshold;
     float val = modifiedMult;
     if (distSq < threshold) {
-        val = real_3f800000;
+        val = 1.0f;
     }
     float ftime = LerpByFactor(val, fCombatRangedBowAttackHoldTimeMax_uValue_str, fCombatRangedBowAttackHoldTimeMin_uValue_str);
     return BSRandom::Float(fCombatRangedBowAttackHoldTimeAbsoluteMin_uValue_str, ftime);

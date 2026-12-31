@@ -184,8 +184,6 @@ bool ComputeTimeAndDistanceToStop(float speed, float deceleration, float& time, 
 
 // src: reasoned from the interface lookup and obstacle refresh thresholds
 extern const BSFixedString IMovementQueryPathFollowing_TypeString;
-extern const float real_40a00000;
-extern const float real_3e800000;
 extern const float fNavmeshBoundsMinTimeOfImpactSC_uValue_str;
 
 // src: PC_PDB_2019 0x142549480
@@ -239,7 +237,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
 
         float ftimeToStop = 0.0f;
         float fdistanceToStop = 0.0f;
-        if (fdeceleration >= real_40a00000)
+        if (fdeceleration >= 5.0f)
             MovementUtils::ComputeTimeAndDistanceToStop(fdesiredSpeed, fdeceleration, ftimeToStop,
                                                        fdistanceToStop);
 
@@ -250,7 +248,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
         case kHaveObstacles: {
             const NiPoint3 movementSinceRequest = spPendingObstacles->origin.position - currentLoc.position;
             if (fdesiredSpeed > 0.0f &&
-                (movementSinceRequest.SqrLength() > fdistanceToStop * fdistanceToStop * real_3e800000 ||
+                (movementSinceRequest.SqrLength() > fdistanceToStop * fdistanceToStop * 0.25f ||
                  !(fdistanceToStop / fdesiredSpeed >= fTimeSinceLastRequest)))
                 RequestObstacleSet(currentLoc, fdistanceToStop);
             break;

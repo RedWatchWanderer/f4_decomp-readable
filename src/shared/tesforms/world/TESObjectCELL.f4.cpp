@@ -4,6 +4,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -1263,7 +1264,6 @@ extern bool TES_bCollisionDisable;
 extern ShadowSceneNode* BSShaderManager_St;
 extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern float BSFadeNode_fFadeInTime;
-extern const float real_447a0000;
 extern uint64_t appTimer_uiLastTime;
 extern uint32_t uDistantObjectExtraHideDelayMS_uValue_str;
 extern GameSettingsFlags* pPlayer_2;
@@ -1364,7 +1364,7 @@ void TESObjectCELL::AttachToWorld(NiNode* apRoot)
     CellAttachDetachEventSource::NotifyCellAttachDetach(attached);
     if (!IsInterior() && pLoadedData) {
         if (pLoadedData->iGrassState == 0) {
-            pLoadedData->uiGrassTime = static_cast<uint64_t>(real_447a0000 * BSFadeNode_fFadeInTime) + appTimer_uiLastTime + uDistantObjectExtraHideDelayMS_uValue_str;
+            pLoadedData->uiGrassTime = static_cast<uint64_t>(1000.0f * BSFadeNode_fFadeInTime) + appTimer_uiLastTime + uDistantObjectExtraHideDelayMS_uValue_str;
         } else {
             pLoadedData->uiGrassTime = static_cast<uint64_t>(-1);
         }
@@ -11007,7 +11007,6 @@ extern void BSVisit_TraverseScenegraphAVObjects_lambda_c8770e55(NiAVObject *root
 extern TESObjectLAND *TESObjectCELL_GetLand(TESObjectCELL *self);
 extern void *BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(void *self);
 extern bool BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(void *self, unsigned const &arKey, CollectedObjectData *const &arValue);
-extern const float real_7f7fffff;
 extern unsigned NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
@@ -11126,7 +11125,7 @@ int lambda_40eac6fc85b88dcc6c01940b4d9ba373::operator()(TESObjectREFR *apRef) co
       }
     }
     if (BGSMaterialSwap *pmatSwap = ExtraDataList_GetMaterialSwap(apRef->extra)) {
-      BGSModelMaterialSwap_Apply(spref3D.ptr, pmatSwap, real_7f7fffff, real_7f7fffff, 0);
+      BGSModelMaterialSwap_Apply(spref3D.ptr, pmatSwap, FLT_MAX, FLT_MAX, 0);
       if (BSExtraData *e = TESObjectREFR_GetExtraData(apRef, 0x9a))
         BSShaderUtil_SetEditorAlphaTestRef(spref3D.ptr, e->value);
     }

@@ -346,7 +346,7 @@ struct CombatBehaviorThread {
   CombatBehaviorController *pController;
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
-extern const float CombatPath_DEFAULT_RADIUS, real_bf800000;
+extern const float CombatPath_DEFAULT_RADIUS;
 extern float DEG_180_CombatBehaviorRangedGun, fCombatRangedGunReloadBehindCoverShuffleChance_uValue_str;
 
 template <class T> class CombatFlagsT {
@@ -493,7 +493,7 @@ void CombatBehaviorGunReloadBehindCover::Update() {
     float fspeed =
         CombatPath::CalculateSpeed(attacker, CombatPath::ShuffleSpeed,
                                    side > 0.0f ? CombatPath::PositiveSide : CombatPath::NegativeSide);
-    if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(StartLocation, fspeed, real_bf800000,
+    if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(StartLocation, fspeed, -1.0f,
                                                                          5)) {
       const NiPoint3 &start = StartLocation;
       NiPoint3 displacement;

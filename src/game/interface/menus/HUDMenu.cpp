@@ -176,14 +176,13 @@ struct Float3 {
 extern uint8_t iHUDColorR_uValue_str;
 extern uint8_t iHUDColorG_uValue_str;
 extern uint8_t iHUDColorB_uValue_str;
-extern float real_3b808081;
 
 // HUDMenuUtils_GetPlayerSetColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetPlayerSetColor() {
     Float3 result;
-    result.x = iHUDColorR_uValue_str * real_3b808081;
-    result.y = iHUDColorG_uValue_str * real_3b808081;
-    result.z = iHUDColorB_uValue_str * real_3b808081;
+    result.x = iHUDColorR_uValue_str * 0.003921569f;
+    result.y = iHUDColorG_uValue_str * 0.003921569f;
+    result.z = iHUDColorB_uValue_str * 0.003921569f;
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetPlayerSetColor
@@ -241,8 +240,6 @@ namespace PowerArmor
 
 extern unsigned char Main_bGameDataLoaded;
 extern void* pPlayer_2;
-extern const float real_437f0000;
-extern const float real_3b808081;
 extern const float fPAEffectColorR_uValue_str;
 extern const float fPAEffectColorG_uValue_str;
 extern const float fPAEffectColorB_uValue_str;
@@ -264,17 +261,17 @@ NiColor HUDMenuUtils::GetGameplayHUDColor()
         Actor* pActor = (Actor*)pPlayer_2;
         if (pActor && PowerArmor::QActorInPowerArmor(*pActor))
         {
-            float fScale = real_437f0000;
-            kColor = NiColor((float)(unsigned char)(__int64)(fPAEffectColorR_uValue_str * fScale) * real_3b808081,
-                             (float)(unsigned char)(__int64)(fPAEffectColorG_uValue_str * fScale) * real_3b808081,
-                             (float)(unsigned char)(__int64)(fPAEffectColorB_uValue_str * fScale) * real_3b808081);
+            float fScale = 255.0f;
+            kColor = NiColor((float)(unsigned char)(__int64)(fPAEffectColorR_uValue_str * fScale) * 0.003921569f,
+                             (float)(unsigned char)(__int64)(fPAEffectColorG_uValue_str * fScale) * 0.003921569f,
+                             (float)(unsigned char)(__int64)(fPAEffectColorB_uValue_str * fScale) * 0.003921569f);
             return kColor;
         }
     }
 
-    kColor = NiColor((float)iHUDColorR_uValue_str * real_3b808081,
-                     (float)iHUDColorG_uValue_str * real_3b808081,
-                     (float)iHUDColorB_uValue_str * real_3b808081);
+    kColor = NiColor((float)iHUDColorR_uValue_str * 0.003921569f,
+                     (float)iHUDColorG_uValue_str * 0.003921569f,
+                     (float)iHUDColorB_uValue_str * 0.003921569f);
     return kColor;
 }
 }   // namespace ns_HUDMenuUtils_GetGameplayHUDColor
@@ -290,14 +287,13 @@ struct Float3 {
 extern uint8_t iHUDColorWarningR_uValue_str;
 extern uint8_t iHUDColorWarningG_uValue_str;
 extern uint8_t iHUDColorWarningB_uValue_str;
-extern float real_3b808081;
 
 // HUDMenuUtils_GetHUDWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDWarningColor() {
     Float3 result;
-    result.x = iHUDColorWarningR_uValue_str * real_3b808081;
-    result.y = iHUDColorWarningG_uValue_str * real_3b808081;
-    result.z = iHUDColorWarningB_uValue_str * real_3b808081;
+    result.x = iHUDColorWarningR_uValue_str * 0.003921569f;
+    result.y = iHUDColorWarningG_uValue_str * 0.003921569f;
+    result.z = iHUDColorWarningB_uValue_str * 0.003921569f;
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDWarningColor
@@ -313,14 +309,13 @@ struct Float3 {
 extern uint8_t iHUDColorAltWarningR_uValue_str;
 extern uint8_t iHUDColorAltWarningG_uValue_str;
 extern uint8_t iHUDColorAltWarningB_uValue_str;
-extern float real_3b808081;
 
 // HUDMenuUtils_GetHUDAltWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDAltWarningColor() {
     Float3 result;
-    result.x = iHUDColorAltWarningR_uValue_str * real_3b808081;
-    result.y = iHUDColorAltWarningG_uValue_str * real_3b808081;
-    result.z = iHUDColorAltWarningB_uValue_str * real_3b808081;
+    result.x = iHUDColorAltWarningR_uValue_str * 0.003921569f;
+    result.y = iHUDColorAltWarningG_uValue_str * 0.003921569f;
+    result.z = iHUDColorAltWarningB_uValue_str * 0.003921569f;
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDAltWarningColor
@@ -2315,7 +2310,6 @@ public:
 };
 
 extern unsigned __int64 appTimer_uiLastTime;
-extern const float real_3a83126f;
 
 class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder
 {
@@ -2336,7 +2330,7 @@ void PowerArmorGeometry::Update(float aDeltaTime)
     if (spPADashDials)
     {
         UpdateAnimationGraphManager(aDeltaTime);
-        NiUpdateData updateData((float)appTimer_uiLastTime * real_3a83126f);
+        NiUpdateData updateData((float)appTimer_uiLastTime * 0.001f);
         spPADashDials->Update(updateData);
         UpdateHUDRain();
     }
@@ -14754,12 +14748,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 // @f4 0x142ac8d50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDMenu {
 extern float DEG_1_HUDMenu;
-extern float real_41700000;
 extern float DEG_15_HUDMenu;
 
 void init_DEG_15_HUDMenu()
 {
-	DEG_15_HUDMenu = real_41700000 * DEG_1_HUDMenu;
+	DEG_15_HUDMenu = 15.0f * DEG_1_HUDMenu;
 }
 }   // namespace ns_init_DEG_15_HUDMenu
 

@@ -12,19 +12,16 @@
 #include "NiPoint3A.h"
 
 // @f4 0x1424e9ac0  bspathfinding/MovementUtils.cpp:56
-extern float real_40490fdb;     // upper bound of the principal range
-extern float real_c0490fdb;     // lower bound
-extern float real_40c90fdb;     // full period
 
 // Wraps angle into the principal range, then divides by duration; 0 when duration <= 0.
 float MovementUtils_ComputeRotationFromDelta_2(float angle, float duration)
 {
     if (duration > 0.0f)
     {
-        if (angle > real_40490fdb)
-            angle = fmodf(angle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-        else if (!(angle >= real_c0490fdb))
-            angle = fmodf(angle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+        if (angle > 3.1415927f)
+            angle = fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
+        else if (!(angle >= -3.1415927f))
+            angle = fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
         return angle / duration;
     }
     return 0.0f;
@@ -81,13 +78,12 @@ void MovementUtils_ComputeCurrentSpeedForNormalizedDirection(void* arSpeedVector
 }
 
 // @f4 0x1424ea5a0  bspathfinding/MovementUtils.cpp:338
-extern const float real_40a00000;  // a float threshold
 
 // Answers whether both values of the first pair (+0x4, +0x8) or both values of the second pair (+0x14, +0x18) reach
 // the threshold real_40a00000.
 bool MovementUtils_CanStrafe(const float* arCurrentMaxSpeeds)
 {
-    float limit = real_40a00000;
+    float limit = 5.0f;
     return (!(limit > arCurrentMaxSpeeds[1]) && !(limit > arCurrentMaxSpeeds[2])) || (!(limit > arCurrentMaxSpeeds[5]) && !(limit > arCurrentMaxSpeeds[6]));
 }
 
@@ -137,12 +133,10 @@ float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeeds
 
 // @f4 0x1424eb280  bspathfinding/MovementUtils.cpp:651
 namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed {
-extern float real_3f800000;
-extern float real_40000000;
 
 void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpeedC, uint64_t arCurrentMaxSpeedsC, uint64_t arOutMaxRotationSpeed)
 {
-    const float value1 = real_3f800000;
+    const float value1 = 1.0f;
     if (!(afNormalizedSpeedC > value1)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x44);
         *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed) = value2;
@@ -152,7 +146,7 @@ void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpee
         *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x8) = value6;
         return;
     }
-    const float value2 = real_40000000;
+    const float value2 = 2.0f;
     if (!(afNormalizedSpeedC > value2)) {
         const float value3 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x44);
         const float value4 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x48);
@@ -197,15 +191,13 @@ bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRati
 
 // @f4 0x1424ec270  bspathfinding/MovementUtils.cpp:1084
 namespace ns_MovementUtils_CalcTimeDeltaAdjustedGain {
-extern const float real_3f800000;  // the upper limit
-extern const float real_41f00000;  // a scale factor
 
 // Returns the product of the two values and the scale real_41f00000, clamped to [0, real_3f800000].
 float MovementUtils_CalcTimeDeltaAdjustedGain(float afGain, float afTimeStep)
 {
-    float fadjustedGain = afGain * afTimeStep * real_41f00000;
-    if (fadjustedGain > real_3f800000) {
-        return real_3f800000;
+    float fadjustedGain = afGain * afTimeStep * 30.0f;
+    if (fadjustedGain > 1.0f) {
+        return 1.0f;
     }
     if (fadjustedGain >= 0.0f) {
         return fadjustedGain;
@@ -293,12 +285,11 @@ void MovementVector::SetDirectionAndSpeed(const NiPoint3& arDirection, float afS
 // @f4 0x142b397a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementUtils {
 extern float DEG_1_MovementUtils;
-extern float real_41700000;
 extern float DEG_15_MovementUtils;
 
 void init_DEG_15_MovementUtils()
 {
-	DEG_15_MovementUtils = real_41700000 * DEG_1_MovementUtils;
+	DEG_15_MovementUtils = 15.0f * DEG_1_MovementUtils;
 }
 }   // namespace ns_init_DEG_15_MovementUtils
 

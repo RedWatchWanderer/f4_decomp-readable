@@ -136,7 +136,6 @@ public:
 };
 extern PlayerCharacter* pPlayer_2;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
-extern const float real_bf800000;
 extern class TESPackage * AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern bool PlayerCharacter_IsPlayerFollower(PlayerCharacter *self, class Actor * apActor);
 extern int PlayerCharacter_GetNumberOfFollowers(PlayerCharacter *self);
@@ -185,7 +184,7 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
         TESPackage_SetNeverRun(pPack, target, true);
     } else {
         if (pPack->pPackLoc && PackageLocation_GetLocType(pPack->pPackLoc) < 2 &&
-            pPack->IsActorAtLocation(apActor, false, real_bf800000, false)) {
+            pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
             if (abInterateIndex) AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
             if (TESPackage_GetIsCreated(pPack)) {
                 AIProcess_ClearCurrentPackage(this, *apActor);

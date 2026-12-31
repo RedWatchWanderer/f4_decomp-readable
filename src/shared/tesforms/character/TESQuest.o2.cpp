@@ -11162,12 +11162,11 @@ void init_ConditionCacheA()
 // @f4 0x1429d7190  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESQuest {
 extern float DEG_1_TESQuest;
-extern float real_41700000;
 extern float DEG_15_TESQuest;
 
 void init_DEG_15_TESQuest()
 {
-	DEG_15_TESQuest = real_41700000 * DEG_1_TESQuest;
+	DEG_15_TESQuest = 15.0f * DEG_1_TESQuest;
 }
 }   // namespace ns_init_DEG_15_TESQuest
 

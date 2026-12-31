@@ -41,7 +41,6 @@ typedef hkHandle<hkUint16, 0xffff, hknpMotionPropertiesIdDiscriminant> hknpMotio
 
 
 
-extern const float real_3f8147ae; // src: Rounding factor for approximate speeds.
 
 class hknpMotionUtil
 {
@@ -79,7 +78,7 @@ void hknpMotionUtil::calcSweepExpansion(const hknpBody* __restrict body, const h
     angularSpeed.zeroIfTrue(noAngularSpeed);
     cageLen = cageLen.sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
 
-    const float roundUpFactor = real_3f8147ae;
+    const float roundUpFactor = 1.01f;
     hkSimdFloat32 roundUp;
     roundUp.setFromFloat(roundUpFactor);
 

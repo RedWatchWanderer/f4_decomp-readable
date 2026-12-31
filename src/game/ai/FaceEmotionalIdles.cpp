@@ -254,7 +254,6 @@ namespace FaceEmotionalIdles
         void MemoryManager_AutoScrapBuffer_dtor(MemoryManager::AutoScrapBuffer* buffer);
         extern InternalData pInternalDataA[];
         extern StateTable state_2;
-        extern const float real_42700000;
         extern void (*pEnterStatesA_3)(unsigned int actionID, void* parameters, InternalData* instance);
     }
 
@@ -270,7 +269,7 @@ namespace FaceEmotionalIdles
             unsigned int state = 0;
             if (state < state_2.stateCount)
             {
-                const float immediateRate = real_42700000;
+                const float immediateRate = 60.0f;
                 do
                 {
                     if (state_2.stateNames[state].pData == arFromState.pData)
@@ -718,7 +717,6 @@ extern "C" void StartDialogueState(uint32_t auiState, uint32_t* apSourceTransiti
 }   // namespace ns_StartDialogueState
 
 // @f4 0x1409c1d90  game/ai/FaceEmotionalIdles.cpp:259
-extern "C" float real_3f800000;
 
 struct StartMaintainThenBlendState_Struct {
     uint32_t unk00;
@@ -737,7 +735,7 @@ extern "C" void StartMaintainThenBlendState(uint32_t auiState, uint32_t* apSourc
     arData->unk10 = apSourceTransitionData[0];
     float blendTime = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(apSourceTransitionData) + 4);
     if (blendTime >= 0.0f) {
-        arData->unk14 = real_3f800000 / blendTime;
+        arData->unk14 = 1.0f / blendTime;
     } else {
         arData->unk14 = 60.0f;
     }

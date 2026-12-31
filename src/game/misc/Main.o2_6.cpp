@@ -15,7 +15,6 @@ namespace ns_PreloadCellAtLocation {
 
 extern uint32_t iPreloadPlayerFlyMountPathCellsMax_uValue_str;   // most cells to preload
 extern int32_t iPreloadPlayerFlyMountPathCellsGridSize_uValue_str;    // preload grid width
-extern float real_3f800000;      // 1.0f
 
 // BSTArrayBase::AddUninitialized (0x141b10d80), called by its address because the shared header does not declare it
 // as non-throwing. The array base is passed as the first argument.
@@ -82,7 +81,7 @@ typedef BSTPoint2<int32_t> CellCoord;
 static __forceinline float Floor(float afValue)
 {
     float fWhole = static_cast<float>(static_cast<int32_t>(afValue));
-    return afValue - fWhole >= 0.0f ? fWhole : fWhole - real_3f800000;
+    return afValue - fWhole >= 0.0f ? fWhole : fWhole - 1.0f;
 }
 
 namespace {

@@ -1353,12 +1353,11 @@ void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectList
 // @f4 0x142ac7e80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DialogueMenu {
 extern float DEG_1_DialogueMenu;
-extern float real_41700000;
 extern float DEG_15_DialogueMenu;
 
 void init_DEG_15_DialogueMenu()
 {
-	DEG_15_DialogueMenu = real_41700000 * DEG_1_DialogueMenu;
+	DEG_15_DialogueMenu = 15.0f * DEG_1_DialogueMenu;
 }
 }   // namespace ns_init_DEG_15_DialogueMenu
 

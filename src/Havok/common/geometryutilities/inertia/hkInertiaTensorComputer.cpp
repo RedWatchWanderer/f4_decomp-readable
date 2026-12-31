@@ -660,7 +660,6 @@ struct InternalInertiaTensorComputer
 
 
 extern __declspec(align(16)) const float g_vectorfConstants_18_m128_f32_0[4];
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x141766dc0
 hkResult hkInertiaTensorComputer::computeApproximateConvexHullMassProperties(
@@ -678,7 +677,7 @@ hkResult hkInertiaTensorComputer::computeApproximateConvexHullMassProperties(
     paddedHalfExtents.m_quad = _mm_add_ps(_mm_mul_ps(scale, paddedHalfExtents.m_quad), offset);
 
     hkResult status = hkInertiaTensorComputer::computeBoxVolumeMassProperties(
-        paddedHalfExtents, real_3f800000, result);
+        paddedHalfExtents, 1.0f, result);
     result.m_mass = 1.0f;
     result.m_centerOfMass = aabbCenter;
     return status;

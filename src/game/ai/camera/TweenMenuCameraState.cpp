@@ -225,10 +225,9 @@ void init_DEG_1_TweenMenuCameraState()
 
 // @f4 0x142ac5f80  bscore/bscoremath.h:49
 extern float DEG_1_TweenMenuCameraState;
-extern float real_42340000;
 extern float DEG_45_TweenMenuCameraState;
 
 void init_DEG_45_TweenMenuCameraState()
 {
-	DEG_45_TweenMenuCameraState = real_42340000 * DEG_1_TweenMenuCameraState;
+	DEG_45_TweenMenuCameraState = 45.0f * DEG_1_TweenMenuCameraState;
 }

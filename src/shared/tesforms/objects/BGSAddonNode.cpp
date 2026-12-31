@@ -620,7 +620,6 @@ LocalBSAudioManager* BSAudioManager_QInstance();
 // BSAudioManager::GetListenerDistanceSq
 float BSAudioManager_GetListenerDistanceSq(const LocalBSAudioManager* self, const NiPoint3& point);
 
-extern float real_3f800000;
 
 struct AddonRef;
 
@@ -669,7 +668,7 @@ int BGSAddonNode_lambda_a2bb76b9_operator_call(Lambda* self, void* __formal, Add
     float distSq = BSAudioManager_GetListenerDistanceSq(BSAudioManager_QInstance(), ref->position);
     AddonNode* node = arEntry;
     float ratio = distSq / node->fRadius;
-    if (!(ratio > real_3f800000)) {
+    if (!(ratio > 1.0f)) {
         NearArray* arr = self->pNear;
         NearItem sentry;
         sentry.pNode = node;

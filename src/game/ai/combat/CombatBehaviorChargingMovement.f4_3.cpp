@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -382,7 +383,6 @@ class Pathing : public BSPathing
 };
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;   // Pathing::pinstanceS (BSTSingletonSDM<Pathing>)
-extern float real_7f7fffff;      // the tunnel cost limit
 extern float fCombatPathingTunnelHavokSearchDistance_uValue_str;      // the tunnel search radius
 
 inline bool CheckTraversal(const CombatPathingRequest& arRequest, unsigned char aucFlags)
@@ -415,7 +415,7 @@ public:
 template <class P>
 bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray)
 {
-    if (!bTunneled && fTunnelCost < real_7f7fffff && apNode->NodeData.pNavmesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
+    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavmesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
     {
         CombatPathingRequest* pRequest = this->pSearch->spRequest;
         if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))
@@ -837,7 +837,6 @@ class Pathing : public BSPathing
 };
 
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;   // Pathing::pinstanceS (BSTSingletonSDM<Pathing>)
-extern float real_7f7fffff;      // the tunnel cost limit
 extern float fCombatPathingTunnelHavokSearchDistance_uValue_str;      // the tunnel search radius
 
 inline bool CheckTraversal(const CombatPathingRequest& arRequest, unsigned char aucFlags)
@@ -870,7 +869,7 @@ public:
 template <class P>
 bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray)
 {
-    if (!bTunneled && fTunnelCost < real_7f7fffff && apNode->NodeData.pNavmesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
+    if (!bTunneled && fTunnelCost < FLT_MAX && apNode->NodeData.pNavmesh->Triangles[apNode->NodeData.usTriangle].IsTunnelable())
     {
         CombatPathingRequest* pRequest = this->pSearch->spRequest;
         if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))

@@ -1390,12 +1390,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect()
 // @f4 0x142a99480  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ValueModifierEffect {
 extern float DEG_1_ValueModifierEffect;
-extern float real_41700000;
 extern float DEG_15_ValueModifierEffect;
 
 void init_DEG_15_ValueModifierEffect()
 {
-	DEG_15_ValueModifierEffect = real_41700000 * DEG_1_ValueModifierEffect;
+	DEG_15_ValueModifierEffect = 15.0f * DEG_1_ValueModifierEffect;
 }
 }   // namespace ns_init_DEG_15_ValueModifierEffect
 

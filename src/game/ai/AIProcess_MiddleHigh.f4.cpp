@@ -6100,7 +6100,6 @@ private:
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern "C" const uint32_t iMaxSummonedCreatures_uValue_str;
-extern "C" const float real_3f000000;
 
 class MiddleHighProcessData {
 public:
@@ -6131,7 +6130,7 @@ void AIProcess::AddCommandedActor(CommandedActorData& arCommandedActorData, Acto
         BGSObjectInstance spellInstance(arCommandedActorData.effect ? arCommandedActorData.effect->magicItem : nullptr, nullptr);
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModMaxCommandedActors, apProcessOwner, &spellInstance, &fmaxCommandedCreatures);
         const int whole = static_cast<int>(fmaxCommandedCreatures);
-        const float roundedMaximum = static_cast<float>(whole + (fmaxCommandedCreatures - static_cast<float>(whole) >= real_3f000000));
+        const float roundedMaximum = static_cast<float>(whole + (fmaxCommandedCreatures - static_cast<float>(whole) >= 0.5f));
         int excess = middleHigh->commandedActors.size - static_cast<int>(roundedMaximum) + 1;
         if (excess > 0) {
             CommandedActorData* weakest = searchFunctor.weakest;
@@ -6465,7 +6464,6 @@ extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern PlayerCharacter* pPlayer_2;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float appTimer_fDelta;
-extern "C" const float real_bf800000;
 extern const PROCEDURE* const Procedure_Action[];
 extern SettingT<GameSettingCollection> fAIEscortWaitDistanceInterior;
 extern SettingT<GameSettingCollection> fAIEscortWaitDistanceExterior;
@@ -6742,7 +6740,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor)
             }
             const unsigned char packageType = pPack->packageType;
             if (packageType == TESPackage::kEatPackage || packageType == TESPackage::kSleepPackage ||
-                (packageType == TESPackage::kTravelPackage && !pPack->IsActorAtLocation(apActor, false, real_bf800000, false))) {
+                (packageType == TESPackage::kTravelPackage && !pPack->IsActorAtLocation(apActor, false, -1.0f, false))) {
                 AddToProcedureIndexRunning(apActor, -1);
                 return;
             }

@@ -89,12 +89,11 @@ void init_DEG_15_NiAnimationPCH()
 
 // @f4 0x142af0e20  bscore/bscoremath.h:56
 extern float DEG_1_NiAnimationPCH;
-extern float real_43340000;
 extern float DEG_180_NiAnimationPCH;
 // Scales the global value by the factor and stores the result.
 void init_DEG_180_NiAnimationPCH()
 {
-    DEG_180_NiAnimationPCH = real_43340000 * DEG_1_NiAnimationPCH;
+    DEG_180_NiAnimationPCH = 180.0f * DEG_1_NiAnimationPCH;
 }
 
 // @f4 0x142af0e40  bscore/bscoremath.h:44

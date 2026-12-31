@@ -712,7 +712,6 @@ extern uint8_t HUDMenuUtils_bHaveCameraData;
 extern BSSpinLock HUDMenuUtils_slHUDCameraLock;
 extern uint8_t HUDMenuUtils_CameraWorldToCam;
 extern uint8_t HUDMenuUtils_CameraPort;
-extern float real_3727c5ac;
 
 void NiCamera_WorldPtToScreenPt3_NiRect(void* arg1, void* arg2, void* arg3, float* arg4, float* arg5, float* arg6, float arg7);
 
@@ -721,7 +720,7 @@ void HUDMenuUtils_WorldPtToScreenPt3(void* arWorldPt, float* arScreenPt)
     if (HUDMenuUtils_bHaveCameraData)
     {
         HUDMenuUtils_slHUDCameraLock.Lock(nullptr);
-        NiCamera_WorldPtToScreenPt3_NiRect(&HUDMenuUtils_CameraWorldToCam, &HUDMenuUtils_CameraPort, arWorldPt, arScreenPt, arScreenPt + 1, arScreenPt + 2, real_3727c5ac);
+        NiCamera_WorldPtToScreenPt3_NiRect(&HUDMenuUtils_CameraWorldToCam, &HUDMenuUtils_CameraPort, arWorldPt, arScreenPt, arScreenPt + 1, arScreenPt + 2, 0.00001f);
         HUDMenuUtils_slHUDCameraLock.Unlock();
     }
 }

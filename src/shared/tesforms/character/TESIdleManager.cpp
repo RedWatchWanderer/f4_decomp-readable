@@ -3885,12 +3885,11 @@ void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, Creat
 // @f4 0x1429d5ca0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESIdleManager {
 extern float DEG_1_TESIdleManager;
-extern float real_41700000;
 extern float DEG_15_TESIdleManager;
 
 void init_DEG_15_TESIdleManager()
 {
-	DEG_15_TESIdleManager = real_41700000 * DEG_1_TESIdleManager;
+	DEG_15_TESIdleManager = 15.0f * DEG_1_TESIdleManager;
 }
 }   // namespace ns_init_DEG_15_TESIdleManager
 

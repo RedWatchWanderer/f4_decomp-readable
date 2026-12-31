@@ -29,7 +29,6 @@ bool NiPosKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
 
 // @f4 0x141c2e6f0  gamebryo/corelibs/nianimation/NiPosKey.cpp:44
 namespace ns_NiPosKey_GenInterp {
-extern float real_ff7fffff;
 
 class NiPoint3 {
 public:
@@ -63,7 +62,7 @@ NiPoint3 NiPosKey::GenInterp(float fTime, NiPosKey* pkKeys,
     NiAnimationKey::KeyType eType, unsigned int uiNumKeys,
     unsigned int& uiLastIdx, unsigned char ucSize)
 {
-    if (uiNumKeys == 1 || fTime == real_ff7fffff)
+    if (uiNumKeys == 1 || fTime == -FLT_MAX)
         return pkKeys->m_Pos;
 
     unsigned int uiLastIdxCopy = uiLastIdx;

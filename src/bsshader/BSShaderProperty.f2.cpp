@@ -4,12 +4,11 @@
 #include "types/BSShaderProperty.h"
 
 // @f4 0x1427bc430  bsshader/BSShaderProperty.cpp:434
-extern float real_3f800000;
 
 float BSShaderProperty_SetAlpha(BSShaderProperty* self, float afAlpha)
 {
     const float value1 = self->fAlpha;
-    const float value51 = real_3f800000;
+    const float value51 = 1.0f;
     if (value1 < value51) {
         if (!(afAlpha < value51)) {
             self->iLastRenderPassState = 0x7fffffff;

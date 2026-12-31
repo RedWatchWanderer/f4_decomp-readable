@@ -11567,12 +11567,11 @@ void init_CombatCanTunnelBlackboardFlag()
 // @f4 0x142a71de0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatController {
 extern float DEG_1_CombatController;
-extern float real_41700000;
 extern float DEG_15_CombatController;
 
 void init_DEG_15_CombatController()
 {
-	DEG_15_CombatController = real_41700000 * DEG_1_CombatController;
+	DEG_15_CombatController = 15.0f * DEG_1_CombatController;
 }
 }   // namespace ns_init_DEG_15_CombatController
 
@@ -11590,12 +11589,11 @@ void init_DEG_1_CombatController()
 // @f4 0x142a71e20  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatController {
 extern float DEG_1_CombatController;
-extern float real_43b40000;
 extern float DEG_360_CombatController;
 
 void init_DEG_360_CombatController()
 {
-	DEG_360_CombatController = real_43b40000 * DEG_1_CombatController;
+	DEG_360_CombatController = 360.0f * DEG_1_CombatController;
 }
 }   // namespace ns_init_DEG_360_CombatController
 

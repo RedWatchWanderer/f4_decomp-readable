@@ -1565,13 +1565,12 @@ void InitializeBSThreadFixedString()
 
 // @f4 0x142af8630  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSHavok {
-extern float real_3f800000;
 extern float fHk2BSScaleSC_BSHavok;
 extern float fBS2HkScaleSC_BSHavok;
 
 void init_bhkConvert_fBS2HkScaleSC_BSHavok()
 {
-    fBS2HkScaleSC_BSHavok = real_3f800000 / fHk2BSScaleSC_BSHavok;
+    fBS2HkScaleSC_BSHavok = 1.0f / fHk2BSScaleSC_BSHavok;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSHavok
 

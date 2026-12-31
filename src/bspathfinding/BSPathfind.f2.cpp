@@ -155,7 +155,6 @@ struct FindTriangleForLocationWaterFilter : FindTriangleForLocationTraversableFi
     bool bCanFloat;
 };
 
-extern float real_42800000;
 
 // src: PC_PDB_2019 0x14248c730
 bool FindTriangleForLocationWaterFilter::IsValidTri(const NiPoint3& arLocation, const BSNavmesh& arNavMesh, unsigned short aiTri, const NiPoint3& arPointOnTri)
@@ -164,7 +163,7 @@ bool FindTriangleForLocationWaterFilter::IsValidTri(const NiPoint3& arLocation, 
     if (!bCanFloat && pTri && (pTri->flags & 4)) {
         float fzdiff = arLocation.z - arPointOnTri.z;
         if ((fzdiff >= 0.0f && arLocation.z <= fWaterHeight) ||
-            (fzdiff < 0.0f && -fzdiff <= real_42800000)) {
+            (fzdiff < 0.0f && -fzdiff <= 64.0f)) {
             return true;
         }
         return false;

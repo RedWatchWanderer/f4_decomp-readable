@@ -1765,7 +1765,7 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(const BSFastNavmeshEdgeHan
             }
 
             BSScrapArray<BSFastNavmeshEdgeLocation> CheckPoints(32);
-            BSTArray_Add_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle(&CheckPoints, arEdge, (triCenter - preferredPoint) * real_3a83126f + preferredPoint);
+            BSTArray_Add_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle(&CheckPoints, arEdge, (triCenter - preferredPoint) * 0.001f + preferredPoint);
             unsigned int uiLeftCount = LeftPoints.QSize();
             unsigned int uiRightCount = RightPoints.QSize();
             unsigned int uiBothCount = uiLeftCount < uiRightCount ? uiLeftCount : uiRightCount;

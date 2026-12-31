@@ -843,46 +843,42 @@ fail:
 }   // namespace ns_BSFadeNode_CheckFadeRadius
 
 // @f4 0x1427d2470  bsshader/BSFadeNode.cpp:1240
-extern float real_bf800000;
 extern float fMeshLODLevel1FadeDist_uValue_str;
 extern float BSFadeNode_fMeshLODLevel1Fade[];
 
 void BSFadeNode_SetMeshLODLevel1Fade(float afFade, int aeType)
 {
     float* slot = &BSFadeNode_fMeshLODLevel1Fade[aeType];
-    if (afFade == real_bf800000)
+    if (afFade == -1.0f)
         afFade = fMeshLODLevel1FadeDist_uValue_str;
     *slot = afFade;
 }
 
 // @f4 0x1427d24a0  bsshader/BSFadeNode.cpp:1248
-extern float real_bf800000;
 extern float fMeshLODLevel2FadeDist_uValue_str;
 extern float BSFadeNode_fMeshLODLevel2Fade[];
 
 void BSFadeNode_SetMeshLODLevel2Fade(float afFade, int aeType)
 {
     float* slot = &BSFadeNode_fMeshLODLevel2Fade[aeType];
-    if (afFade == real_bf800000)
+    if (afFade == -1.0f)
         afFade = fMeshLODLevel2FadeDist_uValue_str;
     *slot = afFade;
 }
 
 // @f4 0x1427d2530  bsshader/BSFadeNode.cpp:1257
-extern "C" float real_bf800000;
 extern "C" float fMeshLODFadeTimeDefault_uValue_str;
 extern "C" float BSFadeNode_fMeshLODFadeTime;
-extern "C" float real_3a83126f;
 
 extern "C" void BSFadeNode_SetMeshLODFadeTime(float afTime)
 {
     float v = afTime;
-    if (v == real_bf800000) {
+    if (v == -1.0f) {
         v = fMeshLODFadeTimeDefault_uValue_str;
     }
     BSFadeNode_fMeshLODFadeTime = v;
     if (!(v > 0.0f)) {
-        BSFadeNode_fMeshLODFadeTime = real_3a83126f;
+        BSFadeNode_fMeshLODFadeTime = 0.001f;
     }
 }
 
@@ -978,9 +974,6 @@ float BSFadeNode::ComputeFadeAmount(const FadeUpdateData& arData, float& afDist)
 }   // namespace ns_BSFadeNode_ComputeFadeAmount
 
 // @f4 0x1427d32d0  bsshader/BSFadeNode.h:296
-extern "C" {
-    extern float real_3f800000;
-}
 
 struct TargetStruct
 {
@@ -990,7 +983,7 @@ struct TargetStruct
 
 extern "C" bool BSFadeNode_QFading(TargetStruct* self)
 {
-    if (self->value > 0.0f && self->value < real_3f800000)
+    if (self->value > 0.0f && self->value < 1.0f)
     {
         return true;
     }

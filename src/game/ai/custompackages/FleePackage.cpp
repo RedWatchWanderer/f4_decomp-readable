@@ -144,7 +144,6 @@ extern TES* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* pcombatActor_FleePackage;
 extern TESObjectREFR* spstaticTeleportDoor_FleePackage;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern const float real_457a0000;
 bool TESObjectREFR_GetRefPersists(TESObjectREFR* ref);
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* ref);
 bool FleePackage_EvaluateReferenceforTeleportDoor(TESObjectREFR* ref, void* data);
@@ -168,7 +167,7 @@ bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* apActor, TESObject
         return false;
     pcombatActor_FleePackage = apThreat;
     if (TESObjectREFR_GetRefPersists(apActor))
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(apActor->parentCell, apActor->position, real_457a0000, &apActor->position, real_457a0000,
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(apActor->parentCell, apActor->position, 4000.0f, &apActor->position, 4000.0f,
                                      FleePackage_EvaluateReferenceforTeleportDoor, apActor);
     uint32_t handle;
     TESObjectREFR* best = spstaticTeleportDoor_FleePackage;
@@ -375,7 +374,6 @@ void TESDataHandler_EnumReferencesCloseToRef(TESDataHandler* apDataHandler, TESO
                    bool (*apCallback)(TESObjectREFR*, __int64), __int64 aiData);
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern float real_45fa0000;
 extern TESObjectREFR* pstaticActor;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -391,7 +389,7 @@ public:
 
 void FleePackage::FindGuardFriend(Actor* apActor)
 {
-    float fRadius = real_45fa0000;
+    float fRadius = 8000.0f;
     TESDataHandler_EnumReferencesCloseToRef(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apActor, fRadius, &apActor->location, fRadius,
                                             &FleePackage::EvaluateReferenceforGuardorFriend,
                                             reinterpret_cast<__int64>(apActor));

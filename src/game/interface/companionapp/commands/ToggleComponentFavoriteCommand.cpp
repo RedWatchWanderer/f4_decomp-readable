@@ -379,12 +379,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavorit
 
 // @f4 0x142a76d20  bscore/bscoremath.h:47
 extern float DEG_1_ToggleComponentFavoriteCommand;
-extern float real_41700000;
 extern float DEG_15_ToggleComponentFavoriteCommand;
 
 void init_DEG_15_ToggleComponentFavoriteCommand()
 {
-	DEG_15_ToggleComponentFavoriteCommand = real_41700000 * DEG_1_ToggleComponentFavoriteCommand;
+	DEG_15_ToggleComponentFavoriteCommand = 15.0f * DEG_1_ToggleComponentFavoriteCommand;
 }
 
 // @f4 0x142a76d40  bscore/bscoremath.h:44

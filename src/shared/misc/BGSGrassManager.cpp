@@ -586,12 +586,11 @@ class BGSGrassManager;
 extern "C" uint8_t bDrawShaderGrass_uValue_str;
 extern "C" float fGrassMinStartFadeDistance_uValue_str;
 extern "C" float fGrassStartFadeDistance_uValue_str;
-extern "C" float real_3f000000;
 
 extern "C" void BGSGrassManager_SetEnabled(BGSGrassManager* self, bool abEnabled)
 {
     if (abEnabled != 0 && bDrawShaderGrass_uValue_str != 0) {
-        float threshold = real_3f000000 + fGrassMinStartFadeDistance_uValue_str;
+        float threshold = 0.5f + fGrassMinStartFadeDistance_uValue_str;
         if (fGrassStartFadeDistance_uValue_str >= threshold) {
             *(reinterpret_cast<uint8_t*>(self) + 0x80) = 1;
             return;

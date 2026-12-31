@@ -779,12 +779,11 @@ void init_CellDecalApplier() {
 // @f4 0x1429cc350  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectCELL {
 extern float DEG_1_TESObjectCELL;
-extern float real_41700000;
 extern float DEG_15_TESObjectCELL;
 
 void init_DEG_15_TESObjectCELL()
 {
-	DEG_15_TESObjectCELL = real_41700000 * DEG_1_TESObjectCELL;
+	DEG_15_TESObjectCELL = 15.0f * DEG_1_TESObjectCELL;
 }
 }   // namespace ns_init_DEG_15_TESObjectCELL
 
@@ -886,12 +885,11 @@ void init_bhkConvert_fBS2HkScaleSC_TESObjectCELL()
 // @f4 0x1429cc6c0  shared/tesforms/world/TESObjectCELL.cpp:1023
 namespace ns_init_HavokWorldProps_fIntHavokWorldSizeSC {
 extern float fHk2BSScaleSC_TESObjectCELL;
-extern float real_454b2000;
 extern float fIntHavokWorldSizeSC;
 
 void init_HavokWorldProps_fIntHavokWorldSizeSC()
 {
-	fIntHavokWorldSizeSC = real_454b2000 * fHk2BSScaleSC_TESObjectCELL;
+	fIntHavokWorldSizeSC = 3250.0f * fHk2BSScaleSC_TESObjectCELL;
 }
 }   // namespace ns_init_HavokWorldProps_fIntHavokWorldSizeSC
 

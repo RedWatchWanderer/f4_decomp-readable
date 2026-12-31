@@ -8131,7 +8131,6 @@ struct TESObjectREFR
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern float real_3f800000;
 
 bool TESObjectREFR_HasAddonNodes(void* object);
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
@@ -8146,7 +8145,7 @@ bool Script_HasFlamesConditionFunction(TESObjectREFR** arData, void* apParam1, v
         {
             NiObject* inner = (*arData)->Get3D();
             if (inner)
-                *afReturnValue = TESObjectREFR_HasAddonNodes(inner->GetObject()) ? real_3f800000 : 0.0f;
+                *afReturnValue = TESObjectREFR_HasAddonNodes(inner->GetObject()) ? 1.0f : 0.0f;
         }
     }
     if (Script_m_bSystemOutput)
@@ -11879,13 +11878,6 @@ public:
     static bool GetIsMovingConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 };
 
-extern const float real_40a00000;
-extern const float real_40490fdb;
-extern const float real_c0490fdb;
-extern const float real_40c90fdb;
-extern const float real_3f490fdb;
-extern const float real_4016cbe4;
-extern const float real_c016cbe4;
 
 // src: PC_PDB_2019 0x1404d0260
 bool Script::GetIsMovingConditionFunction(ConditionCheckParams& arData, void*, void*, float& afReturnValue)
@@ -11903,7 +11895,7 @@ bool Script::GetIsMovingConditionFunction(ConditionCheckParams& arData, void*, v
         return true;
 
     const IMovementState& movement = *static_cast<Actor*>(actionRef);
-    if (!(movement.DoGetMovementSpeed() >= real_40a00000))
+    if (!(movement.DoGetMovementSpeed() >= 5.0f))
         return true;
 
     // src: reasoned names for the direction results selected by the rotation angle.
@@ -11916,13 +11908,13 @@ bool Script::GetIsMovingConditionFunction(ConditionCheckParams& arData, void*, v
     };
 
     float movAngle = movement.GetMovementRotation().z;
-    if (movAngle > real_40490fdb)
-        movAngle = fmodf(movAngle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-    else if (!(movAngle >= real_c0490fdb))
-        movAngle = fmodf(movAngle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+    if (movAngle > 3.1415927f)
+        movAngle = fmodf(movAngle - -3.1415927f, 6.2831855f) - 3.1415927f;
+    else if (!(movAngle >= -3.1415927f))
+        movAngle = fmodf(movAngle - -3.1415927f, 6.2831855f) + 3.1415927f;
 
     const float absAngle = movAngle < 0.0f ? -movAngle : movAngle;
-    if (!(absAngle >= real_3f490fdb))
+    if (!(absAngle >= 0.7853982f))
     {
         afReturnValue = movingForward;
         return true;
@@ -11930,7 +11922,7 @@ bool Script::GetIsMovingConditionFunction(ConditionCheckParams& arData, void*, v
 
     if (movAngle > 0.0f)
     {
-        if (movAngle >= real_4016cbe4)
+        if (movAngle >= 2.3561945f)
         {
             afReturnValue = movingBackward;
             return true;
@@ -11938,7 +11930,7 @@ bool Script::GetIsMovingConditionFunction(ConditionCheckParams& arData, void*, v
         afReturnValue = movingRight;
         return true;
     }
-    else if (movAngle > real_c016cbe4)
+    else if (movAngle > -2.3561945f)
     {
         afReturnValue = movingLeft;
         return true;
@@ -13164,7 +13156,6 @@ namespace ns_Script_GetVATSBackRightTargetVisibleConditionFunction {
 // The degree-to-radian factor used by the cone check.  src: data in the executable
 extern "C" float DEG_TO_RAD_TESConditionFunctions;
 // The cone limit multiplier.  src: data in the executable
-extern "C" float real_41a00000;
 // The cone limit base.  src: data in the executable
 extern "C" float DEG_180_TESConditionFunctions;
 // The log object.  src: data in the executable
@@ -13198,7 +13189,7 @@ bool Script_GetVATSBackRightTargetVisibleConditionFunction(ConditionCheckParams&
         TESObjectREFR* match = (source->cFormType == 0x41) ? source : NULL;
         if (match)
         {
-            float limit = DEG_180_TESConditionFunctions - real_41a00000 * DEG_TO_RAD_TESConditionFunctions;
+            float limit = DEG_180_TESConditionFunctions - 20.0f * DEG_TO_RAD_TESConditionFunctions;
             *afReturnValue = Actor_GetVATSTargetVisible(source, apParam1, limit);
         }
     }
@@ -17294,7 +17285,6 @@ char Script_GetWithinPackageLocationConditionFunction(ConditionCheckParams& arDa
 // @f4 0x1404d4e30  shared/tesforms/gameplay/TESConditionFunctions.cpp:10054
 namespace ns_Script_IsPlayerRadioOnConditionFunction {
 // The float the radio flag answers with when it is on.  src: reasoned name
-extern "C" float real_3f800000;
 
 // The debug print context and its format text.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -17314,7 +17304,7 @@ bool Script_IsPlayerRadioOnConditionFunction(void* arData, void* apParam1, void*
 {
     float result;
     if (RadioManager_QPlayerRadioEnabled(arData, apParam1, apParam2))
-        result = real_3f800000;
+        result = 1.0f;
     else
         result = 0.0F;
 
@@ -18389,7 +18379,7 @@ bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* arData, void* apPa
         if (!pactor)
             return true;
         if (Actor_IsMeleeAttacking(pactor))
-            value = real_3f800000;
+            value = 1.0f;
         else
             value = 0.0f;
         *out = value;
@@ -19097,7 +19087,6 @@ struct Result
 };
 
 extern float appTimer_fDelta;
-extern float real_3f800000;
 
 void BGSVisitProceduresCheckGuardWarnTarget_ctor(Result* self);
 void* AIProcess_GetActorPackageThatIsRunning(void* process);
@@ -19122,7 +19111,7 @@ bool Script_GetIsWarningAboutConditionFunction(ConditionCheckParams& arData, voi
             if (pactorPack)
             {
                 AIProcess_VisitProcedureTree(pproc, actor, pactorPack, &checkWarnTargetVisitor, appTimer_fDelta, false, false, true);
-                *afReturnValue = checkWarnTargetVisitor.hit ? real_3f800000 : 0.0f;
+                *afReturnValue = checkWarnTargetVisitor.hit ? 1.0f : 0.0f;
             }
         }
     }
@@ -20901,7 +20890,6 @@ uint8_t Script_GetModdedItemHasKeywordConditionFunction(uint64_t arData, uint64_
 
 // @f4 0x1404d8780  shared/tesforms/gameplay/TESConditionFunctions.cpp:12771
 namespace ns_Script_GetAngryWithPlayerConditionFunction {
-extern float real_3f800000;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void* sink, const char* fmt, ...);
 
@@ -20924,7 +20912,7 @@ bool GetAngryWithPlayer(Owner* arData, void* apParam1, void* apParam2, float* af
         if (pactor) {
             uint8_t angry = (uint8_t)((pactor->flags >> 11) & 1);
             if (angry)
-                value = real_3f800000;
+                value = 1.0f;
             else
                 value = 0.0f;
         } else {
@@ -22579,7 +22567,6 @@ bool Script_IsWeaponChargingHoldAttackConditionFunction(Form_Script_IsWeaponChar
 
 // @f4 0x1404d9ea0  shared/tesforms/gameplay/TESConditionFunctions.cpp:13778
 namespace ns_Script_IsEncounterAbovePlayerLevelFunction {
-extern const float real_3f800000;  // 1.0
 
 struct ActorBase
 {
@@ -22618,7 +22605,7 @@ bool Script_IsEncounterAbovePlayerLevelFunction(ConditionCheckParams& arData, vo
 {
 	if (arData.pActionRef) {
 		ActorBase* pzone = arData.pActionRef->TESObjectREFR_GetEncounterZone();
-		*afReturnValue = (pzone && pzone->GetLevel() > pPlayer_2->Actor_GetLevel()) ? real_3f800000 : 0.0f;
+		*afReturnValue = (pzone && pzone->GetLevel() > pPlayer_2->Actor_GetLevel()) ? 1.0f : 0.0f;
 	}
 	return true;
 }
@@ -22700,7 +22687,6 @@ struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
 };
 
-extern float real_3f800000;
 float TESObjectREFR_GetRelevantWaterHeight(TESObjectREFR* obj);
 
 // Reports whether the object's metric exceeds its threshold, writing 1.0 or 0.0 to the out slot.
@@ -22709,7 +22695,7 @@ bool Script_IsInWaterConditionFunction(ConditionCheckParams& arData, void* unuse
     TESObjectREFR* obj = arData.pActionRef;
     float v;
     if (obj && TESObjectREFR_GetRelevantWaterHeight(obj) > obj->data_Location_z)
-        v = real_3f800000;
+        v = 1.0f;
     else
         v = 0.0f;
     *afReturnValue = v;

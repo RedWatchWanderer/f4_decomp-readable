@@ -2649,7 +2649,6 @@ extern "C" bool CombatPathUtilities_GetCurrentPath(void* object, void* slot);
 extern "C" void CombatPathingSolution_Clear(void* slot);
 
 // The value used when the object is missing.  src: reasoned name
-extern "C" const float real_7f7fffff;
 
 struct RefObject;
 
@@ -2691,7 +2690,7 @@ void CombatPathingGoalPolicyFollow::Update()
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&key, &sptarget.object);
     void* object = sptarget.object;
 
-    fTargetAimHeading = object != NULL ? Actor_GetAimHeading(object) : real_7f7fffff;
+    fTargetAimHeading = object != NULL ? Actor_GetAimHeading(object) : FLT_MAX;
 
     if (object == NULL || !CombatPathUtilities_GetCurrentPath(object, &TargetPath_spPath))
         CombatPathingSolution_Clear(&TargetPath_spPath);
@@ -6905,7 +6904,6 @@ namespace ns_CombatPathingSolution_ForEachPathSegment_lambda_3d75c1ac {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern float real_3f800000; // the pooled 1.0f the floor adjustment subtracts
 
 // src: PDB 1.10.155 (class, base, member, method, parameter, local and enumerator names, layouts)
 
@@ -7046,7 +7044,7 @@ BSContainer::ForEachResult CombatPathingSolution::ForEachPathSegment(const Locat
     {
         float flooredPosition = static_cast<float>(static_cast<int>(fPosition)); // the floored path parameter, adjusted below before the start index is taken (the PDB lists no such local)
         if (!(fPosition - flooredPosition >= 0.0f))
-            flooredPosition -= real_3f800000;
+            flooredPosition -= 1.0f;
         unsigned int startIndex = static_cast<unsigned int>(static_cast<int>(flooredPosition));
         for (unsigned int i = startIndex; i < spPath->CurrentPathingNodes.size - 1 && eresult == BSContainer::Continue; ++i)
         {

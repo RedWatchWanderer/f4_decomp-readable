@@ -723,7 +723,6 @@ public:
 extern const hkSimdFloat32 xmm_38d1b71738d1b71738d1b71738d1b717, g_vectorfConstants_4_m128_f32_0, g_vectorfConstants_3_m128_f32_0;
 extern const hkVector4f clampVector;
 extern const hkSimdFloat32 maxLength, maxVector;
-extern const float real_4b38aa3b, real_4e7ddeae;
 
 class ParticleTriangleIterator {
     int m_flipped;
@@ -805,7 +804,7 @@ public:
 
 static __forceinline float contactWeight(float exponent) {
     union { int bits; float weight; } result;
-    result.bits = static_cast<int>(hkMath::max2(-87.0f, exponent) * real_4b38aa3b + real_4e7ddeae);
+    result.bits = static_cast<int>(hkMath::max2(-87.0f, exponent) * 12102203.0f + 1.0648073e9f);
     return result.weight;
 }
 

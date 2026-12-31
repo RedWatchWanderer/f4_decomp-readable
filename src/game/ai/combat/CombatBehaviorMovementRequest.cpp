@@ -5830,12 +5830,11 @@ void init_CombatBlackboardDisableMovementRequestFlag()
 
 // @f4 0x142a71420  bscore/bscoremath.h:47
 extern float DEG_1_CombatBehaviorMovementRequest;
-extern float real_41700000;
 extern float DEG_15_CombatBehaviorMovementRequest;
 
 void init_DEG_15_CombatBehaviorMovementRequest()
 {
-	DEG_15_CombatBehaviorMovementRequest = real_41700000 * DEG_1_CombatBehaviorMovementRequest;
+	DEG_15_CombatBehaviorMovementRequest = 15.0f * DEG_1_CombatBehaviorMovementRequest;
 }
 
 // @f4 0x142a71440  bscore/bscoremath.h:44

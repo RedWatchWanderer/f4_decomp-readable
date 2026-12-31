@@ -469,9 +469,7 @@ extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern uint8_t* pLoadedReferenceCollection;
 extern float fAIUseMagicToleranceDegrees_uValue_str;
 extern float DEG_TO_RAD_BGSProcedureUseMagic;
-extern float real_3f000000;
 extern float fCombatAngleTolerance_uValue_str;
-extern float real_3f800000;
 
 
 void AIProcess_SetPickNewIdle(AIProcess* pProcess, bool reset);
@@ -531,7 +529,7 @@ static inline float RandomRange(float low, float high)
         low = swap;
     }
     float value = BSRandom_Float(low, high);
-    float result = real_3f000000;
+    float result = 0.5f;
     if (value >= result)
         result = value;
     return result;
@@ -934,7 +932,7 @@ finish:
         Actor* hit = 0;
         if (sptarget) {
             if (sptarget != pActor) {
-                pActor->SetLookAtTarget(sptarget->location, fCombatAngleTolerance_uValue_str * DEG_TO_RAD_BGSProcedureUseMagic, real_3f800000, real_3f800000);
+                pActor->SetLookAtTarget(sptarget->location, fCombatAngleTolerance_uValue_str * DEG_TO_RAD_BGSProcedureUseMagic, 1.0f, 1.0f);
                 pproc->AimAtTarget(pActor, sptarget, 0, DEG_TO_RAD_BGSProcedureUseMagic * fAIUseMagicToleranceDegrees_uValue_str, kAimLocation);
             } else {
                 Actor_ClearLookAtTarget(pActor);

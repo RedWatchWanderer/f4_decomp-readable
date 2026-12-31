@@ -358,7 +358,6 @@ public:
 };
 
 // The strength of the HUD color filter.  src: reasoned
-extern const float real_3f800000;
 
 // The player's health meter.  src: RTTI
 class HUDPlayerHealthMeter {
@@ -378,7 +377,7 @@ public:
 // Sets the HUD color filters of the meter's clips.
 void HUDPlayerHealthMeter::SetColor()
 {
-    float strength = real_3f800000;
+    float strength = 1.0f;
     bar.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
     radsBar.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
     frame.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);

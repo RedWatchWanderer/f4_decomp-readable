@@ -1521,7 +1521,6 @@ bool BSStreamParser_char_BufferStream(Owner* owner)
 
 // @f4 0x142113000  Scaleform/src/gfx/gfx_player.h:292
 namespace ns_Scaleform_GFx_MovieDef_CreateInstance {
-extern float real_3e800000;
 
 struct Object2 {
     uint32_t unk00;
@@ -1580,7 +1579,7 @@ void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, bool initF
     memParams.unk10 = 0x2000;
     memParams.unk18 = 0x2000;
     memParams.unk20 = (uint64_t)-1;
-    memParams.unk40 = real_3e800000;
+    memParams.unk40 = 0.25f;
     memParams.unk38 = memoryArena;
     memParams.unk44 = 0xffffffff;
     memParams.unk48 = 0xffffffff;

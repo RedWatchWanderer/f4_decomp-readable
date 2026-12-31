@@ -510,7 +510,6 @@ public:
 };
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // The HUD's modes.  src: PC_PDB_2019 (namespace name)
 namespace nsHUDModes {
@@ -547,11 +546,11 @@ public:
 HUDCompass::HUDCompass(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
     : HUDCompassBase(arFlashObject, apMemberName, nsHUDModes::QCompassModesA())
 {
-    float alpha = real_3f800000;
+    float alpha = 1.0f;
     TestWhetherSitWaitIsVisible = false;
     CompassBar.CreateAndSetFiltersToHUD(kGameplayHUDColor, alpha);
     ShaderFXObjectsA.push_back(&CompassBar);
-    CompassBackground.EnableShadedBackground(kBackgroundColor_HUD, real_3f800000);
+    CompassBackground.EnableShadedBackground(kBackgroundColor_HUD, 1.0f);
     CompassBackground.EnableVerticalGradient();
     ShaderFXObjectsA.push_back(&CompassBackground);
 }

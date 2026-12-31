@@ -1331,14 +1331,13 @@ void CombatState::AddUnreachableLocation(const BGSWorldLocation& arWorldLocation
 // @f4 0x14108e1f0  game/ai/combat/CombatState.cpp:434
 float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
-extern float real_42c80000;
 
 uint8_t CombatState_BoostConfidence(uint64_t self)
 {
     const uint8_t value91 = *reinterpret_cast<const uint8_t*>(self + 0x6f);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
         const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
-        const float value231 = real_42c80000;
+        const float value231 = 100.0f;
         if (!(callResult181 >= value231)) {
             *reinterpret_cast<uint8_t*>(self + 0x6f) = (*reinterpret_cast<const uint8_t*>(self + 0x6f) + 1);
             return 1;
@@ -1916,7 +1915,6 @@ extern "C" Result* CombatState_GetUnreachableTarget();
 // The base value.  src: reasoned name
 extern "C" float AITimer_fTimer;
 // The value used when the lookup fails.  src: reasoned name
-extern "C" float real_ff7fffff;
 
 // Subtracts the looked-up value from the base.  src: reasoned name
 float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
@@ -1928,7 +1926,7 @@ float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
         v.u = punreachableTarget->field24;
         return AITimer_fTimer - v.f;
     }
-    return real_ff7fffff;
+    return -FLT_MAX;
 }
 
 

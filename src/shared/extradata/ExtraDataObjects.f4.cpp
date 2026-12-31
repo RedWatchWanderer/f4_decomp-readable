@@ -354,7 +354,6 @@ public:
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 // The current game time in hours, and the two reservation lengths (placeholder names).
 extern float AITimer_fTimer;
-extern float real_4f9502f9;
 extern float fReservationExpirationSeconds_uValue_str;
 
 // Files the allocations made while it lives under one memory context (reasoned name: the type is not in the symbols).
@@ -430,7 +429,7 @@ void ExtraReservedMarkers::SetMarkerReserved(unsigned int auiMarkerIndex, Actor*
 {
     MemoryContextScope kContext(94);
     // abVal picks the longer or the shorter reservation (the meaning of the two lengths is a guess).
-    float fTime = abVal ? real_4f9502f9 : fReservationExpirationSeconds_uValue_str;
+    float fTime = abVal ? 5.0e9f : fReservationExpirationSeconds_uValue_str;
     bool bFound = false;
     for (MarkerUsedData& kData : ReservedMarkerArray) {
         if (auiMarkerIndex == kData.uiMarkerIndex) {

@@ -1157,7 +1157,6 @@ namespace ns_ShadowSceneNode_UpdateQueuedLight {
 // src: PC_PDB_2019 0x142810960
 
 extern "C" __declspec(thread) unsigned int etMemContextS;
-extern const float real_3d4ccccd;
 extern const NiPoint3 NiPoint3_ZERO;
 
 class MemoryContext {
@@ -1312,7 +1311,7 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
 
     if (!apSSLight->IsShadowLight() || (pPortalGraph && pPortalGraph->kRooms.size != 0)) {
         NiLight* pNiLight = apSSLight->spLight.ptr;
-        if ((pNiLight->m_uFlags & 1) != 0 || pNiLight->m_fDimmer < real_3d4ccccd) {
+        if ((pNiLight->m_uFlags & 1) != 0 || pNiLight->m_fDimmer < 0.05f) {
             apSSLight->RemoveAllObjects();
         } else {
             apSSLight->pPortalGraph = pPortalGraph;
@@ -1713,7 +1712,6 @@ struct ScopedMemoryContext {
   uint32_t saved;
 };
 
-extern const float real_3f000000;
 
 
 
@@ -1759,7 +1757,7 @@ void ShadowSceneNode::SetFogProperty(BSFogProperty *apFog) {
   ScopedMemoryContext scope(0x18);
   if (!apFog) {
     spFog = new BSFogProperty;
-    float fColor = real_3f000000;
+    float fColor = 0.5f;
     NiColor kColor = { fColor, fColor, fColor };
     spFog->SetDistances(500000.0f, 500000.0f, 1.0f, 1.0f, 500000.0f, 500000.0f);
     spFog->kNearColor = kColor;

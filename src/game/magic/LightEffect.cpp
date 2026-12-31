@@ -1434,12 +1434,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect()
 
 // @f4 0x142a967a0  bscore/bscoremath.h:47
 extern float DEG_1_LightEffect;
-extern float real_41700000;
 extern float DEG_15_LightEffect;
 
 void init_DEG_15_LightEffect()
 {
-	DEG_15_LightEffect = real_41700000 * DEG_1_LightEffect;
+	DEG_15_LightEffect = 15.0f * DEG_1_LightEffect;
 }
 
 // @f4 0x142a967c0  bscore/bscoremath.h:44

@@ -10,13 +10,12 @@
 // @f4 0x142557be0  bspathfinding/BSPathingNodeGenerator.cpp:544
 struct GroundPathRayValidator;
 
-extern const float real_43340000;  // the height tolerance
 
 // src: RTTI (slot 2 of GroundPathRayValidator's vtable); the function's name is not known. Accepts the step when the
 // height of the end point (+0x20) differs from the start point's (+0xC) by less than the tolerance real_43340000.
 bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, const char* arDestinationPOV, const char* arCastEndLocation)
 {
-    return !(fabsf(*reinterpret_cast<const float*>(arCastEndLocation + 0x20) - *reinterpret_cast<const float*>(arDestinationPOV + 0xC)) >= real_43340000);
+    return !(fabsf(*reinterpret_cast<const float*>(arCastEndLocation + 0x20) - *reinterpret_cast<const float*>(arDestinationPOV + 0xC)) >= 180.0f);
 }
 
 // @f4 0x142557f50  bspathfinding/BSPathingNodeGenerator.cpp:333

@@ -43,7 +43,7 @@ public:
   unsigned int size() const { return uiSize; }
 };
 
-extern const float real_7f7fffff, real_34000000, real_b4000000;
+extern const float real_b4000000;
 
 namespace AnimationSystemUtils {
 struct UtilsClipData {
@@ -65,7 +65,7 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
                                   const BSFixedString &arEventName,
                                   float &arfTime, float &arfCurrentTime,
                                   bool abRelativeToCurrent) {
-  float fEventTime = real_7f7fffff;
+  float fEventTime = FLT_MAX;
   float fCurrentTime = 0.0f;
   for (unsigned int i = 0; i < arClipData.size(); ++i) {
     float timeOfClipGeneratorEvent;
@@ -98,7 +98,7 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
       }
     }
   }
-  if (fEventTime == real_7f7fffff)
+  if (fEventTime == FLT_MAX)
     return false;
   arfTime = fEventTime - (abRelativeToCurrent ? fCurrentTime : 0.0f);
   arfCurrentTime = fCurrentTime;
@@ -581,8 +581,6 @@ struct ActiveSyncInfo {
     SyncPointArena SyncPointA;
     float fCurrentTime, fTimeMultiplier, fDuration;
 };
-extern const float real_34000000; // Speed threshold (float epsilon).
-extern const float real_7f7fffff; // Largest finite float indicates no matching event.
 extern bool bApplyFootSyncVelocityChangeS_uValue_str;
 extern float fMaxVelocityChangePercentS_uValue_str;
 struct EventNames {
@@ -604,12 +602,12 @@ bool CalculateSpeedAdjustToSyncAnimationCycles(float afRequestedSpeedC, float af
                                                float &arfReturnedSpeedDelta) {
     arfReturnedSpeedDelta = 0.0f;
     bool success = false;
-    if (afRequestedSpeedC > real_34000000 && arClosestSyncC < SyncPointCount && bApplyFootSyncVelocityChangeS_uValue_str) {
+    if (afRequestedSpeedC > 1.192092896e-07f && arClosestSyncC < SyncPointCount && bApplyFootSyncVelocityChangeS_uValue_str) {
         float travel = afCurrentDistToAnimC / afRequestedSpeedC;
         float phase = fmodf(travel / arCurrentSyncInfoC.fTimeMultiplier + arCurrentSyncInfoC.fCurrentTime,
                             arCurrentSyncInfoC.fDuration);
         const BSFixedString eventToCheckForC(SyncPointEventNames[arClosestSyncC]);
-        float closest = real_7f7fffff;
+        float closest = FLT_MAX;
         for (SyncPointArena::Iterator it = arCurrentSyncInfoC.SyncPointA.begin();
              it != arCurrentSyncInfoC.SyncPointA.end(); ++it) {
             if ((*it).name.pData == eventToCheckForC.pData) {
@@ -623,7 +621,7 @@ bool CalculateSpeedAdjustToSyncAnimationCycles(float afRequestedSpeedC, float af
                     closest = delta;
             }
         }
-        if (closest != real_7f7fffff) {
+        if (closest != FLT_MAX) {
             arfReturnedSpeedDelta = afCurrentDistToAnimC / (travel + closest) - afRequestedSpeedC;
             float required = arfReturnedSpeedDelta;
             float limit = fMaxVelocityChangePercentS_uValue_str * afRequestedSpeedC;
@@ -811,28 +809,23 @@ void NiQuaternion::FastNormalize()
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils;
 
 void init_ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils()
 {
-    ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils = real_3f800a31 / sqrtf(real_3f758559);
+    ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils = 1.000311f / sqrtf(0.959066f);
 }
 
 // @f4 0x142a6be70  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-extern float real_bf000000;
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_FACTOR_AnimationSystemUtils;
 
 void init_ISQRT_FACTOR_AnimationSystemUtils()
 {
-    float base = real_3f758559;
-    float numerator = real_bf000000;
+    float base = 0.959066f;
+    float numerator = -0.5f;
     float divisor = sqrtf(base) * base;
-    ISQRT_FACTOR_AnimationSystemUtils = numerator / divisor * real_3f800a31;
+    ISQRT_FACTOR_AnimationSystemUtils = numerator / divisor * 1.000311f;
 }

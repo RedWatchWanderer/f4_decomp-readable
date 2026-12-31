@@ -21,7 +21,6 @@
 extern float cosf_2(float);
 extern float sinf_2(float);
 extern float DEG_TO_RAD_BGSShaderParticleGeometryData;
-extern const float real_3d88888d;
 
 class BSParticleShaderCubeEmitter {
 public:
@@ -67,7 +66,7 @@ void BGSShaderParticleGeometryData::UpdateShaderGeometry(BSGeometry *apGeometry,
     BSEffectShaderProperty *pprop = static_cast<BSEffectShaderProperty *>(apGeometry->spProperties[1]);
     BSParticleShaderCubeEmitter *pemitter = pprop->pEnvCubeEmitter;
     NiPoint3 kframevelocity = pemitter->kGravityVelocity + pemitter->kWindVelocity;
-    pemitter->kFrameVelocityVector = kframevelocity * real_3d88888d;
+    pemitter->kFrameVelocityVector = kframevelocity * 0.0666667f;
     NiPoint3 koffset = pemitter->kOffsetVector + kframevelocity * afTime;
     float initialRotation = pemitter->fRotation;
     float spin = pemitter->fRotationVelocity;

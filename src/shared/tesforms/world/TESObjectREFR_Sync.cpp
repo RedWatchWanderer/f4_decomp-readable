@@ -1295,12 +1295,11 @@ void RegisterType_REFRSyncController()
 // @f4 0x1429ce700  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectREFR_Sync {
 extern float DEG_1_TESObjectREFR_Sync;
-extern float real_41700000;
 extern float DEG_15_TESObjectREFR_Sync;
 
 void init_DEG_15_TESObjectREFR_Sync()
 {
-	DEG_15_TESObjectREFR_Sync = real_41700000 * DEG_1_TESObjectREFR_Sync;
+	DEG_15_TESObjectREFR_Sync = 15.0f * DEG_1_TESObjectREFR_Sync;
 }
 }   // namespace ns_init_DEG_15_TESObjectREFR_Sync
 

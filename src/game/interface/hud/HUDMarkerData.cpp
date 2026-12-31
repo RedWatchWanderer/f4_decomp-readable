@@ -2763,12 +2763,11 @@ void init_HUDMarkerData_fMarkerRevealDistSqr()
 // @f4 0x142a7a750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDMarkerData {
 extern float DEG_1_HUDMarkerData;
-extern float real_41700000;
 extern float DEG_15_HUDMarkerData;
 
 void init_DEG_15_HUDMarkerData()
 {
-	DEG_15_HUDMarkerData = real_41700000 * DEG_1_HUDMarkerData;
+	DEG_15_HUDMarkerData = 15.0f * DEG_1_HUDMarkerData;
 }
 }   // namespace ns_init_DEG_15_HUDMarkerData
 

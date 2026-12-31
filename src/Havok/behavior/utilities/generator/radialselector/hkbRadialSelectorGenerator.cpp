@@ -484,9 +484,6 @@ void hkbRadialSelectorGenerator::updateSync(const hkbContext &context) {
 
 // @f4 0x141f53e20  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:306
 namespace ns_hkbRadialSelectorGenerator_chooseBestPair {
-extern "C" float real_3f800000;
-extern "C" float real_40800000;
-extern "C" float real_40c90fdb;
 
 float hkbRadialSelectorGenerator_computeFractionOfInterval(float value, float lower, float upper);
 
@@ -552,7 +549,7 @@ void hkbRadialSelectorGenerator::chooseBestPair()
 
     if (count > 0) {
         GeneratorPair* entry = entries;
-        const float one = real_3f800000;
+        const float one = 1.0f;
         const float zero = 0.0f;
         for (; i < count; ++i) {
             if (entry->children[1].m_generator != 0) {
@@ -567,11 +564,11 @@ void hkbRadialSelectorGenerator::chooseBestPair()
         }
     }
 
-    float best = real_40800000;
+    float best = 4.0f;
     uint32_t outer = 0;
     if (count > 0) {
         GeneratorPair* entry = entries;
-        const float twoPi = real_40c90fdb;
+        const float twoPi = 6.2831855f;
         int64_t remaining = count;
         do {
             int32_t inner = 0;

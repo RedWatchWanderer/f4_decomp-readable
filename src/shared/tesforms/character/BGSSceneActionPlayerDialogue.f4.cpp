@@ -544,7 +544,6 @@ extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer_2;
 extern float appTimer_fDelta;
-extern float real_bf800000; // -1.0f: the listing reads this global, not a pooled literal
 extern float fAIPercentVoicePlayListenIdle_uValue_str; // 70.0: read before the call, so not a literal
 extern const char *sSpeechChallengeFailed_uValue_str;
 inline UI *GetUI() {
@@ -687,7 +686,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
             if (!TestFlag(25)) {
                 if (ePlayerInput == 4) {
                     if (!V(spspeaker)->IsTalking()) {
-                        AIProcess_ModAwarePlayerTimer(pPlayer_2->pCurrentProcess, real_bf800000 * appTimer_fDelta);
+                        AIProcess_ModAwarePlayerTimer(pPlayer_2->pCurrentProcess, -1.0f * appTimer_fDelta);
                         if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip)
                             MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
                     }

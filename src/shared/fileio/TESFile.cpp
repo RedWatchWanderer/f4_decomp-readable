@@ -912,7 +912,6 @@ public:
 // The data handler's singleton.
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 // File version at or below which the master dependencies are walked.
-extern const float real_3f800000;
 
 class TESFile
 {
@@ -954,7 +953,7 @@ bool TESFile::SetDependenciesChecked()
     LoadTESInfo(nullptr);
     GenIndexTable(&BSTSingletonSDMBase_pinstanceS_TESDataHandler->listFiles, bResult);
 
-    float fVersion = real_3f800000;
+    float fVersion = 1.0f;
     if (fileVersion <= fVersion)
     {
         unsigned int uiIndex = 0;

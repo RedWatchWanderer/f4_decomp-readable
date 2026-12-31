@@ -2435,7 +2435,6 @@ public:
                                           float* angle, bool checkHeading);
 };
 
-extern "C" const float real_3f800000;
 
 class Actor : public TESObjectREFR {
 public:
@@ -2447,7 +2446,7 @@ public:
 void Actor::AnticipateHit(Actor* apAttacker)
 {
     if (apAttacker && GetBlocking() &&
-        CombatUtilities::IsTargetWithinStrikeAngle(this, apAttacker, nullptr, real_3f800000, nullptr, false)) {
+        CombatUtilities::IsTargetWithinStrikeAngle(this, apAttacker, nullptr, 1.0f, nullptr, false)) {
         const BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
         const TESActionData::Data data;
         BGSAction* action = static_cast<BGSAction*>(defaults.objects[kActionBlockAnticipate]);

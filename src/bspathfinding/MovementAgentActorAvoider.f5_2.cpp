@@ -197,7 +197,6 @@ extern float fAvoidanceTimeDeltaSC_uValue_str;
 extern float fMaxAvoidanceRadiusSC_uValue_str;
 extern float fMinAvoidanceRadiusSC_uValue_str;
 extern unsigned int iMaxActorsToAvoidSC_uValue_str;
-extern float real_3f000000;
 extern float real_3f8ccccd;
 extern IMovementAvoidanceManager* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -270,7 +269,7 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
 
     float fRadius = fSpeed * fAvoidanceTimeDeltaSC_uValue_str;
     fRadius = fRadius > fMaxAvoidanceRadiusSC_uValue_str ? fMaxAvoidanceRadiusSC_uValue_str : (fRadius < fMinAvoidanceRadiusSC_uValue_str ? fMinAvoidanceRadiusSC_uValue_str : fRadius);
-    fRadius += real_3f000000 * pMovementState->GetMovementLength();
+    fRadius += 0.5f * pMovementState->GetMovementLength();
     unsigned int auiMaxCount = 0x20;
     if (auiMaxCount > iMaxActorsToAvoidSC_uValue_str)
         auiMaxCount = iMaxActorsToAvoidSC_uValue_str;

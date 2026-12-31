@@ -31,8 +31,6 @@
 namespace ns_LockpickingMenu_AdvanceMovie {
 // LockpickingMenu::AdvanceMovie  // src: PDB 1.10.155
 
-extern const float real_447a0000;
-extern const float real_c0000000;
 extern unsigned LockpickingMenu_uiRotateLockRumbleID_S;
 extern unsigned LockpickingMenu_uiPickDamageRumbleID_S;
 extern float fLockRotationSpeed_uValue_str;
@@ -103,7 +101,7 @@ void LockpickingMenu_AdvanceMovie(LockpickingMenu* self, float afTimeDelta, unsi
 
     if (!self->bTurningLock && self->fLockAngle != 0.0f && uiUnlockDoorDelayTimer == 0)
     {
-        float radians = real_c0000000 * fLockRotationSpeed_uValue_str * appTimer_fRealTimeDelta;
+        float radians = -2.0f * fLockRotationSpeed_uValue_str * appTimer_fRealTimeDelta;
         LockpickingMenu_RotateLock(self, radians);
     }
 
@@ -112,7 +110,7 @@ void LockpickingMenu_AdvanceMovie(LockpickingMenu* self, float afTimeDelta, unsi
         if (uiUnlockDoorDelayTimer != 0)
         {
             float elapsed = (float)(GetTickCount64() - uiUnlockDoorDelayTimer);
-            float delay = real_447a0000 * fUnlockDoorDelay_uValue_str;
+            float delay = 1000.0f * fUnlockDoorDelay_uValue_str;
             if (elapsed > delay)
             {
                 LockpickingMenu_OnLockOpen(self);
@@ -637,12 +635,6 @@ extern float LockpickingMenu_fPickHealth_S;
 extern uint32_t LockpickingMenu_uiRotateLockRumbleID_S;
 extern uint32_t LockpickingMenu_uiPickDamageRumbleID_S;
 extern float appTimer_fRealTimeDelta;
-extern const float real_40800000;
-extern const float real_40000000;
-extern const float real_41000000;
-extern const float real_3f000000;
-extern const float real_3f4ccccd;
-extern const float real_3f333333;
 
 // src: PC_PDB_2019 0x14129df30
 void LockpickingMenu::DamageLockpick() {
@@ -702,18 +694,18 @@ void LockpickingMenu::DamageLockpick() {
             data.stacks.Release();
         }
     } else {
-        RotateLockpickModel(BSRandom::Float0To1() * real_40800000 - real_40000000 + fPickAngle);
+        RotateLockpickModel(BSRandom::Float0To1() * 4.0f - 2.0f + fPickAngle);
         float lockAngle;
         if (0.0f == fLockAngle) {
-            lockAngle = BSRandom::Float0To1() * real_41000000 + fLockAngle;
+            lockAngle = BSRandom::Float0To1() * 8.0f + fLockAngle;
         } else {
-            lockAngle = BSRandom::Float0To1() + (fLockAngle - real_3f000000);
+            lockAngle = BSRandom::Float0To1() + (fLockAngle - 0.5f);
         }
         RotateLockModel(lockAngle);
         float pickHealthRumble = LockpickingMenu_fPickHealth_S;
         pickHealthRumble *= 0.01f;
-        pickHealthRumble *= real_3f333333;
-        Rumble::ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, real_3f4ccccd - pickHealthRumble);
+        pickHealthRumble *= 0.7f;
+        Rumble::ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.8f - pickHealthRumble);
     }
     param.ReleaseManagedValue();
 }

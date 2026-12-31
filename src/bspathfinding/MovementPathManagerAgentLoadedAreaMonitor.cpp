@@ -709,12 +709,11 @@ void BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor(void*, 
 
 // @f4 0x142b3cf40  bscore/bscoremath.h:47
 extern float DEG_1_MovementPathManagerAgentLoadedAreaMonito;
-extern float real_41700000;
 extern float DEG_15_MovementPathManagerAgentLoadedAreaMonito;
 
 void init_DEG_15_MovementPathManagerAgentLoadedAreaMonito()
 {
-	DEG_15_MovementPathManagerAgentLoadedAreaMonito = real_41700000 * DEG_1_MovementPathManagerAgentLoadedAreaMonito;
+	DEG_15_MovementPathManagerAgentLoadedAreaMonito = 15.0f * DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 }
 
 // @f4 0x142b3cf60  bscore/bscoremath.h:44

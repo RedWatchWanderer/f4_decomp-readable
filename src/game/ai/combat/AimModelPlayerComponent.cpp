@@ -1453,12 +1453,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponen
 
 // @f4 0x142a70b70  bscore/bscoremath.h:47
 extern float DEG_1_AimModelPlayerComponent;
-extern float real_41700000;
 extern float DEG_15_AimModelPlayerComponent;
 
 void init_DEG_15_AimModelPlayerComponent()
 {
-	DEG_15_AimModelPlayerComponent = real_41700000 * DEG_1_AimModelPlayerComponent;
+	DEG_15_AimModelPlayerComponent = 15.0f * DEG_1_AimModelPlayerComponent;
 }
 
 // @f4 0x142a70b90  bscore/bscoremath.h:44

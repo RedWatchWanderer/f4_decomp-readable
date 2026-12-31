@@ -177,7 +177,6 @@ struct BSTOptional {
 
 extern uint32_t uRadCounterFadeInDurationMS_uValue_str;
 extern uint32_t uRadCounterFadeOutDurationMS_uValue_str;
-extern float real_47c35000;
 
 struct RadState {
     BSTOptional<float> rad;
@@ -223,12 +222,12 @@ void HUDRadiationMeter::Update() {
     if (radsCountEvent.flag) {
         if (radsCountEvent.rad.m_hasValue) {
             if (radsCountEvent.rad.m_value > 0.0f) {
-                m_unkE8 = real_47c35000 / static_cast<float>(uRadCounterFadeInDurationMS_uValue_str);
+                m_unkE8 = 100000.0f / static_cast<float>(uRadCounterFadeInDurationMS_uValue_str);
                 HUDComponentBase_EnableWidgetDisplay();
                 OnDamagedByRadiation(radsCountEvent.rad.m_value);
             }
         } else {
-            m_unkE8 = real_47c35000 / static_cast<float>(uRadCounterFadeOutDurationMS_uValue_str);
+            m_unkE8 = 100000.0f / static_cast<float>(uRadCounterFadeOutDurationMS_uValue_str);
             HUDComponentBase_DisableWidgetDisplay();
         }
     }

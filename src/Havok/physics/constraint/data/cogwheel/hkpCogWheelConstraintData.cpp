@@ -183,7 +183,6 @@ namespace ns_hkpCogWheelConstraintData_isValid {
 // The two isOrthonormal calls are bound by their decorated names via the
 // shared hkRotationf declaration in hkPlanarPrelude.h.
 
-extern "C" { extern const float real_3727c5ac; }
 
 class hkpCogWheelConstraintData
 {
@@ -201,8 +200,8 @@ private:
 
 hkBool hkpCogWheelConstraintData::isValid() const
 {
-    bool ok = m_rotA.isOrthonormal(real_3727c5ac)
-           && m_rotB.isOrthonormal(real_3727c5ac)
+    bool ok = m_rotA.isOrthonormal(0.00001f)
+           && m_rotB.isOrthonormal(0.00001f)
            && !hkMath::equal(0.0f, m_limitA, 1.192092896e-07F)
            && !hkMath::equal(0.0f, m_limitB, 1.192092896e-07F);
     return hkBool(ok);

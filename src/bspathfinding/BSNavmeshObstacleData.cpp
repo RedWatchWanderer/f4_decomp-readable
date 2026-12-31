@@ -352,23 +352,21 @@ void init_DEG_1_BSNavmeshObstacleData()
 
 // @f4 0x142b3a610  bspathfinding/BSNavmeshObstacleData.cpp:29
 extern float DEG_1_BSNavmeshObstacleData;
-extern float real_40a00000;
 extern float OBSTACLE_MIN_ANGLE_DELTA;
 
 void init_OBSTACLE_MIN_ANGLE_DELTA()
 {
-	OBSTACLE_MIN_ANGLE_DELTA = real_40a00000 * DEG_1_BSNavmeshObstacleData;
+	OBSTACLE_MIN_ANGLE_DELTA = 5.0f * DEG_1_BSNavmeshObstacleData;
 }
 
 // @f4 0x142b3a630  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData {
-extern float real_3f800000;
 extern float fHk2BSScaleSC_BSNavmeshObstacleData;
 extern float fBS2HkScaleSC_BSNavmeshObstacleData;
 
 void init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData()
 {
-	fBS2HkScaleSC_BSNavmeshObstacleData = real_3f800000 / fHk2BSScaleSC_BSNavmeshObstacleData;
+	fBS2HkScaleSC_BSNavmeshObstacleData = 1.0f / fHk2BSScaleSC_BSNavmeshObstacleData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData
 

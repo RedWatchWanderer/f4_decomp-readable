@@ -3324,12 +3324,11 @@ void init_BOOKregister()
 // @f4 0x1429c58d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectBOOK {
 extern float DEG_1_TESObjectBOOK;
-extern float real_41700000;
 extern float DEG_15_TESObjectBOOK;
 
 void init_DEG_15_TESObjectBOOK()
 {
-	DEG_15_TESObjectBOOK = real_41700000 * DEG_1_TESObjectBOOK;
+	DEG_15_TESObjectBOOK = 15.0f * DEG_1_TESObjectBOOK;
 }
 }   // namespace ns_init_DEG_15_TESObjectBOOK
 

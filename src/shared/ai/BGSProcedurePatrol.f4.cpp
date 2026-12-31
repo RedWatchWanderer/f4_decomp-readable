@@ -1054,7 +1054,6 @@ typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 2
     ProcedureExecStateFactory;
 extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 extern const float fAIPatrolHysteresisWidth_uValue_str;
-extern const float real_43340000;
 
 void* PackageDataArray_GetAt(void*, unsigned int, void*);
 
@@ -1148,7 +1147,7 @@ void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& arContext, bool a
                     {
                         const float arrivalPadding = fAIPatrolHysteresisWidth_uValue_str;
                         const float radius = state.GetPatrolPointRadius() + arrivalPadding;
-                        BGSAIWorldLocationRefRadius tempDest(spref, radius, real_43340000);
+                        BGSAIWorldLocationRefRadius tempDest(spref, radius, 180.0f);
                         atReference = tempDest.IsRefAt(ractor);
                     }
                     if (!atReference)

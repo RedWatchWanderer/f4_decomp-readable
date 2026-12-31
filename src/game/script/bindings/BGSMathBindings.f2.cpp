@@ -8,7 +8,6 @@
 
 // @f4 0x1413d4de0  game/script/bindings/BGSMathBindings.cpp:24
 namespace ns_GameScript_st_Math_acos {
-extern float real_3f800000;
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[16];
 extern unsigned char str_Argument_for_acos_out_of_range_Must_be_b[32];
 extern float RAD_TO_DEG_BGSMathBindings;
@@ -30,7 +29,7 @@ struct FixedString {
 
 float GameScript_st_Math_acos(void* apVM, unsigned int auiStackID, void* __formal, float arg1)
 {
-    if (fabsf(arg1) > real_3f800000) {
+    if (fabsf(arg1) > 1.0f) {
         CachedError err;
         FixedString str;
         BSScript_ICachedErrorMessage_ctor(&err);
@@ -97,7 +96,6 @@ int st_Math_Ceiling(BSScript::IVirtualMachine*, unsigned int, void*, float arg1)
 namespace ns_GameScript_st_Math_cos {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float DEG_TO_RAD_BGSMathBindings;
-extern float real_43838000;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
@@ -113,7 +111,7 @@ struct CachedErrorMessageImpl {
 float GameScript_st_Math_cos(void* apVM, uint32_t auiStackID, void* base, float arg1)
 {
     arg1 *= DEG_TO_RAD_BGSMathBindings;
-    if (fabsf(arg1) >= real_43838000) {
+    if (fabsf(arg1) >= 263.0f) {
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -149,7 +147,6 @@ int st_Math_Floor(BSScript::IVirtualMachine*, unsigned int, void*, float arg1)
 }   // namespace ns_GameScript_st_Math_Floor
 
 // @f4 0x1413d50b0  game/script/bindings/BGSMathBindings.cpp:119
-extern float real_38d1b717;
 
 void BSScript_IVirtualMachine_PostErrorToLogger_char_35(void*, void*, int, int);
 
@@ -158,7 +155,7 @@ float GameScript_st_Math_pow(void* apVM, int auiStackID, void* apArg3, float arg
     float result = 0.0f;
     float exponent = arg2;
     float magnitude = arg1 < 0.0f ? -arg1 : arg1;
-    if (magnitude < real_38d1b717 && exponent < 0.0f)
+    if (magnitude < 0.0001f && exponent < 0.0f)
     {
         BSScript_IVirtualMachine_PostErrorToLogger_char_35(apVM, "Cannot raise 0 to a negative power", auiStackID, 2);
     }
@@ -173,7 +170,6 @@ float GameScript_st_Math_pow(void* apVM, int auiStackID, void* apArg3, float arg
 namespace ns_GameScript_st_Math_sin {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float DEG_TO_RAD_BGSMathBindings;
-extern float real_43838000;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
@@ -189,7 +185,7 @@ struct CachedErrorMessageImpl {
 float GameScript_st_Math_sin(void* apVM, uint32_t auiStackID, void* base, float arg1)
 {
     arg1 *= DEG_TO_RAD_BGSMathBindings;
-    if (fabsf(arg1) >= real_43838000) {
+    if (fabsf(arg1) >= 263.0f) {
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -213,7 +209,6 @@ float GameScript_st_Math_sin(void* apVM, uint32_t auiStackID, void* base, float 
 namespace ns_GameScript_st_Math_tan {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float DEG_TO_RAD_BGSMathBindings;
-extern float real_43838000;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
@@ -229,7 +224,7 @@ struct CachedErrorMessageImpl {
 float GameScript_st_Math_tan(void* apVM, uint32_t auiStackID, void* base, float arg1)
 {
     arg1 *= DEG_TO_RAD_BGSMathBindings;
-    if (fabsf(arg1) >= real_43838000) {
+    if (fabsf(arg1) >= 263.0f) {
         CachedErrorMessageImpl message;
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;

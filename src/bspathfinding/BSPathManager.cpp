@@ -3115,12 +3115,11 @@ void** BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveR
 // @f4 0x142b38d40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPathManager {
 extern float DEG_1_BSPathManager;
-extern float real_41700000;
 extern float DEG_15_BSPathManager;
 
 void init_DEG_15_BSPathManager()
 {
-	DEG_15_BSPathManager = real_41700000 * DEG_1_BSPathManager;
+	DEG_15_BSPathManager = 15.0f * DEG_1_BSPathManager;
 }
 }   // namespace ns_init_DEG_15_BSPathManager
 

@@ -335,7 +335,6 @@ struct __declspec(align(16)) hkbClosestLocalFrameCollector_s {
   uint8_t pad28[0x68];
 };
 
-extern float real_7f7fffee;
 extern void hkVector4f_setTransformedPos_hkTransformf(__m128 *, const hkTransform_s *, const __m128 *);
 extern void hkVector4f_setTransformedPos_hkQsTransformf(__m128 *, const void *, const __m128 *);
 extern hkbPhysicsInterface *hkbContext_getPhysicsInterface(const hkbContext *);
@@ -373,7 +372,7 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
               hkbClosestLocalFrameCollector_s collector;
               hkbClosestLocalFrameCollector_ctor(&collector, (const char *)(m_sensorLocalFrameName & 0xfffffffffffffffeULL));
               hkbClosestLocalFrameCollector_setRigidBody(&collector, rb);
-              localFrame->getNearbyFrames(&sensorLocalOffset, real_7f7fffee, &collector);
+              localFrame->getNearbyFrames(&sensorLocalOffset, 3.40282e+38f, &collector);
               if (collector.closestLocalFrame != 0) {
                 hkTransform_s frameTransform;
                 hkLocalFrame_getTransformToRoot(collector.closestLocalFrame, &frameTransform);

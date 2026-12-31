@@ -402,7 +402,6 @@ extern const char str_Please_set_a_positive_number_for_the_dur[];
 extern const char str_Please_specify_a_cross_blend_or_freeze_e[];
 extern const char str_Attached_blender_generator_is_not_a_cycl[];
 extern const char str_This_modifier_requires_at_least_some_ble[];
-extern const float real_34000000;
 
 // src: PC_PDB_2019 0x141f644f0
 bool BSCyclicBlendTransitionGenerator::isValid(const hkbCharacter*, hkStringPtr& arErrorString) const
@@ -418,7 +417,7 @@ bool BSCyclicBlendTransitionGenerator::isValid(const hkbCharacter*, hkStringPtr&
         arErrorString = str_Please_specify_a_cross_blend_or_freeze_e;
     } else if (!(static_cast<hkbBlenderGenerator*>(m_pBlenderGenerator)->m_flags & 0x10)) {
         arErrorString = str_Attached_blender_generator_is_not_a_cycl;
-    } else if (!(m_fTransitionDuration > real_34000000)) {
+    } else if (!(m_fTransitionDuration > 1.192092896e-07f)) {
         arErrorString = str_This_modifier_requires_at_least_some_ble;
     } else {
         bValid = true;

@@ -15,9 +15,7 @@
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern const float real_41200000;
 extern const __declspec(align(16)) float xmm_0000000000000000000000003f800000[4];
-extern const float real_3f800000;
 extern float fBS2HkScaleSC_TESObjectREFR;
 extern const hkSimdFloat32 xmm_3a83126f3a83126f3a83126f3a83126f;
 extern const hkVector4f xmm_000000003c23d70a3c23d70a3c23d70a;
@@ -90,11 +88,11 @@ struct GenerationParams
           m_bEndDetached(false),
           Color(0.1f,0.1f,0.1f)
     {
-        m_fThickness = real_41200000;
+        m_fThickness = 10.0f;
         // Q14: the zero length and the four-float block are stored through SSE values, as the game does
         _mm_store_ss(&m_fSegmentLength, _mm_setzero_ps());
         _mm_store_ps(&m_fSegmentLengthMult, _mm_load_ps(xmm_0000000000000000000000003f800000));
-        m_fNumTiles = real_3f800000;
+        m_fNumTiles = 1.0f;
         usNumSlices = 4;
         ucBendAxis = 0xff;
         bScaleTextureCoords = true;

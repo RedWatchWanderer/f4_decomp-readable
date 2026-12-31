@@ -2225,12 +2225,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFin
 // @f4 0x142a5a030  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureFind {
 extern float DEG_1_BGSProcedureFind;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureFind;
 
 void init_DEG_15_BGSProcedureFind()
 {
-	DEG_15_BGSProcedureFind = real_41700000 * DEG_1_BGSProcedureFind;
+	DEG_15_BGSProcedureFind = 15.0f * DEG_1_BGSProcedureFind;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureFind
 

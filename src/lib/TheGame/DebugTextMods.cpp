@@ -386,12 +386,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DebugTextMods()
 
 // @f4 0x142a75360  bscore/bscoremath.h:47
 extern float DEG_1_DebugTextMods;
-extern float real_41700000;
 extern float DEG_15_DebugTextMods;
 
 void init_DEG_15_DebugTextMods()
 {
-	DEG_15_DebugTextMods = real_41700000 * DEG_1_DebugTextMods;
+	DEG_15_DebugTextMods = 15.0f * DEG_1_DebugTextMods;
 }
 
 // @f4 0x142a75380  bscore/bscoremath.h:44

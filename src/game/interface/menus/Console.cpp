@@ -4192,12 +4192,11 @@ void init_ConsoleMacroArray()
 // @f4 0x142ac7140  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Console {
 extern float DEG_1_Console;
-extern float real_41700000;
 extern float DEG_15_Console;
 
 void init_DEG_15_Console()
 {
-	DEG_15_Console = real_41700000 * DEG_1_Console;
+	DEG_15_Console = 15.0f * DEG_1_Console;
 }
 }   // namespace ns_init_DEG_15_Console
 

@@ -130,7 +130,6 @@ extern const char* sStartingCellY_uValue_str;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern const float real_45000000;
 extern const float HALF_CELL_WIDTH_FLOAT;
 
 namespace {
@@ -171,8 +170,8 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
                 Main_bGameSystemsShouldUpdate = true;
                 BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->RunStartUpQuests();
                 TES_SetWorldSpace(tes_2, world, true);
-                pos.x = static_cast<float>(ix * 4096) + real_45000000;
-                pos.y = static_cast<float>(iy * 4096) + real_45000000;
+                pos.x = static_cast<float>(ix * 4096) + 2048.0f;
+                pos.y = static_cast<float>(iy * 4096) + 2048.0f;
                 pos.z = 0.0f;
                 tes_2->LeaveInterior(&pos);
                 apOutStartCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(ix, iy, world, false);

@@ -223,24 +223,21 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow
 
 // @f4 0x14070b530  bspathfinding/MovementDefines.h:287
-extern "C" float real_40490fdb;   // pi
-extern "C" float real_c0490fdb;   // -pi
-extern "C" float real_40c90fdb;   // 2*pi
 
 // src: reasoned name — wraps an angle into [-pi, pi].
 float BSAngleWrapAndAbs(float aAngle)
 {
-    if (aAngle > real_40490fdb)
+    if (aAngle > 3.1415927f)
     {
-        aAngle -= real_c0490fdb;
-        aAngle = fmodf(aAngle, real_40c90fdb);
-        aAngle -= real_40490fdb;
+        aAngle -= -3.1415927f;
+        aAngle = fmodf(aAngle, 6.2831855f);
+        aAngle -= 3.1415927f;
     }
-    else if (aAngle < real_c0490fdb)
+    else if (aAngle < -3.1415927f)
     {
-        aAngle -= real_c0490fdb;
-        aAngle = fmodf(aAngle, real_40c90fdb);
-        aAngle += real_40490fdb;
+        aAngle -= -3.1415927f;
+        aAngle = fmodf(aAngle, 6.2831855f);
+        aAngle += 3.1415927f;
     }
     return fabsf(aAngle);
 }

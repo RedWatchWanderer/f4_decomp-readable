@@ -2522,7 +2522,6 @@ void AIProcess::CreateFollownoEscort(Actor* apActor, bool abflag, bool abForce)
 namespace ns_AIProcess_ProcessGreet_DIALOGUE_TYPE {
 extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern const float real_3f800000;
 
 struct MemoryContextScope {
   unsigned previous;
@@ -2628,7 +2627,7 @@ bool AIProcess::ProcessGreet(Actor *apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBT
       if (bResult && pTargetActor && apActor == TESObjectREFR_pPlayerRefr) {
         DialogueItem *pItem = pPlayer_2->currentProcess->GetGreetingInfo();
         if (pItem && pItem->pInfo->GetScene()) {
-          pTargetActor->StopMoving(real_3f800000);
+          pTargetActor->StopMoving(1.0f);
           pTargetActor->currentProcess->CreateFollownoEscort(pTargetActor, true, true);
         }
       }
@@ -10301,7 +10300,6 @@ class CombatGroup;
 
 extern int iCrimeAlarmRecDistance_uValue_str;   // the radius around the criminal, in units
 extern int iCrimeAlarmLowRecDistance_uValue_str;   // the radius around a door, in units
-extern float real_3f800000;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;   // Calendar::pinstanceS
 
 // src: reasoned (only the flag byte this function reads)
@@ -10617,7 +10615,7 @@ bool FindActorsToRespondCrimeAlarmVisitor::operator()(const BSPointerHandle<Acto
                         if (spactor->GetCurrentProcessType())
                         {
                             AIProcess* pProcess = spactor->pCurrentProcess;
-                            pProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - real_3f800000, true);
+                            pProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
                             bool bIsGuard = (spactor->uiFlags & 0x40000000) != 0;
                             if (bIsGuard)
                                 pCrime->bGuardsResponding = true;

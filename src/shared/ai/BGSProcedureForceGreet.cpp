@@ -1688,12 +1688,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFor
 
 // @f4 0x142a5be00  bscore/bscoremath.h:47
 extern float DEG_1_BGSProcedureForceGreet;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureForceGreet;
 
 void init_DEG_15_BGSProcedureForceGreet()
 {
-	DEG_15_BGSProcedureForceGreet = real_41700000 * DEG_1_BGSProcedureForceGreet;
+	DEG_15_BGSProcedureForceGreet = 15.0f * DEG_1_BGSProcedureForceGreet;
 }
 
 // @f4 0x142a5be20  bscore/bscoremath.h:44

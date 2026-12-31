@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingSolution in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
@@ -7,11 +8,10 @@
 // @f4 0x14249dde0  bspathfinding/BSPathingSolution.cpp:266
 class __declspec(align(16)) NiPoint3A : public NiPoint3 { public: void Set(const NiPoint3& p) { x=p.x; y=p.y; z=p.z; } };
 extern NiPoint3 NiPoint3_ZERO;
-extern float real_7f7fffff;
 class BSPathingSpline {
     NiPoint3 start,end,tangentA,tangentB,offset; float scale;
 public:
-    BSPathingSpline():start(NiPoint3_ZERO),end(NiPoint3_ZERO),tangentA(NiPoint3_ZERO),tangentB(NiPoint3_ZERO),offset(NiPoint3_ZERO),scale(real_7f7fffff) {}
+    BSPathingSpline():start(NiPoint3_ZERO),end(NiPoint3_ZERO),tangentA(NiPoint3_ZERO),tangentB(NiPoint3_ZERO),offset(NiPoint3_ZERO),scale(FLT_MAX) {}
     void SetKeys(const NiPoint3&,const NiPoint3&,const NiPoint3&,const NiPoint3&,bool);
     void Interpolate(float,NiPoint3&);
 };

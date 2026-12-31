@@ -216,7 +216,6 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-extern float real_3c23d70a;
 
 struct Target {
     uint8_t unk00[0x2c];
@@ -233,7 +232,7 @@ struct Target {
 
 void Target::Fn(float afSpeedMult, float afTime) {
     AutoWriteLock guard(&lock);
-    if (!(afTime >= real_3c23d70a)) {
+    if (!(afTime >= 0.01f)) {
         AutoWriteLock guard2(&lock);
         unk40 = 0.0f;
         unk2c = afSpeedMult;

@@ -758,7 +758,6 @@ namespace hkString {
 
 void eatWhiteSpace(hkStreamReader& reader);
 
-extern float real_bf800000;
 
 // src: PC_PDB_2019 0x1417ca070
 float readFloat(hkStreamReader& reader)
@@ -789,7 +788,7 @@ float readFloat(hkStreamReader& reader)
     if (len > 0) {
         return hkString::atof(storage);
     }
-    return real_bf800000;
+    return -1.0f;
 }
 }   // namespace ns_readFloat
 

@@ -74,7 +74,6 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
 // @f4 0x140e44810  game/ai/AIProcess_High.cpp:8293
 namespace ns_AIProcess_RespondToSmallBump {
 extern float AITimer_fTimer;
-extern float real_ff7fffff;
 extern float fBumpReactionSmallDelayTime_uValue_str;
 
 struct HighProcessData {
@@ -107,7 +106,7 @@ void AIProcess::RespondToSmallBump(Actor* apActor, Actor* apBumper)
         if (inner->eBumped != BUMP_TYPE_NONE) {
             float last = inner->lastTime;
             float now = AITimer_fTimer;
-            if (last == real_ff7fffff) {
+            if (last == -FLT_MAX) {
                 inner->lastTime = now;
                 return;
             }
@@ -115,7 +114,7 @@ void AIProcess::RespondToSmallBump(Actor* apActor, Actor* apBumper)
                 Actor_InitiateBumpReactionPackage(apActor, apBumper, 0, 0);
         } else {
             FloatBits bits;
-            bits.f = real_ff7fffff;
+            bits.f = -FLT_MAX;
             inner->fBumpTimer = bits.u;
         }
     }
@@ -165,7 +164,6 @@ void AIProcess::FadeOut(Actor* unused, TESObjectREFR* apRef, bool abTeleport)
 // @f4 0x140e44bf0  game/ai/AIProcess_High.cpp:8475
 namespace ns_AIProcess_FadeAndDisable {
 extern "C" void Actor_StopMoving(void* self, float value);
-extern "C" float real_3f800000;
 
 struct AIProcess {
     uint8_t unk00[0x10];
@@ -193,14 +191,13 @@ extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* apActor)
     if (!(0.0f < sub->field224)) {
         sub->field224 = 1.0f;
     }
-    Actor_StopMoving(apActor, real_3f800000);
+    Actor_StopMoving(apActor, 1.0f);
 }
 }   // namespace ns_AIProcess_FadeAndDisable
 
 // @f4 0x140e44c50  game/ai/AIProcess_High.cpp:8459
 namespace ns_AIProcess_FadeAndDelete {
 extern "C" void Actor_StopMoving(void* self, float value);
-extern "C" float real_3f800000;
 
 struct AIProcess {
     uint8_t unk00[0x10];
@@ -226,7 +223,7 @@ extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
             p->unk224 = 1.0f;
         }
         apActor->StopCombat();
-        Actor_StopMoving(apActor, real_3f800000);
+        Actor_StopMoving(apActor, 1.0f);
     }
 }
 }   // namespace ns_AIProcess_FadeAndDelete
@@ -685,7 +682,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
       float turn =
           NiPoint3_GetZAngleFromVector(sample.current) - sample.headingOffset - sample.heading;
       {
-        const float pi = real_40490fdb;
+        const float pi = 3.1415927f;
         const float lower = -3.14159265358979323846f;
         const float period = -2.0f * lower;
         if (turn > pi)

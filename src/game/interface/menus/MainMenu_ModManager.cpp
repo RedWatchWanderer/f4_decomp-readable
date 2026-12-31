@@ -512,7 +512,6 @@ struct StartMenuBase {
 extern uint32_t ModManager_ManagerObj_Type;
 extern bool ModManager_IsDownloadingEULA;
 extern uint64_t appTimer_uiLastTime;
-extern float real_3a83126f;
 extern float fEULATimeOutSeconds_uValue_str;
 extern float ModManager_EULATimeStamp;
 
@@ -531,7 +530,7 @@ void StartMenuBase::StartMenuBase_UpdateModManager()
     }
     if (!ModManager_IsDownloadingEULA)
         return;
-    float elapsedTimeOut = (float)appTimer_uiLastTime * real_3a83126f - ModManager_EULATimeStamp;
+    float elapsedTimeOut = (float)appTimer_uiLastTime * 0.001f - ModManager_EULATimeStamp;
     if (elapsedTimeOut >= fEULATimeOutSeconds_uValue_str) {
         ModManager_IsDownloadingEULA = false;
         ModManager_EULATimeStamp = 0.0f;

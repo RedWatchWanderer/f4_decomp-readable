@@ -3144,7 +3144,6 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
 
 // @f4 0x140410b80  shared/tesforms/world/TESObjectREFR.cpp:15263
 namespace ns_TESObjectREFR_GetRelevantWaterHeight {
-extern float real_ff7fffff;
 class TESObjectCELL;
 extern float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);
 struct LoadedWaterData { unsigned __int64 prefix[3]; float waterHeight; };
@@ -3159,9 +3158,9 @@ float TESObjectREFR::GetRelevantWaterHeight() const {
  LoadedWaterData* data = pLoadedData;
  if(data) {
   fretVal = data->waterHeight;
-  if(fretVal != real_ff7fffff) return fretVal;
+  if(fretVal != -FLT_MAX) return fretVal;
  } else {
-  fretVal = real_ff7fffff;
+  fretVal = -FLT_MAX;
  }
  TESObjectCELL* cell = pParentCell;
  if(cell) return TESObjectCELL_GetExteriorWaterHeight(cell);

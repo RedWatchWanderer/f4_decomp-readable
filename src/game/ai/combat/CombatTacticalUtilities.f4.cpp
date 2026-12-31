@@ -164,7 +164,6 @@ extern float AITimer_fTimer;
 extern const float fCombatSuppressiveFirePathingWaitTime_uValue_str;
 extern const float fCombatSuppressiveFireOrderChance_uValue_str;
 extern const float fCombatSuppressiveFireOrderChanceFallback_uValue_str;
-extern const float real_bf800000;
 
 namespace BSRandom
 {
@@ -275,7 +274,7 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
             {
                 CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
                 BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(), 3, DST_COMBAT_PROVIDE_SUPPORT,
-                                             false, real_bf800000);
+                                             false, -1.0f);
             }
             else
             {
@@ -288,7 +287,7 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
                         CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
                         bStarted = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(),
                                                                 3, edialogueTopicArray[eSuppressionType],
-                                                                false, real_bf800000);
+                                                                false, -1.0f);
                     }
                     SetFlag(1, bStarted);
                 }

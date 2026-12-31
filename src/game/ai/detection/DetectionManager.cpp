@@ -435,7 +435,6 @@ class Actor;
 class TESObjectREFR;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern TESObjectREFR* pPlayer_2;
-extern float real_3f800000;
 extern float fSneakFlyingDistanceMult_uValue_str;
 extern Setting* pMaxDetectionDistanceArray[2][2];
 
@@ -512,7 +511,7 @@ bool DetectionManager::CanRunDetection(Actor& arActor, Actor& arTarget) const
         return false;
     bool bFlag = (arActor.nVisFlags & 7) == 7 || (arTarget.nVisFlags & 7) == 7;
     bool bPlayer = &arActor == TESObjectREFR_pPlayerRefr || &arTarget == TESObjectREFR_pPlayerRefr;
-    float fRange = (IsStillOrSleeping(arActor) && IsStillOrSleeping(arTarget)) ? real_3f800000 : fSneakFlyingDistanceMult_uValue_str;
+    float fRange = (IsStillOrSleeping(arActor) && IsStillOrSleeping(arTarget)) ? 1.0f : fSneakFlyingDistanceMult_uValue_str;
     float fActorRange = fRange * pMaxDetectionDistanceArray[bFlag][bPlayer]->uValue.f;
     float fPlayerRange = fRange * pMaxDetectionDistanceArray[bFlag][1]->uValue.f;
     BGSWorldLocation ownerWorldLoc = arActor.GetWorldLocation();

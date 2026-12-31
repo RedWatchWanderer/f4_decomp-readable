@@ -20,8 +20,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern const float real_bf800000;   // -1.0f
-extern const float real_3f800000;   // 1.0f
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -92,7 +90,7 @@ BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* apList, unsigned char aeT
 void ExtraDataList::SetHealthPerc(float afHealth) throw()
 {
     MemoryContextScope scope(0x5e);
-    if (afHealth != real_bf800000 && afHealth != real_3f800000) {
+    if (afHealth != -1.0f && afHealth != 1.0f) {
         ExtraHealth* pHealth = (ExtraHealth*)ExtraDataList_GetExtraData(this, kHealth);
         if (pHealth)
             pHealth->fHealth = afHealth;
@@ -141,7 +139,6 @@ struct ExtraCreatureAwakeSound : BSExtraData
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-extern const float real_3f800000; // default awake sound volume
 
 ExtraCreatureAwakeSound* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
@@ -177,7 +174,7 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoun
 {
     AllocationContextScope scope;
     scope.Enter(0x5e);
-    if (apNewData && (apNewData->hSound_iSoundID != -1 || real_3f800000 != apNewData->fVolume || apNewData->eState != 0))
+    if (apNewData && (apNewData->hSound_iSoundID != -1 || 1.0f != apNewData->fVolume || apNewData->eState != 0))
     {
         ExtraCreatureAwakeSound* extra = ExtraDataList_GetExtraData(list, 0x79);
         if (extra)
@@ -1081,7 +1078,7 @@ void ExtraDataList::SetProjectedDecalWidthScale(float afScale) throw()
 {
     ExtraProjectedDecalData* d = (ExtraProjectedDecalData*)ExtraDataList_GetExtraData(this, 0xbe);
     if (d) {
-        float one = real_3f800000;
+        float one = 1.0f;
         d->width = afScale;
         if (afScale == one && d->height == one) {
             WriteGuard guard(&this->lock);
@@ -1092,7 +1089,7 @@ void ExtraDataList::SetProjectedDecalWidthScale(float afScale) throw()
         }
         return;
     }
-    if (afScale == real_3f800000)
+    if (afScale == 1.0f)
         return;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1177,7 +1174,7 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
             delete static_cast<Deletable*>(removed);
         holder.Unlock();
     } else {
-        if (afScale == real_3f800000)
+        if (afScale == 1.0f)
             return;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

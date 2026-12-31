@@ -1971,7 +1971,6 @@ private:
 // address is not in the shared symbol map, so it keeps its placeholder name.  The bound an unarmed
 // timer's target time sits at is the same -FLT_MAX the timer's constructor writes.
 extern float AITimer_fTimer;
-extern const float real_ff7fffff;
 
 // src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
 class AITimeStamp
@@ -1988,7 +1987,7 @@ public:
 class AITimer
 {
 public:
-    bool IsRunning() const { return fTargetTime > real_ff7fffff; }
+    bool IsRunning() const { return fTargetTime > -FLT_MAX; }
     float ElapsedTime() const { return AITimer_fTimer - fStartTime; }
     bool Elapsed() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 
@@ -2790,7 +2789,6 @@ extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 // running" (-FLT_MAX), are static members of AITimer; their addresses are not in the shared symbol
 // map, so they keep their placeholder names.
 extern const float AITimer_fTimer;
-extern const float real_ff7fffff;
 
 class AITimer
 {
@@ -3092,7 +3090,7 @@ void CombatBehaviorAttackFromCover::ProcessEvent(const CombatActorHitEvent&)
     // Only an actor that is firing or reloading reacts to being hit.
     if (pAttacker->nGunState == 6 || pAttacker->nGunState == 8)
     {
-        const float fNotRunning = real_ff7fffff;
+        const float fNotRunning = -FLT_MAX;
         if (AttackTimer.fTargetTime > fNotRunning
             || (WaitTimer.fTargetTime > fNotRunning
                     ? (AITimer_fTimer - WaitTimer.fStartTime) / WaitTimer.fTargetTime
@@ -3755,7 +3753,7 @@ template<> SearchNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCove
   location.position = arLocation;
   float scale = arNode.location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   float cost = this->heuristic(location) * scale;
-  if (cost < real_7f7fffff) {
+  if (cost < FLT_MAX) {
     SearchNode *parent = arNode.parent ? arNode.parent : &arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
@@ -4389,7 +4387,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -4497,7 +4495,6 @@ void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBi
 
 // @f4 0x1411d0f40  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Exit {
-extern "C" const float real_ff7fffff;
 
 // src: PDB 1.10.155 (ThreadCombatState, combat blackboard timer table)
 struct CombatTimerEntry
@@ -4560,7 +4557,7 @@ void __fastcall CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_E
 
     unsigned index = (unsigned)timerIndex;
     CombatBehaviorContextCover_SetAttackFromCoverResult((__int64)(timers->base + entries[index].offset),
-                  ((float*)argument)[4] > real_ff7fffff);
+                  ((float*)argument)[4] > -FLT_MAX);
 
     CombatBehaviorAttackFromCover_dtor(apThread->stack.pBuffer + (apThread->stack.uiSize - 32));
     apThread->stack.uiSize -= 32;
@@ -4631,7 +4628,6 @@ public:
     virtual void Exit(CombatBehaviorThread* apThread) const;
 };
 
-extern const float real_ff7fffff;
 
 template <>
 // src: PC_PDB_2019 0x1411d0fd0
@@ -4642,7 +4638,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>::Exit(Co
     BehaviorFrames* frames = current.pThread;
     BehaviorFrame* entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
     CombatBehaviorContextCover_SetAttackFromCoverResult(reinterpret_cast<CombatBehaviorContextCover*>(frames->Stack.pBuffer + entries[current.uiStackIndex].stackOffset),
-                  behavior->AttackTimer.fTargetTime > real_ff7fffff);
+                  behavior->AttackTimer.fTargetTime > -FLT_MAX);
     CombatBehaviorBlindFireFromCover* last = reinterpret_cast<CombatBehaviorBlindFireFromCover*>(
         apThread->Stack.pBuffer + (apThread->Stack.uiSize - static_cast<unsigned>(sizeof(*behavior))));
     last->~CombatBehaviorBlindFireFromCover();

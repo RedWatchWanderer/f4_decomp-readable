@@ -3588,13 +3588,12 @@ struct ScalarSetting {
   float value;
 };
 extern const ScalarSetting *CombatSneakAttackMultipliersA[];
-extern const float real_3f800000;
 // src: reasoned — resolves one of twelve category settings with a unit default.
 float GetObjectCategoryFactor(const void *object) {
   int8_t category = *(static_cast<const int8_t *>(object) + 0x2CF);
   if (static_cast<uint8_t>(category) <= 11)
     return CombatSneakAttackMultipliersA[category]->value;
-  return real_3f800000;
+  return 1.0f;
 }
 
 // @f4 0x14034d070  shared/tesforms/objects/TESObjectWEAP.cpp:2966
@@ -11178,13 +11177,12 @@ float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float va
 WeaponFiringData* WeaponProperties_GetOrCreateRangedData(TBO_InstanceData* data);
 
 // Default sighted transition time (0.25 s), used when the base object has no firing data.
-extern const float real_3e800000;
 
 // src: reasoned name. Setter of the "fSightedTransitionSeconds" weapon instance property (the string sits next to it
 // in the property table): mods the instance's sighted transition time, using the base object's for multiplied mods.
 void SetWeaponSightedTransitionSecondsProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
-    float baseValue = real_3e800000;
+    float baseValue = 0.25f;
     if (apObj)
     {
         WeaponFiringData* baseFiring = apObj->GetBaseInstanceData()->firingData;

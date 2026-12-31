@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathBuilder in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSPathingLocation.h"
@@ -82,7 +83,6 @@ public:
 };
 class NullPathBuilderTracker : public IPathBuilderTracker {};
 extern const char str_Could_not_find_a_valid_goal_triangle_for[], str_Goal_location_is_not_on_the_navmesh[];
-extern const float real_42800000, real_7f7fffff;
 // Each diagnostic calls a distinct tracker entry with the tracker first.
 extern void IPathBuilderTracker_Error(IPathBuilderTracker *, const char *, ...);
 extern void IPathBuilderTracker_Warning(IPathBuilderTracker *, const char *, ...);
@@ -120,7 +120,7 @@ class BSPathBuilder : public IPathBuilder {
       BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&goalCopy, node.Location));
       break;
     case BSPathing::EdgesFound: {
-      float closest = real_7f7fffff;
+      float closest = FLT_MAX;
       unsigned best = ~0u;
       for (unsigned i = 0; i < aRetEdges.size; ++i) {
         const NiPoint3 &point = aRetEdges[i].Location;
@@ -182,7 +182,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathFromNavMeshSearchGoal(
 resolveGoal:
   if ((node.Location.uiClientData & 2) || spSolution->bIncompletePath) {
     FindTriangleForLocationTraversableFilter filter(
-        spRequest->ActorAttributes.ucTraversalFlags, 0, real_42800000);
+        spRequest->ActorAttributes.ucTraversalFlags, 0, 64.0f);
     if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&node.Location, filter))
       return Failure;
     if (BSPathingLocation_HasNavMeshData(&node.Location)) {

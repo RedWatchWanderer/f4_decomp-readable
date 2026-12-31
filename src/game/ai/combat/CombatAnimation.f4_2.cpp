@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -197,7 +198,6 @@ public:
 };
 
 extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
-extern const float real_7f7fffff;
 
 class CombatAnimation {
 public:
@@ -207,7 +207,7 @@ public:
 // src: PC_PDB_2019 0x140ffa4a0
 float CombatAnimation::CalculateEventTime(const Actor& arActor, const BSFixedString& arEvent)
 {
-    float eventTime = real_7f7fffff;
+    float eventTime = FLT_MAX;
     AnimationGraphManagerPtr spmanager;
     AnimationArena animationArena;
 

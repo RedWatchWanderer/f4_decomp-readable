@@ -3930,12 +3930,11 @@ void init_CommandedActorDataSpinLock()
 // @f4 0x142aa8b70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AIProcess_MiddleHigh {
 extern float DEG_1_AIProcess_MiddleHigh;
-extern float real_41700000;
 extern float DEG_15_AIProcess_MiddleHigh;
 
 void init_DEG_15_AIProcess_MiddleHigh()
 {
-	DEG_15_AIProcess_MiddleHigh = real_41700000 * DEG_1_AIProcess_MiddleHigh;
+	DEG_15_AIProcess_MiddleHigh = 15.0f * DEG_1_AIProcess_MiddleHigh;
 }
 }   // namespace ns_init_DEG_15_AIProcess_MiddleHigh
 
@@ -3953,12 +3952,11 @@ void init_DEG_1_AIProcess_MiddleHigh()
 // @f4 0x142aa8bb0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_AIProcess_MiddleHigh {
 extern float DEG_1_AIProcess_MiddleHigh;
-extern float real_42b40000;
 extern float DEG_90_AIProcess_MiddleHigh;
 
 void init_DEG_90_AIProcess_MiddleHigh()
 {
-	DEG_90_AIProcess_MiddleHigh = real_42b40000 * DEG_1_AIProcess_MiddleHigh;
+	DEG_90_AIProcess_MiddleHigh = 90.0f * DEG_1_AIProcess_MiddleHigh;
 }
 }   // namespace ns_init_DEG_90_AIProcess_MiddleHigh
 

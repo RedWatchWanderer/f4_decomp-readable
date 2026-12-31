@@ -16,7 +16,6 @@ namespace ns_hkbnpPhysicsInterface_setRigidBodyTypeImpl {
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
 extern hkError* hkSingleton_hkError_s_instance;
-extern const float real_3f800000;
 // Q14: hkDisableError with the error singleton named by its data address (the shared map does not bind hkSingleton<hkError>::s_instance)
 class hkbnpDisableError {
 public:
@@ -233,7 +232,7 @@ void hkbnpPhysicsInterface::setRigidBodyTypeImpl(hkReferencedObject* handle,hkbR
         if (stored->m_motionType!=hkbRigidBodySetup::FIXED) {
             hknpMotion& motion=m_world->accessMotion(body.m_motionId);
             const hkHalf& inverseMass=stored->m_inverseInertia[3];
-            m_world->setBodyMass(id,inverseMass.getFloat32()!=0.0f?real_3f800000/inverseMass.getFloat32():0.0f);
+            m_world->setBodyMass(id,inverseMass.getFloat32()!=0.0f?1.0f/inverseMass.getFloat32():0.0f);
             hkString::memCpy4(motion.m_inverseInertia,stored->m_inverseInertia,2);
             motion.m_motionPropertiesId=stored->m_motionPropId;
         } else {
@@ -258,7 +257,7 @@ void hkbnpPhysicsInterface::setRigidBodyTypeImpl(hkReferencedObject* handle,hkbR
         } else {
             float mass;
             if (type==hkbRigidBodySetup::DYNAMIC)
-                mass=ragdollInterface?static_cast<hkbnpRagdollInterface*>(ragdollInterface)->getOriginalMassOfBody(id):real_3f800000;
+                mass=ragdollInterface?static_cast<hkbnpRagdollInterface*>(ragdollInterface)->getOriginalMassOfBody(id):1.0f;
             else mass=0.0f;
             if (oldType==hkbRigidBodySetup::FIXED) {
                 hknpMotionCinfo motionCinfo;

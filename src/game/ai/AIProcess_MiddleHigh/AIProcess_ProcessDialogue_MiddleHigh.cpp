@@ -19,7 +19,6 @@ class BGSScene;
 class DialoguePackage;
 
 extern unsigned int hPlayer_2;   // hPlayer.iBits
-extern const float real_00800000;    // the rotation speed the player-facing turn uses  // src: reasoned
 extern float fSandBoxExtraDialogueRange_uValue_str;          // fSandBoxExtraDialogueRange
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -93,7 +92,7 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
             if (ptarg.m_pObject == nullptr)
                 return;
 
-            Actor_RequestRotate_NiPoint3(apActor, ptarg.m_pObject->data.Location, real_00800000);
+            Actor_RequestRotate_NiPoint3(apActor, ptarg.m_pObject->data.Location, 1.17549435e-38f);
         }
     }
     else

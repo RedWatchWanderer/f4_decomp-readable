@@ -189,12 +189,11 @@ bool NiControllerSequence::IsEqual(NiObject* pkObject)
 // @f4 0x141c14630  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:481
 float NiControllerSequence_GetKeyTimeAt_BSFixedString();
 
-extern float real_ff7fffff;
 
 float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
 {
     const float fTime = NiControllerSequence_GetKeyTimeAt_BSFixedString();
-    const float value141 = real_ff7fffff;
+    const float value141 = -FLT_MAX;
     if (!(fTime != value141)) {
         return value141;
     } else {
@@ -735,14 +734,12 @@ float NiControllerSequence::ComputeScaledTime(float fTime, bool bStoreLastTime)
 }   // namespace ns_NiControllerSequence_ComputeScaledTime
 
 // @f4 0x142af0800  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiControllerSequence;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiControllerSequence()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -751,16 +748,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiControllerSequence()
 }
 
 // @f4 0x142af0820  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiControllerSequence;
 
 void init_ISQRT_FACTOR_NiControllerSequence()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

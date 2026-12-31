@@ -313,7 +313,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -443,7 +442,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
@@ -5674,7 +5673,6 @@ namespace ns_hknpConvexShapeUtil_getClosestPoints_hkcdVertex {
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0, g_vectorfConstants_38_m128_f32_0;
-extern const float real_3fb33333;
 
 class hkcdVertex : public hkVector4f {};
 namespace hkcdGsk {
@@ -5764,7 +5762,7 @@ bool hknpConvexShapeUtil::getClosestPoints(const hkcdVertex* queryVertices,int n
         return false;
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate=real_3fb33333;
+        input.m_terminationGrowthRate=1.4f;
         input.m_handlePenetration=1;
         input.m_coreCollisionTolerance=hkSimdFloat32::convert(g_vectorfConstants_33_m128_f32_0.m_quad);
         input.m_aTb=queryToTarget;
@@ -5963,7 +5961,6 @@ struct hknpConvexShapeUtil
                                           hknpCollisionQueryCollector* __restrict collector);
 };
 
-extern const hkReal real_3fb33333;
 
 namespace
 {
@@ -6075,7 +6072,7 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_toleranceScale = real_3fb33333;
+        input.m_toleranceScale = 1.4f;
         input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
         input.m_computePenetration = 1;
         hkcdGsk::Cache cache = {{0, 0, 0, 0}, 0x41};

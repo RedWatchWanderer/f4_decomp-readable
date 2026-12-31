@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#include <float.h>
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSFixedString.h"
@@ -133,14 +134,13 @@ public:
   long uiRefCount;
 };
 
-extern const float real_7f7fffff;
 class BSPathingGoal {
 public:
   float GetZAngle(const NiPoint3 &arLocation, float afOnFailureValue) const;
   NiPoint3 TargetPoint;
   float fTargetAngleTolerance;
   BSPathingLocation Location;
-  float Heading() const { return GetZAngle(Location.Location, real_7f7fffff); }
+  float Heading() const { return GetZAngle(Location.Location, FLT_MAX); }
 };
 
 extern unsigned PathingRequestFlyLand_GetClassType();

@@ -130,7 +130,6 @@ public:
     bool Cast(TMatch& arMatch, TFilter& arFilter, BSFastNavmeshEdgeLocation& arResult);
 };
 
-extern const float real_3f800000;
 
 class PathSmootherActorWidthCast {
 public:
@@ -180,7 +179,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
     BSFastNavmeshEdgeLocation leftLoc;
     if (CastToPoint(startLoc, arSphere.Center + leftOff, leftLoc)) {
         bool bLeftOk = true;
-        if (fLeftRadius >= real_3f800000) {
+        if (fLeftRadius >= 1.0f) {
             BSFastNavmeshEdgeLocation dummyLeftEnd;
             bLeftOk = CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(ArcCastFunctor(this), leftLoc, leftSphere, arArc, dummyLeftEnd);
         }
@@ -194,7 +193,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
             BSFastNavmeshEdgeLocation rightLoc;
             if (CastToPoint(startLoc, arSphere.Center + rightOff, rightLoc)) {
                 bool bRightOk = true;
-                if (fRightRadius >= real_3f800000) {
+                if (fRightRadius >= 1.0f) {
                     BSFastNavmeshEdgeLocation dummyRightEnd;
                     bRightOk = CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(ArcCastFunctor(this), rightLoc, rightSphere, arArc, dummyRightEnd);
                 }

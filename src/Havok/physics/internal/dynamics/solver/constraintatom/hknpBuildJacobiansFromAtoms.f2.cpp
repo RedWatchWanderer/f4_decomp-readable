@@ -131,7 +131,6 @@ static __forceinline void buildLinearAndRhsForScrew(const hkpVelocityAccumulator
 }
 }
 
-extern const float real_3dcccccd;
 extern const float real_324ccccd;
 namespace NpJacobianBuilder {
 // src: PC_PDB_2019 0x1419da4b0
@@ -167,7 +166,7 @@ void buildJacobianFromRackAndPinionAtom(const hkpRackAndPinionConstraintAtom& at
   } else {
     hkSimdFloat32 cosx;
     cosx.setAbs(pinionRotationAxis.dot<3>(rackShiftAxis));
-    const float minCos = real_3dcccccd;
+    const float minCos = 0.1f;
     if (cosx < hkSimdFloat32::fromFloat(minCos)) {
       out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>(schema);
       return;
@@ -416,7 +415,6 @@ namespace hkJacobianBuilder
     }
 }
 
-extern const float real_324ccccd;
 
 class NpJacobianBuilder
 {
@@ -485,7 +483,7 @@ void NpJacobianBuilder::buildJacobianFromCogWheelAtom(const hkpCogWheelConstrain
 
         if (initialAngleOffset[0] == 0.0f)
         {
-            const hkReal smallAngle = real_324ccccd;
+            const hkReal smallAngle = 1.1920929e-8f;
             initialAngleOffset[0] = (computedAngle[0] != 0.0f) ? computedAngle[0] : smallAngle;
             initialAngleOffset[1] = (computedAngle[1] != 0.0f) ? computedAngle[1] : smallAngle;
             prevAngle[0] = computedAngle[0];

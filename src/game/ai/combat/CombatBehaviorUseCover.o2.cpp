@@ -256,13 +256,12 @@ void BSTArray_DestructItems_CombatConnectedCoverLocation()
 
 // @f4 0x1411d01e0  game/ai/AITimer.h:36
 namespace ns_AITimer_ElapsedTimePercent {
-extern "C" float real_ff7fffff;
 extern "C" float AITimer_fTimer;
 
 
 extern "C" float AITimer_ElapsedTimePercent(const AITimer* self)
 {
-    float threshold = real_ff7fffff;
+    float threshold = -FLT_MAX;
     float val42 = self->fTargetTime;
 
     if (val42 > threshold)

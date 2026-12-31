@@ -57,8 +57,6 @@ bool Blend::NiBlendInterpolator_IsEqual(Blend* pkObject)
 }   // namespace ns_NiBlendInterpolator_IsEqual
 
 // @f4 0x141c2a4c0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:339
-extern const float real_ff7fffff;
-extern const float real_bf800000;
 
 struct BlendItem {
   void *interpolator;
@@ -93,7 +91,7 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
     NiBlendInterpolator_ComputeNormalizedWeightsFor2(blend);
     return;
   }
-  if (blend->highSum == real_ff7fffff) {
+  if (blend->highSum == -FLT_MAX) {
     blend->highSum = 0.0f;
     blend->nextSum = 0.0f;
     blend->highEase = 0.0f;
@@ -146,7 +144,7 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
   }
   if (blend->flags & 2) {
     unsigned char ucHighIndex = 0xff;
-    float maximum = real_bf800000;
+    float maximum = -1.0f;
     for (unsigned char i = 0; i < blend->capacity; ++i) {
       if (blend->items[i].normalizedWeight > maximum) {
         ucHighIndex = i;
@@ -366,14 +364,12 @@ void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& arBe
 }   // namespace ns_NiBlendInterpolator_GetActiveTimeRangeImpl
 
 // @f4 0x142af0ff0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendInterpolator;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiBlendInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -382,16 +378,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendInterpolator()
 }
 
 // @f4 0x142af1010  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiBlendInterpolator;
 
 void init_ISQRT_FACTOR_NiBlendInterpolator()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

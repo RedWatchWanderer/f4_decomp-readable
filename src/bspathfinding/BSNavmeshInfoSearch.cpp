@@ -2913,12 +2913,11 @@ void ParallelTables::BSTBTreePolicy_ShiftRight_BSNavmeshInfo(uint32_t auiStart, 
 
 // @f4 0x142b3a6b0  bscore/bscoremath.h:47
 extern float DEG_1_BSNavmeshInfoSearch;
-extern float real_41700000;
 extern float DEG_15_BSNavmeshInfoSearch;
 
 void init_DEG_15_BSNavmeshInfoSearch()
 {
-	DEG_15_BSNavmeshInfoSearch = real_41700000 * DEG_1_BSNavmeshInfoSearch;
+	DEG_15_BSNavmeshInfoSearch = 15.0f * DEG_1_BSNavmeshInfoSearch;
 }
 
 // @f4 0x142b3a6d0  bscore/bscoremath.h:44

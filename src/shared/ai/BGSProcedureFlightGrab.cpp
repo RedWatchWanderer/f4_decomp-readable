@@ -2081,12 +2081,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFli
 // @f4 0x142a5ac90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureFlightGrab {
 extern float DEG_1_BGSProcedureFlightGrab;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureFlightGrab;
 
 void init_DEG_15_BGSProcedureFlightGrab()
 {
-	DEG_15_BGSProcedureFlightGrab = real_41700000 * DEG_1_BGSProcedureFlightGrab;
+	DEG_15_BGSProcedureFlightGrab = 15.0f * DEG_1_BGSProcedureFlightGrab;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureFlightGrab
 

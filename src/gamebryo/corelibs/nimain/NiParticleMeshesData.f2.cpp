@@ -13,14 +13,12 @@ struct NiParticleMeshesData{unsigned long long unk000; unsigned long long unk008
 void NiParticleMeshesData::NiParticleMeshesData_UpdateParticles(){for(unsigned i=0;i<active;++i){Mesh* pkMesh=node->children[i];if(pkMesh){pkMesh->position=positions[i];if(rotations)rotations[i].NiQuaternion_ToRotation(pkMesh->rotation);pkMesh->scale=fabsf(sizes[i]*radii[i]);}}}
 
 // @f4 0x142af0000  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -29,16 +27,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData()
 }
 
 // @f4 0x142af0020  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiParticleMeshesData;
 
 void init_ISQRT_FACTOR_NiParticleMeshesData()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

@@ -1522,7 +1522,7 @@ __int64 PipboyMapData::CreatePlayerMarker(__int64 arParent, float value)
 
     __int64 world = this->world;
     float v = value;
-    throttleSettingsPosition.a.weight = real_43a6aa3d;
+    throttleSettingsPosition.a.weight = 333.33f;
     throttleSettingsPosition.a.storage[0] = std_Func_impl_vftable_lambda_c0f98d04;
     *(unsigned int*)&throttleSettingsPosition.a.storage[1] = *(unsigned int*)&v;
     throttleSettingsPosition.a.impl = (Impl*)throttleSettingsPosition.a.storage;

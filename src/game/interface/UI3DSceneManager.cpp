@@ -819,7 +819,6 @@ bool UI3DSceneManager::GetRayFromScreenPoint(WorldPosition* arDir, WorldDirectio
 // @f4 0x1412b7280  game/interface/UI3DSceneManager.cpp:274
 namespace ns_UI3DSceneManager_GetScreenPointFromWorldPoint {
 // The smoothing constant.  src: data in the executable
-extern "C" float real_3727c5ac;
 
 // Runs the interpolation with the two records and the constant.  src: traced callee
 extern "C" void NiCamera_WorldPtToScreenPt3(void* pTarget, void* pSource, void* pRecord,
@@ -837,7 +836,7 @@ struct UI3DSceneManager {
 void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3& arOutPoint, void* arWorldLocation)
 {
     NiCamera_WorldPtToScreenPt3(spUICamera, arWorldLocation, &arOutPoint,
-                  (char*)&arOutPoint + 4, (char*)&arOutPoint + 8, real_3727c5ac);
+                  (char*)&arOutPoint + 4, (char*)&arOutPoint + 8, 0.00001f);
 }
 }   // namespace ns_UI3DSceneManager_GetScreenPointFromWorldPoint
 

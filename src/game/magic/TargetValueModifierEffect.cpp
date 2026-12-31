@@ -375,11 +375,10 @@ void TargetValueModifierEffect::Start()
 }   // namespace ns_TargetValueModifierEffect_Start
 
 // @f4 0x140c88220  game/magic/TargetValueModifierEffect.cpp:272
-extern float real_40800000;
 
 float RallyEffect_GetTargetValue()
 {
-    return real_40800000;
+    return 4.0f;
 }
 
 // @f4 0x140c88230  game/magic/TargetValueModifierEffect.cpp:277
@@ -445,11 +444,10 @@ extern "C" void BanishEffect_Start(BanishEffect* self)
 }   // namespace ns_BanishEffect_Start
 
 // @f4 0x140c882e0  game/magic/TargetValueModifierEffect.cpp:282
-extern float real_bf800000;
 
 float CalmEffect_GetTargetValue()
 {
-    return real_bf800000;
+    return -1.0f;
 }
 
 // @f4 0x140c882f0  game/magic/TargetValueModifierEffect.cpp:154
@@ -767,11 +765,10 @@ void CalmEffect_Start(CalmEffect* effect)
 }   // namespace ns_CalmEffect_Start
 
 // @f4 0x140c883a0  game/magic/TargetValueModifierEffect.cpp:287
-extern float real_40400000;
 
 float FrenzyEffect_GetTargetValue()
 {
-    return real_40400000;
+    return 3.0f;
 }
 
 // @f4 0x140c883b0  game/magic/TargetValueModifierEffect.cpp:184
@@ -1826,12 +1823,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TargetValueModifierEff
 // @f4 0x142a98f90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TargetValueModifierEffect {
 extern float DEG_1_TargetValueModifierEffect;
-extern float real_41700000;
 extern float DEG_15_TargetValueModifierEffect;
 
 void init_DEG_15_TargetValueModifierEffect()
 {
-	DEG_15_TargetValueModifierEffect = real_41700000 * DEG_1_TargetValueModifierEffect;
+	DEG_15_TargetValueModifierEffect = 15.0f * DEG_1_TargetValueModifierEffect;
 }
 }   // namespace ns_init_DEG_15_TargetValueModifierEffect
 

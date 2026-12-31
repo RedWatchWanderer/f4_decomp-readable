@@ -431,7 +431,6 @@ enum HUDColorTypes {
     kHUDColor_Menu = 2,   // src: reasoned
 };
 // The default alpha of a HUD filter.  src: reasoned
-extern const float real_3f800000;
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
@@ -514,7 +513,7 @@ UI_MESSAGE_RESULTS ExamineConfirmMenu::ProcessMessage(UIMessage& arMessage)
     case kMessage_Show: {
         menuObj.GetMember("Confirm_mc", &ConfirmObj);
         BSGFxObject::make_unique_ptr(filterHolder, menuObj);
-        filterHolder->CreateAndSetFiltersToHUD(kHUDColor_Menu, real_3f800000);
+        filterHolder->CreateAndSetFiltersToHUD(kHUDColor_Menu, 1.0f);
         shaderFXObjects.push_back(filterHolder.get());
         SendHUDMessage_PushHudMode(HUDMode::QMessageMode());
         InitData* data = static_cast<InitData*>(static_cast<BSUIMessageData*>(arMessage.QData())->data2.p);

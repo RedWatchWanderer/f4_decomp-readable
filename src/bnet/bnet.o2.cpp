@@ -11059,14 +11059,13 @@ namespace ns_bnet_CheckRandom {
 // bnet_CheckRandom  // src: reasoned
 
 extern "C" double real_41efffffffe00000;
-extern "C" double real_3ff0000000000000;
 extern "C" double bnet_CheckRandom_data;
 extern "C" double bnet_CheckRandom_data_2;
 
 bool bnet_CheckRandom(double x)
 {
     unsigned int r = std::_Random_device();
-    double denom = real_41efffffffe00000 - 0.0 + real_3ff0000000000000;
+    double denom = real_41efffffffe00000 - 0.0 + 1.0;
     double value = (double)r / denom * (bnet_CheckRandom_data_2 - bnet_CheckRandom_data) + bnet_CheckRandom_data;
     return x >= value;
 }
@@ -11079,7 +11078,6 @@ namespace std {
 }
 
 extern double real_41efffffffe00000;
-extern double real_3ff0000000000000;
 
 struct RandomState {
     uint8_t unk00[0x1a810];
@@ -11096,7 +11094,7 @@ uint64_t bnet_GetDelayDuration()
     double high = state->upperBound;
     unsigned int randomBits = std::_Random_device();
     double fraction = (double)randomBits;
-    double divisor = real_41efffffffe00000 - 0.0 + real_3ff0000000000000;
+    double divisor = real_41efffffffe00000 - 0.0 + 1.0;
     double value = fraction / divisor * (high - low) + low;
     return (uint64_t)value;
 }

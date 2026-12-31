@@ -147,7 +147,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -325,12 +324,12 @@ SleepWaitMenu::SleepWaitMenu(const UIMessage&)
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "SleepWaitMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
     BSGFxObject::make_unique_ptr(filterHolder, MenuObj);
     BSGFxShaderFXTarget& menu = *filterHolder;
-    menu.CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    menu.CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(filterHolder.get());
     SetUpButtonBar(menu, "ButtonHintBar_mc", kNoColorMultiplier);
     BSGFxObject::make_unique_ptr(pBGRect_mc, MenuObj, "BGRect_mc");
     BSGFxShaderFXTarget& background = *pBGRect_mc;
-    background.EnableShadedBackground(kBackgroundColor_HUD, real_3f800000);
+    background.EnableShadedBackground(kBackgroundColor_HUD, 1.0f);
     shaderFXObjects.push_back(&background);
     uiMenuFlags |= 0x8418989;
     BSInputDeviceManager* devices = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;

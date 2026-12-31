@@ -283,7 +283,6 @@ protected:
     NiNode *spParentNode;
 };
 
-extern "C" const float real_38d1b717;          // 0.0001f
 extern "C" const float NiPoint3_ZERO;          // NiPoint3::ZERO.x
 extern "C" const float NiPoint3_ZERO_y;          // NiPoint3::ZERO.y
 extern "C" const float NiPoint3_ZERO_z;          // NiPoint3::ZERO.z
@@ -321,7 +320,7 @@ void BSGeometryConstructor::TransformVertices(NiPoint3 *apVertexArray, unsigned 
         parent->m_kLocalTranslate = MakePoint(
             apVertexArray->x + arCenter.x,
             apVertexArray->y + arCenter.y,
-            apVertexArray->z + arCenter.z + real_38d1b717);
+            apVertexArray->z + arCenter.z + 0.0001f);
     }
 
     if (&arOrientation != &NiMatrix3_IDENTITY)

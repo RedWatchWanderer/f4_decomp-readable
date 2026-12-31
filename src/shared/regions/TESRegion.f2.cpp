@@ -1,9 +1,9 @@
 // Functions of shared/regions/TESRegion in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 
 // @f4 0x14028b890  shared/regions/TESRegion.cpp:317
 namespace ns_TESRegion_GetRegionMinX {
-extern float real_7f7fffff;
 
 float TESRegionPointList_GetMinX(void* object);
 
@@ -22,7 +22,7 @@ struct TESRegion
 
 float TESRegion::GetRegionMinX()
 {
-    float fxMin = real_7f7fffff;
+    float fxMin = FLT_MAX;
     Node* pcurrent = pPointLists;
     while (pcurrent && pcurrent->unknown000) {
         float ftemp = TESRegionPointList_GetMinX(pcurrent->unknown000);
@@ -36,7 +36,6 @@ float TESRegion::GetRegionMinX()
 
 // @f4 0x14028b950  shared/regions/TESRegion.cpp:357
 namespace ns_TESRegion_GetRegionMinY {
-extern float real_7f7fffff;
 
 float TESRegionPointList_GetMinY(void* object);
 
@@ -55,7 +54,7 @@ struct TESRegion
 
 float TESRegion::GetRegionMinY()
 {
-    float fyMin = real_7f7fffff;
+    float fyMin = FLT_MAX;
     Node* pcurrent = pPointLists;
     while (pcurrent && pcurrent->unknown000) {
         float ftemp = TESRegionPointList_GetMinY(pcurrent->unknown000);

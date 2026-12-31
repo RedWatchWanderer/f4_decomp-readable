@@ -687,8 +687,6 @@ extern int* Procedure_Action[];
 // literal-pool constants the listing loads, bound at their addresses
 // (FLT_MAX, 1.0f, -1.0f and the fabsf mask are written as literals: the listing keeps them in xmm6, xmm10, xmm7 and
 // xmm8 across the function, which a load from a named global cannot give)
-extern const float real_00800000; // FLT_MIN
-extern const float real_42c80000; // 100.0f
 
 // AIProcess::UpdateHigh as a free function taking this (departs from the PDB member): the kit AIProcess declares
 // no member functions; the bytes are the same.
@@ -865,7 +863,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         NiPointer<TESObjectREFR> sppathlookattarg;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pHigh->hPathLookAtTarget, sppathlookattarg);
         if (sppathlookattarg)
-            Actor_SetLookAtTarget_NiPoint3(apActor, sppathlookattarg->data.Location, real_00800000, 1.0f, 1.0f);
+            Actor_SetLookAtTarget_NiPoint3(apActor, sppathlookattarg->data.Location, 1.17549435e-38f, 1.0f, 1.0f);
         bool bInCombat = Actor_IsInActiveCombat(apActor);
         if (!apActor->pCombatController)
             AIProcess_SetIsAggressor(self, false);
@@ -890,7 +888,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         bool bMustChange = false;
         pPackage = AIProcess_GetPackageThatIsRunning_2(self);
         if (self->pHigh->fScriptPackageEndTime != 0.0f &&
-            fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - self->CurrentPackage.fPackageStartTime) * real_42c80000 >=
+            fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - self->CurrentPackage.fPackageStartTime) * 100.0f >=
                 self->pHigh->fScriptPackageEndTime) {
             self->pHigh->fPackageEvalTimer = 0.0f;
             bMustChange = true;

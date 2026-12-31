@@ -599,7 +599,6 @@ extern "C" uint32_t WorldCameraMode_MapTimer_uiDisableCounter;
 
 // The frame counter and its scaling constants.  src: reasoned name
 extern "C" uint64_t WorldCameraMode_MapTimer_uiLastTime;
-extern "C" float real_3a83126f;
 
 // The toggled frame-state flag.  src: reasoned name
 extern "C" uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
@@ -614,7 +613,7 @@ void UpdateFrameTimer()
     if (WorldCameraMode_spCloudLayer != NULL && WorldCameraMode_MapTimer_uiDisableCounter == 0)
     {
         float value = (float)WorldCameraMode_MapTimer_uiLastTime;
-        value *= real_3a83126f;
+        value *= 0.001f;
 
         NiUpdateData upd = { value, 0, 1, 0 };
         NiAVObject_Update(WorldCameraMode_spCloudLayer, &upd);

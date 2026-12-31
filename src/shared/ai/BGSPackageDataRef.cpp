@@ -1321,12 +1321,11 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_B
 // @f4 0x142a56c30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSPackageDataRef {
 extern float DEG_1_BGSPackageDataRef;
-extern float real_41700000;
 extern float DEG_15_BGSPackageDataRef;
 
 void init_DEG_15_BGSPackageDataRef()
 {
-	DEG_15_BGSPackageDataRef = real_41700000 * DEG_1_BGSPackageDataRef;
+	DEG_15_BGSPackageDataRef = 15.0f * DEG_1_BGSPackageDataRef;
 }
 }   // namespace ns_init_DEG_15_BGSPackageDataRef
 

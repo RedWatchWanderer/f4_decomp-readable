@@ -350,8 +350,6 @@ void TESObjectWEAP::SetIronSightFOV(float afVal)
 namespace ns_TESObjectWEAP_CalcSightsAdjustedFOV {
 extern float BGSZoomData_fDefaultFOVMult;     // "unset" sentinel
 extern float DEG_TO_RAD_TESObjectWEAP;
-extern float real_3f000000;
-extern float real_40000000;
 extern float RAD_TO_DEG_TESObjectWEAP;
 
 struct BGSZoomData
@@ -386,7 +384,7 @@ float TESObjectWEAP::TESObjectWEAP_CalcSightsAdjustedFOV(float afDefaultFOV, Ins
     if (reference)
         scale = reference->ZoomData_fFOVMult;
     if (scale > 0.0f && afDefaultFOV != sentinel)
-        return atanf(tanf(DEG_TO_RAD_TESObjectWEAP * afDefaultFOV * real_3f000000) / scale) * real_40000000 * RAD_TO_DEG_TESObjectWEAP;
+        return atanf(tanf(DEG_TO_RAD_TESObjectWEAP * afDefaultFOV * 0.5f) / scale) * 2.0f * RAD_TO_DEG_TESObjectWEAP;
     return afDefaultFOV;
 }
 }   // namespace ns_TESObjectWEAP_CalcSightsAdjustedFOV

@@ -2666,12 +2666,11 @@ void* init_BGSAttackData_spNull(void) {
 // @f4 0x142a55ff0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSAttackData {
 extern float DEG_1_BGSAttackData;
-extern float real_41700000;
 extern float DEG_15_BGSAttackData;
 
 void init_DEG_15_BGSAttackData()
 {
-	DEG_15_BGSAttackData = real_41700000 * DEG_1_BGSAttackData;
+	DEG_15_BGSAttackData = 15.0f * DEG_1_BGSAttackData;
 }
 }   // namespace ns_init_DEG_15_BGSAttackData
 

@@ -377,12 +377,11 @@ void init_CompanionDisableMenuTradeDO_SC()
 // @f4 0x1429b3ae0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESActorUtils {
 extern float DEG_1_TESActorUtils;
-extern float real_41700000;
 extern float DEG_15_TESActorUtils;
 
 void init_DEG_15_TESActorUtils()
 {
-	DEG_15_TESActorUtils = real_41700000 * DEG_1_TESActorUtils;
+	DEG_15_TESActorUtils = 15.0f * DEG_1_TESActorUtils;
 }
 }   // namespace ns_init_DEG_15_TESActorUtils
 

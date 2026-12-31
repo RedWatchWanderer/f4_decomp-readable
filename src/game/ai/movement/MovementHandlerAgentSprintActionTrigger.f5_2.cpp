@@ -258,9 +258,6 @@ inline float SqrLength(const NiPoint3A& kPt)
 
 extern char IMovementMotionDrivenControl_TypeString;
 extern char IMovementQueryPathFollowing_TypeString;
-extern const float real_40490fdb;   // pi
-extern const float real_c0490fdb;   // -pi
-extern const float real_40c90fdb;   // two pi
 extern SettingT<INISettingCollection> fSprintAccelerationMultSC;
 extern SettingT<INISettingCollection> fSprintDistToPathThresholdRadiusMultSC;
 extern SettingT<INISettingCollection> fSprintAngleToPathThresholdSC;
@@ -331,10 +328,10 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                             bStart = true;
                                         } else {
                                             float feulerDelta = tangentOnPath.GetZAngleFromVector() - euler.z;
-                                            if (feulerDelta > real_40490fdb)
-                                                feulerDelta = fmodf(feulerDelta - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-                                            else if (feulerDelta < real_c0490fdb)
-                                                feulerDelta = fmodf(feulerDelta - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+                                            if (feulerDelta > 3.1415927f)
+                                                feulerDelta = fmodf(feulerDelta - -3.1415927f, 6.2831855f) - 3.1415927f;
+                                            else if (feulerDelta < -3.1415927f)
+                                                feulerDelta = fmodf(feulerDelta - -3.1415927f, 6.2831855f) + 3.1415927f;
                                             if (spactor->IsRunning() && fDistSq < fdistToPathThresholdSqr &&
                                                 fabsf(feulerDelta) < fSprintAngleToPathThresholdSC.uValue.f * 0.017453292f)
                                                 bStart = true;

@@ -54,7 +54,6 @@
 namespace ns_GetSinAndReciprocalFromSetting {
 extern "C" float sinf_2(float x);
 extern "C" float DEG_TO_RAD_EyeTracking;
-extern "C" float real_3f800000;
 
 extern "C" void GetSinAndReciprocalFromSetting(void* arSetting, float* apValue, float* apRecip)
 {
@@ -63,7 +62,7 @@ extern "C" void GetSinAndReciprocalFromSetting(void* arSetting, float* apValue, 
     *apValue = fvalue;
     float csc = 0.0f;
     if (fvalue != 0.0f) {
-        csc = real_3f800000 / fvalue;
+        csc = 1.0f / fvalue;
     }
     *apRecip = csc;
 }
@@ -74,7 +73,6 @@ extern "C" float sinf_2(float x);
 
 extern "C" float DEG_TO_RAD_EyeTracking;
 extern "C" float fSinEyeUpMaximumAngle;
-extern "C" float real_3f800000;
 extern "C" float fSinEyeUpMaximumAngleRecip;
 
 extern "C" void UpdateEyeUpMaximumAngleConstants(void* arSetting)
@@ -83,7 +81,7 @@ extern "C" void UpdateEyeUpMaximumAngleConstants(void* arSetting)
     float s = sinf_2(angle);
     fSinEyeUpMaximumAngle = s;
     if (s != 0.0f) {
-        fSinEyeUpMaximumAngleRecip = real_3f800000 / s;
+        fSinEyeUpMaximumAngleRecip = 1.0f / s;
     } else {
         fSinEyeUpMaximumAngleRecip = 0.0f;
     }
@@ -95,7 +93,6 @@ extern "C" float sinf_2(float x);
 
 extern "C" float DEG_TO_RAD_EyeTracking;
 extern "C" float fSinEyeDownMaximumAngle;
-extern "C" float real_3f800000;
 extern "C" float fSinEyeDownMaximumAngleRecip;
 
 extern "C" void UpdateEyeDownMaximumAngleConstants(void* arSetting)
@@ -104,7 +101,7 @@ extern "C" void UpdateEyeDownMaximumAngleConstants(void* arSetting)
     float s = sinf_2(angle);
     fSinEyeDownMaximumAngle = s;
     if (s != 0.0f) {
-        fSinEyeDownMaximumAngleRecip = real_3f800000 / s;
+        fSinEyeDownMaximumAngleRecip = 1.0f / s;
     } else {
         fSinEyeDownMaximumAngleRecip = 0.0f;
     }
@@ -117,7 +114,6 @@ extern "C" float sinf_2(float x);
 
 extern "C" float DEG_TO_RAD_EyeTracking;
 extern "C" float fSinEyeLeftRightMaximumAngle;
-extern "C" float real_3f800000;
 extern "C" float fSinEyeLeftRightMaximumAngleRecip;
 
 extern "C" void UpdateEyeLeftRightMaximumAngleConstants(void* arSetting)
@@ -126,7 +122,7 @@ extern "C" void UpdateEyeLeftRightMaximumAngleConstants(void* arSetting)
     float s = sinf_2(angle);
     fSinEyeLeftRightMaximumAngle = s;
     if (s != 0.0f) {
-        fSinEyeLeftRightMaximumAngleRecip = real_3f800000 / s;
+        fSinEyeLeftRightMaximumAngleRecip = 1.0f / s;
     } else {
         fSinEyeLeftRightMaximumAngleRecip = 0.0f;
     }

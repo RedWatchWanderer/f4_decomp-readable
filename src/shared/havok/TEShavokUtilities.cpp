@@ -210,7 +210,6 @@ namespace bhkUtilFunctions {
 
 extern SettingT<GameSettingCollection> fBuoyancyMultBody;
 extern SettingT<GameSettingCollection> fBuoyancyMultExtremity;
-extern "C" const float real_3f800000;
 
 namespace TESHavokUtilities {
 
@@ -242,7 +241,7 @@ float GetTotalBuoyancy(const hknpBody& arBody)
 
     const CFilter filter(arBody.m_collisionFilterInfo);
     const int layer = filter.GetLayer();
-    float multiplier = real_3f800000;
+    float multiplier = 1.0f;
     if (layer == 8 || layer == 32 || layer == 33) {
         if (buoyancy > 0.0f) {
             switch (filter.GetBipedPart()) {
@@ -1267,7 +1266,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -1397,7 +1395,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
@@ -4118,12 +4116,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities(voi
 // @f4 0x1429d9c50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TEShavokUtilities {
 extern float DEG_1_TEShavokUtilities;
-extern float real_41700000;
 extern float DEG_15_TEShavokUtilities;
 
 void init_DEG_15_TEShavokUtilities()
 {
-	DEG_15_TEShavokUtilities = real_41700000 * DEG_1_TEShavokUtilities;
+	DEG_15_TEShavokUtilities = 15.0f * DEG_1_TEShavokUtilities;
 }
 }   // namespace ns_init_DEG_15_TEShavokUtilities
 

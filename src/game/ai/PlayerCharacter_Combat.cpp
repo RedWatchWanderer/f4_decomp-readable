@@ -1050,7 +1050,6 @@ public:
 extern "C" PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern "C" const float fPlayerCoverPeekMaxMovementDistance_uValue_str;
 extern "C" const float fPlayerCoverGunBlockedDistance_uValue_str;
-extern "C" const float real_3f800000;
 extern "C" void GetLineOfFireData(float distance, NiPoint3& origin, NiPoint3& ray);
 extern "C" float CalculatePickHitFraction(const NiPoint3& origin, const NiPoint3& ray, bool useWeapon);
 
@@ -1109,7 +1108,7 @@ void PlayerCharacter::ExitIronSights()
             const ActorStance crouch(kCrouchedStance, kUnmodifiedStance, false);
             const float eyeHeight = GetStanceEyeLevel(crouch);
             const NiPoint3 crouchedOrigin = { location.x, location.y, eyeHeight + position.z };
-            if (!(CalculatePickHitFraction(crouchedOrigin, vector, true) >= real_3f800000))
+            if (!(CalculatePickHitFraction(crouchedOrigin, vector, true) >= 1.0f))
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionSneak, ActionInput::kTry);
         }
     }
@@ -2147,13 +2146,12 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
 // @f4 0x140f00060  game/ai/PlayerCharacter_Combat.cpp:458
 extern "C" {
     float CalculatePickHitFraction(void* param_rcx, void* param_rdx, uint8_t param_r8);
-    extern float real_3f800000;
 }
 
 extern "C" bool CheckLineOfFire(void* arLocation, void* arVector)
 {
     float result = CalculatePickHitFraction(arLocation, arVector, 1);
-    return (result >= real_3f800000) != 0;
+    return (result >= 1.0f) != 0;
 }
 
 // @f4 0x140f00090  game/ai/PlayerCharacter_Combat.cpp:518
@@ -3354,24 +3352,22 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCharacter_Combat
 // @f4 0x142aabe30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PlayerCharacter_Combat {
 extern float DEG_1_PlayerCharacter_Combat;
-extern float real_41700000;
 extern float DEG_15_PlayerCharacter_Combat;
 
 void init_DEG_15_PlayerCharacter_Combat()
 {
-	DEG_15_PlayerCharacter_Combat = real_41700000 * DEG_1_PlayerCharacter_Combat;
+	DEG_15_PlayerCharacter_Combat = 15.0f * DEG_1_PlayerCharacter_Combat;
 }
 }   // namespace ns_init_DEG_15_PlayerCharacter_Combat
 
 // @f4 0x142aabe50  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_PlayerCharacter_Combat {
 extern float DEG_1_PlayerCharacter_Combat;
-extern float real_43340000;
 extern float DEG_180_PlayerCharacter_Combat;
 
 void init_DEG_180_PlayerCharacter_Combat()
 {
-	DEG_180_PlayerCharacter_Combat = real_43340000 * DEG_1_PlayerCharacter_Combat;
+	DEG_180_PlayerCharacter_Combat = 180.0f * DEG_1_PlayerCharacter_Combat;
 }
 }   // namespace ns_init_DEG_180_PlayerCharacter_Combat
 
@@ -3387,12 +3383,11 @@ void init_DEG_1_PlayerCharacter_Combat()
 // @f4 0x142aabe90  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_PlayerCharacter_Combat {
 extern float DEG_1_PlayerCharacter_Combat;
-extern float real_43b40000;
 extern float DEG_360_PlayerCharacter_Combat;
 
 void init_DEG_360_PlayerCharacter_Combat()
 {
-	DEG_360_PlayerCharacter_Combat = real_43b40000 * DEG_1_PlayerCharacter_Combat;
+	DEG_360_PlayerCharacter_Combat = 360.0f * DEG_1_PlayerCharacter_Combat;
 }
 }   // namespace ns_init_DEG_360_PlayerCharacter_Combat
 

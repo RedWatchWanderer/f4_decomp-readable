@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "TESForm.h"
@@ -20,7 +21,6 @@ struct TESObjectREFR {
     float GetCurrentCharge();
 };
 
-extern "C" float real_bf800000;
 
 extern "C" float ExtraDataList_GetCurrentCharge(void* source);
 extern "C" uint16_t TESEnchantableForm_GetFormBaseCharge(void* valueSource, void* readSource);
@@ -28,7 +28,7 @@ extern "C" uint16_t TESEnchantableForm_GetFormBaseCharge(void* valueSource, void
 float TESObjectREFR::GetCurrentCharge()
 {
     float fretval = ExtraDataList_GetCurrentCharge(readSource);
-    if (fretval == real_bf800000)
+    if (fretval == -1.0f)
         return static_cast<float>(TESEnchantableForm_GetFormBaseCharge(valueSource, readSource));
     return fretval;
 }
@@ -249,7 +249,6 @@ float TESObjectREFR::GetRadius() const
 }   // namespace ns_TESObjectREFR_GetRadius
 
 // @f4 0x14047e920  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1470
-extern float real_7f7fffff; // the "no value" marker
 
 float ExtraDataList_GetLightFade(void* value);
 
@@ -271,8 +270,8 @@ float Owner::TESObjectREFR_GetFade(float base)
     if (form->formType == 0x22)
     {
         float fextraFade = ExtraDataList_GetLightFade(value);
-        if (fextraFade == real_7f7fffff)
-            return real_7f7fffff;
+        if (fextraFade == FLT_MAX)
+            return FLT_MAX;
         return fextraFade + base;
     }
     return base;

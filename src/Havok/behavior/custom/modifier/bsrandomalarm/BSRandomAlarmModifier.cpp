@@ -244,7 +244,6 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self,
 
 // @f4 0x141f72a00  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:124
 namespace ns_BSRandomAlarmModifier_ChooseNewRandomNumber {
-extern const float real_3f800000;
 
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
@@ -341,7 +340,7 @@ private:
 // src: PC_PDB_2019 0x141f72a00
 float BSRandomAlarmModifier::ChooseNewRandomNumber(const hkbContext& arContext)
 {
-    float alarmTime = real_3f800000;
+    float alarmTime = 1.0f;
     const hkbBehaviorGraph* behavior = arContext.getRootBehavior();
     hkPseudoRandomGenerator* random = behavior ? behavior->getPseudoRandomGenerator() : nullptr;
     if (random && m_minTime >= 0.0f && m_maxTime >= 0.0f && !(m_minTime > m_maxTime))

@@ -4025,11 +4025,10 @@ void MagicTarget_InvalidateCommandedActorEffect(MagicTarget* object)
 }   // namespace ns_MagicTarget_InvalidateCommandedActorEffect
 
 // @f4 0x140c6d370  game/magic/MagicTarget.cpp:1638
-extern float real_3f800000;
 
 float MagicTarget_CheckResistance()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x140c6d380  game/magic/MagicTarget.cpp:1868
@@ -13154,12 +13153,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget()
 // @f4 0x142a96e40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MagicTarget {
 extern float DEG_1_MagicTarget;
-extern float real_41700000;
 extern float DEG_15_MagicTarget;
 
 void init_DEG_15_MagicTarget()
 {
-	DEG_15_MagicTarget = real_41700000 * DEG_1_MagicTarget;
+	DEG_15_MagicTarget = 15.0f * DEG_1_MagicTarget;
 }
 }   // namespace ns_init_DEG_15_MagicTarget
 

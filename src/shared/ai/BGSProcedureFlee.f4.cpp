@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSProcedureFlee in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -693,7 +694,6 @@ public:
 
 // BSUntypedPointerHandle<21,5>::hNull (src: PDB 1.10.155), the null handle: a static member the shared map does not name, read through its placeholder
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-extern const float real_7f7fffff; // the initial closest distance, the largest finite float read from read-only data
 
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeExecState::GetClosestAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef)
 {
@@ -707,7 +707,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeE
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hClosest;
     hClosest.iBits = BSUntypedPointerHandle_21_5_hNull;
-    float fClosestDistSq = real_7f7fffff;
+    float fClosestDistSq = FLT_MAX;
     unsigned int uiIndex = 0;
     for (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href : AvoidRefsA)
     {

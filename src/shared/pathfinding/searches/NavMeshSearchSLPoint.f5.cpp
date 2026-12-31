@@ -91,7 +91,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase *self);
 extern void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void *self);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore *self);
 extern void BSTArray_dtor_BSNavmesh_256(void *self);
-extern float real_3f800000;
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   public:
     BSScrapArray(unsigned reserve, unsigned elemSize) {
@@ -233,7 +232,7 @@ bool NavMeshSearchSLPoint::FindStraightLinePath(BSFastNavmeshTriLocation &arStar
     float minDist = rCurrentRequest.fMinDistance;
     if (dist2 > maxDist * maxDist) {
         if (arStartNode.mesh == arGoalNode.mesh && arStartNode.triangle == arGoalNode.triangle) {
-            float inv = real_3f800000 / sqrtf(dist2);
+            float inv = 1.0f / sqrtf(dist2);
             StartNode = arStartNode;
             GoalNode = arGoalNode;
             diff.x *= inv; diff.y *= inv; diff.z *= inv;

@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
@@ -268,7 +269,6 @@ struct TargetMap {
 };
 extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern CombatPositionMap *BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
-extern const float real_ff7fffff;
 extern const char str_empty[];
 extern void AITimeStamp_LoadGame(AITimeStamp*, BGSLoadGameBuffer*);
 extern void AITimer_LoadGame(AITimer*, BGSLoadGameBuffer*);
@@ -332,7 +332,7 @@ void CombatManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
   AITimeStamp_LoadGame(&fCombatMusicStartedTimeStamp, apLoadGameBuffer);
   AITimer_LoadGame(&CombatMusicStopTimer, apLoadGameBuffer);
   AITimer_LoadGame(&CombatMusicUpdateTimer, apLoadGameBuffer);
-  if (fCombatMusicStartedTimeStamp.fTimeStamp != real_ff7fffff) {
+  if (fCombatMusicStartedTimeStamp.fTimeStamp != -FLT_MAX) {
     BGSMusicType *music = BGSAudio_QBattleMusic();
     BSIMusicType *type = music;
     BSMusicEvent_ProcessEvent(BSMusicEvent(type, 0, str_empty));

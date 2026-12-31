@@ -919,18 +919,15 @@ float CombatSearchLocation_GetBaseScore(void* obj) {
 
 // @f4 0x141024b50  game/ai/combat/CombatGroup.cpp:439
 namespace ns_CombatSearchLocation_GetScore {
-extern float real_ff7fffff;
-extern float real_bf800000;
-extern float real_7f7fffff;
 extern float AITimer_fTimer;
 extern unsigned char pCombatSearchLocationScoreArray[];
 
 float CombatSearchLocation_GetScore(const CombatSearchLocation* self)
 {
     const float value1 = self->fTimeStamp.fTimeStamp;
-    const float value2 = real_ff7fffff;
+    const float value2 = -FLT_MAX;
     if (!(!(value1 > value2))) {
-        const float value3 = real_7f7fffff;
+        const float value3 = FLT_MAX;
         if (!(value1 >= value3)) {
             const int32_t value4 = self->eType;
             const float value5 = AITimer_fTimer;
@@ -938,10 +935,10 @@ float CombatSearchLocation_GetScore(const CombatSearchLocation* self)
             const float value7 = *reinterpret_cast<const float*>(value6 + 0x8);
             return (value7 - (value5 - value1));
         }
-        const float value4 = real_bf800000;
+        const float value4 = -1.0f;
         return value4;
     }
-    const float value3 = real_bf800000;
+    const float value3 = -1.0f;
     return value3;
 }
 }   // namespace ns_CombatSearchLocation_GetScore
@@ -2557,7 +2554,6 @@ public:
 };
 
 extern const float AITimer_fTimer;  // current AI time
-extern const float real_7f7fffff;  // FLT_MAX
 
 class CombatGroup  // src: RTTI
 {
@@ -2575,7 +2571,7 @@ float CombatGroup::GetTargetLastAttackTime(Actor* a_actor)
 			return AITimer_fTimer - lastSeen.time;
 		}
 	}
-	return real_7f7fffff;
+	return FLT_MAX;
 }
 }   // namespace ns_CombatGroup_GetTargetLastAttackTime
 
@@ -2655,7 +2651,7 @@ float CombatGroup::GetTargetLastSuspectedTime(Actor* apTarget) const
     }
     else
     {
-        v6 = real_7f7fffff;
+        v6 = FLT_MAX;
     }
 
     if (apTarget != nullptr
@@ -2714,7 +2710,6 @@ namespace ns_CombatGroup_GetTargetLastDetectedTimeStamp {
 // src: PC_PDB_2019 0x141028840
 // CombatGroup::GetTargetLastDetectedTimeStamp (Game/AI/Combat/CombatGroup.cpp)
 
-extern float real_ff7fffff;
 
 class Actor;
 
@@ -2735,7 +2730,7 @@ public:
 class AITimeStamp {
 public:
     float fTimeStamp;
-    AITimeStamp() : fTimeStamp(real_ff7fffff) {}
+    AITimeStamp() : fTimeStamp(-FLT_MAX) {}
 };
 
 class CombatTarget {
@@ -3154,7 +3149,6 @@ namespace ns_CombatGroup_NotifyMemberAttacked {
 extern float DEG_180_CombatGroup;
 extern float AITimer_fTimer;
 extern float fCombatStealthPointAttackedMaxValue_uValue_str;
-extern float real_ff7fffff;
 extern float fCombatSearchLocationAttackHitRadius_uValue_str;
 
 
@@ -3250,7 +3244,7 @@ void CombatGroup::NotifyMemberAttacked(Actor* apMember, Actor* apAttacker)
     *pT = fTimer;
 
     if (uiSearchCount > 0) {
-        CombatGroup_AddSearchLocation(this, apAttacker, &pcombatTarget->AttackLoc, 3, fCombatSearchLocationAttackHitRadius_uValue_str, real_ff7fffff);
+        CombatGroup_AddSearchLocation(this, apAttacker, &pcombatTarget->AttackLoc, 3, fCombatSearchLocationAttackHitRadius_uValue_str, -FLT_MAX);
     }
 }
 }   // namespace ns_CombatGroup_NotifyMemberAttacked
@@ -3688,7 +3682,6 @@ void CombatGroup_FindMemberNearActor(unsigned __int64 auiArg0, unsigned __int64 
 
 // @f4 0x141029f70  game/ai/combat/CombatGroup.cpp:2558
 namespace ns_CombatGroup_FindClosestTargetToLocation {
-extern float real_7f7fffff;
 
 class BSHandleRefObject {
 public:
@@ -3750,7 +3743,7 @@ public:
 Actor* CombatGroup::FindClosestTargetToLocation(const BGSWorldLocation& arWorldLoc, Actor* apIgnoreTarget, bool abOnlyTargeted) const
 {
     Actor* pClosest = 0;
-    float fClosest = real_7f7fffff;
+    float fClosest = FLT_MAX;
     uint32_t uiCount = uiSize;
     for (uint32_t i = 0; i < uiCount; ++i) {
         CombatTarget* pCur = &pTargets[i];
@@ -3934,7 +3927,6 @@ namespace ns_CombatGroup_ComputeTargetBoundingBox {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 extern "C" float real_7f7fffff;
-extern "C" float real_ff7fffff;
 extern "C" bool BoundingBoxCoordinateHigh[8][3];
 
 struct CombatActor
@@ -4025,7 +4017,7 @@ void CombatGroup::ComputeTargetBoundingBox(NiPoint3* apCorners, bool abAlreadyIn
     if (!abAlreadyInitialized)
     {
         const float highBound = real_7f7fffff;
-        const float lowBound = real_ff7fffff;
+        const float lowBound = -FLT_MAX;
         for (unsigned int i = 0; i < 8; ++i)
             for (int j = 0; j < 3; ++j)
                 (&apCorners[i].x)[j] = BoundingBoxCoordinateHigh[i][j] ? lowBound : highBound;
@@ -4878,7 +4870,6 @@ union FloatBits
     uint32_t bits;
 };
 
-extern float real_ff7fffff;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -4939,7 +4930,7 @@ void CombatGroup::ClearSearch()
     }
 
     FloatBits speed;
-    speed.value = real_ff7fffff;
+    speed.value = -FLT_MAX;
     fSearchStartedTimeStamp = speed.bits;
 
     SearchUpdateTimer_fStartTime = -3.402823466e+38F;

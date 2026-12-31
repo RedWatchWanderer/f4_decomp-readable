@@ -15,7 +15,6 @@ extern __declspec(thread) unsigned int etMemContextS;
 extern TESPackage* CommandModeTravelPackageDO_SC_pForm;
 extern unsigned char IMovementSetWarp_TypeString[];
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-extern float real_3f800000;
 
 class TESPackage : public TESForm {
 public:
@@ -128,7 +127,7 @@ void Actor_InitiateCommandModeTravelPackage(Actor* self, TESObjectREFR* apRef, C
         OwnerVtbl* vtbl = *(OwnerVtbl**)(ActorValueOwner*)self;
         ActorValueInfo* pInfo = av.commandedActor;
         if (aeType == 7)
-            vtbl->SetActorValue(self, *pInfo, real_3f800000);
+            vtbl->SetActorValue(self, *pInfo, 1.0f);
         else
             vtbl->SetActorValue(self, *pInfo, 0.0f);
 

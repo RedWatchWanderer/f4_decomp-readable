@@ -1301,7 +1301,6 @@ float LerpByFactor(float factor, float max, float min);
 float MapRangeClamped(float value, float min, float max, float minResult, float maxResult);
 
 extern const float TESObjectWEAP_fDefaultFireSeconds;
-extern const float real_3f800000;
 
 inline float TESObjectWEAP::GetBoltChargeTime(const InstanceData* instanceData) const
 {
@@ -1398,7 +1397,7 @@ float CombatAIFormulas::CalcRangedGunCooldownTime(Actor* apActor, const BGSObjec
     }
 
     const float variance = fCombatRangedGunCooldownTimeVarianceMult.uValue.f;
-    return (BSRandom::Float(-variance, variance) + real_3f800000 + fmovementSpeedMult) * totalCooldown;
+    return (BSRandom::Float(-variance, variance) + 1.0f + fmovementSpeedMult) * totalCooldown;
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunCooldownTime
 
@@ -1530,7 +1529,6 @@ struct MinimumVisitor
     MinimumCaptures* captures;
 };
 
-extern float real_7f7fffff;     // FLT_MAX
 
 void AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* manager, char type, MinimumVisitor* visitor);
 
@@ -1544,7 +1542,7 @@ public:
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).
 float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* apActor)
 {
-    float ftime = real_7f7fffff;
+    float ftime = FLT_MAX;
     MinimumCaptures captures = { &apActor, &ftime };
     void* manager = apActor->manager;
     MinimumVisitor visitor = { &captures };
@@ -2089,12 +2087,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Range
 // @f4 0x142ac2340  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatAIFormulas_Ranged {
 extern float DEG_1_CombatAIFormulas_Ranged;
-extern float real_41700000;
 extern float DEG_15_CombatAIFormulas_Ranged;
 
 void init_DEG_15_CombatAIFormulas_Ranged()
 {
-	DEG_15_CombatAIFormulas_Ranged = real_41700000 * DEG_1_CombatAIFormulas_Ranged;
+	DEG_15_CombatAIFormulas_Ranged = 15.0f * DEG_1_CombatAIFormulas_Ranged;
 }
 }   // namespace ns_init_DEG_15_CombatAIFormulas_Ranged
 

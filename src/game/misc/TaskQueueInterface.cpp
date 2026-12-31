@@ -8716,12 +8716,11 @@ void init_ActiveQueueLock()
 
 // @f4 0x142aa3e90  bscore/bscoremath.h:47
 extern float DEG_1_TaskQueueInterface;
-extern float real_41700000;
 extern float DEG_15_TaskQueueInterface;
 
 void init_DEG_15_TaskQueueInterface()
 {
-	DEG_15_TaskQueueInterface = real_41700000 * DEG_1_TaskQueueInterface;
+	DEG_15_TaskQueueInterface = 15.0f * DEG_1_TaskQueueInterface;
 }
 
 // @f4 0x142aa3eb0  bscore/bscoremath.h:44

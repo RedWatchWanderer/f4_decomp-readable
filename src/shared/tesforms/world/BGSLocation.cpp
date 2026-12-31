@@ -13377,12 +13377,11 @@ void init_BossLocRefTypeList()
 // @f4 0x1429cae90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSLocation {
 extern float DEG_1_BGSLocation;
-extern float real_41700000;
 extern float DEG_15_BGSLocation;
 
 void init_DEG_15_BGSLocation()
 {
-	DEG_15_BGSLocation = real_41700000 * DEG_1_BGSLocation;
+	DEG_15_BGSLocation = 15.0f * DEG_1_BGSLocation;
 }
 }   // namespace ns_init_DEG_15_BGSLocation
 

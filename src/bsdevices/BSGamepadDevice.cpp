@@ -108,15 +108,14 @@ float RemapRange(float outMin, float outMax, float inMin, float inMax, float val
 
 // @f4 0x141b2e5d0  bsdevices/BSGamepadDevice.cpp:65
 namespace ns_BSGamepadDevice_FLerp01 {
-extern float real_3f800000;
 
 float BSGamepadDevice_FLerp01(float y1, float y2, float value)
 {
     float ratio = (value - y1) / (y2 - y1);
     if (ratio > 0.0f)
     {
-        if (ratio >= real_3f800000)
-            return real_3f800000;
+        if (ratio >= 1.0f)
+            return 1.0f;
     }
     else
     {

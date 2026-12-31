@@ -1033,12 +1033,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionRadio(v
 // @f4 0x1429c04e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionRadio {
 extern float DEG_1_BGSSceneActionRadio;
-extern float real_41700000;
 extern float DEG_15_BGSSceneActionRadio;
 
 void init_DEG_15_BGSSceneActionRadio()
 {
-	DEG_15_BGSSceneActionRadio = real_41700000 * DEG_1_BGSSceneActionRadio;
+	DEG_15_BGSSceneActionRadio = 15.0f * DEG_1_BGSSceneActionRadio;
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionRadio
 

@@ -2186,7 +2186,6 @@ struct GetReferenceTransformFromContext_Source {
 void Actor_GetActorTransform(GetReferenceTransformFromContext_Reference* reference, GetReferenceTransformFromContext_Info* info);
 void NI2HKNS(void* output, GetReferenceTransformFromContext_Info* info);
 
-extern float real_3f800000;
 
 // Builds the info for the source's reference and copies it to the output; false when no reference is available.
 bool GetReferenceTransformFromContext_Source::GetReferenceTransformFromContext(void* output)
@@ -2199,7 +2198,7 @@ bool GetReferenceTransformFromContext_Source::GetReferenceTransformFromContext(v
         GetReferenceTransformFromContext_Reference* pref = prootBehavior->node->reference;
         if (pref) {
             GetReferenceTransformFromContext_Info info;
-            info.value = real_3f800000;
+            info.value = 1.0f;
             GetReferenceTransformFromContext_Reference* pactor = pref->formType == 0x41 ? pref : 0;
             if (pactor) {
                 Actor_GetActorTransform(pactor, &info);

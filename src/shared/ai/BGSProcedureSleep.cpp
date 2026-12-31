@@ -3491,12 +3491,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureSle
 // @f4 0x142a5fc60  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureSleep {
 extern float DEG_1_BGSProcedureSleep;
-extern float real_41700000;
 extern float DEG_15_BGSProcedureSleep;
 
 void init_DEG_15_BGSProcedureSleep()
 {
-	DEG_15_BGSProcedureSleep = real_41700000 * DEG_1_BGSProcedureSleep;
+	DEG_15_BGSProcedureSleep = 15.0f * DEG_1_BGSProcedureSleep;
 }
 }   // namespace ns_init_DEG_15_BGSProcedureSleep
 

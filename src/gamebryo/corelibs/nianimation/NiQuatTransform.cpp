@@ -112,15 +112,14 @@ public:
 };
 
 // NiQuatTransform::INVALID_FLOAT (-FLT_MAX): marks a part of the transform as unset.
-extern const float real_ff7fffff;
 
 // src: PC_PDB_2019 (NiQuatTransform)
 class NiQuatTransform
 {
 public:
-    bool IsTranslateValid() const { return m_kTranslate.x != real_ff7fffff; }
-    bool IsRotateValid() const { return m_kRotate.GetX() != real_ff7fffff; }
-    bool IsScaleValid() const { return m_fScale != real_ff7fffff; }
+    bool IsTranslateValid() const { return m_kTranslate.x != -FLT_MAX; }
+    bool IsRotateValid() const { return m_kRotate.GetX() != -FLT_MAX; }
+    bool IsScaleValid() const { return m_fScale != -FLT_MAX; }
 
     void SetTranslateValid(bool bValid) { if (!bValid) m_kTranslate.x = -FLT_MAX; }
     void SetRotateValid(bool bValid) { if (!bValid) m_kRotate.SetX(-FLT_MAX); }
@@ -143,7 +142,7 @@ public:
 
 void NiQuatTransform::Invert(NiQuatTransform& kDest) const
 {
-    const float fInvalid = real_ff7fffff;
+    const float fInvalid = -FLT_MAX;
 
     if (m_fScale == fInvalid)
         kDest.SetScaleValid(false);
@@ -353,14 +352,12 @@ NiQuatTransform::HierApply(const NiQuatTransform &kTransform) const {
 }   // namespace ns_NiQuatTransform_HierApply
 
 // @f4 0x142af0960  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiQuatTransform;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiQuatTransform()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -369,16 +366,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuatTransform()
 }
 
 // @f4 0x142af0980  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiQuatTransform;
 
 void init_ISQRT_FACTOR_NiQuatTransform()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

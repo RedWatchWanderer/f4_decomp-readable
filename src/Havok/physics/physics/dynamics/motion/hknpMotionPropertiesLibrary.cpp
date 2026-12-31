@@ -1236,16 +1236,14 @@ struct hknpMotionProperties {
     void hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t newValue);
 };
 
-extern float real_411cf5c3;
-extern float real_3f800000;
 void hknpMotionProperties_setPreset(hknpMotionProperties* obj, int mode, float a, float b) throw();
 
 void hknpMotionProperties::hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t next)
 {
 //@@BODY
     if (this) {
-        float b = real_3f800000;
-        float a = real_411cf5c3;
+        float b = 1.0f;
+        float a = 9.81f;
         m_isExclusive = 0;
         hknpMotionProperties_setPreset(this, hknpMotionPropertiesId::PRESET_DYNAMIC, a, b);
     }

@@ -1291,12 +1291,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener(v
 
 // @f4 0x1429d9060  bscore/bscoremath.h:47
 extern float DEG_1_FOCollisionListener;
-extern float real_41700000;
 extern float DEG_15_FOCollisionListener;
 
 void init_DEG_15_FOCollisionListener()
 {
-	DEG_15_FOCollisionListener = real_41700000 * DEG_1_FOCollisionListener;
+	DEG_15_FOCollisionListener = 15.0f * DEG_1_FOCollisionListener;
 }
 
 // @f4 0x1429d9080  bscore/bscoremath.h:44

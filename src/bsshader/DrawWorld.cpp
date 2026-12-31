@@ -1195,7 +1195,6 @@ extern bool DrawWorld_b1stPersonEnable;
 extern unsigned int DrawWorld_ui1stPersonThreadStage;
 extern bool BSGraphics_gState_bLetterbox;
 extern NiCamera* DrawWorld_sp1stPersonCamera;
-extern const float real_3f800000;
 extern DrawWorldSettings* DrawWorld_pShadowSceneNode;
 extern BSShaderAccumulator* DrawWorld_spDrawWorldAccum;
 extern BSShaderAccumulator* DrawWorld_spDraw1stPersonAccum;
@@ -1240,7 +1239,7 @@ void DrawWorld::MainRenderSetup()
         BSThreadStagesManager::SetThreadStage(DrawWorld_ui1stPersonThreadStage);
     }
     if (BSGraphics_gState_bLetterbox) {
-        DrawWorld_sp1stPersonCamera->kPort = NiRect(0.0f, real_3f800000, real_3f800000, 0.0f);
+        DrawWorld_sp1stPersonCamera->kPort = NiRect(0.0f, 1.0f, 1.0f, 0.0f);
     }
     if (DrawWorld_pShadowSceneNode->bFlag227) {
         DrawWorld_spDrawWorldAccum->iRenderMode = 13;

@@ -293,7 +293,6 @@ extern char str_Cannot_apply_a_zero_length_force_vector;
 extern char GameScript_ApplyHavokImpulseFunctor_vftable;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern NiPoint3 NiPoint3_ZERO;
-extern float real_358637bd;
 
 void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage* message) throw();
 void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* message) throw();
@@ -319,7 +318,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
             float nx;
             float ny;
             float nz;
-            if (length > real_358637bd) {
+            if (length > 0.000001f) {
                 float inverse = 1.0f / length;
                 nx = arg1 * inverse;
                 ny = inverse * arg2;
@@ -439,9 +438,6 @@ struct TESObjectREFR
 // vftable of CachedErrorMessageImpl<char const *>.  // src: PDB 1.10.155
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern const char str_Cannot_get_the_heading_angle_to_a_None_o[];  // "Cannot get the heading angle to a None object"
-extern const float real_43340000;   // 180.0
-extern const float real_43b40000;   // 360.0
-extern const float real_c3340000;   // -180.0
 extern float RAD_TO_DEG_BGSTESObjectREFRBindings;         // RAD_TO_DEG
 
 extern "C" {
@@ -485,13 +481,13 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
             return zero;
 
         float angle = NiPoint3_GetZAngleFromVector(&kheadingToTarget.direction);
-        float halfTurn = real_43340000;
+        float halfTurn = 180.0f;
         angle = angle - self->angleZ;
         angle = angle * RAD_TO_DEG_BGSTESObjectREFRBindings;
         if (angle > halfTurn)
-            return fmodf_2(angle - real_c3340000, real_43b40000) - halfTurn;
-        if (angle < real_c3340000)
-            return fmodf_2(angle - real_c3340000, real_43b40000) + halfTurn;
+            return fmodf_2(angle - -180.0f, 360.0f) - halfTurn;
+        if (angle < -180.0f)
+            return fmodf_2(angle - -180.0f, 360.0f) + halfTurn;
         return angle;
     }
 
@@ -602,7 +598,6 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
 void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern float real_3f800000;
 
 // Papyrus native: returns the current value of an actor value as a fraction of its base value.
 float GameScript_mem_ObjectReference_GetValuePercentage(IVirtualMachine* apVM, unsigned int auiStackID, ObjectReferenceStandIn* apSelf, void* arg1)
@@ -614,7 +609,7 @@ float GameScript_mem_ObjectReference_GetValuePercentage(IVirtualMachine* apVM, u
         if (fbaseval != 0.0f) {
             result = owner->GetActorValue(arg1) / fbaseval;
         } else {
-            result = real_3f800000;
+            result = 1.0f;
         }
     } else {
         CachedErrorMessageImpl errorMessage;

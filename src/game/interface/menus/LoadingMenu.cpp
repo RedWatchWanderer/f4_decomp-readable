@@ -587,7 +587,6 @@ void TES_HideLoadingMenu(char*, uint32_t, uint32_t, float, uint8_t);
 extern char* appMain;
 extern char* tes_2;
 extern char* pPlayer_2;
-extern float real_bf800000;
 extern uint8_t LoadingMenu_bTestingLoadingMenu_S;
 extern void* imp_Sleep;
 
@@ -613,7 +612,7 @@ void LoadingMenu_StartTestingLoadingMenu()
         }
     }
     char* value10 = tes_2;
-    float value11 = real_bf800000;
+    float value11 = -1.0f;
     TES_HideLoadingMenu(value10, 0, 0, value11, 0x0);
 }
 
@@ -1116,7 +1115,6 @@ void LoadingMenu::SetForegroundModel(const TESModel* apNIFModel, float afScale, 
 }   // namespace ns_LoadingMenu_SetForegroundModel
 
 // @f4 0x14129a140  game/interface/menus/LoadingMenu.cpp:1294
-extern const float real_3727c5ac;
 extern float fLoadingModel_MinScreenThresholdX_uValue_str;
 
 
@@ -1163,7 +1161,7 @@ int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float self)
     float screenX = 0.0f;
     float screenY = 0.0f;
 
-    NiCamera_WorldPtToScreenPtNoClip(holder->inner->camera, &extentTest, &screenX, &screenY, real_3727c5ac);
+    NiCamera_WorldPtToScreenPtNoClip(holder->inner->camera, &extentTest, &screenX, &screenY, 0.00001f);
 
     if (!(screenX >= fLoadingModel_MinScreenThresholdX_uValue_str))
         return -1;
@@ -2417,12 +2415,11 @@ void init_LoadingMenu_spModel()
 
 // @f4 0x142acb750  bscore/bscoremath.h:47
 extern float DEG_1_LoadingMenu;
-extern float real_41700000;
 extern float DEG_15_LoadingMenu;
 
 void init_DEG_15_LoadingMenu()
 {
-	DEG_15_LoadingMenu = real_41700000 * DEG_1_LoadingMenu;
+	DEG_15_LoadingMenu = 15.0f * DEG_1_LoadingMenu;
 }
 
 // @f4 0x142acb770  bscore/bscoremath.h:44

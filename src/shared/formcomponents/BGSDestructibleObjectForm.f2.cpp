@@ -1131,7 +1131,6 @@ __forceinline bool GetSmartPointer(const BSPointerHandle<TESObjectREFR>& arHandl
     return ResolveHandle(HandleBits(arHandle), reinterpret_cast<SmartPtr&>(arPointer));
 }
 
-extern float real_bf800000;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern TES* tes_2;
@@ -1142,7 +1141,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
     if (!( TestBit32(apRef->iFormFlags, 24) ))
         return;
     BGSDestructibleObjectForm* pForm = GetDestructionForm(apRef->pObjectReference);
-    if (apRef->pExtraList->GetObjectHealth() != real_bf800000)
+    if (apRef->pExtraList->GetObjectHealth() != -1.0f)
     {
         RemoveObjectHealthExtraData(apRef->pExtraList);
         if (TestBit32(apRef->iFormFlags, 23))

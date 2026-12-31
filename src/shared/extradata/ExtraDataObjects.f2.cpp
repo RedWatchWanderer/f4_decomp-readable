@@ -236,7 +236,6 @@ void ExtraAttachedArrows3D::Update(bool abFade) {
 // @f4 0x1400c1c50  shared/extradata/ExtraDataObjects.cpp:4213
 namespace ns_ExtraAttachedArrows3D_DataItem_IsVisible {
 extern bool BSFadeNode_bFadeEnabled;
-extern float real_3f800000;
 
 
 
@@ -366,7 +365,7 @@ bool ExtraAttachedArrows3D::DataItem::IsVisible() const
     FadeCheckResult res = CheckArrowFade(spArrow3D);
     if (!res.bVisible)
         return false;
-    if (res.pFadeNode && res.pFadeNode->GetFlag(38) && res.pFadeNode->m_fCurrentFade == real_3f800000)
+    if (res.pFadeNode && res.pFadeNode->GetFlag(38) && res.pFadeNode->m_fCurrentFade == 1.0f)
         return false;
     return true;
 }
@@ -439,7 +438,6 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 self)
 
 // @f4 0x1400c2710  shared/extradata/ExtraDataObjects.cpp:4907
 namespace ns_ExtraRefrPath_SetupTranslation {
-extern const float real_7f7fffff;  // Largest finite float.
 
 struct NiPoint3 {
     float x, y, z;
@@ -508,7 +506,7 @@ void ExtraRefrPath::SetTranslation(const NiPoint3& arStartPos, const NiPoint3& a
     WrapAngles(startRotation);
     WrapAngles(endRotation);
     speed = afSpeed;
-    maxRotationSpeed = afMaxRotSpeed == 0 ? real_7f7fffff : afMaxRotSpeed;
+    maxRotationSpeed = afMaxRotSpeed == 0 ? FLT_MAX : afMaxRotSpeed;
     distanceTraveled = 0;
     elapsed = 0;
 }
@@ -639,8 +637,6 @@ bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const
 }
 
 // @f4 0x1400c4eb0  shared/extradata/ExtraDataObjects.cpp:5619
-extern float real_38d1b717;
-extern float real_41200000;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -659,8 +655,8 @@ struct ExtraBendableSplineParams
 
 bool ExtraBendableSplineParams::IsDefault()
 {
-    if (fabsf(Data_fSlack) <= real_38d1b717 &&
-        fabsf(Data_fThickness - real_41200000) <= real_38d1b717 &&
+    if (fabsf(Data_fSlack) <= 0.0001f &&
+        fabsf(Data_fThickness - 10.0f) <= 0.0001f &&
         NiPoint3_ZERO == Data_HalfExtents_x &&
         NiPoint3_ZERO_y == Data_HalfExtents_y &&
         NiPoint3_ZERO_z == Data_HalfExtents_z &&

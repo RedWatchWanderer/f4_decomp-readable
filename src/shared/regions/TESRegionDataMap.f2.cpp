@@ -13,7 +13,6 @@ class TESRegionDataMap : public TESRegionData {
     BSFixedStringCS MapName;
 public: virtual void BlendInto(const TESRegionData*,unsigned);
 };
-extern float real_3ba3d70a;
 // src: PC_PDB_2019 0x14028e8a0
 void TESRegionDataMap::BlendInto(const TESRegionData* apRegionData,unsigned aiTotalBlending) {
     if (!apRegionData || apRegionData->GetID()!=4 || !aiTotalBlending || apRegionData->bIgnore) return;
@@ -27,5 +26,5 @@ void TESRegionDataMap::BlendInto(const TESRegionData* apRegionData,unsigned aiTo
     if(src.cPriority>cPriority) MapName=src.MapName;
     int a=cPriority, b=src.cPriority;
     float weight=float((100-a)*b)+float(a*a)+float((100-b)*a+b*b);
-    SetPriority(static_cast<unsigned char>(floorf(weight*real_3ba3d70a)));
+    SetPriority(static_cast<unsigned char>(floorf(weight*0.005f)));
 }

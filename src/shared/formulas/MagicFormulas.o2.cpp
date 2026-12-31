@@ -1,4 +1,5 @@
 // Functions of shared/formulas/MagicFormulas in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include <stdint.h>
@@ -127,7 +128,6 @@ uint32_t Callback::MagicFormulas_lambda_8070c6ed_operator_call(void* a_key, Item
 // @f4 0x140665c90  shared/formulas/MagicFormulas.cpp:270
 namespace ns_MagicFormulas_GetMagicEffectCost {
 extern "C" float powf_2(float base, float exponent);
-extern "C" float real_3f800000;
 extern "C" float fMagicAreaBaseCostMult_uValue_str;
 extern "C" float fMagicDurMagBaseCostMult_uValue_str;
 extern "C" float fMagicCostScale_uValue_str;
@@ -135,7 +135,7 @@ extern "C" float fMagicRangeTargetCostMult_uValue_str;
 
 extern "C" float MagicFormulas_GetMagicEffectCost(float afBaseEffectCost, int aiArea, int aiDuration, float afMagnitude, bool abIsRangeTarget, bool abIsConcentration)
 {
-    float one = real_3f800000;
+    float one = 1.0f;
     float x7 = static_cast<float>(aiArea);
     x7 = x7 * fMagicAreaBaseCostMult_uValue_str;
     if (!(x7 > one)) {
@@ -167,7 +167,6 @@ extern "C" float MagicFormulas_GetMagicEffectCost(float afBaseEffectCost, int ai
 
 extern "C" float powf(float value, float exponent);
 
-extern float real_3f800000;
 extern float fMagicCasterSkillCostBase_uValue_str;
 extern float fMagicCasterSkillCostMult_uValue_str;
 extern float fMagicCasterPCSkillCostBase_uValue_str;
@@ -185,13 +184,13 @@ float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* apActor, float afSpel
     {
         float probability = powf(fMagicCasterPCSkillCostBase_uValue_str * scaledCount, fMagicPCSkillCostScale_uValue_str);
         float adjustedValue = fMagicCasterPCSkillCostMult_uValue_str * afSpellCost;
-        return (real_3f800000 - probability) * adjustedValue;
+        return (1.0f - probability) * adjustedValue;
     }
     else
     {
         float probability = powf(fMagicCasterSkillCostBase_uValue_str * scaledCount, fMagicSkillCostScale_uValue_str);
         float adjustedValue = fMagicCasterSkillCostMult_uValue_str * afSpellCost;
-        return (real_3f800000 - probability) * adjustedValue;
+        return (1.0f - probability) * adjustedValue;
     }
 }
 
@@ -213,14 +212,13 @@ float MagicFormulas::GetEnchantmentCharge(float afSpellCost)
 
 
 // @f4 0x140665e10  shared/formulas/MagicFormulas.cpp:326
-extern float real_3f800000;
 extern float fMagicExplosionPowerMult_uValue_str;
 extern float fMagicExplosionPowerBase_uValue_str;
 extern float fMagicExplosionAgilityMult_uValue_str;
 
 float MagicFormulas_CheckExplosionStrength(int aiCost, int aiArea, float afDistance, int aiAgility)
 {
-    float factor = real_3f800000;
+    float factor = 1.0f;
     if (aiArea > 0) {
         float fb = (float)aiArea;
         float ratio = afDistance / fb;
@@ -335,8 +333,6 @@ float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arActorValue, fl
 // with distance clamped at zero. At or beyond the range the value is returned unchanged; a
 // negative exponent at a positive distance yields the largest float of the value's sign.
 
-extern float real_7f7fffff;
-extern float real_ff7fffff;
 
 float MagicFormulas_CalcActiveEffectMagnitude(float afEffectMagnitude, float afMeasuredValue, float afTaperThreshold, float afTaperWeight, float afTaperCurve)
 {
@@ -345,7 +341,7 @@ float MagicFormulas_CalcActiveEffectMagnitude(float afEffectMagnitude, float afM
     }
     if (!(afMeasuredValue >= afTaperThreshold)) {
         if (afMeasuredValue > 0.0f && !(afTaperCurve >= 0.0f)) {
-            return afEffectMagnitude > 0.0f ? real_7f7fffff : real_ff7fffff;
+            return afEffectMagnitude > 0.0f ? FLT_MAX : -FLT_MAX;
         }
         afEffectMagnitude *= powf(afMeasuredValue / afTaperThreshold, afTaperCurve) * afTaperWeight;
     }
@@ -710,12 +706,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas(void) {
 // @f4 0x142a37ca0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MagicFormulas {
 extern float DEG_1_MagicFormulas;
-extern float real_41700000;
 extern float DEG_15_MagicFormulas;
 
 void init_DEG_15_MagicFormulas()
 {
-	DEG_15_MagicFormulas = real_41700000 * DEG_1_MagicFormulas;
+	DEG_15_MagicFormulas = 15.0f * DEG_1_MagicFormulas;
 }
 }   // namespace ns_init_DEG_15_MagicFormulas
 

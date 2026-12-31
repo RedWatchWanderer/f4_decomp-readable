@@ -1751,7 +1751,6 @@ struct BSXAudio2GameSound {
     IXAudio2SourceVoice* pSourceVoice;
 };
 
-extern float real_3f800000;
 extern void* BSXAudio2GameSound_pAudioImplementation;
 
 bool BSGameSound_Is3DSound(BSXAudio2GameSound* obj);
@@ -1763,7 +1762,7 @@ void BSXAudio2GameSound_DoApplyReverbIndex(BSXAudio2GameSound* obj)
         return;
 
     float multiplier = obj->pOutputModel ? obj->pOutputModel->DoGetReverbSendLevel() : 0.0f;
-    float base = BSGameSound_Is3DSound(obj) ? obj->DSPSettings_ReverbLevel : real_3f800000;
+    float base = BSGameSound_Is3DSound(obj) ? obj->DSPSettings_ReverbLevel : 1.0f;
     float freverbLevel = base * multiplier;
 
     BSXAudio2Audio_PatchVoiceToReverbIndex(BSXAudio2GameSound_pAudioImplementation, obj->pSourceVoice, obj->spSource->value,

@@ -20,10 +20,6 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BSPerformanceTimer.h"
 #include "enums/EXTRA_FLAGS_ENUM.h"
-extern const float real_3e5ce076;
-extern const float real_3eac8b44;
-extern const float real_3f6e147b;
-extern const float real_3f57ced9;
 #include <xmmintrin.h>
 #include <math.h>
 extern hkAabb Workshop_EditItemAABB;
@@ -1519,13 +1515,6 @@ typedef uint64_t (*Callback0R)(void);
 typedef void (*Callback0V)(void);
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
-extern float real_3f800000;
-extern float real_3c23d70a;
-extern float real_3dcccccd;
-extern float real_3f7d70a4;
-extern float real_3ed70a3d;
-extern float real_3efae148;
-extern float real_43960000;
 extern float fWireConnectEffectColorR_uValue_str;
 extern float fWireConnectEffectColorG_uValue_str;
 extern float fWireConnectEffectColorB_uValue_str;
@@ -1985,20 +1974,20 @@ static void SetVATShaderColor(VS_COLOR aeColor) {
         if (bWorkshopForceGreenDefaultShader_uValue_str == '\0') {
             ImageSpaceEffectVatsTarget_ClearOverrideColor();
         } else {
-            ImageSpaceEffectVatsTarget_SetOverrideColor(real_3efae148, real_3f7d70a4, real_3ed70a3d);
+            ImageSpaceEffectVatsTarget_SetOverrideColor(0.49f, 0.99f, 0.42f);
         }
         break;
     case VS_GENERATOR:
         ImageSpaceEffectVatsTarget_SetOverrideColor(fWireConnectEffectColorR_uValue_str, fWireConnectEffectColorG_uValue_str, fWireConnectEffectColorB_uValue_str);
         break;
     case VS_CONNECT_WIRE:
-        ImageSpaceEffectVatsTarget_SetOverrideColor(fWireConnectEffectColorR_uValue_str - real_3dcccccd, fWireConnectEffectColorG_uValue_str - real_3dcccccd, fWireConnectEffectColorB_uValue_str - real_3dcccccd);
+        ImageSpaceEffectVatsTarget_SetOverrideColor(fWireConnectEffectColorR_uValue_str - 0.1f, fWireConnectEffectColorG_uValue_str - 0.1f, fWireConnectEffectColorB_uValue_str - 0.1f);
         break;
     case VS_BAD_PLACEMENT:
-        ImageSpaceEffectVatsTarget_SetOverrideColor(real_3f6e147b, real_3eac8b44, real_3e5ce076);
+        ImageSpaceEffectVatsTarget_SetOverrideColor(0.93f, 0.337f, 0.2157f);
         break;
     case VS_SCRAP:
-        ImageSpaceEffectVatsTarget_SetOverrideColor(real_3f800000, real_3f57ced9, 0.0f);
+        ImageSpaceEffectVatsTarget_SetOverrideColor(1.0f, 0.843f, 0.0f);
         break;
     default:
         ImageSpaceEffectVatsTarget_ClearOverrideColor();
@@ -2216,7 +2205,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     } else {
       Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
       Workshop_PlacementItemTranslLS_z = NiPoint3_ZERO_z;
-      Workshop_PlacementItemTranslLS_y = real_43960000;
+      Workshop_PlacementItemTranslLS_y = 300.0f;
     }
     BGSDecalManager_RemoveStaticDecalsIntersecting((BGSDecalManager*)(BSTSingletonSDMBase_pinstanceS_BGSDecalManager), (void*)(&spref));
     if (!aMultiSelect) {
@@ -2262,7 +2251,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     }
     Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
     Workshop_PlacementItemTranslLS_z = NiPoint3_ZERO_z;
-    Workshop_PlacementItemTranslLS_y = real_43960000;
+    Workshop_PlacementItemTranslLS_y = 300.0f;
     if (!spref) {
       return;
     }
@@ -2276,8 +2265,8 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     previous.z = Workshop_EditItemLoc_z;
     __m128 difference = _mm_sub_ps(current, _mm_load_ps(&previous.x));
     float x = difference.m128_f32[0], y = difference.m128_f32[1], z = difference.m128_f32[2];
-    if (((y*y + x*x) + z*z > real_3dcccccd) ||
-       (fabsf((spref->data).Angle.z - Workshop_EditItemRot_z) > real_3c23d70a)) {
+    if (((y*y + x*x) + z*z > 0.1f) ||
+       (fabsf((spref->data).Angle.z - Workshop_EditItemRot_z) > 0.01f)) {
       WorkshopDeleteArena deleteItemsA;
       DeleteArenaCapture inner(deleteItemsA);
       ForEachStackedItem3(spref, inner);

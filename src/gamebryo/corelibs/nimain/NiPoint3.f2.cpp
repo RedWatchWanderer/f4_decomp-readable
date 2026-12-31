@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiPoint3 in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include <stdlib.h>
@@ -9,7 +10,6 @@
 
 
 // @f4 0x141b8f6d0  gamebryo/corelibs/nimain/NiPoint3.cpp:149
-extern float real_7f7fffff;
 extern "C" __declspec(dllimport) int __cdecl _isnan(double);
 extern "C" __declspec(dllimport) int __cdecl _finite(double);
 
@@ -17,9 +17,9 @@ extern "C" __declspec(dllimport) int __cdecl _finite(double);
 // src: PC_PDB_2019 0x141b8f6d0
 bool NiPoint3::IsOk() const
 {
-    if (x != real_7f7fffff && !_isnan((double)x) && _finite((double)x) &&
-        y != real_7f7fffff && !_isnan((double)y) && _finite((double)y) &&
-        z != real_7f7fffff && !_isnan((double)z) && _finite((double)z))
+    if (x != FLT_MAX && !_isnan((double)x) && _finite((double)x) &&
+        y != FLT_MAX && !_isnan((double)y) && _finite((double)y) &&
+        z != FLT_MAX && !_isnan((double)z) && _finite((double)z))
         return true;
     return false;
 }

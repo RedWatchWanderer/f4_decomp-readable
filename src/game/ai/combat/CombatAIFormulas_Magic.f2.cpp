@@ -16,7 +16,6 @@ namespace BSRandom {
 float LerpByFactor(float, float, float);
 
 extern float fCombatCastImmediateOffensiveMagicHoldTimeMinDistance_uValue_str;
-extern float real_3f800000;
 extern float fCombatCastImmediateOffensiveMagicHoldTimeMax_uValue_str;
 extern float fCombatCastImmediateOffensiveMagicHoldTimeMin_uValue_str;
 extern float fCombatCastImmediateOffensiveMagicHoldTimeAbsoluteMin_uValue_str;
@@ -32,7 +31,7 @@ float CombatAIFormulas::CalcCastOffensiveImmediateMagicHoldTime(Actor* apActor, 
     threshold = threshold * threshold;
     float val = modifiedMult;
     if (!(distSq >= threshold)) {
-        val = real_3f800000;
+        val = 1.0f;
     }
     float ftime = LerpByFactor(val, fCombatCastImmediateOffensiveMagicHoldTimeMax_uValue_str, fCombatCastImmediateOffensiveMagicHoldTimeMin_uValue_str);
     return BSRandom::Float(fCombatCastImmediateOffensiveMagicHoldTimeAbsoluteMin_uValue_str, ftime);

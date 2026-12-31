@@ -5376,12 +5376,11 @@ void BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap(ArrayStorage* apIt
 // @f4 0x142b39260  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPathSmootherPOV {
 extern float DEG_1_BSPathSmootherPOV;
-extern float real_41700000;
 extern float DEG_15_BSPathSmootherPOV;
 
 void init_DEG_15_BSPathSmootherPOV()
 {
-	DEG_15_BSPathSmootherPOV = real_41700000 * DEG_1_BSPathSmootherPOV;
+	DEG_15_BSPathSmootherPOV = 15.0f * DEG_1_BSPathSmootherPOV;
 }
 }   // namespace ns_init_DEG_15_BSPathSmootherPOV
 

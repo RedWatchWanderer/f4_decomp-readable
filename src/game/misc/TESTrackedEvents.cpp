@@ -5158,12 +5158,11 @@ int RegisterExitDestructor_CriticalHitToMiscStatHandler()
 
 // @f4 0x142aa4200  bscore/bscoremath.h:47
 extern float DEG_1_TESTrackedEvents;
-extern float real_41700000;
 extern float DEG_15_TESTrackedEvents;
 
 void init_DEG_15_TESTrackedEvents()
 {
-	DEG_15_TESTrackedEvents = real_41700000 * DEG_1_TESTrackedEvents;
+	DEG_15_TESTrackedEvents = 15.0f * DEG_1_TESTrackedEvents;
 }
 
 // @f4 0x142aa4220  bscore/bscoremath.h:44

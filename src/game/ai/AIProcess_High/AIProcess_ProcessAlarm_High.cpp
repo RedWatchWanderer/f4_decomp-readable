@@ -158,7 +158,6 @@ extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern Handle hPlayer_2;
-extern const float real_3f800000;
 
 // The actor and process calls below pass the receiver as the first argument.
 extern void PlayerCharacter_SetEscaping(PlayerCharacter *self, bool abFlag, bool abEscaped);
@@ -202,7 +201,7 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
       }
     }
     if (speaker == pPlayer && !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x40))
-      Actor_StopMoving(apActor, real_3f800000);
+      Actor_StopMoving(apActor, 1.0f);
     bool bAttack = false;
     if (Actor_IsInSittingSleepingState(apActor, false)) {
       InitiateGetUpPackage(apActor);

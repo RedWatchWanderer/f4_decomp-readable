@@ -3,8 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418d12f0  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorUtils.cpp:647
-extern const float real_3f800000;   // 1.0f
-extern const float real_40400000;   // 3.0f
 extern const float real_40000000;   // 2.0f
 struct hkbBlenderGeneratorChild {
     uint64_t unk00;
@@ -63,16 +61,16 @@ float hkbBlenderGeneratorUtils::getGeneratorWeight(const hkbBlenderGenerator& ge
         if (generatorIndex == gen.m_endIntervalIndex)
             return gen.m_endIntervalWeight;
         else if (generatorIndex == gen.m_beginIntervalIndex)
-            return real_3f800000 - gen.m_endIntervalWeight;
+            return 1.0f - gen.m_endIntervalWeight;
         else
             return 0.0f;
     }
     float w = gen.m_children[generatorIndex]->m_weight;
     if (w < 0.0f)
         w = 0.0f;
-    else if (w > real_3f800000)
-        w = real_3f800000;
+    else if (w > 1.0f)
+        w = 1.0f;
     if (gen.m_flags & hkbBlenderGenerator::FLAG_SMOOTH_GENERATOR_WEIGHTS)
-        return (w * w) * (real_40400000 - (w + w));
+        return (w * w) * (3.0f - (w + w));
     return w;
 }

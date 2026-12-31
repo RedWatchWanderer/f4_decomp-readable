@@ -9,7 +9,6 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern const float real_3f800000;
 
 class hclSimClothData : public hkReferencedObject {
 public:
@@ -43,8 +42,8 @@ void hclSimpleWindAction::apply(hclSimClothInstance *simClothInstance, float tim
     int count = simClothInstance->m_particlePositions.getSize();
     if (data->m_totalMass == 0.0f)
         return;
-    float inverseMass = real_3f800000 / data->m_totalMass;
-    float inverseStep = real_3f800000 / timeStep;
+    float inverseMass = 1.0f / data->m_totalMass;
+    float inverseStep = 1.0f / timeStep;
     const hclSimClothData::ParticleData *particles = data->m_particleDatas.begin();
     const hkVector4f *positions = simClothInstance->m_particlePositions.begin();
     const hkVector4f *previous = simClothInstance->m_particlePositionsPrevious.begin();

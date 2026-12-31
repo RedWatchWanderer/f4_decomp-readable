@@ -671,7 +671,6 @@ namespace ns_hkbHandIkDriver_computeTargetFromHandle {
 
 class hkbCharacter;
 
-extern const hkReal real_3a83126f;
 
 class hkbHandle : public hkReferencedObject {
 public:
@@ -767,7 +766,7 @@ void hkbHandIkDriver::computeTargetFromHandle(const hkbContext &context, const h
       delta.setSub(position, handData.m_handleTransformWS.getTranslation());
       const hkReal distance = delta.length<3>().getReal();
       const hkReal step = hkMath::min2(timestep * controlData.m_handleChangeSpeed, distance);
-      if (hkMath::equal(distance, step, real_3a83126f)) {
+      if (hkMath::equal(distance, step, 0.001f)) {
         handleRotation.set(worldFromFrame.getRotation());
         handData.m_smoothlyChangingHandles = false;
       } else {

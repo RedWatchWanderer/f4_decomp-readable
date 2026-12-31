@@ -524,7 +524,6 @@ void BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& arPoint, const NiPoi
 
 // @f4 0x1424c5970  bspathfinding/BSNavmeshMath.cpp:921
 namespace ns_BSNavmeshMath_GetIntersectionOfPlaneAndSegment {
-extern const float real_3c23d70a;
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3
 {
@@ -603,7 +602,7 @@ bool BSNavmeshMath::GetIntersectionOfPlaneAndSegment(
         (fDot1 < afPlaneDistance && fDot0 > afPlaneDistance))
     {
         float fDenom = segmentDelta.Dot(arPlaneNormal);
-        if (fabsf(fDenom) > real_3c23d70a)
+        if (fabsf(fDenom) > 0.01f)
         {
             float fT = (afPlaneDistance - fDot0) / fDenom;
             if (fT >= 0.0f && fT <= 1.0f)
@@ -626,7 +625,6 @@ public:
     static bool IsPointInsideTriangle(NiPoint3 const& aTriVert1Loc, NiPoint3 const& aTriVert2Loc, NiPoint3 const& aTriVert3Loc, NiPoint3 const& aLocation, float& afZDiff, float afMaxZdistAbove, float afMaxZdistBelow);
 };
 
-extern float real_3f800000;
 
 // src: PC_PDB_2019 0x1424c6560
 bool BSNavmeshMath::IsPointInsideTriangle(NiPoint3 const& aTriVert1Loc, NiPoint3 const& aTriVert2Loc, NiPoint3 const& aTriVert3Loc, NiPoint3 const& aLocation, float& afZDiff, float afMaxZdistAbove, float afMaxZdistBelow)
@@ -648,7 +646,7 @@ bool BSNavmeshMath::IsPointInsideTriangle(NiPoint3 const& aTriVert1Loc, NiPoint3
     float dx3 = x3 - x1;
     float dy2 = y2 - y1;
     float dy3 = y3 - y1;
-    float invArea = real_3f800000 / f0;
+    float invArea = 1.0f / f0;
 
     float w0 = (dy3 * dx2 - dy2 * dx3) * invArea;
     if (!(w0 >= 0.0f))

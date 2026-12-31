@@ -8457,7 +8457,6 @@ public:
 }
 }
 
-extern float real_44800000;
 
 float Scaleform::GFx::FontDataCompactedSwf::GetAdvance(unsigned glyphIndex) const
 {
@@ -8472,7 +8471,7 @@ float Scaleform::GFx::FontDataCompactedSwf::GetAdvance(unsigned glyphIndex) cons
 
     float result;
     result = (float)((SInt16)((CompactFont.Decoder.Data[offset + 1]) << 8) | high);
-    result *= real_44800000;
+    result *= 1024.0f;
     result /= ((float)((&CompactFont.NominalSize)[0]));
     return result;
 }
@@ -9190,7 +9189,6 @@ uint32_t Scaleform_GFx_CompactedFont_GetGlyphCode(Source* object, uint32_t index
 // @f4 0x14230af70  Scaleform/gfx/GFx_FontResource.cpp:739
 namespace ns_Scaleform_GFx_FontData_GetGlyphHeight {
 // src: PC_PDB_2019 0x14230af70
-extern "C" const float real_41a00000;
 
 // Base font interface. Its virtual slot 22 supplies the glyph-height fallback
 // used when the requested glyph has no advance entry.
@@ -9254,7 +9252,7 @@ float FontData::GetGlyphHeight(unsigned int glyphIndex) const
     {
         size_t index = glyphIndex;
         if (index < advanceCount)
-            return (float)advanceData[index].height / real_41a00000;
+            return (float)advanceData[index].height / 20.0f;
     }
     return 0.0f;
 fallback:
@@ -9353,7 +9351,6 @@ struct FontDataCompactedGfx {
     uint32_t CompactedFontValue_NominalSize;                                 // 0x94
 };
 
-extern "C" float real_44800000;
 float Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayUnsafeLH_POD(ValueLookupBlock* lookup, unsigned short index);
 
 // Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight: returns the interpolated value, or forwards the lookup to the
@@ -9364,13 +9361,12 @@ float Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight(FontDataCompactedGfx* se
         return self->GetNominalGlyphHeight();
 
     uint32_t count = self->CompactedFontValue_NominalSize;
-    return Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayUnsafeLH_POD(&self->CompactedFontValue, glyphIndex) * real_44800000 / (float)count;
+    return Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayUnsafeLH_POD(&self->CompactedFontValue, glyphIndex) * 1024.0f / (float)count;
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight
 
 // @f4 0x14230b020  Scaleform/gfx/GFx_FontResource.cpp:1405
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphHeight {
-extern const float real_44800000;  // 1024.0f
 
 // Glyph table reader embedded in the font at +0x60.
 struct GlyphTable {
@@ -9419,7 +9415,7 @@ public:
 float FontDataCompactedSwf::Scaleform_GFx_FontDataCompactedSwf_GetGlyphHeight(uint32_t glyphIndex) {
     if ((glyphIndex & 0xFFFF) != 0xFFFF && glyphIndex < GetGlyphTable().glyphCount) {
         uint32_t unitsPerEm = GetUnitsPerEm();
-        return GetGlyphTable().Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayPagedLH_POD(glyphIndex) * real_44800000 / static_cast<float>(unitsPerEm);
+        return GetGlyphTable().Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayPagedLH_POD(glyphIndex) * 1024.0f / static_cast<float>(unitsPerEm);
     }
     return GetDefaultAdvance(glyphIndex);
 }
@@ -9854,7 +9850,6 @@ struct FontData
 
 // The divisor applied to the raw value.
 // src: data in the executable
-extern "C" float real_41a00000;
 
 // Returns the scaled value for the index, or the object's default.
 // src: reasoned name
@@ -9865,7 +9860,7 @@ float Scaleform_GFx_FontData_GetGlyphWidth(FontData* self, unsigned int glyphInd
 
     if ((unsigned long long)glyphIndex < self->m_uiCount)
     {
-        float value = (float)self->m_pEntries[glyphIndex].m_usField8 / real_41a00000;
+        float value = (float)self->m_pEntries[glyphIndex].m_usField8 / 20.0f;
         if (value != 0.0f)
             return value;
     }
@@ -9909,7 +9904,6 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphWidth()
 
 // @f4 0x14230b670  Scaleform/gfx/GFx_FontResource.cpp:1532
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth {
-extern const float real_44800000;
 
 struct Track
 {
@@ -9955,13 +9949,12 @@ float FontDataCompactedGfx::Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth(uin
     if ((glyphIndex & 0xffff) == 0xffff)
         return GetNominalGlyphWidth();
     uint32_t n = CompactedFontValue_NominalSize;
-    return track.Scaleform_GFx_CompactedFont_GetGlyphWidth_ArrayUnsafeLH_POD(glyphIndex) * real_44800000 / (float)n;
+    return track.Scaleform_GFx_CompactedFont_GetGlyphWidth_ArrayUnsafeLH_POD(glyphIndex) * 1024.0f / (float)n;
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth
 
 // @f4 0x14230b6c0  Scaleform/gfx/GFx_FontResource.cpp:1397
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphWidth {
-extern float real_44800000;
 
 struct Table
 {
@@ -9994,7 +9987,7 @@ float FontDataCompactedSwf::Scaleform_GFx_FontDataCompactedSwf_GetGlyphWidth(uin
     if ((glyphIndex & 0xffff) == 0xffff || glyphIndex >= CompactedFontValue_NumGlyphs)
         return Fallback(glyphIndex);
     int64_t d = CompactedFontValue_NominalSize;
-    return table.Scaleform_GFx_CompactedFont_GetGlyphWidth_ArrayPagedLH_POD(glyphIndex) * real_44800000 / (float)d;
+    return table.Scaleform_GFx_CompactedFont_GetGlyphWidth_ArrayPagedLH_POD(glyphIndex) * 1024.0f / (float)d;
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphWidth
 
@@ -11271,8 +11264,6 @@ float Scaleform_Render_Font_GetTextureGlyphHeight()
 
 // @f4 0x14230c080  Scaleform/gfx/GFx_FontResource.cpp:193
 namespace ns_Scaleform_GFx_FontData_GetTextureGlyphHeight {
-extern double real_4090000000000000;
-extern double real_4098000000000000;
 
 struct FontData
 {
@@ -11292,8 +11283,8 @@ float Scaleform_GFx_FontData_GetTextureGlyphHeight(FontData* object)
     if (value != nullptr)
     {
         double converted = (double)value->PackTextureConfig_NominalSize;
-        converted = converted * real_4090000000000000;
-        converted = converted / real_4098000000000000;
+        converted = converted * 1024.0;
+        converted = converted / 1536.0;
         return (float)converted;
     }
     return 0.0f;

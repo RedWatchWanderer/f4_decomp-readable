@@ -753,34 +753,31 @@ int RegisterExitDestructor_std_Iostream_error_category()
 // @f4 0x142b42ad0  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
-extern float real_41200000;
 extern float DEG_10_BSBNetLogger;
 
 void init_DEG_10_BSBNetLogger()
 {
-	DEG_10_BSBNetLogger = real_41200000 * DEG_1_BSBNetLogger;
+	DEG_10_BSBNetLogger = 10.0f * DEG_1_BSBNetLogger;
 }
 }   // namespace ns_init_DEG_10_BSBNetLogger
 
 // @f4 0x142b42af0  bscore/bscoremath.h:53
 extern float DEG_1_BSBNetLogger;
-extern float real_42f00000;
 extern float DEG_120_BSBNetLogger;
 
 void init_DEG_120_BSBNetLogger()
 {
-	DEG_120_BSBNetLogger = real_42f00000 * DEG_1_BSBNetLogger;
+	DEG_120_BSBNetLogger = 120.0f * DEG_1_BSBNetLogger;
 }
 
 // @f4 0x142b42b10  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
-extern float real_43070000;
 extern float DEG_135_BSBNetLogger;
 
 void init_DEG_135_BSBNetLogger()
 {
-	DEG_135_BSBNetLogger = real_43070000 * DEG_1_BSBNetLogger;
+	DEG_135_BSBNetLogger = 135.0f * DEG_1_BSBNetLogger;
 }
 }   // namespace ns_init_DEG_135_BSBNetLogger
 
@@ -796,23 +793,21 @@ void init_DEG_150_BSBNetLogger()
 // @f4 0x142b42b50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
-extern float real_41700000;
 extern float DEG_15_BSBNetLogger;
 
 void init_DEG_15_BSBNetLogger()
 {
-	DEG_15_BSBNetLogger = real_41700000 * DEG_1_BSBNetLogger;
+	DEG_15_BSBNetLogger = 15.0f * DEG_1_BSBNetLogger;
 }
 }   // namespace ns_init_DEG_15_BSBNetLogger
 
 // @f4 0x142b42b70  bscore/bscoremath.h:56
 extern float DEG_1_BSBNetLogger;
-extern float real_43340000;
 extern float DEG_180_BSBNetLogger;
 
 void init_DEG_180_BSBNetLogger()
 {
-	DEG_180_BSBNetLogger = real_43340000 * DEG_1_BSBNetLogger;
+	DEG_180_BSBNetLogger = 180.0f * DEG_1_BSBNetLogger;
 }
 
 // @f4 0x142b42b90  bscore/bscoremath.h:44
@@ -828,89 +823,81 @@ void init_DEG_1_BSBNetLogger()
 
 // @f4 0x142b42bb0  bscore/bscoremath.h:57
 extern float DEG_1_BSBNetLogger;
-extern float real_43870000;
 extern float DEG_270_BSBNetLogger;
 
 void init_DEG_270_BSBNetLogger()
 {
-	DEG_270_BSBNetLogger = real_43870000 * DEG_1_BSBNetLogger;
+	DEG_270_BSBNetLogger = 270.0f * DEG_1_BSBNetLogger;
 }
 
 // @f4 0x142b42bd0  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
-extern float real_41f00000;
 extern float DEG_30_BSBNetLogger;
 
 void init_DEG_30_BSBNetLogger()
 {
-	DEG_30_BSBNetLogger = real_41f00000 * DEG_1_BSBNetLogger;
+	DEG_30_BSBNetLogger = 30.0f * DEG_1_BSBNetLogger;
 }
 }   // namespace ns_init_DEG_30_BSBNetLogger
 
 // @f4 0x142b42bf0  bscore/bscoremath.h:58
 extern float DEG_1_BSBNetLogger;
-extern float real_43b40000;
 extern float DEG_360_BSBNetLogger;
 
 void init_DEG_360_BSBNetLogger()
 {
-	DEG_360_BSBNetLogger = real_43b40000 * DEG_1_BSBNetLogger;
+	DEG_360_BSBNetLogger = 360.0f * DEG_1_BSBNetLogger;
 }
 
 // @f4 0x142b42c10  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
-extern float real_42340000;
 extern float DEG_45_BSBNetLogger;
 
 void init_DEG_45_BSBNetLogger()
 {
-	DEG_45_BSBNetLogger = real_42340000 * DEG_1_BSBNetLogger;
+	DEG_45_BSBNetLogger = 45.0f * DEG_1_BSBNetLogger;
 }
 }   // namespace ns_init_DEG_45_BSBNetLogger
 
 // @f4 0x142b42c30  bscore/bscoremath.h:45
 extern float DEG_1_BSBNetLogger;
-extern float real_40a00000;
 extern float DEG_5_BSBNetLogger;
 
 void init_DEG_5_BSBNetLogger()
 {
-	DEG_5_BSBNetLogger = real_40a00000 * DEG_1_BSBNetLogger;
+	DEG_5_BSBNetLogger = 5.0f * DEG_1_BSBNetLogger;
 }
 
 // @f4 0x142b42c50  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
-extern float real_42700000;
 extern float DEG_60_BSBNetLogger;
 
 void init_DEG_60_BSBNetLogger()
 {
-	DEG_60_BSBNetLogger = real_42700000 * DEG_1_BSBNetLogger;
+	DEG_60_BSBNetLogger = 60.0f * DEG_1_BSBNetLogger;
 }
 }   // namespace ns_init_DEG_60_BSBNetLogger
 
 // @f4 0x142b42c70  bscore/bscoremath.h:51
 extern float DEG_1_BSBNetLogger;
-extern float real_42960000;
 extern float DEG_75_BSBNetLogger;
 
 void init_DEG_75_BSBNetLogger()
 {
-	DEG_75_BSBNetLogger = real_42960000 * DEG_1_BSBNetLogger;
+	DEG_75_BSBNetLogger = 75.0f * DEG_1_BSBNetLogger;
 }
 
 // @f4 0x142b42c90  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
-extern float real_42b40000;
 extern float DEG_90_BSBNetLogger;
 
 void init_DEG_90_BSBNetLogger()
 {
-	DEG_90_BSBNetLogger = real_42b40000 * DEG_1_BSBNetLogger;
+	DEG_90_BSBNetLogger = 90.0f * DEG_1_BSBNetLogger;
 }
 }   // namespace ns_init_DEG_90_BSBNetLogger
 

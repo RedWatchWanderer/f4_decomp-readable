@@ -409,7 +409,6 @@ struct DamageVisitor {
 extern int HitData_lambda_a2ad2d38_operator_call(DamageVisitor *, EnchantmentItem *);
 extern unsigned BGSEquipIndex_DEFAULT;
 extern __declspec(thread) bool HitData_bPredictingBaseDamage;
-extern const float real_3f800000, real_3f000000;
 extern float fCombatPredictDamageExplosionAltDistance_uValue_str, fCombatPredictDamageExplosionDistance_uValue_str;
 class HitData {
 public:
@@ -455,8 +454,8 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
                                          : weapon->WeaponData.automatic())
           ? (arWeapon.spInstanceData ? arWeapon.spInstanceData->usAmmoCapacity
                                      : weapon->WeaponData.usAmmoCapacity) *
-                real_3f000000
-          : real_3f800000;
+                0.5f
+          : 1.0f;
   float fsecondaryDamage = 0;
   BGSProjectile *projectile =
       weapon ? TESObjectWEAP_GetProjectile(weapon, apAmmo, arWeapon.spInstanceData) : 0;
@@ -1484,7 +1483,6 @@ extern bool BGSEntryPoint_HandleEntryPoint(int arg0, Actor *arg1, ...);
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 extern void BSTArrayHeapAllocator_ctor(void *);
 extern void BSTArrayBase_ctor(void *);
-extern const float real_3f800000;
 
 struct lambda_86cde3556b99907f66e79f12c3ac3a61 {
   Actor *&apTarget;
@@ -1500,7 +1498,7 @@ int lambda_86cde3556b99907f66e79f12c3ac3a61::operator()(TESForm *apForm,
   if (apForm && auiValue && apForm->formType == 0xc) {
     BGSDamageType *damageType = static_cast<BGSDamageType *>(apForm);
     if (!apTarget || !Actor_IsImmune(apTarget, *damageType)) {
-      float one = real_3f800000;
+      float one = 1.0f;
       float damage = static_cast<float>(auiValue) * fMult;
       float ftypedDamage = damage;
       ActorValueInfo *resist = damageType->pResistance;

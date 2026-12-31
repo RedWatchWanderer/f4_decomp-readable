@@ -7,7 +7,6 @@
 
 // @f4 0x1412b34c0  game/interface/SubtitleManager.cpp:289
 namespace ns_SubtitleManager_operator_call {
-extern "C" const float real_38d1b717;
 
 struct SubtitleInfo {
     uint32_t hSpeaker;
@@ -42,7 +41,7 @@ int SubtitleManager_operator_call(SubtitleManager const* obj, SubtitleInfo const
         float diff = dist1 - dist2;
         diff = diff < 0.0f ? -diff : diff;
 
-        if (diff > real_38d1b717) {
+        if (diff > 0.0001f) {
             if (dist1 < dist2) {
                 iresult = -1;
             }

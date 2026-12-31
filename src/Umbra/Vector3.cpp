@@ -117,7 +117,6 @@ struct Vector3 {
 };
 
 // The unit scale used when normalising.  src: reasoned name
-extern "C" float real_3f800000;
 
 // Normalises the vector in place and reports its original length.
 // src: reasoned name
@@ -128,7 +127,7 @@ Vector3* NormalizeVector(Vector3* vector, float* length)
     *length = len;
 
     if (len != 0.0f) {
-        float scale = real_3f800000 / len;
+        float scale = 1.0f / len;
         vector->m_x *= scale;
         vector->m_y *= scale;
         vector->m_z *= scale;

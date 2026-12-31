@@ -144,7 +144,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -277,7 +276,7 @@ PromptMenu::PromptMenu(const UIMessage&)
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, name, "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.RegisterSink(this);
     BSGFxObject::make_unique_ptr(filterHolder, MenuObj, "PromptMenuPanel_mc.MessageHolder_mc");
-    filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(filterHolder.get());
     OverridingMenusA.Add(InterfaceStrings::QBarterMenu());
     OverridingMenusA.Add(InterfaceStrings::QBookMenu());

@@ -61,7 +61,6 @@ int BGSLightingTemplate::GetDataAmbient() { return Data_iAmbient; }
 
 // @f4 0x140378c50  shared/tesforms/world/BGSLightingTemplate.cpp:133
 namespace ns_BGSLightingTemplate_GetDataAmbientColor {
-extern float real_3b808081;
 
 struct BGSLightingTemplate
 {
@@ -79,7 +78,7 @@ struct NiColor
 void BGSLightingTemplate_GetDataAmbientColor(BGSLightingTemplate* source, NiColor& acolColor)
 {
     uint32_t iColor = source->Data_iAmbient;
-    float scale = real_3b808081;
+    float scale = 0.003921569f;
     uint16_t word = (uint16_t)iColor;
     acolColor.r = (float)(uint8_t)iColor * scale;
     acolColor.g = (float)(uint8_t)(word >> 8) * scale;
@@ -115,7 +114,6 @@ int BGSLightingTemplate::GetDataDirectional() { return Data_iDirectional; }
 
 // @f4 0x140378cd0  shared/tesforms/world/BGSLightingTemplate.cpp:161
 namespace ns_BGSLightingTemplate_GetDataDirectionalColor {
-extern float real_3b808081;
 
 struct BGSLightingTemplate
 {
@@ -133,7 +131,7 @@ struct NiColor
 void BGSLightingTemplate_GetDataDirectionalColor(BGSLightingTemplate* source, NiColor& acolColor)
 {
     uint32_t iColor = source->Data_iDirectional;
-    float scale = real_3b808081;
+    float scale = 0.003921569f;
     uint16_t low = (uint16_t)iColor;
     uint8_t g = (uint8_t)(low >> 8);
     uint8_t b = (uint8_t)(iColor >> 16);
@@ -338,7 +336,6 @@ unsigned int BGSLightingTemplate::GetDataFogHighFar()
 
 // @f4 0x140378e00  shared/tesforms/world/BGSLightingTemplate.cpp:245
 namespace ns_BGSLightingTemplate_GetDataFogColorNear {
-extern const float real_3b808081;
 
 
 // src: PDB 1.10.155 (BGSLightingTemplate::Data) - packed RGB fog color at +0x28
@@ -353,7 +350,7 @@ struct BGSLightingTemplate
 void BGSLightingTemplate::GetDataFogColorNear(NiColor* acolColor)
 {
     unsigned int iColor = this->iFogColorNear;
-    float scale = real_3b808081;
+    float scale = 0.003921569f;
     acolColor->r = (float)(unsigned char)(iColor) * scale;
     acolColor->g = (float)(unsigned char)((unsigned short)iColor >> 8) * scale;
     acolColor->b = (float)(unsigned char)(iColor >> 16) * scale;
@@ -363,7 +360,6 @@ void BGSLightingTemplate::GetDataFogColorNear(NiColor* acolColor)
 // @f4 0x140378e60  shared/tesforms/world/BGSLightingTemplate.cpp:264
 namespace ns_BGSLightingTemplate_GetDataFogColorFar {
 // Reciprocal of 255, used to normalise 8-bit colour channels.
-extern float real_3b808081;
 
 // An object holding a packed 24-bit colour at offset 0x68.
 struct BGSLightingTemplate {
@@ -377,7 +373,7 @@ struct BGSLightingTemplate {
 void BGSLightingTemplate::GetDataFogColorFar(float* acolColor) const
 {
     uint32_t iColor = Data_iFogColorFar;
-    float scale = real_3b808081;
+    float scale = 0.003921569f;
 
     uint8_t red = uint8_t(iColor);
     uint8_t green = uint8_t(uint16_t(iColor) >> 8);
@@ -391,7 +387,6 @@ void BGSLightingTemplate::GetDataFogColorFar(float* acolColor) const
 
 // @f4 0x140378ec0  shared/tesforms/world/BGSLightingTemplate.cpp:283
 namespace ns_BGSLightingTemplate_GetDataFogColorHighNear {
-extern float real_3b808081;
 
 struct BGSLightingTemplate
 {
@@ -409,7 +404,7 @@ struct NiColor
 void BGSLightingTemplate_GetDataFogColorHighNear(BGSLightingTemplate* source, NiColor& acolColor)
 {
     uint32_t iColor = source->Data_iFogColorHighNear;
-    float scale = real_3b808081;
+    float scale = 0.003921569f;
     int r = (uint8_t)iColor;
     int g = (uint8_t)((uint16_t)iColor >> 8);
     int b = (uint8_t)(iColor >> 16);

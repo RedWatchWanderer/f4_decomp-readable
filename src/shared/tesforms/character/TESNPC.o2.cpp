@@ -6313,12 +6313,11 @@ void* init_AltActivateTextMap_TESNPC(void) {
 // @f4 0x1429d5fa0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESNPC {
 extern float DEG_1_TESNPC;
-extern float real_41700000;
 extern float DEG_15_TESNPC;
 
 void init_DEG_15_TESNPC()
 {
-	DEG_15_TESNPC = real_41700000 * DEG_1_TESNPC;
+	DEG_15_TESNPC = 15.0f * DEG_1_TESNPC;
 }
 }   // namespace ns_init_DEG_15_TESNPC
 

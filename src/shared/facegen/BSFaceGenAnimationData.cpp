@@ -123,13 +123,12 @@ uint32_t Callback::BSFaceGenAnimationData_lambda_8070c6ed_operator_call(void* a_
 
 // @f4 0x140668040  shared/facegen/BSFaceGenAnimationData.cpp:389
 namespace ns_BSFaceGenAnimationData_ReleaseLipHandleIfFinished {
-extern const float real_3d088889;
 extern const float fDefaultEmotionTransitionTime_uValue_str;
 
 class LipSynchAnim
 {
 public:
-    float GetDuration() const { return frameCount * real_3d088889; }
+    float GetDuration() const { return frameCount * 0.033333335f; }
 
 private:
     unsigned int frameCount;
@@ -1163,12 +1162,11 @@ void init_BSFaceGenAnimationData_ms_RTTI()
 // @f4 0x142a51ad0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSFaceGenAnimationData {
 extern float DEG_1_BSFaceGenAnimationData;
-extern float real_41700000;
 extern float DEG_15_BSFaceGenAnimationData;
 
 void init_DEG_15_BSFaceGenAnimationData()
 {
-	DEG_15_BSFaceGenAnimationData = real_41700000 * DEG_1_BSFaceGenAnimationData;
+	DEG_15_BSFaceGenAnimationData = 15.0f * DEG_1_BSFaceGenAnimationData;
 }
 }   // namespace ns_init_DEG_15_BSFaceGenAnimationData
 

@@ -2968,14 +2968,13 @@ bool NiControllerManager::Sum(const BSFixedString& kSourceSequenceName, const BS
 namespace ns_NiControllerManager_Sum_NiControllerSequence {
 class NiControllerManager;
 class NiControllerSequence;
-extern float real_3f800000;
 
 bool NiControllerSequence_Activate(void* object, uint8_t flag, bool second, float weight, float scale, void* other, bool extra);
 
 bool NiControllerManager_Sum(NiControllerManager* unused, NiControllerSequence* pkSourceSequence, NiControllerSequence* pkDestSequence, float fWeight, uint8_t iPriority, float fEaseInTime)
 {
     if (NiControllerSequence_Activate(pkSourceSequence, iPriority, false, fWeight, fEaseInTime, pkDestSequence, false)
-        && NiControllerSequence_Activate(pkDestSequence, iPriority, true, real_3f800000 - fWeight, fEaseInTime, 0, false))
+        && NiControllerSequence_Activate(pkDestSequence, iPriority, true, 1.0f - fWeight, fEaseInTime, 0, false))
         return true;
     return false;
 }

@@ -2681,7 +2681,6 @@ namespace BuildABot
 // src: reasoned name (the actor value the robot menu sets on the renamed robot)
 extern ActorValueInfo* RobotRenamed_AV_pForm;
 // src: reasoned name (the value it is set to)
-extern const float real_3f800000;
 
 // src: RTTI (RobotModMenu: ExamineMenu at 0, BSTEventSink<ActorCPMEvent> at 810; 0x870 bytes)
 // src: PC_PDB_2019 (GetCurrentName in virtual slot 2c, RenameCurrent in slot 2d of the primary virtual table)
@@ -2872,7 +2871,7 @@ void RobotModMenu::RenameCurrent(const char* apNewName)
             // Store the new name on the robot's extra data, refresh the actor value, then show the name.
             pRobot->spExtraList->SetOverrideName(apNewName);
             if (RobotRenamed_AV_pForm)
-                pRobot->actorValueOwner.SetActorValue(*RobotRenamed_AV_pForm, real_3f800000);
+                pRobot->actorValueOwner.SetActorValue(*RobotRenamed_AV_pForm, 1.0f);
             UIUtils::SetText(CurrentNameText, GetCurrentName(), false, false);
         }
     }
@@ -5465,7 +5464,6 @@ extern unsigned InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(const 
 extern unsigned InventoryUserUIUtils_GetNumDamagePositions();
 extern bool BGSEntryPoint_HandleEntryPoint(int, Actor *, ...);
 extern Actor *pPlayer_2;
-extern const float real_38d1b717;
 
 struct EnchLambda {
   BGSObjectInstance &inst;
@@ -5502,7 +5500,7 @@ int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
         1.0f);
     BSTArray_Add_TESObjectWEAP(&weapons[idx], static_cast<TESObjectWEAP *>(apObj), counter);
     float adamage = fdamage < 0.0f ? -fdamage : fdamage;
-    if (adamage > real_38d1b717) {
+    if (adamage > 0.0001f) {
       unsigned pos = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(*BSTSingletonImplicit_ActorValue_QInstance().info);
       DmgArray &arr = damages[idx];
       unsigned found = ~0u;

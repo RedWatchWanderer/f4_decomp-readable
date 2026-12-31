@@ -1,3 +1,4 @@
+#include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -628,15 +629,10 @@ protected:
     bool FindTeleportDoor(Actor* pActor, TESObjectREFR* pFleeToRef);
 };
 
-extern float real_3f800000;
-extern float real_00800000;
 extern float fAIDistanceRadiusMinLocation_uValue_str;
 extern float fFleeDistanceInterior_uValue_str;
 extern float fFleeDistanceExterior_uValue_str;
-extern float real_7f7fffff;
-extern float real_41a00000;
 extern float real_3e800000;
-extern double real_3fd0000000000000;
 extern TESObjectREFR* pPlayer_2;
 extern BSFixedString IMovementQueryPathFollowing_TypeString;
 
@@ -683,7 +679,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
     {
         TESObjectREFR* pLookAtRef = spfleeToRef ? spfleeToRef : (TESObjectREFR*)pavoidRef;
         if (pLookAtRef)
-            rActor.SetLookAtTarget(pLookAtRef->data.Location, real_00800000, real_3f800000, real_3f800000);
+            rActor.SetLookAtTarget(pLookAtRef->data.Location, 1.17549435e-38f, 1.0f, 1.0f);
     }
 
     if (spfleeToRef ? (bPathingComplete && !spteleportDoor) : (!pavoidRef || (brequestIsCurrent && bPathingComplete)))
@@ -738,7 +734,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
 
     if (pcell)
     {
-        float fAvoidDistanceSq = real_7f7fffff;
+        float fAvoidDistanceSq = FLT_MAX;
         if (pavoidRef && !(bForgetDeadThreats && pavoidRef->IsDead(false)) && ((uint8_t)(pavoidRef->iFormFlags >> 11) & 1) == 0)
             fAvoidDistanceSq = rActor.GetDistanceSqFromReference(pavoidRef, false, false, true);
 
@@ -756,7 +752,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
             float fdowntime = pProcess->GetEssentialDownTimer();
             if (fdowntime <= 0.0f)
             {
-                fdowntime = real_41a00000;
+                fdowntime = 20.0f;
                 bEssentialReset = true;
             }
             else
@@ -777,7 +773,7 @@ void BGSProcedureFleeExecState::ProcessHigh(BGSProcessContext& arContext, bool a
                 }
             }
 
-            if (!brequestIsCurrent || rActor.IsPathingComplete() || fdistanceRemaining < fMaxDistRemaining * real_3fd0000000000000)
+            if (!brequestIsCurrent || rActor.IsPathingComplete() || fdistanceRemaining < fMaxDistRemaining * 0.25)
                 BuildPath(arContext, abRideHorse);
             bFleeSucceeded = false;
         }

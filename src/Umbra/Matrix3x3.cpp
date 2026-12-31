@@ -119,7 +119,6 @@ Vector3 Matrix3x3::getScale() const
 
 // @f4 0x1428f99b0
 namespace ns_Umbra_Matrix3x3_invert {
-extern float real_3f800000; // real_3f800000
 
 namespace Umbra
 {
@@ -149,7 +148,7 @@ namespace Umbra
         float c1 = row1.z * row2.x - row1.x * row2.z; // second component of that cross product (read twice)
         float c2 = row1.x * row2.y - row1.y * row2.x; // third component of that cross product (read twice)
 
-        float invDet = real_3f800000 / (row0.x * c0 + row0.y * c1 + row0.z * c2); // reciprocal of the determinant (scales all nine stores)
+        float invDet = 1.0f / (row0.x * c0 + row0.y * c1 + row0.z * c2); // reciprocal of the determinant (scales all nine stores)
 
         m[0].x = c0 * invDet;
         m[1].x = c1 * invDet;

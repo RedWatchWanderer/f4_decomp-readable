@@ -2326,12 +2326,11 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAll
 
 // @f4 0x1429c4f00  bscore/bscoremath.h:47
 extern float DEG_1_TESObjectARMA;
-extern float real_41700000;
 extern float DEG_15_TESObjectARMA;
 
 void init_DEG_15_TESObjectARMA()
 {
-	DEG_15_TESObjectARMA = real_41700000 * DEG_1_TESObjectARMA;
+	DEG_15_TESObjectARMA = 15.0f * DEG_1_TESObjectARMA;
 }
 
 // @f4 0x1429c4f20  bscore/bscoremath.h:44

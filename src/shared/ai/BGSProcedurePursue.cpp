@@ -1382,12 +1382,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedurePur
 // @f4 0x142a5e6c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedurePursue {
 extern float DEG_1_BGSProcedurePursue;
-extern float real_41700000;
 extern float DEG_15_BGSProcedurePursue;
 
 void init_DEG_15_BGSProcedurePursue()
 {
-	DEG_15_BGSProcedurePursue = real_41700000 * DEG_1_BGSProcedurePursue;
+	DEG_15_BGSProcedurePursue = 15.0f * DEG_1_BGSProcedurePursue;
 }
 }   // namespace ns_init_DEG_15_BGSProcedurePursue
 
@@ -1413,14 +1412,13 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedurePursue()
 
 // @f4 0x142a5e710  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedurePursue {
-extern const float real_3f800000;
 extern float       fHk2BSScaleSC_BGSProcedurePursue;
 extern float       fBS2HkScaleSC_BGSProcedurePursue;
 
 // Static initialiser: a constant divided by a setting's value.
 void init_bhkConvert_fBS2HkScaleSC_BGSProcedurePursue()
 {
-    fBS2HkScaleSC_BGSProcedurePursue = real_3f800000 / fHk2BSScaleSC_BGSProcedurePursue;
+    fBS2HkScaleSC_BGSProcedurePursue = 1.0f / fHk2BSScaleSC_BGSProcedurePursue;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedurePursue
 

@@ -3,6 +3,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -79,7 +80,6 @@ public:
 class PathingRequestFly : public PathingRequest {
 };
 
-extern float real_ff7fffff;
 
 namespace PathBuilderFlight {
 bool ValidateFlightPathLocation(const PathingRequestFly& arRequest, NiPoint3& arLocation, float afRadius);
@@ -87,7 +87,7 @@ bool ValidateFlightPathLocation(const PathingRequestFly& arRequest, NiPoint3& ar
 
 // src: PC_PDB_2019 0x1407a10c0
 bool PathBuilderFlight::ValidateFlightPathLocation(const PathingRequestFly& arRequest, NiPoint3& arLocation, float afRadius) {
-    float fnewHeight = real_ff7fffff;
+    float fnewHeight = -FLT_MAX;
     {
         BSTSmartPointer<BSPathingCell> spCell(arRequest.Start.GetCell());
         BSTSmartPointer<BSPathingSpace> spQuery;

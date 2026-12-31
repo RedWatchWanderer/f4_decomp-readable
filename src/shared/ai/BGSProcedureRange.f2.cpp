@@ -116,7 +116,6 @@ public:
   float GetDeltaTime() const { return package->fSeconds; }
 };
 
-extern const float real_3f800000;
 
 class BGSProcedureBase {
 public:
@@ -147,7 +146,7 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
         NiPoint3 offsetP;
         float foffsetT;
         BSPathingSolution_FindClosestPointOnPath(pState->pSolution, startP, 0.0f, foffsetT, offsetP);
-        fdist = (real_3f800000 - foffsetT / (float)(pState->pSolution->uiPointCount - 1)) * fpathLength;
+        fdist = (1.0f - foffsetT / (float)(pState->pSolution->uiPointCount - 1)) * fpathLength;
       } else {
         fdist = sqrtf(afdistToIdealLocSqr);
       }
@@ -164,7 +163,6 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
 }   // namespace ns_BGSProcedureRange_UpdateSpeed
 
 // @f4 0x140018920  shared/ai/BGSProcedureRange.cpp:1907
-extern float real_3c23d70a;
 
 struct Element {
     uint32_t f0;
@@ -213,7 +211,7 @@ bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
         return false;
 
     uint16_t wanted = q->key;
-    float limit = real_3c23d70a;
+    float limit = 0.01f;
     float* f = &begin->y;
     do {
         KeyView* kv = reinterpret_cast<KeyView*>(f);
@@ -883,8 +881,6 @@ void MovementParameters::Read(MovementParameterStream& stream)
 
 // @f4 0x1400269b0  gamebryo/corelibs/nimain/NiPoint3.h:515
 namespace ns_NiPoint3_Unitize {
-extern const float real_358637bd;
-extern const float real_3f800000;
 
 class NiPoint3
 {
@@ -900,8 +896,8 @@ public:
 void NiPoint3::Unitize()
 {
     float length = sqrtf(x * x + y * y + z * z);
-    if (length > real_358637bd) {
-        float inverse = real_3f800000 / length;
+    if (length > 0.000001f) {
+        float inverse = 1.0f / length;
         x *= inverse;
         y *= inverse;
         z *= inverse;

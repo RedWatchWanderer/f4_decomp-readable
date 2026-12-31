@@ -4571,7 +4571,6 @@ bool Scaleform_Render_MeshProvider_HitTestShape()
 
 // @f4 0x1421d8240  Scaleform/render/Render_ShapeMeshProvider.cpp:1843
 namespace ns_Scaleform_Render_ShapeMeshProvider_HitTestShape_Scale9GridInfo {
-extern float real_3f800000;
 extern uint64_t Scaleform_Render_TransformerWrapper_vftable_Matrix2x4;
 extern uint64_t Scaleform_Render_TransformerWrapper_vftable_Scale9GridInfo;
 extern uint64_t Scaleform_Render_TransformerBase_vftable;
@@ -4654,7 +4653,7 @@ bool ShapeMeshProvider::HitTestShape(void* m, float x, float y,
     uint32_t position = self->shapeData->readPos(m);
 
     MorphHolder holder;
-    holder.tolerance = real_3f800000;
+    holder.tolerance = 1.0f;
     MorphInterpolator* transformer =
         reinterpret_cast<MorphInterpolator*>(holder.transformerStorage);
 

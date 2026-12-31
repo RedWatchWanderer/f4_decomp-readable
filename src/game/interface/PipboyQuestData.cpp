@@ -3492,12 +3492,11 @@ void init_PipboyQuestData_TypeKeySC()
 // @f4 0x142a923c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyQuestData {
 extern float DEG_1_PipboyQuestData;
-extern float real_41700000;
 extern float DEG_15_PipboyQuestData;
 
 void init_DEG_15_PipboyQuestData()
 {
-	DEG_15_PipboyQuestData = real_41700000 * DEG_1_PipboyQuestData;
+	DEG_15_PipboyQuestData = 15.0f * DEG_1_PipboyQuestData;
 }
 }   // namespace ns_init_DEG_15_PipboyQuestData
 

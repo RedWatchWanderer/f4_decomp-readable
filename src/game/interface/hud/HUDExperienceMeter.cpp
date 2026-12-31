@@ -1871,12 +1871,11 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 // @f4 0x142a79de0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDExperienceMeter {
 extern float DEG_1_HUDExperienceMeter;
-extern float real_41700000;
 extern float DEG_15_HUDExperienceMeter;
 
 void init_DEG_15_HUDExperienceMeter()
 {
-	DEG_15_HUDExperienceMeter = real_41700000 * DEG_1_HUDExperienceMeter;
+	DEG_15_HUDExperienceMeter = 15.0f * DEG_1_HUDExperienceMeter;
 }
 }   // namespace ns_init_DEG_15_HUDExperienceMeter
 

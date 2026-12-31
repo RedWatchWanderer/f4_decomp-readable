@@ -30,8 +30,6 @@
 
 extern float fBS2HkScaleSC_TESObjectREFR;
 extern float fDefaultWaterfallCurrentVelocity_uValue_str;
-extern float real_3f800000;
-extern float real_3f000000;
 
 class bhkWorld;
 class bhkNPCollisionObject;
@@ -559,7 +557,7 @@ void TESObjectREFR::InitHavokForWaterfall()
     NiPoint3 angular3 = NiPoint3::ZERO;
     GetExtraList()->GetWaterCurrentZoneAngularVelocity(angular3);
     SetQuadXYZ(angular4, angular3.x, angular3.y, angular3.z);
-    SetQuadW(angular4, real_3f800000);
+    SetQuadW(angular4, 1.0f);
     BSCurrent::ActionArray* pActionArray = GetExtraList()->GetWaterCurrentActionArray(false, 0x400);
     if (!pActionArray || pActionArray->GetCount() != visitor.QSize())
     {
@@ -604,7 +602,7 @@ void TESObjectREFR::InitHavokForWaterfall()
                 linear4.m128_f32[2] = kLinear.z;
                 v0.m128_f32[0] = kPosition.x;
                 v0.m128_f32[1] = kPosition.y;
-                v0.m128_f32[2] = kPosition.z + real_3f000000;
+                v0.m128_f32[2] = kPosition.z + 0.5f;
                 v1.m128_f32[0] = kDirection.v.x;
                 v1.m128_f32[1] = kDirection.v.y;
                 v1.m128_f32[2] = kDirection.v.z;

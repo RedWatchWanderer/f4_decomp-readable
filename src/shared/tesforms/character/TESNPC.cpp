@@ -3826,7 +3826,6 @@ class TESNPC;
 
 
 // The value returned when the table has no entry.  src: reasoned (a constant the game keeps in its data)
-extern const float real_3f800000;
 
 // CRC-32 hashes.  src: modding community (Buffout 4 PDB)
 struct BSCRC32 {
@@ -3886,7 +3885,7 @@ public:
 // How strongly the facial bone morphs of this actor base apply, or the default.  src: modding community (Buffout 4 PDB)
 float TESNPC::GetFacialBoneMorphIntensity() const
 {
-    float result = real_3f800000;
+    float result = 1.0f;
     FacialBoneMorphIntensityEntry* entry = FacialBoneMorphIntensityMap_2.Find(this);
     if (entry) {
         result = entry->value;
@@ -6104,14 +6103,13 @@ void TESNPC::RemoveInvalidSliderValues(bool abWarn)
 // @f4 0x1405ba690  shared/tesforms/character/TESNPC.cpp:2596
 namespace ns_TESNPC_GetRaceHeight {
 // src: PC_PDB_2019 0x1405ba690
-extern "C" float real_3f800000;
 extern "C" int TESActorBase_GetSex(void* npc);
 struct TESRace { char pad[0x180]; float heights[2]; };
     struct TESNPC { char pad[0x14]; int kind; char pad2[0x102]; TESRace* race;
     float GetRaceHeight(TESRace* overrideRace);
 };
 float TESNPC::GetRaceHeight(TESRace* apOverrideRace) {
-    float result = real_3f800000;
+    float result = 1.0f;
     if (kind != 7) {
         TESRace* prace = apOverrideRace ? apOverrideRace : *(TESRace* *)&((fields::TESNPC *)this)->pFormRace;
         if (prace) {

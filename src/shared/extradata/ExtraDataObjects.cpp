@@ -5444,7 +5444,6 @@ namespace ns_ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER {
 // src: pLevCreaModMult is the table of four value-type records; +8 holds the float
 extern "C" char pLevCreaModMult[];
 // src: real_3f800000 is the default float returned for out-of-range indices
-extern "C" float real_3f800000;
 
 struct Record350 {
     void* f00; // 0x00
@@ -5455,7 +5454,7 @@ struct Record350 {
 float ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER(int aeModifier) {
     Record350** table = (Record350**)pLevCreaModMult;
     if ((unsigned)aeModifier <= LCM_VERYHARD) return table[aeModifier]->f08;
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER
 
@@ -5464,7 +5463,6 @@ namespace ns_ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects {
 // src: pLevCreaModMult is the table of four value-type records; +8 holds the float
 extern "C" char pLevCreaModMult[];
 // src: real_3f800000 is the default float returned for out-of-range indices
-extern "C" float real_3f800000;
 
 struct Record380 {
     void* f00; // 0x00
@@ -5483,7 +5481,7 @@ float ExtraLevCreaModifier::GetMultiplier() {
     int idx = eModifier;
     Record380** table = (Record380**)pLevCreaModMult;
     if ((unsigned)idx <= 3) return table[idx]->f08;
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects
 
@@ -6691,7 +6689,6 @@ void ExtraCreatureAwakeSound::ExtraCreatureAwakeSound_LoadGame(BGSLoadFormBuffer
 }   // namespace ns_ExtraCreatureAwakeSound_LoadGame
 
 // @f4 0x1400bd260  shared/extradata/ExtraDataObjects.cpp:3075
-extern "C" float real_3a83126f;
 
 // src: reasoned name from the float tolerance and value comparison.
 bool DifferInFloatOrValue(const void* left, const void* arCompare)
@@ -6702,8 +6699,8 @@ bool DifferInFloatOrValue(const void* left, const void* arCompare)
     const float leftValue = *reinterpret_cast<const float*>(lhs + 0x24);
 
     const bool withinTolerance = leftValue > rightValue
-        ? !(leftValue - rightValue >= real_3a83126f)
-        : !(rightValue - leftValue >= real_3a83126f);
+        ? !(leftValue - rightValue >= 0.001f)
+        : !(rightValue - leftValue >= 0.001f);
 
     if (withinTolerance &&
         *reinterpret_cast<const uint32_t*>(lhs + 0x28) ==
@@ -11026,9 +11023,7 @@ namespace ns_ExtraAttachedArrows3D_DataItem_IsExpired {
 // src: timed latch — reports whether an accumulated interval has reached its limit.
 extern "C" __declspec(dllimport) unsigned __int64 GetTickCount64(void);
 
-extern float real_5f800000;
 extern float fAttachedArrowAgeMax_uValue_str;
-extern float real_447a0000;
 
 struct DataItem {
     void* unk00;
@@ -11041,8 +11036,8 @@ bool DataItem::IsExpired()
     __int64 delta = (__int64)(GetTickCount64() - lastTick);
     float elapsed = (float)delta;
     if (delta < 0)
-        elapsed += real_5f800000;
-    return elapsed >= real_447a0000 * fAttachedArrowAgeMax_uValue_str;
+        elapsed += 1.8446744e19f;
+    return elapsed >= 1000.0f * fAttachedArrowAgeMax_uValue_str;
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_IsExpired
 

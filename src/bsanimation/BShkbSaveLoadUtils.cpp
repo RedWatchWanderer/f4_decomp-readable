@@ -922,7 +922,6 @@ void (*const ApplyLoadedGamebryoSequenceGenertorData_hkbContext_BSFixedString_re
 
 // @f4 0x1417301f0  bsanimation/BShkbSaveLoadUtils.cpp:1311
 namespace ns_ApplyLoadedLayerGeneratorData {
-extern "C" const float real_3f800000;             // 1.0f // src: PDB 1.10.155
 extern "C" int FindAppropriateLayerIndex(void* layers, int index, const void* name); // FindAppropriateLayerIndex // src: PDB 1.10.155
 
 struct SavedLayerGeneratorData
@@ -1004,7 +1003,7 @@ void ApplyLoadedLayerGeneratorData(const hkbContext* arContext, hkbLayerGenerato
     unsigned int ui = 0;
     if (ui < arLayerGeneratorData->m_numberOfLayers)
     {
-        const float one = real_3f800000;
+        const float one = 1.0f;
         do
         {
             const SavedLayerData* rlayerData =

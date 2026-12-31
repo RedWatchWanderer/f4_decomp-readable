@@ -1568,7 +1568,6 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
 namespace ns_TESObjectLAND_FreeLowUseTextures {
 // src: PC_PDB_2019 0x14039ed80
 // Reciprocal of 255, used to normalise an 8-bit usage sample.
-extern float real_3b808081;
 
 class TESObjectLAND {
 public:
@@ -1590,7 +1589,7 @@ bool TESObjectLAND::FreeLowUseTextures(unsigned char acBlock, float afMinUsage)
 {
     bool bfreed = false;
     if (acBlock < 4) {
-        const float inv255 = real_3b808081;
+        const float inv255 = 0.003921569f;
         uint16_t sampleCount = 289;
         for (uint16_t itex = 0; itex < 12; ++itex) {
             float totalUsage = 0.0f;
@@ -2379,7 +2378,6 @@ private:
 };
 
 extern "C" const float fTILESIZEREC;
-extern "C" const float real_43000000;
 
 // src: PC_PDB_2019 0x1403a37e0
 bool TESObjectLAND::GetLandHeight(const COORD_DATA& cdata, float& height)
@@ -2398,8 +2396,8 @@ bool TESObjectLAND::GetLandHeight(const COORD_DATA& cdata, float& height)
         else
             height = adjacentSlope * cdata.y + edgeStart + oppositeSlope * cdata.x;
     } else if (cdata.secondTriangle) {
-        const float x = real_43000000 - cdata.x;
-        const float y = real_43000000 - cdata.y;
+        const float x = 128.0f - cdata.x;
+        const float y = 128.0f - cdata.y;
         const float xSlope = (corner - edgeEnd) * fTILESIZEREC;
         const float ySlope = (corner - edgeStart) * fTILESIZEREC;
         height = corner - (x * xSlope + y * ySlope);
@@ -2414,7 +2412,6 @@ bool TESObjectLAND::GetLandHeight(const COORD_DATA& cdata, float& height)
 
 // @f4 0x1403a3930  shared/tesforms/world/TESLand.cpp:5142
 namespace ns_TESObjectLAND_GetLandHeight_NiPoint3 {
-extern float real_c5000000;
 
 
 class TESFileArray;
@@ -2468,7 +2465,7 @@ bool TESObjectLAND::GetLandHeight(void* coord, float* height)
 {
     COORD_DATA cdata;
     if (!TESObjectLAND_GetCoordData(this, &cdata, coord, 0)) {
-        float value = real_c5000000;
+        float value = -2048.0f;
         TESObjectCELL* target = this->target;
         if (target && !(target->flags & 1)) {
             void* detail = target->pWorldSpace;
@@ -2503,7 +2500,6 @@ bool TESObjectLAND_GetLandHeight_int(void* a, void* iblock, void* vertidx, float
 
 // @f4 0x1403a39f0  shared/tesforms/world/TESLand.cpp:5215
 namespace ns_TESObjectLAND_GetMinBlockHeight {
-extern "C" float real_7f7fffff;
 extern "C" float real_c5000000;
 extern "C" float TESWorldSpace_GetDefaultLandHeight(void* worldSpace);
 
@@ -2537,8 +2533,8 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 {
     __int64 block = iblock;
     if ((int)block > 15)
-        return real_7f7fffff;
-    float minheight = real_7f7fffff;
+        return FLT_MAX;
+    float minheight = FLT_MAX;
     for (int i = 0; i < 0x121; ++i)
     {
         float height;
@@ -3021,7 +3017,6 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
 namespace ns_TESObjectLAND_GetWorldOffsetForBlock {
 extern "C" int TESObjectCELL_GetDataX(void* self);
 extern "C" int TESObjectCELL_GetDataY(void* self);
-extern "C" float real_45000000;
 
 class TESObjectCELL;
 struct TESObjectLAND {
@@ -3045,7 +3040,7 @@ extern "C" float* TESObjectLAND_GetWorldOffsetForBlock(TESObjectLAND* self, floa
             x = 0;
         }
     }
-    out[0] = static_cast<float>(x << 12) + real_45000000;
+    out[0] = static_cast<float>(x << 12) + 2048.0f;
 
     void* p2 = self->pLoadedData;
     int y;
@@ -3059,7 +3054,7 @@ extern "C" float* TESObjectLAND_GetWorldOffsetForBlock(TESObjectLAND* self, floa
             y = 0;
         }
     }
-    out[1] = static_cast<float>(y << 12) + real_45000000;
+    out[1] = static_cast<float>(y << 12) + 2048.0f;
 
     void* p3 = self->pLoadedData;
     float z;
@@ -3200,7 +3195,7 @@ extern void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(ShapeArray*,
 extern int TESObjectCELL_GetHideLand_uint(const TESObjectCELL*, unsigned);
 namespace HeightField { unsigned QHighResEdgeSize(); }
 extern float fLandFriction_uValue_str;
-extern const float real_45000000, real_3f800000;
+extern const float real_45000000;
 extern NiPoint2 width_TESLand;
 extern unsigned S19_TESLand;
 class TESObjectLAND : public TESForm, public TESChildCell {
@@ -3246,9 +3241,9 @@ void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apSh
     cdata.CollisionFilter.uiFilter = 0x10011;
     cdata.fOffset = pLoadedData->fBaseHeight;
     unsigned uiblockSize = (Data.iFlags & 0x20) ? HeightField::QHighResEdgeSize() : 17;
-    float scale = real_45000000 / float(uiblockSize - 1);
+    float scale = 2048.0f / float(uiblockSize - 1);
     cdata.Scale.x = scale;
-    cdata.Scale.y = real_3f800000;
+    cdata.Scale.y = 1.0f;
     cdata.Scale.z = scale;
     cdata.iBlockSize = uiblockSize;
     int ix, iy;
@@ -3292,7 +3287,6 @@ uint32_t TESObjectLAND::TESObjectLAND_IsLandMarkedHiRes() const
 
 // @f4 0x1403a6e40  shared/tesforms/world/TESLand.cpp:798
 namespace ns_TESObjectLAND_GetVertex {
-extern float real_c5000000;
 extern float lambda_1472f570_operator_call_helper[];
 
 extern "C" float TESWorldSpace_GetDefaultLandHeight(void* p);
@@ -3328,7 +3322,7 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
     if (!loadedData)
     {
         TESObjectCELL* cell = parentCell;
-        float height = real_c5000000;
+        float height = -2048.0f;
         if (cell && !(cell->flags40 & 1) && cell->pWorldSpace)
             height = TESWorldSpace_GetDefaultLandHeight(cell->pWorldSpace);
         vert.z = height;

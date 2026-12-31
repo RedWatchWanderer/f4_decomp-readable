@@ -864,7 +864,6 @@ namespace ns_BGSCompoundSoundDef_lambda_517a2518_operator_call {
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern const unsigned char str_empty[];
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
-extern const float real_3f800000;
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 
@@ -989,7 +988,7 @@ __int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor
                 if (attenuation != 0)
                     volume = attenuation->GetVolumeFromDistance(*descriptor->volume);
                 else
-                    volume = real_3f800000;
+                    volume = 1.0f;
                 if (volume > *descriptor->currentVolume) {
                     *descriptor->currentVolume = volume;
                     *descriptor->enabled = 1;

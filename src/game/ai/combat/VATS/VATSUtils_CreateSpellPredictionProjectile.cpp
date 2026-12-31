@@ -325,7 +325,6 @@ public:
 };
 
 extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer_2, the player
-extern const float real_3f333333;        // share of the bound height above the position used for the origin
 
 namespace VATSUtils {
     void CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeType, ProjectileLaunchData& arData, NiPointer<Projectile>& aspProjectile);   // src: reasoned parameter names
@@ -361,7 +360,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
                     data.kOrigin = pMagicNode->m_kWorld.m_Translate;
                 } else {
                     data.kOrigin = pPlayer->data.Location;
-                    data.kOrigin.z += (pPlayer->GetBoundMax().z - pPlayer->GetBoundMin().z) * real_3f333333;
+                    data.kOrigin.z += (pPlayer->GetBoundMax().z - pPlayer->GetBoundMin().z) * 0.7f;
                 }
 
                 TESRace* pRace = pPlayer->pRace;

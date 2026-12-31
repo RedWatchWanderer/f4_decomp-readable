@@ -2697,12 +2697,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedTh
 // @f4 0x142a71ae0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorRangedThrow {
 extern float DEG_1_CombatBehaviorRangedThrow;
-extern float real_41700000;
 extern float DEG_15_CombatBehaviorRangedThrow;
 
 void init_DEG_15_CombatBehaviorRangedThrow()
 {
-	DEG_15_CombatBehaviorRangedThrow = real_41700000 * DEG_1_CombatBehaviorRangedThrow;
+	DEG_15_CombatBehaviorRangedThrow = 15.0f * DEG_1_CombatBehaviorRangedThrow;
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorRangedThrow
 

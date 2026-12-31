@@ -158,8 +158,6 @@ private:
     enum { kWaitDuration, kStopMoving };
 };
 
-extern "C" const float real_41200000;
-extern "C" const float real_3f800000;
 
 // src: PC_PDB_2019 0x140714000
 void BGSProcedureWait::Process(BGSProcessContext& arContext) const
@@ -172,12 +170,12 @@ void BGSProcedureWait::Process(BGSProcessContext& arContext) const
         if (state.remainingTime < 0.0f) {
             const BGSPackageDataFloat* duration =
                 GetParam<BGSPackageDataFloat>(arContext.params.packageData, kWaitDuration);
-            state.remainingTime = duration ? duration->GetValue() : real_41200000;
+            state.remainingTime = duration ? duration->GetValue() : 10.0f;
         }
 
         const BGSPackageDataBool* stop = GetParam<BGSPackageDataBool>(arContext.params.packageData, kStopMoving);
         if (stop && stop->GetValue() && ractor.GetMoving())
-            ractor.StopMoving(real_3f800000);
+            ractor.StopMoving(1.0f);
 
         if (state.remainingTime > 0.0f) {
             state.remainingTime -= deltaTime;

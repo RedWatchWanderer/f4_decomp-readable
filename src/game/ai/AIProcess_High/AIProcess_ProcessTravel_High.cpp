@@ -1002,7 +1002,6 @@ extern float fIdleMarkerAngleTolerance_uValue_str;                              
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;                              // distance a followed actor moves before a new path is built
 
 // Package locations keep this radius when none was given.
-extern const float real_bf800000;                        // -1
 
 template <class THandle> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
@@ -1682,7 +1681,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
             else
                 hGenericLocation = BSUntypedPointerHandle_21_5_hNull;
 
-            const float fUnspecifiedRadius = real_bf800000;
+            const float fUnspecifiedRadius = -1.0f;
             bool bAtLocation = pPackage->IsActorAtLocation(apActor, false, fUnspecifiedRadius, false);
 
             ObjectRefPtr spcurrentFurniture(pMiddleHigh->hCurrentFurniture);

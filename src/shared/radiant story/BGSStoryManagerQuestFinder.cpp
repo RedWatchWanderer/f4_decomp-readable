@@ -1560,12 +1560,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_BSTSetKeyValuePolicy(HashT
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESQuest_BSTSetKeyValuePolicy
 
 // @f4 0x1407f4530  shared/radiant story/BGSStoryManagerQuestNode.h:41
-extern float real_3d2aaaab;
 float BGSStoryManagerQuestNode_GetQuestHoursUntilReset();
 
 float BGSStoryManagerQuestNode_GetQuestDaysUntilReset()
 {
-    return BGSStoryManagerQuestNode_GetQuestHoursUntilReset() * real_3d2aaaab;
+    return BGSStoryManagerQuestNode_GetQuestHoursUntilReset() * 0.041666668f;
 }
 
 // @f4 0x1407f4550  bscore/BSTScatterTable.h:1634

@@ -286,13 +286,12 @@ void NiPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKe
 
 // @f4 0x142af1340  gamebryo/corelibs/nianimation/NiPosKey.cpp:25
 extern int32_t NiPosKey_ms_iSampleSize;
-extern float real_3f800000;
 extern float NiPosKey_ms_fSampleDelta;
 
 // Stores the constant at 0x142c48d60 divided by the count at 0x14384ab00.
 void init_NiPosKey_ms_fSampleDelta()
 {
-    NiPosKey_ms_fSampleDelta = real_3f800000 / static_cast<float>(NiPosKey_ms_iSampleSize);
+    NiPosKey_ms_fSampleDelta = 1.0f / static_cast<float>(NiPosKey_ms_iSampleSize);
 }
 
 // @f4 0x142af1360  gamebryo/corelibs/nianimation/NiPosKey.cpp:26

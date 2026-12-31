@@ -107,14 +107,12 @@ bool BSPSysInheritVelocityModifier::Update(float afTime, NiPSysData*, NiPoint3*,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x142af2490  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier;
 
 void init_ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -123,16 +121,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier()
 }
 
 // @f4 0x142af24b0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_BSPSysInheritVelocityModifier;
 
 void init_ISQRT_FACTOR_BSPSysInheritVelocityModifier()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

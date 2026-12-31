@@ -7,7 +7,6 @@
 
 // @f4 0x14250c970  bspathfinding/BSNavmeshGrid.cpp:258
 namespace ns_BSNavmeshGrid_SetBoundingExtents {
-extern const float real_3f800000;
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw(); // Q14:
 extern void BSTArrayBase_ctor(BSTArrayBase* array) throw(); // Q14:
 
@@ -71,7 +70,7 @@ void BSNavmeshGrid::SetBoundingExtents(const NiPoint3& aMin, const NiPoint3& aMa
         }
     }
 
-    float scaleValue = real_3f800000 / (float)iGridSize;
+    float scaleValue = 1.0f / (float)iGridSize;
     uint64_t cellCount = iGridSize * iGridSize;
     float columnProduct = _mm_cvtss_f32(extentX) * scaleValue;
     float rowProduct = _mm_cvtss_f32(extentY) * scaleValue;

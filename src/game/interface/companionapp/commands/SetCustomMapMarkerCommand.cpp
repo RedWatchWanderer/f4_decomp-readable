@@ -330,12 +330,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerComm
 // @f4 0x142a76750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SetCustomMapMarkerCommand {
 extern float DEG_1_SetCustomMapMarkerCommand;
-extern float real_41700000;
 extern float DEG_15_SetCustomMapMarkerCommand;
 
 void init_DEG_15_SetCustomMapMarkerCommand()
 {
-	DEG_15_SetCustomMapMarkerCommand = real_41700000 * DEG_1_SetCustomMapMarkerCommand;
+	DEG_15_SetCustomMapMarkerCommand = 15.0f * DEG_1_SetCustomMapMarkerCommand;
 }
 }   // namespace ns_init_DEG_15_SetCustomMapMarkerCommand
 

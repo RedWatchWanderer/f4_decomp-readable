@@ -97,7 +97,6 @@ float BSGameSound::CalcEffectiveDistance(const NiPoint3& arActualPosition, NiPoi
 
 // @f4 0x141aef040  bsaudio/BSGameSound.cpp:227
 namespace ns_BSGameSound_Set2DAttenuation {
-extern const float real_3727c5ac;
 
 class BSGameSound
 {
@@ -125,7 +124,7 @@ void BSGameSound::Set2DAttenuation()
     float limit = 1.0f;
     if (volume <= limit)
     {
-        limit = real_3727c5ac;
+        limit = 0.00001f;
         if (volume >= limit)
             limit = volume;
     }
@@ -135,17 +134,15 @@ void BSGameSound::Set2DAttenuation()
 }   // namespace ns_BSGameSound_Set2DAttenuation
 
 // @f4 0x141aef530  bsaudio/BSGameSound.cpp:282
-extern const float real_3f800000;
-extern const float real_3727c5ac;
 
 
 // src: PC_PDB_2019 0x141aef530
 void BSGameSound::SetVolume(float afNewVolume)
 {
-    float volume = real_3f800000;
+    float volume = 1.0f;
     if (afNewVolume <= volume)
     {
-        volume = real_3727c5ac;
+        volume = 0.00001f;
         if (afNewVolume >= volume)
             volume = afNewVolume;
     }

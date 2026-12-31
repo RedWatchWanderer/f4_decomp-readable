@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142365b10  Scaleform/render/Render_Color.cpp:48
-extern double real_3fe0000000000000;
 
 uint8_t * Scaleform_Render_Color_Blend(uint8_t *argument1,uint8_t *argument2,uint8_t *argument3,float argument4)
 
@@ -12,13 +11,13 @@ uint8_t * Scaleform_Render_Color_Blend(uint8_t *argument1,uint8_t *argument2,uin
 
   double value1;
 
-  value1 = real_3fe0000000000000;
+  value1 = 0.5;
 
   argument1[2] = (char)(int64_t)
 
                      ((double)(((float)argument3[2] - (float)argument2[2]) * argument4 + (float)argument2[2]
 
-                              ) + real_3fe0000000000000);
+                              ) + 0.5);
 
   argument1[1] = (char)(int64_t)
 

@@ -129,7 +129,6 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 extern void TESObjectREFR_Events_SendSellEvent(const NiPointer<TESObjectREFR> &apSellerActor, unsigned auiBuyerContainerID,
                           unsigned short ausUniqueID);
 extern int TESValueForm_GetFormValue(const TESForm *apForm, const TBO_InstanceData *apData);
-extern const float real_43000000;
 
 struct ObjectstoAcquire {
   ObjectHandle handle;
@@ -199,7 +198,7 @@ void ProcessBuyObject_MiddleHigh(AIProcess *self, Actor *apActor) {
         dx -= apActor->data.Location.x;
         dy -= apActor->data.Location.y;
         dz -= apActor->data.Location.z;
-        if (sqrtf(dx * dx + dy * dy + dz * dz) <= real_43000000)
+        if (sqrtf(dx * dx + dy * dy + dz * dz) <= 128.0f)
           atTarget = true;
       } else if (self->CurrentPackage.pPackage->IsAtTarget(apActor, false))
         atTarget = true;

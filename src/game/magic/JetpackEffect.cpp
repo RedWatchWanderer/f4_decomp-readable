@@ -703,12 +703,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect()
 
 // @f4 0x142a965d0  bscore/bscoremath.h:47
 extern float DEG_1_JetpackEffect;
-extern float real_41700000;
 extern float DEG_15_JetpackEffect;
 
 void init_DEG_15_JetpackEffect()
 {
-	DEG_15_JetpackEffect = real_41700000 * DEG_1_JetpackEffect;
+	DEG_15_JetpackEffect = 15.0f * DEG_1_JetpackEffect;
 }
 
 // @f4 0x142a965f0  bscore/bscoremath.h:44

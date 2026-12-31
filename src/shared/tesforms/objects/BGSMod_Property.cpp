@@ -45,8 +45,6 @@ namespace ns_BGSMod_Property_Mod_StepValue_int {
 // Shared/TESForms/Objects/BGSMod_Property.cpp
 
 // -0.01f and 0.01f: the step is in hundredths per rank
-extern const float real_bc23d70a;
-extern const float real_3c23d70a;
 
 namespace BGSMod
 {
@@ -74,8 +72,8 @@ namespace BGSMod
             int StepValue(int aiValue, int aiBaseValue, unsigned char acRank) const;
 
             static int RankSteps(unsigned char acRank) { return acRank ? acRank - 1 : 0; }
-            int GetSteppedInt(unsigned char acRank) const { return Data.iValue - (int)(sStep * real_bc23d70a * RankSteps(acRank)); }
-            float GetSteppedFloat(unsigned char acRank) const { return Data.fValue + sStep * real_3c23d70a * RankSteps(acRank); }
+            int GetSteppedInt(unsigned char acRank) const { return Data.iValue - (int)(sStep * -0.01f * RankSteps(acRank)); }
+            float GetSteppedFloat(unsigned char acRank) const { return Data.fValue + sStep * 0.01f * RankSteps(acRank); }
 
             DATATYPE Data;               // 00
             unsigned int uiTarget : 11;  // 08

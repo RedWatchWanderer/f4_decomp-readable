@@ -496,8 +496,6 @@ hkVector4f lineMinimize(const float* vertexArray, int numVertices, int striding,
 
 // @f4 0x1416a1090  Havok/common/internal/convexhull/hkGeometryUtility.cpp:928
 namespace ns_doSteepestDescent {
-extern const hkReal real_38d1b717;
-extern const hkReal real_3a83126f;
 
 hkSimdReal getVolumeFromAxes(const void* vertexArray, int numVertices, int striding, const hkMatrix3& axes);
 void getVolumeGradient(const void* vertexArray, int numVertices, int striding, const hkMatrix3& axes,
@@ -513,9 +511,9 @@ hkSimdReal doSteepestDescent(const void* vertexArray, int numVertices, int strid
 {
     hkSimdReal stepSize;
     hkSimdReal FDstep;
-    const hkReal finiteDifferenceStep = real_38d1b717;
+    const hkReal finiteDifferenceStep = 0.0001f;
     FDstep.setFromFloat(finiteDifferenceStep);
-    const hkReal initialStep = real_3a83126f;
+    const hkReal initialStep = 0.001f;
     stepSize.setFromFloat(initialStep);
     hkSimdReal volume = getVolumeFromAxes(vertexArray, numVertices, striding, axesIn);
     axesOut = axesIn;

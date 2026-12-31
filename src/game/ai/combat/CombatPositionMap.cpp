@@ -731,14 +731,13 @@ void CombatPositionMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 class Actor;
 
-extern float real_3f000000;  // the scale
 
 float Actor_GetWidth(void* object);  // the measured value
 
 // src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
 float CombatPositionMap::CalculateLOFRadius(Actor* apActor) const
 {
-    return Actor_GetWidth(apActor) * real_3f000000;
+    return Actor_GetWidth(apActor) * 0.5f;
 }
 
 
@@ -2990,24 +2989,22 @@ void init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatPositionMap()
 // @f4 0x142a728a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatPositionMap {
 extern float DEG_1_CombatPositionMap;
-extern float real_41700000;
 extern float DEG_15_CombatPositionMap;
 
 void init_DEG_15_CombatPositionMap()
 {
-	DEG_15_CombatPositionMap = real_41700000 * DEG_1_CombatPositionMap;
+	DEG_15_CombatPositionMap = 15.0f * DEG_1_CombatPositionMap;
 }
 }   // namespace ns_init_DEG_15_CombatPositionMap
 
 // @f4 0x142a728c0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatPositionMap {
 extern float DEG_1_CombatPositionMap;
-extern float real_43340000;
 extern float DEG_180_CombatPositionMap;
 
 void init_DEG_180_CombatPositionMap()
 {
-	DEG_180_CombatPositionMap = real_43340000 * DEG_1_CombatPositionMap;
+	DEG_180_CombatPositionMap = 180.0f * DEG_1_CombatPositionMap;
 }
 }   // namespace ns_init_DEG_180_CombatPositionMap
 
@@ -3025,24 +3022,22 @@ void init_DEG_1_CombatPositionMap()
 // @f4 0x142a72900  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatPositionMap {
 extern float DEG_1_CombatPositionMap;
-extern float real_43b40000;
 extern float DEG_360_CombatPositionMap;
 
 void init_DEG_360_CombatPositionMap()
 {
-	DEG_360_CombatPositionMap = real_43b40000 * DEG_1_CombatPositionMap;
+	DEG_360_CombatPositionMap = 360.0f * DEG_1_CombatPositionMap;
 }
 }   // namespace ns_init_DEG_360_CombatPositionMap
 
 // @f4 0x142a72920  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_CombatPositionMap {
 extern float DEG_1_CombatPositionMap;
-extern float real_42b40000;
 extern float DEG_90_CombatPositionMap;
 
 void init_DEG_90_CombatPositionMap()
 {
-	DEG_90_CombatPositionMap = real_42b40000 * DEG_1_CombatPositionMap;
+	DEG_90_CombatPositionMap = 90.0f * DEG_1_CombatPositionMap;
 }
 }   // namespace ns_init_DEG_90_CombatPositionMap
 

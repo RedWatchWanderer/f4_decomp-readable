@@ -9,7 +9,6 @@ namespace ns_LipSynchUtility_UpdateOldModifier {
 
 struct ModifierTranslation { float values[54]; };
 extern ModifierTranslation pOldModifierTranslationTable[2][17];   // pOldModifierTranslationTable
-extern const float real_3f800000;
 
 namespace LipSynchUtility {
 void UpdateOldModifier(unsigned int auiModifier, float const* apData, SEX aeSex);
@@ -24,10 +23,10 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
     float* pend = dst + 54;
     for (; dst != pend; ++dst, ++apData) {
         float v = *apData;
-        if (v < real_3f800000)
+        if (v < 1.0f)
             v = v < 0.0f ? 0.0f : v;
         else
-            v = real_3f800000;
+            v = 1.0f;
         *dst = v;
     }
 }

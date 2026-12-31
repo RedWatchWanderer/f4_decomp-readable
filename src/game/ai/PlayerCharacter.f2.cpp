@@ -428,12 +428,11 @@ extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8
 // @f4 0x140eb1cd0  game/ai/PlayerCharacter.cpp:10890
 namespace ns_PlayerCharacter_ModStealWarning {
 class PlayerCharacter;
-extern float real_bf800000;
 extern float fWarningTimer_uValue_str;
 
 void PlayerCharacter_ModStealWarning(void *object) {
   char *bytes = static_cast<char *>(object);
-  float limit = real_bf800000;
+  float limit = -1.0f;
   ++*reinterpret_cast<uint32_t *>(bytes + 0xa08);
   if (limit == *reinterpret_cast<const float *>(bytes + 0xa0c)) {
     *reinterpret_cast<float *>(bytes + 0xa0c) = fWarningTimer_uValue_str;
@@ -442,12 +441,11 @@ void PlayerCharacter_ModStealWarning(void *object) {
 }   // namespace ns_PlayerCharacter_ModStealWarning
 
 // @f4 0x140eb1d00  game/ai/PlayerCharacter.cpp:10898
-extern float real_bf800000;
 extern float fWarningTimer_uValue_str;
 
 float PlayerCharacter_ModPickPocketWarning(uint64_t self)
 {
-    const float value1 = real_bf800000;
+    const float value1 = -1.0f;
     *reinterpret_cast<uint32_t*>(self + 0xa10) = (*reinterpret_cast<const uint32_t*>(self + 0xa10) + 1);
     const float value141 = *reinterpret_cast<const float*>(self + 0xa14);
     if (value1 != value141) {
@@ -700,7 +698,6 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
 
 // @f4 0x140eb33d0  game/ai/PlayerCharacter.cpp:10701
 namespace ns_PlayerCharacter_GetTimerforAction {
-extern float real_bf800000;
 
 struct PlayerActionObject
 {
@@ -721,7 +718,7 @@ float PlayerCharacter::PlayerCharacter_GetTimerforAction(int32_t aeAction) const
 {
     float v = entries[aeAction].fTimer;
     if (v < 0.0f)
-        return real_bf800000;
+        return -1.0f;
     return v;
 }
 }   // namespace ns_PlayerCharacter_GetTimerforAction
@@ -732,7 +729,6 @@ class PlayerCharacter;
 extern uint8_t bLowHealthIModEnabled_uValue_str;
 extern float fPlayerHealthHeartbeatSlow_uValue_str;
 extern bool bshouldPlayLowHealthIMod;
-extern float real_bf800000;
 extern float fLowHealthIModTimer;
 
 bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealthPct)
@@ -742,7 +738,7 @@ bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealth
     {
         bshouldPlayLowHealthIMod = btemp;
         if (btemp)
-            fLowHealthIModTimer = real_bf800000;
+            fLowHealthIModTimer = -1.0f;
     }
     return btemp;
 }
@@ -1011,7 +1007,6 @@ void PlayerCharacter::SetVATSCriticalCharge(float afCharge)
 extern "C" {
 extern int iTerminalLockoutTime_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
-extern float real_3991c087;
 
 void BGSEntryPoint_HandleEntryPoint(int index, void* entity, float* value);
 float Calendar_GetTimeScale(void* global);
@@ -1034,7 +1029,7 @@ void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
 
     void* global = BSTSingletonSDMBase_pinstanceS_Calendar;
     uint32_t value = *input;
-    float scaled = Calendar_GetTimeScale(global) * limit * real_3991c087;
+    float scaled = Calendar_GetTimeScale(global) * limit * 0.000278f;
     float result = Calendar_GetHoursPassedExact(global) + scaled;
     BSTArray_Add_PlayerCharacter(&entity->unkdb0, &value, result);
 }
@@ -1042,7 +1037,6 @@ void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
 // @f4 0x140ebd2f0  game/ai/PlayerCharacter.cpp:12066
 // src: PC_PDB_2019 0x140ebd2f0 (declaration types; members are read and written at byte offsets)
 
-extern float real_3fc00000;
 extern float fSortActorDistanceListTimer_uValue_str;
 extern float fChaseDetectionTimerSetting_uValue_str;
 extern float fConcussionIModInterval_uValue_str;
@@ -1210,7 +1204,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
         fConcussionIModTimer = (t14 - afDelta);
         if (!((t14 - afDelta) >= 0.0f)) {
             concussion = TESImageSpaceModifier_GetConcussion();
-            ImageSpaceModifierInstanceForm_Trigger(concussion, real_3fc00000, 0);
+            ImageSpaceModifierInstanceForm_Trigger(concussion, 1.5f, 0);
             t16 = fConcussionIModInterval_uValue_str;
             fConcussionIModTimer = t16;
             v9 = t16;
@@ -2280,7 +2274,6 @@ extern "C" float fPlayerHealthHeartbeatSlow_uValue_str;
 extern "C" float fPlayerHealthHeartbeatFast_uValue_str;
 extern "C" float fLowHealthIModStrengthMax_uValue_str;
 extern "C" float fLowHealthIModStrengthMin_uValue_str;
-extern "C" float real_3f800000;
 
 void FireLowHealthIMod(float afHealthPct)
 {
@@ -2303,7 +2296,7 @@ void FireLowHealthIMod(float afHealthPct)
         guard |= 2;
         S100_PlayerCharacter = guard;
         ratio = shouldFlerp ? (fLowHealthIModStrengthMax_uValue_str - fLowHealthIModStrengthMin_uValue_str) / (fPlayerHealthHeartbeatFast_uValue_str - fPlayerHealthHeartbeatSlow_uValue_str)
-                            : real_3f800000;
+                            : 1.0f;
         flerpRatio = ratio;
     } else {
         ratio = flerpRatio;

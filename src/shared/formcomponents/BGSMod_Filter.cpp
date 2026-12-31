@@ -375,14 +375,11 @@ bool BGSMod_Filter_Compiler_2048_Push_int(F4Buffer420* self, uint32_t aiValue) {
 namespace ns_BGSMod_Filter_Compiler_2048_Push_float {
 // addr: 0x14004f480
 // src: reasoned from disassembly
-extern float real_42c80000;
-extern float real_477fff00;
-extern float real_c77fff00;
 struct Compiler { char buffer[2048]; uint32_t uiLength; };
 bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float afValue) {
-    afValue *= real_42c80000;
+    afValue *= 100.0f;
     bool bres = true;
-    if (afValue > real_477fff00 || !(afValue >= real_c77fff00)) bres = false;
+    if (afValue > 65535.0f || !(afValue >= -65535.0f)) bres = false;
     if (self->uiLength < 0x800) {
         *(int16_t*)(self->buffer + self->uiLength) = 0;
         self->uiLength += 2;

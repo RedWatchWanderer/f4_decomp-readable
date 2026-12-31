@@ -1380,12 +1380,11 @@ bool BSPathingActorAttributes_QFlag(const Record* record, unsigned int aeFlag)
 // @f4 0x142b3d640  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementAgentPathFollowerVirtual {
 extern float DEG_1_MovementAgentPathFollowerVirtual;
-extern float real_41700000;
 extern float DEG_15_MovementAgentPathFollowerVirtual;
 
 void init_DEG_15_MovementAgentPathFollowerVirtual()
 {
-	DEG_15_MovementAgentPathFollowerVirtual = real_41700000 * DEG_1_MovementAgentPathFollowerVirtual;
+	DEG_15_MovementAgentPathFollowerVirtual = 15.0f * DEG_1_MovementAgentPathFollowerVirtual;
 }
 }   // namespace ns_init_DEG_15_MovementAgentPathFollowerVirtual
 

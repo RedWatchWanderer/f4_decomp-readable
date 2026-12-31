@@ -169,7 +169,6 @@ public:
 extern ActorHandle BSUntypedPointerHandle_21_5_hNull;
 extern float fCombatCoverFlankThreatenedBonus_uValue_str;
 extern float fCombatCoverFlankInvalidAttackFailedBonus_uValue_str;
-extern float real_3f800000;
 
 float Lerp(float a, float b, float t);
 float CombatAIFormulas_CalcCoverFlankChance(Actor* attacker);
@@ -279,11 +278,11 @@ float CombatBehaviorContextCover::CalcCoverFlankChance() const
         {
             if (bAttackLocationInvalid || ucAttackFromCoverFailedCount > 0)
             {
-                fchance = Lerp(fchance, real_3f800000, fCombatCoverFlankInvalidAttackFailedBonus_uValue_str);
+                fchance = Lerp(fchance, 1.0f, fCombatCoverFlankInvalidAttackFailedBonus_uValue_str);
             }
             else if (bAttackLocationThreatened)
             {
-                fchance = Lerp(fchance, real_3f800000, fCombatCoverFlankThreatenedBonus_uValue_str);
+                fchance = Lerp(fchance, 1.0f, fCombatCoverFlankThreatenedBonus_uValue_str);
             }
         }
     }
@@ -911,7 +910,6 @@ bool Actor_IsPointInAimCone(Actor* apActor, const NiPoint3& arPoint, float afAng
 
 extern const float DEG_30_CombatBehaviorUseCover;  // DEG_30
 extern const float fCombatCoverBlindFireThreatenedBonus_uValue_str;
-extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x1411bb320
 float CombatBehaviorContextCover::CalcBlindFireChance() const
@@ -930,7 +928,7 @@ float CombatBehaviorContextCover::CalcBlindFireChance() const
         {
             fChance = CombatAIFormulas::CalcCoverBlindFireChance(spattacker.pObject);
             if (bAttackLocationThreatened)
-                fChance = CombatAIFormulas::Approach(fChance, real_3f800000, fCombatCoverBlindFireThreatenedBonus_uValue_str);
+                fChance = CombatAIFormulas::Approach(fChance, 1.0f, fCombatCoverBlindFireThreatenedBonus_uValue_str);
         }
     }
     }

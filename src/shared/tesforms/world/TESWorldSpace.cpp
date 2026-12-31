@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <intrin.h>
@@ -762,7 +763,7 @@ int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
 // @f4 0x140492370  shared/tesforms/world/TESWorldSpace.cpp:1809
 namespace ns_TESWorldSpace_AdjustCellOffsets {
 // src: PC_PDB_2019 0x140492370
-class TESFile;extern const float real_3f800000;
+class TESFile;
 struct GridOffsets{unsigned*offsets;void*field8;float minX,minY,maxX,maxY;unsigned base;};
 inline int Coordinate(float value){float integer=(float)(int)value;return(int)(value-integer>=0.f?integer:integer-1.f)>>12;}
 class TESWorldSpace{public:GridOffsets*TESWorldSpace_GetOffsetData(TESFile*);int GetIndexForCellCoord(TESFile*,int,int);void AdjustCellOffsets(TESFile*,int);};
@@ -993,7 +994,6 @@ bool TESWorldSpace::FindLandDataInFile(int aiX, int aiY, TESFile*& apOutFile, un
 
 // @f4 0x140492f70  shared/tesforms/world/TESWorldSpace.cpp:2169
 namespace ns_TESWorldSpace_IsCoordValidForFixedWorld {
-extern const float real_3f800000;   // the floor's step of one (a shared float constant)
 extern int32_t uGridsToLoad_uValue_str;       // the fixed world's size in cells (its name is not known)
 
 // src: PC_PDB_2019 (layout)
@@ -1029,7 +1029,7 @@ inline float FloorFloat(float afValue)
     float fResult = (float)(int)afValue;
     if (afValue - fResult >= 0.0f)
         return fResult;
-    return fResult - real_3f800000;
+    return fResult - 1.0f;
 }
 
 // src: PC_PDB_2019 0x140492f70
@@ -2938,7 +2938,6 @@ void TESWorldSpace_FindClosestLandingZones(void*, Arg1* arLocation, Arg2* arpClo
 }   // namespace ns_TESWorldSpace_FindClosestLandingZones
 
 // @f4 0x140495920  shared/tesforms/world/TESWorldSpace.cpp:3560
-extern const float real_7f7fffff;
 struct __declspec(align(16)) QueryPoint4 {
   float x;
   float y;
@@ -2952,7 +2951,7 @@ struct PositionQuery {
 extern void TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(void *owner, PositionQuery *query);
 // src: reasoned — resolves a result from a position and the shared query scale.
 void *QueryResultAtPosition(void *owner, const float *arLocation) {
-  PositionQuery functor = {{arLocation[0], arLocation[1], arLocation[2], real_7f7fffff},
+  PositionQuery functor = {{arLocation[0], arLocation[1], arLocation[2], FLT_MAX},
                          0};
   TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &functor);
   return functor.result;
@@ -3350,7 +3349,6 @@ namespace ns_TESWorldSpace_GetLocationForWorldCoord {
 // Looks up the entry for a world position's 4096-unit cell in a hash map keyed by packed cell coordinates,
 // falling back to TESWorldSpace_GetLocation when the cell has no entry.
 
-extern const float real_3f800000;  // 1.0f
 
 void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
@@ -3416,7 +3414,7 @@ static inline int FloorToInt(float a_value)
 {
 	float truncated = (float)(int)a_value;
 	if (!(a_value - truncated >= 0.0f))
-		truncated -= real_3f800000;
+		truncated -= 1.0f;
 	return (int)truncated;
 }
 
@@ -11328,12 +11326,11 @@ void init_CellMapLock()
 // @f4 0x1429ceaf0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESWorldSpace {
 extern float DEG_1_TESWorldSpace;
-extern float real_41700000;
 extern float DEG_15_TESWorldSpace;
 
 void init_DEG_15_TESWorldSpace()
 {
-	DEG_15_TESWorldSpace = real_41700000 * DEG_1_TESWorldSpace;
+	DEG_15_TESWorldSpace = 15.0f * DEG_1_TESWorldSpace;
 }
 }   // namespace ns_init_DEG_15_TESWorldSpace
 

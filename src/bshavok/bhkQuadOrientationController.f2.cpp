@@ -80,8 +80,6 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(
 namespace ns_bhkQuadOrientationController_CalculatePitchAndRollImpl {
 // bhkQuadOrientationController::CalculatePitchAndRollImpl  // src: PC_PDB_2019 0x141e16eb0
 
-extern "C" const float real_42200000;
-extern "C" const float real_41400000;
 
 class bhkCharacterController
 {
@@ -113,7 +111,7 @@ void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterControl
     {
         float fMult = arCharCon.fPitchMult;
         float fAngle = arCharCon.fPitchAngle;
-        float fMaxAngle = real_42200000;
+        float fMaxAngle = 40.0f;
         arCharCon.fPitchAngle = ComputeTiltUsingSupport(arCharCon, 0, 1, fAngle, fMult, fMaxAngle);
     }
     else if (!bCharConStatic)
@@ -128,7 +126,7 @@ void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterControl
     {
         float fMult = arCharCon.fPitchMult;
         float fAngle = arCharCon.fRollAngle;
-        float fMaxAngle = real_41400000;
+        float fMaxAngle = 12.0f;
         arCharCon.fRollAngle = ComputeTiltUsingSupport(arCharCon, 2, 3, fAngle, fMult, fMaxAngle);
     }
     else if (!bCharConStatic)
@@ -143,7 +141,6 @@ void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterControl
 // @f4 0x141e17080  bshavok/bhkQuadOrientationController.cpp:385
 namespace ns_bhkQuadOrientationController_AddSupportHeight {
 extern const __m128 hkVector4fComparison_maskToComparison_16_bhkQuadOrientationController;
-extern const float real_00800000;
 
 
 class bhkQuadOrientationController
@@ -165,7 +162,7 @@ void bhkQuadOrientationController::AddSupportHeight(unsigned int aiIndex, const 
     a = _mm_or_ps(a, _mm_shuffle_ps(a, a, 0x4e));
     a = _mm_or_ps(a, _mm_shuffle_ps(a, a, 0xb1));
     __m128 nv;
-    if (_mm_cvtss_f32(a) != real_00800000)
+    if (_mm_cvtss_f32(a) != 1.17549435e-38f)
         nv = _mm_add_ps(arvContactPoint.m_quad, cur);
     else
         nv = arvContactPoint.m_quad;

@@ -733,7 +733,6 @@ struct hknpCollisionResult
 
 extern const hkQuadFloat32 g_vectorfConstants_34_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
-extern const float real_3e800000;
 extern const float fHk2BSScaleSC_TelekinesisEffect;
 
 class hknpCollisionQueryCollector
@@ -1396,7 +1395,7 @@ bool TelekinesisEffect::CreateSpring()
         if (((unsigned char)(uiFlags >> 12) & 1) && pWorld)
         {
             __declspec(align(16)) hkUint8 shapeBuffer[256];
-            hknpSphereShape* pSphere = new (shapeBuffer) hknpSphereShape(g_vectorfConstants_2_m128_f32_0, real_3e800000);
+            hknpSphereShape* pSphere = new (shapeBuffer) hknpSphereShape(g_vectorfConstants_2_m128_f32_0, 0.25f);
             pSphere->setMemorySizeAndFlags(0);
             hknpClosestPointsQuery query(*pSphere, 0.0f);
             query.m_filterData.m_collisionFilterInfo = 0x6002d;

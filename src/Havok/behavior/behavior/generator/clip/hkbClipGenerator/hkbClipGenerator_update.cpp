@@ -289,8 +289,6 @@ private:
                               const hkbContext &context) throw();
 };
 
-extern const float real_3a83126f; // 1e-6f
-extern const float real_ba83126f; // -1e-6f
 // src: PC_PDB_2019 0x1418aae20
 void hkbClipGenerator::update(const hkbContext &context, float timestep) {
   // Q14: L0632
@@ -303,8 +301,8 @@ void hkbClipGenerator::update(const hkbContext &context, float timestep) {
     activate(context);
   }
   TIMER_INTERN("TthkbClipGenerator::update")
-  if (!(hkMath::fabs(m_playbackSpeed) >= real_3a83126f))
-    m_playbackSpeed = m_playbackSpeed > 0.0f ? real_3a83126f : real_ba83126f;
+  if (!(hkMath::fabs(m_playbackSpeed) >= 0.001f))
+    m_playbackSpeed = m_playbackSpeed > 0.0f ? 0.001f : -0.001f;
   m_animationControl.val()->m_localTime = m_localTime;
   if (m_atEnd && m_mode.val() != 0)
     activateInternal();

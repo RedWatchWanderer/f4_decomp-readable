@@ -32,7 +32,6 @@ struct RadioHolder
 extern int S3_PipboyRadioController;
 extern BSFixedString strRadioTuneVar;
 extern uint8_t atexit_PipboyRadioController_SetRadioStation_strRadioTuneVar;
-extern float real_3f800000;
 extern float fRadioStaticBurstFreq_uValue_str;
 extern RadioHolder* pPlayer_2;
 
@@ -69,7 +68,7 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
     if (fprevFreq != target)
     {
         float currentPos = (BGSAudio_QPipboyRadioMaxFrequency() - fprevFreq) / (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency());
-        float base = real_3f800000;
+        float base = 1.0f;
         currentPos = base - currentPos;
 
         float weight = (BGSAudio_QPipboyRadioMaxFrequency() - target) / (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency());
@@ -103,8 +102,6 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
 
 // @f4 0x140c3f4b0  game/interface/PipboyRadioController.cpp:60
 extern float fRadioStationChaseSpeed_uValue_str;
-extern float real_3f800000;
-extern float real_bf800000;
 
 namespace RadioManager
 {
@@ -128,7 +125,7 @@ void PipboyRadioController::UpdateStationChase()
         }
         else
         {
-            float scale = fChaseStation > fcurrStation ? real_3f800000 : real_bf800000;
+            float scale = fChaseStation > fcurrStation ? 1.0f : -1.0f;
             fcurrStation += scale * threshold;
         }
         SetRadioStation(fcurrStation, fChaseStation != FLT_MAX);

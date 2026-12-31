@@ -2093,7 +2093,6 @@ bool VATS::VATS_GetConditionFunctionAction(Object** aspCommand)
 
 // @f4 0x140fe3ab0  game/ai/combat/VATS.cpp:2587
 namespace ns_VATS_GetPlayerUpdateMult {
-extern float real_3f800000;
 extern float BSTimer_fGlobalTimeMultiplier;
 extern float BSTimer_fGlobalTimeMultiplierTarget;
 extern float fVATSReloadMinTimeMult_uValue_str;
@@ -2143,7 +2142,7 @@ struct VATS {
 
 // src: PC_PDB_2019 0x140fe3ab0
 float VATS::GetPlayerUpdateMult() {
-    float mult = real_3f800000;
+    float mult = 1.0f;
     if (mode40 == 1) {
         BSAutoLock<BSSpinLock> guard(lock);
         if (rCameraContext->pCamera && rCameraContext->pCamera->IsInitialized()) {
@@ -6058,7 +6057,6 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
 namespace ns_VATSUtils_ValidateStrangerLineOfSightGoalToOriginFunctor_ValidateGoalCandidate {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern const float real_3f000000;
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> hknpMaterialId;
@@ -6318,7 +6316,7 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
         if (node)
           target = node->m_world.m_Translate;
         else
-          target.z += Actor_GetCurrentHeight(actor) * real_3f000000;
+          target.z += Actor_GetCurrentHeight(actor) * 0.5f;
       }
     }
     {

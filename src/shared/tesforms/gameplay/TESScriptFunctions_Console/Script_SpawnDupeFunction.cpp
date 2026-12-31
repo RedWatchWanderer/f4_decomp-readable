@@ -232,8 +232,6 @@ public:
 
 extern "C" {
 extern Actor* pPlayer_2;            // src: reasoned, the player
-extern const float real_43800000;       // src: reasoned, spawn distance along the eye vector
-extern const float real_3f800000;       // src: reasoned, spawn scale
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;      // src: PC_PDB_2019 (ModelLoader pinstanceS)
 }
 
@@ -277,10 +275,10 @@ bool Script::SpawnDupeFunction(const SCRIPT_PARAMETER* apParameters, const char*
         NiPoint3 origin;
         NiPoint3 direction;
         static_cast<PlayerCharacter*>(pPlayer_2)->GetEyeVector(origin, direction, true);
-        origin += direction * real_43800000;
+        origin += direction * 256.0f;
 
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(
-            ScriptUtil_PlaceAtMeFunctionBase_uint(pPlayer_2, pBase, 1, origin, pPlayer_2->data.Angle, real_3f800000, false, false));
+            ScriptUtil_PlaceAtMeFunctionBase_uint(pPlayer_2, pBase, 1, origin, pPlayer_2->data.Angle, 1.0f, false, false));
         if (spplacedref.m_pObject)
         {
             unsigned int iid = spplacedref.m_pObject->iFormID;

@@ -1,6 +1,5 @@
 #include "f4_common.h"
 
-extern const float real_3f800000;
 
 class BSEffectShaderProperty {
 public:
@@ -155,7 +154,7 @@ bool BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_Update() {
         if (GetNode()) {
             FadeGeometry* pgeom = GetNode()->IsGeometry();
             if (pgeom && pgeom->target) {
-                float alpha = real_3f800000 - fAge / fLifetime;
+                float alpha = 1.0f - fAge / fLifetime;
                 float clamped = 0.0f;
                 if (alpha >= 0.0f) {
                     clamped = alpha;

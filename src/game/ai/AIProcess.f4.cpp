@@ -2625,7 +2625,6 @@ private:
 extern bool Actor_IsPathing(Actor*);
 extern PlayerCharacter* pPlayer_2;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
-extern const float real_bf800000;
 
 // src: PC_PDB_2019 0x140e2ee10
 void AIProcess::ProcessFollow_Low(Actor* apActor)
@@ -2648,7 +2647,7 @@ void AIProcess::ProcessFollow_Low(Actor* apActor)
         RefHandles::GetSmartPointer(hTarget, sptarget);
     }
     if (!sptarget || (CurrentPackage.pPackage->pPackLoc &&
-        CurrentPackage.pPackage->IsActorAtLocation(apActor, false, real_bf800000, false) &&
+        CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false) &&
         CurrentPackage.pPackage->PackData.packageType == 1))
     {
         AddToProcedureIndexRunning(apActor, 1);
@@ -3031,9 +3030,6 @@ class AIProcess {
 };
 
 extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* process);
-extern "C" const float real_41f00000;
-extern "C" const float real_3f000000;
-extern "C" const float real_41700000;
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
@@ -3110,12 +3106,12 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
         } else if (packageTarget) {
             radius = static_cast<float>(packageTarget->GetTargValue());
         } else {
-            radius = real_41f00000;
+            radius = 30.0f;
         }
     }
 
-    radius *= real_3f000000;
-    radius = radius > real_41700000 ? radius : real_41700000;
+    radius *= 0.5f;
+    radius = radius > 15.0f ? radius : 15.0f;
     if (!apActor->IsImmobile()) {
         if (target) {
             MemoryContextScope context(0x4a);

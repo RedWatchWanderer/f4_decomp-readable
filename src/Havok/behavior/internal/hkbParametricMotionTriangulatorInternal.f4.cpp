@@ -21,7 +21,6 @@ namespace hkAabbUtil { void calcAabb(const hkVector4f*,int,hkAabb&); }
 namespace hkVector2Util { hkResult convexHullIndices(const hkArrayBase<hkVector2f>&,hkArrayBase<int>&); }
 extern const hkVector4f xmm_0000000000000000bf800000bf800000, xmm_00000000000000003f8000003f800000;
 extern const hkSimdFloat32 xmm_3a83126f3a83126f3a83126f3a83126f;
-extern const double real_3eb0c6f7a0b5ed8d;
 
 // Stand-in for Havok's hkLocalArray (the shared headers have none); the SDK declares its constructor and
 // destructor HK_FORCE_INLINE.
@@ -251,7 +250,7 @@ void hkbParametricMotionTriangulator::triangulate(const hkVector4f* points,int n
     domainHE.setSub(outParamsDomain.m_max,outParamsDomain.m_min);
     domainHE.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());
     if (outParamsDomain.m_min.allEqual<3>(outParamsDomain.m_max,xmm_3a83126f3a83126f3a83126f3a83126f) ||
-        !(domainHE(0) >= real_3eb0c6f7a0b5ed8d) || !(domainHE(1) >= real_3eb0c6f7a0b5ed8d)) return;   // not (extent >= limit): a NaN extent is rejected too
+        !(domainHE(0) >= 1.0e-6) || !(domainHE(1) >= 1.0e-6)) return;   // not (extent >= limit): a NaN extent is rejected too
 
     Triangulator triangulator;
     triangulator.setDomain(outParamsDomain.m_min,outParamsDomain.m_max,0.f,false);

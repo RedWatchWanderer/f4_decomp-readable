@@ -817,7 +817,6 @@ public:
 };
 
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-extern const float real_7f7fffff;
 
 class BSPathingSpline {
 public:
@@ -828,7 +827,7 @@ public:
         c1.x = NiPoint3_ZERO; c1.y = NiPoint3_ZERO_y; c1.z = NiPoint3_ZERO_z;
         c0.x = NiPoint3_ZERO; c0.y = NiPoint3_ZERO_y; c0.z = NiPoint3_ZERO_z;
         SplineDelta.x = NiPoint3_ZERO; SplineDelta.y = NiPoint3_ZERO_y; SplineDelta.z = NiPoint3_ZERO_z;
-        fOneOverDeltaSqrXYLength = real_7f7fffff;
+        fOneOverDeltaSqrXYLength = FLT_MAX;
     }
 
     void SetKeys(const NiPoint3& arLocation1, const NiPoint3& arTangent1, const NiPoint3& arLocation2, const NiPoint3& arTangent2, bool ab3DSpace);
@@ -3464,12 +3463,11 @@ bool BSPathingStream_Trait_BSVirtualPathingNode_Write(char* arStream, char* arVa
 // @f4 0x142b38b80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPathingSolution {
 extern float DEG_1_BSPathingSolution;
-extern float real_41700000;
 extern float DEG_15_BSPathingSolution;
 
 void init_DEG_15_BSPathingSolution()
 {
-	DEG_15_BSPathingSolution = real_41700000 * DEG_1_BSPathingSolution;
+	DEG_15_BSPathingSolution = 15.0f * DEG_1_BSPathingSolution;
 }
 }   // namespace ns_init_DEG_15_BSPathingSolution
 

@@ -1182,7 +1182,6 @@ uint32_t TESDataHandler::GetCellCount()
 namespace ns_TESDataHandler_GetCellFromWorldCoord {
 struct Obj;
 
-extern float real_3f800000;
 
 void TESDataHandler_GetCellFromCellCoord(Obj* self, int a, int b, uint64_t c, uint8_t flag);
 
@@ -1191,7 +1190,7 @@ static inline int Cell(float v)
     int i = (int)v;
     float f = (float)i;
     if (!(v - f >= 0.0f))
-        f -= real_3f800000;
+        f -= 1.0f;
     return (int)f >> 12;
 }
 

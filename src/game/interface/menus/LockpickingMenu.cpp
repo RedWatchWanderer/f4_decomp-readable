@@ -718,7 +718,6 @@ void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
 
 // @f4 0x14129db60  game/interface/menus/LockpickingMenu.cpp:486
 namespace ns_LockpickingMenu_PlayAnimation {
-extern float real_3f800000;
 
 void NiControllerSequence_Activate(void* p, int a, bool b, float d, float e, long long f, bool g);
 
@@ -744,7 +743,7 @@ void LockpickingMenu::PlayAnimation(NiControllerManager* apAnimManager, NiContro
     if (!apAnim)
         return;
 
-    NiControllerSequence_Activate(apAnim, 0, true, real_3f800000, 0.0f, 0, false);
+    NiControllerSequence_Activate(apAnim, 0, true, 1.0f, 0.0f, 0, false);
 
     if (apAnimManager == pLockAnimManager)
     {
@@ -1467,13 +1466,12 @@ void BSTArray_DestructItems_LocksPicked()
 }   // namespace ns_BSTArray_DestructItems_LocksPicked
 
 // @f4 0x14129f680  bsgraphics/BSGraphicsState.h:140
-extern float real_3faaaaab;
 
 bool BSGraphics_State_GetWideScreen(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x78);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x7c);
-    const float value3 = real_3faaaaab;
+    const float value3 = 1.3333334f;
     return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value1))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2)))) > value3;
 }
 
@@ -1919,12 +1917,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 // @f4 0x142accf80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LockpickingMenu {
 extern float DEG_1_LockpickingMenu;
-extern float real_41700000;
 extern float DEG_15_LockpickingMenu;
 
 void init_DEG_15_LockpickingMenu()
 {
-	DEG_15_LockpickingMenu = real_41700000 * DEG_1_LockpickingMenu;
+	DEG_15_LockpickingMenu = 15.0f * DEG_1_LockpickingMenu;
 }
 }   // namespace ns_init_DEG_15_LockpickingMenu
 

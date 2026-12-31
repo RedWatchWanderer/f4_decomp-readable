@@ -11059,24 +11059,22 @@ void init_ChangeProcessLock()
 // @f4 0x142aa4de0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Actor {
 extern float DEG_1_Actor;
-extern float real_41700000;
 extern float DEG_15_Actor;
 
 void init_DEG_15_Actor()
 {
-	DEG_15_Actor = real_41700000 * DEG_1_Actor;
+	DEG_15_Actor = 15.0f * DEG_1_Actor;
 }
 }   // namespace ns_init_DEG_15_Actor
 
 // @f4 0x142aa4e00  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_Actor {
 extern float DEG_1_Actor;
-extern float real_43340000;
 extern float DEG_180_Actor;
 
 void init_DEG_180_Actor()
 {
-	DEG_180_Actor = real_43340000 * DEG_1_Actor;
+	DEG_180_Actor = 180.0f * DEG_1_Actor;
 }
 }   // namespace ns_init_DEG_180_Actor
 

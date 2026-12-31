@@ -740,8 +740,6 @@ namespace ns_Script_ApplyHavokImpulse {
 extern unsigned tls_index;                              // _tls_index
 extern "C" __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;  // per-thread physics world lock state
 
-extern const float real_3f800000;   // 1.0f
-extern const float real_358637bd;   // 1e-06f, the unitize tolerance
 extern const float NiPoint3_ZERO;   // NiPoint3::ZERO.x
 extern const float NiPoint3_ZERO_y;   // NiPoint3::ZERO.y
 extern const float NiPoint3_ZERO_z;   // NiPoint3::ZERO.z
@@ -856,9 +854,9 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
         {
         NiPoint3 kDirection(fx, fy, fz);
         float fLength = sqrtf(kDirection.x * kDirection.x + kDirection.y * kDirection.y + kDirection.z * kDirection.z);
-        if (fLength > real_358637bd)
+        if (fLength > 0.000001f)
         {
-            float fRecip = real_3f800000 / fLength;
+            float fRecip = 1.0f / fLength;
             kDirection.x *= fRecip;
             kDirection.y *= fRecip;
             kDirection.z *= fRecip;
@@ -1084,8 +1082,6 @@ bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompile
 // @f4 0x14050fac0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16917
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, float* value, int32_t* isAngle);
 
-extern float real_bf800000;
-extern float real_3f800000;
 extern float RAD_TO_DEG_TESScriptFunctions;
 extern float DEG_TO_RAD_TESScriptFunctions;
 
@@ -1098,10 +1094,10 @@ bool Script_CosFunction(void* apParameters, void* apCompiledParams, void* apRefO
     }
     if (barc) {
         float clamped = value;
-        if (clamped < real_bf800000) {
-            clamped = real_bf800000;
-        } else if (clamped > real_3f800000) {
-            clamped = real_3f800000;
+        if (clamped < -1.0f) {
+            clamped = -1.0f;
+        } else if (clamped > 1.0f) {
+            clamped = 1.0f;
         }
         *afReturnValue = acosf(clamped) * RAD_TO_DEG_TESScriptFunctions;
     } else {

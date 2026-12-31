@@ -7,7 +7,6 @@
 extern "C" __declspec(align(16)) const long long hkVector4dComparison_maskToComparison_hkcdPlanarGeometryPredicates[4*2];
 #include "hkPlanarPrelude.h"
 
-extern "C" const double real_c1e0000000000000;              // -2147483648.0
 extern "C" const hkSingleDouble64 hkIntVector_setConvertF32toS32_two31_2;    // (2^31, 2^31)
 extern "C" const hkSingleDouble64 g_vectordConstants_18_xy_m128d_f64_0;    // (0.5, 0.5)
 extern "C" const hkQuadUint xmm_00000001000000010000000100000001;          // (1, 1, 1, 1)
@@ -19,7 +18,7 @@ void hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(PlaneParam plane
     hkVector4d absDir; absDir.setAbs(dir);
     const int axis = absDir.getIndexOfMaxComponent<3>();
     hkSimdDouble64 scale;
-    scale.setDiv<HK_ACC_FULL,HK_DIV_IGNORE>(hkSimdDouble64::fromFloat(real_c1e0000000000000), dir.getComponent(axis));
+    scale.setDiv<HK_ACC_FULL,HK_DIV_IGNORE>(hkSimdDouble64::fromFloat(-2147483648.0), dir.getComponent(axis));
     dir.mul(scale);
     dir.m_quad.xy = _mm_add_pd(dir.m_quad.xy, g_vectordConstants_18_xy_m128d_f64_0);
     dir.m_quad.zw = _mm_add_pd(dir.m_quad.zw, g_vectordConstants_18_xy_m128d_f64_0);

@@ -1488,7 +1488,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterPointCollector()
 
 // @f4 0x142b14b70  bshavok/bhkCharacterPointCollector.cpp:22
 namespace ns_init_fCosAngleToleranceG {
-extern float real_3c0efa35;
 extern float fCosAngleToleranceG;
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
@@ -1507,7 +1506,7 @@ extern __m128i hkMath_hkSse_intOne;
 
 void init_fCosAngleToleranceG()
 {
-    float degValue = real_3c0efa35;
+    float degValue = 0.008726646f;
     __m128 deg = _mm_load_ss(&degValue);
     __m128 c0 = hkMath_hkSse_signMask;
     __m128 c1 = hkMath_hkSse_fourOverPi;

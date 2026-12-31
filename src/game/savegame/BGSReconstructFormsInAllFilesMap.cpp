@@ -305,12 +305,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSReconstructFormsInA
 // @f4 0x142a9c1e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSReconstructFormsInAllFilesMap {
 extern float DEG_1_BGSReconstructFormsInAllFilesMap;
-extern float real_41700000;
 extern float DEG_15_BGSReconstructFormsInAllFilesMap;
 
 void init_DEG_15_BGSReconstructFormsInAllFilesMap()
 {
-	DEG_15_BGSReconstructFormsInAllFilesMap = real_41700000 * DEG_1_BGSReconstructFormsInAllFilesMap;
+	DEG_15_BGSReconstructFormsInAllFilesMap = 15.0f * DEG_1_BGSReconstructFormsInAllFilesMap;
 }
 }   // namespace ns_init_DEG_15_BGSReconstructFormsInAllFilesMap
 

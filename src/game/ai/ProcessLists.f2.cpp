@@ -511,7 +511,6 @@ struct LowListIndexWrapper
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle& ahHandle, NiPointer<Actor>& apActor);
 int Actor_GetProcessLevel(Actor* apActor);
 
-extern const float real_3e99999a;       // 0.3 hours
 extern LowListIndexWrapper LowListIndex_Wrapper;
 extern float LowListIndex_Hour;             // the current game hour
 extern float LowListIndex_Delta;             // the time step of this pass
@@ -565,7 +564,7 @@ inline bool NextLowIndex(uint32_t& aiIndex)
 
 void ProcessLists::DoUpdateLowList(bool abCheckTime)
 {
-    const float fMinElapsed = real_3e99999a;
+    const float fMinElapsed = 0.3f;
 
     uint32_t index;
     while (NextLowIndex(index)) {

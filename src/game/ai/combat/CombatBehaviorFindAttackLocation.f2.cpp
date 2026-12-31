@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <math.h>
 #include "NiRefObject.h"
@@ -357,7 +358,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 extern float AITimer_fTimer;
-extern const float real_42c80000;
 extern const float CombatPath_DEFAULT_RADIUS;
 extern const float fCombatFindAttackLocationCheckLOSInitialTime_uValue_str;
 
@@ -471,7 +471,7 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
 		BGSWorldLocation holdPositionWorldLoc = pcombatArea->GetWorldLocation();
-		if (CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, holdPositionWorldLoc.kLocation) > real_42c80000)
+		if (CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, holdPositionWorldLoc.kLocation) > 100.0f)
 		{
 			float fRange = Min(pcombatController->pInventory->fMaxRange1b0, pcombatController->pInventory->fRange1dc);
 			if (!(GetSquaredDistance(holdPositionWorldLoc.kLocation, sptarget.pPointer->GetPosition()) >= fRange * fRange)
@@ -837,7 +837,7 @@ CombatAStarNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindAtt
   const float areaCost = arNode->location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   float cost = getAttackHeuristic(search);
   cost *= areaCost;
-  if (!(cost >= real_7f7fffff)) {
+  if (!(cost >= FLT_MAX)) {
     CombatAStarNode *parent = arNode->parent ? arNode->parent : arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
@@ -1696,7 +1696,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindAttackLoc
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

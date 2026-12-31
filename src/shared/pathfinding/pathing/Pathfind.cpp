@@ -1468,8 +1468,6 @@ void Pathing::Pathing_FindPotentialNavmeshesForLocation_BSTObjectArena(void* aLo
 
 // @f4 0x14076ba60  shared/pathfinding/pathing/Pathfind.cpp:1368
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer {
-extern float real_ff7fffff;
-extern float real_7f7fffff;
 
 struct BSPathingLocation
 {
@@ -1496,10 +1494,10 @@ void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer
     NiPoint3 min;
     min.x = aLocation.x - afRadius;
     min.y = aLocation.y - afRadius;
-    min.z = real_ff7fffff;
+    min.z = -FLT_MAX;
     max.x = aLocation.x + afRadius;
     max.y = aLocation.y + afRadius;
-    max.z = real_7f7fffff;
+    max.z = FLT_MAX;
     if (BSPathingLocation_ResolveNavMeshInfo(&aLocation))
         ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(aLocation.pNavMesh, &min, &max, &functor);
 }
@@ -1518,8 +1516,6 @@ struct Visitor
     void* context;
 };
 
-extern float real_ff7fffff;   // the lowest height of the box
-extern float real_7f7fffff;   // the highest height of the box
 
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
@@ -1527,8 +1523,8 @@ void ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(CellSet* cells,
 void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(const Pathing* owner, Area* aLocation, float afRadius, void* arRetNavMeshes)
 {
     Visitor functor = { arRetNavMeshes };
-    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, real_ff7fffff };
-    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, real_7f7fffff };
+    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, -FLT_MAX };
+    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, FLT_MAX };
     if (BSPathingLocation_ResolveNavMeshInfo(aLocation))
         ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(aLocation->cells, lower, upper, functor);
 }
@@ -1547,8 +1543,6 @@ struct Visitor
     void* context;
 };
 
-extern float real_ff7fffff;   // the lowest height of the box
-extern float real_7f7fffff;   // the highest height of the box
 
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
@@ -1556,8 +1550,8 @@ void ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunct
 void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(const Pathing* owner, Area* aLocation, float afRadius, void* arRetNavMeshes)
 {
     Visitor functor = { arRetNavMeshes };
-    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, real_ff7fffff };
-    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, real_7f7fffff };
+    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, -FLT_MAX };
+    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, FLT_MAX };
     if (BSPathingLocation_ResolveNavMeshInfo(aLocation))
         ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(aLocation->cells, lower, upper, functor);
 }
@@ -1576,8 +1570,6 @@ struct Visitor
     void* context;
 };
 
-extern float real_ff7fffff;   // the lowest height of the box
-extern float real_7f7fffff;   // the highest height of the box
 
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
@@ -1585,8 +1577,8 @@ void ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(CellSet*
 void Pathing_FindConnectedNavmeshesForLocation_BSScrapArray(const Pathing* owner, Area* aLocation, float afRadius, void* arRetNavMeshes)
 {
     Visitor functor = { arRetNavMeshes };
-    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, real_ff7fffff };
-    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, real_7f7fffff };
+    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, -FLT_MAX };
+    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, FLT_MAX };
     if (BSPathingLocation_ResolveNavMeshInfo(aLocation))
         ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(aLocation->cells, lower, upper, functor);
 }
@@ -4475,8 +4467,6 @@ bool GroundQuery::ForEachConnectedNavmeshWithinRadius_BSTArray(float afRadius, v
 
 // @f4 0x140770590  shared/pathfinding/pathing/Pathfind.cpp:1096
 namespace ns_ForEachConnectedNavmeshWithinRadius_BSTObjectArena {
-extern float real_ff7fffff;
-extern float real_7f7fffff;
 
 struct Obj {
     float x;
@@ -4500,9 +4490,9 @@ bool ForEachConnectedNavmeshWithinRadius_BSTObjectArena(Obj* aLocation, float af
     Box searchAABBMin;
     Box searchAABBMax;
     searchAABBMin.x = aLocation->x - afRadius;
-    searchAABBMin.z = real_ff7fffff;
+    searchAABBMin.z = -FLT_MAX;
     searchAABBMin.y = aLocation->y - afRadius;
-    searchAABBMax.z = real_7f7fffff;
+    searchAABBMax.z = FLT_MAX;
     searchAABBMax.x = aLocation->x + afRadius;
     searchAABBMax.y = aLocation->y + afRadius;
 
@@ -4598,7 +4588,6 @@ struct StackObj30
 };
 
 extern float real_7f7fffff;
-extern float real_ff7fffff;
 unsigned char ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(void*, void*, void*, void*);
 unsigned char BSPathingLocation_ResolveNavMeshInfo(float, float, float, float);
 
@@ -4609,7 +4598,7 @@ bool ForEachConnectedNavmeshWithinRadius_FetchConnectedNavmeshinfoFunctor(Object
     float value = aLocation->m0;
     float value2 = aLocation->m4;
     searchAABBMin.m0 = aLocation->m0 - afRadius;
-    searchAABBMin.m8 = real_ff7fffff;
+    searchAABBMin.m8 = -FLT_MAX;
     searchAABBMax.m8 = real_7f7fffff;
     searchAABBMin.m4 = value2 - afRadius;
     searchAABBMax.m0 = value + afRadius;

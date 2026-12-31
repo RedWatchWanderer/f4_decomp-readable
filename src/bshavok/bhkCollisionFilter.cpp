@@ -96,7 +96,6 @@ bool bhkCollisionFilter::IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) cons
 }   // namespace ns_bhkCollisionFilter_IsCollisionEnabled
 
 // @f4 0x141d88fd0  bshavok/bhkCollisionFilter.cpp:947
-extern const float real_3b808081;
 
 struct Palette
 {
@@ -109,7 +108,7 @@ struct Palette
 void Palette::bhkCollisionFilter_GetDebugColor(uint32_t aiFilter, float* arColor)
 {
     uint32_t c = colors[aiFilter & 0x7f];
-    float scale = real_3b808081;
+    float scale = 0.003921569f;
     arColor[0] = (float)(c & 0xff) * scale;
     arColor[1] = (float)((c >> 8) & 0xff) * scale;
     arColor[2] = (float)((c >> 16) & 0xff) * scale;

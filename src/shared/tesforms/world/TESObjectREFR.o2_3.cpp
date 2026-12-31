@@ -275,12 +275,11 @@ void init_BobbleheadKeyword_DO()
 // @f4 0x1429ccff0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectREFR {
 extern float DEG_1_TESObjectREFR;
-extern float real_41700000;
 extern float DEG_15_TESObjectREFR;
 
 void init_DEG_15_TESObjectREFR()
 {
-	DEG_15_TESObjectREFR = real_41700000 * DEG_1_TESObjectREFR;
+	DEG_15_TESObjectREFR = 15.0f * DEG_1_TESObjectREFR;
 }
 }   // namespace ns_init_DEG_15_TESObjectREFR
 
@@ -298,12 +297,11 @@ void init_DEG_1_TESObjectREFR()
 // @f4 0x1429cd030  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_TESObjectREFR {
 extern float DEG_1_TESObjectREFR;
-extern float real_43b40000;
 extern float DEG_360_TESObjectREFR;
 
 void init_DEG_360_TESObjectREFR()
 {
-	DEG_360_TESObjectREFR = real_43b40000 * DEG_1_TESObjectREFR;
+	DEG_360_TESObjectREFR = 360.0f * DEG_1_TESObjectREFR;
 }
 }   // namespace ns_init_DEG_360_TESObjectREFR
 

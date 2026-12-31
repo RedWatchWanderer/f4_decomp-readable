@@ -25,7 +25,6 @@ public:
 };
 
 extern "C" {
-extern const float real_3f800000;
 void NiObject_CopyMembers(void* source, void* destination, NiCloningProcess* cloning);
 hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(hknpPhysicsSystemData* data);
 hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData* destination, hknpPhysicsSystemData* source, const __m128* scale);
@@ -37,7 +36,7 @@ void bhkPhysicsSystem::CopyMembers(bhkPhysicsSystem* apDest, NiCloningProcess& a
     NiObject_CopyMembers(this, apDest, &arCloning);
 
     float fscale = arCloning.Scale.x;
-    if (fscale == real_3f800000 || this->spSystemData.val() == nullptr)
+    if (fscale == 1.0f || this->spSystemData.val() == nullptr)
     {
         apDest->spSystemData = this->spSystemData;
     }

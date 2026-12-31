@@ -974,12 +974,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager()
 // @f4 0x142a9b960  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_RadioManager {
 extern float DEG_1_RadioManager;
-extern float real_41700000;
 extern float DEG_15_RadioManager;
 
 void init_DEG_15_RadioManager()
 {
-	DEG_15_RadioManager = real_41700000 * DEG_1_RadioManager;
+	DEG_15_RadioManager = 15.0f * DEG_1_RadioManager;
 }
 }   // namespace ns_init_DEG_15_RadioManager
 

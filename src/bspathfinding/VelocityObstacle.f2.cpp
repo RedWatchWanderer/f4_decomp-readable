@@ -244,7 +244,6 @@ namespace VelocityObstacle
 
 // The least squared length of a vector worth testing against the sphere (0.01; read-only data with no name in the
 // symbol map).
-extern const float real_3c23d70b;
 
 namespace VelocityObstacle
 {
@@ -273,7 +272,7 @@ namespace VelocityObstacle
 bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arActorPos, const NiPoint3& arVector, float& arfRetFirstIntersection, float& arfRetLastIntersection) const
 {
     bool bClear = false;
-    if (arVector.x * arVector.x + arVector.y * arVector.y + arVector.z * arVector.z > real_3c23d70b)
+    if (arVector.x * arVector.x + arVector.y * arVector.y + arVector.z * arVector.z > 0.010000001f)
     {
         const NiPoint3 kRelative = arActorPos + arVector - SphereData.kVelocity - arActorPos;
         bClear = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.kCenter, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;

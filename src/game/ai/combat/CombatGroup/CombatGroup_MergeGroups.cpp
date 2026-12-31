@@ -1,3 +1,4 @@
+#include <float.h>
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -147,7 +148,6 @@ public:
 };
 
 extern float AITimer_fTimer;
-extern const float real_ff7fffff;
 extern const float real_7f7fffff;
 
 // src: PC_PDB_2019 0x141026dc0
@@ -229,7 +229,7 @@ bool CombatGroup::MergeGroups(CombatGroup* apCombatGroup1, CombatGroup* apCombat
         if (pnewGroup->uiSearchCount > 0 && oldGroup->uiSearchCount > 0) {
             unsigned int i = 0;
             if (oldGroup->SearchLocations.size > 0) {
-                const float minTime = real_ff7fffff;
+                const float minTime = -FLT_MAX;
                 do {
                     const CombatSearchLocation& search = static_cast<CombatSearchLocation*>(oldGroup->SearchLocations.data)[i];
                     CombatHandlePtr<Actor> spactor(search.hActor);

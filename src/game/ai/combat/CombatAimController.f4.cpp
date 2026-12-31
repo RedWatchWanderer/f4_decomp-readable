@@ -1677,7 +1677,6 @@ public:
 float MapRangeClamped(float, float, float, float, float) throw();
 extern float fCombatAimProjectileLOSCheckTime_uValue_str, fCombatAimProjectileUpdateDistanceMin_uValue_str, fCombatAimProjectileUpdateDistanceMax_uValue_str, fCombatAimProjectileUpdateTimeMin_uValue_str,
     fCombatAimProjectileUpdateTimeMax_uValue_str, fCombatAimProjectileBlockedTime_uValue_str, DEG_360_CombatAimController;
-extern const float real_ff7fffff;
 class CombatProjectileAimController : public CombatAimController {
 public:
   virtual void Update();
@@ -1712,7 +1711,7 @@ void CombatProjectileAimController::Update() {
   UpdateTimer.Start(fTime);
   if (!Flags.test(5) && !Flags.test(13)) {
     float fStamp = fBlockedTimeStamp.fTime;
-    if (fStamp > real_ff7fffff && AITimer_fTimer - fStamp >= fCombatAimProjectileBlockedTime_uValue_str &&
+    if (fStamp > -FLT_MAX && AITimer_fTimer - fStamp >= fCombatAimProjectileBlockedTime_uValue_str &&
         !CheckAimNoThrow(DEG_360_CombatAimController))
       Flags.set(5, true);
   }
@@ -1830,7 +1829,6 @@ public:
   bool CheckProjectileAim(Actor *, TESObjectREFR *, const NiPoint3 &,
                           const NiPoint3 &, const NiPoint3 &) const;
 };
-extern const float real_ff7fffff;
 extern float AITimer_fTimer;
 // src: PC_PDB_2019 0x140ff2140
 bool CombatProjectileAimController::CheckAim(float afMaxAngle) {
@@ -1853,7 +1851,7 @@ bool CombatProjectileAimController::CheckAim(float afMaxAngle) {
       if (bresult) {
         Flags.set(5, false);
         fBlockedTimeStamp = -FLT_MAX;
-      } else if (!Flags.test(5) && fBlockedTimeStamp <= real_ff7fffff)
+      } else if (!Flags.test(5) && fBlockedTimeStamp <= -FLT_MAX)
         fBlockedTimeStamp = AITimer_fTimer;
       if (held)
         held->handle.release();
@@ -2730,7 +2728,6 @@ public:
 };
 
 // src: reasoned name (the upward component of the aim offset)
-extern float real_7f7fffff;
 
 // src: PC_PDB_2019 0x140ff26f0
 bool CombatProjectileAimController::CheckAim(const ActorStance& arStance, const NiPoint3& arLocation,
@@ -2747,7 +2744,7 @@ bool CombatProjectileAimController::CheckAim(const ActorStance& arStance, const 
     // Where the target is to be hit.
     NiPoint3 targetAimLocation = CombatUtilities::GetTargetAttackLocation(&arTarget, ACTOR_LOS_LOCATION_2);
     // Check the aim from the attacker, raised by the aim offset; without an attacker there is nothing to check.
-    return pAttacker ? CheckExactAim(*pAttacker, arTarget, arStance, arLocation, NiPoint3(0, 0, real_7f7fffff),
+    return pAttacker ? CheckExactAim(*pAttacker, arTarget, arStance, arLocation, NiPoint3(0, 0, FLT_MAX),
         targetAimLocation) : true;
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_TESObjectREFR

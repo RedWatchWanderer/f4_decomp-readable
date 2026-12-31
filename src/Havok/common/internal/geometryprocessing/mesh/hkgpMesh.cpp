@@ -5063,7 +5063,6 @@ void hkDeallocateStack_DynamicStoragePtr(Element* ptr, int n)
 
 // @f4 0x14195d0e0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1682
 namespace ns_hkcdDynamicTree_Tree_processLeaf_CollideShapeTriangle {
-extern float real_358637bd;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void* hkgpMesh_TriangleShape_vftable[];
 
@@ -5173,7 +5172,7 @@ void hkcdDynamicTree_Tree_processLeaf_CollideShapeTriangle(void* tree, Query* qu
 
     {
         float epsilon;
-        (&epsilon)[0] = real_358637bd;
+        (&epsilon)[0] = 0.000001f;
         __m128 eps = _mm_load_ss(&epsilon);
         __m128 negAabb = _mm_sub_ps(_mm_setzero_ps(), _mm_load_ps(collider->aabbMin));
         tolerance = _mm_max_ps(_mm_shuffle_ps(eps, eps, 0), negAabb);

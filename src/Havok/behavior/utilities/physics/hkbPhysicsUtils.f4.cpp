@@ -9,7 +9,6 @@
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 
-extern const float real_3f800000;
 
 template <class T> class hkQueue {
 public:
@@ -228,7 +227,7 @@ void hkbPhysicsUtils::computeComVelocity(hkbGenerator *generator, hkbContext &co
       context.m_character->setBehavior(oldBehavior.m_p);
       hkVector4f displacement;
       displacement.setSub(endCom, beginCom);
-      const float inverse = real_3f800000 / deltaTimeForFiniteDifference;
+      const float inverse = 1.0f / deltaTimeForFiniteDifference;
       hkVector4f velocityScale; velocityScale.m_quad = _mm_set1_ps(inverse); comVelocity.setMul(velocityScale, displacement);
       context.m_eventQueue = oldQueue;
 

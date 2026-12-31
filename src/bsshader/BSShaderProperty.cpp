@@ -1567,11 +1567,10 @@ int32_t BSShaderPropertyLightData::QLightListChanged()
 }   // namespace ns_BSShaderPropertyLightData_QLightListChanged
 
 // @f4 0x1427bcd00  bsshader/BSShaderProperty.h:408
-extern float real_3f800000;
 
 float BSShaderProperty_QMaterialAlpha()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x1427bcd10  bsshader/shaders/BSLightingShaderMaterial.h:143

@@ -1,5 +1,6 @@
 // Workshop::IsActiveExplosive: whether a reference is an explosive that is live: a moving projectile whose base
 // explodes, or a destructible whose current damage stage leads to a dangerous explosion.
+#include <float.h>
 #include "f4_common.h"
 #include "TESForm.h"
 #include "types/DestructibleObjectData.h"
@@ -155,8 +156,6 @@ public:
     ExtraDataList* QExtraList() const { return *reinterpret_cast<ExtraDataList* const*>(reinterpret_cast<const char*>(this) + 0x100); }
 };
 
-extern const float real_7f7fffff;   // the speed at or above which a projectile no longer counts
-extern const float real_42c80000;   // 100: health fraction to percent
 
 namespace Workshop
 {
@@ -171,7 +170,7 @@ bool Workshop::IsActiveExplosive(TESObjectREFR& arRef)
     if (pactivatedProjectile)
     {
         const float timer = pactivatedProjectile->GetExplosionSpeed();
-        if (timer > 0.0f && !(timer >= real_7f7fffff))
+        if (timer > 0.0f && !(timer >= FLT_MAX))
             isExploding = true;
     }
     if (!isExploding)
@@ -180,7 +179,7 @@ bool Workshop::IsActiveExplosive(TESObjectREFR& arRef)
         if (pDestructible && pDestructible->pData)
         {
             const float fHealth = arRef.QExtraList()->GetObjectHealth();
-            if (pDestructible->CalculateDangerousExplosionTerminalTime((unsigned char)(int)(fHealth / pDestructible->GetMaxHealth(&arRef) * real_42c80000), 0.0f, 0.0f, 0, 0) > 0.0f)
+            if (pDestructible->CalculateDangerousExplosionTerminalTime((unsigned char)(int)(fHealth / pDestructible->GetMaxHealth(&arRef) * 100.0f), 0.0f, 0.0f, 0, 0) > 0.0f)
                 isExploding = true;
         }
     }

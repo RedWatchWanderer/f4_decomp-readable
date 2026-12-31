@@ -29,9 +29,6 @@ public:
     int16_t iTargetState;
 };
 
-extern float real_7f7fffee;
-extern float real_3c23d70a;
-extern float real_3f800000;
 
 struct PhonemeMorphTarget
 {
@@ -63,16 +60,16 @@ void BGShkPhonemeController::Sync(const hkbGeneratorOutput& arOutput)
         if (root != nullptr)
         {
             float value = GetRawValue(arOutput);
-            if (value != real_7f7fffee)
+            if (value != 3.40282e+38f)
             {
-                value = value * real_3c23d70a;
-                if (value >= real_3f800000)
-                    value = real_3f800000;
+                value = value * 0.01f;
+                if (value >= 1.0f)
+                    value = 1.0f;
                 PhonemeMorphTarget* morph = ((PhonemeRoot*)root)->morph;
                 if (morph != nullptr)
                 {
                     uint32_t index = nTarget;
-                    if (index < 0x36 && value >= 0.0f && value <= real_3f800000)
+                    if (index < 0x36 && value >= 0.0f && value <= 1.0f)
                         morph->weights[index] = value;
                 }
             }

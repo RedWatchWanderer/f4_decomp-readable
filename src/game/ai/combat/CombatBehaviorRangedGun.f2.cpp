@@ -1839,14 +1839,13 @@ public:
     virtual void Exit(CombatBehaviorThread* apThread) const;
 };
 
-extern const float real_ff7fffff;
 
 template <>
 // src: PC_PDB_2019 0x1408977a0
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::Exit(CombatBehaviorThread* apThread) const {
     CombatBehaviorGunBurstFire* behavior = reinterpret_cast<CombatBehaviorGunBurstFire*>(
         apThread->stack.pBuffer + apThread->currentOffset);
-    if (behavior->burstTime > real_ff7fffff) {
+    if (behavior->burstTime > -FLT_MAX) {
         ObjectPtr current = CombatBehaviorController_pCurrentThread->GetCurrent();
         BehaviorFrames* frames = current.pThread;
         BehaviorFrame* entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;

@@ -6,8 +6,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-extern const float real_41200000;
-extern const float real_3e800000;
 
 struct hkbModifier : hkReferencedObject
 {
@@ -168,7 +166,7 @@ void BSAlignBoneModifierUtils::modifyInternal(BSAlignBoneModifier& arMod, const 
     hkbGeneratorOutput& arInOut, hkaPose& arPose)
 {
     if (arMod.m_debugVisuals && arMod.m_hasTarget)
-        BSCustomUtils_DrawDebugTripod(&arMod.m_targetMS, real_3e800000);
+        BSCustomUtils_DrawDebugTripod(&arMod.m_targetMS, 0.25f);
 
     const short boneIndex = arMod.m_boneIndex;
     if (boneIndex != -1)
@@ -197,7 +195,7 @@ void BSAlignBoneModifierUtils::modifyInternal(BSAlignBoneModifier& arMod, const 
                 boneWS.setMul(*modelTransform, *boneTrack);
                 const hkQsTransformf* rootTrack = getTrack(arInOut, TRACK_WORLD_FROM_MODEL).getDataQsTransform();
                 boneWS.setMul(*rootTrack, boneWS);
-                BSCustomUtils_DrawDebugTripod(&boneWS, real_41200000);
+                BSCustomUtils_DrawDebugTripod(&boneWS, 10.0f);
             }
         }
     }

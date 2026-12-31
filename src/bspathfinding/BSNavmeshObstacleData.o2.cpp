@@ -65,7 +65,6 @@ private:
 };
 
 extern const float fHk2BSScaleSC_BSNavmeshObstacleData; // src: PC_PDB_2019 fHk2BSScaleSC
-extern const float real_41c80000; // src: squared translation threshold in CheckMoved
 extern const float OBSTACLE_MIN_ANGLE_DELTA; // src: PC_PDB_2019 OBSTACLE_MIN_ANGLE_DELTA
 
 // src: PC_PDB_2019 0x1424faf60
@@ -90,7 +89,7 @@ bool BSNavmeshObstacleData::CheckMoved() const
         distance = _mm_add_ss(distance, yz);
         yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
         distance = _mm_add_ss(distance, yz);
-        if (!(_mm_cvtss_f32(distance) >= real_41c80000))
+        if (!(_mm_cvtss_f32(distance) >= 25.0f))
         {
             hkQuaternionf bodyQuat(transform.getRotation());
             hkQuaternionf hkdiffQuat;

@@ -2086,12 +2086,11 @@ void* init_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap(void) {
 // @f4 0x1429d4fc0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionDialogue {
 extern float DEG_1_BGSSceneActionDialogue;
-extern float real_41700000;
 extern float DEG_15_BGSSceneActionDialogue;
 
 void init_DEG_15_BGSSceneActionDialogue()
 {
-	DEG_15_BGSSceneActionDialogue = real_41700000 * DEG_1_BGSSceneActionDialogue;
+	DEG_15_BGSSceneActionDialogue = 15.0f * DEG_1_BGSSceneActionDialogue;
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionDialogue
 

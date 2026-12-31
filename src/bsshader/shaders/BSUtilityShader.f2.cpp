@@ -174,8 +174,6 @@ extern float BSShaderManager_fWindAngle;
 extern float BSShaderManager_St_fTimerValues_5;
 extern float BSShaderManager_fWindMinSpeed;
 extern class BSFadeNode* BSFadeNode_spNullFadeNode;
-extern float real_3ada740e;
-extern float real_40c90fd0;
 extern float BSShaderManager_fWindMaxSpeed;
 extern float BSShaderManager_fWindFrequency;
 
@@ -828,7 +826,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* apCurrentPass)
             pDest[0] = BSShaderManager_fWindAngle;
             pDest[1] = pPassProperty->fWavePeriod;
             pDest[2] = pLeaf ? pLeaf->fPreviousTimer : 0.0f;
-            pDest[3] = real_3ada740e * BSShaderManager_St_fTimerValues_5 * real_40c90fd0;
+            pDest[3] = 0.0016666667f * BSShaderManager_St_fTimerValues_5 * 6.28318f;
             float* pWind = GetVertexConstant(pVertexGroup, 12);
             pWind[0] = BSShaderManager_fWindMinSpeed * 300.0f;
             pWind[1] = BSShaderManager_fWindMaxSpeed * 300.0f;
@@ -903,7 +901,6 @@ class BSShader;
 extern char bfail;
 extern char BSGraphics_gRenderer[];
 extern unsigned BSShaderManager_St_uiTextureTransformCurrentBuffer, BSShaderManager_usRenderMode;
-extern const float real_3f800000, real_3b808081, real_3b80802c;
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128i DirectX_g_XMIdentityR3;
 extern NiAlphaProperty *BSRenderPass_GetAlphaProperty(const BSRenderPass *);
@@ -1098,7 +1095,7 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
   if ((id & 2) && (id & 0x2040280)) {
     unsigned uv = BSShaderManager_St_uiTextureTransformCurrentBuffer;
     if (material->offset[uv][0] != 0 || material->offset[uv][1] != 0 ||
-        material->scale[uv][0] != real_3f800000 || material->scale[uv][1] != real_3f800000)
+        material->scale[uv][0] != 1.0f || material->scale[uv][1] != 1.0f)
       return 0;
     if (id & 0x2040080) {
       BSGraphics_Renderer_BuildTextureCommandBuffer(BSGraphics_gRenderer, 0, material->texture ? &material->texture->pRendererTexture : 0,
@@ -1186,13 +1183,13 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
     if (end > pixelCount)
       pixelCount = end;
     if (effect)
-      *dest = effect->ucAlphaTestRef * real_3b808081;
+      *dest = effect->ucAlphaTestRef * 0.003921569f;
     else if (alpha->flags & 1)
       *dest = 254.0f / 255;
     else {
-      *dest = alpha->threshold * real_3b808081 + real_3b80802c;
+      *dest = alpha->threshold * 0.003921569f + 0.00392152928f;
       if (alpha->threshold == 4)
-        *dest += real_3b808081;
+        *dest += 0.003921569f;
     }
   }
   BuildCommandBufferParam param;

@@ -3,9 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419303e0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:201
-extern const float real_40490fdb;
-extern const float real_c2c80000;
-extern const float real_3727c5ac;
 
 struct hkpRagdollConstraintData
 {
@@ -37,11 +34,11 @@ hkBool hkpRagdollConstraintData::isValid() const
     if (setupEnabled == 0 && solvingMethod == 0)
         return false;
 
-    bool valid = rotationA.isOrthonormal(real_3727c5ac) &&
-                 rotationB.isOrthonormal(real_3727c5ac) &&
-                 coneMinAngle == real_c2c80000 &&
+    bool valid = rotationA.isOrthonormal(0.00001f) &&
+                 rotationB.isOrthonormal(0.00001f) &&
+                 coneMinAngle == -100.0f &&
                  coneMaxAngle >= 0.0f &&
-                 coneMaxAngle <= real_40490fdb &&
+                 coneMaxAngle <= 3.1415927f &&
                  planesMinAngle <= planesMaxAngle &&
                  twistMinAngle <= twistMaxAngle;
     return hkBool(valid);

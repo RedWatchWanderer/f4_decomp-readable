@@ -351,14 +351,13 @@ struct Matrix4 {
     float row[4][4];
 };
 
-extern const float real_3f800000;
 // The affine inverse takes the first three rows of each matrix at the same address.
 extern Matrix4& Umbra_Matrix4x3_invert(Matrix4& inverse, const Matrix4& matrix);
 
 Matrix4& Umbra_Matrix4x4_invert(Matrix4& inverse, const Matrix4& matrix)
 {
     if (matrix.row[3][0] == 0.0f && matrix.row[3][1] == 0.0f &&
-        matrix.row[3][2] == 0.0f && matrix.row[3][3] == real_3f800000) {
+        matrix.row[3][2] == 0.0f && matrix.row[3][3] == 1.0f) {
         Umbra_Matrix4x3_invert(inverse, matrix);
         inverse.row[3][0] = 0.0f;
         inverse.row[3][1] = 0.0f;

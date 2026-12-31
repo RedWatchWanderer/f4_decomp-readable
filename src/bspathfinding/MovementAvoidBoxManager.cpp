@@ -699,23 +699,21 @@ void init_DEG_1_MovementAvoidBoxManager()
 // @f4 0x142b3c150  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_MovementAvoidBoxManager {
 extern float DEG_1_MovementAvoidBoxManager;
-extern float real_42340000;
 extern float DEG_45_MovementAvoidBoxManager;
 
 void init_DEG_45_MovementAvoidBoxManager()
 {
-	DEG_45_MovementAvoidBoxManager = real_42340000 * DEG_1_MovementAvoidBoxManager;
+	DEG_45_MovementAvoidBoxManager = 45.0f * DEG_1_MovementAvoidBoxManager;
 }
 }   // namespace ns_init_DEG_45_MovementAvoidBoxManager
 
 // @f4 0x142b3c170  bshavok/bhkconvert.h:58
-extern float real_3f800000;
 extern float fHk2BSScaleSC_MovementAvoidBoxManager;
 extern float fBS2HkScaleSC_MovementAvoidBoxManager;
 
 void init_bhkConvert_fBS2HkScaleSC_MovementAvoidBoxManager()
 {
-	fBS2HkScaleSC_MovementAvoidBoxManager = real_3f800000 / fHk2BSScaleSC_MovementAvoidBoxManager;
+	fBS2HkScaleSC_MovementAvoidBoxManager = 1.0f / fHk2BSScaleSC_MovementAvoidBoxManager;
 }
 
 // @f4 0x142b3c190  bspathfinding/MovementAvoidBoxManager.cpp:36

@@ -3602,12 +3602,11 @@ void init_CraftedItemDLC03_DO()
 // @f4 0x1429c12a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSConstructibleObject {
 extern float DEG_1_BGSConstructibleObject;
-extern float real_41700000;
 extern float DEG_15_BGSConstructibleObject;
 
 void init_DEG_15_BGSConstructibleObject()
 {
-	DEG_15_BGSConstructibleObject = real_41700000 * DEG_1_BGSConstructibleObject;
+	DEG_15_BGSConstructibleObject = 15.0f * DEG_1_BGSConstructibleObject;
 }
 }   // namespace ns_init_DEG_15_BGSConstructibleObject
 

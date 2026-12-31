@@ -194,8 +194,6 @@ struct Object {
 };
 
 extern "C" {
-extern float real_3fc00000;
-extern float real_bf800000;
 
 Found* hkRefCountedProperties_accessProperty(Holder* holder, uint32_t code);
 void hkCompressedMassProperties_unpack_hkMassProperties(Object2* location, void* arg);
@@ -216,8 +214,8 @@ void getOrBuildMassProperties(Object* object, void* arg)
 useDefault:
     {
         Setup input;
-        input.unk08 = real_bf800000;
-        input.unk04 = real_3fc00000;
+        input.unk08 = -1.0f;
+        input.unk04 = 1.5f;
         input.unk00 = 0;
 
         Object2 result;

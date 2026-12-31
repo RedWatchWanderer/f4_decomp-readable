@@ -120,8 +120,6 @@ float AiFormulas::GetSpeechChallengeChance(float afCharisma, CHARISMA_CHALLENGE_
 
 // @f4 0x14065cdc0  shared/formulas/AiFormulas.cpp:937
 namespace ns_AiFormulas_GetBarterValue {
-extern const float real_3f800000;         // src: PDB 1.10.155  one
-extern const float real_3dcccccd;         // src: PDB 1.10.155  tenth
 extern float fBarterMax_uValue_str;               // src: PDB 1.10.155  fBarterMax
 extern float fBarterMin_uValue_str;               // src: PDB 1.10.155  fBarterMin
 extern float fBarterBuyMax_uValue_str;               // src: PDB 1.10.155  fBarterBuyMax
@@ -180,15 +178,15 @@ float AiFormulas::GetBarterValue(float afBaseValue, float afCharisma, bool abSel
     float fmult;
     if (abSelling)
     {
-        fmult = real_3f800000 / (fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * real_3dcccccd);
+        fmult = 1.0f / (fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * 0.1f);
         fmult = (fmult >= 0.0f)
-            ? ((fmult > real_3f800000) ? real_3f800000 : fmult)
-            : real_3f800000;
+            ? ((fmult > 1.0f) ? 1.0f : fmult)
+            : 1.0f;
     }
     else
     {
-        fmult = fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * real_3dcccccd;
-        fmult = (fmult >= real_3f800000) ? fmult : real_3f800000;
+        fmult = fBarterMax_uValue_str - (fBarterMax_uValue_str - fBarterMin_uValue_str) * afCharisma * 0.1f;
+        fmult = (fmult >= 1.0f) ? fmult : 1.0f;
     }
 
     float fnewPrice = fmult * afBaseValue;

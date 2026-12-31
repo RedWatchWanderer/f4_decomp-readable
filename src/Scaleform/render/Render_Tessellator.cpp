@@ -538,7 +538,6 @@ extern "C" void Scaleform_Alg_QuickSort_ArrayJagged(void* arr, CmpVer1 less)
 namespace ns_Scaleform_Render_TessIntersection {
 extern "C" double fabs(double);
 
-extern float real_3f800000;
 
 struct TessVertex {
     float x;
@@ -555,7 +554,7 @@ bool Scaleform_Render_TessIntersection(const TessVertex* v1, const TessVertex* v
         return false;
 
     float t = ((v1->y - v3->y) * (v4->x - v3->x) - (v1->x - v3->x) * (v4->y - v3->y)) / cross;
-    if (t <= 0.0f || t >= real_3f800000)
+    if (t <= 0.0f || t >= 1.0f)
         return false;
 
     *outX = v1->x + (v2->x - v1->x) * t;

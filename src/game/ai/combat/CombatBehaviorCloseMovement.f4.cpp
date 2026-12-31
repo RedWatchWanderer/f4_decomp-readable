@@ -1038,7 +1038,6 @@ public:
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 extern long NiRefObject_ms_uiObjects;
-extern const float real_3f000000;
 extern SettingT<GameSettingCollection> fCombatSurroundDistanceMin;
 extern SettingT<GameSettingCollection> fCombatSurroundDistanceMax;
 
@@ -1375,7 +1374,7 @@ void CombatBehaviorSurround::Enter()
     const float optimalMinRange = pcombatController->pCombatInventory->fOptimalMinRange;
     const float minDistance = advanceRanges.fMinRange + optimalMinRange + fCombatSurroundDistanceMin.uValue.f;
     const float fdistanceMax = advanceRanges.fMinRange + optimalMinRange + fCombatSurroundDistanceMax.uValue.f;
-    const float fdistance = (fdistanceMax + minDistance) * real_3f000000;
+    const float fdistance = (fdistanceMax + minDistance) * 0.5f;
 
     if (!CombatController_CheckMovement_BGSWorldLocation(pcombatController, target->GetWorldLocation(), fdistance))
         goto checkPath;
@@ -1816,7 +1815,6 @@ public:
   void Ascend();
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
-extern const float real_3fc00000;
 extern float AITimer_fTimer, DEG_1_CombatBehaviorCloseMovement;
 extern SettingT<GameSettingCollection> fCombatFallbackMaxAngle;
 struct AITimer {
@@ -1897,7 +1895,7 @@ void CombatBehaviorFallbackToRanged::Update() {
                                         controller->GetAttackerHandle()));
         float distance = CombatUtilities::CalculateDistanceSquared(
             spattacker, destination.Location);
-        float radius = spattacker->GetRadius() * real_3fc00000;
+        float radius = spattacker->GetRadius() * 1.5f;
         if (distance > radius * radius) {
           controller = Controller();
           ActorRef sptarget(ActorSource(controller->spCachedTarget,

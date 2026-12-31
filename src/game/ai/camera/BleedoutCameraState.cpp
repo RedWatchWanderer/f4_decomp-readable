@@ -604,12 +604,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BleedoutCameraState()
 
 // @f4 0x142ac29b0  bscore/bscoremath.h:47
 extern float DEG_1_BleedoutCameraState;
-extern float real_41700000;
 extern float DEG_15_BleedoutCameraState;
 
 void init_DEG_15_BleedoutCameraState()
 {
-	DEG_15_BleedoutCameraState = real_41700000 * DEG_1_BleedoutCameraState;
+	DEG_15_BleedoutCameraState = 15.0f * DEG_1_BleedoutCameraState;
 }
 
 // @f4 0x142ac29d0  bscore/bscoremath.h:44
@@ -625,12 +624,11 @@ void init_DEG_1_BleedoutCameraState()
 
 // @f4 0x142ac29f0  bscore/bscoremath.h:49
 extern float DEG_1_BleedoutCameraState;
-extern float real_42340000;
 extern float DEG_45_BleedoutCameraState;
 
 void init_DEG_45_BleedoutCameraState()
 {
-	DEG_45_BleedoutCameraState = real_42340000 * DEG_1_BleedoutCameraState;
+	DEG_45_BleedoutCameraState = 45.0f * DEG_1_BleedoutCameraState;
 }
 
 // @f4 0x142ac2a10  bsanimation/BSSubGraphDataTypes.h:71

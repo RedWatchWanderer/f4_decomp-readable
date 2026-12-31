@@ -10,6 +10,7 @@
 // charge goal and search policies towards the target, started at charge speed with the target as an
 // avoid node, the actor's aim is pinned for the length of the behaviour and the charging movement
 // context is pointed at the target.
+#include <float.h>
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "NiPoint3.h"
@@ -676,7 +677,6 @@ extern const float fCombatChargingSideswipeRechargeRadius_uValue_str;
 extern const float fCombatChargingSideswipeRechargeTime_uValue_str;
 extern const unsigned int uiCombatChargingRepathThresholdGoDirect_uValue_str;
 extern const float AITimer_fTimer;
-extern const float real_ff7fffff;
 
 // CombatAIFormulas::CalcChargeDistance
 float CombatAIFormulas_CalcChargeDistance(Actor* apActor, Actor* apTarget);
@@ -923,7 +923,7 @@ void CombatBehaviorSideswipe::Enter()
     spPath->GetRequest()->fSpeedMult = CombatPath::GetNormalizedSpeed(CombatPath::kSpeedCharge);
     BSPathingRequest* const pRequest = spPath->GetRequest();
     Actor* const pAvoidActor = sptarget.pActor;
-    const float fAvoidNodeCost = real_ff7fffff;
+    const float fAvoidNodeCost = -FLT_MAX;
     pRequest->uiFlags |= 0x800;
     CombatPath* const pPath = spPath.m_pObject;
     pPath->AddAvoidNode(

@@ -1753,12 +1753,11 @@ void init_PipboyPerksData_PerkDescriptionKeySC()
 // @f4 0x142a91f80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyPerksData {
 extern float DEG_1_PipboyPerksData;
-extern float real_41700000;
 extern float DEG_15_PipboyPerksData;
 
 void init_DEG_15_PipboyPerksData()
 {
-	DEG_15_PipboyPerksData = real_41700000 * DEG_1_PipboyPerksData;
+	DEG_15_PipboyPerksData = 15.0f * DEG_1_PipboyPerksData;
 }
 }   // namespace ns_init_DEG_15_PipboyPerksData
 

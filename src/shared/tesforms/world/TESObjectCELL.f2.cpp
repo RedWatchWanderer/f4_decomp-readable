@@ -675,13 +675,12 @@ struct EXTERIOR_DATA {
 
 bool TES_LineVsRect(const tagRECT& rect, const NiPoint3& start, const NiPoint3& end, NiPoint3& hit);
 
-extern const float real_3f800000;
 
 // Rounds down and converts to a cell index (4096 units per cell).
 inline int ToCellIndex(float value)
 {
     float whole = static_cast<float>(static_cast<int>(value));
-    return static_cast<int>(value - whole >= 0.0f ? whole : whole - real_3f800000) >> 12;
+    return static_cast<int>(value - whole >= 0.0f ? whole : whole - 1.0f) >> 12;
 }
 
 // Tests whether value lies between the two bounds, in either order.

@@ -7985,7 +7985,6 @@ struct Handle {
 extern "C" void __fastcall BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(Handle* handle, SmartRef* out);
 ActorKnowledge* AIProcess_GetActorKnowledge(Manager* manager, uint64_t key);
 void AIProcess_ForceDetectionUpdate(Manager* manager);
-extern const float real_ff7fffff;
 
 union FloatBits {
     float f;
@@ -8009,7 +8008,7 @@ bool Source::ClearActorCachedFightReactionFunctor_operator_call(Handle* ahActor)
             ActorKnowledge* entry = AIProcess_GetActorKnowledge(form->pCurrentProcess, key);
             if (entry) {
                 FloatBits v;
-                v.f = real_ff7fffff;
+                v.f = -FLT_MAX;
                 entry->eFactionFightReaction = FIGHT_REACTION_COUNT;
                 entry->fShouldAttackTargetTimeStamp = v.u;
                 AIProcess_ForceDetectionUpdate(form->pCurrentProcess);
@@ -13745,11 +13744,10 @@ void NiQuaternion::FromAngleAxisZ(float fAngle)
 
 // @f4 0x140dea8d0  game/ai/Actor.h:1331
 namespace ns_Actor_GetAcrobatics {
-extern float real_3f800000;
 
 float Actor_GetAcrobatics()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_Actor_GetAcrobatics
 

@@ -1218,7 +1218,7 @@ bool CombatUtilities::CheckStraightPathNavmeshFast(TESObjectREFR* apRef, const N
     bool bResult = false;
     NiPoint3A extendedEndLocation = moveVector * fradius + arEndLocation;
     FindTriangleForLocationTraversableFilter filter(pActor ? pActor->GetTraversalFlags() : 3,
-                                                    (pActor && pActor->IsFlyer()) ? real_7f7fffff : 180.0f, 64.0f);
+                                                    (pActor && pActor->IsFlyer()) ? FLT_MAX : 180.0f, 64.0f);
     BSFastNavmeshTriLocation startTriangleLocation;
     if (startPathingLocation.ResolveNavMeshInfo(filter) && startPathingLocation.GetFastNavMeshTriLocation(startTriangleLocation) &&
         startPathingLocation.IsWithinHeight(filter.fMaxHeight)) {
@@ -1440,7 +1440,6 @@ extern Actor *pPlayer_2;
 extern SettingT<GameSettingCollection> fCombatPathingStraightPathCheckDistance;
 extern const __m128 DirectX_g_XMInfinity;
 extern const float real_7f7fffff;
-extern const float real_3f000000;
 
 static __forceinline float GetLength3(const NiPoint3A &arVector) {
   __m128 v = _mm_load_ps(&arVector.x);
@@ -1482,7 +1481,7 @@ bool CombatUtilities::CheckStraightPathObstacles(TESObjectREFR *apRef, const NiP
 
   bool bresult = true;
   Actor *pactor = apRef->cFormType == 65 ? static_cast<Actor *>(apRef) : 0;
-  float fwidth = pactor ? Actor_GetWidth(pactor) * real_3f000000 : TESObjectREFR_GetModelBoundSize(apRef);
+  float fwidth = pactor ? Actor_GetWidth(pactor) * 0.5f : TESObjectREFR_GetModelBoundSize(apRef);
 
   __declspec(align(16)) NiPoint3A moveVector;
   *static_cast<NiPoint3 *>(&moveVector) = arEndLocation - arStartLocation;
@@ -1493,7 +1492,7 @@ bool CombatUtilities::CheckStraightPathObstacles(TESObjectREFR *apRef, const NiP
   Sphere sphere(arStartLocation, fwidth);
   SweptShape<Sphere> movingSphere(sphere, moveVector);
   Capsule movementCapsule(arStartLocation, moveVector, fwidth + fCombatPathingStraightPathCheckDistance.uValue.f);
-  float fminIntersectionMult = real_7f7fffff;
+  float fminIntersectionMult = FLT_MAX;
 
   ProcessLists *pprocessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
   for (unsigned int i = 0; i < pprocessLists->GetHighActorCount() + 1 && bresult; ++i) {

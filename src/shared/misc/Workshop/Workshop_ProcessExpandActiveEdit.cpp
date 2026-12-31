@@ -1,3 +1,4 @@
+#include <float.h>
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -31,8 +32,6 @@ extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* Workshop_WorkshopItemKeyword_pForm;
 extern BGSKeyword* Workshop_WorkshopKeyword_pForm;
 extern Workshop::PlacementItemData Workshop_CurrentPlacementItemData;
-extern float real_3f000000;
-extern float real_7f7fffff;
 
 struct ScrapSetNode {
     TESObjectREFR* items[6];
@@ -574,11 +573,11 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
     } while (found);
 
     if (foundExpansionRefrSet.entryCount > 1 && refs.size > 0) {
-        float centerX = lowerX + (upperX - lowerX) * real_3f000000;
-        float centerY = lowerY + (upperY - lowerY) * real_3f000000;
+        float centerX = lowerX + (upperX - lowerX) * 0.5f;
+        float centerY = lowerY + (upperY - lowerY) * 0.5f;
         TESObjectREFR* closest = refs.size == 1 ? *static_cast<TESObjectREFR**>(refs.data) : nullptr;
         if (!closest) {
-            float best = real_7f7fffff;
+            float best = FLT_MAX;
             auto it = refs.begin();
             const auto end = refs.end();
             __declspec(align(16)) float center[4];

@@ -80,7 +80,6 @@ void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(ButtonHintBar* apTarget, int a
 // ButtonHintBar::SetIsTopButtonBar
 void ButtonHintBar_SetIsTopButtonBar(ButtonHintBar* apBar, bool abTop);
 
-extern float real_3f800000;
 
 struct ShaderFXArray {
     BSGFxShaderFXTarget** data;
@@ -107,7 +106,7 @@ void GameMenuBase::SetUpButtonBar(BSGFxShaderFXTarget& arParentObject, const cha
     uiMenuFlags |= 0x40000;
     BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char(pButtonHintBar_mc, arParentObject, apButtonBarPath);
     if (aeColorType != NO_COLOR_MULTIPLIER) {
-        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pButtonHintBar_mc, aeColorType, real_3f800000);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pButtonHintBar_mc, aeColorType, 1.0f);
     }
     BSGFxShaderFXTarget* target = reinterpret_cast<BSGFxShaderFXTarget*>(pButtonHintBar_mc);
     ShaderFXArray* arr = &ShaderFXObjectsA;

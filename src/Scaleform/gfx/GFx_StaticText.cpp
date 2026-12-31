@@ -52,13 +52,12 @@ float Scaleform_Render_Math2D_PointToSegmentPos(const Point2* a, const Point2* b
 // Scaleform_Render_RoundTwips_float: 38 bytes. Rounds a float to the nearest integer, away from
 // zero on halves, and truncates the result to int.
 
-extern "C" double real_3fe0000000000000;
 
 int Scaleform_Render_RoundTwips_float(float value)
 {
     if (value > 0.0f)
-        return (int)((double)value + real_3fe0000000000000);
-    return (int)((double)value - real_3fe0000000000000);
+        return (int)((double)value + 0.5);
+    return (int)((double)value - 0.5);
 }
 
 // @f4 0x1422fd430  Scaleform/kernel/sf_array.h:430

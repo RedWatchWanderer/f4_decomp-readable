@@ -683,7 +683,6 @@ struct NiPointer {
     __int64 ptr;
 };
 
-extern float real_3f800000;
 extern unsigned char bLoadMarkers_uValue_str;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -719,7 +718,7 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
     }
     if (bLoadMarkers_uValue_str != 0) {
         __int64 value3;
-        f = (float)((apRequester != 0 ? TESObjectREFR_GetScale(apRequester) : real_3f800000));
+        f = (float)((apRequester != 0 ? TESObjectREFR_GetScale(apRequester) : 1.0f));
         TESBoundObject_Clone3DMarker(this, apRequester, arsp3d, BSFixedString_ctor_char((__int64)&value3, (__int64)"Sound Marker"), (__int64)"marker_soundtint.nif", f);
         BSFixedString_dtor((__int64)&value3);
         return;

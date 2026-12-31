@@ -2141,7 +2141,6 @@ struct TextRect
     float bottom;
 };
 
-extern const float real_41a00000;
 
 struct LineBuffer
 {
@@ -2161,10 +2160,10 @@ int LineBuffer::IsLineVisible(uint32_t lineIndex, float yOffset) const
 {
     const TextLine* line = lines[lineIndex];
     if (lineIndex == firstVisibleLine)
-        return static_cast<float>(line->GetOffsetY()) + yOffset <= visibleRect.bottom - visibleRect.top + real_41a00000;
+        return static_cast<float>(line->GetOffsetY()) + yOffset <= visibleRect.bottom - visibleRect.top + 20.0f;
     if (lineIndex > firstVisibleLine)
     {
-        if (static_cast<float>(line->GetOffsetY() + line->GetHeight()) + yOffset <= visibleRect.bottom - visibleRect.top + real_41a00000)
+        if (static_cast<float>(line->GetOffsetY() + line->GetHeight()) + yOffset <= visibleRect.bottom - visibleRect.top + 20.0f)
             return 1;
     }
     return 0;

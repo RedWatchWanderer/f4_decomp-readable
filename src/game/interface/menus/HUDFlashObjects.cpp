@@ -176,7 +176,6 @@ uint64_t BSGFxDisplayObject_SetText(uint64_t, uint64_t);
 uint64_t HUDComponentBase_EnableWidgetDisplay(uint64_t);
 
 extern uint32_t uLocationTextDisplayTime_uValue_str;
-extern float real_3a83126f;
 
 uint32_t FlashLocationText_ShowLocationText(uint64_t self, uint64_t apLocationText)
 {
@@ -185,7 +184,7 @@ uint32_t FlashLocationText_ShowLocationText(uint64_t self, uint64_t apLocationTe
     HUDComponentBase_EnableWidgetDisplay(self);
     const uint32_t value4 = uLocationTextDisplayTime_uValue_str;
     *reinterpret_cast<uint8_t*>(self + 0x100) = 1;
-    const float value6 = real_3a83126f;
+    const float value6 = 0.001f;
     *reinterpret_cast<float*>(self + 0xf8) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
     *reinterpret_cast<float*>(self + 0xfc) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
     return value4;
@@ -236,7 +235,6 @@ namespace ns_FlashExplosiveIndicators_ProcessActiveExplosives {
 // addr: 0x140b34fb0
 // src: PC_PDB_2019 0x140b34fb0
 // src: public symbol name, PC_PDB_2019 0x140b34fb0
-extern const float real_42b40000;
 extern float RAD_TO_DEG_HUDFlashObjects;
 class BSGFxDisplayObject;
 class BSGFxDisplayObjectScopedUpdate {
@@ -270,7 +268,7 @@ void FlashExplosiveIndicators::FlashExplosiveIndicators_ProcessActiveExplosives(
     if (total < n) n = total;
     uint32_t i = 0;
     if (i < n && n >= 1) {
-        float bias = real_42b40000;
+        float bias = 90.0f;
         for (; i < n; i++) {
             const HUDExplosiveIndicatorData& d = arActiveExplosives.data[i];
             indicators[i]->FlashExplosiveIndicators_SingleExplosiveIndicator_OnExplosiveIndicatorActive(d.type, RAD_TO_DEG_HUDFlashObjects * d.time - bias);

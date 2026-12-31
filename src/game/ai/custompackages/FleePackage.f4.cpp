@@ -803,14 +803,13 @@ extern void* pJailMarker;
 extern Reference_FleePackage_EvaluateReferenceforTeleportDoor* pcombatActor_FleePackage;
 extern Reference_FleePackage_EvaluateReferenceforTeleportDoor* spstaticTeleportDoor_FleePackage;
 extern Query_Pathing_MakePathingLocation_Actor* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern const float real_43000000, real_44480000;
 bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_EvaluateReferenceforTeleportDoor* reference, Reference_FleePackage_EvaluateReferenceforTeleportDoor* other) {
     if(!reference || reference->Disabled() || reference->Deleted() || reference->Persistent()) return false;
     int status=0;
     if(!other) return false;
     if(reference->base==pJailMarker) return false;
     if(!reference->TESObjectREFR_GetTeleport()) return false;
-    float limit=pcombatActor_FleePackage && pcombatActor_FleePackage->TESObjectREFR_GetInterior()?real_43000000:real_44480000;
+    float limit=pcombatActor_FleePackage && pcombatActor_FleePackage->TESObjectREFR_GetInterior()?128.0f:800.0f;
     float distance=reference->TESObjectREFR_GetDistanceSqFromReference(other,0,0,true);
     float playerDistance=reference->TESObjectREFR_GetDistanceSqFromReference(pcombatActor_FleePackage,0,0,true);
     if(playerDistance>limit*limit || playerDistance>distance) {

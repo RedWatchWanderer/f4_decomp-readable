@@ -2115,7 +2115,6 @@ struct State {
     int index;
 };
 
-extern const float real_ff7fffff;
 State* CombatPtr_GetObjectA(void* self) throw();
 void CombatAreaHoldPosition_SetActiveArea(State* state, int index) throw();
 
@@ -2127,7 +2126,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldP
             Entry* data = s->entries.data;
             uint32_t i = idx;
             if (data[i].kind == aArgument1->kind && data[i].id == aArgument1->id) {
-                if (data[i].kind != 1 || !(real_ff7fffff >= s->threshold))
+                if (data[i].kind != 1 || !(-FLT_MAX >= s->threshold))
                     CombatAreaHoldPosition_SetActiveArea(s, idx - 1);
             }
         }

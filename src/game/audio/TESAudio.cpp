@@ -3227,7 +3227,6 @@ struct BGSSoundCategory
     bool IsY() const { return ((uiAppFlags >> 1) & 1) == 1; }
 };
 
-extern float real_37800080;
 
 bool InsertEntry(int key, TableEntry** out);
 void BGSSoundCategory_LoadVolumeFromSettings(BGSSoundCategory* obj, float weight);
@@ -3239,7 +3238,7 @@ int TESAudio_lambda_cb8c165d_operator_call(void* unused, BGSSoundCategory* obj)
         TableEntry* psliderSetting = 0;
         if (!InsertEntry(obj->iFormID, &psliderSetting))
         {
-            obj->notifier.SetValue((float)obj->usDefaultMenuValue * real_37800080);
+            obj->notifier.SetValue((float)obj->usDefaultMenuValue * 0.000015259022f);
             return BSContainer::Continue;
         }
         if (psliderSetting)
@@ -9915,7 +9914,6 @@ extern char* AudioPrefSetting_pIDPrefixC;           // first name prefix
 extern char* AudioPrefSetting_pValPrefixC;           // second name prefix
 extern char* AudioPrefSetting_pCategoryNameC;           // name suffix
 extern uint32_t AudioPrefSetting_uiCount;        // number woven into the generated names
-extern float real_3f800000;           // default value of the inner setting
 extern __declspec(thread) int32_t etMemContextS;  // this thread's allocation context
 
 int BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);
@@ -9938,7 +9936,7 @@ AudioPrefSetting* AudioPrefSetting_ctor(AudioPrefSetting* setting)
     etMemContextS = previousContext;
 
     BSsprintf_char_uint64(setting->secondName, 0x10, "%s%u%s", AudioPrefSetting_pValPrefixC, AudioPrefSetting_uiCount, AudioPrefSetting_pCategoryNameC);
-    SettingT_INIPrefSettingCollection_ctor_float(&setting->fValueSetting, setting->secondName, real_3f800000);
+    SettingT_INIPrefSettingCollection_ctor_float(&setting->fValueSetting, setting->secondName, 1.0f);
     ++AudioPrefSetting_uiCount;
     return setting;
 }
@@ -14068,7 +14066,6 @@ unsigned short NonDialogSubCategory::GetCategoryAttenuation(BSISoundCategoryUtil
 // @f4 0x140c9b940  game/audio/TESAudio.cpp:234
 namespace ns_NonDialogSubCategory_GetCategoryFrequency {
 extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
-extern float real_3f800000;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 float NonDialogSubCategory_GetCategoryFrequency()
@@ -14077,7 +14074,7 @@ float NonDialogSubCategory_GetCategoryFrequency()
     if (value1 != 0) {
         return reinterpret_cast<BSISoundCategory*>(value1)->GetCategoryFrequency();
     }
-    float value2 = real_3f800000;
+    float value2 = 1.0f;
     return value2;
 }
 }   // namespace ns_NonDialogSubCategory_GetCategoryFrequency
@@ -14207,7 +14204,6 @@ bool ScatterSetContains(Owner* table, const uint32_t& arElem)
 // @f4 0x140c9bad0  game/audio/TESAudio.cpp:235
 namespace ns_NonDialogSubCategory_GetMinFrequencyMult {
 extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
-extern float real_3dcccccd;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 float NonDialogSubCategory_GetMinFrequencyMult()
@@ -14216,7 +14212,7 @@ float NonDialogSubCategory_GetMinFrequencyMult()
     if (value1 != 0) {
         return reinterpret_cast<BSISoundCategory*>(value1)->GetMinFrequencyMult();
     }
-    float value2 = real_3dcccccd;
+    float value2 = 0.1f;
     return value2;
 }
 }   // namespace ns_NonDialogSubCategory_GetMinFrequencyMult

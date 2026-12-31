@@ -110,7 +110,6 @@ uint64_t BGSTerrainManager_GetLODObjectRootForLevel(int auiLevel)
 // @f4 0x1407c1fe0  shared/distantterrain/BGSTerrainManager.cpp:797
 namespace ns_BGSTerrainManager_SetNeedsImmediateUpdate {
 extern const float CELL_WIDTH_FLOAT;
-extern const float real_3f000000;
 
 struct CellObject
 {
@@ -164,7 +163,7 @@ struct BGSTerrainManager
 
 void BGSTerrainManager::BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t& asCellX, const int32_t& asCellY)
 {
-    float half = real_3f000000 * CELL_WIDTH_FLOAT;
+    float half = 0.5f * CELL_WIDTH_FLOAT;
     NiPoint3 point;
     point.x = static_cast<float>(asCellX << 12) + half;
     point.y = static_cast<float>(asCellY << 12) + half;

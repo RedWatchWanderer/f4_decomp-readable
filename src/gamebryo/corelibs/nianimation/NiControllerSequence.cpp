@@ -916,7 +916,6 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
 
 // @f4 0x141c14590  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:460
 namespace ns_NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch {
-extern float real_ff7fffff;
 
 struct NiTextKeyMatch {
 	virtual void unk00();
@@ -953,9 +952,9 @@ float NiControllerSequence::NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch(NiT
 			if (pkMatchObject->IsKeyMatch(pkKeys[ui].key))
 				return pkKeys[ui].m_fTime;
 		}
-		return real_ff7fffff;
+		return -FLT_MAX;
 	}
-	return real_ff7fffff;
+	return -FLT_MAX;
 }
 }   // namespace ns_NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch
 
@@ -2940,7 +2939,6 @@ struct NiBlendInterpolator {
     virtual bool vm60(void* a, float b, unsigned char c, float d); // 0x1e0
 };
 
-extern float real_3f800000;
 
 // Walks the entry array. For every live entry the selector byte picks the index passed to
 // the entry's virtual slot 0x1e0; a selector of 0xff falls back to the incoming flag. The
@@ -2949,7 +2947,7 @@ void NiControllerSequence::AttachInterpolators(char cPriority)
 {
     unsigned ui = 0;
     if (ui < m_uiArraySize) {
-        float scale = real_3f800000;
+        float scale = 1.0f;
         do {
             InterpArrayItem* kItem = &m_pkInterpArray[ui];
             if (kItem->m_spInterpolator && kItem->m_pkBlendInterp) {

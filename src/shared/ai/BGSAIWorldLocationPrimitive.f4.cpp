@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAIWorldLocationPrimitive in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -389,12 +390,11 @@ public:
 };
 
 // src: reasoned name (the distance returned when there is nothing to measure: the largest float)
-extern const float real_7f7fffff;
 
 // src: PC_PDB_2019 0x140008bd0
 float BGSAIWorldLocationPrimitive::GetRefDistanceSqFrom(TESObjectREFR* apThatRef) const
 {
-    float fDistSq = real_7f7fffff;
+    float fDistSq = FLT_MAX;
     // Look the reference that carries the primitive up by its handle.
     // Q14: the lookup fills a plain pointer and a second holder takes over the release; one holder with the
     // destructor handed straight to GetSmartPointer compiles differently.

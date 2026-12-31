@@ -1,4 +1,5 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiPoint3.h"
@@ -71,8 +72,6 @@ public:
 };
 }
 
-extern float real_7f7fffff;
-extern float real_ff7fffff;
 void Umbra_Tome_getBounds(void* tome, Umbra::Vector3* aabbMin, Umbra::Vector3* aabbMax);
 
 namespace BSPrecomputedVisibility
@@ -95,12 +94,12 @@ bool BSPrecomputedVisibility::MultiCellVisibilityData::IsPointInBounds(NiPoint3 
     Umbra::Vector3 aabbMin;
     Umbra::Vector3 aabbMax;
 
-    aabbMin.x = real_7f7fffff;
-    aabbMin.y = real_7f7fffff;
-    aabbMin.z = real_7f7fffff;
-    aabbMax.x = real_ff7fffff;
-    aabbMax.y = real_ff7fffff;
-    aabbMax.z = real_ff7fffff;
+    aabbMin.x = FLT_MAX;
+    aabbMin.y = FLT_MAX;
+    aabbMin.z = FLT_MAX;
+    aabbMax.x = -FLT_MAX;
+    aabbMax.y = -FLT_MAX;
+    aabbMax.z = -FLT_MAX;
 
     if (*(int*)((unsigned char*)this + 0x80) == 1) {
         if (pSingleCellUmbraTome)

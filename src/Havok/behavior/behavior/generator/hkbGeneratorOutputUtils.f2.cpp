@@ -190,13 +190,12 @@ void hkbGeneratorOutputUtils::normalizeTracks(hkReal *trackWeightSums, hkReal *s
 }   // namespace ns_hkbGeneratorOutputUtils_normalizeTracks
 
 // @f4 0x14188b1d0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:696
-extern const float real_3f800000;   // 1.0f
 class hkbGeneratorOutput;
 
 // src: PC_PDB_2019 0x14188b1d0
 void hkbGeneratorOutputUtils::normalizeTracksOnFraction(float weightSum, hkbGeneratorOutput& output) {
     if (weightSum != 0.0f)
-        scaleTracksOnFraction(real_3f800000 / weightSum, output);
+        scaleTracksOnFraction(1.0f / weightSum, output);
 }
 
 // @f4 0x14188b800  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1089

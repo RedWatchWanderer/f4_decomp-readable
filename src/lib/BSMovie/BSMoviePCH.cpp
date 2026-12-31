@@ -56,62 +56,56 @@ void init_std_num_put_id_wchar_t_BSMoviePCH()
 
 // @f4 0x142b38330  bscore/bscoremath.h:46
 extern float DEG_1_BSMoviePCH;
-extern float real_41200000;
 extern float DEG_10_BSMoviePCH;
 
 void init_DEG_10_BSMoviePCH()
 {
-	DEG_10_BSMoviePCH = real_41200000 * DEG_1_BSMoviePCH;
+	DEG_10_BSMoviePCH = 10.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b38350  bscore/bscoremath.h:53
 extern float DEG_1_BSMoviePCH;
-extern float real_42f00000;
 extern float DEG_120_BSMoviePCH;
 
 void init_DEG_120_BSMoviePCH()
 {
-	DEG_120_BSMoviePCH = real_42f00000 * DEG_1_BSMoviePCH;
+	DEG_120_BSMoviePCH = 120.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b38370  bscore/bscoremath.h:54
 extern float DEG_1_BSMoviePCH;
-extern float real_43070000;
 extern float DEG_135_BSMoviePCH;
 
 void init_DEG_135_BSMoviePCH()
 {
-	DEG_135_BSMoviePCH = real_43070000 * DEG_1_BSMoviePCH;
+	DEG_135_BSMoviePCH = 135.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b38390  bscore/bscoremath.h:55
 extern float DEG_1_BSMoviePCH;
-extern float real_43160000;
 extern float DEG_150_BSMoviePCH;
 
 void init_DEG_150_BSMoviePCH()
 {
-	DEG_150_BSMoviePCH = real_43160000 * DEG_1_BSMoviePCH;
+	DEG_150_BSMoviePCH = 150.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b383b0  bscore/bscoremath.h:47
 extern float DEG_1_BSMoviePCH;
-extern float real_41700000;
 extern float DEG_15_BSMoviePCH;
 
 void init_DEG_15_BSMoviePCH()
 {
-	DEG_15_BSMoviePCH = real_41700000 * DEG_1_BSMoviePCH;
+	DEG_15_BSMoviePCH = 15.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b383d0  bscore/bscoremath.h:56
 extern float DEG_1_BSMoviePCH;
-extern float real_43340000;
 extern float DEG_180_BSMoviePCH;
 
 void init_DEG_180_BSMoviePCH()
 {
-	DEG_180_BSMoviePCH = real_43340000 * DEG_1_BSMoviePCH;
+	DEG_180_BSMoviePCH = 180.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b383f0  bscore/bscoremath.h:44
@@ -125,82 +119,74 @@ void init_DEG_1_BSMoviePCH()
 
 // @f4 0x142b38410  bscore/bscoremath.h:57
 extern float DEG_1_BSMoviePCH;
-extern float real_43870000;
 extern float DEG_270_BSMoviePCH;
 
 void init_DEG_270_BSMoviePCH()
 {
-	DEG_270_BSMoviePCH = real_43870000 * DEG_1_BSMoviePCH;
+	DEG_270_BSMoviePCH = 270.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b38430  bscore/bscoremath.h:48
 extern float DEG_1_BSMoviePCH;
-extern float real_41f00000;
 extern float DEG_30_BSMoviePCH;
 
 void init_DEG_30_BSMoviePCH()
 {
-	DEG_30_BSMoviePCH = real_41f00000 * DEG_1_BSMoviePCH;
+	DEG_30_BSMoviePCH = 30.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b38450  bscore/bscoremath.h:58
 extern float DEG_1_BSMoviePCH;
-extern float real_43b40000;
 extern float DEG_360_BSMoviePCH;
 
 void init_DEG_360_BSMoviePCH()
 {
-	DEG_360_BSMoviePCH = real_43b40000 * DEG_1_BSMoviePCH;
+	DEG_360_BSMoviePCH = 360.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b38470  bscore/bscoremath.h:49
 extern float DEG_1_BSMoviePCH;
-extern float real_42340000;
 extern float DEG_45_BSMoviePCH;
 
 void init_DEG_45_BSMoviePCH()
 {
-	DEG_45_BSMoviePCH = real_42340000 * DEG_1_BSMoviePCH;
+	DEG_45_BSMoviePCH = 45.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b38490  bscore/bscoremath.h:45
 extern float DEG_1_BSMoviePCH;
-extern float real_40a00000;
 extern float DEG_5_BSMoviePCH;
 
 void init_DEG_5_BSMoviePCH()
 {
-	DEG_5_BSMoviePCH = real_40a00000 * DEG_1_BSMoviePCH;
+	DEG_5_BSMoviePCH = 5.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b384b0  bscore/bscoremath.h:50
 extern float DEG_1_BSMoviePCH;
-extern float real_42700000;
 extern float DEG_60_BSMoviePCH;
 
 void init_DEG_60_BSMoviePCH()
 {
-	DEG_60_BSMoviePCH = real_42700000 * DEG_1_BSMoviePCH;
+	DEG_60_BSMoviePCH = 60.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b384d0  bscore/bscoremath.h:51
 extern float DEG_1_BSMoviePCH;
-extern float real_42960000;
 extern float DEG_75_BSMoviePCH;
 
 void init_DEG_75_BSMoviePCH()
 {
-	DEG_75_BSMoviePCH = real_42960000 * DEG_1_BSMoviePCH;
+	DEG_75_BSMoviePCH = 75.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142b384f0  bscore/bscoremath.h:52
 extern float DEG_1_BSMoviePCH;
-extern float real_42b40000;
 extern float DEG_90_BSMoviePCH;
 
 void init_DEG_90_BSMoviePCH()
 {
-	DEG_90_BSMoviePCH = real_42b40000 * DEG_1_BSMoviePCH;
+	DEG_90_BSMoviePCH = 90.0f * DEG_1_BSMoviePCH;
 }
 
 // @f4 0x142c01d40

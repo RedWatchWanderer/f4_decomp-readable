@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatManager in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
 #include "AITimeStamp.h"
@@ -725,8 +726,6 @@ uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const R
 namespace ns_CombatManager_GetTargetLostPercentage {
 
 
-extern float real_7f7fffff;
-extern float real_3f800000;
 extern float fCombatDetectionLostTimeLimit_uValue_str;
 
 class CombatManager
@@ -743,7 +742,7 @@ public:
 // src: PC_PDB_2019 0x141084f90
 float CombatManager::GetTargetLostPercentage(Actor* apTarget) const
 {
-    float flastKnownTime = real_7f7fffff;
+    float flastKnownTime = FLT_MAX;
     for (uint32_t i = 0; i < usSize; i++)
     {
         CombatGroup* pgroup = pCombatGroups[i];
@@ -755,7 +754,7 @@ float CombatManager::GetTargetLostPercentage(Actor* apTarget) const
         }
     }
     float fResult = flastKnownTime / fCombatDetectionLostTimeLimit_uValue_str;
-    return fResult >= real_3f800000 ? real_3f800000 : fResult;
+    return fResult >= 1.0f ? 1.0f : fResult;
 }
 }   // namespace ns_CombatManager_GetTargetLostPercentage
 

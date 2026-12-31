@@ -77,8 +77,6 @@ struct hknpWorld {
                              float deltaTime, hkVector4f& linearVelocity, hkVector4f& angularVelocity) const;
 };
 
-extern const float real_379268aa;
-extern const float real_3e79db23;
 
 // src: PC_PDB_2019 0x1414b42b0
 void hknpWorld::computeHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPosition, const hkQuaternionf& targetOrientation,
@@ -119,9 +117,9 @@ void hknpWorld::computeHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetP
         return;
     }
     float thetaAngle = quatDif.getAngle();
-    if (thetaAngle < real_3e79db23) {
+    if (thetaAngle < 0.244f) {
         thetaAngle = 2.0f * hkMath::asin(quatDif.m_vec.length<3>().getReal());
-        if (thetaAngle < real_379268aa)
+        if (thetaAngle < 0.000017453294f)
             thetaAngle = 0.0f;
     }
     hkSimdFloat32 stepAngle;

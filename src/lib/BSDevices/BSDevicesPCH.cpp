@@ -135,12 +135,11 @@ void init_DEG_60_BSDevicesPCH()
 
 // @f4 0x142aedd90  bscore/bscoremath.h:51
 extern float DEG_1_BSDevicesPCH;
-extern float real_42960000;
 extern float DEG_75_BSDevicesPCH;
 
 void init_DEG_75_BSDevicesPCH()
 {
-	DEG_75_BSDevicesPCH = real_42960000 * DEG_1_BSDevicesPCH;
+	DEG_75_BSDevicesPCH = 75.0f * DEG_1_BSDevicesPCH;
 }
 
 // @f4 0x142aeddb0  bscore/bscoremath.h:52

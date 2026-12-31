@@ -182,7 +182,6 @@ public:
 };
 
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern float real_3e99999a;
 
 extern float ProcessLists_GetSystemTimeClock(ProcessLists *self) throw();
 extern void Actor_UpdateBleedout(Actor *self, float afDelta) throw();
@@ -423,7 +422,7 @@ void Actor::UpdateMagic(float afDelta) {
         if (fLastUpdate > fCurrentTime || fLastUpdate < 0.0f) {
             fLastUpdate = fCurrentTime;
             afDelta = 0.0f;
-            if (fCurrentTime > 0.0f && fCurrentTime < real_3e99999a) {
+            if (fCurrentTime > 0.0f && fCurrentTime < 0.3f) {
                 fLastUpdate = 0.0f;
                 afDelta = fCurrentTime;
             }

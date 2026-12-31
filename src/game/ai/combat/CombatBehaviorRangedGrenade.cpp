@@ -7778,12 +7778,11 @@ void init_CombatEventT_CombatSuppressiveFireRequest_uiEventID_CombatBehaviorRang
 // @f4 0x142a71640  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorRangedGrenade {
 extern float DEG_1_CombatBehaviorRangedGrenade;
-extern float real_41700000;
 extern float DEG_15_CombatBehaviorRangedGrenade;
 
 void init_DEG_15_CombatBehaviorRangedGrenade()
 {
-	DEG_15_CombatBehaviorRangedGrenade = real_41700000 * DEG_1_CombatBehaviorRangedGrenade;
+	DEG_15_CombatBehaviorRangedGrenade = 15.0f * DEG_1_CombatBehaviorRangedGrenade;
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorRangedGrenade
 

@@ -828,7 +828,6 @@ struct StackObj40
     float m8;
 };
 
-extern float real_3d4ccccd;
 
 extern "C" bool Scaleform_GFx_DrawingContext_SameLineStyle(float, float, int, unsigned char, int, uint32_t, unsigned int, float);
 extern "C" void Scaleform_GFx_DrawingContext_SetLineStyle(void*, float, int, unsigned char, int, int, int, float);
@@ -845,7 +844,7 @@ void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool hin
         lineWidth = apArg2;
         if (0.0f >= apArg2)
         {
-            lineWidth = real_3d4ccccd;
+            lineWidth = 0.05f;
         }
         if (!Scaleform_GFx_DrawingContext_SameLineStyle(0.0f, lineWidth, rgba, hinting8, scaling, caps, joins, miterLimit))
         {

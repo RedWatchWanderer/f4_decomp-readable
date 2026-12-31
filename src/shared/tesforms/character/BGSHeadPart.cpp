@@ -1534,12 +1534,11 @@ bool BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetSize(PointerArray* array, uin
 // @f4 0x1429d3b10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSHeadPart {
 extern float DEG_1_BGSHeadPart;
-extern float real_41700000;
 extern float DEG_15_BGSHeadPart;
 
 void init_DEG_15_BGSHeadPart()
 {
-	DEG_15_BGSHeadPart = real_41700000 * DEG_1_BGSHeadPart;
+	DEG_15_BGSHeadPart = 15.0f * DEG_1_BGSHeadPart;
 }
 }   // namespace ns_init_DEG_15_BGSHeadPart
 

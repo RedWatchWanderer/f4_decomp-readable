@@ -172,7 +172,6 @@ public:
 	bool IsActorStuck() const;
 };
 
-extern const float real_3e800000;
 
 bool MovementErrorTracker::IsActorStuck() const
 {
@@ -201,7 +200,7 @@ bool MovementErrorTracker::IsActorStuck() const
 		const float sqDist = _mm_cvtss_f32(sum);
 
 		const float radius = actorDimensionsRadius;					// 117
-		const bool bStuck = radius * radius * real_3e800000 > sqDist;	// 117
+		const bool bStuck = radius * radius * 0.25f > sqDist;	// 117
 		return bStuck;									// 121
 	}
 	return false;													// 120

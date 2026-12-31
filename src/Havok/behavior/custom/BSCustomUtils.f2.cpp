@@ -83,10 +83,6 @@ float BSCustomUtils::ComputeYawOffsetBetweenVectors(const hkVector4f& arVectorFr
 namespace ns_BSCustomUtils_ComputePitchOffsetBetweenVectors {
 extern "C" float atan2f(float y, float x);
 // src: PC_PDB_2019 0x142008cb0
-extern "C" float real_c0490fdb;
-extern "C" float real_40c90fdb;
-extern "C" float real_40490fdb;
-extern "C" float real_c0c90fdb;
 struct hkVector4f { float x, y, z; };
 float BSCustomUtils_ComputePitchOffsetBetweenVectors(const hkVector4f& self, const hkVector4f* arVectorTo)
 {
@@ -97,8 +93,8 @@ float BSCustomUtils_ComputePitchOffsetBetweenVectors(const hkVector4f& self, con
     float a = atan2f(arVectorTo->z, len);
     float b = atan2f(self.z, len);
     float d = a - b;
-    if (d < real_c0490fdb) d = real_40c90fdb + d;
-    if (d > real_40490fdb) d += real_c0c90fdb;
+    if (d < -3.1415927f) d = 6.2831855f + d;
+    if (d > 3.1415927f) d += -6.2831855f;
     return d;
 }
 }   // namespace ns_BSCustomUtils_ComputePitchOffsetBetweenVectors

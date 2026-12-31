@@ -554,7 +554,6 @@ extern bool ActorUtils_ChangeAnimFlavor(Actor &, const BGSKeyword *);
 extern float DEG_TO_RAD_BGSProcedureUseIdleMarker, AITimer_fTimer;
 extern SettingT<GameSettingCollection> fAIMarkerDestinationRadius,
     fIdleMarkerAngleTolerance;
-extern const float real_ff7fffff;
 // src: PC_PDB_2019 0x14070a680
 void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
     BGSProcessContext &arContext) throw() {
@@ -585,7 +584,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(
                         static_cast<PathingRequest *>(currentRequest.ptr));
         }
       } else {
-        if (AllowIdleTimer.fTime <= real_ff7fffff)
+        if (AllowIdleTimer.fTime <= -FLT_MAX)
           AllowIdleTimer.fTime = AITimer_fTimer;
         BGSIdleMarker *pidleMark =
             static_cast<BGSIdleMarker *>(target->pObjectReference);

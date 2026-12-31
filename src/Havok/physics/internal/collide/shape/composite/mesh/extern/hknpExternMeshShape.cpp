@@ -712,7 +712,6 @@ extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
-extern "C" const float real_3fb33333;
 
 extern "C" const __m128 hkMath_hkSse_floatThree;
 extern "C" const __m128 hkMath_hkSse_floatHalf;
@@ -844,7 +843,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
         input.m_handlePenetration = 1;
         hkcdGsk::Cache cache;
@@ -6082,7 +6081,6 @@ extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &
 // The position transform passes the destination vector as its first argument.
 extern void hkVector4f_setTransformedPos_hkTransformf(hkVector4f *, const hkTransformf &,
                           const hkVector4f &);
-extern const float real_7f7fffee;
 namespace hkcdStaticTree {
 struct Codec3Axis6 {
   hkUint8 m_xyz[3], m_hiData;
@@ -6177,7 +6175,7 @@ hknpExternMeshShapeInternals::RayCastQuery::processLeaf(const LeafContext &leaf,
     hknpCollisionResult result;
     result.m_position.setZero();
     result.m_normal.setZero();
-    result.m_fraction = real_7f7fffee;
+    result.m_fraction = 3.40282e+38f;
     result.m_queryType = hknpCollisionQueryType::RAY_CAST;
     result.m_hitResult = 0;
     result.m_queryBodyInfo.m_shapeMaterialId =
@@ -8177,7 +8175,6 @@ extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &
 // The position transform passes the destination vector as its first argument.
 extern void hkVector4f_setTransformedPos_hkTransformf(hkVector4f *, const hkTransformf &,
                           const hkVector4f &);
-extern const float real_7f7fffee;
 namespace hkcdStaticTree {
 struct Codec3Axis6 {
   hkUint8 m_xyz[3], m_hiData;
@@ -8272,7 +8269,7 @@ hknpExternMeshShapeInternals::RayCastQuery::processLeaf(const LeafContext &leaf,
     hknpCollisionResult result;
     result.m_position.setZero();
     result.m_normal.setZero();
-    result.m_fraction = real_7f7fffee;
+    result.m_fraction = 3.40282e+38f;
     result.m_queryType = hknpCollisionQueryType::RAY_CAST;
     result.m_hitResult = 0;
     result.m_queryBodyInfo.m_shapeMaterialId =
@@ -11007,7 +11004,6 @@ extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &
 // The position transform passes the destination vector as its first argument.
 extern void hkVector4f_setTransformedPos_hkTransformf(hkVector4f *, const hkTransformf &,
                           const hkVector4f &);
-extern const float real_7f7fffee;
 namespace hkcdStaticTree {
 struct Codec3Axis6 {
     hkUint8 m_xyz[3], m_hiData;
@@ -11099,7 +11095,7 @@ __forceinline void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(
       hknpCollisionResult result;
       result.m_position.setZero();
       result.m_normal.setZero();
-      result.m_fraction = real_7f7fffee;
+      result.m_fraction = 3.40282e+38f;
       result.m_queryType = hknpCollisionQueryType::RAY_CAST;
       result.m_hitResult = 0;
       result.m_queryBodyInfo.m_shapeMaterialId =
@@ -20632,7 +20628,6 @@ extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &
 // The position transform passes the destination vector as its first argument.
 extern void hkVector4f_setTransformedPos_hkTransformf(hkVector4f *, const hkTransformf &,
                           const hkVector4f &);
-extern const float real_7f7fffee;
 namespace hkcdStaticTree {
 struct Codec3Axis6 {
   hkUint8 m_xyz[3], m_hiData;
@@ -20725,7 +20720,7 @@ void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(
     hknpCollisionResult result;
     result.m_position.setZero();
     result.m_normal.setZero();
-    result.m_fraction = real_7f7fffee;
+    result.m_fraction = 3.40282e+38f;
     result.m_queryType = hknpCollisionQueryType::RAY_CAST;
     result.m_hitResult = 0;
     result.m_queryBodyInfo.m_shapeMaterialId =
@@ -20972,7 +20967,6 @@ extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &
 // The position transform passes the destination vector as its first argument.
 extern void hkVector4f_setTransformedPos_hkTransformf(hkVector4f *, const hkTransformf &,
                           const hkVector4f &);
-extern const float real_7f7fffee;
 namespace hkcdStaticTree {
 struct Codec3Axis6 {
   hkUint8 m_xyz[3], m_hiData;
@@ -21067,7 +21061,7 @@ void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(int leafShapeKey,
     hknpCollisionResult result;
     result.m_position.setZero();
     result.m_normal.setZero();
-    result.m_fraction = real_7f7fffee;
+    result.m_fraction = 3.40282e+38f;
     result.m_queryType = hknpCollisionQueryType::RAY_CAST;
     result.m_hitResult = 0;
     result.m_queryBodyInfo.m_shapeMaterialId =
@@ -23121,7 +23115,6 @@ extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &
 // The position transform passes the destination vector as its first argument.
 extern void hkVector4f_setTransformedPos_hkTransformf(hkVector4f *, const hkTransformf &,
                           const hkVector4f &);
-extern const float real_7f7fffee;
 namespace hkcdStaticTree {
 struct Codec3Axis6 {
   hkUint8 m_xyz[3], m_hiData;
@@ -23216,7 +23209,7 @@ __forceinline void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(int l
     hknpCollisionResult result;
     result.m_position.setZero();
     result.m_normal.setZero();
-    result.m_fraction = real_7f7fffee;
+    result.m_fraction = 3.40282e+38f;
     result.m_queryType = hknpCollisionQueryType::RAY_CAST;
     result.m_hitResult = 0;
     result.m_queryBodyInfo.m_shapeMaterialId =

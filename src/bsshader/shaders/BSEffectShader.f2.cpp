@@ -490,8 +490,6 @@ extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
 extern float BSShaderManager_St_fCameraNear;
 extern float BSShaderManager_St_fCameraFar;
 extern int32_t BSShaderManager_St_uiPipboyScreenTarget;
-extern float real_400ccccd;
-extern float real_3b808081;
 
 void BSGraphics_Renderer_SetTexture_Interface3DRenderer(Renderer* renderer, uint32_t slot, Texture* binding);
 void BSGraphics_Renderer_SetTexture_BSEffectShader(Renderer* renderer, uint32_t slot, Texture* binding, uint8_t addressMode);
@@ -576,15 +574,15 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
         color->w = apMaterial->baseColor.w;
     }
     Float4 linear;
-    linear.x = powf(color->x, real_400ccccd);
-    linear.y = powf(color->y, real_400ccccd);
-    linear.z = powf(color->z, real_400ccccd);
+    linear.x = powf(color->x, 2.2f);
+    linear.y = powf(color->y, 2.2f);
+    linear.z = powf(color->z, 2.2f);
     linear.w = color->w;
     *color = linear;
     uint8_t alphaIndex = pixelLayout->GetParameterIndex(0x14);
     if (alphaIndex != UINT8_MAX) {
         float* alphaParams = ppixelGroup->constants + alphaIndex;
-        alphaParams[0] = fabsf((float)apMaterial->GetAlphaReference() * real_3b808081);
+        alphaParams[0] = fabsf((float)apMaterial->GetAlphaReference() * 0.003921569f);
         if (GetFlags() & 0x1000) {
             ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
             alphaParams[1] = BSShaderManager_St_fCameraNear * BSShaderManager_St_fCameraFar / apMaterial->GetSoftDepth();

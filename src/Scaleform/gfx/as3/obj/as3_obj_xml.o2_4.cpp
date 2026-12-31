@@ -1394,8 +1394,6 @@ extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_5;
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_6;
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_7;
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_8;
-extern double real_3ff0000000000000;
-extern double real_4008000000000000;
 double Scaleform_GFx_NumberUtil_NaN();
 double Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY();
 double Scaleform_GFx_NumberUtil_POSITIVE_INFINITY();
@@ -1406,8 +1404,8 @@ void init_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers()
     Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_4 = Scaleform_GFx_NumberUtil_NaN();
     Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_5 = Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY();
     Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_6 = Scaleform_GFx_NumberUtil_POSITIVE_INFINITY();
-    Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_7 = real_3ff0000000000000;
-    Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_8 = real_4008000000000000;
+    Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_7 = 1.0;
+    Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_8 = 3.0;
 }
 
 // @f4 0x142b191b0  Scaleform/gfx/as3/obj/as3_obj_function.cpp:828

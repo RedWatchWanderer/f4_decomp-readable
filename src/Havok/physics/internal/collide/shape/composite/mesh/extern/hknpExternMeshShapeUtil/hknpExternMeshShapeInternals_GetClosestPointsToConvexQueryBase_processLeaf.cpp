@@ -7,7 +7,6 @@
 
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0, g_vectorfConstants_38_m128_f32_0;
-extern const float real_3fb33333;
 
 // Partial layouts from PC_PDB_2019. Virtual function names and enum values inferred.
 class hkcdVertex : public hkVector4f {};
@@ -380,7 +379,7 @@ static __forceinline void getClosestPointsWithScale(
     if (!Point) {
         hkcdGsk::GetClosestPointInput input;
         input.m_handlePenetration = 1;
-        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_terminationGrowthRate = 1.4f;
         input.m_coreCollisionTolerance = hkSimdFloat32::convert(g_vectorfConstants_33_m128_f32_0.m_quad);
         input.m_aTb = transform;
         hkcdGsk::Cache cache = {{0, 0, 0, 0}, 0x41};

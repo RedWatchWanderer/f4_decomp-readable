@@ -98,7 +98,6 @@ Listener* BSAudioManager_QInstance();
 bool ImpactSoundDistanceTest(Source* source, const NiPoint3* position);
 float BGSSoundDescriptorForm_GetMaxAudibleDistance(Source* source);  // falloff distance
 
-extern float real_3f800000;                  // minimum falloff distance
 
 struct SoundHandlePool
 {
@@ -121,8 +120,8 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* apSo
     float dz = listener.z - arLocation.z;
     float score = dx * dx + dy * dy + dz * dz;
     float falloff = BGSSoundDescriptorForm_GetMaxAudibleDistance(apSoundForm);
-    if (!(falloff > real_3f800000))
-        falloff = real_3f800000;
+    if (!(falloff > 1.0f))
+        falloff = 1.0f;
     score /= falloff * falloff;
     for (uint32_t i = 0; i < Entries_iSize; ++i)
     {
@@ -581,7 +580,6 @@ uint32_t GetDefaultWaterMaterialID()
 }   // namespace ns_GetDefaultWaterMaterialID
 
 // @f4 0x140d1ba00  game/misc/BGSImpactManager.cpp:71
-extern float real_3f000000;
 
 extern "C" bool ActorState_DoGetMoveModeBits(const void* actorState, uint32_t bits);
 extern "C" bool IMovementState_GetCurrentWalkRunPercent(const void* movementState, float& walkPercent, float& runPercent);
@@ -615,7 +613,7 @@ unsigned int DetermineMovementMode(const ActorMovement& arActor)
     float frunPercent;
     float fwalkPercent;
     if (IMovementState_GetCurrentWalkRunPercent((const uint8_t*)&arActor + 0x128, fwalkPercent, frunPercent))
-        result = frunPercent >= real_3f000000;
+        result = frunPercent >= 0.5f;
     return result;
 }
 
@@ -2451,12 +2449,11 @@ void init_CollisionPool()
 // @f4 0x142a9e540  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSImpactManager {
 extern float DEG_1_BGSImpactManager;
-extern float real_41700000;
 extern float DEG_15_BGSImpactManager;
 
 void init_DEG_15_BGSImpactManager()
 {
-	DEG_15_BGSImpactManager = real_41700000 * DEG_1_BGSImpactManager;
+	DEG_15_BGSImpactManager = 15.0f * DEG_1_BGSImpactManager;
 }
 }   // namespace ns_init_DEG_15_BGSImpactManager
 

@@ -3178,7 +3178,6 @@ struct AccumulateCaptures {
 };
 
 extern void* pPlayer_2;
-extern float real_3f800000;
 
 void BGSObjectInstance_ctor_TESForm(ActorRef* out, Actor* actor, int flags);
 bool BGSEntryPoint_HandleEntryPoint(int id, void* form, uint64_t* source, ActorRef* target, void* extra, float* value);
@@ -3190,7 +3189,7 @@ int PipboyInventoryData_lambda_fd9100b3_operator_call(AccumulateCaptures* captur
     ActorRef damageTypeInstance;
     BGSObjectInstance_ctor_TESForm(&damageTypeInstance, apForm, 0);
 
-    float modifier = real_3f800000;
+    float modifier = 1.0f;
     BGSEntryPoint_HandleEntryPoint(0x5d, pPlayer_2, captures->source, &damageTypeInstance, 0, &modifier);
 
     float value = (float)amount * *captures->scale * modifier;

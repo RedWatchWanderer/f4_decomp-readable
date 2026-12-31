@@ -752,7 +752,6 @@ void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::heightGet(long& res
 
 // @f4 0x14225dfe0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:331
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_heightGet {
-extern const double real_3fa999999999999a;
 
 namespace Scaleform
 {
@@ -845,7 +844,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            inline double TwipsToPixels(double v) { return v * real_3fa999999999999a; }
+            inline double TwipsToPixels(double v) { return v * 0.05; }
 
             namespace Instances
             {

@@ -1940,12 +1940,11 @@ void init_DEG_1_BSPathSmootherRayCast()
 // @f4 0x142b3bbb0  bspathfinding/BSPathSmootherRayCast.cpp:31
 namespace ns_init_fArccastAngleIncC {
 extern float DEG_1_BSPathSmootherRayCast;
-extern float real_41700000;
 extern float fArccastAngleIncC;
 
 void init_fArccastAngleIncC()
 {
-	fArccastAngleIncC = real_41700000 * DEG_1_BSPathSmootherRayCast;
+	fArccastAngleIncC = 15.0f * DEG_1_BSPathSmootherRayCast;
 }
 }   // namespace ns_init_fArccastAngleIncC
 

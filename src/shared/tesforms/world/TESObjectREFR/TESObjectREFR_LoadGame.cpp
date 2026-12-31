@@ -121,7 +121,6 @@ extern bool TESContainer_ContainerCanHoldType(int);
 
 extern void BGSSaveLoadGame_QueueSubBuffer(BGSSaveLoadGame *, int, BGSLoadFormBuffer *, TESForm *);
 extern void ExtraDataList_ToggleAction(ExtraDataList *, int);
-extern const float real_bf800000;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern BGSSaveLoadGame *pSaveLoadGame;
 
@@ -172,7 +171,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   if (!AsActor() && apLoadGameBuffer->HasChange(22))
     ExtraDataList_ToggleAction(spExtraList, OBJECT_ACTION_OPEN_BY_DEFAULT);
   if (HasFormFlag(24) && pLoadedData && pLoadedData->pData3D &&
-      spExtraList->GetObjectHealth() != real_bf800000) {
+      spExtraList->GetObjectHealth() != -1.0f) {
     BGSDestructibleObjectForm *pdestruct =
         BGSDestructibleObjectForm::GetDestructionForm(data.objectReference);
     if (pdestruct && pdestruct->UpdateCurrentDamageStage(this, false))

@@ -1,3 +1,4 @@
+#include <float.h>
 #include "f4_common.h"
 
 #include "TESObjectREFR.h"
@@ -227,7 +228,6 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the player as a reference
 extern PlayerCharacter* pPlayer_2;   // the player character
 extern const float DEG_1_CombatThreatMap;   // DEG_1
 extern float fMineExteriorRadiusMult_uValue_str;
-extern const float real_3f800000;
 extern const float real_7f7fffff;
 extern float fCombatThreatLOFSpeedThreshold_uValue_str;
 extern float fCombatThreatMineEndTime_uValue_str;
@@ -305,7 +305,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
     float fRange = 0.0f;
     float fspeed;
     if (apProjectile->uiFlags & 1)
-        fspeed = real_7f7fffff;
+        fspeed = FLT_MAX;
     else
         fspeed = apProjectile->GetSpeed();
 
@@ -340,7 +340,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
         if (pBase->HasAltTrigger() && pBase->Data.fExplosionProximity > 0.0f)
         {
             fDuration = fCombatThreatMineEndTime_uValue_str;
-            fRadius = pBase->Data.fExplosionProximity * ((apProjectile->pParentCell->sCellFlags & 1) ? real_3f800000 : fMineExteriorRadiusMult_uValue_str);
+            fRadius = pBase->Data.fExplosionProximity * ((apProjectile->pParentCell->sCellFlags & 1) ? 1.0f : fMineExteriorRadiusMult_uValue_str);
             uiClassType = CombatThreatExplosion_GetClassType();
         }
         else if (pBase->HasAltTrigger() && 0.0f < pBase->Data.fExplosionTimer)
@@ -376,7 +376,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
             pBase = apProjectile->GetProjectileBase();
             fConeAngle = DEG_1_CombatThreatMap * pBase->fConeSpread;
         }
-        if (fDuration == real_7f7fffff)
+        if (fDuration == FLT_MAX)
             fDuration = fCombatThreatProjectileMaxDistance_uValue_str / fspeed;
 
         float fPadRadius = fCombatThreatBufferRadius_uValue_str;

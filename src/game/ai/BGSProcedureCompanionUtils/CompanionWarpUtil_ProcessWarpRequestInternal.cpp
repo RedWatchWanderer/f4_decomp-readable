@@ -76,7 +76,6 @@ struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocation
     float fMaxDistBelow;
 };
 
-extern const float real_3eaaaa9f;
 
 
 class BSNavmesh
@@ -326,10 +325,6 @@ public:
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern BSFixedString IMovementMessageInterface_TypeString;
-extern const float real_41200000;
-extern const float real_43c80000;
-extern const float real_43480000;
-extern const float real_bf800000;
 
 class CompanionWarpUtil
 {
@@ -376,14 +371,14 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
             {
                 float fWaterHeight = BSTSingletonSDMBase_pinstanceS_Pathing->WaterHeight.GetWaterHeight(targetLocation);
                 float fSurface = targetLocation.Location.z > fWaterHeight ? targetLocation.Location.z : fWaterHeight;
-                goalPosition.z = aWarpSubject.GetFloatHeight() + fSurface + real_41200000;
+                goalPosition.z = aWarpSubject.GetFloatHeight() + fSurface + 10.0f;
             }
 
             BSPathingLocation goalLocation;
             if (!warpToWater)
             {
                 BSPathingAvoidNodeArray avoidNodeArray;
-                Pathing::AddAvoidNodesForActorFunctor addAvoidNodes(avoidNodeArray, aWarpSubject, real_43c80000);
+                Pathing::AddAvoidNodesForActorFunctor addAvoidNodes(avoidNodeArray, aWarpSubject, 400.0f);
                 ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
                 bool bContinue = true;
                 for (unsigned int i = 0; i < pProcessLists->highActorHandles.size && bContinue; ++i)
@@ -404,7 +399,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
 
                 BSPathingLocation testLocation(goalPosition, targetLocation);
                 NavMeshSearchFitSphere fitSphere;
-                haveResults = fitSphere.FindClosestLocationForSphere(testLocation, real_43480000, fSubjectWidth, goalLocation,
+                haveResults = fitSphere.FindClosestLocationForSphere(testLocation, 200.0f, fSubjectWidth, goalLocation,
                     &avoidNodeArray, aWarpToTarget.GetTraversalFlags(), true);
             }
 
@@ -428,14 +423,14 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                         center = static_cast<const NiPoint3*>(navmeshPtr->Vertices.data)[tri.Vertices[0]];
                         center += static_cast<const NiPoint3*>(navmeshPtr->Vertices.data)[tri.Vertices[1]];
                         center += static_cast<const NiPoint3*>(navmeshPtr->Vertices.data)[tri.Vertices[2]];
-                        center *= real_3eaaaa9f;
+                        center *= 0.333333f;
                         goalPosition = center;
                     }
 
                     goalLocation = BSPathingLocation(goalPosition, targetLocation);
                     if (warpToWater)
                     {
-                        goalPosition.z = BSTSingletonSDMBase_pinstanceS_Pathing->WaterHeight.GetWaterHeight(goalLocation) + aWarpSubject.GetFloatHeight() + real_41200000;
+                        goalPosition.z = BSTSingletonSDMBase_pinstanceS_Pathing->WaterHeight.GetWaterHeight(goalLocation) + aWarpSubject.GetFloatHeight() + 10.0f;
                         goalLocation = BSPathingLocation(goalPosition, targetLocation);
                         goalLocation.ResolveNavMeshInfo(filter);
                     }
@@ -450,7 +445,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                 if (goalLocation.usTriangle != 0xFFFF)
                 {
                     NiPoint3 startPoint(targetLocation.Location);
-                    haveResults = CombatUtilities::CheckStraightPathNavmeshFast(const_cast<Actor*>(&aWarpToTarget), goalLocation.Location, startPoint, real_bf800000);
+                    haveResults = CombatUtilities::CheckStraightPathNavmeshFast(const_cast<Actor*>(&aWarpToTarget), goalLocation.Location, startPoint, -1.0f);
                 }
                 if (haveResults && goalLocation.usTriangle != 0xFFFF)
                 {

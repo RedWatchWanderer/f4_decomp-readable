@@ -12,7 +12,7 @@
 
 // @f4 0x142502ca0  bspathfinding/MovementAgentActorState.cpp:237
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
-extern float real_40490fdb,real_c0490fdb,real_40c90fdb,fBackPedalAngle_uValue_str,DEG_TO_RAD_MovementAgentActorState;
+extern float fBackPedalAngle_uValue_str, DEG_TO_RAD_MovementAgentActorState;
 extern unsigned char IMovementQueryPathFollowing_TypeString;
 class MovementPlannerAgent { public: virtual ~MovementPlannerAgent(); void* controller; IMovementState* state; void* path; };
 class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual const BSPathingFaceTarget& GetFaceTarget() const=0; virtual bool CanIgnoreFaceTarget() const=0; };
@@ -40,8 +40,8 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
         if(pqueryPath && pqueryPath->methods->GetPathTangent(pqueryPath,pathTangent) && (pathTangent.x!=0 || pathTangent.y!=0)) heading=pathTangent.GetZAngleFromVector();
     }
     float fpathAngleDelta=heading-targetAngle.z;
-    if(fpathAngleDelta>real_40490fdb) fpathAngleDelta=fmodf(fpathAngleDelta-real_c0490fdb,real_40c90fdb)-real_40490fdb;
-    else if(fpathAngleDelta<real_c0490fdb) fpathAngleDelta=fmodf(fpathAngleDelta-real_c0490fdb,real_40c90fdb)+real_40490fdb;
+    if(fpathAngleDelta>3.1415927f) fpathAngleDelta=fmodf(fpathAngleDelta- -3.1415927f,6.2831855f)-3.1415927f;
+    else if(fpathAngleDelta<-3.1415927f) fpathAngleDelta=fmodf(fpathAngleDelta- -3.1415927f,6.2831855f)+3.1415927f;
     float threshold=DEG_TO_RAD_MovementAgentActorState*fBackPedalAngle_uValue_str;
     return !GetFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(fpathAngleDelta)<threshold || !state->CanMoveBackwards()));
 }
@@ -179,18 +179,15 @@ public:
 };
 
 extern const NiPoint3 NiPoint3_ZERO;    // NiPoint3::ZERO (no map name)
-extern const float real_40490fdb;       // pi (no map name)
-extern const float real_c0490fdb;       // -pi (no map name)
-extern const float real_40c90fdb;       // 2 pi (no map name)
 extern const float fSmallAngleS_MovementAgentActorState;       // the face-target match tolerance (no map name)
 
 // src: PC_PDB_2019 ?BSAngleWrap@@YAMM@Z, the body of its kept copy 0x14070b4d0 (wraps an angle into [-pi, pi])
 inline float BSAngleWrap(float afAngle)
 {
-    if (afAngle > real_40490fdb)
-        return fmodf(afAngle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
-    if (afAngle < real_c0490fdb)
-        return fmodf(afAngle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+    if (afAngle > 3.1415927f)
+        return fmodf(afAngle - -3.1415927f, 6.2831855f) - 3.1415927f;
+    if (afAngle < -3.1415927f)
+        return fmodf(afAngle - -3.1415927f, 6.2831855f) + 3.1415927f;
     return afAngle;
 }
 

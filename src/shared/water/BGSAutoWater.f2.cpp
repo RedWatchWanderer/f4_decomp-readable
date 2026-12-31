@@ -1,6 +1,7 @@
 // Functions of shared/water/BGSAutoWater in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "BSTArray.h"
@@ -16,7 +17,6 @@
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
-extern const float real_ff7fffff;
 
 class TESObjectCELL;
 class TESObjectLAND : public TESForm {
@@ -87,7 +87,7 @@ class BGSAutoWater {
 void BGSAutoWater::GenerateMultibounds(TESObjectCELL* apCell) {
     TESObjectLAND* pland = apCell->GetLand();
     float fwaterHeight = apCell->GetExteriorWaterHeight();
-    if (pland && fwaterHeight > real_ff7fffff) {
+    if (pland && fwaterHeight > -FLT_MAX) {
         bool loaded = pland->pLoadedData != 0;
         if (!loaded) pland->LoadVertices(false,true);
         NiPoint2 heightExtents = pland->GetMinMaxLandHeight();

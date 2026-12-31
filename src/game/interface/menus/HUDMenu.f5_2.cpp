@@ -1002,8 +1002,6 @@ extern unsigned char atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRe
 
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;     // screen width
 extern unsigned int BSGraphics_gState_uiBackBufferHeight;     // screen height
-extern float real_3fcccccd;            // reference aspect ratio
-extern float real_38d1b717;            // aspect tolerance
 extern PlayerCharacter* pPlayer_2; // the player
 
 extern float fUIPowerArmorGeometry_TranslateX_uValue_str;            // wide dash dial offset
@@ -1028,7 +1026,6 @@ extern float fInventoryLight3DiffuseColorG_uValue_str;
 extern float fInventoryLight3DiffuseColorB_uValue_str;
 extern float fInventoryLight3Radius_uValue_str;
 extern float fInventoryLight3DimmerValue_uValue_str;
-extern float real_43960000;            // aux light height
 extern float fHUDOpacity_uValue_str;            // offscreen render size factor
 
 extern const char* sFlatModelMaterial_uValue_str;      // offscreen display mode string
@@ -1061,11 +1058,11 @@ void PowerArmorGeometry::InitializePAHUDGeom()
 
     renderer->MainScreen_SetScreenAttached3D(spPADashDials);
 
-    float aspectDiff = fabsf(real_3fcccccd - static_cast<float>(BSGraphics_gState_uiBackBufferWidth) / static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
+    float aspectDiff = fabsf(1.6f - static_cast<float>(BSGraphics_gState_uiBackBufferWidth) / static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
     float translateX;
     float translateY;
     float translateZ;
-    if (aspectDiff <= real_38d1b717) {
+    if (aspectDiff <= 0.0001f) {
         translateX = fUIPowerArmorGeometry_TranslateX16x10_uValue_str;
         translateY = fUIPowerArmorGeometry_TranslateY16x10_uValue_str;
         translateZ = fUIPowerArmorGeometry_TranslateZ16x10_uValue_str;
@@ -1094,7 +1091,7 @@ void PowerArmorGeometry::InitializePAHUDGeom()
                                  NiColor(fInventoryLight2DiffuseColorR_uValue_str, fInventoryLight2DiffuseColorG_uValue_str, fInventoryLight2DiffuseColorB_uValue_str),
                                  NiColor(fInventoryLight2Radius_uValue_str, 0.0f, 0.0f),
                                  fInventoryLight2DimmerValue_uValue_str);
-    renderer->Offscreen_AddLight(NiPoint3(0, real_43960000, 0),
+    renderer->Offscreen_AddLight(NiPoint3(0, 300.0f, 0),
                                  NiColor(fInventoryLight3DiffuseColorR_uValue_str, fInventoryLight3DiffuseColorG_uValue_str, fInventoryLight3DiffuseColorB_uValue_str),
                                  NiColor(fInventoryLight3Radius_uValue_str, 0.0f, 0.0f),
                                  fInventoryLight3DimmerValue_uValue_str);

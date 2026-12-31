@@ -92,7 +92,6 @@ extern CameraShakeData* BSTSingletonSDMBase_pinstanceS_ShakeData;
 extern GlobalPtr<NiNode> Main_spWorldRoot;
 extern float fCameraShakeMult;   // current shake strength
 extern float fCameraShakeCurrentTime;   // current shake time
-extern const float real_3f800000;   // 1.0f
 extern SettingT<GameSettingCollection> fCameraShakeTime;
 extern SettingT<GameSettingCollection> fCameraShakeMultMin;
 extern SettingT<GameSettingCollection> fCameraShakeDistMin;
@@ -117,15 +116,15 @@ void ShakeCamera(float afMult, const NiPoint3& arPos, float afDuration, float af
             float fFadeDelta = fCameraShakeDistFadeDelta.uValue.f * afMult;
             if (fFadeStart < fCameraShakeDistMin.uValue.f)
                 fFadeStart = fCameraShakeDistMin.uValue.f;
-            if (afDistanceMult != real_3f800000) {
+            if (afDistanceMult != 1.0f) {
                 fFadeStart *= afDistanceMult;
                 fFadeDelta *= afDistanceMult;
             }
             if (fDistance < fFadeDelta + fFadeStart) {
                 if (fDistance > fFadeStart)
-                    afMult *= real_3f800000 - (fDistance - fFadeStart) / fFadeDelta;
-                if (afMult > real_3f800000)
-                    afMult = real_3f800000;
+                    afMult *= 1.0f - (fDistance - fFadeStart) / fFadeDelta;
+                if (afMult > 1.0f)
+                    afMult = 1.0f;
                 else if (afMult < fCameraShakeMultMin.uValue.f)
                     afMult = fCameraShakeMultMin.uValue.f;
                 fCameraShakeMult = afMult;

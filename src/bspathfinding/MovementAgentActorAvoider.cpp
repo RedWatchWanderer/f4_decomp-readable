@@ -2370,12 +2370,11 @@ void init_IMovementQueryActorAvoidance_TypeString()
 
 // @f4 0x142b3d830  bscore/bscoremath.h:47
 extern float DEG_1_MovementAgentActorAvoider;
-extern float real_41700000;
 extern float DEG_15_MovementAgentActorAvoider;
 
 void init_DEG_15_MovementAgentActorAvoider()
 {
-	DEG_15_MovementAgentActorAvoider = real_41700000 * DEG_1_MovementAgentActorAvoider;
+	DEG_15_MovementAgentActorAvoider = 15.0f * DEG_1_MovementAgentActorAvoider;
 }
 
 // @f4 0x142b3d850  bscore/bscoremath.h:44
@@ -2392,12 +2391,11 @@ void init_DEG_1_MovementAgentActorAvoider()
 // @f4 0x142b3d870  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementAgentActorAvoider {
 extern float DEG_1_MovementAgentActorAvoider;
-extern float real_43b40000;
 extern float DEG_360_MovementAgentActorAvoider;
 
 void init_DEG_360_MovementAgentActorAvoider()
 {
-	DEG_360_MovementAgentActorAvoider = real_43b40000 * DEG_1_MovementAgentActorAvoider;
+	DEG_360_MovementAgentActorAvoider = 360.0f * DEG_1_MovementAgentActorAvoider;
 }
 }   // namespace ns_init_DEG_360_MovementAgentActorAvoider
 

@@ -69,7 +69,6 @@ void DynamicNavmesh_Shutdown(uint8_t* self)
 extern __declspec(thread) uint32_t etMemContextS;
 
 extern uint64_t appTimer_uiLastTime;
-extern const float real_3a83126f;
 
 struct FoundVisitor
 {
@@ -118,7 +117,7 @@ void TimedOwner::DynamicNavmesh_RemoveNavmeshesForCreatedObjects()
     list.BSTArray_ConditionalRemove_OperationRecord(visitor, true);
     if (found)
     {
-        float now = static_cast<float>(appTimer_uiLastTime) * real_3a83126f;
+        float now = static_cast<float>(appTimer_uiLastTime) * 0.001f;
         timed = true;
         time = now;
     }
@@ -4583,12 +4582,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDynamicNavmesh()
 // @f4 0x142b39460  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSDynamicNavmesh {
 extern float DEG_1_BSDynamicNavmesh;
-extern float real_41700000;
 extern float DEG_15_BSDynamicNavmesh;
 
 void init_DEG_15_BSDynamicNavmesh()
 {
-	DEG_15_BSDynamicNavmesh = real_41700000 * DEG_1_BSDynamicNavmesh;
+	DEG_15_BSDynamicNavmesh = 15.0f * DEG_1_BSDynamicNavmesh;
 }
 }   // namespace ns_init_DEG_15_BSDynamicNavmesh
 
@@ -4614,13 +4612,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDynamicNavmesh()
 
 // @f4 0x142b394b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDynamicNavmesh {
-extern float real_3f800000;
 extern float fHk2BSScaleSC_BSDynamicNavmesh;
 extern float fBS2HkScaleSC_BSDynamicNavmesh;
 
 void init_bhkConvert_fBS2HkScaleSC_BSDynamicNavmesh()
 {
-	fBS2HkScaleSC_BSDynamicNavmesh = real_3f800000 / fHk2BSScaleSC_BSDynamicNavmesh;
+	fBS2HkScaleSC_BSDynamicNavmesh = 1.0f / fHk2BSScaleSC_BSDynamicNavmesh;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDynamicNavmesh
 

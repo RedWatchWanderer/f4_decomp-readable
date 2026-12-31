@@ -136,13 +136,12 @@ void init_DEG_150_NiSystemPCH()
 // @f4 0x142aedef0  bscore/bscoremath.h:47
 // Engine globals: a cached scale is recomputed from a live value and a fixed factor.
 extern float DEG_1_NiSystemPCH;   // live scale input
-extern float real_41700000;   // fixed multiplier
 extern float DEG_15_NiSystemPCH;   // cached output
 
 // RecomputeCachedScale — caches the product of a live engine float and a fixed factor.
 // src: reasoned name (multiplies two engine globals and stores the cached result).
 void RecomputeCachedScale() {
-    DEG_15_NiSystemPCH = real_41700000 * DEG_1_NiSystemPCH;
+    DEG_15_NiSystemPCH = 15.0f * DEG_1_NiSystemPCH;
 }
 
 // @f4 0x142aedf10  bscore/bscoremath.h:56

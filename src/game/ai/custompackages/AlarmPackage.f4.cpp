@@ -328,7 +328,6 @@ struct PlayerCharacter {
 extern PlayerCharacter* pPlayer_2;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float AITimer_fTimer;
-extern const float real_3f800000;
 extern float fKillWitnessesTimerSetting_uValue_str;
 extern uint32_t iAINumberDaysToStayAngryforCrime_uValue_str;
 extern uint32_t BGSCrimeGoldEvent_uiIndex;
@@ -369,7 +368,7 @@ bool Crime::ShouldCrimeBeRemoved()
 {
     bool bflag = false;
     const float felapstime = AITimer_fTimer - fCrimeTimeStamp;
-    if (felapstime > real_3f800000) {
+    if (felapstime > 1.0f) {
         PlayerCharacter* pPlayer = pPlayer_2;
         if (this == pPlayer->pCurrentCrime && (pPlayer->crimeFlags & 4)) {
             bCanNotRemove = true;

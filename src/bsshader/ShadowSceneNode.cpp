@@ -5209,12 +5209,11 @@ bool BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize(PointerArray* array, u
 // @f4 0x142b4b550  bsshader/ShadowSceneNode.cpp:88
 namespace ns_init_ShadowSceneNode_HEMISPHERE_FOV_RAD {
 extern float DEG_TO_RAD_ShadowSceneNode;
-extern float real_43340000;
 extern float ShadowSceneNode_HEMISPHERE_FOV_RAD;
 
 void init_ShadowSceneNode_HEMISPHERE_FOV_RAD()
 {
-	ShadowSceneNode_HEMISPHERE_FOV_RAD = real_43340000 * DEG_TO_RAD_ShadowSceneNode;
+	ShadowSceneNode_HEMISPHERE_FOV_RAD = 180.0f * DEG_TO_RAD_ShadowSceneNode;
 }
 }   // namespace ns_init_ShadowSceneNode_HEMISPHERE_FOV_RAD
 
@@ -5232,12 +5231,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 // @f4 0x142b4b580  bsshader/ShadowSceneNode.cpp:89
 namespace ns_init_ShadowSceneNode_OMNI_FOV_RAD {
 extern float DEG_TO_RAD_ShadowSceneNode;
-extern float real_43b40000;
 extern float ShadowSceneNode_OMNI_FOV_RAD;
 
 void init_ShadowSceneNode_OMNI_FOV_RAD()
 {
-	ShadowSceneNode_OMNI_FOV_RAD = real_43b40000 * DEG_TO_RAD_ShadowSceneNode;
+	ShadowSceneNode_OMNI_FOV_RAD = 360.0f * DEG_TO_RAD_ShadowSceneNode;
 }
 }   // namespace ns_init_ShadowSceneNode_OMNI_FOV_RAD
 

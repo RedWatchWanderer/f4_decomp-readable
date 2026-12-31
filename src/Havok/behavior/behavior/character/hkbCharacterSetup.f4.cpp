@@ -166,7 +166,6 @@ class hkbMirroredSkeletonInfo;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(hkCriticalSection* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(hkCriticalSection* section);
 
-extern float real_3dcccccd;
 
 class hkaMirroredSkeleton : public hkReferencedObject
 {
@@ -244,7 +243,7 @@ hkaMirroredSkeleton const* hkbCharacterSetup::getMirroredSkeleton() const
                 m_mirroredSkeleton->setBonePairMap(info->m_bonePairMap.begin(), info->m_bonePairMap.getSize());
 
                 const hkQuaternionf axis = info->m_axisOfMirror;
-                m_mirroredSkeleton->setAllBoneInvariantsFromReferencePose(axis, real_3dcccccd);
+                m_mirroredSkeleton->setAllBoneInvariantsFromReferencePose(axis, 0.1f);
             }
         }
     }

@@ -168,7 +168,6 @@ namespace ns_scePadGetControllerInformation {
 // scePadGetControllerInformation // src: PDB 1.10.155
 // DualShock4 support: fills a controller-information record for a pad handle.
 
-extern const float real_42c80000;   // 100.0f touch-pad pixel-density divisor
 extern unsigned char scePadInit_data; // libpad initialized flag
 
 // src: reasoned (fields from the PDB pseudocode, layout from the disassembly)
@@ -231,7 +230,7 @@ int scePadGetControllerInformation(unsigned int handle, PadInfo* info)
     if (libpadGetReport(handle, &report, 0) == 0) {
         memset(info, 0, sizeof(PadInfo));
         if (report->connected != 0 && report->reportData != 0) {
-            info->touchPadPixelDensity = (float)report->touchResolutionScale / real_42c80000;
+            info->touchPadPixelDensity = (float)report->touchResolutionScale / 100.0f;
             info->touchResolutionX = report->touchResolutionX;
             info->touchResolutionY = report->touchResolutionY;
             info->touchPadInfo = report->touchPadInfo;

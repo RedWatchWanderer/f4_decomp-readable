@@ -13,7 +13,6 @@ enum PROCESS_TYPE {};
 extern void *operator_new(unsigned __int64 aSize) throw();
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
-extern const float real_3c23d70a;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -258,7 +257,7 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData
     if (pBase) {
       float fBaseScale = pBase->fScale;
       if (fBaseScale != pRef->GetScale())
-        pRef->SetScale(pRef->usRefScale * real_3c23d70a);
+        pRef->SetScale(pRef->usRefScale * 0.01f);
     }
     if (!abStillLoading)
       pRef->formFlags &= ~0x200000;

@@ -18,7 +18,6 @@ struct ScreenSpaceDecalState {
     float lifetimeFraction;
 };
 
-extern float real_3f800000;
 
 bool BSTempEffect_Update(BSTempEffectScreenSpaceDecal* self);
 
@@ -30,8 +29,8 @@ bool BSTempEffectScreenSpaceDecal::Update()
     bool bkeep = BSTempEffect_Update(this);
     if (!bkeep) {
         float ftimer = endTime - startTime;
-        if (ftimer >= 0.0f && ftimer <= real_3f800000) {
-            static_cast<ScreenSpaceDecalState*>(decal)->lifetimeFraction = real_3f800000 - ftimer;
+        if (ftimer >= 0.0f && ftimer <= 1.0f) {
+            static_cast<ScreenSpaceDecalState*>(decal)->lifetimeFraction = 1.0f - ftimer;
             bkeep = true;
         }
     }

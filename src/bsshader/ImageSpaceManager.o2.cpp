@@ -4230,7 +4230,6 @@ void BSImagespaceShaderSSLRRaytracing_SetupGeometry(BSImagespaceShaderSSLRRaytra
 namespace ns_BSImagespaceShaderVLSScatterAccum_SetupGeometry {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-extern const float real_400ccccd;
 extern const float BSImagespaceShaderVLSScatterAccum_SetupGeometry_vlsshadowpower;
 
 typedef NiPoint4::NiPoint4Struct ShaderVector;
@@ -4466,9 +4465,9 @@ void BSImagespaceShaderVLSScatterAccum::SetupGeometry(BSRenderPass *__formal) {
     ShaderVector color;
     color.x = shape->m_kDiff.red;
     const float intensity = shape->m_fDimmer;
-    color.x = powf(color.x, real_400ccccd);
-    color.y = powf(shape->m_kDiff.green, real_400ccccd);
-    color.z = powf(shape->m_kDiff.blue, real_400ccccd);
+    color.x = powf(color.x, 2.2f);
+    color.y = powf(shape->m_kDiff.green, 2.2f);
+    color.z = powf(shape->m_kDiff.blue, 2.2f);
     color.w = light->base.fVolumetricLightIntensity;
     ShaderVector scaled;
     scaled.z = color.z * intensity;
@@ -4627,7 +4626,6 @@ void BSImagespaceShaderVLSSliceScatterInterp::SetupGeometry(uint32_t)
 namespace ns_BSImagespaceShaderVLSSliceScatterRay_SetupGeometry {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-extern const float real_400ccccd;
 
 typedef NiPoint4::NiPoint4Struct ShaderVector;
 
@@ -4861,9 +4859,9 @@ void BSImagespaceShaderVLSSliceScatterRay::SetupGeometry(BSRenderPass *__formal)
     ShaderVector color;
     color.x = shape->m_kDiff.red;
     const float intensity = shape->m_fDimmer;
-    color.x = powf(color.x, real_400ccccd);
-    color.y = powf(shape->m_kDiff.green, real_400ccccd);
-    color.z = powf(shape->m_kDiff.blue, real_400ccccd);
+    color.x = powf(color.x, 2.2f);
+    color.y = powf(shape->m_kDiff.green, 2.2f);
+    color.z = powf(shape->m_kDiff.blue, 2.2f);
     color.w = light->base.fVolumetricLightIntensity;
     ShaderVector scaled;
     scaled.z = color.z * intensity;

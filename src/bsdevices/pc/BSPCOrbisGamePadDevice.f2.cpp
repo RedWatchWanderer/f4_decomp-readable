@@ -91,7 +91,6 @@ void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
 }   // namespace ns_BSPCOrbisGamepadDevice_Poll
 
 // @f4 0x141b33ca0  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:170
-extern float real_437f0000; // 255
 
 // src: reasoned (the rumble strengths, one byte each)
 struct Rumble
@@ -115,14 +114,14 @@ public:
 // Virtual slot 6: sets the rumble (each strength 0..1, scaled to a byte and clamped).
 void BSPCOrbisGamepadDevice::SetVibration(float afBigMotor, float afSmallMotor)
 {
-    afBigMotor *= real_437f0000;
-    afSmallMotor *= real_437f0000;
-    if (afBigMotor > real_437f0000)
-        afBigMotor = real_437f0000;
+    afBigMotor *= 255.0f;
+    afSmallMotor *= 255.0f;
+    if (afBigMotor > 255.0f)
+        afBigMotor = 255.0f;
     else if (afBigMotor < 0.0f)
         afBigMotor = 0.0f;
-    if (afSmallMotor > real_437f0000)
-        afSmallMotor = real_437f0000;
+    if (afSmallMotor > 255.0f)
+        afSmallMotor = 255.0f;
     else if (afSmallMotor < 0.0f)
         afSmallMotor = 0.0f;
     Rumble param;

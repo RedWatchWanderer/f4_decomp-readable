@@ -9,8 +9,6 @@
 // real_45610000 over the value of global 0x3a (TESForm_GetFormByNumericID; value at +0x30). The current hour comes from the
 // calendar in BSTSingletonSDMBase_pinstanceS_Calendar (Calendar_GetHour). Real names unknown.
 
-extern const float real_41c00000;   // hours per day
-extern const float real_45610000;   // scale numerator
 
 struct Global
 {
@@ -37,8 +35,8 @@ float Timer::GetElapsed() const
     Global* global = TESForm_GetFormByNumericID(0x3a);
     float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     if (fhour < startHour)
-        fhour += real_41c00000;
-    return (real_45610000 / global->value) * (fhour - startHour);
+        fhour += 24.0f;
+    return (3600.0f / global->value) * (fhour - startHour);
 }
 
 // @f4 0x140e33a70  game/ai/AIProcess.cpp:3214

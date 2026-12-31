@@ -118,7 +118,6 @@ inline void FixedString512::appendAndClear(FixedString512 &source, size_t count)
     bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, source.text, count);
     source.clear();
 }
-extern const float real_3f800000;
 extern ServiceInfo *bnet_GlobalInfo_GetProduct(const RequestContext *);
 extern unsigned bnet_GetCurrentPlatform();
 extern WrappedCallback bnet_MakeCallback_lambda_52f20290(const Completion &);
@@ -161,7 +160,7 @@ void LogoutFlow::PushLogoutSteps(const Session &session, const RequestContext *c
         HttpResponseInfo info;
         callback->info.moveFrom(info);
     } else {
-        progressPerJob = real_3f800000 / static_cast<int>(jobCount);
+        progressPerJob = 1.0f / static_cast<int>(jobCount);
     }
     _InterlockedExchange(&pending, jobCount);
 }

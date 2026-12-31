@@ -6443,7 +6443,6 @@ public:
 
 NiNode* DemandFaceBonesModel(const char* apModelName);
 extern BSSpinLock sPartsCriticalSection;
-extern const float real_3f800000;
 
 class TESNPC
 {
@@ -6710,7 +6709,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
     NiNode* pSkeleton = pRoot;
     const char* pName = (aeBipedObject != BO_NONE && object[aeBipedObject].pPartModel) ? object[aeBipedObject].pPartModel->GetModel() : str_empty;
     NiTransform actorTransf;
-    actorTransf.m_fScale = real_3f800000;
+    actorTransf.m_fScale = 1.0f;
     spactorRef->GetTransform(actorTransf);
     bool bClothCreated = false;
     BSClothExtraData* pclothExtra = BSClothUtils::CreateClothFor3d(*apNode, pName, actorTransf, pSkeleton);

@@ -1142,12 +1142,11 @@ void StateData::Init()
 // @f4 0x142b3f240  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerAgentTargetPosAndVel {
 extern float DEG_1_MovementTweenerAgentTargetPosAndVel;
-extern float real_41700000;
 extern float DEG_15_MovementTweenerAgentTargetPosAndVel;
 
 void init_DEG_15_MovementTweenerAgentTargetPosAndVel()
 {
-	DEG_15_MovementTweenerAgentTargetPosAndVel = real_41700000 * DEG_1_MovementTweenerAgentTargetPosAndVel;
+	DEG_15_MovementTweenerAgentTargetPosAndVel = 15.0f * DEG_1_MovementTweenerAgentTargetPosAndVel;
 }
 }   // namespace ns_init_DEG_15_MovementTweenerAgentTargetPosAndVel
 

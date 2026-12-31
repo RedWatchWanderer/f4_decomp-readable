@@ -15,7 +15,6 @@ public:
     hkPadSpu<int> m_numGridCells,m_numLinks;
 };
 extern const hkVector4f xmm_000000003f8000003f80000000000000,xmm_0000000000000000000000003f800000;
-extern const float real_3f000000;
 class hknpGridSpaceSplitter : public hknpSpaceSplitter {
 public:
     hknpGridSpaceSplitter(float cellSize,int numCells);
@@ -36,7 +35,7 @@ hknpGridSpaceSplitter::hknpGridSpaceSplitter(float cellSize,int numCells):hknpSp
     axis1.setMul(reciprocal,xmm_000000003f8000003f80000000000000);
     m_axis1=axis1;
     m_axis0=axis0;
-    m_numSplits=static_cast<int>(hkMath::sqrt(static_cast<float>(numCells))+real_3f000000);
+    m_numSplits=static_cast<int>(hkMath::sqrt(static_cast<float>(numCells))+0.5f);
     m_splitMask=m_numSplits-1;
     setNumCells(numCells);
     initSortedLinks(numCells);

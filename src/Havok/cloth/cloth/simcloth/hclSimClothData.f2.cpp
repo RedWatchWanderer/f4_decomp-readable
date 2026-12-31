@@ -214,11 +214,10 @@ void hclSimClothData::enableLandscapeCollision(
 }   // namespace ns_hclSimClothData_enableLandscapeCollision_hkArray
 
 // @f4 0x141ec2b70  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:48
-extern const float real_3f800000;  // 1
 
 // Stores the value and its reciprocal (0 for a value of 0) into the pair.
 void hclSimClothData_ParticleData_setMass(float* pair, float value)
 {
     pair[0] = value;
-    pair[1] = value == 0.0f ? 0.0f : real_3f800000 / value;
+    pair[1] = value == 0.0f ? 0.0f : 1.0f / value;
 }

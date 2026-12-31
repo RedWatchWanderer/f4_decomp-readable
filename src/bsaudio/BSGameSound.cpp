@@ -1,5 +1,6 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -159,8 +160,6 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
 
 // @f4 0x141aeeec0  bsaudio/BSGameSound.cpp:367
 namespace ns_BSGameSound_UpdateFrequencyModifier {
-extern const float real_3dcccccd;
-extern const float real_3f800000;
 
 struct Source {
   virtual void v0();
@@ -211,13 +210,13 @@ struct BSGameSound {
 
 float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
   Actor *pcategory = pCategory;
-  float fminMult = real_3dcccccd;
+  float fminMult = 0.1f;
   bool bblockChange = false;
   if (pcategory) {
     fminMult = pcategory->GetMinFrequencyMult();
     bblockChange = pcategory->GetBlockSpeedChange();
   }
-  float fmodifier = real_3f800000;
+  float fmodifier = 1.0f;
   if (HasFlag() && bblockChange)
     return fCurrentFreqModifier;
   unsigned __int64 k = pOutputModel;
@@ -929,7 +928,6 @@ void BSGameSound::StopSyncedPlayback()
 
 // @f4 0x141aef570  bsaudio/BSGameSound.cpp:173
 namespace ns_BSGameSound_Update {
-extern float real_7f7fffff;
 
 struct BSIAttenuationCharacteristics
 {
@@ -992,7 +990,7 @@ bool BSGameSound_Update(BSGameSound* state)
         state->uiStateFlags &= 0xffff7fff;
     }
 
-    float value = real_7f7fffff;
+    float value = FLT_MAX;
     if (state->pOutputModel && state->pOutputModel->DoGetAttenuatesWithDistance())
         value = state->pOutputModel->DoGetAttenuation()->GetMaxDistance();
 
@@ -1163,13 +1161,12 @@ struct BSGameSound
     float GetMaxDistance();
 };
 
-extern float real_7f7fffff;
 
 float BSGameSound::GetMaxDistance()
 {
     if (pOutputModel != NULL && pOutputModel->DoGetAttenuatesWithDistance())
         return pOutputModel->DoGetAttenuation()->GetMaxDistance();
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 }   // namespace ns_BSGameSound_GetMaxDistance
 
@@ -1423,8 +1420,6 @@ void BSGameSound::SetOutputModel(BSISoundOutputModel const* apNewModel)
 
 // @f4 0x141aef980  bsaudio/BSGameSound.cpp:213
 namespace ns_BSGameSound_Calc2DAttenuation {
-extern float real_7f7fffff;
-extern float real_3727c5ac;
 
 namespace BSAudioUtil {
     short AmplitudeToMillibels(float amplitude);
@@ -1466,8 +1461,8 @@ public:
 // src: PC_PDB_2019 0x141aef980
 unsigned short BSGameSound::Calc2DAttenuation() const
 {
-    float maxDistance = real_7f7fffff;
-    float fcurrVol = real_3727c5ac;
+    float maxDistance = FLT_MAX;
+    float fcurrVol = 0.00001f;
     if (pOutputModel && pOutputModel->DoGetAttenuatesWithDistance())
         maxDistance = pOutputModel->DoGetAttenuation()->GetMaxDistance();
     if (maxDistance > fDistanceToListener && pOutputModel && pOutputModel->DoGetAttenuatesWithDistance())

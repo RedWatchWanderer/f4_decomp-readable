@@ -2259,12 +2259,11 @@ void init_IMovementHandlerAgent_StageString()
 // @f4 0x142b395c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerArbiter {
 extern float DEG_1_MovementHandlerArbiter;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerArbiter;
 
 void init_DEG_15_MovementHandlerArbiter()
 {
-	DEG_15_MovementHandlerArbiter = real_41700000 * DEG_1_MovementHandlerArbiter;
+	DEG_15_MovementHandlerArbiter = 15.0f * DEG_1_MovementHandlerArbiter;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerArbiter
 
@@ -2282,12 +2281,11 @@ void init_DEG_1_MovementHandlerArbiter()
 // @f4 0x142b39600  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementHandlerArbiter {
 extern float DEG_1_MovementHandlerArbiter;
-extern float real_43b40000;
 extern float DEG_360_MovementHandlerArbiter;
 
 void init_DEG_360_MovementHandlerArbiter()
 {
-	DEG_360_MovementHandlerArbiter = real_43b40000 * DEG_1_MovementHandlerArbiter;
+	DEG_360_MovementHandlerArbiter = 360.0f * DEG_1_MovementHandlerArbiter;
 }
 }   // namespace ns_init_DEG_360_MovementHandlerArbiter
 

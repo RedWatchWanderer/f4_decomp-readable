@@ -13640,13 +13640,12 @@ bool BSPathingStream_Trait_BSNavmeshCoverEdge_Write(char* arStream, char* arVal)
 
 // @f4 0x142b38f70  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmesh {
-extern float real_3f800000;
 extern float fHk2BSScaleSC_BSNavmesh;
 extern float fBS2HkScaleSC_BSNavmesh;
 
 void init_bhkConvert_fBS2HkScaleSC_BSNavmesh()
 {
-	fBS2HkScaleSC_BSNavmesh = real_3f800000 / fHk2BSScaleSC_BSNavmesh;
+	fBS2HkScaleSC_BSNavmesh = 1.0f / fHk2BSScaleSC_BSNavmesh;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmesh
 

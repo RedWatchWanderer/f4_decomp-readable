@@ -286,7 +286,6 @@ struct ContainerMenuCounters {
 };
 extern ContainerMenuCounters* ImageSpaceManager_pInstance;
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // The empty entry that ends every hash map's chains.  src: PC_PDB_2019 (deadbeef); use src: modding community
 // (CommonLibF4: the sentinel)
@@ -349,10 +348,10 @@ BarterMenu::BarterMenu(const UIMessage&)
 {
     BSGFxShaderFXTarget& rfilterHolder = *filterHolder;
     BSGFxObject::make_unique_ptr(pCapsTransferBackground_mc, rfilterHolder, "Menu_mc.CapsTransferInfo_mc.Background_mc");
-    pCapsTransferBackground_mc->EnableShadedBackground(kBackgroundColor_HUD, real_3f800000);
+    pCapsTransferBackground_mc->EnableShadedBackground(kBackgroundColor_HUD, 1.0f);
     shaderFXObjects.push_back(pCapsTransferBackground_mc.get());
     BSGFxObject::make_unique_ptr(pCapsTransferInfo_mc, rfilterHolder, "Menu_mc.CapsTransferInfo_mc");
-    pCapsTransferInfo_mc->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
+    pCapsTransferInfo_mc->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
     shaderFXObjects.push_back(pCapsTransferInfo_mc.get());
     ++ImageSpaceManager_pInstance->uiContainerMenusOpened;
 }

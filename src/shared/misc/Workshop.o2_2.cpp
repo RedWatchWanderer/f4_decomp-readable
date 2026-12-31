@@ -9076,7 +9076,6 @@ void std_Func_impl_Do_call_lambda_c29ad068(Object* apArg1)
 namespace ns_std_Func_impl_Do_call_lambda_e0e04721 {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
-extern "C" float real_bf800000;
 
 extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, uint32_t* _V0)
 {
@@ -9093,7 +9092,7 @@ extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, uint32_t* _
             reinterpret_cast<void(*)(void*, void*, float)>(vtable2[9])(
                 reinterpret_cast<uint8_t*>(obj) + 0x58,
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr2) + 0x410),
-                real_bf800000);
+                -1.0f);
         }
     }
     return BSContainer::Continue;
@@ -11908,7 +11907,6 @@ namespace Workshop
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
-extern const float real_3ca3d70a;
 extern const BGSDefaultObject Workshop_MaterialTypeTerrain;
 extern const BGSDefaultObject Workshop_WorkshopPenetrationMaterialTypes;
 
@@ -11957,7 +11955,7 @@ void Workshop::hknpWorkshopIntersectCollector::addHit(const hknpCollisionResult&
         float fraction;
         memcpy(&fraction, &hit.m_fraction.ref(), sizeof(fraction));
         const __m128 absoluteFraction = _mm_and_ps(_mm_load_ss(&fraction), xmm_7fffffff7fffffff7fffffff7fffffff);
-        if (_mm_cvtss_f32(absoluteFraction) >= real_3ca3d70a)
+        if (_mm_cvtss_f32(absoluteFraction) >= 0.02f)
         {
             hknpAnyHitCollector_addHit(this, hit);
             return;
@@ -14513,24 +14511,22 @@ void init_Workshop_CurrentPlacementItemData()
 // @f4 0x1429b95b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Workshop {
 extern float DEG_1_Workshop;
-extern float real_41700000;
 extern float DEG_15_Workshop;
 
 void init_DEG_15_Workshop()
 {
-	DEG_15_Workshop = real_41700000 * DEG_1_Workshop;
+	DEG_15_Workshop = 15.0f * DEG_1_Workshop;
 }
 }   // namespace ns_init_DEG_15_Workshop
 
 // @f4 0x1429b95d0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_Workshop {
 extern float DEG_1_Workshop;
-extern float real_43340000;
 extern float DEG_180_Workshop;
 
 void init_DEG_180_Workshop()
 {
-	DEG_180_Workshop = real_43340000 * DEG_1_Workshop;
+	DEG_180_Workshop = 180.0f * DEG_1_Workshop;
 }
 }   // namespace ns_init_DEG_180_Workshop
 
@@ -14548,12 +14544,11 @@ void init_DEG_1_Workshop()
 // @f4 0x1429b9610  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_Workshop {
 extern float DEG_1_Workshop;
-extern float real_43b40000;
 extern float DEG_360_Workshop;
 
 void init_DEG_360_Workshop()
 {
-	DEG_360_Workshop = real_43b40000 * DEG_1_Workshop;
+	DEG_360_Workshop = 360.0f * DEG_1_Workshop;
 }
 }   // namespace ns_init_DEG_360_Workshop
 

@@ -232,9 +232,6 @@ extern float fMagicUnitsPerFoot_uValue_str;
 extern float fMagicExplosionPowerMax_uValue_str;
 extern float fMagicExplosionClutterMult_uValue_str;
 extern float fBS2HkScaleSC_MagicCaster;
-extern const float real_358637bd;
-extern const float real_3f800000;
-extern const float real_3f000000;
 
 struct ImpulsePoint
 {
@@ -243,8 +240,8 @@ struct ImpulsePoint
     float Unitize()
     {
         float length = sqrtf(x * x + y * y + z * z);
-        if (length > real_358637bd) {
-            const float inverse = real_3f800000 / length;
+        if (length > 0.000001f) {
+            const float inverse = 1.0f / length;
             x *= inverse;
             y *= inverse;
             z *= inverse;
@@ -314,7 +311,7 @@ void MagicCaster_ExplodeHitBody(void* self, ContactPoint* apHit, void* apWorld, 
         if (fmagnitude > fMagicExplosionPowerMax_uValue_str)
             fmagnitude = fMagicExplosionPowerMax_uValue_str;
         fmagnitude *= fMagicExplosionClutterMult_uValue_str;
-        direction.z += real_3f000000;
+        direction.z += 0.5f;
         direction.x *= fmagnitude;
         direction.y *= fmagnitude;
         direction.z *= fmagnitude;
@@ -498,7 +495,6 @@ public:
     float GetCost(Actor* apActor) const;
 };
 
-extern float DAT_142c48d60;   // 1.0f
 
 class MagicCaster
 {
@@ -531,7 +527,7 @@ public:
 // src: PC_PDB_2019 0x140c662d0
 float MagicCaster::GetCurrentSpellCost()
 {
-    if (fCurrentSpellCost == DAT_142c48d60) {
+    if (fCurrentSpellCost == 1.0f) {
         MagicItem* pspell = pCurrentSpell;
         if (pspell) {
             return pspell->GetCost(GetCasterAsActor());

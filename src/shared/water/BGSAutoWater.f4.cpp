@@ -836,7 +836,6 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_SubBound_CreateMultiBound {
 #define NIPOINT3_SPECIAL_MEMBERS
-extern const float real_3f000000;
 
 class BSMultiBoundShape : public NiObject
 {
@@ -878,8 +877,8 @@ struct SubBound
 BSMultiBoundAABB* SubBound::CreateMultiBound(float afWaterHeight) const
 {
     return new BSMultiBoundAABB(
-        NiPoint3((fMinX + fMaxX) * real_3f000000, (fMinY + fMaxY) * real_3f000000, afWaterHeight),
-        NiPoint3((fMaxX - fMinX) * real_3f000000, (fMaxY - fMinY) * real_3f000000, 0.0f));
+        NiPoint3((fMinX + fMaxX) * 0.5f, (fMinY + fMaxY) * 0.5f, afWaterHeight),
+        NiPoint3((fMaxX - fMinX) * 0.5f, (fMaxY - fMinY) * 0.5f, 0.0f));
 }
 }   // namespace ns_SubBound_CreateMultiBound
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

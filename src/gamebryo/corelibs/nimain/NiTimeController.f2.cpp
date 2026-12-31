@@ -134,27 +134,22 @@ float NiTimeController::ComputeScaledTime(float time) {
 
 // @f4 0x142aeed60  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTimeController {
-extern float real_3f758559;
-extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiTimeController;
 
 // Stores the factor globals' ratio, scaled by the square root of the first.
 void init_ISQRT_ADDITIVE_CONSTANT_NiTimeController()
 {
-    float divisor = real_3f758559;
-    float factor = real_3f800a31;
+    float divisor = 0.959066f;
+    float factor = 1.000311f;
     ISQRT_ADDITIVE_CONSTANT_NiTimeController = factor / sqrtf(divisor);
 }
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTimeController
 
 // @f4 0x142aeed80  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern const float real_3f758559;
-extern const float real_bf000000;
-extern const float real_3f800a31;
 extern float       ISQRT_FACTOR_NiTimeController;
 
 // Static initialiser: scale / (base * sqrt(base)) * factor.
 void init_ISQRT_FACTOR_NiTimeController()
 {
-    ISQRT_FACTOR_NiTimeController = real_bf000000 / (sqrtf(real_3f758559) * real_3f758559) * real_3f800a31;
+    ISQRT_FACTOR_NiTimeController = -0.5f / (sqrtf(0.959066f) * 0.959066f) * 1.000311f;
 }

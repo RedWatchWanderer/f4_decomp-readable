@@ -54,13 +54,12 @@ void init_DEG_15_BSGraphicsPCH()
 
 // @f4 0x142af70d0  bscore/bscoremath.h:56
 extern float DEG_1_BSGraphicsPCH;
-extern float real_43340000;
 extern float DEG_180_BSGraphicsPCH;
 
 // Scales the stored value by the constant factor.
 void init_DEG_180_BSGraphicsPCH()
 {
-    DEG_180_BSGraphicsPCH = real_43340000 * DEG_1_BSGraphicsPCH;
+    DEG_180_BSGraphicsPCH = 180.0f * DEG_1_BSGraphicsPCH;
 }
 
 // @f4 0x142af70f0  bscore/bscoremath.h:44

@@ -253,11 +253,7 @@ public:
 // src: PC_PDB_2019 fcos45S and its initialization flag in the function pack.
 extern hkSimdFloat32 fcos45S_hkaFootPlacementIkSolver;
 extern unsigned int S1_hkaFootPlacementIkSolver;
-extern const float real_42340000;   // pi/4
-extern const float real_7f7fffee;   // FLT_MAX ray sentinel
 extern const hkVector4f xmm_3a83126f3a83126f3a83126f3a83126f;
-extern const float real_3c23d70a;
-extern const float real_bc23d70a;
 
 // Tests the heel and toe rays against the minimum ground slope and selects the projected foot position.
 // src: f3_decomp f3staging/f3blk_00940000_o2.cpp:25199 hkaFootPlacementIkSolver::castFoot (Havok 5.5 twin; structure and names)
@@ -269,14 +265,14 @@ bool hkaFootPlacementIkSolver::castFoot(const hkaFootPlacementIkSolver::Input& i
     const hkSimdFloat32 rayLength = rayDownDistance + rayUpDistance;
     if (!(S1_hkaFootPlacementIkSolver & 1u)) {
         S1_hkaFootPlacementIkSolver |= 1u;
-        fcos45S_hkaFootPlacementIkSolver = hkSimdFloat32::fromFloat(cosf(real_42340000));
+        fcos45S_hkaFootPlacementIkSolver = hkSimdFloat32::fromFloat(cosf(45.0f));
     }
     const hkSimdFloat32& fcos45S = fcos45S_hkaFootPlacementIkSolver;
 
     hkVector4f secondRayNormalWS;
     hkVector4f footEndHitPointWS;
 
-    float footRayFraction = real_7f7fffee;
+    float footRayFraction = 3.40282e+38f;
     hkVector4f firstRayNormalWS;
     hkVector4f footToWS; footToWS.setAddMul(footWS, m_setup.m_worldUpDirectionWS, -rayDownDistance);
     hkVector4f footFromWS; footFromWS.setAddMul(footWS, m_setup.m_worldUpDirectionWS, rayUpDistance);
@@ -302,8 +298,8 @@ bool hkaFootPlacementIkSolver::castFoot(const hkaFootPlacementIkSolver::Input& i
         footEndHitPointWS.setAddMul(footEndFromWS, footEndRayWS, hkSimdFloat32::fromFloat(footEndRayFraction));
     }
 
-    const float maxCosDifference = real_3c23d70a;
-    const float minCosDifference = real_bc23d70a;
+    const float maxCosDifference = 0.01f;
+    const float minCosDifference = -0.01f;
     bool groundFound = true;
     hkSimdFloat32 fraction;
     for (;;)

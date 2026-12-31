@@ -137,7 +137,6 @@ public:
 
 extern unsigned char bSleepInterruptedS;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
-extern float real_3d2aaaab;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*) throw();
 float Calendar_GetDaysPassedExact(void*);
 void TESObjectREFR_Events_SendSleepStartEvent(float, float, void*);
@@ -167,7 +166,7 @@ void PlayerCharacter_Sleep(PlayerCharacter* __restrict apThis, int aiHours)
     float daysPassed = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
     if (apThis->bSleeping)
     {
-        TESObjectREFR_Events_SendSleepStartEvent(daysPassed, (float)aiHours * real_3d2aaaab + daysPassed, &spfurptr);
+        TESObjectREFR_Events_SendSleepStartEvent(daysPassed, (float)aiHours * 0.041666668f + daysPassed, &spfurptr);
     }
 }
 }   // namespace ns_PlayerCharacter_Sleep
@@ -2204,7 +2203,6 @@ public:
     float ComputeTeleportDoorPathLength(const BSPathingLocation* a, const BSPathingLocation* b, float f, BSPathingLockData* pLock, BSPathing::DOOR_LOCK_DISPOSITION e);
 };
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern float real_7f7fffff;
 class PlayerCharacter : public Actor {
 public:
     float GetTotalDistanceToTarget(TESObjectREFR* apTargetRef);
@@ -2219,7 +2217,7 @@ float PlayerCharacter::GetTotalDistanceToTarget(TESObjectREFR* apTargetRef)
         float r = pPathing->ComputeTeleportDoorPathLength(pPathing->MakePathingLocation(&a, this), pt, 0.0f, 0, BSPathing::DLD_NONE);
         return r;
     }
-    return real_7f7fffff;
+    return FLT_MAX;
 }
 }   // namespace ns_PlayerCharacter_GetTotalDistanceToTarget
 
@@ -2728,7 +2726,6 @@ public:
   RefrHandle horseMarker;
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern const float real_3c23d70a, real_bf800000;
 extern float fPlayerHealthHeartbeatSlow_uValue_str, fLowHealthIModTimer, fPlayerCharacterDrawSheatheTimeoutG_uValue_str;
 extern bool bLowHealthIModEnabled_uValue_str, bshouldPlayLowHealthIMod, RadioEnableQueued, bStartPipboyLight;
 extern NiPoint3 NiPoint3_ZERO;
@@ -2844,7 +2841,7 @@ inline void PlayerCharacter::UpdateFreeCamera(float afDelta,
 void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   Actor_FinishLoadGame(this, apLoadGameBuffer);
   if (apLoadGameBuffer->TestFlag(4))
-    TESObjectREFR_SetScale(this, usRefScale * real_3c23d70a);
+    TESObjectREFR_SetScale(this, usRefScale * 0.01f);
   PlayerCharacter_UpdateCamera(this);
   if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3)) {
     UpdateFreeCamera(0.0f, true);
@@ -2873,7 +2870,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   if (lowHealth != bshouldPlayLowHealthIMod) {
     bshouldPlayLowHealthIMod = lowHealth;
     if (lowHealth)
-      fLowHealthIModTimer = real_bf800000;
+      fLowHealthIModTimer = -1.0f;
   }
   unsigned state = (stateFlags >> 1) & 7;
   if (state == 2 || state == 5)
@@ -3758,7 +3755,6 @@ extern SettingT<GameSettingCollection> sPADisallowed;
 extern SettingT<GameSettingCollection> sPARequired;
 extern SettingT<GameSettingCollection> fTeleportDoorActivatePlayerBusyTimer;
 extern float AITimer_fTimer;
-extern const float real_3f800000;
 
 bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >& aspActivateRef)
 {
@@ -3819,7 +3815,7 @@ bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHan
         if (aspActivateRef.get() && bactivationSuccess)
         {
             if (aspActivateRef->pObjectReference->formType != 0x20 || !aspActivateRef->GetTeleport())
-                SetActionSoundValue(AiFormulas::GetSoundLevelValue(IsSneaking() ? SOUND_LEVEL_QUIET : SOUND_LEVEL_NORMAL, real_3f800000));
+                SetActionSoundValue(AiFormulas::GetSoundLevelValue(IsSneaking() ? SOUND_LEVEL_QUIET : SOUND_LEVEL_NORMAL, 1.0f));
         }
         else
             UIUtils::PlayMenuSound((const BGSSoundDescriptorForm*)GetCached(), true);

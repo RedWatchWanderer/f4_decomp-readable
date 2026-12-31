@@ -994,7 +994,6 @@ extern char atexit_BSFixedString_QEmptyString_empty;
 extern char BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern char BSResource_CacheEventSource;
-extern float real_42c80000;
 
 void* BSFixedString_QString(OwnerState* state);
 void BSFixedString_ctor_char(void* storage, void* param);
@@ -1064,7 +1063,7 @@ void BSResource_CacheDrive_Task_OnValid(Holder* holder, CacheDrive* arCacheDrive
     }
     CacheEvent args;
     args.eType = 1;
-    args.fValue = real_42c80000;
+    args.fValue = 100.0f;
     args.rFileName = &holder->owner->state;
     args.rStringValue = &BSFixedString_QEmptyString_empty;
     BSTEventSource_BSResource_CacheEvent_Notify(&BSResource_CacheEventSource, &args);

@@ -172,7 +172,6 @@ namespace ns_BGSSoundCategorySnapshot_GetCategoryMult {
 class BGSSoundCategory;
 
 // The value returned when the snapshot has no entry.  src: reasoned (a constant the game keeps in its data)
-extern const float real_3f800000;
 
 // CRC-32 hashes.  src: modding community (Buffout 4 PDB)
 struct BSCRC32 {
@@ -232,7 +231,7 @@ public:
 // The volume multiplier this snapshot gives a sound category, or the default.  src: modding community (Buffout 4 PDB)
 float BGSSoundCategorySnapshot::GetCategoryMult(BGSSoundCategory* apCategory) const
 {
-    float result = real_3f800000;
+    float result = 1.0f;
     CategoryMultEntry* entry = categoryMults.Find(apCategory);
     if (entry) {
         result = entry->value;

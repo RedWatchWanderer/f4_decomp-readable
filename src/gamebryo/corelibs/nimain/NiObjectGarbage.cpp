@@ -123,8 +123,6 @@ extern NiRefObject** NiObjectGarbage_ObjectGarbageA_pCurrHeadPos;        // Obje
 extern unsigned int NiObjectGarbage_ObjectGarbageA_Size;         // ObjectGarbageA.Size
 extern float NiObjectGarbage_fMaxTime;                // fMaxTime
 extern float BSPrecisionTimer_fFrequencyMS;                // BSPrecisionTimer::fFrequencyMS
-extern const float real_3dcccccd;          // 0.1f
-extern const float real_3ca3d70a;          // 0.02f
 
 __int64 BSPrecisionTimer_GetTimer(void);                   // BSPrecisionTimer::GetTimer
 void BSTObjectArenaHeapAlloc_Deallocate(void* pAlloc, void* pPage); // BSTObjectArenaHeapAlloc::Deallocate
@@ -183,11 +181,11 @@ void NiObjectGarbage::Update()
     float ftime = NiObjectGarbage_fMaxTime;
     if (NiObjectGarbage_ObjectGarbageA_Size > 0x4E20)
     {
-        ftime += real_3dcccccd;
+        ftime += 0.1f;
     }
     else if (NiObjectGarbage_ObjectGarbageA_Size > 0xC8)
     {
-        ftime += real_3ca3d70a;
+        ftime += 0.02f;
     }
 
     udTimer = BSPrecisionTimer_GetTimer();

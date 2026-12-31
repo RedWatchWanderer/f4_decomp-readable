@@ -1363,12 +1363,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationLis
 
 // @f4 0x1429d92a0  bscore/bscoremath.h:47
 extern float DEG_1_FOIslandActivationListener;
-extern float real_41700000;
 extern float DEG_15_FOIslandActivationListener;
 
 void init_DEG_15_FOIslandActivationListener()
 {
-    DEG_15_FOIslandActivationListener = real_41700000 * DEG_1_FOIslandActivationListener;
+    DEG_15_FOIslandActivationListener = 15.0f * DEG_1_FOIslandActivationListener;
 }
 
 // @f4 0x1429d92c0  bscore/bscoremath.h:44

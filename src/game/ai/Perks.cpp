@@ -2320,12 +2320,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks()
 
 // @f4 0x142a74110  bscore/bscoremath.h:47
 extern float DEG_1_Perks;
-extern float real_41700000;
 extern float DEG_15_Perks;
 
 void init_DEG_15_Perks()
 {
-	DEG_15_Perks = real_41700000 * DEG_1_Perks;
+	DEG_15_Perks = 15.0f * DEG_1_Perks;
 }
 
 // @f4 0x142a74130  bscore/bscoremath.h:44

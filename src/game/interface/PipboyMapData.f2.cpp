@@ -1,5 +1,6 @@
 // Functions of game/interface/PipboyMapData in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -63,7 +64,6 @@ struct MapDataSingleton {
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const float RAD_TO_DEG_PipboyMapData;
-extern const float real_43b40000;
 extern BSFixedString PipboyMapData_MarkerRotationKeySC;
 extern MapDataSingleton* pPlayer_2;
 
@@ -87,7 +87,7 @@ void PipboyMapData::UpdatePlayerMarkerRotation()
     fplayerAngle += cell->GetNorthRotation();
     fplayerAngle *= RAD_TO_DEG_PipboyMapData;
 
-    const float fullCircle = real_43b40000;
+    const float fullCircle = 360.0f;
     if (fplayerAngle > fullCircle)
         fplayerAngle = fmodf(fplayerAngle, fullCircle);
     else if (!(fplayerAngle >= 0.0f))
@@ -457,7 +457,6 @@ PipboyPrimitiveValue<uint8_t>* PipboyObject::GetPrimitiveMember<uint8_t>(const B
 extern BSFixedString PipboyMapData_MarkerPositionXKeySC; // X
 extern BSFixedString PipboyMapData_MarkerPositionYKeySC; // Y
 extern BSFixedString PipboyMapData_MarkerHeightStateKeySC; // Relative elevation
-extern const float real_7f7fffff; // No reference elevation
 extern const float fQuestMarkerZDiffThreshold_uValue_str; // Elevation tolerance
 
 class PipboyMapData {
@@ -469,7 +468,7 @@ void PipboyMapData::UpdateMarkerPosition(PipboyObject& rMarker, const NiPoint3& 
     rMarker.GetPrimitiveMember<float>(PipboyMapData_MarkerPositionXKeySC)->SetValue(rPosition.x);
     rMarker.GetPrimitiveMember<float>(PipboyMapData_MarkerPositionYKeySC)->SetValue(rPosition.y);
 
-    if (afHeightReference != real_7f7fffff) {
+    if (afHeightReference != FLT_MAX) {
         enum Elevation { Level = 1, Above = 2, Below = 3 };
         const float afHeightDifference = rPosition.z - afHeightReference;
         const float tolerance = fQuestMarkerZDiffThreshold_uValue_str;
@@ -599,7 +598,6 @@ public:
 	__int64 iDuration;
 };
 
-extern float real_bf800000;
 extern float BSPrecisionTimer_fFrequencyMS;
 
 class PipboyValue
@@ -662,7 +660,7 @@ PipboyPrimitiveThrottledValue<unsigned char>::PipboyPrimitiveThrottledValue(Pipb
 {
 	rManager.Register(this, GetId());
 	const float fDelayMs = DelayMs;
-	if (fDelayMs != real_bf800000)
+	if (fDelayMs != -1.0f)
 	{
 		LastUpdateTimer.iStartTime = BSPrecisionTimer::GetTimer();
 		LastUpdateTimer.iDuration = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
@@ -687,7 +685,6 @@ public:
 	__int64 iDuration;
 };
 
-extern float real_bf800000;
 extern float BSPrecisionTimer_fFrequencyMS;
 
 class PipboyValue
@@ -750,7 +747,7 @@ PipboyPrimitiveThrottledValue<float>::PipboyPrimitiveThrottledValue(PipboyThrott
 {
 	rManager.Register(this, GetId());
 	const float fDelayMs = DelayMs;
-	if (fDelayMs != real_bf800000)
+	if (fDelayMs != -1.0f)
 	{
 		LastUpdateTimer.iStartTime = BSPrecisionTimer::GetTimer();
 		LastUpdateTimer.iDuration = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
@@ -780,7 +777,6 @@ public:
 	__int64 iDuration;
 };
 
-extern float real_bf800000;
 extern float BSPrecisionTimer_fFrequencyMS;
 
 class PipboyValue
@@ -843,7 +839,7 @@ PipboyPrimitiveThrottledValue<bool>::PipboyPrimitiveThrottledValue(PipboyThrottl
 {
 	rManager.Register(this, GetId());
 	const float fDelayMs = DelayMs;
-	if (fDelayMs != real_bf800000)
+	if (fDelayMs != -1.0f)
 	{
 		LastUpdateTimer.iStartTime = BSPrecisionTimer::GetTimer();
 		LastUpdateTimer.iDuration = (__int64)(fDelayMs * BSPrecisionTimer_fFrequencyMS);
@@ -937,7 +933,7 @@ public:
 void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_unsigned_char_Update()
 {
     bool bValue;
-    if (DelayMs != real_bf800000
+    if (DelayMs != -1.0f
         && BSPrecisionTimer_GetTimer() - LastUpdateTimer.iStartTime > LastUpdateTimer.iTargetTime
         && LastCleanValue != Value) {
         LastCleanValue = Value;
@@ -983,7 +979,7 @@ void PipboyPrimitiveThrottledValue_float_Update(Inner* self)
 {
     float delay;
 
-    if (self->rate != real_bf800000 &&
+    if (self->rate != -1.0f &&
         (int64_t)(BSPrecisionTimer_GetTimer() - self->position) > (int64_t)self->duration)
     {
         float target = *(float*)((char*)self - 8);
@@ -1110,7 +1106,7 @@ public:
 void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_bool_Update()
 {
     bool bValue;
-    if (DelayMs != real_bf800000
+    if (DelayMs != -1.0f
         && BSPrecisionTimer_GetTimer() - LastUpdateTimer.iStartTime > LastUpdateTimer.iTargetTime
         && LastCleanValue != Value) {
         LastCleanValue = Value;
@@ -1131,11 +1127,10 @@ void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_bool_Updat
 }   // namespace ns_PipboyPrimitiveThrottledValue_bool_Update
 
 // @f4 0x140c30970  VC/functional:239
-extern float real_40a00000;
 
 bool std_Func_impl_Do_call_lambda_b1f3e94a(void* object, const float& firstValue, const float& secondValue)
 {
-    return fabsf(secondValue - firstValue) > real_40a00000;
+    return fabsf(secondValue - firstValue) > 5.0f;
 }
 
 // @f4 0x140c30990  VC/functional:239
@@ -1156,17 +1151,15 @@ bool ThresholdLambda::std_Func_impl_Do_call_lambda_c0f98d04(const float& a_first
 }
 
 // @f4 0x140c309b0  VC/functional:239
-extern float real_41700000;
 
 bool std_Func_impl_Do_call_lambda_d254e71f(void* object, const float& firstValue, const float& secondValue)
 {
-    return fabsf(secondValue - firstValue) > real_41700000;
+    return fabsf(secondValue - firstValue) > 15.0f;
 }
 
 // @f4 0x140c309d0  VC/functional:239
-extern float real_43160000;
 
 bool std_Func_impl_Do_call_lambda_ed11d247(void* object, const float& firstValue, const float& secondValue)
 {
-    return fabsf(secondValue - firstValue) > real_43160000;
+    return fabsf(secondValue - firstValue) > 150.0f;
 }

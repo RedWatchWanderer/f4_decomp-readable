@@ -140,7 +140,6 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
 
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -227,7 +226,7 @@ LevelUpMenu::LevelUpMenu(const UIMessage&)
     shaderFXObjects.push_back(filterHolder.get());
     SetUpButtonBar(menu, "ButtonHintBar_mc", kGameplayHUDColor);
     BSGFxObject::make_unique_ptr(pInfoCard_mc, *pUIMovie.pObject, "root1.Menu_mc.PerkInfo_mc");
-    float alpha = real_3f800000;
+    float alpha = 1.0f;
     pInfoCard_mc->CreateAndSetFiltersToHUD(kGameplayHUDColor, alpha);
     shaderFXObjects.push_back(pInfoCard_mc.get());
     BSGFxObject::make_unique_ptr(pSelectionRect_mc, *pUIMovie.pObject, "root1.Menu_mc.GridView_mc.SelectionRect_mc");

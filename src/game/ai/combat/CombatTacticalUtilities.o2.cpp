@@ -4116,24 +4116,22 @@ int init_CombatSuppressiveFireBehaviorKey() {
 // @f4 0x142a73380  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatTacticalUtilities {
 extern float DEG_1_CombatTacticalUtilities;
-extern float real_41700000;
 extern float DEG_15_CombatTacticalUtilities;
 
 void init_DEG_15_CombatTacticalUtilities()
 {
-	DEG_15_CombatTacticalUtilities = real_41700000 * DEG_1_CombatTacticalUtilities;
+	DEG_15_CombatTacticalUtilities = 15.0f * DEG_1_CombatTacticalUtilities;
 }
 }   // namespace ns_init_DEG_15_CombatTacticalUtilities
 
 // @f4 0x142a733a0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatTacticalUtilities {
 extern float DEG_1_CombatTacticalUtilities;
-extern float real_43340000;
 extern float DEG_180_CombatTacticalUtilities;
 
 void init_DEG_180_CombatTacticalUtilities()
 {
-	DEG_180_CombatTacticalUtilities = real_43340000 * DEG_1_CombatTacticalUtilities;
+	DEG_180_CombatTacticalUtilities = 180.0f * DEG_1_CombatTacticalUtilities;
 }
 }   // namespace ns_init_DEG_180_CombatTacticalUtilities
 
@@ -4150,23 +4148,21 @@ void init_DEG_1_CombatTacticalUtilities()
 
 // @f4 0x142a733e0  bscore/bscoremath.h:58
 extern float DEG_1_CombatTacticalUtilities;
-extern float real_43b40000;
 extern float DEG_360_CombatTacticalUtilities;
 
 void init_DEG_360_CombatTacticalUtilities()
 {
-	DEG_360_CombatTacticalUtilities = real_43b40000 * DEG_1_CombatTacticalUtilities;
+	DEG_360_CombatTacticalUtilities = 360.0f * DEG_1_CombatTacticalUtilities;
 }
 
 // @f4 0x142a73400  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_CombatTacticalUtilities {
 extern float DEG_1_CombatTacticalUtilities;
-extern float real_42340000;
 extern float DEG_45_CombatTacticalUtilities;
 
 void init_DEG_45_CombatTacticalUtilities()
 {
-	DEG_45_CombatTacticalUtilities = real_42340000 * DEG_1_CombatTacticalUtilities;
+	DEG_45_CombatTacticalUtilities = 45.0f * DEG_1_CombatTacticalUtilities;
 }
 }   // namespace ns_init_DEG_45_CombatTacticalUtilities
 

@@ -542,7 +542,6 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" void* TaskQueueInterface_pInstance;
 extern "C" int BGSEquipIndex_DEFAULT;
 extern "C" Object7* pPlayer_2;
-extern "C" float real_3f800000;
 
 void ScopeMenu::OnEnteringFade()
 {
@@ -582,7 +581,7 @@ L_82:
     if ((spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
     {
         result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
-        result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, real_3f800000, 0);
+        result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, 1.0f, 0);
         if (spImageSpaceMod_m_pObject != result6)
         {
             value10 = spImageSpaceMod_m_pObject;
@@ -1213,7 +1212,6 @@ extern Object3_140bb8340* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern float fScopeExitingFadeOutSec_uValue_str;
 extern float fScopeEnteringFadeOutSec_uValue_str;
 extern float TESObjectWEAP_fDefaultSightedTransitionSeconds;
-extern float real_3dcccccd;
 extern float fScopeEnteringFadeInSec_uValue_str;
 }
 
@@ -1258,9 +1256,9 @@ void FadeCallback::Transition(int32_t aeTargetState)
                     speed = weap.instance->effect->speed;
                 else
                     speed = TESObjectWEAP_fDefaultSightedTransitionSeconds;
-                fade = speed - real_3dcccccd;
-                if (!(fade > real_3dcccccd))
-                    fade = real_3dcccccd;
+                fade = speed - 0.1f;
+                if (!(fade > 0.1f))
+                    fade = 0.1f;
             }
             else
             {

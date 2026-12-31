@@ -1624,7 +1624,6 @@ public:
 
 extern bool bUseRayCasts_uValue_str;
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;   // BSPathing::pInstanceS
-extern float real_7f7fffff;
 
 // src: PC_PDB_2019 0x142524c70
 RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocation& aStartLocation,
@@ -1650,7 +1649,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
                 aRetEdges.CopyTo(rayCastRequest.EdgesA);
 
                 BSRayCastPath retPath;
-                BSPathingSearchRayCast rayCastSearch(real_7f7fffff);
+                BSPathingSearchRayCast rayCastSearch(FLT_MAX);
                 RAYCASTPATH_RESULT eResult = RAYCASTPATH_SUCCESS;
                 RAYCASTPATH_RESULT eSearchResult = rayCastSearch.BuildPath(rayCastRequest, retPath);
                 while (eSearchResult == RAYCASTPATH_IN_PROGRESS)

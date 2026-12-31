@@ -1271,12 +1271,11 @@ void init_IMovementQueryDeltas_TypeString()
 // @f4 0x142b3c920  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPostUpdateArbiter {
 extern float DEG_1_MovementPostUpdateArbiter;
-extern float real_41700000;
 extern float DEG_15_MovementPostUpdateArbiter;
 
 void init_DEG_15_MovementPostUpdateArbiter()
 {
-	DEG_15_MovementPostUpdateArbiter = real_41700000 * DEG_1_MovementPostUpdateArbiter;
+	DEG_15_MovementPostUpdateArbiter = 15.0f * DEG_1_MovementPostUpdateArbiter;
 }
 }   // namespace ns_init_DEG_15_MovementPostUpdateArbiter
 

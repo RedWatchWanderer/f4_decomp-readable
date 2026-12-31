@@ -1,5 +1,6 @@
 // Functions of game/ai/detection/DetectionManager in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -16,7 +17,6 @@
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DetectionManager_QueueDetectionRequest {
 #define BSTARRAY_SPECIAL_MEMBERS
-extern float real_ff7fffff;
 extern char BSTArrayBase_IAllocatorFunctor_vftable[], BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -124,7 +124,7 @@ void DetectionManager::QueueDetectionRequest(ActorKnowledge *apActorKnowledge, A
 {
     MemoryContext context(0x70);
     BSAutoLock<BSSpinLock> lock(DetectionQueueLock);
-    if (real_ff7fffff == apActorKnowledge->fDetectionQueuedTimeStamp.fTimeStamp) {
+    if (-FLT_MAX == apActorKnowledge->fDetectionQueuedTimeStamp.fTimeStamp) {
         apActorKnowledge->fDetectionQueuedTimeStamp = afTimeStamp;
         {
             NiPointer<ActorKnowledge> knowledge(apActorKnowledge);

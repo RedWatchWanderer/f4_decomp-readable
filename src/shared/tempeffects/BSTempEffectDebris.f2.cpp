@@ -391,7 +391,6 @@ struct NiUpdateData
     unsigned int FadeNodeDepth;     // 0x18
 };
 
-extern const float real_3f000000;
 extern float fDebrisFadeTime_uValue_str;
 extern void* TaskQueueInterface_pInstance;
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -417,7 +416,7 @@ bool __fastcall BSTempEffectDebris_Update(BSTempEffectDebris* a_this, float afTi
             NiAVObject* pObject = a_this->sp3D;
             if (pObject != nullptr)
             {
-                if (real_3f000000 < a_this->fAge)
+                if (0.5f < a_this->fAge)
                 {
                     a_this->b1stPerson = false;
                     pObject->uiFlags &= ~0x8000ull;

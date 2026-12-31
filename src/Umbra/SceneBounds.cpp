@@ -49,8 +49,6 @@ SceneBounds::SceneBounds(QueryContext& ctx, const IndexList* list, const Vector3
 
 // @f4 0x1428b0330
 namespace ns_Umbra_SceneBounds_init {
-extern const float real_7f7fffff;
-extern const float real_ff7fffff;
 
 namespace Umbra {
 struct Vector3 {
@@ -157,8 +155,8 @@ void Umbra_SceneBounds_init(AABB& result, QueryContext& context, const IndexList
     if (objects) numObjects = objects->getSize();
     if (numObjects + numBounds == 0)
         return;
-    Vector3 lower(real_7f7fffff, real_7f7fffff, real_7f7fffff);
-    Vector3 upper(real_ff7fffff, real_ff7fffff, real_ff7fffff);
+    Vector3 lower(FLT_MAX, FLT_MAX, FLT_MAX);
+    Vector3 upper(-FLT_MAX, -FLT_MAX, -FLT_MAX);
     const ImpTome* root = context.state->root;
     if (root->objectBoundsOffset) {
         DataArray array = { root, root->objectBoundsOffset, sizeof(AABB), root->numObjects };

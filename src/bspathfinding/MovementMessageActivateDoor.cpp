@@ -363,7 +363,6 @@ namespace ns_MovementMessageActivateDoor_Init {
 extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
-extern const float real_3f800000;
 
 
 
@@ -463,7 +462,7 @@ bool MovementMessageActivateDoor::Init(const PathFollowerStateUpdateData& arUpda
 		ignorePoint3.y = NiPoint3_ZERO_y;
 		ignorePoint3.z = NiPoint3_ZERO_z;
 		arUpdateData.spPath->FindPointOnPath(afNodeParameter, fSpeed, false,
-		                                     arfOutPrepareParameter, ignorePoint3, real_3f800000);
+		                                     arfOutPrepareParameter, ignorePoint3, 1.0f);
 		if (arUpdateData.fCurrentParameter > arfOutPrepareParameter)
 			arfOutPrepareParameter = arUpdateData.fCurrentParameter;
 	}
@@ -1093,12 +1092,11 @@ void BSTSmartPointerIntrusiveRefCount_MovementMessageApproachingDoor_Release(Mov
 // @f4 0x142b3c3c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementMessageActivateDoor {
 extern float DEG_1_MovementMessageActivateDoor;
-extern float real_41700000;
 extern float DEG_15_MovementMessageActivateDoor;
 
 void init_DEG_15_MovementMessageActivateDoor()
 {
-	DEG_15_MovementMessageActivateDoor = real_41700000 * DEG_1_MovementMessageActivateDoor;
+	DEG_15_MovementMessageActivateDoor = 15.0f * DEG_1_MovementMessageActivateDoor;
 }
 }   // namespace ns_init_DEG_15_MovementMessageActivateDoor
 

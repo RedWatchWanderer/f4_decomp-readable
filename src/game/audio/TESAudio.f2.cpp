@@ -436,7 +436,6 @@ extern SnapTable lambda_b8533e12_operator_call_data;
 bool BSTScatterTableKernel_SetAt_BGSSoundCategory_TESAudio_SnapTransitionData_NoOpPreviousValueFunctor(BSTScatterTableKernel<SnapTraits>* apThis, SnapEntry* apEntries, unsigned int auiHash, BGSSoundCategory* const& akKey, const TESAudio::SnapTransitionData& akValue, BSTScatterTableKernel<SnapTraits>::NoOpPreviousValueFunctor& arFunctor);
 // BSTScatterTableBase<...SnapTransitionData...>::Rehash
 void BSTScatterTableBase_Rehash_SnapTransitionData(BSTScatterTableBase<SnapTraits>* apThis);
-extern const float real_3f800000;   // 1.0f
 
 struct lambda_b8533e123c19b201f44378bca55b9501
 {
@@ -453,7 +452,7 @@ BSContainer::ForEachResult lambda_b8533e123c19b201f44378bca55b9501::operator()(T
 	if (!bDeleted)
 	{
 		BGSSoundCategory* pcat = static_cast<BGSSoundCategory*>(apForm);
-		float fdesiredMult = rpSnapshot ? rpSnapshot->GetCategoryMult(pcat) : real_3f800000;
+		float fdesiredMult = rpSnapshot ? rpSnapshot->GetCategoryMult(pcat) : 1.0f;
 		if (static_cast<BGSSoundCategory*>(apForm)->fCurrentMult != fdesiredMult)
 		{
 			TESAudio::SnapTransitionData newData;

@@ -66,7 +66,6 @@ extern const XMVECTORF32 g_XMIdentityR3;
 extern const XMVECTORF32 g_XMOne;
 } // namespace DirectX
 
-extern const float real_bf800000;
 
 static __forceinline __m128 TransformDirection(__m128 translation, __m128 x, __m128 y, __m128 z) {
     // Weight the rotation rows by the three translation components.
@@ -197,7 +196,7 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
             float fDot = NiPoint3(fVx, kVelocity.y, kVelocity.z).Dot(kDir);
             fTimeDelta *= fPercentage;
             if (fTimeDelta > 1.0f) {
-                float fScale = real_bf800000 / fDirLenSq * fDot;
+                float fScale = -1.0f / fDirLenSq * fDot;
                 NiPoint3 kChange = kDir * fScale;
                 kInfo.m_kVelocity = NiPoint3(fVx + kChange.x, fVy + kChange.y, kVelocity.z + kChange.z);
             } else {
@@ -216,14 +215,12 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af3240  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -232,16 +229,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier()
 }
 
 // @f4 0x142af3260  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiPSysDragModifier;
 
 void init_ISQRT_FACTOR_NiPSysDragModifier()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

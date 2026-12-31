@@ -662,7 +662,6 @@ struct QuantizedAnimationHeader
     unsigned short m_dynamicRangeSpansOffset;
 };
 
-extern const float real_3a83126f;
 void hkaQuantizedAnimation::samplePartialWithDataChunks(unsigned int frameIndex, float frameDelta, unsigned int maxNumTransformTracks, unsigned int maxNumFloatTracks, const hkQsTransformf* referenceTransforms, const float* referenceFloats, const hkaAnimation::DataChunk* dataChunks, int numDataChunks, hkQsTransformf* transformTracksOut, float* floatTracksOut)
 {
     const unsigned char* headerData = dataChunks[1].m_data;
@@ -683,7 +682,7 @@ void hkaQuantizedAnimation::samplePartialWithDataChunks(unsigned int frameIndex,
     float* floatsScratch1 = hkAllocateStack<float>(nf);
     float* floatWeights = hkAllocateStack<float>(nf);
 
-    sampleFullPose(headerData, frame0Data, frame1Data, numBones, numFloats, bones, floats, boneWeights, floatWeights, referenceTransforms, referenceFloats, bonesScratch0, bonesScratch1, floatsScratch0, floatsScratch1, frameDelta, true, real_3a83126f);
+    sampleFullPose(headerData, frame0Data, frame1Data, numBones, numFloats, bones, floats, boneWeights, floatWeights, referenceTransforms, referenceFloats, bonesScratch0, bonesScratch1, floatsScratch0, floatsScratch1, frameDelta, true, 0.001f);
 
     unsigned int i = 0;
     unsigned int j = 0;

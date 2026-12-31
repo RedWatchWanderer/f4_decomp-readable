@@ -11639,12 +11639,11 @@ void init_SceneResultsCallBack_sCallbackTypeC()
 // @f4 0x1429d4cd0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSScene {
 extern float DEG_1_BGSScene;
-extern float real_41700000;
 extern float DEG_15_BGSScene;
 
 void init_DEG_15_BGSScene()
 {
-	DEG_15_BGSScene = real_41700000 * DEG_1_BGSScene;
+	DEG_15_BGSScene = 15.0f * DEG_1_BGSScene;
 }
 }   // namespace ns_init_DEG_15_BGSScene
 

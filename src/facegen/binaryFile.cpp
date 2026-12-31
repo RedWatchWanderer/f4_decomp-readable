@@ -412,62 +412,56 @@ void init_std_num_put_id_wchar_t_binaryFile()
 
 // @f4 0x142b50b80  bscore/bscoremath.h:46
 extern float DEG_1_binaryFile;
-extern float real_41200000;
 extern float DEG_10_binaryFile;
 
 void init_DEG_10_binaryFile()
 {
-	DEG_10_binaryFile = real_41200000 * DEG_1_binaryFile;
+	DEG_10_binaryFile = 10.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50ba0  bscore/bscoremath.h:53
 extern float DEG_1_binaryFile;
-extern float real_42f00000;
 extern float DEG_120_binaryFile;
 
 void init_DEG_120_binaryFile()
 {
-	DEG_120_binaryFile = real_42f00000 * DEG_1_binaryFile;
+	DEG_120_binaryFile = 120.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50bc0  bscore/bscoremath.h:54
 extern float DEG_1_binaryFile;
-extern float real_43070000;
 extern float DEG_135_binaryFile;
 
 void init_DEG_135_binaryFile()
 {
-	DEG_135_binaryFile = real_43070000 * DEG_1_binaryFile;
+	DEG_135_binaryFile = 135.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50be0  bscore/bscoremath.h:55
 extern float DEG_1_binaryFile;
-extern float real_43160000;
 extern float DEG_150_binaryFile;
 
 void init_DEG_150_binaryFile()
 {
-	DEG_150_binaryFile = real_43160000 * DEG_1_binaryFile;
+	DEG_150_binaryFile = 150.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50c00  bscore/bscoremath.h:47
 extern float DEG_1_binaryFile;
-extern float real_41700000;
 extern float DEG_15_binaryFile;
 
 void init_DEG_15_binaryFile()
 {
-	DEG_15_binaryFile = real_41700000 * DEG_1_binaryFile;
+	DEG_15_binaryFile = 15.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50c20  bscore/bscoremath.h:56
 extern float DEG_1_binaryFile;
-extern float real_43340000;
 extern float DEG_180_binaryFile;
 
 void init_DEG_180_binaryFile()
 {
-	DEG_180_binaryFile = real_43340000 * DEG_1_binaryFile;
+	DEG_180_binaryFile = 180.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50c40  bscore/bscoremath.h:44
@@ -481,32 +475,29 @@ void init_DEG_1_binaryFile()
 
 // @f4 0x142b50c60  bscore/bscoremath.h:57
 extern float DEG_1_binaryFile;
-extern float real_43870000;
 extern float DEG_270_binaryFile;
 
 void init_DEG_270_binaryFile()
 {
-	DEG_270_binaryFile = real_43870000 * DEG_1_binaryFile;
+	DEG_270_binaryFile = 270.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50c80  bscore/bscoremath.h:48
 extern float DEG_1_binaryFile;
-extern float real_41f00000;
 extern float DEG_30_binaryFile;
 
 void init_DEG_30_binaryFile()
 {
-	DEG_30_binaryFile = real_41f00000 * DEG_1_binaryFile;
+	DEG_30_binaryFile = 30.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50ca0  bscore/bscoremath.h:58
 extern float DEG_1_binaryFile;
-extern float real_43b40000;
 extern float DEG_360_binaryFile;
 
 void init_DEG_360_binaryFile()
 {
-	DEG_360_binaryFile = real_43b40000 * DEG_1_binaryFile;
+	DEG_360_binaryFile = 360.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50cc0  bscore/bscoremath.h:49
@@ -520,42 +511,38 @@ void init_DEG_45_binaryFile()
 
 // @f4 0x142b50ce0  bscore/bscoremath.h:45
 extern float DEG_1_binaryFile;
-extern float real_40a00000;
 extern float DEG_5_binaryFile;
 
 void init_DEG_5_binaryFile()
 {
-	DEG_5_binaryFile = real_40a00000 * DEG_1_binaryFile;
+	DEG_5_binaryFile = 5.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50d00  bscore/bscoremath.h:50
 extern float DEG_1_binaryFile;
-extern float real_42700000;
 extern float DEG_60_binaryFile;
 
 void init_DEG_60_binaryFile()
 {
-	DEG_60_binaryFile = real_42700000 * DEG_1_binaryFile;
+	DEG_60_binaryFile = 60.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50d20  bscore/bscoremath.h:51
 extern float DEG_1_binaryFile;
-extern float real_42960000;
 extern float DEG_75_binaryFile;
 
 void init_DEG_75_binaryFile()
 {
-	DEG_75_binaryFile = real_42960000 * DEG_1_binaryFile;
+	DEG_75_binaryFile = 75.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142b50d40  bscore/bscoremath.h:52
 extern float DEG_1_binaryFile;
-extern float real_42b40000;
 extern float DEG_90_binaryFile;
 
 void init_DEG_90_binaryFile()
 {
-	DEG_90_binaryFile = real_42b40000 * DEG_1_binaryFile;
+	DEG_90_binaryFile = 90.0f * DEG_1_binaryFile;
 }
 
 // @f4 0x142c0be80

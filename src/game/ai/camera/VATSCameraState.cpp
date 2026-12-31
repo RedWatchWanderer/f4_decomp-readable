@@ -418,12 +418,11 @@ VATSCameraState* VATSCameraState_scalar_deleting_dtor(VATSCameraState* apThis, u
 
 // @f4 0x142ac6250  bscore/bscoremath.h:47
 extern float DEG_1_VATSCameraState;
-extern float real_41700000;
 extern float DEG_15_VATSCameraState;
 
 void init_DEG_15_VATSCameraState()
 {
-	DEG_15_VATSCameraState = real_41700000 * DEG_1_VATSCameraState;
+	DEG_15_VATSCameraState = 15.0f * DEG_1_VATSCameraState;
 }
 
 // @f4 0x142ac6270  bscore/bscoremath.h:44

@@ -470,22 +470,20 @@ int BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION(ValueReader* re
 
 // @f4 0x142b39a00  bscore/bscoremath.h:54
 extern float DEG_1_MovementLargeDelta;
-extern float real_43070000;
 extern float DEG_135_MovementLargeDelta;
 
 void init_DEG_135_MovementLargeDelta()
 {
-	DEG_135_MovementLargeDelta = real_43070000 * DEG_1_MovementLargeDelta;
+	DEG_135_MovementLargeDelta = 135.0f * DEG_1_MovementLargeDelta;
 }
 
 // @f4 0x142b39a20  bscore/bscoremath.h:47
 extern float DEG_1_MovementLargeDelta;
-extern float real_41700000;
 extern float DEG_15_MovementLargeDelta;
 
 void init_DEG_15_MovementLargeDelta()
 {
-	DEG_15_MovementLargeDelta = real_41700000 * DEG_1_MovementLargeDelta;
+	DEG_15_MovementLargeDelta = 15.0f * DEG_1_MovementLargeDelta;
 }
 
 // @f4 0x142b39a40  bscore/bscoremath.h:44
@@ -508,12 +506,11 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementLargeDelta()
 
 // @f4 0x142b39a80  bspathfinding/MovementLargeDelta.cpp:57
 extern float DEG_TO_RAD_MovementLargeDelta;
-extern float real_41700000;
 extern float fMaxForwardAngleSC;
 
 void init_fMaxForwardAngleSC()
 {
-	fMaxForwardAngleSC = real_41700000 * DEG_TO_RAD_MovementLargeDelta;
+	fMaxForwardAngleSC = 15.0f * DEG_TO_RAD_MovementLargeDelta;
 }
 
 // @f4 0x142b39aa0  bspathfinding/MovementDefines.h:205

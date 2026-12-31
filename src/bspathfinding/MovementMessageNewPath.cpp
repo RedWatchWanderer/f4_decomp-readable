@@ -1768,12 +1768,11 @@ int MovementMessagePathFailed_GetType()
 // @f4 0x142b3fab0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementMessageNewPath {
 extern float DEG_1_MovementMessageNewPath;
-extern float real_41700000;
 extern float DEG_15_MovementMessageNewPath;
 
 void init_DEG_15_MovementMessageNewPath()
 {
-	DEG_15_MovementMessageNewPath = real_41700000 * DEG_1_MovementMessageNewPath;
+	DEG_15_MovementMessageNewPath = 15.0f * DEG_1_MovementMessageNewPath;
 }
 }   // namespace ns_init_DEG_15_MovementMessageNewPath
 

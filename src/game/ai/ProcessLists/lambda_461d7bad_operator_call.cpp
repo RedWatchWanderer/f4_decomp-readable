@@ -3,6 +3,7 @@
 // For one actor whose package locations wait on a path: pop the pathing message,
 // place the actor at the closest point found, then clear its initializing flag.
 
+#include <float.h>
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
@@ -94,7 +95,6 @@ void Actor_FinalizeInitPackageLocationsFromPathing(Actor* apActor, const NiPoint
 
 extern BSPathManager BSPathManager_QInstance_instance;
 extern unsigned int BSPathManager_QInstance_local_static_guard;
-extern const float real_7f7fffff;
 void BSPathManager_ctor(BSPathManager* apManager);
 void atexit_BSPathManager_QInstance_instance();
 
@@ -147,7 +147,7 @@ int lambda_461d7bad8322c7c51e9bcb07ab552659::operator()(const PackageLocationsAw
             {
                 float heading;
                 if ((pRequest->Goal.Location.uiClientData & 0xc) == 4)
-                    heading = pRequest->Goal.GetZAngle(real_7f7fffff);
+                    heading = pRequest->Goal.GetZAngle(FLT_MAX);
                 else
                     heading = (*reinterpret_cast<ActorVTable**>(pActor))->GetHeading(pActor);
 

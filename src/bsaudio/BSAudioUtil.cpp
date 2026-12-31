@@ -59,20 +59,17 @@ uint16_t BSAudioUtil_ClampAttenDecibels(float afdBAttenuation)
 }
 
 // @f4 0x141aedf70  bsaudio/BSAudioUtil.cpp:72
-extern float real_3f800000;
-extern float real_3727c5ac;
-extern float real_44fa0000;
 
 extern "C" float log10f(float x);
 
 short BSAudioUtil_AmplitudeToMillibels(float afAmplitude)
 {
-    if (afAmplitude > real_3f800000) {
-        afAmplitude = real_3f800000;
-    } else if (!(afAmplitude >= real_3727c5ac)) {
-        afAmplitude = real_3727c5ac;
+    if (afAmplitude > 1.0f) {
+        afAmplitude = 1.0f;
+    } else if (!(afAmplitude >= 0.00001f)) {
+        afAmplitude = 0.00001f;
     }
-    short r = (short)(int)(log10f(afAmplitude) * real_44fa0000);
+    short r = (short)(int)(log10f(afAmplitude) * 2000.0f);
     if (r > 0) {
         return 0;
     }
@@ -159,12 +156,10 @@ void BSClamp_short(short* aVal, short aMin, short aMax)
 }
 
 // @f4 0x142aebae0  bsaudio/BSAudioUtil.cpp:100
-extern float real_41200000;
-extern float real_3f800000;
 extern float SliderTranslationLogInvC;
 
 // Stores 1 / ln of the constant at 0x142c52e94.
 void init_SliderTranslationLogInvC()
 {
-    SliderTranslationLogInvC = real_3f800000 / logf(real_41200000);
+    SliderTranslationLogInvC = 1.0f / logf(10.0f);
 }

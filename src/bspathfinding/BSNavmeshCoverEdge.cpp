@@ -758,20 +758,18 @@ struct BitField {
 };
 
 extern const BitField BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[];  // the bit-field table
-extern const float real_37800080;  // the scale of a stored 16-bit value
-extern const float real_3f800000;  // the default of every value but the first
 
 // Returns value `index` of the record: its stored 16-bit value scaled by real_37800080 when its bit is set, otherwise
 // 0 for the first value and real_3f800000 for the others.
 float BSNavmeshCoverUtilities_GetVertexPosition(const uint16_t* arCoverEdge, uint32_t auiDirection)
 {
     if (*reinterpret_cast<const uint32_t*>(arCoverEdge + 2) & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[auiDirection].mask) {
-        return static_cast<float>(arCoverEdge[auiDirection]) * real_37800080;
+        return static_cast<float>(arCoverEdge[auiDirection]) * 0.000015259022f;
     }
     if (auiDirection == 0) {
         return 0.0f;
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetVertexPosition
 
@@ -878,13 +876,12 @@ void init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY()
 // @f4 0x142b3a5b0  bspathfinding/BSNavmeshCoverEdge.cpp:41
 namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE {
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY;
-extern float real_3f800000;
 extern float BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE;
 
 // Stores the constant at 0x142c48d60 divided by the count at 0x1465947c0.
 void init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE()
 {
-    BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE = real_3f800000 / static_cast<float>(BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY);
+    BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE = 1.0f / static_cast<float>(BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY);
 }
 }   // namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE
 

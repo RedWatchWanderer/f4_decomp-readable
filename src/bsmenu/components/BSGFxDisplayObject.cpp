@@ -625,7 +625,6 @@ float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64
 // @f4 0x14210db90  bsmenu/components/BSGFxDisplayObject.cpp:619
 namespace ns_BSGFxDisplayObject_GetBlendedAlpha {
 extern "C" float* Scaleform_GFx_DisplayObjectBase_GetCxform(void* self);
-extern "C" float real_3f800000;
 
 struct Node {
     uint64_t unk00;
@@ -652,7 +651,7 @@ struct BSGFxDisplayObject {
 
 extern "C" float BSGFxDisplayObject_GetBlendedAlpha(const BSGFxDisplayObject* self)
 {
-    float alpha = real_3f800000;
+    float alpha = 1.0f;
     Node* pdisplayObject = self->mValue->unk60;
     while (pdisplayObject != nullptr) {
         float* value = Scaleform_GFx_DisplayObjectBase_GetCxform(pdisplayObject);
@@ -798,7 +797,6 @@ void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
 // @f4 0x14210de30  bsmenu/components/BSGFxDisplayObject.cpp:280
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetRotation {
 // The 1e-4f tolerance.  src: literal
-extern "C" float real_38d1b717;
 
 // The magnitude of a float.  src: reasoned name
 inline float Abs(float value)
@@ -821,7 +819,7 @@ struct BSGFxDisplayObjectScopedUpdate {
 // src: reasoned name
 void BSGFxDisplayObjectScopedUpdate::SetRotation(float degrees)
 {
-    if (Abs(degrees - (float)BeginningDisplayInfo_Rotation) > real_38d1b717) {
+    if (Abs(degrees - (float)BeginningDisplayInfo_Rotation) > 0.0001f) {
         DisplayInfoUpdate_VarsSet |= 4;
         DisplayInfoUpdate_Rotation = degrees;
     }
@@ -847,7 +845,6 @@ extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScop
 
 // @f4 0x14210dfd0  bsmenu/components/BSGFxDisplayObject.cpp:370
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetXRotation {
-extern float real_38d1b717;
 
 struct BSGFxDisplayObjectScopedUpdate
 {
@@ -865,7 +862,7 @@ void BSGFxDisplayObjectScopedUpdate::SetXRotation(float degrees)
     double firstValue = BeginningDisplayInfo_XRotation;
     float diff = degrees - (float)firstValue;
     diff = diff < 0 ? -diff : diff;
-    if (diff > real_38d1b717)
+    if (diff > 0.0001f)
     {
         DisplayInfoUpdate_VarsSet |= 0x100;
         DisplayInfoUpdate_XRotation = degrees;

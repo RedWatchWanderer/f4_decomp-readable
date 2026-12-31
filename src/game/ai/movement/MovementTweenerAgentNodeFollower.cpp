@@ -1098,12 +1098,11 @@ void InitializeITweenerNodeFollowerSetupFixedString()
 
 // @f4 0x142aafe90  bscore/bscoremath.h:47
 extern float DEG_1_MovementTweenerAgentNodeFollower;
-extern float real_41700000;
 extern float DEG_15_MovementTweenerAgentNodeFollower;
 
 void init_DEG_15_MovementTweenerAgentNodeFollower()
 {
-	DEG_15_MovementTweenerAgentNodeFollower = real_41700000 * DEG_1_MovementTweenerAgentNodeFollower;
+	DEG_15_MovementTweenerAgentNodeFollower = 15.0f * DEG_1_MovementTweenerAgentNodeFollower;
 }
 
 // @f4 0x142aafeb0  bscore/bscoremath.h:44

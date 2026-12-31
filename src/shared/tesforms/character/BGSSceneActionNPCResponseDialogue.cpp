@@ -461,12 +461,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionNPCResp
 // @f4 0x1429c00f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionNPCResponseDialogue {
 extern float DEG_1_BGSSceneActionNPCResponseDialogue;
-extern float real_41700000;
 extern float DEG_15_BGSSceneActionNPCResponseDialogue;
 
 void init_DEG_15_BGSSceneActionNPCResponseDialogue()
 {
-	DEG_15_BGSSceneActionNPCResponseDialogue = real_41700000 * DEG_1_BGSSceneActionNPCResponseDialogue;
+	DEG_15_BGSSceneActionNPCResponseDialogue = 15.0f * DEG_1_BGSSceneActionNPCResponseDialogue;
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionNPCResponseDialogue
 

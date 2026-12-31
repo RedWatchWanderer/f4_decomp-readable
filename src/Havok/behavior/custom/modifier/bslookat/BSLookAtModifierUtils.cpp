@@ -178,13 +178,12 @@ __m128 acos(float r)
 // @f4 0x14200b020  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1122
 extern void* hkSingleton_hkDebugDisplay_s_instance;
 extern int hkDebugDisplayProcess_m_tag;
-extern const float real_41200000;
 
 void hkDebugDisplay_displayStar(void* manager, void* arg, float radius, int color, int flags, int extra);
 
 void BSLookAtModifierUtils_DrawDebugTargetLocation(void* arg)
 {
-    hkDebugDisplay_displayStar(hkSingleton_hkDebugDisplay_s_instance, arg, real_41200000, 0xff4982b8, 0, hkDebugDisplayProcess_m_tag);
+    hkDebugDisplay_displayStar(hkSingleton_hkDebugDisplay_s_instance, arg, 10.0f, 0xff4982b8, 0, hkDebugDisplayProcess_m_tag);
 }
 
 // @f4 0x14200b060  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1132
@@ -367,7 +366,6 @@ extern const __m128 coeff3_BSLookAtModifierUtils; // arc-sine polynomial coeffic
 extern const __m128 coeff2_BSLookAtModifierUtils; // arc-sine polynomial coefficient 2
 extern const __m128 coeff1_BSLookAtModifierUtils; // arc-sine polynomial coefficient 1
 extern const __m128 coeff0_BSLookAtModifierUtils; // arc-sine polynomial coefficient 0
-extern const float real_3fc90fdb;  // half pi, scalar
 
 namespace {
 
@@ -433,7 +431,7 @@ __forceinline float AcosScalar(float r)
 float GetVerticalPlaneAngleToTarget(const hkVector4f& arBoneUpMSC, const hkVector4f& arVecToTargetMSC)
 {
 	hkSimdFloat32 fDot = arBoneUpMSC.dot3(arVecToTargetMSC);
-	return real_3fc90fdb - AcosScalar(fDot);
+	return 1.5707964f - AcosScalar(fDot);
 }
 
 } // namespace

@@ -117,7 +117,6 @@ struct BGSSaveLoadGame {
   char state[0x360];
   unsigned flags;
 };
-extern const float real_bf800000;
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(const IAnimationGraphManagerHolder *,
                           IAnimationStreamWrite &, bool);
@@ -146,7 +145,7 @@ bool SaveAnimation(const TESObjectREFR &ref, BGSSaveFormBuffer *apSaveGameBuffer
                        (pSaveLoadGame->flags & 4) != 0)) {
       NiControllerManager *pmanager = NiControllerManager_GetNiControllerManager(TESObjectREFR_Get3D(&ref));
       apSaveGameBuffer->SaveString(ExtraDataList_GetLastFinishedSequence(ref.spExtraList.pPtr), 0);
-      TESObjectREFR_SaveControllerManager(pmanager, apSaveGameBuffer, real_bf800000);
+      TESObjectREFR_SaveControllerManager(pmanager, apSaveGameBuffer, -1.0f);
     }
 
     const BipedPointer &owner = GetBiped(&ref, false);

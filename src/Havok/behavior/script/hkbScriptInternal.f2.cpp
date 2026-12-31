@@ -1183,7 +1183,6 @@ int CodeGenerator::constantFold(Opcode op, ExpDescription& e1, ExpDescription& e
 // @f4 0x141a2b480  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:2229
 namespace ns_hkbInternal_hks_CodeGenerator_setJumpTarget {
 // src: PC_PDB_2019 0x141a2b480
-extern const float real_477fff00;
 extern const char str_Control_structure_contains_too_many_inst[];
 namespace hkbInternal {
 namespace hks {
@@ -1198,7 +1197,7 @@ void CodeGenerator::setJumpTarget(unsigned int pc, int destination)
 {
   unsigned int& inst = getTopFunInst(pc);
   int offset = destination - pc - 1;
-  if (std::fabs((float)offset) > real_477fff00)
+  if (std::fabs((float)offset) > 65535.0f)
     signalError(str_Control_structure_contains_too_many_inst);
   inst = (inst & 0xfe0000ff) | ((unsigned int)(((unsigned long long)(unsigned int)(offset + 0xffff) << 8)) & 0x1ffff00);
 }

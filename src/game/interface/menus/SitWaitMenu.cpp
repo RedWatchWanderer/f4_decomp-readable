@@ -705,12 +705,11 @@ void init_SitWaitMenu_hFurnitureRef()
 
 // @f4 0x142aceb00  bscore/bscoremath.h:47
 extern float DEG_1_SitWaitMenu;
-extern float real_41700000;
 extern float DEG_15_SitWaitMenu;
 
 void init_DEG_15_SitWaitMenu()
 {
-	DEG_15_SitWaitMenu = real_41700000 * DEG_1_SitWaitMenu;
+	DEG_15_SitWaitMenu = 15.0f * DEG_1_SitWaitMenu;
 }
 
 // @f4 0x142aceb20  bscore/bscoremath.h:44

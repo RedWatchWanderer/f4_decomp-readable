@@ -6421,12 +6421,11 @@ void init_Script_ScriptRefListCrit()
 // @f4 0x1429d1610  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESScript {
 extern float DEG_1_TESScript;
-extern float real_41700000;
 extern float DEG_15_TESScript;
 
 void init_DEG_15_TESScript()
 {
-	DEG_15_TESScript = real_41700000 * DEG_1_TESScript;
+	DEG_15_TESScript = 15.0f * DEG_1_TESScript;
 }
 }   // namespace ns_init_DEG_15_TESScript
 

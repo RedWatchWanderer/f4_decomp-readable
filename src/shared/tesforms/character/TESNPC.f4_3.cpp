@@ -333,9 +333,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern const char* sNoPickpocketAgain_uValue_str;
 extern const char str_empty[];
-extern const float real_3f800000;
-extern const float real_bf800000;
-extern const float real_3f600000;
 extern float fPlayerGreetingSameActorTimer_uValue_str;
 
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
@@ -451,7 +448,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     }
     if (target == pPlayer && (At<uint8_t>(pPlayer, 0xdfc) & 8)) {
         if (Bit(At<uint32_t>(target, 0x2d0), 30) && Actor_IsAlarmed(target)) {
-            AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - real_3f800000, true);
+            AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
         }
         return false;
     }
@@ -591,11 +588,11 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                 if (target == pPlayer) {
                     Actor_StartGreetingPlayer(activator, greetDialogue.pCurrentTopicInfo, true);
                 } else {
-                    Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
+                    Actor_ForceDetect(target, pPlayer, 0, -1.0f);
                     Actor_StartGreetingPlayer(target, greetDialogue.pCurrentTopicInfo, true);
                 }
             } else if (activator == pPlayer) {
-                if (!Actor_IsPointSubmergedMoreThan(target, &At<uint8_t>(target, 0xd0), At<void*>(target, 0xb8), real_3f600000)) {
+                if (!Actor_IsPointSubmergedMoreThan(target, &At<uint8_t>(target, 0xd0), At<void*>(target, 0xb8), 0.875f)) {
                     Actor_InterruptAttack(activator);
                     Actor_InterruptAttack(target);
                     NiPointer<TESObjectREFR> sptarget = ResolveHandle(At<AIProcess*>(target, 0x300)->GetTarget());
@@ -621,7 +618,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         }
     } else {
         if (topic != 0x76 && IsPlayerTarget(target) && ActorGetTimer(pPlayer) > 0.0f) {
-            Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
+            Actor_ForceDetect(target, pPlayer, 0, -1.0f);
             Actor_StartGreetingPlayer(target, fromPlayer, true);
         } else {
             VFn<void (*)(Actor*, int)>(target, 0x61)(target, 0);
@@ -629,7 +626,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             PlayerCharacter* p = GetPlayerSingleton();
             AIProcess* proc = At<AIProcess*>(p, 0x300);
             if (!proc->ProcessGreet(p, DT_MISCELLANEOUS, topic, apItemActivated, 0, false, false, false, false)) {
-                Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
+                Actor_ForceDetect(target, pPlayer, 0, -1.0f);
                 Actor_StartGreetingPlayer(target, fromPlayer, true);
             } else {
                 At<uint8_t>(pPlayer, 0xe00) |= 0x40;

@@ -4609,8 +4609,6 @@ LoadedInfo* Hash<MovieDefKey, LoadedInfo, IdentityHash<MovieDefKey>, AllocatorDH
 }   // namespace ns_Scaleform_Hash_Get_TextFormat
 
 // @f4 0x142288660  Scaleform/render/text/Text_DocView.cpp:1318
-extern float real_3d4ccccd;
-extern float real_3f800000;
 
 struct SubA_142288660
 {
@@ -4643,10 +4641,10 @@ struct Obj_142288660
 
 float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(Obj_142288660* obj)
 {
-    float scale = real_3d4ccccd;
+    float scale = 0.05f;
     float result = (float)(int)obj->unk198->unk46 * scale;
     float factor = obj->unk1a8->unk28;
-    if (factor != real_3f800000)
+    if (factor != 1.0f)
         result *= factor;
     if ((obj->unk00->unk14b & 4) != 0)
         result *= (float)(int)obj->unk00->unk142 * scale;
@@ -13212,8 +13210,6 @@ int Scaleform::Render::Text::ImageSubstCmp::StrCompare(const wchar_t* dst, unsig
 
 // @f4 0x14228e0a0  Scaleform/render/text/Text_DocView.cpp:1033
 namespace ns_Scaleform_Render_Text_GFxLineCursor_TrackFontParams {
-extern const float real_44700000;  // default ascent (960)
-extern const float real_42800000;  // default descent (64)
 
 namespace Scaleform
 {
@@ -13224,8 +13220,8 @@ namespace Scaleform
 		class Font
 		{
 		public:
-			float GetAscent() const { return Ascent != 0 ? Ascent : real_44700000; }
-			float GetDescent() const { return Descent != 0 ? Descent : real_42800000; }
+			float GetAscent() const { return Ascent != 0 ? Ascent : 960.0f; }
+			float GetDescent() const { return Descent != 0 ? Descent : 64.0f; }
 			float GetLeading() const { return Leading; }
 			uint8_t unk00[0x10];
 			float Ascent;   // 10
@@ -13251,9 +13247,9 @@ namespace Scaleform
 				float ascent = pfont->Ascent;
 				float descent = pfont->Descent;
 				if (ascent == 0)
-					ascent = real_44700000;
+					ascent = 960.0f;
 				if (descent == 0)
-					descent = real_42800000;
+					descent = 64.0f;
 				MaxFontAscent = Alg::Max(MaxFontAscent, ascent * scale);
 				MaxFontDescent = Alg::Max(MaxFontDescent, descent * scale);
 				MaxFontLeading = Alg::Max(MaxFontLeading, pfont->GetLeading() * scale);

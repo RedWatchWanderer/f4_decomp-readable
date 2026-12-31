@@ -771,7 +771,6 @@ class NiCamera;
 class NiAVObject;
 class NiNode;
 
-extern const float real_3f800000; // 1.0f
 extern const char str_RegisterComponents[]; // "RegisterComponents"
 extern const char str_Interface_GunModMenu_ModMenuRenderMesh_n[]; // "Interface/GunModMenu/ModMenuRenderMesh.nif"
 extern const char str_ModMenuRenderMesh_0[]; // "ModMenuRenderMesh:0"
@@ -1034,7 +1033,7 @@ void WorkbenchMenuBase::UpdateMenu()
 
 		initLocals.itemLoc.x = fExamine3DScreenPositionX_uValue_str;
 		initLocals.itemLoc.y = fExamine3DScreenPositionY_uValue_str;
-		initLocals.itemLoc.z = real_3f800000 / fWorkbenchItemScreenScale_uValue_str;
+		initLocals.itemLoc.z = 1.0f / fWorkbenchItemScreenScale_uValue_str;
 		Inventory3DManager_SetModelScreenPosition(&this->_3DModelManager, &initLocals.itemLoc, true);
 
 		Scaleform_GFx_Value_ObjectInterface_Invoke(this->pObjectInterface, this->pStringManaged, 0, str_RegisterComponents, 0, 0i64, (this->Type & 0x8Fu) == 10);

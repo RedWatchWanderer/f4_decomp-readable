@@ -411,7 +411,6 @@ int Obj::hkpPrismaticConstraintData_getType()
 namespace ns_hkpPrismaticConstraintData_isValid {
 
 
-extern const float real_3727c5ac;
 
 
 class hkpPrismaticConstraintData : public hkpConstraintData
@@ -431,8 +430,8 @@ public:
 // src: PC_PDB_2019 0x14192f750
 hkBool hkpPrismaticConstraintData::isValid() const
 {
-    return hkBool(m_transformA.isOrthonormal(real_3727c5ac)
-               && m_transformB.isOrthonormal(real_3727c5ac)
+    return hkBool(m_transformA.isOrthonormal(0.00001f)
+               && m_transformB.isOrthonormal(0.00001f)
                && m_maxLimit >= m_minLimit);
 }
 }   // namespace ns_hkpPrismaticConstraintData_isValid

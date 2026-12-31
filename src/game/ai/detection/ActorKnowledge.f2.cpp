@@ -1,4 +1,5 @@
 // Functions of game/ai/detection/ActorKnowledge in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 
 // @f4 0x140f5d620  game/ai/detection/ActorKnowledge.cpp:180
@@ -35,7 +36,6 @@ struct Manager
 };
 
 extern float AITimer_fTimer;                    // current time
-extern const float real_ff7fffff;              // -FLT_MAX: no fixed time
 extern AgeLimits fPriorityThresholds[];     // per-kind age limits
 extern Manager* pDetectionManager;
 
@@ -54,7 +54,7 @@ Result* Request::GetResult(int aePriority)
     Result* pdetectionState = result;
     float now = AITimer_fTimer;
     if (pdetectionState) {
-        if (fixedTime != real_ff7fffff)
+        if (fixedTime != -FLT_MAX)
             return pdetectionState;
         Time stamp = pdetectionState->time;
         float age = now - stamp.seconds;
@@ -69,14 +69,13 @@ Result* Request::GetResult(int aePriority)
 }   // namespace ns_ActorKnowledge_RequestDetectionState
 
 // @f4 0x140f5dad0  game/ai/detection/ActorKnowledge.cpp:354
-extern float real_ff7fffff;
 extern void* pDetectionManager;
 
 void DetectionManager_QueueDetectionRequest(void* arg0, void* arg1, int arg2);
 
 void ActorKnowledge_InitLoadGame(float* object)
 {
-    if (real_ff7fffff != object[19])
+    if (-FLT_MAX != object[19])
     {
         int fdetectionQueuedTimeStamp = *(int*)&object[19];
         void* self = object;

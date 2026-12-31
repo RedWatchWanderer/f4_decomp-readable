@@ -2877,18 +2877,17 @@ void Array::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t
 namespace ns_NiColor_Linearize {
 float powf_2(float, float);
 
-extern float real_400ccccd;
 
 uint64_t NiColor_Linearize(uint64_t arg1, uint64_t arg2)
 {
-    const float value1 = real_400ccccd;
+    const float value1 = 2.2f;
     const float value2 = *reinterpret_cast<const float*>(arg1);
     const float callResult1 = powf_2(value2, value1);
-    const float value4 = real_400ccccd;
+    const float value4 = 2.2f;
     *reinterpret_cast<float*>(arg2) = callResult1;
     const float value6 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float callResult2 = powf_2(value6, value4);
-    const float value8 = real_400ccccd;
+    const float value8 = 2.2f;
     *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
     const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
     const float callResult3 = powf_2(value10, value8);
@@ -3623,16 +3622,14 @@ void TESCameraState_Update(TESCameraState*, TESCameraState** aspNextState)
 namespace ns_init_BackgroundColor {
 float powf_2(float, float, uint64_t, uint64_t);
 
-extern float real_400ccccd;
-extern float real_3f000000;
 extern float BackgroundColor;
 extern float BackgroundColor_g;
 extern float BackgroundColor_b;
 
 float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const float value1 = real_400ccccd;
-    const float value2 = real_3f000000;
+    const float value1 = 2.2f;
+    const float value2 = 0.5f;
     const float powf = powf_2(value2, value1, arg3, arg4);
     BackgroundColor = powf;
     BackgroundColor_g = powf;
@@ -3644,12 +3641,11 @@ float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
 // @f4 0x1429b2b80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LocalMap {
 extern float DEG_1_LocalMap;
-extern float real_41700000;
 extern float DEG_15_LocalMap;
 
 void init_DEG_15_LocalMap()
 {
-	DEG_15_LocalMap = real_41700000 * DEG_1_LocalMap;
+	DEG_15_LocalMap = 15.0f * DEG_1_LocalMap;
 }
 }   // namespace ns_init_DEG_15_LocalMap
 

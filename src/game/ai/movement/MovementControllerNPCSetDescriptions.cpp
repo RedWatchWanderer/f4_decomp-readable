@@ -3124,12 +3124,11 @@ bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* arStream
 
 // @f4 0x142aaea00  bscore/bscoremath.h:47
 extern float DEG_1_MovementControllerNPCSetDescriptions;
-extern float real_41700000;
 extern float DEG_15_MovementControllerNPCSetDescriptions;
 
 void init_DEG_15_MovementControllerNPCSetDescriptions()
 {
-	DEG_15_MovementControllerNPCSetDescriptions = real_41700000 * DEG_1_MovementControllerNPCSetDescriptions;
+	DEG_15_MovementControllerNPCSetDescriptions = 15.0f * DEG_1_MovementControllerNPCSetDescriptions;
 }
 
 // @f4 0x142aaea20  bscore/bscoremath.h:44

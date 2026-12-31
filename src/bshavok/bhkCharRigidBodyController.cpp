@@ -127,11 +127,10 @@ void bhkCharRigidBodyControllerCinfo_SetOrientationImpl(bhkCharRigidBodyControll
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_SetOrientationImpl
 
 // @f4 0x141dc99f0  bshavok/bhkCharRigidBodyController.cpp:70
-extern float real_3f800000;
 
 float bhkCharRigidBodyControllerCinfo_GetStepHeightMultiplier()
 {
-    return real_3f800000;
+    return 1.0f;
 }
 
 // @f4 0x141dc9a00  bshavok/bhkCharRigidBodyController.cpp:75
@@ -1333,7 +1332,6 @@ private:
 };
 
 extern "C" float bhkWorld_fStepTimeS;
-extern "C" float real_3f800000;
 extern "C" hknpBSWorld* bhkNPCollisionObject_AccessWorld(void* obj);
 
 // src: PC_PDB_2019 0x141dca7d0
@@ -1366,7 +1364,7 @@ void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
     float fScale = 0.0f;
     StepInfo_m_deltaTime_m_storage = bhkWorld_fStepTimeS;
     if (bhkWorld_fStepTimeS > 0.0f)
-        fScale = real_3f800000 / bhkWorld_fStepTimeS;
+        fScale = 1.0f / bhkWorld_fStepTimeS;
     StepInfo_m_invDeltaTime_m_storage = fScale;
     SetPosition(arInfo.RBInfo.m_v30, true, true);
     SetBSReference(0x3e9, this);
@@ -1824,11 +1822,10 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
 }   // namespace ns_bhkCharRigidBodyController_GetWorldImpl
 
 // @f4 0x141dcafe0  bshavok/bhkCharRigidBodyController.cpp:384
-extern float real_3f400000;
 
 float bhkCharRigidBodyController_GetVDBAlpha()
 {
-    return real_3f400000;
+    return 0.75f;
 }
 
 // @f4 0x141dcaff0  bshavok/bhkCharRigidBodyController.cpp:145

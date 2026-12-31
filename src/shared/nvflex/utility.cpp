@@ -352,7 +352,6 @@ Point3 NVFlex_NiPoint3Neg1To1(const Point3& base, float offset)
 
 // @f4 0x14027bb30  shared/nvflex/utility.cpp:1804
 namespace ns_NVFlex_NiPoint3Neg10To10 {
-extern float real_41200000;
 
 float BSRandom_FloatNeg1To1();
 
@@ -367,9 +366,9 @@ NiPoint3* NiPoint3::NVFlex_NiPoint3Neg10To10(const Point3* offset)
     this->position.x = offset->x;
     this->position.y = offset->y;
     this->position.z = offset->z;
-    this->position.x += BSRandom_FloatNeg1To1() * real_41200000;
-    this->position.y += BSRandom_FloatNeg1To1() * real_41200000;
-    this->position.z += BSRandom_FloatNeg1To1() * real_41200000;
+    this->position.x += BSRandom_FloatNeg1To1() * 10.0f;
+    this->position.y += BSRandom_FloatNeg1To1() * 10.0f;
+    this->position.z += BSRandom_FloatNeg1To1() * 10.0f;
     return this;
 }
 }   // namespace ns_NVFlex_NiPoint3Neg10To10
@@ -2136,7 +2135,6 @@ struct XMMATRIX
 
 void XMScalarSinCos(float* pSin, float* pCos, float Value);
 
-extern const float real_3f800000;
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMIdentityR3;
 
@@ -2147,7 +2145,7 @@ XMMATRIX XMMatrixRotationNormal(const __m128& NormalAxis, float Angle)
     float fCosAngle;
     XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);
 
-    __m128 C2 = _mm_set_ps1(real_3f800000 - fCosAngle);
+    __m128 C2 = _mm_set_ps1(1.0f - fCosAngle);
     __m128 C1 = _mm_set_ps1(fCosAngle);
     __m128 C0 = _mm_set_ps1(fSinAngle);
 
@@ -2828,12 +2826,11 @@ void hknpShapeCollector::reset(const hkTransformf& transform, int numTriangles)
 // @f4 0x1429be630  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_utility {
 extern float DEG_1_utility;
-extern float real_41700000;
 extern float DEG_15_utility;
 
 void init_DEG_15_utility()
 {
-	DEG_15_utility = real_41700000 * DEG_1_utility;
+	DEG_15_utility = 15.0f * DEG_1_utility;
 }
 }   // namespace ns_init_DEG_15_utility
 

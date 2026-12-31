@@ -7217,12 +7217,11 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_TESScriptFuncti
 // @f4 0x1429d2110  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESScriptFunctions_Console {
 extern float DEG_1_TESScriptFunctions_Console;
-extern float real_41700000;
 extern float DEG_15_TESScriptFunctions_Console;
 
 void init_DEG_15_TESScriptFunctions_Console()
 {
-	DEG_15_TESScriptFunctions_Console = real_41700000 * DEG_1_TESScriptFunctions_Console;
+	DEG_15_TESScriptFunctions_Console = 15.0f * DEG_1_TESScriptFunctions_Console;
 }
 }   // namespace ns_init_DEG_15_TESScriptFunctions_Console
 

@@ -15,9 +15,6 @@ extern __declspec(align(16)) const hkInt32 coeff2_hkbHandIkModifier[4];
 extern __declspec(align(16)) const hkInt32 coeff1_hkbHandIkModifier[4];
 extern __declspec(align(16)) const hkInt32 coeff0_hkbHandIkModifier[4];
 
-extern const hkReal real_3f800000;
-extern const hkReal real_b4000000;
-extern const hkReal real_38d1b717;
 
 static __forceinline hkFloat32 acosApprox(const hkFloat32 r) {
   __m128 xx = _mm_load_ss(&r);
@@ -101,11 +98,11 @@ void hkbHandIkModifier::orientHand(int hand, hkReal fractionToRotate, const hkVe
   const hkReal dot = desiredUpMS.dot<3>(currentUpMS).getReal();
   hkQuaternionf extraRotation;
   extraRotation.setIdentity();
-  if (!(dot - real_3f800000 >= real_b4000000)) {
+  if (!(dot - 1.0f >= -1.192092896e-07f)) {
     const hkReal angle = acosApprox(dot);
     hkVector4f rotationAxis;
     rotationAxis.setCross(currentUpMS, desiredUpMS);
-    if (rotationAxis.length<3>().getReal() > real_38d1b717) {
+    if (rotationAxis.length<3>().getReal() > 0.0001f) {
       rotationAxis.normalize<3>();
       extraRotation.setAxisAngle(rotationAxis, angle * fractionToRotate);
     }

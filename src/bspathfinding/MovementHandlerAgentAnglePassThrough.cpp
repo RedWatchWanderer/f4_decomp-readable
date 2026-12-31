@@ -513,12 +513,11 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough(void*, Movem
 // @f4 0x142b3e380  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentAnglePassThrough {
 extern float DEG_1_MovementHandlerAgentAnglePassThrough;
-extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentAnglePassThrough;
 
 void init_DEG_15_MovementHandlerAgentAnglePassThrough()
 {
-	DEG_15_MovementHandlerAgentAnglePassThrough = real_41700000 * DEG_1_MovementHandlerAgentAnglePassThrough;
+	DEG_15_MovementHandlerAgentAnglePassThrough = 15.0f * DEG_1_MovementHandlerAgentAnglePassThrough;
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentAnglePassThrough
 

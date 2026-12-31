@@ -147,7 +147,6 @@ struct NiTexture
 extern unsigned char PipboyCompanionService_vftable_BSCompanionService[];
 extern unsigned char PipboyCompanionService_vftable_LocalMapRendered[];
 extern unsigned char PipboyCompanionService_vftable_LocalMapPostRendered[];
-extern float real_3fc00000;
 
 void* PipboyCompanionService_InitializeSettings(void*);
 void* BSCompanionService_PipboyCompanionService_ctor(void*);
@@ -174,7 +173,7 @@ PipboyCompanionService::PipboyCompanionService()
     this->spLocalMapTexture = 0;
 
     void* serializationName = BSFixedString_ctor_char(&name, "CompanionSerializationBuffer");
-    BSByteBuffer_ctor(&this->SerializationBuffer, 0x100000, real_3fc00000, serializationName);
+    BSByteBuffer_ctor(&this->SerializationBuffer, 0x100000, 1.5f, serializationName);
     BSFixedString_dtor(&name);
 
     LocalMapRendered_RegisterSink(&this->m198);
@@ -1646,12 +1645,11 @@ void init_PipboyCompanionService_SettingsVersionKeySC()
 // @f4 0x142a77420  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyCompanionService {
 extern float DEG_1_PipboyCompanionService;
-extern float real_41700000;
 extern float DEG_15_PipboyCompanionService;
 
 void init_DEG_15_PipboyCompanionService()
 {
-	DEG_15_PipboyCompanionService = real_41700000 * DEG_1_PipboyCompanionService;
+	DEG_15_PipboyCompanionService = 15.0f * DEG_1_PipboyCompanionService;
 }
 }   // namespace ns_init_DEG_15_PipboyCompanionService
 

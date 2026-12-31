@@ -10,13 +10,12 @@
 // @f4 0x1406650e0  shared/formulas/GamePlayFormulas.cpp:1626
 extern "C" void* ExtraHealth_HealthPrefixData;
 extern "C" void* ExtraHealth_HealthPrefixData_5_pHealthGS;
-extern "C" float real_3f800000;
 extern "C" float fSmithingWeaponMax_uValue_str;
 
 extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float afItemHealth)
 {
     void* rcx = ExtraHealth_HealthPrefixData;
-    float xmm2 = real_3f800000;
+    float xmm2 = 1.0f;
     float fbonus = afItemHealth;
     float xmm3 = 0.0f;
     float xmm4;
@@ -49,9 +48,7 @@ struct TESGlobal
 
 extern TESGlobal* ExtraHealth_HealthPrefixData;  // minimum
 extern TESGlobal* ExtraHealth_HealthPrefixData_5_pHealthGS;  // maximum
-extern const float real_3f800000;  // 1.0
 extern const float fSmithingArmorMax_uValue_str;  // scale
-extern const float real_40000000;  // keyword multiplier
 
 class BGSKeywordForm
 {
@@ -82,15 +79,15 @@ float GamePlayFormulas_CalculateItemHealthArmorBonus(float afItemHealth, Actor* 
 		minimum = ExtraHealth_HealthPrefixData->value;
 		fhealthRange = ExtraHealth_HealthPrefixData_5_pHealthGS->value - minimum;
 		if (fhealthRange == 0.0f)
-			fhealthRange = real_3f800000;
+			fhealthRange = 1.0f;
 	} else {
-		minimum = real_3f800000;
-		fhealthRange = real_3f800000;
+		minimum = 1.0f;
+		fhealthRange = 1.0f;
 	}
-	float fbonus = (afItemHealth - minimum) / fhealthRange * (fSmithingArmorMax_uValue_str - real_3f800000) + real_3f800000;
+	float fbonus = (afItemHealth - minimum) / fhealthRange * (fSmithingArmorMax_uValue_str - 1.0f) + 1.0f;
 	void* keyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().keyword;
 	if (keyword && apArmor && apArmor->keywords.HasKeyword(keyword, apData))
-		fbonus *= real_40000000;
+		fbonus *= 2.0f;
 	return fbonus > 0.0f ? fbonus : 0.0f;
 }
 }   // namespace ns_GamePlayFormulas_CalculateItemHealthArmorBonus

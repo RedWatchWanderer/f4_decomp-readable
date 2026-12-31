@@ -3873,7 +3873,6 @@ public:
 };
 
 extern float BSPrecisionTimer_fFrequencyMSRecip;
-extern const float real_3a83126f;
 
 // src: PC_PDB_2019 (BGSActorCellEvent)
 struct BGSActorCellEvent
@@ -3928,7 +3927,7 @@ BSEventNotifyControl LatentPlayerMover::ProcessEvent(const BGSActorCellEvent& ar
         BSScript::IVirtualMachine* pVM = spVM;
         if (pVM)
         {
-            float fElapsed = (float)(BSPrecisionTimer::GetTimer() - iStartTime) * BSPrecisionTimer_fFrequencyMSRecip * real_3a83126f;
+            float fElapsed = (float)(BSPrecisionTimer::GetTimer() - iStartTime) * BSPrecisionTimer_fFrequencyMSRecip * 0.001f;
             BSScript::Variable kResult(BSScript::TypeInfo::kFloat);
             kResult.SetFloat(fElapsed);
             pVM->ReturnFromLatent(uiStackID, kResult);

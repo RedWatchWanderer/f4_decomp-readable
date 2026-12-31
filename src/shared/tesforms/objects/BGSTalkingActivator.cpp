@@ -1170,12 +1170,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator(v
 // @f4 0x1429c2960  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSTalkingActivator {
 extern float DEG_1_BGSTalkingActivator;
-extern float real_41700000;
 extern float DEG_15_BGSTalkingActivator;
 
 void init_DEG_15_BGSTalkingActivator()
 {
-	DEG_15_BGSTalkingActivator = real_41700000 * DEG_1_BGSTalkingActivator;
+	DEG_15_BGSTalkingActivator = 15.0f * DEG_1_BGSTalkingActivator;
 }
 }   // namespace ns_init_DEG_15_BGSTalkingActivator
 

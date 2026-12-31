@@ -14334,7 +14334,6 @@ void __fastcall Scaleform_GFx_AS3_Value_Convert2NumberInline(Value* pValue, Chec
 void __fastcall Scaleform_GFx_AS3_Value_SetNumber(Value* pValue, double number); // SetNumber // src: PDB 1.10.155
 
 // Globals
-extern const double real_3ff0000000000000;
 
 // Scaleform::GFx::AS3::VM::exec_decrement // src: PDB 1.10.155
 void __fastcall Scaleform_GFx_AS3_VM_exec_decrement(VM* pVM) {
@@ -14345,7 +14344,7 @@ void __fastcall Scaleform_GFx_AS3_VM_exec_decrement(VM* pVM) {
     Scaleform_GFx_AS3_Value_Convert2NumberInline(pCurrent, &checkResult, &result);
     if (checkResult.success) {
         Scaleform_GFx_AS3_Value_SetNumber(pCurrent, result);
-        pCurrent->VNumber = pCurrent->VNumber - real_3ff0000000000000;
+        pCurrent->VNumber = pCurrent->VNumber - 1.0;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_decrement

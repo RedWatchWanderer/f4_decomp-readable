@@ -162,7 +162,6 @@ extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurren
 inline CombatController *CurrentController() {
   return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
-extern const float real_42800000;
 struct BSNavmeshTriangle {
   unsigned short Vertices[3], Triangles[3];
   float fHeight;
@@ -298,7 +297,7 @@ void CombatBehaviorSearch::Update() throw() {
       if (distanceSq < radius * radius) {
         BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh;
         FindTriangleForLocationTraversableFilter filter(
-            spPath.ptr->GetRequest()->ucTraversalFlags, 0, real_42800000);
+            spPath.ptr->GetRequest()->ucTraversalFlags, 0, 64.0f);
         if (destination.ForceResolveNavMeshInfo(filter) &&
             destination.HasNavMeshData() && destination.GetNavMesh(spmesh) &&
             group->spPathingLOSGridMap->IsLocationSeen(destination)) {
@@ -360,7 +359,6 @@ bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(Actor* apAttacker)
 
 // @f4 0x141198f90  game/ai/combat/CombatBehaviorSearch.cpp:1145
 namespace ns_CombatBehaviorSearchInvestigateDoor_Exit {
-extern const float real_ff7fffff;
 
 // DEG_360 and DEG_180.
 
@@ -1111,7 +1109,7 @@ struct AITimer {
 
     float fTimer;
 
-    bool IsActive() const { return real_ff7fffff < fTimer; }
+    bool IsActive() const { return -FLT_MAX < fTimer; }
 
 };
 
@@ -1513,7 +1511,7 @@ template<> SearchNode *CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLo
   location.position = arLocation;
   float cost = arNode.location.hasTraversalFlag() ? fCombatPathingPreferredAreaCostMult_uValue_str : 1.0f;
   cost *= this->heuristic(location);
-  if (cost < real_7f7fffff) {
+  if (cost < FLT_MAX) {
     SearchNode *parent = arNode.parent ? arNode.parent : &arNode;
     BSFastNavmeshEdgeHandle segmentKey;
     float length =
@@ -1831,7 +1829,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicySearch_Comba
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment = CombatPathingSearchPolicyStandard_CalculateCost(search->policy, parent->location, goalNode,
                                   segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -2145,7 +2143,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicySearchWander
         sqrtf(candidatePoint.distanceSquared(parent->location.position));
     float segment = CombatPathingSearchPolicyStandard_CalculateCost(search->policy, parent->location, goalNode,
                                   segmentKey, length);
-    if (segment < real_7f7fffff) {
+    if (segment < FLT_MAX) {
       goalNode.distance = parent->location.distance + length;
       ++goalNode.depth;
       float accumulated = parent->cost;
@@ -3734,7 +3732,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyInvestigateLo
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -4100,7 +4098,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicySearch_Combat
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
@@ -4456,7 +4454,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicySearchWander(
   SearchNode *node = 0;
   if (source) {
     SearchLimits *limits = search->limits;
-    if (limits->radius >= real_7f7fffff ||
+    if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =

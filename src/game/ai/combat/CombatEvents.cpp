@@ -331,12 +331,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatEvents()
 // @f4 0x142a726c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatEvents {
 extern float DEG_1_CombatEvents;
-extern float real_41700000;
 extern float DEG_15_CombatEvents;
 
 void init_DEG_15_CombatEvents()
 {
-	DEG_15_CombatEvents = real_41700000 * DEG_1_CombatEvents;
+	DEG_15_CombatEvents = 15.0f * DEG_1_CombatEvents;
 }
 }   // namespace ns_init_DEG_15_CombatEvents
 

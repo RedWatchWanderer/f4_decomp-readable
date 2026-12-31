@@ -257,7 +257,6 @@ Object2* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* ap
 }   // namespace ns_hkpBallAndSocketConstraintData_getInertiaStabilizationFactor
 
 // @f4 0x14192d5a0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:151
-extern float real_3f800000;
 
 struct Out { int value; };
 struct Target { char pad[0x6c]; float value; };
@@ -270,7 +269,7 @@ inline float clampval(Out* out, float value, float low, float high)
 
 Out* hkpBallAndSocketConstraintData_setInertiaStabilizationFactor(Target* self, Out* out, float val)
 {
-    self->value = clampval(out, val, 0.0f, real_3f800000);
+    self->value = clampval(out, val, 0.0f, 1.0f);
     return out;
 }
 

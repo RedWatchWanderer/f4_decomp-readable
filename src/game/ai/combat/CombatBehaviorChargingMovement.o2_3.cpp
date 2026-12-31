@@ -4527,24 +4527,22 @@ void InitCombatBehaviorTreeChargingMovement()
 // @f4 0x142a71060  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorChargingMovement {
 extern float DEG_1_CombatBehaviorChargingMovement;
-extern float real_41700000;
 extern float DEG_15_CombatBehaviorChargingMovement;
 
 void init_DEG_15_CombatBehaviorChargingMovement()
 {
-	DEG_15_CombatBehaviorChargingMovement = real_41700000 * DEG_1_CombatBehaviorChargingMovement;
+	DEG_15_CombatBehaviorChargingMovement = 15.0f * DEG_1_CombatBehaviorChargingMovement;
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorChargingMovement
 
 // @f4 0x142a71080  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatBehaviorChargingMovement {
 extern float DEG_1_CombatBehaviorChargingMovement;
-extern float real_43340000;
 extern float DEG_180_CombatBehaviorChargingMovement;
 
 void init_DEG_180_CombatBehaviorChargingMovement()
 {
-	DEG_180_CombatBehaviorChargingMovement = real_43340000 * DEG_1_CombatBehaviorChargingMovement;
+	DEG_180_CombatBehaviorChargingMovement = 180.0f * DEG_1_CombatBehaviorChargingMovement;
 }
 }   // namespace ns_init_DEG_180_CombatBehaviorChargingMovement
 
@@ -4562,12 +4560,11 @@ void init_DEG_1_CombatBehaviorChargingMovement()
 // @f4 0x142a710c0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatBehaviorChargingMovement {
 extern float DEG_1_CombatBehaviorChargingMovement;
-extern float real_43b40000;
 extern float DEG_360_CombatBehaviorChargingMovement;
 
 void init_DEG_360_CombatBehaviorChargingMovement()
 {
-	DEG_360_CombatBehaviorChargingMovement = real_43b40000 * DEG_1_CombatBehaviorChargingMovement;
+	DEG_360_CombatBehaviorChargingMovement = 360.0f * DEG_1_CombatBehaviorChargingMovement;
 }
 }   // namespace ns_init_DEG_360_CombatBehaviorChargingMovement
 

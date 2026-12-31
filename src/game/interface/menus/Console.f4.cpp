@@ -1556,7 +1556,6 @@ extern unsigned int iConsoleSelectedRefColor_uValue_str;
 extern unsigned char iConsoleSelectedRefColor_at_9;
 extern unsigned short iConsoleSelectedRefColor_at_a;
 extern unsigned char iConsoleSelectedRefColor_at_b;                     // the pick tint color, 0xAABBGGRR
-extern float real_3b808081;                            // 1/255
 extern const char str_empty[];                     // ""
 extern const char str_T_2[];
 extern const char str_D[];
@@ -1606,8 +1605,8 @@ void Console::SetCurrentPickREFR(BSPointerHandle<TESObjectREFR, BSUntypedPointer
         if (pSelected->Get3D() && iConsoleSelectedRefColor_uValue_str)
         {
             TaskQueueInterface* queue = TaskQueueInterface_pInstance;
-            NiColorA color((iConsoleSelectedRefColor_uValue_str & 0xff) * real_3b808081, iConsoleSelectedRefColor_at_9 * real_3b808081,
-                (iConsoleSelectedRefColor_at_a & 0xff) * real_3b808081, iConsoleSelectedRefColor_at_b * real_3b808081);
+            NiColorA color((iConsoleSelectedRefColor_uValue_str & 0xff) * 0.003921569f, iConsoleSelectedRefColor_at_9 * 0.003921569f,
+                (iConsoleSelectedRefColor_at_a & 0xff) * 0.003921569f, iConsoleSelectedRefColor_at_b * 0.003921569f);
             queue->QueueTintScenegraph(sprefr->Get3D(), color);
         }
 

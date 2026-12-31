@@ -4,7 +4,6 @@
 
 // @f4 0x14016a290  shared/formcomponents/TESWeightForm.cpp:103
 extern "C" {
-extern const float real_bf800000;
 extern unsigned __int64 pPlayer_2;
 
 char MenuGameSettings_IsStimpak(__int64);  // MenuGameSettings::IsStimpak
@@ -38,16 +37,16 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
 {
     typedef float (*GetWeightProc)(const TBO_InstanceData*);
 
-    float fweight = real_bf800000;
+    float fweight = -1.0f;
     if (apData != nullptr)
     {
         fweight = ((GetWeightProc)((const void**)apData->vtable)[13])(apData);
-        if (fweight != real_bf800000)
+        if (fweight != -1.0f)
             goto done;
     }
     else
     {
-        fweight = real_bf800000;
+        fweight = -1.0f;
     }
 
     if (apForm == nullptr)

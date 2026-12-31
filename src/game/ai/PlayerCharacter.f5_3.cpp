@@ -1,6 +1,7 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include <float.h>
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -286,19 +287,15 @@ extern BGSEquipIndex BGSEquipIndex_INVALID;
 extern PlayerCharacter* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern float HALF_CELL_WIDTH_FLOAT;
-extern float real_3f000000;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 extern MoviePlayer* pMoviePlayer;
-extern float real_41200000;
 extern TES* tes_2;
 extern GameState* pSaveLoadGame;
 extern IOManager* pIOManager_2;
 extern float DEG_180_PlayerCharacter;
 extern float DEG_360_PlayerCharacter;
-extern float real_ff7fffff;
 extern ShadowSceneNode* BSShaderManager_St;
-extern float real_42000000;
 extern CameraOwner* Main_spWorldRoot;
 extern float fCellAppTime;
 struct NiColor {
@@ -399,18 +396,18 @@ inline bool LandHeightAbove(TESObjectCELL* apCell, const NiPoint3& arPos, float&
     float fLand = 0.0f;
     if (!TESObjectCELL_GetLandHeight(apCell, arPos, fLand))
         return false;
-    arHeight = fLand + real_42000000;
+    arHeight = fLand + 32.0f;
     return true;
 }
 // src: PC_PDB_2019 0x140ebc6c0
 void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngle, TESObjectCELL* apCell, bool abResetWeather)
 {
     NiPoint3 realPos = aPos;
-    realPos.z += real_41200000;
+    realPos.z += 10.0f;
     PlayerControls_SetupHeldStatesForForceRelease(BSTSingletonSDMBase_pinstanceS_PlayerControls);
     PlayerControls_ForceReleaseHeldStateHandlers(BSTSingletonSDMBase_pinstanceS_PlayerControls);
     Actor_StopAttack(pPlayer_2, BGSEquipIndex_INVALID);
-    if (!BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, aPos, real_3f000000 * HALF_CELL_WIDTH_FLOAT))
+    if (!BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, aPos, 0.5f * HALF_CELL_WIDTH_FLOAT))
         BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData);
     MagicTarget_Dispel_EffectArchetypes(kMagicTarget, EffectArchetypes::GUIDE, 0);
     ProcessLists_RemoveDetectionEventsOnActors(BSTSingletonSDMBase_pinstanceS_ProcessLists);
@@ -474,7 +471,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     if (Get3D2())
         Get3D2()->kLocalRotate = rot;
 
-    float fwaterHeight = real_ff7fffff;
+    float fwaterHeight = -FLT_MAX;
     float fOldWaterHeight = TESObjectREFR_GetRelevantWaterHeight(pPlayer_2);
     if (pPlayer_2->pLoadedData && TESObjectCELL_GetWaterHeight(apCell, kLocation, fwaterHeight, 0))
         pPlayer_2->pLoadedData->fRelevantWaterHeight = fwaterHeight;

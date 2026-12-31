@@ -630,7 +630,6 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
 namespace ns_MovementStateFollowPath_DoGetMovementRotation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern const float real_3f800000;
 
 static inline __m128 loadRow(const NiPoint4 &row) {
     return _mm_load_ps(row.m_pt);
@@ -726,7 +725,7 @@ void MovementStateFollowPath::DoGetMovementRotation(NiPoint3 &arRetMovementRotat
       NiMatrix3 actorMovementRot;
       IMovementState_GetRotation(pMovementState, actorMovementRot);
       NiTransform tweenerXForm;
-      tweenerXForm.m_fScale = real_3f800000;
+      tweenerXForm.m_fScale = 1.0f;
       pTweener->GetTransform(tweenerXForm);
       untweenedMovementRot = multiply(actorMovementRot, tweenerXForm.m_Rotate);
       untweenedMovementRot.ToEulerAnglesZXY(arRetMovementRotation.z, arRetMovementRotation.x, arRetMovementRotation.y);
@@ -1068,12 +1067,11 @@ void BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy(void*, Move
 // @f4 0x142b3f080  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementStateFollowPath {
 extern float DEG_1_MovementStateFollowPath;
-extern float real_41700000;
 extern float DEG_15_MovementStateFollowPath;
 
 void init_DEG_15_MovementStateFollowPath()
 {
-	DEG_15_MovementStateFollowPath = real_41700000 * DEG_1_MovementStateFollowPath;
+	DEG_15_MovementStateFollowPath = 15.0f * DEG_1_MovementStateFollowPath;
 }
 }   // namespace ns_init_DEG_15_MovementStateFollowPath
 

@@ -496,7 +496,6 @@ extern bool bUseHitLocationAnim_uValue_str; // Enables body-part hit graph updat
 extern const __m128 vBS2HkScaleSC_Actor; // World-to-Havok scale.
 extern const __m128 DirectX_g_XMMask3; // XYZ lane mask.
 extern const float fBS2HkScaleSC_Actor; // Scalar world-to-Havok scale.
-extern const float real_41a00000; // Search radius in world units.
 
 
 struct BSActiveGraphIfInactiveEvent;
@@ -561,7 +560,7 @@ void Actor::SetBodyPartHitGraphVariable(const HitData* apHit)
         BGSBodyPart* part = bodyPartData->GetBodyPart(apHit->hitLimb);
         if (!part) {
             const __m128 center = _mm_and_ps(_mm_mul_ps(apHit->hitPosition, vBS2HkScaleSC_Actor), DirectX_g_XMMask3);
-            hkSphere hitSphere(center, real_41a00000 * fBS2HkScaleSC_Actor);
+            hkSphere hitSphere(center, 20.0f * fBS2HkScaleSC_Actor);
             NiAVObject* pclosestBone = TESHavokUtilities::GetClosestBipedAVObject(p3d, hitSphere, false);
             if (pclosestBone)
                 part = bodyPartData->GetBodyPart(GetDamageLocation(pclosestBone->AsNode()));
@@ -3180,7 +3179,6 @@ struct NiPoint3
     float z;
 };
 
-extern const float real_41c80000;
 
 class Actor
 {
@@ -3198,7 +3196,7 @@ bool Actor::Actor_CalculateLOS_NiPoint3(const NiPoint3& arTargetLocation, float 
         float dx = hitLocation.x - arTargetLocation.x;
         float dy = hitLocation.y - arTargetLocation.y;
         float dz = hitLocation.z - arTargetLocation.z;
-        bresult = !(dx * dx + dy * dy + dz * dz >= real_41c80000);
+        bresult = !(dx * dx + dy * dy + dz * dz >= 25.0f);
     }
     return bresult;
 }
@@ -3420,7 +3418,6 @@ public:
 
 extern "C" const NiAVObject* AIProcess_GetHeadNode(const AIProcess*);
 extern "C" const NiAVObject* AIProcess_GetTorsoNode(const AIProcess*);
-extern "C" const float real_3e19999a, real_3f000000, real_3f59999a;
 
 enum ACTOR_LOS_LOCATION { kOrigin, kEyes, kHead, kTorso, kLowerBody };
 
@@ -3468,16 +3465,16 @@ NiPoint3 Actor::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const
         if ((node = currentProcess ? AIProcess_GetHeadNode(currentProcess) : nullptr) != nullptr)
             node->GetWorldTranslation(result);
         else
-            result.z += GetCurrentHeight() * real_3f59999a;
+            result.z += GetCurrentHeight() * 0.85f;
         break;
     case kTorso:
         if ((node = currentProcess ? AIProcess_GetTorsoNode(currentProcess) : nullptr) != nullptr)
             node->GetWorldTranslation(result);
         else
-            result.z += GetCurrentHeight() * real_3f000000;
+            result.z += GetCurrentHeight() * 0.5f;
         break;
     case kLowerBody:
-        result.z += GetCurrentHeight() * real_3e19999a;
+        result.z += GetCurrentHeight() * 0.15f;
         break;
     default:
         break;
@@ -3489,12 +3486,11 @@ NiPoint3 Actor::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const
 // @f4 0x140dab4a0  game/ai/Actor.cpp:29560
 namespace ns_Actor_IsPointInViewCone {
 extern "C" float Actor_CalculateViewDelta(float a, float b);
-extern "C" float real_3f000000;
 
 extern "C" bool Actor_IsPointInViewCone(float a, float arPoint, float afFOV)
 {
     float r = Actor_CalculateViewDelta(a, arPoint);
-    afFOV *= real_3f000000;
+    afFOV *= 0.5f;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     return afFOV > r;
 }
@@ -3503,12 +3499,11 @@ extern "C" bool Actor_IsPointInViewCone(float a, float arPoint, float afFOV)
 // @f4 0x140dab700  game/ai/Actor.cpp:29608
 namespace ns_Actor_IsPointInAimCone {
 extern "C" float Actor_CalculateAimDelta(float a, float b);
-extern "C" float real_3f000000;
 
 extern "C" bool Actor_IsPointInAimCone(float a, float arPoint, float afFOV)
 {
     float r = Actor_CalculateAimDelta(a, arPoint);
-    afFOV *= real_3f000000;
+    afFOV *= 0.5f;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     return afFOV > r;
 }
@@ -3603,8 +3598,6 @@ bool GatherDetectionFormulaData(Actor* apActor, Actor* apTarget, DetectionFormul
 
 extern const float fDetectionViewCone_uValue_str;
 extern const float DEG_1_Actor;
-extern const float real_3f000000;
-extern const float real_ff7fffff;
 
 // src: PC_PDB_2019 0x140dac140
 float Actor::CalculateVisualDetectionRange(Actor& arTarget, float afTargetAngle, float afTargetVerticalAngle, float afDetectionLevel)
@@ -3613,14 +3606,14 @@ float Actor::CalculateVisualDetectionRange(Actor& arTarget, float afTargetAngle,
     detectionData.bFlagB = true;
     detectionData.eType = 2;
     detectionData.fTargetAngle = afTargetAngle;
-    detectionData.bFlagA = DEG_1_Actor * fDetectionViewCone_uValue_str * real_3f000000 > afTargetAngle;
+    detectionData.bFlagA = DEG_1_Actor * fDetectionViewCone_uValue_str * 0.5f > afTargetAngle;
     detectionData.fTargetVerticalAngle = afTargetVerticalAngle;
     if (GetCurrentProcess() && arTarget.GetCurrentProcess() && GatherDetectionFormulaData(this, &arTarget, detectionData, DETECTION_VISUAL_RANGE))
     {
         AiFormulas::CalculateDetectionFormula(*this, arTarget, detectionData);
         return AiFormulas::CalculateDetectionRange(detectionData, afDetectionLevel);
     }
-    return real_ff7fffff;
+    return -FLT_MAX;
 }
 }   // namespace ns_Actor_CalculateVisualDetectionRange
 
@@ -3742,7 +3735,6 @@ float Actor::CalculateNormalizedLightLevel() const
 // @f4 0x140dac3b0  game/ai/Actor.cpp:16082
 namespace ns_Actor_GetHeadTrackConeAngle {
 extern uint8_t FixedStrings_strMaxHeadTrackAngle;
-extern const float real_40000000;
 inline bool HasNumericQueryFlag(uint32_t flags) { return (flags >> 15) & 1; }
 // src: reasoned — evaluates a flagged numeric property and applies its unit
 // conversion.
@@ -3755,7 +3747,7 @@ float GetConvertedNumericProperty(void *object) {
     void *component = data + 0x48;
     reinterpret_cast<IAnimationGraphManagerHolder*>(component)->GetGraphVariableImpl(*reinterpret_cast<const BSFixedString*>(&FixedStrings_strMaxHeadTrackAngle), fresult);
   }
-  fresult *= real_40000000;
+  fresult *= 2.0f;
   return fresult;
 }
 }   // namespace ns_Actor_GetHeadTrackConeAngle
@@ -4790,7 +4782,6 @@ namespace ns_Actor_CalcRestrictions {
 extern float fHitEffectThresholdMod_uValue_str;
 extern float fHitEffectThresholdSevere_uValue_str;
 extern float CELL_WIDTH_FLOAT;
-extern float real_3ea8f5c3;
 
 class bhkCharacterController
 {
@@ -5022,7 +5013,7 @@ unsigned int Actor::CalcRestrictions(float afTime)
     {
         bhkCharacterController* pcon = process->GetCharController();
         unsigned int bout;
-        if (pcon && !(real_3ea8f5c3 * CELL_WIDTH_FLOAT >= pcon->fValue))
+        if (pcon && !(0.33f * CELL_WIDTH_FLOAT >= pcon->fValue))
             bout = 1;
         else
             bout = 0;
@@ -5457,7 +5448,6 @@ class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned int etMemContextS;
-extern const float real_3f800000;
 extern float DefaultRotationSpeedMultS_Actor;
 extern float DefaultRotationSpeedMultS_y_Actor;
 extern float DefaultRotationSpeedMultS_z_Actor;
@@ -5587,7 +5577,7 @@ void Actor::MakeMovementParametersWalk(
         MemoryManager::GetSingleton().Allocate(sizeof(MovementParameters), 0, false));
     if (movement) {
         const TESRace* actorRace = race;
-        const float normalScale = real_3f800000;
+        const float normalScale = 1.0f;
         const __m128 zero = _mm_setzero_ps();
         float turn = normalScale;
         if (actorRace) {
@@ -5620,7 +5610,6 @@ void Actor::MakeMovementParametersWalk(
 namespace ns_Actor_MakeMovementParametersRun {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern const float real_3f800000;
 
 class MemoryManager {
 public:
@@ -5741,7 +5730,7 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
         MemoryManager::GetSingleton().Allocate(sizeof(MovementParameters), 0, false));
     if (movement) {
         const TESRace* movementRace = race;
-        const __m128 one = _mm_load_ss(&real_3f800000);
+        const __m128 one = _mm_set_ss(1.0f);
         const __m128 zero = _mm_setzero_ps();
         __m128 turnScale = one;
         if (movementRace) {
@@ -6937,7 +6926,6 @@ float Actor::Actor_CalculateCachedLength()
 
 // @f4 0x140db0d00  game/ai/Actor.cpp:5206
 namespace ns_Actor_CalculateCachedForwardLength {
-extern float real_41800000;
 
 struct Object {
     float x;
@@ -7001,7 +6989,7 @@ float Actor::CalculateCachedForwardLength() const
             middleHigh->flags |= 0x8000;
         }
     } else {
-        result = real_41800000;
+        result = 16.0f;
     }
     return result;
 }
@@ -8295,7 +8283,6 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
 
 // @f4 0x140db4e50  game/ai/Actor.cpp:37206
 namespace ns_Actor_IsInvisible {
-extern const float real_42c80000;
 
 struct Data
 {
@@ -8328,7 +8315,7 @@ bool Actor::Actor_IsInvisible()
     if (ucFlags & 2)
     {
         Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
-        if (evaluator.GetActorValue(data->key) >= real_42c80000)
+        if (evaluator.GetActorValue(data->key) >= 100.0f)
         {
             return true;
         }
@@ -11632,7 +11619,6 @@ bool Actor_ComputeCurrentMovementType(char* self, char* arRetMovementTypeData)
 
 // @f4 0x140db8000  game/ai/Actor.cpp:7182
 namespace ns_Actor_ComputeCurrentMaxSpeeds {
-extern float real_3dcccccd;
 
 
 struct Params {
@@ -11664,7 +11650,7 @@ bool Actor::ComputeCurrentMaxSpeeds(void* arRetMaxSpeeds)
     for (int i = 0; i < 0x1c; ++i)
         words[i] = 0;
     movementType.minValue = 0.0f;
-    movementType.maxValue = real_3dcccccd;
+    movementType.maxValue = 0.1f;
 
     bool result;
     void* ptr = Actor_GetMovementType(this);
@@ -21501,7 +21487,6 @@ struct TargetSelection {
     float* bestDesirability;
     NiPointer<TESObjectREFR>* bestTarget;
 };
-extern float real_40000000;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, NiPointer<TESObjectREFR>&);
 
 // src: PC_PDB_2019 0x140dc81e0
@@ -21513,7 +21498,7 @@ uint32_t Actor_lambda_f5c7c855_operator_call(TargetSelection* selection, void*, 
         if (selection->actor->CanHeadTrack(*target, false)) {
             float desirability = selection->actor->ComputeTargetDesirability(target);
             Actor* targetActor = target->formType == 0x41 ? static_cast<Actor*>(target) : 0;
-            if (!targetActor) desirability *= real_40000000;
+            if (!targetActor) desirability *= 2.0f;
             if (desirability > *selection->bestDesirability) {
                 *selection->bestDesirability = desirability;
                 NiPointer<TESObjectREFR>* destination = selection->bestTarget;

@@ -28,14 +28,12 @@ void NiStepRotKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const 
 }
 
 // @f4 0x142af21b0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
-extern "C" float real_3f758559;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiStepRotKey;
 
 void init_ISQRT_ADDITIVE_CONSTANT_NiStepRotKey()
 {
-    float val1 = real_3f758559;
-    float val2 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float result = val2 / sqrt_val;
@@ -44,16 +42,13 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiStepRotKey()
 }
 
 // @f4 0x142af21d0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
-extern "C" float real_3f758559;
-extern "C" float real_bf000000;
-extern "C" float real_3f800a31;
 extern "C" float ISQRT_FACTOR_NiStepRotKey;
 
 void init_ISQRT_FACTOR_NiStepRotKey()
 {
-    float val1 = real_3f758559;
-    float val2 = real_bf000000;
-    float val3 = real_3f800a31;
+    float val1 = 0.959066f;
+    float val2 = -0.5f;
+    float val3 = 1.000311f;
 
     float sqrt_val = std::sqrt(val1);
     float product = sqrt_val * val1;

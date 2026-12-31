@@ -53,9 +53,6 @@ extern uint32_t NVGodrays_override_grid_resolution;
 extern float NVGodrays_fog_multiscatter;
 extern void* NVGodrays_absorption_color;
 extern uint32_t NVGodrays_absorption_color_z;
-extern const float real_3f800000;
-extern const float real_bf800000;
-extern const float real_3c23d70a;
 
 // src: reasoned name (opens the NVIDIA god rays library and resets its settings).
 void InitGodrays()
@@ -65,9 +62,9 @@ void InitGodrays()
         NVGodrays_override_disable = false;
         NVGodrays_use_manual_settings = false;
         NVGodrays_debug_mode = 0;
-        NVGodrays_distance_scale = real_3f800000;
-        NVGodrays_override_near_distance = real_bf800000;
-        NVGodrays_fog_multiscatter = real_3c23d70a;
+        NVGodrays_distance_scale = 1.0f;
+        NVGodrays_override_near_distance = -1.0f;
+        NVGodrays_fog_multiscatter = 0.01f;
         NVGodrays_fog_enabled = false;
         NVGodrays_absorption_color = 0;
         NVGodrays_absorption_color_z = 0;

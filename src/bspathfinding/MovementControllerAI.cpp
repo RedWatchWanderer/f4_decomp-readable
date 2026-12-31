@@ -5049,12 +5049,11 @@ void InitializeIMovementSetTweenerFixedString()
 // @f4 0x142b39960  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementControllerAI {
 extern float DEG_1_MovementControllerAI;
-extern float real_41700000;
 extern float DEG_15_MovementControllerAI;
 
 void init_DEG_15_MovementControllerAI()
 {
-	DEG_15_MovementControllerAI = real_41700000 * DEG_1_MovementControllerAI;
+	DEG_15_MovementControllerAI = 15.0f * DEG_1_MovementControllerAI;
 }
 }   // namespace ns_init_DEG_15_MovementControllerAI
 

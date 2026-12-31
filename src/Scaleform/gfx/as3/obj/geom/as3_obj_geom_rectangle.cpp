@@ -8218,21 +8218,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
 double tan_2(double);
 
-extern double real_3fdeb7c166fdfe3a;
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable[];
-extern double real_406f400000000000;
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_ctor(uint64_t self)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
-    const double value2 = real_3fdeb7c166fdfe3a;
+    const double value2 = 0.4799655442984406;
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0x437a0000;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x44) = 0x437a0000;
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0x404b800000000000ULL;
     const double callResult2 = tan_2(value2);
-    const double value9 = real_406f400000000000;
+    const double value9 = 250.0;
     *reinterpret_cast<double*>(self + 0x48) = (value9 / callResult2);
     return self;
 }
@@ -12749,8 +12747,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uin
 double tan_2(double);
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable[];
-extern double real_3fdeb7c166fdfe3a;
-extern double real_406f400000000000;
 
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInstance(uint64_t arg1, uint64_t arg2)
 {
@@ -12758,13 +12754,13 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInst
     if (!(callResult1 == 0)) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x58) = 0;
-        const double value4 = real_3fdeb7c166fdfe3a;
+        const double value4 = 0.4799655442984406;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = 0x437a0000;
         *reinterpret_cast<uint64_t*>(callResult1 + 0x50) = 0x404b800000000000ULL;
         *reinterpret_cast<uint32_t*>(callResult1 + 0x44) = 0x437a0000;
         const double callResult3 = tan_2(value4);
-        const double value10 = real_406f400000000000;
+        const double value10 = 250.0;
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
         *reinterpret_cast<double*>(callResult1 + 0x48) = (value10 / callResult3);
         return arg1;
@@ -13161,8 +13157,6 @@ extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* self);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* a);
 extern "C" double tan_2(double x);
 extern "C" void Scaleform_GFx_AS3_Value_Pick_Object(void* self, void* a);
-extern "C" double real_3fdeb7c166fdfe3a;
-extern "C" double real_406f400000000000;
 extern "C" float Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable[];
 
 struct Cls {
@@ -13182,13 +13176,13 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_M
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(rbx, b);
         Cls* obj = static_cast<Cls*>(rbx);
         obj->unk58 = 0;
-        double xmm0 = real_3fdeb7c166fdfe3a;
+        double xmm0 = 0.4799655442984406;
         obj->unk00 = Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable;
         obj->unk40 = 0x437a0000U;
         obj->unk50 = 0x404b800000000000ULL;
         obj->unk44 = 0x437a0000U;
         double t = tan_2(xmm0);
-        obj->unk48 = real_406f400000000000 / t;
+        obj->unk48 = 250.0 / t;
     } else {
         rbx = nullptr;
     }

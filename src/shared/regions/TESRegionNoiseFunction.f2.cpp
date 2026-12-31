@@ -17,7 +17,6 @@ float TESRegionNoiseFunction::CosineInterpolate(float afVal1, float afVal2, floa
 }
 
 // @f4 0x1402937a0  shared/regions/TESRegionNoiseFunction.cpp:52
-extern const float real_3f800000;
 struct HomogeneousPoint {
   float x;
   float y;
@@ -30,7 +29,7 @@ extern void TESRegionNoiseFunction_GetValue_float(void *owner, float x, float y,
 void ForwardNormalizedPoint(void *owner, const HomogeneousPoint *arCheck,
                             bool abInterp, bool abSmooth) {
   if (arCheck->z != 0.0f) {
-    float inverse = real_3f800000 / arCheck->z;
+    float inverse = 1.0f / arCheck->z;
     TESRegionNoiseFunction_GetValue_float(owner, inverse * arCheck->x, inverse * arCheck->y, abInterp, abSmooth);
   } else {
     TESRegionNoiseFunction_GetValue_float(owner, arCheck->x, arCheck->y, abInterp, abSmooth);

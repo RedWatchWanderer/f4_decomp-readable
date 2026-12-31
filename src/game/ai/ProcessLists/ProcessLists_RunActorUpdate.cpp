@@ -388,7 +388,6 @@ public:
 };
 
 extern const float real_40000000;   // 2.0: kept as named constants (the literals do not bind; the game reloads them)
-extern const float real_49095440;   // 750 squared
 extern unsigned int hPlayer_2;   // a handle the followers are compared with (no name in the symbol map)
 // A scene node whose first child gives the reference point for the face test (no name in the symbol map).
 extern NiPointer<NiNode> Main_spWorldRoot;
@@ -424,7 +423,7 @@ void ProcessLists::RunActorUpdate(Actor* apActor, bool abOnlyPackages, float afT
                     NiAVObject* pChild;
                     if (Main_spWorldRoot->m_kChildren.GetSize() > 0 && (pChild = Main_spWorldRoot->m_kChildren.GetAt(0)) != 0 &&
                         CheckFaceVisible(apActor->GetActorHandle()) &&
-                        !(apActor->GetDistanceSqFromPoint(pChild->m_kLocal.m_Translate) >= real_49095440))
+                        !(apActor->GetDistanceSqFromPoint(pChild->m_kLocal.m_Translate) >= 562500.0f))
                         pfacenode->usFlags |= 0x800;
                     else
                         pfacenode->usFlags &= 0xf7ff;
@@ -449,7 +448,7 @@ void ProcessLists::RunActorUpdate(Actor* apActor, bool abOnlyPackages, float afT
                     }
                     if (pPlayer->IsSleepingorResting())
                     {
-                        apActor->RestoreHealth(real_40000000);
+                        apActor->RestoreHealth(2.0f);
                         apActor->RestoreCondition(real_40000000);
                         apActor->RestoreStamina(real_40000000);
                         apActor->RestoreActionPoints(real_40000000);

@@ -135,62 +135,56 @@ void BSBNetEnvironment::BSPlatform_BSBNetEnvironment_SetToDevelopment(bool abEdi
 
 // @f4 0x142b421b0  bscore/bscoremath.h:46
 extern float DEG_1_BSBNetEnvironment;
-extern float real_41200000;
 extern float DEG_10_BSBNetEnvironment;
 
 void init_DEG_10_BSBNetEnvironment()
 {
-	DEG_10_BSBNetEnvironment = real_41200000 * DEG_1_BSBNetEnvironment;
+	DEG_10_BSBNetEnvironment = 10.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b421d0  bscore/bscoremath.h:53
 extern float DEG_1_BSBNetEnvironment;
-extern float real_42f00000;
 extern float DEG_120_BSBNetEnvironment;
 
 void init_DEG_120_BSBNetEnvironment()
 {
-	DEG_120_BSBNetEnvironment = real_42f00000 * DEG_1_BSBNetEnvironment;
+	DEG_120_BSBNetEnvironment = 120.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b421f0  bscore/bscoremath.h:54
 extern float DEG_1_BSBNetEnvironment;
-extern float real_43070000;
 extern float DEG_135_BSBNetEnvironment;
 
 void init_DEG_135_BSBNetEnvironment()
 {
-	DEG_135_BSBNetEnvironment = real_43070000 * DEG_1_BSBNetEnvironment;
+	DEG_135_BSBNetEnvironment = 135.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42210  bscore/bscoremath.h:55
 extern float DEG_1_BSBNetEnvironment;
-extern float real_43160000;
 extern float DEG_150_BSBNetEnvironment;
 
 void init_DEG_150_BSBNetEnvironment()
 {
-	DEG_150_BSBNetEnvironment = real_43160000 * DEG_1_BSBNetEnvironment;
+	DEG_150_BSBNetEnvironment = 150.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42230  bscore/bscoremath.h:47
 extern float DEG_1_BSBNetEnvironment;
-extern float real_41700000;
 extern float DEG_15_BSBNetEnvironment;
 
 void init_DEG_15_BSBNetEnvironment()
 {
-	DEG_15_BSBNetEnvironment = real_41700000 * DEG_1_BSBNetEnvironment;
+	DEG_15_BSBNetEnvironment = 15.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42250  bscore/bscoremath.h:56
 extern float DEG_1_BSBNetEnvironment;
-extern float real_43340000;
 extern float DEG_180_BSBNetEnvironment;
 
 void init_DEG_180_BSBNetEnvironment()
 {
-	DEG_180_BSBNetEnvironment = real_43340000 * DEG_1_BSBNetEnvironment;
+	DEG_180_BSBNetEnvironment = 180.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42270  bscore/bscoremath.h:44
@@ -204,82 +198,74 @@ void init_DEG_1_BSBNetEnvironment()
 
 // @f4 0x142b42290  bscore/bscoremath.h:57
 extern float DEG_1_BSBNetEnvironment;
-extern float real_43870000;
 extern float DEG_270_BSBNetEnvironment;
 
 void init_DEG_270_BSBNetEnvironment()
 {
-	DEG_270_BSBNetEnvironment = real_43870000 * DEG_1_BSBNetEnvironment;
+	DEG_270_BSBNetEnvironment = 270.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b422b0  bscore/bscoremath.h:48
 extern float DEG_1_BSBNetEnvironment;
-extern float real_41f00000;
 extern float DEG_30_BSBNetEnvironment;
 
 void init_DEG_30_BSBNetEnvironment()
 {
-	DEG_30_BSBNetEnvironment = real_41f00000 * DEG_1_BSBNetEnvironment;
+	DEG_30_BSBNetEnvironment = 30.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b422d0  bscore/bscoremath.h:58
 extern float DEG_1_BSBNetEnvironment;
-extern float real_43b40000;
 extern float DEG_360_BSBNetEnvironment;
 
 void init_DEG_360_BSBNetEnvironment()
 {
-	DEG_360_BSBNetEnvironment = real_43b40000 * DEG_1_BSBNetEnvironment;
+	DEG_360_BSBNetEnvironment = 360.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b422f0  bscore/bscoremath.h:49
 extern float DEG_1_BSBNetEnvironment;
-extern float real_42340000;
 extern float DEG_45_BSBNetEnvironment;
 
 void init_DEG_45_BSBNetEnvironment()
 {
-	DEG_45_BSBNetEnvironment = real_42340000 * DEG_1_BSBNetEnvironment;
+	DEG_45_BSBNetEnvironment = 45.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42310  bscore/bscoremath.h:45
 extern float DEG_1_BSBNetEnvironment;
-extern float real_40a00000;
 extern float DEG_5_BSBNetEnvironment;
 
 void init_DEG_5_BSBNetEnvironment()
 {
-	DEG_5_BSBNetEnvironment = real_40a00000 * DEG_1_BSBNetEnvironment;
+	DEG_5_BSBNetEnvironment = 5.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42330  bscore/bscoremath.h:50
 extern float DEG_1_BSBNetEnvironment;
-extern float real_42700000;
 extern float DEG_60_BSBNetEnvironment;
 
 void init_DEG_60_BSBNetEnvironment()
 {
-	DEG_60_BSBNetEnvironment = real_42700000 * DEG_1_BSBNetEnvironment;
+	DEG_60_BSBNetEnvironment = 60.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42350  bscore/bscoremath.h:51
 extern float DEG_1_BSBNetEnvironment;
-extern float real_42960000;
 extern float DEG_75_BSBNetEnvironment;
 
 void init_DEG_75_BSBNetEnvironment()
 {
-	DEG_75_BSBNetEnvironment = real_42960000 * DEG_1_BSBNetEnvironment;
+	DEG_75_BSBNetEnvironment = 75.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42370  bscore/bscoremath.h:52
 extern float DEG_1_BSBNetEnvironment;
-extern float real_42b40000;
 extern float DEG_90_BSBNetEnvironment;
 
 void init_DEG_90_BSBNetEnvironment()
 {
-	DEG_90_BSBNetEnvironment = real_42b40000 * DEG_1_BSBNetEnvironment;
+	DEG_90_BSBNetEnvironment = 90.0f * DEG_1_BSBNetEnvironment;
 }
 
 // @f4 0x142b42390  bsplatform/BSBNetEnvironment.cpp:30

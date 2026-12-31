@@ -394,7 +394,6 @@ struct TESWeather
     float GetCloudAlpha(uint32_t index, int32_t offset);
 };
 
-extern float real_3f800000;
 
 float TESWeather::GetCloudAlpha(uint32_t auiLayer, int32_t aeColorTime)
 {
@@ -406,7 +405,7 @@ float TESWeather::GetCloudAlpha(uint32_t auiLayer, int32_t aeColorTime)
         uint64_t position = (uint64_t)aeColorTime + (uint64_t)auiLayer * 8;
         return values[position];
     }
-    return real_3f800000;
+    return 1.0f;
 }
 }   // namespace ns_TESWeather_GetCloudAlpha
 

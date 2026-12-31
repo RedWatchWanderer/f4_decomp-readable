@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
 #include "BSSimpleList.h"
@@ -236,9 +237,7 @@ private:
 };
 
 // src: reasoned name (the extra radius handed to IsActorAtLocation)
-extern const float real_bf800000;
 // src: reasoned name (the squared distance to the target that is not acted on)
-extern const float real_7f7fffff;
 
 // src: PC_PDB_2019 0x140e30650
 // Low-process update of an actor waiting in ambush: gives up on a target that is gone, disabled, deleted or dead,
@@ -266,10 +265,10 @@ void AIProcess::ProcessAmbushWait_Low(Actor* apActor)
         if (sptarget->IsDead(true) && !pAcquireObject) {
             // A dead target and nothing to pick up: the package never runs for it again.
             pPackage->SetNeverRun(sptarget, true);
-        } else if (!pPackage->IsActorAtLocation(apActor, false, real_bf800000, false)) {
+        } else if (!pPackage->IsActorAtLocation(apActor, false, -1.0f, false)) {
             // The actor is not at the package location.
             iIndex = -1;
-        } else if (apActor->GetDistanceSqFromReference(sptarget, false, false, true) != real_7f7fffff
+        } else if (apActor->GetDistanceSqFromReference(sptarget, false, false, true) != FLT_MAX
             && pPackage->IsTargetAtLocation(apActor, 0)) {
             // At the location, with the target at a usable distance and at its location.
             iIndex = 1;

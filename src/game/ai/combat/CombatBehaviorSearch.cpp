@@ -3159,7 +3159,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSearchInvestigateFromCov
 
 extern "C" void CombatBehaviorStack_CheckBuffer(void* array, uint32_t capacity);
 extern "C" void CombatBehaviorIdle_ctor(void* value, float range);
-extern "C" float real_3e800000;
 
 struct ValueRef
 {
@@ -3194,7 +3193,7 @@ ValueRef* CombatBehaviorStack_Allocate_CombatBehaviorSearchInvestigateFromCover(
     Value* value = (Value*)(self->m_pData + index);
     if (value)
     {
-        CombatBehaviorIdle_ctor(value, real_3e800000);
+        CombatBehaviorIdle_ctor(value, 0.25f);
         value->m_pNext = 0;
     }
     return result;

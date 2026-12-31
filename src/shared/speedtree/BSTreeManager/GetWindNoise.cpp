@@ -5,7 +5,6 @@
 
 using namespace DirectX;
 
-extern "C" const float real_40490fdb;  // Pi
 
 enum etWindType
 {
@@ -30,10 +29,10 @@ extern SettingT<INISettingCollection> fFlutterTurbulentSinC3;
 // src: PC_PDB_2019 0x1406962f0
 float GetWindNoise(float afTime, etWindType aeWindType)
 {
-    XMVECTOR TurbulentC = { fFlutterTurbulentC0.Float() * real_40490fdb,
-        fFlutterTurbulentC1.Float() * real_40490fdb, fFlutterTurbulentC2.Float() * real_40490fdb,
-        fFlutterTurbulentC3.Float() * real_40490fdb };
-    XMVECTOR TurbulentSinC = { fFlutterTurbulentSinC0.Float() * real_40490fdb,
+    XMVECTOR TurbulentC = { fFlutterTurbulentC0.Float() * 3.1415927f,
+        fFlutterTurbulentC1.Float() * 3.1415927f, fFlutterTurbulentC2.Float() * 3.1415927f,
+        fFlutterTurbulentC3.Float() * 3.1415927f };
+    XMVECTOR TurbulentSinC = { fFlutterTurbulentSinC0.Float() * 3.1415927f,
         fFlutterTurbulentSinC1.Float(), fFlutterTurbulentSinC2.Float(), fFlutterTurbulentSinC3.Float() };
     const XMVECTOR time = XMLoadFloat(&afTime);
     XMVECTOR noise;

@@ -1656,7 +1656,6 @@ static __int64* ProjectPointToGrid_2(__int64* apOut, const float* apFaceRect, co
 }   // namespace f4m_1428ea360
 
 // @f4 0x1428ea3d0
-extern const float real_477fff00;
 
 // Maps a point's coordinates into 16-bit integers over the selected bounds range.
 // src: reasoned
@@ -1672,15 +1671,15 @@ __int64* ProjectPointToGrid(__int64* result, const float* point, const float* bo
     float firstCoord = point[0];
 
     __int64 high;
-    reinterpret_cast<int*>(&high)[0] = (int)((point[2] - originX) / spanX * real_477fff00);
+    reinterpret_cast<int*>(&high)[0] = (int)((point[2] - originX) / spanX * 65535.0f);
 
     float originY = bounds[axisY];
     float spanY = span[axisY];
-    reinterpret_cast<int*>(&high)[1] = (int)((point[3] - originY) / spanY * real_477fff00);
+    reinterpret_cast<int*>(&high)[1] = (int)((point[3] - originY) / spanY * 65535.0f);
 
     __int64 low;
-    reinterpret_cast<int*>(&low)[0] = (int)((firstCoord - originX) / spanX * real_477fff00);
-    reinterpret_cast<int*>(&low)[1] = (int)((point[1] - originY) / spanY * real_477fff00);
+    reinterpret_cast<int*>(&low)[0] = (int)((firstCoord - originX) / spanX * 65535.0f);
+    reinterpret_cast<int*>(&low)[1] = (int)((point[1] - originY) / spanY * 65535.0f);
 
     result[0] = low;
     result[1] = high;

@@ -366,12 +366,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MiscStatsSL()
 // @f4 0x142aa37a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MiscStatsSL {
 extern float DEG_1_MiscStatsSL;
-extern float real_41700000;
 extern float DEG_15_MiscStatsSL;
 
 void init_DEG_15_MiscStatsSL()
 {
-	DEG_15_MiscStatsSL = real_41700000 * DEG_1_MiscStatsSL;
+	DEG_15_MiscStatsSL = 15.0f * DEG_1_MiscStatsSL;
 }
 }   // namespace ns_init_DEG_15_MiscStatsSL
 

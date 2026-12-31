@@ -1539,12 +1539,11 @@ void init_IMovementSetStaticAvoider_TypeString()
 
 // @f4 0x142b3bc50  bscore/bscoremath.h:47
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
-extern float real_41700000;
 extern float DEG_15_MovementPathManagerAgentStaticAvoider;
 
 void init_DEG_15_MovementPathManagerAgentStaticAvoider()
 {
-	DEG_15_MovementPathManagerAgentStaticAvoider = real_41700000 * DEG_1_MovementPathManagerAgentStaticAvoider;
+	DEG_15_MovementPathManagerAgentStaticAvoider = 15.0f * DEG_1_MovementPathManagerAgentStaticAvoider;
 }
 
 // @f4 0x142b3bc70  bscore/bscoremath.h:44
@@ -1561,12 +1560,11 @@ void init_DEG_1_MovementPathManagerAgentStaticAvoider()
 // @f4 0x142b3bc90  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementPathManagerAgentStaticAvoider {
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
-extern float real_43b40000;
 extern float DEG_360_MovementPathManagerAgentStaticAvoider;
 
 void init_DEG_360_MovementPathManagerAgentStaticAvoider()
 {
-	DEG_360_MovementPathManagerAgentStaticAvoider = real_43b40000 * DEG_1_MovementPathManagerAgentStaticAvoider;
+	DEG_360_MovementPathManagerAgentStaticAvoider = 360.0f * DEG_1_MovementPathManagerAgentStaticAvoider;
 }
 }   // namespace ns_init_DEG_360_MovementPathManagerAgentStaticAvoider
 

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESFaction in the original source (src: PDB 1.10.155).
+#include <float.h>
 #include "f4_common.h"
 
 // @f4 0x1405a5510  shared/tesforms/character/TESFaction.cpp:954
@@ -28,9 +29,7 @@ struct TESFaction {
     bool GetPCAnEnemy();
 };
 
-extern "C" const float real_7f7fffff;
 extern "C" const int iCrimeEnemyCoolDownTimer_uValue_str;
-extern "C" const float real_41c00000;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void* pPlayer_2;
@@ -47,9 +46,9 @@ bool TESFaction::GetPCAnEnemy()
             break;
 
         const float v = fPCEnemyFlagTimeStamp;
-        if (v != real_7f7fffff) {
+        if (v != FLT_MAX) {
             const float adjusted = static_cast<float>(iCrimeEnemyCoolDownTimer_uValue_str) + v;
-            const float scaled = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * real_41c00000;
+            const float scaled = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * 24.0f;
             if (adjusted >= scaled)
                 break;
         }
