@@ -2068,15 +2068,15 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
 // @f4 0x14129b930  game/interface/menus/LoadingMenu.cpp:586
 extern "C" bool TESLoadScreen_IsDefaultLoadScreen(void* self);
 
-extern "C" int LoadScreenSortFunc_operator_call(void* self, void** a, void** b)
+extern "C" int LoadScreenSortFunc_operator_call(void* self, void** arItem1, void** arItem2)
 {
-    if (TESLoadScreen_IsDefaultLoadScreen(*a)) {
-        if (!TESLoadScreen_IsDefaultLoadScreen(*b)) {
+    if (TESLoadScreen_IsDefaultLoadScreen(*arItem1)) {
+        if (!TESLoadScreen_IsDefaultLoadScreen(*arItem2)) {
             return 1;
         }
     }
-    if (!TESLoadScreen_IsDefaultLoadScreen(*a)) {
-        if (TESLoadScreen_IsDefaultLoadScreen(*b)) {
+    if (!TESLoadScreen_IsDefaultLoadScreen(*arItem1)) {
+        if (TESLoadScreen_IsDefaultLoadScreen(*arItem2)) {
             return -1;
         }
     }

@@ -1231,9 +1231,9 @@ extern float RAD_TO_DEG_ActorAnimationChannels;  // the scale
 float Actor_GetPitchSpeed(void* object);  // the measured value
 
 // src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by RAD_TO_DEG_ActorAnimationChannels.
-float PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* owner, void* object)
+float PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* owner, void* arActorC)
 {
-    return Actor_GetPitchSpeed(object) * RAD_TO_DEG_ActorAnimationChannels;
+    return Actor_GetPitchSpeed(arActorC) * RAD_TO_DEG_ActorAnimationChannels;
 }
 
 // @f4 0x140f639e0  game/ai/animation/ActorAnimationChannels.cpp:601

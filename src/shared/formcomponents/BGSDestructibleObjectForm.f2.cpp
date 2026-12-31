@@ -1214,10 +1214,10 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
 
 // @f4 0x14013e930  bsmain/BSUtilities.h:125
 // src: rounds a fractional value up from its integer part.
-float RoundUpToWholeFloat(float value)
+float RoundUpToWholeFloat(float aIn)
 {
-    float whole = static_cast<float>(static_cast<int>(value));
-    if (whole - value < 0.0f)
+    float whole = static_cast<float>(static_cast<int>(aIn));
+    if (whole - aIn < 0.0f)
         whole += 1.0f;
     return whole;
 }

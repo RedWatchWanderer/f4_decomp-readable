@@ -249,13 +249,13 @@ struct Object
 	unsigned short u4;
 };
 
-unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, Arg1* apArg1)
+unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, Arg1* arParam2)
 {
-	if (apThis->u0 == (unsigned short)apArg1->u0)
+	if (apThis->u0 == (unsigned short)arParam2->u0)
 	{
-	if (apThis->u2 == (unsigned short)apArg1->u2)
+	if (apThis->u2 == (unsigned short)arParam2->u2)
 	{
-	unsigned short v0 = apArg1->u4;
+	unsigned short v0 = arParam2->u4;
 	if (apThis->u4 == (unsigned short)v0)
 	{
 	return 1;

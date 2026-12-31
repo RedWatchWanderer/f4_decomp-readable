@@ -94,16 +94,16 @@ extern uint32_t NiQuaternion_IDENTITY_m_fZ;
 
 void NiQuaternion_FromRotation(NiMatrix33* out, const Transform* transform);
 
-void IronSightsState_GetRotation(Node* node, NiMatrix33* out)
+void IronSightsState_GetRotation(Node* node, NiMatrix33* arRotation)
 {
     Transform* transform = node->transform;
     if (transform != 0)
     {
-        NiQuaternion_FromRotation(out, (const Transform*)((uint8_t*)transform + 0x70));
+        NiQuaternion_FromRotation(arRotation, (const Transform*)((uint8_t*)transform + 0x70));
         return;
     }
 
-    uint32_t* dst = (uint32_t*)out;
+    uint32_t* dst = (uint32_t*)arRotation;
     dst[0] = NiQuaternion_IDENTITY;
     dst[1] = NiQuaternion_IDENTITY_m_fX;
     dst[2] = NiQuaternion_IDENTITY_m_fY;

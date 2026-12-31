@@ -1680,9 +1680,9 @@ class MagicItem;
 void* SpellAttack_QEventSource();
 void BSTEventSource_SpellAttack_Event_Notify(void* apThis, void** apValue);
 
-void SpellAttack_NotifyOfSpellAttack(MagicItem* apValue)
+void SpellAttack_NotifyOfSpellAttack(MagicItem* apSpell)
 {
-	void* pValue = apValue;
+	void* pValue = apSpell;
 	BSTEventSource_SpellAttack_Event_Notify(SpellAttack_QEventSource(), &pValue);
 }
 }   // namespace ns_SpellAttack_NotifyOfSpellAttack
@@ -2105,12 +2105,12 @@ struct ObjectHolder
     VirtualObject* object;
 };
 
-void DeleteAndClear_ActivateHandler(ObjectHolder* holder)
+void DeleteAndClear_ActivateHandler(ObjectHolder* arpThing)
 {
-    VirtualObject* object = holder->object;
+    VirtualObject* object = arpThing->object;
     if (object != NULL)
         object->unknown000(1);
-    holder->object = NULL;
+    arpThing->object = NULL;
 }
 
 // @f4 0x140f46c70  game/ai/movement/PlayerControls.cpp:2564
@@ -4749,11 +4749,11 @@ struct SourceData
     uint32_t field3c;
 };
 
-extern "C" void MovementHandler_HandleEvent_ThumbstickEvent(TargetContainer* dest, SourceData* src)
+extern "C" void MovementHandler_HandleEvent_ThumbstickEvent(TargetContainer* dest, SourceData* apEvent)
 {
-    dest->inner->field00 = src->field38;
-    dest->inner->field04 = src->field3c;
-    src->field24 = 1;
+    dest->inner->field00 = apEvent->field38;
+    dest->inner->field04 = apEvent->field3c;
+    apEvent->field24 = 1;
 }
 
 // @f4 0x140f4afe0  game/ai/movement/PlayerControls.cpp:1373
@@ -5631,7 +5631,7 @@ void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast(void* storage,
 // Reasoned: sets the flag at 0x20; turning it off clears the value at 0x72.
 struct AttackBlockHandler_SetHeldStateActive_Object
 {
-    void AttackBlockHandler_SetHeldStateActive(bool on);
+    void AttackBlockHandler_SetHeldStateActive(bool abFlag);
 
     uint8_t  unk00[0x20];
     bool     enabled; // 0x20
@@ -5640,10 +5640,10 @@ struct AttackBlockHandler_SetHeldStateActive_Object
     uint8_t  value2;  // 0x73
 };
 
-void AttackBlockHandler_SetHeldStateActive_Object::AttackBlockHandler_SetHeldStateActive(bool on)
+void AttackBlockHandler_SetHeldStateActive_Object::AttackBlockHandler_SetHeldStateActive(bool abFlag)
 {
-    enabled = on;
-    if (!on)
+    enabled = abFlag;
+    if (!abFlag)
     {
         value = 0;
         value2 = 0;
@@ -5695,11 +5695,11 @@ struct BSInputEventUser
     int unk00;
     int unk04;
     unsigned char InputEventHandlingEnabled;
-    void SetInputEventHandlingEnabled(bool value);
+    void SetInputEventHandlingEnabled(bool abEnabled);
 };
-void BSInputEventUser::SetInputEventHandlingEnabled(bool value)
+void BSInputEventUser::SetInputEventHandlingEnabled(bool abEnabled)
 {
-    InputEventHandlingEnabled = value;
+    InputEventHandlingEnabled = abEnabled;
 }
 
 // @f4 0x140f4c5d0  game/ai/PlayerCharacter.h:875
@@ -6954,40 +6954,40 @@ struct ObservedLayout1 {
     float field8;
 };
 
-float MovementUtils_WrapEulerAngleVector(ObservedLayout1* typed1)
+float MovementUtils_WrapEulerAngleVector(ObservedLayout1* arAngleVector)
 {
-    const float value61 = typed1->field0;
+    const float value61 = arAngleVector->field0;
     const float value151 = real_c0490fdb;
     const float value371 = real_40490fdb;
     const float value451 = real_40c90fdb;
     if (!(!(value61 > value371))) {
         const float callResult671 = fmodf_2((value61 - value151), value451);
-        typed1->field0 = (callResult671 - value371);
+        arAngleVector->field0 = (callResult671 - value371);
     } else {
         if (!(value61 >= value151)) {
             const float callResult911 = fmodf_2((value61 - value151), value451);
-            typed1->field0 = (callResult911 + value371);
+            arAngleVector->field0 = (callResult911 + value371);
         }
     }
-    const float value1041 = typed1->field4;
+    const float value1041 = arAngleVector->field4;
     if (!(!(value1041 > value371))) {
         const float callResult1221 = fmodf_2((value1041 - value151), value451);
-        typed1->field4 = (callResult1221 - value371);
+        arAngleVector->field4 = (callResult1221 - value371);
     } else {
         if (!(value1041 >= value151)) {
             const float callResult1461 = fmodf_2((value1041 - value151), value451);
-            typed1->field4 = (callResult1461 + value371);
+            arAngleVector->field4 = (callResult1461 + value371);
         }
     }
-    const float value1601 = typed1->field8;
+    const float value1601 = arAngleVector->field8;
     if (!(!(value1601 > value371))) {
         const float callResult1781 = fmodf_2((value1601 - value151), value451);
-        typed1->field8 = (callResult1781 - value371);
+        arAngleVector->field8 = (callResult1781 - value371);
         return (callResult1781 - value371);
     } else {
         if (!(value1601 >= value151)) {
             const float callResult2021 = fmodf_2((value1601 - value151), value451);
-            typed1->field8 = (callResult2021 + value371);
+            arAngleVector->field8 = (callResult2021 + value371);
             return (callResult2021 + value371);
         } else {
             return value1601;

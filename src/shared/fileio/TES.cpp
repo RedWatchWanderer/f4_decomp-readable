@@ -6090,13 +6090,13 @@ void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_Co
 
 class TES {
 public:
-    bool CollectAllReferencesWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword*>& arBaseObjectsA, const NiPoint3& arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& arOutRefsA) const;
+    bool CollectAllReferencesWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword*>& arKeywordA, const NiPoint3& arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& arOutRefsA) const;
 };
 
-bool TES::CollectAllReferencesWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword*>& arBaseObjectsA, const NiPoint3& arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& arOutRefsA) const
+bool TES::CollectAllReferencesWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword*>& arKeywordA, const NiPoint3& arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& arOutRefsA) const
 {
     BSScrapArray<NiPointer<TESObjectREFR> >* pOutRefs = &arOutRefsA;
-    FilterBaseObject filterBaseObject = { &arBaseObjectsA, &pOutRefs };
+    FilterBaseObject filterBaseObject = { &arKeywordA, &pOutRefs };
     CollectRefs collectRefs = { &filterBaseObject, &arCenter, afRadius, afRadius * afRadius, true, false };
     CollectRefs* pCollectRefs = &collectRefs;
     TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences(this, pCollectRefs, arCenter, afRadius);
@@ -7782,9 +7782,9 @@ Owner* BSTSingletonImplicit_QInstance_CellAttachDetachEventSource(Object* object
 void BSTEventSource_CellAttachDetachEvent_Notify(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void CellAttachDetachEventSource_NotifyCellAttachDetach(Object* object)
+void CellAttachDetachEventSource_NotifyCellAttachDetach(Object* arEvt)
 {
-    BSTEventSource_CellAttachDetachEvent_Notify(BSTSingletonImplicit_QInstance_CellAttachDetachEventSource(object), object);
+    BSTEventSource_CellAttachDetachEvent_Notify(BSTSingletonImplicit_QInstance_CellAttachDetachEventSource(arEvt), arEvt);
 }
 
 // @f4 0x140100e40  game/ai/AIProcess.h:1380
@@ -8222,9 +8222,9 @@ int TES_lambda_9f930c2e_operator_call(void* apArg1, void* apCell)
 // @f4 0x140101440  shared/fileio/TES.cpp:8415
 void TESObjectCELL_QueueReferences(void*, int);
 
-int TES_lambda_9f930c2e_helper_func_cdecl(void* apArg1)
+int TES_lambda_9f930c2e_helper_func_cdecl(void* apCell)
 {
-    TESObjectCELL_QueueReferences(apArg1, 0);
+    TESObjectCELL_QueueReferences(apCell, 0);
     return 1;
 }
 
@@ -9875,10 +9875,10 @@ done:
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences {
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences(void* a_owner, QueryData** a_context);
 
-void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences(void* a_owner, void* a_first, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
+void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences(void* a_owner, void* arFunc, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
 {
     QueryData filterRef;
-    filterRef.first = a_first;
+    filterRef.first = arFunc;
     filterRef.second = arCenter;
     filterRef.radiusSquared = afRadius * afRadius;
     filterRef.radius = afRadius;
@@ -9893,10 +9893,10 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference(void* a_owner, QueryData** a_context);
 
-void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_FindClosestReference(void* a_owner, void* a_first, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
+void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_FindClosestReference(void* a_owner, void* arFunc, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
 {
     QueryData filterRef;
-    filterRef.first = a_first;
+    filterRef.first = arFunc;
     filterRef.second = arCenter;
     filterRef.radiusSquared = afRadius * afRadius;
     filterRef.radius = afRadius;
@@ -9911,10 +9911,10 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences {
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(void* a_owner, QueryData** a_context);
 
-void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(void* a_owner, void* a_first, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
+void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(void* a_owner, void* arFunc, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
 {
     QueryData filterRef;
-    filterRef.first = a_first;
+    filterRef.first = arFunc;
     filterRef.second = arCenter;
     filterRef.radiusSquared = afRadius * afRadius;
     filterRef.radius = afRadius;
@@ -9978,10 +9978,10 @@ uint32_t TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectO
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_CollectReferences {
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences(void* a_owner, QueryData** a_context);
 
-void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_CollectReferences(void* a_owner, void* a_first, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
+void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_CollectReferences(void* a_owner, void* arFunc, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
 {
     QueryData filterRef;
-    filterRef.first = a_first;
+    filterRef.first = arFunc;
     filterRef.second = arCenter;
     filterRef.radiusSquared = afRadius * afRadius;
     filterRef.radius = afRadius;
@@ -9996,10 +9996,10 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_Collect
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_FindClosestReference {
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference(void* a_owner, QueryData** a_context);
 
-void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_FindClosestReference(void* a_owner, void* a_first, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
+void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_FindClosestReference(void* a_owner, void* arFunc, void* arCenter, float afRadius, bool abOriginOnly, bool abXYOnly)
 {
     QueryData filterRef;
-    filterRef.first = a_first;
+    filterRef.first = arFunc;
     filterRef.second = arCenter;
     filterRef.radiusSquared = afRadius * afRadius;
     filterRef.radius = afRadius;

@@ -100,10 +100,10 @@ struct MovementMessageFreezeDirection_Write_
     char pad[0x10];
     int value;
     float speed;
-    void MovementMessageFreezeDirection_Write(Target* t)
+    void MovementMessageFreezeDirection_Write(Target* arStream)
     {
-        t->SetValue(value);
-        t->SetSpeed(speed);
+        arStream->SetValue(value);
+        arStream->SetSpeed(speed);
     }
 };
 
@@ -523,9 +523,9 @@ MovementMessage* BSTDerivedCreator<MovementMessageFreezeDirection, MovementMessa
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 

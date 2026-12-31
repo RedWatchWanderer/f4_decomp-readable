@@ -230,10 +230,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESQuest_lambda_b4f449ec_operator_call(void* self, Closable21e* target)
+int TESQuest_lambda_b4f449ec_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -251,10 +251,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESQuest_lambda_b4f449ec_helper_func_cdecl(Closable221* self)
+int TESQuest_lambda_b4f449ec_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1154,9 +1154,9 @@ bool TESQuest::IsByteInSet(unsigned char aeType)
 
 // @f4 0x1405d5d00  shared/tesforms/character/TESQuest.cpp:7987
 // Reasoned: whether the character is one of 'N', 'O', 'w', '~'.
-bool TESQuest_IsFormTypeQuestChild(uint8_t c)
+bool TESQuest_IsFormTypeQuestChild(uint8_t aeType)
 {
-    switch (c)
+    switch (aeType)
     {
     case 'N':
     case 'O':
@@ -8149,8 +8149,8 @@ struct FormLookupCapture {
 };
 extern void TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(void *owner, FormLookupCapture *const *capture);
 // src: reasoned — returns a lookup result collected through an indexed context.
-void *FindFormWithIndexedContext(void *owner, uint32_t index, void *context) {
-  FormLookupCapture capture = {0, context, index};
+void *FindFormWithIndexedContext(void *owner, uint32_t aeSubtype, void *apBranch) {
+  FormLookupCapture capture = {0, apBranch, aeSubtype};
   FormLookupCapture *argument = &capture;
   TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(owner, &argument);
   return capture.result;
@@ -8178,10 +8178,10 @@ struct FindVisitor {
 void TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor(ItemContainer* container, FindVisitor& visitor);
 
 // Walks container for the item matching key and filter; null when none does.
-FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, BGSKeyword* key, BGSDialogueBranch* apBranch) {
+FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, BGSKeyword* apKeyword, BGSDialogueBranch* apBranch) {
     FindContext ckdf;
     ckdf.result = 0;
-    ckdf.key = key;
+    ckdf.key = apKeyword;
     ckdf.filter = apBranch;
     FindVisitor visitor = { &ckdf };
     TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor(container, visitor);
@@ -9180,10 +9180,10 @@ struct Pack {
 void TESQuest_ForEachAliasedRef_lambda_2c176e51(Object* object, Pack* pack);
 
 // Runs the worker and returns what it found.
-bool TESQuest_CheckIsRefAlreadyAliased(Object* object, uint32_t value)
+bool TESQuest_CheckIsRefAlreadyAliased(Object* object, uint32_t auiFormID)
 {
     bool result = false;
-    Pack pack = { &result, value };
+    Pack pack = { &result, auiFormID };
     TESQuest_ForEachAliasedRef_lambda_2c176e51(object, &pack);
     return result;
 }
@@ -10708,9 +10708,9 @@ unsigned int TESQuest_lambda_64fa20a5_helper_func_cdecl(BGSScene* apScene)
 extern void* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
-int TESQuest_lambda_b1cbd501_operator_call(void* apArg1, void* apArg2)
+int TESQuest_lambda_b1cbd501_operator_call(void* apArg1, void* apInfo)
 {
-    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apArg2, 0);
+    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apInfo, 0);
     return 1;
 }
 
@@ -12025,10 +12025,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSDialogueBranch_TESQuest: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSDialogueBranch_TESQuest(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSDialogueBranch_TESQuest(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 

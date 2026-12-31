@@ -61,7 +61,7 @@ void BSSysInfoSystemUtility::Destroy()
 // Returns the index of a name in the 21-entry lookup table, or 20 when not found.
 extern const char* BSSysInfoSystemUtility_LanguageStringsA[21];
 
-int BSSysInfoSystemUtility_GetLanguage(const char* name)
+int BSSysInfoSystemUtility_GetLanguage(const char* apLanguage)
 {
     int index = 20;
     const char* const* entry = BSSysInfoSystemUtility_LanguageStringsA;
@@ -69,7 +69,7 @@ int BSSysInfoSystemUtility_GetLanguage(const char* name)
     {
         if (index != 20)
             break;
-        if (_stricmp(entry[i], name) == 0)
+        if (_stricmp(entry[i], apLanguage) == 0)
             index = i;
     }
     return index;
@@ -77,12 +77,12 @@ int BSSysInfoSystemUtility_GetLanguage(const char* name)
 
 // @f4 0x14292d030  bssystemutilities/BSSysInfoSystemUtility.cpp:81
 // Values up to 5 stay; 8 stays; everything else becomes 1.
-int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
+int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t aLang)
 {
-    if (value > 5 && value != 8) {
-        value = 1;
+    if (aLang > 5 && aLang != 8) {
+        aLang = 1;
     }
-    return value;
+    return aLang;
 }
 
 // @f4 0x14292d050  bssystemutilities/BSSysInfoSystemUtility.cpp:47

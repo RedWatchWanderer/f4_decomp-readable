@@ -2743,10 +2743,10 @@ uint16_t BSNavmesh_FindTriangleForLocation(void* a, void* arLocation)
 // @f4 0x1424b26e0  bspathfinding/BSNavmesh.cpp:1657
 void BSNavmesh_FindTriangleForLocation_float(void* apA, void* apB, void* apC, void* apOut);
 
-void BSNavmesh_FindTriangleForLocation_FindTriangleForLocationFilter(void* apA, void* apB, void* apC)
+void BSNavmesh_FindTriangleForLocation_FindTriangleForLocationFilter(void* apA, void* arLocation, void* arFilter)
 {
 	char fignoreZDiff[8];
-	BSNavmesh_FindTriangleForLocation_float(apA, apB, apC, fignoreZDiff);
+	BSNavmesh_FindTriangleForLocation_float(apA, arLocation, arFilter, fignoreZDiff);
 }
 
 // @f4 0x1424b2890  bspathfinding/BSNavmesh.cpp:1670
@@ -5086,9 +5086,9 @@ void BSNavmesh::BSNavmesh_ClearPortalSwap(uint16_t index, int32_t aEdgeIndex)
 // @f4 0x1424b89b0  bspathfinding/BSNavmesh.cpp:4323
 void BSNavmesh_SetPortalSwap(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned int);
 
-void BSNavmesh_DisablePortal(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BSNavmesh_DisablePortal(unsigned __int64 auiArg0, unsigned __int64 aTriangleIndex, unsigned __int64 aEdgeIndex)
 {
-	BSNavmesh_SetPortalSwap(auiArg0, auiArg1, auiArg2, 0xffff, 0);
+	BSNavmesh_SetPortalSwap(auiArg0, aTriangleIndex, aEdgeIndex, 0xffff, 0);
 }
 
 // @f4 0x1424b89e0  bspathfinding/BSNavmesh.cpp:4405
@@ -5590,9 +5590,9 @@ BSContainer::ForEachResult lambda_a8f557d92100d7ad574153da7e7675f9::operator()(c
 // @f4 0x1424b9390  bspathfinding/BSNavmesh.cpp:152
 void BSNavmesh_UpdatePrecutState(void* object, void* context, bool flag);
 
-int BSNavmesh_lambda_91034c73_operator_call(void** object, void* context)
+int BSNavmesh_lambda_91034c73_operator_call(void** object, void* aPrecutID)
 {
-    BSNavmesh_UpdatePrecutState(*object, context, true);
+    BSNavmesh_UpdatePrecutState(*object, aPrecutID, true);
     return 1;
 }
 
@@ -8289,9 +8289,9 @@ struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_ushort_BSTScrapSet(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl_ushort_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
+void BSTBTreePolicy_SetAtImpl_ushort_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValue, Arg* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_ushort_BSTScrapSet(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_ushort_BSTScrapSet(a, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x1424bce40  bscore/BSTScatterTable.h:1058
@@ -10531,12 +10531,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_ushort_BSTScrapSet {
 extern void BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_ushort_BSTScrapSet(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_ushort_BSTScrapSet(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_ushort_BSTScrapSet(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x18);
@@ -11200,25 +11200,25 @@ int BSNavmeshTriangle::GetTriangleFlags() const
 }   // namespace ns_BSNavmeshTriangle_GetTriangleFlags
 
 // @f4 0x1424bff10  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeapAllocator(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeapAllocator(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x1424bff30  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTSetKeyValuePolicy(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTSetKeyValuePolicy(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
@@ -11238,46 +11238,46 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh_2(void* rcx, uin
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh_2
 
 // @f4 0x1424bff70  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh_3(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh_3(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x1424bff90  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1424bffb0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTArray_ushort(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTArray_ushort(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1424bffd0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_ushort_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_ushort_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1424bffe0  bscore/BSTScatterTable.h:213
@@ -11345,9 +11345,9 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 void BSNavmeshGrid_IsTriangleInGridCell_2(const unsigned int* grid, void* context, unsigned int index);
 
 // Converts a column/row pair into a cell index with the grid's width (its first field) and hands it to BSNavmeshGrid_IsTriangleInGridCell_2.
-void BSNavmeshGrid_IsTriangleInGridCell(const unsigned int* grid, void* context, unsigned int column, unsigned int row)
+void BSNavmeshGrid_IsTriangleInGridCell(const unsigned int* grid, void* aiTriangle, unsigned int aiColumn, unsigned int aiRow)
 {
-    BSNavmeshGrid_IsTriangleInGridCell_2(grid, context, *grid * row + column);
+    BSNavmeshGrid_IsTriangleInGridCell_2(grid, aiTriangle, *grid * aiRow + aiColumn);
 }
 
 // @f4 0x1424c0070  bscore/BSTArray.inl:1478
@@ -11458,15 +11458,15 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData()
 }
 
 // @f4 0x1424c0210  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSNavmeshObstacleData(void* rcx)
+void* BSTObjectArena_PageEnd_BSNavmeshObstacleData(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1424c0220  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSNavmeshObstacleData(void* rcx)
+void* BSTObjectArena_PageEndT_BSNavmeshObstacleData(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1424c0230  bscore/bsthashmap.h:216
@@ -11587,9 +11587,9 @@ template bool BSTBTreePolicy<unsigned short, unsigned short, BSTScrapSet<unsigne
 
 void BSNavmeshEdgeExtraInfo_Read(void*, void*);
 
-bool BSPathingStream_Trait_BSNavmeshEdgeExtraInfo_Read(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSNavmeshEdgeExtraInfo_Read(char* arStream, char* arVal)
 {
-    BSNavmeshEdgeExtraInfo_Read(rdx, rcx);
+    BSNavmeshEdgeExtraInfo_Read(arVal, arStream);
     return 1;
 }
 
@@ -12060,9 +12060,9 @@ bool BSPathingStream_Trait_Read_ushort(BSPathingStreamRead& aStream, HashMap& ar
 
 void BSNavmeshCoverEdge_Read(void*, void*);
 
-bool BSPathingStream_Trait_BSNavmeshCoverEdge_Read(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSNavmeshCoverEdge_Read(char* arStream, char* arVal)
 {
-    BSNavmeshCoverEdge_Read(rdx, rcx);
+    BSNavmeshCoverEdge_Read(arVal, arStream);
     return 1;
 }
 
@@ -13167,9 +13167,9 @@ bool BSPathingStream_Trait_BSNavmeshTriangleDoorPortal_Write(char* arStream, cha
 
 void BSNavmeshVertex_Write(void*, void*);
 
-bool BSPathingStream_Trait_BSNavmeshVertex_Write(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSNavmeshVertex_Write(char* arStream, char* arVal)
 {
-    BSNavmeshVertex_Write(rdx, rcx);
+    BSNavmeshVertex_Write(arVal, arStream);
     return 1;
 }
 

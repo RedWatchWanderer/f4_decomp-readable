@@ -100,9 +100,9 @@ extern "C" void* __RTDynamicCast(void* p, long off, void* src, void* dst, int fl
 extern "C" char BGSFeaturedItemMessage_RTTI_Type_Descriptor;
 extern "C" char TESForm_RTTI_Type_Descriptor;
 
-void* BGSFeaturedItemMessage_GetFeaturedItemMessage(void* p)
+void* BGSFeaturedItemMessage_GetFeaturedItemMessage(void* apForm)
 {
-    void* pcomponent = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &BGSFeaturedItemMessage_RTTI_Type_Descriptor, 0);
+    void* pcomponent = __RTDynamicCast(apForm, 0, &TESForm_RTTI_Type_Descriptor, &BGSFeaturedItemMessage_RTTI_Type_Descriptor, 0);
     if (pcomponent) return *(void**)((char*)pcomponent + 8);
     return nullptr;
 }

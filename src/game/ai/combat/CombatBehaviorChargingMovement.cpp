@@ -13071,15 +13071,15 @@ CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(vo
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
 // counted reference, taking a reference to it and dropping the old one.
-void CombatObjectT_Load_CombatDisableActionController(void* owner, CountedRefHolder* result)
+void CombatObjectT_Load_CombatDisableActionController(void* apLoadGameBuffer, CountedRefHolder* arspCombatObject)
 {
-    CountedRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(owner);
-    CountedRefObject* old = result->object;
+    CountedRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    CountedRefObject* old = arspCombatObject->object;
     if (old != object) {
         if (object) {
             _InterlockedIncrement(&object->refCount);
         }
-        result->object = object;
+        arspCombatObject->object = object;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             old->DeleteThis();
         }
@@ -18705,8 +18705,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -19134,8 +19134,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -19720,8 +19720,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -20200,8 +20200,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)

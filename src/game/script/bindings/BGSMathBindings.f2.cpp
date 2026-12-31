@@ -153,18 +153,18 @@ extern float real_38d1b717;
 
 void BSScript_IVirtualMachine_PostErrorToLogger_char_35(void*, void*, int, int);
 
-float GameScript_st_Math_pow(void* apArg1, int apArg2, void* apArg3, float apArg4, float apArg5)
+float GameScript_st_Math_pow(void* apVM, int auiStackID, void* apArg3, float arg1, float arg2)
 {
     float result = 0.0f;
-    float exponent = apArg5;
-    float magnitude = apArg4 < 0.0f ? -apArg4 : apArg4;
+    float exponent = arg2;
+    float magnitude = arg1 < 0.0f ? -arg1 : arg1;
     if (magnitude < real_38d1b717 && exponent < 0.0f)
     {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_35(apArg1, "Cannot raise 0 to a negative power", apArg2, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_35(apVM, "Cannot raise 0 to a negative power", auiStackID, 2);
     }
     else
     {
-        result = powf(apArg4, exponent);
+        result = powf(arg1, exponent);
     }
     return result;
 }

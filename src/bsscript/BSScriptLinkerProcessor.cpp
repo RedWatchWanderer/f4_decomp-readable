@@ -868,17 +868,17 @@ extern "C" void BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(void* self,
 
 // Builds a context with the "keep going" flag set and visits the object with it.
 // src: reasoned name
-uint8_t BSScript_LinkerProcessor_TypeCheckStates(void* pFirst, void* pSecond)
+uint8_t BSScript_LinkerProcessor_TypeCheckStates(void* pFirst, void* aObjectType)
 {
     uint8_t ucFlag = 1;
 
     VisitContext context;
     context.m_pFirst = pFirst;
-    context.m_pSecond = pSecond;
+    context.m_pSecond = aObjectType;
     context.m_pFlag = &ucFlag;
 
     VisitContext* pContext = &context;
-    BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(pSecond, &pContext, 2);
+    BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(aObjectType, &pContext, 2);
 
     return ucFlag;
 }

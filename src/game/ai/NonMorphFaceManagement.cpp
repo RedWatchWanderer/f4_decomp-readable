@@ -30,11 +30,11 @@ void NonMorphFaceManagement_InstanceData_dtor(void* const* holder)
 }   // namespace ns_NonMorphFaceManagement_InstanceData_dtor
 
 // @f4 0x1409c4350  game/ai/NonMorphFaceManagement.cpp:193
-void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* rdx)
+void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* arData)
 {
-    void* temp = *static_cast<void**>(rdx);
+    void* temp = *static_cast<void**>(arData);
     *static_cast<void**>(rcx) = temp;
-    *static_cast<void**>(rdx) = nullptr;
+    *static_cast<void**>(arData) = nullptr;
     return rcx;
 }
 
@@ -659,14 +659,14 @@ void BSAnimationGraphManager_ForEachAnimationGraph_float(VisitedItem* item, Visi
 // src: reasoned name (one instance of a visitor functor template). Hands the item and its context to the handler
 // and asks for the next item.
 struct ContextVisitor {
-    uint32_t EachGraphMgrFunctor_operator_call(VisitedItem* item);
+    uint32_t EachGraphMgrFunctor_operator_call(VisitedItem* arGraphManager);
 
     VisitContext* context;  // 00
 };
 
-uint32_t ContextVisitor::EachGraphMgrFunctor_operator_call(VisitedItem* item)
+uint32_t ContextVisitor::EachGraphMgrFunctor_operator_call(VisitedItem* arGraphManager)
 {
-    BSAnimationGraphManager_ForEachAnimationGraph_float(item, context);
+    BSAnimationGraphManager_ForEachAnimationGraph_float(arGraphManager, context);
     return 1;
 }
 

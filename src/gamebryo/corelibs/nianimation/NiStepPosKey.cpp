@@ -130,11 +130,11 @@ struct FourU32 {
     uint32_t d;
 };
 
-void NiStepPosKey_Copy(FourU32* dst, const FourU32* src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
+void NiStepPosKey_Copy(FourU32* pkNewKey, const FourU32* pkOrigKey) {
+    pkNewKey->a = pkOrigKey->a;
+    pkNewKey->b = pkOrigKey->b;
+    pkNewKey->c = pkOrigKey->c;
+    pkNewKey->d = pkOrigKey->d;
 }
 
 // @f4 0x141c51670  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:57
@@ -199,9 +199,9 @@ void NiStepPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* pKey0
 
 
 // src: TABLE (InterpolateD2 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiStepPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+void NiStepPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+    *static_cast<NiPoint3*>(pResult) = NiPoint3::ZERO;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 

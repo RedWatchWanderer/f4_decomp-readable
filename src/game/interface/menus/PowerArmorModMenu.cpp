@@ -5288,19 +5288,19 @@ struct BGSKeywordUintEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BGSKeywordUintEntry* GetNewEntry(BGSKeywordUintEntry* entries);
+    BGSKeywordUintEntry* GetNewEntry(BGSKeywordUintEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSKeywordUintEntry* BGSKeywordUintEntryKernel::GetNewEntry(BGSKeywordUintEntry* entries)
+BGSKeywordUintEntry* BGSKeywordUintEntryKernel::GetNewEntry(BGSKeywordUintEntry* apTable)
 {
     BGSKeywordUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

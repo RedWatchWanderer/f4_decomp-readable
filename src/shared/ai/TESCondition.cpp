@@ -125,8 +125,8 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* re
 
 // @f4 0x14072a7d0  shared/ai/TESCondition.cpp:73
 // src: REASONED initializes selected object fields from the argument and defaults.
-uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
+uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields, uint64_t apActionRef) {
+    *reinterpret_cast<uint64_t*>(fields + 0) = apActionRef;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
@@ -456,22 +456,22 @@ struct Object
 	unsigned char u64;
 };
 
-Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* apArg1)
+Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* arSource)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u8 = apArg1->u8;
-	apThis->u10 = apArg1->u10;
-	apThis->u18 = apArg1->u18;
-	apThis->u20 = apArg1->u20;
-	apThis->u64 = (unsigned char)apArg1->u64;
-	apThis->u28 = apArg1->u28;
-	apThis->u30 = apArg1->u30;
-	apThis->u38 = apArg1->u38;
-	apThis->u40 = apArg1->u40;
-	apThis->u48 = apArg1->u48;
-	apThis->u50 = apArg1->u50;
-	apThis->u58 = apArg1->u58;
-	apThis->u60 = apArg1->u60;
+	apThis->u0 = arSource->u0;
+	apThis->u8 = arSource->u8;
+	apThis->u10 = arSource->u10;
+	apThis->u18 = arSource->u18;
+	apThis->u20 = arSource->u20;
+	apThis->u64 = (unsigned char)arSource->u64;
+	apThis->u28 = arSource->u28;
+	apThis->u30 = arSource->u30;
+	apThis->u38 = arSource->u38;
+	apThis->u40 = arSource->u40;
+	apThis->u48 = arSource->u48;
+	apThis->u50 = arSource->u50;
+	apThis->u58 = arSource->u58;
+	apThis->u60 = arSource->u60;
 	return apThis;
 }
 
@@ -659,10 +659,10 @@ void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
 
 extern bool TESConditionItem_Compare(TESConditionItem* object, TESConditionItem* target);
 
-bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* const& second)
+bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* const& apCompare)
 {
     TESConditionItem* pitem = first;
-    TESConditionItem* pcompitem = second;
+    TESConditionItem* pcompitem = apCompare;
     bool different = false;
     while (pcompitem && !different)
     {
@@ -874,9 +874,9 @@ public:
 };
 
 // src: CommonLibF4 TESCondition.h (id 1275731)
-bool TESCondition::IsTrue(TESObjectREFR* actionRef, TESObjectREFR* apTargetRef) const
+bool TESCondition::IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const
 {
-    ConditionCheckParams paramdata(actionRef, apTargetRef);
+    ConditionCheckParams paramdata(apActionRef, apTargetRef);
     ConditionItemIsTrue isTrue;
     return IsTrue(paramdata, isTrue);
 }
@@ -1019,13 +1019,13 @@ bool TESCondition_IsTrue_lambda_b348be30(const TESCondition* condition, Conditio
 
 
 // Evaluates every condition except those using one function (ids may carry the 0x1000 command base).  src: modding community (CommonLibF4 + Address Library)
-bool TESCondition::IsTrueForAllButFunction(ConditionCheckParams& params, uint32_t function) const
+bool TESCondition::IsTrueForAllButFunction(ConditionCheckParams& aParamData, uint32_t aiFunction) const
 {
-    if (function > 0x1000) {
-        function -= 0x1000;
+    if (aiFunction > 0x1000) {
+        aiFunction -= 0x1000;
     }
-    uint32_t id = function;
-    return TESCondition_IsTrue_lambda_b348be30(this, params, id);
+    uint32_t id = aiFunction;
+    return TESCondition_IsTrue_lambda_b348be30(this, aParamData, id);
 }
 
 // @f4 0x14072b0d0  shared/ai/TESCondition.cpp:440
@@ -1194,10 +1194,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESCondition_lambda_6d9a2e3a_operator_call(void* self, Closable21e* target)
+int TESCondition_lambda_6d9a2e3a_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1215,10 +1215,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESCondition_lambda_6d9a2e3a_helper_func_cdecl(Closable221* self)
+int TESCondition_lambda_6d9a2e3a_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

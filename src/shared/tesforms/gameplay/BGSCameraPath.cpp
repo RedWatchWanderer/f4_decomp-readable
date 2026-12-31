@@ -1765,10 +1765,10 @@ private:
 // src: RTTI identifies the TESForm pointer array specialization; initialization identifies its constructor.
 template<>
 NiTLargeArray<TESForm*, NiTMallocInterface<TESForm*> >::NiTLargeArray(
-    uint32_t initialCapacity, uint32_t growBy)
-    : capacity(initialCapacity), size(0), occupied(0), growth(growBy) {
-    if (initialCapacity)
-        entries = static_cast<TESForm**>(NiMalloc_uint64(sizeof(*entries) * initialCapacity));
+    uint32_t uiMaxSize, uint32_t uiGrowBy)
+    : capacity(uiMaxSize), size(0), occupied(0), growth(uiGrowBy) {
+    if (uiMaxSize)
+        entries = static_cast<TESForm**>(NiMalloc_uint64(sizeof(*entries) * uiMaxSize));
     else
         entries = 0;
 }
@@ -2111,9 +2111,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_BGSCameraShot_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_BGSCameraShot_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -2126,7 +2126,7 @@ void ListNode::BSSimpleList_BGSCameraShot_AddTail(void* const& value, ListNode* 
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2134,10 +2134,10 @@ void ListNode::BSSimpleList_BGSCameraShot_AddTail(void* const& value, ListNode* 
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_AddTail
 
@@ -2391,15 +2391,15 @@ void* BGSCameraPath::GetShotList() {
 }   // namespace ns_BGSCameraPath_GetShotList
 
 // @f4 0x1404a1930  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1404a1950  bscore/BSSimpleList.inl:46
@@ -2532,20 +2532,20 @@ struct Container {
     uint32_t unk18;
 };
 
-extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(Container* self, uint32_t index)
+extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(Container* self, uint32_t uiIndex)
 {
     void** data = self->data;
-    if (index >= self->count) {
+    if (uiIndex >= self->count) {
         return nullptr;
     }
-    void** item = &data[index];
+    void** item = &data[uiIndex];
     void* element = *item;
     *item = nullptr;
     if (element != nullptr) {
         self->unk18--;
     }
     uint32_t last = self->count - 1;
-    if (index == last) {
+    if (uiIndex == last) {
         self->count = last;
     }
     return element;

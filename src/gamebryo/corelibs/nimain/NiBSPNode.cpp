@@ -344,10 +344,10 @@ const NiRTTI* NiBSPNode::GetRTTI() const
 
 // @f4 0x141bd0d10  gamebryo/corelibs/nimain/NiPlane.inl:42
 // src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4And8To8_141bd0d10(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    dest[2] = src[2];
+void CopyDword0To0And4To4And8To8_141bd0d10(uint32_t* dest, const uint32_t* kNormal) {
+    dest[0] = kNormal[0];
+    dest[1] = kNormal[1];
+    dest[2] = kNormal[2];
 }
 
 // @f4 0x142aefe70  gamebryo/corelibs/nimain/NiBSPNode.cpp:22

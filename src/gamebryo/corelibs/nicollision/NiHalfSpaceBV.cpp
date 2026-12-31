@@ -89,7 +89,7 @@ struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){
 struct NiMatrix3{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
 struct NiTransform{NiMatrix3 rotation;Point translation;float scale;};
 struct Plane{void* vtable;Point normal;float constant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const NiTransform&);};
-void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& model,const NiTransform& world){Point n=world.rotation*model.normal;float fConstant=world.translation.Dot(n)+world.scale*model.constant;normal=n;constant=fConstant;}
+void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& kModelABV,const NiTransform& kWorld){Point n=kWorld.rotation*kModelABV.normal;float fConstant=kWorld.translation.Dot(n)+kWorld.scale*kModelABV.constant;normal=n;constant=fConstant;}
 
 // @f4 0x141bee730  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:41
 namespace ns_NiHalfSpaceBV_Copy {
@@ -311,46 +311,46 @@ struct CollisionSphere : CollisionVolume
 };
 
 // src: reasoned from the half-space and moving sphere contact equations
-bool FindHalfSpaceSphereContact(float duration, const CollisionHalfSpace& halfSpace,
-                   const CollisionVector& planeVelocity, const CollisionSphere& sphere,
-                   const CollisionVector& sphereVelocity, float& contactTime,
-                   CollisionVector& contact, bool calcNormals,
-                   CollisionVector& planeNormal, CollisionVector& sphereNormal)
+bool FindHalfSpaceSphereContact(float fTime, const CollisionHalfSpace& kABV0,
+                   const CollisionVector& kV0, const CollisionSphere& kABV1,
+                   const CollisionVector& kV1, float& fIntrTime,
+                   CollisionVector& kIntrPt, bool bCalcNormals,
+                   CollisionVector& kNormal0, CollisionVector& kNormal1)
 {
-    const CollisionPlane& plane = halfSpace.plane;
-    float fSignedDistance = plane.Distance(sphere.center);
-    if (fSignedDistance >= -sphere.radius) {
-        contactTime = 0.0f;
-        contact = plane.normal;
-        contact *= -fSignedDistance;
-        contact += sphere.center;
-        if (calcNormals) {
-            sphereNormal = plane.normal;
-            planeNormal = sphereNormal;
-            planeNormal *= -1.0f;
+    const CollisionPlane& plane = kABV0.plane;
+    float fSignedDistance = plane.Distance(kABV1.center);
+    if (fSignedDistance >= -kABV1.radius) {
+        fIntrTime = 0.0f;
+        kIntrPt = plane.normal;
+        kIntrPt *= -fSignedDistance;
+        kIntrPt += kABV1.center;
+        if (bCalcNormals) {
+            kNormal1 = plane.normal;
+            kNormal0 = kNormal1;
+            kNormal0 *= -1.0f;
         }
         return true;
     }
 
     CollisionVector kDeltaV;
-    kDeltaV = sphereVelocity;
-    kDeltaV -= planeVelocity;
+    kDeltaV = kV1;
+    kDeltaV -= kV0;
     float fNdV = plane.normal.Dot(kDeltaV);
-    if (!(fNdV > 0.0f && fSignedDistance + fNdV * duration >= -sphere.radius))
+    if (!(fNdV > 0.0f && fSignedDistance + fNdV * fTime >= -kABV1.radius))
         return false;
-    contactTime = -((sphere.radius + fSignedDistance) / fNdV);
-    if (calcNormals) {
-        sphereNormal = plane.normal;
-        planeNormal = sphereNormal;
-        planeNormal *= -1.0f;
+    fIntrTime = -((kABV1.radius + fSignedDistance) / fNdV);
+    if (bCalcNormals) {
+        kNormal1 = plane.normal;
+        kNormal0 = kNormal1;
+        kNormal0 *= -1.0f;
     }
     CollisionVector scratch;
-    scratch = sphereNormal;
-    scratch *= sphere.radius;
-    contact = sphereVelocity;
-    contact *= contactTime;
-    contact += scratch;
-    contact += sphere.center;
+    scratch = kNormal1;
+    scratch *= kABV1.radius;
+    kIntrPt = kV1;
+    kIntrPt *= fIntrTime;
+    kIntrPt += scratch;
+    kIntrPt += kABV1.center;
     return true;
 }
 

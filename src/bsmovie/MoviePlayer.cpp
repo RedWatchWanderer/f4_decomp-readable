@@ -107,12 +107,12 @@ struct Object
 	unsigned char u18;
 };
 
-Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
+Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 apFilename, unsigned char aOptions, unsigned __int64 apSuffix, unsigned int aPreferredAudioTrack)
 {
-	apThis->u8 = auiArg1;
-	apThis->u10 = auiArg3;
-	apThis->u0 = (unsigned int)auiArg4;
-	apThis->u18 = (unsigned char)auiArg2;
+	apThis->u8 = apFilename;
+	apThis->u10 = apSuffix;
+	apThis->u0 = (unsigned int)aPreferredAudioTrack;
+	apThis->u18 = (unsigned char)aOptions;
 	return apThis;
 }
 
@@ -341,10 +341,10 @@ extern "C" __declspec(dllimport) void BinkSetSoundTrack(unsigned int aCount, uns
 
 // Marks the audio state and installs the single track.
 // src: reasoned name
-void Movie_SelectSoundTrack(unsigned int aTrack, unsigned int* aFlags)
+void Movie_SelectSoundTrack(unsigned int aTrackID, unsigned int* aOpenFlags)
 {
-    *aFlags |= 0x4000;
-    unsigned int soundTracks = aTrack;
+    *aOpenFlags |= 0x4000;
+    unsigned int soundTracks = aTrackID;
     BinkSetSoundTrack(1, &soundTracks);
 }
 
@@ -1165,12 +1165,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BinkFree(void* block)
+void BinkFree(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
 
 // @f4 0x142484a40  bscore/BSTGlobalEvent.h:86

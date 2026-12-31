@@ -42,15 +42,15 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Deallocate(void*, void*);
 
-void NiBSScrapAdapter_DeallocateFromScrap(void* object)
+void NiBSScrapAdapter_DeallocateFromScrap(void* apBuffer)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* pscrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    if (object != 0) {
+    if (apBuffer != 0) {
         if (pscrapHeap != 0) {
-            ScrapHeap_Deallocate(pscrapHeap, object);
+            ScrapHeap_Deallocate(pscrapHeap, apBuffer);
         }
     }
 }

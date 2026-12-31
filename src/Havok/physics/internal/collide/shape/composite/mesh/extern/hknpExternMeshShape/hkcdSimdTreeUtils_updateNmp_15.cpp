@@ -117,9 +117,9 @@ namespace hkcdSimdTreeUtils
 	template <>
 	void updateNmp<15>(
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmpImpl<15>(node, query, nmp);
+		updateNmpImpl<15>(node, aabb, nmp);
 	}
 }

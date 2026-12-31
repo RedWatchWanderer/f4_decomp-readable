@@ -124,9 +124,9 @@ extern const float fCombatTargetLocationWidthMin_uValue_str; // lower factor
 extern float       DEG_1_CombatTargetMap; // scale
 
 // The ratio a / b clamped to [lower * scale, upper * scale].
-float CombatTargetLocationSearch_CalculateActorWidth(float a, float b)
+float CombatTargetLocationSearch_CalculateActorWidth(float afActorSize, float afDistance)
 {
-    float ratio = a / b;
+    float ratio = afActorSize / afDistance;
     float upper = DEG_1_CombatTargetMap * fCombatTargetLocationWidthMax_uValue_str;
     float lower = DEG_1_CombatTargetMap * fCombatTargetLocationWidthMin_uValue_str;
     if (ratio > upper)

@@ -321,15 +321,15 @@ struct Volume
 };
 
 // Tests whether every vertex is inside all active planes.  src: reasoned name
-bool BSOcclusionBox_CompletelyWithinFrustum(Volume* pVolume, PlaneSet* pPlanes)
+bool BSOcclusionBox_CompletelyWithinFrustum(Volume* pVolume, PlaneSet* aPlanes)
 {
-    uint32_t uiMask = pPlanes->m_uiMask;
+    uint32_t uiMask = aPlanes->m_uiMask;
     for (int i = 0; i < 6; ++i)
     {
         if ((uiMask & (1u << i)) == 0)
             continue;
 
-        const Plane& plane = pPlanes->m_akPlanes[i];
+        const Plane& plane = aPlanes->m_akPlanes[i];
         for (int j = 0; j < 8; ++j)
         {
             const Vertex& vertex = pVolume->m_akVertices[j];

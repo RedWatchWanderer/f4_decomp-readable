@@ -333,9 +333,9 @@ struct Interpolator_141c389e0 {
 };
 
 // src: modding community (NiFloatInterpolator::SetPoseValue shape): stores the pose value and drops the key data. Name unknown.
-void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolator, float value)
+void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolator, float fPoseValue)
 {
-    interpolator->value = value;
+    interpolator->value = fPoseValue;
     Data_141c389e0* data = interpolator->data;
     if (data) {
         interpolator->cache = 0xffff;
@@ -376,9 +376,9 @@ int NiBSplineCompFloatInterpolator::NiBSplineFloatInterpolator_GetDimension(unsi
 enum BSplineCompFloatInterpolatorChannel { FLOAT_CHANNEL };
 
 // NiBSplineFloatInterpolator_GetDegree: NiBSplineCompFloatInterpolator, virtual function slot 63; returns 3 for the first channel and 0 for any other.  src: RTTI (class and slot), placeholder name
-uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t channel)
+uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t usChannel)
 {
-    if (FLOAT_CHANNEL == channel)
+    if (FLOAT_CHANNEL == usChannel)
         return 3;
     return 0;
 }

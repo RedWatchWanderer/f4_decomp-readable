@@ -373,10 +373,10 @@ public:
 };
 
 // src: reasoned name. Points the string at the other's entry; returns whether it changed.
-bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* string, const BSFixedString* other)
+bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* arOld, const BSFixedString* arNew)
 {
-    if (string->data != other->data) {
-        string->BSFixedStringCS_operator_assign(*other);
+    if (arOld->data != arNew->data) {
+        arOld->BSFixedStringCS_operator_assign(*arNew);
         return true;
     }
     return false;
@@ -401,15 +401,15 @@ struct Obj {
     }
 
     // src: reasoned name
-    Obj(const Obj& o);
+    Obj(const Obj& src);
 };
 
-Obj::Obj(const Obj& o) {
+Obj::Obj(const Obj& src) {
     ptr = 0;
-    flags = o.flags;
-    tail = o.tail;
-    if (o.IsOwned()) {
-        void* p = o.ptr;
+    flags = src.flags;
+    tail = src.tail;
+    if (src.IsOwned()) {
+        void* p = src.ptr;
         uint64_t a3 = tail.f10;
         ptr = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
@@ -781,7 +781,7 @@ bool HUDCompassMarker_CanStickToSides(const KindAtdc* object)
 // A fixed-capacity buffer: data at 0x20, capacity at 0x2a.
 struct Buffer
 {
-    int BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t offset, const char* source, size_t count);
+    int BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount);
 
     uint8_t  unk00[0x20];
     char*    data;     // 0x20
@@ -790,23 +790,23 @@ struct Buffer
 };
 
 // Copies into the buffer at offset, clamped to the space left; memmove when the ranges overlap.
-int Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t offset, const char* source, size_t count)
+int Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount)
 {
-    size_t available = capacity - offset;
-    size_t uidestElem = available < count ? available : count;
-    char* pdestStart = data + offset;
-    if (source + count > pdestStart && data + uidestElem > source)
+    size_t available = capacity - auiDestOffset;
+    size_t uidestElem = available < auiElemCount ? available : auiElemCount;
+    char* pdestStart = data + auiDestOffset;
+    if (apSrcStart + auiElemCount > pdestStart && data + uidestElem > apSrcStart)
     {
-        return memmove_s(pdestStart, uidestElem, source, count);
+        return memmove_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
     }
-    return memcpy_s(pdestStart, uidestElem, source, count);
+    return memcpy_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
 }
 
 // @f4 0x140a22560  bscore/bsstring.h:939
 // Clears the 64-bit slot pointed to by the second argument.
-void FixedLengthMemoryManagementPol_char_32_Deallocate(void* context, int64_t* value)
+void FixedLengthMemoryManagementPol_char_32_Deallocate(void* context, int64_t* arpArray)
 {
-    *value = 0;
+    *arpArray = 0;
 }
 
 // @f4 0x140a22570  game/interface/hud/HUDMarkerData.h:114
@@ -968,11 +968,11 @@ void BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF(void* target, con
 
 // src: reasoned name (one instance of a variadic forwarder). Collects the arguments after the format and hands
 // them to 0x140a227b0.
-void BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* format, ...)
+void BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list arguments;
-    va_start(arguments, format);
-    BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF(target, format, arguments);
+    va_start(arguments, apFormat);
+    BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, arguments);
 }
 
 // @f4 0x140a22660  bscore/bsstring.h:717

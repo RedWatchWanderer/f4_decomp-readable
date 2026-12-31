@@ -95,8 +95,8 @@ struct UnkObject {
     void* unk48;
 };
 
-void MovementHandlerAgentDirectControl_RegisterWithController(UnkObject* self, void* value) {
-    self->unk48 = value;
+void MovementHandlerAgentDirectControl_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
+    self->unk48 = arRegisterInterface;
 }
 
 // @f4 0x140f37d10  game/ai/movement/MovementHandlerAgentDirectControl.cpp:59
@@ -558,22 +558,22 @@ void MovementHandlerAgentDirectControl::ClearForcedMovement()
 }   // namespace ns_MovementHandlerAgentDirectControl_ClearForcedMovement
 
 // @f4 0x140f38680  game/ai/movement/MovementHandlerAgentDirectControl.cpp:123
-extern "C" void RampValueAndDecrementTimer_float(float* a, float* b, float* c, float d)
+extern "C" void RampValueAndDecrementTimer_float(float* arValue, float* arTargetValue, float* afTimer, float afDeltaTime)
 {
-    float cval = *c;
-    if (cval > d) {
-        float bval = *b;
-        float aval = *a;
-        float t = (bval - aval) * d;
+    float cval = *afTimer;
+    if (cval > afDeltaTime) {
+        float bval = *arTargetValue;
+        float aval = *arValue;
+        float t = (bval - aval) * afDeltaTime;
         t = t / cval;
         t = t + aval;
-        *a = t;
-        *c = *c - d;
+        *arValue = t;
+        *afTimer = *afTimer - afDeltaTime;
         return;
     }
     if (cval > 0.0f) {
-        *a = *b;
-        *c = 0.0f;
+        *arValue = *arTargetValue;
+        *afTimer = 0.0f;
     }
 }
 
@@ -599,14 +599,14 @@ public:
 };
 
 
-void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arCurrent, const NiPoint3& arTarget, float& arTimeLeft, float afDelta)
+void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arValue, const NiPoint3& arTargetValue, float& afTimer, float afDeltaTime)
 {
-    if (arTimeLeft > afDelta) {
-        arCurrent += (arTarget - arCurrent) * afDelta * (1.0f / arTimeLeft);
-        arTimeLeft -= afDelta;
-    } else if (arTimeLeft > 0.0f) {
-        arCurrent = arTarget;
-        arTimeLeft = 0.0f;
+    if (afTimer > afDeltaTime) {
+        arValue += (arTargetValue - arValue) * afDeltaTime * (1.0f / afTimer);
+        afTimer -= afDeltaTime;
+    } else if (afTimer > 0.0f) {
+        arValue = arTargetValue;
+        afTimer = 0.0f;
     }
 }
 

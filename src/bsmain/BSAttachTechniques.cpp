@@ -629,13 +629,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -772,19 +772,19 @@ struct BSFixedStringBSAttachTechniques_BSAttachTechniqueEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* GetNewEntry(BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* entries);
+    BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* GetNewEntry(BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* BSFixedStringBSAttachTechniques_BSAttachTechniqueEntryKernel::GetNewEntry(BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* entries)
+BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* BSFixedStringBSAttachTechniques_BSAttachTechniqueEntryKernel::GetNewEntry(BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* apTable)
 {
     BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

@@ -160,12 +160,12 @@ extern void* TESBipedModelForm_GetWorldTESModel_TESForm(void*);
 extern char TESForm_RTTI_Type_Descriptor;
 extern char BGSModelMaterialSwap_RTTI_Type_Descriptor;
 
-bool BGSModelMaterialSwap_HasMaterialSwap(void* self)
+bool BGSModelMaterialSwap_HasMaterialSwap(void* apForm)
 {
     bool bretval = false;
-    void* pmodelswap = TESBipedModelForm_GetWorldTESModel_TESForm(self);
+    void* pmodelswap = TESBipedModelForm_GetWorldTESModel_TESForm(apForm);
     if (!pmodelswap)
-        pmodelswap = __RTDynamicCast(self, 0, &TESForm_RTTI_Type_Descriptor, &BGSModelMaterialSwap_RTTI_Type_Descriptor, 0);
+        pmodelswap = __RTDynamicCast(apForm, 0, &TESForm_RTTI_Type_Descriptor, &BGSModelMaterialSwap_RTTI_Type_Descriptor, 0);
     if (pmodelswap && *(void**)((char*)pmodelswap + 0x30) != nullptr)
         bretval = true;
     return bretval;
@@ -344,10 +344,10 @@ struct FloatOperationContext {
 extern void BGSModelMaterialSwap_Apply(void* target, const void* object, float firstValue, float secondValue, void* state);
 
 // src: reasoned name; applies the stored floating-point values to a present object.
-int ApplyObjectFloatValues(FloatOperationContext* context, const void* object)
+int ApplyObjectFloatValues(FloatOperationContext* context, const void* apSwap)
 {
-    if (object)
-        BGSModelMaterialSwap_Apply(context->target, object, context->firstValue, context->secondValue, context->state);
+    if (apSwap)
+        BGSModelMaterialSwap_Apply(context->target, apSwap, context->firstValue, context->secondValue, context->state);
     return 1;
 }
 

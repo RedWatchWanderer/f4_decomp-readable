@@ -338,17 +338,17 @@ struct CompareRecord {
     uint8_t field2e;
 };
 
-bool BSGraphics_Renderer_CheckCompatibleWithArray(const CompareRecord* lhs, const CompareRecord* rhs)
+bool BSGraphics_Renderer_CheckCompatibleWithArray(const CompareRecord* apSrcTexture, const CompareRecord* apArray)
 {
-    if (lhs->field28 != rhs->field28)
+    if (apSrcTexture->field28 != apArray->field28)
         goto fail;
-    if (lhs->field2a != rhs->field2a)
+    if (apSrcTexture->field2a != apArray->field2a)
         goto fail;
-    if (lhs->field2d != rhs->field2d)
+    if (apSrcTexture->field2d != apArray->field2d)
         goto fail;
-    if (lhs->field2e != rhs->field2e)
+    if (apSrcTexture->field2e != apArray->field2e)
         goto fail;
-    if (lhs->field2c < rhs->field2c)
+    if (apSrcTexture->field2c < apArray->field2c)
         goto fail;
     return true;
 fail:

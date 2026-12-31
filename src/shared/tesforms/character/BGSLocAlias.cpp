@@ -58,10 +58,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSLocAlias_lambda_95457f20_helper_func_cdecl(Closable221* self)
+int BGSLocAlias_lambda_95457f20_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -631,10 +631,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSBaseAlias_BGSLocAlias: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSBaseAlias_BGSLocAlias(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSBaseAlias_BGSLocAlias(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1509,10 +1509,10 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 

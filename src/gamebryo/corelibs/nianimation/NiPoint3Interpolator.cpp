@@ -546,10 +546,10 @@ struct Record
 extern void NiPosData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
 
 // src: reasoned - forwards two float values to the optional data object.
-void UpdateOptionalData(Record* record, float first, float second)
+void UpdateOptionalData(Record* record, float fStartTime, float fEndTime)
 {
     if (record->data)
-        NiPosData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
+        NiPosData_GuaranteeKeysAtStartAndEnd(record->data, fStartTime, fEndTime);
 }
 
 // @f4 0x141c43230  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:246
@@ -666,14 +666,14 @@ struct RefHolder {
     RefObject* object;
 };
 
-void NiPoint3Interpolator_SetPoint3Data(RefHolder* holder, RefObject* incoming)
+void NiPoint3Interpolator_SetPoint3Data(RefHolder* holder, RefObject* pkPoint3Data)
 {
     RefObject* previous = holder->object;
-    if (previous != incoming) {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+    if (previous != pkPoint3Data) {
+        if (pkPoint3Data != 0)
+            _InterlockedIncrement(&pkPoint3Data->refCount);
 
-        holder->object = incoming;
+        holder->object = pkPoint3Data;
 
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
             void* vtable = previous->vtable;

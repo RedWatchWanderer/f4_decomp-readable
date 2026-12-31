@@ -1949,12 +1949,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 32, 0, false);
 }
 
 // @f4 0x1403304c0  bscore/BSTArray.inl:1188
@@ -2113,22 +2113,22 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiPoint3(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiPoint3(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x140330660  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiPoint3(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_NiPoint3(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140330670  bscore/BSTScatterTable.h:701
@@ -2140,12 +2140,12 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apEntries)
+void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apTable)
 {
-	if (!apEntries)
+	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apEntries)
-		apEntries->pD = 0;
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+		apTable->pD = 0;
 }
 
 // @f4 0x140330690  bscore/BSTArray.inl:1478

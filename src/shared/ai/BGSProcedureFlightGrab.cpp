@@ -510,20 +510,20 @@ void BGSProcedureFlightGrab_ProcessLow(BGSProcedureFlightGrab_Process_Object* ob
 // Reasoned: dispatches on the data's state: 0-1 and 2-3.
 struct BGSProcedureFlightGrab_Process_Object
 {
-    void BGSProcedureFlightGrab_Process(BGSProcedureFlightGrab_Process_Data** data);
+    void BGSProcedureFlightGrab_Process(BGSProcedureFlightGrab_Process_Data** arContext);
 };
 
-void BGSProcedureFlightGrab_Process_Object::BGSProcedureFlightGrab_Process(BGSProcedureFlightGrab_Process_Data** data)
+void BGSProcedureFlightGrab_Process_Object::BGSProcedureFlightGrab_Process(BGSProcedureFlightGrab_Process_Data** arContext)
 {
-    switch ((*data)->state)
+    switch ((*arContext)->state)
     {
     case 0:
     case 1:
-        BGSProcedureFlightGrab_ProcessHigh(this, data);
+        BGSProcedureFlightGrab_ProcessHigh(this, arContext);
         break;
     case 2:
     case 3:
-        BGSProcedureFlightGrab_ProcessLow(this, data);
+        BGSProcedureFlightGrab_ProcessLow(this, arContext);
         break;
     }
 }
@@ -1592,9 +1592,9 @@ extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scal
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

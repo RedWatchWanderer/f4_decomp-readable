@@ -880,32 +880,32 @@ static inline void DecRef(RefCounted* ptr)
     }
 }
 
-extern "C" void BSGeometryConstructor_SetParentNode(Cls* self, RefCounted* value)
+extern "C" void BSGeometryConstructor_SetParentNode(Cls* self, RefCounted* apParent)
 {
     RefCounted* old = self->unk00;
-    if (old != value) {
-        if (value != nullptr) {
-            _InterlockedIncrement(&value->refCount);
+    if (old != apParent) {
+        if (apParent != nullptr) {
+            _InterlockedIncrement(&apParent->refCount);
         }
-        self->unk00 = value;
+        self->unk00 = apParent;
         DecRef(old);
     }
 
     RefCounted* old48 = self->unk48;
-    if (old48 != value) {
-        if (value != nullptr) {
-            _InterlockedIncrement(&value->refCount);
+    if (old48 != apParent) {
+        if (apParent != nullptr) {
+            _InterlockedIncrement(&apParent->refCount);
         }
-        self->unk48 = value;
+        self->unk48 = apParent;
         DecRef(old48);
     }
 
     RefCounted* old50 = self->unk50;
-    if (old50 != value) {
-        if (value != nullptr) {
-            _InterlockedIncrement(&value->refCount);
+    if (old50 != apParent) {
+        if (apParent != nullptr) {
+            _InterlockedIncrement(&apParent->refCount);
         }
-        self->unk50 = value;
+        self->unk50 = apParent;
         DecRef(old50);
     }
 }

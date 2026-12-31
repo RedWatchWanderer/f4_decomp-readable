@@ -1179,15 +1179,15 @@ void Renderer::ResizeWindow(unsigned int auiIndex, unsigned int auiWidth, unsign
 // name: caller strings iLocation X/Y:Display
 
 // src: reasoned name (stores a new cell/coordinate pair unless already set or unchanged)
-void SetPendingWindowLocation(void* self, uint32_t x, uint32_t y)
+void SetPendingWindowLocation(void* self, uint32_t auiWidth, uint32_t auiHeight)
 {
     if (*(uint8_t*)((char*)self + 0x40) != 0)
         return;
-    if (x == *(uint32_t*)((char*)self + 0x78) && y == *(uint32_t*)((char*)self + 0x7c))
+    if (auiWidth == *(uint32_t*)((char*)self + 0x78) && auiHeight == *(uint32_t*)((char*)self + 0x7c))
         return;
     *(uint8_t*)((char*)self + 0x44) = 1;
-    *(uint32_t*)((char*)self + 0x48) = x;
-    *(uint32_t*)((char*)self + 0x4c) = y;
+    *(uint32_t*)((char*)self + 0x48) = auiWidth;
+    *(uint32_t*)((char*)self + 0x4c) = auiHeight;
 }
 
 // @f4 0x141d0a990  bsgraphics/win32/BSGraphicsRenderer.cpp:2492
@@ -4143,9 +4143,9 @@ struct RefCountTarget {
 };
 
 // src: reasoned name -- atomically increments the second argument's reference count
-void BSGraphics_Renderer_IncRef_TriShape(void* context, RefCountTarget* target)
+void BSGraphics_Renderer_IncRef_TriShape(void* context, RefCountTarget* apTriShape)
 {
-    _InterlockedIncrement(&target->refCount);
+    _InterlockedIncrement(&apTriShape->refCount);
 }
 
 // @f4 0x141d0c5d0  bsgraphics/win32/BSGraphicsRenderer.cpp:4062
@@ -4847,9 +4847,9 @@ struct CounterContext
     }
 };
 
-void BSGraphics_Renderer_IncRef_DynamicTriShape(void*, CounterContext* context)
+void BSGraphics_Renderer_IncRef_DynamicTriShape(void*, CounterContext* apTriShape)
 {
-    _InterlockedIncrement(context->Count());
+    _InterlockedIncrement(apTriShape->Count());
 }
 
 // @f4 0x141d0ce70  bsgraphics/win32/BSGraphicsRenderer.cpp:4075
@@ -5498,9 +5498,9 @@ struct SharedState
     volatile long referenceCount;
 };
 
-void BSGraphics_Renderer_IncRef_DynamicLineShape(ReferencePolicy*, SharedState* state)
+void BSGraphics_Renderer_IncRef_DynamicLineShape(ReferencePolicy*, SharedState* apLineShape)
 {
-    _InterlockedIncrement(&state->referenceCount);
+    _InterlockedIncrement(&apLineShape->referenceCount);
 }
 
 // @f4 0x141d0d4c0  bsgraphics/win32/BSGraphicsRenderer.cpp:4098
@@ -6323,11 +6323,11 @@ struct RenderGeometry
     uint16_t vertexCount;
 };
 
-uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*, const RenderGeometry* geometry)
+uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*, const RenderGeometry* apTrishape)
 {
     const uint32_t maxIndexCount = UINT16_MAX;
-    const uint32_t indexLimit = maxIndexCount / (geometry->triangleCount * 3);
-    const uint32_t vertexLimit = maxIndexCount / geometry->vertexCount;
+    const uint32_t indexLimit = maxIndexCount / (apTrishape->triangleCount * 3);
+    const uint32_t vertexLimit = maxIndexCount / apTrishape->vertexCount;
     return vertexLimit < indexLimit ? vertexLimit : indexLimit;
 }
 
@@ -7232,9 +7232,9 @@ struct RefCountedAt38 {
 
 // Atomically raises the reference count of the object passed in the second
 // argument; the first argument is not used.
-void BSGraphics_Renderer_IncRef_StructuredBuffer(void* unused, RefCountedAt38* object)
+void BSGraphics_Renderer_IncRef_StructuredBuffer(void* unused, RefCountedAt38* apBuffer)
 {
-    _InterlockedIncrement(&object->refCount);
+    _InterlockedIncrement(&apBuffer->refCount);
 }
 
 // @f4 0x141d0e940  bsgraphics/win32/BSGraphicsRenderer.cpp:4144
@@ -8436,10 +8436,10 @@ struct Renderer
 	void BSGraphics_Renderer_SaveTextureToFile(ID3D11View** a_source, void* a_data, uint32_t a_index, bool a_flag1, bool a_flag2);
 };
 
-void Renderer::BSGraphics_Renderer_SaveTextureToFile(ID3D11View** a_source, void* apFilename, uint32_t eFormat, bool abSaveAlphaChannel, bool abNoConversion)
+void Renderer::BSGraphics_Renderer_SaveTextureToFile(ID3D11View** apTexture, void* apFilename, uint32_t eFormat, bool abSaveAlphaChannel, bool abNoConversion)
 {
 	IUnknown* ptex;
-	(*a_source)->Acquire(&ptex);
+	(*apTexture)->Acquire(&ptex);
 	BSGraphics_SaveD3D11TextureToFile(ptex, apFilename, eFormat, abSaveAlphaChannel, abNoConversion);
 	ptex->Release();
 }
@@ -8512,9 +8512,9 @@ struct ID3D11View
 	virtual void GetInner(ID3D11Texture2D** out);   // +0x38 (slot 7)
 };
 
-void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* unused, ID3D11View** holder, uint32_t* arWidth, uint32_t* arHeight)
+void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* unused, ID3D11View** apTexture, uint32_t* arWidth, uint32_t* arHeight)
 {
-	ID3D11View* outer = *holder;
+	ID3D11View* outer = *apTexture;
 	if (outer) {
 		ID3D11Texture2D* presource;
 		outer->GetInner(&presource);
@@ -10845,13 +10845,13 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10580
-    Shader* CreateShaderFromStream(LocalBSIStream* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* apStream);
 };
 
-Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* apStream) {
     Shader* pshader = 0;
-    if (stream->valid) {
-        void* traits = stream->streamTraits;
+    if (apStream->valid) {
+        void* traits = apStream->streamTraits;
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
@@ -11018,13 +11018,13 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10880
-    Shader* CreateShaderFromStream(LocalBSIStream* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* apStream);
 };
 
-Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* apStream) {
     Shader* pshader = 0;
-    if (stream->valid) {
-        void* traits = stream->streamTraits;
+    if (apStream->valid) {
+        void* traits = apStream->streamTraits;
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
@@ -11103,13 +11103,13 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10a30
-    Shader* CreateShaderFromStream(LocalBSIStream* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* apStream);
 };
 
-Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* apStream) {
     Shader* pshader = 0;
-    if (stream->valid) {
-        void* traits = stream->streamTraits;
+    if (apStream->valid) {
+        void* traits = apStream->streamTraits;
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
@@ -11304,13 +11304,13 @@ static inline void* GetMemMgr() {
 
 struct Renderer {
     // src: PC_PDB_2019 0x141d10d40
-    PixelShader* CreatePixelShaderFromStream(BSIStream* stream);
+    PixelShader* CreatePixelShaderFromStream(BSIStream* apStream);
 };
 
-PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* stream) {
+PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* apStream) {
     PixelShader* pshader = 0;
-    if (stream->valid) {
-        void* traits = stream->streamTraits;
+    if (apStream->valid) {
+        void* traits = apStream->streamTraits;
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
@@ -11492,13 +11492,13 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10fb0
-    Shader* CreateShaderFromStream(LocalBSIStream* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* apStream);
 };
 
-Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* apStream) {
     Shader* pshader = 0;
-    if (stream->valid) {
-        void* traits = stream->streamTraits;
+    if (apStream->valid) {
+        void* traits = apStream->streamTraits;
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
@@ -12798,10 +12798,10 @@ public:
 };
 
 // src: reasoned; asks the source the argument points to for a value (slot 7) and returns it. Name unknown.
-void* BSGraphics_Renderer_GetScaleformTextureType(void* unused, ID3D11View* const* source)
+void* BSGraphics_Renderer_GetScaleformTextureType(void* unused, ID3D11View* const* apTexture)
 {
     void* ptex;
-    (*source)->GetResource(&ptex);
+    (*apTexture)->GetResource(&ptex);
     return ptex;
 }
 }   // namespace ns_BSGraphics_Renderer_GetScaleformTextureType
@@ -12873,9 +12873,9 @@ void* Renderer::GetScaleformDepthSurfaceType(unsigned int auiTarget) const
 
 // @f4 0x141d139f0  bsgraphics/win32/BSGraphicsRenderer.cpp:8341
 // src: REASONED copies the observed fields in order.
-void CopyQword58To0And60To8(const uint64_t* src, uint64_t* dest) {
-    dest[0] = src[11];
-    dest[1] = src[12];
+void CopyQword58To0And60To8(const uint64_t* src, uint64_t* aRendererParameters) {
+    aRendererParameters[0] = src[11];
+    aRendererParameters[1] = src[12];
 }
 
 // @f4 0x141d13a10  bsgraphics/win32/BSGraphicsRenderer.cpp:9181
@@ -21804,9 +21804,9 @@ public:
 	virtual void V2();
 };
 
-unsigned int BSContainer_HashMapDeleter_operator_call_uint64(void*, void*, Arg2* apArg2)
+unsigned int BSContainer_HashMapDeleter_operator_call_uint64(void*, void*, Arg2* apItem)
 {
-	apArg2->V2();
+	apItem->V2();
 	return 1;
 }
 
@@ -23175,9 +23175,9 @@ void BSGraphics_CheckCurrentThread()
 
 // @f4 0x141d1ebc0  bsgraphics/win32/bsgraphicsrenderer_win32.h:906
 // src: reasoned; keeps only bit 5 of the flags when the argument is true, else clears them. Name unknown.
-void BSGraphics_RendererShadowState_Clean(unsigned int* flags, bool keep)
+void BSGraphics_RendererShadowState_Clean(unsigned int* flags, bool abIsComputeShader)
 {
-    if (keep) {
+    if (abIsComputeShader) {
         *flags &= 0x20;
         return;
     }
@@ -24855,9 +24855,9 @@ void BSGraphics_RendererShadowState_Invalidate(uint64_t self)
 }   // namespace ns_BSGraphics_RendererShadowState_Invalidate
 
 // @f4 0x141d200f0  bsgraphics/win32/bsgraphicsrenderer_win32.h:902
-uint32_t BSGraphics_RendererShadowState_IsDirty(uint32_t* object, int count)
+uint32_t BSGraphics_RendererShadowState_IsDirty(uint32_t* object, int aiFlag)
 {
-    uint32_t mask = 1u << count;
+    uint32_t mask = 1u << aiFlag;
     return mask & *object;
 }
 
@@ -25024,15 +25024,15 @@ void BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout
 
 // @f4 0x141d20490  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSGraphics(void* rcx)
+void* BSTObjectArena_PageEnd_BSGraphics(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x141d204a0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSGraphics(void* rcx)
+void* BSTObjectArena_PageEndT_BSGraphics(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x141d204b0  bscore/bstlocklessqueue.h:354

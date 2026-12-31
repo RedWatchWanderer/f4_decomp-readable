@@ -275,13 +275,13 @@ bool CombatDialogueManager::StartDialogue(CombatController* apCombatController, 
 bool CombatDialogueManager_StartDialogue_TESTopicInfo(void*, void*, void*, int, int, void*, float);  // CombatDialogueManager::StartDialogue (src: PDB 1.10.155)
 void* CombatDialogueManager_FindDialogue(void*, void*, void*, int, int, bool, float);  // CombatDialogueManager::FindDialogue (src: PDB 1.10.155)
 
-bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void* entry, void* node, int value, int count, bool flag, float amount)
+bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void* apSpeaker, void* apTarget, int aiDialogueType, int aiDialogueTopic, bool abInterrupt, float afOverrideTimer)
 {
     bool found;
     void* pdialogue;
 
-    pdialogue = CombatDialogueManager_FindDialogue(object, entry, node, value, count, flag, amount);
-    found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, entry, node, value, count, pdialogue, -1.0);
+    pdialogue = CombatDialogueManager_FindDialogue(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, abInterrupt, afOverrideTimer);
+    found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, pdialogue, -1.0);
     return found;
 }
 
@@ -611,7 +611,7 @@ struct TimerEntry {
 }
 
 // src: PC_PDB_2019 0x141023480
-void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int aiDialogueType, int aiDialogueTopic, float afTime) const
+void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* apCombatBlackboard, int aiDialogueType, int aiDialogueTopic, float afTime) const
 {
     TimerEntry* entry = 0;
     switch (aiDialogueType)
@@ -629,7 +629,7 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int a
         break;
     }
     }
-    if (!blackboard || !entry || !entry->key)
+    if (!apCombatBlackboard || !entry || !entry->key)
         return;
     float ftime = afTime;
     if (!(ftime >= 0.0f))
@@ -637,7 +637,7 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int a
     AITimer timer;
     timer.duration = ftime;
     timer.initial = AITimer_fTimer;
-    blackboard->Set(*(CombatBlackboardKey<AITimer>*)entry->key, timer);
+    apCombatBlackboard->Set(*(CombatBlackboardKey<AITimer>*)entry->key, timer);
 }
 }   // namespace ns_CombatDialogueManager_SetDialogueTimer_CombatBlackboard
 
@@ -1160,10 +1160,10 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-TargetObject* AutoCombatDialogueWriteLock_ctor(TargetObject* self, void* value) {
-    self->unk_field_0 = value;
-    if (value != nullptr) {
-        BSReadWriteLock_LockForWrite(value);
+TargetObject* AutoCombatDialogueWriteLock_ctor(TargetObject* self, void* apLock) {
+    self->unk_field_0 = apLock;
+    if (apLock != nullptr) {
+        BSReadWriteLock_LockForWrite(apLock);
     }
     return self;
 }

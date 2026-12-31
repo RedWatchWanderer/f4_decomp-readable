@@ -133,12 +133,12 @@ struct Stream {
 };
 
 // Writes the record's four 32-bit values to the stream (its fifth virtual function), one after the other.
-void MovementLargeDelta_IdleSelectionData_SaveGame(const uint32_t* record, Stream* stream)
+void MovementLargeDelta_IdleSelectionData_SaveGame(const uint32_t* record, Stream* arStream)
 {
-    stream->Write(record[0]);
-    stream->Write(record[1]);
-    stream->Write(record[2]);
-    stream->Write(record[3]);
+    arStream->Write(record[0]);
+    arStream->Write(record[1]);
+    arStream->Write(record[2]);
+    arStream->Write(record[3]);
 }
 
 // @f4 0x1424f33f0  bspathfinding/MovementLargeDelta.cpp:163
@@ -194,13 +194,13 @@ uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t self, uint64_t a
 }
 
 // @f4 0x1424f3490  bspathfinding/MovementLargeDelta.cpp:299
-bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t packed, uint32_t* out)
+bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t auiID, uint32_t* arFromState)
 {
-    uint32_t group = packed >> 16;
-    bool valid = group < 3 && (packed & 0xffff) < 4;
+    uint32_t group = auiID >> 16;
+    bool valid = group < 3 && (auiID & 0xffff) < 4;
     if (valid) {
-        out[0] = group;
-        out[1] = packed & 0xffff;
+        arFromState[0] = group;
+        arFromState[1] = auiID & 0xffff;
     }
     return valid;
 }
@@ -331,10 +331,10 @@ struct SearchObject
     virtual int unk10(SearchState* state) = 0;
 };
 
-void MovementLargeDelta_ForEachPossibleFromState(SearchObject* object)
+void MovementLargeDelta_ForEachPossibleFromState(SearchObject* arVisitor)
 {
     SearchState fromState = {0, 0};
-    int eres = object->unk10(&fromState);
+    int eres = arVisitor->unk10(&fromState);
     if (eres == 1)
     {
         for (uint32_t j = 1; eres == 1 && j < 3; ++j)
@@ -343,7 +343,7 @@ void MovementLargeDelta_ForEachPossibleFromState(SearchObject* object)
             for (uint32_t i = 0; eres == 1 && i < 4; ++i)
             {
                 fromState.second = i;
-                eres = object->unk10(&fromState);
+                eres = arVisitor->unk10(&fromState);
             }
         }
     }
@@ -460,11 +460,11 @@ struct ValueReader
     }
 };
 
-int BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION(ValueReader* reader, uint32_t& result)
+int BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION(ValueReader* reader, uint32_t& areRetValue)
 {
     uint32_t ivalue;
     const int status = reader->Read(ivalue);
-    result = ivalue;
+    areRetValue = ivalue;
     return status;
 }
 

@@ -1039,13 +1039,13 @@ class ScrapHeap;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSMemStorageScrapAllocator_Allocate(size_t bytes)
+void* BSMemStorageScrapAllocator_Allocate(size_t auiBufferSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, auiBufferSize, 8);
 }
 
 // @f4 0x1402cad10  bscore/BSTArray.inl:1188
@@ -1374,22 +1374,22 @@ OBJECT_TYPE GetBGSAudioEffectChainFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectType
 
 // @f4 0x1402cb0d0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1402cb0f0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1402cb100  bscore/BSTScatterTable.h:148

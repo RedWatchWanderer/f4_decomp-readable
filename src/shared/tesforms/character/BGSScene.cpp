@@ -3844,10 +3844,10 @@ extern unsigned char bRandomscenerunning[];
 extern unsigned char fAnotherRandomSceneTimer[];
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void BGSScene::LoadGameStaticData(BGSLoadGameBuffer* apArg1)
+void BGSScene::LoadGameStaticData(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apArg1, bRandomscenerunning, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg1, fAnotherRandomSceneTimer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, bRandomscenerunning, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, fAnotherRandomSceneTimer, 4, 4);
 }
 
 
@@ -4345,12 +4345,12 @@ void BGSScene::AddorRemoveSceneOnActors(bool abAdd)
 // @f4 0x14058fdb0  shared/tesforms/character/BGSScene.cpp:1532
 extern void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(void *object);
 // src: reasoned — processes objects selecting virtual operation three.
-uint32_t ProcessOperationThreeObject(void *context, void *object) {
+uint32_t ProcessOperationThreeObject(void *context, void *apAction) {
   (void)context;
   typedef uint32_t (*GetOperation)(void *);
-  GetOperation *methods = *static_cast<GetOperation **>(object);
-  if (methods[8](object) == 3)
-    BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(object);
+  GetOperation *methods = *static_cast<GetOperation **>(apAction);
+  if (methods[8](apAction) == 3)
+    BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(apAction);
   return 1;
 }
 
@@ -4454,14 +4454,14 @@ extern "C" {
     typedef void (*VFn)(void* self, uint32_t param_edx);
 }
 
-int32_t BGSScene_ResetAllSceneActionsFunctor_operator_call(void* param_rcx, void* param_rdx)
+int32_t BGSScene_ResetAllSceneActionsFunctor_operator_call(void* param_rcx, void* apAction)
 {
-    if (param_rdx != nullptr)
+    if (apAction != nullptr)
     {
-        void** vtable = reinterpret_cast<void**>(param_rdx);
+        void** vtable = reinterpret_cast<void**>(apAction);
         vtable = reinterpret_cast<void**>(*vtable);
         VFn func = reinterpret_cast<VFn>(vtable[(0x68) / 8]);
-        func(param_rdx, 0);
+        func(apAction, 0);
     }
 
     return 1;
@@ -4763,16 +4763,16 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
 };
 
-bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uint64_t arg2)
+bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uint64_t apAction)
 {
-    if (!(arg2 == 0)) {
-        const uint8_t value171 = *reinterpret_cast<const uint8_t*>(arg2 + 0x14);
+    if (!(apAction == 0)) {
+        const uint8_t value171 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
         if (!((value171 & 1) == 0)) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg2);
+            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apAction);
             const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1);
-            const uint64_t callResult401 = reinterpret_cast<DispatchInterface_28*>(arg2)->Invoke(value341, value301, value261);
+            const uint64_t callResult401 = reinterpret_cast<DispatchInterface_28*>(apAction)->Invoke(value341, value301, value261);
             *reinterpret_cast<uint8_t*>(arg1 + 0x10) = static_cast<uint8_t>(callResult401);
         }
     }
@@ -5034,17 +5034,17 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint64_t arg1, uint64_t apAction)
 {
-    if (!(arg2 == 0)) {
+    if (!(apAction == 0)) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        if (!(arg2 == value1)) {
-            const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(arg2)->Invoke();
+        if (!(apAction == value1)) {
+            const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apAction);
+            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(apAction)->Invoke();
             if (!(static_cast<uint8_t>(callResult1) != 0)) {
-                const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x14);
+                const uint8_t value4 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
                 if (!((value4 & 2) != 0)) {
-                    const uint16_t value5 = *reinterpret_cast<const uint16_t*>(arg2 + 0xe);
+                    const uint16_t value5 = *reinterpret_cast<const uint16_t*>(apAction + 0xe);
                     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
                     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(value6 + 0xe);
                     if (!(value7 != static_cast<uint16_t>(static_cast<uint32_t>(value5)))) {
@@ -5075,10 +5075,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSScene_lambda_df2cd6fd_operator_call(void* self, Closable21e* target)
+int BGSScene_lambda_df2cd6fd_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -5096,10 +5096,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSScene_lambda_df2cd6fd_helper_func_cdecl(Closable221* self)
+int BGSScene_lambda_df2cd6fd_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -5538,10 +5538,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSSceneActionDialogue: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSSceneActionDialogue(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSSceneActionDialogue(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -5572,10 +5572,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSScene: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSScene(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSScene(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -11448,12 +11448,12 @@ struct Owner58
 	Handler58* current;
 };
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneResultsCallBack(Owner58* a_this, Handler58* a_new)
+void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneResultsCallBack(Owner58* a_this, Handler58* apFactory)
 {
 	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
+		apFactory->TakeOver(a_this->current);
 	}
-	a_this->current = a_new;
+	a_this->current = apFactory;
 }
 
 // @f4 0x1429d4b60  shared/tesforms/character/BGSScene.cpp:62

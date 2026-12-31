@@ -965,7 +965,7 @@ uint32_t* TESObjectREFR_GetHandle(void* source, void* out);
 void HitData_ReduceDamage(HitData* target, int flag);
 void HitData_DetermineOutcome(HitData* target);
 
-void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, float value)
+void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, float afDamage)
 {
     if (apAggressor != 0) {
         uint32_t scratch;
@@ -978,8 +978,8 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, float value
         hTarget = *Actor_GetActorHandle(apTarget, &scratch);
     }
 
-    fHealthDamage = value;
-    fTotalDamage = value;
+    fHealthDamage = afDamage;
+    fTotalDamage = afDamage;
     HitData_ReduceDamage(this, 0);
     HitData_DetermineOutcome(this);
 }

@@ -70,25 +70,25 @@ bool TESFile_NextChunk(RecordReader* reader);
 bool TESFile_GetChunkData_uint(RecordReader* reader, void* output, uint32_t size);
 void TESFullName_LoadFullNameChunk(MarkerData* marker, RecordReader* reader);
 
-bool MapMarkerData_Load(MarkerData* marker, RecordReader* reader)
+bool MapMarkerData_Load(MarkerData* marker, RecordReader* apFile)
 {
-    if (!reader || TESFile_GetTESChunk(reader) != RecordTag('X', 'M', 'R', 'K') || !TESFile_NextChunk(reader))
+    if (!apFile || TESFile_GetTESChunk(apFile) != RecordTag('X', 'M', 'R', 'K') || !TESFile_NextChunk(apFile))
         return false;
 
-    if (TESFile_GetTESChunk(reader) == RecordTag('F', 'N', 'A', 'M'))
+    if (TESFile_GetTESChunk(apFile) == RecordTag('F', 'N', 'A', 'M'))
     {
-        TESFile_GetChunkData_uint(reader, &marker->flags, sizeof(marker->flags));
+        TESFile_GetChunkData_uint(apFile, &marker->flags, sizeof(marker->flags));
         marker->savedFlags = marker->flags;
-        if (!TESFile_NextChunk(reader))
+        if (!TESFile_NextChunk(apFile))
             return false;
     }
 
-    if (TESFile_GetTESChunk(reader) != RecordTag('F', 'U', 'L', 'L'))
+    if (TESFile_GetTESChunk(apFile) != RecordTag('F', 'U', 'L', 'L'))
         return false;
-    TESFullName_LoadFullNameChunk(marker, reader);
-    if (!TESFile_NextChunk(reader) || TESFile_GetTESChunk(reader) != RecordTag('T', 'N', 'A', 'M'))
+    TESFullName_LoadFullNameChunk(marker, apFile);
+    if (!TESFile_NextChunk(apFile) || TESFile_GetTESChunk(apFile) != RecordTag('T', 'N', 'A', 'M'))
         return false;
-    TESFile_GetChunkData_uint(reader, &marker->markerType, sizeof(marker->markerType));
+    TESFile_GetChunkData_uint(apFile, &marker->markerType, sizeof(marker->markerType));
     return true;
 }
 
@@ -136,23 +136,23 @@ void MapMarkerData::Copy(Arg1* apCopy)
 // @f4 0x1400de990  shared/extradata/MapMarkerData.cpp:210
 bool TESFullName_CompareComponent(void*, void*);
 
-bool MapMarkerData_Compare(void* apArg1, void* apArg2)
+bool MapMarkerData_Compare(void* apArg1, void* apCompare)
 {
-    bool result = TESFullName_CompareComponent(apArg1, apArg2);
+    bool result = TESFullName_CompareComponent(apArg1, apCompare);
     if (result)
     {
         return true;
     }
 
     uint8_t flag1 = ((fields::MapMarkerData *)apArg1)->cFlags;
-    uint8_t flag2 = ((fields::MapMarkerData *)apArg2)->cFlags;
+    uint8_t flag2 = ((fields::MapMarkerData *)apCompare)->cFlags;
     if (flag1 != flag2)
     {
         return true;
     }
 
     uint16_t type1 = ((fields::MapMarkerData *)apArg1)->sType;
-    uint16_t type2 = ((fields::MapMarkerData *)apArg2)->sType;
+    uint16_t type2 = ((fields::MapMarkerData *)apCompare)->sType;
     if (type1 != type2)
     {
         return true;
@@ -276,16 +276,16 @@ bool MapMarkerData::GetHidden() const
 // class key unknown (no RTTI)
 class MapMarkerData {
 public:
-    void SetHidden(bool set);
+    void SetHidden(bool abVal);
 
     uint8_t pad00[0x10];
     uint8_t flags;
 };
 
 // Sets or clears flag 0x4.  src: modding community (Buffout 4 PDB)
-void MapMarkerData::SetHidden(bool set)
+void MapMarkerData::SetHidden(bool abVal)
 {
-    if (set) {
+    if (abVal) {
         flags |= 0x4;
     } else {
         flags &= ~0x4;
@@ -313,9 +313,9 @@ struct Record
     unsigned short value;
 };
 
-void MapMarkerData_SetMarkerType(Record* record, unsigned char value)
+void MapMarkerData_SetMarkerType(Record* record, unsigned char aVal)
 {
-    record->value = value;
+    record->value = aVal;
 }
 
 // @f4 0x1400deaf0  bsmain/BSQueuedResourceCollection.h:216

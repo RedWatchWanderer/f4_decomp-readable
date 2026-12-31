@@ -47,10 +47,10 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
-uint32_t CombatObjectBase_GenerateClassType(const char* name)
+uint32_t CombatObjectBase_GenerateClassType(const char* apClassName)
 {
     uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apClassName, 0, 0);
     return id;
 }
 
@@ -329,8 +329,8 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 
 // @f4 0x14108aa00  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -626,19 +626,19 @@ struct UInt64NiPointerCombatObjectBaseEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64NiPointerCombatObjectBaseEntry* GetNewEntry(UInt64NiPointerCombatObjectBaseEntry* entries);
+    UInt64NiPointerCombatObjectBaseEntry* GetNewEntry(UInt64NiPointerCombatObjectBaseEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel::GetNewEntry(UInt64NiPointerCombatObjectBaseEntry* entries)
+UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel::GetNewEntry(UInt64NiPointerCombatObjectBaseEntry* apTable)
 {
     UInt64NiPointerCombatObjectBaseEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

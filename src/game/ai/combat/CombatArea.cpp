@@ -1736,23 +1736,23 @@ bool CombatArea_lambda_f6ebb504_helper_func_cdecl(ManagedObject* const& aHandle)
 // @f4 0x140ffe1d0  game/ai/combat/CombatBlackboard.inl:423
 void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(void* apThis, void* apA, void* apB);
 
-int CombatArea_lambda_5a5097b3_operator_call(char** apThis, void* apA)
+int CombatArea_lambda_5a5097b3_operator_call(char** apThis, void* arData)
 {
-	BSTScatterTableBase_SetAtImpl_PipboyMapData_4(*apThis + 8, apA, apA);
+	BSTScatterTableBase_SetAtImpl_PipboyMapData_4(*apThis + 8, arData, arData);
 	return 1;
 }
 
 // @f4 0x140ffe290  game/ai/combat/CombatMathUtilities.h:322
-void* CombatMathUtilities_GenericShape_operator_assign_Box(void* destination, const void* source)
+void* CombatMathUtilities_GenericShape_operator_assign_Box(void* destination, const void* arShape)
 {
-    memcpy_s(destination, 0xa0, source, 0x60);
+    memcpy_s(destination, 0xa0, arShape, 0x60);
     return destination;
 }
 
 // @f4 0x140ffe2c0  game/ai/combat/CombatMathUtilities.h:322
-void* CombatMathUtilities_GenericShape_operator_assign_Sphere(void* destination, const void* source)
+void* CombatMathUtilities_GenericShape_operator_assign_Sphere(void* destination, const void* arShape)
 {
-    memcpy_s(destination, 0xa0, source, 0x14);
+    memcpy_s(destination, 0xa0, arShape, 0x14);
     return destination;
 }
 
@@ -2864,11 +2864,11 @@ void BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(void* target, void* argumen
 
 // src: the function's name is not known. Passes owner + 8 and the address of a pointer to the first argument to
 // BSTScatterTableBase_ForEachImpl_lambda_5a5097b3, then returns true.
-bool CombatBlackboardUtilities_MergeObjects_BSTSet_BSPointerHandle(void* value, PointerTargetOwner* owner)
+bool CombatBlackboardUtilities_MergeObjects_BSTSet_BSPointerHandle(void* arObject1, PointerTargetOwner* arObject2)
 {
-    void* copy = value;
+    void* copy = arObject1;
     void* pointer = &copy;
-    BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(owner->target, &pointer);
+    BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(arObject2->target, &pointer);
     return true;
 }
 }   // namespace ns_CombatBlackboardUtilities_MergeObjects_BSTSet_BSPointerHandle
@@ -3026,13 +3026,13 @@ struct Object
     uint32_t unknown010;
 };
 
-void CombatBlackboardUtilities_SaveObject_BSTSet_TESObjectREFR(Source* apSaveGameBuffer, Object* object)
+void CombatBlackboardUtilities_SaveObject_BSTSet_TESObjectREFR(Source* apSaveGameBuffer, Object* arObject)
 {
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, object ? object->unknown00c - object->unknown010 : 0);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, arObject ? arObject->unknown00c - arObject->unknown010 : 0);
 
     Source** sourceRef = &apSaveGameBuffer;
     Source*** chain = &sourceRef;
-    BSTScatterTableBase_ForEachImpl_lambda_7ac1b119(&object->unknown008, &chain);
+    BSTScatterTableBase_ForEachImpl_lambda_7ac1b119(&arObject->unknown008, &chain);
 }
 }   // namespace ns_CombatBlackboardUtilities_SaveObject_BSTSet_TESObjectREFR
 
@@ -4052,15 +4052,15 @@ struct Owner
 
 struct Visitor
 {
-    uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call(void* item);
+    uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call(void* akKey);
 
     Owner** owner; // 0x00
 };
 
 // Adds the item to the owner's set; always returns 1.
-uint32_t Visitor::BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call(void* item)
+uint32_t Visitor::BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call(void* akKey)
 {
-    (*owner)->set.BSTScatterTableBase_SetAtImpl_PipboyMapData_4(item, item);
+    (*owner)->set.BSTScatterTableBase_SetAtImpl_PipboyMapData_4(akKey, akKey);
     return 1;
 }
 
@@ -5271,9 +5271,9 @@ float CombatUtilities_GetAttackerTargetExtents_TESObjectREFR(void* source, void*
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* source, void* context);
 
 // Returns the two values the source gives for the context.
-FloatPair CombatUtilities_CheckRange(void* source, void* context)
+FloatPair CombatUtilities_CheckRange(void* apRef1, void* apRef2)
 {
-    return FloatPair(CombatUtilities_CalculateDistanceSquared_TESObjectREFR(source, context), CombatUtilities_GetAttackerTargetExtents_TESObjectREFR(source, context));
+    return FloatPair(CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apRef1, apRef2), CombatUtilities_GetAttackerTargetExtents_TESObjectREFR(apRef1, apRef2));
 }
 
 // @f4 0x141000c00  bscore/BSTArray.inl:1188
@@ -5723,9 +5723,9 @@ void Destroy(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>* creato
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -5737,9 +5737,9 @@ void BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy(void*, Comba
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -5751,9 +5751,9 @@ void BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy(void*, CombatObj
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -5883,11 +5883,11 @@ struct CombatBlackboardSetMember {
 extern void BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(void* set, void* handleRef);
 
 // Forwards the handle to the other member's actor set.
-void CombatBlackboardMember_MergeObjects_BSTSet_BSPointerHandle(CombatBlackboardSetMember* self, uint64_t value, CombatBlackboardSetMember* other)
+void CombatBlackboardMember_MergeObjects_BSTSet_BSPointerHandle(CombatBlackboardSetMember* self, uint64_t apObject1, CombatBlackboardSetMember* apObject2)
 {
-	uint64_t handle = value;
+	uint64_t handle = apObject1;
 	uint64_t* valuePtr = &handle;
-	BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(&other->set, &valuePtr);
+	BSTScatterTableBase_ForEachImpl_lambda_5a5097b3(&apObject2->set, &valuePtr);
 }
 }   // namespace ns_CombatBlackboardMember_MergeObjects_BSTSet_BSPointerHandle
 

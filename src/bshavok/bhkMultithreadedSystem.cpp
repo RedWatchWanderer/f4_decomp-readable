@@ -48,7 +48,7 @@ struct bhkMultithreadedSystem
 {
 	char pad00[0x20];
 	unsigned int uiMTResourceOwner;
-    void AcquireMTResources(bool auiArg1);
+    void AcquireMTResources(bool abLargerSPUBufferSize);
 };
 
 struct Local8
@@ -60,14 +60,14 @@ struct Local8
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 void bhkMultithreadedSystem_InitMTSystem(bhkMultithreadedSystem*, void*, unsigned int);
 
-void bhkMultithreadedSystem::AcquireMTResources(bool auiArg1)
+void bhkMultithreadedSystem::AcquireMTResources(bool abLargerSPUBufferSize)
 {
 	Local8 kLocal8;
 	unsigned int r0 = (unsigned int)GetCurrentThreadId();
 	kLocal8.u0 = (unsigned int)r0;
 	if (!uiMTResourceOwner)
 	{
-	bhkMultithreadedSystem_InitMTSystem(this, &kLocal8, (unsigned char)((unsigned char)auiArg1));
+	bhkMultithreadedSystem_InitMTSystem(this, &kLocal8, (unsigned char)((unsigned char)abLargerSPUBufferSize));
 	}
 }
 

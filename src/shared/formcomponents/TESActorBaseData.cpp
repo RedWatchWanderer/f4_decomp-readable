@@ -619,10 +619,10 @@ struct FlaggedRecord
     uint16_t flags;
 };
 
-void TESActorBaseData_SetCopiedTemplate(FlaggedRecord* record, bool enabled)
+void TESActorBaseData_SetCopiedTemplate(FlaggedRecord* record, bool abVal)
 {
     const uint16_t enabledMask = 0x8000;
-    if (enabled)
+    if (abVal)
         record->flags |= enabledMask;
     else
         record->flags &= static_cast<uint16_t>(~enabledMask);
@@ -656,16 +656,16 @@ void TESActorBaseData::TESActorBaseData_SetTemplateUseFlag(int32_t aeFlag, bool 
 // Reasoned: whether the given flag (0x16) is set; a negative index counts as set.
 struct TESActorBaseData_GetTemplateUseFlag_Object
 {
-    bool TESActorBaseData_GetTemplateUseFlag(int32_t index) const;
+    bool TESActorBaseData_GetTemplateUseFlag(int32_t aeFlag) const;
 
     uint8_t  unk00[0x16];
     uint16_t flags; // 0x16
 };
 
-bool TESActorBaseData_GetTemplateUseFlag_Object::TESActorBaseData_GetTemplateUseFlag(int32_t index) const
+bool TESActorBaseData_GetTemplateUseFlag_Object::TESActorBaseData_GetTemplateUseFlag(int32_t aeFlag) const
 {
-    if (index >= 0)
-        return (flags & (uint16_t)(1 << index)) ? true : false;
+    if (aeFlag >= 0)
+        return (flags & (uint16_t)(1 << aeFlag)) ? true : false;
     return true;
 }
 
@@ -1680,9 +1680,9 @@ uint8_t TESActorBaseData::TESActorBaseData_GetFactionRank( const TESFaction* apF
 }   // namespace ns_TESActorBaseData_GetFactionRank
 
 // @f4 0x140149c80  shared/formcomponents/TESActorBaseData.cpp:2952
-void TESActorBaseData_SetVoiceType(unsigned char* object, uint64_t value)
+void TESActorBaseData_SetVoiceType(unsigned char* object, uint64_t apVoiceType)
 {
-    *reinterpret_cast<uint64_t*>(object + 0x28) = value;
+    *reinterpret_cast<uint64_t*>(object + 0x28) = apVoiceType;
 }
 
 // @f4 0x140149c90  shared/formcomponents/TESActorBaseData.cpp:2800
@@ -2370,10 +2370,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESLevCharacter_TESActorBaseData: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESLevCharacter_TESActorBaseData(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESLevCharacter_TESActorBaseData(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3071,7 +3071,7 @@ public:
 
 // src: RTTI (vtable ??_7?$NiTMap@PEAVTESForm@@_N@@6B@)
 template <>
-NiTMap<TESForm*, bool>::NiTMap(unsigned int hashSize) : NiTMapBase<DFALL<NiTMapItem<TESForm*, bool> >, TESForm*, bool>(hashSize)
+NiTMap<TESForm*, bool>::NiTMap(unsigned int uiHashSize) : NiTMapBase<DFALL<NiTMapItem<TESForm*, bool> >, TESForm*, bool>(uiHashSize)
 {
 }
 }   // namespace ns_NiTMap_TESForm_bool_ctor
@@ -3623,9 +3623,9 @@ struct TargetObject {
     void* ptr;
 };
 
-void BSTScatterTableScrapAllocator_Allocate(TargetObject* rcx, uint32_t edx) {
+void BSTScatterTableScrapAllocator_Allocate(TargetObject* rcx, uint32_t auiCount) {
     void* rcx_val = rcx->ptr;
-    uint64_t rdx = (uint64_t)edx;
+    uint64_t rdx = (uint64_t)auiCount;
     rdx = (rdx + rdx * 2) << 3;
     uint32_t r8 = 0x10;
 
@@ -3761,16 +3761,16 @@ void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ClearValue()
 }
 
 // @f4 0x14014bbb0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_TESLevCharacter(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_TESLevCharacter(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        void* ptr = *(void**)apArg3;
-        *(void**)apArg1 = ptr;
+        void* ptr = *(void**)aKey;
+        *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
@@ -4194,9 +4194,9 @@ bool NiTMapBase_TESForm_bool::CompareKeys(TESForm* key1, TESForm* key2) {
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_IsKeysEqual
 
 // @f4 0x14014c0b0  gamebryo/corelibs/nimain/nitmapbase.inl:171
-unsigned int NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_KeyToHashIndex(char* apThis, unsigned __int64 auiKey)
+unsigned int NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_KeyToHashIndex(char* apThis, unsigned __int64 key)
 {
-	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
+	return static_cast<unsigned int>(key % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
 // @f4 0x14014c0c0  bscore/BSTArray.inl:1478
@@ -4590,10 +4590,10 @@ struct NiTMapItemStore
     uint8_t flag;
 };
 
-void NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm_vf3(void* self, NiTMapItemStore* item, void* value, bool flag)
+void NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm_vf3(void* self, NiTMapItemStore* pkItem, void* key, bool val)
 {
-    item->value = value;
-    item->flag = flag;
+    pkItem->value = key;
+    pkItem->flag = val;
 }
 
 // @f4 0x1429ab260  bsmain/bspointerhandlemanager.h:615

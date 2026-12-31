@@ -133,15 +133,15 @@ struct NiPSysBoundUpdateModifier
 void NiPSysModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream* stream);
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t skip);
 
-void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream& stream)
+void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream& kStream)
 {
-	NiPSysModifier_LoadBinary(self, &stream);
-	if (stream.fileVersion <= 0x0A010064) {
+	NiPSysModifier_LoadBinary(self, &kStream);
+	if (kStream.fileVersion <= 0x0A010064) {
 		uint16_t skip;
-		StreamRead(&stream, &skip, 2);
+		StreamRead(&kStream, &skip, 2);
 		NiPSysBoundUpdateModifier_SetUpdateSkip(self, skip);
 	} else {
-		StreamRead(&stream, &self->updateSkip, 2);
+		StreamRead(&kStream, &self->updateSkip, 2);
 		NiPSysBoundUpdateModifier_SetUpdateSkip(self, self->updateSkip);
 	}
 }
@@ -381,16 +381,16 @@ public:
 class NiPSysBoundUpdateModifier : public NiPSysModifier
 {
 public:
-    void SetSystemPointer(NiParticleSystem* system);
+    void SetSystemPointer(NiParticleSystem* pkTarget);
 };
 
-void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* system)
+void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* pkTarget)
 {
     if (target)
         target->m_bDynamicBounds = false;
-    if (system)
-        system->m_bDynamicBounds = true;
-    NiPSysModifier::SetSystemPointer(system);
+    if (pkTarget)
+        pkTarget->m_bDynamicBounds = true;
+    NiPSysModifier::SetSystemPointer(pkTarget);
 }
 
 // @f4 0x141c6be20  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:43
@@ -522,9 +522,9 @@ int WrappedRange_Next(const WrappedRange* range, int aiIndex)
 
 // @f4 0x141c6c6f0  gamebryo/corelibs/nimain/win32/NiMath.inl:137
 // Returns the smaller of two signed values.
-int NiMin(int a, int b)
+int NiMin(int iA, int iB)
 {
-    return a < b ? a : b;
+    return iA < iB ? iA : iB;
 }
 
 // @f4 0x141c6c700  gamebryo/corelibs/niparticle/BSStripPSysData.h:132
@@ -565,7 +565,7 @@ struct Obj {
     unsigned char m_value;
 };
 
-void NiParticleSystem_SetDynamicBounds(Obj* self, unsigned char v) { self->m_value = v; }
+void NiParticleSystem_SetDynamicBounds(Obj* self, unsigned char bDynamicBounds) { self->m_value = bDynamicBounds; }
 
 // @f4 0x141c6c740  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.inl:21
 namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip {

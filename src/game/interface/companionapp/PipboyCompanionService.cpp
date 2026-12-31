@@ -313,27 +313,27 @@ void PipboyCompanionService::PipboyCompanionService_OnClientStarted()
 // @f4 0x1409fda00  game/interface/companionapp/PipboyCompanionService.cpp:399
 // src: reasoned name (the first parameter is the unused writer). Writes the 32-bit value little-endian at the
 // offset in the buffer.
-void PipboyCompanionService_WriteInt(void* writer, int32_t value, uint32_t offset, uint8_t* buffer)
+void PipboyCompanionService_WriteInt(void* writer, int32_t value, uint32_t index, uint8_t* buffer)
 {
-    buffer[offset] = (uint8_t)value;
+    buffer[index] = (uint8_t)value;
     value >>= 8;
-    buffer[offset + 1] = (uint8_t)value;
+    buffer[index + 1] = (uint8_t)value;
     value >>= 8;
-    buffer[offset + 2] = (uint8_t)value;
+    buffer[index + 2] = (uint8_t)value;
     value >>= 8;
-    buffer[offset + 3] = (uint8_t)value;
+    buffer[index + 3] = (uint8_t)value;
 }
 
 // @f4 0x1409fda30  game/interface/companionapp/PipboyCompanionService.cpp:409
 // src: reasoned name (the first parameter is the unused writer). Writes the float's four bytes at the offset in the
 // buffer.
-void PipboyCompanionService_WriteFloat(void* writer, float value, uint32_t offset, uint8_t* buffer)
+void PipboyCompanionService_WriteFloat(void* writer, float value, uint32_t index, uint8_t* buffer)
 {
     const uint8_t* bytes = (const uint8_t*)&value;
-    buffer[offset] = bytes[0];
-    buffer[offset + 1] = bytes[1];
-    buffer[offset + 2] = bytes[2];
-    buffer[offset + 3] = bytes[3];
+    buffer[index] = bytes[0];
+    buffer[index + 1] = bytes[1];
+    buffer[index + 2] = bytes[2];
+    buffer[index + 3] = bytes[3];
 }
 
 // @f4 0x1409fdd40  game/interface/companionapp/PipboyCompanionService.cpp:119
@@ -516,13 +516,13 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t PipboyCompanionService_lambda_b27fc86c_operator_call(SlotSixObject* object) const;
+    uint32_t PipboyCompanionService_lambda_b27fc86c_operator_call(SlotSixObject* apAlias) const;
 };
 
-uint32_t SlotSixVisitor::PipboyCompanionService_lambda_b27fc86c_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::PipboyCompanionService_lambda_b27fc86c_operator_call(SlotSixObject* apAlias) const
 {
-    if (object) {
-        object->Slot06();
+    if (apAlias) {
+        apAlias->Slot06();
     }
     return 1;
 }
@@ -531,10 +531,10 @@ uint32_t SlotSixVisitor::PipboyCompanionService_lambda_b27fc86c_operator_call(Sl
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl(BGSBaseAlias* object)
+uint32_t PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (object) {
-        object->UpdateFromExternalAlias();
+    if (apAlias) {
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

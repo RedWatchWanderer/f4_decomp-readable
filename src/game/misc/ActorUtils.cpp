@@ -1054,11 +1054,11 @@ struct Cls {
     void* out;
 };
 
-extern "C" void* ActorUtils_GetKeywordForType(void* self, int aeType)
+extern "C" void* ActorUtils_GetKeywordForType(void* arActor, int aeType)
 {
     void* result = nullptr;
     Cls local;
-    local.ptr = self;
+    local.ptr = arActor;
     local.out = &result;
     if (aeType < BGSKeyword::TYPE_COUNT) {
         uint8_t* table = &BGSKeyword_pTypedKeywordsA + static_cast<int64_t>(aeType) * 0x18;
@@ -2626,10 +2626,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSDamageType_ActorUtils: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSDamageType_ActorUtils(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSDamageType_ActorUtils(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -4950,9 +4950,9 @@ void BSTScatterTableKernel_NoOpFunctor_BGSDamageType()
 }
 
 // @f4 0x140caa4b0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_ActorValueInfo(void* rcx)
+void* BSTObjectArena_PageEnd_ActorValueInfo(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x140caa4c0  bscore/BSTObjectArena.h:68

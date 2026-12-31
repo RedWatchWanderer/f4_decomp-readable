@@ -1679,10 +1679,10 @@ struct SortOwner {
     SortArray array;
 };
 
-uint32_t AnimationClipDataSingleton_lambda_e9eb76da_operator_call(void* context, SortOwner* owner)
+uint32_t AnimationClipDataSingleton_lambda_e9eb76da_operator_call(void* context, SortOwner* arBoundData)
 {
     (void)context;
-    SortArray* array = &owner->array;
+    SortArray* array = &arBoundData->array;
     uint32_t count = array->size;
     if (count > 1) {
         uint32_t last = count - 1;
@@ -5965,9 +5965,9 @@ bool NiObject::BSTArrayConstIterator_AnimBoundDataTemp_operator_ne(const NiObjec
 }   // namespace ns_BSTArrayConstIterator_AnimBoundDataTemp_operator_ne
 
 // @f4 0x1416171c0  bssystem/BSTSmartPointer.h:290
-bool BSTSmartPointer_operator_ne_BoundAnimationData(const unsigned __int64* value, unsigned __int64 expected)
+bool BSTSmartPointer_operator_ne_BoundAnimationData(const unsigned __int64* value, unsigned __int64 apPtr)
 {
-    return *value != expected;
+    return *value != apPtr;
 }
 
 // @f4 0x1416171d0  bscore/BSTScatterTable.h:825
@@ -6921,14 +6921,14 @@ struct ScrapArray
 
 // Appends a copy of the element and returns its index.
 // src: reasoned name
-uint32_t BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add(ScrapArray* self, const ArrayElement* src)
+uint32_t BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add(ScrapArray* self, const ArrayElement* amValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
     uint32_t iindex = self->m_base.AddUninitialized(functor, self->m_uiCapacity, sizeof(ArrayElement));
 
     ArrayElement* element = (ArrayElement*)((char*)self->m_pData + iindex * sizeof(ArrayElement));
     if (element)
-        *element = *src;
+        *element = *amValue;
     return iindex;
 }
 
@@ -7538,9 +7538,9 @@ void BSTScatterTableHeapAllocator_Deallocate_ClipGeneratorData(void*, void* apBl
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* product)
+void BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
@@ -9320,9 +9320,9 @@ void Owner::BSTHashMapBase_RemoveAt_BoundAnimationData(void* const& aKey, void* 
 namespace ns_BSTScatterTableKernel_RemoveAt_BoundAnimationData {
 void BSTScatterTableKernel_ConditionalRemoveAt_BoundAnimationData(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_BoundAnimationData(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
+void BSTScatterTableKernel_RemoveAt_BoundAnimationData(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* functor = value;
+    void* functor = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BoundAnimationData(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BoundAnimationData

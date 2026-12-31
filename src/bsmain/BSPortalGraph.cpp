@@ -834,7 +834,7 @@ struct BSPortalGraph
 {
     uint8_t pad000[0x10];
     Node*   lOccluderList_m_pkHead;      // +0x10
-    void RemoveOccluder(BSOcclusionShape* key);
+    void RemoveOccluder(BSOcclusionShape* apOccluder);
 };
 
 extern "C" void NiTPointerListBase_RemovePos_BSOcclusionShape(Node** head, Node** node);
@@ -855,11 +855,11 @@ inline Node* Find(Node** link, void* key)
 }
 
 // Finds the entry whose key matches and removes it.  src: reasoned name
-void BSPortalGraph::RemoveOccluder(BSOcclusionShape* key)
+void BSPortalGraph::RemoveOccluder(BSOcclusionShape* apOccluder)
 {
-    if (key != NULL)
+    if (apOccluder != NULL)
     {
-        Node* found = Find(&lOccluderList_m_pkHead, key);
+        Node* found = Find(&lOccluderList_m_pkHead, apOccluder);
         if (found != NULL)
             NiTPointerListBase_RemovePos_BSOcclusionShape(&lOccluderList_m_pkHead, &found);
     }
@@ -1743,10 +1743,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_void_BSPortalGraph: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_void_BSPortalGraph(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_void_BSPortalGraph(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2619,10 +2619,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -2999,10 +2999,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSCompoundFrustum(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSCompoundFrustum(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BSCompoundFrustum(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSCompoundFrustum(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSCompoundFrustum

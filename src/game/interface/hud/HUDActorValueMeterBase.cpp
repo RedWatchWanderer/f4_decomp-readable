@@ -690,13 +690,13 @@ struct HandleOwner
 	void* unk10;
 	void* m_handle;  // 18
 
-	bool HUDDataBase_IsType(void* const& a_handle) const;
+	bool HUDDataBase_IsType(void* const& aType) const;
 };
 
 // Whether the value held at +0x18 equals the one passed by reference.
-bool HandleOwner::HUDDataBase_IsType(void* const& a_handle) const
+bool HandleOwner::HUDDataBase_IsType(void* const& aType) const
 {
-	return m_handle == a_handle;
+	return m_handle == aType;
 }
 
 // @f4 0x142a782b0  bsmain/bspointerhandlemanager.h:615

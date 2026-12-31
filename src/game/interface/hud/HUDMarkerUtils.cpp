@@ -384,13 +384,13 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObject* object) const;
+    uint32_t HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObject* apAlias) const;
 };
 
-uint32_t SlotSixVisitor::HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObject* apAlias) const
 {
-    if (object) {
-        object->Slot06();
+    if (apAlias) {
+        apAlias->Slot06();
     }
     return 1;
 }
@@ -399,10 +399,10 @@ uint32_t SlotSixVisitor::HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObj
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl(BGSBaseAlias* object)
+uint32_t HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (object) {
-        object->UpdateFromExternalAlias();
+    if (apAlias) {
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -843,17 +843,17 @@ void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* arFunc)
 uint32_t ArrayPartitionRecursive_CompassLocationComparator(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CompassLocationComparator(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_unsigned_int_CompassLocationComparator_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_unsigned_int_CompassLocationComparator_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_CompassLocationComparator(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_CompassLocationComparator(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_CompassLocationComparator(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_CompassLocationComparator(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_CompassLocationComparator(arArray, arFunctor, found + 1, last);
             }
         }
     }

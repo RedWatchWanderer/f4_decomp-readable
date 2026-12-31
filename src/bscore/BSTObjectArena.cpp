@@ -17,12 +17,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void*BSTObjectArenaHeapAlloc::Allocate(uint32_t bytes) const
+void*BSTObjectArenaHeapAlloc::Allocate(uint32_t auiSize) const
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 0, false);
 }
 
 
@@ -35,12 +35,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTObjectArenaHeapAlloc_Deallocate(void*, void* block)
+void BSTObjectArenaHeapAlloc_Deallocate(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x141b13830  bscore/BSTObjectArena.cpp:17
@@ -78,9 +78,9 @@ struct ScrapHeapRef {
 };
 
 // Allocates an array from the holder's scrap heap.
-void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t count)
+void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t auiSize)
 {
-    return ScrapHeap_Allocate(self->heap, count, 8);
+    return ScrapHeap_Allocate(self->heap, auiSize, 8);
 }
 
 // @f4 0x141b138c0  bscore/BSTObjectArena.cpp:32

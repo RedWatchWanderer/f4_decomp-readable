@@ -1745,9 +1745,9 @@ Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType_2(char* apThis, Entry
 
 // @f4 0x14056dd30  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSMovementType(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSMovementType(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14056dd40  bscore/BSTScatterTable.h:701
@@ -1757,14 +1757,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSMovementType(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_BGSMovementType(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {
@@ -1779,12 +1779,12 @@ struct WeightTable {
 };
 
 // src: reasoned name (scales a 7x4 weight table by a non-negative factor)
-void ScaleWeightTable(WeightTable* table, float scale)
+void ScaleWeightTable(WeightTable* table, float afMultiplier)
 {
-    if (scale >= 0.0f) {
+    if (afMultiplier >= 0.0f) {
         for (int i = 0; i < 7; ++i)
             for (int j = 0; j < 4; ++j)
-                table->weights[i][j] *= scale;
+                table->weights[i][j] *= afMultiplier;
     }
 }
 

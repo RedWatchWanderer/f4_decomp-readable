@@ -918,9 +918,9 @@ unsigned char Projectile_Manager_IsProjectileCellAttached(Object* aspProjectile)
 // @f4 0x140fc92f0  game/ai/combat/Projectile.cpp:411
 struct Params { float value; float extra; void* p1; void* p2; };
 void Projectile_Manager_Update_RunAnimationsParams(void*, Params*);
-void Projectile_Manager_Update_float(void* self, float value) {
+void Projectile_Manager_Update_float(void* self, float aDelta) {
     Params params;
-    params.value = value;
+    params.value = aDelta;
     params.extra = 0.0f;
     params.p1 = 0;
     params.p2 = 0;
@@ -3804,11 +3804,11 @@ struct bhkPickData {
 };
 
 // Visits the list with this node; updates afterwards when asked. Returns whether anything changed.
-bool bhkPickData::Projectile_PickSceneGraph(NodeList* apObject, bool abIgnoreHead, bool update) {
+bool bhkPickData::Projectile_PickSceneGraph(NodeList* apObject, bool abIgnoreHead, bool abSort) {
     bool changed = false;
     VisitContext context = { &abIgnoreHead, this, &changed };
     BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(apObject, &context);
-    if (update) {
+    if (abSort) {
         bhkPickData_SortAllCollectorHits(this);
     }
     return changed;
@@ -10254,11 +10254,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSExplosion; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSExplosion(Reader* reader, BGSExplosion** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSExplosion(Reader* reader, BGSExplosion** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSExplosion
@@ -10274,11 +10274,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSMaterialType; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSMaterialType(Reader* reader, BGSMaterialType** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSMaterialType(Reader* reader, BGSMaterialType** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSMaterialType*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSMaterialType*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMaterialType

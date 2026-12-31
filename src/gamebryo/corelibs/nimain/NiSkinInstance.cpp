@@ -912,22 +912,22 @@ struct BoneNode {
 void NiTransform_MakeIdentity(Matrix44* out);
 Matrix44* NiTransform_operator_mul_BGSInteractionUtils(Matrix44* accumulated, Matrix44* result, Matrix44* local);
 
-void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* node, BoneNode* end, Matrix44* out)
+void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* pkBone, BoneNode* pkAncestor, Matrix44* kTransform)
 {
-    if (node == end)
-        NiTransform_MakeIdentity(out);
+    if (pkBone == pkAncestor)
+        NiTransform_MakeIdentity(kTransform);
     else
     {
-        NiSkinInstance_GetBoneToRPHelper(owner, node->parent, end, out);
+        NiSkinInstance_GetBoneToRPHelper(owner, pkBone->parent, pkAncestor, kTransform);
         __declspec(align(16)) Matrix44 result;
-        Matrix44* r = NiTransform_operator_mul_BGSInteractionUtils(out, &result, &node->localTransform);
+        Matrix44* r = NiTransform_operator_mul_BGSInteractionUtils(kTransform, &result, &pkBone->localTransform);
         for (int i = 0; i < 3; ++i) {
             uint32_t* src = (uint32_t*)((char*)r + i*16);
-            uint32_t* dst = (uint32_t*)((char*)out + i*16);
+            uint32_t* dst = (uint32_t*)((char*)kTransform + i*16);
             uint32_t a = src[0]; float d = *(float*)&src[3], c = *(float*)&src[2], b = *(float*)&src[1];
             dst[0] = a; *(float*)&dst[1] = b; *(float*)&dst[2] = c; *(float*)&dst[3] = d;
         }
-        out->f12 = r->f12; out->f13 = r->f13; out->f14 = r->f14; out->f15 = r->f15;
+        kTransform->f12 = r->f12; kTransform->f13 = r->f13; kTransform->f14 = r->f14; kTransform->f15 = r->f15;
     }
 }
 
@@ -938,18 +938,18 @@ struct Node
     Node* next;
 };
 
-Node* NiSkinInstance_GetLowestCommonAncestor(Node* object, Node* first, Node* second)
+Node* NiSkinInstance_GetLowestCommonAncestor(Node* object, Node* pkBone, Node* pkRoot)
 {
-    while (second != 0) {
-        Node* pkSearch = first;
-        if (first != 0) {
+    while (pkRoot != 0) {
+        Node* pkSearch = pkBone;
+        if (pkBone != 0) {
             do {
-                if (pkSearch == second)
+                if (pkSearch == pkRoot)
                     return pkSearch;
                 pkSearch = pkSearch->next;
             } while (pkSearch != 0);
         }
-        second = second->next;
+        pkRoot = pkRoot->next;
     }
     return 0;
 }
@@ -1709,18 +1709,18 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void NiSkinInstance_operator_delete(void* block)
+void NiSkinInstance_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 
 // @f4 0x141bcee70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1773,8 +1773,8 @@ RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* se
 
 // @f4 0x141bceef0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

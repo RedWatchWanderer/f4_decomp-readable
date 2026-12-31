@@ -8675,9 +8675,9 @@ struct BSGraphics_RenderTargetManager_MustBeKept_Flags
 };
 
 // Reasoned: whether the mode is 1 or the forced flag is set.
-bool BSGraphics_RenderTargetManager_MustBeKept(void* unused, BSGraphics_RenderTargetManager_MustBeKept_Flags flags)
+bool BSGraphics_RenderTargetManager_MustBeKept(void* unused, BSGraphics_RenderTargetManager_MustBeKept_Flags aPersistency)
 {
-    if (flags.mode == 1 || flags.forced)
+    if (aPersistency.mode == 1 || aPersistency.forced)
         return true;
     return false;
 }
@@ -9647,12 +9647,12 @@ void FindHandles_BSGraphics_DepthStencilTargetProperties(void** aprHandles, Key*
 // @f4 0x141d33bb0  bsgraphics/BSGraphicsRenderTargetManager.cpp:86
 extern "C" void BSTArray_ForEach_RenderTargetProperties(void* self, void* args);
 
-extern "C" void FindHandles_BSGraphics_RenderTargetProperties(void* self, void* arProps, void* arList)
+extern "C" void FindHandles_BSGraphics_RenderTargetProperties(void* aprHandles, void* arProps, void* arList)
 {
     void* args[2];
     args[0] = arProps;
-    *(void**)self = nullptr;
-    args[1] = self;
+    *(void**)aprHandles = nullptr;
+    args[1] = aprHandles;
     BSTArray_ForEach_RenderTargetProperties(arList, args);
 }
 
@@ -10216,8 +10216,8 @@ void** BSTList_Begin(const Holder* holder, void** result)
 
 // @f4 0x141d34870  bscore/bscoremath.h:166
 // src: REASONED conditionally replaces the shared 32-bit value and returns its previous value.
-long CompareExchangeAgainstValue(volatile long* target, long expected, long replacement) {
-    return _InterlockedCompareExchange(target, replacement, expected);
+long CompareExchangeAgainstValue(volatile long* target, long auiExpect, long auiNew) {
+    return _InterlockedCompareExchange(target, auiNew, auiExpect);
 }
 
 // @f4 0x141d34880  bscore/BSTArray.inl:1188
@@ -10403,12 +10403,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTListHeapAllocator_Deallocate_BSGraphics(void*, void* block)
+void BSTListHeapAllocator_Deallocate_BSGraphics(void*, void* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
 }
 
 // @f4 0x141d34ab0  bscore/bstlist.inl:1077

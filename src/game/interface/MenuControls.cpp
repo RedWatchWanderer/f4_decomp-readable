@@ -611,10 +611,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int MenuControls_lambda_3cde0ce5_operator_call(void* self, Closable21e* target)
+int MenuControls_lambda_3cde0ce5_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -632,10 +632,10 @@ struct BGSBaseAlias {
 };
 
 // Closes the object when it exists; always reports success.
-int MenuControls_lambda_3cde0ce5_helper_func_cdecl(BGSBaseAlias* self)
+int MenuControls_lambda_3cde0ce5_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

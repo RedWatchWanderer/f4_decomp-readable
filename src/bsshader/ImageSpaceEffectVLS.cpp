@@ -494,10 +494,10 @@ uint32_t ImageSpaceEffectVLS_IsActive()
 // @f4 0x1428d8940  bsshader/ImageSpaceEffectVLS.cpp:407
 extern uint8_t ImageSpaceEffectVLS_bEnable;
 
-uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t value)
+uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t abEnabled)
 {
     uint8_t ret = ImageSpaceEffectVLS_bEnable;
-    ImageSpaceEffectVLS_bEnable = value;
+    ImageSpaceEffectVLS_bEnable = abEnabled;
     return ret;
 }
 

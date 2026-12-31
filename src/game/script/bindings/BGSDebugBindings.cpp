@@ -142,9 +142,9 @@ struct Owner6 {
 };
 
 // BGSDebugBindings_lambda_9cd50435_operator_call: notify the optional object, then report success.
-int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, Owner6* obj)
+int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -161,10 +161,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSDebugBindings_lambda_9cd50435_helper_func_cdecl(Closable221* self)
+int BGSDebugBindings_lambda_9cd50435_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -3727,14 +3727,14 @@ struct Node
     virtual Ref* query();
 };
 
-Node* BGSLocAlias_IsLocAlias_BGSDebugBindings(Node* node)
+Node* BGSLocAlias_IsLocAlias_BGSDebugBindings(Node* apBase)
 {
     Node* pretalias = 0;
-    if (node != 0)
+    if (apBase != 0)
     {
-        Ref* ref = node->query();
+        Ref* ref = apBase->query();
         if (ref->field0 == BGSLocAlias_Type)
-            pretalias = node;
+            pretalias = apBase;
     }
     return pretalias;
 }

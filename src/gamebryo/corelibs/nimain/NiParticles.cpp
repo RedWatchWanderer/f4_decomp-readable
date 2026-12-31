@@ -772,11 +772,11 @@ extern long NiParticles_uiParticlesUpdatedThisFrameS;
 extern float NiParticles_fGlobalEmissionScaleS;
 
 // src: reasoned name from the atomic reset and squared count ratio.
-void UpdateSquaredCountRatio(uint32_t count)
+void UpdateSquaredCountRatio(uint32_t uiMaxDesiredParticles)
 {
     const uint32_t uiTotalUpdated = static_cast<uint32_t>(_InterlockedExchange(&NiParticles_uiParticlesUpdatedThisFrameS, 0));
-    if (uiTotalUpdated > count) {
-        const float ratio = static_cast<float>(count) / static_cast<float>(uiTotalUpdated);
+    if (uiTotalUpdated > uiMaxDesiredParticles) {
+        const float ratio = static_cast<float>(uiMaxDesiredParticles) / static_cast<float>(uiTotalUpdated);
         NiParticles_fGlobalEmissionScaleS = ratio * ratio;
     } else {
         NiParticles_fGlobalEmissionScaleS = 1.0f;
@@ -791,15 +791,15 @@ void UpdateSquaredCountRatio(uint32_t count)
 
 extern long NiParticles_uiParticlesUpdatedThisFrameS;
 
-void NiParticles_RecordParticleUpdate(int32_t count)
+void NiParticles_RecordParticleUpdate(int32_t auiUpdateCount)
 {
-    if (count)
+    if (auiUpdateCount)
     {
         long uiPrevCount;
         do
         {
             uiPrevCount = NiParticles_uiParticlesUpdatedThisFrameS;
-        } while (_InterlockedCompareExchange(&NiParticles_uiParticlesUpdatedThisFrameS, uiPrevCount + count, uiPrevCount) != uiPrevCount);
+        } while (_InterlockedCompareExchange(&NiParticles_uiParticlesUpdatedThisFrameS, uiPrevCount + auiUpdateCount, uiPrevCount) != uiPrevCount);
     }
 }
 
@@ -1005,13 +1005,13 @@ public:
 struct Object_141bb73f0 {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiParticlesData_Release(Inner_141bb73f0* a_object);
+    void NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject);
 };
 
-void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* a_object)
+void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 

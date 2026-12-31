@@ -6026,9 +6026,9 @@ extern "C" void PlayerCharacter_SetDialogueCameraConsiderResume(PlayerCharacter*
 
 extern "C" { extern unsigned char BSFadeNode_bDrawFadingEnabled; }
 
-void BSFadeNode_SetDrawFadingEnabled(char v)
+void BSFadeNode_SetDrawFadingEnabled(char abVal)
 {
-    BSFadeNode_bDrawFadingEnabled = v;
+    BSFadeNode_bDrawFadingEnabled = abVal;
 }
 
 // @f4 0x140ef54f0  shared/ai/Package.h:263
@@ -6061,10 +6061,10 @@ void TESPackage::TESPackage_SetFlyProceduralFastTravelLand(bool abVal)
 struct PlayerCamera {
     char m_pad[0x1a6];
     unsigned char bFreeRotationReady;
-    void SetFreeCameraRotation(bool v);
+    void SetFreeCameraRotation(bool abFreeRot);
 };
 
-void PlayerCamera::SetFreeCameraRotation(bool v) { bFreeRotationReady = v; }
+void PlayerCamera::SetFreeCameraRotation(bool abFreeRot) { bFreeRotationReady = abFreeRot; }
 
 // @f4 0x140ef5520  game/ai/PlayerCharacter.h:1406
 namespace ns_PlayerCharacter_SetIdleChatter {
@@ -6077,9 +6077,9 @@ void PlayerCharacter_SetIdleChatter(void *object, bool abChatter) {
 }   // namespace ns_PlayerCharacter_SetIdleChatter
 
 // @f4 0x140ef5540  shared/tesforms/character/BGSInstancedQuestObjective.h:40
-void BGSInstancedQuestObjective::SetInstanceID(unsigned int value)
+void BGSInstancedQuestObjective::SetInstanceID(unsigned int auiID)
 {
-    uiInstanceID = value;
+    uiInstanceID = auiID;
 }
 
 // @f4 0x140ef5550  game/ai/PlayerCharacter.h:1212
@@ -6405,10 +6405,10 @@ struct MapItem
 };
 
 // Stores a key and its value into an item the map has already allocated.
-void NiTMapBase_SetValue_uchar(MapItem* unusedThis, MapItem* item, unsigned int key, unsigned char val)
+void NiTMapBase_SetValue_uchar(MapItem* unusedThis, MapItem* pkItem, unsigned int key, unsigned char val)
 {
-    item->key = key;
-    item->val = val;
+    pkItem->key = key;
+    pkItem->val = val;
 }
 
 // @f4 0x140ef5b50  bscore/BSTOptional.h:275
@@ -6735,11 +6735,11 @@ struct Obj0ef5 {
     const char* str;
 };
 
-int __fastcall LocalFn(Obj0ef5* a, Obj0ef5* b, bool caseInsensitive) {
-    const char* sb = b->str ? b->str : "";
+int __fastcall LocalFn(Obj0ef5* a, Obj0ef5* arString, bool abIgnoreCase) {
+    const char* sb = arString->str ? arString->str : "";
     const char* sa = a->str ? a->str : "";
     if (sb) {
-        if (caseInsensitive) {
+        if (abIgnoreCase) {
             return _stricmp(sa, sb);
         }
         return strcmp(sa, sb);
@@ -6751,20 +6751,20 @@ int __fastcall LocalFn(Obj0ef5* a, Obj0ef5* b, bool caseInsensitive) {
 class NamedObject
 {
 public:
-    int BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp(const char* other, bool ignoreCase);
+    int BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp(const char* apString, bool abIgnoreCase);
 
     char pad00[0x108];
     const char* name;       // 0x108
 };
 
-int NamedObject::BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp(const char* other, bool ignoreCase)
+int NamedObject::BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp(const char* apString, bool abIgnoreCase)
 {
     const char* pstr = name ? name : "";
-    if (other)
+    if (apString)
     {
-        if (ignoreCase)
-            return _stricmp(pstr, other);
-        return strcmp(pstr, other);
+        if (abIgnoreCase)
+            return _stricmp(pstr, apString);
+        return strcmp(pstr, apString);
     }
     return name != 0;
 }

@@ -423,14 +423,14 @@ public:
 
 struct Ptr
 {
-    Ptr* NiPointer_NiRefObject_ctor(Ptr* other);
+    Ptr* NiPointer_NiRefObject_ctor(Ptr* arPtr);
     Obj* ptr;
 };
 
-Ptr* Ptr::NiPointer_NiRefObject_ctor(Ptr* other)
+Ptr* Ptr::NiPointer_NiRefObject_ctor(Ptr* arPtr)
 {
-    ptr = other->ptr;
-    Obj* p = other->ptr;
+    ptr = arPtr->ptr;
+    Obj* p = arPtr->ptr;
     if (p)
         _InterlockedIncrement(&p->refCount);
     ptr = p;
@@ -443,12 +443,12 @@ struct UnknownObject {
     uint64_t unk800;
 };
 
-void* BSTObjectArena_Page_ctor_NiPointer(UnknownObject* self, void* ptr_to_ptr, void* unused) {
+void* BSTObjectArena_Page_ctor_NiPointer(UnknownObject* self, void* appTail, void* unused) {
     UnknownObject* sub_obj = (UnknownObject*)((uint8_t*)self + 0x800);
     *(uint64_t*)sub_obj = 0;
-    void* val = *(void**)ptr_to_ptr;
+    void* val = *(void**)appTail;
     *(void**)val = self;
-    *(void**)ptr_to_ptr = sub_obj;
+    *(void**)appTail = sub_obj;
     return self;
 }
 

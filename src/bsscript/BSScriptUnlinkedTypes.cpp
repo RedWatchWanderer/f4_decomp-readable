@@ -1770,21 +1770,21 @@ void BSScript_UnlinkedTypes_Object_dtor(int64_t self)
 }   // namespace ns_BSScript_UnlinkedTypes_Object_dtor
 
 // @f4 0x14278f290  bsscript/BSScriptUnlinkedTypes.cpp:68
-uint32_t BSScript_UnlinkedTypes_CountInstructionInfo_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSScript_UnlinkedTypes_CountInstructionInfo_operator_call(uint64_t arg1, uint64_t aeOpcode, uint64_t auiNumArguments)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 6);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(arg3);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(auiNumArguments);
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = 0;
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) < static_cast<int32_t>(0x14))) {
-        if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) <= static_cast<int32_t>(0x16))) {
-            if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) > static_cast<int32_t>(0x19))) {
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) < static_cast<int32_t>(0x14))) {
+        if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) <= static_cast<int32_t>(0x16))) {
+            if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) > static_cast<int32_t>(0x19))) {
                 *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 9);
                 return 1;
             }
             return 1;
         }
         *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xc) + 1);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(arg3 - 0x1);
+        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(auiNumArguments - 0x1);
         return 1;
     }
     return 1;
@@ -7014,34 +7014,34 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x142793610  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x142793630  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x142793650  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x142793660  bscore/BSTScatterTable.h:701
@@ -7059,12 +7059,12 @@ struct ScatterTableHeader
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slots)
+void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
-    if (slots)
+    if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
-            slots->next = 0;
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
+            apTable->next = 0;
     }
 }
 

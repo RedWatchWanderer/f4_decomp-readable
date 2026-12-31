@@ -1001,13 +1001,13 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t HUDNotificationsModel_lambda_1a1336f5_operator_call(SlotSixObject* object) const;
+    uint32_t HUDNotificationsModel_lambda_1a1336f5_operator_call(SlotSixObject* apAlias) const;
 };
 
-uint32_t SlotSixVisitor::HUDNotificationsModel_lambda_1a1336f5_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::HUDNotificationsModel_lambda_1a1336f5_operator_call(SlotSixObject* apAlias) const
 {
-    if (object) {
-        object->Slot06();
+    if (apAlias) {
+        apAlias->Slot06();
     }
     return 1;
 }
@@ -1016,10 +1016,10 @@ uint32_t SlotSixVisitor::HUDNotificationsModel_lambda_1a1336f5_operator_call(Slo
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl(BGSBaseAlias* object)
+uint32_t HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (object) {
-        object->UpdateFromExternalAlias();
+    if (apAlias) {
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -4241,10 +4241,10 @@ struct FlaggedPointer_4_8 {
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Clears the flag, takes the
 // pointer the handle holds and returns the value.
-FlaggedPointer_4_8* BSTCachedCalculation_lambda_13219fb9_ctor(FlaggedPointer_4_8* value, void* const* pointer)
+FlaggedPointer_4_8* BSTCachedCalculation_lambda_13219fb9_ctor(FlaggedPointer_4_8* value, void* const* aFunctor)
 {
     value->flag = false;
-    value->pointer = *pointer;
+    value->pointer = *aFunctor;
     return value;
 }
 
@@ -4499,10 +4499,10 @@ struct FlaggedPointer_8_10 {
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Clears the flag, takes the
 // pointer the handle holds and returns the value.
-FlaggedPointer_8_10* BSTCachedCalculation_lambda_ac7b54ec_ctor(FlaggedPointer_8_10* value, void* const* pointer)
+FlaggedPointer_8_10* BSTCachedCalculation_lambda_ac7b54ec_ctor(FlaggedPointer_8_10* value, void* const* aFunctor)
 {
     value->flag = false;
-    value->pointer = *pointer;
+    value->pointer = *aFunctor;
     return value;
 }
 
@@ -4611,14 +4611,14 @@ struct PendingBinding
     bool complete;
     BindingPayload payload;
 
-    PendingBinding* BSTCachedCalculation_lambda_e1192457_ctor(const BindingPayload& source);
+    PendingBinding* BSTCachedCalculation_lambda_e1192457_ctor(const BindingPayload& aFunctor);
 };
 
-PendingBinding* PendingBinding::BSTCachedCalculation_lambda_e1192457_ctor(const BindingPayload& source)
+PendingBinding* PendingBinding::BSTCachedCalculation_lambda_e1192457_ctor(const BindingPayload& aFunctor)
 {
     complete = false;
-    payload.binding = source.binding;
-    payload.context = source.context;
+    payload.binding = aFunctor.binding;
+    payload.context = aFunctor.context;
     return this;
 }
 

@@ -71,16 +71,16 @@ struct NiPSysAirFieldModifier
 {
 	char pad00[0x60];
 	NiPoint3 m_kDirection;
-    void CopyMembers(unsigned __int64 auiArg1);
+    void CopyMembers(unsigned __int64 pkDest);
 };
 
 void NiPSysFieldModifier_CopyMembers();
 void NiPSysAirFieldModifier_SetDirection(unsigned __int64, void*);
 
-void NiPSysAirFieldModifier::CopyMembers(unsigned __int64 auiArg1)
+void NiPSysAirFieldModifier::CopyMembers(unsigned __int64 pkDest)
 {
 	NiPSysFieldModifier_CopyMembers();
-	NiPSysAirFieldModifier_SetDirection(auiArg1, &m_kDirection);
+	NiPSysAirFieldModifier_SetDirection(pkDest, &m_kDirection);
 }
 
 // @f4 0x141c68340  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:351

@@ -4243,10 +4243,10 @@ struct CharStream
     virtual unsigned long long WriteBytes(const void* data, unsigned long long byteCount);
     unsigned long long position;
 };
-void NiBinaryStreamSave_unsigned_short(CharStream* stream, const unsigned short* chars, unsigned int count)
+void NiBinaryStreamSave_unsigned_short(CharStream* os, const unsigned short* pValue, unsigned int uiNumEls)
 {
-    unsigned long long written = stream->WriteBytes(chars, count * 2u);
-    stream->position += written;
+    unsigned long long written = os->WriteBytes(pValue, uiNumEls * 2u);
+    os->position += written;
 }
 
 // @f4 0x141b9f890  gamebryo/corelibs/nimain/NiStream.inl:28
@@ -4299,9 +4299,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<char>(NiStream& stream, char* values, uint32_t count)
+void NiStreamLoadBinary<char>(NiStream& kStream, char* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiStream_uint
 
@@ -4382,9 +4382,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<uint32_t>(NiStream& stream, uint32_t* values, uint32_t count)
+void NiStreamLoadBinary<uint32_t>(NiStream& kStream, uint32_t* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_int_BSGeometrySegmentData
 
@@ -4405,14 +4405,14 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadBinary_bool_NiStream(void* buffer);
+    void NiStreamLoadBinary_bool_NiStream(void* value);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_bool_NiStream(void* buffer)
+void Reader::NiStreamLoadBinary_bool_NiStream(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 1);
+    s->position += s->Read(value, 1);
 }
 
 // @f4 0x141b9f950  gamebryo/corelibs/nimain/NiStream.inl:55
@@ -4465,9 +4465,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<char>(NiStream& stream, char* values, uint32_t count)
+void NiStreamSaveBinary<char>(NiStream& arStream, char* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_char_NiStream_uint
 
@@ -4537,9 +4537,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<uint32_t>(NiStream& stream, uint32_t* values, uint32_t count)
+void NiStreamSaveBinary<uint32_t>(NiStream& arStream, uint32_t* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_int_BSGeometrySegmentData
 
@@ -4959,10 +4959,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator

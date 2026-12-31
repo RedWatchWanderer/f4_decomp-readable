@@ -131,13 +131,13 @@ struct MaskHolder
 	void* unk00;          // 00
 	unsigned int m_mask;  // 08
 
-	bool BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& a_other) const;
+	bool BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& apOtherBiped) const;
 };
 
 // True when the two masks share a bit.
-bool MaskHolder::BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& a_other) const
+bool MaskHolder::BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& apOtherBiped) const
 {
-	return (m_mask & a_other.m_mask) != 0;
+	return (m_mask & apOtherBiped.m_mask) != 0;
 }
 
 // @f4 0x140138aa0  shared/formcomponents/BGSBipedObjectForm.cpp:131
@@ -146,18 +146,18 @@ struct BitSet {
     char unknown000[8];
     uint32_t bits;
 
-    bool BGSBipedObjectForm_FillsBipedSlot(int bit) const;
+    bool BGSBipedObjectForm_FillsBipedSlot(int aeBipedSlot) const;
 };
 
-bool BitSet::BGSBipedObjectForm_FillsBipedSlot(int bit) const
+bool BitSet::BGSBipedObjectForm_FillsBipedSlot(int aeBipedSlot) const
 {
-    if (bit >= 32)
+    if (aeBipedSlot >= 32)
         return false;
-    return (bits & (1 << bit)) ? true : false;
+    return (bits & (1 << aeBipedSlot)) ? true : false;
 }
 
 // @f4 0x140138ac0  shared/formcomponents/BGSBipedObjectForm.cpp:143
-extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, uint8_t r8b)
+extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t aeBipedSlot, uint8_t abVal)
 {
     struct TargetStruct {
         uint8_t unk00[0x8];
@@ -165,9 +165,9 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, ui
     };
 
     TargetStruct* target = (TargetStruct*)rcx;
-    uint32_t imask = 1 << edx;
+    uint32_t imask = 1 << aeBipedSlot;
 
-    if (r8b != 0)
+    if (abVal != 0)
     {
         target->value |= imask;
     }

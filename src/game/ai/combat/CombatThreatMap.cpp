@@ -3807,8 +3807,8 @@ bool CombatThreatMap_lambda_2d00aead_helper_func_cdecl(ManagedObject* const& aHa
 // @f4 0x1410aa340  game/ai/combat/CombatMathUtilities.h:321
 struct Rec { char b[0xa0]; };
 
-Rec* CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap(Rec* dst, const Rec* src) {
-    memcpy_s(dst, 0xa0, src, 0x44);
+Rec* CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap(Rec* dst, const Rec* arShape) {
+    memcpy_s(dst, 0xa0, arShape, 0x44);
     return dst;
 }
 
@@ -6124,10 +6124,10 @@ struct RefHandle {
     RefCountedObject* object;
 };
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat(RefHandle** handle, void* unused, RefCountedObject** source)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat(RefHandle** handle, void* unused, RefCountedObject** arValue)
 {
     RefHandle* holder = *handle;
-    RefCountedObject* incoming = *source;
+    RefCountedObject* incoming = *arValue;
     RefCountedObject* current = holder->object;
 
     if (current != incoming) {
@@ -7578,9 +7578,9 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatThreat(void*, void* apBlock)
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -7592,9 +7592,9 @@ void BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy(void*, Com
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -7606,9 +7606,9 @@ void BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy(void*, CombatObj
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -7620,9 +7620,9 @@ void BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy(void*, CombatO
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -8463,10 +8463,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_CombatThreat(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_CombatThreat(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatThreat

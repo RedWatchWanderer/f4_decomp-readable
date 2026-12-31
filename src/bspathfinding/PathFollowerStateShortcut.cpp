@@ -59,15 +59,15 @@ struct SavedStateRecord {
     uint32_t valueB;
     bool flag;
 
-    void Save(SaveDataStream* stream) const;
+    void Save(SaveDataStream* arStream) const;
 };
 
 // src: reasoned name (writes two 32-bit fields and a flag to the save stream)
-void SavedStateRecord::Save(SaveDataStream* stream) const
+void SavedStateRecord::Save(SaveDataStream* arStream) const
 {
-    stream->WriteUInt32(valueA);
-    stream->WriteUInt32(valueB);
-    stream->WriteBool(flag);
+    arStream->WriteUInt32(valueA);
+    arStream->WriteUInt32(valueB);
+    arStream->WriteBool(flag);
 }
 
 // @f4 0x142569890  bspathfinding/PathFollowerStateShortcut.cpp:311
@@ -78,14 +78,14 @@ struct Target {
     uint32_t unk24;
 };
 
-extern "C" void PathFollowerStateShortcut_LoadGame(Target* self, void* reader)
+extern "C" void PathFollowerStateShortcut_LoadGame(Target* self, void* arStream)
 {
-    void** vtable = *reinterpret_cast<void***>(reader);
-    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[4])(reader, &self->unk1c);
-    vtable = *reinterpret_cast<void***>(reader);
-    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[4])(reader, &self->unk20);
-    vtable = *reinterpret_cast<void***>(reader);
-    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[10])(reader, &self->unk24);
+    void** vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[4])(arStream, &self->unk1c);
+    vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[4])(arStream, &self->unk20);
+    vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[10])(arStream, &self->unk24);
 }
 
 // @f4 0x1425698e0  bspathfinding/PathFollowerStateShortcut.cpp:161

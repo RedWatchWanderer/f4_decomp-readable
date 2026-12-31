@@ -124,11 +124,11 @@ extern "C" {
     extern void* DefaultMaleVoice_pForm;
 }
 
-extern "C" void* BGSVoiceType_QDefaultVoiceType(uint32_t input)
+extern "C" void* BGSVoiceType_QDefaultVoiceType(uint32_t aeSex)
 {
     void* result = DefaultFemaleVoice_pForm;
 
-    if (input == 0)
+    if (aeSex == 0)
     {
         result = DefaultMaleVoice_pForm;
     }

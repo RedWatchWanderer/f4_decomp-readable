@@ -109,10 +109,10 @@ int ActionPoints_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, 
 // Maps 0 to 0, 5-6 to 2, 7 and 9 to 4, the other values up to 11 to 1, and anything above 11 to 12.
 // src: reasoned name
 // What the values stand for is not known yet.
-int MapCategoryToGroup(int value)
+int MapCategoryToGroup(int aeWeaponType)
 {
-    if ((unsigned int)value <= 11) {
-        switch (value) {
+    if ((unsigned int)aeWeaponType <= 11) {
+        switch (aeWeaponType) {
         case 0:
             return 0;
         case 5:
@@ -139,10 +139,10 @@ struct ActionPoints_GetBaseActionPoints_Entry
 extern ActionPoints_GetBaseActionPoints_Entry* pActionPointsMap[12];
 
 // Reasoned: the value of one of the 12 table entries, 0 when out of range.
-float ActionPoints::GetBaseActionPoints(int32_t index)
+float ActionPoints::GetBaseActionPoints(int32_t aeAction)
 {
-    if ((uint32_t)index <= 11)
-        return pActionPointsMap[index]->value;
+    if ((uint32_t)aeAction <= 11)
+        return pActionPointsMap[aeAction]->value;
     return 0.0f;
 }
 
@@ -249,15 +249,15 @@ float GetWeaponAttackActionPoints(Weapon* aWeapon, bool abVATS, bool abSpecialAt
 }   // namespace ns_ActionPoints_GetWeaponAttackActionPoints
 
 // @f4 0x140699520  shared/ai/ActionPoints.cpp:241
-bool ActionPoints_IsAttackAction(unsigned int value)
+bool ActionPoints_IsAttackAction(unsigned int aeAction)
 {
-    return value <= 0x4u;
+    return aeAction <= 0x4u;
 }
 
 // @f4 0x140699530  shared/ai/ActionPoints.cpp:258
-bool ActionPoints_IsMeleeAttackAction(unsigned int value)
+bool ActionPoints_IsMeleeAttackAction(unsigned int aeAction)
 {
-    return value <= 0x2u;
+    return aeAction <= 0x2u;
 }
 
 // @f4 0x140699540  bsmain/BSQueuedResourceCollection.h:216

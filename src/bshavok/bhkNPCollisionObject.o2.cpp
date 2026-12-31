@@ -31,7 +31,7 @@ struct Obj {
     void* m_value;
 };
 
-void* bhkNPCollisionObject_Getbhk_hknpBody(Obj* self) { return self->m_value; }
+void* bhkNPCollisionObject_Getbhk_hknpBody(Obj* arBody) { return arBody->m_value; }
 
 // @f4 0x141d7f280  bshavok/bhkNPCollisionObject.cpp:648
 namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld {
@@ -129,11 +129,11 @@ struct bhkNPCollisionObject_GetbhkNPCollisionObject_Target
     void* func;
 };
 
-extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObject_GetbhkNPCollisionObject_Object* self)
+extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObject_GetbhkNPCollisionObject_Object* apObj)
 {
-    if (self != nullptr)
+    if (apObj != nullptr)
     {
-        void* target = self->unk_100;
+        void* target = apObj->unk_100;
         if (target != nullptr)
         {
             bhkNPCollisionObject_GetbhkNPCollisionObject_Target* targetObj = (bhkNPCollisionObject_GetbhkNPCollisionObject_Target*)target;
@@ -768,7 +768,7 @@ struct PhysicsSystem {
 };
 
 struct BodyHolder {
-    bool bhkNPCollisionObject_GetAngularVelocity(void* argument);
+    bool bhkNPCollisionObject_GetAngularVelocity(void* arAngVel);
 
     // The id of the held body, or the invalid id when there is no system.
     BodyId GetBodyId() const { return system ? system->bhkPhysicsSystem_GetBodyId(bodyIndex) : BodyId(0x7FFFFFFF); }
@@ -782,11 +782,11 @@ struct BodyHolder {
 };
 
 // Applies the argument to the held body in its world. Returns false when the system is not in a world.
-bool BodyHolder::bhkNPCollisionObject_GetAngularVelocity(void* argument)
+bool BodyHolder::bhkNPCollisionObject_GetAngularVelocity(void* arAngVel)
 {
     if (system->bhkPhysicsSystem_getWorld()) {
         BodyId body = GetBodyId();
-        system->bhkPhysicsSystem_getWorld()->hknpWorld_getBodyAngularVelocity(body, argument);
+        system->bhkPhysicsSystem_getWorld()->hknpWorld_getBodyAngularVelocity(body, arAngVel);
         return true;
     }
     return false;

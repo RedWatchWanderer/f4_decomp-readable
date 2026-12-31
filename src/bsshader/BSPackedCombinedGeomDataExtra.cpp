@@ -1782,20 +1782,20 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
 // @f4 0x142847d10  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
     return value;
 }
 
@@ -1805,10 +1805,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3508,19 +3508,19 @@ struct BSGraphics_TriShapeUintEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSGraphics_TriShapeUintEntry* GetNewEntry(BSGraphics_TriShapeUintEntry* entries);
+    BSGraphics_TriShapeUintEntry* GetNewEntry(BSGraphics_TriShapeUintEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSGraphics_TriShapeUintEntry* BSGraphics_TriShapeUintEntryKernel::GetNewEntry(BSGraphics_TriShapeUintEntry* entries)
+BSGraphics_TriShapeUintEntry* BSGraphics_TriShapeUintEntryKernel::GetNewEntry(BSGraphics_TriShapeUintEntry* apTable)
 {
     BSGraphics_TriShapeUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

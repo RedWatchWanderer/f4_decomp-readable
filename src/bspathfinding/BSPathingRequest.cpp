@@ -906,11 +906,11 @@ void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* member, int mo
 void MovementActorAvoidanceParameters_AddActor(void* member, uint32_t value);
 
 // Switches the object's member at +0xE0 to mode 3 (MovementActorAvoidanceParameters_SetActorAvoidanceType), then hands it the value (MovementActorAvoidanceParameters_AddActor).
-void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* object, uint32_t value)
+void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* object, uint32_t aiActorID)
 {
     char* member = object + 0xE0;
     MovementActorAvoidanceParameters_SetActorAvoidanceType(member, MovementActorAvoidanceParameters::IGNORE_SELECTED);
-    MovementActorAvoidanceParameters_AddActor(member, value);
+    MovementActorAvoidanceParameters_AddActor(member, aiActorID);
 }
 
 // @f4 0x1424c2930  bspathfinding/BSPathingRequest.cpp:330
@@ -1154,9 +1154,9 @@ void* BSPathingRequest_lambda_6dea40eb_ctor(void** self, void* value) { *self = 
 
 // @f4 0x1424c2c00  bspathfinding/BSPathingRequest.cpp:433
 // Stores into *result whether the 32-bit id at +0x20 of the entry equals the id the key points to; always returns 1.
-unsigned int BSPathingRequest_lambda_6dea40eb_operator_call(const unsigned int** key, const char* entry, bool* result)
+unsigned int BSPathingRequest_lambda_6dea40eb_operator_call(const unsigned int** key, const char* arNode, bool* abRemove)
 {
-    *result = *reinterpret_cast<const unsigned int*>(entry + 0x20) == **key;
+    *abRemove = *reinterpret_cast<const unsigned int*>(arNode + 0x20) == **key;
     return 1;
 }
 
@@ -1703,9 +1703,9 @@ struct TargetObject {
     uint32_t unk_field_0x30;
 };
 
-TargetObject* BSPathingStart_operator_assign(TargetObject* self, TargetObject* source) {
+TargetObject* BSPathingStart_operator_assign(TargetObject* self, TargetObject* arStart) {
     BSPathingLocation_operator_assign(self);
-    uint32_t val = source->unk_field_0x30;
+    uint32_t val = arStart->unk_field_0x30;
     self->unk_field_0x30 = val;
     return self;
 }
@@ -2139,9 +2139,9 @@ BSPathingRequest* Create(BSTDerivedCreator<BSPathingRequest, BSPathingRequest>* 
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

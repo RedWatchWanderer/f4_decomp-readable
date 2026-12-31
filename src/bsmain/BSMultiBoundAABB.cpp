@@ -264,10 +264,10 @@ unsigned int BSMultiBoundAABB_QType(const BSMultiBoundAABB*)
 
 // @f4 0x141cabca0  bsmain/BSMultiBoundAABB.cpp:41
 // src: REASONED copies the observed fields in order.
-void CopyDword0To20And4To24And8To28(uint32_t* dest, const uint32_t* src) {
-    dest[8] = src[0];
-    dest[9] = src[1];
-    dest[10] = src[2];
+void CopyDword0To20And4To24And8To28(uint32_t* dest, const uint32_t* arCenter) {
+    dest[8] = arCenter[0];
+    dest[9] = arCenter[1];
+    dest[10] = arCenter[2];
 }
 
 // @f4 0x141cabcc0  bsmain/BSMultiBoundAABB.cpp:191

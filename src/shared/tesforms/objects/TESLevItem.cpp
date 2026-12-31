@@ -243,9 +243,9 @@ const char* TESLevItem_GetOverrideName(const FullNameComponent* fullName)
 extern bool TESContainer_ContainerCanHoldType(uint32_t flags);
 // src: RTTI for TESLevItem, reasoned acceptance of common changes and the
 // item-specific flag.
-bool AcceptLeveledItemChange(void *item, uint32_t flags) {
+bool AcceptLeveledItemChange(void *item, uint32_t aucType) {
   (void)item;
-  return TESContainer_ContainerCanHoldType(flags) || flags == 8;
+  return TESContainer_ContainerCanHoldType(aucType) || aucType == 8;
 }
 
 // @f4 0x14031c8e0  shared/tesforms/objects/TESLevItem.cpp:49
@@ -603,10 +603,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESLevItem: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESLevItem(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESLevItem(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 

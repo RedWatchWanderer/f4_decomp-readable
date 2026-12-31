@@ -6001,8 +6001,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -6111,8 +6111,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -6207,8 +6207,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -6315,8 +6315,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -11519,9 +11519,9 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextAv
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorAvoidThreat(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorAvoidThreat(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -11549,9 +11549,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -11579,9 +11579,9 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyAvoidThreat_Com
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyAvoidThreat(void*, BSPathingRequest* product)
+void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyAvoidThreat(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

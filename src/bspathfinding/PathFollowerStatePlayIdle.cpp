@@ -155,9 +155,9 @@ extern const float NiPoint3_ZERO[3];  // the zero point
 void PathFollowerStatePlayIdle_Init_NiPoint3(void* object, void* first, void* second, const float* offset, float radius, void* third);
 
 // Calls PathFollowerStatePlayIdle_Init_NiPoint3 with the zero point NiPoint3_ZERO as the offset and a radius of 0.
-void PathFollowerStatePlayIdle_Init(void* object, void* first, void* second, void* third)
+void PathFollowerStatePlayIdle_Init(void* object, void* arData, void* aspIdleData, void* aspIdleResult)
 {
-    PathFollowerStatePlayIdle_Init_NiPoint3(object, first, second, NiPoint3_ZERO, 0.0f, third);
+    PathFollowerStatePlayIdle_Init_NiPoint3(object, arData, aspIdleData, NiPoint3_ZERO, 0.0f, aspIdleResult);
 }
 
 // @f4 0x142567df0  bspathfinding/PathFollowerStatePlayIdle.cpp:160
@@ -347,11 +347,11 @@ struct Source142567fe0 {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567fe0* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567fe0* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 

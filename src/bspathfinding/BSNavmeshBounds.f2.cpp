@@ -145,8 +145,8 @@ extern Point3 NiPoint3_UNIT_Z;
 extern void BSNavmeshMath_ComputeTriangleNormalAndXYArea(const Point3&, const Point3&, const Point3&, Point3&, float&);
 extern bool BSNavmeshMath_Find2DIntersection_NiPoint3(const Point3&, const Point3&, const Point3&, const Point3&, Point3&);
 
-bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void*, const Point3& start, const Point3& end, const Point3* const* vertices) {
-    Point3 vert1Loc(start), vert3Loc(end);
+bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void*, const Point3& apEdgeVert1, const Point3& apEdgeVert3, const Point3* const* apTriangle) {
+    Point3 vert1Loc(apEdgeVert1), vert3Loc(apEdgeVert3);
     Point3 offset = vert3Loc - vert1Loc;
     float squared = offset.dot(offset);
     if (squared > 1.0f) {
@@ -171,12 +171,12 @@ bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void*, const Point3& start, co
     vert3Loc.z -= offset.z;
     Point3 normal;
     float dummy;
-    BSNavmeshMath_ComputeTriangleNormalAndXYArea(*vertices[0], *vertices[1], *vertices[2], normal, dummy);
+    BSNavmeshMath_ComputeTriangleNormalAndXYArea(*apTriangle[0], *apTriangle[1], *apTriangle[2], normal, dummy);
     bool clear = true;
     for (unsigned v = 0; v < 3 && clear; ++v) {
-        Point3 triVert1(*vertices[v]), triVert2(*vertices[(v+1)%3]), intersection;
+        Point3 triVert1(*apTriangle[v]), triVert2(*apTriangle[(v+1)%3]), intersection;
         if (BSNavmeshMath_Find2DIntersection_NiPoint3(vert1Loc, vert3Loc, triVert1, triVert2, intersection)) {
-            float height = normal.dot(intersection - *vertices[0]) / normal.dot(NiPoint3_UNIT_Z);
+            float height = normal.dot(intersection - *apTriangle[0]) / normal.dot(NiPoint3_UNIT_Z);
             clear = !(height < 180.0f && height > -64.0f);
         }
     }

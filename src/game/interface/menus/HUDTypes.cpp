@@ -17,12 +17,12 @@ struct Cls {
     bool field_09;
 };
 
-extern "C" Cls* nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent(Cls* self, void* other)
+extern "C" Cls* nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent(Cls* self, void* arEvent)
 {
-    BSFixedStringCS_ctor_2(self, static_cast<uint8_t*>(other) + 8);
-    self->field_08 = *static_cast<void**>(other) != HUDCRC32_HDT_OBJECTIVE_ADDED;
-    if (*static_cast<void**>(other) == HUDCRC32_HDT_OBJECTIVE_ADDED &&
-        (static_cast<uint8_t*>(*reinterpret_cast<void**>(static_cast<uint8_t*>(other) + 0x18))[0x20] & 1) > 0) {
+    BSFixedStringCS_ctor_2(self, static_cast<uint8_t*>(arEvent) + 8);
+    self->field_08 = *static_cast<void**>(arEvent) != HUDCRC32_HDT_OBJECTIVE_ADDED;
+    if (*static_cast<void**>(arEvent) == HUDCRC32_HDT_OBJECTIVE_ADDED &&
+        (static_cast<uint8_t*>(*reinterpret_cast<void**>(static_cast<uint8_t*>(arEvent) + 0x18))[0x20] & 1) > 0) {
         self->field_09 = true;
         return self;
     }
@@ -42,9 +42,9 @@ struct Owner6 {
 };
 
 // HUDTypes_lambda_825a184f_operator_call: notify the optional object, then report success.
-int HUDTypes_lambda_825a184f_operator_call(void* self, Owner6* obj)
+int HUDTypes_lambda_825a184f_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 

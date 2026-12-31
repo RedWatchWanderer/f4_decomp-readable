@@ -898,16 +898,16 @@ void CleanupQueue_PostCleanup_TempEffectQueuePolicy()
 extern "C" void BSTempEffect_HandleDeferredDelete(void* self);
 
 
-extern "C" bool TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl(void* self, RefCounted** src, RefCounted** dst)
+extern "C" bool TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl(void* self, RefCounted** aItem, RefCounted** arProcessedItem)
 {
-    BSTempEffect_HandleDeferredDelete(*src);
-    RefCounted* oldPtr = *dst;
-    RefCounted* newPtr = *src;
+    BSTempEffect_HandleDeferredDelete(*aItem);
+    RefCounted* oldPtr = *arProcessedItem;
+    RefCounted* newPtr = *aItem;
     if (oldPtr != newPtr) {
         if (newPtr != nullptr) {
             _InterlockedIncrement(&newPtr->refCount);
         }
-        *dst = newPtr;
+        *arProcessedItem = newPtr;
         if (oldPtr != nullptr) {
             long prev = _InterlockedExchangeAdd(&oldPtr->refCount, -1);
             if (prev - 1 == 0) {
@@ -3086,9 +3086,9 @@ struct ClearItem {
 };
 
 template <>
-void ClearItem<MovieResource, 1>::Run(MovieResource& item)
+void ClearItem<MovieResource, 1>::Run(MovieResource& arItem)
 {
-    item = MovieResource();
+    arItem = MovieResource();
 }
 }
 

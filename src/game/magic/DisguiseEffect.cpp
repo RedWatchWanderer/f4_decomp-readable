@@ -969,9 +969,9 @@ struct Record
     unsigned int unk28;
     unsigned int unk2c;
 };
-bool DetectionCollector_QFlag(const Record* record, unsigned int mask)
+bool DetectionCollector_QFlag(const Record* record, unsigned int auiFlag)
 {
-    return (record->unk2c & mask) != 0;
+    return (record->unk2c & auiFlag) != 0;
 }
 
 // @f4 0x140c5bf60  gamebryo/corelibs/nimain/nismartpointer.h:82

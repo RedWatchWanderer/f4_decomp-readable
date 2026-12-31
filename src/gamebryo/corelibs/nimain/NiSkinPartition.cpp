@@ -383,62 +383,62 @@ struct NiSkinPartition {
         uint16_t vertexCount, triangleCount, boneCount, stripCount, bonesPerVertex;
         uint8_t lodLevel, globalVertexBuffer;
 
-        void SaveBinary(NiStream& stream, uint32_t) const;
+        void SaveBinary(NiStream& kStream, uint32_t) const;
     };
 };
 static_assert(sizeof(NiSkinPartition::Partition) == 0x58, "partition stride");
 uint32_t NiSkinPartition_Partition_GetStripLengthSum(const NiSkinPartition::Partition* partition);
 
 // src: NiSkinPartition RTTI and its save routine, which visits each 0x58-byte partition.
-void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
+void NiSkinPartition::Partition::SaveBinary(NiStream& kStream, uint32_t) const
 {
-    stream.output->Write(vertexCount);
-    stream.output->Write(triangleCount);
-    stream.output->Write(boneCount);
-    stream.output->Write(stripCount);
-    stream.output->Write(bonesPerVertex);
-    stream.output->WriteArray(bones, boneCount);
+    kStream.output->Write(vertexCount);
+    kStream.output->Write(triangleCount);
+    kStream.output->Write(boneCount);
+    kStream.output->Write(stripCount);
+    kStream.output->Write(bonesPerVertex);
+    kStream.output->WriteArray(bones, boneCount);
 
     bool bHasMap = vertexMap != 0;
-    stream.output->Write(bHasMap);
+    kStream.output->Write(bHasMap);
     if (bHasMap)
-        stream.output->WriteArray(vertexMap, vertexCount);
+        kStream.output->WriteArray(vertexMap, vertexCount);
 
     const uint32_t uiInteractions = static_cast<uint32_t>(vertexCount) * bonesPerVertex;
     bool bHasWeights = weights != 0;
-    stream.output->Write(bHasWeights);
+    kStream.output->Write(bHasWeights);
     if (bHasWeights)
-        stream.output->WriteArray(weights, uiInteractions);
+        kStream.output->WriteArray(weights, uiInteractions);
 
     uint32_t uiListLen;
     if (stripCount == 0) {
         uiListLen = triangleCount * 3;
     } else {
-        stream.output->WriteArray(stripLengths, stripCount);
+        kStream.output->WriteArray(stripLengths, stripCount);
         uiListLen = NiSkinPartition_Partition_GetStripLengthSum(this);
     }
     bool bHasList = indices != 0;
-    stream.output->Write(bHasList);
+    kStream.output->Write(bHasList);
     if (bHasList)
-        stream.output->WriteArray(indices, uiListLen);
+        kStream.output->WriteArray(indices, uiListLen);
 
     bool bHasPalette = boneIndices != 0;
-    stream.output->Write(bHasPalette);
+    kStream.output->Write(bHasPalette);
     if (bHasPalette)
-        stream.output->WriteArray(boneIndices, uiInteractions);
+        kStream.output->WriteArray(boneIndices, uiInteractions);
 
-    stream.output->Write(lodLevel);
-    stream.output->Write(globalVertexBuffer);
-    stream.output->Write(vertexDesc);
+    kStream.output->Write(lodLevel);
+    kStream.output->Write(globalVertexBuffer);
+    kStream.output->Write(vertexDesc);
 
     MappedIndices* ptda = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, triangleBuffer, true);
-    stream.output->WriteArray(ptda->Data(), triangleCount * 3);
+    kStream.output->WriteArray(ptda->Data(), triangleCount * 3);
     BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, ptda);
 
     bool hasAdditionalData = additionalData != 0;
-    stream.output->Write(hasAdditionalData);
+    kStream.output->Write(hasAdditionalData);
     if (additionalData)
-        additionalData->methods->saveBinary(additionalData, stream);
+        additionalData->methods->saveBinary(additionalData, kStream);
 }
 }   // namespace ns_NiSkinPartition_Partition_SaveBinary
 
@@ -719,17 +719,17 @@ struct SortedIndexArray {
     uint32_t capacity;
     uint32_t size;
 
-    bool NiSkinPartition_BoneSet_Contains(const SortedIndexArray& required) const;
+    bool NiSkinPartition_BoneSet_Contains(const SortedIndexArray& kThat) const;
 };
 
-bool SortedIndexArray::NiSkinPartition_BoneSet_Contains(const SortedIndexArray& required) const
+bool SortedIndexArray::NiSkinPartition_BoneSet_Contains(const SortedIndexArray& kThat) const
 {
     uint32_t uiThis = 0;
-    for (uint32_t uiThat = 0; uiThat < required.size; ++uiThat) {
-        while (uiThis < size && entries[uiThis] < required.entries[uiThat]) {
+    for (uint32_t uiThat = 0; uiThat < kThat.size; ++uiThat) {
+        while (uiThis < size && entries[uiThis] < kThat.entries[uiThat]) {
             ++uiThis;
         }
-        if (uiThis == size || entries[uiThis] != required.entries[uiThat]) {
+        if (uiThis == size || entries[uiThis] != kThat.entries[uiThat]) {
             return false;
         }
         ++uiThis;
@@ -940,16 +940,16 @@ struct VertexInteractions
     uint32_t m_uiUsed;              // 0x0c
 };
 
-bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions* entries)
+bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions* kVertex)
 {
-    uint32_t uiVertexBones = entries->m_uiUsed;
+    uint32_t uiVertexBones = kVertex->m_uiUsed;
     uint32_t b = 0;
     if (uiVertexBones)
     {
         uint64_t offset = b;
         do
         {
-            uint16_t key = *(uint16_t*)((char*)entries->m_pBase + offset);
+            uint16_t key = *(uint16_t*)((char*)kVertex->m_pBase + offset);
             if (!bsearch(&key, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
                 return false;
             ++b;
@@ -1021,14 +1021,14 @@ struct TriangleSet
     uint32_t m_uiUsed;
 
     void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(uint32_t newCapacity);
-    void AddTriangles(uint32_t value, const uint32_t* values, uint32_t count);
+    void AddTriangles(uint32_t uiPartition, const uint32_t* puiTriangleToPartition, uint32_t uiTriangles);
 };
 
-void TriangleSet::AddTriangles(uint32_t value, const uint32_t* values, uint32_t count)
+void TriangleSet::AddTriangles(uint32_t uiPartition, const uint32_t* puiTriangleToPartition, uint32_t uiTriangles)
 {
-    for (uint32_t t = 0; t < count; ++t)
+    for (uint32_t t = 0; t < uiTriangles; ++t)
     {
-        if (values[t] == value)
+        if (puiTriangleToPartition[t] == uiPartition)
         {
             if (m_uiUsed == m_uiAlloced)
             {
@@ -1091,9 +1091,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<uint8_t>(NiStream& stream, uint8_t* values, uint32_t count)
+void NiStreamLoadBinary<uint8_t>(NiStream& kStream, uint8_t* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_uint
 
@@ -1147,9 +1147,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<uint8_t>(NiStream& stream, uint8_t* values, uint32_t count)
+void NiStreamSaveBinary<uint8_t>(NiStream& arStream, uint8_t* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_uint
 
@@ -1241,14 +1241,14 @@ struct U16Array
     void Push(const uint16_t* value);
 };
 
-void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add(U16Array* self, const uint16_t* value)
+void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add(U16Array* self, const uint16_t* element)
 {
     if (self->size == self->capacity)
     {
         uint32_t newCapacity = self->capacity ? self->capacity * 2 : 1;
         self->NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(newCapacity);
     }
-    self->data[self->size] = *value;
+    self->data[self->size] = *element;
     ++self->size;
 }
 
@@ -1304,15 +1304,15 @@ struct PtrArray
     uint32_t size;
 };
 
-void NiTSet_OrderedRemoveAt(PtrArray* array, uint32_t index)
+void NiTSet_OrderedRemoveAt(PtrArray* array, uint32_t uiIndex)
 {
     uint32_t count = array->size - 1;
-    while (index < count)
+    while (uiIndex < count)
     {
         void** data = array->data;
-        uint32_t next = index + 1;
-        data[index] = data[next];
-        index = next;
+        uint32_t next = uiIndex + 1;
+        data[uiIndex] = data[next];
+        uiIndex = next;
         count = array->size - 1;
     }
     --array->size;

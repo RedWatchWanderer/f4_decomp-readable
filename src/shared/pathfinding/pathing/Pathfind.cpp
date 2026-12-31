@@ -357,12 +357,12 @@ uint32_t ForEachLoadedNavmesh_BSTObjectArena(void* const* value);
 // Reasoned: ForEachLoadedNavmesh_BSTObjectArena of a value passed by address (the owner is not used).
 struct Pathing
 {
-    uint32_t Pathing_GetAllLoadedNavmeshes_BSTObjectArena(void* value);
+    uint32_t Pathing_GetAllLoadedNavmeshes_BSTObjectArena(void* arRetNavMeshes);
 };
 
-uint32_t Pathing::Pathing_GetAllLoadedNavmeshes_BSTObjectArena(void* value)
+uint32_t Pathing::Pathing_GetAllLoadedNavmeshes_BSTObjectArena(void* arRetNavMeshes)
 {
-    void* functor = value;
+    void* functor = arRetNavMeshes;
     return ForEachLoadedNavmesh_BSTObjectArena(&functor);
 }
 }   // namespace ns_Pathing_GetAllLoadedNavmeshes_BSTObjectArena
@@ -1489,19 +1489,19 @@ public:
     void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation& location, float radius, uint64_t filter);
 };
 
-void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation& location, float afRadius, uint64_t arRetNavMeshes)
+void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation& aLocation, float afRadius, uint64_t arRetNavMeshes)
 {
     uint64_t functor = arRetNavMeshes;
     NiPoint3 max;
     NiPoint3 min;
-    min.x = location.x - afRadius;
-    min.y = location.y - afRadius;
+    min.x = aLocation.x - afRadius;
+    min.y = aLocation.y - afRadius;
     min.z = real_ff7fffff;
-    max.x = location.x + afRadius;
-    max.y = location.y + afRadius;
+    max.x = aLocation.x + afRadius;
+    max.y = aLocation.y + afRadius;
     max.z = real_7f7fffff;
-    if (BSPathingLocation_ResolveNavMeshInfo(&location))
-        ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(location.pNavMesh, &min, &max, &functor);
+    if (BSPathingLocation_ResolveNavMeshInfo(&aLocation))
+        ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(aLocation.pNavMesh, &min, &max, &functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer
 
@@ -1524,13 +1524,13 @@ extern float real_7f7fffff;   // the highest height of the box
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
 
-void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(const Pathing* owner, Area* area, float afRadius, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(const Pathing* owner, Area* aLocation, float afRadius, void* arRetNavMeshes)
 {
     Visitor functor = { arRetNavMeshes };
-    Point3 lower = { area->x - afRadius, area->y - afRadius, real_ff7fffff };
-    Point3 upper = { area->x + afRadius, area->y + afRadius, real_7f7fffff };
-    if (BSPathingLocation_ResolveNavMeshInfo(area))
-        ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(area->cells, lower, upper, functor);
+    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, real_ff7fffff };
+    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, real_7f7fffff };
+    if (BSPathingLocation_ResolveNavMeshInfo(aLocation))
+        ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(aLocation->cells, lower, upper, functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena
 
@@ -1553,13 +1553,13 @@ extern float real_7f7fffff;   // the highest height of the box
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
 
-void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(const Pathing* owner, Area* area, float afRadius, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(const Pathing* owner, Area* aLocation, float afRadius, void* arRetNavMeshes)
 {
     Visitor functor = { arRetNavMeshes };
-    Point3 lower = { area->x - afRadius, area->y - afRadius, real_ff7fffff };
-    Point3 upper = { area->x + afRadius, area->y + afRadius, real_7f7fffff };
-    if (BSPathingLocation_ResolveNavMeshInfo(area))
-        ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(area->cells, lower, upper, functor);
+    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, real_ff7fffff };
+    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, real_7f7fffff };
+    if (BSPathingLocation_ResolveNavMeshInfo(aLocation))
+        ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(aLocation->cells, lower, upper, functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo
 
@@ -1582,13 +1582,13 @@ extern float real_7f7fffff;   // the highest height of the box
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
 
-void Pathing_FindConnectedNavmeshesForLocation_BSScrapArray(const Pathing* owner, Area* area, float afRadius, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshesForLocation_BSScrapArray(const Pathing* owner, Area* aLocation, float afRadius, void* arRetNavMeshes)
 {
     Visitor functor = { arRetNavMeshes };
-    Point3 lower = { area->x - afRadius, area->y - afRadius, real_ff7fffff };
-    Point3 upper = { area->x + afRadius, area->y + afRadius, real_7f7fffff };
-    if (BSPathingLocation_ResolveNavMeshInfo(area))
-        ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(area->cells, lower, upper, functor);
+    Point3 lower = { aLocation->x - afRadius, aLocation->y - afRadius, real_ff7fffff };
+    Point3 upper = { aLocation->x + afRadius, aLocation->y + afRadius, real_7f7fffff };
+    if (BSPathingLocation_ResolveNavMeshInfo(aLocation))
+        ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(aLocation->cells, lower, upper, functor);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSScrapArray
 
@@ -2305,9 +2305,9 @@ struct Form;
 Form* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Looks the form up by id on behalf of its owner.
-Form* Pathing_GetFormByNumericID(void* owner, uint32_t formID)
+Form* Pathing_GetFormByNumericID(void* owner, uint32_t aiFormID)
 {
-    return TESForm_GetFormByNumericID(formID);
+    return TESForm_GetFormByNumericID(aiFormID);
 }
 
 // @f4 0x14076c950  shared/pathfinding/pathing/Pathfind.cpp:2302
@@ -3293,10 +3293,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_PathingCellInfo_Pathfind: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_PathingCellInfo_Pathfind(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_PathingCellInfo_Pathfind(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3402,12 +3402,12 @@ struct Holder {
     Elem* items;
 };
 
-void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t index, uint32_t count, const Elem* src)
+void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t aiStartIndex, uint32_t aiCount, const Elem* src)
 {
-    Elem* dst = self->items + index;
-    if (count == 0)
+    Elem* dst = self->items + aiStartIndex;
+    if (aiCount == 0)
         return;
-    size_t remaining = count;
+    size_t remaining = aiCount;
     do {
         if (dst != nullptr)
             *dst = *src;

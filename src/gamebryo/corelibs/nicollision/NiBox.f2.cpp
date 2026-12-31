@@ -15,17 +15,17 @@ struct NiBox  // src: PDB 1.10.155
     bool operator==(const NiBox* other) const;  // src: PDB 1.10.155
 };
 
-bool NiBox::operator==(const NiBox* other) const
+bool NiBox::operator==(const NiBox* kBox) const
 {
-    if (m_kCenter.x != other->m_kCenter.x ||
-        m_kCenter.y != other->m_kCenter.y ||
-        m_kCenter.z != other->m_kCenter.z)
+    if (m_kCenter.x != kBox->m_kCenter.x ||
+        m_kCenter.y != kBox->m_kCenter.y ||
+        m_kCenter.z != kBox->m_kCenter.z)
         return false;
 
     __int64 index = 0;
-    const float* extent = other->m_afExtent;
-    const float* axisY = &other->m_akAxis[0].y;
-    __int64 delta = reinterpret_cast<const char*>(this) - reinterpret_cast<const char*>(other);
+    const float* extent = kBox->m_afExtent;
+    const float* axisY = &kBox->m_akAxis[0].y;
+    __int64 delta = reinterpret_cast<const char*>(this) - reinterpret_cast<const char*>(kBox);
 
     do
     {

@@ -262,16 +262,16 @@ public:
 class NiPSysGravityModifier : public NiPSysModifier
 {
 public:
-    void LinkObject(NiStream& stream);
+    void LinkObject(NiStream& kStream);
 
     unsigned char unknown010[0x20];
     NiAVObject* gravityObject;
 };
 
-void NiPSysGravityModifier::LinkObject(NiStream& stream)
+void NiPSysGravityModifier::LinkObject(NiStream& kStream)
 {
-    NiPSysModifier::LinkObject(stream);
-    gravityObject = static_cast<NiAVObject*>(stream.GetObjectFromLinkID());
+    NiPSysModifier::LinkObject(kStream);
+    gravityObject = static_cast<NiAVObject*>(kStream.GetObjectFromLinkID());
 }
 
 // @f4 0x141c5f160  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:381
@@ -579,10 +579,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 
 // @f4 0x141c603a0  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -598,10 +598,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(char* apThis, void* apValue)
+void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 
 // @f4 0x141c603d0  gamebryo/corelibs/nimain/NiStream.inl:69

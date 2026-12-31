@@ -397,13 +397,13 @@ struct FixedStringArray
     uint32_t unk0C;
     uint32_t size;
 
-    void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char(uint32_t index, uint32_t count, const char* value);
+    void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char(uint32_t aiStartIndex, uint32_t aiCount, const char* value);
 };
 
-void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char(uint32_t index, uint32_t count, const char* value)
+void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char(uint32_t aiStartIndex, uint32_t aiCount, const char* value)
 {
-    BSFixedString* ploc = data + index;
-    for (uint32_t i = 0; i < count; ++i)
+    BSFixedString* ploc = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         new (ploc) BSFixedString(value);
         ++ploc;

@@ -1054,18 +1054,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1558,17 +1558,17 @@ void BGSShaderParticleGeometryData_InitItemImpl(void* context)
 
 // @f4 0x140390930  shared/tesforms/world/BGSShaderParticleGeometryData.h:153
 // True for kinds 0 to 6 and for kind 11.
-bool BGSShaderParticleGeometryData_IsFloatData(uint32_t kind)
+bool BGSShaderParticleGeometryData_IsFloatData(uint32_t aeID)
 {
-    return kind <= 6 || kind == 11;
+    return aeID <= 6 || aeID == 11;
 }
 
 // @f4 0x140390940  shared/tesforms/world/BGSShaderParticleGeometryData.h:176
 // Reasoned: whether a value is in 7..10.
-bool BGSShaderParticleGeometryData_IsUIntData(int32_t value)
+bool BGSShaderParticleGeometryData_IsUIntData(int32_t aeID)
 {
     bool buint = false;
-    if (value >= 7 && value <= 10)
+    if (aeID >= 7 && aeID <= 10)
         buint = true;
     return buint;
 }
@@ -1680,18 +1680,18 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QWindVelocity() { retu
 
 // @f4 0x140390a00  bsshader/shaders/BSParticleShaderEmitter.h:253
 // src: REASONED copies the observed fields in order.
-void CopyDword0ToF10And4ToF14And8ToF18(uint32_t* dest, const uint32_t* src) {
-    dest[964] = src[0];
-    dest[965] = src[1];
-    dest[966] = src[2];
+void CopyDword0ToF10And4ToF14And8ToF18(uint32_t* dest, const uint32_t* aOffsetVect) {
+    dest[964] = aOffsetVect[0];
+    dest[965] = aOffsetVect[1];
+    dest[966] = aOffsetVect[2];
 }
 
 // @f4 0x140390a20  bsshader/shaders/BSParticleShaderEmitter.h:255
 // src: REASONED copies the observed fields in order.
-void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* src) {
-    dest[970] = src[0];
-    dest[971] = src[1];
-    dest[972] = src[2];
+void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* aOffsetVect) {
+    dest[970] = aOffsetVect[0];
+    dest[971] = aOffsetVect[1];
+    dest[972] = aOffsetVect[2];
 }
 
 // @f4 0x140390a40  shared/tesforms/world/BGSShaderParticleGeometryData.h:85
@@ -1733,14 +1733,14 @@ void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometr
 // @f4 0x140390a80  bsshader/shaders/BSEffectShaderProperty.h:284
 class BSParticleShaderCubeEmitter;
 
-void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* value) {
-    pEnvCubeEmitter = value;
+void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* apEmitter) {
+    pEnvCubeEmitter = apEmitter;
 }
 
 // @f4 0x140390a90  bsshader/shaders/BSParticleShaderEmitter.h:274
-void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float value)
+void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float afSize)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf64) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf64) = afSize;
 }
 
 // @f4 0x140390aa0  bsshader/shaders/BSParticleShaderEmitter.h:257
@@ -1755,10 +1755,10 @@ void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* aVect) {
 
 // @f4 0x140390ac0  bsshader/shaders/BSParticleShaderEmitter.h:266
 // src: REASONED copies the observed fields in order.
-void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* src) {
-    dest[979] = src[0];
-    dest[980] = src[1];
-    dest[981] = src[2];
+void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* aVelocity) {
+    dest[979] = aVelocity[0];
+    dest[980] = aVelocity[1];
+    dest[981] = aVelocity[2];
 }
 
 // @f4 0x140390ae0  bsshader/shaders/BSParticleShaderEmitter.h:272
@@ -1786,22 +1786,22 @@ void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(
 
 // @f4 0x140390b10  bsshader/shaders/BSParticleShaderEmitter.h:251
 // src: REASONED copies the observed fields in order.
-void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* src) {
-    dest[967] = src[0];
-    dest[968] = src[1];
-    dest[969] = src[2];
+void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* aOffsetVect) {
+    dest[967] = aOffsetVect[0];
+    dest[968] = aOffsetVect[1];
+    dest[969] = aOffsetVect[2];
 }
 
 // @f4 0x140390b30  bsshader/shaders/BSParticleShaderEmitter.h:260
-void BSParticleShaderCubeEmitter_SetRotation(void* self, float value)
+void BSParticleShaderCubeEmitter_SetRotation(void* self, float afRotation)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf58) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf58) = afRotation;
 }
 
 // @f4 0x140390b40  bsshader/shaders/BSParticleShaderEmitter.h:268
-void BSParticleShaderCubeEmitter_SetRotationVelocity(void* self, float value)
+void BSParticleShaderCubeEmitter_SetRotationVelocity(void* self, float afVelocity)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf5c) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf5c) = afVelocity;
 }
 
 // @f4 0x140390b50  bscore/BSTArray.inl:380

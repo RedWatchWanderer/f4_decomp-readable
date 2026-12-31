@@ -313,7 +313,7 @@ void NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent content, KeyType type, 
 // src: RTTI for NiRotData. The fields reflect the rotation key count, storage and interpolation type.
 class NiRotData : public NiObject {
 public:
-    void GuaranteeKeysAtStartAndEnd(float startTime, float endTime);
+    void GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime);
 
 private:
     uint32_t keyCount;
@@ -322,10 +322,10 @@ private:
 };
 
 // src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
-void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
+void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (keyCount > 0) {
         NiAnimationKey* pkKeys = keys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::Rotation, keyType, pkKeys, keyCount, startTime, endTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::Rotation, keyType, pkKeys, keyCount, fStartTime, fEndTime);
         keys = reinterpret_cast<NiRotKey*>(pkKeys);
     }
 }

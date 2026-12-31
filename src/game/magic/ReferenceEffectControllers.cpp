@@ -1740,11 +1740,11 @@ struct SourceStruct
     uint32_t unk08;
 };
 
-extern "C" void ActiveEffectReferenceEffectController_SetWindPoint(TargetStruct* dest, SourceStruct* src)
+extern "C" void ActiveEffectReferenceEffectController_SetWindPoint(TargetStruct* dest, SourceStruct* aPoint)
 {
-    dest->unk10 = src->unk00;
-    dest->unk14 = src->unk04;
-    dest->unk18 = src->unk08;
+    dest->unk10 = aPoint->unk00;
+    dest->unk14 = aPoint->unk04;
+    dest->unk18 = aPoint->unk08;
 }
 
 // @f4 0x140c7dbe0  game/magic/ReferenceEffectControllers.cpp:564
@@ -2468,9 +2468,9 @@ void SkyEffectController_EffectRotatesWithCamera(void)
 // @f4 0x140c7e2a0  game/magic/ReferenceEffectControllers.cpp:840
 extern void Sky_RemoveReferenceEffect(void* value);
 
-void SkyEffectController_RemoveHitEffect(void*, void* value)
+void SkyEffectController_RemoveHitEffect(void*, void* apHitEffect)
 {
-    Sky_RemoveReferenceEffect(value);
+    Sky_RemoveReferenceEffect(apHitEffect);
 }
 
 // @f4 0x140c7e2b0  game/magic/ReferenceEffectControllers.cpp:874
@@ -2728,11 +2728,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESEffectShader; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESEffectShader(Reader* reader, TESEffectShader** out)
+bool BGSLoadGameBuffer_LoadFormID_TESEffectShader(Reader* reader, TESEffectShader** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESEffectShader
@@ -2842,17 +2842,17 @@ struct ActiveEffect
 {
 	char pad00[0x68];
 	unsigned __int64 pHitEffects;
-    void RemoveHitEffect(unsigned __int64 auiArg1);
+    void RemoveHitEffect(unsigned __int64 apHitEffect);
 };
 
 void BSSimpleList_ReferenceEffect_Remove(unsigned __int64, void*, unsigned int, unsigned int);
 
-void ActiveEffect::RemoveHitEffect(unsigned __int64 auiArg1)
+void ActiveEffect::RemoveHitEffect(unsigned __int64 apHitEffect)
 {
 	unsigned __int64 u682 = pHitEffects;
 	if (u682)
 	{
-	BSSimpleList_ReferenceEffect_Remove(u682, &auiArg1, 0, 0);
+	BSSimpleList_ReferenceEffect_Remove(u682, &apHitEffect, 0, 0);
 	}
 }
 

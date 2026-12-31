@@ -17,17 +17,17 @@ struct Cls {
     float f54;
 };
 
-extern "C" void NiPSysTurbulenceFieldModifier_CopyMembers(Cls* self, Cls* dst)
+extern "C" void NiPSysTurbulenceFieldModifier_CopyMembers(Cls* self, Cls* pkDest)
 {
     NiPSysFieldModifier_CopyMembers(self);
     float v = self->f50;
     if (v < 0.0001f) {
-        dst->f50 = v;
-        dst->f54 = 10000.0f;
+        pkDest->f50 = v;
+        pkDest->f54 = 10000.0f;
         return;
     }
-    dst->f50 = v;
-    dst->f54 = 1.0f / v;
+    pkDest->f50 = v;
+    pkDest->f54 = 1.0f / v;
 }
 
 // @f4 0x141c7af80  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:276

@@ -9292,10 +9292,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESNPC_lambda_aca36f50_helper_func_cdecl(Closable221* self)
+int TESNPC_lambda_aca36f50_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -9774,17 +9774,17 @@ struct GetsXPOffset_Result
 // Reasoned: reports the 16-bit value at 0x34 as a kind-1 result.
 struct GetsXPOffset_Object
 {
-    bool GetsXPOffset(GetsXPOffset_Result* result) const;
+    bool GetsXPOffset(GetsXPOffset_Result* arDest) const;
 
     uint8_t unk00[0x34];
     int16_t value; // 0x34
 };
 
-bool GetsXPOffset_Object::GetsXPOffset(GetsXPOffset_Result* result) const
+bool GetsXPOffset_Object::GetsXPOffset(GetsXPOffset_Result* arDest) const
 {
     int32_t v = value;
-    result->kind = 1;
-    result->value = v;
+    arDest->kind = 1;
+    arDest->value = v;
     return true;
 }
 
@@ -9916,17 +9916,17 @@ struct GetfColorRemappingIndex_TESNPC_Result
 // Reasoned: reports the float at 0x30 as a kind-0 result.
 struct GetfColorRemappingIndex_TESNPC_Object
 {
-    bool GetfColorRemappingIndex_TESNPC(GetfColorRemappingIndex_TESNPC_Result* result) const;
+    bool GetfColorRemappingIndex_TESNPC(GetfColorRemappingIndex_TESNPC_Result* arDest) const;
 
     uint8_t unk00[0x30];
     float   value; // 0x30
 };
 
-bool GetfColorRemappingIndex_TESNPC_Object::GetfColorRemappingIndex_TESNPC(GetfColorRemappingIndex_TESNPC_Result* result) const
+bool GetfColorRemappingIndex_TESNPC_Object::GetfColorRemappingIndex_TESNPC(GetfColorRemappingIndex_TESNPC_Result* arDest) const
 {
     float v = value;
-    result->kind = 0;
-    result->value = v;
+    arDest->kind = 0;
+    arDest->value = v;
     return true;
 }
 
@@ -14662,11 +14662,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_14c9fea1(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_14c9fea1(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(object, &holderPtr);
 }
@@ -14682,11 +14682,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3fd26022(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3fd26022(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1(object, &holderPtr);
 }
@@ -16555,9 +16555,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_31775d25 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_31775d25(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_31775d25(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_31775d25
@@ -16567,9 +16567,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8cc97a24 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_8cc97a24(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_8cc97a24(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8cc97a24
@@ -17767,11 +17767,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSColorForm; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSColorForm(Reader* reader, BGSColorForm** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSColorForm(Reader* reader, BGSColorForm** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSColorForm*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSColorForm*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSColorForm
@@ -17784,11 +17784,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSHeadPart; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSHeadPart(Reader* reader, BGSHeadPart** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSHeadPart(Reader* reader, BGSHeadPart** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSHeadPart*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSHeadPart*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHeadPart
@@ -17801,11 +17801,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSOutfit; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSOutfit(Reader* reader, BGSOutfit** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSOutfit(Reader* reader, BGSOutfit** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSOutfit*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSOutfit
@@ -17824,11 +17824,11 @@ bool BGSLoadGameBuffer_LoadFormID(LoadBuffer* buffer, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form ID from the save and resolves it to a texture set (null when it is not one); returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSTextureSet(LoadBuffer* buffer, BGSTextureSet** textureSet)
+bool BGSLoadGameBuffer_LoadFormID_BGSTextureSet(LoadBuffer* buffer, BGSTextureSet** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(buffer, &iformID);
-    *textureSet = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSTextureSet
@@ -17841,11 +17841,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESClass; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESClass(Reader* reader, TESClass** out)
+bool BGSLoadGameBuffer_LoadFormID_TESClass(Reader* reader, TESClass** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESClass*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESClass*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESClass
@@ -17858,11 +17858,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESRace; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESRace(Reader* reader, TESRace** out)
+bool BGSLoadGameBuffer_LoadFormID_TESRace(Reader* reader, TESRace** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESRace*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESRace

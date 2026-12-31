@@ -208,13 +208,13 @@ void NiNode_LoadBinary(ValueNodeStreamView* node, PairStream& stream);  // NiNod
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSValueNode) and RTTI. Loads the node, then
 // the value (through a local) and its flags byte.
-void LoadBinary(ValueNodeStreamView* node, PairStream& stream)
+void LoadBinary(ValueNodeStreamView* node, PairStream& arStream)
 {
-    NiNode_LoadBinary(node, stream);
+    NiNode_LoadBinary(node, arStream);
     int ival;
-    PairLoadBinary(stream, ival);
+    PairLoadBinary(arStream, ival);
     node->value = ival;
-    PairLoadBinary(stream, node->valueFlags);
+    PairLoadBinary(arStream, node->valueFlags);
 }
 
 // @f4 0x141cae1b0  bsmain/BSValueNode.cpp:126
@@ -1119,8 +1119,8 @@ const NiRTTI* BSValueNode::GetRTTI() const
 
 // @f4 0x141caeb00  bsmain/BSValueNode.h:61
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt140Mask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAt140Mask1(uint8_t* fields, bool abBillboard) {
+    if (abBillboard) {
         fields[320] |= 0x1;
     } else {
         fields[320] &= ~0x1;
@@ -1133,7 +1133,7 @@ struct Obj {
     int m_value;
 };
 
-void BSValueNode_SetValue(Obj* self, int v) { self->m_value = v; }
+void BSValueNode_SetValue(Obj* self, int aiVal) { self->m_value = aiVal; }
 
 // @f4 0x142af46b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSValueNode {

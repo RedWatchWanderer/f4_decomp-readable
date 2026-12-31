@@ -840,9 +840,9 @@ extern void* BSScaleformTextureManager_vftable_RefCountBase[];
 extern void* BSScaleformTextureManager_vftable_ImageUpdateSync[];
 void Scaleform_Render_D3D1x_TextureManager_ctor(BSScaleformTextureManager*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-BSScaleformTextureManager* BSScaleformTextureManager_ctor(BSScaleformTextureManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+BSScaleformTextureManager* BSScaleformTextureManager_ctor(BSScaleformTextureManager* apThis, unsigned __int64 pdevice, unsigned __int64 pcontext, unsigned __int64 renderThreadId, unsigned __int64 pcommandQueue)
 {
-	Scaleform_Render_D3D1x_TextureManager_ctor(apThis, auiArg1, auiArg2, auiArg3, auiArg4, 0);
+	Scaleform_Render_D3D1x_TextureManager_ctor(apThis, pdevice, pcontext, renderThreadId, pcommandQueue, 0);
 	apThis->pVtable = BSScaleformTextureManager_vftable_RefCountBase;
 	apThis->pVtable10 = BSScaleformTextureManager_vftable_ImageUpdateSync;
 	return apThis;

@@ -295,12 +295,12 @@ struct ReleaseQueue
 void NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t a1, uint32_t a2, uint64_t* slot, uint32_t* count, float f1, float f2);
 
 // Rewrites the queue slot when the queue still holds entries.
-void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float first, float second)
+void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float fStartTime, float fEndTime)
 {
     if (queue->count > 0)
     {
         uint64_t slot = queue->slot;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, queue->flags, &slot, &queue->count, first, second);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, queue->flags, &slot, &queue->count, fStartTime, fEndTime);
         queue->slot = slot;
     }
 }
@@ -452,10 +452,10 @@ struct PositionTrackingStream141c1d840 {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* stream, void* buffer)
+void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 
 // @f4 0x141c1d860  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -471,10 +471,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiAnimationKey_KeyType(char* apThis, void* apValue)
+void NiStreamLoadEnum_NiAnimationKey_KeyType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 
 // @f4 0x141c1d890  gamebryo/corelibs/nimain/NiStream.inl:69
@@ -495,8 +495,8 @@ void NiStreamSaveEnum_NiAnimationKey_KeyType(NiStream* kStream, void* context)
 
 // @f4 0x141c1d900  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

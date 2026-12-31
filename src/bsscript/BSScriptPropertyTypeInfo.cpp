@@ -292,9 +292,9 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropGetFunction_Ge
 
 // @f4 0x14276da40  bsscript/BSScriptPropertyTypeInfo.cpp:181
 // Clears the result and returns false.
-bool BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
+bool BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* aruiLineNumber)
 {
-    *result = 0.0f;
+    *aruiLineNumber = 0.0f;
     return false;
 }
 
@@ -601,9 +601,9 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_Ge
 
 // @f4 0x14276dea0  bsscript/BSScriptPropertyTypeInfo.cpp:375
 // Clears the result and returns false.
-bool BSScript_Internal_AutoPropSetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
+bool BSScript_Internal_AutoPropSetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* aruiLineNumber)
 {
-    *result = 0.0f;
+    *aruiLineNumber = 0.0f;
     return false;
 }
 

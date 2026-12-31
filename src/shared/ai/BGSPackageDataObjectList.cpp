@@ -1987,10 +1987,10 @@ uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiSta
 // @f4 0x1406b0120  bscore/bstarrayalg.inl:262
 void FindFirstGreaterEqualSorted_ObjectListItem_bool(void* apA, void* apB, void* apC, void* apOut);
 
-void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA, void* apB, void* apC)
+void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* arArray, void* arValue, void* arFunctor)
 {
 	char bignore[8];
-	FindFirstGreaterEqualSorted_ObjectListItem_bool(apA, apB, apC, bignore);
+	FindFirstGreaterEqualSorted_ObjectListItem_bool(arArray, arValue, arFunctor, bignore);
 }
 
 // @f4 0x1406b0230  bscore/bstarrayalg.h:305
@@ -2626,9 +2626,9 @@ extern "C" void* BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create(
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 

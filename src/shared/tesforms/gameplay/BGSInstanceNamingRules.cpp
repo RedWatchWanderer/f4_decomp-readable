@@ -600,15 +600,15 @@ struct Record
 };
 
 // Assignment.
-Record& Record::operator=(const Record& other)
+Record& Record::operator=(const Record& arCopy)
 {
-    BSFixedStringCS_operator_assign(name, other.name);
-    part.Assign(&other.part);
-    value = other.value;
-    flag2C = other.flag2C;
-    flag2D = other.flag2D;
-    unk2E = other.unk2E;
-    flag30 = other.flag30;
+    BSFixedStringCS_operator_assign(name, arCopy.name);
+    part.Assign(&arCopy.part);
+    value = arCopy.value;
+    flag2C = arCopy.flag2C;
+    flag2D = arCopy.flag2D;
+    unk2E = arCopy.unk2E;
+    flag30 = arCopy.flag30;
     return *this;
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_operator_assign
@@ -1351,10 +1351,10 @@ struct lambda_aa119120cd2552c89cbe341dd0beed52
 };
 
 // Merges another rule set into the captured one and reports the walk as continuing.
-__int64 lambda_aa119120cd2552c89cbe341dd0beed52::operator()(const BGSInstanceNamingRules* apSource) const
+__int64 lambda_aa119120cd2552c89cbe341dd0beed52::operator()(const BGSInstanceNamingRules* apMergeSource) const
 {
-	if (apSource != nullptr)
-		BGSInstanceNamingRules_MergeWith(pTarget, apSource);
+	if (apMergeSource != nullptr)
+		BGSInstanceNamingRules_MergeWith(pTarget, apMergeSource);
 	return 1;
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_aa119120_operator_call
@@ -2456,19 +2456,19 @@ struct CallbackState {
     void** arg;
 };
 
-void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackState* state)
+void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackState* arFunc)
 {
     for (uint32_t i = 0; i < context->count; ++i)
     {
         void* element = context->elements[i];
-        *state->flag = (*state->matcher)->iface.unk08(element, *state->arg);
-        if (!*state->flag)
+        *arFunc->flag = (*arFunc->matcher)->iface.unk08(element, *arFunc->arg);
+        if (!*arFunc->flag)
             i = context->count;
     }
 
     void* pdef = context->unk38();
     if (pdef != 0)
-        *state->flag = (*state->matcher)->iface.unk08(pdef, *state->arg);
+        *arFunc->flag = (*arFunc->matcher)->iface.unk08(pdef, *arFunc->arg);
 }
 
 // @f4 0x1402d5090  shared/tesforms/gameplay/BGSInstanceNamingRules.h:133
@@ -2573,11 +2573,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSInstanceNamingRules; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules(Reader* reader, BGSInstanceNamingRules** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules(Reader* reader, BGSInstanceNamingRules** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSInstanceNamingRules*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSInstanceNamingRules*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules

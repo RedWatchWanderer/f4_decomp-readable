@@ -2688,15 +2688,15 @@ unsigned int ShaderReferenceEffect_GetType(const ShaderReferenceEffect*)
 // Reasoned: a flag word at 0x118 tested by bit index.
 struct ShaderReferenceEffect_IsFlagSet_Object
 {
-    bool ShaderReferenceEffect_IsFlagSet(uint32_t bit) const;
+    bool ShaderReferenceEffect_IsFlagSet(uint32_t aeVal) const;
 
     uint8_t  unk000[0x118];
     uint32_t flags; // 0x118
 };
 
-bool ShaderReferenceEffect_IsFlagSet_Object::ShaderReferenceEffect_IsFlagSet(uint32_t bit) const
+bool ShaderReferenceEffect_IsFlagSet_Object::ShaderReferenceEffect_IsFlagSet(uint32_t aeVal) const
 {
-    return ((flags & (1 << bit)) != 0) ? true : false;
+    return ((flags & (1 << aeVal)) != 0) ? true : false;
 }
 
 // @f4 0x140c82be0  game/magic/ShaderReferenceEffect.h:107
@@ -2899,8 +2899,8 @@ void Array::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceE
 
 // @f4 0x140c82f00  game/magic/ShaderReferenceEffect.h:108
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt118Mask2(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt118Mask2(uint32_t* fields, bool abInterfaceEffect) {
+    if (abInterfaceEffect) {
         fields[70] |= 0x2;
     } else {
         fields[70] &= ~0x2;
@@ -2913,8 +2913,8 @@ struct UnkObject {
     void* unk08;
 };
 
-void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* value) {
-    self->unk08 = value;
+void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* apNodeFilterFunction) {
+    self->unk08 = apNodeFilterFunction;
 }
 
 // @f4 0x140c82f30  bscore/BSTArray.inl:286

@@ -1414,13 +1414,13 @@ void BSNavmeshObstacleCutter::BSNavmeshObstacleCutter_EnumerateBoundingTriangles
 // @f4 0x14255fdb0  bspathfinding/BSNavmeshObstacleCutter.cpp:55
 extern "C" void BSNavmesh_AddVertex(void* self, const float* vec);
 
-extern "C" void AddVertex(void* self, const float* vec)
+extern "C" void AddVertex(void* arNavmesh, const float* arPos)
 {
     float newVert[3];
-    newVert[0] = vec[0];
-    newVert[1] = vec[1];
-    newVert[2] = vec[2];
-    BSNavmesh_AddVertex(self, newVert);
+    newVert[0] = arPos[0];
+    newVert[1] = arPos[1];
+    newVert[2] = arPos[2];
+    BSNavmesh_AddVertex(arNavmesh, newVert);
 }
 
 // @f4 0x14255fe30  bspathfinding/BSNavmeshObstacleCutter.cpp:87
@@ -3255,12 +3255,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x142561700  bscore/BSTScatterTable.h:301
@@ -3908,9 +3908,9 @@ bool __fastcall BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScat
 uint16_t BSNavmeshCoverEdge_GetVertexPositionIndex(float value);
 
 // Stores BSNavmeshCoverEdge_GetVertexPositionIndex's 16-bit encoding of the value into entry `index` of the object's 16-bit table.
-void BSNavmeshCoverEdge_SetVertexPosition(uint16_t* table, uint32_t index, float value)
+void BSNavmeshCoverEdge_SetVertexPosition(uint16_t* table, uint32_t auiDirection, float afPosition)
 {
-    table[index] = BSNavmeshCoverEdge_GetVertexPositionIndex(value);
+    table[auiDirection] = BSNavmeshCoverEdge_GetVertexPositionIndex(afPosition);
 }
 
 // @f4 0x142b40270  bscore/bscoremath.h:44

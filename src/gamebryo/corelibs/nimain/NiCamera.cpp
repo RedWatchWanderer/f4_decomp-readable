@@ -317,33 +317,33 @@ struct NiCamera {
     float viewportLeft, viewportRight, viewportTop, viewportBottom;
     float lodAdjust;
 
-    void SaveBinary(NiStream& stream);
+    void SaveBinary(NiStream& kStream);
 };
 
 void NiAVObject_SaveBinary(NiCamera* camera, NiStream& stream);
 
 // src: NiCamera RTTI and the serialized frustum and viewport fields.
-void NiCamera::SaveBinary(NiStream& stream) {
-    NiAVObject_SaveBinary(this, stream);
+void NiCamera::SaveBinary(NiStream& kStream) {
+    NiAVObject_SaveBinary(this, kStream);
     uint16_t usObsolete = 0;
-    stream.output->Write(usObsolete);
-    stream.output->Write(left);
-    stream.output->Write(right);
-    stream.output->Write(top);
-    stream.output->Write(bottom);
-    stream.output->Write(nearPlane);
-    stream.output->Write(farPlane);
+    kStream.output->Write(usObsolete);
+    kStream.output->Write(left);
+    kStream.output->Write(right);
+    kStream.output->Write(top);
+    kStream.output->Write(bottom);
+    kStream.output->Write(nearPlane);
+    kStream.output->Write(farPlane);
     uint8_t bOrtho = orthographic;
-    stream.output->Write(bOrtho);
-    stream.output->Write(viewportLeft);
-    stream.output->Write(viewportRight);
-    stream.output->Write(viewportTop);
-    stream.output->Write(viewportBottom);
-    stream.output->Write(lodAdjust);
-    stream.methods->saveLink(&stream, 0);
+    kStream.output->Write(bOrtho);
+    kStream.output->Write(viewportLeft);
+    kStream.output->Write(viewportRight);
+    kStream.output->Write(viewportTop);
+    kStream.output->Write(viewportBottom);
+    kStream.output->Write(lodAdjust);
+    kStream.methods->saveLink(&kStream, 0);
     uint32_t uiSize = 0;
-    stream.output->Write(uiSize);
-    stream.output->Write(uiSize);
+    kStream.output->Write(uiSize);
+    kStream.output->Write(uiSize);
 }
 }   // namespace ns_NiCamera_SaveBinary
 
@@ -885,11 +885,11 @@ struct CameraProjection {
     bool orthographic;
 };
 
-void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const CameraSphere& bound,
-                   CameraPoint& lower, CameraPoint& upper, float tolerance)
+void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const CameraSphere& kSBound,
+                   CameraPoint& kMinBound, CameraPoint& kMaxBound, float tolerance)
 {
-    const float fRadius = bound.radius;
-    const CameraPoint kCenter(bound.center.x, bound.center.y, bound.center.z);
+    const float fRadius = kSBound.radius;
+    const CameraPoint kCenter(kSBound.center.x, kSBound.center.y, kSBound.center.z);
     const CameraPoint kCSmLoc = kCenter - camera.translation;
     const float nearDepth = camera.nearDepth;
     const float reciprocal = 1.0f / (camera.farDepth - nearDepth);
@@ -897,11 +897,11 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
     camera.forward.direction(forward);
     const float depth = kCSmLoc.dot(forward) - nearDepth;
     if (camera.orthographic) {
-        lower.z = 0.0f;
-        upper.z = 0.0f;
+        kMinBound.z = 0.0f;
+        kMaxBound.z = 0.0f;
     } else {
-        lower.z = (depth - fRadius) * reciprocal;
-        upper.z = (depth + fRadius) * reciprocal;
+        kMinBound.z = (depth - fRadius) * reciprocal;
+        kMaxBound.z = (depth + fRadius) * reciprocal;
     }
 
     auto project = [&](const CameraPoint& point, unsigned row, float& screen) {
@@ -915,18 +915,18 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
     CameraPoint kSphereRight;
     camera.right.direction(kSphereRight);
     kSphereRight *= fRadius;
-    if (project(kCenter - kSphereRight, 0, lower.x) &&
-        project(kCenter + kSphereRight, 0, upper.x)) {
+    if (project(kCenter - kSphereRight, 0, kMinBound.x) &&
+        project(kCenter + kSphereRight, 0, kMaxBound.x)) {
         CameraPoint sphereUp;
         camera.up.direction(sphereUp);
         sphereUp *= fRadius;
-        if (project(kCenter - sphereUp, 1, lower.y) &&
-            project(kCenter + sphereUp, 1, upper.y)) {
+        if (project(kCenter - sphereUp, 1, kMinBound.y) &&
+            project(kCenter + sphereUp, 1, kMaxBound.y)) {
             return;
         }
     }
-    lower.x = lower.y = -1.0f;
-    upper.y = upper.x = 1.0f;
+    kMinBound.x = kMinBound.y = -1.0f;
+    kMaxBound.y = kMaxBound.x = 1.0f;
 }
 
 // @f4 0x141bad6a0  gamebryo/corelibs/nimain/NiCamera.cpp:588

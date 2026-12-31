@@ -3950,9 +3950,9 @@ bool CombatMagicCasterLight::CombatMagicCasterLight_CheckStartCast(void* apComba
 // @f4 0x141057b60  game/ai/combat/CombatMagicCaster.cpp:1680
 uint8_t CombatController_IsSearching(void*);
 
-bool CombatMagicCasterLight_CheckStopCast(void*, void* object)
+bool CombatMagicCasterLight_CheckStopCast(void*, void* apCombatController)
 {
-    return CombatController_IsSearching(object) == 0;
+    return CombatController_IsSearching(apCombatController) == 0;
 }
 
 // @f4 0x141057b80  game/ai/combat/CombatMagicCaster.cpp:143

@@ -1655,10 +1655,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESObjectREFR_BGSOpenCloseForm: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESObjectREFR_BGSOpenCloseForm(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESObjectREFR_BGSOpenCloseForm(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2086,18 +2086,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2224,12 +2224,12 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 
-void BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_bool(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_bool(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x140144e00  shared/formcomponents/BGSOpenCloseForm.cpp:340
@@ -3011,10 +3011,10 @@ bool EntryCollection::BSTHashMapBase_Remove_TESObjectREFR_bool(const void* const
 // @f4 0x1401455a0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESObjectREFR_bool(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_TESObjectREFR_bool(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x1401455c0  bscore/BSTScatterTable.h:1159

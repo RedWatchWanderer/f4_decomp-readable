@@ -1373,11 +1373,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSAssociationType; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSAssociationType(Reader* reader, BGSAssociationType** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSAssociationType(Reader* reader, BGSAssociationType** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSAssociationType*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSAssociationType*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSAssociationType
@@ -1660,13 +1660,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSRelationship(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSRelationship(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x140589d50  shared/formcomponents/TESForm.h:210
@@ -1932,15 +1932,15 @@ OBJECT_TYPE GetObjectType(const BGSRelationshipObjectFactory*)
 
 // @f4 0x140589f90  shared/tesforms/character/BGSRelationship.h:133
 // Reasoned: a 64-bit key for an unordered pair of ids (larger id in the high half).
-uint64_t BGSRelationship_GetRelationshipKey(uint32_t a, uint32_t b)
+uint64_t BGSRelationship_GetRelationshipKey(uint32_t auiNPCID1, uint32_t auiNPCID2)
 {
-    if (a < b)
+    if (auiNPCID1 < auiNPCID2)
     {
-        uint32_t t = b;
-        b = a;
-        a = t;
+        uint32_t t = auiNPCID2;
+        auiNPCID2 = auiNPCID1;
+        auiNPCID1 = t;
     }
-    return ((uint64_t)a << 32) | b;
+    return ((uint64_t)auiNPCID1 << 32) | auiNPCID2;
 }
 
 // @f4 0x140589fb0  bscore/BSTScatterTable.h:217
@@ -1958,15 +1958,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship
 
 // @f4 0x140589fd0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140589ff0  bscore/BSTScatterTable.h:213
@@ -1985,14 +1985,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

@@ -2096,11 +2096,11 @@ struct InventoryFlaggedStack {
   uint8_t flags;
 };
 // src: reasoned active-flag predicate for an indexed inventory stack.
-bool HasIndexedStackActivity(const void *owner, uint32_t index) {
+bool HasIndexedStackActivity(const void *owner, uint32_t auiStackID) {
   InventoryFlaggedStack *node = *reinterpret_cast<InventoryFlaggedStack *const *>(
       static_cast<const uint8_t *>(owner) + 8);
   for (; node; node = node->next) {
-    if (!index--)
+    if (!auiStackID--)
       break;
   }
   return node && (node->flags & 7) != 0;
@@ -3407,16 +3407,16 @@ struct BGSInventoryItem_GetStackAt_Node
 // Reasoned: the node at an index in the list (0x08), or none.
 struct BGSInventoryItem_GetStackAt_List
 {
-    BGSInventoryItem_GetStackAt_Node* BGSInventoryItem_GetStackAt(uint32_t index) const;
+    BGSInventoryItem_GetStackAt_Node* BGSInventoryItem_GetStackAt(uint32_t auiIndex) const;
 
     uint64_t            unk00;
     BGSInventoryItem_GetStackAt_Node* head; // 0x08
 };
 
-BGSInventoryItem_GetStackAt_Node* BGSInventoryItem_GetStackAt_List::BGSInventoryItem_GetStackAt(uint32_t index) const
+BGSInventoryItem_GetStackAt_Node* BGSInventoryItem_GetStackAt_List::BGSInventoryItem_GetStackAt(uint32_t auiIndex) const
 {
     BGSInventoryItem_GetStackAt_Node* pstack = head;
-    while (pstack && index-- != 0)
+    while (pstack && auiIndex-- != 0)
         pstack = pstack->next;
     return pstack;
 }
@@ -3778,20 +3778,20 @@ struct BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Target
 // Reasoned: sets or clears the configured flag bit on the target.
 struct BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Setter
 {
-    void BGSInventoryItem_SetFlagFunctor_WriteDataImpl(void* unused, BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Target* target) const;
+    void BGSInventoryItem_SetFlagFunctor_WriteDataImpl(void* unused, BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Target* arStack) const;
 
     uint8_t  unk00[0x10];
     uint32_t bit; // 0x10
     bool     set; // 0x14
 };
 
-void BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Setter::BGSInventoryItem_SetFlagFunctor_WriteDataImpl(void* unused, BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Target* target) const
+void BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Setter::BGSInventoryItem_SetFlagFunctor_WriteDataImpl(void* unused, BGSInventoryItem_SetFlagFunctor_WriteDataImpl_Target* arStack) const
 {
     uint32_t b = bit;
     if (set)
-        target->flags |= (uint16_t)(1 << b);
+        arStack->flags |= (uint16_t)(1 << b);
     else
-        target->flags &= ~(uint16_t)(1 << b);
+        arStack->flags &= ~(uint16_t)(1 << b);
 }
 
 // @f4 0x1401a8160  shared/misc/BGSInventoryItem.cpp:1396
@@ -3841,24 +3841,24 @@ struct BGSInventoryItem_ModCountFunctor_WriteDataImpl_Other
 // Reasoned: moves the other's amount (0x20) into this balance (0x10), never letting the total go negative.
 struct BGSInventoryItem_ModCountFunctor_WriteDataImpl_Object
 {
-    void BGSInventoryItem_ModCountFunctor_WriteDataImpl(void* unused, BGSInventoryItem_ModCountFunctor_WriteDataImpl_Other* other);
+    void BGSInventoryItem_ModCountFunctor_WriteDataImpl(void* unused, BGSInventoryItem_ModCountFunctor_WriteDataImpl_Other* arStack);
 
     uint8_t unk00[0x10];
     int32_t balance; // 0x10
 };
 
-void BGSInventoryItem_ModCountFunctor_WriteDataImpl_Object::BGSInventoryItem_ModCountFunctor_WriteDataImpl(void* unused, BGSInventoryItem_ModCountFunctor_WriteDataImpl_Other* other)
+void BGSInventoryItem_ModCountFunctor_WriteDataImpl_Object::BGSInventoryItem_ModCountFunctor_WriteDataImpl(void* unused, BGSInventoryItem_ModCountFunctor_WriteDataImpl_Other* arStack)
 {
     int32_t b = balance;
-    int32_t inewcount = other->amount + b;
+    int32_t inewcount = arStack->amount + b;
     if (inewcount < 0)
     {
         balance = b - inewcount;
-        other->amount = 0;
+        arStack->amount = 0;
     }
     else
     {
-        other->amount = inewcount;
+        arStack->amount = inewcount;
     }
 }
 
@@ -4275,9 +4275,9 @@ Owner* BGSInventoryItemEvent_QEventSource(Object* object);
 void BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void BGSInventoryItemEvent_UnregisterSink(Object* object)
+void BGSInventoryItemEvent_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink(BGSInventoryItemEvent_QEventSource(object), object);
+    BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink(BGSInventoryItemEvent_QEventSource(apSink), apSink);
 }
 
 // @f4 0x1401a8a60  shared/misc/BGSInventoryItem.cpp:1600
@@ -5432,11 +5432,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESBoundObject; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESBoundObject(Reader* reader, TESBoundObject** out)
+bool BGSLoadGameBuffer_LoadFormID_TESBoundObject(Reader* reader, TESBoundObject** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESBoundObject
@@ -5949,13 +5949,13 @@ struct FlagHolder_1401aa4d0
 	int unk20;               // 20
 	unsigned short m_flags;  // 24
 
-	unsigned short BGSInventoryItem_Stack_GetFlags(unsigned short a_mask) const;
+	unsigned short BGSInventoryItem_Stack_GetFlags(unsigned short ausFlags) const;
 };
 
-// The flags that are also set in a_mask.
-unsigned short FlagHolder_1401aa4d0::BGSInventoryItem_Stack_GetFlags(unsigned short a_mask) const
+// The flags that are also set in ausFlags.
+unsigned short FlagHolder_1401aa4d0::BGSInventoryItem_Stack_GetFlags(unsigned short ausFlags) const
 {
-	return m_flags & a_mask;
+	return m_flags & ausFlags;
 }
 
 // @f4 0x1401aa4e0  shared/misc/BGSInventoryEquipSlots.h:53

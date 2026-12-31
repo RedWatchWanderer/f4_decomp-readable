@@ -1575,9 +1575,9 @@ typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseIn
 
 // src: PC_PDB_2019 0x1425b8590
 template <>
-bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& a1)
+bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& arg1)
 {
-    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(a1));
+    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(arg1));
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_BSBNetAccountManager
 
@@ -2311,9 +2311,9 @@ typedef bnet::CallbackBind<bnet::Callback<bool, bnet::HttpResponseInfo>, BSPlatf
 
 // src: PC_PDB_2019 0x1425b8c80
 template <>
-bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& a1)
+bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& arg1)
 {
-    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(a1));
+    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(arg1));
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bool_BSBNetAccountManager
 
@@ -3802,9 +3802,9 @@ typedef bnet::CallbackBind<bnet::Callback<bool, bnet::HttpResponseInfo>, BSPlatf
 
 // src: PC_PDB_2019 0x1425b9a80
 template <>
-Bind* bnet::_impl::Memory::New<Bind, const Bind&>(const Bind& a1)
+Bind* bnet::_impl::Memory::New<Bind, const Bind&>(const Bind& arg1)
 {
-    return new (bnet_impl_Memory_s_allocator(sizeof(Bind))) Bind(a1);
+    return new (bnet_impl_Memory_s_allocator(sizeof(Bind))) Bind(arg1);
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bool_BSBNetAccountManager
 
@@ -3880,17 +3880,17 @@ CallbackBind* CallbackBind::Clone() {
 uint32_t ArrayPartitionRecursive_BSPlatform(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSPlatform(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_BSPlatform(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_BSPlatform(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BSPlatform(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_BSPlatform(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BSPlatform(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_BSPlatform(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BSPlatform(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_BSPlatform(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -6275,11 +6275,11 @@ template <int N, int A, int B, class Alloc>
 class FixedString
 {
 public:
-    FixedString(const char* text) : m_length(0)
+    FixedString(const char* ptr) : m_length(0)
     {
         m_buffer[0] = 0;
         m_data.Clear();
-        Append(text);
+        Append(ptr);
     }
     void Append(const char* text);
 
@@ -6474,11 +6474,11 @@ template <int N, int A, int B, class Alloc>
 class FixedString
 {
 public:
-    FixedString(const char* text) : m_length(0)
+    FixedString(const char* ptr) : m_length(0)
     {
         m_buffer[0] = 0;
         m_data.Clear();
-        Append(text);
+        Append(ptr);
     }
     void Append(const char* text);
 
@@ -6539,12 +6539,12 @@ public:
 };
 
 template <class C, int N, int A, int B, class Alloc>
-FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
+FixedString<C, N, A, B, Alloc>::FixedString(const C *other)
 {
 	this->fourth = 0;
 	this->flag = 0;
 	this->clear();
-	bnet_impl_detail_FixedString_Append_char_32(this, ptr);
+	bnet_impl_detail_FixedString_Append_char_32(this, other);
 }
 
 template FixedString<char, 32, 1, 1, StdAllocator<char> >::FixedString(const char *);
@@ -6775,12 +6775,12 @@ public:
 };
 
 template <class C, int N, int A, int B, class Alloc>
-FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
+FixedString<C, N, A, B, Alloc>::FixedString(const C *other)
 {
 	this->fourth = 0;
 	this->flag = 0;
 	this->clear();
-	bnet_impl_detail_FixedString_Append_char_1024(this, ptr);
+	bnet_impl_detail_FixedString_Append_char_1024(this, other);
 }
 
 template FixedString<char, 1024, 1, 1, StdAllocator<char> >::FixedString(const char *);
@@ -10143,7 +10143,7 @@ public:
         return diff ? (diff - 1) : 31;
     }
 
-    void bnet_impl_detail_FixedString_Append_32_uint64(const char* src, size_t count);
+    void bnet_impl_detail_FixedString_Append_32_uint64(const char* pSrc, size_t count);
 
     char* heapStart;
     uint64_t unk08;
@@ -10152,8 +10152,8 @@ public:
     char inlineBuf[32];
 };
 
-void FixedString::bnet_impl_detail_FixedString_Append_32_uint64(const char* src, size_t count) {
-    if (src) {
+void FixedString::bnet_impl_detail_FixedString_Append_32_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             size_t newLength = length + count;
             bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
@@ -10164,7 +10164,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_32_uint64(const char* src,
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
-                memcpy(heapStart + length, src, count);
+                memcpy(heapStart + length, pSrc, count);
                 heapStart[newLength] = '\0';
                 length = newLength;
             } else {
@@ -10173,7 +10173,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_32_uint64(const char* src,
                 }
                 size_t avail = GetCapacity() - length;
                 size_t countToAppend = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, countToAppend);
+                memcpy(inlineBuf + length, pSrc, countToAppend);
                 length += countToAppend;
                 inlineBuf[length] = '\0';
             }
@@ -10238,9 +10238,9 @@ static inline void LogWarning(const char* message)
     }
 }
 
-void bnet_impl_detail_FixedString_Append_1024_uint64(FixedString* string, const char* source, size_t count)
+void bnet_impl_detail_FixedString_Append_1024_uint64(FixedString* string, const char* pSrc, size_t count)
 {
-    if (source) {
+    if (pSrc) {
         if (count != 0) {
             size_t newLength = string->length + count;
             bool isAlreadyDynamicBuffer = string->IsHeap();
@@ -10250,7 +10250,7 @@ void bnet_impl_detail_FixedString_Append_1024_uint64(FixedString* string, const 
                 }
                 size_t available = string->Capacity() - string->length;
                 size_t countToAppend = std::min(available, count);
-                memcpy(string->buffer + string->length, source, countToAppend);
+                memcpy(string->buffer + string->length, pSrc, countToAppend);
                 string->length += countToAppend;
                 string->buffer[string->length] = 0;
             } else {
@@ -10260,7 +10260,7 @@ void bnet_impl_detail_FixedString_Append_1024_uint64(FixedString* string, const 
                     memcpy(string->heapBegin, string->buffer, string->length + 1);
                     string->buffer[0] = 0;
                 }
-                memcpy(string->heapBegin + string->length, source, count);
+                memcpy(string->heapBegin + string->length, pSrc, count);
                 string->heapBegin[newLength] = 0;
                 string->length = newLength;
             }
@@ -10324,7 +10324,7 @@ public:
         return diff ? (diff - 1) : 95;
     }
 
-    void bnet_impl_detail_FixedString_Append_96_uint64(const char* src, size_t count);
+    void bnet_impl_detail_FixedString_Append_96_uint64(const char* pSrc, size_t count);
 
     char* heapStart;
     uint64_t unk08;
@@ -10333,8 +10333,8 @@ public:
     char inlineBuf[96];
 };
 
-void FixedString::bnet_impl_detail_FixedString_Append_96_uint64(const char* src, size_t count) {
-    if (src) {
+void FixedString::bnet_impl_detail_FixedString_Append_96_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             size_t newLength = length + count;
             bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
@@ -10345,7 +10345,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_96_uint64(const char* src,
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
-                memcpy(heapStart + length, src, count);
+                memcpy(heapStart + length, pSrc, count);
                 heapStart[newLength] = '\0';
                 length = newLength;
             } else {
@@ -10354,7 +10354,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_96_uint64(const char* src,
                 }
                 size_t avail = GetCapacity() - length;
                 size_t countToAppend = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, countToAppend);
+                memcpy(inlineBuf + length, pSrc, countToAppend);
                 length += countToAppend;
                 inlineBuf[length] = '\0';
             }

@@ -8402,11 +8402,11 @@ struct SaveStorage
 // Writes a string as a length prefix (2 bytes for wide text, 4 otherwise)
 // followed by its bytes. The caller has already reserved the space.
 // src: reasoned name (the byte-buffer half of the save storage string writer)
-void SaveStorageWriteString(SaveStorage* storage, const char* text, bool wide)
+void SaveStorageWriteString(SaveStorage* storage, const char* apValue, bool aUseShortLength)
 {
-    uint32_t length = text ? (uint32_t)strlen(text) : 0;
+    uint32_t length = apValue ? (uint32_t)strlen(apValue) : 0;
 
-    if (wide)
+    if (aUseShortLength)
     {
         *(uint16_t*)storage->m_pWrite = (uint16_t)length;
         storage->m_pWrite += 2;
@@ -8421,7 +8421,7 @@ void SaveStorageWriteString(SaveStorage* storage, const char* text, bool wide)
     {
         memcpy_s(storage->m_pWrite,
                  storage->m_uiCapacity - (size_t)(storage->m_pWrite - storage->m_pBase),
-                 text, length);
+                 apValue, length);
         storage->m_pWrite += length;
     }
 }

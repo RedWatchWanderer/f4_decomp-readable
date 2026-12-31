@@ -466,9 +466,9 @@ BSIMusicTrack* BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::BSTDerive
 #define BSIMusicTrack_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* product)
+void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 

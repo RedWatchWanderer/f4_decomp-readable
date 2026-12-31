@@ -240,17 +240,17 @@ struct Buffer {
     uint32_t size;
 };
 
-extern "C" void SandboxFurnitureInfo_SaveGame(uint32_t* value, Buffer* buffer)
+extern "C" void SandboxFurnitureInfo_SaveGame(uint32_t* value, Buffer* apSaveGameBuffer)
 {
-    uint32_t newSize = buffer->size + 4;
+    uint32_t newSize = apSaveGameBuffer->size + 4;
     uint32_t val = *value;
-    if (newSize > buffer->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
+    if (newSize > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t size = buffer->size;
-    uint8_t* data = buffer->data;
+    uint32_t size = apSaveGameBuffer->size;
+    uint8_t* data = apSaveGameBuffer->data;
     *reinterpret_cast<uint32_t*>(data + size) = val;
-    buffer->size = newSize;
+    apSaveGameBuffer->size = newSize;
 }
 
 // @f4 0x1406f3460  shared/ai/BGSProcedureSandbox.cpp:259
@@ -3447,9 +3447,9 @@ void BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>::ConstructDefaultItem
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

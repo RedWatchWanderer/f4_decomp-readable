@@ -465,9 +465,9 @@ AnimationSpeedInformationTypes_GraphSpeedInputResponse AnimationSpeedContour::Ge
 void AreDirectionsCloseEnough(float a_first, float a_second);
 
 // Callback: drops its first argument and hands the two floats on to AreDirectionsCloseEnough.
-void AnimationSpeedContour_AreDirectionsCloseEnoughToUseAsBin(void* a_unused, float a_first, float a_second)
+void AnimationSpeedContour_AreDirectionsCloseEnoughToUseAsBin(void* a_unused, float afDirection1C, float afDirection2C)
 {
-	AreDirectionsCloseEnough(a_first, a_second);
+	AreDirectionsCloseEnough(afDirection1C, afDirection2C);
 }
 
 // @f4 0x1416ebab0  bsanimation/AnimationSpeedInformation.cpp:305
@@ -1536,7 +1536,7 @@ struct Cls {
     uint8_t unk08[8];
 };
 
-extern "C" void SaveStringHelper_BSFixedString(Cls* self, void* arStringC)
+extern "C" void SaveStringHelper_BSFixedString(Cls* arStream, void* arStringC)
 {
     uint8_t flag;
     if (BSFixedString_QLength(arStringC)) {
@@ -1544,13 +1544,13 @@ extern "C" void SaveStringHelper_BSFixedString(Cls* self, void* arStringC)
     } else {
         flag = 0;
     }
-    void** vtbl = self->vtbl;
-    uint64_t r = reinterpret_cast<NiBinaryStream*>(self)->DoWrite(&flag, 1);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += r;
+    void** vtbl = arStream->vtbl;
+    uint64_t r = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(&flag, 1);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r;
     if (flag != 0) {
         void* p = BSFixedString_QString(arStringC);
-        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(self)->DoWrite(p, flag);
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += r2;
+        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(p, flag);
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r2;
     }
 }
 }   // namespace ns_SaveStringHelper_BSFixedString
@@ -2246,15 +2246,15 @@ struct CountedArray {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_AnimationSpeedContour(CountedArray* array, Counted** value) {
+uint32_t BSTArray_Add_AnimationSpeedContour(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xFFFFFFFF) {
         Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
-            *slot = *value;
-            if (*value) {
-                _InterlockedIncrement((&(*value)->refCount));
+            *slot = *aValue;
+            if (*aValue) {
+                _InterlockedIncrement((&(*aValue)->refCount));
             }
         }
     }
@@ -2484,12 +2484,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedContour(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedContour(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1416ee1c0  bscore/BSTScatterTable.h:211
@@ -2784,19 +2784,19 @@ struct BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusive
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* entries)
+BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

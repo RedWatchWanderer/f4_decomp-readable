@@ -246,17 +246,17 @@ void BSMergeInstancedTriShape_dtor(BSMergeInstancedTriShape* self)
 
 // @f4 0x141cd7fb0  bsmain/BSMergeInstancedTriShape.cpp:203
 struct Counter {
-    int32_t BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const;
+    int32_t BSMergeInstancedTriShape_GetStartIndex(uint32_t aLodLevel) const;
 
     uint8_t unk000[0x1a0];
     int32_t counts[32];
 };
 
 // Returns three times the sum of the first counts when bit 7 is set.
-int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const {
+int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t aLodLevel) const {
     int32_t startPrimitive = 0;
-    if ((flags & 0x80) > 0) {
-        uint32_t activeindex = flags & ~0x80u;
+    if ((aLodLevel & 0x80) > 0) {
+        uint32_t activeindex = aLodLevel & ~0x80u;
         for (uint32_t i = 0; i < activeindex; ++i) {
             startPrimitive += counts[i];
         }
@@ -309,27 +309,27 @@ struct Settings_141cd80d0 {
     uint64_t unk198;
 };
 
-void BSMergeInstancedTriShape_SetupVertexShaderConstants(Settings_141cd80d0* self, uint64_t mask, uint32_t value)
+void BSMergeInstancedTriShape_SetupVertexShaderConstants(Settings_141cd80d0* self, uint64_t aVertexDesc, uint32_t aIndexAlignment)
 {
     uint64_t zero = 0;
-    if (mask & 0x200800000000000ULL)
-        self->unk180 = (uint32_t)(mask >> 14) & 0x3c;
+    if (aVertexDesc & 0x200800000000000ULL)
+        self->unk180 = (uint32_t)(aVertexDesc >> 14) & 0x3c;
     else
         self->unk180 = (uint32_t)zero;
-    if (mask & 0x401000000000000ULL)
-        self->unk184 = (uint32_t)(mask >> 18) & 0x3c;
+    if (aVertexDesc & 0x401000000000000ULL)
+        self->unk184 = (uint32_t)(aVertexDesc >> 18) & 0x3c;
     else
         self->unk184 = (uint32_t)zero;
-    if (mask & 0x80200000000000ULL)
-        self->unk188 = (uint32_t)(mask >> 6) & 0x3c;
+    if (aVertexDesc & 0x80200000000000ULL)
+        self->unk188 = (uint32_t)(aVertexDesc >> 6) & 0x3c;
     else
         self->unk188 = (uint32_t)zero;
-    if (mask & 0x802000000000000ULL)
-        self->unk18c = (uint32_t)(mask >> 22) & 0x3c;
+    if (aVertexDesc & 0x802000000000000ULL)
+        self->unk18c = (uint32_t)(aVertexDesc >> 22) & 0x3c;
     else
         self->unk18c = (uint32_t)zero;
-    self->unk190 = (uint32_t)(mask << 2) & 0x3c;
-    self->unk194 = value;
+    self->unk190 = (uint32_t)(aVertexDesc << 2) & 0x3c;
+    self->unk194 = aIndexAlignment;
     self->unk198 = zero;
 }
 

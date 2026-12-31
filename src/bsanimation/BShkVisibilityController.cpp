@@ -412,9 +412,9 @@ template class BSTDerivedCreator<BShkVisibilityController, BShkNonTransformContr
 #define BShkNonTransformController_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformController* product)
+void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformController* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 

@@ -532,10 +532,10 @@ struct AutoDisableQueuedCellAttachDetach
 
 void GridCellArray_EnableQueuedCellAttachDetach(unsigned __int64, unsigned int);
 
-AutoDisableQueuedCellAttachDetach* GridCellArray_AutoDisableQueuedCellAttachDetach_ctor(AutoDisableQueuedCellAttachDetach* apThis, unsigned __int64 auiArg1)
+AutoDisableQueuedCellAttachDetach* GridCellArray_AutoDisableQueuedCellAttachDetach_ctor(AutoDisableQueuedCellAttachDetach* apThis, unsigned __int64 arGrid)
 {
-	apThis->rGrid = auiArg1;
-	GridCellArray_EnableQueuedCellAttachDetach(auiArg1, 0);
+	apThis->rGrid = arGrid;
+	GridCellArray_EnableQueuedCellAttachDetach(arGrid, 0);
 	return apThis;
 }
 

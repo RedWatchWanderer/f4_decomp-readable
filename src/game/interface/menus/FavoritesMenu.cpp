@@ -2855,10 +2855,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESBoundObject_FavoritesMenu: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESBoundObject_FavoritesMenu(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESBoundObject_FavoritesMenu(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -4040,11 +4040,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSComponent; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSComponent(Reader* reader, BGSComponent** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSComponent(Reader* reader, BGSComponent** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSComponent*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSComponent*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSComponent
@@ -4055,17 +4055,17 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject {
 struct BGSLoadGameBuffer
 {
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* formID); // reads a form ID
-    bool LoadFormID(BGSConstructibleObject** object);
+    bool LoadFormID(BGSConstructibleObject** arpForm);
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID); // looks a form up by ID
 
 // Reads a form ID and resolves it to a constructible object; returns whether the read succeeded.
-bool BGSLoadGameBuffer::LoadFormID(BGSConstructibleObject** object)
+bool BGSLoadGameBuffer::LoadFormID(BGSConstructibleObject** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(&iformID);
-    *object = dynamic_cast<BGSConstructibleObject*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSConstructibleObject*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject

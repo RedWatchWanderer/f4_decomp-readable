@@ -44,11 +44,11 @@ public:
 	virtual unsigned char V0(unsigned int, unsigned int);
 };
 
-unsigned char BSTArrayBase_InitialReserve(void*, Arg1* apArg1, unsigned int auiArg2, unsigned int auiArg3)
+unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize)
 {
-	if ((unsigned int)auiArg2)
+	if ((unsigned int)auiReserveSize)
 	{
-	return apArg1->V0((unsigned int)auiArg2, (unsigned int)auiArg3);
+	return arFunctor->V0((unsigned int)auiReserveSize, (unsigned int)auiElemSize);
 
 	}
 	return 1;

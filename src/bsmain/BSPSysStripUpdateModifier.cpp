@@ -121,16 +121,16 @@ struct Record {
     char unknown000[0x30];
     uint32_t value;
 
-    void BSPSysStripUpdateModifier_SaveBinary(File* file);
+    void BSPSysStripUpdateModifier_SaveBinary(File* kStream);
 };
 
 void NiPSysModifier_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSPSysStripUpdateModifier_SaveBinary(File* file)
+void Record::BSPSysStripUpdateModifier_SaveBinary(File* kStream)
 {
-    NiPSysModifier_SaveBinary(this, file);
-    Stream* s = file->stream;
+    NiPSysModifier_SaveBinary(this, kStream);
+    Stream* s = kStream->stream;
     s->position += s->Read(&value, 4);
 }
 

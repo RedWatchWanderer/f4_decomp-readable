@@ -841,10 +841,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSMessage_lambda_8117d819_helper_func_cdecl(Closable221* self)
+int BGSMessage_lambda_8117d819_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -856,14 +856,14 @@ class TESFile;
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
-bool TESForm_InitItemTT_BGSMenuIcon_TESForm_DefaultFormIDResolver_BGSMenuIcon(BGSMenuIcon** apSlot, unsigned int& aFormID, TESForm* apOwner)
+bool TESForm_InitItemTT_BGSMenuIcon_TESForm_DefaultFormIDResolver_BGSMenuIcon(BGSMenuIcon** apData, unsigned int& auiID, TESForm* apOwner)
 {
-    aFormID = *reinterpret_cast<unsigned int*>(apSlot);
-    if (aFormID && apOwner) {
-        TESForm::AddCompileIndex(aFormID, apOwner->GetFile(-1));
-        TESForm* pForm = TESForm_GetFormByNumericID(aFormID);
-        *apSlot = dynamic_cast<BGSMenuIcon*>(pForm);
-        return *apSlot ? true : false;
+    auiID = *reinterpret_cast<unsigned int*>(apData);
+    if (auiID && apOwner) {
+        TESForm::AddCompileIndex(auiID, apOwner->GetFile(-1));
+        TESForm* pForm = TESForm_GetFormByNumericID(auiID);
+        *apData = dynamic_cast<BGSMenuIcon*>(pForm);
+        return *apData ? true : false;
     }
     return true;
 }
@@ -1198,9 +1198,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -1213,7 +1213,7 @@ void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNo
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1221,10 +1221,10 @@ void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNo
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddTail
 

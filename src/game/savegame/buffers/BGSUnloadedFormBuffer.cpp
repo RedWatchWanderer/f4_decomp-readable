@@ -47,24 +47,24 @@ struct ChangeFlags {
     uint32_t v;
 };
 
-void BGSUnloadedFormBuffer_Save(FormBuffer* self, BGSSaveLoadFile* file, uint32_t formID, ChangeFlags changeFlags) {
+void BGSUnloadedFormBuffer_Save(FormBuffer* self, BGSSaveLoadFile* apFile, uint32_t aiFormID, ChangeFlags aiChangeFlags) {
     char* pbuffer = self->data;
     char* ptempBuffer = pbuffer + 2;
     ChangeFormHeader hdr;
-    hdr.id.SetNumericID(formID);
-    hdr.changeFlags = changeFlags.v;
+    hdr.id.SetNumericID(aiFormID);
+    hdr.changeFlags = aiChangeFlags.v;
     hdr.type = static_cast<uint8_t>(pbuffer[0]);
     hdr.version = static_cast<uint8_t>(pbuffer[1]);
-    file->Write(&hdr, sizeof(hdr));
+    apFile->Write(&hdr, sizeof(hdr));
     SIZE_TYPE esizeType = static_cast<SIZE_TYPE>(hdr.type >> 6);
     uint32_t uidataSize = 0;
     ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uidataSize, esizeType);
-    SaveGameSizeToFile(file, uidataSize, esizeType);
+    SaveGameSizeToFile(apFile, uidataSize, esizeType);
     uint32_t uiuncompressedSize = 0;
     ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, esizeType);
-    SaveGameSizeToFile(file, uiuncompressedSize, esizeType);
+    SaveGameSizeToFile(apFile, uiuncompressedSize, esizeType);
     if (uidataSize != 0) {
-        file->Write(ptempBuffer, uidataSize);
+        apFile->Write(ptempBuffer, uidataSize);
     }
 }
 
@@ -131,7 +131,7 @@ void BGSUnloadedFormBuffer::Load(Object* apFile)
 uint32_t LoadGameSizeFromBuffer_char_uint(const uint8_t* data, uint32_t* out, uint32_t width);
 void BGSSaveLoadUtilities_DecompressBuffer(const uint8_t* src, uint32_t rawSize, void* dest, uint32_t size, bool flag);
 
-uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* dest, uint32_t maxSize)
+uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* apBuffer, uint32_t auiSize)
 {
     const uint8_t* p = *cursor;
     uint32_t esizeType = *p >> 6;
@@ -141,14 +141,14 @@ uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* dest, uint
     uint32_t packedSize = 0;
     p += LoadGameSizeFromBuffer_char_uint(p, &packedSize, esizeType);
     uint32_t uicopySize = packedSize ? packedSize : rawSize;
-    if (maxSize < uicopySize)
-        uicopySize = maxSize;
+    if (auiSize < uicopySize)
+        uicopySize = auiSize;
     if (packedSize == 0)
     {
-        memcpy(dest, p, uicopySize);
+        memcpy(apBuffer, p, uicopySize);
         return uicopySize;
     }
-    BGSSaveLoadUtilities_DecompressBuffer(p, rawSize, dest, uicopySize, true);
+    BGSSaveLoadUtilities_DecompressBuffer(p, rawSize, apBuffer, uicopySize, true);
     return uicopySize;
 }
 

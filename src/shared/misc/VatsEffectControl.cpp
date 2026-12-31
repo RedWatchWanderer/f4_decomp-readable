@@ -375,10 +375,10 @@ extern float real_3f800000;
 void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, float c);
 void ImageSpaceEffectVatsTarget_ClearOverrideColor();
 
-void VatsEffectControl::Enable(bool enable, bool mode)
+void VatsEffectControl::Enable(bool abDebugMode, bool abDepthTestMask)
 {
     VatsEffectControl_bEffectEnabled = 1;
-    VatsEffectControl_bDepthTestMask = mode;
+    VatsEffectControl_bDepthTestMask = abDepthTestMask;
 
     if (VatsEffectControl_Targets_iSize > 0) {
         void* p = ImageSpaceManager_pInstance;
@@ -387,14 +387,14 @@ void VatsEffectControl::Enable(bool enable, bool mode)
         *(uint8_t*)((char*)r + 8) = 1;
     }
 
-    if (enable != VatsEffectControl_bDebugModeEnabled) {
-        if (enable) {
+    if (abDebugMode != VatsEffectControl_bDebugModeEnabled) {
+        if (abDebugMode) {
             float one = real_3f800000;
             ImageSpaceEffectVatsTarget_SetOverrideColor(one, one, one);
         } else {
             ImageSpaceEffectVatsTarget_ClearOverrideColor();
         }
-        VatsEffectControl_bDebugModeEnabled = enable;
+        VatsEffectControl_bDebugModeEnabled = abDebugMode;
     }
 }
 
@@ -1521,15 +1521,15 @@ struct Local10
 
 void BSVisit_TraverseScenegraphGeometries_lambda_a800e53e(unsigned __int64, void*);
 
-unsigned int GetMaxSegmentCount_NiAVObject(unsigned __int64 auiArg0)
+unsigned int GetMaxSegmentCount_NiAVObject(unsigned __int64 apObject)
 {
 	Local8 kLocal8;
 	Local10 kLocal10;
 	kLocal8.u0 = 0;
-	if (auiArg0)
+	if (apObject)
 	{
 	kLocal10.p0 = &kLocal8;
-	BSVisit_TraverseScenegraphGeometries_lambda_a800e53e(auiArg0, &kLocal10);
+	BSVisit_TraverseScenegraphGeometries_lambda_a800e53e(apObject, &kLocal10);
 	return kLocal8.u0;
 	}
 	return 0;
@@ -1646,7 +1646,7 @@ struct ResultHolder
 class Object;
 int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(Object* object, void* visitor);
 
-uint32_t GetMaxSubSegmentCount_NiAVObject(void* owner, uint32_t auiSegmentIndex)
+uint32_t GetMaxSubSegmentCount_NiAVObject(void* apObject, uint32_t auiSegmentIndex)
 {
     struct Request
     {
@@ -1655,12 +1655,12 @@ uint32_t GetMaxSubSegmentCount_NiAVObject(void* owner, uint32_t auiSegmentIndex)
     };
 
     uint32_t result = 0;
-    if (owner)
+    if (apObject)
     {
         Request request;
         request.unk00 = &auiSegmentIndex;
         request.unk08 = &result;
-        BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0((Object*)owner, &request);
+        BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0((Object*)apObject, &request);
         return result;
     }
     return 0;
@@ -3994,8 +3994,8 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
 
 // @f4 0x1401ec5c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

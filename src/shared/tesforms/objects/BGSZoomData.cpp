@@ -461,14 +461,14 @@ struct DataBlock
     uint32_t field14;
 };
 
-extern "C" DataBlock* BGSZoomData_Data_operator_assign(DataBlock* dest, DataBlock* src)
+extern "C" DataBlock* BGSZoomData_Data_operator_assign(DataBlock* dest, DataBlock* arCopy)
 {
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
+    dest->field00 = arCopy->field00;
+    dest->field04 = arCopy->field04;
+    dest->field08 = arCopy->field08;
+    dest->field0c = arCopy->field0c;
+    dest->field10 = arCopy->field10;
+    dest->field14 = arCopy->field14;
 
     return dest;
 }

@@ -436,9 +436,9 @@ float BSWindModifier::QStrength()
 // @f4 0x141cbbcd0  bsmain/BSWindModifier.h:54
 
 // src: reasoned - float accessor at offset 0x30
-void BSWindModifier::SetStrength(float value)
+void BSWindModifier::SetStrength(float afStrength)
 {
-    fStrength = value;
+    fStrength = afStrength;
 }
 
 // @f4 0x142af4770  bsmain/BSWindModifier.cpp:30

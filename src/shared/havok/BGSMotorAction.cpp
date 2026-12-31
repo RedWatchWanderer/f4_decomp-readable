@@ -1317,9 +1317,9 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 #define InitActionI_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy(void*, InitActionI* product)
+void BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy(void*, InitActionI* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
 
@@ -2022,13 +2022,13 @@ struct SimdVector
 {
     __m128 quad;
 
-    void SetSelect(const SimdVector& mask, const SimdVector& trueValue, const SimdVector& falseValue);
+    void SetSelect(const SimdVector& comp, const SimdVector& trueValue, const SimdVector& falseValue);
 };
 
 // src: reasoned name (bitwise select: mask ? trueValue : falseValue per lane)
-void SimdVector::SetSelect(const SimdVector& mask, const SimdVector& trueValue, const SimdVector& falseValue)
+void SimdVector::SetSelect(const SimdVector& comp, const SimdVector& trueValue, const SimdVector& falseValue)
 {
-    quad = _mm_or_ps(_mm_and_ps(trueValue.quad, mask.quad), _mm_andnot_ps(mask.quad, falseValue.quad));
+    quad = _mm_or_ps(_mm_and_ps(trueValue.quad, comp.quad), _mm_andnot_ps(comp.quad, falseValue.quad));
 }
 
 // @f4 0x14005b700  Havok/common/base/types/hkrefptr.inl:127

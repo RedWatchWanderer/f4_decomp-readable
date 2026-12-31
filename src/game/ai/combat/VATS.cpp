@@ -1544,9 +1544,9 @@ uint32_t RequestQueue::GetFrontRequestId()
 // @f4 0x140fe10c0  game/ai/combat/VATS.cpp:4514
 // VATS_SetForce1stPerson: set a byte on the sub-object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then byte store (Q4).
-void VATS_SetForce1stPerson(void* self, unsigned char v) {
+void VATS_SetForce1stPerson(void* self, unsigned char abForce1st) {
     void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
-    *(unsigned char*)((char*)inner + 0x6d) = v;
+    *(unsigned char*)((char*)inner + 0x6d) = abForce1st;
 }
 
 // @f4 0x140fe2070  game/ai/combat/VATS.cpp:1807
@@ -2082,9 +2082,9 @@ void VATS::UpdateFollowCameraLocation(Projectile* apProjectile) {
 // @f4 0x140fe39e0  game/ai/combat/VATS.cpp:1802
 // VATS_SetForceCameraPath: set qword at the object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then qword store (Q4).
-void VATS_SetForceCameraPath(void* self, long long v) {
+void VATS_SetForceCameraPath(void* self, long long apPath) {
     void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
-    *(long long*)inner = v;
+    *(long long*)inner = apPath;
 }
 
 // @f4 0x140fe3da0  game/ai/combat/VATS.cpp:2683
@@ -2853,12 +2853,12 @@ struct Component;
 void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* destination, uint32_t size, uint32_t elementSize);
 void VATS_SetMagicTimeSlowdown(Component* component, float value, float scale);
 
-void VATS_LoadGame(Component* component, LoadStream* stream)
+void VATS_LoadGame(Component* component, LoadStream* apLoadGameBuffer)
 {
     float scale = 1.0f;
     float value;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, sizeof(value), sizeof(value));
-    BGSLoadGameBuffer_LoadDataEndian(stream, &scale, sizeof(scale), sizeof(scale));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value, sizeof(value), sizeof(value));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &scale, sizeof(scale), sizeof(scale));
     VATS_SetMagicTimeSlowdown(component, value, scale);
 }
 
@@ -5153,15 +5153,15 @@ unsigned AddUnique(BSTObjectArena<T, Allocator, PageSize>& arena, const T& value
 // src: PC_PDB_2019 0x140fe9cf0
 template <>
 unsigned AddUnique<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>(
-    BSTObjectArena<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>& arena,
-    const BSPointerHandle<TESObjectREFR>& value)
+    BSTObjectArena<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>& arObjectArena,
+    const BSPointerHandle<TESObjectREFR>& arValue)
 {
     typedef BSPointerHandle<TESObjectREFR> Handle;
     const ArrayEqualFunctor<Handle, Handle> equal;
-    unsigned uielementIndex = Find(arena, value, equal);
+    unsigned uielementIndex = Find(arObjectArena, arValue, equal);
     if (uielementIndex == unsigned(-1)) {
-        uielementIndex = arena.size();
-        arena.Allocate(value);
+        uielementIndex = arObjectArena.size();
+        arObjectArena.Allocate(arValue);
     }
     return uielementIndex;
 }
@@ -6781,12 +6781,12 @@ uint32_t VATSCommandPtrArray::Add(const VATSCommandPtr& aValue)
 // @f4 0x140feba00  bscore/BSTObjectArena.h:176
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
-int BSTObjectArena_Add_VATS(void* apArg1, void* apArg2)
+int BSTObjectArena_Add_VATS(void* apArg1, void* arElem)
 {
-    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, apArg2);
+    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, arElem);
     if (result != 0)
     {
-        *(int*)result = *(int*)apArg2;
+        *(int*)result = *(int*)arElem;
     }
     int value = *(int*)((uint8_t*)apArg1 + 0x38);
     value--;
@@ -7257,16 +7257,16 @@ struct List
     Node* head;       // 0x10
 };
 
-void* VATSCameraContext_GetNextCamera(List* list, void* key)
+void* VATSCameraContext_GetNextCamera(List* list, void* apCamera)
 {
     Node* plist = list->head;
-    if (key)
+    if (apCamera)
     {
         while (plist)
         {
             Node* current = plist;
             plist = plist->next;
-            if (current->item == key)
+            if (current->item == apCamera)
                 break;
         }
     }

@@ -82,11 +82,11 @@ void BGSSaveLoadHistory_Clear(void)
 void BGSSaveLoadHistory_AddNoteVarArgs(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of BGSSaveLoadHistory_AddNoteVarArgs: it packs its arguments into a va_list and forwards them).
-void BGSSaveLoadHistory_AddNote(void* target, const char* format, ...)
+void BGSSaveLoadHistory_AddNote(void* target, const char* apNote, ...)
 {
     va_list args;
-    va_start(args, format);
-    BGSSaveLoadHistory_AddNoteVarArgs(target, format, args);
+    va_start(args, apNote);
+    BGSSaveLoadHistory_AddNoteVarArgs(target, apNote, args);
     va_end(args);
 }
 
@@ -473,13 +473,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* apArg2)
+int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* apThing)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
     return 1;
 }
 

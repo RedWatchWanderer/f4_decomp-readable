@@ -375,10 +375,10 @@ struct Pack {
 void BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(Object* object, Pack* pack);
 
 // Runs the worker with a cleared result slot.
-void TintScenegraph(Object* apRoot, Arg* arg)
+void TintScenegraph(Object* apRoot, Arg* arColor)
 {
     void* result = 0;
-    Pack pack = { &result, arg };
+    Pack pack = { &result, arColor };
     BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(apRoot, &pack);
 }
 }   // namespace ns_TintScenegraph
@@ -595,10 +595,10 @@ extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(void *owner, con
                           bool firstOption, bool secondOption);
 
 // src: reasoned optional index lookup with an invalid-index sentinel.
-int32_t FindOptionalKeyIndex(void *owner, const void *key, bool firstOption,
-                            bool secondOption) {
+int32_t FindOptionalKeyIndex(void *apRoot, const void *apObject, bool abIgnoreDecals,
+                            bool abIgnoreSkinnedDecals) {
   uint32_t index = 0;
-  if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(owner, key, &index, firstOption, secondOption))
+  if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(apRoot, apObject, &index, abIgnoreDecals, abIgnoreSkinnedDecals))
     return static_cast<int32_t>(index);
   return -1;
 }
@@ -726,19 +726,19 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 // @f4 0x1401cf1e0  shared/misc/GlobalFunc.cpp:953
 bool RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
-uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
+uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t apRoot, void* apObject, uint8_t abIgnoreDecals, uint8_t abRestrictToBlocks, uint8_t abIgnoreSkinnedDecals)
 {
     uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(object, context, &count, flags, value, input) ? count : -1;
+    return RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(apRoot, apObject, &count, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals) ? count : -1;
 }
 
 // @f4 0x1401cf220  shared/misc/GlobalFunc.cpp:1021
 bool RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
-uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
+uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t apRoot, void* apShaderProperty, uint8_t abIgnoreDecals, uint8_t abRestrictToBlocks, uint8_t abIgnoreSkinnedDecals)
 {
     uint32_t count = 0;
-    return RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(object, context, &count, flags, value, input) ? count : -1;
+    return RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(apRoot, apShaderProperty, &count, abIgnoreDecals, abRestrictToBlocks, abIgnoreSkinnedDecals) ? count : -1;
 }
 
 // @f4 0x1401cf260  shared/misc/GlobalFunc.cpp:1086
@@ -1970,18 +1970,18 @@ struct SelfVtbl
     void* (*m_pfn10)(Self* self);
 };
 
-int ResetParticleSystems(Self* self)
+int ResetParticleSystems(Self* apGeom)
 {
-    if (self == NULL)
+    if (apGeom == NULL)
         return 0;
-    void* p = self->m_pVtbl->m_pfn10(self);
+    void* p = apGeom->m_pVtbl->m_pfn10(apGeom);
     if (p == NULL)
         return 0;
     do
     {
         if (p == &NiParticleSystem_ms_RTTI)
         {
-            self->m_b19c = 1;
+            apGeom->m_b19c = 1;
             return 0;
         }
         p = *(void**)((char*)p + 8);
@@ -2570,11 +2570,11 @@ struct RefObject
     long m_refCount;
 };
 
-RefObject** NiPointer_NiAVObjectPalette_ctor(RefObject** slot, RefObject* object)
+RefObject** NiPointer_NiAVObjectPalette_ctor(RefObject** slot, RefObject* apObject)
 {
-    *slot = object;
-    if (object)
-        _InterlockedIncrement(&object->m_refCount);
+    *slot = apObject;
+    if (apObject)
+        _InterlockedIncrement(&apObject->m_refCount);
     return slot;
 }
 
@@ -3129,18 +3129,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -3574,9 +3574,9 @@ void* NiProperty_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1401d1bd0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:40
 // Returns the address of an element in a 16-byte-strided array rooted at base.
-char* NiFrustumPlanes_GetPlane(char* base, uint32_t index)
+char* NiFrustumPlanes_GetPlane(char* base, uint32_t ePlane)
 {
-    return base + (uint64_t)index * 16;
+    return base + (uint64_t)ePlane * 16;
 }
 
 // @f4 0x1401d1be0  gamebryo/corelibs/nimain/NiAlphaProperty.h:37
@@ -3769,22 +3769,22 @@ void BSSystemFile_Read(int32_t* out_val) {
 }
 
 // @f4 0x1401d1d20  gamebryo/corelibs/nimain/NiAlphaProperty.inl:29
-void NiAlphaProperty_SetAlphaBlending(void* alphaProperty, bool enabled)
+void NiAlphaProperty_SetAlphaBlending(void* alphaProperty, bool bAlpha)
 {
     char* property = static_cast<char*>(alphaProperty);
     uint16_t& flags = *reinterpret_cast<uint16_t*>(property + 0x28);
-    if (enabled)
+    if (bAlpha)
         flags |= 1;
     else
         flags &= ~1;
 }
 
 // @f4 0x1401d1d40  gamebryo/corelibs/nimain/NiAlphaProperty.inl:66
-extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t r8)
+extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t bAlpha)
 {
     uint16_t* target = (uint16_t*)((uint8_t*)rcx + 0x28);
 
-    if (r8 != 0)
+    if (bAlpha != 0)
     {
         *target |= 0x200;
     }
@@ -3811,16 +3811,16 @@ struct RefHolder1d1d60
     RefCountedObject* target;
 };
 
-void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject* incoming)
+void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject* apTex)
 {
     RefCountedObject* previous = holder->target;
 
-    if (previous != incoming)
+    if (previous != apTex)
     {
-        if (incoming != nullptr)
-            _InterlockedIncrement(&incoming->refCount);
+        if (apTex != nullptr)
+            _InterlockedIncrement(&apTex->refCount);
 
-        holder->target = incoming;
+        holder->target = apTex;
 
         if (previous != nullptr && _InterlockedDecrement(&previous->refCount) == 0)
             previous->unk08();
@@ -3828,12 +3828,12 @@ void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject
 }
 
 // @f4 0x1401d1d90  gamebryo/corelibs/nimain/niflags.h:43
-void NiTFlags_unsigned_short_NiProperty_SetBit(uint16_t* value, bool enable, uint16_t mask)
+void NiTFlags_unsigned_short_NiProperty_SetBit(uint16_t* value, bool abTF, uint16_t aMask)
 {
-    if (enable)
-        *value |= mask;
+    if (abTF)
+        *value |= aMask;
     else
-        *value &= ~mask;
+        *value &= ~aMask;
 }
 
 // @f4 0x1401d1db0  gamebryo/corelibs/nimain/NiAlphaProperty.h:41
@@ -3924,12 +3924,12 @@ struct NiAlphaProperty
 {
     uint8_t unknown000[0x28];
     uint16_t m_uFlags;
-    void SetTestMode(uint16_t bits);
+    void SetTestMode(uint16_t eTestFunc);
 };
 
-void NiAlphaProperty::SetTestMode(uint16_t bits)
+void NiAlphaProperty::SetTestMode(uint16_t eTestFunc)
 {
-    m_uFlags = (m_uFlags & 0xe3ff) | (bits << 0xa);
+    m_uFlags = (m_uFlags & 0xe3ff) | (eTestFunc << 0xa);
 }
 
 // @f4 0x1401d1f00  gamebryo/corelibs/nimain/NiAlphaProperty.inl:134

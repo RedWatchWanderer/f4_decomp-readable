@@ -2165,11 +2165,11 @@ struct EnabledChecker {
 bool CompareArrays_HUDExplosiveIndicatorData(void* subject, EnabledChecker* checker, CheckScratch* scratch);  // the check
 
 // src: reasoned name (one instance of a template). Whether the checker is enabled and the subject passes its check.
-bool BSTOptional_HUDExplosiveIndicatorDataArray_IsEqualValue(EnabledChecker* checker, void* subject)
+bool BSTOptional_HUDExplosiveIndicatorDataArray_IsEqualValue(EnabledChecker* checker, void* arValue)
 {
     if (checker->enabled) {
         CheckScratch scratch;
-        if (CompareArrays_HUDExplosiveIndicatorData(subject, checker, &scratch)) {
+        if (CompareArrays_HUDExplosiveIndicatorData(arValue, checker, &scratch)) {
             return true;
         }
     }

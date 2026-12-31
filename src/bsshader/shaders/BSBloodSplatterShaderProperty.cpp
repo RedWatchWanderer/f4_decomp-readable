@@ -279,7 +279,7 @@ struct Obj {
     void* m_value;
 };
 
-void BSBloodSplatterShaderProperty_SetAlphaSource(Obj* self, void* v) { self->m_value = v; }
+void BSBloodSplatterShaderProperty_SetAlphaSource(Obj* self, void* pfAlphaSource) { self->m_value = pfAlphaSource; }
 
 // @f4 0x142b4bca0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:22
 struct TypeRegistration;

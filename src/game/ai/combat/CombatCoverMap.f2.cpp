@@ -28,9 +28,9 @@ struct TargetStruct
     float max;
 };
 
-extern "C" bool CombatCoverSegment_CheckOffset(TargetStruct* self, float value)
+extern "C" bool CombatCoverSegment_CheckOffset(TargetStruct* self, float afOffset)
 {
-    if (value >= self->min && value <= self->max)
+    if (afOffset >= self->min && afOffset <= self->max)
     {
         return true;
     }
@@ -47,14 +47,14 @@ public:
     float fMin;              // 0x8
     float fMax;              // 0xC
 
-    bool Contains(float afStart, float afWidth);
+    bool Contains(float afOffset, float afWidth);
 };
 
-bool Range::Contains(float afStart, float afWidth)
+bool Range::Contains(float afOffset, float afWidth)
 {
     float fradius = afWidth * 0.5f - 0.0001f;
 
-    if (afStart - fradius < this->fMin || afStart + fradius > this->fMax)
+    if (afOffset - fradius < this->fMin || afOffset + fradius > this->fMax)
         return false;
 
     return true;

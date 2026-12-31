@@ -908,57 +908,57 @@ void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* ap
 // @f4 0x1428bc8d0  bsshader/shaders/BSUtilityShader.cpp:1327
 extern int BSsprintf_char_uint64(char* name, size_t capacity, const char* format, ...);
 
-void BSUtilityShader_GetTechniqueName(const void* shader, unsigned flags, char* name, unsigned capacity)
+void BSUtilityShader_GetTechniqueName(const void* shader, unsigned auiTechniqueID, char* apBuffer, unsigned auiBufferSize)
 {
-    BSsprintf_char_uint64(name, capacity, "BSUtility");
-    if (flags & (1u << 0))
-        strcat_s(name, capacity, "Vc");
-    if (flags & (1u << 1))
-        strcat_s(name, capacity, "T");
-    if (flags & (1u << 2))
-        strcat_s(name, capacity, "Sk");
-    if (flags & (1u << 3))
-        strcat_s(name, capacity, "N");
-    if (flags & (1u << 4))
-        strcat_s(name, capacity, "BT");
-    if (flags & (1u << 5))
-        strcat_s(name, capacity, "L");
-    if (flags & (1u << 7))
-        strcat_s(name, capacity, "At");
-    if ((flags & (1u << 9)) && !(flags & (1u << 12)))
-        strcat_s(name, capacity, "Norm");
-    if (flags & (1u << 10))
-        strcat_s(name, capacity, "NFall");
-    if (flags & (1u << 11))
-        strcat_s(name, capacity, "NClamp");
-    if ((flags & (1u << 12)) && !(flags & (1u << 9)))
-        strcat_s(name, capacity, "NClear");
-    if (flags & (1u << 13))
-        strcat_s(name, capacity, "Depth");
-    if (flags & (1u << 14))
-        strcat_s(name, capacity, "Sm");
-    if (flags & (1u << 15))
-        strcat_s(name, capacity, "Smclamp");
-    if (flags & (1u << 16))
-        strcat_s(name, capacity, "Smpb");
-    if (flags & (1u << 17))
-        strcat_s(name, capacity, "DbgCol");
-    if (flags & (1u << 22))
-        strcat_s(name, capacity, "Tint");
-    if (flags & (1u << 18))
-        strcat_s(name, capacity, "Pssm");
-    if (flags & (1u << 19))
-        strcat_s(name, capacity, "SilCol");
-    if (flags & (1u << 20))
-        strcat_s(name, capacity, "GryMsk");
-    if (flags & (1u << 25))
-        strcat_s(name, capacity, "BaseTex");
-    if (flags & (1u << 28))
-        strcat_s(name, capacity, "AdditionalAlphaMask");
-    if ((flags & (1u << 9)) && (flags & (1u << 12)))
-        strcat_s(name, capacity, "Stencil");
-    if (flags & (1u << 31))
-        strcat_s(name, capacity, "Tess");
+    BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSUtility");
+    if (auiTechniqueID & (1u << 0))
+        strcat_s(apBuffer, auiBufferSize, "Vc");
+    if (auiTechniqueID & (1u << 1))
+        strcat_s(apBuffer, auiBufferSize, "T");
+    if (auiTechniqueID & (1u << 2))
+        strcat_s(apBuffer, auiBufferSize, "Sk");
+    if (auiTechniqueID & (1u << 3))
+        strcat_s(apBuffer, auiBufferSize, "N");
+    if (auiTechniqueID & (1u << 4))
+        strcat_s(apBuffer, auiBufferSize, "BT");
+    if (auiTechniqueID & (1u << 5))
+        strcat_s(apBuffer, auiBufferSize, "L");
+    if (auiTechniqueID & (1u << 7))
+        strcat_s(apBuffer, auiBufferSize, "At");
+    if ((auiTechniqueID & (1u << 9)) && !(auiTechniqueID & (1u << 12)))
+        strcat_s(apBuffer, auiBufferSize, "Norm");
+    if (auiTechniqueID & (1u << 10))
+        strcat_s(apBuffer, auiBufferSize, "NFall");
+    if (auiTechniqueID & (1u << 11))
+        strcat_s(apBuffer, auiBufferSize, "NClamp");
+    if ((auiTechniqueID & (1u << 12)) && !(auiTechniqueID & (1u << 9)))
+        strcat_s(apBuffer, auiBufferSize, "NClear");
+    if (auiTechniqueID & (1u << 13))
+        strcat_s(apBuffer, auiBufferSize, "Depth");
+    if (auiTechniqueID & (1u << 14))
+        strcat_s(apBuffer, auiBufferSize, "Sm");
+    if (auiTechniqueID & (1u << 15))
+        strcat_s(apBuffer, auiBufferSize, "Smclamp");
+    if (auiTechniqueID & (1u << 16))
+        strcat_s(apBuffer, auiBufferSize, "Smpb");
+    if (auiTechniqueID & (1u << 17))
+        strcat_s(apBuffer, auiBufferSize, "DbgCol");
+    if (auiTechniqueID & (1u << 22))
+        strcat_s(apBuffer, auiBufferSize, "Tint");
+    if (auiTechniqueID & (1u << 18))
+        strcat_s(apBuffer, auiBufferSize, "Pssm");
+    if (auiTechniqueID & (1u << 19))
+        strcat_s(apBuffer, auiBufferSize, "SilCol");
+    if (auiTechniqueID & (1u << 20))
+        strcat_s(apBuffer, auiBufferSize, "GryMsk");
+    if (auiTechniqueID & (1u << 25))
+        strcat_s(apBuffer, auiBufferSize, "BaseTex");
+    if (auiTechniqueID & (1u << 28))
+        strcat_s(apBuffer, auiBufferSize, "AdditionalAlphaMask");
+    if ((auiTechniqueID & (1u << 9)) && (auiTechniqueID & (1u << 12)))
+        strcat_s(apBuffer, auiBufferSize, "Stencil");
+    if (auiTechniqueID & (1u << 31))
+        strcat_s(apBuffer, auiBufferSize, "Tess");
 }
 
 // @f4 0x1428bcba0  bsshader/shaders/BSUtilityShader.cpp:1315

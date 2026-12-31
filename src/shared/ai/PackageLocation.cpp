@@ -537,13 +537,13 @@ struct KindValue
     uint32_t unk14;
     uint32_t unk18;
 
-    void PackageLocation_SetLocObjectType(uint32_t value);
+    void PackageLocation_SetLocObjectType(uint32_t aeType);
 };
 
-void KindValue::PackageLocation_SetLocObjectType(uint32_t value)
+void KindValue::PackageLocation_SetLocObjectType(uint32_t aeType)
 {
     unk08 = 5;
-    unk18 = value;
+    unk18 = aeType;
 }
 
 // @f4 0x1407268e0  shared/ai/PackageLocation.cpp:1138
@@ -635,9 +635,9 @@ struct St {
 // src: no RTTI, string, or community name; the function sets a small
 // two-argument state tag and stores the second argument, so it stays a
 // placeholder (Q9).
-void PackageLocation_SetInterruptLoc(St* a, int b) {
+void PackageLocation_SetInterruptLoc(St* a, int aeLoc) {
   a->unk08 = 0xa;
-  a->unk18 = b;
+  a->unk18 = aeLoc;
 }
 
 // @f4 0x140726930  shared/ai/PackageLocation.cpp:1168
@@ -651,17 +651,17 @@ struct TaggedByteValue
     uint8_t  value;     // +0x18
 };
 
-void PackageLocation_SetPackageTargetUID(TaggedByteValue* record, uint8_t value)
+void PackageLocation_SetPackageTargetUID(TaggedByteValue* record, uint8_t auID)
 {
     record->type = 11;
-    record->value = value;
+    record->value = auID;
 }
 
 // @f4 0x140726940  shared/ai/PackageLocation.cpp:1058
 // Reasoned: a typed value (type at 0x08); stores the pointer only for type 6.
 struct PackageLocation_SetLocLinkedRefKeyword_Value
 {
-    void PackageLocation_SetLocLinkedRefKeyword(void* value);
+    void PackageLocation_SetLocLinkedRefKeyword(void* apKeyword);
 
     uint64_t unk00;
     uint8_t  type;   // 0x08
@@ -669,10 +669,10 @@ struct PackageLocation_SetLocLinkedRefKeyword_Value
     void*    object; // 0x18
 };
 
-void PackageLocation_SetLocLinkedRefKeyword_Value::PackageLocation_SetLocLinkedRefKeyword(void* value)
+void PackageLocation_SetLocLinkedRefKeyword_Value::PackageLocation_SetLocLinkedRefKeyword(void* apKeyword)
 {
     if (type == 6)
-        object = value;
+        object = apKeyword;
 }
 
 // @f4 0x140726960  shared/ai/PackageLocation.cpp:1179
@@ -2060,10 +2060,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int PackageLocation_lambda_00f37fc2_operator_call(void* self, Closable21e* target)
+int PackageLocation_lambda_00f37fc2_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2081,10 +2081,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int PackageLocation_lambda_00f37fc2_helper_func_cdecl(Closable221* self)
+int PackageLocation_lambda_00f37fc2_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

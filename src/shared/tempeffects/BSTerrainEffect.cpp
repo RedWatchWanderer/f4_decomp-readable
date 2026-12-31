@@ -1982,16 +1982,16 @@ void bhkWorld_RemoveObjects(void* target, bool flag, void* extra);
 // Reasoned: when the object at 0x08 is set, runs bhkWorld_RemoveObjects on the target (flag set).
 struct PhysicsWorldHandler_RemoveFromWorld_Owner
 {
-    void PhysicsWorldHandler_RemoveFromWorld(void* target);
+    void PhysicsWorldHandler_RemoveFromWorld(void* arObject);
 
     uint64_t unk00;
     void*    object; // 0x08
 };
 
-void PhysicsWorldHandler_RemoveFromWorld_Owner::PhysicsWorldHandler_RemoveFromWorld(void* target)
+void PhysicsWorldHandler_RemoveFromWorld_Owner::PhysicsWorldHandler_RemoveFromWorld(void* arObject)
 {
     if (object)
-        bhkWorld_RemoveObjects(target, true, NULL);
+        bhkWorld_RemoveObjects(arObject, true, NULL);
 }
 
 // @f4 0x14073d710  bscore/BSTArray.inl:451

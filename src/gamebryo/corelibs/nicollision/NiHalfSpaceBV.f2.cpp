@@ -23,12 +23,12 @@ struct NormalizedPlaneStorage
 };
 
 // src: reasoned name; normalizes a plane's normal and scales its distance by the same length.
-void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneComponents* input)
+void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneComponents* kPlane)
 {
-    float x = input->x;
-    float y = input->y;
-    float z = input->z;
-    float fConstant = input->distance;
+    float x = kPlane->x;
+    float y = kPlane->y;
+    float z = kPlane->z;
+    float fConstant = kPlane->distance;
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f) {
         float reciprocal = 1.0f / length;

@@ -5458,18 +5458,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5484,12 +5484,12 @@ struct Rec
     char key[1];
 };
 
-bool BSConnectPoint_ConnectPointName_operator_eq(const Rec* a, const Rec* b)
+bool BSConnectPoint_ConnectPointName_operator_eq(const Rec* a, const Rec* arSrc)
 {
     bool same = true;
-    if (a->key[0] && b->key[0])
-        same = _stricmp(a->key, b->key) == 0;
-    if (same && strcmp(a->name, b->name) == 0)
+    if (a->key[0] && arSrc->key[0])
+        same = _stricmp(a->key, arSrc->key) == 0;
+    if (same && strcmp(a->name, arSrc->name) == 0)
         return true;
     return false;
 }
@@ -5880,13 +5880,13 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(TargetStruct* self, uint64_t base, uint32_t mask)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiAVObject_BSConnectPoint(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = self->unk04;
     val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & mask);
+    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
     result <<= 5;
-    result += base;
+    result += apTable;
 
     return result;
 }
@@ -5919,9 +5919,9 @@ const BSTScatterTableEntry* BSTScatterTableKernel::HashToEntry( // src: PDB 1.10
 
 // @f4 0x141d6b800  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSFlattenedBoneRef(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x141d6b810  bshavok/BSConnectPoint.cpp:60
@@ -7708,10 +7708,10 @@ inline const char* GetName(const NamedObject* object) {
 }
 
 // True when either name is empty or both name the same thing, ignoring case.
-bool BSConnectPoint_ConnectPointName_SuffixEqual(const NamedObject* first, const NamedObject* second) {
+bool BSConnectPoint_ConnectPointName_SuffixEqual(const NamedObject* first, const NamedObject* arSrc) {
     const char* firstName = GetName(first);
     if (*firstName) {
-        const char* secondName = GetName(second);
+        const char* secondName = GetName(arSrc);
         if (*secondName) {
             return _stricmp(firstName, secondName) == 0;
         }

@@ -1128,9 +1128,9 @@ public:
 };
 
 // Stores value and notifies when it changes.
-ScaledObject* ScaledObject::PipboyPrimitiveValue_float_operator_assign(float newValue) {
-    if (newValue != value) {
-        value = newValue;
+ScaledObject* ScaledObject::PipboyPrimitiveValue_float_operator_assign(float aValue) {
+    if (aValue != value) {
+        value = aValue;
         OnChanged();
     }
     return this;

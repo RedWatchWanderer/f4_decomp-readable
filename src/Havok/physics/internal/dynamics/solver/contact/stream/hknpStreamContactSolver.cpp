@@ -21,12 +21,12 @@
 // @f4 0x1416b2a20  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:313
 extern int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
 
-void *hknpStreamContactJacobianUtil_getJacModHdr(void *object) {
-  const char *bytes = static_cast<const char *>(object);
+void *hknpStreamContactJacobianUtil_getJacModHdr(void *jh) {
+  const char *bytes = static_cast<const char *>(jh);
   uint8_t third = bytes[3];
   uint8_t second = bytes[2];
   int offset = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[third] + ((second + 2) << 5);
-  return static_cast<char *>(object) + offset;
+  return static_cast<char *>(jh) + offset;
 }
 
 // @f4 0x1416b2a50  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:346
@@ -97,9 +97,9 @@ hknpStreamContactSolverTypes::JacModMfoldData* hknpStreamContactJacobianUtil::ge
 
 // @f4 0x1416b2b50  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:373
 // src: reasoned; the address of the +0xc part of 32-byte record i + 2. Name unknown.
-void* hknpStreamContactJacobianUtil_getPointEffMass(char* object, int index)
+void* hknpStreamContactJacobianUtil_getPointEffMass(char* jh, int point)
 {
-    return object + 0xc + ((index + 2) << 5);
+    return jh + 0xc + ((point + 2) << 5);
 }
 
 // @f4 0x1416b2b70  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:383
@@ -111,9 +111,9 @@ int hknpStreamContactJacobianUtil_getPointEffMassStride()
 
 // @f4 0x1416b2b80  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:390
 // src: reasoned; the address of the +0x1c part of 32-byte record i + 2. Name unknown.
-void* hknpStreamContactJacobianUtil_getPointRhs(char* object, int index)
+void* hknpStreamContactJacobianUtil_getPointRhs(char* jh, int point)
 {
-    return object + 0x1c + ((index + 2) << 5);
+    return jh + 0x1c + ((point + 2) << 5);
 }
 
 // @f4 0x1416b2ba0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:400
@@ -145,20 +145,20 @@ struct Object2
 };
 
 
-void hknpStreamContactJacobianUtil::scaleFriction(hknpStreamContactJacobian* apArg1, float apArg2, float apArg3)
+void hknpStreamContactJacobianUtil::scaleFriction(hknpStreamContactJacobian* jh, float effMassFactor, float rhsFactor)
 {
-    if (3 <= apArg1->m_frictionType)
+    if (3 <= jh->m_frictionType)
     {
-        Object2* jf = (Object2*)((uint8_t*)apArg1 + ((__int64)((apArg1->m_numPoints + 2) << 5)));
-        float value4 = jf->m4c * apArg2;
-        jf->m1c = apArg2 * jf->m1c;
+        Object2* jf = (Object2*)((uint8_t*)jh + ((__int64)((jh->m_numPoints + 2) << 5)));
+        float value4 = jf->m4c * effMassFactor;
+        jf->m1c = effMassFactor * jf->m1c;
         jf->m4c = value4;
-        (&jf->m6c)[0] = (apArg2 * jf->m6c);
+        (&jf->m6c)[0] = (effMassFactor * jf->m6c);
         {
-            float value6 = apArg3 * (&jf->m3c)[0];
-            jf->mc = jf->mc * apArg3;
+            float value6 = rhsFactor * (&jf->m3c)[0];
+            jf->mc = jf->mc * rhsFactor;
             (&jf->m3c)[0] = value6;
-            jf->m7c = apArg3 * (&jf->m7c)[0];
+            jf->m7c = rhsFactor * (&jf->m7c)[0];
         }
     }
 }
@@ -191,11 +191,11 @@ struct State {
 };
 
 // src: reasoned; stores the value, clears bit 3 and sets the marker byte to 0xff. Name unknown.
-void hknpStreamContactJacobianUtil_setMaxImpulse(State* state, float value)
+void hknpStreamContactJacobianUtil_setMaxImpulse(State* jh, float impulse)
 {
-    state->dirty = 0;
-    state->value = value;
-    state->marker = 0xff;
+    jh->dirty = 0;
+    jh->value = impulse;
+    jh->marker = 0xff;
 }
 
 // @f4 0x1416b2c40  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:436
@@ -617,11 +617,11 @@ void hknpStreamContactJacobianUtil::setSurfaceVelocity(const hknpSolverInfo& si,
 
 // @f4 0x1416b3140  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:575
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt1Mask4(uint8_t* fields, bool enabled) {
-    if (enabled) {
-        fields[1] |= 0x4;
+void SetByteBitAt1Mask4(uint8_t* jac, bool enable) {
+    if (enable) {
+        jac[1] |= 0x4;
     } else {
-        fields[1] &= ~0x4;
+        jac[1] &= ~0x4;
     }
 }
 
@@ -6957,21 +6957,21 @@ struct Node
 
 typedef void (*Callback)(Node* node, void* arg);
 
-Node* hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange(Callback callback, Node* node, void* arg)
+Node* hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange(Callback impl, Node* jacRange_, void* writer)
 {
-    uint8_t solverId = node->key;
+    uint8_t solverId = jacRange_->key;
 
-    while (node != 0)
+    while (jacRange_ != 0)
     {
-        if (callback != 0)
-            callback(node, arg);
+        if (impl != 0)
+            impl(jacRange_, writer);
 
-        node = node->next;
-        if (node == 0 || node->key != solverId)
+        jacRange_ = jacRange_->next;
+        if (jacRange_ == 0 || jacRange_->key != solverId)
             break;
     }
 
-    return node;
+    return jacRange_;
 }
 
 // @f4 0x1416c9110  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1171
@@ -10504,22 +10504,22 @@ namespace StreamContactSolver
 
     // src: PC_PDB_2019 0x1416cd480
     template <>
-    void solveContactNormalsConverge<1, 0, 0, 1, 1>(hknpCsUint8Reader& reader, const hknpStreamContactJacobian* header, VelocityAccumulator& accum, ImpulseClipper& clipper, SolveStateHdr* state, ConvergeState& converge, Stats& stats)
+    void solveContactNormalsConverge<1, 0, 0, 1, 1>(hknpCsUint8Reader& reader, const hknpStreamContactJacobian* jh, VelocityAccumulator& accum, ImpulseClipper& clipper, SolveStateHdr* state, ConvergeState& converge, Stats& stats)
     {
         hkSimdFloat32& running = accum.m_iterSumImpulses; // Q14: Bind the running impulse total before the convergence loop.
         converge.reset();
         int z = 0;
         do
         {
-            const JacAngular* aj = reinterpret_cast<const JacAngular*>(header + 1);
-            for (int pi = 0; pi < header->m_numPoints; ++pi, ++aj)
+            const JacAngular* aj = reinterpret_cast<const JacAngular*>(jh + 1);
+            for (int pi = 0; pi < jh->m_numPoints; ++pi, ++aj)
             {
                 hkVector4f angSum;
                 angSum.setMul(aj->m_angular[1], accum.m_angVelB);
                 angSum.addMul(accum.m_angVelA, aj->m_angular[0]);
                 hkVector4f lin;
                 lin.setSub(accum.m_linVelA, accum.m_linVelB);
-                lin.mul(header->m_normal);
+                lin.mul(jh->m_normal);
                 angSum.add(lin);
                 hkSimdFloat32 dv = aj->getRhs() - angSum.horizontalAdd<3>();
                 converge.update(dv);
@@ -10555,8 +10555,8 @@ namespace StreamContactSolver
                     impA.setMul(accum.m_invMassA, imp);
                     hkVector4f impB;
                     impB.setMul(accum.m_invMassB, imp);
-                    accum.m_linVelA.addMul(impA.getComponent<3>(), header->m_normal);
-                    accum.m_linVelB.subMul(impB.getComponent<3>(), header->m_normal);
+                    accum.m_linVelA.addMul(impA.getComponent<3>(), jh->m_normal);
+                    accum.m_linVelB.subMul(impB.getComponent<3>(), jh->m_normal);
                     accum.m_angVelA.addMul(impA, aj->m_angular[0]);
                     accum.m_angVelB.addMul(aj->m_angular[1], impB);
                     running = imp + running;
@@ -12746,8 +12746,8 @@ struct __declspec(align(16)) hknpContactSolverEvent : hknpBinaryBodyEvent
 
 // src: PC_PDB_2019 0x1416d15c0
 hknpContactSolverEvent::hknpContactSolverEvent(
-    hknpEventType::Enum type, int size, hknpBodyId bodyA, hknpBodyId bodyB)
-    : hknpBinaryBodyEvent(type, size, bodyA, bodyB),
+    hknpEventType::Enum subType, int sizeInBytes, hknpBodyId idA, hknpBodyId idB)
+    : hknpBinaryBodyEvent(subType, sizeInBytes, idA, idB),
       m_contactJacobian(nullptr),
       m_manifoldIndex(0),
       m_jacobianType(JACOBIAN_TYPE_INVALID)
@@ -13237,12 +13237,12 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStreamBase_Reader_access(
 }   // namespace ns_hkBlockStreamBase_Reader_access
 
 // @f4 0x1416d1840  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.h:319
-void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int count, int maximum)
+void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int sizeBytes, int numPoints)
 {
-    *object += count;
-    if (object[1] > maximum)
-        maximum = object[1];
-    object[1] = maximum;
+    *object += sizeBytes;
+    if (object[1] > numPoints)
+        numPoints = object[1];
+    object[1] = numPoints;
 }
 
 // @f4 0x1416d1850  Havok/common/base/math/vector/hkSimdFloat32.inl:90
@@ -13422,19 +13422,19 @@ void StreamContactSolver::allocateTemps(hknpCsContactJacRange* jacRange, hknpCsU
 // @f4 0x1416d1ae0  Havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h:41
 extern void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
 
-void StreamContactSolver_WriterHelperContig_begin(void* apArg1, int apArg2, void*& apArg3)
+void StreamContactSolver_WriterHelperContig_begin(void* writer, int fullSizeBytes, void*& address)
 {
-    int size = ((fields::hknpCsContactJacWriter *)apArg1)->m_currentByteLocation;
-    int offset = size + apArg2;
+    int size = ((fields::hknpCsContactJacWriter *)writer)->m_currentByteLocation;
+    int offset = size + fullSizeBytes;
     if (offset <= 0xfe0)
     {
-        void* block = *(void* *)&((fields::hknpCsContactJacWriter *)apArg1)->m_currentBlock;
+        void* block = *(void* *)&((fields::hknpCsContactJacWriter *)writer)->m_currentBlock;
         block = (uint8_t*)block + 0x20 + size;
-        apArg3 = block;
+        address = block;
     }
     else
     {
-        apArg3 = hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
+        address = hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
     }
 }
 
@@ -14441,15 +14441,15 @@ namespace StreamContactSolver {
 struct Stats;
 // src: PC_PDB_2019 0x1416d6360
 void skipContact(hknpCsUint8Reader &reader,
-                 const hknpStreamContactJacobian *jac, Stats &) {
-  const bool pathContig = !(jac->flags & 2);
+                 const hknpStreamContactJacobian *header, Stats &) {
+  const bool pathContig = !(header->flags & 2);
   hknpStreamContactJacobian hdr_;
   if (!pathContig) {
-    hdr_.copyFrom(*jac);
+    hdr_.copyFrom(*header);
     reader.advanceAndAccessNext(sizeof(hdr_));
   }
-  const hknpStreamContactJacobian *jh = pathContig ? jac : &hdr_;
-  for (int i = 0; i < jac->numContactPoints; ++i)
+  const hknpStreamContactJacobian *jh = pathContig ? header : &hdr_;
+  for (int i = 0; i < header->numContactPoints; ++i)
     if (!pathContig)
       reader.advanceAndAccessNext(32);
   if (jh->frictionType && !pathContig)

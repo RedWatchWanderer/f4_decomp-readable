@@ -10,11 +10,11 @@
 void BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(void* object, void** item);
 
 // src: reasoned; BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils with the address of a copy of the item, when there is one. Name unknown.
-void BSNiNodeUtils_ReparentSkinInstances(void* object, void* item)
+void BSNiNodeUtils_ReparentSkinInstances(void* apRoot, void* apNewParent)
 {
-    if (item) {
-        void* functor = item;
-        BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(object, &functor);
+    if (apNewParent) {
+        void* functor = apNewParent;
+        BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(apRoot, &functor);
     }
 }
 
@@ -100,10 +100,10 @@ struct GeometryValueVisitor {
 };
 
 // src: reasoned name (scene-graph visit callback: copies the visitor's value into each geometry's target, keeps going)
-int GeometryValueVisitor_Visit(GeometryValueVisitor* visitor, VisitedObject* object)
+int GeometryValueVisitor_Visit(GeometryValueVisitor* visitor, VisitedObject* apAVObject)
 {
-    if (object) {
-        VisitedGeometry* pgeom = object->AsGeometry();
+    if (apAVObject) {
+        VisitedGeometry* pgeom = apAVObject->AsGeometry();
         if (pgeom && pgeom->target)
             pgeom->target->value = visitor->value;
     }

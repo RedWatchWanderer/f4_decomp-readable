@@ -126,9 +126,9 @@ extern char BSSegmentDataStorage_TagS;
 void* NiObjectNET_GetExtraData(void* object, void* table);
 
 // src: reasoned; true when NiObjectNET_GetExtraData finds the object in the global table. Name unknown.
-bool BSSegmentDataStorage_HasExtra(void* object)
+bool BSSegmentDataStorage_HasExtra(void* apObject)
 {
-    return NiObjectNET_GetExtraData(object, &BSSegmentDataStorage_TagS) != 0;
+    return NiObjectNET_GetExtraData(apObject, &BSSegmentDataStorage_TagS) != 0;
 }
 
 // @f4 0x142af57f0  bsmain/BSSegmentDataStorage.cpp:25

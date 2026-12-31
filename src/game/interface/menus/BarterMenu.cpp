@@ -2192,9 +2192,9 @@ BSContainer::ForEachResult Lambda::BarterMenu_lambda_14de808a_operator_call(void
 
 // @f4 0x140afd7b0  game/interface/menus/BarterMenu.cpp:703
 // Filter for ExtraDataList::CompareList: false for the extra data types 0x20, 0x24 and 0x49, true for all others.
-bool ContainerExcludeOriginalRefQualifier(const BSExtraData* extraData)
+bool ContainerExcludeOriginalRefQualifier(const BSExtraData* apExtraData)
 {
-    switch (extraData->cEtype)
+    switch (apExtraData->cEtype)
     {
     case 0x20:
     case 0x24:
@@ -7787,14 +7787,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_InventoryInterface(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_InventoryInterface(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 
 // @f4 0x140b03a80  bscore/BSTScatterTable.h:171
@@ -7907,10 +7907,10 @@ void Value::Invoke(void* name, void* presult, void* pargs, void* nargs)
 
 // @f4 0x140b03d40  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize2(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize2(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, dest, source, count, 0x2);
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x2);
 }
 
 // @f4 0x140b03d80  bscore/BSTScatterTable.h:148
@@ -8297,10 +8297,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_InventoryInterface(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_InventoryInterface(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_InventoryInterface

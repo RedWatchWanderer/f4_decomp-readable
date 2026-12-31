@@ -5383,10 +5383,10 @@ struct BGSBaseAlias {
 };
 
 // Closes the object when it exists; always reports success.
-int TESRace_lambda_3c743d7c_helper_func_cdecl(BGSBaseAlias* self)
+int TESRace_lambda_3c743d7c_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -7913,14 +7913,14 @@ class TESFile;
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
-bool TESForm_InitItemTT_BGSMovementType(BGSMovementType** apSlot, unsigned int& aFormID, TESForm* apOwner)
+bool TESForm_InitItemTT_BGSMovementType(BGSMovementType** apData, unsigned int& auiID, TESForm* apOwner)
 {
-    aFormID = *reinterpret_cast<unsigned int*>(apSlot);
-    if (aFormID && apOwner) {
-        TESForm::AddCompileIndex(aFormID, apOwner->GetFile(-1));
-        TESForm* pForm = TESForm_GetFormByNumericID(aFormID);
-        *apSlot = dynamic_cast<BGSMovementType*>(pForm);
-        return *apSlot ? true : false;
+    auiID = *reinterpret_cast<unsigned int*>(apData);
+    if (auiID && apOwner) {
+        TESForm::AddCompileIndex(auiID, apOwner->GetFile(-1));
+        TESForm* pForm = TESForm_GetFormByNumericID(auiID);
+        *apData = dynamic_cast<BGSMovementType*>(pForm);
+        return *apData ? true : false;
     }
     return true;
 }
@@ -10519,13 +10519,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*, void*);
 
-int BSContainer_HashMapDeleter_operator_call_BONE_MODIFIER_MIN_MAX(void* apArg1, void* apArg2, void* apArg3)
+int BSContainer_HashMapDeleter_operator_call_BONE_MODIFIER_MIN_MAX(void* apArg1, void* apArg2, void* apItem)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3);
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apItem);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg3, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
     return 1;
 }
 
@@ -13408,11 +13408,11 @@ struct BGSAttackData
     unsigned int unk20;
     unsigned int unk24;
     unsigned int Data_uiFlags;
-    bool QFlag(unsigned int mask) const;
+    bool QFlag(unsigned int aeFlag) const;
 };
-bool BGSAttackData::QFlag(unsigned int mask) const
+bool BGSAttackData::QFlag(unsigned int aeFlag) const
 {
-    return (Data_uiFlags & mask) != 0;
+    return (Data_uiFlags & aeFlag) != 0;
 }
 
 // @f4 0x14060fc90  shared/tesforms/character/BGSMovementType.h:65

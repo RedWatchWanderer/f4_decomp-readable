@@ -567,11 +567,11 @@ int BSFlattenedBoneTree::GetBoneIndex(BSFixedString const& arBoneName) const {
 extern "C" int BSFlattenedBoneTree_GetBoneIndex(void* self);
 extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* self, uint32_t index, void* out);
 
-extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString(void* self, void* out, void* out2)
+extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString(void* self, void* arBoneName, void* arDefer)
 {
     int iboneIndex = BSFlattenedBoneTree_GetBoneIndex(self);
     if (iboneIndex >= 0) {
-        return BSFlattenedBoneTree_GetOrCreateBoneNode_int(self, static_cast<uint32_t>(iboneIndex), out2);
+        return BSFlattenedBoneTree_GetOrCreateBoneNode_int(self, static_cast<uint32_t>(iboneIndex), arDefer);
     }
     return nullptr;
 }
@@ -647,10 +647,10 @@ void NiNode_UpdateDownwardPass(void*, void*, int);
 void BSFlattenedBoneTree_UpdateBoneArray(void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
 
-void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* apArg2, int apArg3)
+void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* arUpdateData, int auFlags)
 {
-    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, apArg2, apArg3);
-    NiNode_UpdateDownwardPass(apArg1, apArg2, apArg3);
+    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, arUpdateData, auFlags);
+    NiNode_UpdateDownwardPass(apArg1, arUpdateData, auFlags);
     BSFlattenedBoneTree_UpdateBoneArray(apArg1);
 }
 
@@ -678,10 +678,10 @@ void NiNode_UpdateRigidDownwardPass(void*, void*, int);
 void BSFlattenedBoneTree_UpdateBoneArray(void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
 
-void BSFlattenedBoneTree_UpdateRigidDownwardPass(void* apArg1, void* apArg2, int apArg3)
+void BSFlattenedBoneTree_UpdateRigidDownwardPass(void* apArg1, void* arUpdateData, int auFlags)
 {
-    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, apArg2, apArg3);
-    NiNode_UpdateRigidDownwardPass(apArg1, apArg2, apArg3);
+    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, arUpdateData, auFlags);
+    NiNode_UpdateRigidDownwardPass(apArg1, arUpdateData, auFlags);
     BSFlattenedBoneTree_UpdateBoneArray(apArg1);
 }
 
@@ -689,10 +689,10 @@ void BSFlattenedBoneTree_UpdateRigidDownwardPass(void* apArg1, void* apArg2, int
 void NiNode_UpdateTransformAndBounds(void*, void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*);
 
-void BSFlattenedBoneTree_UpdateTransformAndBounds(void* apArg1, void* apArg2)
+void BSFlattenedBoneTree_UpdateTransformAndBounds(void* apArg1, void* arData)
 {
-    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, apArg2);
-    NiNode_UpdateTransformAndBounds(apArg1, apArg2);
+    BSFlattenedBoneTree_AttachDeferredNodes(apArg1, arData);
+    NiNode_UpdateTransformAndBounds(apArg1, arData);
 }
 
 // @f4 0x141ba1e40  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:599
@@ -1676,16 +1676,16 @@ struct TraversalVisitor;
 int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
-    if (node) {
-        result = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, node);
+    if (apAVObject) {
+        result = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
@@ -1704,16 +1704,16 @@ struct TraversalVisitor;
 int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
-    if (node) {
-        result = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, node);
+    if (apAVObject) {
+        result = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
@@ -2275,10 +2275,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSFixedString_int(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BSFixedString_int(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int

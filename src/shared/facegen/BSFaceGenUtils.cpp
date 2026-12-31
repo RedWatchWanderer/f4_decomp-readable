@@ -1368,9 +1368,9 @@ class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(void* owner, void* value);
 
-void BSFaceGenUtils_UpdateBodyTintColorsOnScene(NiAVObject* apScene, void* value)
+void BSFaceGenUtils_UpdateBodyTintColorsOnScene(NiAVObject* apScene, void* arTintColor)
 {
-    void* processUpdateBodyTint = value;
+    void* processUpdateBodyTint = arTintColor;
     BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(apScene, &processUpdateBodyTint);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateBodyTintColorsOnScene
@@ -6796,17 +6796,17 @@ void BSTScatterTableBase_ForEachImpl_lambda_47265ef1(Table* table, void* aFuncto
 uint32_t ArrayPartitionRecursive_BSFaceGenUtils(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSFaceGenUtils(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_BSFaceGenUtils(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_BSFaceGenUtils(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BSFaceGenUtils(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_BSFaceGenUtils(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BSFaceGenUtils(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_BSFaceGenUtils(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BSFaceGenUtils(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_BSFaceGenUtils(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -7869,18 +7869,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -4123,9 +4123,9 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSFaceGenDB(UnkSlotList* lis
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSFaceGenDB {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSFaceGenDB(void* apThis, void* aeOldPriority, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSFaceGenDB(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(apThis, &iValue);
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSFaceGenDB
@@ -4197,13 +4197,13 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,
 struct NiGeometryDataIteratorNiPoint3 {
     const NiPoint3* m_pvCurrentPosition;
 
-    void NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* out) const;
+    void NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* kValue) const;
 };
 
 // Copies the held point out.
-void NiGeometryDataIteratorNiPoint3::NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* out) const
+void NiGeometryDataIteratorNiPoint3::NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* kValue) const
 {
-    *out = *m_pvCurrentPosition;
+    *kValue = *m_pvCurrentPosition;
 }
 
 // @f4 0x14067e0c0  gamebryo/corelibs/nimain/nigeometrydataiterators.h:359
@@ -4220,16 +4220,16 @@ struct Context
     uint64_t array_ptr;
 };
 
-extern "C" void NiGeometryDataIteratorNiPoint3_Get_int64(Context* self, uint64_t index, TargetData* out)
+extern "C" void NiGeometryDataIteratorNiPoint3_Get_int64(Context* self, uint64_t iIndex, TargetData* kValue)
 {
     uint64_t* array = (uint64_t*)self->array_ptr;
-    uint64_t pcPosition = self->base + (index * self->array_ptr);
+    uint64_t pcPosition = self->base + (iIndex * self->array_ptr);
 
     uint32_t* pfStoredVal = (uint32_t*)pcPosition;
 
-    out->val00 = pfStoredVal[0];
-    out->val04 = pfStoredVal[1];
-    out->val08 = pfStoredVal[2];
+    kValue->val00 = pfStoredVal[0];
+    kValue->val04 = pfStoredVal[1];
+    kValue->val08 = pfStoredVal[2];
 }
 
 // @f4 0x14067e0f0  shared/facegen/BSFaceGenModel.h:144
@@ -4319,10 +4319,10 @@ void* TESRace::TESRace_GetWrinkleMapPath(int aSex)
 }   // namespace ns_TESRace_GetWrinkleMapPath
 
 // @f4 0x14067e180  gamebryo/corelibs/nimain/BSGeometry.h:231
-bool BSGeometry_HasVertexAttribute(uint64_t auiVertexDesc, uint32_t param_edx)
+bool BSGeometry_HasVertexAttribute(uint64_t auiVertexDesc, uint32_t aiAttrib)
 {
     uint64_t mask = 0x40100000000000ULL;
-    uint64_t shifted_mask = mask << param_edx;
+    uint64_t shifted_mask = mask << aiAttrib;
 
     return (auiVertexDesc & shifted_mask) != 0;
 }

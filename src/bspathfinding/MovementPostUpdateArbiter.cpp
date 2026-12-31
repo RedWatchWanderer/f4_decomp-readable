@@ -702,10 +702,10 @@ void MovementPostUpdateArbiter::GetPredictedLocation(NiPoint3 &arRetLocation) co
 
 // @f4 0x142539c30  bspathfinding/MovementPostUpdateArbiter.cpp:263
 // src: REASONED copies three fields and sets the accompanying marker.
-void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* source) {
-    *reinterpret_cast<uint32_t*>(fields + 112) = source[0];
-    *reinterpret_cast<uint32_t*>(fields + 116) = source[1];
-    *reinterpret_cast<uint32_t*>(fields + 120) = source[2];
+void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* arRequestedDeltaC) {
+    *reinterpret_cast<uint32_t*>(fields + 112) = arRequestedDeltaC[0];
+    *reinterpret_cast<uint32_t*>(fields + 116) = arRequestedDeltaC[1];
+    *reinterpret_cast<uint32_t*>(fields + 120) = arRequestedDeltaC[2];
     fields[124] = 1;
 }
 

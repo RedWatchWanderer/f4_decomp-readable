@@ -71,9 +71,9 @@ void HoursPassed_RegisterSink(Object* apSink)
 extern void* HoursPassed_QEventSource();
 extern void BSTEventSource_HoursPassed_Event_UnregisterSink(void* manager, void* object);
 // src: reasoned name; forwards an object to a lazily initialized singleton manager.
-void DispatchObjectToSingletonManager(void* object)
+void DispatchObjectToSingletonManager(void* apSink)
 {
-    BSTEventSource_HoursPassed_Event_UnregisterSink(HoursPassed_QEventSource(), object);
+    BSTEventSource_HoursPassed_Event_UnregisterSink(HoursPassed_QEventSource(), apSink);
 }
 
 // @f4 0x1412b1380  game/interface/menus/SleepWaitMenu.cpp:259
@@ -199,9 +199,9 @@ struct Record
 };
 
 // src: reasoned - copies a byte into the record and returns zero.
-int CopyRecordByte(Record* record, const unsigned char* value)
+int CopyRecordByte(Record* record, const unsigned char* arEvent)
 {
-    record->value = *value;
+    record->value = *arEvent;
     return 0;
 }
 

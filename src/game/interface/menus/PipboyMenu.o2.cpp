@@ -691,19 +691,19 @@ struct UshortCharEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UshortCharEntry* GetNewEntry(UshortCharEntry* entries);
+    UshortCharEntry* GetNewEntry(UshortCharEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UshortCharEntry* UshortCharEntryKernel::GetNewEntry(UshortCharEntry* entries)
+UshortCharEntry* UshortCharEntryKernel::GetNewEntry(UshortCharEntry* apTable)
 {
     UshortCharEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

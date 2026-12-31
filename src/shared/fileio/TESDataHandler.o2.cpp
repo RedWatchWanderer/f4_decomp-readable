@@ -558,7 +558,7 @@ struct LocalS {
 };
 
 // Returns true when any of the given mask bits is set in the flags word.
-bool TESActorBaseData_GetFlagBit(LocalS* self, int mask) { return (self->flags & mask) != 0; }
+bool TESActorBaseData_GetFlagBit(LocalS* self, int aiFlag) { return (self->flags & aiFlag) != 0; }
 
 // @f4 0x140128c20  shared/fileio/TESFile.h:198
 namespace ns_TESFile_GetFormCount {
@@ -1185,25 +1185,25 @@ Entry18* BSTScatterTableKernel_HashToEntry_TESDataHandler_2(char* apThis, Entry1
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_2
 
 // @f4 0x140129270  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x140129290  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_4(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_4(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
@@ -1295,16 +1295,16 @@ HashBucket* BSTScatterTableKernel_HashToEntry_TESDataHandler_8(HashTableHeader* 
 
 // @f4 0x140129350  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_TESForm_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140129360  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_bool_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_bool_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140129370  bscore/BSTScatterTable.h:213
@@ -3775,10 +3775,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_Stream(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_Stream(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_Stream(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_Stream(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Stream
@@ -4743,15 +4743,15 @@ extern void* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
 void BSLensFlareRenderData_ClearTextures(void*);
 void BSLensFlareRenderData_LoadTextures(void*);
 
-void BSImagespaceShaderLensFlare_SetSolarLensFlareDO(void* object)
+void BSImagespaceShaderLensFlare_SetSolarLensFlareDO(void* apSolarLensFlare_DO)
 {
-    if (object != BSImagespaceShaderLensFlare_pSolarLensFlare_DO) {
+    if (apSolarLensFlare_DO != BSImagespaceShaderLensFlare_pSolarLensFlare_DO) {
         if (BSImagespaceShaderLensFlare_pSolarLensFlare_DO != 0) {
             BSLensFlareRenderData_ClearTextures(BSImagespaceShaderLensFlare_pSolarLensFlare_DO);
         }
-        BSImagespaceShaderLensFlare_pSolarLensFlare_DO = object;
-        if (object != 0) {
-            BSLensFlareRenderData_LoadTextures(object);
+        BSImagespaceShaderLensFlare_pSolarLensFlare_DO = apSolarLensFlare_DO;
+        if (apSolarLensFlare_DO != 0) {
+            BSLensFlareRenderData_LoadTextures(apSolarLensFlare_DO);
         }
     }
 }

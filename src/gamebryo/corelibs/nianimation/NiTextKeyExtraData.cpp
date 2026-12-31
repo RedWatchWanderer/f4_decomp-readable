@@ -322,10 +322,10 @@ struct Record
 };
 
 // src: reasoned - assigns the record's 32-bit value and pointer.
-void SetRecordValueAndPointer(Record* record, void* object, unsigned int value)
+void SetRecordValueAndPointer(Record* record, void* pKeys, unsigned int uiNumKeys)
 {
-    record->value = value;
-    record->object = object;
+    record->value = uiNumKeys;
+    record->object = pKeys;
 }
 
 // @f4 0x141c46ff0  gamebryo/corelibs/nianimation/NiTextKey.inl:21
@@ -334,9 +334,9 @@ struct Self {
 };
 
 // src: reasoned - float field setter at offset 0
-void NiTextKey_SetTime(Self* self, float value)
+void NiTextKey_SetTime(Self* self, float fTime)
 {
-    self->value = value;
+    self->value = fTime;
 }
 
 // @f4 0x142af1d10  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:20

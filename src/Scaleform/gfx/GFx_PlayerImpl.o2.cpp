@@ -441,9 +441,9 @@ void Color::SetColor(unsigned char r, unsigned char g, unsigned char b, unsigned
 
 // @f4 0x142109170  Scaleform/render/Render_Color.h:205
 // Stores a value through the given pointer.
-void Scaleform_Render_Color_SetColor_ulong(int *target, int value)
+void Scaleform_Render_Color_SetColor_ulong(int *target, int raw)
 {
-    *target = value;
+    *target = raw;
 }
 
 // @f4 0x142109180  Scaleform/gfx/GFx_PlayerImpl.h:682

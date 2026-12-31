@@ -2888,9 +2888,9 @@ unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_float(unsign
 // @f4 0x140195960  bsmain/bstiostream.h:186
 void BSIOStreamTraits_Write(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uchar(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uchar(unsigned __int64 auiArg0, unsigned __int64 arVal)
 {
-	BSIOStreamTraits_Write(auiArg0 + 8, auiArg1, 1);
+	BSIOStreamTraits_Write(auiArg0 + 8, arVal, 1);
 	return auiArg0;
 }
 
@@ -3557,20 +3557,20 @@ extern void (__stdcall *imp_Sleep)(uint32_t ms);
 struct SpinRWLock {
     VolInt lock;
 
-    void LockRead(uint32_t& spins);
+    void LockRead(uint32_t& arSleeper);
 };
 
 // Acquires a shared reader lock with spin-and-sleep backoff while an exclusive writer holds bit 31.
 // src: reasoned name
-void SpinRWLock::LockRead(uint32_t& spins) {
+void SpinRWLock::LockRead(uint32_t& arSleeper) {
     int32_t oldCount = lock.v & 0x7FFFFFFF;
     VolInt expected(oldCount);
     VolInt desired(oldCount + 1);
     long prev = _InterlockedCompareExchange(&lock.v, desired.v, expected.v);
     while (prev != oldCount) {
         if (prev < 0) {
-            if (spins < 10000) {
-                ++spins;
+            if (arSleeper < 10000) {
+                ++arSleeper;
                 imp_Sleep(0);
             } else {
                 imp_Sleep(1);
@@ -3767,7 +3767,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 48); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 48); }
 
 // @f4 0x140196530  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_GrassType {
@@ -4104,12 +4104,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NiObject_BSTScatterTableDefaultKVStorage(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiObject_BSTScatterTableDefaultKVStorage(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x140196a20  bscore/BSTScatterTable.h:1666
@@ -4332,10 +4332,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_BSInstanceTriShape(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_BSInstanceTriShape(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -5159,10 +5159,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_GrassType(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_GrassType(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_GrassType(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_GrassType
@@ -5802,9 +5802,9 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetEmitColor(const NiPoi
 }   // namespace ns_BSLightingShaderProperty_SetEmitColor
 
 // @f4 0x1401989d0  bsshader/shaders/BSLightingShaderProperty.h:520
-void BSLightingShaderProperty_SetEmitColorScale(void* self, float value)
+void BSLightingShaderProperty_SetEmitColorScale(void* self, float afScale)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xc8) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xc8) = afScale;
 }
 
 // @f4 0x1401989e0  bsshader/BSShaderProperty.h:368
@@ -5818,8 +5818,8 @@ struct UnkObject {
     void* unk30;
 };
 
-void BSShaderProperty_SetFlags(UnkObject* self, void* value) {
-    self->unk30 = value;
+void BSShaderProperty_SetFlags(UnkObject* self, void* auiFlags) {
+    self->unk30 = auiFlags;
 }
 
 // @f4 0x1401989f0  bsresource/bsresourcestreamer.h:50
@@ -5830,9 +5830,9 @@ void BSResource_StreamerTraits_StreamRequest_SetKey(uint64_t self, uint64_t aStr
 }
 
 // @f4 0x140198a20  bsmain/BSMultiStreamInstanceTriShape.h:115
-void BSMultiStreamInstanceTriShape_SetMaxFar(void* self, float value)
+void BSMultiStreamInstanceTriShape_SetMaxFar(void* self, float afFar)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = afFar;
 }
 
 // @f4 0x140198a30  gamebryo/corelibs/nimain/NiMatrix3.inl:168
@@ -5914,9 +5914,9 @@ void BSTScatterTableEntry_SetValue_GrassType(Object* obj, void** aValue)
 }   // namespace ns_BSTScatterTableEntry_SetValue_GrassType
 
 // @f4 0x140198a90  bsshader/shaders/BSGrassShaderProperty.h:58
-void BSGrassShaderProperty_SetWavePeriod(void* self, float value)
+void BSGrassShaderProperty_SetWavePeriod(void* self, float afWavePeriod)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf4) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf4) = afWavePeriod;
 }
 
 // @f4 0x140198aa0  bsmain/BSMultiStreamInstanceTriShape.h:145

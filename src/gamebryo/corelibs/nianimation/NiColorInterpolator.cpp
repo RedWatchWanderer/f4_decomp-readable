@@ -706,18 +706,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -801,14 +801,14 @@ struct RefHolder_141c1f760 {
     RefObject_141c1f760* object;
 };
 
-void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141c1f760* incoming)
+void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141c1f760* pkColorData)
 {
     RefObject_141c1f760* previous = holder->object;
-    if (previous != incoming) {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+    if (previous != pkColorData) {
+        if (pkColorData != 0)
+            _InterlockedIncrement(&pkColorData->refCount);
 
-        holder->object = incoming;
+        holder->object = pkColorData;
 
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
             void* vtable = previous->vtable;
@@ -820,7 +820,7 @@ void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141
 // @f4 0x141c1f790  gamebryo/corelibs/nianimation/NiColorInterpolator.h:76
 extern "C" bool NiInterpolator_Update(void* self, float time, void* target, float& value);
 // src: PC_PDB_2019 0x141c1f790
-bool NiColorInterpolator_Update(void* self, float time, void* target, float& value) { return NiInterpolator_Update(self, time, target, value); }
+bool NiColorInterpolator_Update(void* self, float fTime, void* pkInterpTarget, float& kValue) { return NiInterpolator_Update(self, fTime, pkInterpTarget, kValue); }
 
 // @f4 0x141c1f7a0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:75
 void NiInterpolator_Update_NiPoint3();

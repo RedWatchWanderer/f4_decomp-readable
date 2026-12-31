@@ -2073,13 +2073,13 @@ bool ShadowSceneNode::IsShadowLightActive(NiLight* apLight)
 struct ShadowSceneNode_FindAndCullLight_Owner
 {
     void ShadowSceneNode_FindAndCullLightRecurse(void* object);
-    void ShadowSceneNode_FindAndCullLight(void* object);
+    void ShadowSceneNode_FindAndCullLight(void* apNode);
 };
 
-void ShadowSceneNode_FindAndCullLight_Owner::ShadowSceneNode_FindAndCullLight(void* object)
+void ShadowSceneNode_FindAndCullLight_Owner::ShadowSceneNode_FindAndCullLight(void* apNode)
 {
-    if (object)
-        ShadowSceneNode_FindAndCullLightRecurse(object);
+    if (apNode)
+        ShadowSceneNode_FindAndCullLightRecurse(apNode);
 }
 
 // @f4 0x142811e00  bsshader/ShadowSceneNode.cpp:2777
@@ -2198,10 +2198,10 @@ extern float BSShaderManager_St_fTimerValues_4;
 void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(void* context, void* value);
 
 // Runs ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape on the inner object's value and resets the scale from the global at 0x146721ba8.
-void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* context, BSMultiBoundNode* object)
+void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* context, BSMultiBoundNode* apMultibound)
 {
-    ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(context, object->spMultiBound->spShape);
-    object->fLastAccumTime = BSShaderManager_St_fTimerValues_4;
+    ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(context, apMultibound->spMultiBound->spShape);
+    apMultibound->fLastAccumTime = BSShaderManager_St_fTimerValues_4;
 }
 
 // @f4 0x142812a50  bsshader/ShadowSceneNode.cpp:3402
@@ -3247,15 +3247,15 @@ uint8_t BSDynamicObjectQueryManager_QEnabled();
 uint8_t BSDynamicObjectQueryManager_QActive();
 void BSDynamicObjectQueryManager_AddFadeNodeToLight(void*, void*);
 
-void AddFadeNodeHelper_1(void* object, void* object2)
+void AddFadeNodeHelper_1(void* apLight, void* apFadeNode)
 {
     if (BSDynamicObjectQueryManager_QEnabled() != 0) {
         if (BSDynamicObjectQueryManager_QActive() != 0) {
-            BSDynamicObjectQueryManager_AddFadeNodeToLight(object, object2);
+            BSDynamicObjectQueryManager_AddFadeNodeToLight(apLight, apFadeNode);
             return;
         }
     }
-    BSLight_AddFadeNodeLocked(object, object2);
+    BSLight_AddFadeNodeLocked(apLight, apFadeNode);
 }
 
 // @f4 0x142814570  bsshader/ShadowSceneNode.cpp:2227
@@ -4130,8 +4130,8 @@ void BSDeferredDecal_BSDFDecal_operator_delete(void* ptr)
 
 // @f4 0x142816d60  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

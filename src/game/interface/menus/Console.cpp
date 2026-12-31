@@ -200,9 +200,9 @@ void Console_SetTargetREFR(const uint32_t* commandId)
 class TESQuest;
 extern void* Console_pScopeQuest;
 
-void Console::SetScopeQuest(TESQuest* rcx)
+void Console::SetScopeQuest(TESQuest* apQuest)
 {
-    Console_pScopeQuest = rcx;
+    Console_pScopeQuest = apQuest;
 }
 
 
@@ -2544,17 +2544,17 @@ void QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator(CountedList* 
 uint32_t ArrayPartitionRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_lambda_56de112c(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_56de112c(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_lambda_56de112c(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_56de112c(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_lambda_56de112c(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_lambda_56de112c(arArray, arFunctor, found + 1, last);
             }
         }
     }

@@ -79,13 +79,13 @@ struct Object
     uint16_t count;
 };
 
-void* BGSPackageDataList_GetByUID(Object* object, uint8_t key)
+void* BGSPackageDataList_GetByUID(Object* object, uint8_t aiUid)
 {
     void* presult = nullptr;
     uint16_t count = object->count;
     for (uint32_t i = 0; i < count; ++i)
     {
-        if (object->keys[i] == key)
+        if (object->keys[i] == aiUid)
         {
             presult = object->values[i];
             i = count;
@@ -107,7 +107,7 @@ struct PackageDataList
     uint16_t count;
 };
 
-void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
+void BGSPackageDataList_Remove(PackageDataList* list, PackageData* apData)
 {
     const uint32_t count = list->count;
     uint32_t i = 0;
@@ -116,7 +116,7 @@ void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
         PackageData** entries = list->entries;
         do
         {
-            if (entries[i] == entry)
+            if (entries[i] == apData)
                 goto removeEntry;
         } while (++i < count);
         return;
@@ -127,7 +127,7 @@ void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
             list->entries[j - 1] = list->entries[j];
             list->entryFlags[j - 1] = list->entryFlags[j];
         }
-        delete entry;
+        delete apData;
         --list->count;
     }
 }
@@ -178,14 +178,14 @@ struct List {
     uint8_t* uids;
     uint16_t count;
 };
-bool BGSPackageDataList_SetByUID(List* self, uint8_t uid, Data* value)
+bool BGSPackageDataList_SetByUID(List* self, uint8_t aiUid, Data* apValue)
 {
     bool bfound = false;
     for (unsigned int i = 0; i < self->count; ++i) {
-        if (self->uids[i] == uid) {
+        if (self->uids[i] == aiUid) {
             if (self->items[i])
                 self->items[i]->Destroy(1);
-            self->items[i] = value;
+            self->items[i] = apValue;
             bfound = true;
             i = self->count;
         }

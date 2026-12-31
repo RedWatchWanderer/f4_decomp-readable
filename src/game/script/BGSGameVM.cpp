@@ -11864,9 +11864,9 @@ namespace
     };
 
     // src: PC_PDB_2019 0x14137f800
-    BSContainer::ForEachResult SaveUserLogFunctor::operator()(const BSFixedString& arName, const BSScript::ErrorLogger* apLogger)
+    BSContainer::ForEachResult SaveUserLogFunctor::operator()(const BSFixedString& asLogName, const BSScript::ErrorLogger* apLogger)
     {
-        bSuccess = bSuccess && pStorage->WriteString(arName.QString());
+        bSuccess = bSuccess && pStorage->WriteString(asLogName.QString());
         return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }
 }

@@ -2250,16 +2250,16 @@ int ModelLoader::ModelLoader_GetDelayedQueuedReferenceCount()
 // @f4 0x1400e4f60  shared/fileio/ModelLoader.cpp:2324
 int FileFinder_BuildFileList(const char* path, const char* name, int flag, int zero);
 
-int ModelLoader_BuildNIFFileList(void* unused, const char* name)
+int ModelLoader_BuildNIFFileList(void* unused, const char* apBaseFilename)
 {
     char psearchName[260];
     strcpy_s(psearchName, "Data\\Meshes\\");
-    strcat_s(psearchName, name);
+    strcat_s(psearchName, apBaseFilename);
     char* pslash = strrchr(psearchName, '\\');
     if (!pslash)
         return 0;
     strcpy_s(pslash, psearchName + sizeof(psearchName) - pslash, "\\*.NIF");
-    return FileFinder_BuildFileList(psearchName, name, 1, 0);
+    return FileFinder_BuildFileList(psearchName, apBaseFilename, 1, 0);
 }
 
 // @f4 0x1400e51a0  shared/fileio/ModelLoader.cpp:2374
@@ -2355,9 +2355,9 @@ extern uint8_t QueuedTree_vftable_BSResource;
 }
 
 // src: QueuedTree vtable identifies the object initialized here.
-void* InitializeQueuedTree(void* self, const uint32_t* value)
+void* InitializeQueuedTree(void* self, const uint32_t* ahRef)
 {
-    uint32_t copy = *value;
+    uint32_t copy = *ahRef;
     QueuedReference_ctor(self, &copy);
     static_cast<const void**>(self)[0] = &QueuedTree_vftable_QueuedFile;
     static_cast<const void**>(self)[0x60 / sizeof(void*)] = &QueuedTree_vftable_BSResource;
@@ -11265,24 +11265,24 @@ EntryRange24 EntryTable24::GetRangeAtIndex() const { EntryRange24 r; if (data) {
 }   // namespace ns_BSTScatterTableBase_EndImpl_ModelLoader_2
 
 // @f4 0x1400ee5f0  bsresource/bsresourcestreamer.h:185
-unsigned int BSResource_Streamer_EntryToTableIndex_BGSCombinedCellGeometryDB(unsigned __int64 auiArg0)
+unsigned int BSResource_Streamer_EntryToTableIndex_BGSCombinedCellGeometryDB(unsigned __int64 apEntry)
 {
 
-	return (unsigned int)(auiArg0 >> 4) & 0x1fff;
+	return (unsigned int)(apEntry >> 4) & 0x1fff;
 }
 
 // @f4 0x1400ee600  bsresource/bsresourcestreamer.h:185
-unsigned int BSResource_Streamer_EntryToTableIndex_BSTSmartPointer(unsigned __int64 auiArg0)
+unsigned int BSResource_Streamer_EntryToTableIndex_BSTSmartPointer(unsigned __int64 apEntry)
 {
 
-	return (unsigned int)(auiArg0 >> 4) & 0x3ff;
+	return (unsigned int)(apEntry >> 4) & 0x3ff;
 }
 
 // @f4 0x1400ee610  bsresource/bsresourcestreamer.h:185
-unsigned int BSResource_Streamer_EntryToTableIndex_NiPointer(unsigned __int64 auiArg0)
+unsigned int BSResource_Streamer_EntryToTableIndex_NiPointer(unsigned __int64 apEntry)
 {
 
-	return (unsigned int)(auiArg0 >> 4) & 0x7ff;
+	return (unsigned int)(apEntry >> 4) & 0x7ff;
 }
 
 // @f4 0x1400ee620  shared/fileio/ModelLoader.cpp:272
@@ -12503,9 +12503,9 @@ struct OffsetObjectB
     void* unk30;
 };
 
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEnd(OffsetObjectB* self)
+void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEnd(OffsetObjectB* apPage)
 {
-    return &self->unk30;
+    return &apPage->unk30;
 }
 
 // @f4 0x1400eff30  bscore/BSTObjectArena.h:68
@@ -15082,10 +15082,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_QueuedReference(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_QueuedReference(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_QueuedReference
@@ -15679,19 +15679,19 @@ struct BSPrecisionTimer
 {
 	unsigned __int64 iStartTime;
 	unsigned __int64 iTargetTime;
-    void Reset(float afArg1);
+    void Reset(float afTargetTime);
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPrecisionTimer::Reset(float afArg1)
+void BSPrecisionTimer::Reset(float afTargetTime)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
 	iStartTime = v0;
-	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
-	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
+	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afTargetTime);
+	float v2 = BSPrecisionTimer_fFrequencyMS * afTargetTime;
 	iTargetTime = v1;
 }
 

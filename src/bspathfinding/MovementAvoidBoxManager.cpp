@@ -556,8 +556,8 @@ void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::DestructItems(
 
 // @f4 0x142531bd0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize50(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x50);
+void MoveHeapArrayItemsOfSize50(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x50);
 }
 
 // @f4 0x142531c30  bscore/BSTArray.inl:1040

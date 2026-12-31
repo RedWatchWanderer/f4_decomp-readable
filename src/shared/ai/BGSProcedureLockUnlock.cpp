@@ -2251,9 +2251,9 @@ void* BGSProcedureUnlock::BGSProcedureUnlock_scalar_deleting_dtor(unsigned int f
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureLock_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureLock_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -2265,9 +2265,9 @@ void BSTDerivedCreator_BGSProcedureLock_IProcedure_Destroy(void*, IProcedure* pr
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureUnlock_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureUnlock_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -2533,9 +2533,9 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_QTypeS
 // @f4 0x1406ea0f0  shared/ai/BGSProcessContext.h:105
 // Stores a byte into the object at offset 0x1c.
 // src: reasoned name from the stored field offset
-void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(unsigned char* object, unsigned char value)
+void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(unsigned char* object, unsigned char abRandomize)
 {
-    object[0x1c] = value;
+    object[0x1c] = abRandomize;
 }
 
 // @f4 0x142a5d420  bsmain/bspointerhandlemanager.h:615

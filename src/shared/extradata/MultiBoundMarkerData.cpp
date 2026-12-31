@@ -26,11 +26,11 @@ uint64_t MultiBoundMarkerData_ctor(uint64_t self)
 uint32_t TESFile_GetTESChunk(void*);
 void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
-bool MultiBoundMarkerData_Load(void* object, void* object2)
+bool MultiBoundMarkerData_Load(void* object, void* apFile)
 {
-    if (object2 != 0) {
-        if (TESFile_GetTESChunk(object2) == 0x4f424d58) {
-            TESFile_GetChunkData_uint(object2, object, 12);
+    if (apFile != 0) {
+        if (TESFile_GetTESChunk(apFile) == 0x4f424d58) {
+            TESFile_GetChunkData_uint(apFile, object, 12);
             return true;
         }
     }
@@ -45,12 +45,12 @@ struct Point {
 };
 
 // Copies the point when there is one.
-void MultiBoundMarkerData_Copy(Point* destination, const Point* source)
+void MultiBoundMarkerData_Copy(Point* destination, const Point* apCopy)
 {
-    if (source) {
-        destination->x = source->x;
-        destination->y = source->y;
-        destination->z = source->z;
+    if (apCopy) {
+        destination->x = apCopy->x;
+        destination->y = apCopy->y;
+        destination->z = apCopy->z;
     }
 }
 
@@ -164,12 +164,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSMultiBoundAABB_operator_new(uint64_t size)
+void* BSMultiBoundAABB_operator_new(uint64_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 
 // @f4 0x1400dfc70  gamebryo/corelibs/nimain/nismartpointer.h:155
@@ -188,18 +188,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundShape_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSMultiBoundShape_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -219,18 +219,18 @@ public:
 struct RefHolder140 {
     NiRefObject*& GetObject() { return *reinterpret_cast<NiRefObject**>(reinterpret_cast<uint8_t*>(this) + 0x140); }
 
-    void BSMultiBoundNode_SetMultiBound(NiRefObject* object);
+    void BSMultiBoundNode_SetMultiBound(NiRefObject* apMultiBound);
 };
 
 // Replaces the held object pointer, adjusting both reference counts.
-void RefHolder140::BSMultiBoundNode_SetMultiBound(NiRefObject* object)
+void RefHolder140::BSMultiBoundNode_SetMultiBound(NiRefObject* apMultiBound)
 {
     NiRefObject*& slot = GetObject();
     NiRefObject* old = slot;
-    if (old != object) {
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-        slot = object;
+    if (old != apMultiBound) {
+        if (apMultiBound)
+            _InterlockedIncrement(&apMultiBound->refCount);
+        slot = apMultiBound;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -250,14 +250,14 @@ struct Holder
     RefCounted* current;
 };
 
-void BSMultiBound_SetShape(Holder* holder, RefCounted* object)
+void BSMultiBound_SetShape(Holder* holder, RefCounted* apShape)
 {
     RefCounted* previous = holder->current;
-    if (previous != object)
+    if (previous != apShape)
     {
-        if (object != NULL)
-            _InterlockedIncrement(&object->refCount);
-        holder->current = object;
+        if (apShape != NULL)
+            _InterlockedIncrement(&apShape->refCount);
+        holder->current = apShape;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->refCount) == 0)

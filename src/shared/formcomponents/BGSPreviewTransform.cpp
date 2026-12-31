@@ -40,11 +40,11 @@ namespace ns_BGSPreviewTransform_Load {
 class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* a, uint32_t* out, uint32_t n);
 
-void BGSPreviewTransform_Load(char* self, TESFile* p)
+void BGSPreviewTransform_Load(char* self, TESFile* apFile)
 {
-    if (p) {
+    if (apFile) {
         uint32_t out = 0;
-        TESFile_GetChunkData_uint(p, &out, 4);
+        TESFile_GetChunkData_uint(apFile, &out, 4);
         *(uint64_t*)(self + 8) = out;
     }
 }

@@ -29,12 +29,12 @@ public:
     virtual void  Unk000();
     virtual float GetValue(); // 0x08
 
-    void ActorValueOwner_GetClampedActorValue(ActorValueOwner_GetClampedActorValue_Target* target);
+    void ActorValueOwner_GetClampedActorValue(ActorValueOwner_GetClampedActorValue_Target* arInfo);
 };
 
-void ActorValueOwner_GetClampedActorValue_Object::ActorValueOwner_GetClampedActorValue(ActorValueOwner_GetClampedActorValue_Target* target)
+void ActorValueOwner_GetClampedActorValue_Object::ActorValueOwner_GetClampedActorValue(ActorValueOwner_GetClampedActorValue_Target* arInfo)
 {
-    ActorValueInfo_ClampActorValue(target, GetValue());
+    ActorValueInfo_ClampActorValue(arInfo, GetValue());
 }
 
 // @f4 0x1406a1fb0  bsmain/BSQueuedResourceCollection.h:216

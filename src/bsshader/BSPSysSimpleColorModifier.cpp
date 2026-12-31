@@ -191,22 +191,22 @@ struct BSPSysSimpleColorModifier
     float color2EndPercent;   // 70
     float color2StartPercent; // 74
 
-    void SaveBinary(NiStream& stream);
+    void SaveBinary(NiStream& kStream);
 };
 
 // src: RTTI BSPSysSimpleColorModifier, virtual slot 30 (stream save)
-void BSPSysSimpleColorModifier::SaveBinary(NiStream& stream)
+void BSPSysSimpleColorModifier::SaveBinary(NiStream& kStream)
 {
-    NiPSysModifier_SaveBinary(this, &stream);
-    stream.output->Write(&fadeInPercent, 4);
-    stream.output->Write(&fadeOutPercent, 4);
-    stream.output->Write(&color1EndPercent, 4);
-    stream.output->Write(&color1StartPercent, 4);
-    stream.output->Write(&color2EndPercent, 4);
-    stream.output->Write(&color2StartPercent, 4);
-    NiColorA_SaveBinary(&colors[0], &stream);
-    NiColorA_SaveBinary(&colors[1], &stream);
-    NiColorA_SaveBinary(&colors[2], &stream);
+    NiPSysModifier_SaveBinary(this, &kStream);
+    kStream.output->Write(&fadeInPercent, 4);
+    kStream.output->Write(&fadeOutPercent, 4);
+    kStream.output->Write(&color1EndPercent, 4);
+    kStream.output->Write(&color1StartPercent, 4);
+    kStream.output->Write(&color2EndPercent, 4);
+    kStream.output->Write(&color2StartPercent, 4);
+    NiColorA_SaveBinary(&colors[0], &kStream);
+    NiColorA_SaveBinary(&colors[1], &kStream);
+    NiColorA_SaveBinary(&colors[2], &kStream);
 }
 
 // @f4 0x1428c6fb0  bsshader/BSPSysSimpleColorModifier.cpp:282

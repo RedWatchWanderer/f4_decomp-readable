@@ -14424,17 +14424,17 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
 // Reasoned: whether the value is one of the six at 0x60.
 struct BSWin32TaskletManager_IsTaskletThread_Object
 {
-    bool BSWin32TaskletManager_IsTaskletThread(int32_t value) const;
+    bool BSWin32TaskletManager_IsTaskletThread(int32_t auiThreadID) const;
 
     uint8_t unk00[0x60];
     int32_t values[6]; // 0x60
 };
 
-bool BSWin32TaskletManager_IsTaskletThread_Object::BSWin32TaskletManager_IsTaskletThread(int32_t value) const
+bool BSWin32TaskletManager_IsTaskletThread_Object::BSWin32TaskletManager_IsTaskletThread(int32_t auiThreadID) const
 {
     for (uint32_t i = 0; i < 6; ++i)
     {
-        if (values[i] == value)
+        if (values[i] == auiThreadID)
             return true;
     }
     return false;
@@ -14614,12 +14614,12 @@ bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* apGroupDat
 class BGSProcedureRangeCreator
 {
 public:
-    void BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* procedure);
+    void BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData);
 };
 
-void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* procedure)
+void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData)
 {
-    delete procedure;
+    delete apData;
 }
 
 // @f4 0x141b6c100  bssystem/win32/BSWin32TaskletManager.cpp:159
@@ -14812,11 +14812,11 @@ void BSWin32TaskletManager_ProcessQueue(void* worker);
 void BSTaskletManager_OnExit(void* worker);
 
 // src: Windows import (ExitThread); the worker thread body: start, run, finish, then exit with 0. Name unknown.
-void BSWin32TaskletManager_ThreadProc(void* worker)
+void BSWin32TaskletManager_ThreadProc(void* apThis)
 {
-    BSTaskletManager_OnStartup(worker);
-    BSWin32TaskletManager_ProcessQueue(worker);
-    BSTaskletManager_OnExit(worker);
+    BSTaskletManager_OnStartup(apThis);
+    BSWin32TaskletManager_ProcessQueue(apThis);
+    BSTaskletManager_OnExit(apThis);
     ExitThread(0);
 }
 

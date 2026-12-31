@@ -30,12 +30,12 @@ extern "C" uint32_t TESFile_GetTESChunk(void*);
 extern "C" void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 struct Parsed { uint32_t a; uint32_t b; float c; };
 struct Out { uint64_t a; uint32_t b; char pad[4]; float c; };
-bool ContainerItemExtra_Load(Out* out, void* src)
+bool ContainerItemExtra_Load(Out* out, void* apFile)
 {
-    if (!src || TESFile_GetTESChunk(src) != 0x44454f43)
+    if (!apFile || TESFile_GetTESChunk(apFile) != 0x44454f43)
         return false;
     Parsed p;
-    TESFile_GetChunkData_uint(src, &p, 12);
+    TESFile_GetChunkData_uint(apFile, &p, 12);
     out->a = p.a;
     out->b = p.b;
     out->c = p.c;
@@ -103,12 +103,12 @@ void FormPair::ContainerItemExtra_InitItem(TESForm* owner)
 // @f4 0x14007eac0  shared/extradata/ContainerItemExtra.cpp:174
 struct SEAC0 { void* a; void* b; float c; };
 
-void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* src)
+void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* apCopy)
 {
-    if (!src) return;
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
+    if (!apCopy) return;
+    dst->a = apCopy->a;
+    dst->b = apCopy->b;
+    dst->c = apCopy->c;
 }
 
 // @f4 0x14007eb30  shared/extradata/ContainerItemExtra.cpp:210
@@ -356,9 +356,9 @@ void ContainerItemExtra::SetOwnerFactionRank(int aiRank)
 int TESHealthForm_GetFormHealth(void* object, void* filter);
 
 // True when the object is non-null and TESHealthForm_GetFormHealth reports a non-zero count for it.
-bool ContainerItemExtra_CanFormHaveHealthData(void* object)
+bool ContainerItemExtra_CanFormHaveHealthData(void* apForm)
 {
-    return object && TESHealthForm_GetFormHealth(object, 0) != 0;
+    return apForm && TESHealthForm_GetFormHealth(apForm, 0) != 0;
 }
 
 // @f4 0x14007ee10  bsmain/BSQueuedResourceCollection.h:216

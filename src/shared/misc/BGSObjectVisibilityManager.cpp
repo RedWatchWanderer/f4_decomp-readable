@@ -2259,16 +2259,16 @@ Bucket* Table::BSTScatterTableKernel_HashToEntry_CombatMathUtilities(Bucket* apT
 
 // @f4 0x1401bb1b0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSObjectVisibilityManager(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSObjectVisibilityManager(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1401bb1c0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatMathUtilities(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_CombatMathUtilities(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1401bb1d0  bscore/BSTScatterTable.h:701
@@ -2706,10 +2706,10 @@ bool BSTHashMapBase_Remove_CombatMathUtilities(UnkOwner* a_this, const uint32_t*
 // @f4 0x1401bb590  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_CombatMathUtilities(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_CombatMathUtilities(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x1401bb5b0  bscore/BSTScatterTable.h:1159

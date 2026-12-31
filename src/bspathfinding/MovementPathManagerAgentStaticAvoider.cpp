@@ -1274,9 +1274,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, M
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementPathManagerAgentStaticAvoider(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementPathManagerAgentStaticAvoider(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -1375,8 +1375,8 @@ bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, 
 // @f4 0x14252f600  bspathfinding/bspathingstream.h:69
 void BSPathingAvoidNode_Read(void *value, void *object);
 
-bool BSPathingStream_Trait_BSPathingAvoidNode_Read(void *object, void *value) {
-  BSPathingAvoidNode_Read(value, object);
+bool BSPathingStream_Trait_BSPathingAvoidNode_Read(void *arStream, void *arVal) {
+  BSPathingAvoidNode_Read(arVal, arStream);
   return true;
 }
 

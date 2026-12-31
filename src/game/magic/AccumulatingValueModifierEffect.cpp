@@ -131,12 +131,12 @@ void ActiveEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffec
 
 // src: RTTI (slot 11 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
 // effect, then its three accumulator values.
-void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* buffer)
+void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* apSaveGameBuffer)
 {
-    ActiveEffect_SaveGame(effect, buffer);
-    AccumulatingEffectWrite(buffer, effect->unkA8);
-    AccumulatingEffectWrite(buffer, effect->unkAC);
-    AccumulatingEffectWrite(buffer, effect->unkB0);
+    ActiveEffect_SaveGame(effect, apSaveGameBuffer);
+    AccumulatingEffectWrite(apSaveGameBuffer, effect->unkA8);
+    AccumulatingEffectWrite(apSaveGameBuffer, effect->unkAC);
+    AccumulatingEffectWrite(apSaveGameBuffer, effect->unkB0);
 }
 
 // @f4 0x140c4d300  game/magic/AccumulatingValueModifierEffect.cpp:83
@@ -175,12 +175,12 @@ void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, Accumula
 
 // src: RTTI (slot 12 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
 // effect, then its three accumulator values.
-void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer)
+void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* apLoadGameBuffer)
 {
-    ActiveEffect_LoadGame(effect, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkA8, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkAC, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkB0, 4, 4);
+    ActiveEffect_LoadGame(effect, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->unkA8, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->unkAC, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->unkB0, 4, 4);
 }
 
 // @f4 0x140c4d370  game/magic/AccumulatingValueModifierEffect.cpp:294

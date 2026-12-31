@@ -2955,9 +2955,9 @@ namespace
 
 // @f4 0x1403e3eb0  shared/tesforms/world/TESObjectCELL_Reference.cpp:379
 // Same code as 0x1400be580 (matched). Original name unknown.
-bool QueuedNodeAttaches_FindAttachData(const unsigned int* left, const unsigned int* right)
+bool QueuedNodeAttaches_FindAttachData(const unsigned int* aData, const unsigned int* ahChildRef)
 {
-    return *left == *right;
+    return *aData == *ahChildRef;
 }
 
 // @f4 0x1403e3ec0  shared/tesforms/world/TESObjectCELL_Reference.cpp:418
@@ -4068,10 +4068,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSMultiBoundNode_TESObjectCELL_Reference: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSMultiBoundNode_TESObjectCELL_Reference(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSMultiBoundNode_TESObjectCELL_Reference(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -4093,20 +4093,20 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESObjectCELL_Reference: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESObjectCELL_Reference(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESObjectCELL_Reference(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
 // @f4 0x1403e54d0  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
     return value;
 }
 
@@ -5931,8 +5931,8 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 
 // @f4 0x1403e77a0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -5962,18 +5962,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -6110,11 +6110,11 @@ void std_default_delete_QueuedNodeAttaches_operator_call(void*, Arg1* _Ptr)
 // @f4 0x1403e7ae0  shared/tesforms/world/TESObjectCELL_Reference.cpp:130
 void TESObjectREFR_ApplyDecal(void*, void*);
 
-int ApplyAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
+int ApplyAllDecalsRefFunctor_operator_call(void* apArg1, void* apRef)
 {
-    if (apArg2 != 0)
+    if (apRef != 0)
     {
-        TESObjectREFR_ApplyDecal(apArg2, apArg2);
+        TESObjectREFR_ApplyDecal(apRef, apRef);
     }
     return 1;
 }
@@ -6122,11 +6122,11 @@ int ApplyAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
 // @f4 0x1403e7b30  shared/tesforms/world/TESObjectCELL_Reference.cpp:115
 void TESObjectREFR_UpdateDecal(void*, void*);
 
-int UpdateAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
+int UpdateAllDecalsRefFunctor_operator_call(void* apArg1, void* apRef)
 {
-    if (apArg2 != 0)
+    if (apRef != 0)
     {
-        TESObjectREFR_UpdateDecal(apArg2, apArg2);
+        TESObjectREFR_UpdateDecal(apRef, apRef);
     }
     return 1;
 }
@@ -9104,17 +9104,17 @@ struct BSPortal {
     char unknown000[0x140];
     BSPortalSharedNode* spSharedGeometry;
 
-    void BSPortal_SetSharedGeometryNode(BSPortalSharedNode* other);
+    void BSPortal_SetSharedGeometryNode(BSPortalSharedNode* apNode);
 };
 
 // Takes a reference to the new object and releases the old one.
-void BSPortal::BSPortal_SetSharedGeometryNode(BSPortalSharedNode* other)
+void BSPortal::BSPortal_SetSharedGeometryNode(BSPortalSharedNode* apNode)
 {
     BSPortalSharedNode* old = spSharedGeometry;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        spSharedGeometry = other;
+    if (old != apNode) {
+        if (apNode)
+            _InterlockedIncrement(&apNode->refCount);
+        spSharedGeometry = apNode;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -9287,9 +9287,9 @@ struct BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode_Object
     unsigned int uiField08;  // 08
 };
 
-void BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode(BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode_Object* apObject, const unsigned int* apValue)
+void BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode(BSTScatterTableDefaultKVStorage_SetValue_BSMultiBoundNode_Object* apObject, const unsigned int* aValue)
 {
-    apObject->uiField08 = *apValue;
+    apObject->uiField08 = *aValue;
 }
 
 // @f4 0x1403ead50  bscore/BSTScatterTable.h:1617
@@ -9330,16 +9330,16 @@ void BSTScatterTableEntry_SetValue_TESObjectREFR_BSTSetKeyValuePolicy()
 // Object whose second field receives a 32-bit value from an external source.
 class Unk1403EAD80 {
 public:
-    void BSTScatterTableEntry_SetValue_BSTTuple_uint(const int* value);
+    void BSTScatterTableEntry_SetValue_BSTTuple_uint(const int* aValue);
 
     void* unk00;
     int unk08;
 };
 
 // Copies the pointed-to value into the object's second field.
-void Unk1403EAD80::BSTScatterTableEntry_SetValue_BSTTuple_uint(const int* value)
+void Unk1403EAD80::BSTScatterTableEntry_SetValue_BSTTuple_uint(const int* aValue)
 {
-    unk08 = *value;
+    unk08 = *aValue;
 }
 
 // @f4 0x1403ead90  bscore/BSTScatterTable.h:79
@@ -9412,7 +9412,7 @@ void BSTSetKeyValuePolicy_TESObjectREFR_TESObjectREFR_SetValue()
 // @f4 0x1403eadf0  bscore/BSTArray.h:346
 struct Swap18 { void* p; uint32_t a; uint32_t pad; uint32_t b; };
 template <class T> inline void SwapValues(T& x, T& y) { T t = x; x = y; y = t; }
-void SwapEntryFields(Swap18* x, Swap18* y) { SwapValues(y->b, x->b); SwapValues(y->a, x->a); SwapValues(y->p, x->p); }
+void SwapEntryFields(Swap18* x, Swap18* other) { SwapValues(other->b, x->b); SwapValues(other->a, x->a); SwapValues(other->p, x->p); }
 
 // @f4 0x1403eae20  bscore/BSNonReentrantSpinLock.h:64
 // Reasoned: a spin lock word; tries to take it (with a fence on success).

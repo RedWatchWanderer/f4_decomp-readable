@@ -163,14 +163,14 @@ struct ShapeRecord
 };
 
 // Fills the record as a type-2 shape between start and end.
-void MovementCorrection_SetupCorrectionFixedDelta(ShapeRecord* record, const SourceTransform* source, const Point3* start, const Point3* end)
+void MovementCorrection_SetupCorrectionFixedDelta(ShapeRecord* record, const SourceTransform* arAnimData, const Point3* arTranslation, const Point3* arRotation)
 {
-    record->start = *start;
-    record->end = *end;
-    record->origin = source->origin;
-    record->direction = source->direction;
-    record->rotation = source->rotation;
-    record->scale = source->scale;
+    record->start = *arTranslation;
+    record->end = *arRotation;
+    record->origin = arAnimData->origin;
+    record->direction = arAnimData->direction;
+    record->rotation = arAnimData->rotation;
+    record->scale = arAnimData->scale;
     record->type = 2;
 }
 
@@ -234,14 +234,14 @@ bool MovementCorrection_ComputeCorrectionFixedDelta(void* object, void* first, v
 
 // Dispatches on the kind in the first field: kinds 1 and 3 go to MovementCorrection_ComputeCorrectionTargetPosVelAndIdle, kind 2 to MovementCorrection_ComputeCorrectionFixedDelta; any other
 // kind answers false.
-bool MovementCorrection_ComputeCorrection(uint32_t* object, void* first, void* second)
+bool MovementCorrection_ComputeCorrection(uint32_t* object, void* arState, void* arOutCorrection)
 {
     switch (*object) {
     case 1:
     case 3:
-        return MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(object, first, second);
+        return MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(object, arState, arOutCorrection);
     case 2:
-        return MovementCorrection_ComputeCorrectionFixedDelta(object, first, second);
+        return MovementCorrection_ComputeCorrectionFixedDelta(object, arState, arOutCorrection);
     }
     return false;
 }
@@ -264,30 +264,30 @@ struct Vtbl_142537170 {
     void (*fn20)(void* self, uint32_t value);
 };
 
-extern "C" void MovementCorrection_Write(Cls_142537170* self, void* writer)
+extern "C" void MovementCorrection_Write(Cls_142537170* self, void* arStream)
 {
-    Vtbl_142537170* vtbl = *reinterpret_cast<Vtbl_142537170**>(writer);
-    vtbl->fn20(writer, *reinterpret_cast<uint32_t*>(self));
+    Vtbl_142537170* vtbl = *reinterpret_cast<Vtbl_142537170**>(arStream);
+    vtbl->fn20(arStream, *reinterpret_cast<uint32_t*>(self));
     float* p = self->f0c;
     for (int i = 0; i < 10; ++i) {
-        Vtbl_142537170* v = *reinterpret_cast<Vtbl_142537170**>(writer);
-        v->fn08(writer, *(p - 2));
-        v = *reinterpret_cast<Vtbl_142537170**>(writer);
-        v->fn08(writer, *(p - 1));
-        v = *reinterpret_cast<Vtbl_142537170**>(writer);
-        v->fn08(writer, *p);
+        Vtbl_142537170* v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+        v->fn08(arStream, *(p - 2));
+        v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+        v->fn08(arStream, *(p - 1));
+        v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+        v->fn08(arStream, *p);
         p += 3;
     }
-    Vtbl_142537170* v = *reinterpret_cast<Vtbl_142537170**>(writer);
-    v->fn08(writer, self->f7c);
-    v = *reinterpret_cast<Vtbl_142537170**>(writer);
-    v->fn08(writer, self->f80);
-    v = *reinterpret_cast<Vtbl_142537170**>(writer);
-    v->fn08(writer, self->f8c);
-    v = *reinterpret_cast<Vtbl_142537170**>(writer);
-    v->fn08(writer, self->f84);
-    v = *reinterpret_cast<Vtbl_142537170**>(writer);
-    v->fn08(writer, self->f88);
+    Vtbl_142537170* v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+    v->fn08(arStream, self->f7c);
+    v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+    v->fn08(arStream, self->f80);
+    v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+    v->fn08(arStream, self->f8c);
+    v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+    v->fn08(arStream, self->f84);
+    v = *reinterpret_cast<Vtbl_142537170**>(arStream);
+    v->fn08(arStream, self->f88);
 }
 
 // @f4 0x142537250  bspathfinding/MovementCorrection.cpp:399
@@ -355,14 +355,14 @@ void MovementCorrection::Read(BSPathingStreamRead& arStream)
 struct Source_142537330 { int value0, value1, value2; };
 struct Target_142537330 { int status, value0, value1, value2; };
 
-bool MovementCorrection_SetTargetLocation(Target_142537330* self, const Source_142537330* src)
+bool MovementCorrection_SetTargetLocation(Target_142537330* self, const Source_142537330* arTargetLocation)
 {
     bool ok = (self->status == 1 || self->status == 3);
     if (ok)
     {
-        self->value0 = src->value0;
-        self->value1 = src->value1;
-        self->value2 = src->value2;
+        self->value0 = arTargetLocation->value0;
+        self->value1 = arTargetLocation->value1;
+        self->value2 = arTargetLocation->value2;
     }
     return ok;
 }
@@ -378,11 +378,11 @@ struct Source142537e00 {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE(Source142537e00* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE(Source142537e00* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 

@@ -205,10 +205,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptFunctions_lambda_317c8dda_operator_call(void* self, Closable21e* target)
+int TESScriptFunctions_lambda_317c8dda_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -226,10 +226,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESScriptFunctions_lambda_317c8dda_helper_func_cdecl(Closable221* self)
+int TESScriptFunctions_lambda_317c8dda_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -816,17 +816,17 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const void* scrip
 
 // Console command handler: reports whether flag 2 is set on the reference, then clears flags 1 and 2.
 bool Script_OnActivateFunction(const SCRIPT_PARAMETER* apParameters, const void* apCompiledParams, TESObjectREFR* apRefObject,
-                   TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result,
+                   TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                    unsigned int& auiOffset)
 {
-    result = 0.0f;
+    afReturnValue = 0.0f;
     TESForm* pActor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pActor))
         return false;
     if (apRefObject)
     {
         if (apRefObject->GetAction(OBJECT_ACTION_ACTIVATE))
-            result = 1.0f;
+            afReturnValue = 1.0f;
         apRefObject->ClearAction(OBJECT_ACTION_USE_DEFAULT);
         apRefObject->ClearAction(OBJECT_ACTION_ACTIVATE);
     }
@@ -12762,9 +12762,9 @@ bool Script_GetCrimeConditionFunction(ConditionCheckParams& params, void* param1
 
 // src: string in the executable (console command table: GetCrime)
 bool Cmd_GetCrime_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
-    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    result = 0;
+    afReturnValue = 0;
     TESObjectREFR* pCriminal = 0;
     int32_t iCrime = -1;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pCriminal,
@@ -12774,7 +12774,7 @@ bool Cmd_GetCrime_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
     if (apRefObject) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-        return Script_GetCrimeConditionFunction(kdata, pCriminal, (void*)(intptr_t)iCrime, result);
+        return Script_GetCrimeConditionFunction(kdata, pCriminal, (void*)(intptr_t)iCrime, afReturnValue);
     }
     return true;
 }
@@ -14458,15 +14458,15 @@ bool Script_HasLinkedRefConditionFunction(ConditionCheckParams& params, void* pa
 
 // src: string in the executable (console command table: HasLinkedRef)
 bool Cmd_HasLinkedRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
-    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    result = 0;
+    afReturnValue = 0;
     BGSKeyword* pkeyword = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword))
         return false;
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
-    return Script_HasLinkedRefConditionFunction(kdata, pkeyword, 0, result);
+    return Script_HasLinkedRefConditionFunction(kdata, pkeyword, 0, afReturnValue);
 }
 }   // namespace ns_Script_HasLinkedRefFunction
 

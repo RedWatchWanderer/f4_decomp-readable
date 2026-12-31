@@ -291,10 +291,10 @@ extern "C" {
 
 typedef size_t (*memcpy_s_t)(void* dest, size_t destSize, const void* src, size_t count);
 
-extern "C" void TESAIForm_CopyAIData(void* rcx, void* rdx, void* r8, uint32_t r9d)
+extern "C" void TESAIForm_CopyAIData(void* rcx, void* apAIForm, void* r8, uint32_t r9d)
 {
     void* dest = (void*)((uintptr_t)rcx + 8);
-    void* src = (void*)((uintptr_t)rdx + 8);
+    void* src = (void*)((uintptr_t)apAIForm + 8);
     uint32_t count = 0x10;
     uint32_t destSize = 0x10;
 
@@ -827,11 +827,11 @@ void TESAIForm::SetNoSlowApproachAggroRadius(bool abSlow)
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 
 // @f4 0x14014cee0  shared/formcomponents/TESAIForm.cpp:170
-uint16_t TESAIForm_GetAggroRadius(const void* table, uint32_t index)
+uint16_t TESAIForm_GetAggroRadius(const void* table, uint32_t auiType)
 {
     const char* data = static_cast<const char*>(table);
     const uint16_t* entries = reinterpret_cast<const uint16_t*>(data + 12);
-    return entries[index];
+    return entries[auiType];
 }
 
 // @f4 0x14014cef0  shared/formcomponents/TESAIForm.cpp:178
@@ -877,11 +877,11 @@ class EntryList;
 
 extern void PackageList_AddPackage(EntryList* entries, void* item);
 
-void TESAIForm_AddPackage(void* record, void* item)
+void TESAIForm_AddPackage(void* record, void* apPack)
 {
     char* data = static_cast<char*>(record);
     EntryList* entries = reinterpret_cast<EntryList*>(data + 0x18);
-    PackageList_AddPackage(entries, item);
+    PackageList_AddPackage(entries, apPack);
 }
 
 // @f4 0x14014cf50  shared/formcomponents/TESAIForm.cpp:456
@@ -1103,13 +1103,13 @@ struct Scratch
 void BGSLoadGameBuffer_LoadDataEndian(Flaggable* source, Scratch* out, uint32_t kind, int32_t flags);
 void TESAIForm_SetAIData(void* target, Scratch* data);
 
-void TESAIForm_LoadGame(void* target, Flaggable* source)
+void TESAIForm_LoadGame(void* target, Flaggable* apLoadGameBuffer)
 {
-    bool enabled = (source->unk40 >> 3) & 1;
+    bool enabled = (apLoadGameBuffer->unk40 >> 3) & 1;
     if (enabled)
     {
         Scratch scratch;
-        BGSLoadGameBuffer_LoadDataEndian(source, &scratch, 0x18, 1);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &scratch, 0x18, 1);
         TESAIForm_SetAIData(target, &scratch);
     }
 }

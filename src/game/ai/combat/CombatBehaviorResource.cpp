@@ -422,11 +422,11 @@ struct Watcher
 };
 
 // Passes on the actor's process when it is the watched actor.
-void Watcher::CombatBehaviorResource_ForceReleaseResource(Actor* other)
+void Watcher::CombatBehaviorResource_ForceReleaseResource(Actor* apThread)
 {
-    if (actor == other)
+    if (actor == apThread)
     {
-        CombatBehaviorResource_ReleaseResource(other->process);
+        CombatBehaviorResource_ReleaseResource(apThread->process);
     }
 }
 

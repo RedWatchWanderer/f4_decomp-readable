@@ -588,9 +588,9 @@ extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureDialogueActivateExecState_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureDialogueActivateExecState_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureDialogueActivateExecState_Process(void* self, void* arg)
+extern "C" void BGSProcedureDialogueActivateExecState_Process(void* self, void* arContext)
 {
-    void* vtable = *reinterpret_cast<void**>(arg);
+    void* vtable = *reinterpret_cast<void**>(arContext);
     void* obj = *reinterpret_cast<void**>(vtable);
     int result = Actor_GetProcessLevel(obj);
     if (result < 0) {
@@ -600,10 +600,10 @@ extern "C" void BGSProcedureDialogueActivateExecState_Process(void* self, void* 
         if (result > 3) {
             return;
         }
-        BGSProcedureDialogueActivateExecState_ProcessLow(self, arg);
+        BGSProcedureDialogueActivateExecState_ProcessLow(self, arContext);
         return;
     }
-    BGSProcedureDialogueActivateExecState_ProcessHigh(self, arg);
+    BGSProcedureDialogueActivateExecState_ProcessHigh(self, arContext);
 }
 
 // @f4 0x1406c9e80  shared/ai/BGSProcedureDialogueActivate.cpp:689
@@ -864,7 +864,7 @@ struct BGSProcedureDialogueActivateExecState_InitLoadGame_Obj {
     BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* unk10;
 };
 
-extern "C" void BGSProcedureDialogueActivateExecState_InitLoadGame(BGSProcedureDialogueActivateExecState_InitLoadGame_Obj* self, void* arg)
+extern "C" void BGSProcedureDialogueActivateExecState_InitLoadGame(BGSProcedureDialogueActivateExecState_InitLoadGame_Obj* self, void* apLoadGameBuffer)
 {
     BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* a = self->unk08;
     if (a != nullptr) {
@@ -874,7 +874,7 @@ extern "C" void BGSProcedureDialogueActivateExecState_InitLoadGame(BGSProcedureD
     BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* b = self->unk10;
     if (b != nullptr) {
         void** vt = *reinterpret_cast<void***>(b);
-        reinterpret_cast<void(*)(BGSProcedureDialogueActivateExecState_InitLoadGame_Sub*, void*)>(vt[0x1A])(b, arg);
+        reinterpret_cast<void(*)(BGSProcedureDialogueActivateExecState_InitLoadGame_Sub*, void*)>(vt[0x1A])(b, apLoadGameBuffer);
     }
 }
 
@@ -1625,9 +1625,9 @@ void* BGSProcedureDialogueActivateExecState_scalar_deleting_dtor(BGSProcedureDia
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureDialogueActivate_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureDialogueActivate_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

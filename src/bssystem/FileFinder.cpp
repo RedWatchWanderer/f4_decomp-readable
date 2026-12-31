@@ -68,9 +68,9 @@ void* FileFinder_ctor(FileFinder* self, void* apBasePath, void* aiFileLogging, b
 // @f4 0x141b4ef00  bssystem/FileFinder.cpp:153
 void FileFinder_GetFile_2(void*, void*, void*, int);
 
-void FileFinder_GetFile(void* apArg1, void* apArg2, void* apArg3)
+void FileFinder_GetFile(void* apName, void* aeMode, void* aiSize)
 {
-    FileFinder_GetFile_2(apArg1, apArg2, apArg3, 0xffff);
+    FileFinder_GetFile_2(apName, aeMode, aiSize, 0xffff);
 }
 
 // @f4 0x141b4f240  bssystem/FileFinder.cpp:595

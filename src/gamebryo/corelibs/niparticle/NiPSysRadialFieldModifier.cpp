@@ -92,16 +92,16 @@ struct Record {
     char unknown000[0x50];
     uint32_t value;
 
-    void NiPSysRadialFieldModifier_SaveBinary(File* file);
+    void NiPSysRadialFieldModifier_SaveBinary(File* kStream);
 };
 
 void NiPSysFieldModifier_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiPSysRadialFieldModifier_SaveBinary(File* file)
+void Record::NiPSysRadialFieldModifier_SaveBinary(File* kStream)
 {
-    NiPSysFieldModifier_SaveBinary(this, file);
-    Stream* s = file->stream;
+    NiPSysFieldModifier_SaveBinary(this, kStream);
+    Stream* s = kStream->stream;
     s->position += s->Read(&value, 4);
 }
 
@@ -113,9 +113,9 @@ struct NiPSysRadialFieldModifier;
 
 bool NiPSysFieldModifier_IsEqual(NiPSysRadialFieldModifier* self, NiPSysRadialFieldModifier* other);
 
-bool NiPSysRadialFieldModifier_IsEqual(NiPSysRadialFieldModifier* self, NiPSysRadialFieldModifier* other)
+bool NiPSysRadialFieldModifier_IsEqual(NiPSysRadialFieldModifier* self, NiPSysRadialFieldModifier* pkObject)
 {
-	if (!NiPSysFieldModifier_IsEqual(self, other))
+	if (!NiPSysFieldModifier_IsEqual(self, pkObject))
 		return false;
 	return true;
 }
@@ -288,12 +288,12 @@ struct Cls {
 
 extern "C" float real_3f800000;
 
-extern "C" void NiPSysRadialFieldModifier_SetRadialType(Cls* self, float v)
+extern "C" void NiPSysRadialFieldModifier_SetRadialType(Cls* self, float fRadialType)
 {
-    self->value = v;
+    self->value = fRadialType;
     float x = 0.0f;
-    if (v >= 0.0f) {
-        x = v;
+    if (fRadialType >= 0.0f) {
+        x = fRadialType;
     }
     float limit = real_3f800000;
     self->value = x;

@@ -111,13 +111,13 @@ struct DataBlock
     uint16_t unk12;
 };
 
-extern "C" DataBlock* BSTextureStreamer_ChunkDesc_operator_assign(DataBlock* self, DataBlock* source)
+extern "C" DataBlock* BSTextureStreamer_ChunkDesc_operator_assign(DataBlock* self, DataBlock* arRhs)
 {
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-    self->unk0c = source->unk0c;
-    self->unk10 = source->unk10;
-    self->unk12 = source->unk12;
+    self->unk00 = arRhs->unk00;
+    self->unk08 = arRhs->unk08;
+    self->unk0c = arRhs->unk0c;
+    self->unk10 = arRhs->unk10;
+    self->unk12 = arRhs->unk12;
 
     return self;
 }
@@ -207,15 +207,15 @@ struct BSTextureStreamer_TextureDescHeader_operator_assign_Struct {
     uint16_t unk0e;
 };
 
-extern "C" BSTextureStreamer_TextureDescHeader_operator_assign_Struct* BSTextureStreamer_TextureDescHeader_operator_assign(BSTextureStreamer_TextureDescHeader_operator_assign_Struct* self, BSTextureStreamer_TextureDescHeader_operator_assign_Struct* src)
+extern "C" BSTextureStreamer_TextureDescHeader_operator_assign_Struct* BSTextureStreamer_TextureDescHeader_operator_assign(BSTextureStreamer_TextureDescHeader_operator_assign_Struct* self, BSTextureStreamer_TextureDescHeader_operator_assign_Struct* arRhs)
 {
-    self->unk08 = src->unk08;
-    uint64_t packed = (static_cast<uint64_t>(src->unk04) << 32) | src->unk00;
+    self->unk08 = arRhs->unk08;
+    uint64_t packed = (static_cast<uint64_t>(arRhs->unk04) << 32) | arRhs->unk00;
     self->unk00 = static_cast<uint32_t>(packed);
     self->unk04 = static_cast<uint32_t>(packed >> 32);
-    self->unk0c = src->unk0c;
-    self->unk0d = src->unk0d;
-    self->unk0e = src->unk0e;
+    self->unk0c = arRhs->unk0c;
+    self->unk0d = arRhs->unk0d;
+    self->unk0e = arRhs->unk0e;
     return self;
 }
 
@@ -4260,9 +4260,9 @@ LocalHeap::LocalHeap()
 // @f4 0x141cb2a60  bsmain/BSTextureStreamer.cpp:672
 void BSBTreeFile_MemoryPager_ctor(void*, void*, int);
 
-void* BSTextureStreamer_Pager_ctor(void* apArg1, void* apArg2)
+void* BSTextureStreamer_Pager_ctor(void* apArg1, void* auiPageCount)
 {
-    BSBTreeFile_MemoryPager_ctor(apArg1, apArg2, 0x1000);
+    BSBTreeFile_MemoryPager_ctor(apArg1, auiPageCount, 0x1000);
     return apArg1;
 }
 
@@ -6739,10 +6739,10 @@ void Manager::ConsumeToSchedule(UpdateContext &arCtx) {
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_BSTextureStreamer(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_BSTextureStreamer(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
-void BSBTreeFile_BPTree_CursorBalancedInsert_BSTextureStreamer(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags)
+void BSBTreeFile_BPTree_CursorBalancedInsert_BSTextureStreamer(uint64_t object, uint64_t arCursor, uint64_t apLeaf, uint64_t arEntry, uint32_t auiLeafPos, uint32_t auiParentIndex)
 {
-    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_BSTextureStreamer(object, source, value, context, count, flags))
-        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_BSTextureStreamer(object, source, value, context, count, flags);
+    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_BSTextureStreamer(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex))
+        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_BSTextureStreamer(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex);
 }
 
 // @f4 0x141cb5480  bssystem/BSTBTreeFile.h:859
@@ -7297,8 +7297,8 @@ public:
 typedef Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader> TextureIndex;
 
 // src: PC_PDB_2019 0x141cb54e0
-template <> bool TextureIndex::CursorGetAt(CursorWithEntry& cursor) const {
-    return tree.CursorGetAt(cursor.cursor, cursor.entry);
+template <> bool TextureIndex::CursorGetAt(CursorWithEntry& arCursor) const {
+    return tree.CursorGetAt(arCursor.cursor, arCursor.entry);
 }
 }
 }   // namespace ns_BSTextureIndex_Index_CursorGetAt
@@ -11091,10 +11091,10 @@ static void ProcessAll(Processor* self, TextureModifyBatch* list)
     }
 }
 
-void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch* list)
+void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch* arBatch)
 {
-    ProcessAll(self, list);
-    list->Finish();
+    ProcessAll(self, arBatch);
+    arBatch->Finish();
 }
 }   // namespace ns_BSTextureStreamer_Manager_ReleaseBatch
 
@@ -12136,21 +12136,21 @@ struct FlagOwner
     unsigned __int64 flags;
 };
 
-void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(FlagOwner* owner, bool enable)
+void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(FlagOwner* apBlock, bool abBlack)
 {
-    if (enable)
-        owner->flags |= 1ULL;
+    if (abBlack)
+        apBlock->flags |= 1ULL;
     else
-        owner->flags &= ~1ULL;
+        apBlock->flags &= ~1ULL;
 }
 
 // @f4 0x141cba110  bsmain/BSTextureStreamer.cpp:1033
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetQwordBitAt90Mask1(uint64_t* fields, bool enabled) {
-    if (enabled) {
-        fields[18] |= 0x1;
+void SetQwordBitAt90Mask1(uint64_t* apReq, bool abBlack) {
+    if (abBlack) {
+        apReq[18] |= 0x1;
     } else {
-        fields[18] &= ~0x1;
+        apReq[18] &= ~0x1;
     }
 }
 
@@ -12192,9 +12192,9 @@ void BSTextureStreamer_zlibStreamDetail_SetInputBuffer(void* self, void* apBuffe
 // @f4 0x141cba150  bsmain/BSTextureStreamer.cpp:738
 // mov qword ptr [rcx + 0x10], rdx. // src: reasoned name
 
-void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetLeftChild(void* self, void* apChild, void* a3, void* a4)
+void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetLeftChild(void* apBlock, void* apChild, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x10) = apChild;
+    *(void**)((char*)apBlock + 0x10) = apChild;
 }
 
 // @f4 0x141cba160  bsmain/BSTextureStreamer.cpp:1049
@@ -12210,9 +12210,9 @@ void BSTextureStreamer_TextureRequestAccess_SetLeftChild(TextureRequest* apReq, 
 // @f4 0x141cba170  bscore/bstintrusiverbtree.h:30
 // mov qword ptr [rcx + 0x18], rdx. // src: reasoned name
 
-void BSTIntrusiveRBTree_LeftRight_SetOtherSide_LocalHeap(void* self, void* apChild, void* a3, void* a4)
+void BSTIntrusiveRBTree_LeftRight_SetOtherSide_LocalHeap(void* apParent, void* apChild, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x18) = apChild;
+    *(void**)((char*)apParent + 0x18) = apChild;
 }
 
 // @f4 0x141cba180  bscore/bstintrusiverbtree.h:30
@@ -12228,9 +12228,9 @@ void BSTIntrusiveRBTree_LeftRight_SetOtherSide_TextureRequest(TextureRequest* ap
 // @f4 0x141cba190  bscore/bstintrusiverbtree.h:38
 // mov qword ptr [rcx + 0x10], rdx. // src: reasoned name
 
-void BSTIntrusiveRBTree_RightLeft_SetOtherSide_LocalHeap(void* self, void* apChild, void* a3, void* a4)
+void BSTIntrusiveRBTree_RightLeft_SetOtherSide_LocalHeap(void* apParent, void* apChild, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x10) = apChild;
+    *(void**)((char*)apParent + 0x10) = apChild;
 }
 
 // @f4 0x141cba1a0  bscore/bstintrusiverbtree.h:38
@@ -12318,10 +12318,10 @@ void BSTextureStreamer_TextureRequestAccess_SetParent(TextureRequest* apReq, uns
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetParent
 
 // @f4 0x141cba1f0  bsmain/BSTextureStreamer.cpp:724
-void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRed(void *object, uint8_t value) {
+void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRed(void *apBlock, uint8_t abRed) {
   uint64_t *flags =
-      reinterpret_cast<uint64_t *>(static_cast<char *>(object) + 0x38);
-  if (value) {
+      reinterpret_cast<uint64_t *>(static_cast<char *>(apBlock) + 0x38);
+  if (abRed) {
     *flags &= ~1ULL;
   } else {
     *flags |= 1;
@@ -12349,9 +12349,9 @@ void BSTextureStreamer_TextureRequestAccess_SetRed(TextureRequest* apReq, bool a
 // @f4 0x141cba220  bsmain/BSTextureStreamer.cpp:740
 // mov qword ptr [rcx + 0x18], rdx. // src: reasoned name
 
-void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRightChild(void* self, void* apChild, void* a3, void* a4)
+void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRightChild(void* apBlock, void* apChild, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x18) = apChild;
+    *(void**)((char*)apBlock + 0x18) = apChild;
 }
 
 // @f4 0x141cba230  bsmain/BSTextureStreamer.cpp:1051
@@ -12367,9 +12367,9 @@ void BSTextureStreamer_TextureRequestAccess_SetRightChild(TextureRequest* apReq,
 // @f4 0x141cba240  bsmain/BSTextureStreamer.cpp:744
 // mov qword ptr [rcx + 0x20], rdx. // src: reasoned name
 
-void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRootPtr(void* self, void* appRoot, void* a3, void* a4)
+void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRootPtr(void* apBlock, void* appRoot, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x20) = appRoot;
+    *(void**)((char*)apBlock + 0x20) = appRoot;
 }
 
 // @f4 0x141cba250  bsmain/BSTextureStreamer.cpp:1055
@@ -12383,9 +12383,9 @@ void BSTextureStreamer_TextureRequestAccess_SetRootPtr(TextureRequest* apReq, vo
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRootPtr
 
 // @f4 0x141cba260  bsmain/BSTextureStreamer.cpp:504
-void BSTextureStreamer_Stream_SetStreamDetail(__int64* destination, __int64 value)
+void BSTextureStreamer_Stream_SetStreamDetail(__int64* destination, __int64 apDetail)
 {
-    *destination = value;
+    *destination = apDetail;
 }
 
 // @f4 0x141cba270  bscore/bstintrusiverbtree.h:29
@@ -12395,8 +12395,8 @@ struct ObjectWithWritablePointer10 {
   void *pointer10;
 };
 
-void BSTIntrusiveRBTree_LeftRight_SetThisSide_LocalHeap(ObjectWithWritablePointer10 *object, void *value) {
-  object->pointer10 = value;
+void BSTIntrusiveRBTree_LeftRight_SetThisSide_LocalHeap(ObjectWithWritablePointer10 *apParent, void *apChild) {
+  apParent->pointer10 = apChild;
 }
 
 // @f4 0x141cba280  bscore/bstintrusiverbtree.h:29
@@ -12412,9 +12412,9 @@ void BSTIntrusiveRBTree_LeftRight_SetThisSide_TextureRequest(TextureRequest* apP
 // @f4 0x141cba290  bscore/bstintrusiverbtree.h:37
 // mov qword ptr [rcx + 0x18], rdx. // src: reasoned name
 
-void BSTIntrusiveRBTree_RightLeft_SetThisSide_LocalHeap(void* self, void* apChild, void* a3, void* a4)
+void BSTIntrusiveRBTree_RightLeft_SetThisSide_LocalHeap(void* apParent, void* apChild, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x18) = apChild;
+    *(void**)((char*)apParent + 0x18) = apChild;
 }
 
 // @f4 0x141cba2a0  bscore/bstintrusiverbtree.h:37

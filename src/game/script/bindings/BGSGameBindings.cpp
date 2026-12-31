@@ -167,9 +167,9 @@ struct Owner6 {
 };
 
 // BGSGameBindings_lambda_04a9f9a4_operator_call: notify the optional object, then report success.
-int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, Owner6* obj)
+int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -186,10 +186,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameBindings_lambda_04a9f9a4_helper_func_cdecl(Closable221* self)
+int BGSGameBindings_lambda_04a9f9a4_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -330,9 +330,9 @@ struct EntryObj {
     uint32_t val18;
 };
 
-extern "C" bool GameScript_PlayBinkFunctor_SaveImpl(const EntryObj* self, StorageObj* storage) {
+extern "C" bool GameScript_PlayBinkFunctor_SaveImpl(const EntryObj* self, StorageObj* arStorage) {
     const char* s = BSFixedString_QString(&self->fixedStr);
-    return storage->WriteString(s) == 0 && storage->WriteU32(self->val18) == 0;
+    return arStorage->WriteString(s) == 0 && arStorage->WriteU32(self->val18) == 0;
 }
 
 // @f4 0x1413bff20  game/script/bindings/BGSGameBindings.cpp:175
@@ -1997,7 +1997,7 @@ float GameScript_st_Game_GetRealHoursPassed(void)
 // @f4 0x1413c1640  game/script/bindings/BGSGameBindings.cpp:711
 float GamePlayFormulas_GetRequiredExperiencePoints(int index);
 
-int64_t GameScript_st_Game_GetXPForLevel(int32_t unk0, int32_t unk1, int32_t unk2, int32_t index)
+int64_t GameScript_st_Game_GetXPForLevel(int32_t apVM, int32_t auiStackID, int32_t unk2, int32_t index)
 {
     if (index != 0)
         return (int64_t)GamePlayFormulas_GetRequiredExperiencePoints(index);
@@ -3620,11 +3620,11 @@ extern unsigned char BSShaderManager_St_PendingForceDisableSSR;
 extern unsigned char BSShaderManager_St_PendingForceDisableGodrays;
 extern unsigned char BSShaderManager_St_PendingForceDisableDirLights;
 
-int GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char apArg4, unsigned char apArg5, unsigned char apArg6)
+int GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1, unsigned char arg2, unsigned char arg3)
 {
-    BSShaderManager_St_PendingForceDisableSSR = apArg4;
-    BSShaderManager_St_PendingForceDisableGodrays = apArg5;
-    BSShaderManager_St_PendingForceDisableDirLights = apArg6;
+    BSShaderManager_St_PendingForceDisableSSR = arg1;
+    BSShaderManager_St_PendingForceDisableGodrays = arg2;
+    BSShaderManager_St_PendingForceDisableDirLights = arg3;
     BSShaderManager_St_uiForceDisableFrame = BSShaderManager_St_uiFrameCount;
     return BSShaderManager_St_uiFrameCount;
 }
@@ -3852,9 +3852,9 @@ Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void
 
 void SendHUDMessage_ShowPerkVaultBoyOnHUD(void*, void*, void*, void*);
 
-void GameScript_BindGameToScript_st_Game_ShowPerkVaultBoyOnHUD_Game_ShowPerkVaultBoyOnHUD(void* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void GameScript_BindGameToScript_st_Game_ShowPerkVaultBoyOnHUD_Game_ShowPerkVaultBoyOnHUD(void* apArg1, void* apArg2, void* apArg3, void* arg1, void* arg2)
 {
-    SendHUDMessage_ShowPerkVaultBoyOnHUD(apArg4, apArg5, apArg3, apArg4);
+    SendHUDMessage_ShowPerkVaultBoyOnHUD(arg1, arg2, apArg3, arg1);
 }
 
 // @f4 0x1413c59a0  game/script/bindings/BGSGameBindings.cpp:1277
@@ -3871,9 +3871,9 @@ void GameScript_BindGameToScript_st_Game_SetInsideMemoryHUDMode_Game_SetInsideMe
 extern void* pPlayer_2;
 void PlayerCharacter_SetAIControlledPackage(void*, int);
 
-void GameScript_BindGameToScript_st_Game_SetPlayerAIDriven_Game_SetPlayerAIDriven(void* apArg1, void* apArg2, void* apArg3, unsigned char apArg4)
+void GameScript_BindGameToScript_st_Game_SetPlayerAIDriven_Game_SetPlayerAIDriven(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1)
 {
-    PlayerCharacter_SetAIControlledPackage(pPlayer_2, apArg4);
+    PlayerCharacter_SetAIControlledPackage(pPlayer_2, arg1);
 }
 
 // @f4 0x1413c59d0  game/script/bindings/BGSGameBindings.cpp:1279

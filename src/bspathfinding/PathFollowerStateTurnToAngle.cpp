@@ -290,9 +290,9 @@ void PathFollowerStateTurnToAngle_LoadGame(PathFollowerStateTurnToAngle* apArg1)
 
 void BSPathingFaceTarget_Read(void*, void*);
 
-bool BSPathingStreamRead_Read_BSPathingFaceTarget(char* rcx, char* rdx)
+bool BSPathingStreamRead_Read_BSPathingFaceTarget(char* rcx, char* arRetVal)
 {
-    BSPathingFaceTarget_Read(rdx, rcx);
+    BSPathingFaceTarget_Read(arRetVal, rcx);
     return 1;
 }
 
@@ -301,9 +301,9 @@ bool BSPathingStreamRead_Read_BSPathingFaceTarget(char* rcx, char* rdx)
 
 void BSPathingFaceTarget_Write(void*, void*);
 
-bool BSPathingStreamWrite_Write_BSPathingFaceTarget(char* rcx, char* rdx)
+bool BSPathingStreamWrite_Write_BSPathingFaceTarget(char* rcx, char* arVal)
 {
-    BSPathingFaceTarget_Write(rdx, rcx);
+    BSPathingFaceTarget_Write(arVal, rcx);
     return 1;
 }
 
@@ -345,9 +345,9 @@ void* PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle_scalar_deleting
 
 void BSPathingFaceTarget_Read(void*, void*);
 
-bool BSPathingStream_Trait_BSPathingFaceTarget_Read(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSPathingFaceTarget_Read(char* arStream, char* arVal)
 {
-    BSPathingFaceTarget_Read(rdx, rcx);
+    BSPathingFaceTarget_Read(arVal, arStream);
     return 1;
 }
 
@@ -356,9 +356,9 @@ bool BSPathingStream_Trait_BSPathingFaceTarget_Read(char* rcx, char* rdx)
 
 void BSPathingFaceTarget_Write(void*, void*);
 
-bool BSPathingStream_Trait_BSPathingFaceTarget_Write(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSPathingFaceTarget_Write(char* arStream, char* arVal)
 {
-    BSPathingFaceTarget_Write(rdx, rcx);
+    BSPathingFaceTarget_Write(arVal, arStream);
     return 1;
 }
 

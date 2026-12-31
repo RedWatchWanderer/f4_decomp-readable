@@ -2004,10 +2004,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_MagicItem_PipboyStatsData: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_MagicItem_PipboyStatsData(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_MagicItem_PipboyStatsData(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2038,10 +2038,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3673,10 +3673,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_MagicItem_PipboyObject(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_MagicItem(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_MagicItem(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_MagicItem_PipboyObject(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_MagicItem
@@ -3693,10 +3693,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_ActiveEffect(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_ActiveEffect(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_ActiveEffect(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ActiveEffect(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_ActiveEffect

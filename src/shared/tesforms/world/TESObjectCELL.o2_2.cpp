@@ -166,12 +166,12 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
     uint32_t unk20;
 };
 
-extern "C" int hkSignal2_MemberSlot_matchMethod_FOCollisionListener(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* arg, uint32_t type)
+extern "C" int hkSignal2_MemberSlot_matchMethod_FOCollisionListener(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (type == 0x10);
-    uint64_t value = arg->unk00;
+    uint8_t sizeMatch = (methodLength == 0x10);
+    uint64_t value = methodData->unk00;
     uint8_t addrMatch;
-    if (value == self->unk18 && (value == 0 || arg->unk08 == self->unk20)) {
+    if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
         addrMatch = 1;
     } else {
         addrMatch = 0;

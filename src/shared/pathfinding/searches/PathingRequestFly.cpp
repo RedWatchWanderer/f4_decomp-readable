@@ -130,9 +130,9 @@ struct Virtual3
 	virtual void F2(void* apOut);
 };
 
-void* PathingRequestFly_operator_assign(void* apOut, Virtual3* apObject)
+void* PathingRequestFly_operator_assign(void* apOut, Virtual3* aRequest)
 {
-	apObject->F2(apOut);
+	aRequest->F2(apOut);
 	return apOut;
 }
 
@@ -726,9 +726,9 @@ Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -756,13 +756,13 @@ struct Flags {
     char unknown000[0xba];
     uint16_t bits;
 
-    void BSPathingRequest_SetMustQueue(bool on);
+    void BSPathingRequest_SetMustQueue(bool abRH);
 };
 
 // Turns flag 0x40 on or off.
-void Flags::BSPathingRequest_SetMustQueue(bool on)
+void Flags::BSPathingRequest_SetMustQueue(bool abRH)
 {
-    if (on)
+    if (abRH)
         bits |= 0x40;
     else
         bits &= ~0x40;

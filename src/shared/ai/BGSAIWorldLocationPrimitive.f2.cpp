@@ -247,9 +247,9 @@ float NiPoint3_Length(float* v)
 
 // @f4 0x14000afa0  gamebryo/corelibs/nimain/win32/NiMath.inl:122
 // Square root of a float.
-float NiSqrt(float value)
+float NiSqrt(float fValue)
 {
-    return sqrtf(value);
+    return sqrtf(fValue);
 }
 
 // @f4 0x14000b210  VC/math.h:541

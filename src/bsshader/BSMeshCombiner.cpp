@@ -446,11 +446,11 @@ void BSTBTreePolicy_ClearEachImpl_BSTriShape(void* self, void* arFunctor, bool a
 extern void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry(void* self, void* arg, bool freeNodes)
+void BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry(void* self, void* arFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode_MeshOffsetsEntry(self, base + 0x10, arg, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_MeshOffsetsEntry(self, base + 0x10, arFunctor, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* pavail = *reinterpret_cast<uint8_t**>(base + 0x18); pavail != nullptr; ) {
             uint8_t* pcurr = pavail;
             pavail = *reinterpret_cast<uint8_t**>(pavail + 0x40);
@@ -2162,12 +2162,12 @@ namespace ns_BSTHashMapBase_Clear_BSTriShape {
 extern void BSTBTreePolicy_ClearNode_BSTriShape(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTHashMapBase_Clear_BSTriShape(void* self, bool freeNodes)
+void BSTHashMapBase_Clear_BSTriShape(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_BSTriShape(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_BSTriShape(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -2183,12 +2183,12 @@ namespace ns_BSTScrapSet_BSTriShape_Clear {
 extern void BSTBTreePolicy_ClearNode_BSTriShape(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTScrapSet_BSTriShape_Clear(void* self, bool freeNodes)
+void BSTScrapSet_BSTriShape_Clear(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_BSTriShape(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_BSTriShape(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -2204,12 +2204,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_BSTriShape {
 extern void BSTBTreePolicy_ClearNode_BSTriShape(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_BSTriShape(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_BSTriShape(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_BSTriShape(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_BSTriShape(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -2224,12 +2224,12 @@ void BSTBTreePolicy_ClearImpl_BSTriShape(void* self, bool freeNodes)
 extern void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_MeshOffsetsEntry(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_MeshOffsetsEntry(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_MeshOffsetsEntry(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_MeshOffsetsEntry(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x40);

@@ -261,9 +261,9 @@ void Interface3D::Renderer::Release()
 
 extern "C" { extern unsigned char Interface3D_bSystemDisabled; }
 
-void Interface3D_Renderer_DisableAll(char v)
+void Interface3D_Renderer_DisableAll(char abDisable)
 {
-    Interface3D_bSystemDisabled = v;
+    Interface3D_bSystemDisabled = abDisable;
 }
 
 // @f4 0x140ae5bc0  game/interface/Interface3DRenderer.cpp:1464
@@ -443,9 +443,9 @@ struct FieldHolder_u32_5c {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holder, uint32_t value)
+void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holder, uint32_t aeMode)
 {
-    holder->field = value;
+    holder->field = aeMode;
 }
 
 // @f4 0x140ae5ec0  game/interface/Interface3DRenderer.cpp:431
@@ -534,9 +534,9 @@ struct FieldHolder_ptr_a8 {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(FieldHolder_ptr_a8* holder, void* value)
+void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(FieldHolder_ptr_a8* holder, void* apGeometry)
 {
-    holder->field = value;
+    holder->field = apGeometry;
 }
 
 // @f4 0x140ae5f80  game/interface/Interface3DRenderer.cpp:506
@@ -888,9 +888,9 @@ struct FieldHolder_u32_68 {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_Offscreen_SetRenderTargetSize(FieldHolder_u32_68* holder, uint32_t value)
+void Interface3D_Renderer_Offscreen_SetRenderTargetSize(FieldHolder_u32_68* holder, uint32_t aeSize)
 {
-    holder->field = value;
+    holder->field = aeSize;
 }
 
 // @f4 0x140ae63e0  game/interface/Interface3DRenderer.cpp:133
@@ -962,9 +962,9 @@ struct FieldHolder_u32_60 {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_Offscreen_SetPostEffect(FieldHolder_u32_60* holder, uint32_t value)
+void Interface3D_Renderer_Offscreen_SetPostEffect(FieldHolder_u32_60* holder, uint32_t aeEffect)
 {
-    holder->field = value;
+    holder->field = aeEffect;
 }
 
 // @f4 0x140ae6480  game/interface/Interface3DRenderer.cpp:448
@@ -1721,9 +1721,9 @@ bool Renderer::Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* arOutUV, cons
 
 extern "C" { extern unsigned char Interface3D_bPreAAEnabled; }
 
-void Interface3D_Renderer_Debug_EnablePreAA(char v)
+void Interface3D_Renderer_Debug_EnablePreAA(char abValue)
 {
-    Interface3D_bPreAAEnabled = v;
+    Interface3D_bPreAAEnabled = abValue;
 }
 
 // @f4 0x140ae7570  game/interface/Interface3DRenderer.cpp:146
@@ -1731,9 +1731,9 @@ void Interface3D_Renderer_Debug_EnablePreAA(char v)
 
 extern "C" { extern unsigned char Interface3D_bPostAAEnabled; }
 
-void Interface3D_Renderer_Debug_EnablePostAA(char v)
+void Interface3D_Renderer_Debug_EnablePostAA(char abValue)
 {
-    Interface3D_bPostAAEnabled = v;
+    Interface3D_bPostAAEnabled = abValue;
 }
 
 // @f4 0x140ae7580  game/interface/Interface3DRenderer.cpp:147
@@ -3103,9 +3103,9 @@ struct ThreeWayChoice {
 
 // src: reasoned name. The candidate for kinds 0x3c and 0x3d; otherwise the alternate when the selector is set, else
 // the normal one.
-void* Interface3D_Renderer_PickCamera(ThreeWayChoice* choice, int32_t kind)
+void* Interface3D_Renderer_PickCamera(ThreeWayChoice* choice, int32_t auiTarget)
 {
-    if ((uint32_t)(kind - 0x3c) > 1) {
+    if ((uint32_t)(auiTarget - 0x3c) > 1) {
         return *(choice->second ? &choice->alternate : &choice->normal);
     }
     return choice->forSpecial;
@@ -3334,14 +3334,14 @@ void Interface3D_Renderer_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* object)
+void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* pR)
 {
-    if (object != 0) {
-        Interface3D_Renderer_dtor(object);
+    if (pR != 0) {
+        Interface3D_Renderer_dtor(pR);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pR, 0);
     }
 }
 
@@ -4319,17 +4319,17 @@ void BSFadeNode_ForEachGeometry_lambda_3f04edbc(BSFadeNode* object, Target* aFun
 uint32_t ArrayPartitionRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_Interface3D(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_Interface3D(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_Interface3D(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_Interface3D(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_Interface3D(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_Interface3D(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -5415,11 +5415,11 @@ struct CountedSlotArray {
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, each one
 // releasing its reference).
-void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems(CountedSlotArray* array, uint32_t index, uint32_t count)
+void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems(CountedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    CountedSlot* ploc = array->data + index;
-    if (count) {
-        uint64_t i = count;
+    CountedSlot* ploc = array->data + aiStartIndex;
+    if (aiCount) {
+        uint64_t i = aiCount;
         do {
             ploc->~CountedSlot();
             ++ploc;
@@ -5513,16 +5513,16 @@ void Renderer::SetTexture(uint32_t auiStage, Texture* apTexture)
 // @f4 0x140aec530  bsgraphics/win32/bsgraphicsrenderer_win32.h:855
 struct RendererShadowState
 {
-    void BSGraphics_RendererShadowState_SetTextureStateDirty(int bit);
+    void BSGraphics_RendererShadowState_SetTextureStateDirty(int aiFlag);
 
     uint8_t  unk00[0x18];
     uint32_t uiPSTextureStateDirty; // 0x18
 };
 
 // Sets the flag bit.
-void RendererShadowState::BSGraphics_RendererShadowState_SetTextureStateDirty(int bit)
+void RendererShadowState::BSGraphics_RendererShadowState_SetTextureStateDirty(int aiFlag)
 {
-    uiPSTextureStateDirty |= 1 << bit;
+    uiPSTextureStateDirty |= 1 << aiFlag;
 }
 
 // @f4 0x140aec550  bsshader/ImageSpaceEffectHUDGlass.h:65
@@ -5533,18 +5533,18 @@ struct FieldHolder_ptr_108 {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, void* value)
+void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, void* apShaderArray)
 {
-    holder->field = value;
+    holder->field = apShaderArray;
 }
 
 // @f4 0x140aec560  gamebryo/corelibs/nimain/NiCamera.inl:90
 // src: REASONED copies the observed fields in order.
-void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* src) {
-    dest[97] = src[0];
-    dest[98] = src[1];
-    dest[99] = src[2];
-    dest[100] = src[3];
+void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* kPort) {
+    dest[97] = kPort[0];
+    dest[98] = kPort[1];
+    dest[99] = kPort[2];
+    dest[100] = kPort[3];
 }
 
 // @f4 0x140aec590  Scaleform/src/gfx/gfx_player.h:1968

@@ -118,16 +118,16 @@ struct Object : ObjectBase
     uint8_t unknown008;
 };
 
-bool BSTaskletManager_CreateTaskGroup(Object* object, void** result)
+bool BSTaskletManager_CreateTaskGroup(Object* object, void** aResult)
 {
     if (object->unknown008 != 0)
     {
         void* pData;
         bool bResult = object->unknown020(&pData);
-        *result = pData;
+        *aResult = pData;
         return bResult;
     }
-    *result = NULL;
+    *aResult = NULL;
     return false;
 }
 

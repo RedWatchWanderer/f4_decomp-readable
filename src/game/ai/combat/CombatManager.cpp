@@ -662,13 +662,13 @@ struct ItemTable {
     uint16_t count;
 };
 
-void CombatManager_StopCombatWithActor(ItemTable* table, void* arg)
+void CombatManager_StopCombatWithActor(ItemTable* table, void* apActor)
 {
     uint32_t i = 0;
     while (i < table->count) {
         void* pcombatGroup = table->items[i];
         if (pcombatGroup != 0)
-            CombatGroup_RemoveTarget_Actor(pcombatGroup, arg);
+            CombatGroup_RemoveTarget_Actor(pcombatGroup, apActor);
         i++;
     }
 }
@@ -706,15 +706,15 @@ struct RegisteredGroups
 
 bool CombatGroup_IsTarget(RegisteredGroup* group, const Reference* reference);
 
-uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const Reference* reference)
+uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const Reference* apTarget)
 {
     uint32_t icount = 0;
-    if (reference)
+    if (apTarget)
     {
         for (uint32_t i = 0; i < registry->groups.extent; ++i)
         {
             RegisteredGroup* pgroup = registry->groups.entries[i];
-            if (pgroup && CombatGroup_IsTarget(pgroup, reference))
+            if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
                 icount += pgroup->memberCount;
         }
     }
@@ -1245,17 +1245,17 @@ bool CombatManager::GetHostileToActorsTargets(Actor* apActor, Actor* apAttacker)
 // @f4 0x141085560  game/ai/combat/CombatManager.cpp:608
 void CombatManager_TargetLocalActor(void*, void*, void*);
 
-void CombatManager_NotifyCombatGroupAddedTarget(void* apArg1, void* apArg2, void* apArg3)
+void CombatManager_NotifyCombatGroupAddedTarget(void* apArg1, void* apGroup, void* apTarget)
 {
-    CombatManager_TargetLocalActor(apArg1, apArg3, apArg2);
+    CombatManager_TargetLocalActor(apArg1, apTarget, apGroup);
 }
 
 // @f4 0x141085580  game/ai/combat/CombatManager.cpp:616
 void CombatManager_UntargetLocalActor(void*, void*, void*);
 
-void CombatManager_NotifyCombatGroupRemovedTarget(void* apArg1, void* apArg2, void* apArg3)
+void CombatManager_NotifyCombatGroupRemovedTarget(void* apArg1, void* apGroup, void* apTarget)
 {
-    CombatManager_UntargetLocalActor(apArg1, apArg3, apArg2);
+    CombatManager_UntargetLocalActor(apArg1, apTarget, apGroup);
 }
 
 // @f4 0x1410855a0  game/ai/combat/CombatManager.cpp:624
@@ -3418,12 +3418,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_int64(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_int64(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x141089490  bscore/bstsingleton.h:225

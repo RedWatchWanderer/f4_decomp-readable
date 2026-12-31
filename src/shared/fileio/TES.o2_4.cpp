@@ -218,9 +218,9 @@ Owner* LoadingStatusChanged_QEventSource(Object* object);
 void BSTEventSource_LoadingStatusChanged_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void LoadingStatusChanged_UnregisterForEvent(Object* object)
+void LoadingStatusChanged_UnregisterForEvent(Object* apSink)
 {
-    BSTEventSource_LoadingStatusChanged_Event_UnregisterSink(LoadingStatusChanged_QEventSource(object), object);
+    BSTEventSource_LoadingStatusChanged_Event_UnregisterSink(LoadingStatusChanged_QEventSource(apSink), apSink);
 }
 
 // @f4 0x1401082e0  shared/fileio/TES.cpp:10702

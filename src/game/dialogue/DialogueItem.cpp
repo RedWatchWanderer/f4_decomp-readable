@@ -299,19 +299,19 @@ static inline void Swap(T& a, T& b)
     b = temp;
 }
 
-Record* DialogueItem_operator_assign(Record* self, Record* other)
+Record* DialogueItem_operator_assign(Record* self, Record* aRhs)
 {
-    Swap(other->unk10, self->unk10);
-    Swap(other->unk08, self->unk08);
-    Swap(other->unk00, self->unk00);
-    Swap(other->unk18, self->unk18);
-    Swap(other->unk20, self->unk20);
-    Swap(other->unk28, self->unk28);
-    Swap(other->unk30, self->unk30);
-    Swap(other->unk38, self->unk38);
-    Swap(other->unk3c, self->unk3c);
-    Swap(other->unk3d, self->unk3d);
-    Swap(other->unk3e, self->unk3e);
+    Swap(aRhs->unk10, self->unk10);
+    Swap(aRhs->unk08, self->unk08);
+    Swap(aRhs->unk00, self->unk00);
+    Swap(aRhs->unk18, self->unk18);
+    Swap(aRhs->unk20, self->unk20);
+    Swap(aRhs->unk28, self->unk28);
+    Swap(aRhs->unk30, self->unk30);
+    Swap(aRhs->unk38, self->unk38);
+    Swap(aRhs->unk3c, self->unk3c);
+    Swap(aRhs->unk3d, self->unk3d);
+    Swap(aRhs->unk3e, self->unk3e);
     return self;
 }
 
@@ -778,9 +778,9 @@ struct Owner6 {
 };
 
 // DialogueItem_lambda_1bceda6b_operator_call: notify the optional object, then report success.
-int DialogueItem_lambda_1bceda6b_operator_call(void* self, Owner6* obj)
+int DialogueItem_lambda_1bceda6b_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -797,10 +797,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int DialogueItem_lambda_1bceda6b_helper_func_cdecl(Closable221* self)
+int DialogueItem_lambda_1bceda6b_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

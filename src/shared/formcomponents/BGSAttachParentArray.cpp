@@ -1570,11 +1570,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray(ContainerAllocator*, void* allocation)
+void BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray(ContainerAllocator*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x140048d40  bscore/BSTScatterTable.h:301
@@ -1799,9 +1799,9 @@ struct Record
     unsigned short unk16;
     unsigned short unk18;
 };
-bool BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE(const Record* record, unsigned short expected)
+bool BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE(const Record* record, unsigned short ausVersion)
 {
-    return record->unk18 >= expected;
+    return record->unk18 >= ausVersion;
 }
 
 // @f4 0x140048f80  shared/tesforms/character/BGSKeyword.h:261

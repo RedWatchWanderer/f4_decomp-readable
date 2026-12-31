@@ -165,10 +165,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_operator_call(void* self, Closable21e* target)
+int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -186,10 +186,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_helper_func_cdecl(Closable221* self)
+int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -383,13 +383,13 @@ public:
     uint8_t flags;
 };
 
-void BGSSceneAction_SetActionComplete(FlaggedObject* object, bool enable)
+void BGSSceneAction_SetActionComplete(FlaggedObject* object, bool abDone)
 {
-    if (enable && object->unk30())
+    if (abDone && object->unk30())
         return;
 
     object->flags &= 0xFD;
-    object->flags |= (uint8_t)((enable & 1) * 2);
+    object->flags |= (uint8_t)((abDone & 1) * 2);
 }
 
 // @f4 0x1429c0070  bsmain/bspointerhandlemanager.h:615

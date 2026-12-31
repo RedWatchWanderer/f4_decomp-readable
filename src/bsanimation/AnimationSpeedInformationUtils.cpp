@@ -38,7 +38,7 @@ void hkbCharacter_ctor(void*, void*);
 void hkbCharacter_dtor(void*);
 void hkbCharacter_setBehavior(void*, void*);
 
-void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* apArg1, void* apArg2)
+void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* arSubGraphRoot, void* arAnimationSpeedInfo)
 {
     unsigned char tempCharacter[224];
     StackObj20 tmp2;
@@ -50,11 +50,11 @@ void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* apArg1, 
     tmp3.m0 = StateMachineSpeedInformationInitializationFunctor_vftable;
     tmp2.mb = 0x0; tmp2.mb_hi = 0x0;
     tmp2.ma = 1;
-    tmp3.m8 = apArg2;
-    hkbCharacter_ctor(tempCharacter, apArg2);
-    hkbCharacter_setBehavior(tempCharacter, apArg1);
+    tmp3.m8 = arAnimationSpeedInfo;
+    hkbCharacter_ctor(tempCharacter, arAnimationSpeedInfo);
+    hkbCharacter_setBehavior(tempCharacter, arSubGraphRoot);
     hkbContext_ctor_hkbCharacter(context, tempCharacter, 0, 0);
-    BShkbUtils_GraphInspectionFromNode(&tmp2, &tmp3, context, apArg1);
+    BShkbUtils_GraphInspectionFromNode(&tmp2, &tmp3, context, arSubGraphRoot);
     hkbContext_dtor(context);
     hkbCharacter_dtor(tempCharacter);
 }

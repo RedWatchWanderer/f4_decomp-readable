@@ -25,9 +25,9 @@
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor(void* object);
 
 // src: reasoned — tail call on a sub-object at offset 8
-void CombatBlackboardMember_DestroyObject_Actor(void* self, void* object)
+void CombatBlackboardMember_DestroyObject_Actor(void* self, void* apObject)
 {
-    BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor((char*)object + 8);
+    BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor((char*)apObject + 8);
 }
 
 // @f4 0x14103b540  bscore/BSTScatterTable.h:211
@@ -37,9 +37,9 @@ struct Self {
 };
 
 // src: reasoned - field accessor at offset 0x8
-void BSTScatterTableKernel_DestructEntry_BSPointerHandle_BSTSetKeyValuePolicy(Self* self)
+void BSTScatterTableKernel_DestructEntry_BSPointerHandle_BSTSetKeyValuePolicy(Self* apEntry)
 {
-    self->value = nullptr;
+    apEntry->value = nullptr;
 }
 
 // @f4 0x14103b550  bscore/BSTArray.inl:1452
@@ -74,10 +74,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -237,14 +237,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSPointerHandle_Actor(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSPointerHandle_Actor(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &entries[table->freeOffset];
+            HashEntry* pentry = &apTable[table->freeOffset];
             if (pentry->next == 0) {
                 presult = pentry;
             }
@@ -299,34 +299,34 @@ float BSPathingLOSGridMap::GetSeenPercent()
 }
 
 // @f4 0x14103ba70  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x14103ba90  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x14103bab0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatGroup(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_CombatGroup(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14103bac0  bscore/BSTArray.inl:1486
@@ -452,8 +452,8 @@ uint32_t BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_InsertUninitialized
 // @f4 0x14103bc20  game/ai/combat/CombatBlackboard.inl:488
 void CombatBlackboardUtilities_LoadObject_Actor(void *first, void *second);
 
-void CombatBlackboardMember_LoadObject_Actor(void *, void *first, void *second) {
-  CombatBlackboardUtilities_LoadObject_Actor(first, second);
+void CombatBlackboardMember_LoadObject_Actor(void *, void *apLoadGameBuffer, void *apObject) {
+  CombatBlackboardUtilities_LoadObject_Actor(apLoadGameBuffer, apObject);
 }
 
 // @f4 0x14103bc30  game/ai/combat/CombatBlackboard.inl:470
@@ -467,11 +467,11 @@ struct CombatBlackboardSetMember {
 extern void BSTScatterTableBase_ForEachImpl_lambda_9fd29d7d(void* set, void* handleRef);
 
 // Forwards the handle to the other member's actor set.
-void CombatBlackboardMember_MergeObjects_Actor(CombatBlackboardSetMember* self, uint64_t value, CombatBlackboardSetMember* other)
+void CombatBlackboardMember_MergeObjects_Actor(CombatBlackboardSetMember* self, uint64_t apObject1, CombatBlackboardSetMember* apObject2)
 {
-	uint64_t handle = value;
+	uint64_t handle = apObject1;
 	uint64_t* valuePtr = &handle;
-	BSTScatterTableBase_ForEachImpl_lambda_9fd29d7d(&other->set, &valuePtr);
+	BSTScatterTableBase_ForEachImpl_lambda_9fd29d7d(&apObject2->set, &valuePtr);
 }
 
 // @f4 0x14103bc60  bscore/BSTArray.inl:1478
@@ -531,23 +531,23 @@ void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSPointerHandle_Act
 // @f4 0x14103bd00  bscore/BSTObjectArena.h:66
 // BSTObjectArena_PageEnd_BSTTuple3: returns address 0x600 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* BSTObjectArena_PageEnd_BSTTuple3(void* self) { return (char*)self + 0x600; }
+void* BSTObjectArena_PageEnd_BSTTuple3(void* apPage) { return (char*)apPage + 0x600; }
 
 // @f4 0x14103bd10  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_Actor(void* rcx)
+void* BSTObjectArena_PageEnd_Actor(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x14103bd20  bscore/BSTObjectArena.h:68
 // BSTObjectArena_PageEndT_BSTTuple3: returns address 0x600 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* BSTObjectArena_PageEndT_BSTTuple3(void* self) { return (char*)self + 0x600; }
+void* BSTObjectArena_PageEndT_BSTTuple3(void* apPage) { return (char*)apPage + 0x600; }
 
 // @f4 0x14103bd30  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_Actor(void* rcx)
+void* BSTObjectArena_PageEndT_Actor(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x14103c0a0  bscore/BSTScatterTable.h:916

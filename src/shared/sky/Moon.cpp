@@ -961,8 +961,8 @@ void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* apObject)
 
 // @f4 0x140648c10  gamebryo/corelibs/nimain/NiAVObject.inl:428
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetQwordBitAt108Mask20(uint64_t* fields, bool enabled) {
-    if (enabled) {
+void SetQwordBitAt108Mask20(uint64_t* fields, bool bDisplay) {
+    if (bDisplay) {
         fields[33] |= 0x20;
     } else {
         fields[33] &= ~0x20;
@@ -978,14 +978,14 @@ void SetQwordBitAt108Mask20(uint64_t* fields, bool enabled) {
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short value, unsigned short clear, unsigned char shift);
+    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short m_field;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, unsigned char shift)
+BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~clear) | (value << shift));
+    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
     return this;
 }
 
@@ -1026,12 +1026,12 @@ struct NiAlphaProperty {
     uint64_t pExtra;  // 20
     uint16_t m_uFlags;  // 28
 
-    void NiAlphaProperty_SetNoSorter(bool a_set);
+    void NiAlphaProperty_SetNoSorter(bool bNoSort);
 };
 
-void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool a_set)
+void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool bNoSort)
 {
-    if (a_set) {
+    if (bNoSort) {
         m_uFlags |= 0x2000;
     } else {
         m_uFlags &= ~0x2000;
@@ -1044,7 +1044,7 @@ struct Obj {
     int m_value;
 };
 
-void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int v) { self->m_value = v; }
+void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int type) { self->m_value = type; }
 
 // @f4 0x1429da370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Moon[];

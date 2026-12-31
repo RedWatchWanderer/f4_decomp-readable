@@ -10,19 +10,19 @@
 void ScrapHeap_Allocate(void* a, void* b, uint64_t value);
 
 // Forwards with the value widened.
-void ScrapHeap_AllocateAlignImpl(void* a, void* b, uint32_t value)
+void ScrapHeap_AllocateAlignImpl(void* a, void* aSize, uint32_t aAlignment)
 {
-    ScrapHeap_Allocate(a, b, value);
+    ScrapHeap_Allocate(a, aSize, aAlignment);
 }
 
 // @f4 0x141b13da0  bscore/ScrapHeap.cpp:684
 void ScrapHeap_Deallocate(void* heap, void* memory);
 
 // src: modding community (ScrapHeap::Deallocate is ScrapHeap_Deallocate); frees *pointer from the heap and clears it.
-void ScrapHeap_DeallocateAlignImpl(void* heap, void** pointer)
+void ScrapHeap_DeallocateAlignImpl(void* heap, void** apBlock)
 {
-    ScrapHeap_Deallocate(heap, *pointer);
-    *pointer = 0;
+    ScrapHeap_Deallocate(heap, *apBlock);
+    *apBlock = 0;
 }
 
 // @f4 0x141b13dd0  bscore/ScrapHeap.cpp:669
@@ -474,9 +474,9 @@ void ScrapHeap_GetMemoryStats(ScrapHeap*)
 
 // @f4 0x141b146e0  bscore/ScrapHeap.cpp:160
 // src: reasoned; the 62-bit value of the word (the two top bits are flags). Name unknown.
-unsigned long long ScrapHeap_Size(void* unused, const unsigned long long* word)
+unsigned long long ScrapHeap_Size(void* unused, const unsigned long long* apMem)
 {
-    return *word & 0x3fffffffffffffff;
+    return *apMem & 0x3fffffffffffffff;
 }
 
 // @f4 0x141b14700  bscore/ScrapHeap.cpp:167
@@ -637,9 +637,9 @@ void ScrapHeap_SetMaxMemory()
 
 // @f4 0x141b14820  bscore/ScrapHeap.cpp:223
 // src: reasoned; the number of 8-byte units needed for the size, minus one. Name unknown.
-unsigned long long ScrapHeap_GetSmallBlockIndex(unsigned long long size)
+unsigned long long ScrapHeap_GetSmallBlockIndex(unsigned long long aSize)
 {
-    return ((size + 7) >> 3) - 1;
+    return ((aSize + 7) >> 3) - 1;
 }
 
 // @f4 0x141b14840  bscore/ScrapHeap.cpp:231
@@ -1469,18 +1469,18 @@ void* ScrapHeap::ScrapHeap_scalar_deleting_dtor(uint32_t flags)
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, unsigned long long size, unsigned long allocationType, unsigned long protect);
 
 // src: Windows import (VirtualAlloc with MEM_COMMIT, PAGE_READWRITE); true when the pages were committed. Name unknown.
-bool BSPlatformVirtualCommit(void* unused, void* address, unsigned long long size)
+bool BSPlatformVirtualCommit(void* apNameC, void* apPtr, unsigned long long aiCommitSize)
 {
-    return VirtualAlloc(address, size, 0x1000, 4) != 0;
+    return VirtualAlloc(apPtr, aiCommitSize, 0x1000, 4) != 0;
 }
 
 // @f4 0x141b15310  bscore/win32/bscorememory_win32.inl:44
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
 
 // src: Windows import (VirtualFree with MEM_DECOMMIT); true when the pages were decommitted. Name unknown.
-bool BSPlatformVirtualDeCommit(void* address, unsigned long long size)
+bool BSPlatformVirtualDeCommit(void* apPtr, unsigned long long aiDecommitSize)
 {
-    return VirtualFree(address, size, 0x4000) == 1;
+    return VirtualFree(apPtr, aiDecommitSize, 0x4000) == 1;
 }
 
 // @f4 0x141b15370  bscore/bstintrusiverbtree.h:94

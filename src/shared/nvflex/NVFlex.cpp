@@ -730,8 +730,8 @@ struct BSSemaphoreBase {
 };
 
 // Creates the semaphore with the given initial and maximum count.
-BSSemaphoreBase* BSSemaphoreBase_ctor(BSSemaphoreBase* semaphore, LONG initialCount, LONG maximumCount) {
-    semaphore->handle = CreateSemaphoreA(0, initialCount, maximumCount, 0);
+BSSemaphoreBase* BSSemaphoreBase_ctor(BSSemaphoreBase* semaphore, LONG aiCount, LONG aiMaxCount) {
+    semaphore->handle = CreateSemaphoreA(0, aiCount, aiMaxCount, 0);
     return semaphore;
 }
 
@@ -1016,18 +1016,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

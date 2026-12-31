@@ -1990,10 +1990,10 @@ struct Plane {
 
 extern bool CombatMathUtilities_CalculateIntersection_Line_HalfSpace(const Segment &, const Plane &, float &, float &);
 
-bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &start, const NiPoint3 &velocity,
+bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &arProjectileLocation, const NiPoint3 &arProjectileVelocity,
                    float afProjectileGravity, const NiPoint3 &arLocation, float afHeading,
                    NiPoint3 &arTrajectoryLocation) {
-  Segment projectileTrajectory(start, start + velocity);
+  Segment projectileTrajectory(arProjectileLocation, arProjectileLocation + arProjectileVelocity);
   Plane halfSpace;
   halfSpace.normal.z = NiPoint3_ZERO_z;
   halfSpace.normal.x = sinf(afHeading);
@@ -2007,9 +2007,9 @@ bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &start, const 
     arTrajectoryLocation = hit;
     float drop = 0.0f;
     if (afProjectileGravity > 0) {
-      float dx = start.x - hit.x, dy = start.y - hit.y;
+      float dx = arProjectileLocation.x - hit.x, dy = arProjectileLocation.y - hit.y;
       float distanceSquared = dx * dx + dy * dy;
-      float speedSquared = velocity.x * velocity.x + velocity.y * velocity.y;
+      float speedSquared = arProjectileVelocity.x * arProjectileVelocity.x + arProjectileVelocity.y * arProjectileVelocity.y;
       drop = (0.5f * afProjectileGravity * CombatUtilities_fWorldGravity) * distanceSquared /
              speedSquared;
 
@@ -3090,11 +3090,11 @@ bool CombatUtilities::CheckStraightPath(TESObjectREFR* apRef, const NiPoint3& ar
 extern "C" bool CombatUtilities_CheckStraightPathNavmeshFast(void* self, void* a, void* b, float f);
 extern "C" bool CombatUtilities_CheckStraightPathObstacles(void* self, void* a, void* b, float f, float g);
 
-extern "C" bool CombatUtilities_CheckStraightPathFast(void* self, void* a, void* b, float f, float g)
+extern "C" bool CombatUtilities_CheckStraightPathFast(void* apRef, void* arStartLocation, void* arEndLocation, float afSpeed, float afMinDistance)
 {
     bool bresult = false;
-    if (CombatUtilities_CheckStraightPathNavmeshFast(self, a, b, g)) {
-        if (CombatUtilities_CheckStraightPathObstacles(self, a, b, f, g)) {
+    if (CombatUtilities_CheckStraightPathNavmeshFast(apRef, arStartLocation, arEndLocation, afMinDistance)) {
+        if (CombatUtilities_CheckStraightPathObstacles(apRef, arStartLocation, arEndLocation, afSpeed, afMinDistance)) {
             bresult = true;
         }
     }
@@ -4898,13 +4898,13 @@ struct Flag
 
 extern "C" float CalculateActorRange_lambda_303410dd_lambda_45b2f58a(void* self, void* arg2, Flag* flag, Value* value);
 
-float CombatUtilities_CalculateAccurateAttackRange(void* self, void* apTarget)
+float CombatUtilities_CalculateAccurateAttackRange(void* arAttacker, void* apTarget)
 {
     Flag flag = Flag();
     Value value;
-    value.m_pSelf = self;
+    value.m_pSelf = arAttacker;
     value.m_ppArg2 = &apTarget;
-    return CalculateActorRange_lambda_303410dd_lambda_45b2f58a(self, apTarget, &flag, &value);
+    return CalculateActorRange_lambda_303410dd_lambda_45b2f58a(arAttacker, apTarget, &flag, &value);
 }
 }   // namespace ns_CombatUtilities_CalculateAccurateAttackRange
 
@@ -5303,14 +5303,14 @@ void  ActorUtils_ApplyActorRotationInverse(Space* space, NiPoint3* point); // co
 void* CombatUtilities_GetAimAnglesFromVector(const NiPoint3* point, void* first, void* second);
 
 // Converts a copy of the point into the given space and passes it on.
-void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& point, Space* space, void* first, void* second)
+void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& arVector, Space* arActorRotation, void* arfHorizontalAngle, void* arfVerticalAngle)
 {
     NiPoint3 local;
-    local.x = point.x;
-    local.y = point.y;
-    local.z = point.z;
-    ActorUtils_ApplyActorRotationInverse(space, &local);
-    return CombatUtilities_GetAimAnglesFromVector(&local, first, second);
+    local.x = arVector.x;
+    local.y = arVector.y;
+    local.z = arVector.z;
+    ActorUtils_ApplyActorRotationInverse(arActorRotation, &local);
+    return CombatUtilities_GetAimAnglesFromVector(&local, arfHorizontalAngle, arfVerticalAngle);
 }
 
 // @f4 0x1410b8c70  game/ai/combat/CombatPathingRequest.h:70
@@ -9879,9 +9879,9 @@ extern "C" bool CombatPathingSearchPolicyStandard_CanCrossEdge(void* a1, void* a
 
 // Reports whether the check passes and the mode is not 1 or 2.
 // src: reasoned name
-bool CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_operator_call(void* a1, void* a2, void* a3, int a4)
+bool CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_operator_call(void* a1, void* arStartEdge, void* arEndEdge, int aEdgeType)
 {
-    if (CombatPathingSearchPolicyStandard_CanCrossEdge(a1, a2, a3) && (unsigned int)(a4 - 1) > 1)
+    if (CombatPathingSearchPolicyStandard_CanCrossEdge(a1, arStartEdge, arEndEdge) && (unsigned int)(aEdgeType - 1) > 1)
         return true;
     return false;
 }

@@ -164,9 +164,9 @@ public:
 };
 }
 
-void * hkcdStaticMeshTreeBase::Section::operator new(unsigned __int64, void * arg1)
+void * hkcdStaticMeshTreeBase::Section::operator new(unsigned __int64, void * p)
 {
-    return arg1;
+    return p;
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_operator_new
 
@@ -178,9 +178,9 @@ public:
     static void * operator new(unsigned __int64, void *);
 };
 
-void * hkcdStaticMeshTreeBase::operator new(unsigned __int64, void * arg1)
+void * hkcdStaticMeshTreeBase::operator new(unsigned __int64, void * p)
 {
-    return arg1;
+    return p;
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_operator_new
 

@@ -182,12 +182,12 @@ void BGSSaveLoadManager_GetSaveDirectoryPath(BGSSaveLoadManager* self, void* apD
 }   // namespace ns_BGSSaveLoadManager_GetSaveDirectoryPath
 
 // @f4 0x140cecb00  game/savegame/BGSSaveLoadManager.cpp:944
-void BGSSaveLoadManager_GetFullFileName(void* object, const char* source, char* buffer)
+void BGSSaveLoadManager_GetFullFileName(void* object, const char* apFileName, char* apFullFileName)
 {
-    strcpy_s(buffer, 0x104, source);
-    size_t ilength = strlen(buffer);
-    if (ilength < 4 || _stricmp(buffer + ilength - 4, ".fos") != 0)
-        strcat_s(buffer, 0x104, ".fos");
+    strcpy_s(apFullFileName, 0x104, apFileName);
+    size_t ilength = strlen(apFullFileName);
+    if (ilength < 4 || _stricmp(apFullFileName + ilength - 4, ".fos") != 0)
+        strcat_s(apFullFileName, 0x104, ".fos");
 }
 
 // @f4 0x140cecb70  game/savegame/BGSSaveLoadManager.cpp:977
@@ -1363,23 +1363,23 @@ bool BGSSaveLoadManager::UpdatePlayerIDUsed(uint64_t aPlayerID)
 // @f4 0x140cefa90  game/savegame/BGSSaveLoadManager.cpp:3615
 extern char str_empty_38[];
 
-void BGSSaveLoadManager_ScrubFileName(void* unused, char* text)
+void BGSSaveLoadManager_ScrubFileName(void* unused, char* apFileName)
 {
-    size_t ilength = strlen(text);
+    size_t ilength = strlen(apFileName);
     uint32_t i = 0;
     if (ilength != 0)
     {
         do
         {
             uint32_t pos = i;
-            char current = text[pos];
+            char current = apFileName[pos];
             if (current < 0)
             {
-                text[pos] = ' ';
+                apFileName[pos] = ' ';
             }
             else if (strchr(str_empty_38, current) != 0)
             {
-                text[pos] = (text[pos] == '"') ? (char)(0x27) : ' ';
+                apFileName[pos] = (apFileName[pos] == '"') ? (char)(0x27) : ' ';
             }
             ++i;
         } while ((size_t)i < ilength);
@@ -3518,9 +3518,9 @@ struct Owner6 {
 };
 
 // BGSSaveLoadManager_lambda_fe721b8e_operator_call: notify the optional object, then report success.
-int BGSSaveLoadManager_lambda_fe721b8e_operator_call(void* self, Owner6* obj)
+int BGSSaveLoadManager_lambda_fe721b8e_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -3537,10 +3537,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSaveLoadManager_lambda_fe721b8e_helper_func_cdecl(Closable221* self)
+int BGSSaveLoadManager_lambda_fe721b8e_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -4129,10 +4129,10 @@ struct TimeHolder {
     FILETIME time;
 };
 
-int SaveFileSort(TimeHolder* object, TimeHolder* other)
+int SaveFileSort(TimeHolder* apCompare1, TimeHolder* apCompare2)
 {
-    FILETIME firstTime = object->time;
-    FILETIME time2 = other->time;
+    FILETIME firstTime = apCompare1->time;
+    FILETIME time2 = apCompare2->time;
     return CompareFileTime(&firstTime, &time2);
 }
 
@@ -4378,10 +4378,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSLocation_BGSSaveLoadManager: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSLocation_BGSSaveLoadManager(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSLocation_BGSSaveLoadManager(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -7944,13 +7944,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_uint64_BSFixedString(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_uint64_BSFixedString(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x140cf9230  bscore/win32/bsstring_win32.h:47
@@ -9769,10 +9769,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSFixedString(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_uint64_BSFixedString(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_uint64_BSFixedString(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSFixedString(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_uint64_BSFixedString

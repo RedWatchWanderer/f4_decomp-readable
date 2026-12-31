@@ -873,8 +873,8 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
 
 // @f4 0x1408367d0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1132,11 +1132,11 @@ struct CountedSlotArray {
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, each one
 // releasing its reference).
-void BSTArray_DestructItems_AttractionObjectLOSUtils(CountedSlotArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_AttractionObjectLOSUtils(CountedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    CountedSlot* ploc = array->data + index;
-    if (count) {
-        uint64_t i = count;
+    CountedSlot* ploc = array->data + aiStartIndex;
+    if (aiCount) {
+        uint64_t i = aiCount;
         do {
             ploc->~CountedSlot();
             ++ploc;
@@ -1251,19 +1251,19 @@ struct UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* GetNewEntry(UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* entries);
+    UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* GetNewEntry(UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel::GetNewEntry(UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* entries)
+UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntryKernel::GetNewEntry(UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* apTable)
 {
     UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

@@ -45,7 +45,7 @@ extern float fdot11;  // up squared
 extern float finvDenom;  // inverse determinant
 
 // src: reasoned from the three barycentric weights and the fixed triangle vertices
-bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const TrianglePoint &point) {
+bool ComputeEquilateralTriangleWeights(BarycentricWeights &arkOutWeight, const TrianglePoint &arkInCoords) {
     // The first call initializes the vertices, edge vectors, and their dot products.
     if (!(S2_ChargenUtils & (1u << 0))) {
         S2_ChargenUtils |= 1u << 0;
@@ -75,7 +75,7 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const Triang
         S2_ChargenUtils |= 1u << 5;
         new (&v1_ChargenUtils) TrianglePoint(apex - right);
     }
-    const TrianglePoint v2 = point - right;
+    const TrianglePoint v2 = arkInCoords - right;
     if (!(S2_ChargenUtils & (1u << 6))) {
         S2_ChargenUtils |= 1u << 6;
         fdot00 = v0_ChargenUtils.dot(v0_ChargenUtils);
@@ -96,12 +96,12 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const Triang
     }
     const float first = (fdot11 * fdot02 - fdot01 * fdot12) * finvDenom;
     const float second = (fdot00 * fdot12 - fdot01 * fdot02) * finvDenom;
-    weights.a = first;
-    weights.b = second;
-    weights.c = 1.0f - first - second;
-    return weights.a >= -0.0001f && weights.a <= 1.0001f &&
-           weights.b >= -0.0001f && weights.b <= 1.0001f &&
-           weights.c >= -0.0001f && weights.c <= 1.0001f;
+    arkOutWeight.a = first;
+    arkOutWeight.b = second;
+    arkOutWeight.c = 1.0f - first - second;
+    return arkOutWeight.a >= -0.0001f && arkOutWeight.a <= 1.0001f &&
+           arkOutWeight.b >= -0.0001f && arkOutWeight.b <= 1.0001f &&
+           arkOutWeight.c >= -0.0001f && arkOutWeight.c <= 1.0001f;
 }
 
 // @f4 0x140cad1b0  game/misc/ChargenUtils.cpp:289

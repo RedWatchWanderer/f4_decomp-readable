@@ -1615,9 +1615,9 @@ template struct hkArray<Elem>;
 // @f4 0x14191ca90  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:179
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hknpHBPFinishUpdateTask_getName(void* apArg1, void* apArg2)
+void hknpHBPFinishUpdateTask_getName(void* apArg1, void* nameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Broad phase: Export new pairs");
+    hkStringBuf_operator_assign_char(nameOut, "Broad phase: Export new pairs");
 }
 
 // @f4 0x14191caa0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:116
@@ -1637,9 +1637,9 @@ void hknpHBPTreeVsTreeTask_getName(int64_t self,uint64_t nameOut)
 // @f4 0x14191cad0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:34
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* apArg2)
+void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* nameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Broad phase: Update dirty bodies");
+    hkStringBuf_operator_assign_char(nameOut, "Broad phase: Update dirty bodies");
 }
 
 // @f4 0x14191cae0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:69

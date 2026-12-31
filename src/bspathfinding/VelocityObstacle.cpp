@@ -722,11 +722,11 @@ struct Stream {
 void VelocityObstacle_Polygon_Read(void* object, Stream* stream);
 
 // Reads the object's common part (VelocityObstacle_Polygon_Read), then its 32-bit value at +0xA0 from the stream.
-void VelocityObstacle_ObstaclePolygon_Read(char* object, Stream* stream)
+void VelocityObstacle_ObstaclePolygon_Read(char* object, Stream* arStream)
 {
-    VelocityObstacle_Polygon_Read(object, stream);
+    VelocityObstacle_Polygon_Read(object, arStream);
     uint32_t value;
-    stream->Read(&value);
+    arStream->Read(&value);
     *reinterpret_cast<uint32_t*>(object + 0xA0) = value;
 }
 
@@ -952,11 +952,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_VelocityObstacle_ObstaclePolygon_VO_TYPE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_VelocityObstacle_ObstaclePolygon_VO_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 

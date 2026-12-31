@@ -302,11 +302,11 @@ struct Avoider {
 
 // src: RTTI (slot 2 of MovementAgentActorAvoider's vtable); the function's name is not known. While the owner (the
 // pointer just before this base) is active, updates the avoider at +0x10 with the context's actor (+0x50).
-void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* context)
+void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* arRetData)
 {
     Owner* owner = *reinterpret_cast<Owner**>(base - 8);
     if (owner->IsActive()) {
-        reinterpret_cast<Avoider*>(base + 0x10)->Update(*reinterpret_cast<void**>(context + 0x50));
+        reinterpret_cast<Avoider*>(base + 0x10)->Update(*reinterpret_cast<void**>(arRetData + 0x50));
     }
 }
 
@@ -1552,18 +1552,18 @@ struct Data {
     uint32_t unk18;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_ObstacleMovingSphere(Cls* self, Data* src)
+extern "C" uint32_t BSTObjectArena_Add_ObstacleMovingSphere(Cls* self, Data* arElem)
 {
     uint32_t* dst = static_cast<uint32_t*>(BSTObjectArena_Reserve_ObstacleMovingSphere(self));
     if (dst != nullptr) {
-        dst[0] = src->unk00;
-        dst[1] = src->unk04;
-        dst[2] = src->unk08;
-        dst[3] = src->unk0c;
-        dst[4] = src->unk10;
+        dst[0] = arElem->unk00;
+        dst[1] = arElem->unk04;
+        dst[2] = arElem->unk08;
+        dst[3] = arElem->unk0c;
+        dst[4] = arElem->unk10;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        dst[5] = src->unk14;
-        dst[6] = src->unk18;
+        dst[5] = arElem->unk14;
+        dst[6] = arElem->unk18;
     }
     return self->unk38 - 1;
 }
@@ -1772,9 +1772,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy(void*, MovementAgent* product)
+void BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -1866,9 +1866,9 @@ uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
 
 void MovementAvoidancePriority_Read(void*, void*);
 
-bool BSPathingStream_Trait_MovementAvoidancePriority_Read(char* rcx, char* rdx)
+bool BSPathingStream_Trait_MovementAvoidancePriority_Read(char* arStream, char* arVal)
 {
-    MovementAvoidancePriority_Read(rdx, rcx);
+    MovementAvoidancePriority_Read(arVal, arStream);
     return 1;
 }
 

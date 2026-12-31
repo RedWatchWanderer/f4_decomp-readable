@@ -103,9 +103,9 @@ extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(WeaponAnim
 // @f4 0x1408224f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:53
 void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(void*, void*, unsigned char);
 
-void WeaponAnimationGraphManagerHolder_TargetWeaponManager(void* apArg1, void* apArg2)
+void WeaponAnimationGraphManagerHolder_TargetWeaponManager(void* apArg1, void* ar3DToAnimate)
 {
-    IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(apArg1, apArg2, 1);
+    IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(apArg1, ar3DToAnimate, 1);
 }
 
 // @f4 0x140822500  shared/animation/WeaponAnimationGraphManagerHolder.cpp:60

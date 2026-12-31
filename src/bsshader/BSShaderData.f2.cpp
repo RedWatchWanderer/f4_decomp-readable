@@ -550,9 +550,9 @@ inline float Min(float a, float b) { return a < b ? a : b; }
 inline float Max(float a, float b) { return a < b ? b : a; }
 
 // Sets the material's value at 0x84, clamped to [0, 1].
-void BSLightingShaderProperty_SetRefractionPower(ShaderProperty* apProperty, float afValue)
+void BSLightingShaderProperty_SetRefractionPower(ShaderProperty* apProperty, float afRefractionPower)
 {
-    apProperty->pMaterial->fValue84 = Min(Max(afValue, 0.0f), 1.0f);
+    apProperty->pMaterial->fValue84 = Min(Max(afRefractionPower, 0.0f), 1.0f);
 }
 
 // @f4 0x1427ca270  bsshader/shaders/BSLightingShaderProperty.h:469

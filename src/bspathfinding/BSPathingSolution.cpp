@@ -723,20 +723,20 @@ struct Segment
 
 struct Query
 {
-    void BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* center, float a, float halfHeight, float b, bool c, uint64_t d, uint64_t e, float f);
+    void BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* arCylinderCenter, float afCylinderRadius, float afCylinderHalfHeight, float afCurrentParameter, bool abForward, uint64_t arfNewSplineT, uint64_t arNewPoint, float afTolerance);
     void BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor(const Segment* seg, float b, float a, bool c, uint64_t d, uint64_t e, float f);
 };
 
-void Query::BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* center, float a, float halfHeight, float b, bool c, uint64_t d, uint64_t e, float f)
+void Query::BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* arCylinderCenter, float afCylinderRadius, float afCylinderHalfHeight, float afCurrentParameter, bool abForward, uint64_t arfNewSplineT, uint64_t arNewPoint, float afTolerance)
 {
     Segment seg;
-    seg.start.x = center->x;
-    seg.start.y = center->y;
-    seg.start.z = center->z + halfHeight;
-    seg.end.x = center->x;
-    seg.end.y = center->y;
-    seg.end.z = center->z - halfHeight;
-    BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor(&seg, b, a, c, d, e, f);
+    seg.start.x = arCylinderCenter->x;
+    seg.start.y = arCylinderCenter->y;
+    seg.start.z = arCylinderCenter->z + afCylinderHalfHeight;
+    seg.end.x = arCylinderCenter->x;
+    seg.end.y = arCylinderCenter->y;
+    seg.end.z = arCylinderCenter->z - afCylinderHalfHeight;
+    BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor(&seg, afCurrentParameter, afCylinderRadius, abForward, arfNewSplineT, arNewPoint, afTolerance);
 }
 
 // @f4 0x14249e0b0  bspathfinding/BSPathingSolution.cpp:514
@@ -895,9 +895,9 @@ bool BSPathingSolution::FindTangentAndAccelerationOnPath(float afCurrentParamete
 void FindClosestPointFunctor();
 void BSPathingSolution_FindClosestPointOnPathImpl(unsigned __int64, void*, unsigned __int64, float, unsigned __int64, unsigned __int64);
 
-void BSPathingSolution_FindClosestPointOnPath(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void BSPathingSolution_FindClosestPointOnPath(unsigned __int64 auiArg0, unsigned __int64 arPoint, float afMinParameter, unsigned __int64 arfReturnParameter, unsigned __int64 arReturnPoint)
 {
-	BSPathingSolution_FindClosestPointOnPathImpl(auiArg0, FindClosestPointFunctor, auiArg1, afArg2, auiArg3, auiArg4);
+	BSPathingSolution_FindClosestPointOnPathImpl(auiArg0, FindClosestPointFunctor, arPoint, afMinParameter, arfReturnParameter, arReturnPoint);
 }
 
 // @f4 0x14249e380  bspathfinding/BSPathingSolution.cpp:937
@@ -2801,8 +2801,8 @@ UintIBSTCreatorBSPathingSolutionEntry* UintIBSTCreatorBSPathingSolutionEntryKern
 
 // @f4 0x1424a3860  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize48(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x48);
+void MoveHeapArrayItemsOfSize48(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x48);
 }
 
 // @f4 0x1424a38b0  bspathfinding/bspathingstreamhelper.h:239
@@ -2930,9 +2930,9 @@ bool BSPathingStream_Trait_BSPathingNode_Read(char* arStream, char* arVal)
 
 void BSVirtualPathingNode_Read(void*, void*);
 
-bool BSPathingStream_Trait_BSVirtualPathingNode_Read(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSVirtualPathingNode_Read(char* arStream, char* arVal)
 {
-    BSVirtualPathingNode_Read(rdx, rcx);
+    BSVirtualPathingNode_Read(arVal, arStream);
     return 1;
 }
 
@@ -3456,9 +3456,9 @@ bool BSPathingStream_Trait_BSPathingNode_Write(char* arStream, char* arVal)
 
 void BSVirtualPathingNode_Write(void*, void*);
 
-bool BSPathingStream_Trait_BSVirtualPathingNode_Write(char* rcx, char* rdx)
+bool BSPathingStream_Trait_BSVirtualPathingNode_Write(char* arStream, char* arVal)
 {
-    BSVirtualPathingNode_Write(rdx, rcx);
+    BSVirtualPathingNode_Write(arVal, arStream);
     return 1;
 }
 

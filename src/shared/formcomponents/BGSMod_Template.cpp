@@ -1199,10 +1199,10 @@ public:
 };
 
 // src: reasoned name; deletes the supplied object and returns the continue result.
-int DeleteOwnedObjectVisitor(void* context, VisitedOwnedObject* object)
+int DeleteOwnedObjectVisitor(void* context, VisitedOwnedObject* apItem)
 {
     (void)context;
-    delete object;
+    delete apItem;
     return 1;
 }
 
@@ -2133,20 +2133,20 @@ struct D {
     uint8_t f2a;
 };
 
-D* BGSMod_Template_Item_GetData(S* self, D* dst)
+D* BGSMod_Template_Item_GetData(S* self, D* arDest)
 {
     char* src = (char*)self + 0x10;
-    dst->f28 = self->f34;
-    dst->f18 = *(uint64_t*)(src + 0x18);
-    dst->f20 = *(uint8_t*)(src + 0x22);
-    dst->f22 = *(uint8_t*)(src + 0x23);
-    dst->f24 = *(uint16_t*)(src + 0x20);
-    dst->f26 = *(uint8_t*)(src + 0x25);
-    dst->f27 = *(uint8_t*)(src + 0x26);
-    dst->f2a = (*(uint8_t*)(src + 0x27) >> 1) & 1;
-    dst->f29 = *(uint8_t*)(src + 0x27) & 1;
+    arDest->f28 = self->f34;
+    arDest->f18 = *(uint64_t*)(src + 0x18);
+    arDest->f20 = *(uint8_t*)(src + 0x22);
+    arDest->f22 = *(uint8_t*)(src + 0x23);
+    arDest->f24 = *(uint16_t*)(src + 0x20);
+    arDest->f26 = *(uint8_t*)(src + 0x25);
+    arDest->f27 = *(uint8_t*)(src + 0x26);
+    arDest->f2a = (*(uint8_t*)(src + 0x27) >> 1) & 1;
+    arDest->f29 = *(uint8_t*)(src + 0x27) & 1;
     BGSMod_Container_GetData(src);
-    return dst;
+    return arDest;
 }
 
 // @f4 0x140052960  shared/formcomponents/BGSMod_Template.h:341

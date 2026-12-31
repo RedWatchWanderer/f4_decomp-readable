@@ -52,17 +52,17 @@ float NiSqrDistance_Compute_NiSegment_NiBox(const Segment* segment, const NiBox*
 
 // Tests a sphere against a box: true when the sphere's center lies inside the box, or when the sphere, moved by
 // fraction of the motion from start to end, passes within its radius of the box.
-bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* boxShape, const Vector3* kV0, SphereShape* sphereShape,
+bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* kBV0, const Vector3* kV0, SphereShape* kBV1,
                    const Vector3* kV1)
 {
-    float centerX = sphereShape->sphere.center.x;
-    float centerY = sphereShape->sphere.center.y;
-    float centerZ = sphereShape->sphere.center.z;
-    float dx = centerX - boxShape->box.center.x;
-    float dy = centerY - boxShape->box.center.y;
-    float dz = centerZ - boxShape->box.center.z;
+    float centerX = kBV1->sphere.center.x;
+    float centerY = kBV1->sphere.center.y;
+    float centerZ = kBV1->sphere.center.z;
+    float dx = centerX - kBV0->box.center.x;
+    float dy = centerY - kBV0->box.center.y;
+    float dz = centerZ - kBV0->box.center.z;
     // Inside when the offset from the box center projects within the half extent on every axis.
-    const NiBox* box = &boxShape->box;
+    const NiBox* box = &kBV0->box;
     if (fabsf(dx * box->axes[0].x + dy * box->axes[0].y + dz * box->axes[0].z) <= box->extents[0] &&
         fabsf(dx * box->axes[1].x + dy * box->axes[1].y + dz * box->axes[1].z) <= box->extents[1] &&
         fabsf(dx * box->axes[2].x + dy * box->axes[2].y + dz * box->axes[2].z) <= box->extents[2]) {
@@ -78,7 +78,7 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* boxShape, const Vecto
     float motionY = kV1->y - kV0->y;
     float motionZ = kV1->z - kV0->z;
     if (motionX == NiPoint3_ZERO.x && motionY == NiPoint3_ZERO.y && motionZ == NiPoint3_ZERO.z) {
-        fSqrDist = NiSqrDistance_Compute_NiPoint3_NiBox(&sphereShape->sphere.center, box, &fR0, &boxV, &fR2);
+        fSqrDist = NiSqrDistance_Compute_NiPoint3_NiBox(&kBV1->sphere.center, box, &fR0, &boxV, &fR2);
     } else {
         Segment kSeg;
         kSeg.origin.x = centerX;
@@ -90,7 +90,7 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* boxShape, const Vecto
         float fS;
         fSqrDist = NiSqrDistance_Compute_NiSegment_NiBox(&kSeg, box, &fS, &fR0, &boxV, &fR2);
     }
-    float radius = sphereShape->sphere.radius;
+    float radius = kBV1->sphere.radius;
     return radius * radius >= fSqrDist;
 }
 }   // namespace ns_NiBoxBV_BoxSphereTestIntersect

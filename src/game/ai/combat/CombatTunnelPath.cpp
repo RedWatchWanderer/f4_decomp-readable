@@ -753,10 +753,10 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunne
 void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void*, void*);
 void* CombatPtr_GetObjectA(void*, void*);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent(void* apArg1, void* apArg2)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent(void* arObjectPtr, void* aArgument1)
 {
-    void* result = CombatPtr_GetObjectA(apArg1, apArg2);
-    CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(result, apArg2);
+    void* result = CombatPtr_GetObjectA(arObjectPtr, aArgument1);
+    CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(result, aArgument1);
 }
 
 // @f4 0x1409baf30  game/ai/combat/CombatBlackboard.inl:89
@@ -1311,12 +1311,12 @@ struct TimedValue {
 void CombatBlackboard_Set_AITimer(void* owner, void* key, const TimedValue* entry);  // records the entry
 
 // src: reasoned name. Records the value stamped with the current game time.
-void CombatBlackboard_Set_AITimer_float(void* owner, void* key, const float* value)
+void CombatBlackboard_Set_AITimer_float(void* owner, void* arKey, const float* arData)
 {
     TimedValue entry;
     entry.time = AITimer_fTimer;
-    entry.value = *value;
-    CombatBlackboard_Set_AITimer(owner, key, &entry);
+    entry.value = *arData;
+    CombatBlackboard_Set_AITimer(owner, arKey, &entry);
 }
 
 // @f4 0x1409bb2b0  game/ai/combat/CombatObject.h:106
@@ -1927,9 +1927,9 @@ struct PlacedPointerItem {
 
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Copies the
 // value into the slot when there is one (placement new).
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath(void* owner, PlacedPointerItem* slot, const PlacedPointerItem* value)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath(void* owner, PlacedPointerItem* apObject, const PlacedPointerItem* apCopyObject)
 {
-    new (slot) PlacedPointerItem(*value);
+    new (apObject) PlacedPointerItem(*apCopyObject);
 }
 
 // @f4 0x1409bb9b0  game/ai/combat/CombatBlackboard.h:57
@@ -1941,23 +1941,23 @@ struct FloatBounds {
 
 // src: reasoned name (one instance of a reset helper). Sets both bounds of a non-null pair to -FLT_MAX; the first
 // argument is unused.
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath_2(void* unused, FloatBounds* bounds)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath_2(void* unused, FloatBounds* apObject)
 {
-    if (bounds) {
-        bounds->low = -FLT_MAX;
-        bounds->high = -FLT_MAX;
+    if (apObject) {
+        apObject->low = -FLT_MAX;
+        apObject->high = -FLT_MAX;
     }
 }
 
 // @f4 0x1409bb9d0  bssystem/bstcreatefactory.h:111
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
-    void BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* object) const;
+    void BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
 {
-    delete object;
+    delete apCreatedObject;
 }
 
 // @f4 0x1409bb9f0  game/ai/combat/CombatBlackboard.h:59
@@ -1983,10 +1983,10 @@ void CombatPathController_Finish()
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a template). Looks the name up and returns the id it gives.
-uint32_t CombatEvent::GenerateClassType(const char* name)
+uint32_t CombatEvent::GenerateClassType(const char* apClassName)
 {
     uint32_t id;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apClassName, 0, 0);
     return id;
 }
 
@@ -2103,9 +2103,9 @@ uint32_t BSPathingNode::BSPathingNode_IsWaypointNode() const
 // @f4 0x1409bbbc0  game/ai/combat/CombatBlackboard.inl:488
 void AITimer_LoadGame(void*, void*, void*);
 
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_LoadObject(void* apArg1, void* apArg2, void* apArg3)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_LoadObject(void* apArg1, void* apLoadGameBuffer, void* apObject)
 {
-    AITimer_LoadGame(apArg3, apArg2, apArg3);
+    AITimer_LoadGame(apObject, apLoadGameBuffer, apObject);
 }
 
 // @f4 0x1409bbbd0  game/ai/combat/CombatBlackboard.inl:470
@@ -2117,10 +2117,10 @@ struct FloatPair {
 
 // src: reasoned name (one instance of a min-by-sum template; the first parameter is unused). Keeps in the first
 // pair whichever of the two has the smaller sum.
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects(void* owner, FloatPair* pair, const FloatPair* other)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects(void* owner, FloatPair* apObject1, const FloatPair* apObject2)
 {
-    const FloatPair* smaller = (pair->second + pair->first > other->second + other->first) ? other : pair;
-    *pair = *smaller;
+    const FloatPair* smaller = (apObject1->second + apObject1->first > apObject2->second + apObject2->first) ? apObject2 : apObject1;
+    *apObject1 = *smaller;
 }
 
 // @f4 0x1409bbc00  shared/tesforms/gameplay/BGSMaterialType.h:67
@@ -2151,9 +2151,9 @@ uint32_t CombatEventT_CombatPathTeleportEvent_QEventID()
 }   // namespace ns_CombatEventT_CombatPathTeleportEvent_QEventID
 
 // @f4 0x1409bbc20  game/ai/combat/CombatTunnelPath.h:64
-bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t mask)
+bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t aFlags)
 {
-    return (flags[16] & mask) != 0;
+    return (flags[16] & aFlags) != 0;
 }
 
 // @f4 0x1409bbc30  game/ai/combat/CombatEvents.h:114
@@ -2198,9 +2198,9 @@ uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* hold
 // @f4 0x1409bbc60  game/ai/combat/CombatBlackboard.inl:479
 void AITimer_SaveGame(void*, void*, void*);
 
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject(void* apArg1, void* apArg2, void* apArg3)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject(void* apArg1, void* apSaveGameBuffer, void* apObject)
 {
-    AITimer_SaveGame(apArg3, apArg2, apArg3);
+    AITimer_SaveGame(apObject, apSaveGameBuffer, apObject);
 }
 
 // @f4 0x1409bbc70  game/ai/combat/CombatPathingRequest.h:89

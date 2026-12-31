@@ -537,9 +537,9 @@ struct Node {
     Node* next;
 };
 
-extern "C" void BSTaskJobber_JobFn(Node* self)
+extern "C" void BSTaskJobber_JobFn(Node* apData)
 {
-    Node* ptask = self;
+    Node* ptask = apData;
     do {
         Node* pnext = ptask->next;
         void** vtable = reinterpret_cast<void**>(ptask->vtable);

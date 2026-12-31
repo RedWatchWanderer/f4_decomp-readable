@@ -2979,11 +2979,11 @@ struct BSNavmeshObstacleData {
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(void* context, void** slot);
 
-bool NavMeshObstacleManager_FindFirstObstacleFor3D(NiAVObject* ap3D, BSNavmeshObstacleData& target)
+bool NavMeshObstacleManager_FindFirstObstacleFor3D(NiAVObject* ap3D, BSNavmeshObstacleData& arRetObstacle)
 {
-    void* slot = &target;
+    void* slot = &arRetObstacle;
     BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(ap3D, &slot);
-    if (target.pColObj != 0 || target.bExternallyControlled != 0)
+    if (arRetObstacle.pColObj != 0 || arRetObstacle.bExternallyControlled != 0)
         return true;
     return false;
 }
@@ -4566,10 +4566,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_bhkNPCollisionObject_NavMeshObstacleManager: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_bhkNPCollisionObject_NavMeshObstacleManager(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_bhkNPCollisionObject_NavMeshObstacleManager(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -5201,7 +5201,7 @@ struct AnyItemFunctor
 // src: reasoned - ForEach over the item list at +0x128 until the functor stops.
 struct ItemListOwner
 {
-	uint32_t NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& a_functor);
+	uint32_t NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& aFunctor);
 
 	uint8_t      unk000[0x128];
 	ListedItem** items;     // 128
@@ -5209,12 +5209,12 @@ struct ItemListOwner
 	uint16_t     count;     // 132
 };
 
-uint32_t ItemListOwner::NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& a_functor)
+uint32_t ItemListOwner::NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& aFunctor)
 {
 	uint32_t result = 1;
 	for (uint32_t uicurChild = 0; result == 1 && uicurChild < count; ++uicurChild) {
 		if (items[uicurChild])
-			result = a_functor(items[uicurChild]);
+			result = aFunctor(items[uicurChild]);
 	}
 	return result;
 }
@@ -5333,13 +5333,13 @@ struct GatherObstacles8bb11850 {
 
 // Calls the lambda on each child until it says to stop.
 template <>
-BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObstacles8bb11850>(GatherObstacles8bb11850& functor)
+BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObstacles8bb11850>(GatherObstacles8bb11850& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
         NiAVObject* pchild = children.data[uicurChild].get();
         if (pchild) {
-            result = functor(pchild);
+            result = aFunctor(pchild);
         }
     }
     return result;
@@ -5460,13 +5460,13 @@ struct GatherObstacles8bb11850 {
 
 // Calls the lambda on each child until it says to stop.
 template <>
-BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObstacles8bb11850>(GatherObstacles8bb11850& functor)
+BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObstacles8bb11850>(GatherObstacles8bb11850& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
         NiAVObject* pchild = children.data[uicurChild].get();
         if (pchild) {
-            result = functor(pchild);
+            result = aFunctor(pchild);
         }
     }
     return result;
@@ -8596,11 +8596,11 @@ struct RefCountedObject {
 struct RefCountedHandle {
     RefCountedObject* object;  // offset 0
 
-    RefCountedHandle& NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& other);  // src: reasoned name from refcount assignment semantics
+    RefCountedHandle& NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& arPtr);  // src: reasoned name from refcount assignment semantics
 };
 
-RefCountedHandle& RefCountedHandle::NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& other) {
-    RefCountedObject* newObject = other.object;
+RefCountedHandle& RefCountedHandle::NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& arPtr) {
+    RefCountedObject* newObject = arPtr.object;
     RefCountedObject* ptmp = this->object;
     if (ptmp == newObject)
         return *this;

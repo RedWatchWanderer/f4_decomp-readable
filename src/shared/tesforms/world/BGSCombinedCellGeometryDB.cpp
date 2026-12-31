@@ -1432,10 +1432,10 @@ extern "C" {
     void* BGSCombinedCellGeometryDB_LoadTask_CreateData(void* param);
 }
 
-void BGSCombinedCellGeometryDB_lambda_8624987c_operator_call(void** param_ptr, void* value) {
+void BGSCombinedCellGeometryDB_lambda_8624987c_operator_call(void** param_ptr, void* arpData) {
     void* target = *param_ptr;
     void* result = BGSCombinedCellGeometryDB_LoadTask_CreateData(target);
-    *(void**)value = result;
+    *(void**)arpData = result;
 }
 
 // @f4 0x14035ee70  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:957
@@ -2712,10 +2712,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSGeometry_BGSCombinedCellGeometryDB: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSGeometry_BGSCombinedCellGeometryDB(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSGeometry_BGSCombinedCellGeometryDB(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -5876,7 +5876,7 @@ static_assert(sizeof(Streamer<RHandleType<Entry<BGSCombinedCellGeometryDB::Data*
 // @f4 0x140363c00  bscore/BSSemaphore.h:61
 // Reference: saved FNV semaphore creation wrapper; target IAT identifies CreateSemaphoreA.
 struct Semaphore {HANDLE handle;Semaphore* BSSemaphore_ctor_int(long,long);};
-Semaphore* Semaphore::BSSemaphore_ctor_int(long initialCount,long maximumCount){handle=CreateSemaphoreA(0,initialCount,maximumCount,0);return this;}
+Semaphore* Semaphore::BSSemaphore_ctor_int(long aiCount,long aiMaxCount){handle=CreateSemaphoreA(0,aiCount,aiMaxCount,0);return this;}
 
 // @f4 0x140363c20  bsresource/BSResourceEntryDB.h:432
 extern void BSFixedString_ctor(void *);
@@ -7730,8 +7730,8 @@ RefCountedObjectPtr& RefCountedObjectPtr::operator=(PreloadTask* object)
 
 // @f4 0x140365b40  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -9027,11 +9027,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_Data(self, key, BSResource_REntryCache_deadbeef_Data);
+    Key** ppresult = BSResource_REntryCache_Search_Data(self, arID, BSResource_REntryCache_deadbeef_Data);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_Data) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailable_BGSCombinedCellGeometryDB(*ppresult);
         }
     }
@@ -9134,11 +9134,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BGSCombinedCellGeometryDB@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_Data(self, key, BSResource_REntryCache_deadbeef_Data);
+    Key** ppresult = BSResource_REntryCache_Search_Data(self, arID, BSResource_REntryCache_deadbeef_Data);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_Data) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailableOrBusy_BGSCombinedCellGeometryDB(*ppresult);
         }
     }
@@ -11359,12 +11359,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_TESBoundObject {
 extern void BSTBTreePolicy_ClearNode_TESBoundObject(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_TESBoundObject(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_TESBoundObject(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_TESBoundObject(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_TESBoundObject(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -12491,9 +12491,9 @@ void BGSCombinedCellGeometryDB_LoadTask_DoOnCollectionFinished(Object* apThis)
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BGSCombinedCellGeometryDB {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_f095721b(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BGSCombinedCellGeometryDB(void* apThis, void* aeOldPriority, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BGSCombinedCellGeometryDB(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_f095721b(apThis, &iValue);
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BGSCombinedCellGeometryDB

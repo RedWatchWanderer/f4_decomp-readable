@@ -75,9 +75,9 @@ struct Owner6 {
 };
 
 // PipboyMenu_lambda_2c66d7b2_operator_call: notify the optional object, then report success.
-int PipboyMenu_lambda_2c66d7b2_operator_call(void* self, Owner6* obj)
+int PipboyMenu_lambda_2c66d7b2_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -94,10 +94,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int PipboyMenu_lambda_2c66d7b2_helper_func_cdecl(Closable221* self)
+int PipboyMenu_lambda_2c66d7b2_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

@@ -3822,13 +3822,13 @@ bool MagicTarget::IsAddicted(AlchemyItem* apAddictedToPotion)
 struct MagicTarget_TransferEffect_Owner
 {
     void MagicTarget_QueueTransferEffect(void* a, void* b);
-    void MagicTarget_TransferEffect(void* a, void* b);
+    void MagicTarget_TransferEffect(void* apEffect, void* apNewTarget);
 };
 
-void MagicTarget_TransferEffect_Owner::MagicTarget_TransferEffect(void* a, void* b)
+void MagicTarget_TransferEffect_Owner::MagicTarget_TransferEffect(void* apEffect, void* apNewTarget)
 {
-    if (a && b)
-        MagicTarget_QueueTransferEffect(a, b);
+    if (apEffect && apNewTarget)
+        MagicTarget_QueueTransferEffect(apEffect, apNewTarget);
 }
 
 // @f4 0x140c6d150  game/magic/MagicTarget.cpp:469
@@ -6268,9 +6268,9 @@ struct ResultHolder
     bool* found;
 };
 
-uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetObject** objPtr)
+uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetObject** arspEffect)
 {
-    TargetObject* obj = *objPtr;
+    TargetObject* obj = *arspEffect;
     *holder->found = (obj && (static_cast<uint8_t>(~static_cast<uint8_t>(obj->flags >> 15)) & 1) != 0 && obj->Check());
     return *holder->found ? 0 : 1;
 }
@@ -11836,9 +11836,9 @@ private:
 
 // src: PC_PDB_2019 0x140c726c0
 BSContainer::ForEachResult IsSpellTargetFunctor::operator()(
-    const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& activeEffect)
+    const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
 {
-    const ActiveEffect* effect = activeEffect.get();
+    const ActiveEffect* effect = arspEffect.get();
     found = effect && effect->GetMagicItem() == spell && !effect->GetEffect()->MatchesReferenceEffectSetting();
     return found ? BSContainer::kStop : BSContainer::kContinue;
 }

@@ -2595,11 +2595,11 @@ bool ExamineMenu_ShouldInitToFirstMod(const CookingMenu*)
 // name: copy of 0x1401e1040 (name_review): distinct name
 
 // src: reasoned name (swaps two elements of a pointer array held by a container)
-void SwapPointerArraySlots(void* container, uint32_t indexA, uint32_t indexB)
+void SwapPointerArraySlots(void* container, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     void** items = *static_cast<void***>(container);
-    void** slotA = &items[indexA];
-    void** slotB = &items[indexB];
+    void** slotA = &items[aiIndex1];
+    void** slotB = &items[aiIndex2];
     void* a = *slotA;
     void* b = *slotB;
     *slotA = b;

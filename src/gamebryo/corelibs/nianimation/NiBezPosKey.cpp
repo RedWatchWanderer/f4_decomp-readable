@@ -114,11 +114,11 @@ struct Object
 void NiPosKey_LoadBinary();
 void NiPoint3_LoadBinary(void*, unsigned __int64);
 
-void NiBezPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
+void NiBezPosKey_LoadBinary(Object* apThis, unsigned __int64 stream)
 {
 	NiPosKey_LoadBinary();
-	NiPoint3_LoadBinary(&apThis->k10, auiArg1);
-	NiPoint3_LoadBinary(&apThis->k1c, auiArg1);
+	NiPoint3_LoadBinary(&apThis->k10, stream);
+	NiPoint3_LoadBinary(&apThis->k1c, stream);
 }
 
 // @f4 0x141c4b810  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:263
@@ -224,9 +224,9 @@ struct BezierPositionKeyData
 };
 
 // Copy function in the table of the animation keys: assigns one cubic position key to another.
-void NiBezPosKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
+void NiBezPosKey::Copy(NiAnimationKey* pkNewKey, const NiAnimationKey* pkOrigKey)
 {
-    *reinterpret_cast<BezierPositionKeyData*>(target) = *reinterpret_cast<const BezierPositionKeyData*>(source);
+    *reinterpret_cast<BezierPositionKeyData*>(pkNewKey) = *reinterpret_cast<const BezierPositionKeyData*>(pkOrigKey);
 }
 
 

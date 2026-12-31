@@ -48,9 +48,9 @@ struct ExtraCmp8810
     float unk18;
 };
 
-bool ExtraHealth_CompareImpl(const ExtraCmp8810* a, const ExtraCmp8810* b)
+bool ExtraHealth_CompareImpl(const ExtraCmp8810* a, const ExtraCmp8810* arCompare)
 {
-    return b->unk18 != a->unk18;
+    return arCompare->unk18 != a->unk18;
 }
 
 // @f4 0x1400b8860  shared/extradata/ExtraDataObjects.cpp:1162
@@ -120,9 +120,9 @@ struct ExtraTimeLeft
     float value;
 };
 
-bool ExtraRadius_CompareImpl(ExtraTimeLeft* a, ExtraTimeLeft* b)
+bool ExtraRadius_CompareImpl(ExtraTimeLeft* a, ExtraTimeLeft* arCompare)
 {
-    return b->value != a->value;
+    return arCompare->value != a->value;
 }
 
 // @f4 0x1400c08d0  shared/extradata/ExtraDataObjects.cpp:4052
@@ -131,9 +131,9 @@ struct FloatCmp_08d0 {
     float field18;
 };
 
-bool ExtraHeadTrackingWeight_CompareImpl(FloatCmp_08d0* a, FloatCmp_08d0* b)
+bool ExtraHeadTrackingWeight_CompareImpl(FloatCmp_08d0* a, FloatCmp_08d0* arCompare)
 {
-    return b->field18 != a->field18;
+    return arCompare->field18 != a->field18;
 }
 
 // @f4 0x1400c08f0  shared/extradata/ExtraDataObjects.cpp:4059
@@ -142,9 +142,9 @@ struct FloatCmp_08f0 {
     float field18;
 };
 
-bool ExtraFavorCost_CompareImpl(FloatCmp_08f0* a, FloatCmp_08f0* b)
+bool ExtraFavorCost_CompareImpl(FloatCmp_08f0* a, FloatCmp_08f0* arCompare)
 {
-    return b->field18 != a->field18;
+    return arCompare->field18 != a->field18;
 }
 
 // @f4 0x1400c16d0  shared/extradata/ExtraDataObjects.cpp:4135
@@ -628,14 +628,14 @@ struct LocalExtraBendableSplineParams {
     float thickness;     // 28
     bool detached;       // 2C
 
-    bool ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* other) const;
+    bool ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* arCompare) const;
 };
 
 // src: RTTI - ExtraBendableSplineParams, virtual function slot 1: whether `other` holds different parameters.
-bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* other) const
+bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* arCompare) const
 {
-    return startRadius != other->startRadius || endRadius != other->endRadius || waviness != other->waviness ||
-           slack != other->slack || thickness != other->thickness || detached != other->detached;
+    return startRadius != arCompare->startRadius || endRadius != arCompare->endRadius || waviness != arCompare->waviness ||
+           slack != arCompare->slack || thickness != arCompare->thickness || detached != arCompare->detached;
 }
 
 // @f4 0x1400c4eb0  shared/extradata/ExtraDataObjects.cpp:5619
@@ -676,9 +676,9 @@ struct Cmp2 {
     float f1;
 };
 
-bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* b)
+bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* arCompare)
 {
-    return a->f1 != b->f1 || a->f0 != b->f0;
+    return a->f1 != arCompare->f1 || a->f0 != arCompare->f0;
 }
 
 // @f4 0x1400c6340  shared/extradata/ExtraDataObjects.cpp:5985
@@ -729,12 +729,12 @@ struct CmpFields {
     uint8_t byte24;
 };
 
-bool ExtraRadioRepeater_CompareImpl(CmpFields* p, CmpFields* q)
+bool ExtraRadioRepeater_CompareImpl(CmpFields* p, CmpFields* arCompare)
 {
-    return p->unk18 != q->unk18
-        || p->flt1c != q->flt1c
-        || p->flt20 != q->flt20
-        || p->byte24 != q->byte24;
+    return p->unk18 != arCompare->unk18
+        || p->flt1c != arCompare->flt1c
+        || p->flt20 != arCompare->flt20
+        || p->byte24 != arCompare->byte24;
 }
 
 // @f4 0x1400c8380  shared/extradata/ExtraDataObjects.cpp:6963
@@ -744,12 +744,12 @@ struct S {
     float f20, f24, f28;
 };
 
-bool ExtraInteriorLODWorldspace_CompareImpl(S* p, S* q)
+bool ExtraInteriorLODWorldspace_CompareImpl(S* p, S* arCompare)
 {
-    return q->unk18 != p->unk18
-        || q->f20 != p->f20
-        || q->f24 != p->f24
-        || q->f28 != p->f28;
+    return arCompare->unk18 != p->unk18
+        || arCompare->f20 != p->f20
+        || arCompare->f24 != p->f24
+        || arCompare->f28 != p->f28;
 }
 
 // @f4 0x1400cbc10  bscore/bstarrayalg.inl:495
@@ -782,16 +782,16 @@ bool CompareArrays_float(const FloatArray& arArray, const FloatArray& arOtherArr
 
 float fmodf_2(float a_x, float a_y);
 
-void BSWrap_float(float* a_value, float a_min, float a_max)
+void BSWrap_float(float* aVal, float aMin, float aMax)
 {
-    if (a_min > a_max) {
+    if (aMin > aMax) {
         return;
     }
-    float value = *a_value;
-    if (value > a_max) {
-        *a_value = fmodf_2(value - a_min, a_max - a_min) + a_min;
-    } else if (value < a_min) {
-        *a_value = fmodf_2(value - a_min, a_max - a_min) + a_max;
+    float value = *aVal;
+    if (value > aMax) {
+        *aVal = fmodf_2(value - aMin, aMax - aMin) + aMin;
+    } else if (value < aMin) {
+        *aVal = fmodf_2(value - aMin, aMax - aMin) + aMax;
     }
 }
 

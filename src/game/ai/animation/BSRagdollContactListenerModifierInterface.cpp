@@ -303,12 +303,12 @@ bool BSRagdollContactListenerModifierInterface::ReleaseRagdoll(NiAVObject* ap3d)
 // Reasoned: whether two ids differ in their high 16 bits (the owner is not used).
 struct BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner
 {
-    bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl(uint32_t a, uint32_t b) const;
+    bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl(uint32_t uiCollisionFilterInfoA, uint32_t uiCollisionFilterInfoB) const;
 };
 
-bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner::BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl(uint32_t a, uint32_t b) const
+bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner::BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl(uint32_t uiCollisionFilterInfoA, uint32_t uiCollisionFilterInfoB) const
 {
-    return ((a ^ b) & 0xFFFF0000) != 0;
+    return ((uiCollisionFilterInfoA ^ uiCollisionFilterInfoB) & 0xFFFF0000) != 0;
 }
 
 // @f4 0x140f9c390  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:64
@@ -1848,10 +1848,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_NiPointer_bhkPhysicsSystem_BSRagdollContactListenerModifierInterfac(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3424,8 +3424,8 @@ void hkBitField_dtor(hkBitField* array) {
 
 // @f4 0x140f9f0c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -3855,14 +3855,14 @@ struct PageTree
     TreePage* root;
     TreePage* freePages;
 
-    void BSTBTreePolicy_ClearImpl_bhkPhysicsSystem(bool releaseStorage);
+    void BSTBTreePolicy_ClearImpl_bhkPhysicsSystem(bool abFreeMemory);
 };
 
-void PageTree::BSTBTreePolicy_ClearImpl_bhkPhysicsSystem(bool releaseStorage)
+void PageTree::BSTBTreePolicy_ClearImpl_bhkPhysicsSystem(bool abFreeMemory)
 {
     PageReleasePolicy policy;
-    BSTBTreePolicy_ClearNode_bhkPhysicsSystem(this, &root, &policy, releaseStorage);
-    if (releaseStorage)
+    BSTBTreePolicy_ClearNode_bhkPhysicsSystem(this, &root, &policy, abFreeMemory);
+    if (abFreeMemory)
     {
         TreePage* page = freePages;
         if (page)
@@ -4869,10 +4869,10 @@ template void hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeap
 
 // @f4 0x140fa0bf0  Havok/common/base/container/string/hkString.inl:210
 // Reasoned: fills count 32-bit values.
-void hkString_memSet4(uint32_t* values, uint32_t value, int32_t count)
+void hkString_memSet4(uint32_t* dst, uint32_t value, int32_t numWords)
 {
-    for (int32_t i = count - 1; i >= 0; --i)
-        *values++ = value;
+    for (int32_t i = numWords - 1; i >= 0; --i)
+        *dst++ = value;
 }
 
 // @f4 0x140fa0c10  Havok/common/base/container/array/hkarray.h:346
@@ -4923,12 +4923,12 @@ struct BitArray
 };
 
 // src: reasoned name — sets the bit count and grows the word array to fit.
-void hkBitFieldBase_resize(BitArray* self, void* startBit, int32_t bitCount)
+void hkBitFieldBase_resize(BitArray* self, void* startBit, int32_t numBits)
 {
     int32_t& count = self->m_iBitCount;
-    count = bitCount;
+    count = numBits;
 
-    int32_t words = (bitCount + 31) >> 5;
+    int32_t words = (numBits + 31) >> 5;
     int32_t capacity = (int32_t)(self->m_uiCapacityAndFlags & 0x3fffffff);
 
     if (capacity < words)

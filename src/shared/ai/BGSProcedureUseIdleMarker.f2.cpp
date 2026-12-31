@@ -228,19 +228,19 @@ extern "C" float real_c0490fdb;   // -pi
 extern "C" float real_40c90fdb;   // 2*pi
 
 // src: reasoned name — wraps an angle into [-pi, pi].
-float BSAngleWrapAndAbs(float angle)
+float BSAngleWrapAndAbs(float aAngle)
 {
-    if (angle > real_40490fdb)
+    if (aAngle > real_40490fdb)
     {
-        angle -= real_c0490fdb;
-        angle = fmodf(angle, real_40c90fdb);
-        angle -= real_40490fdb;
+        aAngle -= real_c0490fdb;
+        aAngle = fmodf(aAngle, real_40c90fdb);
+        aAngle -= real_40490fdb;
     }
-    else if (angle < real_c0490fdb)
+    else if (aAngle < real_c0490fdb)
     {
-        angle -= real_c0490fdb;
-        angle = fmodf(angle, real_40c90fdb);
-        angle += real_40490fdb;
+        aAngle -= real_c0490fdb;
+        aAngle = fmodf(aAngle, real_40c90fdb);
+        aAngle += real_40490fdb;
     }
-    return fabsf(angle);
+    return fabsf(aAngle);
 }

@@ -981,10 +981,10 @@ public:
 };
 
 template <>
-hkLocalBuffer<char>::hkLocalBuffer(int numElements, const char* what)
+hkLocalBuffer<char>::hkLocalBuffer(int capacity, const char* what)
 {
-    m_p = hkAllocateStackInline<char>(numElements);
-    m_size = numElements;
+    m_p = hkAllocateStackInline<char>(capacity);
+    m_size = capacity;
 }
 }   // namespace ns_hkLocalBuffer_char_ctor_hkSerializeUtil
 

@@ -5,16 +5,16 @@
 #include "MemoryManager.h"
 
 // @f4 0x14069af10  shared/ai/ActorDefShared.cpp:178
-uint32_t GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(uint32_t value, uint32_t value2)
+uint32_t GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(uint32_t aeStance, uint32_t aeStanceModifier)
 {
-    return value2 << 8 | value;
+    return aeStanceModifier << 8 | aeStance;
 }
 
 // @f4 0x14069af20  shared/ai/ActorDefShared.cpp:188
-// Packs a 16-bit low part and two bytes into one 32-bit value: low | byte2 << 16 | byte3 << 24.  src: reasoned name
-unsigned int PackLowAndHighBytes(unsigned int low, unsigned int byte2, unsigned int byte3)
+// Packs a 16-bit low part and two bytes into one 32-bit value: low | auiAttackType << 16 | auiEquipIndex << 24.  src: reasoned name
+unsigned int PackLowAndHighBytes(unsigned int auiStanceKey, unsigned int auiAttackType, unsigned int auiEquipIndex)
 {
-    return ((byte3 << 8 | byte2) << 16) | low;
+    return ((auiEquipIndex << 8 | auiAttackType) << 16) | auiStanceKey;
 }
 
 // @f4 0x142a555d0  shared/ai/ActorDefShared.cpp:28

@@ -18,12 +18,12 @@ struct Lookup {
 };
 
 // src: CRT import (strcpy_s); hands out the found name once; false when it was already taken. Name unknown.
-bool BSSearchPath_GetNextSearchPath(Lookup* lookup, char* destination)
+bool BSSearchPath_GetNextSearchPath(Lookup* lookup, char* apPath)
 {
     if (lookup->found != 0) {
         return false;
     }
-    strcpy_s(destination, 0x104, lookup->name);
+    strcpy_s(apPath, 0x104, lookup->name);
     ++lookup->found;
     return true;
 }

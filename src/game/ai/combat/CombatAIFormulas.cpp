@@ -259,42 +259,42 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
 
 // @f4 0x14123ba30  game/ai/combat/CombatAIFormulas.cpp:127
 // Linear interpolation from start to end by t, with t passed first.  src: reasoned name
-float LerpByFactor(float t, float start, float end)
+float LerpByFactor(float afValue, float afOutputRangeMin, float afOutputRangeMax)
 {
-    return (end - start) * t + start;
+    return (afOutputRangeMax - afOutputRangeMin) * afValue + afOutputRangeMin;
 }
 
 // @f4 0x14123ba90  game/ai/combat/CombatAIFormulas.cpp:150
 // Blends between the two ranges depending on the factor.  src: reasoned name
-float CombatAIFormulas_Interpolate_3(float fFactor, float fFrom, float fMiddle, float fTo)
+float CombatAIFormulas_Interpolate_3(float afValue, float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax)
 {
     float foutput;
 
-    if (fFactor > 0.0f)
-        foutput = (fTo - fMiddle) * fFactor + fMiddle;
+    if (afValue > 0.0f)
+        foutput = (afOutputRangeMax - afOutputRangeMid) * afValue + afOutputRangeMid;
     else
-        foutput = (fMiddle - fFrom) * (fFactor + 1.0f) + fFrom;
+        foutput = (afOutputRangeMid - afOutputRangeMin) * (afValue + 1.0f) + afOutputRangeMin;
 
     return foutput;
 }
 
 // @f4 0x14123bb50  game/ai/combat/CombatAIFormulas.cpp:185
 // Linear interpolation from start to end by t.  src: reasoned name
-float Lerp(float start, float end, float t)
+float Lerp(float afValue, float afDesiredValue, float afPercent)
 {
-    return (end - start) * t + start;
+    return (afDesiredValue - afValue) * afPercent + afValue;
 }
 
 // @f4 0x14123bb70  game/ai/combat/CombatMathUtilities.h:346
 // A comparer whose test is whether a 16-bit key equals the value it is given.
 struct KeyComparer
 {
-	bool CombatAIFormulas_lambda_b234320d_operator_call(const unsigned short& a_key, unsigned short a_value) const;
+	bool CombatAIFormulas_lambda_b234320d_operator_call(const unsigned short& arShape, unsigned short ausID) const;
 };
 
-bool KeyComparer::CombatAIFormulas_lambda_b234320d_operator_call(const unsigned short& a_key, unsigned short a_value) const
+bool KeyComparer::CombatAIFormulas_lambda_b234320d_operator_call(const unsigned short& arShape, unsigned short ausID) const
 {
-	return a_key == a_value;
+	return arShape == ausID;
 }
 
 // @f4 0x14123bb80  game/ai/combat/CombatMathUtilities.h:346
@@ -303,9 +303,9 @@ struct UnkObject {
 };
 
 // Compares the object's 16-bit value with a candidate.
-bool CombatAIFormulas_lambda_b234320d_helper_func_cdecl(UnkObject* obj, uint16_t candidate)
+bool CombatAIFormulas_lambda_b234320d_helper_func_cdecl(UnkObject* arShape, uint16_t ausID)
 {
-    return obj->unk00 == candidate;
+    return arShape->unk00 == ausID;
 }
 
 // @f4 0x14123bb90  game/ai/combat/CombatMathUtilities.h:346

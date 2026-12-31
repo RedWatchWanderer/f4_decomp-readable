@@ -49,11 +49,11 @@ void NiFile_DefaultFileAccessFunc(); // the default handler
 extern void (*NiFile_ms_pfnFileAccessFunc)(); // the installed handler
 
 // Reasoned: installs a handler (the default one for NULL).
-void NiFile_SetFileAccessFunc(void (*handler)())
+void NiFile_SetFileAccessFunc(void (*pfnFunc)())
 {
-    if (!handler)
-        handler = NiFile_DefaultFileAccessFunc;
-    NiFile_ms_pfnFileAccessFunc = handler;
+    if (!pfnFunc)
+        pfnFunc = NiFile_DefaultFileAccessFunc;
+    NiFile_ms_pfnFileAccessFunc = pfnFunc;
 }
 
 // @f4 0x141b40600  gamebryo/corelibs/nisystem/NiFile.cpp:83
@@ -104,11 +104,11 @@ extern "C" {
     extern void NiFile_DefaultDirectoryExistsFunc();
 }
 
-void NiFile_SetDirectoryExistsFunc(void* obj)
+void NiFile_SetDirectoryExistsFunc(void* pfnFunc)
 {
-    void* result = obj;
+    void* result = pfnFunc;
 
-    if (obj == nullptr)
+    if (pfnFunc == nullptr)
     {
         result = NiFile_DefaultDirectoryExistsFunc;
     }

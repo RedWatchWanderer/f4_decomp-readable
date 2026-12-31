@@ -109,13 +109,13 @@ struct Cls {
     uint32_t field1c;
 };
 
-extern "C" bool SkySound_HandleCheckTime(Cls* self, uint32_t delta)
+extern "C" bool SkySound_HandleCheckTime(Cls* self, uint32_t aiInterval)
 {
     unsigned long long tick = GetTickCount64();
     uint32_t r9d = self->field1c;
     uint32_t uiWhen = r9d & 0x7FFFFFFFU;
     if ((uint32_t)tick > uiWhen) {
-        uint32_t eax = (uint32_t)tick + delta;
+        uint32_t eax = (uint32_t)tick + aiInterval;
         eax ^= r9d;
         eax &= 0x7FFFFFFFU;
         eax ^= r9d;
@@ -218,8 +218,8 @@ void Sky_StartSkyBlend(InitObject* self)
 
 // @f4 0x14064d540  shared/sky/Sky.cpp:3416
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt394Mask10(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt394Mask10(uint32_t* fields, bool abOn) {
+    if (abOn) {
         fields[229] |= 0x10;
     } else {
         fields[229] &= ~0x10;

@@ -1497,7 +1497,7 @@ void NiPathInterpolator::SetConstantVelocityData()
 
 // @f4 0x141c23490  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:974
 void* NiKeyBasedInterpolator_GetChannelTimeRange(void* a, uint16_t b, float* c, float* d);
-void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* b, float* c) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, b, c); }
+void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* arBegin, float* arEnd) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, arBegin, arEnd); }
 
 // @f4 0x141c234b0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:832
 void NiPathInterpolator_CreateObject();
@@ -1609,10 +1609,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<short>(NiBinaryStream& stream, short* values, uint32_t count)
+void NiBinaryStreamSave<short>(NiBinaryStream& os, short* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(short);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_short
 
@@ -1663,10 +1663,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathInterpolator>>(NiBinaryStream& stream, NiTFlags<uint16_t, NiPathInterpolator>* values, uint32_t count)
+void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathInterpolator>>(NiBinaryStream& os, NiTFlags<uint16_t, NiPathInterpolator>* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiPathInterpolator>);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathInterpolator
 
@@ -1679,10 +1679,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 
 // @f4 0x141c23580  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -1752,10 +1752,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPathInterpolator_BankDir(char* apThis, void* apValue)
+void NiStreamLoadEnum_NiPathInterpolator_BankDir(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 
 // @f4 0x141c23610  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -1849,18 +1849,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1996,14 +1996,14 @@ struct RefCounted {
 
 // NiPointer_NiPosData_Release: release a reference.  When the count reaches zero, dispatch the
 // object's virtual cleanup (vtable slot 1) with the object as `this`.
-void NiPointer_NiPosData_Release(void*, RefCounted* obj)
+void NiPointer_NiPosData_Release(void*, RefCounted* apObject)
 {
-    if (!obj)
+    if (!apObject)
         return;
-    if (_InterlockedDecrement(&obj->refCount) != 0)
+    if (_InterlockedDecrement(&apObject->refCount) != 0)
         return;
     typedef void (*DestroyFn)(RefCounted*);
-    ((DestroyFn)obj->vtable[1])(obj);
+    ((DestroyFn)apObject->vtable[1])(apObject);
 }
 
 // @f4 0x141c23ad0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:71
@@ -2069,12 +2069,12 @@ void NiPathInterpolator::SetBankDir(uint32_t eDir)
 }   // namespace ns_NiPathInterpolator_SetBankDir
 
 // @f4 0x141c23b20  gamebryo/corelibs/nimain/niflags.h:43
-void NiTFlags_unsigned_short_NiPathInterpolator_SetBit(uint16_t* value, bool enable, uint16_t mask)
+void NiTFlags_unsigned_short_NiPathInterpolator_SetBit(uint16_t* value, bool abTF, uint16_t aMask)
 {
-    if (enable)
-        *value |= mask;
+    if (abTF)
+        *value |= aMask;
     else
-        *value &= ~mask;
+        *value &= ~aMask;
 }
 
 // @f4 0x141c23b40  gamebryo/corelibs/nianimation/NiPathInterpolator.h:39

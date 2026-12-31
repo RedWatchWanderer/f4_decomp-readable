@@ -1693,9 +1693,9 @@ struct Owner6 {
 };
 
 // BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call: notify the optional object, then report success.
-int BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call(void* self, Owner6* obj)
+int BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -1712,10 +1712,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSaveLoadGlobalData_lambda_1f14cd2c_helper_func_cdecl(Closable221* self)
+int BGSSaveLoadGlobalData_lambda_1f14cd2c_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1884,10 +1884,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESGlobal_BGSSaveLoadGlobalData: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESGlobal_BGSSaveLoadGlobalData(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESGlobal_BGSSaveLoadGlobalData(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2252,11 +2252,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESImageSpaceModifier; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier(Reader* reader, TESImageSpaceModifier** out)
+bool BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier(Reader* reader, TESImageSpaceModifier** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESImageSpaceModifier*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESImageSpaceModifier*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier
@@ -2720,19 +2720,19 @@ struct TESGlobalBoolEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESGlobalBoolEntry* GetNewEntry(TESGlobalBoolEntry* entries);
+    TESGlobalBoolEntry* GetNewEntry(TESGlobalBoolEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESGlobalBoolEntry* TESGlobalBoolEntryKernel::GetNewEntry(TESGlobalBoolEntry* entries)
+TESGlobalBoolEntry* TESGlobalBoolEntryKernel::GetNewEntry(TESGlobalBoolEntry* apTable)
 {
     TESGlobalBoolEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

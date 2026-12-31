@@ -499,9 +499,9 @@ struct BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_B;
 bool ActorUtils_ShouldRedressForObject(BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_A* a, BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_B* b);
 
 // Reasoned: predicate; true when the two do not match.
-int32_t BGSTESObjectREFRBindings_lambda_b3309bff_operator_call(BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_A*** a, BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_B** b)
+int32_t BGSTESObjectREFRBindings_lambda_b3309bff_operator_call(BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_A*** a, BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_B** arObject)
 {
-    return !ActorUtils_ShouldRedressForObject(**a, *b);
+    return !ActorUtils_ShouldRedressForObject(**a, *arObject);
 }
 
 // @f4 0x1413fc6c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:659
@@ -2556,15 +2556,15 @@ struct FunctorReceiver
 
 struct DeleteFunctorBody
 {
-    void GameScript_DeleteFunctor_SaveImpl(FunctorReceiver* a_receiver);
+    void GameScript_DeleteFunctor_SaveImpl(FunctorReceiver* arStorage);
 
     unsigned char pad00[0x10];
     FunctorTargets targets;
 };
 
-void DeleteFunctorBody::GameScript_DeleteFunctor_SaveImpl(FunctorReceiver* a_receiver)
+void DeleteFunctorBody::GameScript_DeleteFunctor_SaveImpl(FunctorReceiver* arStorage)
 {
-    a_receiver->GameScript_SaveObjectReferenceHandle(&targets);
+    arStorage->GameScript_SaveObjectReferenceHandle(&targets);
 }
 
 // @f4 0x141400880  game/script/bindings/BGSTESObjectREFRBindings.cpp:2588
@@ -4732,7 +4732,7 @@ namespace GameScript
 // @f4 0x1414035c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3852
 extern "C" void BGSMotorAction_Add(void* self, void* a2, void* a3, uint8_t a4);
 
-extern "C" void GameScript_mem_ObjectReference_ApplyFanMotor(void* self, void* auiStackID, void* apSelf, void* arg1, float arg2, float arg3, float arg4, float arg5, uint8_t arg6)
+extern "C" void GameScript_mem_ObjectReference_ApplyFanMotor(void* apVM, void* auiStackID, void* apSelf, void* arg1, float arg2, float arg3, float arg4, float arg5, uint8_t arg6)
 {
     __m128 v = _mm_set_ps(arg5, arg4, arg3, arg2);
     BGSMotorAction_Add(apSelf, arg1, &v, arg6);
@@ -4760,9 +4760,9 @@ bool mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TE
 
 void BGSMotorAction_IsOn(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsFanMotorOn(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_IsFanMotorOn(void* apVM, void* auiStackID, void* apSelf)
 {
-    BGSMotorAction_IsOn(apArg3, apArg2, apArg3);
+    BGSMotorAction_IsOn(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141403640  game/script/bindings/BGSTESObjectREFRBindings.cpp:3894
@@ -4793,9 +4793,9 @@ void GameScript_mem_ObjectReference_ApplyConveyorBelt(IVirtualMachine* apVM, uns
 // @f4 0x1414036a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3907
 void BGSConveyorBelt_SetOn(void*, bool);
 
-void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* object, bool value)
+void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* apSelf, bool value)
 {
-    BGSConveyorBelt_SetOn(object, value);
+    BGSConveyorBelt_SetOn(apSelf, value);
 }
 
 // @f4 0x1414036c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3919
@@ -4803,26 +4803,26 @@ void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* object, b
 
 void BGSConveyorBelt_IsOn(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsConveyorBeltOn(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_IsConveyorBeltOn(void* apVM, void* auiStackID, void* apSelf)
 {
-    BGSConveyorBelt_IsOn(apArg3, apArg2, apArg3);
+    BGSConveyorBelt_IsOn(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x1414036d0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3932
 void BGSConveyorBelt_SetReverse(void*, bool);
 
-void GameScript_mem_ObjectReference_ReverseConveyorBelt(void*, void*, void* object, bool value)
+void GameScript_mem_ObjectReference_ReverseConveyorBelt(void*, void*, void* apSelf, bool value)
 {
-    BGSConveyorBelt_SetReverse(object, value);
+    BGSConveyorBelt_SetReverse(apSelf, value);
 }
 
 // @f4 0x1414036f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3947
 extern "C" void BGSConveyorBelt_SetLinVelLocalSpace(void* ctx, void* v);
 
 void GameScript_mem_ObjectReference_SetConveyorBeltVelocity(void* apVM, void* auiStackID, void* apSelf,
-                   float f4, float f5, float f6)
+                   float arg1, float arg2, float arg3)
 {
-    __m128 linVel = _mm_set_ps(0.0f, f6, f5, f4);
+    __m128 linVel = _mm_set_ps(0.0f, arg3, arg2, arg1);
     BGSConveyorBelt_SetLinVelLocalSpace(apSelf, &linVel);
 }
 
@@ -5241,9 +5241,9 @@ bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t a
 
 void Workshop_CanProduce(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_CanProduceForWorkshop(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_CanProduceForWorkshop(void* apVM, void* auiStackID, void* apSelf)
 {
-    Workshop_CanProduce(apArg3, apArg2, apArg3);
+    Workshop_CanProduce(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141403fa0  game/script/bindings/BGSTESObjectREFRBindings.cpp:4213
@@ -5367,12 +5367,12 @@ bool TESForm_IsCreated(void* object) throw();
 void BGSLocation_RemoveNewRefFromInvalidLocations(void* object) throw();
 void GameScript_LogFormError_TESForm(void* object, const char* text, void* self, uint32_t id, uint32_t level) throw();
 
-void GameScript_mem_ObjectReference_ClearFromOldLocations(void* self, uint32_t id, void* object)
+void GameScript_mem_ObjectReference_ClearFromOldLocations(void* apVM, uint32_t auiStackID, void* apSelf)
 {
-    if (TESForm_IsCreated(object)) {
-        BGSLocation_RemoveNewRefFromInvalidLocations(object);
+    if (TESForm_IsCreated(apSelf)) {
+        BGSLocation_RemoveNewRefFromInvalidLocations(apSelf);
     } else {
-        GameScript_LogFormError_TESForm(object, str_was_not_created_in_game_and_thus_cannot, self, id, 2);
+        GameScript_LogFormError_TESForm(apSelf, str_was_not_created_in_game_and_thus_cannot, apVM, auiStackID, 2);
     }
 }
 
@@ -6939,9 +6939,9 @@ void BGSTESObjectREFRBindings_lambda_1bf5c43d_operator_call(char* self, char* aI
 
 void BGSDestructibleObjectForm_CalcDestructionStage(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_GetCurrentDestructionStage(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_GetCurrentDestructionStage(void* apVM, void* auiStackID, void* apSelf)
 {
-    BGSDestructibleObjectForm_CalcDestructionStage(apArg3, apArg2, apArg3);
+    BGSDestructibleObjectForm_CalcDestructionStage(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x1414069a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5195
@@ -7466,9 +7466,9 @@ ObjectReference* GameScript_mem_ObjectReference_GetNthLinkedRef(VirtualMachine* 
 
 void BGSOpenCloseForm_GetOpenState(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_GetOpenState(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_GetOpenState(void* apVM, void* auiStackID, void* apSelf)
 {
-    BGSOpenCloseForm_GetOpenState(apArg3, apArg2, apArg3);
+    BGSOpenCloseForm_GetOpenState(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141407300  game/script/bindings/BGSTESObjectREFRBindings.cpp:5462
@@ -8146,8 +8146,8 @@ extern "C" {
     bool ExtraDataList_HasOwnerRef(void* param);
 }
 
-void BGSTESObjectREFRBindings_lambda_ea0ff11a_operator_call(void* self, void* param) {
-    bool result = ExtraDataList_HasOwnerRef(param);
+void BGSTESObjectREFRBindings_lambda_ea0ff11a_operator_call(void* self, void* aExtra) {
+    bool result = ExtraDataList_HasOwnerRef(aExtra);
     void* target = *(void**)self;
     ((uint8_t*)target)[0] = (uint8_t)result;
 }
@@ -8514,9 +8514,9 @@ bool mem_ObjectReference_IsActivateChild(BSScript::IVirtualMachine*, unsigned in
 
 void TESObjectREFR_IsActivationBlocked(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsActivationBlocked(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_IsActivationBlocked(void* apVM, void* auiStackID, void* apSelf)
 {
-    TESObjectREFR_IsActivationBlocked(apArg3, apArg2, apArg3);
+    TESObjectREFR_IsActivationBlocked(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141408bf0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6211
@@ -8809,9 +8809,9 @@ bool mem_ObjectReference_IsOwnedBy(BSScript::IVirtualMachine*, unsigned int, TES
 
 void Workshop_IsPowered(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsPowered(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_IsPowered(void* apVM, void* auiStackID, void* apSelf)
 {
-    Workshop_IsPowered(apArg3, apArg2, apArg3);
+    Workshop_IsPowered(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141408f40  game/script/bindings/BGSTESObjectREFRBindings.cpp:6363
@@ -8833,8 +8833,8 @@ extern "C" {
     bool ExtraDataList_HasQuestObjectAlias(void* param);
 }
 
-void BGSTESObjectREFRBindings_lambda_fc5a5468_operator_call(void* self, void* param) {
-    bool result = ExtraDataList_HasQuestObjectAlias(param);
+void BGSTESObjectREFRBindings_lambda_fc5a5468_operator_call(void* self, void* aExtra) {
+    bool result = ExtraDataList_HasQuestObjectAlias(aExtra);
     void* target = *(void**)self;
     ((uint8_t*)target)[0] = (uint8_t)result;
 }
@@ -10697,9 +10697,9 @@ void GameScript_mem_ObjectReference_RemoveModFromInventoryItem(unsigned __int64 
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRepairWorkshopObject(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_Repair(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ObjectReference_Repair(void* apVM, void* auiStackID, void* apSelf)
 {
-    TaskQueueInterface_QueueRepairWorkshopObject(TaskQueueInterface_pInstance, apArg3, apArg3);
+    TaskQueueInterface_QueueRepairWorkshopObject(TaskQueueInterface_pInstance, apSelf, apSelf);
 }
 
 // @f4 0x14140dea0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8007
@@ -11373,7 +11373,7 @@ extern "C" void* TESObjectREFR_AddLock(void* self);
 extern "C" void REFR_LOCK_SetLocked(void* self, int value);
 extern "C" void TESObjectREFR_AddLockChange(void* self);
 
-extern "C" void GameScript_mem_ObjectReference_SetLockLevel(void* self, void* auiStackID, void* apSelf, uint32_t arg1)
+extern "C" void GameScript_mem_ObjectReference_SetLockLevel(void* apVM, void* auiStackID, void* apSelf, uint32_t arg1)
 {
     void* rbx = apSelf;
     uint8_t sil = static_cast<uint8_t>(arg1);
@@ -12471,9 +12471,9 @@ void GameScript_BindTESObjectREFRTypeToScript(void** owner)
 
 void TESObjectREFR_GetCurrentLocation(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetCurrentLocation_ObjectReference_GetCurrentLocation(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetCurrentLocation_ObjectReference_GetCurrentLocation(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESObjectREFR_GetCurrentLocation(apArg3, apArg2, apArg3);
+    TESObjectREFR_GetCurrentLocation(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x141416260  game/script/bindings/BGSTESObjectREFRBindings.cpp:9305
@@ -12513,9 +12513,9 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_
 
 void TESObjectREFR_GetEncounterZone(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_ObjectReference_GetEncounterZone(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_ObjectReference_GetEncounterZone(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESObjectREFR_GetEncounterZone(apArg3, apArg2, apArg3);
+    TESObjectREFR_GetEncounterZone(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x1414162b0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9312
@@ -12523,9 +12523,9 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_O
 
 void TESObjectREFR_GetInventoryValue(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_ObjectReference_GetInventoryValue(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_ObjectReference_GetInventoryValue(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESObjectREFR_GetInventoryValue(apArg3, apArg2, apArg3);
+    TESObjectREFR_GetInventoryValue(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x1414162c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9316
@@ -12533,9 +12533,9 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_
 
 void TESObjectREFR_GetItemHealthPercent(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetItemHealthPercent_ObjectReference_GetIte(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetItemHealthPercent_ObjectReference_GetIte(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESObjectREFR_GetItemHealthPercent(apArg3, apArg2, apArg3);
+    TESObjectREFR_GetItemHealthPercent(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x1414162d0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9319
@@ -12572,9 +12572,9 @@ unsigned __int64 GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetPar
 
 void TESObjectREFR_GetScale(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetScale_ObjectReference_GetScale(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetScale_ObjectReference_GetScale(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESObjectREFR_GetScale(apArg3, apArg2, apArg3);
+    TESObjectREFR_GetScale(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x141416310  game/script/bindings/BGSTESObjectREFRBindings.cpp:9340
@@ -12582,9 +12582,9 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetScale_ObjectRef
 
 void TESObjectREFR_GetObjectsInZone(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetTriggerObjectCount_ObjectReference_GetTr(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetTriggerObjectCount_ObjectReference_GetTr(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESObjectREFR_GetObjectsInZone(apArg3, apArg2, apArg3);
+    TESObjectREFR_GetObjectsInZone(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x141416320  game/script/bindings/BGSTESObjectREFRBindings.cpp:9346
@@ -12592,9 +12592,9 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetTriggerObjectCo
 
 void TESObjectREFR_GetVoiceType(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetVoiceType_ObjectReference_GetVoiceType(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetVoiceType_ObjectReference_GetVoiceType(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESObjectREFR_GetVoiceType(apArg3, apArg2, apArg3);
+    TESObjectREFR_GetVoiceType(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x141416330  game/script/bindings/BGSTESObjectREFRBindings.cpp:9348
@@ -12613,9 +12613,9 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_Obje
 // @f4 0x141416340  game/script/bindings/BGSTESObjectREFRBindings.cpp:9351
 void TESObjectREFR_HasEffectKeyword(void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_ObjectReference_HasEffectKeyword(void*, void*, void* object, void* value)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_ObjectReference_HasEffectKeyword(void*, void*, void* apSelf, void* value)
 {
-    TESObjectREFR_HasEffectKeyword(object, value);
+    TESObjectREFR_HasEffectKeyword(apSelf, value);
 }
 
 // @f4 0x141416360  game/script/bindings/BGSTESObjectREFRBindings.cpp:9363
@@ -12623,9 +12623,9 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_O
 
 void TESForm_IsCreated(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectReference_IsCreated(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectReference_IsCreated(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESForm_IsCreated(apArg3, apArg2, apArg3);
+    TESForm_IsCreated(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x141416370  game/script/bindings/BGSTESObjectREFRBindings.cpp:9364
@@ -20537,20 +20537,20 @@ public:
 };
 
 template <>
-BSStorageDefs::ErrorCode BSStorage::Write<bool>(bool value)
+BSStorageDefs::ErrorCode BSStorage::Write<bool>(bool akValue)
 {
     if (UseStreamBuffer && upStreamBuffer)
     {
-        BSStorageDefs::ErrorCode result = PrepareStreamBuffer(sizeof(value));
+        BSStorageDefs::ErrorCode result = PrepareStreamBuffer(sizeof(akValue));
         if (result == BSStorageDefs::NONE)
         {
             BSStorageDefs::StreamBuffer* buffer = upStreamBuffer.get();
-            *buffer->pHead = value;
+            *buffer->pHead = akValue;
             ++buffer->pHead;
         }
         return result;
     }
-    return Write(sizeof(value), reinterpret_cast<const uint8_t*>(&value));
+    return Write(sizeof(akValue), reinterpret_cast<const uint8_t*>(&akValue));
 }
 }   // namespace ns_BSStorage_Write_bool
 

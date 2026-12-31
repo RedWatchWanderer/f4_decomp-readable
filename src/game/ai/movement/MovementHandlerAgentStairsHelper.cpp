@@ -182,8 +182,8 @@ struct UnkObject {
     void* unk28;
 };
 
-void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, void* value) {
-    self->unk28 = value;
+void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
+    self->unk28 = arRegisterInterface;
 }
 
 // @f4 0x140f3a9e0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:91

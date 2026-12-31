@@ -1777,22 +1777,22 @@ uint64_t std_unique_ptr_ConsoleData_std_default_delete_ConsoleData_operator_mul(
 }   // namespace ns_std_unique_ptr_ConsoleData_std_default_delete_ConsoleData_operator_mul
 
 // @f4 0x14054b820  gamebryo/corelibs/nimain/NiColor.inl:97
-Vector3* operator_mul_NiColor(Vector3* object, float scale, const Vector3* source)
+Vector3* operator_mul_NiColor(Vector3* object, float fScalar, const Vector3* source)
 {
     *object = *source;
-    object->x *= scale;
-    object->y *= scale;
-    object->z *= scale;
+    object->x *= fScalar;
+    object->y *= fScalar;
+    object->z *= fScalar;
     return object;
 }
 
 // @f4 0x14054b860  gamebryo/corelibs/nimain/NiColor.inl:56
-Vector3* NiColor_operator_mul(const Vector3& source, Vector3* result, float scale)
+Vector3* NiColor_operator_mul(const Vector3& source, Vector3* result, float fScalar)
 {
     *result = source;
-    result->x *= scale;
-    result->y *= scale;
-    result->z *= scale;
+    result->x *= fScalar;
+    result->y *= fScalar;
+    result->z *= fScalar;
     return result;
 }
 
@@ -1981,7 +1981,7 @@ class NiPoint3
 {
 public:
 
-    NiPoint3 NiColor_operator_div(float divisor) const;
+    NiPoint3 NiColor_operator_div(float fScalar) const;
 
     float x;
     float y;
@@ -1989,10 +1989,10 @@ public:
 };
 
 // Division by a scalar: a copy scaled by the reciprocal.
-NiPoint3 NiPoint3::NiColor_operator_div(float divisor) const
+NiPoint3 NiPoint3::NiColor_operator_div(float fScalar) const
 {
     NiPoint3 result(*this);
-    float scale = 1.0f / divisor;
+    float scale = 1.0f / fScalar;
     result.x *= scale;
     result.y *= scale;
     result.z *= scale;
@@ -2093,9 +2093,9 @@ extern "C" {
     void ActorKnowledge_ClearDetectionState(void* param);
 }
 
-int32_t ClearDetectionStateFunctor_operator_call(void* param_rdi, void* param_rsi, void** param_r8)
+int32_t ClearDetectionStateFunctor_operator_call(void* param_rdi, void* param_rsi, void** arspKnowledge)
 {
-    ActorKnowledge_ClearDetectionState(*param_r8);
+    ActorKnowledge_ClearDetectionState(*arspKnowledge);
     return 1;
 }
 
@@ -4178,13 +4178,13 @@ void* BSScript_Variable_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x14054d850  bssystem/BSTSmartPointer.h:416
 void BSScript_Object_IncRef(void*);
 
-void* BSTSmartPointerIntrusiveRefCount_BSScript_Object_Acquire(void* apArg1)
+void* BSTSmartPointerIntrusiveRefCount_BSScript_Object_Acquire(void* apPtr)
 {
-    if (apArg1 != 0)
+    if (apPtr != 0)
     {
-        BSScript_Object_IncRef(apArg1);
+        BSScript_Object_IncRef(apPtr);
     }
-    return apArg1;
+    return apPtr;
 }
 
 // @f4 0x14054d890  bscore/BSTArray.inl:602
@@ -5567,9 +5567,9 @@ uint32_t BSQueuedResourceCollection::DoGetBusyHandleCount(void* aUnused)
 // @f4 0x14054eb30  bsmain/BSQueuedResourceCollection.h:213
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BShkbHkxDB(void* apThis, void* apUnused, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BShkbHkxDB(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(apThis, &iValue);
 }
 
@@ -5966,14 +5966,14 @@ struct BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Tabl
 };
 
 // Takes a free slot from the table by walking its free cursor backwards; returns null when none are free.
-BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Table* table, BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* entries)
+BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Table* table, BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* apTable)
 {
     BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* presult = 0;
     if (table->freeCount) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* pentry = &entries[table->freeCursor];
+            BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* pentry = &apTable[table->freeCursor];
             if (pentry->next == 0) {
                 presult = pentry;
             }
@@ -6184,9 +6184,9 @@ Object* Object::Console_GetTargetREFR()
 // @f4 0x14054f220  bsgraphics/win32/BSGraphicsRenderer.inl:1499
 // Reads a byte field from an object. // src: reasoned name
 
-unsigned char BSGraphics_Renderer_GetTextureDegradeLevel(void* unused, void* self)
+unsigned char BSGraphics_Renderer_GetTextureDegradeLevel(void* unused, void* apTexture)
 {
-    return *(unsigned char*)((char*)self + 0x3d);
+    return *(unsigned char*)((char*)apTexture + 0x3d);
 }
 
 // @f4 0x14054f230  shared/water/TESWater.h:541
@@ -6206,22 +6206,22 @@ void* BGSTerrainManager_GetWaterNode()
 }
 
 // @f4 0x14054f250  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTSetKeyValuePolicy(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTSetKeyValuePolicy(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x14054f270  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14054f280  shared/misc/VatsEffectControl.h:59
@@ -8502,11 +8502,11 @@ uint32_t BSTScatterTableKernel_RoundUp_BSTSetKeyValuePolicy(uint32_t count)
 void BSStringT_char_512_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of BSStringT_char_512_FixedLengthMemoryManagementPol_VSPrintF: it packs its arguments into a va_list and forwards them).
-void BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* format, ...)
+void BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    BSStringT_char_512_FixedLengthMemoryManagementPol_VSPrintF(target, format, args);
+    va_start(args, apFormat);
+    BSStringT_char_512_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
     va_end(args);
 }
 
@@ -8514,11 +8514,11 @@ void BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF(void* target, con
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of BSStringT_char_1024_FixedLengthMemoryManagementPol_VSPrintF: it packs its arguments into a va_list and forwards them).
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* format, ...)
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_VSPrintF(target, format, args);
+    va_start(args, apFormat);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
     va_end(args);
 }
 
@@ -8548,7 +8548,7 @@ public:
     virtual void ChangeObject(NiObject* newObject);
     virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
 
-    void SaveLinkID(const NiObject* object);   // SaveLinkID (src: CommonLibF4 NiStream.h, slot 0x0B)
+    void SaveLinkID(const NiObject* pkObject);   // SaveLinkID (src: CommonLibF4 NiStream.h, slot 0x0B)
 
     unsigned char unknown008[0x390];
     NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
@@ -8556,9 +8556,9 @@ public:
 };
 
 
-void NiStream::SaveLinkID(const NiObject* object)
+void NiStream::SaveLinkID(const NiObject* pkObject)
 {
-    uint32_t linkID = GetLinkIDFromObject(object);
+    uint32_t linkID = GetLinkIDFromObject(pkObject);
     ostr->Write(&linkID, sizeof(linkID));
 }
 
@@ -8992,17 +8992,17 @@ void Console_SetTargetNonRef3D(NiAVObject* ap3D)
 
 // @f4 0x1405515f0  bsmain/IOManager.h:110
 extern unsigned int BSTaskThread_sUpdateSleepValue;
-void BSTaskThread_SetUpdateSleepValue(unsigned int value)
+void BSTaskThread_SetUpdateSleepValue(unsigned int aiValue)
 {
-    BSTaskThread_sUpdateSleepValue = value;
+    BSTaskThread_sUpdateSleepValue = aiValue;
 }
 
 // @f4 0x140551600  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.h:152
 
 extern unsigned char ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
-void ImageSpaceEffectScalableAmbientObscuranceCS::SetUseAsync(bool value)
+void ImageSpaceEffectScalableAmbientObscuranceCS::SetUseAsync(bool aUseAsync)
 {
-    ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = value;
+    ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = aUseAsync;
 }
 
 

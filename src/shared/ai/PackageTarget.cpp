@@ -657,17 +657,17 @@ extern "C" void PackageTarget_SetTargReference(uint8_t* self, TESObjectREFR* apR
 // Reasoned: a typed value; stores the 32-bit payload only for type 0.
 struct PackageTarget_SetTargReference_BSPointerHandle_Value
 {
-    void PackageTarget_SetTargReference_BSPointerHandle(const uint32_t& v);
+    void PackageTarget_SetTargReference_BSPointerHandle(const uint32_t& ahRef);
 
     uint8_t  type;  // 0x00
     uint8_t  unk01[7];
     uint32_t value; // 0x08
 };
 
-void PackageTarget_SetTargReference_BSPointerHandle_Value::PackageTarget_SetTargReference_BSPointerHandle(const uint32_t& v)
+void PackageTarget_SetTargReference_BSPointerHandle_Value::PackageTarget_SetTargReference_BSPointerHandle(const uint32_t& ahRef)
 {
     if (type == 0)
-        value = v;
+        value = ahRef;
 }
 
 // @f4 0x140729710  shared/ai/PackageTarget.cpp:492
@@ -680,10 +680,10 @@ struct PackageTarget_SetTargObject_Value
     void*   value; // 0x08
 };
 
-void PackageTarget_SetTargObject_Value::PackageTarget_SetTargObject(void* v)
+void PackageTarget_SetTargObject_Value::PackageTarget_SetTargObject(void* apObj)
 {
     if (type == 1)
-        value = v;
+        value = apObj;
 }
 
 // @f4 0x140729730  shared/ai/PackageTarget.cpp:505
@@ -739,12 +739,12 @@ struct PackageTarget_SetTargRefCollectionAlias_Value
     uint32_t second;  // 0x10
 };
 
-void PackageTarget_SetTargRefCollectionAlias_Value::PackageTarget_SetTargRefCollectionAlias(uint32_t a, uint32_t b)
+void PackageTarget_SetTargRefCollectionAlias_Value::PackageTarget_SetTargRefCollectionAlias(uint32_t auiAliasID, uint32_t aiAliasCollectionIndex)
 {
     if (type == 8)
     {
-        first = a;
-        second = b;
+        first = auiAliasID;
+        second = aiAliasCollectionIndex;
     }
 }
 
@@ -794,10 +794,10 @@ struct PackageTarget_SetTargLinkedRefKeyword_Value
     void*   value; // 0x08
 };
 
-void PackageTarget_SetTargLinkedRefKeyword_Value::PackageTarget_SetTargLinkedRefKeyword(void* v)
+void PackageTarget_SetTargLinkedRefKeyword_Value::PackageTarget_SetTargLinkedRefKeyword(void* apKeyword)
 {
     if (type == 3)
-        value = v;
+        value = apKeyword;
 }
 
 // @f4 0x1407297b0  shared/ai/PackageTarget.cpp:568
@@ -810,10 +810,10 @@ struct PackageTarget_SetTargKeyword_Value
     void*   value; // 0x08
 };
 
-void PackageTarget_SetTargKeyword_Value::PackageTarget_SetTargKeyword(void* v)
+void PackageTarget_SetTargKeyword_Value::PackageTarget_SetTargKeyword(void* apKeyword)
 {
     if (type == 7)
-        value = v;
+        value = apKeyword;
 }
 
 // @f4 0x1407297d0  shared/ai/PackageTarget.cpp:579
@@ -1560,10 +1560,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int PackageTarget_lambda_2c6b63e3_operator_call(void* self, Closable21e* target)
+int PackageTarget_lambda_2c6b63e3_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1581,10 +1581,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int PackageTarget_lambda_2c6b63e3_helper_func_cdecl(Closable221* self)
+int PackageTarget_lambda_2c6b63e3_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

@@ -6838,15 +6838,15 @@ void TESPackage_GetSecondLocationRadius(void)
 uint64_t TESPackage_FormMatchesPackageObjectType(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 
-uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arItem)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
     const uint64_t callResult1 = TESPackage_FormMatchesPackageObjectType(value2, value1);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arItem);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
-        const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arg2);
+        const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arItem);
         *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(callResult2);
         return 0;
     }
@@ -6888,10 +6888,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int Package_lambda_7c768cf6_operator_call(void* self, Closable21e* target)
+int Package_lambda_7c768cf6_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -6909,10 +6909,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int Package_lambda_7c768cf6_helper_func_cdecl(Closable221* self)
+int Package_lambda_7c768cf6_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

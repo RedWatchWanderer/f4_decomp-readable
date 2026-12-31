@@ -655,11 +655,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a SpellItem; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_SpellItem(Reader* reader, SpellItem** out)
+bool BGSLoadGameBuffer_LoadFormID_SpellItem(Reader* reader, SpellItem** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_SpellItem
@@ -675,11 +675,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESLevSpell; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESLevSpell(Reader* reader, TESLevSpell** out)
+bool BGSLoadGameBuffer_LoadFormID_TESLevSpell(Reader* reader, TESLevSpell** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESLevSpell*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESLevSpell*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESLevSpell

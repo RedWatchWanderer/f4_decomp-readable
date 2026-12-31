@@ -450,34 +450,34 @@ struct Dst {
     uint32_t size;
 };
 
-extern "C" void BSTempEffectSPG_SaveGame(Src* self, Dst* dst)
+extern "C" void BSTempEffectSPG_SaveGame(Src* self, Dst* apSaveGameBuffer)
 {
     BSTempEffect_SaveGame(self);
-    BGSSaveGameBuffer_SaveFormID_TESForm(dst, self->unk30, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->unk30, 0);
 
-    uint32_t idx = dst->size + 4;
+    uint32_t idx = apSaveGameBuffer->size + 4;
     float f0 = self->f40;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f0;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f0;
+    apSaveGameBuffer->size = idx;
 
     idx += 4;
     float f1 = self->f44;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f1;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f1;
+    apSaveGameBuffer->size = idx;
 
     uint8_t b = self->b48;
     idx += 1;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *(dst->data + dst->size) = b;
-    dst->size = idx;
+    *(apSaveGameBuffer->data + apSaveGameBuffer->size) = b;
+    apSaveGameBuffer->size = idx;
 }
 
 // @f4 0x140737790  shared/tempeffects/BSTempEffectSPG.cpp:207
@@ -980,10 +980,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSShaderParticleGeometryData_BSTempEffectSPG: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSShaderParticleGeometryData_BSTempEffectSPG(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSShaderParticleGeometryData_BSTempEffectSPG(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1172,11 +1172,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSShaderParticleGeometryData; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData(Reader* reader, BGSShaderParticleGeometryData** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData(Reader* reader, BGSShaderParticleGeometryData** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSShaderParticleGeometryData*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSShaderParticleGeometryData*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData

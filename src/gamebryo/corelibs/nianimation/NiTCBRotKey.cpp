@@ -125,12 +125,12 @@ struct SaveRecord
 
 void NiRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer);
 
-void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer)
+void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* stream)
 {
-    NiRotKey_LoadBinary(record, writer);
-    writer->stream->WriteValue(record->firstValue);
-    writer->stream->WriteValue(record->secondValue);
-    writer->stream->WriteValue(record->thirdValue);
+    NiRotKey_LoadBinary(record, stream);
+    stream->stream->WriteValue(record->firstValue);
+    stream->stream->WriteValue(record->secondValue);
+    stream->stream->WriteValue(record->thirdValue);
 }
 
 // @f4 0x141c542f0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:219
@@ -274,9 +274,9 @@ struct TCBRotationKeyData
 };
 
 // Copy function in the table of the animation keys: assigns one rotation key with tension, continuity and bias to another.
-void NiTCBRotKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
+void NiTCBRotKey::Copy(NiAnimationKey* pkNewKey, const NiAnimationKey* pkOrigKey)
 {
-    *reinterpret_cast<TCBRotationKeyData*>(target) = *reinterpret_cast<const TCBRotationKeyData*>(source);
+    *reinterpret_cast<TCBRotationKeyData*>(pkNewKey) = *reinterpret_cast<const TCBRotationKeyData*>(pkOrigKey);
 }
 
 

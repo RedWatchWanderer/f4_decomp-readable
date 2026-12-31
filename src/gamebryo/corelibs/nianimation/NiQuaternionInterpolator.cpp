@@ -516,10 +516,10 @@ struct Record
 extern void NiRotData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
 
 // src: reasoned - forwards two float values to the optional data object.
-void UpdateOptionalData(Record* record, float first, float second)
+void UpdateOptionalData(Record* record, float fStartTime, float fEndTime)
 {
     if (record->data)
-        NiRotData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
+        NiRotData_GuaranteeKeysAtStartAndEnd(record->data, fStartTime, fEndTime);
 }
 
 // @f4 0x141c43db0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:250
@@ -561,8 +561,8 @@ void NiQuaternionInterpolator_dtor(NiQuaternionInterpolator* apThis)
 
 // @f4 0x141c43e30  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -592,18 +592,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

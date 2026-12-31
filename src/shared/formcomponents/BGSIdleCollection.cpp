@@ -161,10 +161,10 @@ struct StateFlags {
     uint8_t flags;
 };
 
-void BGSIdleCollection_SetPickType(StateFlags* self, int state) {
+void BGSIdleCollection_SetPickType(StateFlags* self, int aeType) {
     self->flags &= 0xFC;
     uint8_t flags = self->flags;
-    switch (state) {
+    switch (aeType) {
     case 1:
         flags |= 1;
         self->flags = flags;

@@ -245,31 +245,31 @@ struct NiPathInterpolator {
   NiFloatData* m_spPctData;
   float *m_pfPartialLength;
   float m_fTotalLength;
-    void GetPercentLoc(float fraction, unsigned &first, unsigned &second, float &position);
+    void GetPercentLoc(float fPercent, unsigned &uiI1, unsigned &uiI2, float &fNormTime);
 };
 extern float NiPathInterpolator_PathLength(NiPathInterpolator *, unsigned, unsigned, float);
 typedef void (*PathDerivative)(float, const void *, const void *, PathVector &);
 extern PathDerivative NiAnimationKey_ms_interpd1s_6[];
-void NiPathInterpolator::GetPercentLoc(float fraction, unsigned &first,
-                   unsigned &second, float &position) {
+void NiPathInterpolator::GetPercentLoc(float fPercent, unsigned &uiI1,
+                   unsigned &uiI2, float &fNormTime) {
   unsigned uiNumPathKeys = m_spPathData ? m_spPathData->m_uiNumKeys : 0;
-  if (fraction == 0.0f) {
-    first = 0;
-    second = 1;
-    position = 0.0f;
+  if (fPercent == 0.0f) {
+    uiI1 = 0;
+    uiI2 = 1;
+    fNormTime = 0.0f;
     return;
   }
-  if (fraction < 0.0f)
-    fraction = fmodf(fraction, 1.0f) + 1.0f;
-  if (fraction == 1.0f) {
-    first = uiNumPathKeys - 2;
-    second = uiNumPathKeys - 1;
-    position = 1.0f;
+  if (fPercent < 0.0f)
+    fPercent = fmodf(fPercent, 1.0f) + 1.0f;
+  if (fPercent == 1.0f) {
+    uiI1 = uiNumPathKeys - 2;
+    uiI2 = uiNumPathKeys - 1;
+    fNormTime = 1.0f;
     return;
   }
-  if (fraction > 1.0f)
-    fraction = fmodf(fraction, 1.0f);
-  float fLength = fraction * m_fTotalLength;
+  if (fPercent > 1.0f)
+    fPercent = fmodf(fPercent, 1.0f);
+  float fLength = fPercent * m_fTotalLength;
   float fDist = 0.0f, fTime = 0.0f;
   unsigned ui0 = 0, ui1 = 1;
   for (; ui0 < uiNumPathKeys - 1; ++ui0, ++ui1) {
@@ -301,9 +301,9 @@ void NiPathInterpolator::GetPercentLoc(float fraction, unsigned &first,
          sqrtf(derivative.x * derivative.x + derivative.y * derivative.y +
                derivative.z * derivative.z);
   }
-  first = ui0;
-  second = ui1;
-  position = fTime;
+  uiI1 = ui0;
+  uiI2 = ui1;
+  fNormTime = fTime;
 }
 
 // @f4 0x141c23160  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:407

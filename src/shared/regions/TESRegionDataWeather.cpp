@@ -202,11 +202,11 @@ struct TESRegionDataGrass_Blend_Object {
     TESRegionDataGrass_Blend_Vtable* vtable;
 };
 
-extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataWeather_Blend(TESRegionDataGrass_Blend_Object* self, void* param)
+extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataWeather_Blend(TESRegionDataGrass_Blend_Object* self, void* apRegionData)
 {
     TESRegionDataGrass_Blend_Object* pdata = self->vtable->func20(self);
     TESRegionDataGrass_Blend_Vtable* vt = pdata->vtable;
-    vt->func30(pdata, param, 2);
+    vt->func30(pdata, apRegionData, 2);
     return pdata;
 }
 

@@ -265,7 +265,7 @@ public:
 
 // src: RTTI (vtable ??_7?$NiTPointerMap@PEBDV?$NiPointer@VNiSequence@@@@@@6B@)
 template <>
-NiTPointerMap<const char*, NiPointer<NiSequence>>::NiTPointerMap(unsigned int hashSize) : NiTMapBase<NiTPointerAllocator<unsigned __int64>, const char*, NiPointer<NiSequence>>(hashSize)
+NiTPointerMap<const char*, NiPointer<NiSequence>>::NiTPointerMap(unsigned int uiHashSize) : NiTMapBase<NiTPointerAllocator<unsigned __int64>, const char*, NiPointer<NiSequence>>(uiHashSize)
 {
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_ctor
@@ -321,12 +321,12 @@ class NiTStringPointerMap;
 template <>
 class NiTStringPointerMap<NiPointer<NiSequence > > : public StringMapBase<NiTMapBase<NiTPointerAllocator<unsigned __int64 >, const char*, NiPointer<NiSequence > >, NiPointer<NiSequence > > {
 public:
-    NiTStringPointerMap(uint32_t hashSize, bool copy);
+    NiTStringPointerMap(uint32_t uiHashSize, bool bCopy);
     virtual ~NiTStringPointerMap();
 };
 
-NiTStringPointerMap<NiPointer<NiSequence > >::NiTStringPointerMap(uint32_t hashSize, bool copy)
-    : StringMapBase<NiTMapBase<NiTPointerAllocator<unsigned __int64 >, const char*, NiPointer<NiSequence > >, NiPointer<NiSequence > >(hashSize, copy)
+NiTStringPointerMap<NiPointer<NiSequence > >::NiTStringPointerMap(uint32_t uiHashSize, bool bCopy)
+    : StringMapBase<NiTMapBase<NiTPointerAllocator<unsigned __int64 >, const char*, NiPointer<NiSequence > >, NiPointer<NiSequence > >(uiHashSize, bCopy)
 {
 }
 }   // namespace ns_NiTStringPointerMap_NiPointer_NiSequence_ctor
@@ -516,18 +516,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -774,14 +774,14 @@ unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char cKey, unsigned i
 }   // namespace ns_NiTStringTemplateMap_HashChar
 
 // @f4 0x141c3bd20  gamebryo/corelibs/nimain/nitmapbase.inl:181
-bool NiTMapBase_IsKeysEqual_NiPointer(void *, const void *left, const void *right) {
-  return left == right;
+bool NiTMapBase_IsKeysEqual_NiPointer(void *, const void *key1, const void *key2) {
+  return key1 == key2;
 }
 
 // @f4 0x141c3bd30  gamebryo/corelibs/nimain/nitstringmap.inl:79
-bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* object, const char* object2)
+bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* pcKey1, const char* pcKey2)
 {
-    return _stricmp(object, object2) == 0;
+    return _stricmp(pcKey1, pcKey2) == 0;
 }
 
 // @f4 0x141c3bd50  gamebryo/corelibs/nimain/nitmapbase.inl:171
@@ -793,13 +793,13 @@ unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 
 }   // namespace ns_NiTMapBase_KeyToHashIndex_NiPointer
 
 // @f4 0x141c3bd60  gamebryo/corelibs/nimain/nitstringmap.inl:59
-unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor, const char* text)
+unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor, const char* pKey)
 {
     unsigned int hash = 0;
-    while (*text != '\0')
+    while (*pKey != '\0')
     {
-        hash = hash * 0x21 + (int)(signed char)*text;
-        ++text;
+        hash = hash * 0x21 + (int)(signed char)*pKey;
+        ++pKey;
     }
 
     return hash % divisor[2];

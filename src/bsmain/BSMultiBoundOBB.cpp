@@ -115,17 +115,17 @@ struct Owner {
     char unknown000[0x40];
     Member member;
 
-    void BSMultiBoundOBB_LoadBinary(Arg* arg);
+    void BSMultiBoundOBB_LoadBinary(Arg* arStream);
 };
 
 void BSMultiBoundAABB_LoadBinary(Owner* owner, Arg* arg);
 void NiMatrix3_LoadBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::BSMultiBoundOBB_LoadBinary(Arg* arg)
+void Owner::BSMultiBoundOBB_LoadBinary(Arg* arStream)
 {
-    BSMultiBoundAABB_LoadBinary(this, arg);
-    NiMatrix3_LoadBinary(&member, arg);
+    BSMultiBoundAABB_LoadBinary(this, arStream);
+    NiMatrix3_LoadBinary(&member, arStream);
 }
 
 // @f4 0x141cacb30  bsmain/BSMultiBoundOBB.cpp:83

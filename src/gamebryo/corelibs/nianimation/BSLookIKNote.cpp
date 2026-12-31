@@ -432,10 +432,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 }
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
-void NiBinaryStreamSave_BSLookIKNote_LOOKIK_STATE(NiBinaryStream& stream, uint32_t* values, uint32_t count)
+void NiBinaryStreamSave_BSLookIKNote_LOOKIK_STATE(NiBinaryStream& os, uint32_t* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(uint32_t);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 // @f4 0x141c491b0  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -451,10 +451,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(char* apThis, void* apValue)
+void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 
 // @f4 0x141c491e0  gamebryo/corelibs/nimain/NiStream.inl:48

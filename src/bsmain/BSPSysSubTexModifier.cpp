@@ -22,16 +22,16 @@ struct CopyableRecord
 void NiPSysModifier_CopyMembers(CopyableRecord* source, CopyableRecord* dest);
 
 // src: reasoned name (base copy, then copies its seven own values)
-void BSPSysSubTexModifier_CopyMembers(CopyableRecord* source, CopyableRecord* dest)
+void BSPSysSubTexModifier_CopyMembers(CopyableRecord* source, CopyableRecord* pkDest)
 {
-    NiPSysModifier_CopyMembers(source, dest);
-    dest->values[0] = source->values[0];
-    dest->values[1] = source->values[1];
-    dest->values[2] = source->values[2];
-    dest->values[3] = source->values[3];
-    dest->values[4] = source->values[4];
-    dest->values[5] = source->values[5];
-    dest->values[6] = source->values[6];
+    NiPSysModifier_CopyMembers(source, pkDest);
+    pkDest->values[0] = source->values[0];
+    pkDest->values[1] = source->values[1];
+    pkDest->values[2] = source->values[2];
+    pkDest->values[3] = source->values[3];
+    pkDest->values[4] = source->values[4];
+    pkDest->values[5] = source->values[5];
+    pkDest->values[6] = source->values[6];
 }
 
 // @f4 0x141cfdb70  bsmain/BSPSysSubTexModifier.cpp:120
@@ -53,28 +53,28 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-extern "C" void BSPSysSubTexModifier_LoadBinary(BSPSysSubTexModifier* self, NiStream& ctx)
+extern "C" void BSPSysSubTexModifier_LoadBinary(BSPSysSubTexModifier* self, NiStream& kStream)
 {
     NiPSysModifier_LoadBinary(self);
-    NiBinaryStream* obj = ctx.m_pkIstr;
+    NiBinaryStream* obj = kStream.m_pkIstr;
     void* r = obj->vtable->fn28(obj, &self->fStartFrame, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx.m_pkIstr;
+    obj = kStream.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fStartFrameFudge, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx.m_pkIstr;
+    obj = kStream.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fEndFrame, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx.m_pkIstr;
+    obj = kStream.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fLoopStartFrame, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx.m_pkIstr;
+    obj = kStream.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fLoopStartFrameFudge, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx.m_pkIstr;
+    obj = kStream.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fFrameCount, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx.m_pkIstr;
+    obj = kStream.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fFrameCountFudge, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
 }

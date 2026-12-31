@@ -129,10 +129,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<1>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 1>(node, query, nmp);
+		updateNmp<15 ^ 1>(node, aabb, nmp);
 		if (1 & 1) { *stack++ = node->getChildData<0>(); }
 		if (1 & 2) { *stack++ = node->getChildData<1>(); }
 		if (1 & 4) { *stack++ = node->getChildData<2>(); }
@@ -268,10 +268,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<2>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 2>(node, query, nmp);
+		updateNmp<15 ^ 2>(node, aabb, nmp);
 		if (2 & 1) { *stack++ = node->getChildData<0>(); }
 		if (2 & 2) { *stack++ = node->getChildData<1>(); }
 		if (2 & 4) { *stack++ = node->getChildData<2>(); }
@@ -407,10 +407,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<3>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 3>(node, query, nmp);
+		updateNmp<15 ^ 3>(node, aabb, nmp);
 		if (3 & 1) { *stack++ = node->getChildData<0>(); }
 		if (3 & 2) { *stack++ = node->getChildData<1>(); }
 		if (3 & 4) { *stack++ = node->getChildData<2>(); }
@@ -546,10 +546,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<4>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 4>(node, query, nmp);
+		updateNmp<15 ^ 4>(node, aabb, nmp);
 		if (4 & 1) { *stack++ = node->getChildData<0>(); }
 		if (4 & 2) { *stack++ = node->getChildData<1>(); }
 		if (4 & 4) { *stack++ = node->getChildData<2>(); }
@@ -685,10 +685,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<5>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 5>(node, query, nmp);
+		updateNmp<15 ^ 5>(node, aabb, nmp);
 		if (5 & 1) { *stack++ = node->getChildData<0>(); }
 		if (5 & 2) { *stack++ = node->getChildData<1>(); }
 		if (5 & 4) { *stack++ = node->getChildData<2>(); }
@@ -824,10 +824,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<6>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 6>(node, query, nmp);
+		updateNmp<15 ^ 6>(node, aabb, nmp);
 		if (6 & 1) { *stack++ = node->getChildData<0>(); }
 		if (6 & 2) { *stack++ = node->getChildData<1>(); }
 		if (6 & 4) { *stack++ = node->getChildData<2>(); }
@@ -1102,10 +1102,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<8>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 8>(node, query, nmp);
+		updateNmp<15 ^ 8>(node, aabb, nmp);
 		if (8 & 1) { *stack++ = node->getChildData<0>(); }
 		if (8 & 2) { *stack++ = node->getChildData<1>(); }
 		if (8 & 4) { *stack++ = node->getChildData<2>(); }
@@ -1241,10 +1241,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<9>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 9>(node, query, nmp);
+		updateNmp<15 ^ 9>(node, aabb, nmp);
 		if (9 & 1) { *stack++ = node->getChildData<0>(); }
 		if (9 & 2) { *stack++ = node->getChildData<1>(); }
 		if (9 & 4) { *stack++ = node->getChildData<2>(); }
@@ -1380,10 +1380,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<10>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 10>(node, query, nmp);
+		updateNmp<15 ^ 10>(node, aabb, nmp);
 		if (10 & 1) { *stack++ = node->getChildData<0>(); }
 		if (10 & 2) { *stack++ = node->getChildData<1>(); }
 		if (10 & 4) { *stack++ = node->getChildData<2>(); }

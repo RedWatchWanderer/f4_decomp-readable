@@ -1942,12 +1942,12 @@ struct BufferMemoryAllocator
 
 // src: reasoned name; clears a buffer and frees owned storage containing sixteen-byte elements.
 void ClearAndFreeSixteenByteElementBuffer(
-    SixteenByteElementBuffer* buffer, BufferMemoryAllocator* allocator)
+    SixteenByteElementBuffer* buffer, BufferMemoryAllocator* alloc)
 {
     buffer->size = 0;
     if (buffer->capacityAndFlags >= 0) {
         unsigned int capacity = buffer->capacityAndFlags & 0x3fffffff;
-        allocator->FreeBlock(buffer->data, capacity * 16);
+        alloc->FreeBlock(buffer->data, capacity * 16);
     }
     buffer->data = 0;
     buffer->capacityAndFlags = static_cast<int>(0x80000000u);
@@ -2336,24 +2336,24 @@ struct FileFilter
     FileEntry* entries;
     int32_t count;
 
-    bool HavokError_isReportEnabled(const char* path, uint32_t id) const;
+    bool HavokError_isReportEnabled(const char* apFile, uint32_t aiLine) const;
 };
 
 int hkString_strCasecmp(const char* left, const char* right);
 
-bool FileFilter::HavokError_isReportEnabled(const char* path, uint32_t id) const
+bool FileFilter::HavokError_isReportEnabled(const char* apFile, uint32_t aiLine) const
 {
     if (count)
     {
         char pext[32];
         char pfile[128];
-        _splitpath_s(path, 0, 0, 0, 0, pfile, sizeof(pfile), pext, sizeof(pext));
+        _splitpath_s(apFile, 0, 0, 0, 0, pfile, sizeof(pfile), pext, sizeof(pext));
         strcat_s(pfile, sizeof(pfile), pext);
 
         for (int32_t i = 0; i < count; ++i)
         {
             FileEntry ap = entries[i];
-            if (hkString_strCasecmp(pfile, ap.name) == 0 && id == static_cast<uint32_t>(ap.id))
+            if (hkString_strCasecmp(pfile, ap.name) == 0 && aiLine == static_cast<uint32_t>(ap.id))
                 return false;
         }
     }

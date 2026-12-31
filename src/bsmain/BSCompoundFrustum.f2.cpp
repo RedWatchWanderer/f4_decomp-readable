@@ -262,45 +262,45 @@ static bool clipsPlane(const Plane &plane, __m128 center, __m128 radius) {
 }
 
 // src: reasoned from the active frustum planes and sphere radius
-bool SphereRequiresFrustumClipping(const CullContext &context, const BoundingSphere &sphere,
-                                   const FrustumPlanes &frustum) {
+bool SphereRequiresFrustumClipping(const CullContext &context, const BoundingSphere &arBound,
+                                   const FrustumPlanes &apPlanes) {
     bool bres = false;
-    if (frustum.activeMask) {
+    if (apPlanes.activeMask) {
         if (context.features->sse41) {
-            __m128 center = _mm_set_ps(-1.0f, sphere.z, sphere.y, sphere.x);
-            __m128 vrad = _mm_set1_ps(sphere.radius);
-            if (((frustum.activeMask & 1u) &&
-                 clipsPlane<true>(frustum.planes[0], center, vrad)) ||
-                ((frustum.activeMask & 2u) &&
-                 clipsPlane<true>(frustum.planes[1], center, vrad)) ||
-                ((frustum.activeMask & 4u) &&
-                 clipsPlane<true>(frustum.planes[2], center, vrad)) ||
-                ((frustum.activeMask & 8u) &&
-                 clipsPlane<true>(frustum.planes[3], center, vrad)) ||
-                ((frustum.activeMask & 16u) &&
-                 clipsPlane<true>(frustum.planes[4], center, vrad)) ||
-                ((frustum.activeMask & 32u) && clipsPlane<true>(frustum.planes[5], center, vrad)))
+            __m128 center = _mm_set_ps(-1.0f, arBound.z, arBound.y, arBound.x);
+            __m128 vrad = _mm_set1_ps(arBound.radius);
+            if (((apPlanes.activeMask & 1u) &&
+                 clipsPlane<true>(apPlanes.planes[0], center, vrad)) ||
+                ((apPlanes.activeMask & 2u) &&
+                 clipsPlane<true>(apPlanes.planes[1], center, vrad)) ||
+                ((apPlanes.activeMask & 4u) &&
+                 clipsPlane<true>(apPlanes.planes[2], center, vrad)) ||
+                ((apPlanes.activeMask & 8u) &&
+                 clipsPlane<true>(apPlanes.planes[3], center, vrad)) ||
+                ((apPlanes.activeMask & 16u) &&
+                 clipsPlane<true>(apPlanes.planes[4], center, vrad)) ||
+                ((apPlanes.activeMask & 32u) && clipsPlane<true>(apPlanes.planes[5], center, vrad)))
                 return true;
         } else if (context.features->sse3) {
-            __m128 center = _mm_set_ps(-1.0f, sphere.z, sphere.y, sphere.x);
-            __m128 vrad = _mm_set1_ps(sphere.radius);
-            if (((frustum.activeMask & 1u) &&
-                 clipsPlane<false>(frustum.planes[0], center, vrad)) ||
-                ((frustum.activeMask & 2u) &&
-                 clipsPlane<false>(frustum.planes[1], center, vrad)) ||
-                ((frustum.activeMask & 4u) &&
-                 clipsPlane<false>(frustum.planes[2], center, vrad)) ||
-                ((frustum.activeMask & 8u) &&
-                 clipsPlane<false>(frustum.planes[3], center, vrad)) ||
-                ((frustum.activeMask & 16u) &&
-                 clipsPlane<false>(frustum.planes[4], center, vrad)) ||
-                ((frustum.activeMask & 32u) &&
-                 clipsPlane<false>(frustum.planes[5], center, vrad)))
+            __m128 center = _mm_set_ps(-1.0f, arBound.z, arBound.y, arBound.x);
+            __m128 vrad = _mm_set1_ps(arBound.radius);
+            if (((apPlanes.activeMask & 1u) &&
+                 clipsPlane<false>(apPlanes.planes[0], center, vrad)) ||
+                ((apPlanes.activeMask & 2u) &&
+                 clipsPlane<false>(apPlanes.planes[1], center, vrad)) ||
+                ((apPlanes.activeMask & 4u) &&
+                 clipsPlane<false>(apPlanes.planes[2], center, vrad)) ||
+                ((apPlanes.activeMask & 8u) &&
+                 clipsPlane<false>(apPlanes.planes[3], center, vrad)) ||
+                ((apPlanes.activeMask & 16u) &&
+                 clipsPlane<false>(apPlanes.planes[4], center, vrad)) ||
+                ((apPlanes.activeMask & 32u) &&
+                 clipsPlane<false>(apPlanes.planes[5], center, vrad)))
                 return true;
         } else {
             int J;
             for (J = 0; J < 6; ++J)
-                if ((frustum.activeMask & (1u << J)) && frustum.planes[J].side(sphere) != 1)
+                if ((apPlanes.activeMask & (1u << J)) && apPlanes.planes[J].side(arBound) != 1)
                     break;
             bres = J != 6;
         }

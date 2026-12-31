@@ -341,15 +341,15 @@ public:
 // Reasoned: the check of item i (array at 0x18), false for an empty slot.
 struct ImageSpaceManager_IsEffectActive_List
 {
-    bool ImageSpaceManager_IsEffectActive(uint32_t index);
+    bool ImageSpaceManager_IsEffectActive(uint32_t aiEffect);
 
     uint8_t               unk00[0x18];
     ImageSpaceManager_IsEffectActive_Item** items; // 0x18
 };
 
-bool ImageSpaceManager_IsEffectActive_List::ImageSpaceManager_IsEffectActive(uint32_t index)
+bool ImageSpaceManager_IsEffectActive_List::ImageSpaceManager_IsEffectActive(uint32_t aiEffect)
 {
-    if (ImageSpaceManager_IsEffectActive_Item* peffect = items[index])
+    if (ImageSpaceManager_IsEffectActive_Item* peffect = items[aiEffect])
         return peffect->Check();
     return false;
 }
@@ -652,8 +652,8 @@ struct Self {
     long long value;
 };
 
-void ImageSpaceManager_SetBaseData(Self* self, long long value) {
-    self->value = value;
+void ImageSpaceManager_SetBaseData(Self* self, long long apBaseData) {
+    self->value = apBaseData;
 }
 
 // @f4 0x1427daa80  bsshader/ImageSpaceManager.cpp:1416
@@ -699,11 +699,11 @@ struct ImageSpaceManager {
     uint64_t pBaseData;
     uint64_t pOverRideBaseData;
     void* pUnderwaterBaseData;
-    void SetUnderwaterBaseData(void* value);
+    void SetUnderwaterBaseData(void* apBaseData);
 };
 
-void ImageSpaceManager::SetUnderwaterBaseData(void* value) {
-    pUnderwaterBaseData = value;
+void ImageSpaceManager::SetUnderwaterBaseData(void* apBaseData) {
+    pUnderwaterBaseData = apBaseData;
 }
 
 // @f4 0x1427dabe0  bsshader/ImageSpaceManager.cpp:1435
@@ -968,10 +968,10 @@ void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* apLUTData)
 void* ImageSpaceEffectRadialBlur_GetBoundParams(void* a, void* b, void* scratch);
 
 // Calls ImageSpaceEffectRadialBlur_GetBoundParams with a scratch value in the third argument's slot.
-void* ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* a, void* b)
+void* ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* aWorldBound, void* aCenter)
 {
     char scratch;
-    return ImageSpaceEffectRadialBlur_GetBoundParams(a, b, &scratch);
+    return ImageSpaceEffectRadialBlur_GetBoundParams(aWorldBound, aCenter, &scratch);
 }
 
 // @f4 0x1427db1b0  bsshader/ImageSpaceManager.cpp:693
@@ -19893,7 +19893,7 @@ void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self,
 }   // namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros
 
 // @f4 0x142802c40  bsshader/shaders/BSImagespaceShaderFullScreenColor.h:47
-void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShaderFullScreenColor* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShaderFullScreenColor* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142802c50  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:39
 namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros {
@@ -20007,16 +20007,16 @@ extern const char str_HDR[];
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_TEXTAP;
-    fields[1] = str_15;
-    fields[2] = str_GRIDSIZE_X;
-    fields[3] = str_1010;
-    fields[4] = str_HDR;
-    fields[5] = str_empty;
-    fields[6] = nullptr;
-    fields[7] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_TEXTAP;
+    apMacros[1] = str_15;
+    apMacros[2] = str_GRIDSIZE_X;
+    apMacros[3] = str_1010;
+    apMacros[4] = str_HDR;
+    apMacros[5] = str_empty;
+    apMacros[6] = nullptr;
+    apMacros[7] = nullptr;
+    return apMacros;
 }
 
 // @f4 0x142802d70  bsshader/shaders/bsimagespaceshaderblurcs.h:50

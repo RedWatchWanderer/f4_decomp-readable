@@ -34,10 +34,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call(void* self, Closable21e* target)
+int BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -55,10 +55,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_helper_func_cdecl(Closable221* self)
+int BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -5740,8 +5740,8 @@ UintBSTSmartPointerGameScript_QuestMgrInternal_WaitingOnQuestStartScriptsBSTSmar
 
 // @f4 0x141352510  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
+void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 
 // @f4 0x141352540  bscore/BSTScatterTable.h:148

@@ -411,10 +411,10 @@ uint32_t BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer(Object* aDa
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0xCC-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_BSWaterShaderMaterial(const void* object, uint32_t seed, void* unused)
+uint32_t BSCRC32_CRC_BSWaterShaderMaterial(const void* aData, uint32_t aInitialValue, void* unused)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, object, 0xCC, seed);
+    BSCRC32_GenerateCRC(&result, aData, 0xCC, aInitialValue);
     return result;
 }
 

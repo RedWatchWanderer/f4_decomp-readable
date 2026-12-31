@@ -895,17 +895,17 @@ struct TESConditionItem_SetComparisonValueFloat_Object
     char     flags; // 0x30
 };
 
-void TESConditionItem_SetComparisonValueFloat_Object::TESConditionItem_SetComparisonValueFloat(float v)
+void TESConditionItem_SetComparisonValueFloat_Object::TESConditionItem_SetComparisonValueFloat(float afValue)
 {
     if (!IsBit2())
-        value = v;
+        value = afValue;
 }
 
 // @f4 0x14072c4b0  shared/ai/TESConditionItem.cpp:415
 // Reasoned: stores the object at 0x08 only while bit 2 of the signed flag byte at 0x30 is set.
 struct TESConditionItem_SetComparisonValueGlobal_Object
 {
-    void TESConditionItem_SetComparisonValueGlobal(void* value);
+    void TESConditionItem_SetComparisonValueGlobal(void* apGlobal);
     bool IsBit2() const { return (((uint32_t)flags >> 2) & 1) ? true : false; }
 
     uint64_t unk00;
@@ -914,19 +914,19 @@ struct TESConditionItem_SetComparisonValueGlobal_Object
     char     flags;  // 0x30
 };
 
-void TESConditionItem_SetComparisonValueGlobal_Object::TESConditionItem_SetComparisonValueGlobal(void* value)
+void TESConditionItem_SetComparisonValueGlobal_Object::TESConditionItem_SetComparisonValueGlobal(void* apGlobal)
 {
     if (IsBit2())
-        object = value;
+        object = apGlobal;
 }
 
 // @f4 0x14072c4d0  shared/ai/TESConditionItem.cpp:423
-extern "C" void TESConditionItem_SetComparisonCondition(void* rcx, uint32_t edx)
+extern "C" void TESConditionItem_SetComparisonCondition(void* rcx, uint32_t aiCond)
 {
     uint8_t* target = (uint8_t*)rcx + 0x30;
 
     uint32_t val = 0;
-    uint32_t check = edx;
+    uint32_t check = aiCond;
     if (check > 5)
     {
         check = val;
@@ -949,10 +949,10 @@ struct Localm78
 void ConditionCheckParams_ctor_TESForm(void*, unsigned __int64, unsigned __int64, unsigned int);
 void TESConditionItem_IsTrue_ConditionCheckParams(unsigned __int64, void*);
 
-void TESConditionItem_IsTrue_TESObjectREFR(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void TESConditionItem_IsTrue_TESObjectREFR(unsigned __int64 auiArg0, unsigned __int64 apActionRef, unsigned __int64 apTargetRef)
 {
 	Localm78 kLocalm78;
-	ConditionCheckParams_ctor_TESForm(&kLocalm78, auiArg1, auiArg2, 0);
+	ConditionCheckParams_ctor_TESForm(&kLocalm78, apActionRef, apTargetRef, 0);
 	TESConditionItem_IsTrue_ConditionCheckParams(auiArg0, &kLocalm78);
 }
 
@@ -969,10 +969,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESConditionItem_lambda_2ec5af14_operator_call(void* self, Closable21e* target)
+int TESConditionItem_lambda_2ec5af14_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -990,10 +990,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESConditionItem_lambda_2ec5af14_helper_func_cdecl(Closable221* self)
+int TESConditionItem_lambda_2ec5af14_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

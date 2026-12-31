@@ -326,7 +326,7 @@ extern const float xmm_80000000800000008000000080000000;  // sign bit
 class NiMatrix3
 {
 public:
-    bool SlowToEulerAngleZXY(NiPoint3& angles) const;
+    bool SlowToEulerAngleZXY(NiPoint3& aOutAngle) const;
 
     float m00;  // 00
     float m01;  // 04
@@ -343,7 +343,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b90cb0
-bool NiMatrix3::SlowToEulerAngleZXY(NiPoint3& angles) const
+bool NiMatrix3::SlowToEulerAngleZXY(NiPoint3& aOutAngle) const
 {
     __m128 halfPi = _mm_load_ss(&NI_HALF_PI_NiMatrix3);
     __m128 sign = _mm_load_ss(&xmm_80000000800000008000000080000000);
@@ -360,27 +360,27 @@ bool NiMatrix3::SlowToEulerAngleZXY(NiPoint3& angles) const
     else
         x = -_mm_cvtss_f32(halfPi);
     x = -x;
-    angles.x = x;
+    aOutAngle.x = x;
 
     if (x < _mm_cvtss_f32(halfPi))
     {
         float negHalfPi = -_mm_cvtss_f32(halfPi);
         if (x > negHalfPi)
         {
-            angles.z = -atan2f(-m10, m11);
-            angles.y = -atan2f(-m02, m22);
+            aOutAngle.z = -atan2f(-m10, m11);
+            aOutAngle.y = -atan2f(-m02, m22);
             return true;
         }
         float a0 = m00;
         float b0 = m20;
-        angles.y = 0.0f;
-        angles.z = atan2f(b0, a0);
+        aOutAngle.y = 0.0f;
+        aOutAngle.z = atan2f(b0, a0);
         return false;
     }
     float a1 = m00;
     float b1 = m20;
-    angles.y = 0.0f;
-    angles.z = -atan2f(b1, a1);
+    aOutAngle.y = 0.0f;
+    aOutAngle.z = -atan2f(b1, a1);
     return false;
 }
 
@@ -461,27 +461,27 @@ bool NiMatrix3::Tridiagonal(float* const afDiag, float* const afSubd)
 }   // namespace ns_NiMatrix3_Tridiagonal
 
 // @f4 0x141b92ed0  gamebryo/corelibs/nimain/NiMatrix3.cpp:596
-bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagonal[2]) {
+bool NiMatrix3_QLAlgorithm(float basis[][4], float afDiag[3], float afSubd[2]) {
     for (int i = 0; i < 32; ++i) {
         float c, s, previous, sum;
         // A negligible subdiagonal leaves at most one two-dimensional block.
-        sum = fabsf(diagonal[0]) + fabsf(diagonal[1]);
-        if (fabsf(subdiagonal[0]) + sum == sum) {
-            subdiagonal[0] = 0.0f;
-            sum = fabsf(diagonal[1]) + fabsf(diagonal[2]);
-            if (fabsf(subdiagonal[1]) + sum != sum) {
-                float delta = diagonal[1] - diagonal[2];
-                sum = diagonal[1] + diagonal[2];
-                float root = sqrtf(delta * delta + 4.0f * subdiagonal[1] * subdiagonal[1]);
+        sum = fabsf(afDiag[0]) + fabsf(afDiag[1]);
+        if (fabsf(afSubd[0]) + sum == sum) {
+            afSubd[0] = 0.0f;
+            sum = fabsf(afDiag[1]) + fabsf(afDiag[2]);
+            if (fabsf(afSubd[1]) + sum != sum) {
+                float delta = afDiag[1] - afDiag[2];
+                sum = afDiag[1] + afDiag[2];
+                float root = sqrtf(delta * delta + 4.0f * afSubd[1] * afSubd[1]);
                 float lower = 0.5f * (sum - root);
                 float upper = 0.5f * (sum + root);
 
                 if (delta >= 0.0f) {
-                    c = subdiagonal[1];
-                    s = diagonal[1] - lower;
+                    c = afSubd[1];
+                    s = afDiag[1] - lower;
                 } else {
-                    c = diagonal[2] - lower;
-                    s = subdiagonal[1];
+                    c = afDiag[2] - lower;
+                    s = afSubd[1];
                 }
                 float inverseLength = 1.0f / sqrtf(c * c + s * s);
                 c *= inverseLength;
@@ -493,29 +493,29 @@ bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagona
                     basis[1][axis] = c * basis[1][axis] - s * previous;
                 }
 
-                diagonal[1] = lower;
-                diagonal[2] = upper;
+                afDiag[1] = lower;
+                afDiag[2] = upper;
             }
-            subdiagonal[1] = 0.0f;
+            afSubd[1] = 0.0f;
             return true;
         }
-        sum = fabsf(diagonal[1]) + fabsf(diagonal[2]);
-        if (fabsf(subdiagonal[1]) + sum == sum) {
-            subdiagonal[1] = 0.0f;
-            sum = fabsf(diagonal[0]) + fabsf(diagonal[1]);
-            if (fabsf(subdiagonal[0]) + sum != sum) {
-                float delta = diagonal[0] - diagonal[1];
-                sum = diagonal[0] + diagonal[1];
-                float root = sqrtf(delta * delta + 4.0f * subdiagonal[0] * subdiagonal[0]);
+        sum = fabsf(afDiag[1]) + fabsf(afDiag[2]);
+        if (fabsf(afSubd[1]) + sum == sum) {
+            afSubd[1] = 0.0f;
+            sum = fabsf(afDiag[0]) + fabsf(afDiag[1]);
+            if (fabsf(afSubd[0]) + sum != sum) {
+                float delta = afDiag[0] - afDiag[1];
+                sum = afDiag[0] + afDiag[1];
+                float root = sqrtf(delta * delta + 4.0f * afSubd[0] * afSubd[0]);
                 float lower = 0.5f * (sum - root);
                 float upper = 0.5f * (sum + root);
 
                 if (delta >= 0.0f) {
-                    c = subdiagonal[0];
-                    s = diagonal[0] - lower;
+                    c = afSubd[0];
+                    s = afDiag[0] - lower;
                 } else {
-                    c = diagonal[1] - lower;
-                    s = subdiagonal[0];
+                    c = afDiag[1] - lower;
+                    s = afSubd[0];
                 }
                 float inverseLength = 1.0f / sqrtf(c * c + s * s);
                 c *= inverseLength;
@@ -527,21 +527,21 @@ bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagona
                     basis[0][axis] = c * basis[0][axis] - s * previous;
                 }
 
-                diagonal[0] = lower;
-                diagonal[1] = upper;
+                afDiag[0] = lower;
+                afDiag[1] = upper;
             }
-            subdiagonal[0] = 0.0f;
+            afSubd[0] = 0.0f;
             return true;
         }
         // Apply the implicit shift, then accumulate both rotations in the basis.
-        float ratio = (diagonal[1] - diagonal[0]) / (2.0f * subdiagonal[0]);
+        float ratio = (afDiag[1] - afDiag[0]) / (2.0f * afSubd[0]);
         float rootLength = sqrtf(1.0f + ratio * ratio);
-        float fB = subdiagonal[1];
-        float fA = diagonal[2] - diagonal[0];
+        float fB = afSubd[1];
+        float fA = afDiag[2] - afDiag[0];
         if (ratio >= 0.0f)
-            fA += subdiagonal[0] / (ratio + rootLength);
+            fA += afSubd[0] / (ratio + rootLength);
         else
-            fA += subdiagonal[0] / (ratio - rootLength);
+            fA += afSubd[0] / (ratio - rootLength);
 
         if (fabsf(fB) >= fabsf(fA)) {
             c = fA / fB;
@@ -559,21 +559,21 @@ bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagona
             basis[1][axis] = c * basis[1][axis] - s * previous;
         }
 
-        float fTmp0 = (diagonal[1] - diagonal[2]) * s + 2.0f * subdiagonal[1] * c;
-        float fTmp1 = c * subdiagonal[0];
-        fB = s * subdiagonal[0];
-        fA = c * fTmp0 - subdiagonal[1];
+        float fTmp0 = (afDiag[1] - afDiag[2]) * s + 2.0f * afSubd[1] * c;
+        float fTmp1 = c * afSubd[0];
+        fB = s * afSubd[0];
+        fA = c * fTmp0 - afSubd[1];
         fTmp0 *= s;
         if (fabsf(fB) >= fabsf(fA)) {
             ratio = fA / fB;
             rootLength = sqrtf(1.0f + ratio * ratio);
-            subdiagonal[1] = fB * rootLength;
+            afSubd[1] = fB * rootLength;
             s = 1.0f / rootLength;
             c = ratio * s;
         } else {
             ratio = fB / fA;
             rootLength = sqrtf(1.0f + ratio * ratio);
-            subdiagonal[1] = fA * rootLength;
+            afSubd[1] = fA * rootLength;
             c = 1.0f / rootLength;
             s = ratio * c;
         }
@@ -584,13 +584,13 @@ bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagona
             basis[0][axis] = c * basis[0][axis] - s * previous;
         }
 
-        float fTmp2 = diagonal[1] - fTmp0;
-        diagonal[2] += fTmp0;
-        fTmp0 = (diagonal[0] - fTmp2) * s + 2.0f * fTmp1 * c;
-        subdiagonal[0] = c * fTmp0 - fTmp1;
+        float fTmp2 = afDiag[1] - fTmp0;
+        afDiag[2] += fTmp0;
+        fTmp0 = (afDiag[0] - fTmp2) * s + 2.0f * fTmp1 * c;
+        afSubd[0] = c * fTmp0 - fTmp1;
         fTmp0 *= s;
-        diagonal[1] = fTmp2 + fTmp0;
-        diagonal[0] -= fTmp0;
+        afDiag[1] = fTmp2 + fTmp0;
+        afDiag[0] -= fTmp0;
     }
     return false;
 }

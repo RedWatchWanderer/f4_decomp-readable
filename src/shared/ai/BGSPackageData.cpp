@@ -118,10 +118,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSPackageDataValidationContext_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSPackageDataValidationContext_ctor(PairB220* self, void* arUser, void* apQuest)
 {
-    self->first = first;
-    self->second = second;
+    self->first = arUser;
+    self->second = apQuest;
     return self;
 }
 
@@ -1558,16 +1558,16 @@ public:
 // Reasoned: asks the handler at 0x10 (false without one; the first argument is not used).
 struct BGSPackageDataLocationWrapper_IsRefAtLocation_Owner
 {
-    bool BGSPackageDataLocationWrapper_IsRefAtLocation(void* unused, void* value);
+    bool BGSPackageDataLocationWrapper_IsRefAtLocation(void* unused, void* apThatRef);
 
     uint8_t                 unk00[0x10];
     BGSPackageDataLocationWrapper_IsRefAtLocation_Handler* handler; // 0x10
 };
 
-bool BGSPackageDataLocationWrapper_IsRefAtLocation_Owner::BGSPackageDataLocationWrapper_IsRefAtLocation(void* unused, void* value)
+bool BGSPackageDataLocationWrapper_IsRefAtLocation_Owner::BGSPackageDataLocationWrapper_IsRefAtLocation(void* unused, void* apThatRef)
 {
     if (handler)
-        return handler->Handle(value);
+        return handler->Handle(apThatRef);
     return false;
 }
 
@@ -2697,13 +2697,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_IPackageData(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_IPackageData(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_IPackageData(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_IPackageData(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -5669,9 +5669,9 @@ void BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy(const BSF
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
@@ -5683,9 +5683,9 @@ void BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy(void*, IPackageDa
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
@@ -5697,9 +5697,9 @@ void BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy(void*, IPackageD
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
@@ -5711,9 +5711,9 @@ void BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy(void*, IPackageDat
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
@@ -5725,9 +5725,9 @@ void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPacka
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
@@ -5739,9 +5739,9 @@ void BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy(void*,
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
@@ -5753,9 +5753,9 @@ void BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy(void*, IPackage
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
@@ -5915,14 +5915,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

@@ -1265,16 +1265,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_Internal_CustomEventRelay_SaveEmpty(BSStorage& object)
+bool GameScript_Internal_CustomEventRelay_SaveEmpty(BSStorage& arStorage)
 {
     int value = 0;
-    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
-        return object.Write(4, &value) == 0;
+    if (arStorage.UseStreamBuffer == 0 || arStorage.upStreamBuffer == 0)
+        return arStorage.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(&object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&arStorage, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object.upStreamBuffer;
+        StreamBuffer* buffer = arStorage.upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }

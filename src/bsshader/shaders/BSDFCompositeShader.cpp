@@ -1372,9 +1372,9 @@ void BSDFCompositeShader::RestoreGeometry()
 }
 
 // @f4 0x1428781b0  bsshader/shaders/BSDFCompositeShader.cpp:133
-unsigned int BSDFCompositeShader_GetShaderDeclFromID(const void* context, unsigned int value)
+unsigned int BSDFCompositeShader_GetShaderDeclFromID(const void* context, unsigned int auiID)
 {
-    return value & 0x7u;
+    return auiID & 0x7u;
 }
 
 // @f4 0x1428781c0  bsshader/shaders/BSDFCompositeShader.cpp:775

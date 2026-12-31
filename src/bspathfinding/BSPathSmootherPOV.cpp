@@ -2313,9 +2313,9 @@ template bool AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::Sea
 void* BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(void* object, void* first, void* second, void* third, bool flag);
 
 // Calls BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode with every argument passed through and the flag cleared.
-void* BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(void* object, void* first, void* second, void* third)
+void* BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV(void* object, void* arKey, void* arValue, void* arPreviousValue)
 {
-    return BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(object, first, second, third, false);
+    return BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(object, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x1424d3000  bspathfinding/astarqueue.h:77
@@ -3546,13 +3546,13 @@ class ScrapHeap;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSPathSmootherPOV_operator_delete(void* block)
+void BSPathSmootherPOV_operator_delete(void* apPOV)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPOV);
 }
 
 // @f4 0x1424d43a0  bscore/bstarrayalg.h:114
@@ -4358,7 +4358,7 @@ struct PoolRoot
 
 struct BlockPool
 {
-    void BSTBTreePolicy_ClearImpl_BSPathSmootherPOVNode(bool release);
+    void BSTBTreePolicy_ClearImpl_BSPathSmootherPOVNode(bool abFreeMemory);
     void BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(PoolRoot* root, uint32_t* scratch, bool release);
     void BSTObjectArenaHeapAlloc_Deallocate(PoolBlock* block);   // gives a block back
 
@@ -4368,11 +4368,11 @@ struct BlockPool
     PoolBlock* blocks;
 };
 
-void BlockPool::BSTBTreePolicy_ClearImpl_BSPathSmootherPOVNode(bool release)
+void BlockPool::BSTBTreePolicy_ClearImpl_BSPathSmootherPOVNode(bool abFreeMemory)
 {
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(&root, &scratch, release);
-    if (release)
+    BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(&root, &scratch, abFreeMemory);
+    if (abFreeMemory)
     {
         PoolBlock* block = blocks;
         while (block)
@@ -4607,9 +4607,9 @@ bool BSTBTreePolicy_GetAtImpl_BSPathSmootherPOVNode(const BTreeMap* map, const u
 float AngleSinCosArc_GetAngleLength(void* object, float value);
 
 // Returns AngleSinCosArc_GetAngleLength's result for the value, scaled by the value again.
-float AngleSinCosArc_GetLength(void* object, float value)
+float AngleSinCosArc_GetLength(void* object, float afRadius)
 {
-    return AngleSinCosArc_GetAngleLength(object, value) * value;
+    return AngleSinCosArc_GetAngleLength(object, afRadius) * afRadius;
 }
 
 // @f4 0x1424d56b0  bspathfinding/astarsearch.h:733

@@ -111,10 +111,10 @@ struct Writer_141ba9aa0 {
     Stream_141ba9aa0* stream;
 };
 
-void NiColor_LoadBinary_uint(Writer_141ba9aa0* self, const void* data, uint32_t count)
+void NiColor_LoadBinary_uint(Writer_141ba9aa0* stream, const void* pkValues, uint32_t uiNumValues)
 {
-    Stream_141ba9aa0* s = self->stream;
-    s->position += s->Write(data, (uint64_t)(count * 3) << 2);
+    Stream_141ba9aa0* s = stream->stream;
+    s->position += s->Write(pkValues, (uint64_t)(uiNumValues * 3) << 2);
 }
 
 // @f4 0x141ba9ad0  gamebryo/corelibs/nimain/NiColor.cpp:154
@@ -275,10 +275,10 @@ struct Object
     SubObject* unknown398;
 };
 
-void NiColorA_LoadBinary_uint(Object* object, uint64_t context, uint32_t count)
+void NiColorA_LoadBinary_uint(Object* stream, uint64_t pkValues, uint32_t uiNumValues)
 {
-    SubObject* child = object->unknown398;
-    child->totalSize += child->unknown028(context, (uint64_t)(count * 4) * 4);
+    SubObject* child = stream->unknown398;
+    child->totalSize += child->unknown028(pkValues, (uint64_t)(uiNumValues * 4) * 4);
 }
 
 // @f4 0x141ba9d60  gamebryo/corelibs/nimain/NiColor.cpp:185
@@ -351,9 +351,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<float>(NiStream& stream, float* values, uint32_t count)
+void NiStreamLoadBinary<float>(NiStream& kStream, float* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_float_uint
 
@@ -407,8 +407,8 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<float>(NiStream& stream, float* values, uint32_t count)
+void NiStreamSaveBinary<float>(NiStream& arStream, float* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_float_uint

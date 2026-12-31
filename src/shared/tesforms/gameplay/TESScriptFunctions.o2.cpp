@@ -8413,15 +8413,15 @@ extern "C" {
     bool Script_GetCrimeGoldConditionFunction(ConditionContext*, void*, bool, ScriptArgument*);
 }
 
-bool Script_GetCrimeGoldFunction(ScriptContext* apParameters, ScriptArgument* apCompiledParams, ScriptTarget* target,
+bool Script_GetCrimeGoldFunction(ScriptContext* apParameters, ScriptArgument* apCompiledParams, ScriptTarget* apRefObject,
                    ScriptArgument* apContainer, ScriptArgument* apScript, ScriptArgument* apScriptLocals,
                    ScriptArgument* afReturnValue, ScriptArgument* auiOffset)
 {
-    if (target) {
+    if (apRefObject) {
         void* pfaction = 0;
-        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, &pfaction);
+        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction);
         ConditionContext kdata;
-        ConditionCheckParams_ctor_TESObjectREFR(&kdata, target);
+        ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
         return Script_GetCrimeGoldConditionFunction(&kdata, pfaction, false, afReturnValue);
     }
     return true;
@@ -9345,16 +9345,16 @@ void Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, voi
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionTarget*, void*);
 bool GetCrimeGoldViolent(ConditionTarget*, TESForm*, void*, float*);
 
-bool Script_GetCrimeGoldViolentFunction(void* apParameters, void* apCompiledParams, void* c, void* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, void* auiOffset)
+bool Script_GetCrimeGoldViolentFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, void* auiOffset)
 {
-    void* target = c;
+    void* target = apRefObject;
     if (target != nullptr)
     {
-        c = nullptr;
-        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, &c);
+        apRefObject = nullptr;
+        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, &apRefObject);
         ConditionTarget kdata;
         ConditionCheckParams_ctor_TESObjectREFR(&kdata, target);
-        return GetCrimeGoldViolent(&kdata, (TESForm*)c, nullptr, &afReturnValue);
+        return GetCrimeGoldViolent(&kdata, (TESForm*)apRefObject, nullptr, &afReturnValue);
     }
     return true;
 }
@@ -9370,16 +9370,16 @@ bool Script_ParseParameters(void* a, void* b, void* c, void* d, void* e, void* f
 void ConditionCheckParams_ctor_TESObjectREFR(void* buf, void* a);
 bool Script_GetCrimeGoldNonViolentConditionFunction(void* buf, void* a, void* b, void* c);
 
-bool Script_GetCrimeGoldNonViolentFunction(void* apParameters, void* apCompiledParams, void* c, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
+bool Script_GetCrimeGoldNonViolentFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
-    void* obj = c;
+    void* obj = apRefObject;
     if (obj != nullptr)
     {
         uint8_t kdata[0x70];
-        c = nullptr;
-        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, obj, apContainer, apScript, apScriptLocals, &c);
+        apRefObject = nullptr;
+        Script_ParseParameters(apParameters, apCompiledParams, auiOffset, obj, apContainer, apScript, apScriptLocals, &apRefObject);
         ConditionCheckParams_ctor_TESObjectREFR(kdata, obj);
-        return Script_GetCrimeGoldNonViolentConditionFunction(kdata, c, nullptr, afReturnValue);
+        return Script_GetCrimeGoldNonViolentConditionFunction(kdata, apRefObject, nullptr, afReturnValue);
     }
     return true;
 }
@@ -14017,9 +14017,9 @@ int TESScriptFunctions_lambda_3dd84184_operator_call(Target** slot)
 // @f4 0x140512f10  shared/tesforms/gameplay/TESScriptFunctions.cpp:919
 bool ActorUtils_ShouldRedressForObject(void*, void*);
 
-int TESScriptFunctions_lambda_0d7cd8ed_operator_call(void** apArg1, void** apArg2)
+int TESScriptFunctions_lambda_0d7cd8ed_operator_call(void** apArg1, void** arObject)
 {
-    bool equal = ActorUtils_ShouldRedressForObject(*(void**)*apArg1, *apArg2);
+    bool equal = ActorUtils_ShouldRedressForObject(*(void**)*apArg1, *arObject);
     return !equal;
 }
 
@@ -14030,17 +14030,17 @@ extern "C" void* bhkNPCollisionObject_GetBodyId(void* self, void* out);
 extern "C" bool bhkNPCollisionObject_IsTrigger(void* self);
 extern "C" void bhkNPCollisionObject_SetMass(void* self, float value);
 
-extern "C" void SetRBMass(bhkNPCollisionObject* self, void* arData)
+extern "C" void SetRBMass(bhkNPCollisionObject* apCollision, void* arData)
 {
-    if (self == nullptr) {
+    if (apCollision == nullptr) {
         return;
     }
     void* out;
-    void* result = bhkNPCollisionObject_GetBodyId(self, &out);
+    void* result = bhkNPCollisionObject_GetBodyId(apCollision, &out);
     if (*static_cast<int*>(result) != 0x7fffffff) {
-        if (!bhkNPCollisionObject_IsTrigger(self)) {
+        if (!bhkNPCollisionObject_IsTrigger(apCollision)) {
             float value = *reinterpret_cast<float*>(static_cast<uint8_t*>(arData) + 0x10);
-            bhkNPCollisionObject_SetMass(self, value);
+            bhkNPCollisionObject_SetMass(apCollision, value);
         }
     }
 }

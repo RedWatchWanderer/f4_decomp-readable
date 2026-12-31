@@ -515,7 +515,7 @@ struct TESQuestStageItem
 	unsigned __int64 m_pNextQuest;
 	char pad10[0x4];
 	Member14_Object k14;
-    unsigned char Load(unsigned __int64 auiArg1);
+    unsigned char Load(unsigned __int64 apFile);
 };
 
 struct Local10
@@ -528,31 +528,31 @@ unsigned int TESFile_GetTESChunk(unsigned __int64);
 void TESFile_GetChunkData_uint(unsigned __int64, void*, unsigned int);
 unsigned char TESFile_NextChunk(unsigned __int64);
 
-unsigned char TESQuestStageItem::Load(unsigned __int64 auiArg1)
+unsigned char TESQuestStageItem::Load(unsigned __int64 apFile)
 {
 	Local10 kLocal10;
-	if (!auiArg1)
+	if (!apFile)
 	{
 	return 0;
 	}
-	unsigned int tESChunk = TESFile_GetTESChunk(auiArg1);
+	unsigned int tESChunk = TESFile_GetTESChunk(apFile);
 	if ((unsigned int)tESChunk == 0x54445351)
 	{
-	TESFile_GetChunkData_uint(auiArg1, &k14, 1);
+	TESFile_GetChunkData_uint(apFile, &k14, 1);
 	}
-	unsigned char nextChunk = TESFile_NextChunk(auiArg1);
+	unsigned char nextChunk = TESFile_NextChunk(apFile);
 	if (!(unsigned char)nextChunk)
 	{
 	return 0;
 	}
-	unsigned int tESChunk2 = TESFile_GetTESChunk(auiArg1);
+	unsigned int tESChunk2 = TESFile_GetTESChunk(apFile);
 	unsigned __int64 v0;
 	v0 = tESChunk2;
 	if ((unsigned int)tESChunk2 == 0x304d414e)
 	{
-	TESFile_GetChunkData_uint(auiArg1, &kLocal10, 4);
+	TESFile_GetChunkData_uint(apFile, &kLocal10, 4);
 	m_pNextQuest = (unsigned __int64)kLocal10.u0;
-	unsigned char nextChunk2 = TESFile_NextChunk(auiArg1);
+	unsigned char nextChunk2 = TESFile_NextChunk(apFile);
 	if (!(unsigned char)nextChunk2)
 	{
 	return 0;
@@ -816,10 +816,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESQuestStage_lambda_e2870bf5_operator_call(void* self, Closable21e* target)
+int TESQuestStage_lambda_e2870bf5_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -837,10 +837,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESQuestStage_lambda_e2870bf5_helper_func_cdecl(Closable221* self)
+int TESQuestStage_lambda_e2870bf5_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2067,15 +2067,15 @@ struct StateOwner
     uint8_t ownerState[0x58];
     StateNode* current;
 
-    void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback(StateNode* replacement);
+    void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback(StateNode* apFactory);
 };
 
-void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback(StateNode* replacement)
+void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback(StateNode* apFactory)
 {
     StateNode* previous = current;
     if (previous)
-        replacement->dispatch->InheritState(replacement, previous);
-    current = replacement;
+        apFactory->dispatch->InheritState(apFactory, previous);
+    current = apFactory;
 }
 
 // @f4 0x1429d7540  bsmain/bspointerhandlemanager.h:615

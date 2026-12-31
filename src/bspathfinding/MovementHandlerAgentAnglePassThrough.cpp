@@ -122,13 +122,13 @@ struct AnglePassThroughView {
 
 // src: RTTI (slot 2 of MovementHandlerAgentAnglePassThrough's vtable); the function's name is not known. Passes the
 // owner's current angles through, each limited by the parameters, into the output.
-void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AnglePassContext* context)
+void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AnglePassContext* arUpdateData)
 {
     AnglePassThroughView* view = reinterpret_cast<AnglePassThroughView*>(static_cast<char*>(handler) - 8);
     AnglePassPoint3 eulerAngles;
     view->owner->GetAngles(eulerAngles);
-    context->output->z = MovementUtils_ComputeRotationFromDelta(eulerAngles.z, context->parameters->limitZ, context->parameters->unkC4);
-    context->output->x = MovementUtils_ComputeRotationFromDelta(eulerAngles.x, context->parameters->limitX, context->parameters->unkC4);
+    arUpdateData->output->z = MovementUtils_ComputeRotationFromDelta(eulerAngles.z, arUpdateData->parameters->limitZ, arUpdateData->parameters->unkC4);
+    arUpdateData->output->x = MovementUtils_ComputeRotationFromDelta(eulerAngles.x, arUpdateData->parameters->limitX, arUpdateData->parameters->unkC4);
 }
 
 // @f4 0x1425480d0  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:75
@@ -504,9 +504,9 @@ MovementHandlerAgentAnglePassThrough* CreateMovementHandlerAgentAnglePassThrough
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 

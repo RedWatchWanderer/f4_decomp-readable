@@ -183,9 +183,9 @@ Object* BSAudio_ctor(Object* apThis)
 }
 
 // @f4 0x141aee4d0  bsaudio/BSAudio.h:49
-unsigned __int64* BSAudioMonitor_Receiver_ctor(unsigned __int64* destination, unsigned __int64 value)
+unsigned __int64* BSAudioMonitor_Receiver_ctor(unsigned __int64* destination, unsigned __int64 arfAmplitude)
 {
-    *destination = value;
+    *destination = arfAmplitude;
     return destination;
 }
 

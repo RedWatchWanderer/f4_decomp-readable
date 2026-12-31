@@ -434,9 +434,9 @@ bool BSFaceGenModel::GetMorph(NiPointer<BSFaceGenMorphData>& arspResult) const {
 void BSFaceGenModel_LoadModelMesh(void* a, void* b, void* c, void* d, bool e);
 
 // Reasoned: forwards to BSFaceGenModel_LoadModelMesh.
-void BSFaceGenModel_LoadModel(void* a, void* b, void* c, void* d, bool e)
+void BSFaceGenModel_LoadModel(void* a, void* apNIFFilename, void* apTRIFilename, void* abHair, bool abHasWrinkleData)
 {
-    BSFaceGenModel_LoadModelMesh(a, b, c, d, e);
+    BSFaceGenModel_LoadModelMesh(a, apNIFFilename, apTRIFilename, abHair, abHasWrinkleData);
 }
 
 // @f4 0x14067eeb0  shared/facegen/BSFaceGenModel.cpp:226
@@ -458,11 +458,11 @@ bool BSFaceGenModel_ApplyMorphToExistingMesh(ActionContext* context, ActionSourc
                    float value, bool immediate);
 
 // Runs the action right away when the target accepts it and the argument is named.
-bool BSFaceGenModel_ApplyMorphToNewMesh(ActionContext* context, ActionSource* source, ActionArgument* argument, ActionTarget* target,
-                   float value)
+bool BSFaceGenModel_ApplyMorphToNewMesh(ActionContext* context, ActionSource* arMorphName, ActionArgument* apMorphs, ActionTarget* aspReturnMesh,
+                   float afAmount)
 {
-    if (BSFaceGenModel_CreateNewMesh(context, target) && BSFixedString_QLength(&argument->name))
-        return BSFaceGenModel_ApplyMorphToExistingMesh(context, source, argument, target, value, true);
+    if (BSFaceGenModel_CreateNewMesh(context, aspReturnMesh) && BSFixedString_QLength(&apMorphs->name))
+        return BSFaceGenModel_ApplyMorphToExistingMesh(context, arMorphName, apMorphs, aspReturnMesh, afAmount, true);
     return false;
 }
 
@@ -853,18 +853,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

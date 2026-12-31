@@ -51,10 +51,10 @@ struct Value
     uint32_t component2;
 };
 
-bool nsStatsMenuUtils_ConditionBoyFunctor_operator_eq(const Value& left, const Value& right)
+bool nsStatsMenuUtils_ConditionBoyFunctor_operator_eq(const Value& left, const Value& arRHS)
 {
-    return (left.component1 == right.component1)
-        && (left.component2 == right.component2);
+    return (left.component1 == arRHS.component1)
+        && (left.component2 == arRHS.component2);
 }
 
 // @f4 0x140bc4ba0  game/interface/menus/StatsMenuUtils.cpp:77

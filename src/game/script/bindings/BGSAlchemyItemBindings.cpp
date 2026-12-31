@@ -386,9 +386,9 @@ bool BSScript_NativeFunction0_AlchemyItem_bool_HasStub(Attached12ed* self)
 
 // @f4 0x1413a5520  bsscript/bsscripttypetraits.h:94
 // src: reasoned - non-null pointer at 0x0
-bool BSScript_SelfTraits_AlchemyItem_IsValid(void* self)
+bool BSScript_SelfTraits_AlchemyItem_IsValid(void* arSelf)
 {
-    return (*(void**)((char*)self + 0x0)) != nullptr;
+    return (*(void**)((char*)arSelf + 0x0)) != nullptr;
 }
 
 // @f4 0x1413a5530  bsscript/bsscriptnativefunctionimpl.inl:149

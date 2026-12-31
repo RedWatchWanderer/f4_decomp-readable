@@ -3701,7 +3701,7 @@ void* hkPadSpu::val() const
 }   // namespace ns_hkPadSpu_hknpSolverSumVelocity_val
 
 // @f4 0x1417a9110  Havok/common/base/math/vector/sse/hkssesimdreal.inl:351
-void hkSimdFloat32_zeroIfTrue(__m128* dst, const __m128* src)
+void hkSimdFloat32_zeroIfTrue(__m128* dst, const __m128* comp)
 {
-    *dst = _mm_andnot_ps(*src, *dst);
+    *dst = _mm_andnot_ps(*comp, *dst);
 }

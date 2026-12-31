@@ -301,12 +301,12 @@ struct Arg1
 };
 
 
-void BGSSceneAction_Copy(BGSSceneAction* apThis, Arg1* apArg1)
+void BGSSceneAction_Copy(BGSSceneAction* apThis, Arg1* apCopy)
 {
-	apThis->iActorID = apArg1->u8;
-	apThis->iStartPhase = (unsigned short)apArg1->uc;
-	apThis->iEndPhase = (unsigned short)apArg1->ue;
-	unsigned int u102 = apArg1->u10;
+	apThis->iActorID = apCopy->u8;
+	apThis->iStartPhase = (unsigned short)apCopy->uc;
+	apThis->iEndPhase = (unsigned short)apCopy->ue;
+	unsigned int u102 = apCopy->u10;
 	apThis->iFlags = u102;
 }
 
@@ -526,11 +526,11 @@ struct Bounds
 //
 // Whether a value lies between the two bounds, counting both ends. A value below the lower bound
 // answers no without looking at the upper one.
-bool BGSSceneAction_GetInPhaseRange(const Bounds* bounds, unsigned int value)
+bool BGSSceneAction_GetInPhaseRange(const Bounds* bounds, unsigned int aiNum)
 {
     bool binrange = false;
 
-    if (value >= bounds->lowest && value <= bounds->highest)
+    if (aiNum >= bounds->lowest && aiNum <= bounds->highest)
         binrange = true;
     return binrange;
 }
@@ -630,10 +630,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneAction_lambda_38999ae0_operator_call(void* self, Closable21e* target)
+int BGSSceneAction_lambda_38999ae0_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -651,10 +651,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSceneAction_lambda_38999ae0_helper_func_cdecl(Closable221* self)
+int BGSSceneAction_lambda_38999ae0_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

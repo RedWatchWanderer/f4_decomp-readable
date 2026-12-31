@@ -2567,10 +2567,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESNPC_TESFaction: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESNPC_TESFaction(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESNPC_TESFaction(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3425,9 +3425,9 @@ inline ListNode* ConstructNode(void* memory, void* item)
 }
 
 // Appends the item to the end of the list; an empty first node is filled instead of linking a new one.
-void BSSimpleList_RANK_DATA_AddTail(ListNode* list, void** itemSlot, NodeFactory apAllocateFn, void* apArg)
+void BSSimpleList_RANK_DATA_AddTail(ListNode* list, void** item, NodeFactory apAllocateFn, void* apArg)
 {
-    if (!*itemSlot)
+    if (!*item)
     {
         return;
     }
@@ -3440,17 +3440,17 @@ void BSSimpleList_RANK_DATA_AddTail(ListNode* list, void** itemSlot, NodeFactory
     {
         if (apAllocateFn)
         {
-            pkCur->next = apAllocateFn(*itemSlot, apArg);
+            pkCur->next = apAllocateFn(*item, apArg);
         }
         else
         {
             void* memory = AllocateNode(sizeof(ListNode));
-            pkCur->next = memory ? ConstructNode(memory, *itemSlot) : 0;
+            pkCur->next = memory ? ConstructNode(memory, *item) : 0;
         }
     }
     else
     {
-        pkCur->item = *itemSlot;
+        pkCur->item = *item;
     }
 }
 }   // namespace ns_BSSimpleList_RANK_DATA_AddTail

@@ -106,10 +106,10 @@ void TESRegionObject::ConvertOldToNew(TESRegionObject::REGION_OBJECT_DATA_OLD& a
 extern "C" float real_42c80000;
 extern "C" void TESRegionObject_ConstrainData(void* self);
 
-extern "C" bool TESRegionObject_SetDensity(void* self, float value)
+extern "C" bool TESRegionObject_SetDensity(void* self, float afDensity)
 {
-    if (!(value < 0.0f) && !(value > real_42c80000) && value != *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10)) {
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10) = value;
+    if (!(afDensity < 0.0f) && !(afDensity > real_42c80000) && afDensity != *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10)) {
+        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x10) = afDensity;
         TESRegionObject_ConstrainData(self);
         return true;
     }
@@ -392,9 +392,9 @@ struct NiPoint3
     float x, y, z;
 };
 
-float AngleFromUp(const NiPoint3& vector)
+float AngleFromUp(const NiPoint3& aNormal)
 {
-    NiPoint3 unit = vector;
+    NiPoint3 unit = aNormal;
     float length = unit.Unitize();
     return acosf(unit.z / length);
 }

@@ -122,11 +122,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESAmmo; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESAmmo(Reader* reader, TESAmmo** out)
+bool BGSLoadGameBuffer_LoadFormID_TESAmmo(Reader* reader, TESAmmo** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESAmmo*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESAmmo*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 
@@ -319,9 +319,9 @@ struct BitArray {
 
 void BSBitFieldHeapAllocator_Allocate(BitArray* array, uint32_t words);
 
-BitArray* BSBitField_BSBitFieldHeapAllocator_ctor_bool(BitArray* array, uint32_t bitCount, uint8_t fill)
+BitArray* BSBitField_BSBitFieldHeapAllocator_ctor_bool(BitArray* array, uint32_t auiSize, uint8_t abInitialValue)
 {
-    uint32_t words = (bitCount + 0x1f) >> 5;
+    uint32_t words = (auiSize + 0x1f) >> 5;
     array->data = 0;
     array->unk08 = 0;
     array->capacity = words;
@@ -333,7 +333,7 @@ BitArray* BSBitField_BSBitFieldHeapAllocator_ctor_bool(BitArray* array, uint32_t
     }
 
     uint32_t capacity = array->capacity;
-    int fillValue = fill ? -1 : 0;
+    int fillValue = abInitialValue ? -1 : 0;
     if (capacity > 1)
     {
         memset(array->unk08, fillValue, (size_t)capacity << 2);
@@ -1451,8 +1451,8 @@ RefCell42a* NiPointer_EquippedWeaponData_operator_assign(RefCell42a* self, NiRef
 
 // @f4 0x140e8c320  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1641,10 +1641,10 @@ extern "C" void InventoryUserUIUtils_ItemChangeComparator_SetItemInfoHelper(void
 extern "C" void* InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage;
 extern "C" void* InventoryUserUIUtils_ItemChangeComparator_iAmmoValue;
 
-extern "C" int32_t SetAmmoItemInfoFunctor_operator_call(void** self, void** other)
+extern "C" int32_t SetAmmoItemInfoFunctor_operator_call(void** self, void** arItem)
 {
-    if (*other == *self) {
-        InventoryUserUIUtils_ItemChangeComparator_SetItemInfoHelper(other, 0, &InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage, &InventoryUserUIUtils_ItemChangeComparator_iAmmoValue);
+    if (*arItem == *self) {
+        InventoryUserUIUtils_ItemChangeComparator_SetItemInfoHelper(arItem, 0, &InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage, &InventoryUserUIUtils_ItemChangeComparator_iAmmoValue);
         return 0;
     }
     return 1;
@@ -3394,9 +3394,9 @@ void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(Blo
 int32_t BGSSaveGameBuffer_SaveDataEndian(void* a, void* b, void* c, uint32_t size, uint32_t d);   // the general form
 
 // src: the function's name is not known. BGSSaveGameBuffer_SaveDataEndian with a size of 4.
-int32_t BGSSaveGameBuffer_SaveData_hkVector4f(void* a, void* b, void* c, uint32_t d)
+int32_t BGSSaveGameBuffer_SaveData_hkVector4f(void* a, void* apData, void* auiSize, uint32_t aiUnusuedMetaDataArg)
 {
-    return BGSSaveGameBuffer_SaveDataEndian(a, b, c, 4, d);
+    return BGSSaveGameBuffer_SaveDataEndian(a, apData, auiSize, 4, aiUnusuedMetaDataArg);
 }
 
 // @f4 0x140e8e910  bscore/BSTArray.inl:451

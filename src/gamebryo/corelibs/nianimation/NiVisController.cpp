@@ -350,11 +350,11 @@ struct QueryObj
     virtual ChainNode* getNode();
 };
 
-bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj* p)
+bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj* pkTarget)
 {
-    if (!p)
+    if (!pkTarget)
         return false;
-    ChainNode* cur = p->getNode();
+    ChainNode* cur = pkTarget->getNode();
     if (!cur)
         return false;
     do
@@ -415,9 +415,9 @@ struct Node {
     Target* target;
 };
 
-void NiVisController_GetTargetBoolValue(const Node* node, uint8_t* out)
+void NiVisController_GetTargetBoolValue(const Node* node, uint8_t* bValue)
 {
-    *out = ~node->target->flag & 1;
+    *bValue = ~node->target->flag & 1;
 }
 
 // @f4 0x141c26080  gamebryo/corelibs/nianimation/NiVisController.cpp:82

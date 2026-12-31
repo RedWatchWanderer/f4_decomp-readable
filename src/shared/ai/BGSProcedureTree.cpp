@@ -962,17 +962,17 @@ struct Obj {
     VTable* vtable;
 };
 
-extern "C" void BGSProcedureTreeProcedure_ReceiveVisitor(Obj* self, Obj* other)
+extern "C" void BGSProcedureTreeProcedure_ReceiveVisitor(Obj* self, Obj* arVisitor)
 {
-    VTable* vt = other->vtable;
-    vt->fn00(other, self);
+    VTable* vt = arVisitor->vtable;
+    vt->fn00(arVisitor, self);
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (p != nullptr) {
-        VTable* vt2 = other->vtable;
-        vt2->fn10(other, p);
+        VTable* vt2 = arVisitor->vtable;
+        vt2->fn10(arVisitor, p);
     }
-    VTable* vt3 = other->vtable;
-    vt3->fn08(other, self);
+    VTable* vt3 = arVisitor->vtable;
+    vt3->fn08(arVisitor, self);
 }
 
 // @f4 0x140705e00  shared/ai/BGSProcedureTree.cpp:288

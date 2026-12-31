@@ -100,10 +100,10 @@ struct RefObject
 };
 
 
-extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* rdx)
+extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* apCameraRoot)
 {
     RefObject* self = rcx;
-    RefObject* other = rdx;
+    RefObject* other = apCameraRoot;
 
     RefObject* current_ptr = self->unk20;
 
@@ -132,15 +132,15 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* rdx)
 
 // @f4 0x14082e7c0  shared/camera/TESCamera.cpp:71
 
-extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** out)
+extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** aspRoot)
 {
-    RefCounted* old = *out;
+    RefCounted* old = *aspRoot;
     RefCounted* src = *reinterpret_cast<RefCounted**>(reinterpret_cast<uint8_t*>(self) + 0x20);
     if (old != src) {
         if (src != nullptr) {
             _InterlockedIncrement(&src->refCount);
         }
-        *out = src;
+        *aspRoot = src;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 void** vt = *reinterpret_cast<void***>(old);
@@ -149,7 +149,7 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** out)
             }
         }
     }
-    return *out != nullptr;
+    return *aspRoot != nullptr;
 }
 
 // @f4 0x14082e810  shared/camera/TESCamera.cpp:100
@@ -160,9 +160,9 @@ struct FieldHolder_u8_30 {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t value)
+void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t abEnabled)
 {
-    holder->field = value;
+    holder->field = abEnabled;
 }
 
 // @f4 0x14082e930  shared/camera/TESCamera.cpp:50

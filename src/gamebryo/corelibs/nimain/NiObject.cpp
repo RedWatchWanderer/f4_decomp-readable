@@ -594,10 +594,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_NiObject: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_NiObject(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_NiObject(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -676,14 +676,14 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadBinary_unsigned_int_NiStream(void* buffer);
+    void NiStreamLoadBinary_unsigned_int_NiStream(void* value);
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_unsigned_int_NiStream(void* buffer)
+void Reader::NiStreamLoadBinary_unsigned_int_NiStream(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 
 // @f4 0x141b94ff0  bscore/BSTScatterTable.h:438
@@ -912,8 +912,8 @@ ConstructedObject* DeepCopyStream_ctor(ConstructedObject* object)
 
 // @f4 0x141b954b0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

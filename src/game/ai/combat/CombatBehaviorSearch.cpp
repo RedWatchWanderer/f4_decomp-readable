@@ -11063,8 +11063,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -11224,8 +11224,8 @@ typedef CombatPathT<CombatSharedPathT<CombatPath>,
                     CombatPathDestinationNone> WanderPath;
 
 template <>
-WanderPath::CombatPathT(void* a, void* b, void* c, void* d)
-    : CombatPathBase_CombatSharedPathT_CombatPath_ctor_Actor(a, d), CombatPathMember_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(b)
+WanderPath::CombatPathT(void* apActor, void* arRequest, void* arDestination, void* aParameters)
+    : CombatPathBase_CombatSharedPathT_CombatPath_ctor_Actor(apActor, aParameters), CombatPathMember_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(arRequest)
 {
 }
 }   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_11
@@ -11708,8 +11708,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)

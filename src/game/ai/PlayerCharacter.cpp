@@ -279,9 +279,9 @@ Owner* CriticalHitEvent_QEventSource(Object* object);
 void BSTEventSource_CriticalHitEvent_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void CriticalHitEvent_RegisterSink(Object* object)
+void CriticalHitEvent_RegisterSink(Object* apSink)
 {
-    BSTEventSource_CriticalHitEvent_Event_RegisterSink(CriticalHitEvent_QEventSource(object), object);
+    BSTEventSource_CriticalHitEvent_Event_RegisterSink(CriticalHitEvent_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e95b00  game/ai/PlayerCharacter.cpp:646
@@ -410,9 +410,9 @@ Owner* ChestLooted_QEventSource(Object* object);
 void BSTEventSource_ChestLooted_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ChestLooted_UnregisterSink(Object* object)
+void ChestLooted_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ChestLooted_Event_UnregisterSink(ChestLooted_QEventSource(object), object);
+    BSTEventSource_ChestLooted_Event_UnregisterSink(ChestLooted_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e95cb0  game/ai/PlayerCharacter.cpp:678
@@ -522,9 +522,9 @@ Owner* DaysJailed_QEventSource(Object* object);
 void BSTEventSource_DaysJailed_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DaysJailed_RegisterSink(Object* object)
+void DaysJailed_RegisterSink(Object* apSink)
 {
-    BSTEventSource_DaysJailed_Event_RegisterSink(DaysJailed_QEventSource(object), object);
+    BSTEventSource_DaysJailed_Event_RegisterSink(DaysJailed_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e95e30  game/ai/PlayerCharacter.cpp:681
@@ -546,9 +546,9 @@ namespace ns_DaysJailed_NotifyOfDaysJailed {
 void* DaysJailed_QEventSource();
 void BSTEventSource_DaysJailed_Event_Notify(void* apThis, int* apValue);
 
-void DaysJailed_NotifyOfDaysJailed(int aiValue)
+void DaysJailed_NotifyOfDaysJailed(int aDays)
 {
-	int iValue = aiValue;
+	int iValue = aDays;
 	BSTEventSource_DaysJailed_Event_Notify(DaysJailed_QEventSource(), &iValue);
 }
 }   // namespace ns_DaysJailed_NotifyOfDaysJailed
@@ -574,9 +574,9 @@ Owner* FatmanDeaths_QEventSource(Object* object);
 void BSTEventSource_FatmanDeaths_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FatmanDeaths_UnregisterSink(Object* object)
+void FatmanDeaths_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_FatmanDeaths_Event_UnregisterSink(FatmanDeaths_QEventSource(object), object);
+    BSTEventSource_FatmanDeaths_Event_UnregisterSink(FatmanDeaths_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e95ef0  game/ai/PlayerCharacter.cpp:682
@@ -585,9 +585,9 @@ class Actor;
 void* FatmanDeaths_QEventSource();
 void BSTEventSource_FatmanDeaths_Event_Notify(void* apThis, void** apValue);
 
-void FatmanDeaths_NotifyOfFatmanDeaths(Actor* apValue)
+void FatmanDeaths_NotifyOfFatmanDeaths(Actor* apVictim)
 {
-	void* pValue = apValue;
+	void* pValue = apVictim;
 	BSTEventSource_FatmanDeaths_Event_Notify(FatmanDeaths_QEventSource(), &pValue);
 }
 }   // namespace ns_FatmanDeaths_NotifyOfFatmanDeaths
@@ -624,9 +624,9 @@ void FinePaid_UnregisterSink(Object* apSink)
 void* FinePaid_QEventSource();
 void BSTEventSource_FinePaid_Event_Notify(void* apThis, int* apValue);
 
-void FinePaid_NotifyOfFinePaid(int aiValue)
+void FinePaid_NotifyOfFinePaid(int aFineAmount)
 {
-	int iValue = aiValue;
+	int iValue = aFineAmount;
 	BSTEventSource_FinePaid_Event_Notify(FinePaid_QEventSource(), &iValue);
 }
 
@@ -680,9 +680,9 @@ Owner* FusionCoreEjected_QEventSource(Object* object);
 void BSTEventSource_FusionCoreEjected_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FusionCoreEjected_RegisterSink(Object* object)
+void FusionCoreEjected_RegisterSink(Object* apSink)
 {
-    BSTEventSource_FusionCoreEjected_Event_RegisterSink(FusionCoreEjected_QEventSource(object), object);
+    BSTEventSource_FusionCoreEjected_Event_RegisterSink(FusionCoreEjected_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e96070  game/ai/PlayerCharacter.cpp:685
@@ -733,9 +733,9 @@ Owner* HolotapeStateChanged_QEventSource(Object* object);
 void BSTEventSource_HolotapeStateChanged_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void HolotapeStateChanged_UnregisterSink(Object* object)
+void HolotapeStateChanged_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_HolotapeStateChanged_Event_UnregisterSink(HolotapeStateChanged_QEventSource(object), object);
+    BSTEventSource_HolotapeStateChanged_Event_UnregisterSink(HolotapeStateChanged_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e96130  game/ai/PlayerCharacter.cpp:686
@@ -849,9 +849,9 @@ Owner* ItemPickpocketed_QEventSource(Object* object);
 void BSTEventSource_ItemPickpocketed_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ItemPickpocketed_RegisterSink(Object* object)
+void ItemPickpocketed_RegisterSink(Object* apSink)
 {
-    BSTEventSource_ItemPickpocketed_Event_RegisterSink(ItemPickpocketed_QEventSource(object), object);
+    BSTEventSource_ItemPickpocketed_Event_RegisterSink(ItemPickpocketed_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e962b0  game/ai/PlayerCharacter.cpp:689
@@ -911,9 +911,9 @@ Owner* ItemSteal_QEventSource(Object* object);
 void BSTEventSource_ItemSteal_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ItemSteal_UnregisterSink(Object* object)
+void ItemSteal_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ItemSteal_Event_UnregisterSink(ItemSteal_QEventSource(object), object);
+    BSTEventSource_ItemSteal_Event_UnregisterSink(ItemSteal_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e96370  game/ai/PlayerCharacter.cpp:690
@@ -921,9 +921,9 @@ namespace ns_ItemSteal_NotifyOfItemSteal {
 void* ItemSteal_QEventSource();
 void BSTEventSource_ItemSteal_Event_Notify(void* apThis, int* apValue);
 
-void ItemSteal_NotifyOfItemSteal(unsigned int aiValue)
+void ItemSteal_NotifyOfItemSteal(unsigned int aNumStolen)
 {
-	int iValue = aiValue;
+	int iValue = aNumStolen;
 	BSTEventSource_ItemSteal_Event_Notify(ItemSteal_QEventSource(), &iValue);
 }
 }   // namespace ns_ItemSteal_NotifyOfItemSteal
@@ -1019,9 +1019,9 @@ Owner* JunkItemFound_QEventSource(Object* object);
 void BSTEventSource_JunkItemFound_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void JunkItemFound_RegisterSink(Object* object)
+void JunkItemFound_RegisterSink(Object* apSink)
 {
-    BSTEventSource_JunkItemFound_Event_RegisterSink(JunkItemFound_QEventSource(object), object);
+    BSTEventSource_JunkItemFound_Event_RegisterSink(JunkItemFound_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e964f0  game/ai/PlayerCharacter.cpp:693
@@ -1043,9 +1043,9 @@ namespace ns_JunkItemFound_NotifyOfJunkItemFound {
 void* JunkItemFound_QEventSource();
 void BSTEventSource_JunkItemFound_Event_Notify(void* apThis, int* apValue);
 
-void JunkItemFound_NotifyOfJunkItemFound(unsigned int aiValue)
+void JunkItemFound_NotifyOfJunkItemFound(unsigned int aAmount)
 {
-	int iValue = aiValue;
+	int iValue = aAmount;
 	BSTEventSource_JunkItemFound_Event_Notify(JunkItemFound_QEventSource(), &iValue);
 }
 }   // namespace ns_JunkItemFound_NotifyOfJunkItemFound
@@ -1071,9 +1071,9 @@ Owner* LevelIncrease_QEventSource(Object* object);
 void BSTEventSource_LevelIncrease_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void LevelIncrease_UnregisterSink(Object* object)
+void LevelIncrease_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_LevelIncrease_Event_UnregisterSink(LevelIncrease_QEventSource(object), object);
+    BSTEventSource_LevelIncrease_Event_UnregisterSink(LevelIncrease_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e965b0  game/ai/PlayerCharacter.cpp:694
@@ -1081,9 +1081,9 @@ namespace ns_LevelIncrease_NotifyOfLevelIncrease {
 void* LevelIncrease_QEventSource();
 void BSTEventSource_LevelIncrease_Event_Notify(void* apThis, int* apValue);
 
-void LevelIncrease_NotifyOfLevelIncrease(unsigned int aiValue)
+void LevelIncrease_NotifyOfLevelIncrease(unsigned int aNewLevel)
 {
-	int iValue = aiValue;
+	int iValue = aNewLevel;
 	BSTEventSource_LevelIncrease_Event_Notify(LevelIncrease_QEventSource(), &iValue);
 }
 }   // namespace ns_LevelIncrease_NotifyOfLevelIncrease
@@ -1122,9 +1122,9 @@ ByteHandler* LocationMarkerArrayUpdate_QEventSource();                          
 void* BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
 
 // src: the function's name is not known. Passes the byte argument (by address) to the handler from LocationMarkerArrayUpdate_QEventSource.
-void* LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate(uint8_t value)
+void* LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate(uint8_t aShouldClearMapMarkers)
 {
-    uint8_t copy = value;
+    uint8_t copy = aShouldClearMapMarkers;
     return BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(LocationMarkerArrayUpdate_QEventSource(), &copy);
 }
 
@@ -1178,9 +1178,9 @@ Owner* MysteriousStrangerVisits_QEventSource(Object* object);
 void BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void MysteriousStrangerVisits_RegisterSink(Object* object)
+void MysteriousStrangerVisits_RegisterSink(Object* apSink)
 {
-    BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink(MysteriousStrangerVisits_QEventSource(object), object);
+    BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink(MysteriousStrangerVisits_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e96730  game/ai/PlayerCharacter.cpp:697
@@ -1233,9 +1233,9 @@ Owner* PlayerAddicted_QEventSource(Object* object);
 void BSTEventSource_PlayerAddicted_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerAddicted_UnregisterSink(Object* object)
+void PlayerAddicted_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerAddicted_Event_UnregisterSink(PlayerAddicted_QEventSource(object), object);
+    BSTEventSource_PlayerAddicted_Event_UnregisterSink(PlayerAddicted_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e967f0  game/ai/PlayerCharacter.cpp:698
@@ -1244,9 +1244,9 @@ class AlchemyItem;
 void* PlayerAddicted_QEventSource();
 void BSTEventSource_PlayerAddicted_Event_Notify(void* apThis, void** apValue);
 
-void PlayerAddicted_NotifyOfPlayerAddicted(void* apValue)
+void PlayerAddicted_NotifyOfPlayerAddicted(void* apChem)
 {
-	void* pValue = apValue;
+	void* pValue = apChem;
 	BSTEventSource_PlayerAddicted_Event_Notify(PlayerAddicted_QEventSource(), &pValue);
 }
 }   // namespace ns_PlayerAddicted_NotifyOfPlayerAddicted
@@ -1306,9 +1306,9 @@ Owner* PlayerInDialogueChanged_QEventSource(Object* object);
 void BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerInDialogueChanged_RegisterSink(Object* object)
+void PlayerInDialogueChanged_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink(PlayerInDialogueChanged_QEventSource(object), object);
+    BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink(PlayerInDialogueChanged_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e968e0  game/ai/PlayerCharacter.cpp:700
@@ -1332,9 +1332,9 @@ ByteHandler* PlayerInDialogueChanged_QEventSource();                            
 void* BSTEventSource_PlayerInDialogueChanged_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
 
 // src: the function's name is not known. Passes the byte argument (by address) to the handler from PlayerInDialogueChanged_QEventSource.
-void* PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged(bool value)
+void* PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged(bool aIsPlayerInDialogue)
 {
-    uint8_t copy = value;
+    uint8_t copy = aIsPlayerInDialogue;
     return BSTEventSource_PlayerInDialogueChanged_Event_Notify(PlayerInDialogueChanged_QEventSource(), &copy);
 }
 }   // namespace ns_PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged
@@ -1360,9 +1360,9 @@ Owner* PlayerLifeStateChanged_QEventSource(Object* object);
 void BSTEventSource_PlayerLifeStateChanged_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerLifeStateChanged_UnregisterSink(Object* object)
+void PlayerLifeStateChanged_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerLifeStateChanged_Event_UnregisterSink(PlayerLifeStateChanged_QEventSource(object), object);
+    BSTEventSource_PlayerLifeStateChanged_Event_UnregisterSink(PlayerLifeStateChanged_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e969a0  game/ai/PlayerCharacter.cpp:701
@@ -1370,9 +1370,9 @@ namespace ns_PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged {
 void* PlayerLifeStateChanged_QEventSource();
 void BSTEventSource_PlayerLifeStateChanged_Event_Notify(void* apThis, int* apValue);
 
-void PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged(int aiValue)
+void PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged(int aState)
 {
-	int iValue = aiValue;
+	int iValue = aState;
 	BSTEventSource_PlayerLifeStateChanged_Event_Notify(PlayerLifeStateChanged_QEventSource(), &iValue);
 }
 }   // namespace ns_PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged
@@ -1489,9 +1489,9 @@ Owner* RicochetHit_QEventSource(Object* object);
 void BSTEventSource_RicochetHit_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void RicochetHit_UnregisterSink(Object* object)
+void RicochetHit_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_RicochetHit_Event_UnregisterSink(RicochetHit_QEventSource(object), object);
+    BSTEventSource_RicochetHit_Event_UnregisterSink(RicochetHit_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e96b50  game/ai/PlayerCharacter.cpp:704
@@ -1600,9 +1600,9 @@ Owner* TerminalHacked_QEventSource(Object* object);
 void BSTEventSource_TerminalHacked_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void TerminalHacked_RegisterSink(Object* object)
+void TerminalHacked_RegisterSink(Object* apSink)
 {
-    BSTEventSource_TerminalHacked_Event_RegisterSink(TerminalHacked_QEventSource(object), object);
+    BSTEventSource_TerminalHacked_Event_RegisterSink(TerminalHacked_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e96cd0  game/ai/PlayerCharacter.cpp:707
@@ -1631,8 +1631,8 @@ struct RegistrationRequest {
 };
 
 // Queues the object named by the request for registration in the global registry.
-void TerminalHacked_NotifyOfTerminalHacked(RegistrationRequest* request) {
-    uint32_t objectId = request->objectId;
+void TerminalHacked_NotifyOfTerminalHacked(RegistrationRequest* ahTerminal) {
+    uint32_t objectId = ahTerminal->objectId;
     void* registry = TerminalHacked_QEventSource();
     BSTEventSource_TerminalHacked_Event_Notify(registry, &objectId);
 }
@@ -1670,9 +1670,9 @@ void WeaponAttack_UnregisterSink(Object* apSink)
 void* WeaponAttack_QEventSource();
 void BSTEventSource_WeaponAttack_Event_Notify(void* apThis, void** apValue);
 
-void WeaponAttack_NotifyOfWeaponAttack(void* apValue)
+void WeaponAttack_NotifyOfWeaponAttack(void* apWeapon)
 {
-	void* pValue = apValue;
+	void* pValue = apWeapon;
 	BSTEventSource_WeaponAttack_Event_Notify(WeaponAttack_QEventSource(), &pValue);
 }
 
@@ -1736,9 +1736,9 @@ Owner* FirstThirdPersonSwitch_QEventSource(Object* object);
 void BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FirstThirdPersonSwitch_RegisterForEvent(Object* object)
+void FirstThirdPersonSwitch_RegisterForEvent(Object* apSink)
 {
-    BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink(FirstThirdPersonSwitch_QEventSource(object), object);
+    BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink(FirstThirdPersonSwitch_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e96e90  game/ai/PlayerCharacter.cpp:777
@@ -1966,9 +1966,9 @@ Owner* PlayerCharacterQuestEvent_QEventSource(Object* object);
 void BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void PlayerCharacterQuestEvent_RegisterSink(Object* object)
+void PlayerCharacterQuestEvent_RegisterSink(Object* apSink)
 {
-    BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink(PlayerCharacterQuestEvent_QEventSource(object), object);
+    BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink(PlayerCharacterQuestEvent_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140e97340  game/ai/PlayerCharacter.cpp:752
@@ -8842,9 +8842,9 @@ void PlayerCharacter::StopRotation()
 
 extern "C" { extern unsigned char bGodMode; }
 
-void PlayerCharacter_SetGodMode(char v)
+void PlayerCharacter_SetGodMode(char abGodMode)
 {
-    bGodMode = v;
+    bGodMode = abGodMode;
 }
 
 // @f4 0x140ea3ba0  game/ai/PlayerCharacter.cpp:7126
@@ -8900,9 +8900,9 @@ bool PlayerCharacter_IsGodMode()
 
 extern "C" { extern unsigned char bImmortalMode; }
 
-void PlayerCharacter_SetImmortal(char v)
+void PlayerCharacter_SetImmortal(char abValue)
 {
-    bImmortalMode = v;
+    bImmortalMode = abValue;
 }
 
 // @f4 0x140ea3c00  game/ai/PlayerCharacter.cpp:7144
@@ -10365,10 +10365,10 @@ LAB:
 void AnimationSystemUtils_GetPotentialFirstPersonProject(void*, void*);
 void* BGSAnimationSystemUtils_GetProjectForActor(void*, void*);
 
-void PlayerCharacter_Get1stPersonGraphName(void* apArg1, void* apArg2)
+void PlayerCharacter_Get1stPersonGraphName(void* apArg1, void* arAnimationGraphName)
 {
-    void* result = BGSAnimationSystemUtils_GetProjectForActor(apArg1, apArg2);
-    AnimationSystemUtils_GetPotentialFirstPersonProject(result, apArg2);
+    void* result = BGSAnimationSystemUtils_GetProjectForActor(apArg1, arAnimationGraphName);
+    AnimationSystemUtils_GetPotentialFirstPersonProject(result, arAnimationGraphName);
 }
 
 // @f4 0x140ea6970  game/ai/PlayerCharacter.cpp:7738
@@ -17741,15 +17741,15 @@ void PlayerCharacter::SetStolenItemValueCrime(TESFaction* apFaction, uint32_t ai
 struct QueueItem;
 
 struct ItemQueue {
-    void PlayerCharacter_ModStolenItemValueCrime(QueueItem* item, uint32_t extra);
+    void PlayerCharacter_ModStolenItemValueCrime(QueueItem* apFaction, uint32_t aiValue);
     uint32_t PlayerCharacter_GetStolenItemValueCrime(QueueItem* item);
     void PlayerCharacter_SetStolenItemValueCrime(QueueItem* item, uint32_t total);
 };
 
 // Re-queues item with extra added to its current count.
-void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(QueueItem* item, uint32_t extra) {
-    if (item) {
-        PlayerCharacter_SetStolenItemValueCrime(item, extra + PlayerCharacter_GetStolenItemValueCrime(item));
+void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(QueueItem* apFaction, uint32_t aiValue) {
+    if (apFaction) {
+        PlayerCharacter_SetStolenItemValueCrime(apFaction, aiValue + PlayerCharacter_GetStolenItemValueCrime(apFaction));
     }
 }
 
@@ -26095,18 +26095,18 @@ struct PlayerCharacter_DoGetEulerAngles_Outer
 
 struct PlayerCharacter_DoGetEulerAngles_Inner
 {
-    void PlayerCharacter_DoGetEulerAngles(PlayerCharacter_DoGetEulerAngles_Result* result) const;
+    void PlayerCharacter_DoGetEulerAngles(PlayerCharacter_DoGetEulerAngles_Result* arRetAngles) const;
 };
 
 // Copies the record's point into the result, then marks it kind 0.
-void PlayerCharacter_DoGetEulerAngles_Inner::PlayerCharacter_DoGetEulerAngles(PlayerCharacter_DoGetEulerAngles_Result* result) const
+void PlayerCharacter_DoGetEulerAngles_Inner::PlayerCharacter_DoGetEulerAngles(PlayerCharacter_DoGetEulerAngles_Result* arRetAngles) const
 {
     const PlayerCharacter_DoGetEulerAngles_Outer* outer = reinterpret_cast<const PlayerCharacter_DoGetEulerAngles_Outer*>(reinterpret_cast<const char*>(this) - 0x68);
-    result->point.x = outer->point.x;
-    result->point.y = outer->point.y;
+    arRetAngles->point.x = outer->point.x;
+    arRetAngles->point.y = outer->point.y;
     uint32_t z = outer->point.z;
-    result->kind = 0;
-    result->point.z = z;
+    arRetAngles->kind = 0;
+    arRetAngles->point.z = z;
 }
 
 // @f4 0x140ebd140  game/ai/PlayerCharacter.cpp:2316

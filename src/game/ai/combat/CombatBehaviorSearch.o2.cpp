@@ -4471,9 +4471,9 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextSe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4485,9 +4485,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_2(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_2(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4499,9 +4499,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_3(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_3(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4513,9 +4513,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4527,9 +4527,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_2(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_2(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4541,9 +4541,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_3(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_3(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4555,9 +4555,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatBehaviorSearch(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatBehaviorSearch(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4569,9 +4569,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatBehaviorSearc
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4583,9 +4583,9 @@ void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicySearch_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4597,9 +4597,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4611,9 +4611,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4625,9 +4625,9 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearch_CombatPa
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -4639,9 +4639,9 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearchWander_Co
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation(void*, BSPathingRequest* product)
+void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -4653,9 +4653,9 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch(void*, BSPathingRequest* product)
+void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -4667,9 +4667,9 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander(void*, BSPathingRequest* product)
+void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -4681,9 +4681,9 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #define BSPathingLockData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Destroy(void*, BSPathingLockData* product)
+void BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Destroy(void*, BSPathingLockData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
 
@@ -7219,15 +7219,15 @@ struct CombatPathingGoalPolicySearch_GetGoalLocation_Point
 // Reasoned: copies the point at 0x3c out; returns true.
 struct CombatPathingGoalPolicySearch_GetGoalLocation_Object
 {
-    bool CombatPathingGoalPolicySearch_GetGoalLocation(CombatPathingGoalPolicySearch_GetGoalLocation_Point* out) const;
+    bool CombatPathingGoalPolicySearch_GetGoalLocation(CombatPathingGoalPolicySearch_GetGoalLocation_Point* arLocation) const;
 
     uint8_t             unk00[0x3c];
     CombatPathingGoalPolicySearch_GetGoalLocation_Point point; // 0x3c
 };
 
-bool CombatPathingGoalPolicySearch_GetGoalLocation_Object::CombatPathingGoalPolicySearch_GetGoalLocation(CombatPathingGoalPolicySearch_GetGoalLocation_Point* out) const
+bool CombatPathingGoalPolicySearch_GetGoalLocation_Object::CombatPathingGoalPolicySearch_GetGoalLocation(CombatPathingGoalPolicySearch_GetGoalLocation_Point* arLocation) const
 {
-    *out = point;
+    *arLocation = point;
     return true;
 }
 
@@ -9954,18 +9954,18 @@ class SavedState
 {
 public:
 	void CombatPathRequest_LoadGame_CombatPathingGoalPolicyInvestigateLocation(LoadBuffer* a_buffer);
-	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyInvestigateLocation(LoadBuffer* a_buffer);
+	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyInvestigateLocation(LoadBuffer* apLoadGameBuffer);
 
 	uint64_t   unk00;  // 00
 	SavedBlock block;  // 08
 	Member48   unk48;  // 48
 };
 
-void SavedState::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyInvestigateLocation(LoadBuffer* a_buffer)
+void SavedState::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyInvestigateLocation(LoadBuffer* apLoadGameBuffer)
 {
-	CombatPathRequest_LoadGame_CombatPathingGoalPolicyInvestigateLocation(a_buffer);
-	block.Load(a_buffer);
-	unk48.CombatPathingSearchPolicyStandard_LoadGame(a_buffer);
+	CombatPathRequest_LoadGame_CombatPathingGoalPolicyInvestigateLocation(apLoadGameBuffer);
+	block.Load(apLoadGameBuffer);
+	unk48.CombatPathingSearchPolicyStandard_LoadGame(apLoadGameBuffer);
 }
 
 // @f4 0x1411b4930  game/ai/combat/CombatPath.inl:207

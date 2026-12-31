@@ -3538,9 +3538,9 @@ NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator
 
 // @f4 0x14007a6e0  shared/magic/MagicItem.cpp:854
 extern void MagicItem_CheckItemCost(void*, uint32_t, uint8_t, void*, void*);
-int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* dest)
+int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* apItem)
 {
-    MagicItem_CheckItemCost(dest, *(uint32_t*)(self + 0x1c), *(uint8_t*)(self + 0x20), self + 0x10, self + 0x18);
+    MagicItem_CheckItemCost(apItem, *(uint32_t*)(self + 0x1c), *(uint8_t*)(self + 0x20), self + 0x10, self + 0x18);
     return true;
 }
 
@@ -3557,10 +3557,10 @@ public:
 };
 
 // src: RTTI for LargestAreaFunctor; retains the largest effect area and continues traversal.
-uint32_t LargestAreaFunctor::operator()(const Effect* effect)
+uint32_t LargestAreaFunctor::operator()(const Effect* apItem)
 {
     int32_t largest = area;
-    int32_t current = EffectItem_GetArea(effect);
+    int32_t current = EffectItem_GetArea(apItem);
     if (current > largest)
         largest = current;
     area = largest;
@@ -3581,10 +3581,10 @@ public:
 };
 
 // src: RTTI for LongestDurationFunctor; retains the largest effect duration and continues traversal.
-uint32_t LongestDurationFunctor::operator()(const Effect* effect)
+uint32_t LongestDurationFunctor::operator()(const Effect* apItem)
 {
     int32_t largest = duration;
-    int32_t current = EffectItem_GetDuration(effect);
+    int32_t current = EffectItem_GetDuration(apItem);
     if (current > largest)
         largest = current;
     duration = largest;
@@ -4279,9 +4279,9 @@ namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2 {
 
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(void* object, uint32_t* valuePtr);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2(void* object, void* aeOldPriority, uint32_t number)
+void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2(void* object, void* aeOldPriority, uint32_t aeNewPriority)
 {
-    uint32_t local = number;
+    uint32_t local = aeNewPriority;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(object, &local);
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2

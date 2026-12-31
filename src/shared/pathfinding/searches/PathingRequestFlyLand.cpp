@@ -89,9 +89,9 @@ struct Virtual3
 	virtual void F2(void* apOut);
 };
 
-void* PathingRequestFlyLand_operator_assign(void* apOut, Virtual3* apObject)
+void* PathingRequestFlyLand_operator_assign(void* apOut, Virtual3* arRequest)
 {
-	apObject->F2(apOut);
+	arRequest->F2(apOut);
 	return apOut;
 }
 
@@ -335,11 +335,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 
@@ -698,9 +698,9 @@ PathingRequestFlyLand* BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

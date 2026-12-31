@@ -2467,52 +2467,52 @@ bool BGSSaveLoadGame_SetLoadingSaveData(void* self, unsigned char abValue)
 // @f4 0x14010d570  bshavok/bhkWorld.h:478
 extern float bhkWorld_fMaxPickTime;
 
-void bhkWorld_SetMaxPickTimeNormal(float value)
+void bhkWorld_SetMaxPickTimeNormal(float afTime)
 {
-    bhkWorld_fMaxPickTime = value;
+    bhkWorld_fMaxPickTime = afTime;
 }
 
 // @f4 0x14010d580  bshavok/bhkWorld.h:483
 extern float bhkWorld_fMaxPickTimeVATS;
 
-void bhkWorld_SetMaxPickTimeVATS(float value)
+void bhkWorld_SetMaxPickTimeVATS(float afTime)
 {
-    bhkWorld_fMaxPickTimeVATS = value;
+    bhkWorld_fMaxPickTimeVATS = afTime;
 }
 
 // @f4 0x14010d590  bshavok/bhkCharacterController.h:893
 
 extern float bhkCharacterController_fMinHurtfulMass;
 
-void bhkCharacterController::SetMinHurtfulMass(float value)
+void bhkCharacterController::SetMinHurtfulMass(float afValue)
 {
-    bhkCharacterController_fMinHurtfulMass = value;
+    bhkCharacterController_fMinHurtfulMass = afValue;
 }
 
 
 // @f4 0x14010d5a0  bshavok/bhkCharacterController.h:878
 extern float bhkCharacterController_fMoveLimitMass;
 
-void bhkCharacterController_SetMoveLimitMass(float value)
+void bhkCharacterController_SetMoveLimitMass(float afValue)
 {
-    bhkCharacterController_fMoveLimitMass = value;
+    bhkCharacterController_fMoveLimitMass = afValue;
 }
 
 // @f4 0x14010d5b0  bshavok/bhkCharacterController.inl:46
 extern float bhkCharacterController_fMultipleStepSpeedSquared;
 
-void bhkCharacterController_SetMultipleStepSpeed(float value)
+void bhkCharacterController_SetMultipleStepSpeed(float afValue)
 {
-    bhkCharacterController_fMultipleStepSpeedSquared = value;
+    bhkCharacterController_fMultipleStepSpeedSquared = afValue;
 }
 
 // @f4 0x14010d5c0  game/interface/menus/MainMenu.h:73
 extern "C" char MainMenu_bNewGameSelected;
 
 // src: reasoned - stores a byte into a global
-void MainMenu_SetNewGameSelected(char value)
+void MainMenu_SetNewGameSelected(char abFlag)
 {
-    MainMenu_bNewGameSelected = value;
+    MainMenu_bNewGameSelected = abFlag;
 }
 
 // @f4 0x14010d5d0  shared/fileio/TES.h:1131
@@ -2535,10 +2535,10 @@ void ParticleObjectCache::SetNext(void* apNext)
 
 extern "C" unsigned int TESObjectCELL_iNodeCullFlags;
 
-void TESObjectCELL_SetNodeCulled(unsigned int bit, bool value)
+void TESObjectCELL_SetNodeCulled(unsigned int aiNode, bool abVal)
 {
-    unsigned int mask = 1u << bit;
-    if (value)
+    unsigned int mask = 1u << aiNode;
+    if (abVal)
         TESObjectCELL_iNodeCullFlags |= mask;
     else
         TESObjectCELL_iNodeCullFlags &= ~mask;
@@ -2593,10 +2593,10 @@ void TaggedWord::BSResource_StreamerTraits_RBTNodeAccess_SetParent_BSShaderData(
 }
 
 // @f4 0x14010d630  bsresource/bsresourcestreamer.h:55
-extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData(uint64_t* rcx, uint32_t edx)
+extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData(uint64_t* rcx, uint32_t aPriority)
 {
     uint64_t* target = rcx;
-    uint32_t low = edx;
+    uint32_t low = aPriority;
     uint64_t high = static_cast<uint64_t>(low) << 32;
 
     *target = (*target & 0xFFFFFFFF) | high;
@@ -2618,17 +2618,17 @@ extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer(ui
 extern void* bhkWorld_pRecFunctionA[]; // a global table of pointers
 
 // Reasoned: sets entry i of the global table.
-void bhkWorld_SetRecFunction(int32_t index, void* value)
+void bhkWorld_SetRecFunction(int32_t aeAction, void* apFunc)
 {
-    bhkWorld_pRecFunctionA[index] = value;
+    bhkWorld_pRecFunctionA[aeAction] = apFunc;
 }
 
 // @f4 0x14010d680  bsresource/bsresourcestreamer.h:133
-extern "C" void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData(void* rcx, uint8_t r8)
+extern "C" void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData(void* apReq, uint8_t abRed)
 {
-    uint64_t* target = (uint64_t*)((uint8_t*)rcx + 0x28);
+    uint64_t* target = (uint64_t*)((uint8_t*)apReq + 0x28);
 
-    if (r8 != 0)
+    if (abRed != 0)
     {
         *target &= 0xfffffffffffffffe;
     }
@@ -2661,9 +2661,9 @@ struct SlotTarget {
     void* value;   // 0x20
 };
 
-void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSShaderData(SlotTarget* self, void* value)
+void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSShaderData(SlotTarget* apReq, void* appRoot)
 {
-    self->value = value;
+    apReq->value = appRoot;
 }
 
 // @f4 0x14010d6b0  bscore/BSTArray.inl:380
@@ -2724,9 +2724,9 @@ bool BGSSaveLoadGame::SetThreadAllowChanges(bool enable)
 // @f4 0x14010d7b0  bshavok/bhkNPCollisionObject.h:78
 extern void* bhkNPCollisionObjectBase_pTransChangeFunc;
 
-void bhkNPCollisionObjectBase_SetTransChangeCallback(void* rcx)
+void bhkNPCollisionObjectBase_SetTransChangeCallback(void* apFunc)
 {
-    bhkNPCollisionObjectBase_pTransChangeFunc = rcx;
+    bhkNPCollisionObjectBase_pTransChangeFunc = apFunc;
 }
 
 // @f4 0x14010d7c0  bsmain/IOManager.h:108
@@ -2734,17 +2734,17 @@ void bhkNPCollisionObjectBase_SetTransChangeCallback(void* rcx)
 
 extern "C" { extern unsigned char BSTaskThread_sDoUpdateSleep; }
 
-void BSTaskThread_SetUpdateSleepEnabled(char v)
+void BSTaskThread_SetUpdateSleepEnabled(char abEnable)
 {
-    BSTaskThread_sDoUpdateSleep = v;
+    BSTaskThread_sDoUpdateSleep = abEnable;
 }
 
 // @f4 0x14010d7d0  bsmain/BSRangeNode.h:67
 extern void* BSRangeNode_pVisibilityChangedCB;
 
-void BSRangeNode_SetVisibilityChangedCB(void* rcx)
+void BSRangeNode_SetVisibilityChangedCB(void* apVisibilityChangedCB)
 {
-    BSRangeNode_pVisibilityChangedCB = rcx;
+    BSRangeNode_pVisibilityChangedCB = apVisibilityChangedCB;
 }
 
 // @f4 0x14010d7e0  gamebryo/corelibs/nimain/NiAVObject.h:228

@@ -1205,9 +1205,9 @@ struct Vec3 {
     float z;
 };
 
-bool NiPoint3_operator_eq(const Vec3* a, const Vec3* b)
+bool NiPoint3_operator_eq(const Vec3* a, const Vec3* pt)
 {
-    return a->x == b->x && a->y == b->y && a->z == b->z;
+    return a->x == pt->x && a->y == pt->y && a->z == pt->z;
 }
 
 // @f4 0x1400ad200  gamebryo/corelibs/nimain/NiPoint3.h:66
@@ -1222,9 +1222,9 @@ static bool equal3(const Vec3Cmp& a, const Vec3Cmp& b)
     return a.x == b.x && a.y == b.y && a.z == b.z;
 }
 
-bool NiPoint3_operator_ne(const Vec3Cmp* a, const Vec3Cmp* b)
+bool NiPoint3_operator_ne(const Vec3Cmp* a, const Vec3Cmp* pt)
 {
-    return !equal3(*a, *b);
+    return !equal3(*a, *pt);
 }
 
 // @f4 0x1400b32e0  shared/extradata/ExtraDataObjects.h:1926

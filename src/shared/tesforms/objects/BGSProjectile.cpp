@@ -1154,12 +1154,12 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
 void TESObject_UnClone3D(void*, void*);
 void TESObject_ClearRequesterHandle(void*, void*);
 
-void BGSProjectile_UnClone3D(void* apArg1, void* apArg2)
+void BGSProjectile_UnClone3D(void* apArg1, void* apRequester)
 {
-    TESObject_ClearRequesterHandle(apArg1, apArg2);
-    if (apArg2 != 0)
+    TESObject_ClearRequesterHandle(apArg1, apRequester);
+    if (apRequester != 0)
     {
-        TESObject_UnClone3D(apArg1, apArg2);
+        TESObject_UnClone3D(apArg1, apRequester);
     }
 }
 
@@ -1309,15 +1309,15 @@ int BGSProjectile::GetProjectileRefFormType()
 }   // namespace ns_BGSProjectile_GetProjectileRefFormType
 
 // @f4 0x1402face0  shared/tesforms/objects/BGSProjectile.cpp:318
-unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
+unsigned char BGSProjectile_UsesCollisionRadius(unsigned int aeMotionFlag)
 {
-	if ((unsigned int)auiArg0 != 0x10000)
+	if ((unsigned int)aeMotionFlag != 0x10000)
 	{
-	if ((unsigned int)auiArg0 != 0x20000)
+	if ((unsigned int)aeMotionFlag != 0x20000)
 	{
-	if ((unsigned int)auiArg0 != 0x100000)
+	if ((unsigned int)aeMotionFlag != 0x100000)
 	{
-	if ((unsigned int)auiArg0 != 0x400000)
+	if ((unsigned int)aeMotionFlag != 0x400000)
 	{
 	return 0;
 	}

@@ -617,9 +617,9 @@ uint32_t BSScript_ObjectTypeInfo_GetVariableIndex(void* object, void* key);
 void BSScript_ObjectTypeInfo_GetVariableInitialValue_uint(void* object, uint32_t index, void* value, bool flag);
 
 // Looks up the key's index (BSScript_ObjectTypeInfo_GetVariableIndex) and runs BSScript_ObjectTypeInfo_GetVariableInitialValue_uint with it.
-void BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString(void* object, void* key, void* value, bool flag)
+void BSScript_ObjectTypeInfo_GetVariableInitialValue_BSFixedString(void* object, void* asName, void* arInitialValue, bool abCheckValid)
 {
-    BSScript_ObjectTypeInfo_GetVariableInitialValue_uint(object, BSScript_ObjectTypeInfo_GetVariableIndex(object, key), value, flag);
+    BSScript_ObjectTypeInfo_GetVariableInitialValue_uint(object, BSScript_ObjectTypeInfo_GetVariableIndex(object, asName), arInitialValue, abCheckValid);
 }
 
 // @f4 0x1426f37e0  bsscript/BSScriptObjectTypeInfo.cpp:1036

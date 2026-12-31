@@ -352,9 +352,9 @@ struct C {
     void* unk20;
 };
 
-void NiPSysModifier_SetSystemPointer(C* self, void* value)
+void NiPSysModifier_SetSystemPointer(C* self, void* pkTarget)
 {
-    self->unk20 = value;
+    self->unk20 = pkTarget;
 }
 
 // @f4 0x141c65080  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:74

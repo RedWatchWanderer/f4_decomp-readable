@@ -2654,10 +2654,10 @@ private:
 
 // src: RTTI vtable and New Vegas array constructor.
 template <class T, class Allocator>
-NiTArray<T, Allocator>::NiTArray(unsigned int initialCapacity, unsigned int growBy)
+NiTArray<T, Allocator>::NiTArray(unsigned int uiMaxSize, unsigned int uiGrowBy)
 {
-    capacity = static_cast<unsigned short>(initialCapacity);
-    growth = static_cast<unsigned short>(growBy);
+    capacity = static_cast<unsigned short>(uiMaxSize);
+    growth = static_cast<unsigned short>(uiGrowBy);
     size = 0;
     occupied = 0;
     if (capacity)

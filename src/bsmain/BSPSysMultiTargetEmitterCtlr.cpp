@@ -108,14 +108,14 @@ void NiPSysEmitterCtlr_LoadBinary(MultiTargetEmitterCtlrLoadView* controller, Pa
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSPSysMultiTargetEmitterCtlr) and RTTI. Loads
 // the base controller, the emitter count (at least 1) and the link to its master particle system.
-void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
+void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& kStream)
 {
-    NiPSysEmitterCtlr_LoadBinary(controller, stream);
-    PairLoadBinary(stream, controller->maxEmitters);
+    NiPSysEmitterCtlr_LoadBinary(controller, kStream);
+    PairLoadBinary(kStream, controller->maxEmitters);
     if (controller->maxEmitters < 1) {
         controller->maxEmitters = 1;
     }
-    controller->masterLink = NiStream_ResolveLinkID(stream);
+    controller->masterLink = NiStream_ResolveLinkID(kStream);
 }
 
 // @f4 0x141ce52a0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:355

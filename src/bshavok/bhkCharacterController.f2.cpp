@@ -70,32 +70,32 @@ public:
 class BoundDistanceTracker
 {
 public:
-    void UpdateDistance(const NiPoint3& point, const NiAVObject* object);
+    void UpdateDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject);
 
     char m_pad[0x37c];
     float distanceToBound;  // +0x37c
 };
 
 // src: reasoned name. Stores how far the point lies outside the object's world bound (0 when inside).
-void BoundDistanceTracker::UpdateDistance(const NiPoint3& point, const NiAVObject* object)
+void BoundDistanceTracker::UpdateDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject)
 {
-    if (object)
+    if (pobject)
     {
-        float dx = point.x - object->worldBound.center.x;
-        float dy = point.y - object->worldBound.center.y;
-        float dz = point.z - object->worldBound.center.z;
-        float distance = sqrtf(dx * dx + dy * dy + dz * dz) - object->worldBound.radius;
+        float dx = aReferencePoint.x - pobject->worldBound.center.x;
+        float dy = aReferencePoint.y - pobject->worldBound.center.y;
+        float dz = aReferencePoint.z - pobject->worldBound.center.z;
+        float distance = sqrtf(dx * dx + dy * dy + dz * dz) - pobject->worldBound.radius;
         distanceToBound = distance > 0.0f ? distance : 0.0f;
     }
 }
 
 // @f4 0x141d9a7a0  bshavok/bhkCharacterController.cpp:1716
 // Keeps the strongest impulse: when the new magnitude beats the stored one (+0x30C), stores it with its time (+0x310).
-void bhkCharacterController_SetRotationModifier(char* object, float impulse, float time)
+void bhkCharacterController_SetRotationModifier(char* object, float afRotationMod, float afTime)
 {
-    if (fabsf(impulse) > fabsf(*reinterpret_cast<float*>(object + 0x30C))) {
-        *reinterpret_cast<float*>(object + 0x30C) = impulse;
-        *reinterpret_cast<float*>(object + 0x310) = time;
+    if (fabsf(afRotationMod) > fabsf(*reinterpret_cast<float*>(object + 0x30C))) {
+        *reinterpret_cast<float*>(object + 0x30C) = afRotationMod;
+        *reinterpret_cast<float*>(object + 0x310) = afTime;
     }
 }
 
@@ -109,19 +109,19 @@ struct Object
     float unknown310;
 };
 
-float bhkCharacterController_ApplyRotationModifier(Object* object, float value, float delta)
+float bhkCharacterController_ApplyRotationModifier(Object* object, float afOldRotation, float afDeltaTime)
 {
     float remaining = object->unknown310;
     if (remaining > 0.0f)
     {
         float step;
-        if (delta < remaining)
-            step = delta;
+        if (afDeltaTime < remaining)
+            step = afDeltaTime;
         else
             step = remaining;
         float position = object->unknown30c;
-        remaining -= delta;
-        float frot = position * step + value;
+        remaining -= afDeltaTime;
+        float frot = position * step + afOldRotation;
         position -= real_3d4ccccd;
         object->unknown310 = remaining;
         object->unknown30c = position;
@@ -130,7 +130,7 @@ float bhkCharacterController_ApplyRotationModifier(Object* object, float value, 
     else
     {
         object->unknown30c = 0.0f;
-        return value;
+        return afOldRotation;
     }
 }
 

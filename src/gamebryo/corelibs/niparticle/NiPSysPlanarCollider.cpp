@@ -176,14 +176,14 @@ void NiPoint3_SaveBinary(const float* point, ColliderStream& stream);           
 
 // src: RTTI (slot 30 of NiPSysPlanarCollider's vtable) and Gamebryo (NiPSysPlanarCollider::SaveBinary): the base
 // collider, the link to the collider object, the width and height, then the two axes.
-void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream)
+void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& kStream)
 {
-    NiPSysCollider_SaveBinary(collider, stream);
-    stream.SaveLinkID(collider->colliderObject);
-    ColliderSaveBinary(stream, collider->width);
-    ColliderSaveBinary(stream, collider->height);
-    NiPoint3_SaveBinary(collider->xAxis, stream);
-    NiPoint3_SaveBinary(collider->yAxis, stream);
+    NiPSysCollider_SaveBinary(collider, kStream);
+    kStream.SaveLinkID(collider->colliderObject);
+    ColliderSaveBinary(kStream, collider->width);
+    ColliderSaveBinary(kStream, collider->height);
+    NiPoint3_SaveBinary(collider->xAxis, kStream);
+    NiPoint3_SaveBinary(collider->yAxis, kStream);
 }
 
 // @f4 0x141c75710  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:37
@@ -434,12 +434,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* NiPSysPlanarCollider_operator_new(size_t bytes)
+void* NiPSysPlanarCollider_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 
 // @f4 0x141c76c20  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:35
@@ -451,12 +451,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void NiPSysPlanarCollider_operator_delete(void* block)
+void NiPSysPlanarCollider_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 
 // @f4 0x141c76c60

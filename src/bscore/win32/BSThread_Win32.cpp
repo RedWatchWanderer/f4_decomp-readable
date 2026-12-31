@@ -169,9 +169,9 @@ void LockedHandle_Close(BSThread* self)
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(unsigned long exitCode);
 
 // src: Windows import (ExitThread); ends the calling thread with the code. Name unknown.
-void BSThread_Exit(void* unused, unsigned long exitCode)
+void BSThread_Exit(void* unused, unsigned long auiReturnCode)
 {
-    ExitThread(exitCode);
+    ExitThread(auiReturnCode);
 }
 
 // @f4 0x141b15b90  bscore/win32/BSThread_Win32.cpp:149

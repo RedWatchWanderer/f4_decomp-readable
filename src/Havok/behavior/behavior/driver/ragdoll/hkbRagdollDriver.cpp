@@ -1467,11 +1467,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hkQsTransformf>(hkQsTransformf* elements, int numElements)
+void hkDeallocateStack<hkQsTransformf>(hkQsTransformf* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkQsTransformf)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkQsTransformf
 
@@ -1696,10 +1696,10 @@ public:
 };
 
 template <>
-hkLocalBuffer<hkQsTransformf>::hkLocalBuffer(int numElements, const char* what)
+hkLocalBuffer<hkQsTransformf>::hkLocalBuffer(int capacity, const char* what)
 {
-    m_p = hkAllocateStackInline<hkQsTransformf>(numElements);
-    m_size = numElements;
+    m_p = hkAllocateStackInline<hkQsTransformf>(capacity);
+    m_size = capacity;
 }
 }   // namespace ns_hkLocalBuffer_hkQsTransformf_ctor
 

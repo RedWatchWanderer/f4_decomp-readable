@@ -1332,7 +1332,7 @@ struct IgnoreNodes {
 struct Tree {
     void BSTBTreePolicy_ClearNode_BGSPerk(TreeNode** root, const IgnoreNodes& visitor, bool releaseNodes);
     void BSTObjectArenaScrapAlloc_Deallocate(TreeNode* node);
-    void BSTBTreePolicy_ClearImpl_BGSPerk(bool releaseNodes);
+    void BSTBTreePolicy_ClearImpl_BGSPerk(bool abFreeMemory);
 
     uint64_t unk00;
     uint32_t count;
@@ -1341,10 +1341,10 @@ struct Tree {
 };
 
 // Empties the tree. When asked to release the nodes, the chain of spare nodes is released as well.
-void Tree::BSTBTreePolicy_ClearImpl_BGSPerk(bool releaseNodes)
+void Tree::BSTBTreePolicy_ClearImpl_BGSPerk(bool abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_BGSPerk(&root, IgnoreNodes(), releaseNodes);
-    if (releaseNodes) {
+    BSTBTreePolicy_ClearNode_BGSPerk(&root, IgnoreNodes(), abFreeMemory);
+    if (abFreeMemory) {
         TreeNode* node = spareNodes;
         while (node) {
             TreeNode* current = node;

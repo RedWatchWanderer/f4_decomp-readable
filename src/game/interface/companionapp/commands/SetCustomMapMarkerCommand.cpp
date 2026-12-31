@@ -106,16 +106,16 @@ struct SetCustomMapMarkerCommand {
     float y;
     bool isLocalMap;
 
-    void Init(Json::Value& arguments);
+    void Init(Json::Value& arParams);
 };
 
 // Reads the command's arguments from a JSON array.
-void SetCustomMapMarkerCommand::Init(Json::Value& arguments)
+void SetCustomMapMarkerCommand::Init(Json::Value& arParams)
 {
-    x = arguments.Json_Value_operator_index_uint_jsoncpp(0).asFloat();
-    y = arguments.Json_Value_operator_index_uint_jsoncpp(1).asFloat();
-    if (arguments.Json_Value_size() >= 3) {
-        isLocalMap = arguments.Json_Value_operator_index_uint_jsoncpp(2).asBool();
+    x = arParams.Json_Value_operator_index_uint_jsoncpp(0).asFloat();
+    y = arParams.Json_Value_operator_index_uint_jsoncpp(1).asFloat();
+    if (arParams.Json_Value_size() >= 3) {
+        isLocalMap = arParams.Json_Value_operator_index_uint_jsoncpp(2).asBool();
     }
 }
 

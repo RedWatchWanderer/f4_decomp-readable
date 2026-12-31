@@ -275,38 +275,38 @@ ShaderMacro* BSDFPrePassShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro* a
 }   // namespace ns_BSDFPrePassShaderMacros_Get
 
 // @f4 0x1428de4c0  bsshader/shaders/BSDFPrePassShaderCommon.cpp:390
-uint32_t BSDFPrePassShaderMacros_GetVertexShaderID(uint32_t flags)
+uint32_t BSDFPrePassShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
-    flags &= 0xffff2fff;
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    return flags;
+    auiID &= 0xffff2fff;
+    if ((auiID & 0x10000) && (auiID & 0x800))
+        auiID &= 0xfffef7ff;
+    return auiID;
 }
 
 // @f4 0x1428de4f0  bsshader/shaders/BSDFPrePassShaderCommon.cpp:406
-uint32_t BSDFPrePassShaderMacros_GetHullShaderID(uint32_t flags)
+uint32_t BSDFPrePassShaderMacros_GetHullShaderID(uint32_t auiID)
 {
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    if ((flags & 0x80000) || (flags & 0x100000))
-        return flags;
+    if ((auiID & 0x10000) && (auiID & 0x800))
+        auiID &= 0xfffef7ff;
+    if ((auiID & 0x80000) || (auiID & 0x100000))
+        return auiID;
     return 0;
 }
 
 // @f4 0x1428de520  bsshader/shaders/BSDFPrePassShaderCommon.cpp:422
-uint32_t BSDFPrePassShaderMacros_GetDomainShaderID(uint32_t flags)
+uint32_t BSDFPrePassShaderMacros_GetDomainShaderID(uint32_t auiID)
 {
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    if ((flags & 0x80000) || (flags & 0x100000))
-        return flags;
+    if ((auiID & 0x10000) && (auiID & 0x800))
+        auiID &= 0xfffef7ff;
+    if ((auiID & 0x80000) || (auiID & 0x100000))
+        return auiID;
     return 0;
 }
 
 // @f4 0x1428de550  bsshader/shaders/BSDFPrePassShaderCommon.cpp:438
-uint32_t BSDFPrePassShaderMacros_GetPixelShaderID(uint32_t value)
+uint32_t BSDFPrePassShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
-    return value & 0xffffefe7;
+    return auiID & 0xffffefe7;
 }
 
 // @f4 0x1428de560  bsshader/shaders/BSDFPrePassShaderCommon.cpp:449

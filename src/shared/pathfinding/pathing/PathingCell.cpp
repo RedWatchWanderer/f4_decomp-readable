@@ -216,19 +216,19 @@ struct Cls {
     uint32_t field14;
 };
 
-extern "C" void PathingCell_FixupNumericID(Cls* self, void* obj)
+extern "C" void PathingCell_FixupNumericID(Cls* self, void* arVisitor)
 {
     uint32_t id = self->field10;
     if (id != 0) {
-        void** vtable = *reinterpret_cast<void***>(obj);
+        void** vtable = *reinterpret_cast<void***>(arVisitor);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(obj, &id);
+        reinterpret_cast<Fn>(vtable[1])(arVisitor, &id);
         self->field10 = id;
     } else {
         id = self->field14;
-        void** vtable = *reinterpret_cast<void***>(obj);
+        void** vtable = *reinterpret_cast<void***>(arVisitor);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(obj, &id);
+        reinterpret_cast<Fn>(vtable[1])(arVisitor, &id);
         self->field14 = id;
     }
 }
@@ -408,8 +408,8 @@ struct PathingCellHandle {
 };
 
 // src: RTTI (slot 5 of ??_7PathingCell@@6B@); equality of two pathing cells.
-bool PathingCell::operator==(const PathingCellHandle& other) const {
-    PathingCell* p = other.cell;
+bool PathingCell::operator==(const PathingCellHandle& arspCell) const {
+    PathingCell* p = arspCell.cell;
     if (p != this) {
         if (p) {
             uint32_t type = icrc_PathingCell;
@@ -417,7 +417,7 @@ bool PathingCell::operator==(const PathingCellHandle& other) const {
                 BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
                 type = icrc_PathingCell;
             }
-            if (p->GetType() != type || other.cell->gridX != gridX || other.cell->gridY != gridY)
+            if (p->GetType() != type || arspCell.cell->gridX != gridX || arspCell.cell->gridY != gridY)
                 return false;
         } else {
             return false;
@@ -1201,16 +1201,16 @@ BSPathingCell* BSTDerivedCreator<PathingCell, BSPathingCell>::Create() const
 #define BSPathingCell_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingCell_BSPathingCell_Destroy(void*, BSPathingCell* product)
+void BSTDerivedCreator_PathingCell_BSPathingCell_Destroy(void*, BSPathingCell* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingCell_DESTRUCTOR_DECLARED")
 
 // @f4 0x140777340  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BSPathingCell(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BSPathingCell(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x140777350  shared/pathfinding/pathing/PathingStreamMasterFile.h:50

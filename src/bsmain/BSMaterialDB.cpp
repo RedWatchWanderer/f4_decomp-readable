@@ -786,9 +786,9 @@ bool BSMaterialDB_QueuedHandles_TryCompleteTask(Object* self)
 // @f4 0x141c9d800  bsmain/BSMaterialDB.cpp:37
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
-void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
+void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "materials\\");
+	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "materials\\");
 	return apThis;
 }
 
@@ -2832,11 +2832,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
+    Key** ppresult = BSResource_REntryCache_Search_BSShaderData(self, arID, BSResource_REntryCache_deadbeef_BSShaderData);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailable_BSShaderData(*ppresult);
         }
     }
@@ -2939,11 +2939,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
+    Key** ppresult = BSResource_REntryCache_Search_BSShaderData(self, arID, BSResource_REntryCache_deadbeef_BSShaderData);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData(*ppresult);
         }
     }
@@ -3927,9 +3927,9 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2(void* apThis, void* aeOldPriority, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(apThis, &iValue);
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2

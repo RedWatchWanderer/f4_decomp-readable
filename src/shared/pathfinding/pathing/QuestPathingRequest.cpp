@@ -122,16 +122,16 @@ void QuestPathingRequest_AddOptionalStart()
 extern "C" void BSPathingRequest_AddOptionalStart(void* self, void* a, uint32_t b, float c, uint8_t d);
 extern "C" float real_bf800000;
 
-extern "C" void QuestPathingRequest_SetFallbackStartAndEnd(void* self, void* a, void* b)
+extern "C" void QuestPathingRequest_SetFallbackStartAndEnd(void* self, void* aFallbackStart, void* aFallbackEnd)
 {
-    BSPathingRequest_AddOptionalStart(self, a, 0, real_bf800000, 0);
-    BSPathingRequest_AddOptionalStart(self, b, 0, real_bf800000, 0);
+    BSPathingRequest_AddOptionalStart(self, aFallbackStart, 0, real_bf800000, 0);
+    BSPathingRequest_AddOptionalStart(self, aFallbackEnd, 0, real_bf800000, 0);
 }
 
 // @f4 0x140288ac0  shared/pathfinding/pathing/QuestPathingRequest.cpp:93
 extern "C" void BSPathingRequest_Write(void* self, void* stream);
 // src: PC_PDB_2019 0x140288ac0
-void QuestPathingRequest_Write(void* self, void* stream) { BSPathingRequest_Write(self, stream); }
+void QuestPathingRequest_Write(void* self, void* arStream) { BSPathingRequest_Write(self, arStream); }
 
 // @f4 0x140288ad0  shared/pathfinding/pathing/QuestPathingRequest.cpp:100
 void BSPathingRequest_Read();
@@ -1384,15 +1384,15 @@ void QuestPathingRequestCreator::BSTDerivedCreator_QuestPathingRequest_BSPathing
 }   // namespace ns_BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Destroy
 
 // @f4 0x14028a1f0  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BSPathingRequest(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BSPathingRequest(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x14028a200  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_IPathBuilderFactoryBase(void* rcx)
+void BSTScatterTableKernel_DestructEntry_IPathBuilderFactoryBase(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x14028a210  bspathfinding/BSPathingRequest.h:164

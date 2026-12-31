@@ -276,14 +276,14 @@ TESLandTexture* TESRegionGrassObject_GetParentTexture(const TESRegionGrassObject
 
 // @f4 0x140291520  shared/regions/TESRegionGrassObject.h:94
 
-void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, TESLandTexture* value) {
-    self->pParent = value;
+void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, TESLandTexture* apLandTexture) {
+    self->pParent = apLandTexture;
 }
 
 // @f4 0x140291530  shared/regions/TESRegionPoint.h:46
-void TESRegionPoint_SetX(float* value, float source)
+void TESRegionPoint_SetX(float* value, float afX)
 {
-    *value = source;
+    *value = afX;
 }
 
 // @f4 0x140291540  shared/regions/TESRegionPoint.h:47
@@ -294,7 +294,7 @@ struct FloatValueAt04
     float value;    // 04
 };
 
-void TESRegionPoint_SetY(FloatValueAt04* object, float value)
+void TESRegionPoint_SetY(FloatValueAt04* object, float afY)
 {
-    object->value = value;
+    object->value = afY;
 }

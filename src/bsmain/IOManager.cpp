@@ -4825,12 +4825,12 @@ struct PointerArray {
     uint32_t growth;
     uint32_t count;
 
-    int BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t destination, uint32_t source, uint32_t moveCount);
+    int BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount);
 };
 
-int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t destination, uint32_t source, uint32_t moveCount)
+int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    return BSTArrayBase_MoveItems(&count, entries, destination, source, moveCount, sizeof(*entries));
+    return BSTArrayBase_MoveItems(&count, entries, aiDestIndex, aiSrcIndex, aiCount, sizeof(*entries));
 }
 
 // @f4 0x141ca6970  bscore/bstlocklessqueue.h:289

@@ -1971,13 +1971,13 @@ struct CombatInventoryItemSlot
 
 void CombatInventory_GetSlots(void* object, Result* result, void* source);
 
-bool CombatInventory_CreateSlot(void* object, void* source, CombatInventoryItemSlot* arSlot)
+bool CombatInventory_CreateSlot(void* object, void* apSlot, CombatInventoryItemSlot* arSlot)
 {
     Result result;
-    CombatInventory_GetSlots(object, &result, source);
+    CombatInventory_GetSlots(object, &result, apSlot);
     Entry entry;
     entry.flags.value = result.value;
-    arSlot->pEquipSlot = source;
+    arSlot->pEquipSlot = apSlot;
     arSlot->flags = entry.flags;
     return (uint16_t)arSlot->flags.value != 0;
 }
@@ -4812,10 +4812,10 @@ struct BSCRC32 {
 
 // The checksum of the 16 bytes of data, continuing from seed.  src: modding community (Buffout 4 PDB)
 template <>
-uint32_t BSCRC32::CRC<BGSObjectInstance, 16>(BGSObjectInstance& data, uint32_t seed, BSIntToType<16>)
+uint32_t BSCRC32::CRC<BGSObjectInstance, 16>(BGSObjectInstance& aData, uint32_t aInitialValue, BSIntToType<16>)
 {
     uint32_t uiCRC;
-    BSCRC32_GenerateCRC(uiCRC, &data, 16, seed);
+    BSCRC32_GenerateCRC(uiCRC, &aData, 16, aInitialValue);
     return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BGSObjectInstance_BSIntToType_16
@@ -8505,18 +8505,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatInventoryItem_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_CombatInventoryItem_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9370,12 +9370,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_uint(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_uint(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x14104b4a0  bscore/BSTScatterTable.h:1666
@@ -9572,15 +9572,15 @@ struct ObjectEntry
 
 struct ObjectEntryArray
 {
-    void BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems(uint32_t index, uint32_t count);
+    void BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount);
 
     ObjectEntry* data;
 };
 
-void ObjectEntryArray::BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems(uint32_t index, uint32_t count)
+void ObjectEntryArray::BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ObjectEntry* first = data + index;
-    for (uint32_t i = 0; i < count; ++i)
+    ObjectEntry* first = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
         first[i].~ObjectEntry();
 }
 

@@ -825,14 +825,14 @@ public:
         kFormListAddedForm = 1u << 31   // CHANGE_TYPE
     };
 
-    void Revert(BGSLoadFormBuffer* buffer);   // Revert
+    void Revert(BGSLoadFormBuffer* apLoadGameBuffer);   // Revert
     void RemoveAllScriptAddedForms();   // clears the forms added in game
 };
 
-void BGSListForm::Revert(BGSLoadFormBuffer* buffer)
+void BGSListForm::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESForm::Revert(buffer);
-    if (buffer->revertedChangeFlags & kFormListAddedForm)
+    TESForm::Revert(apLoadGameBuffer);
+    if (apLoadGameBuffer->revertedChangeFlags & kFormListAddedForm)
         RemoveAllScriptAddedForms();
 }
 

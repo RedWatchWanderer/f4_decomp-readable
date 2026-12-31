@@ -48,14 +48,14 @@ struct Mat3x3 {
     Row r1;
     Row r2;
 
-    void BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* o);
+    void BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* arAddend);
 };
 
-void Mat3x3::BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* o)
+void Mat3x3::BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* arAddend)
 {
-    r0 += o->r0;
-    r1 += o->r1;
-    r2 += o->r2;
+    r0 += arAddend->r0;
+    r1 += arAddend->r1;
+    r2 += arAddend->r2;
 }
 
 // @f4 0x1402a2d70  shared/tesforms/character/BGSCharacterMorph.cpp:60
@@ -398,17 +398,17 @@ unsigned int BGSCharacterMorph::FacialBoneRegion::GetEffectiveAxes() const
 extern const char* const ppWeightComponentNamesA[];
 
 // src: Thin, Muscular and Fat entries used in character bone-scale filenames.
-const char* GetBodyMorphName(int morphIndex)
+const char* GetBodyMorphName(int aeComponent)
 {
-    return ppWeightComponentNamesA[morphIndex];
+    return ppWeightComponentNamesA[aeComponent];
 }
 
 // @f4 0x1402a36b0  shared/tesforms/character/BGSCharacterMorph.cpp:21
 extern void* ppBodyMorphRegionNamesA[];
 
-void* BGSCharacterMorph_QBodyMorphRegionName(int32_t index)
+void* BGSCharacterMorph_QBodyMorphRegionName(int32_t aeRegion)
 {
-    return ppBodyMorphRegionNamesA[index];
+    return ppBodyMorphRegionNamesA[aeRegion];
 }
 
 // @f4 0x1402a36d0  shared/tesforms/character/BGSCharacterMorph.cpp:124
@@ -420,14 +420,14 @@ struct ScaledRate
 {
 	float* m_scale;  // 00
 
-	float BGSCharacterMorph_lambda_6527b89e_operator_call(float a_negative, float a_positive, float a_amount);
+	float BGSCharacterMorph_lambda_6527b89e_operator_call(float afMin, float afMax, float afValue);
 };
 
 // For a positive amount, the positive rate times the amount; otherwise minus the negative rate times the amount;
 // either way times the scale factor.
-float ScaledRate::BGSCharacterMorph_lambda_6527b89e_operator_call(float a_negative, float a_positive, float a_amount)
+float ScaledRate::BGSCharacterMorph_lambda_6527b89e_operator_call(float afMin, float afMax, float afValue)
 {
-	return (a_amount > 0.0f ? a_positive * a_amount : -(a_negative * a_amount)) * *m_scale;
+	return (afValue > 0.0f ? afMax * afValue : -(afMin * afValue)) * *m_scale;
 }
 
 // @f4 0x1402a3720  shared/tesforms/character/BGSCharacterMorph.cpp:196
@@ -828,10 +828,10 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSCharacterMorph_TransformMinM
 // @f4 0x1402a3ba0  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_TransformMinMax(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_TransformMinMax(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 
@@ -845,13 +845,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_TransformMinMax(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_TransformMinMax(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_TransformMinMax(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_TransformMinMax(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -898,13 +898,13 @@ struct PointerHolder
 {
 	void* m_pointer;  // 00
 
-	bool BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph(const PointerHolder& a_other) const;
+	bool BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph(const PointerHolder& aRhs) const;
 };
 
 // True when the two hold different pointers.
-bool PointerHolder::BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph(const PointerHolder& a_other) const
+bool PointerHolder::BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph(const PointerHolder& aRhs) const
 {
-	return m_pointer != a_other.m_pointer;
+	return m_pointer != aRhs.m_pointer;
 }
 
 // @f4 0x1402a3dd0  bscore/BSTScatterTable.h:829
@@ -983,12 +983,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TransformMinMax(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TransformMinMax(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1402a3f50  bscore/BSTScatterTable.h:301

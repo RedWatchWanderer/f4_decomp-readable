@@ -1619,9 +1619,9 @@ struct Self {
 };
 
 // src: reasoned - float accessor at offset 0x20
-void Inventory3DManager_SetModelScale(Self* self, float value)
+void Inventory3DManager_SetModelScale(Self* self, float aScale)
 {
-    self->value = value;
+    self->value = aScale;
 }
 
 // @f4 0x14128b670  game/interface/Inventory3DManager.cpp:685
@@ -3906,10 +3906,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_Inventory3DManager: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_Inventory3DManager(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_Inventory3DManager(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -4165,11 +4165,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_69226b11(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_69226b11(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(object, &holderPtr);
 }
@@ -4871,9 +4871,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_42cf04e4 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_42cf04e4(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_42cf04e4(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_42cf04e4
@@ -7053,12 +7053,12 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_130e467d_operator_ca
 // @f4 0x141293d90  bsmenu/bstinterpolator.h:67
 float sinf_2(float);
 
-float EaseInEaseOutInterpolator_operator_call(uint8_t *self,float a1)
+float EaseInEaseOutInterpolator_operator_call(uint8_t *self,float afPercent)
 {
     float v1;
     float v2;
 
-    v1 = sinf_2(a1 * 3.1415927f + 1.5707964f);
+    v1 = sinf_2(afPercent * 3.1415927f + 1.5707964f);
     v1 = (1.0f - v1) * 0.5f;
     if (v1 > 1.0f) {
         return 1.0f;
@@ -8039,9 +8039,9 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1(Local
 // @f4 0x141295130  bsmain/BSQueuedResourceCollection.h:213
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_fc345401(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_1(void* apThis, void* apUnused, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_1(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_fc345401(apThis, &iValue);
 }
 
@@ -8435,19 +8435,19 @@ struct NiPointerNiAVObjectNiNodeEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    NiPointerNiAVObjectNiNodeEntry* GetNewEntry(NiPointerNiAVObjectNiNodeEntry* entries);
+    NiPointerNiAVObjectNiNodeEntry* GetNewEntry(NiPointerNiAVObjectNiNodeEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-NiPointerNiAVObjectNiNodeEntry* NiPointerNiAVObjectNiNodeEntryKernel::GetNewEntry(NiPointerNiAVObjectNiNodeEntry* entries)
+NiPointerNiAVObjectNiNodeEntry* NiPointerNiAVObjectNiNodeEntryKernel::GetNewEntry(NiPointerNiAVObjectNiNodeEntry* apTable)
 {
     NiPointerNiAVObjectNiNodeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -8544,9 +8544,9 @@ struct UnknownRecord
     unsigned char unk4c;
     unsigned char unk4d;
 };
-void Interface3D_Renderer_Offscreen_Enable3D(UnknownRecord* record, unsigned char value)
+void Interface3D_Renderer_Offscreen_Enable3D(UnknownRecord* record, unsigned char aFlag)
 {
-    record->unk4d = value;
+    record->unk4d = aFlag;
 }
 
 // @f4 0x1412957a0  bsmain/BSQueuedResourceCollection.h:244

@@ -959,8 +959,8 @@ void DetectionManager_dtor(DetectionManager* apThis)
 
 // @f4 0x140f612e0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -976,8 +976,8 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** 
 
 // @f4 0x140f61320  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

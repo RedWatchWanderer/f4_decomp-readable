@@ -2024,10 +2024,10 @@ void BSTHashMapBase_Remove_BSClonePools(UnkOwner* owner, uint64_t* aKey)
 // @f4 0x1401cc160  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSClonePools(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSClonePools(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x1401cc180  bscore/BSTArray.inl:1146

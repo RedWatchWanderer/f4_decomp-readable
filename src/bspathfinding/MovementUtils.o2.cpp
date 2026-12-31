@@ -33,17 +33,17 @@ float MovementUtils_ComputeRotationFromDelta_2(float angle, float duration)
 // @f4 0x1424e9b50  bspathfinding/MovementUtils.cpp:72
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float x, float y, float z, void* out);
 
-extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* src, float* dst)
+extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* aAngles, float* arOutDirection)
 {
-    float x = src[2];
-    float y = src[0];
-    float z = src[1];
+    float x = aAngles[2];
+    float y = aAngles[0];
+    float z = aAngles[1];
     uint8_t rot[0x30];
     MovementUtils_ComputeRotationFromEulerAngles(x, y, z, rot);
     float* result = reinterpret_cast<float*>(rot + 0x10);
-    dst[0] = result[0];
-    dst[1] = result[1];
-    dst[2] = result[2];
+    arOutDirection[0] = result[0];
+    arOutDirection[1] = result[1];
+    arOutDirection[2] = result[2];
 }
 
 // @f4 0x1424e9ba0  bspathfinding/MovementUtils.cpp:86
@@ -55,29 +55,29 @@ void MovementUtils_ComputeRotationFromDirection(void* object, Rotation* rotation
 void NiMatrix3_ToEulerAnglesZXY(const Rotation* rotation, float* third, float* first, float* second);
 
 // Builds the object's rotation with MovementUtils_ComputeRotationFromDirection and converts it into the three angles of `angles` (NiMatrix3_ToEulerAnglesZXY).
-void MovementUtils_ComputeEulerAnglesFromDirection(void* object, float* angles)
+void MovementUtils_ComputeEulerAnglesFromDirection(void* arDirection, float* arOutEuler)
 {
     Rotation rotation;
-    MovementUtils_ComputeRotationFromDirection(object, &rotation);
-    NiMatrix3_ToEulerAnglesZXY(&rotation, angles + 2, angles, angles + 1);
+    MovementUtils_ComputeRotationFromDirection(arDirection, &rotation);
+    NiMatrix3_ToEulerAnglesZXY(&rotation, arOutEuler + 2, arOutEuler, arOutEuler + 1);
 }
 
 // @f4 0x1424e9fa0  bspathfinding/MovementUtils.cpp:143
 // src: reasoned - atan2f(self[0], self[1])
-float MovementUtils_ComputeHeadingFromVector(float* self)
+float MovementUtils_ComputeHeadingFromVector(float* aVector)
 {
-    return atan2f(self[0], self[1]);
+    return atan2f(aVector[0], aVector[1]);
 }
 
 // @f4 0x1424ea160  bspathfinding/MovementUtils.cpp:198
 void MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float(void* object, void* context, uint32_t* first, uint32_t* second);
 
 // Calls MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float with two scratch outputs whose values are not used.
-void MovementUtils_ComputeCurrentSpeedForNormalizedDirection(void* object, void* context)
+void MovementUtils_ComputeCurrentSpeedForNormalizedDirection(void* arSpeedVector, void* arCurrentMaxSpeeds)
 {
     uint32_t first;
     uint32_t second;
-    MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float(object, context, &first, &second);
+    MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float(arSpeedVector, arCurrentMaxSpeeds, &first, &second);
 }
 
 // @f4 0x1424ea5a0  bspathfinding/MovementUtils.cpp:338
@@ -85,10 +85,10 @@ extern const float real_40a00000;  // a float threshold
 
 // Answers whether both values of the first pair (+0x4, +0x8) or both values of the second pair (+0x14, +0x18) reach
 // the threshold real_40a00000.
-bool MovementUtils_CanStrafe(const float* object)
+bool MovementUtils_CanStrafe(const float* arCurrentMaxSpeeds)
 {
     float limit = real_40a00000;
-    return (!(limit > object[1]) && !(limit > object[2])) || (!(limit > object[5]) && !(limit > object[6]));
+    return (!(limit > arCurrentMaxSpeeds[1]) && !(limit > arCurrentMaxSpeeds[2])) || (!(limit > arCurrentMaxSpeeds[5]) && !(limit > arCurrentMaxSpeeds[6]));
 }
 
 // @f4 0x1424eb130  bspathfinding/MovementUtils.cpp:608
@@ -178,7 +178,7 @@ void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpee
 // @f4 0x1424eb320  bspathfinding/MovementUtils.cpp:672
 struct LocalS { int f00; int f04; int f08; int f0c; int f10; int f14;
                   int f18; int f1c; int f20; int f24; float value28; };
-float MovementUtils_DenormalizeAcceleration(float lhs, LocalS* other) { return lhs * other->value28; }
+float MovementUtils_DenormalizeAcceleration(float afAcceleration, LocalS* arCurrentMaxSpeeds) { return afAcceleration * arCurrentMaxSpeeds->value28; }
 
 // @f4 0x1424ebe50  bspathfinding/MovementUtils.cpp:914
 bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRatio, float* outValue)
@@ -216,27 +216,27 @@ float MovementUtils_CalcTimeDeltaAdjustedGain(float afGain, float afTimeStep)
 
 // @f4 0x1424ec2a0  bspathfinding/MovementUtils.cpp:1097
 // Linear interpolation from start to end by t.
-float MovementUtils_InterpolateValue(float start, float end, float t)
+float MovementUtils_InterpolateValue(float afSource, float afTarget, float afGain)
 {
-    return (end - start) * t + start;
+    return (afTarget - afSource) * afGain + afSource;
 }
 
 // @f4 0x1424ec2c0  bspathfinding/MovementUtils.cpp:1107
-void MovementUtils_InterpolateVector(const Vector3& start, const Vector3& end, float weight, Vector3* result)
+void MovementUtils_InterpolateVector(const Vector3& arSourceC, const Vector3& arTargetC, float afGain, Vector3* arOut)
 {
-    result->x = (end.x - start.x) * weight + start.x;
-    result->y = (end.y - start.y) * weight + start.y;
-    result->z = (end.z - start.z) * weight + start.z;
+    arOut->x = (arTargetC.x - arSourceC.x) * afGain + arSourceC.x;
+    arOut->y = (arTargetC.y - arSourceC.y) * afGain + arSourceC.y;
+    arOut->z = (arTargetC.z - arSourceC.z) * afGain + arSourceC.z;
 }
 
 // @f4 0x1424ec310  bspathfinding/MovementUtils.cpp:815
 // src: REASONED lowers the stored value only for a nonnegative candidate.
-void LowerValueIfNonnegative(float candidate, float* value) {
-    if (candidate >= 0.0f) {
-        if (candidate >= *value) {
-            candidate = *value;
+void LowerValueIfNonnegative(float afParameter, float* arfInOutMinParameter) {
+    if (afParameter >= 0.0f) {
+        if (afParameter >= *arfInOutMinParameter) {
+            afParameter = *arfInOutMinParameter;
         }
-        *value = candidate;
+        *arfInOutMinParameter = afParameter;
     }
 }
 
@@ -256,11 +256,11 @@ static inline float Clamp(float a, float l)
 	return a;
 }
 
-void MovementUtils_ClampEulerAngleVector(const Vec3* v, const Vec3* limit, Vec3* out)
+void MovementUtils_ClampEulerAngleVector(const Vec3* arAngleVector, const Vec3* arLimits, Vec3* arRetClampedAngleVector)
 {
-	out->x = Clamp(v->x, limit->x);
-	out->y = Clamp(v->y, limit->y);
-	out->z = Clamp(v->z, limit->z);
+	arRetClampedAngleVector->x = Clamp(arAngleVector->x, arLimits->x);
+	arRetClampedAngleVector->y = Clamp(arAngleVector->y, arLimits->y);
+	arRetClampedAngleVector->z = Clamp(arAngleVector->z, arLimits->z);
 }
 
 // @f4 0x1424ec3c0  bspathfinding/movementtypes.h:165

@@ -982,12 +982,12 @@ extern "C" void* BSNavmeshRaycast_Cast_PathSmootherAddNodeForWaterPath(void*, vo
 extern "C" void* BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void*, void*);
 extern "C" void* BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(void*, int, void*);
 
-void GenerateNodesForSegment_PathSmootherAddNodeForWaterPath(void* apArg1, Object* arEntryLocation, Object2* arAddNodeFunctor)
+void GenerateNodesForSegment_PathSmootherAddNodeForWaterPath(void* arExitLocation, Object* arEntryLocation, Object2* arAddNodeFunctor)
 {
     StackObj30 rayCast;
     unsigned char ignoreLoc[48];
     __int64 tmp3;
-    rayCast.m0 = apArg1;
+    rayCast.m0 = arExitLocation;
     rayCast.m8 = &arEntryLocation->m18;
     BSNavmeshRaycast_Cast_PathSmootherAddNodeForWaterPath(&rayCast, &tmp3, arAddNodeFunctor, ignoreLoc);
     bool notEmpty = arAddNodeFunctor->m18 != 0;

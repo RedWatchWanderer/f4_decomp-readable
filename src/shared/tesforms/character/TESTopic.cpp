@@ -509,14 +509,14 @@ void TESTopic::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
 // @f4 0x1406195b0  shared/tesforms/character/TESTopic.cpp:524
 extern char pTopicSubtypeData_0_uiUniqueID[];
 struct Rec { int key; char rest[0x24]; };
-int TESTopic_GetDialogueSubtypeFrom4CC(unsigned int key)
+int TESTopic_GetDialogueSubtypeFrom4CC(unsigned int ui4CC)
 {
     const Rec* table = (const Rec*)pTopicSubtypeData_0_uiUniqueID;
     int esubtype = 0x7d;
     unsigned int i = 0;
 loop:
     if (i >= 0x7d) goto done;
-    if (table[i].key == key) esubtype = (int)i;
+    if (table[i].key == ui4CC) esubtype = (int)i;
     ++i;
     if (esubtype == 0x7d) goto loop;
 done:
@@ -1105,9 +1105,9 @@ bool TESTopic::IsFormTypeChild(unsigned char aeType)
 
 // @f4 0x14061a1f0  shared/tesforms/character/TESTopic.cpp:1899
 
-bool TESTopic::IsFormTypeDialogueChild(unsigned char value)
+bool TESTopic::IsFormTypeDialogueChild(unsigned char aeType)
 {
-    return value == 0x4fu;
+    return aeType == 0x4fu;
 }
 
 
@@ -1587,10 +1587,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* target)
+int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1867,10 +1867,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESTopic: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESTopic(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESTopic(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2808,9 +2808,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESTopic_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_TESTopic_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -2823,7 +2823,7 @@ void ListNode::BSSimpleList_TESTopic_AddTail(void* const& value, ListNode* (*apA
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2831,10 +2831,10 @@ void ListNode::BSSimpleList_TESTopic_AddTail(void* const& value, ListNode* (*apA
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_TESTopic_AddTail
 
@@ -3068,12 +3068,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESTopic_uint(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESTopic_uint(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x14061e0c0  bscore/BSTScatterTable.h:301
@@ -3396,9 +3396,9 @@ void* Object::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd()
 }   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x14061e500  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
+void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x14061e510  shared/tesforms/character/TESTopic.h:230

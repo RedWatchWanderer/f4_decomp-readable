@@ -491,10 +491,10 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoTraversePrefix(const char
 int BSResource_LooseFileLocation_DoGetInfo_LocationTraverser(void* object, void* a, void* b, void* c);
 
 // src: reasoned; stores the object in *result when BSResource_LooseFileLocation_DoGetInfo_LocationTraverser succeeds (returns 0). Name unknown.
-void BSResource_LooseFileLocation_DoGetInfo_Location(void* object, void* a, void* b, void** result)
+void BSResource_LooseFileLocation_DoGetInfo_Location(void* object, void* apPath, void* arResult, void** arpLocation)
 {
-    if (BSResource_LooseFileLocation_DoGetInfo_LocationTraverser(object, a, b, 0) == 0) {
-        *result = object;
+    if (BSResource_LooseFileLocation_DoGetInfo_LocationTraverser(object, apPath, arResult, 0) == 0) {
+        *arpLocation = object;
     }
 }
 
@@ -2052,9 +2052,9 @@ LooseFileAsyncStream::~LooseFileAsyncStream()
 // @f4 0x141b85950  bsresource/BSResourceLooseFiles.cpp:351
 // mov qword ptr [rcx + 0x30], r8. // src: reasoned name
 
-void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a2, void* a3, void* a4)
+void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a2, void* auiTransferred, void* a4)
 {
-    *(void**)((char*)self + 0x30) = a3;
+    *(void**)((char*)self + 0x30) = auiTransferred;
 }
 
 // @f4 0x141b85960  bsresource/bsresourcelocation.h:522
@@ -3349,10 +3349,10 @@ void LooseFileAsyncStream::DoWait()
 extern "C" bool BSSystemFileStreamer_QEnabled(void* self);
 extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* self, uint32_t a, bool b, void* c);
 
-extern "C" uint32_t BSResource_LooseFileStream_DoWaitTags(void* self, void* a, uint32_t b, void* c)
+extern "C" uint32_t BSResource_LooseFileStream_DoWaitTags(void* self, void* apuiCompletionTag, uint32_t auiCompletionTagWaitValue, void* apEventFlag)
 {
     if (BSSystemFileStreamer_QEnabled(self)) {
-        BSSystemFileStreamer_WaitOnSignalCount(a, b, true, c);
+        BSSystemFileStreamer_WaitOnSignalCount(apuiCompletionTag, auiCompletionTagWaitValue, true, apEventFlag);
         return 0;
     }
     return 8;
@@ -4377,24 +4377,24 @@ int32_t LooseFileAsyncBase::BSResource_LooseFileAsyncBase_StartWrite(void* apBuf
 // @f4 0x141b87af0  bsresource/BSResourceLooseFiles.cpp:93
 extern "C" char BSResource_QPathSeparator();
 
-void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const char** outStart, const char** outEnd)
+void BSResource_TranslatedPath_TranslatePath(const char* apPath, char* apDest, const char** apFileName, const char** apEnd)
 {
-    const char* pfileName = src;
-    const char* p = src;
+    const char* pfileName = apPath;
+    const char* p = apPath;
     int c;
     while ((c = *p) != 0) {
         if (c == 0x2f || c == 0x5c) {
             ++p;
             pfileName = p;
-            *dst++ = BSResource_QPathSeparator();
+            *apDest++ = BSResource_QPathSeparator();
         } else {
-            *dst++ = (char)c;
+            *apDest++ = (char)c;
             ++p;
         }
     }
-    *dst = 0;
-    *outStart = pfileName;
-    *outEnd = p;
+    *apDest = 0;
+    *apFileName = pfileName;
+    *apEnd = p;
 }
 
 // @f4 0x141b87b70  bssystem/BSSystemFile.h:148

@@ -157,30 +157,30 @@ struct RenderCommandList
     RenderCommand* head;
     RenderCommand* tail;
 
-    void PushBack(RenderCommand* command);
+    void PushBack(RenderCommand* apMsg);
 };
 
 // src: reasoned name: appends a node to a head/tail intrusive doubly linked list (next +0x28, prev +0x30);
 // the callers queue freshly built render commands into a per-pass list.
-void RenderCommandList::PushBack(RenderCommand* command)
+void RenderCommandList::PushBack(RenderCommand* apMsg)
 {
     if (!head && !tail) {
-        head = command;
-        tail = command;
+        head = apMsg;
+        tail = apMsg;
         return;
     }
-    command->Links() = RenderCommandLinks(0, tail);
-    tail->Links().next = command;
-    tail = command;
+    apMsg->Links() = RenderCommandLinks(0, tail);
+    tail->Links().next = apMsg;
+    tail = apMsg;
 }
 
 // @f4 0x141aee690  bsaudio/BSSoundMessageContainers.cpp:118
 // src: REASONED exchanges the two corresponding fields in each record.
-void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* second) {
-    const uint64_t pnewHead = second[0];
-    const uint64_t pnewTail = second[1];
-    second[0] = first[0];
-    second[1] = first[1];
+void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* apSwapList) {
+    const uint64_t pnewHead = apSwapList[0];
+    const uint64_t pnewTail = apSwapList[1];
+    apSwapList[0] = first[0];
+    apSwapList[1] = first[1];
     first[0] = pnewHead;
     first[1] = pnewTail;
 }

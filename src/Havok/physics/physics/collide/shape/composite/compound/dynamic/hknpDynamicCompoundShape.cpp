@@ -702,14 +702,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpDynamicCompoundShape_operator_delete(GameObject* object, uint64_t index)
+void hknpDynamicCompoundShape_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14165cd30  Havok/common/base/types/hkrefptr.inl:73

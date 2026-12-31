@@ -45,15 +45,15 @@ PointerPair::PointerPair(void* a_first, void* a_second) : first(a_first), second
 // @f4 0x141cd5930  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
-extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** self, void** node)
+extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** self, void** arEntry)
 {
     void* a = *self;
     void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
-    void* r9 = (*node == nullptr) ? nullptr : fn;
+    void* r9 = (*arEntry == nullptr) ? nullptr : fn;
     if (r9 == r8) {
         void** slot = reinterpret_cast<void**>(self[1]);
-        *slot = node;
+        *slot = arEntry;
     }
     void** slot2 = reinterpret_cast<void**>(self[1]);
     return *slot2 == nullptr;
@@ -496,11 +496,11 @@ public:
 };
 
 // src: reasoned; clears the pointer the fourth argument holds and drops its reference. Name unknown.
-void BSParticleSystemManager_SetAt_NiPointer(void* unused0, void* unused1, void* unused2, Counted** pointer)
+void BSParticleSystemManager_SetAt_NiPointer(void* unused0, void* unused1, void* unused2, Counted** aspAVObject)
 {
-    Counted* object = *pointer;
+    Counted* object = *aspAVObject;
     if (object) {
-        *pointer = 0;
+        *aspAVObject = 0;
         if (_InterlockedDecrement(&object->refCount) == 0) {
             object->Release();
         }
@@ -1714,10 +1714,10 @@ bool BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* apObject, BSMaster
 void* BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(void* object, const bool* flag);
 
 // src: reasoned; BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager with the address of a copy of the flag. Name unknown.
-void* CullChildMarkersOn3D_BSParticleSystemManager(void* object, bool flag)
+void* CullChildMarkersOn3D_BSParticleSystemManager(void* ap3D, bool abCull)
 {
-    bool functor = flag;
-    return BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(object, &functor);
+    bool functor = abCull;
+    return BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(ap3D, &functor);
 }
 
 // @f4 0x141cd6ae0  bsmain/BSQueuedResourceCollection.h:216

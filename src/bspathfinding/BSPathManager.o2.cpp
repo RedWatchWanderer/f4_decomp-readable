@@ -395,19 +395,19 @@ struct BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRef
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* entries)
+BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -487,10 +487,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager(vo
 
 // @f4 0x1424ab4f0  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize18(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x20)->MoveItems(items, dest, source, count, 0x18);
+    reinterpret_cast<BSTArrayBase*>(array + 0x20)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x18);
 }
 
 // @f4 0x1424ab530  bscore/bstlocklessqueue.h:289
@@ -1022,10 +1022,10 @@ void BSTHashMapBase_Remove_PathingTaskData(UnkOwner* owner, uint64_t* aKey)
 // @f4 0x1424abc70  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_PathingTaskData(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_PathingTaskData(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x1424abc90  bscore/BSTObjectArena.h:105
@@ -1202,13 +1202,13 @@ struct RefOwner {
 };
 
 // Replaces the owner's object, releasing the old one.  src: reasoned name
-void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* value)
+void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* apPathBuilder)
 {
     RefObject* old = self->object;
     if (old != NULL)
         old->Release(1);
 
-    self->object = value;
+    self->object = apPathBuilder;
 }
 
 // @f4 0x1424ac080  bspathfinding/BSPathManager.h:176
@@ -1219,19 +1219,19 @@ struct BSPathManager
 	char pad00[0x8];
 	unsigned __int64 UpdateTimer_iStartTime;
 	unsigned __int64 UpdateTimer_iTargetTime;
-    void SetUpdateTime(float afArg1);
+    void SetUpdateTime(float afTime);
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPathManager::SetUpdateTime(float afArg1)
+void BSPathManager::SetUpdateTime(float afTime)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
 	UpdateTimer_iStartTime = v0;
-	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
-	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
+	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afTime);
+	float v2 = BSPrecisionTimer_fFrequencyMS * afTime;
 	UpdateTimer_iTargetTime = v1;
 }
 

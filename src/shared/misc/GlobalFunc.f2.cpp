@@ -133,16 +133,16 @@ enum PlaneSide { Intersecting, Positive, Negative };
 
 class NiBound {
 public:
-    PlaneSide WhichSide(const NiPlane& plane) const;
+    PlaneSide WhichSide(const NiPlane& kPlane) const;
     NiPoint3 center;
     float radius;
 };
 
 // src: NiBound and NiPlane layouts, signed center distance and sphere radius.
-PlaneSide NiBound::WhichSide(const NiPlane& plane) const
+PlaneSide NiBound::WhichSide(const NiPlane& kPlane) const
 {
-    float fDistance = plane.normal.x * center.x + plane.normal.y * center.y
-                   + plane.normal.z * center.z - plane.constant;
+    float fDistance = kPlane.normal.x * center.x + kPlane.normal.y * center.y
+                   + kPlane.normal.z * center.z - kPlane.constant;
     if (fDistance <= -radius)
         return Negative;
     return fDistance >= radius ? Positive : Intersecting;

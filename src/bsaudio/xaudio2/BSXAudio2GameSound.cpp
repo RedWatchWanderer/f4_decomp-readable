@@ -738,15 +738,15 @@ protected:
 
 class BSXAudio2GameSound : public BSGameSound {
 public:
-    virtual void SeekForClone(const BSGameSound& source);
+    virtual void SeekForClone(const BSGameSound& arSrcSound);
 
     uint32_t GetCurrentPlaybackSamples() const;
     void SeekInSamples(uint32_t sample);
 };
 
 // src: PC_PDB_2019 0x141afbf50
-void BSXAudio2GameSound::SeekForClone(const BSGameSound& source) {
-    const BSXAudio2GameSound& original = static_cast<const BSXAudio2GameSound&>(source);
+void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
+    const BSXAudio2GameSound& original = static_cast<const BSXAudio2GameSound&>(arSrcSound);
     const uint32_t originalSample = original.GetCurrentPlaybackSamples();
     uint32_t dstSampleOffset = originalSample;
     if (!originalSample && static_cast<uint8_t>((playbackFlags >> kPlaying) & 1) &&
@@ -2799,11 +2799,11 @@ void* BSXAudio2StreamState_scalar_deleting_dtor(void* apArg1, int apArg2)
 void** BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 
@@ -3157,34 +3157,34 @@ void BSISoundOutputModel_GetUseDoppler(__int64 self)
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler
 
 // @f4 0x141b002c0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x141b002e0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x141b00300  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x141b00310  bscore/BSTScatterTable.h:701
@@ -3202,12 +3202,12 @@ struct ScatterTableHeader
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slots)
+void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
-    if (slots)
+    if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
-            slots->next = 0;
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
+            apTable->next = 0;
     }
 }
 
@@ -3262,15 +3262,15 @@ void BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator(
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b00380  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
+void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x141b00390  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
+void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x141b003a0  bsaudio/xaudio2/BSXAudio2DataSrc.h:102
@@ -3282,9 +3282,9 @@ struct Range {
 };
 
 // src: reasoned; true when the position falls inside the range. Name unknown.
-bool BSXAudio2DataSrc_StreamPacket_QContainsByte(const Range* range, unsigned int position)
+bool BSXAudio2DataSrc_StreamPacket_QContainsByte(const Range* range, unsigned int auiQueryByte)
 {
-    return position >= range->start && position < range->start + range->count;
+    return auiQueryByte >= range->start && auiQueryByte < range->start + range->count;
 }
 
 // @f4 0x141b003c0  bsaudio/xaudio2/BSXAudio2DataSrc.h:153

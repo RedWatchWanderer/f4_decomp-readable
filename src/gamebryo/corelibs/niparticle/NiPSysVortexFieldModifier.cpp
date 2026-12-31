@@ -71,11 +71,11 @@ NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self,
 // @f4 0x141c7bc00  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:204
 extern "C" void NiPSysFieldModifier_CopyMembers(void* self, void* other);
 
-extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
+extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* pkDest)
 {
-    uint8_t* dst = reinterpret_cast<uint8_t*>(other);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(pkDest);
     uint8_t* src = reinterpret_cast<uint8_t*>(self);
-    NiPSysFieldModifier_CopyMembers(self, other);
+    NiPSysFieldModifier_CopyMembers(self, pkDest);
     *reinterpret_cast<uint32_t*>(dst + 0x50) = *reinterpret_cast<uint32_t*>(src + 0x50);
     *reinterpret_cast<uint32_t*>(dst + 0x54) = *reinterpret_cast<uint32_t*>(src + 0x54);
     *reinterpret_cast<uint32_t*>(dst + 0x58) = *reinterpret_cast<uint32_t*>(src + 0x58);
@@ -134,17 +134,17 @@ struct Owner {
     char unknown000[0x50];
     Member member;
 
-    void NiPSysVortexFieldModifier_SaveBinary(Arg* arg);
+    void NiPSysVortexFieldModifier_SaveBinary(Arg* kStream);
 };
 
 void NiPSysFieldModifier_SaveBinary(Owner* owner, Arg* arg);
 void NiPoint3_SaveBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* arg)
+void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* kStream)
 {
-    NiPSysFieldModifier_SaveBinary(this, arg);
-    NiPoint3_SaveBinary(&member, arg);
+    NiPSysFieldModifier_SaveBinary(this, kStream);
+    NiPoint3_SaveBinary(&member, kStream);
 }
 
 // @f4 0x141c7be10  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:29

@@ -24,9 +24,9 @@
 
 extern "C" { extern unsigned char BSDynamicObjectQueryManager_Enabled; }
 
-void BSDynamicObjectQueryManager_SetEnabled(char v)
+void BSDynamicObjectQueryManager_SetEnabled(char aEnabled)
 {
-    BSDynamicObjectQueryManager_Enabled = v;
+    BSDynamicObjectQueryManager_Enabled = aEnabled;
 }
 
 // @f4 0x14286e560  bsshader/visibility/BSDynamicObjectQueryManager.cpp:224

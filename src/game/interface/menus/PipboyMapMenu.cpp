@@ -963,9 +963,9 @@ struct Owner6 {
 };
 
 // PipboyMapMenu_lambda_e8367ac4_operator_call: notify the optional object, then report success.
-int PipboyMapMenu_lambda_e8367ac4_operator_call(void* self, Owner6* obj)
+int PipboyMapMenu_lambda_e8367ac4_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 

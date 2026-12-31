@@ -505,13 +505,13 @@ extern "C" float NI_HALF_PI_ActorUtils;
 extern "C" __m128 xmm_80000000800000008000000080000000;
 extern "C" float asinf_2(float x);
 
-extern "C" float NiASin(float x)
+extern "C" float NiASin(float fValue)
 {
-    if (x > real_bf800000)
+    if (fValue > real_bf800000)
     {
-        if (x < real_3f800000)
+        if (fValue < real_3f800000)
         {
-            return asinf_2(x);
+            return asinf_2(fValue);
         }
         return NI_HALF_PI_ActorUtils;
     }

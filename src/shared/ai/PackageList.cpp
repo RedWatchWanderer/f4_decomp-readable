@@ -234,9 +234,9 @@ struct Arg;
 void BSSimpleList_TESPackage_Remove(Object* object, Arg** arg, void* first, void* second);
 
 // Forwards the argument by address with no extras.
-void PackageList_RemovePackage(Object* object, Arg* arg)
+void PackageList_RemovePackage(Object* object, Arg* apPack)
 {
-    BSSimpleList_TESPackage_Remove(object, &arg, 0, 0);
+    BSSimpleList_TESPackage_Remove(object, &apPack, 0, 0);
 }
 
 // @f4 0x140725950  shared/ai/PackageList.cpp:76
@@ -685,10 +685,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
+void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* context),
                    void* context)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -697,8 +697,8 @@ void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** source, ValueC
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, context);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -708,7 +708,7 @@ void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** source, ValueC
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 
 // @f4 0x140726010  bscore/BSSimpleList.inl:237
@@ -735,9 +735,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_TESPackage_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -750,7 +750,7 @@ void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*a
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -758,10 +758,10 @@ void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*a
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_TESPackage_AddTail
 

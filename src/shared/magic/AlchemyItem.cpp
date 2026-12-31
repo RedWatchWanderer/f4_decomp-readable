@@ -1942,11 +1942,11 @@ struct S {
     uint32_t flags;
 };
 
-bool MagicItem_Data_IsFlagSet(S* self, uint32_t bit)
+bool MagicItem_Data_IsFlagSet(S* self, uint32_t aiFlag)
 {
-    if (bit >= 32)
+    if (aiFlag >= 32)
         goto fail;
-    if ((self->flags & (1u << bit)) == 0)
+    if ((self->flags & (1u << aiFlag)) == 0)
         goto fail;
     return true;
 fail:
@@ -2544,7 +2544,7 @@ extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 // @f4 0x14006b3c0  shared/formcomponents/BGSModelMaterialSwap.h:64
 // BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
-void BGSModelMaterialSwap::SetColorRemappingIndex(float v) { fColorRemappingIndex = v; }
+void BGSModelMaterialSwap::SetColorRemappingIndex(float afIndex) { fColorRemappingIndex = afIndex; }
 
 // @f4 0x14006b3d0  shared/magic/AlchemyItem.h:138
 namespace ns_AlchemyItem_SetConsumptionSound {
@@ -2576,23 +2576,23 @@ void Data::SetConsumptionSound(BGSSoundDescriptorForm* apConsumptionSound) {
 
 // @f4 0x14006b3f0  shared/magic/MagicItem.h:148
 // Writes a 32-bit value through the given pointer.
-void MagicItem_Data_SetCostOverride(int* target, int value)
+void MagicItem_Data_SetCostOverride(int* target, int aiCostOverride)
 {
-    *target = value;
+    *target = aiCostOverride;
 }
 
 // @f4 0x14006b400  shared/formcomponents/BGSEquipType.h:74
 
-void BGSEquipType_SetEquipSlot(BGSEquipType* self, BGSEquipSlot* value)
+void BGSEquipType_SetEquipSlot(BGSEquipType* self, BGSEquipSlot* apSlot)
 {
-    self->pEquipSlot = value;
+    self->pEquipSlot = apSlot;
 }
 
 // @f4 0x14006b410  shared/magic/MagicItem.h:137
 // Stores a 32-bit value in the field after the first one in the object.
-void MagicItem_Data_SetFlags(int* object, unsigned int value)
+void MagicItem_Data_SetFlags(int* object, unsigned int auiFlags)
 {
-    object[1] = value;
+    object[1] = auiFlags;
 }
 
 // @f4 0x14006b420  shared/formcomponents/TESForm.h:716
@@ -2611,8 +2611,8 @@ void TESForm_SetFormType(uint8_t* object, uint8_t value)
 
 // @f4 0x14006b440  shared/formcomponents/BGSModelMaterialSwap.h:61
 
-void BGSModelMaterialSwap::SetMaterialSwapForm(BGSMaterialSwap* value) {
-    pSwapForm = value;
+void BGSModelMaterialSwap::SetMaterialSwapForm(BGSMaterialSwap* apSwap) {
+    pSwapForm = apSwap;
 }
 
 // @f4 0x14006b450  shared/tesforms/objects/TESObject.h:267
@@ -2623,15 +2623,15 @@ void TESBoundObject_SetObjectVoiceType()
 
 // @f4 0x14006b460  shared/formcomponents/BGSPickupPutdownSounds.h:59
 
-void BGSPickupPutdownSounds::SetPickupSound(BGSSoundDescriptorForm* value)
+void BGSPickupPutdownSounds::SetPickupSound(BGSSoundDescriptorForm* apSound)
 {
-    pPickupSound = value;
+    pPickupSound = apSound;
 }
 
 // @f4 0x14006b470  shared/formcomponents/BGSPickupPutdownSounds.h:60
 
-void BGSPickupPutdownSounds::SetPutdownSound(BGSSoundDescriptorForm* value) {
-    pPutdownSound = value;
+void BGSPickupPutdownSounds::SetPutdownSound(BGSSoundDescriptorForm* apSound) {
+    pPutdownSound = apSound;
 }
 
 // @f4 0x1429a2f90  bsresource/bsresourcestreamer.h:162

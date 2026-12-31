@@ -120,13 +120,13 @@ struct CollisionGeometry
     int param64, param68;
     float __thiscall NiSphereTriIntersector_Pseudodistance(const Vector3*, const Vector3*, float);
 };
-float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const Vector3* motion, const Vector3* translation, float amount)
+float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const Vector3* kV0, const Vector3* kV1, float fTime)
 {
-    Vector3 scaledMotion(motion->x * amount, motion->y * amount, motion->z * amount);
+    Vector3 scaledMotion(kV0->x * fTime, kV0->y * fTime, kV0->z * fTime);
     const Vector3& storedPos = base->position;
     Vector3 offsetPoint(storedPos.x + scaledMotion.x, storedPos.y + scaledMotion.y, storedPos.z + scaledMotion.z);
     FloatMatrix3 adjustedBasis = basis;
-    Vector3 scaledTranslation(translation->x * amount, translation->y * amount, translation->z * amount);
+    Vector3 scaledTranslation(kV1->x * fTime, kV1->y * fTime, kV1->z * fTime);
     adjustedBasis.m00 = adjustedBasis.m00 + scaledTranslation.x;
     adjustedBasis.m01 = scaledTranslation.y + adjustedBasis.m01;
     adjustedBasis.m02 = scaledTranslation.z + adjustedBasis.m02;

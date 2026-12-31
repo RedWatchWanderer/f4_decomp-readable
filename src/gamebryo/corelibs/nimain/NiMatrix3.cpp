@@ -712,9 +712,9 @@ void NiMatrix3::TransformVerticesAndNormals(const NiMatrix3& rot, const NiPoint3
 void NiMatrix3_TransformNormals(const float* rows, unsigned int count, const float* src, float* dst);
 
 // 16-bit count variant; widens the count and forwards to the full version.
-void NiMatrix3_TransformVectors(const float* rows, unsigned short count, const float* src, float* dst)
+void NiMatrix3_TransformVectors(const float* rows, unsigned short uiVerts, const float* pModel, float* pWorld)
 {
-    NiMatrix3_TransformNormals(rows, count, src, dst);
+    NiMatrix3_TransformNormals(rows, uiVerts, pModel, pWorld);
 }
 
 // @f4 0x141b92610  gamebryo/corelibs/nimain/NiMatrix3.cpp:516

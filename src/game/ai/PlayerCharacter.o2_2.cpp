@@ -2200,12 +2200,12 @@ struct Element
     float unknown00c;
 };
 
-void BSTArray_ConstructDefaultItems_AITimeStamp(Element** elements, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_AITimeStamp(Element** elements, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* ploc = *elements + index;
-    if (count != 0)
+    Element* ploc = *elements + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             if (ploc != nullptr)
@@ -2261,16 +2261,16 @@ void BSTScatterTableKernel_ConstructEntry_SayOnceTimeStampStruct(uint64_t apEntr
 }
 
 // @f4 0x140ee2050  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_TESQuest(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_TESQuest(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        void* ptr = *(void**)apArg3;
-        *(void**)apArg1 = ptr;
+        void* ptr = *(void**)aKey;
+        *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
@@ -2312,17 +2312,17 @@ struct DestinationData
     uint64_t handle;
 };
 
-void BSTScatterTableKernel_ConstructEntry_FriendshipFactionsStruct(DestinationData* object, uint64_t handle, const uint64_t* source, const SourceData* extra)
+void BSTScatterTableKernel_ConstructEntry_FriendshipFactionsStruct(DestinationData* apEntry, uint64_t apNext, const uint64_t* aKey, const SourceData* aValue)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    object->unknown000 = *source;
-    object->values[0] = extra->values[0];
-    object->values[1] = extra->values[1];
-    object->values[2] = extra->values[2];
-    object->values[3] = extra->values[3];
-    object->handle = handle;
+    apEntry->unknown000 = *aKey;
+    apEntry->values[0] = aValue->values[0];
+    apEntry->values[1] = aValue->values[1];
+    apEntry->values[2] = aValue->values[2];
+    apEntry->values[3] = aValue->values[3];
+    apEntry->handle = apNext;
 }
 
 // @f4 0x140ee20e0  bscore/BSTScatterTable.h:209
@@ -2343,9 +2343,9 @@ struct BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct_Entry
     void*              owner; // 0x10
 };
 
-void BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct(BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct_Entry* entry, void* owner, const uint64_t* key, const BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct_Pair* pair)
+void BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct(BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct_Entry* apEntry, void* apNext, const uint64_t* aKey, const BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct_Pair* aValue)
 {
-    new (entry) BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct_Entry(owner, *key, *pair);
+    new (apEntry) BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct_Entry(apNext, *aKey, *aValue);
 }
 
 // @f4 0x140ee2100  bscore/BSTScatterTable.h:209
@@ -2866,10 +2866,10 @@ struct BSTArray_DestructItems_NiLight_Array {
 };
 
 // Releases the reference held by each entry in the given range.
-void BSTArray_DestructItems_NiLight(BSTArray_DestructItems_NiLight_Array* array, uint32_t start, uint32_t count)
+void BSTArray_DestructItems_NiLight(BSTArray_DestructItems_NiLight_Array* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSTArray_DestructItems_NiLight_Entry* ploc = array->data + start;
-    for (uint32_t i = 0; i < count; ++i) {
+    BSTArray_DestructItems_NiLight_Entry* ploc = array->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         BSTArray_DestructItems_NiLight_RefObject* object = ploc->object;
         if (object && _InterlockedDecrement(&object->refCount) == 0) {
             object->Destroy();
@@ -2886,10 +2886,10 @@ struct hkRefPtrArray {
 };
 
 // src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int count)
+void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    hkReferencedObject** pointers = array->data + start;
-    for (unsigned int i = 0; i < count; i++) {
+    hkReferencedObject** pointers = array->data + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; i++) {
         if (pointers[i])
             pointers[i]->removeReference();
         pointers[i] = 0;
@@ -3430,7 +3430,7 @@ struct Cls {
     void** buckets;
 };
 
-extern "C" bool NiTMapBase_GetAt_uchar(Cls* self, uint32_t key, uint8_t* out)
+extern "C" bool NiTMapBase_GetAt_uchar(Cls* self, uint32_t key, uint8_t* val)
 {
     uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
     void* pkItem = self->buckets[uiIndex];
@@ -3438,7 +3438,7 @@ extern "C" bool NiTMapBase_GetAt_uchar(Cls* self, uint32_t key, uint8_t* out)
         do {
             uint32_t nodeKey = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pkItem) + 8);
             if (reinterpret_cast<bool(*)(Cls*, uint32_t, uint32_t)>(self->vtable[2])(self, key, nodeKey)) {
-                *out = *(reinterpret_cast<uint8_t*>(pkItem) + 0xc);
+                *val = *(reinterpret_cast<uint8_t*>(pkItem) + 0xc);
                 return true;
             }
             pkItem = *reinterpret_cast<void**>(pkItem);
@@ -4036,7 +4036,7 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTa
 // @f4 0x140ee3540  bscore/BSTScatterTable.h:236
 
 
-HashEntry* BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = nullptr;
     const uint32_t freeCount = table->freeCount;
@@ -4049,7 +4049,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2(HashTable* table,
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* pentry = &entries[index];
+            HashEntry* pentry = &apTable[index];
             presult = pentry->next == nullptr ? pentry : presult;
         }
         while (presult == nullptr);
@@ -4300,11 +4300,11 @@ struct TargetStruct
     uint8_t unk04;
 };
 
-extern "C" bool BSTOptional_IsEqualValue(TargetStruct* self, uint32_t* val)
+extern "C" bool BSTOptional_IsEqualValue(TargetStruct* self, uint32_t* arValue)
 {
     if (self->unk04 != 0)
     {
-        if (self->unk00 == *val)
+        if (self->unk00 == *arValue)
         {
             return true;
         }
@@ -4394,9 +4394,9 @@ bool PlayerCamera::IsInVATSState() const
 }   // namespace ns_PlayerCamera_IsInVATSState
 
 // @f4 0x140ee3d70  gamebryo/corelibs/nimain/nitmapbase.inl:181
-bool NiTMapBase_IsKeysEqual_uchar(const void* context, unsigned int left, unsigned int right)
+bool NiTMapBase_IsKeysEqual_uchar(const void* context, unsigned int key1, unsigned int key2)
 {
-    return left == right;
+    return key1 == key2;
 }
 
 // @f4 0x140ee3d80  gamebryo/corelibs/nimain/nitmapbase.inl:171
@@ -5097,10 +5097,10 @@ void BSTEventSinkWeaponAttack_EventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 
 // @f4 0x140ee4570  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, dest, source, count, 0x8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x140ee45b0  bscore/BSTArray.inl:1478
@@ -11759,11 +11759,11 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
     uint64_t unk20;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerXRawChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t flag)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerControllerXRawChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
     float val;
-    PlayerControllerXRawChannel_Actor_float_operator_call(&self->unk20, &self->unk10, flag, (void*)unk20, &val);
+    PlayerControllerXRawChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }

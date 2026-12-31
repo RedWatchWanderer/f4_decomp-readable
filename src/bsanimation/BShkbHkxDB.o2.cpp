@@ -499,7 +499,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* lock, uint32_t* spin)
+void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* lock, uint32_t* arSleeper)
 {
     long oldCount = *lock;
     oldCount &= 0x7fffffff;
@@ -514,10 +514,10 @@ void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* loc
         }
         if (prev < 0)
         {
-            uint32_t n = *spin;
+            uint32_t n = *arSleeper;
             if (n < 10000)
             {
-                *spin = n + 1;
+                *arSleeper = n + 1;
                 Sleep(0);
                 oldCount = *lock;
             }
@@ -631,11 +631,11 @@ struct DestinationObject
 
 DestinationObject* BSTObjectArena_Reserve_BSAnimationDBData(TargetObject* object, SourceObject* source);
 
-uint32_t BSTObjectArena_Add_BSAnimationDBData(TargetObject* object, SourceObject* source)
+uint32_t BSTObjectArena_Add_BSAnimationDBData(TargetObject* object, SourceObject* arElem)
 {
-    DestinationObject* result = BSTObjectArena_Reserve_BSAnimationDBData(object, source);
+    DestinationObject* result = BSTObjectArena_Reserve_BSAnimationDBData(object, arElem);
     if (result != NULL)
-        result->unknown000 = source->unknown000;
+        result->unknown000 = arElem->unknown000;
     return object->unknown038 - 1;
 }
 
@@ -1103,12 +1103,12 @@ struct NamedEntry
 	void* next;      // 10
 };
 
-void BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(NamedEntry* a_entry, void* a_next, const EntryName& a_name, void* const* a_value)
+void BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(NamedEntry* apEntry, void* apNext, const EntryName& aKey, void* const* aValue)
 {
-	if (a_entry) {
-		a_entry->name.BSFixedString_ctor_2(a_name);
-		a_entry->value = *a_value;
-		a_entry->next = a_next;
+	if (apEntry) {
+		apEntry->name.BSFixedString_ctor_2(aKey);
+		apEntry->value = *aValue;
+		apEntry->next = apNext;
 	}
 }
 
@@ -1264,12 +1264,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_hkbStateMachine(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_hkbStateMachine(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1414abe10  bscore/BSTScatterTable.h:1666
@@ -1280,20 +1280,20 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_int(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_int(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1414abe60  bsresource/BSResourceEntryDB.h:1604
 void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
+void BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
 }
 
 // @f4 0x1414abe90  bsresource/BSResourceEntryDB.h:1624

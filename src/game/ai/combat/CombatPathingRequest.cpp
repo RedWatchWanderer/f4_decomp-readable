@@ -6545,9 +6545,9 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -6559,9 +6559,9 @@ void BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Destroy(void*, Co
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatPathingRequestAdapter_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_CombatPathingRequestAdapter_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -6573,9 +6573,9 @@ void BSTDerivedCreator_CombatPathingRequestAdapter_BSPathingRequest_Destroy(void
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatPathingRequestMultiGoal_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_CombatPathingRequestMultiGoal_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -6587,9 +6587,9 @@ void BSTDerivedCreator_CombatPathingRequestMultiGoal_BSPathingRequest_Destroy(vo
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -6601,9 +6601,9 @@ void BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Destroy(voi
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatPathingSearchArea_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatPathingSearchArea_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 

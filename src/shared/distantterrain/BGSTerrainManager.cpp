@@ -90,9 +90,9 @@ extern uint64_t BGSTerrainManager_spLODObjectRootPerLevel_1_m_pObject;
 extern uint64_t BGSTerrainManager_spLODObjectRootPerLevel_2_m_pObject;
 extern uint64_t BGSTerrainManager_spLODObjectRootPerLevel_3_m_pObject;
 
-uint64_t BGSTerrainManager_GetLODObjectRootForLevel(int size)
+uint64_t BGSTerrainManager_GetLODObjectRootForLevel(int auiLevel)
 {
-    switch (size)
+    switch (auiLevel)
     {
     case 4:
         return BGSTerrainManager_spLODObjectRootPerLevel;
@@ -354,7 +354,7 @@ struct BGSTerrainManager {
     BGSTerrainNode* pRootNode;
     uint8_t unk18[0x14];
     uint32_t iTreeLevel;
-    void UpdateTreeLOD(TESObjectCELL* source);
+    void UpdateTreeLOD(TESObjectCELL* apUpdateCell);
 };
 
 struct Object2 {
@@ -380,9 +380,9 @@ void* BGSTerrainNode_GetNodeForPoint(void* manager, Object2* point, uint32_t fla
 void TESObjectCELL_GetDataXandY(void* source, Local* local, uint32_t* b);
 void BGSTerrainManager_SetNeedsImmediateUpdate(void* obj, Local* local, uint32_t* b);
 
-void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* source)
+void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* apUpdateCell)
 {
-    if (!source)
+    if (!apUpdateCell)
         return;
 
     float x;
@@ -390,7 +390,7 @@ void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* source)
     uint32_t iy;
     Local ix;
 
-    TESObjectCELL_GetWorldXandY(source, &x, &fy);
+    TESObjectCELL_GetWorldXandY(apUpdateCell, &x, &fy);
 
     void* manager = pRootNode;
 
@@ -410,7 +410,7 @@ void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* source)
 
     pnode->flags |= 0x2000;
 
-    TESObjectCELL_GetDataXandY(source, &ix, &iy);
+    TESObjectCELL_GetDataXandY(apUpdateCell, &ix, &iy);
     BGSTerrainManager_SetNeedsImmediateUpdate(this, &ix, &iy);
 }
 }   // namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectCELL
@@ -885,18 +885,18 @@ struct NiCamera {
 struct BGSTerrainManager {
     char bounds[0x40];
     NiPoint2 nearRight, farLeft, nearLeft, farRight;
-    void BGSTerrainManager_RecomputeQuickCullData(const NiCamera* camera);
+    void BGSTerrainManager_RecomputeQuickCullData(const NiCamera* apCamera);
 };
-void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera* camera) {
-    float nearPlane = camera->nearDistance;
-    float farPlane = camera->farDistance;
+void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera* apCamera) {
+    float nearPlane = apCamera->nearDistance;
+    float farPlane = apCamera->farDistance;
     float slope = tanf(Main_spWorldRoot->fieldOfView * DEG_TO_RAD_BGSTerrainManager * 0.5f);
-    const Vector3 worldPosition = camera->position.xyz();
-    const Vector3 worldDirection = camera->forward.xyz();
+    const Vector3 worldPosition = apCamera->position.xyz();
+    const Vector3 worldDirection = apCamera->forward.xyz();
     float nearWidth = slope * nearPlane;
     float farWidth = slope * farPlane;
     NiPoint2 pos2d(worldPosition);
-    NiPoint2 right2d(camera->right.x, camera->right.y);
+    NiPoint2 right2d(apCamera->right.x, apCamera->right.y);
     NiPoint2 dir2d(worldDirection);
     NiPoint2 posnear = pos2d + dir2d * nearPlane;
     NiPoint2 posfar = pos2d + dir2d * farPlane;

@@ -595,9 +595,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorBranch_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 1
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatNewThreatEvent>>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 1.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatNewThreatEvent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatNewThreatEvent>>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatNewThreatEvent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatNewThreatEvent>>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorBranch_Validate(thread);
+    return CombatBehaviorBranch_Validate(apNode);
 }
 
 // @f4 0x1410f16b0  game/ai/combat/CombatBehaviorTreeNode.h:89
@@ -627,9 +627,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreatCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreatCover>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreatCover>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x1410f16d0  game/ai/combat/CombatBehaviorTreeNode.h:89
@@ -659,9 +659,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x1410f16f0  game/ai/combat/CombatBehaviorTreeNode.h:89

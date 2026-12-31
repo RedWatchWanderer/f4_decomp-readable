@@ -412,18 +412,18 @@ extern "C" float Actor_GetFireLocationHorizontalOffset(void* object, int index, 
 extern "C" float Actor_GetFireLocationVerticalOffset(void* object, int index, ScanKey* key);
 extern "C" bool Actor_GetStanceLocationOffset(void* object, int index, ActorStance* key, NiPoint3* out);
 
-float CombatCoverSearchData::GetAttackOffset(void* arActor, int kind, int* arEquipIndex)
+float CombatCoverSearchData::GetAttackOffset(void* arActor, int aeStance, int* arEquipIndex)
 {
     ActorStance key;
     float foffset;
-    if (kind >= 4)
+    if (aeStance >= 4)
     {
-        key.Reset((uint8_t)kind);
+        key.Reset((uint8_t)aeStance);
         foffset = Actor_GetFireLocationHorizontalOffset(arActor, *arEquipIndex, &key);
     }
     else
     {
-        ScanKey scanKey = { (uint8_t)kind, 1, 0 };
+        ScanKey scanKey = { (uint8_t)aeStance, 1, 0 };
         foffset = Actor_GetFireLocationVerticalOffset(arActor, *arEquipIndex, &scanKey);
     }
 
@@ -433,9 +433,9 @@ float CombatCoverSearchData::GetAttackOffset(void* arActor, int kind, int* arEqu
         const uint8_t shifted = (uint8_t)(Flags >> 2);
         if (shifted & 1)
         {
-            key.Reset((uint8_t)kind);
+            key.Reset((uint8_t)aeStance);
             if (Actor_GetStanceLocationOffset(arActor, STANCE_LOCATION_HEAD, &key, &headLocation))
-                foffset = (kind >= 4) ? headLocation.x : headLocation.z;
+                foffset = (aeStance >= 4) ? headLocation.x : headLocation.z;
         }
     }
     if (foffset > 0.0f)

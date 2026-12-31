@@ -135,10 +135,10 @@ extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode
 void* BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(void* object, Scratch* scratch);
 
 // Calls BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData with a scratch output it does not read back.
-void* BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* object)
+void* BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* apNode)
 {
     Scratch clearDataFunctor;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(object, &clearDataFunctor);
+    return BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(apNode, &clearDataFunctor);
 }
 
 // @f4 0x142841930  bsshader/BSMultiIndexTriShapeUtils.cpp:35
@@ -719,18 +719,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiIndexTriShape_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSMultiIndexTriShape_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

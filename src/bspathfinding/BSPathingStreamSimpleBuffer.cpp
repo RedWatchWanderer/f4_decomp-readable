@@ -700,16 +700,16 @@ struct ByteWriter
     uint8_t* cursor;
     uint32_t capacity;
 
-    bool BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t value);
+    bool BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t aUInt);
 };
 
-bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t value)
+bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t aUInt)
 {
-    bool fits = cursor <= buffer + (static_cast<size_t>(capacity) - sizeof(value));
+    bool fits = cursor <= buffer + (static_cast<size_t>(capacity) - sizeof(aUInt));
     if (fits)
     {
-        *reinterpret_cast<uint64_t*>(cursor) = value;
-        cursor += sizeof(value);
+        *reinterpret_cast<uint64_t*>(cursor) = aUInt;
+        cursor += sizeof(aUInt);
     }
     return fits;
 }
@@ -782,9 +782,9 @@ struct Cls {
     uint32_t unk18;
 };
 
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self, const char* str)
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self, const char* arText)
 {
-    int len = BSFixedString_QLength(str);
+    int len = BSFixedString_QLength(arText);
     uint32_t uilength = static_cast<uint32_t>(len + 1);
     uint64_t cap = self->unk18;
     uint64_t r8 = cap + self->unk08;
@@ -795,7 +795,7 @@ extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self
     if (bret) {
         *reinterpret_cast<uint32_t*>(cur) = uilength;
         self->unk10 += 4;
-        const char* src = BSFixedString_QString(str);
+        const char* src = BSFixedString_QString(arText);
         reinterpret_cast<int(__cdecl*)(char*, size_t, const char*)>(imp_strcpy_s)(self->unk10, uilength, src);
         self->unk10 += uilength;
     }

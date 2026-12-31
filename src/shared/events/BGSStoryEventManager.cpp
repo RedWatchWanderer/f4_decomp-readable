@@ -566,18 +566,18 @@ struct Parts
 
 void BGSStoryEventManager_BuildDisplayStringsForEvent(void* arg0, Parts* parts, void* arg2);
 
-void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* buffer, uint32_t size, void* arEvent)
+void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* apBuffer, uint32_t auiBufSize, void* arEvent)
 {
     Parts parts;
-    buffer[0] = 0;
+    apBuffer[0] = 0;
     BGSStoryEventManager_BuildDisplayStringsForEvent(self, &parts, arEvent);
     for (uint32_t I = 0; I < 6; ++I)
     {
         if (parts.text[I][0])
         {
             if (I)
-                strcat_s(buffer, size, str_empty_14);
-            strcat_s(buffer, size, parts.text[I]);
+                strcat_s(apBuffer, auiBufSize, str_empty_14);
+            strcat_s(apBuffer, auiBufSize, parts.text[I]);
         }
     }
 }

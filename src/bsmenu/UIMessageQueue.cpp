@@ -409,14 +409,14 @@ BSTArray<std::unique_ptr<UIMessage>, BSTSmallArrayHeapAllocator<512> >::ForEach<
 // @f4 0x14204d350  bsmenu/UIMessageQueue.cpp:34
 uint64_t BSFixedString_QLength(uint64_t);
 
-uint64_t FindUIMessageFunc_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t FindUIMessageFunc_operator_call(uint64_t *argument1,int64_t *apMessage)
 
 {
   int length;
 
   length = (int)(BSFixedString_QLength((uint64_t)(*argument1)));
-  if (((length == 0) || (*(int64_t *)(*argument2 + 8) == *(int64_t *)*argument1)) &&
-     (*(int *)(*argument2 + 0x10) == *(int *)(argument1 + 1))) {
+  if (((length == 0) || (*(int64_t *)(*apMessage + 8) == *(int64_t *)*argument1)) &&
+     (*(int *)(*apMessage + 0x10) == *(int *)(argument1 + 1))) {
     *(uint8_t *)((int64_t)argument1 + 0xc) = 1;
     return 0;
   }

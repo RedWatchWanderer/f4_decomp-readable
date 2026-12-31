@@ -721,12 +721,12 @@ extern "C" int BGSAttackDataMap_CheckAttackEvent(const char* apEvent)
 
 // @f4 0x1406a4c60  shared/ai/BGSAttackData.cpp:520
 // src: Fallout 4 engine helper that classifies an animation-event name by prefix.
-bool BGSAttackDataUtils_IsCombatEvent(const char* name)
+bool BGSAttackDataUtils_IsCombatEvent(const char* apEventName)
 {
     int result;
-    if (!_strnicmp(name, "melee", 5))
+    if (!_strnicmp(apEventName, "melee", 5))
         result = 1;
-    else if (!_strnicmp(name, "syncAttack", 10))
+    else if (!_strnicmp(apEventName, "syncAttack", 10))
         result = 5;
     else
         result = 0;
@@ -1472,8 +1472,8 @@ PointerRecorda5aa0& PointerRecorda5aa0::BSTScatterTableEntry_operator_assign_BGS
 
 // @f4 0x1406a5b00  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1503,18 +1503,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1728,12 +1728,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSAttackData(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSAttackData(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1406a6010  bscore/BSTScatterTable.h:211

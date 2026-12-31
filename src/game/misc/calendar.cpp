@@ -531,9 +531,9 @@ void Calendar_GetDateFromDaysPassed(__int64 target, float value)
 }
 
 // @f4 0x140d1df80  game/misc/Calendar.cpp:514
-float Calendar_GetHourFromDaysPassed(float value)
+float Calendar_GetHourFromDaysPassed(float afDaysPassed)
 {
-    return fmodf(value, 1.0f) * 24.0f;
+    return fmodf(afDaysPassed, 1.0f) * 24.0f;
 }
 
 // @f4 0x140d1dfb0  game/misc/Calendar.cpp:522
@@ -542,9 +542,9 @@ extern "C" float real_3f800000;
 extern "C" float real_41c00000;
 extern "C" float real_42700000;
 
-float Calendar::GetMinutesFromDaysPassed(float x)
+float Calendar::GetMinutesFromDaysPassed(float afDaysPassed)
 {
-    float a = fmodf(x, real_3f800000);
+    float a = fmodf(afDaysPassed, real_3f800000);
     float fhour = a * real_41c00000;
     float c = fmodf(fhour, real_3f800000);
     return c * real_42700000;
@@ -648,16 +648,16 @@ extern "C" void* sThirdOrdSuffix_uValue_str;
 extern "C" void* sDefaultOrdSuffix_uValue_str;
 
 // Maps the value's tens/units digits to a table.
-extern "C" void* Calendar_GetOrdinalSuffix(void* unused, int8_t value)
+extern "C" void* Calendar_GetOrdinalSuffix(void* unused, int8_t acNum)
 {
-    switch (value % 10)
+    switch (acNum % 10)
     {
     case 1:
-        return (value % 100 == 11) ? sDefaultOrdSuffix_uValue_str : sFirstOrdSuffix_uValue_str;
+        return (acNum % 100 == 11) ? sDefaultOrdSuffix_uValue_str : sFirstOrdSuffix_uValue_str;
     case 2:
-        return (value % 100 == 12) ? sDefaultOrdSuffix_uValue_str : sSecondOrdSuffix_uValue_str;
+        return (acNum % 100 == 12) ? sDefaultOrdSuffix_uValue_str : sSecondOrdSuffix_uValue_str;
     case 3:
-        return (value % 100 == 13) ? sDefaultOrdSuffix_uValue_str : sThirdOrdSuffix_uValue_str;
+        return (acNum % 100 == 13) ? sDefaultOrdSuffix_uValue_str : sThirdOrdSuffix_uValue_str;
     default:
         return sDefaultOrdSuffix_uValue_str;
     }
@@ -708,9 +708,9 @@ namespace ns_DaysPassed_NotifyOfDaysPassed {
 void* DaysPassed_QEventSource();
 void BSTEventSource_DaysPassed_Event_Notify(void* apThis, int* apValue);
 
-void DaysPassed_NotifyOfDaysPassed(int aiValue)
+void DaysPassed_NotifyOfDaysPassed(int aiDaysPassed)
 {
-	int iValue = aiValue;
+	int iValue = aiDaysPassed;
 	BSTEventSource_DaysPassed_Event_Notify(DaysPassed_QEventSource(), &iValue);
 }
 }   // namespace ns_DaysPassed_NotifyOfDaysPassed
@@ -773,12 +773,12 @@ void HourPassed_NotifyOfHourPassed()
 // @f4 0x140d1e860  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* value)
 {
-    void** ploc = static_cast<void**>(block->data) + index;
-    if (count != 0)
+    void** ploc = static_cast<void**>(block->data) + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             new (ploc) void*(*value);
@@ -790,12 +790,12 @@ void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t i
 // @f4 0x140d1e890  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_HourPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_HourPassed(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* value)
 {
-    void** ploc = static_cast<void**>(block->data) + index;
-    if (count != 0)
+    void** ploc = static_cast<void**>(block->data) + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             new (ploc) void*(*value);

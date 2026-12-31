@@ -1357,7 +1357,7 @@ struct Point2
     float y;
 };
 
-bool NiPoint3_CloseEnoughXY(const Point2* first, const Point2* second, float tolerance)
+bool NiPoint3_CloseEnoughXY(const Point2* first, const Point2* aptOther, float afDelta)
 {
-    return fabsf(first->x - second->x) < tolerance && fabsf(first->y - second->y) < tolerance;
+    return fabsf(first->x - aptOther->x) < afDelta && fabsf(first->y - aptOther->y) < afDelta;
 }

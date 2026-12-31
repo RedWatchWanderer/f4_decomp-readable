@@ -720,12 +720,12 @@ inline bool HasLargerAngle(const NiPoint2& left, const NiPoint2& right)
 
 // Sort order for unit directions: the largest angle first.
 // src: reasoned name (a comparison by angle that returns 1, -1 or 0, next to FindBestExitAngle)
-int CompareDirectionsByAngle(const NiPoint2& left, const NiPoint2& right)
+int CompareDirectionsByAngle(const NiPoint2& arFirstArc, const NiPoint2& arSecondArc)
 {
     int result = 0;
-    if (HasSmallerAngle(left, right))
+    if (HasSmallerAngle(arFirstArc, arSecondArc))
         result = 1;
-    else if (HasLargerAngle(left, right))
+    else if (HasLargerAngle(arFirstArc, arSecondArc))
         result = -1;
     return result;
 }

@@ -120,15 +120,15 @@ struct Arg1
 	unsigned __int64 u28;
 };
 
-void NiMemStream_GetBufferInfo(Object* apThis, Arg1* apArg1)
+void NiMemStream_GetBufferInfo(Object* apThis, Arg1* aInfo)
 {
-	apArg1->u0 = apThis->u10;
-	apArg1->u8 = apThis->u20;
-	apArg1->u10 = apThis->u20;
-	apArg1->u18 = apThis->u20;
-	apArg1->u20 = apThis->u18;
+	aInfo->u0 = apThis->u10;
+	aInfo->u8 = apThis->u20;
+	aInfo->u10 = apThis->u20;
+	aInfo->u18 = apThis->u20;
+	aInfo->u20 = apThis->u18;
 	unsigned __int64 u182 = apThis->u18;
-	apArg1->u28 = u182;
+	aInfo->u28 = u182;
 }
 
 // @f4 0x141b403a0  gamebryo/corelibs/nisystem/NiMemStream.cpp:129
@@ -207,9 +207,9 @@ struct UnknownRecord
     unsigned char unk30;
     unsigned char unk31;
 };
-void NiMemStream_Freeze(UnknownRecord* record, unsigned char value)
+void NiMemStream_Freeze(UnknownRecord* record, unsigned char bFreeze)
 {
-    record->unk31 = value;
+    record->unk31 = bFreeze;
 }
 
 // @f4 0x141b403e0  gamebryo/corelibs/nisystem/NiMemStream.cpp:65

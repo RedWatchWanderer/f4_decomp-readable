@@ -4007,9 +4007,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Validate(void*, void
 // @f4 0x140882110  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x140882120  game/ai/combat/CombatBehaviorTreeNode.h:89
@@ -4065,9 +4065,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Validate(void*, void* a
 // @f4 0x140882170  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorBranch_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Validate(void*, void* apNode)
 {
-    CombatBehaviorBranch_Validate(value);
+    CombatBehaviorBranch_Validate(apNode);
 }
 
 // @f4 0x140882180  game/ai/combat/CombatBehaviorTreeNode.h:89

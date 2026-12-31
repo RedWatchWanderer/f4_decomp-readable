@@ -132,18 +132,18 @@ bool operator_eq_BSSystemFile(const Handle* arLhs, const Handle* arRhs)
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* fileName);
 
 // src: Windows import (DeleteFileA); 0 when the file was deleted, else error 6. Name unknown.
-int BSSystemFile_DeleteFileA(const char* fileName)
+int BSSystemFile_DeleteFileA(const char* apcPath)
 {
-    return DeleteFileA(fileName) ? 0 : 6;
+    return DeleteFileA(apcPath) ? 0 : 6;
 }
 
 // @f4 0x141b474f0  bssystem/win32/BSSystemFile_Win32.cpp:514
 extern "C" __declspec(dllimport) int __stdcall CopyFileA(const char* from, const char* to, int failIfExists);
 
 // src: Windows import (CopyFileA); 0 when the file was copied, else error 6. Name unknown.
-int BSSystemFile_CopyFileA(const char* from, const char* to, bool failIfExists)
+int BSSystemFile_CopyFileA(const char* apcOldPath, const char* apcNewPath, bool abFailIfExists)
 {
-    return CopyFileA(from, to, failIfExists) ? 0 : 6;
+    return CopyFileA(apcOldPath, apcNewPath, abFailIfExists) ? 0 : 6;
 }
 
 // @f4 0x141b47520  bssystem/win32/BSSystemFile_Win32.cpp:524

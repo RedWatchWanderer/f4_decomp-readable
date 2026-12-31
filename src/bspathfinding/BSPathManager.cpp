@@ -163,15 +163,15 @@ struct DestData
     RefCountedB* second;
 };
 
-DestData* BSActorPathingMessage_ctor_BSPathManager_2(DestData* dest, const SourceData* src)
+DestData* BSActorPathingMessage_ctor_BSPathManager_2(DestData* dest, const SourceData* aMsg)
 {
-    dest->value = src->value;
-    dest->first = src->first;
-    RefCountedA* first = src->first;
+    dest->value = aMsg->value;
+    dest->first = aMsg->first;
+    RefCountedA* first = aMsg->first;
     if (first)
         _InterlockedIncrement(&first->refCount);
-    dest->second = src->second;
-    RefCountedB* second = src->second;
+    dest->second = aMsg->second;
+    RefCountedB* second = aMsg->second;
     if (second)
         _InterlockedIncrement(&second->refCount);
     return dest;
@@ -817,11 +817,11 @@ void PathingTaskData::PathingTaskData_Setup(const PropertyPointer& aspRequest, c
 }   // namespace ns_PathingTaskData_Setup
 
 // @f4 0x1424a7570  bspathfinding/BSPathManager.cpp:1245
-extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t aspNode, uint8_t flag)
+extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t aspNode, uint8_t abDraw)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
     void** obj;
-    if (flag) {
+    if (abDraw) {
         obj = reinterpret_cast<void**>(p + 0x100);
     } else {
         obj = reinterpret_cast<void**>(p + 0x2E00);
@@ -834,10 +834,10 @@ extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t aspNode
 }
 
 // @f4 0x1424a75b0  bspathfinding/BSPathManager.cpp:1256
-extern "C" bool PathManagerImpl_DrawPath_NiNode(void* self, uint32_t unused, bool flag)
+extern "C" bool PathManagerImpl_DrawPath_NiNode(void* self, uint32_t aspNode, bool abDraw)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
-    if (flag) {
+    if (abDraw) {
         p += 0x100;
     } else {
         p += 0x2E00;
@@ -1589,20 +1589,20 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSPathingRequest_BSPathManager: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSPathingRequest_BSPathManager(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSPathingRequest_BSPathManager(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
 // @f4 0x1424a8790  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
     return value;
 }
 

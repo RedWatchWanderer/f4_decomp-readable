@@ -819,12 +819,12 @@ struct DisposeOwner {
 void BSTBTreePolicy_ClearNode_Setting(void* context, void** inOut, void* state, bool flag);
 void BSTObjectArenaHeapAlloc_Deallocate(void* context, void* node);
 
-void ReleaseDisposeBlock(DisposeOwner* owner, bool flag)
+void ReleaseDisposeBlock(DisposeOwner* owner, bool abFreeMemory)
 {
     DisposeBlock* block = &owner->block;
     uint32_t state;
-    BSTBTreePolicy_ClearNode_Setting(block, &block->recycler, &state, flag);
-    if (flag) {
+    BSTBTreePolicy_ClearNode_Setting(block, &block->recycler, &state, abFreeMemory);
+    if (abFreeMemory) {
         DisposeNode* node = block->head;
         while (node) {
             DisposeNode* old = node;

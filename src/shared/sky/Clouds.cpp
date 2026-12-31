@@ -324,18 +324,18 @@ void* Clouds_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x140646db0  bsshader/shaders/BSSkyShaderProperty.h:71
-extern "C" void BSSkyShaderProperty_SetTexture(void* self, uint32_t index, void* value)
+extern "C" void BSSkyShaderProperty_SetTexture(void* self, uint32_t auiIndex, void* apTex)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    void** slot = reinterpret_cast<void**>(base + 0x80 + static_cast<uint64_t>(index) * 8);
+    void** slot = reinterpret_cast<void**>(base + 0x80 + static_cast<uint64_t>(auiIndex) * 8);
     void* old = *slot;
-    if (old == value) {
+    if (old == apTex) {
         return;
     }
-    if (value != nullptr) {
-        _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(value) + 8));
+    if (apTex != nullptr) {
+        _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(apTex) + 8));
     }
-    *slot = value;
+    *slot = apTex;
     if (old != nullptr) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(old) + 8)) == 0) {
             void** vtable = *reinterpret_cast<void***>(old);

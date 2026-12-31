@@ -968,15 +968,15 @@ void NiTriStripsData::Replace(unsigned short usStrips, unsigned short* pusStripL
 }   // namespace ns_NiTriStripsData_Replace
 
 // @f4 0x141bd7220  gamebryo/corelibs/nimain/NiTriStripsData.cpp:239
-extern "C" void NiTriStripsData_GetStripData(void* self, uint16_t* out0, uint64_t* out1, uint64_t* out2, uint32_t* out3)
+extern "C" void NiTriStripsData_GetStripData(void* self, uint16_t* usStrips, uint64_t* pusStripLengths, uint64_t* pusTriList, uint32_t* uiStripLengthSum)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *out0 = *reinterpret_cast<uint16_t*>(p + 0x80);
-    *out1 = *reinterpret_cast<uint64_t*>(p + 0x88);
-    *out2 = *reinterpret_cast<uint64_t*>(p + 0x90);
+    *usStrips = *reinterpret_cast<uint16_t*>(p + 0x80);
+    *pusStripLengths = *reinterpret_cast<uint64_t*>(p + 0x88);
+    *pusTriList = *reinterpret_cast<uint64_t*>(p + 0x90);
     uint16_t a = *reinterpret_cast<uint16_t*>(p + 0x70);
     uint16_t b = *reinterpret_cast<uint16_t*>(p + 0x80);
-    *out3 = static_cast<uint32_t>(static_cast<uint16_t>(a + b + b));
+    *uiStripLengthSum = static_cast<uint32_t>(static_cast<uint16_t>(a + b + b));
 }
 
 // @f4 0x141bd7260  gamebryo/corelibs/nimain/NiTriStripsData.cpp:376

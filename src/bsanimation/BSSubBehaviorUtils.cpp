@@ -13,9 +13,9 @@ struct Pair {
 };
 
 // src: reasoned; true when both values are non-zero. Name unknown.
-bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* pair)
+bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* arulIdentifier)
 {
-    Pair returnID = *pair;
+    Pair returnID = *arulIdentifier;
     return returnID.first != 0 && returnID.second != 0;
 }
 
@@ -23,9 +23,9 @@ bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* pair)
 void* BSstristr_BGSModelMaterialSwap(void* object, const char* name);
 
 // src: a string in the executable ("Wrapping"); true when BSstristr_BGSModelMaterialSwap finds that name. Name unknown.
-bool BSSubBehaviorUtils_DoesBehaviorWrap(void* object)
+bool BSSubBehaviorUtils_DoesBehaviorWrap(void* apBehaviorNameC)
 {
-    return BSstristr_BGSModelMaterialSwap(object, "Wrapping") != 0;
+    return BSstristr_BGSModelMaterialSwap(apBehaviorNameC, "Wrapping") != 0;
 }
 
 // @f4 0x1414b0050  bscore/bsstring.h:957
@@ -76,9 +76,9 @@ Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, 
 void* BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(void* a, void* b, void* c, void* d, unsigned int e);
 
 // src: reasoned; BSCRC32_GenerateCRC_char_uint64_ForceCaseMode with a zero fifth argument. Name unknown.
-void* BSCRC32_GenerateCRC_BSSubBehaviorUtils(void* a, void* b, void* c, void* d)
+void* BSCRC32_GenerateCRC_BSSubBehaviorUtils(void* aiCRC, void* apString, void* auiNBytes, void* eForceCase)
 {
-    return BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(a, b, c, d, 0);
+    return BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(aiCRC, apString, auiNBytes, eForceCase, 0);
 }
 
 // @f4 0x142adfc10  bsanimation/BSSubGraphDataTypes.h:71

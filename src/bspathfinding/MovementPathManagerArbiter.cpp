@@ -117,9 +117,9 @@ struct TargetObject
     uint8_t unk00[0x18];
 };
 
-extern "C" void* MovementPathManagerAgent_GetPipelineStageInterface(TargetObject* self, void* ptr)
+extern "C" void* MovementPathManagerAgent_GetPipelineStageInterface(TargetObject* self, void* arStage)
 {
-    if (*(void**)ptr == IMovementPathManagerAgent_StageString)
+    if (*(void**)arStage == IMovementPathManagerAgent_StageString)
     {
         if (self != nullptr)
         {
@@ -2162,37 +2162,37 @@ void IStaticAvoidNodeManager_dtor(IStaticAvoidNodeManager* apThis)
 }   // namespace ns_IStaticAvoidNodeManager_dtor
 
 // @f4 0x1425010b0  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath(void* dest, void* src)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath(void* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)src;
-    *(uint64_t*)src = 0;
+    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    *(uint64_t*)aRhs = 0;
 
     return dest;
 }
 
 // @f4 0x1425010d0  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared(void* dest, void* src)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared(void* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)src;
-    *(uint64_t*)src = 0;
+    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    *(uint64_t*)aRhs = 0;
 
     return dest;
 }
 
 // @f4 0x1425010f0  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(void* dest, void* src)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(void* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)src;
-    *(uint64_t*)src = 0;
+    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    *(uint64_t*)aRhs = 0;
 
     return dest;
 }
 
 // @f4 0x142501110  bssystem/BSTSmartPointer.h:163
-extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed(void* dest, void* src)
+extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed(void* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)src;
-    *(uint64_t*)src = 0;
+    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    *(uint64_t*)aRhs = 0;
 
     return dest;
 }
@@ -2204,22 +2204,22 @@ struct Counted {
 };
 
 // Copies a reference-counted pointer into the target and takes one more reference on the pointee; returns the target.
-Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageSetStaticPath(Counted** target, Counted* const* source)
+Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageSetStaticPath(Counted** target, Counted* const* aRhs)
 {
-    *target = *source;
-    if (*source) {
-        _InterlockedIncrement(&(*source)->refCount);
+    *target = *aRhs;
+    if (*aRhs) {
+        _InterlockedIncrement(&(*aRhs)->refCount);
     }
     return target;
 }
 
 // @f4 0x142501150  bscore/BSTArray.inl:1352
 // Copies the value into `count` consecutive pointer slots of the storage, beginning at slot `start`.
-void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t start, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t aiStartIndex, uint32_t aiCount, void* const* value)
 {
-    void** slot = *storage + start;
-    if (count) {
-        size_t left = count;
+    void** slot = *storage + aiStartIndex;
+    if (aiCount) {
+        size_t left = aiCount;
         do {
             if (slot) {
                 *slot = *value;
@@ -3401,9 +3401,9 @@ MovementArbiter* Create(BSTDerivedCreator<MovementPathManagerArbiter, MovementAr
 #define MovementArbiter_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
+void BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 

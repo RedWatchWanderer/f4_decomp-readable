@@ -176,21 +176,21 @@ extern float fMagicSkillCostScale_uValue_str;
 extern float fMagicPCSkillCostScale_uValue_str;
 
 
-float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* node, float value, int count)
+float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* apActor, float afSpellCost, int aiCasterSkill)
 {
-    int clamped = count > 0 ? count : 0;
+    int clamped = aiCasterSkill > 0 ? aiCasterSkill : 0;
     float scaledCount = (float)clamped;
 
-    if (node != 0 && node->GetIsPlayerOwner())
+    if (apActor != 0 && apActor->GetIsPlayerOwner())
     {
         float probability = powf(fMagicCasterPCSkillCostBase_uValue_str * scaledCount, fMagicPCSkillCostScale_uValue_str);
-        float adjustedValue = fMagicCasterPCSkillCostMult_uValue_str * value;
+        float adjustedValue = fMagicCasterPCSkillCostMult_uValue_str * afSpellCost;
         return (real_3f800000 - probability) * adjustedValue;
     }
     else
     {
         float probability = powf(fMagicCasterSkillCostBase_uValue_str * scaledCount, fMagicSkillCostScale_uValue_str);
-        float adjustedValue = fMagicCasterSkillCostMult_uValue_str * value;
+        float adjustedValue = fMagicCasterSkillCostMult_uValue_str * afSpellCost;
         return (real_3f800000 - probability) * adjustedValue;
     }
 }
@@ -201,12 +201,12 @@ float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* node, float value, in
 extern "C" float fMagicEnchantmentChargeMult_uValue_str;
 extern "C" float fMagicEnchantmentChargeBase_uValue_str;
 
-float MagicFormulas::GetEnchantmentCharge(float scalar)
+float MagicFormulas::GetEnchantmentCharge(float afSpellCost)
 {
     float multiplier = fMagicEnchantmentChargeMult_uValue_str;
     float offset = fMagicEnchantmentChargeBase_uValue_str;
 
-    float result = (scalar * multiplier) + offset;
+    float result = (afSpellCost * multiplier) + offset;
 
     return result;
 }
@@ -218,17 +218,17 @@ extern float fMagicExplosionPowerMult_uValue_str;
 extern float fMagicExplosionPowerBase_uValue_str;
 extern float fMagicExplosionAgilityMult_uValue_str;
 
-float MagicFormulas_CheckExplosionStrength(int a, int b, float c, int d)
+float MagicFormulas_CheckExplosionStrength(int aiCost, int aiArea, float afDistance, int aiAgility)
 {
     float factor = real_3f800000;
-    if (b > 0) {
-        float fb = (float)b;
-        float ratio = c / fb;
+    if (aiArea > 0) {
+        float fb = (float)aiArea;
+        float ratio = afDistance / fb;
         factor -= ratio * ratio;
     }
-    float result = fMagicExplosionPowerMult_uValue_str * factor * (float)a;
+    float result = fMagicExplosionPowerMult_uValue_str * factor * (float)aiCost;
     result += fMagicExplosionPowerBase_uValue_str;
-    result -= (float)d * fMagicExplosionAgilityMult_uValue_str;
+    result -= (float)aiAgility * fMagicExplosionAgilityMult_uValue_str;
     return result;
 }
 
@@ -250,11 +250,11 @@ float MagicFormulas_CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, flo
 extern float fWortcraftChanceIntDenom_uValue_str;
 extern float fWortcraftChanceLuckDenom_uValue_str;
 
-float MagicFormulas::GetWortcraftChance(int first, int second, int third)
+float MagicFormulas::GetWortcraftChance(int aiAlchemySkill, int aiLuck, int aiIntelligence)
 {
-    float firstValue = (float)first;
-    float secondValue = (float)second;
-    float thirdValue = (float)third;
+    float firstValue = (float)aiAlchemySkill;
+    float secondValue = (float)aiLuck;
+    float thirdValue = (float)aiIntelligence;
     return thirdValue * fWortcraftChanceIntDenom_uValue_str + firstValue + secondValue * fWortcraftChanceLuckDenom_uValue_str;
 }
 
@@ -277,9 +277,9 @@ extern "C" float MagicFormulas_GetWortcraftEffectStrength(float afAlchemyLuckMod
 
 // @f4 0x140665f10  shared/formulas/MagicFormulas.cpp:396
 // truncates a float toward zero
-int MagicFormulas_CalcWortcraftDuration(float value)
+int MagicFormulas_CalcWortcraftDuration(float afEffectStrength)
 {
-    return (int)value;
+    return (int)afEffectStrength;
 }
 
 // @f4 0x140665f60  shared/formulas/MagicFormulas.cpp:416
@@ -287,12 +287,12 @@ int MagicFormulas_CalcWortcraftDuration(float value)
 extern "C" float fMagicEnchantmentDrainMult_uValue_str;
 extern "C" float fMagicEnchantmentDrainBase_uValue_str;
 
-float MagicFormulas::CalcConstantEffectEnchantmentDrain(float scalar)
+float MagicFormulas::CalcConstantEffectEnchantmentDrain(float afSpellCost)
 {
     float multiplier = fMagicEnchantmentDrainMult_uValue_str;
     float offset = fMagicEnchantmentDrainBase_uValue_str;
 
-    float fdrain = (scalar * multiplier) + offset;
+    float fdrain = (afSpellCost * multiplier) + offset;
 
     return fdrain;
 }
@@ -303,8 +303,8 @@ extern const float fMagicDiseaseTransferMult_uValue_str;
 extern const float fMagicDiseaseTransferBase_uValue_str;
 
 // Maps a 0-100 rating (clamped at 100) linearly: the lower the rating, the larger the result.
-float MagicFormulas_CalcDiseaseTransferChance(int32_t rating) {
-    int32_t clamped = rating < 100 ? rating : 100;
+float MagicFormulas_CalcDiseaseTransferChance(int32_t aiResistance) {
+    int32_t clamped = aiResistance < 100 ? aiResistance : 100;
     return static_cast<float>(100 - clamped) * fMagicDiseaseTransferMult_uValue_str + fMagicDiseaseTransferBase_uValue_str;
 }
 
@@ -338,18 +338,18 @@ float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arActorValue, fl
 extern float real_7f7fffff;
 extern float real_ff7fffff;
 
-float MagicFormulas_CalcActiveEffectMagnitude(float a_value, float a_distance, float a_range, float a_scale, float a_exponent)
+float MagicFormulas_CalcActiveEffectMagnitude(float afEffectMagnitude, float afMeasuredValue, float afTaperThreshold, float afTaperWeight, float afTaperCurve)
 {
-    if (!(a_distance >= 0.0f)) {
-        a_distance = 0.0f;
+    if (!(afMeasuredValue >= 0.0f)) {
+        afMeasuredValue = 0.0f;
     }
-    if (!(a_distance >= a_range)) {
-        if (a_distance > 0.0f && !(a_exponent >= 0.0f)) {
-            return a_value > 0.0f ? real_7f7fffff : real_ff7fffff;
+    if (!(afMeasuredValue >= afTaperThreshold)) {
+        if (afMeasuredValue > 0.0f && !(afTaperCurve >= 0.0f)) {
+            return afEffectMagnitude > 0.0f ? real_7f7fffff : real_ff7fffff;
         }
-        a_value *= powf(a_distance / a_range, a_exponent) * a_scale;
+        afEffectMagnitude *= powf(afMeasuredValue / afTaperThreshold, afTaperCurve) * afTaperWeight;
     }
-    return a_value;
+    return afEffectMagnitude;
 }
 
 // @f4 0x140666100  shared/formulas/MagicFormulas.cpp:510

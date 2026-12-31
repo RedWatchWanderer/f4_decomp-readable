@@ -116,64 +116,64 @@ struct OBBNode
 
 // Recursively compares this node's context with another node's, refreshing cached ids, and descends into child nodes up to the given depths.
 // src: New Vegas NiOBBNode recursive comparison twin.
-bool OBBNode::CompareTreeRecursive(OBBNode* other, SceneData* apThisData, SceneData* apOtherData, int depthA, int depthB, int idA,
-                                  int idB)
+bool OBBNode::CompareTreeRecursive(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pkObj1, int iMaxDepth, int iTestMaxDepth, int uiChangeStamp0,
+                                  int uiChangeStamp1)
 {
-    if (!other)
+    if (!pTestNode)
         return false;
 
-    if (idA != this->cachedId)
+    if (uiChangeStamp0 != this->cachedId)
     {
-        this->context.NiOBBox_Transform(&apThisData->unk70);
-        this->cachedId = idA;
+        this->context.NiOBBox_Transform(&pkObj0->unk70);
+        this->cachedId = uiChangeStamp0;
     }
 
-    if (idB != other->cachedId)
+    if (uiChangeStamp1 != pTestNode->cachedId)
     {
-        other->context.NiOBBox_Transform(&apOtherData->unk70);
-        other->cachedId = idB;
+        pTestNode->context.NiOBBox_Transform(&pkObj1->unk70);
+        pTestNode->cachedId = uiChangeStamp1;
     }
 
-    if (!this->context.NiOBBox_TestIntersection(&other->context))
+    if (!this->context.NiOBBox_TestIntersection(&pTestNode->context))
         return false;
 
-    if (!depthA || !depthB)
+    if (!iMaxDepth || !iTestMaxDepth)
         return true;
 
     if (this->IsTerminalNode())
     {
-        if (other->IsTerminalNode())
+        if (pTestNode->IsTerminalNode())
             return true;
 
-        if ((!other->leftChild && !other->rightChild))
+        if ((!pTestNode->leftChild && !pTestNode->rightChild))
             return true;
 
-        return this->CompareTreeRecursive(other->leftChild, apThisData, apOtherData, depthA, depthB - 1, idA, idB) ||
-               this->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, depthA, depthB - 1, idA, idB);
+        return this->CompareTreeRecursive(pTestNode->leftChild, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
+               this->CompareTreeRecursive(pTestNode->rightChild, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1);
     }
 
-    if (other->IsTerminalNode())
+    if (pTestNode->IsTerminalNode())
     {
         if (!this->leftChild || !this->rightChild)
             return true;
 
-        return this->leftChild->CompareTreeRecursive(other, apThisData, apOtherData, depthA - 1, depthB, idA, idB) ||
-               this->rightChild->CompareTreeRecursive(other, apThisData, apOtherData, depthA - 1, depthB, idA, idB);
+        return this->leftChild->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1) ||
+               this->rightChild->CompareTreeRecursive(pTestNode, pkObj0, pkObj1, iMaxDepth - 1, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1);
     }
 
     if (!this->leftChild || !this->rightChild)
         return true;
 
-    int iMDm1 = depthA - 1;
-    int iTMDm1 = depthB - 1;
-    return this->leftChild->CompareTreeRecursive(other->leftChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
-                                              idB) ||
-           this->leftChild->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
-                                              idB) ||
-           this->rightChild->CompareTreeRecursive(other->leftChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
-                                              idB) ||
-           this->rightChild->CompareTreeRecursive(other->rightChild, apThisData, apOtherData, iMDm1, iTMDm1, idA,
-                                              idB);
+    int iMDm1 = iMaxDepth - 1;
+    int iTMDm1 = iTestMaxDepth - 1;
+    return this->leftChild->CompareTreeRecursive(pTestNode->leftChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+                                              uiChangeStamp1) ||
+           this->leftChild->CompareTreeRecursive(pTestNode->rightChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+                                              uiChangeStamp1) ||
+           this->rightChild->CompareTreeRecursive(pTestNode->leftChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+                                              uiChangeStamp1) ||
+           this->rightChild->CompareTreeRecursive(pTestNode->rightChild, pkObj0, pkObj1, iMDm1, iTMDm1, uiChangeStamp0,
+                                              uiChangeStamp1);
 }
 
 // @f4 0x141c038c0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:532
@@ -346,21 +346,21 @@ struct RayNode
     int m_0x88;
     int NiOBBNode_FindIntersections(void* a1, void* a2, void* a3, void* a4, void* a5, int a6);
 };
-int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, void* pick, void* bIntersects, int pObj)
+int RayNode::NiOBBNode_FindIntersections(void* origin, void* dir, void* pick, void* bIntersects, void* pObj, int uiChangeStamp)
 
 {
 
-    if (pObj != m_0x88)
+    if (uiChangeStamp != m_0x88)
 
     {
 
-        context.NiOBBox_Transform((char*)bIntersects + 0x70);
+        context.NiOBBox_Transform((char*)pObj + 0x70);
 
-        m_0x88 = pObj;
+        m_0x88 = uiChangeStamp;
 
     }
 
-    if (!context.NiOBBox_TestIntersection_NiPoint3(self, origin))
+    if (!context.NiOBBox_TestIntersection_NiPoint3(origin, dir))
 
         return 0;
 
@@ -370,7 +370,7 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 
     {
 
-        ret = m_0x80->Test(self, origin, dir, pick, bIntersects, pObj);
+        ret = m_0x80->Test(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
 
         if (ret >= 1)
 
@@ -382,7 +382,7 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 
     {
 
-        ret = m_0x84->Test(self, origin, dir, pick, bIntersects, pObj);
+        ret = m_0x84->Test(origin, dir, pick, bIntersects, pObj, uiChangeStamp);
 
         if (ret >= 1)
 
@@ -782,7 +782,7 @@ struct Obj {
     int m_value;
 };
 
-void NiOBBNode_SetChangeStamp(Obj* self, int v) { self->m_value = v; }
+void NiOBBNode_SetChangeStamp(Obj* self, int uiChangeStamp) { self->m_value = uiChangeStamp; }
 
 // @f4 0x141c05410  gamebryo/corelibs/nicollision/NiOBBox.inl:61
 // mov qword ptr [rcx + 0x78], rdx. // src: reasoned name

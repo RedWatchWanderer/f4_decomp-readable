@@ -77,9 +77,9 @@ struct Owner6 {
 };
 
 // GuideEffect_lambda_3b7089d2_operator_call: notify the optional object, then report success.
-int GuideEffect_lambda_3b7089d2_operator_call(void* self, Owner6* obj)
+int GuideEffect_lambda_3b7089d2_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -96,10 +96,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int GuideEffect_lambda_3b7089d2_helper_func_cdecl(Closable221* self)
+int GuideEffect_lambda_3b7089d2_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -394,11 +394,11 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard {
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
-bool BGSLoadGameBuffer_LoadFormID_Hazard(void* a_stream, Hazard** a_spell)
+bool BGSLoadGameBuffer_LoadFormID_Hazard(void* a_stream, Hazard** arpForm)
 {
 	uint32_t iformID = 0;
 	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
-	*a_spell = dynamic_cast<Hazard*>(TESForm_GetFormByNumericID(iformID));
+	*arpForm = dynamic_cast<Hazard*>(TESForm_GetFormByNumericID(iformID));
 	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard

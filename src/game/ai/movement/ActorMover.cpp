@@ -3240,9 +3240,9 @@ struct Self {
     void* value;
 };
 
-void BSTScatterTableKernel_DestructEntry_IMovementParameters(Self* self)
+void BSTScatterTableKernel_DestructEntry_IMovementParameters(Self* apEntry)
 {
-    self->value = nullptr;
+    apEntry->value = nullptr;
 }
 
 // @f4 0x140f23e70  bscore/BSTScatterTable.h:236
@@ -3261,19 +3261,19 @@ struct UintIBSTCreatorIMovementParametersEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorIMovementParametersEntry* GetNewEntry(UintIBSTCreatorIMovementParametersEntry* entries);
+    UintIBSTCreatorIMovementParametersEntry* GetNewEntry(UintIBSTCreatorIMovementParametersEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorIMovementParametersEntry* UintIBSTCreatorIMovementParametersEntryKernel::GetNewEntry(UintIBSTCreatorIMovementParametersEntry* entries)
+UintIBSTCreatorIMovementParametersEntry* UintIBSTCreatorIMovementParametersEntryKernel::GetNewEntry(UintIBSTCreatorIMovementParametersEntry* apTable)
 {
     UintIBSTCreatorIMovementParametersEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

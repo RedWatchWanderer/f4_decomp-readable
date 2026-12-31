@@ -6961,8 +6961,8 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtable it stores)
@@ -7137,8 +7137,8 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtable it stores)
@@ -7290,8 +7290,8 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtable it stores)
@@ -7450,8 +7450,8 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtable it stores)
@@ -12737,13 +12737,13 @@ struct CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_T
 // Reasoned: resets a record's best value to -FLT_MAX (the record may be NULL).
 struct CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2_Owner
 {
-    void CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2(CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2_Record* record);
+    void CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2(CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2_Record* apObject);
 };
 
-void CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2_Owner::CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2(CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2_Record* record)
+void CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2_Owner::CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2(CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_BSTTuple_TESObjectREFR_CombatBehaviorFlee_2_Record* apObject)
 {
-    if (record)
-        record->best = -3.402823466e+38f;
+    if (apObject)
+        apObject->best = -3.402823466e+38f;
 }
 
 // @f4 0x141148c10  game/ai/combat/CombatPath.h:478
@@ -12884,9 +12884,9 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextFl
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatBehaviorFlee(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatBehaviorFlee(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -12914,9 +12914,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -12944,9 +12944,9 @@ void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFlee_CombatPath
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee(void*, BSPathingRequest* product)
+void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

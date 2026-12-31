@@ -492,8 +492,8 @@ extern "C" {
     extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 }
 
-uint8_t BGSSaveLoadInitialData_GetInitialDataTypeDataSize(int32_t index) {
-    int64_t offset = static_cast<int64_t>(index);
+uint8_t BGSSaveLoadInitialData_GetInitialDataTypeDataSize(int32_t aeType) {
+    int64_t offset = static_cast<int64_t>(aeType);
     offset = offset + (offset * 2);
     return BGSSaveLoadInitialData_iInitialDataTypeData[offset];
 }

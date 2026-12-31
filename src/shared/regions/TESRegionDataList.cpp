@@ -20,9 +20,9 @@ struct Holder {
     char marker;
 };
 
-Holder* InitHolder(Holder* self, char marker)
+Holder* InitHolder(Holder* self, char abOwnsDataMemory)
 {
-    self->marker = marker;
+    self->marker = abOwnsDataMemory;
     self->first = 0;
     self->second = 0;
     return self;
@@ -510,13 +510,13 @@ struct MemberList {
 };
 
 // Detaches members until the list is empty.
-void TESRegionDataList_Initialize(MemberList* list, Context* context)
+void TESRegionDataList_Initialize(MemberList* list, Context* apRegion)
 {
     if (list) {
         Member* member = list->first;
         if (member) {
-            member->Detach(context);
-            TESRegionDataList_Initialize(list, context);
+            member->Detach(apRegion);
+            TESRegionDataList_Initialize(list, apRegion);
         }
     }
 }

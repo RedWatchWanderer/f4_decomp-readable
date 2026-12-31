@@ -56,12 +56,12 @@ void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* apForm)
 }   // namespace ns_BGSForcedLocRefType_InitComponent
 
 // @f4 0x140049e30  shared/formcomponents/BGSForcedLocRefType.cpp:79
-void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* arg)
+void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* apCopyFC)
 {
-    void** vt = *(void***)arg;
-    uint32_t r = ((uint32_t (*)(void*))vt[1])(arg);
+    void** vt = *(void***)apCopyFC;
+    uint32_t r = ((uint32_t (*)(void*))vt[1])(apCopyFC);
     if (r == 0x524c4643) {
-        *(void**)((char*)self + 8) = *(void**)((char*)arg + 8);
+        *(void**)((char*)self + 8) = *(void**)((char*)apCopyFC + 8);
     }
 }
 
@@ -107,8 +107,8 @@ bool TESForm_InitItemTT_BGSLocationRefType(FormReference<BGSLocationRefType>& ap
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" char TESForm_RTTI_Type_Descriptor[];
 extern "C" char BGSLocationRefType_RTTI_Type_Descriptor[];
-void* TESForm_DefaultFormIDResolver_BGSLocationRefType_operator_call(void* a, uint32_t* b) {
-    void* p = TESForm_GetFormByNumericID(*b);
+void* TESForm_DefaultFormIDResolver_BGSLocationRefType_operator_call(void* a, uint32_t* auiID) {
+    void* p = TESForm_GetFormByNumericID(*auiID);
     return __RTDynamicCast(p, 0, TESForm_RTTI_Type_Descriptor, BGSLocationRefType_RTTI_Type_Descriptor, 0);
 }
 

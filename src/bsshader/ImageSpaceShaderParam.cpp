@@ -342,7 +342,7 @@ public:
 template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {
 public:
-    NiTPrimitiveArray(uint16_t maxSize, uint16_t growBy) : NiTArray<T, NiTMallocInterface<T> >(maxSize, growBy) {}
+    NiTPrimitiveArray(uint16_t uiMaxSize, uint16_t uiGrowBy) : NiTArray<T, NiTMallocInterface<T> >(uiMaxSize, uiGrowBy) {}
     virtual ~NiTPrimitiveArray();
 };
 

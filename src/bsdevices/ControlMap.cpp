@@ -398,12 +398,12 @@ void ControlMap_PushInputContext(void* a, void* b);
 void ControlMap_PopInputContext(void* a, void* b);
 
 // src: reasoned; picks ControlMap_PushInputContext or ControlMap_PopInputContext by the flag. Name unknown.
-void ControlMap_SetInputContext(void* a, void* b, bool flag)
+void ControlMap_SetInputContext(void* a, void* aeContext, bool aPush)
 {
-    if (flag) {
-        ControlMap_PushInputContext(a, b);
+    if (aPush) {
+        ControlMap_PushInputContext(a, aeContext);
     } else {
-        ControlMap_PopInputContext(a, b);
+        ControlMap_PopInputContext(a, aeContext);
     }
 }
 
@@ -1129,14 +1129,14 @@ void ControlMap::SetMappings(INPUT_DEVICE aeDevice, unsigned char const* apDataA
 // @f4 0x141b2a170  bsdevices/ControlMap.cpp:884
 class NiObject {
 public:
-    bool ControlMap_MappingsNameEqualsFunc(const NiObject* other);
+    bool ControlMap_MappingsNameEqualsFunc(const NiObject* aString2);
 
     void* vtable;
 };
 
-bool NiObject::ControlMap_MappingsNameEqualsFunc(const NiObject* other)
+bool NiObject::ControlMap_MappingsNameEqualsFunc(const NiObject* aString2)
 {
-    return vtable == other->vtable;
+    return vtable == aString2->vtable;
 }
 
 // @f4 0x141b2a180  bsdevices/ControlMap.cpp:894
@@ -1156,9 +1156,9 @@ struct Record
     unsigned char unk0b;
     unsigned char unk0c;
 };
-bool ControlMap_MappingsIndexEqualsFunc(const Record* record, unsigned char expected)
+bool ControlMap_MappingsIndexEqualsFunc(const Record* aItem1, unsigned char abyIndex)
 {
-    return record->unk0c == expected;
+    return aItem1->unk0c == abyIndex;
 }
 
 // @f4 0x141b2a190  bsdevices/ControlMap.cpp:904
@@ -1538,17 +1538,17 @@ unsigned int FindFirstGreaterEqualSorted<ControlMap::UserEventMapping, UserEvent
 uint32_t ArrayPartitionRecursive_ControlMap(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_ControlMap(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_ControlMap(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_ControlMap(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_ControlMap(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_ControlMap(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_ControlMap(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_ControlMap(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_ControlMap(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_ControlMap(arArray, arFunctor, found + 1, last);
             }
         }
     }

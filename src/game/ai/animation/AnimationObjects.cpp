@@ -1017,11 +1017,11 @@ struct NodeControllerVisitor
     BSVisitControl operator()(NiAVObject* apObject) const;
 };
 
-BSVisitControl NodeControllerVisitor::operator()(NiAVObject* apObject) const
+BSVisitControl NodeControllerVisitor::operator()(NiAVObject* apObj) const
 {
-    if (apObject && apObject->IsKindOf(&BSValueNode_ms_RTTI) && apObject->GetController(&NiVisController_ms_RTTI)) {
+    if (apObj && apObj->IsKindOf(&BSValueNode_ms_RTTI) && apObj->GetController(&NiVisController_ms_RTTI)) {
         GraphVisitor kVisitor = GraphVisitor();
-        BSVisit::TraverseScenegraphAVObjects(apObject, &kVisitor);
+        BSVisit::TraverseScenegraphAVObjects(apObj, &kVisitor);
     }
     return BSVISIT_CONTINUE;
 }
@@ -1061,11 +1061,11 @@ __forceinline bool IsKindOf(const NiRTTI* rtti, const NiRTTI* target) {
 }
 
 // Applies the update to nodes that carry the extra data.
-uint32_t AnimationObjects_lambda_29f7c148_helper_func_cdecl(NiObject* object) {
-    if (object && IsKindOf(object->GetRTTI(), &BSValueNode_ms_RTTI)) {
-        if (NiObjectNET_GetController(object, NiVisController_ms_RTTI)) {
+uint32_t AnimationObjects_lambda_29f7c148_helper_func_cdecl(NiObject* apObj) {
+    if (apObj && IsKindOf(apObj->GetRTTI(), &BSValueNode_ms_RTTI)) {
+        if (NiObjectNET_GetController(apObj, NiVisController_ms_RTTI)) {
             UpdateFlags flags = {};
-            BSVisit_TraverseScenegraphAVObjects_lambda_9220d0f5(object, flags);
+            BSVisit_TraverseScenegraphAVObjects_lambda_9220d0f5(apObj, flags);
         }
     }
     return BSVisit::Continue;
@@ -1516,11 +1516,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESObjectANIO; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESObjectANIO(Reader* reader, TESObjectANIO** out)
+bool BGSLoadGameBuffer_LoadFormID_TESObjectANIO(Reader* reader, TESObjectANIO** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESObjectANIO*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESObjectANIO*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectANIO

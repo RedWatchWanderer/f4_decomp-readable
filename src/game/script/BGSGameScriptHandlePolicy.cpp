@@ -1000,9 +1000,9 @@ done:
 }   // namespace ns_GameScript_HandlePolicy_ConvertHandleToString
 
 // @f4 0x1412e3720  game/script/BGSGameScriptHandlePolicy.cpp:1324
-extern "C" uint64_t GameScript_HandlePolicy_GetHandleForFormID(uint32_t ecx)
+extern "C" uint64_t GameScript_HandlePolicy_GetHandleForFormID(uint32_t auiFormID)
 {
-    uint64_t result = static_cast<uint64_t>(ecx);
+    uint64_t result = static_cast<uint64_t>(auiFormID);
     uint64_t mask = 0xffff00000000;
 
     return result | mask;
@@ -1018,10 +1018,10 @@ uint64_t GameScript_HandlePolicy_GetHandleForAliasID(uint16_t ausAliasID, uint32
 }   // namespace ns_GameScript_HandlePolicy_GetHandleForAliasID
 
 // @f4 0x1412e3760  game/script/BGSGameScriptHandlePolicy.cpp:1343
-extern "C" uint64_t GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t cx, uint32_t edx)
+extern "C" uint64_t GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t ausUniqueID, uint32_t auiContainerFormID)
 {
-    uint64_t low = static_cast<uint64_t>(edx);
-    uint64_t uishiftedUniqueID = static_cast<uint64_t>(cx) << 32;
+    uint64_t low = static_cast<uint64_t>(auiContainerFormID);
+    uint64_t uishiftedUniqueID = static_cast<uint64_t>(ausUniqueID) << 32;
 
     uint64_t combined = uishiftedUniqueID | low;
     uint64_t mask = 0x1000000000000ULL;
@@ -1276,43 +1276,43 @@ static __forceinline bool writeWord(RecordStream* stream, uint16_t word)
     return true;
 }
 
-bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, RecordStream* stream, uint64_t packed)
+bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, RecordStream* arkStorage, uint64_t akObjHandle)
 {
-    uint16_t kind = (uint16_t)(packed >> 48);
+    uint16_t kind = (uint16_t)(akObjHandle >> 48);
     uint16_t sub = 0;
     uint32_t uiprimaryID = 0;
     bool bprimaryIDIsForm = true;
 
     if (kind == 0)
     {
-        sub = (uint16_t)(packed >> 32);
-        uiprimaryID = (uint32_t)packed;
+        sub = (uint16_t)(akObjHandle >> 32);
+        uiprimaryID = (uint32_t)akObjHandle;
     }
     else if (kind == 1)
     {
-        sub = (uint16_t)(packed >> 32);
-        uiprimaryID = (uint32_t)packed;
+        sub = (uint16_t)(akObjHandle >> 32);
+        uiprimaryID = (uint32_t)akObjHandle;
     }
     else if (kind == 2)
     {
-        sub = (uint16_t)(packed >> 32);
-        uiprimaryID = (uint32_t)packed;
+        sub = (uint16_t)(akObjHandle >> 32);
+        uiprimaryID = (uint32_t)akObjHandle;
     }
     else if (kind == 3)
     {
         bprimaryIDIsForm = false;
-        uiprimaryID = (uint32_t)packed;
+        uiprimaryID = (uint32_t)akObjHandle;
     }
 
-    bool bretVal = writeWord(stream, kind) && writeWord(stream, sub);
+    bool bretVal = writeWord(arkStorage, kind) && writeWord(arkStorage, sub);
 
     if (bprimaryIDIsForm)
     {
-        if (bretVal && handler->unk28(stream, uiprimaryID))
+        if (bretVal && handler->unk28(arkStorage, uiprimaryID))
             return true;
         return false;
     }
-    if (bretVal && BSStorage_Write_unsigned_int(stream, uiprimaryID) == 0)
+    if (bretVal && BSStorage_Write_unsigned_int(arkStorage, uiprimaryID) == 0)
         return true;
     return false;
 }
@@ -1646,23 +1646,23 @@ uint16_t ReadHighWordOfQword(uint64_t ahHandle) {
 
 // @f4 0x1412e49c0  game/script/BGSGameScriptHandlePolicy.cpp:97
 // src: reasoned - checks whether the upper sixteen bits are zero.
-bool HasZeroUpperWord(unsigned __int64 value)
+bool HasZeroUpperWord(unsigned __int64 ahHandle)
 {
-    return static_cast<unsigned int>(value >> 48) == 0;
+    return static_cast<unsigned int>(ahHandle >> 48) == 0;
 }
 
 // @f4 0x1412e49d0  game/script/BGSGameScriptHandlePolicy.cpp:105
 // A 64-bit value whose top 16 bits carry a kind tag: whether the tag is 1.
-bool GameScript_HandleIsInventoryID(unsigned __int64 a_value)
+bool GameScript_HandleIsInventoryID(unsigned __int64 ahHandle)
 {
-	return (unsigned int)(a_value >> 48) == 1;
+	return (unsigned int)(ahHandle >> 48) == 1;
 }
 
 // @f4 0x1412e49f0  game/script/BGSGameScriptHandlePolicy.cpp:113
 // A 64-bit value whose top 16 bits carry a kind tag: whether the tag is 2.
-bool GameScript_HandleIsActiveEffectID(unsigned __int64 a_value)
+bool GameScript_HandleIsActiveEffectID(unsigned __int64 ahHandle)
 {
-	return (unsigned int)(a_value >> 48) == 2;
+	return (unsigned int)(ahHandle >> 48) == 2;
 }
 
 // @f4 0x1412e4a10  game/script/BGSGameScriptHandlePolicy.cpp:121
@@ -1688,9 +1688,9 @@ uint16_t GameScript_GetAliasID(uint64_t ahHandle)
 
 // @f4 0x1412e4a60  game/script/BGSGameScriptHandlePolicy.cpp:143
 // Reasoned: the low 32 bits of a 64-bit handle when its top 16 bits are clear, else 0.
-uint32_t GameScript_GetFormID(uint64_t handle)
+uint32_t GameScript_GetFormID(uint64_t ahHandle)
 {
-    return (uint32_t)(handle >> 48) == 0 ? (uint32_t)handle : 0;
+    return (uint32_t)(ahHandle >> 48) == 0 ? (uint32_t)ahHandle : 0;
 }
 
 // @f4 0x1412e4a80  game/script/BGSGameScriptHandlePolicy.cpp:154
@@ -1707,9 +1707,9 @@ uint16_t GameScript_GetUniqueInventoryID(uint64_t ahHandle)
 
 // @f4 0x1412e4aa0  game/script/BGSGameScriptHandlePolicy.cpp:168
 // Reasoned: the low 32 bits of a 64-bit handle whose top 16 bits are 1, else 0.
-uint32_t GameScript_GetContainerID(uint64_t handle)
+uint32_t GameScript_GetContainerID(uint64_t ahHandle)
 {
-    return (uint32_t)(handle >> 48) == 1 ? (uint32_t)handle : 0;
+    return (uint32_t)(ahHandle >> 48) == 1 ? (uint32_t)ahHandle : 0;
 }
 
 // @f4 0x1412e4ac0  game/script/BGSGameScriptHandlePolicy.cpp:179
@@ -1726,9 +1726,9 @@ uint16_t GameScript_GetActiveEffectID(uint64_t ahHandle)
 
 // @f4 0x1412e4ae0  game/script/BGSGameScriptHandlePolicy.cpp:193
 // Reasoned: the low 32 bits of a 64-bit handle whose top 16 bits are 2, else 0.
-uint32_t GameScript_GetEffectTargetID(uint64_t handle)
+uint32_t GameScript_GetEffectTargetID(uint64_t ahHandle)
 {
-    return (uint32_t)(handle >> 48) == 2 ? (uint32_t)handle : 0;
+    return (uint32_t)(ahHandle >> 48) == 2 ? (uint32_t)ahHandle : 0;
 }
 
 // @f4 0x1412e4b00  game/script/BGSGameScriptHandlePolicy.cpp:204
@@ -2688,15 +2688,15 @@ public:
     virtual void Unk_06();
     virtual NestedHandler* GetHandler();
 
-    void MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor(void* a_argument);
+    void MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor(void* arFunc);
 };
 
-void HandlerOwner::MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor(void* a_argument)
+void HandlerOwner::MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor(void* arFunc)
 {
     NestedHandler* plist = GetHandler();
     if (plist) {
         ++plist->depth;
-        plist->BSTArray_ForEach_FindActiveEffectFunctor(a_argument);
+        plist->BSTArray_ForEach_FindActiveEffectFunctor(arFunc);
         --plist->depth;
     }
 }

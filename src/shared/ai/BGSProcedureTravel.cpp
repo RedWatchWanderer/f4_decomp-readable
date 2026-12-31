@@ -796,9 +796,9 @@ struct Self {
 // The two adjacent bools merge into the game's word store at +0x28, and their
 // byte width is what keeps the two qword zero/one stores as immediates instead
 // of a shared zero register.
-void BGSProcedureTravelExecState_Init(Self* self, SourceObject* pSource)
+void BGSProcedureTravelExecState_Init(Self* self, SourceObject* apDestination)
 {
-    void* pResult = pSource->m_pVTable->slot1(pSource);
+    void* pResult = apDestination->m_pVTable->slot1(apDestination);
 
     self->m_uField10 = 0;
     self->m_uField20 = 1;
@@ -1348,14 +1348,14 @@ struct Owner {
     char unknown000[0x8];
     Part* part;
 
-    void BGSProcedureTravelExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureTravelExecState_InitLoadGame(Arg* apLoadGameBuffer);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureTravelExecState_InitLoadGame(Arg* arg)
+void Owner::BGSProcedureTravelExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(apLoadGameBuffer);
 }
 
 // @f4 0x140704780  shared/ai/BGSProcedureTravel.cpp:668
@@ -2361,9 +2361,9 @@ void* BGSProcedureTravelExecState_scalar_deleting_dtor(BGSProcedureTravelExecSta
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -2528,8 +2528,8 @@ struct UnkObject {
     uint8_t unk1d;
 };
 
-void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(UnkObject* self, char value) {
-    self->unk1d = value;
+void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(UnkObject* self, char abRandomize) {
+    self->unk1d = abRandomize;
 }
 
 // @f4 0x1407056f0  shared/pathfinding/searches/PathingRequestFly.h:141

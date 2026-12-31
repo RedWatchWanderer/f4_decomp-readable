@@ -328,7 +328,7 @@ public:
 
 // Evaluates a degree 3 B-spline of `dimension` floats at time t into out.
 // handle is the offset of this curve's control points in the shared float array.
-void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int dimension,
+void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int uiDimension,
                    NiBSplineBasisData* pkBasisData, unsigned int kControlPointHandle)
 {
     int iMin = 0;
@@ -336,15 +336,15 @@ void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int dime
     CubicSplineBasis* kBasis = NiBSplineBasisData_GetDegree3Basis(pkBasisData);
     kBasis->ComputeBasisWeights(fTime, iMin, iMax);
 
-    const float* pfSource = controlPoints + kControlPointHandle + iMin * dimension;
+    const float* pfSource = controlPoints + kControlPointHandle + iMin * uiDimension;
     float fBasisValue = kBasis->values[0];
-    for (unsigned int i = 0; i < dimension; ++i)
+    for (unsigned int i = 0; i < uiDimension; ++i)
         afPos[i] = fBasisValue * *pfSource++;
 
     for (int k = iMin + 1, j = 1; k <= iMax; ++k, ++j)
     {
         fBasisValue = kBasis->values[j];
-        for (unsigned int i = 0; i < dimension; ++i)
+        for (unsigned int i = 0; i < uiDimension; ++i)
             afPos[i] += fBasisValue * *pfSource++;
     }
 }
@@ -672,9 +672,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<short>(NiStream& stream, short* values, uint32_t count)
+void NiStreamLoadBinary<short>(NiStream& kStream, short* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_short_uint
 
@@ -728,9 +728,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<short>(NiStream& stream, short* values, uint32_t count)
+void NiStreamSaveBinary<short>(NiStream& arStream, short* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_short_uint
 

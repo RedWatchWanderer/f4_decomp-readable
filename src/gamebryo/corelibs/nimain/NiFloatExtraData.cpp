@@ -33,10 +33,10 @@ struct SourceObject {
     uint32_t unk_field_28;
 };
 
-void NiFloatExtraData_CopyMembers(TargetObject* self, SourceObject* source) {
+void NiFloatExtraData_CopyMembers(TargetObject* self, SourceObject* pDest) {
     NiExtraData_CopyMembers(self);
     uint32_t val = self->unk_field_24;
-    source->unk_field_24 = val;
+    pDest->unk_field_24 = val;
 }
 
 // @f4 0x141bd1380  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:42
@@ -160,15 +160,15 @@ public:
 class NiFloatExtraData : public NiExtraData
 {
 public:
-    void SaveBinary(NiStream& stream);
+    void SaveBinary(NiStream& kStream);
 
     float floatData;
 };
 
-void NiFloatExtraData::SaveBinary(NiStream& stream)
+void NiFloatExtraData::SaveBinary(NiStream& kStream)
 {
-    NiExtraData::SaveBinary(stream);
-    stream.ostr->Write(&floatData, sizeof(floatData));
+    NiExtraData::SaveBinary(kStream);
+    kStream.ostr->Write(&floatData, sizeof(floatData));
 }
 
 // @f4 0x141bd1520  gamebryo/corelibs/nimain/NiFloatExtraData.inl:18

@@ -3506,19 +3506,19 @@ typedef Queries::IfProcessChildren<Wrapper, hknpStaticCompoundShapeTree> Childre
 
 // src: PC_PDB_2019 0x141548f40
 template<> template<> template<>
-int Children::Default::call<NodeContext>(Wrapper& q, const NodeContext* c)
+int Children::Default::call<NodeContext>(Wrapper& q, const NodeContext* children)
 {
     hkBool32 left;
-    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(c[0].m_index))) {
+    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(children[0].m_index))) {
         hkSimdFloat32 fraction = q.m_query.m_collector->m_earlyOutThreshold;
-        left = hkcdIntersectRayAabb(q.m_ray, c[0].m_aabb, &fraction);
+        left = hkcdIntersectRayAabb(q.m_ray, children[0].m_aabb, &fraction);
     } else {
         left = 0;
     }
     hkBool32 right;
-    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(c[1].m_index))) {
+    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(children[1].m_index))) {
         hkSimdFloat32 fraction = q.m_query.m_collector->m_earlyOutThreshold;
-        right = hkcdIntersectRayAabb(q.m_ray, c[1].m_aabb, &fraction);
+        right = hkcdIntersectRayAabb(q.m_ray, children[1].m_aabb, &fraction);
     } else {
         right = 0;
     }
@@ -3729,9 +3729,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<AabbCastWrapperFiltered, hknpStaticCompoundShapeTree>::Member::call<hknpStaticCompoundShapeTree::NodeContext>(
-    AabbCastWrapperFiltered& q, const hknpStaticCompoundShapeTree::NodeContext* c)
+    AabbCastWrapperFiltered& q, const hknpStaticCompoundShapeTree::NodeContext* children)
 {
-    return q.processChildren<hknpStaticCompoundShapeTree>(c);
+    return q.processChildren<hknpStaticCompoundShapeTree>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCast_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -4766,9 +4766,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperFiltered, hknpStaticCompoundShapeTree>::Member::call<hknpStaticCompoundShapeTree::NodeContext>(
-    RayCastWrapperFiltered& q, const hknpStaticCompoundShapeTree::NodeContext* c)
+    RayCastWrapperFiltered& q, const hknpStaticCompoundShapeTree::NodeContext* children)
 {
-    return q.processChildren<hknpStaticCompoundShapeTree>(c);
+    return q.processChildren<hknpStaticCompoundShapeTree>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_RayCast_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -6324,10 +6324,10 @@ typedef hkcdDynamicQueries64::AabbCastWrapperExternal<hknpCompoundShapeInternals
 template <>
 template <>
 template <>
-int AabbCastWrapperFiltered::processChildren<hknpStaticCompoundShapeTree, hknpStaticCompoundShapeTree::NodeContext>(const hknpStaticCompoundShapeTree::NodeContext* children) const
+int AabbCastWrapperFiltered::processChildren<hknpStaticCompoundShapeTree, hknpStaticCompoundShapeTree::NodeContext>(const hknpStaticCompoundShapeTree::NodeContext* nodes) const
 {
-    const hknpStaticCompoundShapeTree::NodeContext& c0 = children[0];
-    const hknpStaticCompoundShapeTree::NodeContext& c1 = children[1];
+    const hknpStaticCompoundShapeTree::NodeContext& c0 = nodes[0];
+    const hknpStaticCompoundShapeTree::NodeContext& c1 = nodes[1];
     hkAabb aabbs[2];
     aabbs[0].m_min.setSub(c0.m_aabb.m_min, m_halfExtent);
     aabbs[0].m_max.setAdd(c0.m_aabb.m_max, m_halfExtent);
@@ -6506,13 +6506,13 @@ typedef hkcdDynamicQueries64::AabbCastWrapperExternal<hknpCompoundShapeInternals
 template <>
 template <>
 template <>
-int AabbCastWrapperUnscaled::processChildren<hknpStaticCompoundShapeTree, hknpStaticCompoundShapeTree::NodeContext>(const hknpStaticCompoundShapeTree::NodeContext* children) const
+int AabbCastWrapperUnscaled::processChildren<hknpStaticCompoundShapeTree, hknpStaticCompoundShapeTree::NodeContext>(const hknpStaticCompoundShapeTree::NodeContext* nodes) const
 {
     hkAabb aabbs[2];
-    aabbs[0].m_min.setSub(children[0].m_aabb.m_min, m_halfExtent);
-    aabbs[0].m_max.setAdd(children[0].m_aabb.m_max, m_halfExtent);
-    aabbs[1].m_min.setSub(children[1].m_aabb.m_min, m_halfExtent);
-    aabbs[1].m_max.setAdd(children[1].m_aabb.m_max, m_halfExtent);
+    aabbs[0].m_min.setSub(nodes[0].m_aabb.m_min, m_halfExtent);
+    aabbs[0].m_max.setAdd(nodes[0].m_aabb.m_max, m_halfExtent);
+    aabbs[1].m_min.setSub(nodes[1].m_aabb.m_min, m_halfExtent);
+    aabbs[1].m_max.setAdd(nodes[1].m_aabb.m_max, m_halfExtent);
 
     hkSimdReal entry0, entry1;
     const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
@@ -7034,9 +7034,9 @@ typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext NodeC
 template <>
 template <>
 template <>
-int RayCastWrapperExt::processChildren<hknpStaticCompoundShapeTree, NodeContext6>(const NodeContext6* children) const
+int RayCastWrapperExt::processChildren<hknpStaticCompoundShapeTree, NodeContext6>(const NodeContext6* nodes) const
 {
-    return hkcdRayCastProcessChildrenStandIn(*this, children);
+    return hkcdRayCastProcessChildrenStandIn(*this, nodes);
 }
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpCompoundShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19044,9 +19044,9 @@ template <> template <> template <>
 void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ClosestPointsToConvexQuery<1>::processLeaf<StaticNodeContext>(
     const StaticNodeContext& leaf,
     const hkAabb& /*aabb*/,
-    hkSimdFloat32& maxDistanceSquaredOut)
+    hkSimdFloat32& maxDistanceSquared)
 {
-    processClosestLeaf<true>(this, leaf, maxDistanceSquaredOut);
+    processClosestLeaf<true>(this, leaf, maxDistanceSquared);
 }
 }   // namespace ns_hknpCompoundShapeInternals_ClosestPointsToConvexQuery_processLeaf_hknpStaticCompoundShapeInternals_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19639,9 +19639,9 @@ template <> template <> template <>
 void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ClosestPointsToConvexQuery<0>::processLeaf<StaticNodeContext>(
     const StaticNodeContext& leaf,
     const hkAabb& /*aabb*/,
-    hkSimdFloat32& maxDistanceSquaredOut)
+    hkSimdFloat32& maxDistanceSquared)
 {
-    processClosestLeaf<false>(this, leaf, maxDistanceSquaredOut);
+    processClosestLeaf<false>(this, leaf, maxDistanceSquared);
 }
 }   // namespace ns_hknpCompoundShapeInternals_ClosestPointsToConvexQuery_processLeaf_hknpStaticCompoundShapeInternals_0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -24888,10 +24888,10 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<1> > >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot >&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<1> >& visitor,
-    const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<1> >& query,
+    const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context)
 {
-    processShapeCastLeaf<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<1>, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext, 1>(visitor.m_query, leaf);
+    processShapeCastLeaf<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<1>, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext, 1>(query.m_query, context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -25485,10 +25485,10 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<0> > >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot >&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<0> >& visitor,
-    const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<0> >& query,
+    const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& context)
 {
-    processShapeCastLeaf<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<0>, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext, 0>(visitor.m_query, leaf);
+    processShapeCastLeaf<hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ShapeCast<0>, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext, 0>(query.m_query, context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -30767,10 +30767,10 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<StaticClosest1> >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<StaticClosest1>& wrapper,
-    const StaticNodeContext& leaf)
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<StaticClosest1>& query,
+    const StaticNodeContext& context)
 {
-    processClosestLeaf<true>(wrapper.m_query, leaf, wrapper.m_maxDistSq);
+    processClosestLeaf<true>(query.m_query, context, query.m_maxDistSq);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape_11
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -31366,10 +31366,10 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<StaticClosest0> >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<StaticClosest0>& wrapper,
-    const StaticNodeContext& leaf)
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<StaticClosest0>& query,
+    const StaticNodeContext& context)
 {
-    processClosestLeaf<false>(wrapper.m_query, leaf, wrapper.m_maxDistSq);
+    processClosestLeaf<false>(query.m_query, context, query.m_maxDistSq);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape_12
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -31975,12 +31975,12 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<StaticRayCast1> >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<StaticRayCast1>& wrapper,
-    const StaticNodeContext& leaf) {
-    StaticRayCast1* rc = wrapper.m_query;
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<StaticRayCast1>& query,
+    const StaticNodeContext& context) {
+    StaticRayCast1* rc = query.m_query;
     hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
     timerMark(ms, "TtprocessLeaf");
-    processRayCastLeaf<true>(rc, leaf);
+    processRayCastLeaf<true>(rc, context);
     rc->m_collector->hasHit();
     timerMark(ms, str_Et);
 }
@@ -32563,15 +32563,15 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<StaticRayCast1> >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<StaticRayCast1>& wrapper,
-    const StaticNodeContext& leaf) {
-    if (wrapper.m_keepGoing) {
-        StaticRayCast1* rc = wrapper.m_query;
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<StaticRayCast1>& query,
+    const StaticNodeContext& context) {
+    if (query.m_keepGoing) {
+        StaticRayCast1* rc = query.m_query;
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
-        const bool keepGoing = processRayCastLeafKeepGoing<true>(rc, leaf);
+        const bool keepGoing = processRayCastLeafKeepGoing<true>(rc, context);
         timerMark(ms, str_Et);
-        wrapper.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
+        query.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape_15
@@ -33153,15 +33153,15 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<StaticRayCast0> >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<StaticRayCast0>& wrapper,
-    const StaticNodeContext& leaf) {
-    if (wrapper.m_keepGoing) {
-        StaticRayCast0* rc = wrapper.m_query;
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<StaticRayCast0>& query,
+    const StaticNodeContext& context) {
+    if (query.m_keepGoing) {
+        StaticRayCast0* rc = query.m_query;
         hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
         timerMark(ms, "TtprocessLeaf");
-        const bool keepGoing = processRayCastLeafKeepGoing<false>(rc, leaf);
+        const bool keepGoing = processRayCastLeafKeepGoing<false>(rc, context);
         timerMark(ms, str_Et);
-        wrapper.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
+        query.m_keepGoing = selectKeepGoing(keepGoing, hkFalse32);
     }
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape_16
@@ -35741,18 +35741,18 @@ __declspec(align(16)) struct Input
     __m128 high;   // +0x10
 };
 
-uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpStaticCompoundShape_3(Bounds *self, Input *in)
+uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpStaticCompoundShape_3(Bounds *self, Input *node)
 {
     __m128 maskHigh;
     auto t1 = self->loA;
-    maskHigh = _mm_cmple_ps((t1), (in->high));
+    maskHigh = _mm_cmple_ps((t1), (node->high));
     __m128 maskLow;
-    auto t2 = in->low;
+    auto t2 = node->low;
     maskLow = _mm_cmple_ps((t2), self->hiA);
 
     __m128 upper = _mm_or_ps(_mm_and_ps(self->loB, maskHigh),
-                             _mm_andnot_ps(maskHigh, _mm_max_ps(self->loB, in->high)));
-    __m128 lower = _mm_or_ps(_mm_andnot_ps(maskLow, _mm_min_ps(self->hiB, in->low)), _mm_and_ps(self->hiB, maskLow));
+                             _mm_andnot_ps(maskHigh, _mm_max_ps(self->loB, node->high)));
+    __m128 lower = _mm_or_ps(_mm_andnot_ps(maskLow, _mm_min_ps(self->hiB, node->low)), _mm_and_ps(self->hiB, maskLow));
 
     self->loB = upper;
     self->hiB = lower;
@@ -51746,11 +51746,11 @@ struct MemoryInterface {
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
- void hkArrayBase_clearAndDeallocate_Slot(MemoryInterface& memory);
+ void hkArrayBase_clearAndDeallocate_Slot(MemoryInterface& alloc);
 };
-void Buffer::hkArrayBase_clearAndDeallocate_Slot(MemoryInterface& memory) {
+void Buffer::hkArrayBase_clearAndDeallocate_Slot(MemoryInterface& alloc) {
  used=0;
- if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
+ if((capacityFlags&0x80000000)==0) alloc.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
 }
 
@@ -54035,11 +54035,11 @@ struct Owner {
 };
 
 // src: reasoned; item i of the owned list, or null without a list. Name unknown.
-void* hknpCompoundShapeInternals_Accessor_1_getInstanceMask(const Owner* owner, int i)
+void* hknpCompoundShapeInternals_Accessor_1_getInstanceMask(const Owner* owner, int index)
 {
     List* list = owner->list;
     if (list) {
-        return list->items[i];
+        return list->items[index];
     }
     return 0;
 }
@@ -55066,7 +55066,7 @@ struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_
 // Reasoned: fills the output with the two vectors (0x10, 0x20) and the owner (0x00).
 struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Object
 {
-    void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* out) const;
+    void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* context) const;
 
     void*   owner;  // 0x00
     uint8_t unk08[8];
@@ -55074,13 +55074,13 @@ struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_
     __m128  second; // 0x20
 };
 
-void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Object::hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* out) const
+void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Object::hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_initializeRootContext_Out* context) const
 {
-    out->first = first;
-    out->second = second;
+    context->first = first;
+    context->second = second;
     void* o = owner;
-    out->count = 0;
-    out->owner = o;
+    context->count = 0;
+    context->owner = o;
 }
 
 // @f4 0x141573560  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1629
@@ -55106,14 +55106,14 @@ int hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_internalIndex(const T
 // @f4 0x141573a30  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:320
 // src: PC_PDB_2019 0x141573a30
 
-unsigned int hknpCompoundShapeInternalsKeyMask_isInstanceEnabled(void const* pThis, int aInstanceId)
+unsigned int hknpCompoundShapeInternalsKeyMask_isInstanceEnabled(void const* pThis, int id)
 {
     char const* pBytes = (char const*)pThis;
     void* pShape = *(void**)(pBytes + 8);
     unsigned int const* pMask = *(unsigned int const**)(pBytes + 0x20);
     char* pData = *(char**)((char*)pShape + 0x60);
 
-    __int64 const iOffset = (__int64)(short)aInstanceId * 0x80;
+    __int64 const iOffset = (__int64)(short)id * 0x80;
     int node = *(int*)(pData + iOffset + 0x3c);
     node &= 0xC0FFFFFF;
 
@@ -56838,12 +56838,12 @@ void Object::hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpSta
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpStaticCompoundShapeInternals
 
 // @f4 0x141577b30  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:325
-void hkcdStaticTree_Filtering_1_set(uint32_t* bits, int index, uint32_t value)
+void hkcdStaticTree_Filtering_1_set(uint32_t* clusters, int node, uint32_t value)
 {
-    int c_index = index / 32;
-    int b_index = index % 32;
+    int c_index = node / 32;
+    int b_index = node % 32;
     uint32_t mask = 1u << b_index;
-    bits[c_index] = (bits[c_index] & ~mask) | (value << b_index);
+    clusters[c_index] = (clusters[c_index] & ~mask) | (value << b_index);
 }
 
 // @f4 0x141577b70  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:36
@@ -56872,13 +56872,13 @@ void SetIndexedSlot(unsigned __int64* values, int index, unsigned __int64 value)
 // Reasoned: interleaves the low bytes of two 128-bit values.
 struct hkIntVector_setCombineHead8To16_Vector
 {
-    void hkIntVector_setCombineHead8To16(const hkIntVector_setCombineHead8To16_Vector& a, const hkIntVector_setCombineHead8To16_Vector& b);
+    void hkIntVector_setCombineHead8To16(const hkIntVector_setCombineHead8To16_Vector& highShorts, const hkIntVector_setCombineHead8To16_Vector& lowShorts);
     __m128i value;
 };
 
-void hkIntVector_setCombineHead8To16_Vector::hkIntVector_setCombineHead8To16(const hkIntVector_setCombineHead8To16_Vector& a, const hkIntVector_setCombineHead8To16_Vector& b)
+void hkIntVector_setCombineHead8To16_Vector::hkIntVector_setCombineHead8To16(const hkIntVector_setCombineHead8To16_Vector& highShorts, const hkIntVector_setCombineHead8To16_Vector& lowShorts)
 {
-    value = _mm_unpacklo_epi8(b.value, a.value);
+    value = _mm_unpacklo_epi8(lowShorts.value, highShorts.value);
 }
 
 // @f4 0x141577bb0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:274
@@ -56899,13 +56899,13 @@ struct ArrayOwner {
 
 // Copies a source descriptor into a destination and points the destination at
 // the corresponding run of six-byte elements in the owner's storage.
-void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_setContextFromSlot(ArrayOwner* owner, const ArrayView* src, ArrayView* dst)
+void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_setContextFromSlot(ArrayOwner* owner, const ArrayView* slot, ArrayView* context)
 {
-    dst->count = src->count;
-    int64_t offset = src->count;
-    dst->elements = owner->storage + offset * 6;
-    dst->header0 = src->header0;
-    dst->header1 = src->header1;
+    context->count = slot->count;
+    int64_t offset = slot->count;
+    context->elements = owner->storage + offset * 6;
+    context->header0 = slot->header0;
+    context->header1 = slot->header1;
 }
 
 // @f4 0x141577be0  Havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h:264

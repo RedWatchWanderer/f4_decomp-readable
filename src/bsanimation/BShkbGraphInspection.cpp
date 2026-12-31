@@ -470,12 +470,12 @@ QueryContext* hkbContext_ctor_hkbCharacter(QueryContext* context, WorldObject* o
 void hkbContext_dtor(QueryContext* context);
 bool BShkbUtils_GraphInspectionFromNode(const Query* query, QueryResult* result, QueryContext* context, CollisionWorld* world);
 
-bool BShkbUtils_GraphInspection(const Query* query, WorldObject* object, QueryResult* result)
+bool BShkbUtils_GraphInspection(const Query* arConfig, WorldObject* arCharacter, QueryResult* arInspect)
 {
     QueryContext context;
-    hkbContext_ctor_hkbCharacter(&context, object, 0, 0);
-    CollisionWorld* pgraph = object->world;
-    const bool hit = pgraph && BShkbUtils_GraphInspectionFromNode(query, result, &context, pgraph);
+    hkbContext_ctor_hkbCharacter(&context, arCharacter, 0, 0);
+    CollisionWorld* pgraph = arCharacter->world;
+    const bool hit = pgraph && BShkbUtils_GraphInspectionFromNode(arConfig, arInspect, &context, pgraph);
     hkbContext_dtor(&context);
     return hit;
 }
@@ -952,11 +952,11 @@ uint32_t hkbUtils_convertInternalIdToInternalId(VirtualObject *first, VirtualObj
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_int_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+int32_t* hkArray_int_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 4);
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 4);
         return res;
     }
     *res = 0;

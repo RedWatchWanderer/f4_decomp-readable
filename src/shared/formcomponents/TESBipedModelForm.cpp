@@ -379,9 +379,9 @@ extern "C" int BSFixedString_QLength(void* self);
 extern "C" void* TESBipedModelForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 
-extern "C" void* TESBipedModelForm_GetWorldModel(void* self, void* apRef)
+extern "C" void* TESBipedModelForm_GetWorldModel(void* apObj, void* apRef)
 {
-    void* pbipedModel = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &TESBipedModelForm_RTTI_Type_Descriptor, 0);
+    void* pbipedModel = RTDynamicCast(apObj, nullptr, &TESForm_RTTI_Type_Descriptor, &TESBipedModelForm_RTTI_Type_Descriptor, 0);
     if (pbipedModel == nullptr) {
         return nullptr;
     }
@@ -521,10 +521,10 @@ inline const void *PreferredTextSlot(const void *object, int32_t index) {
 }
 // src: reasoned — selects the preferred text slot with a fallback for an empty
 // alternate.
-const char *GetPreferredSlotText(const void *object, int32_t index) {
-  if (!BSFixedString_QLength(PreferredTextSlot(object, index)) && index == 1)
-    index = 0;
-  return BSFixedString_QString(PreferredTextSlot(object, index));
+const char *GetPreferredSlotText(const void *object, int32_t aeSex) {
+  if (!BSFixedString_QLength(PreferredTextSlot(object, aeSex)) && aeSex == 1)
+    aeSex = 0;
+  return BSFixedString_QString(PreferredTextSlot(object, aeSex));
 }
 
 // @f4 0x14014dc90  shared/formcomponents/TESBipedModelForm.cpp:329

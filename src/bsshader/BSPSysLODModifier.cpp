@@ -289,24 +289,24 @@ struct NiParticleSystem_SetLODEmitScale_Value
 // Reasoned: sets the value at 0x188, keeping the old one at 0x18c.
 struct NiParticleSystem_SetLODEmitScale_Object
 {
-    void NiParticleSystem_SetLODEmitScale(float value);
+    void NiParticleSystem_SetLODEmitScale(float afScale);
 
     uint8_t unk000[0x188];
     NiParticleSystem_SetLODEmitScale_Value current;  // 0x188
     NiParticleSystem_SetLODEmitScale_Value previous; // 0x18c
 };
 
-void NiParticleSystem_SetLODEmitScale_Object::NiParticleSystem_SetLODEmitScale(float value)
+void NiParticleSystem_SetLODEmitScale_Object::NiParticleSystem_SetLODEmitScale(float afScale)
 {
     NiParticleSystem_SetLODEmitScale_Value old = current;
-    current.value = value;
+    current.value = afScale;
     previous = old;
 }
 
 // @f4 0x1428c8140  gamebryo/corelibs/niparticle/NiParticleSystem.h:106
-void NiParticleSystem_SetLODSizeScale(void* self, float value)
+void NiParticleSystem_SetLODSizeScale(void* self, float afScale)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = afScale;
 }
 
 // @f4 0x142b4fc60  bsshader/BSPSysLODModifier.cpp:23

@@ -1058,7 +1058,7 @@ bool BGSTerminal_IsTerminalRefInUse(Object* apRef)
 // @f4 0x140308600  shared/tesforms/objects/BGSTerminal.cpp:588
 extern "C" void TESObjectACTI_SaveGame(void* self, void* buffer);
 // src: PC_PDB_2019 0x140308600
-void BGSTerminal_SaveGame(void* self, void* buffer) { TESObjectACTI_SaveGame(self, buffer); }
+void BGSTerminal_SaveGame(void* self, void* apSaveGameBuffer) { TESObjectACTI_SaveGame(self, apSaveGameBuffer); }
 
 // @f4 0x140308610  shared/tesforms/objects/BGSTerminal.cpp:595
 void TESObjectACTI_LoadGame();
@@ -2509,15 +2509,15 @@ void* BGSTerminal_MenuItem_GetSubMenu_Object::BGSTerminal_MenuItem_GetSubMenu() 
 // Reasoned: tests one bit of the flag byte at 0x22.
 struct BGSTerminal_MenuItem_IsFlagSet_Object
 {
-    bool BGSTerminal_MenuItem_IsFlagSet(uint32_t bit) const;
+    bool BGSTerminal_MenuItem_IsFlagSet(uint32_t aeFlag) const;
 
     uint8_t unk00[0x22];
     uint8_t flags; // 0x22
 };
 
-bool BGSTerminal_MenuItem_IsFlagSet_Object::BGSTerminal_MenuItem_IsFlagSet(uint32_t bit) const
+bool BGSTerminal_MenuItem_IsFlagSet_Object::BGSTerminal_MenuItem_IsFlagSet(uint32_t aeFlag) const
 {
-    return (flags & (1 << bit)) ? true : false;
+    return (flags & (1 << aeFlag)) ? true : false;
 }
 
 // @f4 0x140309900  shared/extradata/ExtraDataObjects.h:362

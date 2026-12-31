@@ -788,14 +788,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRagdollInterface_operator_delete(GameObject* object, uint64_t index)
+void hkbRagdollInterface_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141735810
@@ -974,13 +974,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTScatterTableHeapAllocator_Deallocate_short(void* apArg1, void* apArg2)
+void BSTScatterTableHeapAllocator_Deallocate_short(void* apArg1, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
 }
 
 // @f4 0x141735ad0  bscore/BSTScatterTable.h:236
@@ -1043,9 +1043,9 @@ struct SlotIter
     const Slot* e;
 };
 
-const Slot* BSTScatterTableKernel_GetOccupied_short(const Slot* a, const Slot* e)
+const Slot* BSTScatterTableKernel_GetOccupied_short(const Slot* apStart, const Slot* apEnd)
 {
-    SlotIter i = { a, e };
+    SlotIter i = { apStart, apEnd };
     while (true) { bool c = i.p < i.e && i.p->pValue == 0; if (!c) break; i.p++; }
     return i.p;
 }

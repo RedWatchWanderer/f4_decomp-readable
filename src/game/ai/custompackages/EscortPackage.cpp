@@ -319,9 +319,9 @@ struct Object
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
-void EscortActorPackageData_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void EscortActorPackageData_SaveGame(Object* apThis, unsigned __int64 apSaveGameBuffer)
 {
-	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->u10, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apThis->u10, 0);
 }
 
 // @f4 0x140f535a0  game/ai/custompackages/EscortPackage.cpp:146

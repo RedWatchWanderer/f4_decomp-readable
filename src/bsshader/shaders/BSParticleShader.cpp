@@ -355,9 +355,9 @@ const char* BSParticleShaderTechniques_GetString(uint32_t kind);
 void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);
 
 // Writes "Particle<name>" for the kind into the buffer.
-void BSParticleShader_GetTechniqueName(void* self, uint32_t kind, char* buffer, uint32_t size)
+void BSParticleShader_GetTechniqueName(void* self, uint32_t auiTechniqueID, char* apBuffer, uint32_t auiBufferSize)
 {
-    BSsprintf_char_uint64(buffer, size, "Particle%s", BSParticleShaderTechniques_GetString(kind));
+    BSsprintf_char_uint64(apBuffer, auiBufferSize, "Particle%s", BSParticleShaderTechniques_GetString(auiTechniqueID));
 }
 
 // @f4 0x1428bfd90  bsshader/shaders/BSParticleShader.cpp:378

@@ -749,9 +749,9 @@ void HorseCameraState::ProcessWeaponDrawnChange(bool abDrawn)
 
 // @f4 0x141247b80  game/ai/camera/HorseCameraState.cpp:60
 // src: reasoned - copy int from arg2 into 0x138
-void HorseCameraState_SetMount(void* self, void* other)
+void HorseCameraState_SetMount(void* self, void* ahMount)
 {
-    *(int *)&((fields::HorseCameraState *)self)->hMount_iBits = *(int*)other;
+    *(int *)&((fields::HorseCameraState *)self)->hMount_iBits = *(int*)ahMount;
 }
 
 // @f4 0x141247b90  game/ai/camera/HorseCameraState.cpp:68

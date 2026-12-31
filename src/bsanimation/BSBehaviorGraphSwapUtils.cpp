@@ -368,9 +368,9 @@ struct Handle {
 
 Handle* SubgraphIdentifier_ctor_uint64(Handle* result, uint64_t key);
 
-bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* self, uint64_t* arIdentifier)
+bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* arulHandle, uint64_t* arIdentifier)
 {
-    uint64_t key = *self;
+    uint64_t key = *arulHandle;
     Handle handle;
     uint64_t arg = key ? ~key : 0;
     uint64_t value = SubgraphIdentifier_ctor_uint64(&handle, arg)->value;

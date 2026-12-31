@@ -51,9 +51,9 @@ public:
 };
 
 // When asked to, calls slot 3 with false.
-void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object* object, bool release)
+void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object* object, bool AllowRegisteringDLC)
 {
-    if (release) {
+    if (AllowRegisteringDLC) {
         object->Release(false);
     }
 }

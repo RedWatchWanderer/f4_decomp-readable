@@ -657,10 +657,10 @@ struct Object {
 };
 
 // Stores the two values at +0x80 and +0x84.
-void ImageSpaceShaderParam_SetDispatchValues(Object* object, uint32_t width, uint32_t height)
+void ImageSpaceShaderParam_SetDispatchValues(Object* object, uint32_t auiDispatchX, uint32_t auiDispatchY)
 {
-    object->width = width;
-    object->height = height;
+    object->width = auiDispatchX;
+    object->height = auiDispatchY;
 }
 
 // @f4 0x1428995e0  bsshader/ImageSpaceEffectBlur.h:81

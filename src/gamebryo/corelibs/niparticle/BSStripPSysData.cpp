@@ -327,13 +327,13 @@ void NiPSysData_SaveBinary(BSStripPSysDataStreamView* object, PairStream& stream
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSStripPSysData) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them.
-void SaveBinary(BSStripPSysDataStreamView* object, PairStream& stream)
+void SaveBinary(BSStripPSysDataStreamView* object, PairStream& kStream)
 {
-    NiPSysData_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->valueC4);
-    PairSaveBinary(stream, object->valueB8);
-    PairSaveBinary(stream, object->valueBC);
-    PairSaveBinary(stream, object->valueC6);
+    NiPSysData_SaveBinary(object, kStream);
+    PairSaveBinary(kStream, object->valueC4);
+    PairSaveBinary(kStream, object->valueB8);
+    PairSaveBinary(kStream, object->valueBC);
+    PairSaveBinary(kStream, object->valueC6);
 }
 
 // @f4 0x141c7d750  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:103
@@ -439,10 +439,10 @@ struct Cls {
     uint16_t unk_c4;
 };
 
-extern "C" void BSStripPSysData_InitializePoint(Cls* self, uint16_t index)
+extern "C" void BSStripPSysData_InitializePoint(Cls* self, uint16_t ausParticle)
 {
     uint32_t r9d = 0;
-    uint64_t r8 = static_cast<uint64_t>(index) * 5;
+    uint64_t r8 = static_cast<uint64_t>(ausParticle) * 5;
     uint8_t* rax = self->unk_b0;
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 8) = r9d;
     rax = self->unk_b0;
@@ -499,10 +499,10 @@ struct BoundOwner {
 };
 
 // Maps a record's integer value to a 0..1 ratio.  src: reasoned name
-float BSStripPSysData_GetTexCoordDelta(BoundOwner* self, uint16_t index)
+float BSStripPSysData_GetTexCoordDelta(BoundOwner* self, uint16_t ausParticle)
 {
     float scale = 1.0f;
-    return scale / ((float)self->bounds[index].value - scale);
+    return scale / ((float)self->bounds[ausParticle].value - scale);
 }
 
 // @f4 0x141c7df30  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:553
@@ -620,13 +620,13 @@ unsigned __int64 BSStripPSysData::GetPointVelocity(unsigned short ausParticle, u
 // @f4 0x141c7dfc0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:649
 extern "C" void* NiColorA_WHITE;
 
-extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t a, uint16_t b)
+extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t ausParticle, uint16_t ausPoint)
 {
     if (*(void* *)&((fields::BSStripPSysData *)self)->pColors != nullptr) {
-        uint64_t idx = (uint64_t)a + (uint64_t)a * 4;
+        uint64_t idx = (uint64_t)ausParticle + (uint64_t)ausParticle * 4;
         uint8_t* base = *(uint8_t* *)&((fields::BSStripPSysData *)self)->pStripList;
         uint8_t* entry = *(uint8_t**)(base + idx * 8);
-        uint64_t offset = (uint64_t)b * 0xB8 + 0x9C;
+        uint64_t offset = (uint64_t)ausPoint * 0xB8 + 0x9C;
         return entry + offset;
     }
     return &NiColorA_WHITE;
@@ -671,9 +671,9 @@ struct Outer
     Inner** unknown0b0;
 };
 
-float BSStripPSysData_GetPointRadii(const Outer* object, uint16_t firstIndex, uint16_t secondIndex)
+float BSStripPSysData_GetPointRadii(const Outer* object, uint16_t ausParticle, uint16_t ausPoint)
 {
-    return object->unknown0b0[firstIndex * 5][secondIndex].unknown0b0;
+    return object->unknown0b0[ausParticle * 5][ausPoint].unknown0b0;
 }
 
 // @f4 0x141c7e060  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:693
@@ -717,9 +717,9 @@ struct Owner_141c7e090 {
 };
 
 // src: reasoned; the address of the +0x78 data of element `element` in group `group`. Name unknown.
-void* BSStripPSysData_GetPointNorms(Owner_141c7e090* owner, unsigned short group, unsigned short element)
+void* BSStripPSysData_GetPointNorms(Owner_141c7e090* owner, unsigned short ausParticle, unsigned short ausPoint)
 {
-    return owner->groups[group].elements[element].data;
+    return owner->groups[ausParticle].elements[ausPoint].data;
 }
 
 // @f4 0x141c7e0c0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:93
@@ -801,9 +801,9 @@ struct Particles_141c7e940 {
     uint16_t stride;            // 0xc4
 };
 
-void BSStripPSysData_CreatePointData(Particles_141c7e940* self, uint16_t count)
+void BSStripPSysData_CreatePointData(Particles_141c7e940* self, uint16_t ausMaxNumParticles)
 {
-    for (uint16_t ui = 0; ui < count; ui++) {
+    for (uint16_t ui = 0; ui < ausMaxNumParticles; ui++) {
         self->blocks[ui].data = NiMalloc_uint64((uint64_t)self->stride * 0xb8);
         self->blocks[ui].unk08 = 0;
         self->blocks[ui].unk0c = 0;
@@ -876,9 +876,9 @@ struct Ring_141c7ea90 {
 };
 
 // src: reasoned; the ring position before the index, wrapping at the count. Name unknown.
-int BSStripPSysData_StripData_PrevIndex(const Ring_141c7ea90* ring, int index)
+int BSStripPSysData_StripData_PrevIndex(const Ring_141c7ea90* ring, int aiIndex)
 {
-    int previous = (index - 1) % ring->count;
+    int previous = (aiIndex - 1) % ring->count;
     if (previous < 0) {
         previous += ring->count;
     }

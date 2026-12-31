@@ -729,8 +729,8 @@ NiTPrimitiveArray_char* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_char* 
 
 // @f4 0x141c457e0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

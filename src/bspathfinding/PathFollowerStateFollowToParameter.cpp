@@ -230,18 +230,18 @@ struct Settings {
     uint8_t unk3a;
 };
 
-void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* writer, Reader* reader)
+void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* arStream, Reader* arFunctorMapper)
 {
-    writer->unk08(self->value30);
-    writer->unk50(self->unk3a);
-    writer->unk08(self->value34);
-    int uifunctorIndex = reader->unk08(self->value20);
-    writer->unk20(uifunctorIndex);
-    writer->unk50(self->unk38);
-    writer->unk50(self->unk39);
-    writer->unk08(self->value10);
-    writer->unk08(self->value14);
-    writer->unk08(self->value18);
+    arStream->unk08(self->value30);
+    arStream->unk50(self->unk3a);
+    arStream->unk08(self->value34);
+    int uifunctorIndex = arFunctorMapper->unk08(self->value20);
+    arStream->unk20(uifunctorIndex);
+    arStream->unk50(self->unk38);
+    arStream->unk50(self->unk39);
+    arStream->unk08(self->value10);
+    arStream->unk08(self->value14);
+    arStream->unk08(self->value18);
 }
 
 // @f4 0x142568910  bspathfinding/PathFollowerStateFollowToParameter.cpp:419
@@ -542,10 +542,10 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(BSPathin
 void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(void* object, bool* result, void* argument);
 
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool with a result flag that starts false; the flag is not used afterwards.
-void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter(void* object, void* argument)
+void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter(void* arData, void* arRetDirection)
 {
     bool result = false;
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(object, &result, argument);
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &result, arRetDirection);
 }
 
 // @f4 0x142568d00  bspathfinding/PathFollowerStateFollowToParameter.cpp:219

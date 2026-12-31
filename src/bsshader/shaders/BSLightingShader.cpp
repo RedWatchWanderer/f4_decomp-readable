@@ -933,10 +933,10 @@ void BSLightingShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 }   // namespace ns_BSLightingShader_RestoreGeometry
 
 // @f4 0x14289e6d0  bsshader/shaders/BSLightingShader.cpp:226
-int BSLightingShader_FindLoadedTechniqueID(int callerValue, int value)
+int BSLightingShader_FindLoadedTechniqueID(int callerValue, int auiID)
 {
     (void)callerValue;
-    return value;
+    return auiID;
 }
 
 // @f4 0x14289e6e0  bsshader/shaders/BSLightingShader.cpp:161

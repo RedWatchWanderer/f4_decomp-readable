@@ -414,10 +414,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<NiTFlags<uint16_t, bhkNPCollisionObjectBase>>(NiBinaryStream& stream, NiTFlags<uint16_t, bhkNPCollisionObjectBase>* values, uint32_t count)
+void NiBinaryStreamSave<NiTFlags<uint16_t, bhkNPCollisionObjectBase>>(NiBinaryStream& os, NiTFlags<uint16_t, bhkNPCollisionObjectBase>* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, bhkNPCollisionObjectBase>);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 // @f4 0x141d82500  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -868,18 +868,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1058,11 +1058,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }

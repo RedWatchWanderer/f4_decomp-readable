@@ -169,13 +169,13 @@ void BGSAttackDataForm_CopyComponent(AttackHolder* self, BaseFormComponent* apCo
 extern "C" void BGSAttackDataForm_AllocateData(void* self);
 extern "C" void BGSAttackDataMap_Load(void* self, void* a, void* b);
 
-extern "C" void BGSAttackDataForm_Load(void* self, void* a, void* b)
+extern "C" void BGSAttackDataForm_Load(void* self, void* apOwner, void* apFile)
 {
-    if (b == nullptr) {
+    if (apFile == nullptr) {
         return;
     }
     BGSAttackDataForm_AllocateData(self);
-    BGSAttackDataMap_Load(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), a, b);
+    BGSAttackDataMap_Load(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), apOwner, apFile);
 }
 
 // @f4 0x140138380  shared/formcomponents/BGSAttackDataForm.cpp:105
@@ -375,8 +375,8 @@ bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& aHandle)
 
 // @f4 0x140138700  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -406,18 +406,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

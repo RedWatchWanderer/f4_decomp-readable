@@ -71,19 +71,19 @@ struct QueryState
     void PathFollowerStateKeepLastDirection_Init_float(const __m128& direction, float distance, const void* context);
 };
 
-void QueryState::PathFollowerStateKeepLastDirection_Init_float(const __m128& queryDirection, float queryDistance,
-                              const void* queryContext)
+void QueryState::PathFollowerStateKeepLastDirection_Init_float(const __m128& arLastDirectionEuler, float afLastSpeed,
+                              const void* arCheckEndReachedFunctor)
 {
-    _mm_store_ps(direction.m128_f32, _mm_load_ps(queryDirection.m128_f32));
-    distance = queryDistance;
-    context = queryContext;
+    _mm_store_ps(direction.m128_f32, _mm_load_ps(arLastDirectionEuler.m128_f32));
+    distance = afLastSpeed;
+    context = arCheckEndReachedFunctor;
 }
 
 // @f4 0x142569080  bspathfinding/PathFollowerStateKeepLastDirection.cpp:54
 // Stores a 16-byte vector into the object's member at offset 0x10.
-void PathFollowerStateKeepLastDirection_Init(void* object, const __m128* value)
+void PathFollowerStateKeepLastDirection_Init(void* object, const __m128* arLastDirectionEuler)
 {
-    *reinterpret_cast<__m128*>(static_cast<char*>(object) + 0x10) = *value;
+    *reinterpret_cast<__m128*>(static_cast<char*>(object) + 0x10) = *arLastDirectionEuler;
 }
 
 // @f4 0x142569210  bspathfinding/PathFollowerStateKeepLastDirection.cpp:85
@@ -118,14 +118,14 @@ struct PathFollowerStateKeepLastDirectionView {
 
 // src: RTTI (slot 2 of PathFollowerStateKeepLastDirection's vtable); the function's name is not known. Saves the
 // direction, the float at +0x20 and the saved ID of the object at +0x28.
-void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirectionView* state, KeepDirectionSaveStream* stream, KeepDirectionIDMap* ids)
+void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirectionView* state, KeepDirectionSaveStream* arStream, KeepDirectionIDMap* arFunctorMapper)
 {
-    stream->WriteFloat(state->x);
-    stream->WriteFloat(state->y);
-    stream->WriteFloat(state->z);
-    stream->WriteFloat(state->unk20);
-    uint32_t uifunctorIndex = ids->GetID(state->target);
-    stream->WriteUInt32(uifunctorIndex);
+    arStream->WriteFloat(state->x);
+    arStream->WriteFloat(state->y);
+    arStream->WriteFloat(state->z);
+    arStream->WriteFloat(state->unk20);
+    uint32_t uifunctorIndex = arFunctorMapper->GetID(state->target);
+    arStream->WriteUInt32(uifunctorIndex);
 }
 
 // @f4 0x142569290  bspathfinding/PathFollowerStateKeepLastDirection.cpp:98

@@ -4260,11 +4260,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESClimate; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESClimate(Reader* reader, TESClimate** out)
+bool BGSLoadGameBuffer_LoadFormID_TESClimate(Reader* reader, TESClimate** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESClimate*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESClimate*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESClimate
@@ -4280,11 +4280,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESRegion; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESRegion(Reader* reader, TESRegion** out)
+bool BGSLoadGameBuffer_LoadFormID_TESRegion(Reader* reader, TESRegion** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESRegion*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESRegion
@@ -4300,11 +4300,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESWeather; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESWeather(Reader* reader, TESWeather** out)
+bool BGSLoadGameBuffer_LoadFormID_TESWeather(Reader* reader, TESWeather** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESWeather*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESWeather
@@ -4578,8 +4578,8 @@ void PlayerRegionState_Data_dtor(Data* pair)
 
 // @f4 0x140657030  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -4609,18 +4609,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4629,12 +4629,12 @@ RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, Re
 }
 
 // @f4 0x140657200  shared/sky/Sky.cpp:4196
-uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t apSkyStaticBase)
 {
-    if (!(arg2 == 0)) {
+    if (!(apSkyStaticBase == 0)) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x14);
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSkyStaticBase + 0x14);
         if (!(value3 != value2)) {
             *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
             return 0;
@@ -5173,10 +5173,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -5540,15 +5540,15 @@ void TESClimate::GetWeatherOfType()
 }   // namespace ns_TESClimate_GetWeatherOfType
 
 // @f4 0x140658570  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSMultiBoundNode(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSMultiBoundNode(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140658590  shared/sky/Sky.h:140

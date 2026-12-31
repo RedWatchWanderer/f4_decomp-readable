@@ -890,9 +890,9 @@ struct UnkMaskHolder
 };
 
 // Whether any of the given bits is set in the object's mask word.
-bool IMenu_CheckFlags(UnkMaskHolder* holder, uint32_t mask)
+bool IMenu_CheckFlags(UnkMaskHolder* holder, uint32_t auiFlags)
 {
-    return (holder->unk058 & mask) > 0;
+    return (holder->unk058 & auiFlags) > 0;
 }
 
 // @f4 0x140b08080  bscore/BSTArray.inl:1188

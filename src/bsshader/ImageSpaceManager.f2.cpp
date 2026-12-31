@@ -35,11 +35,11 @@ void ImageSpaceData_ApplyBaseModifier(void* block, void* a, void* b, float d);
 void ImageSpaceData_ApplyModifierData(void* block, Settings* settings);
 
 // Fills the block at +0x80 (ImageSpaceData_ApplyBaseModifier, ImageSpaceData_ApplyModifierData), flagging the object when the settings' strength is positive.
-void ImageSpaceManager_ApplyModifier(Object* object, void* a, void* b, Settings* settings, float d)
+void ImageSpaceManager_ApplyModifier(Object* object, void* aMult, void* aAdd, Settings* aModData, float afStrength)
 {
-    ImageSpaceData_ApplyBaseModifier(object->block, a, b, d);
-    ImageSpaceData_ApplyModifierData(object->block, settings);
-    if (settings->strength > 0.0f) {
+    ImageSpaceData_ApplyBaseModifier(object->block, aMult, aAdd, afStrength);
+    ImageSpaceData_ApplyModifierData(object->block, aModData);
+    if (aModData->strength > 0.0f) {
         object->active = true;
     }
 }

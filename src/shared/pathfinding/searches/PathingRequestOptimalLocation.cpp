@@ -81,9 +81,9 @@ struct Virtual3
 	virtual void F2(void* apOut);
 };
 
-void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* apObject)
+void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* aRequest)
 {
-	apObject->F2(apOut);
+	aRequest->F2(apOut);
 	return apOut;
 }
 
@@ -569,9 +569,9 @@ uint64_t * BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Crea
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

@@ -188,10 +188,10 @@ struct NiStream;
 void NiPSysModifier_LoadBinary(NiPSysColorModifier* self, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* stream)
+void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* kStream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
+	NiPSysModifier_LoadBinary(self, kStream);
+	NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c6dab0  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:123
@@ -222,11 +222,11 @@ struct Owner_141c6dab0 {
 void NiPSysModifier_LinkObject(Owner_141c6dab0* owner);
 RefObject_141c6dab0* NiStream_GetObjectFromLinkID(void* arg);
 
-void NiPSysColorModifier_LinkObject(Owner_141c6dab0* owner, void* arg)
+void NiPSysColorModifier_LinkObject(Owner_141c6dab0* owner, void* kStream)
 {
     NiPSysModifier_LinkObject(owner);
 
-    RefObject_141c6dab0* incoming = NiStream_GetObjectFromLinkID(arg);
+    RefObject_141c6dab0* incoming = NiStream_GetObjectFromLinkID(kStream);
     RefObject_141c6dab0* current = owner->object;
     if (current != incoming) {
         if (incoming != 0)
@@ -764,14 +764,14 @@ struct NiPSysColorModifier_SetColorData_Object
 	uint32_t lastValue;				// 0x3C
 };
 
-void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *self, NiPSysColorModifier_SetColorData_RefObj *newRef)
+void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *self, NiPSysColorModifier_SetColorData_RefObj *pkColorData)
 {
 	NiPSysColorModifier_SetColorData_RefObj *oldRef = self->refObj;
-	if (oldRef != newRef) {
-		if (newRef) {
-			_InterlockedIncrement(&newRef->refCount);
+	if (oldRef != pkColorData) {
+		if (pkColorData) {
+			_InterlockedIncrement(&pkColorData->refCount);
 		}
-		self->refObj = newRef;
+		self->refObj = pkColorData;
 		if (oldRef) {
 			if (_InterlockedDecrement(&oldRef->refCount) == 0) {
 				oldRef->VFunc01();

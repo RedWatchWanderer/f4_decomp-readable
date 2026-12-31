@@ -7,14 +7,14 @@
 #include <windows.h>
 
 // @f4 0x141b69ae0  bssystem/win32/Archive_Win32.cpp:18
-const char* ArchiveManager_TrimFileName(const char* path)
+const char* ArchiveManager_TrimFileName(const char* apFileName)
 {
-    if (*path == '\\')
-        ++path;
+    if (*apFileName == '\\')
+        ++apFileName;
 
-    return strncmp(path, "Data\\", 5) == 0 || strncmp(path, "data\\", 5) == 0
-        ? path + 5
-        : path;
+    return strncmp(apFileName, "Data\\", 5) == 0 || strncmp(apFileName, "data\\", 5) == 0
+        ? apFileName + 5
+        : apFileName;
 }
 
 // @f4 0x141b69b40  bssystem/win32/Archive_Win32.cpp:52

@@ -595,12 +595,12 @@ struct GameHeapObject
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(GameHeapObject* object);
 
-void bnet_impl_Memory_Delete_Callback_BNetErrorResult_EmptyStatus(GameHeapObject* object)
+void bnet_impl_Memory_Delete_Callback_BNetErrorResult_EmptyStatus(GameHeapObject* ptr)
 {
-    if (object == NULL)
+    if (ptr == NULL)
         return;
-    object->unknown000(0);
-    bnet_impl_detail_ToValue_ctor_helper(object);
+    ptr->unknown000(0);
+    bnet_impl_detail_ToValue_ctor_helper(ptr);
 }
 
 // @f4 0x142577730  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
@@ -4054,20 +4054,20 @@ struct LocalFixedString
     size_t length;              // 0x08
     char text[0x100];           // 0x10
 
-    void bnet_impl_detail_FixedString_Append_char_256_0_uint64(const char* string, size_t count);
+    void bnet_impl_detail_FixedString_Append_char_256_0_uint64(const char* pSrc, size_t count);
 };
 
 // Appends up to count characters, clamped to the 255-character capacity
 // (src: STRING "Appending FixedString with nullptr").
-void LocalFixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(const char* string, size_t count)
+void LocalFixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(const char* pSrc, size_t count)
 {
-    if (string)
+    if (pSrc)
     {
         if (count)
         {
             size_t space = 0xff - length;
             size_t countToAppend = Min(count, space);
-            memcpy(text + length, string, countToAppend);
+            memcpy(text + length, pSrc, countToAppend);
             length += countToAppend;
             text[length] = 0;
         }

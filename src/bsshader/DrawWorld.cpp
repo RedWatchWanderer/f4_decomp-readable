@@ -79,15 +79,15 @@ PairB220* DrawWorld_lambda_466e87fd_ctor(PairB220* self, void* first, void* seco
 // @f4 0x14284d140  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
-extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, void** node)
+extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, void** arEntry)
 {
     void* a = *self;
     void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
-    void* r9 = (*node == nullptr) ? nullptr : fn;
+    void* r9 = (*arEntry == nullptr) ? nullptr : fn;
     if (r9 == r8) {
         void** slot = reinterpret_cast<void**>(self[1]);
-        *slot = node;
+        *slot = arEntry;
     }
     void** slot2 = reinterpret_cast<void**>(self[1]);
     return *slot2 == nullptr;
@@ -3195,17 +3195,17 @@ void DrawWorld_SetSunQueryGeom(BSTriShape* apGeom)
 // @f4 0x1428577c0  bsshader/DrawWorld.cpp:4809
 extern void* DrawWorld_pPathingDebugRoot;
 
-void DrawWorld_SetPathingDebugRoot(void* rcx)
+void DrawWorld_SetPathingDebugRoot(void* apNode)
 {
-    DrawWorld_pPathingDebugRoot = rcx;
+    DrawWorld_pPathingDebugRoot = apNode;
 }
 
 // @f4 0x1428577d0  bsshader/DrawWorld.cpp:4813
 extern void* DrawWorld_pPathingDebugZBiasRoot;
 
-void DrawWorld_SetPathingDebugZBiasRoot(void* rcx)
+void DrawWorld_SetPathingDebugZBiasRoot(void* apNode)
 {
-    DrawWorld_pPathingDebugZBiasRoot = rcx;
+    DrawWorld_pPathingDebugZBiasRoot = apNode;
 }
 
 // @f4 0x1428577e0  bsshader/DrawWorld.cpp:4817
@@ -3222,49 +3222,49 @@ void DrawWorld_Set1stPerson(NiAVObject* ap1stPerson)
 // @f4 0x1428577f0  bsshader/DrawWorld.cpp:4821
 extern void* DrawWorld_pInterior;
 
-void DrawWorld_SetInterior(void* rcx)
+void DrawWorld_SetInterior(void* apInterior)
 {
-    DrawWorld_pInterior = rcx;
+    DrawWorld_pInterior = apInterior;
 }
 
 // @f4 0x142857800  bsshader/DrawWorld.cpp:4825
 extern void* DrawWorld_pWaterRoot;
 
-void DrawWorld_SetWaterRoot(void* rcx)
+void DrawWorld_SetWaterRoot(void* apWaterRoot)
 {
-    DrawWorld_pWaterRoot = rcx;
+    DrawWorld_pWaterRoot = apWaterRoot;
 }
 
 // @f4 0x142857810  bsshader/DrawWorld.cpp:4829
 extern void* DrawWorld_pCombatDebugRoot;
 
-void DrawWorld_SetCombatDebugRoot(void* rcx)
+void DrawWorld_SetCombatDebugRoot(void* apCombatDebugRoot)
 {
-    DrawWorld_pCombatDebugRoot = rcx;
+    DrawWorld_pCombatDebugRoot = apCombatDebugRoot;
 }
 
 // @f4 0x142857820  bsshader/DrawWorld.cpp:4833
 extern void* DrawWorld_pLookAtDebugRoot;
 
-void DrawWorld_SetLookAtDebugRoot(void* rcx)
+void DrawWorld_SetLookAtDebugRoot(void* apLookAtDebugRoot)
 {
-    DrawWorld_pLookAtDebugRoot = rcx;
+    DrawWorld_pLookAtDebugRoot = apLookAtDebugRoot;
 }
 
 // @f4 0x142857830  bsshader/DrawWorld.cpp:4837
 extern void* DrawWorld_pTempNodeManager;
 
-void DrawWorld_SetTempNodeManager(void* rcx)
+void DrawWorld_SetTempNodeManager(void* apTempNodeManager)
 {
-    DrawWorld_pTempNodeManager = rcx;
+    DrawWorld_pTempNodeManager = apTempNodeManager;
 }
 
 // @f4 0x142857840  bsshader/DrawWorld.cpp:4841
 extern void* DrawWorld_pScreenSplatterRoot;
 
-void DrawWorld_SetScreenSplatterRoot(void* rcx)
+void DrawWorld_SetScreenSplatterRoot(void* apScreenSplatterRoot)
 {
-    DrawWorld_pScreenSplatterRoot = rcx;
+    DrawWorld_pScreenSplatterRoot = apScreenSplatterRoot;
 }
 
 // @f4 0x142857850  bsshader/DrawWorld.cpp:4845
@@ -3281,17 +3281,17 @@ void DrawWorld_SetCamera(NiCamera* apCamera)
 // @f4 0x142857860  bsshader/DrawWorld.cpp:4849
 extern void* DrawWorld_pScreenSplatterCamera;
 
-void DrawWorld_SetScreenSplatterCamera(void* rcx)
+void DrawWorld_SetScreenSplatterCamera(void* apCamera)
 {
-    DrawWorld_pScreenSplatterCamera = rcx;
+    DrawWorld_pScreenSplatterCamera = apCamera;
 }
 
 // @f4 0x142857870  bsshader/DrawWorld.cpp:4853
 extern void* DrawWorld_pCullingProcess;
 
-void DrawWorld_SetCullingProcess(void* rcx)
+void DrawWorld_SetCullingProcess(void* apCullingProcess)
 {
-    DrawWorld_pCullingProcess = rcx;
+    DrawWorld_pCullingProcess = apCullingProcess;
 }
 
 // @f4 0x142857880  bsshader/DrawWorld.cpp:4857
@@ -3337,9 +3337,9 @@ void DrawWorld_SetFarDistance(float afDist)
 // @f4 0x1428578c0  bsshader/DrawWorld.cpp:4873
 extern float DrawWorld_fPathingDebugZBias;
 
-void DrawWorld_SetPathingDebugZBias(float value)
+void DrawWorld_SetPathingDebugZBias(float afBias)
 {
-    DrawWorld_fPathingDebugZBias = value;
+    DrawWorld_fPathingDebugZBias = afBias;
 }
 
 // @f4 0x1428578d0  bsshader/DrawWorld.cpp:4877
@@ -3357,9 +3357,9 @@ void DrawWorld_SetNearDistance(float afDist)
 // src: reasoned (name unknown)
 extern uint32_t DrawWorld_iDestination;
 
-void DrawWorld_SetDestination(uint32_t a_value)
+void DrawWorld_SetDestination(uint32_t aiDestination)
 {
-    DrawWorld_iDestination = a_value;
+    DrawWorld_iDestination = aiDestination;
 }
 
 // @f4 0x1428578f0  bsshader/DrawWorld.cpp:4885
@@ -3413,9 +3413,9 @@ void DrawWorld_Set1stPersonEnable(bool ab1stPersonEnable)
 
 extern "C" { extern unsigned char DrawWorld_b1stPersonInWorld; }
 
-void DrawWorld_Set1stPersonInWorld(char v)
+void DrawWorld_Set1stPersonInWorld(char ab1stPersonInWorld)
 {
-    DrawWorld_b1stPersonInWorld = v;
+    DrawWorld_b1stPersonInWorld = ab1stPersonInWorld;
 }
 
 // @f4 0x142857940  bsshader/DrawWorld.cpp:4905
@@ -3423,9 +3423,9 @@ void DrawWorld_Set1stPersonInWorld(char v)
 
 extern "C" { extern unsigned char DrawWorld_bUpdateFOV; }
 
-void DrawWorld_SetUpdateCameraFOV(char v)
+void DrawWorld_SetUpdateCameraFOV(char abUpdateFOV)
 {
-    DrawWorld_bUpdateFOV = v;
+    DrawWorld_bUpdateFOV = abUpdateFOV;
 }
 
 // @f4 0x142857950  bsshader/DrawWorld.cpp:4909
@@ -3433,9 +3433,9 @@ void DrawWorld_SetUpdateCameraFOV(char v)
 
 extern "C" { extern unsigned char DrawWorld_bRenderingMenuBG; }
 
-void DrawWorld_SetRenderingMenuBG(char v)
+void DrawWorld_SetRenderingMenuBG(char abRenderingMenuBG)
 {
-    DrawWorld_bRenderingMenuBG = v;
+    DrawWorld_bRenderingMenuBG = abRenderingMenuBG;
 }
 
 // @f4 0x142857960  bsshader/DrawWorld.cpp:4913
@@ -3443,9 +3443,9 @@ void DrawWorld_SetRenderingMenuBG(char v)
 
 extern "C" { extern unsigned char DrawWorld_bWaterEnable; }
 
-void DrawWorld_SetWaterEnable(char v)
+void DrawWorld_SetWaterEnable(char abWaterEnable)
 {
-    DrawWorld_bWaterEnable = v;
+    DrawWorld_bWaterEnable = abWaterEnable;
 }
 
 // @f4 0x142857970  bsshader/DrawWorld.cpp:4917
@@ -3453,9 +3453,9 @@ void DrawWorld_SetWaterEnable(char v)
 
 extern "C" { extern unsigned char DrawWorld_bFixedWorld; }
 
-void DrawWorld_SetFixedWorld(char v)
+void DrawWorld_SetFixedWorld(char abFixedWorld)
 {
-    DrawWorld_bFixedWorld = v;
+    DrawWorld_bFixedWorld = abFixedWorld;
 }
 
 // @f4 0x142857980  bsshader/DrawWorld.cpp:4921
@@ -3463,9 +3463,9 @@ void DrawWorld_SetFixedWorld(char v)
 
 extern "C" { extern unsigned char DrawWorld_bShadows; }
 
-void DrawWorld_SetShadows(char v)
+void DrawWorld_SetShadows(char abShadows)
 {
-    DrawWorld_bShadows = v;
+    DrawWorld_bShadows = abShadows;
 }
 
 // @f4 0x142857990  bsshader/DrawWorld.cpp:4925
@@ -3473,9 +3473,9 @@ void DrawWorld_SetShadows(char v)
 
 extern "C" { extern unsigned char DrawWorld_bScreenSplatter; }
 
-void DrawWorld_SetScreenSplatter(char v)
+void DrawWorld_SetScreenSplatter(char abScreenSplatter)
 {
-    DrawWorld_bScreenSplatter = v;
+    DrawWorld_bScreenSplatter = abScreenSplatter;
 }
 
 // @f4 0x1428579a0  bsshader/DrawWorld.cpp:4929
@@ -3491,9 +3491,9 @@ void DrawWorld_SetUpdateWaterFunc(void* aUpdateWaterFunc)
 // @f4 0x1428579b0  bsshader/DrawWorld.cpp:4933
 extern void* DrawWorld_LandscapeCullFunc;
 
-void DrawWorld_SetLandscapeCullFunc(void* rcx)
+void DrawWorld_SetLandscapeCullFunc(void* aLandscapeCullFunc)
 {
-    DrawWorld_LandscapeCullFunc = rcx;
+    DrawWorld_LandscapeCullFunc = aLandscapeCullFunc;
 }
 
 // @f4 0x1428579c0  bsshader/DrawWorld.cpp:4937
@@ -3509,25 +3509,25 @@ void DrawWorld_SetVATSEffectRenderFunc(void* aVATSEffectRenderFunc)
 // @f4 0x1428579d0  bsshader/DrawWorld.cpp:4941
 extern void* DrawWorld_Interface3DRenderFn;
 
-void DrawWorld_SetInterface3DRenderFunc(void* rcx)
+void DrawWorld_SetInterface3DRenderFunc(void* apInterface3DRenderFn)
 {
-    DrawWorld_Interface3DRenderFn = rcx;
+    DrawWorld_Interface3DRenderFn = apInterface3DRenderFn;
 }
 
 // @f4 0x1428579e0  bsshader/DrawWorld.cpp:4945
 extern void* DrawWorld_Interface3DPostAARenderFn;
 
-void DrawWorld_SetInterface3DPostAARenderFunc(void* rcx)
+void DrawWorld_SetInterface3DPostAARenderFunc(void* apInterface3DRenderFn)
 {
-    DrawWorld_Interface3DPostAARenderFn = rcx;
+    DrawWorld_Interface3DPostAARenderFn = apInterface3DRenderFn;
 }
 
 // @f4 0x1428579f0  bsshader/DrawWorld.cpp:4949
 extern void* DrawWorld_CompanionLocalMapRenderFn;
 
-void DrawWorld_SetCompanionLocalMapRenderFunc(void* rcx)
+void DrawWorld_SetCompanionLocalMapRenderFunc(void* apCompanionLocalMapRenderFn)
 {
-    DrawWorld_CompanionLocalMapRenderFn = rcx;
+    DrawWorld_CompanionLocalMapRenderFn = apCompanionLocalMapRenderFn;
 }
 
 // @f4 0x142857a00  bsshader/DrawWorld.cpp:4953
@@ -3565,9 +3565,9 @@ void DrawWorld_SetOcclusionMapRenderFunc(void* apOcclusionMapRenderFunc)
 
 extern "C" { extern unsigned char DrawWorld_bRainOcclusion; }
 
-void DrawWorld_SetRainOcclusion(char v)
+void DrawWorld_SetRainOcclusion(char abRainOcclusion)
 {
-    DrawWorld_bRainOcclusion = v;
+    DrawWorld_bRainOcclusion = abRainOcclusion;
 }
 
 // @f4 0x142857a40  bsshader/DrawWorld.cpp:4975
@@ -3670,9 +3670,9 @@ void DrawWorld_ClearSunShadowFocusTargets()
 
 extern "C" { extern unsigned char DrawWorld_bTiledLighting; }
 
-void DrawWorld_SetDoTiledLighting(char v)
+void DrawWorld_SetDoTiledLighting(char abTiledLighting)
 {
-    DrawWorld_bTiledLighting = v;
+    DrawWorld_bTiledLighting = abTiledLighting;
 }
 
 // @f4 0x142857c30  bsshader/DrawWorld.cpp:5026
@@ -3690,9 +3690,9 @@ uint32_t DrawWorld_QTiledLighting()
 
 extern "C" { extern unsigned char DrawWorld_AnyActorsVisible; }
 
-void DrawWorld_SetAnyActorsVisible(char v)
+void DrawWorld_SetAnyActorsVisible(char aAnyActorsVisible)
 {
-    DrawWorld_AnyActorsVisible = v;
+    DrawWorld_AnyActorsVisible = aAnyActorsVisible;
 }
 
 // @f4 0x142857c50  bsmain/BSQueuedResourceCollection.h:216
@@ -4884,18 +4884,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

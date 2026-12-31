@@ -829,18 +829,18 @@ struct BodyPartData
     const void* vtable;
     BodyPart* parts[26];
 
-    void BGSBodyPartData_QueueModelsImpl(FormLoadContext* context, uint32_t flags, FormLoadState* state);
+    void BGSBodyPartData_QueueModelsImpl(FormLoadContext* arQueued, uint32_t aePriority, FormLoadState* apParent);
 };
 
 void BGSBodyPart_QueueModels(BodyPart* part, FormLoadContext* context, uint32_t flags, FormLoadState* state);
 
-void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* context, uint32_t flags, FormLoadState* state)
+void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* arQueued, uint32_t aePriority, FormLoadState* apParent)
 {
     for (size_t index = 0; index < 26; ++index)
     {
         BodyPart* ppart = parts[index];
         if (ppart)
-            BGSBodyPart_QueueModels(ppart, context, flags, state);
+            BGSBodyPart_QueueModels(ppart, arQueued, aePriority, apParent);
     }
 }
 

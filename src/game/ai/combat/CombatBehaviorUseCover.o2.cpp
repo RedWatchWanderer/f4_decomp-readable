@@ -158,9 +158,9 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextCo
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -172,9 +172,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorUseCover(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorUseCover(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -186,9 +186,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -200,9 +200,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFindFlankCover_CombatPathDestinationNone(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFindFlankCover_CombatPathDestinationNone(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -215,9 +215,9 @@ public:
 };
 
 // src: reasoned name (deletes the object it is given through its virtual destructor)
-void DeleteOwnedObject(void* owner, OwnedObject* object)
+void DeleteOwnedObject(void* owner, OwnedObject* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 
 // @f4 0x1411d0190  bssystem/bstcreatefactory.h:111
@@ -228,9 +228,9 @@ void DeleteOwnedObject(void* owner, OwnedObject* object)
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatChangePositionPathController(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatChangePositionPathController(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -242,9 +242,9 @@ void BSTDerivedCreator_Destroy_CombatChangePositionPathController(void*, CombatO
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatFindCoverPathSpeedController(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatFindCoverPathSpeedController(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -8591,9 +8591,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x1411d70d0  game/ai/combat/CombatBehaviorTreeNode.h:89

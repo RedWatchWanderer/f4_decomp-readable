@@ -85,14 +85,14 @@ struct Obj { V* vt; void* f8; };
 
 extern "C" void BGSTypedFormValuePair_Copy(void*, void*);
 
-void BGSPropertySheet_CopyComponent_TESForm(Obj* a, Obj* b)
+void BGSPropertySheet_CopyComponent_TESForm(Obj* a, Obj* apCopyFC)
 {
-    if (!b)
+    if (!apCopyFC)
         return;
-    int x = b->vt->fn(b);
+    int x = apCopyFC->vt->fn(apCopyFC);
     int y = a->vt->fn(a);
     if (x == y)
-        BGSTypedFormValuePair_Copy((char*)a + 8, b->f8);
+        BGSTypedFormValuePair_Copy((char*)a + 8, apCopyFC->f8);
 }
 
 // @f4 0x140054e20  shared/formcomponents/BGSPropertySheet.cpp:87

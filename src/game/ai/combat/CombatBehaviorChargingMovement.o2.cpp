@@ -3409,8 +3409,8 @@ NiPointer* NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingM
 
 // @f4 0x140863e30  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -3562,8 +3562,8 @@ NiPointer* NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorChargin
 
 // @f4 0x140863f70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -3647,8 +3647,8 @@ NiPointer* NiPointer_CombatTargetLocation_operator_assign_CombatBehaviorCharging
 
 // @f4 0x140864030  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -10905,12 +10905,12 @@ struct Outer
 void BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(BlockPool* pool, PoolRoot* root, uint32_t* scratch, bool release);
 void BSTObjectArenaHeapAlloc_Deallocate(BlockPool* pool, PoolBlock* block);
 
-void BSTHashMapBase_Clear_CombatNavmeshSearchNode(Outer* object, bool release)
+void BSTHashMapBase_Clear_CombatNavmeshSearchNode(Outer* object, bool abFreeMemory)
 {
     BlockPool* pool = &object->pool;
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(pool, &pool->root, &scratch, release);
-    if (release)
+    BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(pool, &pool->root, &scratch, abFreeMemory);
+    if (abFreeMemory)
     {
         PoolBlock* block = pool->blocks;
         if (block)
@@ -11329,11 +11329,11 @@ struct ClearVisitor {};
 void BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(TraversalState* state, TraversalNode** root, ClearVisitor* visitor, bool releaseNodes);
 void BSTObjectArenaHeapAlloc_Deallocate(TraversalState* state, TraversalNode* node);
 
-void BSTBTreePolicy_ClearImpl_CombatNavmeshSearchNode(TraversalState* state, bool releaseNodes)
+void BSTBTreePolicy_ClearImpl_CombatNavmeshSearchNode(TraversalState* state, bool abFreeMemory)
 {
     ClearVisitor visitor;
-    BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(state, &state->root, &visitor, releaseNodes);
-    if (releaseNodes)
+    BSTBTreePolicy_ClearNode_CombatNavmeshSearchNode(state, &state->root, &visitor, abFreeMemory);
+    if (abFreeMemory)
     {
         TraversalNode* pending = state->allocatedNodes;
         while (pending)
@@ -11890,13 +11890,13 @@ void BSTScatterTableKernel_ConstructEntry_CombatObjectBase(PlacedRecord* apEntry
 // name: placement copy
 
 // src: reasoned name (null-checked copy of a small value struct into a destination)
-void ConstructIdFlagsRecord(void* dest, void* value, const uint32_t* id, const uint8_t* flags)
+void ConstructIdFlagsRecord(void* apEntry, void* apNext, const uint32_t* aKey, const uint8_t* aValue)
 {
-    if (dest) {
-        *static_cast<uint32_t*>(dest) = *id;
-        static_cast<uint8_t*>(dest)[4] = flags[0];
-        static_cast<uint8_t*>(dest)[5] = flags[1];
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(dest) + 8) = value;
+    if (apEntry) {
+        *static_cast<uint32_t*>(apEntry) = *aKey;
+        static_cast<uint8_t*>(apEntry)[4] = aValue[0];
+        static_cast<uint8_t*>(apEntry)[5] = aValue[1];
+        *reinterpret_cast<void**>(static_cast<uint8_t*>(apEntry) + 8) = apNext;
     }
 }
 

@@ -78,32 +78,32 @@ struct Dst {
     uint32_t size;
 };
 
-extern "C" void GuardPackageData_SaveGame(Src* src, Dst* dst)
+extern "C" void GuardPackageData_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
-    uint32_t idx = dst->size;
+    uint32_t idx = apSaveGameBuffer->size;
     float f = src->unk08;
     idx += 4;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     uint32_t v = src->unk0c;
     idx += 4;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = v;
+    apSaveGameBuffer->size = idx;
 
     uint8_t b = src->unk10;
     ++idx;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    dst->data[dst->size] = b;
-    dst->size = idx;
+    apSaveGameBuffer->data[apSaveGameBuffer->size] = b;
+    apSaveGameBuffer->size = idx;
 }
 
 // @f4 0x140f568a0  game/ai/custompackages/GuardPackage.cpp:60
@@ -470,9 +470,9 @@ struct GuardActorPackageDataView {
 
 // src: RTTI (slot 7 of GuardActorPackageData's vtable); the function's name is not known. Calls slot 26 with the
 // context's buffer on each member that is set: +0x20, +0x18, +0x28, then +0x38.
-void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPackageContext* context)
+void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPackageContext* apLoadGameBuffer)
 {
-    GuardPackageBuffer* pbuffer = context->buffer;
+    GuardPackageBuffer* pbuffer = apLoadGameBuffer->buffer;
     if (data->unk20) {
         data->unk20->v26(pbuffer);
     }
@@ -489,10 +489,10 @@ void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPa
 
 // @f4 0x140f56df0  game/ai/custompackages/GuardPackage.cpp:202
 // src: REASONED stores the three arguments in the observed fields.
-void StoreQwordArgumentsAt18And20And28(uint64_t* fields, uint64_t first, uint64_t second, uint64_t third) {
-    fields[3] = first;
-    fields[4] = second;
-    fields[5] = third;
+void StoreQwordArgumentsAt18And20And28(uint64_t* fields, uint64_t apWarnOnlyArea, uint64_t apWarnAndAttackArea, uint64_t apAttackImmediatelyArea) {
+    fields[3] = apWarnOnlyArea;
+    fields[4] = apWarnAndAttackArea;
+    fields[5] = apAttackImmediatelyArea;
 }
 
 // @f4 0x140f56ee0  game/ai/custompackages/GuardPackage.cpp:211
@@ -508,18 +508,18 @@ struct Owner
     char pad00[0x38];
     Cloneable* object;    // 0x38
 
-    void GuardActorPackageData_SetWarnFromLoc(Cloneable* source);
+    void GuardActorPackageData_SetWarnFromLoc(Cloneable* apWarnFromLoc);
 };
 
-void Owner::GuardActorPackageData_SetWarnFromLoc(Cloneable* source)
+void Owner::GuardActorPackageData_SetWarnFromLoc(Cloneable* apWarnFromLoc)
 {
     if (object)
     {
         object->Destroy(1);
         object = 0;
     }
-    if (source)
-        object = source->Clone();
+    if (apWarnFromLoc)
+        object = apWarnFromLoc->Clone();
 }
 
 // @f4 0x140f56f40  game/ai/AIProcess.h:1380

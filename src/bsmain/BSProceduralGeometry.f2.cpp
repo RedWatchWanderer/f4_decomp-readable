@@ -237,13 +237,13 @@ struct Params
     uint8_t flag0;                      // 0x18
     uint8_t flag1;                      // 0x19
 
-    bool BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& o) const;
+    bool BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& arParam2) const;
 };
 
-bool Params::BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& o) const
+bool Params::BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& arParam2) const
 {
-    return v0 == o.v0 && v1 == o.v1 && v2 == o.v2 && v3 == o.v3 && v4 == o.v4
-        && flag0 == o.flag0 && flag1 == o.flag1;
+    return v0 == arParam2.v0 && v1 == arParam2.v1 && v2 == arParam2.v2 && v3 == arParam2.v3 && v4 == arParam2.v4
+        && flag0 == arParam2.flag0 && flag1 == arParam2.flag1;
 }
 
 // @f4 0x141cdc830  bsmain/BSProceduralGeometry.cpp:849

@@ -3495,10 +3495,10 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCreatedObjectManager_2(
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSCreatedObjectManager_2
 
 // @f4 0x140d18310  bscore/BSTScatterTable.h:217
-void *BSTScatterTableKernel_HashToEntry_MagicItem(const void *object, void *base, uint32_t mask) {
+void *BSTScatterTableKernel_HashToEntry_MagicItem(const void *object, void *apTable, uint32_t auiHashValue) {
   const char *bytes = static_cast<const char *>(object);
-  uint64_t index = (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & mask;
-  return static_cast<char *>(base) + index * 16;
+  uint64_t index = (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & auiHashValue;
+  return static_cast<char *>(apTable) + index * 16;
 }
 
 // @f4 0x140d18330  bscore/BSTScatterTable.h:213
@@ -3512,9 +3512,9 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSCreatedObjectManager(unsigned 
 
 // @f4 0x140d18340  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_MagicItem(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_MagicItem(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140d18350  bscore/BSTScatterTable.h:701
@@ -3526,12 +3526,12 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis, Entry20* apEntries)
+void BSTScatterTableKernel_InitializeTable_BGSCreatedObjectManager(char* apThis, Entry20* apTable)
 {
-	if (!apEntries)
+	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apEntries)
-		apEntries->pD = 0;
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+		apTable->pD = 0;
 }
 
 // @f4 0x140d18370  bscore/BSTScatterTable.h:701
@@ -3549,19 +3549,19 @@ struct ScatterTableHeader
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slots)
+void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
-    if (slots)
+    if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
-            slots->next = 0;
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
+            apTable->next = 0;
     }
 }
 
 // @f4 0x140d18390  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
+void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 
 // @f4 0x140d183c0  bscore/BSTArray.inl:1478
@@ -3994,10 +3994,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSCreatedObjectManager(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSCreatedObjectManager(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BGSCreatedObjectManager(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSCreatedObjectManager(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSCreatedObjectManager

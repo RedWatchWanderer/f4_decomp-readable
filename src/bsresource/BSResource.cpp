@@ -213,9 +213,9 @@ extern "C" void BSResource_KillSDM()
 
 extern "C" { extern unsigned char BSResource_AllowRuntimeStreamCreation; }
 
-void BSResource_SetAllowRuntimeStreamCreation(char v)
+void BSResource_SetAllowRuntimeStreamCreation(char aAllow)
 {
-    BSResource_AllowRuntimeStreamCreation = v;
+    BSResource_AllowRuntimeStreamCreation = aAllow;
 }
 
 // @f4 0x141b7d110  bsresource/BSResource.cpp:1148
@@ -4666,9 +4666,9 @@ int BSResource_DevNull_NullStream_DoOpen()
 // @f4 0x141b81e60  bsresource/BSResource.cpp:969
 // A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
 // The first three arguments are not read.
-int BSResource_DevNull_NullStream_DoRead(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
+int BSResource_DevNull_NullStream_DoRead(void* a_unused1, void* a_unused2, void* a_unused3, void** auiRead)
 {
-	*a_out = 0;
+	*auiRead = 0;
 	return 0;
 }
 
@@ -4703,9 +4703,9 @@ namespace ns_BSResource_GlobalPaths_DoTraversePrefix {
 void* BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(void* object, void* key, void** value);
 
 // src: reasoned; BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor with the address of the third argument. Name unknown.
-void* BSResource_GlobalPaths_DoTraversePrefix(void* object, void* apPrefix, void* value)
+void* BSResource_GlobalPaths_DoTraversePrefix(void* object, void* apPrefix, void* arTraverser)
 {
-    void* functor = value;
+    void* functor = arTraverser;
     return BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(object, apPrefix, &functor);
 }
 }   // namespace ns_BSResource_GlobalPaths_DoTraversePrefix
@@ -4755,9 +4755,9 @@ void BSResource_DevNull_DoUnmount()
 // @f4 0x141b82030  bsresource/BSResource.cpp:973
 // A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
 // The first three arguments are not read.
-int BSResource_DevNull_NullStream_DoWrite(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
+int BSResource_DevNull_NullStream_DoWrite(void* a_unused1, void* a_unused2, void* a_unused3, void** auiWrite)
 {
-	*a_out = 0;
+	*auiWrite = 0;
 	return 0;
 }
 
@@ -4885,19 +4885,19 @@ struct UintBSResource_IEntryDBEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintBSResource_IEntryDBEntry* GetNewEntry(UintBSResource_IEntryDBEntry* entries);
+    UintBSResource_IEntryDBEntry* GetNewEntry(UintBSResource_IEntryDBEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSResource_IEntryDBEntry* UintBSResource_IEntryDBEntryKernel::GetNewEntry(UintBSResource_IEntryDBEntry* entries)
+UintBSResource_IEntryDBEntry* UintBSResource_IEntryDBEntryKernel::GetNewEntry(UintBSResource_IEntryDBEntry* apTable)
 {
     UintBSResource_IEntryDBEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -6172,10 +6172,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IEntryDB

@@ -486,10 +486,10 @@ struct BSPathingStreamWrite {
 };
 
 // Writes the object's member at +0xD0 (the stream's first virtual function) and its 32-bit value at +0xD8.
-void IdleResultMovementData_Write(char* object, BSPathingStreamWrite& stream)
+void IdleResultMovementData_Write(char* object, BSPathingStreamWrite& arStream)
 {
-    stream.Write(object + 0xD0);
-    stream.WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
+    arStream.Write(object + 0xD0);
+    arStream.WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
 }
 
 // @f4 0x1424f4570  bspathfinding/MovementSelectIdleUtils.cpp:94
@@ -502,10 +502,10 @@ struct BSPathingStreamRead {
 };
 
 // Reads the object's member at +0xD0 (the stream's first virtual function) and its value at +0xD8 (the fifth).
-void IdleResultMovementData_Read(char* object, BSPathingStreamRead& stream)
+void IdleResultMovementData_Read(char* object, BSPathingStreamRead& arStream)
 {
-    stream.Read(object + 0xD0);
-    stream.ReadValue(object + 0xD8);
+    arStream.Read(object + 0xD0);
+    arStream.ReadValue(object + 0xD8);
 }
 
 // @f4 0x1424f4610  bspathfinding/MovementSelectIdleUtils.cpp:115
@@ -519,11 +519,11 @@ struct Source {
 
 // Binds the reader to its source and context, then fills the parts at +0x10 and +0x20 from the source; returns the
 // reader.
-void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source* source, void* context)
+void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source* arState, void* arPathFollowing)
 {
-    reader[0] = source;
-    reader[1] = context;
-    source->ReadFirst(reader + 2);
+    reader[0] = arState;
+    reader[1] = arPathFollowing;
+    arState->ReadFirst(reader + 2);
     static_cast<Source*>(reader[0])->ReadSecond(reader + 4);
     return reader;
 }
@@ -538,20 +538,20 @@ struct Cls {
     float f34;
 };
 
-extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, void* a, void* b, float f, float g)
+extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, void* arState, void* arPathFollowing, float afTargetSpeed, float afDistanceToGoal)
 {
-    self->ptr00 = a;
-    self->ptr08 = b;
-    void** vt = *reinterpret_cast<void***>(a);
+    self->ptr00 = arState;
+    self->ptr08 = arPathFollowing;
+    void** vt = *reinterpret_cast<void***>(arState);
     typedef void (*Fn18)(void*, void*);
     Fn18 fn18 = reinterpret_cast<Fn18>(vt[3]);
-    fn18(a, &self->unk10);
+    fn18(arState, &self->unk10);
     void** vt2 = *reinterpret_cast<void***>(self->ptr00);
     typedef void (*Fn20)(void*, void*);
     Fn20 fn20 = reinterpret_cast<Fn20>(vt2[4]);
     fn20(self->ptr00, &self->unk20);
-    self->f30 = f;
-    self->f34 = g;
+    self->f30 = afTargetSpeed;
+    self->f34 = afDistanceToGoal;
     return self;
 }
 

@@ -684,7 +684,7 @@ public:
 class BGSSceneActionDialogue : public BGSSceneAction
 {
 public:
-    virtual void Reset(void* scene);
+    virtual void Reset(void* apLoadGameBuffer);
 
     char unk18[0x48 - 0x18];
     uint32_t state;                  // 48
@@ -692,12 +692,12 @@ public:
     SharedRef shared;       // 68
 };
 
-void BGSSceneActionDialogue::Reset(void* scene)
+void BGSSceneActionDialogue::Reset(void* apLoadGameBuffer)
 {
     state = 0;
     shared.Reset();
     flags &= ~0x4000u;
-    Revert(scene);
+    Revert(apLoadGameBuffer);
 }
 }   // namespace ns_BGSSceneActionDialogue_Revert
 
@@ -714,10 +714,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, Closable21e* target)
+int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

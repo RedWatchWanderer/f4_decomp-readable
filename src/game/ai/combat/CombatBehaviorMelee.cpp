@@ -1255,20 +1255,20 @@ struct HandleOwner
 	void* unk10;
 	void* m_handle;  // 18
 
-	bool FindAttackAnimation(void* const& a_handle) const;
+	bool FindAttackAnimation(void* const& arEvent) const;
 };
 
 // Whether the value held at +0x18 equals the one passed by reference.
-bool HandleOwner::FindAttackAnimation(void* const& a_handle) const
+bool HandleOwner::FindAttackAnimation(void* const& arEvent) const
 {
-	return m_handle == a_handle;
+	return m_handle == arEvent;
 }
 
 // @f4 0x141168b50  game/ai/combat/CombatBehaviorMelee.cpp:647
 // Compares the 64-bit value at the given address with a candidate value.
-bool CombatBehaviorMelee_lambda_5835962d_operator_call(const void* unused, const uint64_t* value, uint64_t candidate)
+bool CombatBehaviorMelee_lambda_5835962d_operator_call(const void* unused, const uint64_t* arAttackData, uint64_t apAttackData)
 {
-    return *value == candidate;
+    return *arAttackData == apAttackData;
 }
 
 // @f4 0x141168b60  game/ai/combat/CombatBehaviorMelee.cpp:647
@@ -1305,12 +1305,12 @@ struct CombatBehaviorMelee_lambda_5f3b6869_operator_call_Node
 // Reasoned: a predicate: whether the node has the key (the predicate object is not used).
 struct CombatBehaviorMelee_lambda_5f3b6869_operator_call_Match
 {
-    bool CombatBehaviorMelee_lambda_5f3b6869_operator_call(CombatBehaviorMelee_lambda_5f3b6869_operator_call_Node* const* node, void* const* key) const;
+    bool CombatBehaviorMelee_lambda_5f3b6869_operator_call(CombatBehaviorMelee_lambda_5f3b6869_operator_call_Node* const* arAttackData, void* const* arEvent) const;
 };
 
-bool CombatBehaviorMelee_lambda_5f3b6869_operator_call_Match::CombatBehaviorMelee_lambda_5f3b6869_operator_call(CombatBehaviorMelee_lambda_5f3b6869_operator_call_Node* const* node, void* const* key) const
+bool CombatBehaviorMelee_lambda_5f3b6869_operator_call_Match::CombatBehaviorMelee_lambda_5f3b6869_operator_call(CombatBehaviorMelee_lambda_5f3b6869_operator_call_Node* const* arAttackData, void* const* arEvent) const
 {
-    return (*node)->key == *key;
+    return (*arAttackData)->key == *arEvent;
 }
 
 // @f4 0x141168ba0  game/ai/combat/CombatBehaviorMelee.cpp:681
@@ -1324,12 +1324,12 @@ struct CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl_Node
 struct CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl_Ref
 {
     CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl_Node* node;
-    bool CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl(void* const* key) const;
+    bool CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl(void* const* arEvent) const;
 };
 
-bool CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl_Ref::CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl(void* const* key) const
+bool CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl_Ref::CombatBehaviorMelee_lambda_5f3b6869_helper_func_cdecl(void* const* arEvent) const
 {
-    return node->key == *key;
+    return node->key == *arEvent;
 }
 
 // @f4 0x141168bc0  game/ai/combat/CombatBehaviorMelee.cpp:681
@@ -1880,9 +1880,9 @@ struct SampleArray {
     SampleRecord* records;
 };
 
-void BSTArray_ConstructItems_CombatAttackData(SampleArray* array, unsigned first, unsigned count, ObjectRef source) {
-    SampleRecord* ploc = array->records + first;
-    for (unsigned i = 0; i < count; ++i, ++ploc)
+void BSTArray_ConstructItems_CombatAttackData(SampleArray* array, unsigned aiStartIndex, unsigned aiCount, ObjectRef source) {
+    SampleRecord* ploc = array->records + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
         new (ploc) SampleRecord(source.object);
 }
 
@@ -2554,15 +2554,15 @@ struct RefCounted
 
 RefCounted* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
 
-void CombatObjectT_Load_CombatMeleeAimController(void* apThis, RefCounted** apOut)
+void CombatObjectT_Load_CombatMeleeAimController(void* apLoadGameBuffer, RefCounted** arspCombatObject)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apThis);
-	RefCounted* pOld = *apOut;
+	RefCounted* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+	RefCounted* pOld = *arspCombatObject;
 	if (pOld != pNew)
 	{
 		if (pNew)
 			_InterlockedIncrement(&pNew->iRefCount);
-		*apOut = pNew;
+		*arspCombatObject = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
 			pOld->DeleteThis();
 	}
@@ -3052,8 +3052,8 @@ struct TargetObject {
     void* unk_field_2;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatMotionStateChangeEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2, void* unk_arg3) {
-    void* arg_r9 = unk_arg3;
+TargetObject* CombatDelegate_void_cdecl_CombatMotionStateChangeEvent_ctor(TargetObject* self, void* apThread, void* apObject, void* apFunction) {
+    void* arg_r9 = apFunction;
 
     CombatPtr_ctor_CombatBehaviorThread(self);
 
@@ -3692,18 +3692,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatMeleeAimController_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_CombatMeleeAimController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4790,13 +4790,13 @@ void CombatMeleeDebugData_AttackDataArray::ConstructDefaultItems(uint32_t aiStar
 // Reasoned: an allocator's construct for pointers (the storage may be NULL).
 struct CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITimer_CombatBehaviorMelee_Allocator
 {
-    void CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITimer_CombatBehaviorMelee(void** storage, void* const* value);
+    void CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITimer_CombatBehaviorMelee(void** apObject, void* const* apCopyObject);
 };
 
-void CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITimer_CombatBehaviorMelee_Allocator::CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITimer_CombatBehaviorMelee(void** storage, void* const* value)
+void CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITimer_CombatBehaviorMelee_Allocator::CombatBlackboardMember_CreateObject_CombatStaticBlackboardMemberBase_AITimer_CombatBehaviorMelee(void** apObject, void* const* apCopyObject)
 {
-    if (storage)
-        *storage = *value;
+    if (apObject)
+        *apObject = *apCopyObject;
 }
 
 // @f4 0x14116ba60  game/ai/combat/CombatBlackboard.h:57
@@ -4831,9 +4831,9 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextMe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -5740,9 +5740,9 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee(void* a
 // @f4 0x14116c780  game/ai/combat/CombatBlackboard.inl:488
 void AITimer_LoadGame(void*, void*, void*);
 
-void CombatBlackboardMember_LoadObject_CombatStaticBlackboardMemberBase(void* apArg1, void* apArg2, void* apArg3)
+void CombatBlackboardMember_LoadObject_CombatStaticBlackboardMemberBase(void* apArg1, void* apLoadGameBuffer, void* apObject)
 {
-    AITimer_LoadGame(apArg3, apArg2, apArg3);
+    AITimer_LoadGame(apObject, apLoadGameBuffer, apObject);
 }
 
 // @f4 0x14116c790  game/ai/combat/CombatBlackboard.inl:470
@@ -5907,9 +5907,9 @@ struct UnknownRecord
     int unk0c;
     int unk10;
 };
-void CombatStaticBlackboardMemberBase_SetOffset(UnknownRecord* record, int value)
+void CombatStaticBlackboardMemberBase_SetOffset(UnknownRecord* record, int auiOffset)
 {
-    record->unk10 = value;
+    record->unk10 = auiOffset;
 }
 
 // @f4 0x14116ca90  bscore/BSTArray.inl:380

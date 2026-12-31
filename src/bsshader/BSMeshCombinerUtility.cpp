@@ -23,18 +23,18 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Allocates sixteen-byte aligned memory: small sizes come from the pool's allocator, large ones directly from the pool.
-void*BSMeshCombinerUtility::TryScrapAlloc(uint32_t size)
+void*BSMeshCombinerUtility::TryScrapAlloc(uint32_t auiSize)
 {
-    if (size < 0x100000) {
+    if (auiSize < 0x100000) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 16);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), auiSize, 16);
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 16, true);
 }
 
 

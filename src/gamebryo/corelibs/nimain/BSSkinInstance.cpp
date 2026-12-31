@@ -2867,8 +2867,8 @@ void BSSkin_Instance_operator_delete(void* ptr)
 
 // @f4 0x141bb4c10  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

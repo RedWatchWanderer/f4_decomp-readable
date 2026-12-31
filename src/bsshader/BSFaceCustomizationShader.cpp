@@ -422,7 +422,7 @@ void BSFaceCustomizationShader::SetupGeometry() {
 
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* currentPass)
+void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
 }
 
@@ -434,9 +434,9 @@ int BSFaceCustomizationShader_GetShaderDeclFromID() { return 0; }
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes "BSFaceCustomization" into the buffer.
-void BSFaceCustomizationShader_GetTechniqueName(void* unused1, void* unused2, void* buffer, uint32_t size)
+void BSFaceCustomizationShader_GetTechniqueName(void* unused1, void* auiTechniqueID, void* apBuffer, uint32_t auiBufferSize)
 {
-    BSsprintf_char_uint64(buffer, size, "BSFaceCustomization");
+    BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSFaceCustomization");
 }
 
 // @f4 0x142884430  bsshader/BSFaceCustomizationShader.cpp:285

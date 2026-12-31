@@ -21,15 +21,15 @@ struct CopyTail {
 
 void NiPointLight_CopyMembers(CopyTail* src, CopyTail* dst);
 
-void NiSpotLight_CopyMembers(CopyTail* src, CopyTail* dst)
+void NiSpotLight_CopyMembers(CopyTail* src, CopyTail* pDest)
 {
-    NiPointLight_CopyMembers(src, dst);
-    dst->counter0 = src->counter0;
-    dst->counter1 = src->counter1;
-    dst->counter2 = src->counter2;
-    dst->counter3 = src->counter3;
-    dst->counter4 = src->counter4;
-    dst->counter5 = src->counter5;
+    NiPointLight_CopyMembers(src, pDest);
+    pDest->counter0 = src->counter0;
+    pDest->counter1 = src->counter1;
+    pDest->counter2 = src->counter2;
+    pDest->counter3 = src->counter3;
+    pDest->counter4 = src->counter4;
+    pDest->counter5 = src->counter5;
 }
 
 // @f4 0x141bd4770  gamebryo/corelibs/nimain/NiSpotLight.cpp:62

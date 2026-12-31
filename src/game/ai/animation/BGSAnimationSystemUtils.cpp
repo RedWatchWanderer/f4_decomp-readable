@@ -3794,9 +3794,9 @@ struct SourceObject {
     uint8_t unk_field_8;
 };
 
-TargetObject* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils(TargetObject* self, SourceObject* src) {
+TargetObject* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils(TargetObject* self, SourceObject* amOtherPair) {
     BSFixedString_ctor_3(self);
-    uint8_t val = src->unk_field_8;
+    uint8_t val = amOtherPair->unk_field_8;
     self->unk_field_8 = val;
     return self;
 }
@@ -6951,17 +6951,17 @@ bool BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(StringArray* ar
 void BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace(void* first, void* second, uint32_t third);
 
 // Forwards to BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace without the object pointer.
-void BSRagdollDriverInterface_TransformCharacterWorldSpacePoseToWorldSpaceImpl(void* self, void* first, void* second, uint32_t third)
+void BSRagdollDriverInterface_TransformCharacterWorldSpacePoseToWorldSpaceImpl(void* self, void* arContext, void* apPose, uint32_t aNumBones)
 {
-    BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace(first, second, third);
+    BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpace(arContext, apPose, aNumBones);
 }
 
 // @f4 0x140f9a220  game/ai/animation/BGSAnimationSystemUtils.cpp:91
 void BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(unsigned __int64, unsigned __int64, unsigned int);
 
-void BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+void BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl(void*, unsigned __int64 arContext, unsigned __int64 apPose, unsigned int aNumBones)
 {
-	BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(auiArg1, auiArg2, (unsigned int)auiArg3);
+	BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(arContext, apPose, (unsigned int)aNumBones);
 }
 
 // @f4 0x140f9a240  bscore/BSTArray.inl:286

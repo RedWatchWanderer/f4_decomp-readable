@@ -240,10 +240,10 @@ void BSFadeNode_OnVisible_NiCullingProcess(LeafAnimNodeView* node, LeafAnimUpdat
 
 // src: RTTI (slot 57 of BSLeafAnimNode's vtable); the function's name is not known. When leaf animation is on and
 // the update asks for it, feeds the camera's position and radius to the node's animation, then runs the base slot.
-void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* data)
+void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* arCuller)
 {
-    if (BSFadeNode_bFadeEnabled && data->animate) {
-        LeafAnimCamera* camera = data->camera;
+    if (BSFadeNode_bFadeEnabled && arCuller->animate) {
+        LeafAnimCamera* camera = arCuller->camera;
         float fadjusteddist = 0.0f;
         LeafAnimBound bound;
         bound.center = camera->worldPosition;
@@ -252,7 +252,7 @@ void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* data)
         BSFadeNode_DetermineMeshLODLevel(node, fadjusteddist);
         node->unk1B0 = BSFadeNode_iFadeCounter;
     }
-    BSFadeNode_OnVisible_NiCullingProcess(node, data);
+    BSFadeNode_OnVisible_NiCullingProcess(node, arCuller);
 }
 
 // @f4 0x1427d3bc0  bsshader/BSLeafAnimNode.cpp:168

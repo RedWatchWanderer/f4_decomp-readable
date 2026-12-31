@@ -473,12 +473,12 @@ public:
 };
 
 // Reasoned: clears the held pointer and drops its reference.
-void BGSAcousticSpace_Clone3D(void* unused1, void* unused2, BGSAcousticSpace_Clone3D_Object** held)
+void BGSAcousticSpace_Clone3D(void* unused1, void* apRequester, BGSAcousticSpace_Clone3D_Object** arsp3d)
 {
-    BGSAcousticSpace_Clone3D_Object* object = *held;
+    BGSAcousticSpace_Clone3D_Object* object = *arsp3d;
     if (object)
     {
-        *held = NULL;
+        *arsp3d = NULL;
         if (_InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis();
     }
@@ -524,9 +524,9 @@ extern "C" {
     extern void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(void* rcx, void* rdx, void* r8);
 }
 
-void TESForm_InitItemT_TESRegion_BGSAcousticSpace(void* rcx, void* rdx, void* r8) {
-    void* target_rcx = rdx;
-    void* target_rdx = r8;
+void TESForm_InitItemT_TESRegion_BGSAcousticSpace(void* rcx, void* apData, void* auiID) {
+    void* target_rcx = apData;
+    void* target_rdx = auiID;
     void* target_r8 = rcx;
 
     TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(target_rcx, target_rdx, target_r8);

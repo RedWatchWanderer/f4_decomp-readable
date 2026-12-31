@@ -8556,17 +8556,17 @@ uint32_t StoreBlock::FreeAccess_QKey() const
 }   // namespace ns_FreeAccess_QKey
 
 // @f4 0x141d4f2c0  bsgraphics/win32/BSD3DResourceCreator.cpp:147
-__int64 TAccess_AddrAccessNode_QLeftChild(const __int64* value)
+__int64 TAccess_AddrAccessNode_QLeftChild(const __int64* apBlock)
 {
-    return *value;
+    return *apBlock;
 }
 
 // @f4 0x141d4f2d0  bsgraphics/win32/BSD3DResourceCreator.cpp:147
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
-void* TAccess_FreeAccessNode_QLeftChild(void* self, void* a2)
+void* TAccess_FreeAccessNode_QLeftChild(void* apBlock, void* a2)
 {
-    return *(void**)((char*)self + 0x20);
+    return *(void**)((char*)apBlock + 0x20);
 }
 
 // @f4 0x141d4f2e0  bsgraphics/win32/BSD3DResourceCreator.cpp:97
@@ -8589,60 +8589,60 @@ int32_t FreeAccess_QMaxKeyValue()
 }
 
 // @f4 0x141d4f310  bsgraphics/win32/BSD3DResourceCreator.cpp:166
-void* AddrAccessNode_QNode_BSD3DResourceCreator(void* value)
+void* AddrAccessNode_QNode_BSD3DResourceCreator(void* apBlock)
 {
-    return value;
+    return apBlock;
 }
 
 // @f4 0x141d4f320  bsgraphics/win32/BSD3DResourceCreator.cpp:164
-void* AddrAccessNode_QNode_BSD3DResourceCreator_2(void* value)
+void* AddrAccessNode_QNode_BSD3DResourceCreator_2(void* apBlock)
 {
-    return value;
+    return apBlock;
 }
 
 // @f4 0x141d4f330  bsgraphics/win32/BSD3DResourceCreator.cpp:182
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
-void* FreeAccessNode_QNode_BSD3DResourceCreator(void* self)
+void* FreeAccessNode_QNode_BSD3DResourceCreator(void* apBlock)
 {
-    return (char*)self + 0x20;
+    return (char*)apBlock + 0x20;
 }
 
 // @f4 0x141d4f340  bsgraphics/win32/BSD3DResourceCreator.cpp:180
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
-void* FreeAccessNode_QNode_BSD3DResourceCreator_2(void* self)
+void* FreeAccessNode_QNode_BSD3DResourceCreator_2(void* apBlock)
 {
-    return (char*)self + 0x20;
+    return (char*)apBlock + 0x20;
 }
 
 // @f4 0x141d4f350  bscore/bstintrusiverbtree.h:28
 // Answers the block's secondary link.
-void* BSTIntrusiveRBTree_LeftRight_QOtherSide_AddrAccess(void** block)
+void* BSTIntrusiveRBTree_LeftRight_QOtherSide_AddrAccess(void** apNode)
 {
-    return block[1];
+    return apNode[1];
 }
 
 // @f4 0x141d4f360  bscore/bstintrusiverbtree.h:28
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
-void* BSTIntrusiveRBTree_LeftRight_QOtherSide_FreeAccess(void* self, void* a2)
+void* BSTIntrusiveRBTree_LeftRight_QOtherSide_FreeAccess(void* apNode, void* a2)
 {
-    return *(void**)((char*)self + 0x28);
+    return *(void**)((char*)apNode + 0x28);
 }
 
 // @f4 0x141d4f370  bscore/bstintrusiverbtree.h:36
-__int64 BSTIntrusiveRBTree_RightLeft_QOtherSide_AddrAccess(const __int64* value)
+__int64 BSTIntrusiveRBTree_RightLeft_QOtherSide_AddrAccess(const __int64* apNode)
 {
-    return *value;
+    return *apNode;
 }
 
 // @f4 0x141d4f380  bscore/bstintrusiverbtree.h:36
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
-void* BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess(void* self, void* a2)
+void* BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess(void* apNode, void* a2)
 {
-    return *(void**)((char*)self + 0x20);
+    return *(void**)((char*)apNode + 0x20);
 }
 
 // @f4 0x141d4f390  bsgraphics/win32/BSD3DResourceCreator.cpp:143
@@ -8655,8 +8655,8 @@ uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
 
 // @f4 0x141d4f3a0  bsgraphics/win32/BSD3DResourceCreator.cpp:143
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt38ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[7]) & 0xfffffffffffffffe;
+uint64_t MaskQwordAt38ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
+    return static_cast<uint64_t>(apBlock[7]) & 0xfffffffffffffffe;
 }
 
 // @f4 0x141d4f3b0  bsgraphics/win32/BSD3DResourceCreator.cpp:89
@@ -8669,17 +8669,17 @@ uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 
 // @f4 0x141d4f3c0  bsgraphics/win32/BSD3DResourceCreator.cpp:151
 // Answers the block's secondary link.
-void* TAccess_AddrAccessNode_QRightChild(void** block)
+void* TAccess_AddrAccessNode_QRightChild(void** apBlock)
 {
-    return block[1];
+    return apBlock[1];
 }
 
 // @f4 0x141d4f3d0  bsgraphics/win32/BSD3DResourceCreator.cpp:151
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
-void* TAccess_FreeAccessNode_QRightChild(void* self, void* a2)
+void* TAccess_FreeAccessNode_QRightChild(void* apBlock, void* a2)
 {
-    return *(void**)((char*)self + 0x28);
+    return *(void**)((char*)apBlock + 0x28);
 }
 
 // @f4 0x141d4f3e0  bsgraphics/win32/BSD3DResourceCreator.cpp:99
@@ -8692,17 +8692,17 @@ void* RBTNode_QRightChild(void** block)
 // @f4 0x141d4f3f0  bsgraphics/win32/BSD3DResourceCreator.cpp:155
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
-void* TAccess_AddrAccessNode_QRootPtr(void* self, void* a2)
+void* TAccess_AddrAccessNode_QRootPtr(void* apBlock, void* a2)
 {
-    return *(void**)((char*)self + 0x10);
+    return *(void**)((char*)apBlock + 0x10);
 }
 
 // @f4 0x141d4f400  bsgraphics/win32/BSD3DResourceCreator.cpp:155
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
-void* TAccess_FreeAccessNode_QRootPtr(void* self, void* a2)
+void* TAccess_FreeAccessNode_QRootPtr(void* apBlock, void* a2)
 {
-    return *(void**)((char*)self + 0x30);
+    return *(void**)((char*)apBlock + 0x30);
 }
 
 // @f4 0x141d4f410  bsgraphics/win32/BSD3DResourceCreator.cpp:105
@@ -8730,24 +8730,24 @@ uint64_t BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess(const StoreBlock* apN
 // @f4 0x141d4f430  bscore/bstintrusiverbtree.h:27
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
-void* BSTIntrusiveRBTree_LeftRight_QThisSide_FreeAccess(void* self, void* a2)
+void* BSTIntrusiveRBTree_LeftRight_QThisSide_FreeAccess(void* apNode, void* a2)
 {
-    return *(void**)((char*)self + 0x20);
+    return *(void**)((char*)apNode + 0x20);
 }
 
 // @f4 0x141d4f440  bscore/bstintrusiverbtree.h:35
 // Answers the block's secondary link.
-void* BSTIntrusiveRBTree_RightLeft_QThisSide_AddrAccess(void** block)
+void* BSTIntrusiveRBTree_RightLeft_QThisSide_AddrAccess(void** apNode)
 {
-    return block[1];
+    return apNode[1];
 }
 
 // @f4 0x141d4f450  bscore/bstintrusiverbtree.h:35
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
-void* BSTIntrusiveRBTree_RightLeft_QThisSide_FreeAccess(void* self, void* a2)
+void* BSTIntrusiveRBTree_RightLeft_QThisSide_FreeAccess(void* apNode, void* a2)
 {
-    return *(void**)((char*)self + 0x28);
+    return *(void**)((char*)apNode + 0x28);
 }
 
 // @f4 0x141d4f460  bscore/bstintrusiverbtree.h:204

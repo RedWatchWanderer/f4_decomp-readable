@@ -74,9 +74,9 @@ Owner* SPECIALMenuEvent_QSource(Object* object);
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void SPECIALMenuEvent_UnregisterSink(Object* object)
+void SPECIALMenuEvent_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(SPECIALMenuEvent_QSource(object), object);
+    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(SPECIALMenuEvent_QSource(apSink), apSink);
 }
 
 // @f4 0x140bb86b0  game/interface/menus/SPECIALMenu.cpp:597

@@ -9,12 +9,12 @@
 // @f4 0x14007ea90  shared/extradata/ContainerItemExtra.cpp:155
 struct SEA90 { void* a; void* b; float c; };
 
-bool ContainerItemExtra_Compare(SEA90* x, SEA90* y)
+bool ContainerItemExtra_Compare(SEA90* x, SEA90* apCompare)
 {
-    if (!y) return true;
-    if (x->a != y->a) return true;
-    if (x->b != y->b) return true;
-    if (x->c != y->c) return true;
+    if (!apCompare) return true;
+    if (x->a != apCompare->a) return true;
+    if (x->b != apCompare->b) return true;
+    if (x->c != apCompare->c) return true;
     return false;
 }
 

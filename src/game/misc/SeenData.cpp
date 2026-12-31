@@ -58,9 +58,9 @@ struct Bits
     uint32_t words[1];
 };
 
-bool SeenData_IsSeenBitTrue(Bits* object, uint32_t index, uint32_t slot)
+bool SeenData_IsSeenBitTrue(Bits* object, uint32_t aiX, uint32_t aiY)
 {
-    uint32_t iwhichbit = (slot << 4) + index;
+    uint32_t iwhichbit = (aiY << 4) + aiX;
     uint32_t word_index = iwhichbit >> 5;
     uint32_t word = object->words[word_index];
     uint32_t bit = iwhichbit - (word_index << 5);

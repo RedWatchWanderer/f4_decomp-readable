@@ -703,11 +703,11 @@ public:
     bool DoHasChildForm(void* name, uint32_t value);
 };
 
-bool BGSCompoundSoundDef::DoHasChildForm(void* name, uint32_t auiRecurseLimit)
+bool BGSCompoundSoundDef::DoHasChildForm(void* apFormToCheckFor, uint32_t auiRecurseLimit)
 {
-    if (name) {
+    if (apFormToCheckFor) {
         Request kfunctor;
-        kfunctor.name = name;
+        kfunctor.name = apFormToCheckFor;
         kfunctor.value = auiRecurseLimit;
         kfunctor.found = false;
         Request* pointer = &kfunctor;
@@ -1035,10 +1035,10 @@ uint32_t BSCRC32_CRC_BGSSoundDescriptorForm_BGSCompoundSoundDef(const uint64_t* 
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 // Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_BGSSoundDescriptorForm_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BGSSoundDescriptorForm_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
     return value;
 }
 
@@ -2569,9 +2569,9 @@ SetForEachShimFunctor<HasChildFormFunctor>::operator()(BGSSoundDescriptorForm* c
 // @f4 0x1402cfef0  bscore/bstset.h:136
 extern "C" float BGSSoundDescriptorForm_GetMaxAudibleDistance(void* self);
 
-extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operator_call(void** self, void** param)
+extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operator_call(void** self, void** akKey)
 {
-    void* value = *param;
+    void* value = *akKey;
     float* out = static_cast<float*>(*self);
     if (value != nullptr) {
         float result = BGSSoundDescriptorForm_GetMaxAudibleDistance(value);
@@ -2969,12 +2969,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 16, 0, false);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
 }
 
 // @f4 0x1402d0450  bscore/BSTArray.inl:1313
@@ -3027,13 +3027,13 @@ struct BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValu
 };
 
 // Reasoned: constructs a pair in place (the storage may be NULL).
-void BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_Pair* pair, void* value, void* const* key)
+void BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_Pair* apEntry, void* apNext, void* const* aKey)
 {
-    if (pair)
+    if (apEntry)
     {
-        void* k = *key;
-        pair->value = value;
-        pair->key = k;
+        void* k = *aKey;
+        apEntry->value = apNext;
+        apEntry->key = k;
     }
 }
 
@@ -3216,9 +3216,9 @@ void BGSCompoundSoundDefCreator::BSTDerivedCreator_BGSCompoundSoundDef_BGSSoundD
 }   // namespace ns_BSTDerivedCreator_BGSCompoundSoundDef_BGSSoundDescriptor_Destroy
 
 // @f4 0x1402d0600  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BGSSoundDescriptorForm(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BGSSoundDescriptorForm(void* apEntry)
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    *(uintptr_t*)((uintptr_t)apEntry + 8) = 0;
 }
 
 // @f4 0x1402d0610  bscore/BSTScatterTable.h:1340

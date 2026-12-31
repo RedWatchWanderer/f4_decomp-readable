@@ -75,9 +75,9 @@ extern void* tes_2;
 
 uint16_t TES_GetDeadCount(void*, void*);
 
-uint32_t GameScript_mem_ActorBase_GetDeadCount(void*, void*, void* object)
+uint32_t GameScript_mem_ActorBase_GetDeadCount(void*, void*, void* apSelf)
 {
-    return TES_GetDeadCount(tes_2, object);
+    return TES_GetDeadCount(tes_2, apSelf);
 }
 
 // @f4 0x1413f4150  game/script/bindings/BGSTESNPCBindings.cpp:44
@@ -215,9 +215,9 @@ unsigned short GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBa
 
 void TESActorBase_GetSex(void*, void*, void*);
 
-void GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESActorBase_GetSex(apArg3, apArg2, apArg3);
+    TESActorBase_GetSex(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x1413f4d90  game/script/bindings/BGSTESNPCBindings.cpp:100
@@ -3117,11 +3117,11 @@ IVirtualMachine* IVirtualMachine::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESN
 // @f4 0x1413f75c0  shared/formcomponents/TESActorBaseData.h:248
 void TESActorBaseData_SetFlagBit(void *object, unsigned int flag, bool enabled, bool update);
 
-void TESActorBaseData_SetProtected(void *object, bool enabled)
+void TESActorBaseData_SetProtected(void *object, bool abVal)
 {
-    if (enabled)
+    if (abVal)
         TESActorBaseData_SetFlagBit(object, 2, false, true);
-    TESActorBaseData_SetFlagBit(object, 0x800, enabled, true);
+    TESActorBaseData_SetFlagBit(object, 0x800, abVal, true);
 }
 
 // @f4 0x1413f7610  bsscript/bsscripttypetraitsobject.inl:299

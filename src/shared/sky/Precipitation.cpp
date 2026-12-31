@@ -2183,7 +2183,7 @@ struct RecordState
 
 struct StateOwner
 {
-    void NiCullingProcess_SetCustomCullPlanes(const RecordState& source);
+    void NiCullingProcess_SetCustomCullPlanes(const RecordState& arPlanes);
 
     RecordState& GetState()
     {
@@ -2191,37 +2191,37 @@ struct StateOwner
     }
 };
 
-void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& source)
+void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& arPlanes)
 {
     RecordState& destination = GetState();
-    destination.values[0] = source.values[0];
-    destination.values[1] = source.values[1];
-    destination.values[2] = source.values[2];
-    destination.values[3] = source.values[3];
-    destination.values[4] = source.values[4];
-    destination.values[5] = source.values[5];
-    destination.values[6] = source.values[6];
-    destination.values[7] = source.values[7];
-    destination.values[8] = source.values[8];
-    destination.values[9] = source.values[9];
-    destination.values[10] = source.values[10];
-    destination.values[11] = source.values[11];
-    destination.values[12] = source.values[12];
-    destination.values[13] = source.values[13];
-    destination.values[14] = source.values[14];
-    destination.values[15] = source.values[15];
-    destination.values[16] = source.values[16];
-    destination.values[17] = source.values[17];
-    destination.values[18] = source.values[18];
-    destination.values[19] = source.values[19];
-    destination.values[20] = source.values[20];
-    destination.values[21] = source.values[21];
-    destination.values[22] = source.values[22];
-    destination.values[23] = source.values[23];
-    destination.values[24] = source.values[24];
-    destination.values[25] = source.values[25];
-    destination.values[26] = source.values[26];
-    destination.values[27] = source.values[27];
+    destination.values[0] = arPlanes.values[0];
+    destination.values[1] = arPlanes.values[1];
+    destination.values[2] = arPlanes.values[2];
+    destination.values[3] = arPlanes.values[3];
+    destination.values[4] = arPlanes.values[4];
+    destination.values[5] = arPlanes.values[5];
+    destination.values[6] = arPlanes.values[6];
+    destination.values[7] = arPlanes.values[7];
+    destination.values[8] = arPlanes.values[8];
+    destination.values[9] = arPlanes.values[9];
+    destination.values[10] = arPlanes.values[10];
+    destination.values[11] = arPlanes.values[11];
+    destination.values[12] = arPlanes.values[12];
+    destination.values[13] = arPlanes.values[13];
+    destination.values[14] = arPlanes.values[14];
+    destination.values[15] = arPlanes.values[15];
+    destination.values[16] = arPlanes.values[16];
+    destination.values[17] = arPlanes.values[17];
+    destination.values[18] = arPlanes.values[18];
+    destination.values[19] = arPlanes.values[19];
+    destination.values[20] = arPlanes.values[20];
+    destination.values[21] = arPlanes.values[21];
+    destination.values[22] = arPlanes.values[22];
+    destination.values[23] = arPlanes.values[23];
+    destination.values[24] = arPlanes.values[24];
+    destination.values[25] = arPlanes.values[25];
+    destination.values[26] = arPlanes.values[26];
+    destination.values[27] = arPlanes.values[27];
 }
 
 // @f4 0x14064b8d0  bsshader/shaders/BSParticleShaderEmitter.h:278
@@ -2283,7 +2283,7 @@ void NiFrustumPlanes::SetPlane(uint32_t ePlane, const NiPlane& kPlane)
 
 // @f4 0x14064b930  gamebryo/corelibs/nimain/NiCullingProcess.h:131
 
-void NiCullingProcess::SetUseCustomCullPlanes(bool v) { bCustomCullPlanes = v; }
+void NiCullingProcess::SetUseCustomCullPlanes(bool abUseCustom) { bCustomCullPlanes = abUseCustom; }
 
 // @f4 0x14064b940  bsshader/ShadowSceneNode.h:293
 namespace ns_ShadowSceneNode_SetWetnessEnvMap {
@@ -2476,12 +2476,12 @@ static inline __m128 TransformRow(__m128 row, const Matrix4& b)
     return _mm_add_ps(_mm_add_ps(_mm_mul_ps(w, b.rows[3]), _mm_mul_ps(y, b.rows[1])), _mm_add_ps(_mm_mul_ps(z, b.rows[2]), _mm_mul_ps(x, b.rows[0])));
 }
 
-Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& a, const Matrix4& b)
+Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& M1, const Matrix4& M2)
 {
-    __m128 r0 = TransformRow(a.rows[0], b);
-    __m128 r1 = TransformRow(a.rows[1], b);
-    __m128 r2 = TransformRow(a.rows[2], b);
-    __m128 r3 = TransformRow(a.rows[3], b);
+    __m128 r0 = TransformRow(M1.rows[0], M2);
+    __m128 r1 = TransformRow(M1.rows[1], M2);
+    __m128 r2 = TransformRow(M1.rows[2], M2);
+    __m128 r3 = TransformRow(M1.rows[3], M2);
     _MM_TRANSPOSE4_PS(r0, r1, r2, r3);
     Matrix4 result;
     result.rows[0] = r0;

@@ -516,14 +516,14 @@ struct Obj {
     uint8_t field3d;
 };
 
-extern "C" void MovementHandlerAgentSprintActionTrigger_SaveGame(Obj* self, void* target)
+extern "C" void MovementHandlerAgentSprintActionTrigger_SaveGame(Obj* self, void* arStream)
 {
-    VTable* vtbl = *reinterpret_cast<VTable**>(target);
-    vtbl->func20(target, self->field38);
-    VTable* vtbl2 = *reinterpret_cast<VTable**>(target);
-    vtbl2->func50(target, self->field3c);
-    VTable* vtbl3 = *reinterpret_cast<VTable**>(target);
-    vtbl3->func50(target, self->field3d);
+    VTable* vtbl = *reinterpret_cast<VTable**>(arStream);
+    vtbl->func20(arStream, self->field38);
+    VTable* vtbl2 = *reinterpret_cast<VTable**>(arStream);
+    vtbl2->func50(arStream, self->field3c);
+    VTable* vtbl3 = *reinterpret_cast<VTable**>(arStream);
+    vtbl3->func50(arStream, self->field3d);
 }
 
 // @f4 0x140f39e50  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:261
@@ -556,18 +556,18 @@ struct SprintActionTriggerLoadView {
 
 // src: RTTI (slot 12 of MovementHandlerAgentSprintActionTrigger's vtable); the function's name is not known. Reads
 // the value at +0x38 and the flags at +0x3C and +0x3D; saves older than version 0x24 hold one more flag, skipped.
-void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadView* agent, SprintLoadStream* stream)
+void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadView* agent, SprintLoadStream* arStream)
 {
     {
         uint32_t value;
-        stream->ReadUInt32(&value);
+        arStream->ReadUInt32(&value);
         agent->unk38 = value;
-        stream->ReadBool(&agent->unk3C);
-        if (stream->GetVersion() < 0x24) {
-            stream->ReadBool(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
+        arStream->ReadBool(&agent->unk3C);
+        if (arStream->GetVersion() < 0x24) {
+            arStream->ReadBool(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }
-    stream->ReadBool(&agent->unk3D);
+    arStream->ReadBool(&agent->unk3D);
 }
 
 // @f4 0x140f39ec0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:319
@@ -1281,10 +1281,10 @@ struct TargetVtbl {
     virtual void invoke(void* a, float* b, void* c, void* d) {}
 };
 
-void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* a, void* b, void* c)
+void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
 {
     float zero = 0.0f;
-    self->invoke(a, &zero, b, c);
+    self->invoke(arLocation, &zero, arRetPointOnPath, arRetTangent);
 }
 
 // @f4 0x140f3a740  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:284

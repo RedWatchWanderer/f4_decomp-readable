@@ -5324,9 +5324,9 @@ bool GetUpStartImpl(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (GetUpStartHandler). The animation-event handler returns what GetUpStartImpl reports for the actor.
-bool ExecuteHandler(GetUpStartHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(GetUpStartHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    return GetUpStartImpl(&actor);
+    return GetUpStartImpl(&arActor);
 }
 
 // @f4 0x140f6dcf0  game/ai/animation/AnimationEventHandlers.cpp:2843

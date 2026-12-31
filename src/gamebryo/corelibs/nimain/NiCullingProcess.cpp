@@ -150,10 +150,10 @@ struct Owner {
 };
 
 // NiCullingProcess_SetFrustum: copies the incoming block, updates the sub-object, then marks the owner ready.
-void NiCullingProcess_SetFrustum(Owner* owner, const Block7& in) {
+void NiCullingProcess_SetFrustum(Owner* owner, const Block7& kFrustum) {
     HolderBlock* holder = owner->holder;
     if (holder) {
-        owner->block = in;
+        owner->block = kFrustum;
         NiFrustumPlanes_Set_NiFrustum(&owner->sub, &owner->block, &holder->transform);
         owner->state = 0x3f;
     }
@@ -401,10 +401,10 @@ static_assert(offsetof(FlagWordObject, flags) == 0x60, "");
 
 // NiFrustumPlanes_IsPlaneActive  src: unknown
 // Whether the bit at the given index of the object's flag word is set.
-unsigned char NiFrustumPlanes_IsPlaneActive(const FlagWordObject* obj, unsigned int index)
+unsigned char NiFrustumPlanes_IsPlaneActive(const FlagWordObject* obj, unsigned int ePlane)
 {
     unsigned int word = obj->flags;
-    return (word & (1u << index)) != 0;
+    return (word & (1u << ePlane)) != 0;
 }
 
 // @f4 0x141bc4f10  gamebryo/corelibs/nimain/NiAVObject.h:211
@@ -446,15 +446,15 @@ struct FlagTarget
     uint64_t flags;
 };
 
-void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* target, bool set)
+void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* arObject, bool abAccumulated)
 {
     if (!source->enabled)
         return;
 
-    if (set)
-        target->flags |= 0x40000000000ULL;
+    if (abAccumulated)
+        arObject->flags |= 0x40000000000ULL;
     else
-        target->flags &= 0xfffffbffffffffffULL;
+        arObject->flags &= 0xfffffbffffffffffULL;
 }
 
 // @f4 0x142aef610  gamebryo/corelibs/nimain/NiCullingProcess.cpp:20

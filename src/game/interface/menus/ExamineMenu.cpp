@@ -166,10 +166,10 @@ void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 
 void ExamineMenu_OnVirtualKeyboardCancel(void* apThis);
 
-void ExamineMenu_VirtualKeyboardUserCancelled(void* apThis)
+void ExamineMenu_VirtualKeyboardUserCancelled(void* apData)
 {
-	if (apThis)
-		ExamineMenu_OnVirtualKeyboardCancel(apThis);
+	if (apData)
+		ExamineMenu_OnVirtualKeyboardCancel(apData);
 }
 
 // @f4 0x140b19c00  game/interface/menus/ExamineMenu.cpp:2709
@@ -1567,15 +1567,15 @@ struct ExamineMenu_SetMouseRotation_Part
 // Reasoned: switches the part at 0x110 on or off.
 struct ExamineMenu_SetMouseRotation_Owner
 {
-    void ExamineMenu_SetMouseRotation(bool on);
+    void ExamineMenu_SetMouseRotation(bool aRotation);
 
     uint8_t            unk000[0x110];
     ExamineMenu_SetMouseRotation_Part part; // 0x110
 };
 
-void ExamineMenu_SetMouseRotation_Owner::ExamineMenu_SetMouseRotation(bool on)
+void ExamineMenu_SetMouseRotation_Owner::ExamineMenu_SetMouseRotation(bool aRotation)
 {
-    if (on)
+    if (aRotation)
         part.Inventory3DManager_StartMouseRotation();
     else
         part.Inventory3DManager_StopMouseRotation();
@@ -1593,9 +1593,9 @@ void ExamineMenu_ToggleItemEquipped(CookingMenu* object)
 
 // @f4 0x140b20a60  game/interface/menus/ExamineMenu.cpp:4726
 extern void BGSMod_Attachment_Mod_GetRankSuffix(unsigned int value);
-void ExamineMenu_GetRankSuffix(const void* context, unsigned int value)
+void ExamineMenu_GetRankSuffix(const void* context, unsigned int uirank)
 {
-    BGSMod_Attachment_Mod_GetRankSuffix(value);
+    BGSMod_Attachment_Mod_GetRankSuffix(uirank);
 }
 
 // @f4 0x140b20a70  game/interface/menus/ExamineMenu.cpp:4716
@@ -8446,11 +8446,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_101bb33b(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_101bb33b(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(object, &holderPtr);
 }
@@ -8466,11 +8466,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_17ba5ff2(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_17ba5ff2(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132(object, &holderPtr);
 }
@@ -8486,11 +8486,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8ca1d11d(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8ca1d11d(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac(object, &holderPtr);
 }
@@ -8535,9 +8535,9 @@ struct BGSObjectInstanceExtra {
     void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_26b7e685(Actor* actor, bool skipFlagged);
 };
 
-void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_26b7e685(Actor* actor, bool abIgnoreCollections)
+void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_26b7e685(Actor* arFunctor, bool abIgnoreCollections)
 {
-    RecordVisitor visitor = { abIgnoreCollections, actor };
+    RecordVisitor visitor = { abIgnoreCollections, arFunctor };
     const VisitorReference callback = { &visitor };
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4(this, callback);
 }
@@ -8553,11 +8553,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4b558d91(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4b558d91(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411(object, &holderPtr);
 }
@@ -8573,10 +8573,10 @@ struct Temp {
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e(void* owner, Temp*& record);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4bc83b4a(void* owner, void* arg, char abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4bc83b4a(void* owner, void* arFunctor, char abIgnoreCollections)
 {
     Temp t;
-    t.arg = arg;
+    t.arg = arFunctor;
     t.bytePtr = &abIgnoreCollections;
     Temp* p = &t;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e(owner, p);
@@ -8593,11 +8593,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b79c7cef(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4deff719(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4deff719(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b79c7cef(object, &holderPtr);
 }
@@ -8613,11 +8613,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_581455a5(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_581455a5(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527(object, &holderPtr);
 }
@@ -8633,11 +8633,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f5a114ca(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f5a114ca(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d(object, &holderPtr);
 }
@@ -8653,11 +8653,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f844683a(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f844683a(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(object, &holderPtr);
 }
@@ -9737,9 +9737,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_03e9e84b {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_03e9e84b(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_03e9e84b(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_03e9e84b
@@ -9749,9 +9749,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_069e705c {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_069e705c(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_069e705c(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_069e705c
@@ -9761,9 +9761,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_2b2a6e42 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b79c7cef(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_2b2a6e42(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_2b2a6e42(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b79c7cef(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_2b2a6e42
@@ -9773,9 +9773,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_3ee71ab6 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_3ee71ab6(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_3ee71ab6(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_3ee71ab6
@@ -9785,9 +9785,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_457300cb {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_457300cb(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_457300cb(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_457300cb
@@ -9797,9 +9797,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6d6d9cbf {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_6d6d9cbf(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_6d6d9cbf(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6d6d9cbf
@@ -9809,9 +9809,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_7d3cd080 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_7d3cd080(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_7d3cd080(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_7d3cd080
@@ -9821,9 +9821,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_855cf288 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_855cf288(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_855cf288(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_855cf288
@@ -9833,9 +9833,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_9ae9449e {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_9ae9449e(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_9ae9449e(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_9ae9449e
@@ -9969,9 +9969,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_debf6b79 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_debf6b79(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_debf6b79(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_debf6b79
@@ -12510,16 +12510,16 @@ struct EntryState
     uint64_t baseState[15];
     bool initialized;
 
-    void InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91(EntryOwner* owner, const EntryData* data);
+    void InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91(EntryOwner* arValidationFunc, const EntryData* arSortingFunc);
 };
 
 void InventoryUserUIInterface_ClearEntries(EntryState* entry, EntryOwner* owner, const EntryData* data);
 void InventoryUserUIInterface_AddEntries_lambda_bf11cf91(EntryState* entry, EntryOwner* owner, const EntryData* data);
 
-void EntryState::InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91(EntryOwner* owner, const EntryData* data)
+void EntryState::InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91(EntryOwner* arValidationFunc, const EntryData* arSortingFunc)
 {
-    InventoryUserUIInterface_ClearEntries(this, owner, data);
-    InventoryUserUIInterface_AddEntries_lambda_bf11cf91(this, owner, data);
+    InventoryUserUIInterface_ClearEntries(this, arValidationFunc, arSortingFunc);
+    InventoryUserUIInterface_AddEntries_lambda_bf11cf91(this, arValidationFunc, arSortingFunc);
     initialized = false;
 }
 

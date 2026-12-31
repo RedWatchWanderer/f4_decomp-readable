@@ -872,9 +872,9 @@ extern void* pPlayer_2;
 
 float TESObjectREFR_GetDistanceSqFromPoint(void* source, void* target);
 
-bool FootstepParticleDistanceTest(void* object, float distance)
+bool FootstepParticleDistanceTest(void* arImpactPt, float aMaxDist)
 {
-    return TESObjectREFR_GetDistanceSqFromPoint(pPlayer_2, object) <= distance * distance;
+    return TESObjectREFR_GetDistanceSqFromPoint(pPlayer_2, arImpactPt) <= aMaxDist * aMaxDist;
 }
 
 // @f4 0x140d1be10  game/misc/BGSImpactManager.cpp:249

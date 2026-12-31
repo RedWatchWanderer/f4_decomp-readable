@@ -5,11 +5,11 @@
 #include "NiPoint3.h"
 
 // @f4 0x141c07660  gamebryo/corelibs/nicollision/NiSegment.cpp:22
-struct Segment { Point3 origin,direction; Point3 NiSegment_GetPoint(float distance); };
+struct Segment { Point3 origin,direction; Point3 NiSegment_GetPoint(float fS); };
 // Evaluates origin plus a scaled direction.
-Point3 Segment::NiSegment_GetPoint(float distance) {
+Point3 Segment::NiSegment_GetPoint(float fS) {
  Point3 scaled,point;
- scaled.x=distance*direction.x; scaled.y=distance*direction.y; scaled.z=distance*direction.z;
+ scaled.x=fS*direction.x; scaled.y=fS*direction.y; scaled.z=fS*direction.z;
  point.x=origin.x+scaled.x; point.y=origin.y+scaled.y; point.z=origin.z+scaled.z;
  return point;
 }

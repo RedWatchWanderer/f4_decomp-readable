@@ -131,14 +131,14 @@ uint32_t BGSEquipSlot_GetBaseSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Obje
 struct CombatInventoryItemSlot_GetSlotIndex_Ref
 {
     CombatInventoryItemSlot_GetSlotIndex_Object* object;
-    uint32_t CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* other) const;
+    uint32_t CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const;
 };
 
-uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* other) const
+uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const
 {
     CombatInventoryItemSlot_GetSlotIndex_Object* o = object;
-    if (o && o != other)
-        return BGSEquipSlot_GetBaseSlotIndex(o, other);
+    if (o && o != apSlot)
+        return BGSEquipSlot_GetBaseSlotIndex(o, apSlot);
     return 0;
 }
 
@@ -424,9 +424,9 @@ bool CombatInventoryItem_CheckBusy(const CombatInventoryItem*)
 // @f4 0x14104dc30  game/ai/combat/CombatInventoryItem.cpp:75
 uint8_t CombatController_IsFleeing(void*);
 
-bool CombatInventoryItem_CheckShouldEquip(void*, void* object)
+bool CombatInventoryItem_CheckShouldEquip(void*, void* apCombatController)
 {
-    return CombatController_IsFleeing(object) == 0;
+    return CombatController_IsFleeing(apCombatController) == 0;
 }
 
 // @f4 0x14104dc50  game/ai/combat/CombatInventoryItem.cpp:76
@@ -9298,9 +9298,9 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemTorch, CombatObjec
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -9312,9 +9312,9 @@ void BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -9326,9 +9326,9 @@ void BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy(void*, 
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -9340,9 +9340,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock(void*, CombatOb
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -9354,9 +9354,9 @@ void BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy(void*,
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -9368,9 +9368,9 @@ void BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy(void*,
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -9382,9 +9382,9 @@ void BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy(void*,
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 

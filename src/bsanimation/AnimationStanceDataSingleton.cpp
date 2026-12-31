@@ -1439,9 +1439,9 @@ void BSTScatterTableHeapAllocator_Deallocate_IAnimationStanceData(void*, void* a
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData(void*, BSAnimationDBData* product)
+void BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData(void*, BSAnimationDBData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
@@ -2446,10 +2446,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_SubgraphIdentifier(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_SubgraphIdentifier(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_SubgraphIdentifier(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_SubgraphIdentifier(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_SubgraphIdentifier

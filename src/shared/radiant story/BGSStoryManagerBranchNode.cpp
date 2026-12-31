@@ -185,8 +185,8 @@ struct VirtualObject {
   virtual void Unknown08(void *value);
 };
 
-void BGSStoryManagerBranchNode_AcceptVisitor(void *value, VirtualObject *object) {
-  object->Unknown08(value);
+void BGSStoryManagerBranchNode_AcceptVisitor(void *value, VirtualObject *aVisitor) {
+  aVisitor->Unknown08(value);
 }
 
 // @f4 0x1407f1400  shared/radiant story/BGSStoryManagerBranchNode.cpp:152

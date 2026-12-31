@@ -454,14 +454,14 @@ struct CreationClubMenu_HandleEvent_Struct {
     float unk3c;
 };
 
-extern "C" void StartMenuBase_HandleEvent(void* self, CreationClubMenu_HandleEvent_Struct* obj)
+extern "C" void StartMenuBase_HandleEvent(void* self, CreationClubMenu_HandleEvent_Struct* apEvent)
 {
-    if (obj->unk30 == 0xC) {
-        float f1 = obj->unk38;
-        float f2 = obj->unk3c;
+    if (apEvent->unk30 == 0xC) {
+        float f1 = apEvent->unk38;
+        float f2 = apEvent->unk3c;
         StartMenuBase_OnRightStickInput(reinterpret_cast<uint8_t*>(self) - 0x10, f1, f2);
     }
-    obj->unk24 = 2;
+    apEvent->unk24 = 2;
 }
 
 // @f4 0x140bbd0e0  game/interface/menus/StartMenuBase.cpp:689

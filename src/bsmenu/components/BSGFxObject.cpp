@@ -21,11 +21,11 @@ struct NamedValue
 };
 
 // Constructor.
-NamedValue::NamedValue(const char* n, void* o, uint32_t v)
+NamedValue::NamedValue(const char* apActionScriptClass, void* apConstructorParamsA, uint32_t aConstructorParamsCount)
 {
-    BSFixedStringCS_ctor_char(name, n);
-    object = o;
-    value = v;
+    BSFixedStringCS_ctor_char(name, apActionScriptClass);
+    object = apConstructorParamsA;
+    value = aConstructorParamsCount;
 }
 
 // @f4 0x1420f06d0  bsmenu/components/BSGFxObject.cpp:31
@@ -342,16 +342,16 @@ void Scaleform_GFx_Value_ObjectInterface_HasMember(void* first, void* second, vo
 // Reasoned: forwards with whether the masked type (0x08 & 0x8f) is 10.
 struct BSGFxObject_HasMember_Object
 {
-    void BSGFxObject_HasMember(void* arg);
+    void BSGFxObject_HasMember(void* name);
 
     void*    first;  // 0x00
     uint32_t flags;  // 0x08
     void*    second; // 0x10
 };
 
-void BSGFxObject_HasMember_Object::BSGFxObject_HasMember(void* arg)
+void BSGFxObject_HasMember_Object::BSGFxObject_HasMember(void* name)
 {
-    Scaleform_GFx_Value_ObjectInterface_HasMember(first, second, arg, (flags & 0x8f) == 0xa);
+    Scaleform_GFx_Value_ObjectInterface_HasMember(first, second, name, (flags & 0x8f) == 0xa);
 }
 
 // @f4 0x1420f0b10  bsmenu/components/BSGFxObject.cpp:327

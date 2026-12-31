@@ -511,27 +511,27 @@ struct BodyPart {
     FormReference<BGSTextureSet> textures[2];
 };
 
-void BGSBodyPart_InitItem(BodyPart* part, FormSource* source)
+void BGSBodyPart_InitItem(BodyPart* part, FormSource* apParentForm)
 {
-    if (!source || source->IsDeleted())
+    if (!apParentForm || apParentForm->IsDeleted())
         return;
     uint32_t uitempInt;
-    part->effects[0].explosion.Resolve(source, uitempInt);
-    part->effects[0].debris.Resolve(source, uitempInt);
-    part->effects[1].explosion.Resolve(source, uitempInt);
-    part->effects[2].explosion.Resolve(source, uitempInt);
-    part->effects[1].debris.Resolve(source, uitempInt);
-    part->impactSets[0].Resolve(source, uitempInt);
-    part->effects[2].debris.Resolve(source, uitempInt);
-    part->impactSets[2].Resolve(source, uitempInt);
-    part->impactSets[1].Resolve(source, uitempInt);
-    part->materials[0].Resolve(source, uitempInt);
-    part->materials[1].Resolve(source, uitempInt);
-    part->replacementArt.Resolve(source, uitempInt);
-    part->textures[0].Resolve(source, uitempInt);
-    part->textures[1].Resolve(source, uitempInt);
-    part->healthValue.Resolve(source, uitempInt);
-    part->hitArt.Resolve(source, uitempInt);
+    part->effects[0].explosion.Resolve(apParentForm, uitempInt);
+    part->effects[0].debris.Resolve(apParentForm, uitempInt);
+    part->effects[1].explosion.Resolve(apParentForm, uitempInt);
+    part->effects[2].explosion.Resolve(apParentForm, uitempInt);
+    part->effects[1].debris.Resolve(apParentForm, uitempInt);
+    part->impactSets[0].Resolve(apParentForm, uitempInt);
+    part->effects[2].debris.Resolve(apParentForm, uitempInt);
+    part->impactSets[2].Resolve(apParentForm, uitempInt);
+    part->impactSets[1].Resolve(apParentForm, uitempInt);
+    part->materials[0].Resolve(apParentForm, uitempInt);
+    part->materials[1].Resolve(apParentForm, uitempInt);
+    part->replacementArt.Resolve(apParentForm, uitempInt);
+    part->textures[0].Resolve(apParentForm, uitempInt);
+    part->textures[1].Resolve(apParentForm, uitempInt);
+    part->healthValue.Resolve(apParentForm, uitempInt);
+    part->hitArt.Resolve(apParentForm, uitempInt);
 }
 }   // namespace ns_BGSBodyPart_InitItem
 
@@ -562,12 +562,12 @@ bool BGSBodyPart_IsDamageable(ObjectData* object)
 class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_692286e6(void* object, uint8_t** valuePtr);
 
-void BGSBodyPart::HideLimb(uint8_t value, NiAVObject* object)
+void BGSBodyPart::HideLimb(uint8_t auIndex, NiAVObject* apObj)
 {
-    if (object != nullptr)
+    if (apObj != nullptr)
     {
-        uint8_t* valuePtr = &value;
-        BSVisit_TraverseScenegraphGeometries_lambda_692286e6(object, &valuePtr);
+        uint8_t* valuePtr = &auIndex;
+        BSVisit_TraverseScenegraphGeometries_lambda_692286e6(apObj, &valuePtr);
     }
 }
 
@@ -584,15 +584,15 @@ struct ValueRef {
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_85893f47(void* pObject, ValueRef* pRef);
 
 // Runs the operation when the object is present.  src: reasoned name
-void BGSBodyPart::HideOnCrippleGeometry(uint32_t uValue, NiAVObject* pObject)
+void BGSBodyPart::HideOnCrippleGeometry(uint32_t auIndex, NiAVObject* apObj)
 {
-    if (pObject == NULL)
+    if (apObj == NULL)
         return;
 
     ValueRef ref;
-    ref.m_pValue = &uValue;
+    ref.m_pValue = &auIndex;
 
-    BSVisit_TraverseScenegraphGeometries_lambda_85893f47(pObject, &ref);
+    BSVisit_TraverseScenegraphGeometries_lambda_85893f47(apObj, &ref);
 }
 
 
@@ -601,12 +601,12 @@ void BGSBodyPart::HideOnCrippleGeometry(uint32_t uValue, NiAVObject* pObject)
 class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(void* object, uint8_t** valuePtr);
 
-void BGSBodyPart::ShowLimb(uint8_t value, NiAVObject* object)
+void BGSBodyPart::ShowLimb(uint8_t auIndex, NiAVObject* apObj)
 {
-    if (object != nullptr)
+    if (apObj != nullptr)
     {
-        uint8_t* valuePtr = &value;
-        BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(object, &valuePtr);
+        uint8_t* valuePtr = &auIndex;
+        BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(apObj, &valuePtr);
     }
 }
 
@@ -1872,37 +1872,37 @@ struct DecalForm
 
 DecalForm* ActorValue_RemapActorValueIndex(uint8_t formType);
 
-void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* state)
+void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* arData)
 {
-    state->unknown_00 = record->unknown_00;
-    state->texture = record->texture;
-    state->normal = record->normal;
-    state->unknown_18 = record->unknown_18;
-    state->unknown_20 = record->unknown_20;
-    state->unknown_28 = record->unknown_28;
-    state->unknown_30 = record->unknown_30;
-    state->unknown_4c = record->unknown_34;
-    state->unknown_50 = record->unknown_38;
-    state->unknown_54 = record->unknown_3c;
-    state->unknown_58 = record->unknown_40;
-    state->unknown_5c = record->unknown_44;
-    state->unknown_60 = record->unknown_48;
-    state->unknown_68 = record->unknown_50;
-    state->unknown_70 = record->unknown_58;
-    state->unknown_90 = record->unknown_60;
-    state->unknown_94 = record->unknown_64;
-    state->unknown_95 = record->unknown_65;
-    state->unknown_96 = record->unknown_66;
-    state->unknown_97 = record->unknown_68;
-    state->unknown_98 = record->unknown_69;
-    state->unknown_9a = record->unknown_6a;
-    state->unknown_9c = record->unknown_6b;
-    state->unknown_9d = record->unknown_6c;
-    state->unknown_9f = record->unknown_6d;
-    state->unknown_a0 = record->unknown_6e;
+    arData->unknown_00 = record->unknown_00;
+    arData->texture = record->texture;
+    arData->normal = record->normal;
+    arData->unknown_18 = record->unknown_18;
+    arData->unknown_20 = record->unknown_20;
+    arData->unknown_28 = record->unknown_28;
+    arData->unknown_30 = record->unknown_30;
+    arData->unknown_4c = record->unknown_34;
+    arData->unknown_50 = record->unknown_38;
+    arData->unknown_54 = record->unknown_3c;
+    arData->unknown_58 = record->unknown_40;
+    arData->unknown_5c = record->unknown_44;
+    arData->unknown_60 = record->unknown_48;
+    arData->unknown_68 = record->unknown_50;
+    arData->unknown_70 = record->unknown_58;
+    arData->unknown_90 = record->unknown_60;
+    arData->unknown_94 = record->unknown_64;
+    arData->unknown_95 = record->unknown_65;
+    arData->unknown_96 = record->unknown_66;
+    arData->unknown_97 = record->unknown_68;
+    arData->unknown_98 = record->unknown_69;
+    arData->unknown_9a = record->unknown_6a;
+    arData->unknown_9c = record->unknown_6b;
+    arData->unknown_9d = record->unknown_6c;
+    arData->unknown_9f = record->unknown_6d;
+    arData->unknown_a0 = record->unknown_6e;
 
     DecalForm* pinfo = ActorValue_RemapActorValueIndex(record->form_type);
-    state->form_id = pinfo ? pinfo->form_id : 0;
+    arData->form_id = pinfo ? pinfo->form_id : 0;
 }
 
 // @f4 0x14055e800  bscore/bstlist.inl:1057
@@ -2009,13 +2009,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTListScrapAllocator_ModelReferenceEffect_Deallocate(ScrapAllocator*, void* block)
+void BSTListScrapAllocator_ModelReferenceEffect_Deallocate(ScrapAllocator*, void* apNode)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apNode);
 }
 
 // @f4 0x14055e920  bscore/bstlist.inl:1077

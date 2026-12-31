@@ -2407,9 +2407,9 @@ extern "C" void TESCameraState_End(TESCameraState*)
 }   // namespace ns_TESCameraState_End
 
 // @f4 0x1401e0640  gamebryo/corelibs/nimain/NiTArray.inl:144
-void** NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_GetAt(void** apThis, unsigned int auiIndex)
+void** NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_GetAt(void** apThis, unsigned int uiIndex)
 {
-	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
+	return reinterpret_cast<void**>(apThis[1]) + uiIndex;
 }
 
 // @f4 0x1401e0650  bsshader/ShadowSceneNode.h:389
@@ -2571,12 +2571,12 @@ extern uint32_t NiQuaternion_ZERO_m_fX;
 extern uint32_t NiQuaternion_ZERO_m_fY;
 extern uint32_t NiQuaternion_ZERO_m_fZ;
 
-void TESCameraState_GetRotation(const void*, CameraRotation* rotation)
+void TESCameraState_GetRotation(const void*, CameraRotation* arRotation)
 {
-    rotation->x = NiQuaternion_ZERO;
-    rotation->y = NiQuaternion_ZERO_m_fX;
-    rotation->z = NiQuaternion_ZERO_m_fY;
-    rotation->w = NiQuaternion_ZERO_m_fZ;
+    arRotation->x = NiQuaternion_ZERO;
+    arRotation->y = NiQuaternion_ZERO_m_fX;
+    arRotation->z = NiQuaternion_ZERO_m_fY;
+    arRotation->w = NiQuaternion_ZERO_m_fZ;
 }
 
 // @f4 0x1401e06f0  shared/camera/TESCameraState.h:41
@@ -3101,21 +3101,21 @@ void BSCullingProcess::SetCullMode(int abTF) { kCullMode = abTF; }
 extern "C" char BSShaderManager_St_cSceneGraph;
 
 // src: reasoned - stores a byte into a global
-void BSShaderManager_SetCurrentSceneGraph(unsigned char value)
+void BSShaderManager_SetCurrentSceneGraph(unsigned char acSceneGraph)
 {
-    BSShaderManager_St_cSceneGraph = value;
+    BSShaderManager_St_cSceneGraph = acSceneGraph;
 }
 
 // @f4 0x1401e0e80  bsgraphics/win32/bsgraphicsrenderer_win32.h:842
 // src: reasoned - sets the indexed bit in a 32-bit flag word.
-void SetIndexedFlag(unsigned int* flags, unsigned int index)
+void SetIndexedFlag(unsigned int* flags, unsigned int aiFlag)
 {
-    *flags |= 1u << index;
+    *flags |= 1u << aiFlag;
 }
 
 // @f4 0x1401e0e90  bsshader/ShadowSceneNode.h:390
 
-void ShadowSceneNode::SetDisableLightUpdate(bool v) { bDisableLightUpdate = v; }
+void ShadowSceneNode::SetDisableLightUpdate(bool abDisableLightUpdate) { bDisableLightUpdate = abDisableLightUpdate; }
 
 // @f4 0x1401e0ea0  bsshader/ImageSpaceEffect.h:105
 namespace ns_ImageSpaceEffect_SetDynamicResolution {
@@ -3367,10 +3367,10 @@ extern uint8_t BSFadeNode_bFadeEnabled;
 extern uint8_t BSFadeNode_bDrawFadingEnabled;
 extern uint32_t BSFadeNode_iFadeEnableCounter;
 
-void BSFadeNode::SetFadeEnabled(bool value)
+void BSFadeNode::SetFadeEnabled(bool abVal)
 {
-    BSFadeNode_bFadeEnabled = value;
-    BSFadeNode_bDrawFadingEnabled = value;
+    BSFadeNode_bFadeEnabled = abVal;
+    BSFadeNode_bDrawFadingEnabled = abVal;
     BSFadeNode_iFadeEnableCounter = 0;
 }
 
@@ -3489,9 +3489,9 @@ void BSShaderAccumulator::SetSilhouetteColor(const NiColorA& aColor)
 extern "C" char BSShaderAccumulator_bSimpleWaterMode;
 
 // src: reasoned - stores a byte into a global
-void BSShaderAccumulator_SetSimpleWaterMode(char value)
+void BSShaderAccumulator_SetSimpleWaterMode(char abEnable)
 {
-    BSShaderAccumulator_bSimpleWaterMode = value;
+    BSShaderAccumulator_bSimpleWaterMode = abEnable;
 }
 
 // @f4 0x1401e0fd0  bsgraphics/win32/bsgraphicsrenderer_win32.h:851
@@ -3578,11 +3578,11 @@ bool BSInputEventUser::ShouldHandleEvent()
 // name: solver name, address-suffixed
 
 // src: reasoned name (swaps two elements of a pointer array held by a container)
-void SwapArrayElements(void* container, uint32_t indexA, uint32_t indexB)
+void SwapArrayElements(void* container, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     void** items = *static_cast<void***>(container);
-    void** slotA = &items[indexA];
-    void** slotB = &items[indexB];
+    void** slotA = &items[aiIndex1];
+    void** slotB = &items[aiIndex2];
     void* a = *slotA;
     void* b = *slotB;
     *slotA = b;
@@ -3590,11 +3590,11 @@ void SwapArrayElements(void* container, uint32_t indexA, uint32_t indexB)
 }
 
 // @f4 0x1401e1060  bscore/BSTArray.inl:1286
-void BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap(void** a, void** b)
+void BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap(void** apItem1, void** apItem2)
 {
-    void* ctemp = *a;
-    *a = *b;
-    *b = ctemp;
+    void* ctemp = *apItem1;
+    *apItem1 = *apItem2;
+    *apItem2 = ctemp;
 }
 
 // @f4 0x1401e1070  shared/camera/TESCameraState.h:38

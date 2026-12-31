@@ -42,7 +42,7 @@ uint32_t * BGSChangeLocationEvent_ctor(uint32_t * __restrict self,int64_t apActo
 }   // namespace ns_BGSChangeLocationEvent_ctor
 
 // @f4 0x1407e7240  shared/events/BGSMiscEvents.cpp:39
-void* BGSClearLocationEvent_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSClearLocationEvent_ctor(void** self, void* apLocation) { *self = apLocation; return self; }
 
 // @f4 0x1407e7250  shared/events/BGSMiscEvents.cpp:55
 namespace ns_BGSScriptEvent_ctor {
@@ -501,7 +501,7 @@ BGSInfectionEvent* BGSInfectionEvent_ctor(BGSInfectionEvent* object, TESObjectRE
 }   // namespace ns_BGSInfectionEvent_ctor
 
 // @f4 0x1407e7730  shared/events/BGSMiscEvents.cpp:196
-void* BGSCureEvent_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSCureEvent_ctor(void** self, void* apInfection) { *self = apInfection; return self; }
 
 // @f4 0x1407e7740  shared/events/BGSMiscEvents.cpp:207
 namespace ns_BGSNewVoicePowerEvent_ctor {
@@ -598,9 +598,9 @@ struct Self {
 };
 
 // src: reasoned — stores a dword and returns the object
-Self* BGSIncreaseLevelEvent_ctor(Self* self, int value)
+Self* BGSIncreaseLevelEvent_ctor(Self* self, int aiLevel)
 {
-    self->value = value;
+    self->value = aiLevel;
     return self;
 }
 
@@ -877,12 +877,12 @@ struct BGSServedTime
 	unsigned int iDaysInJail;
 };
 
-BGSServedTime* BGSServedTime_ctor(BGSServedTime* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
+BGSServedTime* BGSServedTime_ctor(BGSServedTime* apThis, unsigned int aiCrimegold, unsigned __int64 apCrimeGroup, unsigned __int64 apLocation, unsigned int aiDaysinJail)
 {
-	apThis->iCrimeGold = (unsigned int)auiArg1;
-	apThis->pCrimeGroup = auiArg2;
-	apThis->iDaysInJail = (unsigned int)auiArg4;
-	apThis->pLocation = auiArg3;
+	apThis->iCrimeGold = (unsigned int)aiCrimegold;
+	apThis->pCrimeGroup = apCrimeGroup;
+	apThis->iDaysInJail = (unsigned int)aiDaysinJail;
+	apThis->pLocation = apLocation;
 	return apThis;
 }
 
@@ -894,10 +894,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* apLocation, void* apCrimeGroup)
 {
-    self->first = first;
-    self->second = second;
+    self->first = apLocation;
+    self->second = apCrimeGroup;
     return self;
 }
 
@@ -1081,10 +1081,10 @@ BGSCastMagicEvent* BGSCastMagicEvent_ctor(BGSCastMagicEvent* out, TESObjectREFR*
 }   // namespace ns_BGSCastMagicEvent_ctor
 
 // @f4 0x1407e7e00  shared/events/BGSMiscEvents.cpp:453
-void* BGSStartQuestEvent_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSStartQuestEvent_ctor(void** self, void* apQuest) { *self = apQuest; return self; }
 
 // @f4 0x1407e7e10  shared/events/BGSMiscEvents.cpp:443
-void* BGSLocationLoadedStoryEvent_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSLocationLoadedStoryEvent_ctor(void** self, void* apLocation) { *self = apLocation; return self; }
 
 // @f4 0x1407e7e20  shared/events/BGSMiscEvents.cpp:431
 namespace ns_BGSOnActorAttachEvent_ctor {

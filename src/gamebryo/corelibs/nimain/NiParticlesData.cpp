@@ -16,9 +16,9 @@
 // @f4 0x141bd2b30  gamebryo/corelibs/nimain/NiParticlesData.cpp:473
 extern void NiStream_GetObjectFromLinkID(void* value);
 
-void NiParticlesData_LinkObject(void*, void* value)
+void NiParticlesData_LinkObject(void*, void* kStream)
 {
-    NiStream_GetObjectFromLinkID(value);
+    NiStream_GetObjectFromLinkID(kStream);
 }
 
 // @f4 0x141bd2b40  gamebryo/corelibs/nimain/NiParticlesData.cpp:480

@@ -168,17 +168,17 @@ struct Data
 class Saver
 {
 public:
-    void NiBoolKey_SaveBinary(Data* data);
+    void NiBoolKey_SaveBinary(Data* pkKey);
     void NiAnimationKey_SaveBinary(Data* data);
 
     char pad00[0x3a0];
     Stream* stream;   // 0x3a0
 };
 
-void Saver::NiBoolKey_SaveBinary(Data* data)
+void Saver::NiBoolKey_SaveBinary(Data* pkKey)
 {
-    NiAnimationKey_SaveBinary(data);
-    bool flag = data->flag != 0;
+    NiAnimationKey_SaveBinary(pkKey);
+    bool flag = pkKey->flag != 0;
     Stream* s = stream;
     s->position += s->Write(&flag, 1);
 }
@@ -218,19 +218,19 @@ extern bool NiBoolKey_ms_bDefault;
 bool NiBoolKey_GenInterp(float a_time, NiBoolKey* a_keys, uint32_t a_keyType, uint32_t a_numKeys, uint32_t* a_lastIndex,
                    uint8_t a_stride);
 
-bool NiBoolKey_GenInterpDefault(float fTime, NiBoolKey* pkKeys, uint32_t eType, uint32_t a_numKeys, uint8_t ucSize)
+bool NiBoolKey_GenInterpDefault(float fTime, NiBoolKey* pkKeys, uint32_t eType, uint32_t uiNumKeys, uint8_t ucSize)
 {
-    if (a_numKeys != 0) {
+    if (uiNumKeys != 0) {
         if (!(fTime >= pkKeys->m_fTime)) {
             return pkKeys->m_bBool;
         }
-        uint32_t lastOffset = (a_numKeys - 1) * ucSize;
+        uint32_t lastOffset = (uiNumKeys - 1) * ucSize;
         char* keyBytes = reinterpret_cast<char*>(pkKeys);
         if (fTime > *reinterpret_cast<float*>(keyBytes + lastOffset)) {
             return *reinterpret_cast<bool*>(keyBytes + lastOffset + 4);
         }
         uint32_t lastIndex = 0;
-        return NiBoolKey_GenInterp(fTime, pkKeys, eType, a_numKeys, &lastIndex, ucSize);
+        return NiBoolKey_GenInterp(fTime, pkKeys, eType, uiNumKeys, &lastIndex, ucSize);
     }
     return NiBoolKey_ms_bDefault;
 }

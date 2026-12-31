@@ -524,12 +524,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSInputDevice(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSInputDevice(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x141b2ee60  bscore/BSTScatterTable.h:1666
@@ -743,8 +743,8 @@ void BSGamepadDevice_SetDeviceLight(BSGamepadDevice*)
 // @f4 0x141b2eff0  bsdevices/BSGamepadDevice.h:35
 
 // src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
-void ThumbstickDirectionHandler::SetRepeatRates(float first, float second)
+void ThumbstickDirectionHandler::SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate)
 {
-    fShortRepeatRate = first;
-    fLongRepeatRate = second;
+    fShortRepeatRate = afShortRepeatRate;
+    fLongRepeatRate = afLongRepeatRate;
 }

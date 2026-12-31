@@ -452,10 +452,10 @@ struct SourceObject {
     uint32_t unk_field_28;
 };
 
-void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* source) {
+void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* arOther) {
     BSTArray_CopyTo_uint_4(self);
     uint32_t val = self->unk_field_24;
-    source->unk_field_24 = val;
+    arOther->unk_field_24 = val;
 }
 
 // @f4 0x142562be0  bscore/bstarrayalg.h:197

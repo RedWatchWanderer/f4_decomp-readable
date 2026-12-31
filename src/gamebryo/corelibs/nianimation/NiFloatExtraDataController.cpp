@@ -555,9 +555,9 @@ float NiFloatExtraData::GetValue()
 // @f4 0x141c25d20  gamebryo/corelibs/nimain/NiFloatExtraData.inl:37
 
 // src: reasoned - float accessor at offset 0x18
-void NiFloatExtraData::SetValue(float value)
+void NiFloatExtraData::SetValue(float fValue)
 {
-    m_fValue = value;
+    m_fValue = fValue;
 }
 
 // @f4 0x141c25d30  gamebryo/corelibs/nimain/nismartpointer.h:191

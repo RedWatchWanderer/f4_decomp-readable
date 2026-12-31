@@ -399,9 +399,9 @@ struct Context094d0
 void BSMaterialDB_DBTraits_Create(void* a_first, void* a_second, void* a_third, void** a_member);
 
 // A callback: drops its first argument, hands the next three on with the address of the record's member at +0x20.
-void BSResource_EntryDBBase_CallFactoryCreate_BSMaterialDB(Context094d0 a_context, void* a_first, void* a_second, void* a_third, Record094d0* a_record)
+void BSResource_EntryDBBase_CallFactoryCreate_BSMaterialDB(Context094d0 a_context, void* arspCurr, void* apNameText, void* arUserArgs, Record094d0* apEntry)
 {
-	BSMaterialDB_DBTraits_Create(a_first, a_second, a_third, &a_record->m_member);
+	BSMaterialDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, &apEntry->m_member);
 }
 
 // @f4 0x140109540  bscore/BSTArray.inl:1188
@@ -776,9 +776,9 @@ int FloatToIntTruncate(float afFloat)
 }   // namespace ns_FloatToInt
 
 // @f4 0x140109b40  bsmain/BSUtilities.h:155
-int32_t FloatToIntTruncate(float value)
+int32_t FloatToIntTruncate(float afFloat)
 {
-    return (int32_t)value;
+    return (int32_t)afFloat;
 }
 
 // @f4 0x140109b50  bsresource/BSResourceEntryDB.h:1569
@@ -841,11 +841,11 @@ void RemoveRegisteredEntry(uint8_t* owner, const void* key)
 extern "C" const uint8_t* TESObjectCELL_Get3D(void* owner);
 
 // src: reasoned name
-void* GetEntryAtIndex(void* owner, uint32_t index)
+void* GetEntryAtIndex(void* owner, uint32_t aeIndex)
 {
     const uint8_t* pn = TESObjectCELL_Get3D(owner);
-    if (pn && index < *reinterpret_cast<const uint16_t*>(pn + 0x132))
-        return (*reinterpret_cast<void* const* const*>(pn + 0x128))[index];
+    if (pn && aeIndex < *reinterpret_cast<const uint16_t*>(pn + 0x132))
+        return (*reinterpret_cast<void* const* const*>(pn + 0x128))[aeIndex];
 
     return nullptr;
 }
@@ -855,9 +855,9 @@ class ShadowSceneNode;
 extern ShadowSceneNode* BSShaderManager_St[];
 
 // src: directional shadow-light caller and the shadow scene node table in BSShaderManager.
-ShadowSceneNode* GetShadowSceneNode(int sceneGraphIndex)
+ShadowSceneNode* GetShadowSceneNode(int aiIndex)
 {
-    return BSShaderManager_St[sceneGraphIndex];
+    return BSShaderManager_St[aiIndex];
 }
 
 // @f4 0x140109f50  shared/tesforms/world/TESObjectCELL.h:694
@@ -903,7 +903,7 @@ void* TES_GetSky(Obj* self) { return self->m_value; }
 // @f4 0x140109f80  bscore/bstintrusiverbtree.h:381
 extern "C" void* BSTIntrusiveRBTree_Iterate_BSShaderData(void* self);
 // src: PC_PDB_2019 0x140109f80
-void* BSTIntrusiveRBTree_GetSuccessor_BSShaderData(void* self) { return BSTIntrusiveRBTree_Iterate_BSShaderData(self); }
+void* BSTIntrusiveRBTree_GetSuccessor_BSShaderData(void* apNode) { return BSTIntrusiveRBTree_Iterate_BSShaderData(apNode); }
 
 // @f4 0x140109f90  shared/sky/Sky.h:450
 struct Object {
@@ -948,9 +948,9 @@ bool BGSSaveLoadGame::GetThreadAllowChanges() const {
 // @f4 0x140109fe0  bsshader/BSShaderManager.h:297
 extern "C" float BSShaderManager_St_fTimerValues_0[];
 
-float BSShaderManager_GetTimer(int32_t index)
+float BSShaderManager_GetTimer(int32_t iDelta)
 {
-    float val = BSShaderManager_St_fTimerValues_0[index];
+    float val = BSShaderManager_St_fTimerValues_0[iDelta];
     return val;
 }
 

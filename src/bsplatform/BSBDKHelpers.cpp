@@ -152,23 +152,23 @@ extern "C" const char str_es_419;
 extern "C" const char str_ptbr;
 extern "C" const char str_pt_BR;
 
-extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* name)
+extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* apBgsLang)
 {
-    if (_stricmp(name, &str_esmx) == 0) {
+    if (_stricmp(apBgsLang, &str_esmx) == 0) {
         return &str_es_419;
     }
-    if (_stricmp(name, &str_ptbr) == 0) {
+    if (_stricmp(apBgsLang, &str_ptbr) == 0) {
         return &str_pt_BR;
     }
-    return name;
+    return apBgsLang;
 }
 
 // @f4 0x14259bff0  bsplatform/BSBDKHelpers.cpp:173
 // Maps 1 to 2 and 2 to 1; anything else gives 0.  src: reasoned name
 // What the values stand for is not known yet.
-int SwapOneAndTwo(int value)
+int SwapOneAndTwo(int aPlatform)
 {
-    switch (value) {
+    switch (aPlatform) {
     case 1:
         return 2;
     case 2:
@@ -554,9 +554,9 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
 // @f4 0x14259f520  bsplatform/BSBDKHelpers.cpp:191
 // Returns 0 for 0, 1 for 1, and 2 for anything else.  src: reasoned name
 // What the values stand for is not known yet.
-int ClampToThreeStates(int value)
+int ClampToThreeStates(int aeStatus)
 {
-    switch (value) {
+    switch (aeStatus) {
     case 0:
         return 0;
     case 1:
@@ -2612,20 +2612,20 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_bnet_BNetError_BSBDKHelpers: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_bnet_BNetError_BSBDKHelpers(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_bnet_BNetError_BSBDKHelpers(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
 // @f4 0x1425a5310  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_bnet_BNetError_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_bnet_BNetError_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
     return value;
 }
 
@@ -4366,9 +4366,9 @@ extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* aKe
 
 // @f4 0x1425a61a0  bscore/BSTScatterTable.h:1611
 // src: REASONED initializes two fields from separate caller-provided inputs.
-uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* first, const uint64_t* second) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
-    *reinterpret_cast<uint64_t*>(fields + 8) = second[0];
+uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* aKey, const uint64_t* aValue) {
+    *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
+    *reinterpret_cast<uint64_t*>(fields + 8) = aValue[0];
     return fields;
 }
 
@@ -4408,10 +4408,10 @@ Object* BSTScatterTableEntry_ctor_bnet(Object* apThis, unsigned __int64 apNext, 
 
 // @f4 0x1425a61d0  bscore/BSTScatterTable.h:70
 // src: REASONED initializes one value field and the fields supplied through both input pointers.
-uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, const uint32_t* first, const uintptr_t* second) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
-    const uintptr_t extra = second[0];
-    *reinterpret_cast<uint64_t*>(fields + 16) = value;
+uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
+    *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
+    const uintptr_t extra = aValue[0];
+    *reinterpret_cast<uint64_t*>(fields + 16) = apNext;
     *reinterpret_cast<uint64_t*>(fields + 8) = extra;
     return fields;
 }

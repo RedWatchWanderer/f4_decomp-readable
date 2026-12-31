@@ -1690,10 +1690,10 @@ uint32_t BSCRC32_CRC_BSLightingShaderProperty_ComputeCRC32_2_Databuffer(Object* 
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0x50-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* object, uint32_t seed, void* unused)
+uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* aData, uint32_t aInitialValue, void* unused)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, object, 0x50, seed);
+    BSCRC32_GenerateCRC(&result, aData, 0x50, aInitialValue);
     return result;
 }
 
@@ -1933,7 +1933,7 @@ NiPoint3 NodeOwner::GetScaledPosition() const
 }   // namespace ns_BSLightingShaderProperty_GetSpecularColor
 
 // @f4 0x1427d01a0  bsshader/shaders/BSLightingShaderCommon.h:104
-int BSLightingShaderUniqueFeatures_GetUniqueFeatureMask(int value) { return value << 8; }
+int BSLightingShaderUniqueFeatures_GetUniqueFeatureMask(int auiFeature) { return auiFeature << 8; }
 
 // @f4 0x1427d01b0  bsshader/shaders/BSEffectShaderData.h:335
 uint32_t BSEffectShaderData_QAlpha(const void* self)

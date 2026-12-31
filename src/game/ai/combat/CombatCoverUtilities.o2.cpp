@@ -1021,9 +1021,9 @@ struct CoverSearchWeights
     float partialCoverWeight;
 };
 
-float CombatCoverSearchData_QActorAttackOffset(const CoverSearchWeights* weights, uint32_t coverKind)
+float CombatCoverSearchData_QActorAttackOffset(const CoverSearchWeights* weights, uint32_t aeCoverType)
 {
-    if (coverKind == 6)
+    if (aeCoverType == 6)
         return weights->fullCoverWeight;
     return weights->partialCoverWeight;
 }
@@ -1255,8 +1255,8 @@ Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
 
 // CombatCoverEdge_QCoverEdgeIndex: indexed word getter, table at 0x50.
 // src: reasoned â€” unsigned index keeps zero-extend + scaled word load (L37).
-unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int index) const {
-    return *(unsigned short*)((char*)this + 0x50 + (size_t)index * 2);
+unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int auiDirection) const {
+    return *(unsigned short*)((char*)this + 0x50 + (size_t)auiDirection * 2);
 }
 
 
@@ -1604,16 +1604,16 @@ unsigned int BSNavmeshCoverEdge::QExtendEdge(unsigned int auiDirection) const
 // Reasoned: bit 4 or bit 3 of the signed 16-bit flags at 0x06, chosen by the argument.
 struct CombatCoverData_QExtendEdge_Object
 {
-    bool CombatCoverData_QExtendEdge(int32_t which) const;
+    bool CombatCoverData_QExtendEdge(int32_t auiDirection) const;
 
     uint8_t unk00[6];
     int16_t flags; // 0x06
 };
 
-bool CombatCoverData_QExtendEdge_Object::CombatCoverData_QExtendEdge(int32_t which) const
+bool CombatCoverData_QExtendEdge_Object::CombatCoverData_QExtendEdge(int32_t auiDirection) const
 {
     int32_t f = flags;
-    if (which)
+    if (auiDirection)
         return (((uint32_t)f >> 4) & 1) ? true : false;
     return (((uint32_t)f >> 3) & 1) ? true : false;
 }
@@ -1869,9 +1869,9 @@ void* BSTSingletonSDMBase_QInstance_CombatCoverMap(void* self) { return BSTSingl
 
 
 // src: reasoned - indexed float at 0x10
-float CombatCoverEdgeSegment::QLOSOffset(unsigned int index) const
+float CombatCoverEdgeSegment::QLOSOffset(unsigned int auiDirection) const
 {
-    return ((float*)((char*)this + 0x10))[index];
+    return ((float*)((char*)this + 0x10))[auiDirection];
 }
 
 
@@ -2349,10 +2349,10 @@ uint16_t ReadIndexedWord(const uint16_t* words, uint32_t auiDirection) {
 }   // namespace ns_BSNavmeshCoverEdge_QVertex
 
 // @f4 0x141020bf0  game/ai/combat/CombatCoverUtilities.h:170
-// Returns the address of element a_index of a run of points that starts two elements in (after a 24-byte header).
-Point3* CombatCoverEdge_QVertex(Point3* a_points, unsigned int a_index)
+// Returns the address of element auiDirection of a run of points that starts two elements in (after a 24-byte header).
+Point3* CombatCoverEdge_QVertex(Point3* a_points, unsigned int auiDirection)
 {
-	return &a_points[a_index + 2ull];
+	return &a_points[auiDirection + 2ull];
 }
 
 // @f4 0x141020c00  game/ai/combat/CombatCoverUtilities.h:144
@@ -2369,9 +2369,9 @@ Point3* CombatNavmeshCoverEdge_QVertex(Point3* a_points, unsigned int auiIndex)
 extern "C" float BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT;
 
 // Converts one table counter to a scaled float.  src: reasoned name
-float BSNavmeshCoverEdge_QVertexPosition(const unsigned short* aTable, unsigned int aIndex)
+float BSNavmeshCoverEdge_QVertexPosition(const unsigned short* aTable, unsigned int auiDirection)
 {
-    return aTable[aIndex] * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT;
+    return aTable[auiDirection] * BSNavmeshCoverEdgeBase_VERTEX_POSITION_MULT;
 }
 
 // @f4 0x141020c30  game/ai/combat/CombatCoverUtilities.h:277
@@ -4022,14 +4022,14 @@ public:
     virtual void Unk009();
     virtual void Unk00A();    virtual void Set(uint32_t value); // 0x58
 
-    void BSPathingStream_Trait_BSNavmeshInfo_Write(const uint32_t* value);
+    void BSPathingStream_Trait_BSNavmeshInfo_Write(const uint32_t* apVal);
 };
 
-void BSPathingStream_Trait_BSNavmeshInfo_Write_Object::BSPathingStream_Trait_BSNavmeshInfo_Write(const uint32_t* value)
+void BSPathingStream_Trait_BSNavmeshInfo_Write_Object::BSPathingStream_Trait_BSNavmeshInfo_Write(const uint32_t* apVal)
 {
     uint32_t infoID = 0;
-    if (value)
-        infoID = *value;
+    if (apVal)
+        infoID = *apVal;
     Set(infoID);
 }
 

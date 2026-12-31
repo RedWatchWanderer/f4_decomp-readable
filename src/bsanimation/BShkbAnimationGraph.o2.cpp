@@ -2746,13 +2746,13 @@ struct LocalHkRefPtr {
 };
 
 // src: reasoned (hkRefPtr assignment from a pointer: takes the new reference, then drops the old one)
-LocalHkRefPtr& LocalHkRefPtr::operator=(hkReferencedObject* pointer)
+LocalHkRefPtr& LocalHkRefPtr::operator=(hkReferencedObject* apRhs)
 {
     hkReferencedObject* ptmp = object;
-    if (pointer != ptmp) {
-        if (pointer)
-            pointer->addReference();
-        object = pointer;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            apRhs->addReference();
+        object = apRhs;
         if (ptmp)
             ptmp->removeReference();
     }
@@ -2771,9 +2771,9 @@ struct LocalHkRefPtr {
 };
 
 // src: reasoned (hkRefPtr copy assignment: takes the new reference, then drops the old one)
-LocalHkRefPtr& LocalHkRefPtr::operator=(const LocalHkRefPtr& other)
+LocalHkRefPtr& LocalHkRefPtr::operator=(const LocalHkRefPtr& aRhs)
 {
-    hkReferencedObject* pointer = other.object;
+    hkReferencedObject* pointer = aRhs.object;
     hkReferencedObject* ptmp = object;
     if (pointer != ptmp) {
         if (pointer)
@@ -4192,9 +4192,9 @@ bool ArrayEqualFunctor_operator_call_BSTTuple(void* unused, const Key* arOne, co
 }   // namespace ns_ArrayEqualFunctor_operator_call_BSTTuple
 
 // @f4 0x14163aa30  bscore/bstarrayalg.h:184
-bool ArrayEqualFunctor_operator_call_BSTSmartPointer(void* apThis, void** appLeft, void** appRight)
+bool ArrayEqualFunctor_operator_call_BSTSmartPointer(void* apThis, void** arOne, void** arTwo)
 {
-	return *appLeft == *appRight;
+	return *arOne == *arTwo;
 }
 
 // @f4 0x14163aa40  bscore/bstbtree.h:113
@@ -4213,10 +4213,10 @@ public:
 };
 
 // src: reasoned; passes the held value to slot 2 of the visitor when there is one; returns 1. Name unknown.
-int NonTransControllerSyncFunctor_operator_call(void* const* value, Visitor* visitor)
+int NonTransControllerSyncFunctor_operator_call(void* const* value, Visitor* apController)
 {
-    if (visitor) {
-        visitor->Slot02(*value);
+    if (apController) {
+        apController->Slot02(*value);
     }
     return 1;
 }
@@ -9537,12 +9537,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_hkbNode {
 extern void BSTBTreePolicy_ClearNode_hkbNode(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_hkbNode(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_hkbNode(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_hkbNode(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_hkbNode(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -9847,12 +9847,12 @@ struct ConfiguredObject
 
 void BSTScatterTableDefaultKVStorage_ctor_SavedSyncClipGenData(ConfiguredObject* object, void* a, void* b);
 
-void BSTScatterTableKernel_ConstructEntry_SavedSyncClipGenData(ConfiguredObject* object, void* first, void* second, void* third)
+void BSTScatterTableKernel_ConstructEntry_SavedSyncClipGenData(ConfiguredObject* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (object == 0)
+    if (apEntry == 0)
         return;
-    BSTScatterTableDefaultKVStorage_ctor_SavedSyncClipGenData(object, second, third);
-    object->unkA0 = first;
+    BSTScatterTableDefaultKVStorage_ctor_SavedSyncClipGenData(apEntry, aKey, aValue);
+    apEntry->unkA0 = apNext;
 }
 
 // @f4 0x1416401f0  bscore/BSTScatterTable.h:209
@@ -10155,10 +10155,10 @@ struct HavokReferenceSmallArray {
 };
 
 // src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(HavokReferenceSmallArray* array, unsigned int start, unsigned int count)
+void ClearReferences(HavokReferenceSmallArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    hkReferencedObject** pointers = array->Data() + start;
-    for (unsigned int i = 0; i < count; i++) {
+    hkReferencedObject** pointers = array->Data() + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; i++) {
         if (pointers[i])
             pointers[i]->removeReference();
         pointers[i] = 0;
@@ -10180,15 +10180,15 @@ struct ObjectEntry
 
 struct ObjectEntryArray
 {
-    void BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems(uint32_t index, uint32_t count);
+    void BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount);
 
     ObjectEntry* data;
 };
 
-void ObjectEntryArray::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems(uint32_t index, uint32_t count)
+void ObjectEntryArray::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ObjectEntry* first = data + index;
-    for (uint32_t i = 0; i < count; ++i)
+    ObjectEntry* first = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
         first[i].~ObjectEntry();
 }
 
@@ -11210,19 +11210,19 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData(BSFixedStringIBSTCreatorIProcedureEntry* entries);
+    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData(BSFixedStringIBSTCreatorIProcedureEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -11496,7 +11496,7 @@ struct TableEntry {
 
 // The bookkeeping of a scatter table.  src: modding community (BSTScatterTable field names)
 struct ScatterTableState {
-    TableEntry* BSTScatterTableKernel_GetNewEntry_SavedTweenerModifierData(TableEntry* entries);
+    TableEntry* BSTScatterTableKernel_GetNewEntry_SavedTweenerModifierData(TableEntry* apTable);
 
     uint32_t unk00;
     uint32_t capacity;
@@ -11506,14 +11506,14 @@ struct ScatterTableState {
 
 // Takes a free slot: walks the last-good index backwards (wrapping at the capacity) until it finds a slot with
 // no chain link. Returns null when no slot is free.
-TableEntry* ScatterTableState::BSTScatterTableKernel_GetNewEntry_SavedTweenerModifierData(TableEntry* entries)
+TableEntry* ScatterTableState::BSTScatterTableKernel_GetNewEntry_SavedTweenerModifierData(TableEntry* apTable)
 {
     TableEntry* presult = 0;
     if (free) {
         uint32_t mask = capacity - 1;
         do {
             good = (good - 1) & mask;
-            TableEntry* pentry = entries + good;
+            TableEntry* pentry = apTable + good;
             if (!pentry->next) {
                 presult = pentry;
             }

@@ -2638,13 +2638,13 @@ void BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(Owner* owner,
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
 {
-    if (target == 0)
+    if (apEntry == 0)
         return;
-    BSFixedString_ctor_2(target, key);
-    target->unk08 = *link;
-    target->unk10 = payload;
+    BSFixedString_ctor_2(apEntry, aKey);
+    apEntry->unk08 = *aValue;
+    apEntry->unk10 = apNext;
 }
 
 // @f4 0x1416f2800  bssystem/bstcreatefactory.h:110
@@ -2842,9 +2842,9 @@ AnimationSpeedContour* BSTDerivedCreator<SpeedSampledAnimationSpeedContour, Anim
 #define AnimationSpeedContour_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour(void*, AnimationSpeedContour* product)
+void BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour(void*, AnimationSpeedContour* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
@@ -2856,9 +2856,9 @@ void BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour(void*, AnimationS
 #define AnimationSpeedContour_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour(void*, AnimationSpeedContour* product)
+void BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour(void*, AnimationSpeedContour* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
@@ -2870,9 +2870,9 @@ void BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour(void*, Animat
 #define AnimationSpeedContour_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour(void*, AnimationSpeedContour* product)
+void BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour(void*, AnimationSpeedContour* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
@@ -2986,19 +2986,19 @@ struct BSFixedStringIBSTCreatorAnimationSpeedContourEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorAnimationSpeedContourEntry* GetNewEntry(BSFixedStringIBSTCreatorAnimationSpeedContourEntry* entries);
+    BSFixedStringIBSTCreatorAnimationSpeedContourEntry* GetNewEntry(BSFixedStringIBSTCreatorAnimationSpeedContourEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorAnimationSpeedContourEntry* BSFixedStringIBSTCreatorAnimationSpeedContourEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorAnimationSpeedContourEntry* entries)
+BSFixedStringIBSTCreatorAnimationSpeedContourEntry* BSFixedStringIBSTCreatorAnimationSpeedContourEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorAnimationSpeedContourEntry* apTable)
 {
     BSFixedStringIBSTCreatorAnimationSpeedContourEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

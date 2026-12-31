@@ -487,18 +487,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -559,13 +559,13 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiBSplineData_Release(NiBSplineData* a_object);
+    void NiPointer_NiBSplineData_Release(NiBSplineData* apObject);
 };
 
-void Object::NiPointer_NiBSplineData_Release(NiBSplineData* a_object)
+void Object::NiPointer_NiBSplineData_Release(NiBSplineData* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 

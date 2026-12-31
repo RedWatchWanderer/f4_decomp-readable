@@ -792,7 +792,7 @@ namespace Utility {
         uint32_t dynamicStride);
 
     // src: PC_PDB_2019 0x141d27610
-    BSDynamicLines* CreateDynamicLineShape(uint32_t auiDynamicFlags, uint32_t indexLineCount, uint16_t* apIndices,
+    BSDynamicLines* CreateDynamicLineShape(uint32_t auiDynamicFlags, uint32_t auiNumLines, uint16_t* apIndices,
         uint32_t auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals,
         NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, uint8_t* apSkinBoneIndices,
         NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, float* apEyeData)
@@ -804,13 +804,13 @@ namespace Utility {
             auiDynamicFlags, 0, 0);
         uint32_t stride = (uivertexdesc >> 2) & 0x3C;
         char* pdata = static_cast<char*>(pscrapheap->Allocate(bufferSize, 8));
-        BSDynamicLines* pgeom = new BSDynamicLines(uivertexdesc, auiNumVertices, indexLineCount, stride * auiNumVertices);
+        BSDynamicLines* pgeom = new BSDynamicLines(uivertexdesc, auiNumVertices, auiNumLines, stride * auiNumVertices);
         uint16_t* dynamicData = static_cast<uint16_t*>(pgeom->LockDynamicData()) + 3;
         PackVertexData(auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors,
             apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, pdata, bufferSize, 0, auiDynamicFlags,
             dynamicData, stride);
         BSGraphics::DynamicLineShape* ptrishape = BSGraphics_gRenderer.CreateDynamicLineShape(pdata, bufferSize, uivertexdesc,
-            auiNumVertices, apIndices, indexLineCount * 2);
+            auiNumVertices, apIndices, auiNumLines * 2);
         BSGeometry_SetRendererData(pgeom, ptrishape);
         pgeom->UnlockDynamicData();
         if (apPositions) {
@@ -971,11 +971,11 @@ struct FourU32 {
 };
 
 // BSGraphics_Utility_CopyNiColorAToFloat: copies the four fields of src into dst.
-void BSGraphics_Utility_CopyNiColorAToFloat(FourU32* dst, const FourU32* src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
+void BSGraphics_Utility_CopyNiColorAToFloat(FourU32* afConstant, const FourU32* aNewValue) {
+    afConstant->a = aNewValue->a;
+    afConstant->b = aNewValue->b;
+    afConstant->c = aNewValue->c;
+    afConstant->d = aNewValue->d;
 }
 
 // @f4 0x141d28130  bsgraphics/BSGraphicsUtility.cpp:1030
@@ -1446,24 +1446,24 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
 }   // namespace ns_BSGraphics_Utility_ConvertBSDynamicTriShapeToBSTriShape_NiNode
 
 // @f4 0x141d28760  bsgraphics/BSGraphicsUtility.cpp:899
-uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t count, const uint8_t* flags, uint16_t* out)
+uint32_t BSGraphics_Utility_ConvertLineConnectivityListToIndexList(uint32_t auiVertexCount, const uint8_t* apInConnectivityList, uint16_t* apOutIndexList)
 {
     uint32_t uinumindices = 0;
     uint32_t i = 0;
 
-    if (count != 0)
+    if (auiVertexCount != 0)
     {
         do
         {
-            if (*flags != 0)
+            if (*apInConnectivityList != 0)
             {
-                out[uinumindices] = (uint16_t)i;
-                out[uinumindices + 1] = (uint16_t)(i + 1);
+                apOutIndexList[uinumindices] = (uint16_t)i;
+                apOutIndexList[uinumindices + 1] = (uint16_t)(i + 1);
                 uinumindices += 2;
             }
             ++i;
-            ++flags;
-        } while (i < count);
+            ++apInConnectivityList;
+        } while (i < auiVertexCount);
     }
 
     return uinumindices;
@@ -6202,36 +6202,36 @@ inline __m128 either(__m128 a, __m128 b)
 }
 
 // src: reasoned from the ray, triangle, barycentric coordinates and hit point
-bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& direction,
+bool BSGraphics_Utility_IntersectTriangle(const __m128& vOrigin, const __m128& vDir,
                           const __m128& vV1, const __m128& vV2, const __m128& vV3,
-                          bool cullBackFaces, __m128& hit, float& distance,
+                          bool abCull, __m128& vIntersect, float& distance,
                           float& baryU, float& baryV)
 {
     __m128 edge1 = _mm_sub_ps(vV2, vV1);
     __m128 vEdge2 = _mm_sub_ps(vV3, vV1);
-    __m128 vPt = cross3(direction, vEdge2);
+    __m128 vPt = cross3(vDir, vEdge2);
     __m128 vdet = dot3(edge1, vPt);
     __m128 zero = _mm_setzero_ps();
     __m128 u, v, t;
     if (_mm_cvtss_f32(vdet) >= 0.00001f) {
-        __m128 vS = _mm_sub_ps(origin, vV1);
+        __m128 vS = _mm_sub_ps(vOrigin, vV1);
         u = dot3(vS, vPt);
         if (firstLaneSet(either(_mm_cmplt_ps(u, zero), _mm_cmplt_ps(vdet, u))))
             return false;
         __m128 q = cross3(vS, edge1);
-        v = dot3(direction, q);
+        v = dot3(vDir, q);
         if (firstLaneSet(either(_mm_cmplt_ps(v, zero), _mm_cmpgt_ps(_mm_add_ps(u, v), vdet))))
             return false;
         t = dot3(vEdge2, q);
         if (firstLaneSet(_mm_cmplt_ps(t, zero)))
             return false;
-    } else if (!(_mm_cvtss_f32(vdet) > -0.00001f) && !cullBackFaces) {
-        __m128 vS = _mm_sub_ps(origin, vV1);
+    } else if (!(_mm_cvtss_f32(vdet) > -0.00001f) && !abCull) {
+        __m128 vS = _mm_sub_ps(vOrigin, vV1);
         u = dot3(vS, vPt);
         if (firstLaneSet(either(_mm_cmpgt_ps(u, zero), _mm_cmpgt_ps(vdet, u))))
             return false;
         __m128 q = cross3(vS, edge1);
-        v = dot3(direction, q);
+        v = dot3(vDir, q);
         if (firstLaneSet(either(_mm_cmpgt_ps(v, zero), _mm_cmplt_ps(_mm_add_ps(u, v), vdet))))
             return false;
         t = dot3(vEdge2, q);
@@ -6245,7 +6245,7 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& di
     baryU = _mm_cvtss_f32(_mm_mul_ps(u, vinvDet));
     baryV = _mm_cvtss_f32(_mm_mul_ps(v, vinvDet));
     distance = _mm_cvtss_f32(t);
-    hit = _mm_add_ps(_mm_mul_ps(direction, _mm_shuffle_ps(t, t, 0)), origin);
+    vIntersect = _mm_add_ps(_mm_mul_ps(vDir, _mm_shuffle_ps(t, t, 0)), vOrigin);
     return true;
 }
 
@@ -6628,10 +6628,10 @@ void Record::NiPick_Record_SetTriangleIndex(uint16_t usIndex)
 
 // @f4 0x141d30720  gamebryo/corelibs/nimain/NiBinaryExtraData.inl:44
 // Stores a 32-bit value at offset 0x20 and a 64-bit value at offset 0x18 of the object.
-void NiBinaryExtraData_SetValue(char *obj, int a, void *b)
+void NiBinaryExtraData_SetValue(char *obj, int uiSize, void *pcBinaryData)
 {
-    *(int *)&((fields::NiBinaryExtraData *)obj)->m_uiSize = a;
-    *(void * *)&((fields::NiBinaryExtraData *)obj)->m_pcBinaryData = b;
+    *(int *)&((fields::NiBinaryExtraData *)obj)->m_uiSize = uiSize;
+    *(void * *)&((fields::NiBinaryExtraData *)obj)->m_pcBinaryData = pcBinaryData;
 }
 
 // @f4 0x141d30730  WindowsKits/8.0/include/um/directxmathconvert.inl:548
@@ -6656,7 +6656,7 @@ struct Half2
 };
 
 // Expands to a vector (x, y, 0, 0).
-__m128 DirectX_PackedVector_XMLoadHalf2(const Half2* value)
+__m128 DirectX_PackedVector_XMLoadHalf2(const Half2* pSource)
 {
     union
     {
@@ -6668,8 +6668,8 @@ __m128 DirectX_PackedVector_XMLoadHalf2(const Half2* value)
             uint64_t zw;
         } f;
     } vResult;
-    vResult.f.x = DirectX_PackedVector_XMConvertHalfToFloat(value->x);
-    vResult.f.y = DirectX_PackedVector_XMConvertHalfToFloat(value->y);
+    vResult.f.x = DirectX_PackedVector_XMConvertHalfToFloat(pSource->x);
+    vResult.f.y = DirectX_PackedVector_XMConvertHalfToFloat(pSource->y);
     vResult.f.zw = 0;
     return vResult.m;
 }

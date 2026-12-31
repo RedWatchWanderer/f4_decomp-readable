@@ -4189,9 +4189,9 @@ void TESObjectWEAP::SetMeleeAttackSpeed(MELEE_ATTACK_SPEED aSpeed)
 // @f4 0x14034d470  shared/tesforms/objects/TESObjectWEAP.cpp:3771
 extern void* pMeleeAttackSpeedLabels[];
 
-void* TESObjectWEAP_GetMeleeAttackSpeedLabel(int32_t index)
+void* TESObjectWEAP_GetMeleeAttackSpeedLabel(int32_t aSpeed)
 {
-    return pMeleeAttackSpeedLabels[index];
+    return pMeleeAttackSpeedLabels[aSpeed];
 }
 
 // @f4 0x14034ddd0  shared/tesforms/objects/TESObjectWEAP.cpp:3646
@@ -8457,17 +8457,17 @@ struct WeaponProperties_GetNPCUseAmmo_Result
 // Reasoned: reports bit 1 of the flags at 0x110 as a kind-1 result.
 struct WeaponProperties_GetNPCUseAmmo_Object
 {
-    bool WeaponProperties_GetNPCUseAmmo(WeaponProperties_GetNPCUseAmmo_Result* result) const;
+    bool WeaponProperties_GetNPCUseAmmo(WeaponProperties_GetNPCUseAmmo_Result* arDest) const;
 
     uint8_t  unk000[0x110];
     uint32_t flags; // 0x110
 };
 
-bool WeaponProperties_GetNPCUseAmmo_Object::WeaponProperties_GetNPCUseAmmo(WeaponProperties_GetNPCUseAmmo_Result* result) const
+bool WeaponProperties_GetNPCUseAmmo_Object::WeaponProperties_GetNPCUseAmmo(WeaponProperties_GetNPCUseAmmo_Result* arDest) const
 {
     uint32_t f = flags;
-    result->kind = 1;
-    result->value = (f >> 1) & 1;
+    arDest->kind = 1;
+    arDest->value = (f >> 1) & 1;
     return true;
 }
 
@@ -13649,10 +13649,10 @@ int FindFadeNodeFunctor::TESObjectWEAP_lambda_addf6805_operator_call(NiNode* apN
 // @f4 0x140353570  shared/tesforms/objects/TESObjectWEAP.cpp:1071
 // src: reasoned — stops iteration when the object's virtual query finds a
 // value.
-uint32_t StopWhenObjectHasValue(bool **found, void *object) {
+uint32_t StopWhenObjectHasValue(bool **found, void *apObj) {
   typedef void *(*Query)(void *);
-  Query *methods = *static_cast<Query **>(object);
-  if (methods[6](object)) {
+  Query *methods = *static_cast<Query **>(apObj);
+  if (methods[6](apObj)) {
     **found = true;
     return 0;
   }
@@ -14009,10 +14009,10 @@ extern void BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(void *owner, const 
                           const IndexQueryCapture *capture);
 // src: reasoned — runs an indexed lookup with a not-found sentinel and captured
 // context.
-int32_t FindIndexWithContext(void *owner, const void *aiBoneIndex, void *arName) {
+int32_t FindIndexWithContext(void *arFlattenedBoneTree, const void *aiBoneIndex, void *arName) {
   int32_t result = -1;
-  IndexQueryCapture capture = {&result, owner, arName};
-  BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(owner, aiBoneIndex, &capture);
+  IndexQueryCapture capture = {&result, arFlattenedBoneTree, arName};
+  BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(arFlattenedBoneTree, aiBoneIndex, &capture);
   return result;
 }
 }   // namespace ns_FindBoneIndex
@@ -15159,11 +15159,11 @@ struct Arguments
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72(Target* target, Arguments** arguments);
 
 // Visits the target with the object and the flag.
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8da482c9(Target* target, Object* object, bool abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8da482c9(Target* target, Object* arFunctor, bool abIgnoreCollections)
 {
     Arguments arguments;
     arguments.flag = &abIgnoreCollections;
-    arguments.object = object;
+    arguments.object = arFunctor;
     Arguments* pointer = &arguments;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72(target, &pointer);
 }
@@ -15179,11 +15179,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_097ce7c2(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_097ce7c2(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8(object, &holderPtr);
 }
@@ -15828,9 +15828,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_01fbb2e5 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_01fbb2e5(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_01fbb2e5(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_01fbb2e5
@@ -15840,9 +15840,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec

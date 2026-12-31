@@ -317,18 +317,18 @@ struct ShapeFilter
     unsigned char filterState[0x18];
     const ShapeOwner* owner;
 
-    bool bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* body) const;
+    bool bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const;
 };
 
-bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* body) const
+bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const
 {
-    return owner && owner->shape == body->shape;
+    return owner && owner->shape == arWorld->shape;
 }
 
 // @f4 0x141d83d00  bshavok/bhkPhysicsSystem.cpp:655
 // src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt18Equals(const uint64_t* fields, uint64_t expected) {
-    return fields[3] == expected;
+bool QwordAt18Equals(const uint64_t* fields, uint64_t apSystemInstance) {
+    return fields[3] == apSystemInstance;
 }
 
 // @f4 0x141d83d10  bshavok/bhkPhysicsSystem.cpp:455
@@ -2330,10 +2330,10 @@ const NiRTTI* bhkRagdollSystem::GetRTTI() const
 
 // @f4 0x141d886b0  bshavok/bhkWorld.h:417
 // Returns the pointer at offset 0x6D0 of the object, or null without an object.
-void* bhkWorld_Getbhk(const char* object)
+void* bhkWorld_Getbhk(const char* apWorld)
 {
-    if (object) {
-        return *reinterpret_cast<void* const*>(object + 0x6D0);
+    if (apWorld) {
+        return *reinterpret_cast<void* const*>(apWorld + 0x6D0);
     }
     return 0;
 }

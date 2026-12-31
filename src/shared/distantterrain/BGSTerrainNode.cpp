@@ -1809,32 +1809,32 @@ class BGSTerrainNode
 };
 
 // src: PC_PDB_2019 0x1407c75e0
-bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& start, const NiPoint2& aLine1,
+bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& aLine0, const NiPoint2& aLine1,
                                                  const NiPoint2* const aCorners)
 {
     {
-        const NiPoint2 edge = aLine1 - start;
-        const NiPoint2 offset = aCorners[0] - start;
+        const NiPoint2 edge = aLine1 - aLine0;
+        const NiPoint2 offset = aCorners[0] - aLine0;
         if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
             return false;
         }
     }
     {
-        const NiPoint2 edge = aLine1 - start;
-        const NiPoint2 offset = aCorners[1] - start;
+        const NiPoint2 edge = aLine1 - aLine0;
+        const NiPoint2 offset = aCorners[1] - aLine0;
         if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
             return false;
         }
     }
     {
-        const NiPoint2 edge = aLine1 - start;
-        const NiPoint2 offset = aCorners[2] - start;
+        const NiPoint2 edge = aLine1 - aLine0;
+        const NiPoint2 offset = aCorners[2] - aLine0;
         if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
             return false;
         }
     }
-    const NiPoint2 edge = aLine1 - start;
-    const NiPoint2 offset = aCorners[3] - start;
+    const NiPoint2 edge = aLine1 - aLine0;
+    const NiPoint2 offset = aCorners[3] - aLine0;
     if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
         return false;
     }

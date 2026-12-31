@@ -702,18 +702,18 @@ struct SavedMember
 
 struct SavedRecord
 {
-    void CombatBehaviorContextBow_SaveGame(SaveStream* a_stream);
+    void CombatBehaviorContextBow_SaveGame(SaveStream* apSaveGameBuffer);
     void CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(SaveStream* a_stream);
 
     void* object;
     SavedMember member;
 };
 
-void SavedRecord::CombatBehaviorContextBow_SaveGame(SaveStream* a_stream)
+void SavedRecord::CombatBehaviorContextBow_SaveGame(SaveStream* apSaveGameBuffer)
 {
-    CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(a_stream);
-    member.BGSEquipIndex_SaveGame(a_stream);
-    a_stream->CombatObjectT_Save_CombatObject(object);
+    CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(apSaveGameBuffer);
+    member.BGSEquipIndex_SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->CombatObjectT_Save_CombatObject(object);
 }
 
 // @f4 0x141188c30  game/ai/combat/CombatBehaviorRangedBow.cpp:167
@@ -752,10 +752,10 @@ void CombatBehaviorContextBow::CombatBehaviorContextBow_LoadGame(BGSLoadGameBuff
 void AITimer_SaveGame(void* apThis);
 void AITimeStamp_SaveGame(void* apThis, void* apArg);
 
-void CombatBehaviorBowAttack_SaveGame(char* apThis, void* apArg)
+void CombatBehaviorBowAttack_SaveGame(char* apThis, void* apSaveGameBuffer)
 {
 	AITimer_SaveGame(apThis);
-	AITimeStamp_SaveGame(apThis + 8, apArg);
+	AITimeStamp_SaveGame(apThis + 8, apSaveGameBuffer);
 }
 
 // @f4 0x141189210  game/ai/combat/CombatBehaviorRangedBow.cpp:260
@@ -1880,7 +1880,7 @@ struct Obj {
 };
 
 extern "C" void memset_2(void*, int, int);
-void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextBow(Obj* self, int a) { memset_2(self->m_arr, 0, a); }
+void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextBow(Obj* self, int auiSize) { memset_2(self->m_arr, 0, auiSize); }
 
 // @f4 0x14118a490  game/ai/combat/CombatBlackboard.inl:706
 // Does nothing (an empty override or callback).

@@ -378,18 +378,18 @@ struct Cls {
     float f38;
 };
 
-extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredAngle(Cls* self, Vec3* out)
+extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredAngle(Cls* self, Vec3* arOutEuler)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) - 0x10);
     void** vtable = *reinterpret_cast<void***>(obj);
     Vec3 actorEuler;
     reinterpret_cast<void(__fastcall*)(void*, Vec3*)>(vtable[4])(obj, &actorEuler);
-    out->x = self->f30;
-    out->y = self->f34;
-    out->z = self->f38;
-    out->x -= actorEuler.x;
-    out->y -= actorEuler.y;
-    out->z -= actorEuler.z;
+    arOutEuler->x = self->f30;
+    arOutEuler->y = self->f34;
+    arOutEuler->z = self->f38;
+    arOutEuler->x -= actorEuler.x;
+    arOutEuler->y -= actorEuler.y;
+    arOutEuler->z -= actorEuler.z;
 }
 
 // @f4 0x142550d40  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:136
@@ -842,9 +842,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementHandlerAgentStorePlannerOutput, 
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 

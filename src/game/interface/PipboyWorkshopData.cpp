@@ -605,10 +605,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSFixedStringCS_PipboyWorkshopData: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSFixedStringCS_PipboyWorkshopData(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSFixedStringCS_PipboyWorkshopData(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1506,19 +1506,19 @@ struct UintPipboyObjectEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintPipboyObjectEntry* GetNewEntry(UintPipboyObjectEntry* entries);
+    UintPipboyObjectEntry* GetNewEntry(UintPipboyObjectEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintPipboyObjectEntry* UintPipboyObjectEntryKernel::GetNewEntry(UintPipboyObjectEntry* entries)
+UintPipboyObjectEntry* UintPipboyObjectEntryKernel::GetNewEntry(UintPipboyObjectEntry* apTable)
 {
     UintPipboyObjectEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

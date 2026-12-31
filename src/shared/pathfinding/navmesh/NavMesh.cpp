@@ -4608,8 +4608,8 @@ RefPtr* RefPtr::BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operato
 
 // @f4 0x140745670  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -4625,8 +4625,8 @@ OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destinatio
 
 // @f4 0x1407456b0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -5673,13 +5673,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSTArray_ushort(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSTArray_ushort(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x1407469d0  bscore/BSTObjectArena.h:554
@@ -6194,15 +6194,15 @@ struct BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator_
     uint64_t unk08;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator(BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator_Target* self, uint64_t val_rdx, uint16_t* val_r8, uint16_t* val_r9)
+extern "C" void BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator(BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator_Target* apEntry, uint64_t apNext, uint16_t* aKey, uint16_t* aValue)
 {
-    if (self != nullptr)
+    if (apEntry != nullptr)
     {
-        uint16_t r8_val = *val_r8;
-        self->unk00 = r8_val;
-        uint16_t r9_val = *val_r9;
-        self->unk08 = val_rdx;
-        self->unk02 = r9_val;
+        uint16_t r8_val = *aKey;
+        apEntry->unk00 = r8_val;
+        uint16_t r9_val = *aValue;
+        apEntry->unk08 = apNext;
+        apEntry->unk02 = r9_val;
     }
 }
 
@@ -6238,16 +6238,16 @@ void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData(Target* apEntry,
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData
 
 // @f4 0x140747010  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_BSTArray_ushort(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_BSTArray_ushort(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
@@ -6687,9 +6687,9 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x140747950  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_NavMesh(void* rcx)
+void* BSTObjectArena_PageEnd_NavMesh(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x140747960  bspathfinding/BSNavmeshInfo.h:116
@@ -7367,10 +7367,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_ushort(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_ushort(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_ushort

@@ -332,7 +332,7 @@ struct CombatBehaviorSearchLocation
     float SearchLocation_fRadius;
     uint8_t unk58[8];
     uint8_t unk60[0x20];
-    bool CheckSearchLocationSeen(Actor* source);
+    bool CheckSearchLocationSeen(Actor* apAttacker);
 };
 
 extern float fCombatSearchLocationCheckDistance_uValue_str;
@@ -342,11 +342,11 @@ float BGSWorldLocation_GetDistanceSquared(const CombatSearchLocation* left, cons
 void BSPathingLocation_ClearTriangleData(uint8_t* entry);
 bool CombatUtilities_CheckNavmeshLineOfSight(uint8_t* entry, const CombatSearchLocation* bounds);
 
-bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(Actor* source)
+bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(Actor* apAttacker)
 {
     bool bresult = false;
     CombatSearchLocation bounds;
-    TESObjectREFR_GetWorldLocation(source, &bounds);
+    TESObjectREFR_GetWorldLocation(apAttacker, &bounds);
     float fminDistance = fCombatSearchLocationCheckDistance_uValue_str + SearchLocation_fRadius;
     float distance = BGSWorldLocation_GetDistanceSquared(&bounds, &SearchLocation);
     if (distance < fminDistance * fminDistance)

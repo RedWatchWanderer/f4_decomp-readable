@@ -1200,10 +1200,10 @@ void BSTHashMapBase_Remove_Setting(UnkOwner* owner, uint64_t* aKey)
 // @f4 0x141c92f90  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x141c92fb0  bscore/BSTScatterTable.h:1159

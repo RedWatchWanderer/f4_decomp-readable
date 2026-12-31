@@ -6227,9 +6227,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<AabbCastWrapperUnscaled, hkcdStaticMeshTreeBase::Section>::Member::call<hkcdStaticMeshTreeBase::Section::NodeContext>(
-    AabbCastWrapperUnscaled& q, const hkcdStaticMeshTreeBase::Section::NodeContext* c)
+    AabbCastWrapperUnscaled& q, const hkcdStaticMeshTreeBase::Section::NodeContext* children)
 {
-    return q.processChildren<hkcdStaticMeshTreeBase::Section>(c);
+    return q.processChildren<hkcdStaticMeshTreeBase::Section>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -6406,9 +6406,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperCms, hkcdStaticMeshTreeBase::Section>::Member::call<hkcdStaticMeshTreeBase::Section::NodeContext>(
-    RayCastWrapperCms& q, const hkcdStaticMeshTreeBase::Section::NodeContext* c)
+    RayCastWrapperCms& q, const hkcdStaticMeshTreeBase::Section::NodeContext* children)
 {
-    return q.processChildren<hkcdStaticMeshTreeBase::Section>(c);
+    return q.processChildren<hkcdStaticMeshTreeBase::Section>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -7472,9 +7472,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<AabbCastWrapperUnscaled, hknpCompressedMeshShapeTree>::Member::call<hknpCompressedMeshShapeTree::NodeContext>(
-    AabbCastWrapperUnscaled& q, const hknpCompressedMeshShapeTree::NodeContext* c)
+    AabbCastWrapperUnscaled& q, const hknpCompressedMeshShapeTree::NodeContext* children)
 {
-    return q.processChildren<hknpCompressedMeshShapeTree>(c);
+    return q.processChildren<hknpCompressedMeshShapeTree>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_7
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -7651,9 +7651,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperCms, hknpCompressedMeshShapeTree>::Member::call<hknpCompressedMeshShapeTree::NodeContext>(
-    RayCastWrapperCms& q, const hknpCompressedMeshShapeTree::NodeContext* c)
+    RayCastWrapperCms& q, const hknpCompressedMeshShapeTree::NodeContext* children)
 {
-    return q.processChildren<hknpCompressedMeshShapeTree>(c);
+    return q.processChildren<hknpCompressedMeshShapeTree>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_8
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -8085,9 +8085,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<hknpCompressedMeshShapeInternals::ShapeCastQueryScaled, hknpCompressedMeshShapeTree>::Member::call<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext>(
-    hknpCompressedMeshShapeInternals::ShapeCastQueryScaled& q, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext* c)
+    hknpCompressedMeshShapeInternals::ShapeCastQueryScaled& q, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext* children)
 {
-    return q.processChildren<hknpCompressedMeshShapeTree>(c);
+    return q.processChildren<hknpCompressedMeshShapeTree>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCastQueryScaled_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11180,8 +11180,8 @@ template <typename T> void hkDeallocateStack(T* p, int n);
 
 // src: PC_PDB_2019 0x14159bc80
 template <>
-void hkDeallocateStack<MeshSlotPair>(MeshSlotPair* p, int n) {
-    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * static_cast<int>(sizeof(MeshSlotPair)) + 127) & ~127);
+void hkDeallocateStack<MeshSlotPair>(MeshSlotPair* ptr, int n) {
+    hkMemoryRouter::getInstance().stack().fastBlockFree(ptr, (n * static_cast<int>(sizeof(MeshSlotPair)) + 127) & ~127);
 }
 }   // namespace ns_hkDeallocateStack_hknpCompressedMeshShapeTree
 
@@ -11468,13 +11468,13 @@ typedef hkcdDynamicQueries64::AabbCastWrapperExternal<hknpCompressedMeshShapeInt
 template <>
 template <>
 template <>
-int AabbCastWrapperUnscaled::processChildren<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section::NodeContext>(const hkcdStaticMeshTreeBase::Section::NodeContext* children) const
+int AabbCastWrapperUnscaled::processChildren<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section::NodeContext>(const hkcdStaticMeshTreeBase::Section::NodeContext* nodes) const
 {
     hkAabb aabbs[2];
-    aabbs[0].m_min.setSub(children[0].m_aabb.m_min, m_halfExtent);
-    aabbs[0].m_max.setAdd(children[0].m_aabb.m_max, m_halfExtent);
-    aabbs[1].m_min.setSub(children[1].m_aabb.m_min, m_halfExtent);
-    aabbs[1].m_max.setAdd(children[1].m_aabb.m_max, m_halfExtent);
+    aabbs[0].m_min.setSub(nodes[0].m_aabb.m_min, m_halfExtent);
+    aabbs[0].m_max.setAdd(nodes[0].m_aabb.m_max, m_halfExtent);
+    aabbs[1].m_min.setSub(nodes[1].m_aabb.m_min, m_halfExtent);
+    aabbs[1].m_max.setAdd(nodes[1].m_aabb.m_max, m_halfExtent);
 
     hkSimdReal entry0, entry1;
     const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
@@ -11668,9 +11668,9 @@ typedef hkcdDynamicQueries64::RayCastWrapperExternal<hknpCompressedMeshShapeInte
 template <>
 template <>
 template <>
-int RayCastWrapperCms::processChildren<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section::NodeContext>(const hkcdStaticMeshTreeBase::Section::NodeContext* children) const
+int RayCastWrapperCms::processChildren<hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section::NodeContext>(const hkcdStaticMeshTreeBase::Section::NodeContext* nodes) const
 {
-    return hkcdRayCastProcessChildrenStandIn(*this, children);
+    return hkcdRayCastProcessChildrenStandIn(*this, nodes);
 }
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -12220,13 +12220,13 @@ typedef hkcdDynamicQueries64::AabbCastWrapperExternal<hknpCompressedMeshShapeInt
 template <>
 template <>
 template <>
-int AabbCastWrapperUnscaled::processChildren<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree::NodeContext>(const hknpCompressedMeshShapeTree::NodeContext* children) const
+int AabbCastWrapperUnscaled::processChildren<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree::NodeContext>(const hknpCompressedMeshShapeTree::NodeContext* nodes) const
 {
     hkAabb aabbs[2];
-    aabbs[0].m_min.setSub(children[0].m_aabb.m_min, m_halfExtent);
-    aabbs[0].m_max.setAdd(children[0].m_aabb.m_max, m_halfExtent);
-    aabbs[1].m_min.setSub(children[1].m_aabb.m_min, m_halfExtent);
-    aabbs[1].m_max.setAdd(children[1].m_aabb.m_max, m_halfExtent);
+    aabbs[0].m_min.setSub(nodes[0].m_aabb.m_min, m_halfExtent);
+    aabbs[0].m_max.setAdd(nodes[0].m_aabb.m_max, m_halfExtent);
+    aabbs[1].m_min.setSub(nodes[1].m_aabb.m_min, m_halfExtent);
+    aabbs[1].m_max.setAdd(nodes[1].m_aabb.m_max, m_halfExtent);
 
     hkSimdReal entry0, entry1;
     const hkBool32 hit0 = hkcdIntersectRayAabb(m_ray, aabbs[0], this->m_query->m_collector->m_earlyOutHitFraction, entry0);
@@ -12420,9 +12420,9 @@ typedef hkcdDynamicQueries64::RayCastWrapperExternal<hknpCompressedMeshShapeInte
 template <>
 template <>
 template <>
-int RayCastWrapperCms::processChildren<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree::NodeContext>(const hknpCompressedMeshShapeTree::NodeContext* children) const
+int RayCastWrapperCms::processChildren<hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree::NodeContext>(const hknpCompressedMeshShapeTree::NodeContext* nodes) const
 {
-    return hkcdRayCastProcessChildrenStandIn(*this, children);
+    return hkcdRayCastProcessChildrenStandIn(*this, nodes);
 }
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -17819,9 +17819,9 @@ template <>
 template <>
 void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf<hknpCompressedMeshShapeTree,
     hkcdDynamicStack64, QueryT>(const hknpCompressedMeshShapeTree& tree, hkcdDynamicStack64& stack, QueryT& query,
-    const hknpCompressedMeshShapeTree::NodeContext& leaf)
+    const hknpCompressedMeshShapeTree::NodeContext& context)
 {
-    processSubTree(tree, tree.m_sections[leaf.m_node->getData()], stack, query, leaf);
+    processSubTree(tree, tree.m_sections[context.m_node->getData()], stack, query, context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19059,9 +19059,9 @@ template <>
 template <>
 void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf<hknpCompressedMeshShapeTree,
     hkcdDynamicStack64, QueryT>(const hknpCompressedMeshShapeTree& tree, hkcdDynamicStack64& stack, QueryT& query,
-    const hknpCompressedMeshShapeTree::NodeContext& leaf)
+    const hknpCompressedMeshShapeTree::NodeContext& context)
 {
-    processSubTree(tree, tree.m_sections[leaf.m_node->getData()], stack, query, leaf);
+    processSubTree(tree, tree.m_sections[context.m_node->getData()], stack, query, context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToConvexQueryUnscaled
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19307,9 +19307,9 @@ template <>
 template <>
 void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf<hknpCompressedMeshShapeTree,
     hkcdDynamicStack64, QueryT>(const hknpCompressedMeshShapeTree& tree, hkcdDynamicStack64& stack, QueryT& query,
-    const hknpCompressedMeshShapeTree::NodeContext& leaf)
+    const hknpCompressedMeshShapeTree::NodeContext& context)
 {
-    processSubTree(tree, tree.m_sections[leaf.m_node->getData()], stack, query, leaf);
+    processSubTree(tree, tree.m_sections[context.m_node->getData()], stack, query, context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_6
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19555,9 +19555,9 @@ template <>
 template <>
 void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf<hknpCompressedMeshShapeTree,
     hkcdDynamicStack64, QueryT>(const hknpCompressedMeshShapeTree& tree, hkcdDynamicStack64& stack, QueryT& query,
-    const hknpCompressedMeshShapeTree::NodeContext& leaf)
+    const hknpCompressedMeshShapeTree::NodeContext& context)
 {
-    processSubTree(tree, tree.m_sections[leaf.m_node->getData()], stack, query, leaf);
+    processSubTree(tree, tree.m_sections[context.m_node->getData()], stack, query, context);
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_7
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -28162,12 +28162,12 @@ template <>
 void MeshTreeQueries::BinaryTrampoline<MeshTreeQueries, 1, 1>::processSubTrees<
     hknpCompressedMeshShapeTree, hknpCompressedMeshShapeTree, hkcdStaticMeshTreeBase::Section, hkcdStaticMeshTreeBase::Section, MeshPairStack, ScaledMeshQuery>(
     bool self, const hknpCompressedMeshShapeTree& treeA, const hknpCompressedMeshShapeTree& treeB,
-    const hkcdStaticMeshTreeBase::Section& a, const hkcdStaticMeshTreeBase::Section& b,
+    const hkcdStaticMeshTreeBase::Section& subTreeA, const hkcdStaticMeshTreeBase::Section& subTreeB,
     MeshPairStack& stack, ScaledMeshQuery& query, const MeshNodeContext& contextA,
     const MeshNodeContext& contextB) {
-    query.m_decoders[0].setSection(a);
-    query.m_decoders[1].setSection(b);
-    hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryScaled(self, a, b, stack, query, 0, 0);
+    query.m_decoders[0].setSection(subTreeA);
+    query.m_decoders[1].setSection(subTreeB);
+    hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryScaled(self, subTreeA, subTreeB, stack, query, 0, 0);
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processSubTrees_GetClosestPointsToMeshQueryScaled
 
@@ -53068,9 +53068,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkArrayBase_operator_delete_hkcdStaticMeshTree(void* p, uint64_t __formal)
+void hkArrayBase_operator_delete_hkcdStaticMeshTree(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkArrayBase_operator_delete_hkcdStaticMeshTree
 

@@ -381,10 +381,10 @@ void AppResourceLoaders_Register_BGSTerrainVisibilityDataDB(void* apInstance, in
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BSResource_EntryDB_BSMaterialDB_DBTraits(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BSResource_EntryDB_BSMaterialDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 
 // @f4 0x140d11b90  game/misc/AppResourceLoaders.cpp:32
@@ -475,10 +475,10 @@ void AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits(void
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
-void AppResourceLoaders_Register_BGSCombinedCellGeometryDB(void* apArg1, int aInt)
+void AppResourceLoaders_Register_BGSCombinedCellGeometryDB(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apArg1);
-    *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
+    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 
 // @f4 0x140d11d10  game/misc/AppResourceLoaders.cpp:32

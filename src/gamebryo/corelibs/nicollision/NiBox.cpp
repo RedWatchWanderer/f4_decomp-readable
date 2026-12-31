@@ -70,15 +70,15 @@ struct Sub {
     uint64_t unk08;
 };
 
-extern "C" void NiBox_LoadBinary(Target* self, void* src)
+extern "C" void NiBox_LoadBinary(Target* self, void* stream)
 {
-    NiPoint3_LoadBinary(self, src);
+    NiPoint3_LoadBinary(self, stream);
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xc;
     for (int i = 0; i < 3; ++i) {
-        NiPoint3_LoadBinary(p, src);
+        NiPoint3_LoadBinary(p, stream);
         p += 0xc;
     }
-    Sub* sub = *reinterpret_cast<Sub**>(reinterpret_cast<uint8_t*>(src) + 0x398);
+    Sub* sub = *reinterpret_cast<Sub**>(reinterpret_cast<uint8_t*>(stream) + 0x398);
     uint64_t result = reinterpret_cast<uint64_t (*)(Sub*, void*, uint32_t)>(sub->vtable[5])(sub, reinterpret_cast<uint8_t*>(self) + 0x30, 0xc);
     sub->unk08 += result;
 }

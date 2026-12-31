@@ -27,9 +27,9 @@
 // @f4 0x1427b64f0  bsshader/visibility/BSVisDB.cpp:67
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
-void* BSPrecomputedVisibility_BSVisDB_NameContext_ctor(char* apThis, const char* apName)
+void* BSPrecomputedVisibility_BSVisDB_NameContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "vis\\");
+	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "vis\\");
 	return apThis;
 }
 
@@ -148,9 +148,9 @@ extern "C" void BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy(RefCounted** ar
 
 // @f4 0x1427b6730  bsshader/visibility/BSVisDB.cpp:59
 // True when there is no object, or its first field is 1.
-bool BSPrecomputedVisibility_BSVisDB_DBTraits_IsReleasable(void* context, const uint32_t* const* holder)
+bool BSPrecomputedVisibility_BSVisDB_DBTraits_IsReleasable(void* context, const uint32_t* const* arpToTest)
 {
-    const uint32_t* object = *holder;
+    const uint32_t* object = *arpToTest;
     if (!object || *object == 1) {
         return true;
     }
@@ -2380,10 +2380,10 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_ArgsTy
 // @f4 0x1427b8100  bsresource/BSResourceEntryDB.h:440
 void BSFixedString_ctor_2(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB(void* apArg1, void* apArg2)
+void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB(void* apArg1, void* arRhs)
 {
     void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(apArg2) + 8;
+    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
     BSFixedString_ctor_2(ptr1, ptr2);
     return apArg1;
 }
@@ -2666,10 +2666,10 @@ ResourcePointer& ResourcePointer::BSTSmartPointer_operator_assign_BSVisDB(Shader
 // @f4 0x1427b8540  bsresource/BSResourceEntryDB.h:444
 void BSFixedString_operator_assign(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility(void* apArg1, void* apArg2)
+void* BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility(void* apArg1, void* arRhs)
 {
     void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(apArg2) + 8;
+    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
     BSFixedString_operator_assign(ptr1, ptr2);
     return apArg1;
 }
@@ -2855,7 +2855,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile long* lock, uint32_t* spin)
+void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile long* lock, uint32_t* arSleeper)
 {
     long oldCount = *lock;
     oldCount &= 0x7fffffff;
@@ -2870,10 +2870,10 @@ void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile lon
         }
         if (prev < 0)
         {
-            uint32_t n = *spin;
+            uint32_t n = *arSleeper;
             if (n < 10000)
             {
-                *spin = n + 1;
+                *arSleeper = n + 1;
                 Sleep(0);
                 oldCount = *lock;
             }
@@ -2923,11 +2923,11 @@ void BSResource_REntryCache_AcquireWriteCtrl_BSPrecomputedVisibility(Ctrl* apCtr
 void** BSTObjectArena_Reserve_BSPrecomputedVisibility(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_BSPrecomputedVisibility(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_Add_BSPrecomputedVisibility(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_Reserve_BSPrecomputedVisibility(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 
@@ -3400,9 +3400,9 @@ ExtendedRecord* BSResource_REntryCache_Create_BSPrecomputedVisibility(const void
 // @f4 0x1427b9160  bsresource/BSResourceEntryDB.h:1604
 void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
+void BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
 }
 
 // @f4 0x1427b9190  bsresource/BSResourceEntryDB.h:914
@@ -3458,9 +3458,9 @@ found:
 // @f4 0x1427b92a0  bsresource/BSResourceEntryDB.h:1078
 void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
+void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
 }
 
 // @f4 0x1427b92d0  bsresource/BSResourceEntryDB.h:723
@@ -3546,8 +3546,8 @@ int BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility(void* first, cons
 // @f4 0x1427b93f0  bsresource/BSResourceEntryDB.h:1371
 void BSResource_EntryDBBase_PopIfSameOrBetter_BSPrecomputedVisibility(void *adjusted, void *value, bool flag);
 
-void BSResource_EntryDB_DoLoadIfSameOrBetter_BSPrecomputedVisibility(void *object, void *value) {
-  BSResource_EntryDBBase_PopIfSameOrBetter_BSPrecomputedVisibility(static_cast<char *>(object) + 0x100, value, true);
+void BSResource_EntryDB_DoLoadIfSameOrBetter_BSPrecomputedVisibility(void *object, void *aPriority) {
+  BSResource_EntryDBBase_PopIfSameOrBetter_BSPrecomputedVisibility(static_cast<char *>(object) + 0x100, aPriority, true);
 }
 
 // @f4 0x1427b9400  bsresource/BSResourceEntryDB.h:1369
@@ -3888,15 +3888,15 @@ void BSResource_REntryCache_NoOpFunctor_BSPrecomputedVisibility()
 }
 
 // @f4 0x1427b9b30  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSPrecomputedVisibility(void* rcx)
+void* BSTObjectArena_PageEnd_BSPrecomputedVisibility(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1427b9b40  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSPrecomputedVisibility(void* rcx)
+void* BSTObjectArena_PageEndT_BSPrecomputedVisibility(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1427b9d00  bsresource/BSResourceEntryDB.h:947
@@ -4591,9 +4591,9 @@ int BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(Containe
 // @f4 0x1427bab00  bsresource/BSResourceEntryDB.h:1001
 void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned __int64);
 
-void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, (unsigned int)auiArg4, auiArg5);
+	BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
 }
 
 // @f4 0x1427bab30  bsresource/bsresourcestreamer.h:460

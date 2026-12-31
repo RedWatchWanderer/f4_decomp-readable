@@ -361,10 +361,10 @@ extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
 void TaskQueueInterface_QueueRemovePerk(EventManager* manager, EventSource* source, EventSink* sink, bool flag);
 
 // src: reasoned name. Registers a non-null sink for the source with the manager (flag = true).
-void Perks_RemoveTemporaryPerk(void* unused, EventSource* source, EventSink* sink)
+void Perks_RemoveTemporaryPerk(void* unused, EventSource* arOwner, EventSink* apPerk)
 {
-    if (sink) {
-        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, source, sink, true);
+    if (apPerk) {
+        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, true);
     }
 }
 
@@ -1055,9 +1055,9 @@ void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
 }   // namespace ns_Perks_RemovePerkImpl
 
 // @f4 0x1409c98c0  game/ai/Perks.cpp:156
-bool FindReferenceCountedPerk(void** slot, void* value)
+bool FindReferenceCountedPerk(void** arItem, void* apPerk)
 {
-    return *slot == value;
+    return *arItem == apPerk;
 }
 
 // @f4 0x1409c98d0  bsmain/BSQueuedResourceCollection.h:216
@@ -1465,11 +1465,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSPerk; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSPerk(Reader* reader, BGSPerk** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSPerk(Reader* reader, BGSPerk** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSPerk

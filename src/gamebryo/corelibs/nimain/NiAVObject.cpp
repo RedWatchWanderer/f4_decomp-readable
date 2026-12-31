@@ -643,9 +643,9 @@ struct NiAVObject_GetObjectByName_Node
     void*   key; // 0x10
 };
 
-NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName_Node::NiAVObject_GetObjectByName(void* const* k)
+NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName_Node::NiAVObject_GetObjectByName(void* const* kName)
 {
-    return key == *k ? this : NULL;
+    return key == *kName ? this : NULL;
 }
 
 // @f4 0x141ba3dc0  gamebryo/corelibs/nimain/NiAVObject.cpp:361
@@ -1812,16 +1812,16 @@ public:
 // Reasoned: notifies the listener unless flag bit 0 (0x108) is set.
 struct NiAVObject_Cull_Object
 {
-    void NiAVObject_Cull(NiAVObject_Cull_Listener* listener);
+    void NiAVObject_Cull(NiAVObject_Cull_Listener* kCuller);
 
     uint8_t unk00[0x108];
     uint8_t flags; // 0x108
 };
 
-void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* listener)
+void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* kCuller)
 {
     if ((flags & 1) == 0)
-        listener->Notify(this);
+        kCuller->Notify(this);
 }
 
 // @f4 0x141ba4770  gamebryo/corelibs/nimain/NiAVObject.cpp:409

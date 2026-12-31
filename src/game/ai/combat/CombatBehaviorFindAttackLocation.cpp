@@ -679,16 +679,16 @@ struct CombatPathingGoalPolicyFindAttackLocation {
     uint8_t* spAimController;
 };
 
-extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPathingGoalPolicyFindAttackLocation* self, float* vec)
+extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPathingGoalPolicyFindAttackLocation* self, float* arLocation)
 {
     uint8_t* rax = self->spAimController;
-    float z = vec[2];
-    float y = vec[1];
+    float z = arLocation[2];
+    float y = arLocation[1];
     float out0 = 0.0f;
     float flookingAngle = 0.0f;
     z -= *reinterpret_cast<float*>(rax + 0x20);
     y -= *reinterpret_cast<float*>(rax + 0x1c);
-    float x = vec[0];
+    float x = arLocation[0];
     x -= *reinterpret_cast<float*>(rax + 0x18);
     float in[3];
     in[0] = x;
@@ -6902,8 +6902,8 @@ void CombatPathingGoalPolicyFindAttackLocation::CombatPathingGoalPolicyFindAttac
 
 // @f4 0x14110ea70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatAimController_operator_assign_CombatBehaviorFindAttackLocation(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatAimController_operator_assign_CombatBehaviorFindAttackLocation(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -10509,9 +10509,9 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatNavmeshSearchNode(void*, void
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFindAttackLocation(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFindAttackLocation(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10555,9 +10555,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatBehaviorFindA
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10588,9 +10588,9 @@ struct Self {
     void* value;
 };
 
-void BSTScatterTableKernel_DestructEntry_CombatNavmeshSearchNode(Self* self)
+void BSTScatterTableKernel_DestructEntry_CombatNavmeshSearchNode(Self* apEntry)
 {
-    self->value = nullptr;
+    apEntry->value = nullptr;
 }
 
 // @f4 0x141111df0  bscore/BSTArray.inl:1452
@@ -12471,15 +12471,15 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindAttackLocati
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x1411140d0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLocation(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 0x4);
     uint64_t masked_idx = static_cast<uint64_t>(val - 1);
 
-    masked_idx &= r8;
+    masked_idx &= auiHashValue;
     masked_idx *= 0x38;
 
-    return masked_idx + rdx;
+    return masked_idx + apTable;
 }
 
 // @f4 0x1411140f0  bscore/BSTScatterTable.h:215
@@ -12498,9 +12498,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_CombatBehaviorFindAttackLo
 
 // @f4 0x141114110  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatNavmeshSearchNode(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_CombatNavmeshSearchNode(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x141114120  bscore/BSTScatterTable.h:701

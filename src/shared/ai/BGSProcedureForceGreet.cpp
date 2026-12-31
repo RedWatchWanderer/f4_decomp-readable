@@ -1271,9 +1271,9 @@ void* BGSProcedureForceGreet::BGSProcedureForceGreet_scalar_deleting_dtor(unsign
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -1417,9 +1417,9 @@ struct FlagSetter
 };
 
 // Stores a byte into the object's field at 0x5a.
-void MenuTopicManager_SetForceCameraRotation(FlagSetter* target, uint8_t value)
+void MenuTopicManager_SetForceCameraRotation(FlagSetter* target, uint8_t abFlag)
 {
-    target->value = value;
+    target->value = abFlag;
 }
 
 // @f4 0x142a5bbc0  bsmain/bspointerhandlemanager.h:615

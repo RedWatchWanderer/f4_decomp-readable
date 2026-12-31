@@ -22,7 +22,7 @@ __forceinline void LogWarning(const char* message) {
 }
 
 struct FixedStringBuffer {
-    void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(const char* source, size_t length);
+    void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(const char* pSrc, size_t count);
 
     uint64_t unk00;
     size_t size;
@@ -30,19 +30,19 @@ struct FixedStringBuffer {
 };
 
 // Appends up to length characters of source.
-void FixedStringBuffer::bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(const char* source, size_t length) {
-    if (source) {
-        if (length) {
-            if (size + length > 0xff) {
+void FixedStringBuffer::bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
+        if (count) {
+            if (size + count > 0xff) {
                 LogWarning("Source is bigger than available space on buffer");
             }
             size_t available = 0xff - size;
-            size_t countToAppend = std::min(available, length);
-            memcpy(buffer + size, source, countToAppend);
+            size_t countToAppend = std::min(available, count);
+            memcpy(buffer + size, pSrc, countToAppend);
             size += countToAppend;
             buffer[size] = 0;
         }
-    } else if (length) {
+    } else if (count) {
         LogWarning("Appending FixedString with nullptr");
     }
 }
@@ -105,15 +105,15 @@ struct FixedString128 {
 };
 
 // Appends length characters of source, truncating at the buffer size.
-void FixedString128::bnet_impl_detail_FixedString_Append_129_0_uint64(const char* source, size_t count) {
-    if (source) {
+void FixedString128::bnet_impl_detail_FixedString_Append_129_0_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             if (length + count > 0x80 && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Source is bigger than available space on buffer");
             }
             size_t available = 0x80 - length;
             size_t countToAppend = std::min(available, count);
-            memcpy(data + length, source, countToAppend);
+            memcpy(data + length, pSrc, countToAppend);
             length += countToAppend;
             data[length] = 0;
         }

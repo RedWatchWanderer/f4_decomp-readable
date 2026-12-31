@@ -860,10 +860,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* self)
+int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

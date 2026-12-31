@@ -427,8 +427,8 @@ public:
     BSAsyncRequest(BSAsyncRequest&& o);
     F callback;
 };
-template <class F> BSAsyncRequest<F>::BSAsyncRequest(BSAsyncRequest<F>&& o)
-    : BSAsyncRequestBase(static_cast<BSAsyncRequestBase&&>(o)), callback(static_cast<F&&>(o.callback)) {}
+template <class F> BSAsyncRequest<F>::BSAsyncRequest(BSAsyncRequest<F>&& rhs)
+    : BSAsyncRequestBase(static_cast<BSAsyncRequestBase&&>(rhs)), callback(static_cast<F&&>(rhs.callback)) {}
 template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64)> >;
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor
@@ -469,8 +469,8 @@ public:
     BSAsyncRequest(BSAsyncRequest&& o);
     F callback;
 };
-template <class F> BSAsyncRequest<F>::BSAsyncRequest(BSAsyncRequest<F>&& o)
-    : BSAsyncRequestBase(static_cast<BSAsyncRequestBase&&>(o)), callback(static_cast<F&&>(o.callback)) {}
+template <class F> BSAsyncRequest<F>::BSAsyncRequest(BSAsyncRequest<F>&& rhs)
+    : BSAsyncRequestBase(static_cast<BSAsyncRequestBase&&>(rhs)), callback(static_cast<F&&>(rhs.callback)) {}
 template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, const char*)> >;
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor_char

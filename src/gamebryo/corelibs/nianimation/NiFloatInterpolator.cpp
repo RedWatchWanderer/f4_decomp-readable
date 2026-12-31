@@ -390,7 +390,7 @@ public:
     RefCountedObject* object;
 };
 
-void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float value)
+void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float fPoseValue)
 {
     RefCountedObject* object = self->object;
     if (object)
@@ -399,7 +399,7 @@ void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float value)
         if (_InterlockedDecrement((long*)&object->refCount) == 0)
             object->unk08();
     }
-    self->value = value;
+    self->value = fPoseValue;
 }
 
 // @f4 0x141c1e090  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:39
@@ -704,18 +704,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

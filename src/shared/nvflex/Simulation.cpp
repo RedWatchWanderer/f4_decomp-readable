@@ -1072,12 +1072,12 @@ struct ValueArray
     uint32_t* elements;
 };
 
-void BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId(ValueArray* object, uint32_t index, uint32_t count, const uint32_t& value)
+void BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId(ValueArray* object, uint32_t aiStartIndex, uint32_t aiCount, const uint32_t& value)
 {
-    uint32_t* entry = object->elements + index;
-    if (count == 0)
+    uint32_t* entry = object->elements + aiStartIndex;
+    if (aiCount == 0)
         return;
-    uint64_t remaining = count;
+    uint64_t remaining = aiCount;
     do
     {
         if (entry != NULL)
@@ -1881,18 +1881,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2495,12 +2495,12 @@ struct EntryArray
     Entry* entries;
 };
 
-void BSTArray_ConstructDefaultItems_NVFlex(EntryArray* object, uint32_t start, uint32_t count)
+void BSTArray_ConstructDefaultItems_NVFlex(EntryArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &object->entries[start];
-    if (count != 0)
+    Entry* ploc = &object->entries[aiStartIndex];
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         uint64_t zero = 0;
         do
         {
@@ -2529,11 +2529,11 @@ struct EntryTable {
 
 // Clears the two pointers of each of the count entries starting at the given index.
 // src: reasoned name
-void BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems(EntryTable* self, uint32_t index, uint32_t count)
+void BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems(EntryTable* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    TableEntry* ploc = &self->entries[index];
-    if (count != 0) {
-        uint64_t remaining = count;
+    TableEntry* ploc = &self->entries[aiStartIndex];
+    if (aiCount != 0) {
+        uint64_t remaining = aiCount;
         do {
             if (ploc != NULL) {
                 ploc->first = NULL;
@@ -2631,10 +2631,10 @@ struct SlotOwner
     Slot* slots;
 };
 
-void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems(SlotOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems(SlotOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* ploc = &owner->slots[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Slot* ploc = &owner->slots[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RefCountedObject* object = ploc->object;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
@@ -2764,19 +2764,19 @@ float FlexExtSmoothTimeStepper::Pull() const
 // @f4 0x1402703d0  sdk/nvidia/include/flexext.h:410
 struct SampleBuffer
 {
-    void FlexExtSmoothTimeStepper_Push(float value);
+    void FlexExtSmoothTimeStepper_Push(float dt);
 
     float samples[128];     // 0x000
     int32_t count;          // 0x200
     float maximum;          // 0x204
 };
 
-void SampleBuffer::FlexExtSmoothTimeStepper_Push(float value)
+void SampleBuffer::FlexExtSmoothTimeStepper_Push(float dt)
 {
     int index = count % 128;
-    if (value >= maximum)
-        value = maximum;
-    samples[index] = value;
+    if (dt >= maximum)
+        dt = maximum;
+    samples[index] = dt;
     ++count;
 }
 

@@ -33,14 +33,14 @@ struct IntPair
 	int m_first;   // 00
 	int m_second;  // 04
 
-	IntPair* BSResource_FileID_ctor_uint(int a_first, int a_second);
+	IntPair* BSResource_FileID_ctor_uint(int auiFile, int auiExt);
 };
 
 // Sets both values and returns the pair.
-IntPair* IntPair::BSResource_FileID_ctor_uint(int a_first, int a_second)
+IntPair* IntPair::BSResource_FileID_ctor_uint(int auiFile, int auiExt)
 {
-	m_first = a_first;
-	m_second = a_second;
+	m_first = auiFile;
+	m_second = auiExt;
 	return this;
 }
 
@@ -290,7 +290,7 @@ void BSResource_ID_GenerateFromPath(ID& aResult, const char* __restrict apPath)
 void* BSCRC32_GenerateCRC_char_uint64(void* a, void* b, void* c, void* d, unsigned int e);
 
 // src: reasoned; BSCRC32_GenerateCRC_char_uint64 with a zero fifth argument. Name unknown.
-void* BSCRC32_GenerateCRC_BSResourceID(void* a, void* b, void* c, void* d)
+void* BSCRC32_GenerateCRC_BSResourceID(void* aiCRC, void* apString, void* auiNBytes, void* apRemappingTable)
 {
-    return BSCRC32_GenerateCRC_char_uint64(a, b, c, d, 0);
+    return BSCRC32_GenerateCRC_char_uint64(aiCRC, apString, auiNBytes, apRemappingTable, 0);
 }

@@ -64,35 +64,35 @@ struct Object2
     unsigned char m54;
 };
 
-void BSOcclusionShape_CopyMembers(Object* apArg1, Object2* apArg2)
+void BSOcclusionShape_CopyMembers(Object* apArg1, Object2* pDest)
 {
-    apArg2->m10 = apArg1->m10;
-    apArg2->m14 = apArg1->m14;
-    apArg2->m18 = apArg1->m18;
-    (&apArg2->m54)[0] = 1;
+    pDest->m10 = apArg1->m10;
+    pDest->m14 = apArg1->m14;
+    pDest->m18 = apArg1->m18;
+    (&pDest->m54)[0] = 1;
     float z2 = apArg1->m2c;
     float y2 = apArg1->m28;
     float x2 = apArg1->m24;
-    apArg2->m20 = apArg1->m20;
-    apArg2->m24 = x2;
-    apArg2->m28 = y2;
-    apArg2->m2c = z2;
+    pDest->m20 = apArg1->m20;
+    pDest->m24 = x2;
+    pDest->m28 = y2;
+    pDest->m2c = z2;
     float value8 = apArg1->m34;
     float value7 = apArg1->m38;
     float value6 = apArg1->m3c;
-    apArg2->m30 = apArg1->m30;
-    apArg2->m34 = value8;
-    apArg2->m38 = value7;
-    apArg2->m3c = value6;
+    pDest->m30 = apArg1->m30;
+    pDest->m34 = value8;
+    pDest->m38 = value7;
+    pDest->m3c = value6;
     float value12 = apArg1->m44;
     float value11 = apArg1->m48;
     float value10 = apArg1->m4c;
-    apArg2->m40 = apArg1->m40;
-    apArg2->m44 = value12;
-    apArg2->m48 = value11;
-    apArg2->m4c = value10;
-    (&apArg2->m54)[0] = 1;
-    apArg2->m50 = apArg1->m50;
+    pDest->m40 = apArg1->m40;
+    pDest->m44 = value12;
+    pDest->m48 = value11;
+    pDest->m4c = value10;
+    (&pDest->m54)[0] = 1;
+    pDest->m50 = apArg1->m50;
 }
 
 // @f4 0x141cbeef0  bsmain/BSOcclusionShape.cpp:31
@@ -143,9 +143,9 @@ BSOcclusionShape::BSOcclusionShape()
 extern unsigned char BSOcclusionShape_kAdjustedViewPlanes[];
 void NiFrustumPlanes_CopyToViewOffset(void*, void*, void*);
 
-void BSOcclusionShape_SetAdjustedViewPlanes(void* apArg1, void* apArg2)
+void BSOcclusionShape_SetAdjustedViewPlanes(void* aViewPlanes, void* aViewPos)
 {
-    NiFrustumPlanes_CopyToViewOffset(apArg1, BSOcclusionShape_kAdjustedViewPlanes, apArg2);
+    NiFrustumPlanes_CopyToViewOffset(aViewPlanes, BSOcclusionShape_kAdjustedViewPlanes, aViewPos);
 }
 
 // @f4 0x141cbfb10
@@ -192,23 +192,23 @@ public:
     unsigned int f68;               // 0x68
     unsigned int f6c;               // 0x6c
 
-    void CopyToViewOffset(NiFrustumPlanes& dst, const NiPoint3& offset) const;
+    void CopyToViewOffset(NiFrustumPlanes& aTarget, const NiPoint3& aOffset) const;
 };
 
-void NiFrustumPlanes::CopyToViewOffset(NiFrustumPlanes& dst, const NiPoint3& offset) const {
-    dst = *this;
+void NiFrustumPlanes::CopyToViewOffset(NiFrustumPlanes& aTarget, const NiPoint3& aOffset) const {
+    aTarget = *this;
     if (m_uiActivePlanes & 1) {
-        dst.m_akPlanes[0].m_fConstant = m_akPlanes[0].m_fConstant -
-            (offset.x * m_akPlanes[0].m_kNormal.x + offset.y * m_akPlanes[0].m_kNormal.y + offset.z * m_akPlanes[0].m_kNormal.z);
+        aTarget.m_akPlanes[0].m_fConstant = m_akPlanes[0].m_fConstant -
+            (aOffset.x * m_akPlanes[0].m_kNormal.x + aOffset.y * m_akPlanes[0].m_kNormal.y + aOffset.z * m_akPlanes[0].m_kNormal.z);
     }
     if (m_uiActivePlanes & 2) {
-        dst.m_akPlanes[1].m_fConstant = m_akPlanes[1].m_fConstant -
-            (m_akPlanes[1].m_kNormal.x * offset.x + m_akPlanes[1].m_kNormal.y * offset.y + m_akPlanes[1].m_kNormal.z * offset.z);
+        aTarget.m_akPlanes[1].m_fConstant = m_akPlanes[1].m_fConstant -
+            (m_akPlanes[1].m_kNormal.x * aOffset.x + m_akPlanes[1].m_kNormal.y * aOffset.y + m_akPlanes[1].m_kNormal.z * aOffset.z);
     }
-    dst.m_akPlanes[2].m_fConstant = 0.0f;
-    dst.m_akPlanes[3].m_fConstant = 0.0f;
-    dst.m_akPlanes[4].m_fConstant = 0.0f;
-    dst.m_akPlanes[5].m_fConstant = 0.0f;
+    aTarget.m_akPlanes[2].m_fConstant = 0.0f;
+    aTarget.m_akPlanes[3].m_fConstant = 0.0f;
+    aTarget.m_akPlanes[4].m_fConstant = 0.0f;
+    aTarget.m_akPlanes[5].m_fConstant = 0.0f;
 }
 
 // @f4 0x141cbfca0  bsmain/BSOcclusionShape.h:50
@@ -253,9 +253,9 @@ struct UnknownRecord
     int unk4c;
     int unk50;
 };
-void BSOcclusionShape_SetCullResult(UnknownRecord* record, int value)
+void BSOcclusionShape_SetCullResult(UnknownRecord* record, int kcullres)
 {
-    record->unk50 = value;
+    record->unk50 = kcullres;
 }
 
 // @f4 0x142af47f0  bsmain/BSOcclusionShape.cpp:25

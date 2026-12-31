@@ -128,11 +128,11 @@ struct Self_14252fb10 {
 };
 
 // Reads one 32-bit value through the object's fifth virtual function and stores it into *out; returns what the read reports.
-uint32_t BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper(Self_14252fb10* object, uint32_t* out)
+uint32_t BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper(Self_14252fb10* object, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     uint32_t result = object->Read(&ivalue);
-    *out = ivalue;
+    *areRetValue = ivalue;
     return result;
 }
 
@@ -147,11 +147,11 @@ struct Source14252fb30 {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoadScrapper(Source14252fb30* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoadScrapper(Source14252fb30* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 
@@ -1030,9 +1030,9 @@ MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentTranslationControlle
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -1044,9 +1044,9 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper(v
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementHandlerAgentLargeDeltaLoadScrapper(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementHandlerAgentLargeDeltaLoadScrapper(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -1058,9 +1058,9 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentLargeDeltaLoadScrapper(void*,
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationControllerLoadScrapper(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationControllerLoadScrapper(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -1186,10 +1186,10 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentLargeDeltaLoadScrapper's vtable); the function's
 // name is not known. Reads one value from the source it is given into a local and discards it.
-void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLargeDeltaLoadScrapper* object, BSPathingStreamRead& source)
+void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLargeDeltaLoadScrapper* object, BSPathingStreamRead& arStream)
 {
     uint32_t value;
-    source.Read(&value);
+    arStream.Read(&value);
 }
 }   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame
 
@@ -1213,12 +1213,12 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentTranslationControllerLoadScrapper's vtable); the
 // function's name is not known. Reads a flag and a 32-bit value from the source and discards both.
-void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead& source)
+void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead& arStream)
 {
     bool btoScrap = false;
-    source.ReadFlag(&btoScrap);
+    arStream.ReadFlag(&btoScrap);
     uint32_t value;
-    source.ReadValue(&value);
+    arStream.ReadValue(&value);
 }
 }   // namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame
 

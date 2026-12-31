@@ -421,11 +421,11 @@ struct MovementSample {
 };
 
 // src: reasoned from the movement history buffer that appends a sample
-void ConstructMovementHistorySamples(BSTArrayHeapAllocator* storage, unsigned first, unsigned count,
+void ConstructMovementHistorySamples(BSTArrayHeapAllocator* storage, unsigned aiStartIndex, unsigned aiCount,
                    const MovementSample& value)
 {
-    MovementSample* ploc = static_cast<MovementSample*>(storage->data) + first;
-    for (unsigned i = 0; i < count; ++i, ++ploc)
+    MovementSample* ploc = static_cast<MovementSample*>(storage->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
         new (ploc) MovementSample(value);
 }
 
@@ -669,14 +669,14 @@ struct Src {
     Vec3 offset;
 };
 
-extern "C" void MovementErrorFrame_GetErrorDelta(Src* self, Vec3* out)
+extern "C" void MovementErrorFrame_GetErrorDelta(Src* self, Vec3* arRetDelta)
 {
-    out->x = self->pos.x;
-    out->y = self->pos.y;
-    out->z = self->pos.z;
-    out->x -= self->offset.x;
-    out->y -= self->offset.y;
-    out->z -= self->offset.z;
+    arRetDelta->x = self->pos.x;
+    arRetDelta->y = self->pos.y;
+    arRetDelta->z = self->pos.z;
+    arRetDelta->x -= self->offset.x;
+    arRetDelta->y -= self->offset.y;
+    arRetDelta->z -= self->offset.z;
 }
 
 // @f4 0x14256b9e0  bspathfinding/bspathingstream.h:69
@@ -684,9 +684,9 @@ extern "C" void MovementErrorFrame_GetErrorDelta(Src* self, Vec3* out)
 
 void MovementErrorFrame_Read(void*, void*);
 
-bool BSPathingStream_Trait_MovementErrorFrame_Read(char* rcx, char* rdx)
+bool BSPathingStream_Trait_MovementErrorFrame_Read(char* arStream, char* arVal)
 {
-    MovementErrorFrame_Read(rdx, rcx);
+    MovementErrorFrame_Read(arVal, arStream);
     return 1;
 }
 
@@ -793,9 +793,9 @@ bool MovementErrorFrameArray::SetSize(uint32_t aiNewSize)
 
 void MovementErrorFrame_Write(void*, void*);
 
-bool BSPathingStream_Trait_MovementErrorFrame_Write(char* rcx, char* rdx)
+bool BSPathingStream_Trait_MovementErrorFrame_Write(char* arStream, char* arVal)
 {
-    MovementErrorFrame_Write(rdx, rcx);
+    MovementErrorFrame_Write(arVal, arStream);
     return 1;
 }
 

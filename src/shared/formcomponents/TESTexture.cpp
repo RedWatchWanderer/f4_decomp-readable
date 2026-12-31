@@ -212,13 +212,13 @@ const char* TESTexture_GetAsNormalFile_2(StringHolder* aOutFilename, const char*
 
 // @f4 0x1401693d0  shared/formcomponents/TESTexture.cpp:179
 // src: replaces the final extension with the texture suffix "_n.dds".
-void BuildNormalMapPath(const char* sourcePath, char* texturePath)
+void BuildNormalMapPath(const char* apTextureName, char* apNormalTextureName)
 {
     const size_t pathCapacity = 260;
-    strcpy_s(texturePath, pathCapacity, sourcePath);
-    char* pextension = strrchr(texturePath, '.');
+    strcpy_s(apNormalTextureName, pathCapacity, apTextureName);
+    char* pextension = strrchr(apNormalTextureName, '.');
     if (pextension)
-        strcpy_s(pextension, pathCapacity - (pextension - texturePath), "_n.dds");
+        strcpy_s(pextension, pathCapacity - (pextension - apNormalTextureName), "_n.dds");
 }
 
 // @f4 0x140169430  shared/formcomponents/TESTexture.cpp:259
@@ -262,13 +262,13 @@ const char* TESTexture_NormalFileToRegularFile(BSString& aOutFilename, const cha
 
 // @f4 0x140169500  shared/formcomponents/TESTexture.cpp:243
 // src: replaces the final extension with the texture suffix "_sk.dds".
-void BuildSkTexturePath(const char* sourcePath, char* texturePath)
+void BuildSkTexturePath(const char* apTextureName, char* apSkinTextureName)
 {
     const size_t pathCapacity = 260;
-    strcpy_s(texturePath, pathCapacity, sourcePath);
-    char* pextension = strrchr(texturePath, '.');
+    strcpy_s(apSkinTextureName, pathCapacity, apTextureName);
+    char* pextension = strrchr(apSkinTextureName, '.');
     if (pextension)
-        strcpy_s(pextension, pathCapacity - (pextension - texturePath), "_sk.dds");
+        strcpy_s(pextension, pathCapacity - (pextension - apSkinTextureName), "_sk.dds");
 }
 
 // @f4 0x140169570  shared/formcomponents/TESTexture.cpp:90

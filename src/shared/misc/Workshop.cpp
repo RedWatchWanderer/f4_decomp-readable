@@ -1671,16 +1671,16 @@ struct ChunkedQueue
 
 int Find_hknpBodyId_BSTObjectArenaScrapAlloc(ChunkedQueue* queue, const uint32_t* value, uint32_t* outValue);
 
-uint32_t AddUnique_hknpBodyId_BSTObjectArenaScrapAlloc_32(ChunkedQueue* queue, const uint32_t* value)
+uint32_t AddUnique_hknpBodyId_BSTObjectArenaScrapAlloc_32(ChunkedQueue* arObjectArena, const uint32_t* arValue)
 {
     uint32_t outValue;
-    uint32_t uielementIndex = Find_hknpBodyId_BSTObjectArenaScrapAlloc(queue, value, &outValue);
+    uint32_t uielementIndex = Find_hknpBodyId_BSTObjectArenaScrapAlloc(arObjectArena, arValue, &outValue);
     if (uielementIndex == -1)
     {
-        uielementIndex = queue->unknown038;
-        unsigned int* entry = queue->AddEntry();
+        uielementIndex = arObjectArena->unknown038;
+        unsigned int* entry = arObjectArena->AddEntry();
         if (entry != NULL)
-            *entry = *value;
+            *entry = *arValue;
     }
     return uielementIndex;
 }
@@ -1839,10 +1839,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_PowerUtils_GridConnection_Workshop: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_PowerUtils_GridConnection_Workshop(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_PowerUtils_GridConnection_Workshop(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -4181,9 +4181,9 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_a0bd3c64(NameFilter& functor)
 // @f4 0x140221e00  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_188a7328(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_188a7328(void* self, void* value)
+void BSTSetBase_ForEach_lambda_188a7328(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_188a7328((uint8_t*)self + 8, &saved);
 }
 
@@ -5201,9 +5201,9 @@ void BSTScrapSet_TESObjectREFR_ForEach_lambda_9fa51917(void* self, void* arFunct
 // @f4 0x1402229d0  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_a291ff69(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_a291ff69(void* self, void* value)
+void BSTSetBase_ForEach_lambda_a291ff69(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_a291ff69((uint8_t*)self + 8, &saved);
 }
 
@@ -6719,11 +6719,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_aabeb3da(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_aabeb3da(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(object, &holderPtr);
 }
@@ -9671,9 +9671,9 @@ done:
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_1e44b046(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_1e44b046(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(owner, &saved);
 }
 
@@ -14374,9 +14374,9 @@ struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl_uint_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
+void BSTBTreePolicy_SetAtImpl_uint_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValue, Arg* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(a, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x14022ac40  bscore/BSTScatterTable.h:1058
@@ -17755,11 +17755,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hkAabb>(hkAabb* elements, int numElements)
+void hkDeallocateStack<hkAabb>(hkAabb* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkAabb)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkAabb
 

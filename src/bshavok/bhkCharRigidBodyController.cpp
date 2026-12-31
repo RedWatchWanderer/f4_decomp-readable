@@ -109,9 +109,9 @@ class bhkCharRigidBodyControllerCinfo;
 
 // src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
 // vector it is given at +0xD0.
-void bhkCharRigidBodyControllerCinfo_SetPositionImpl(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
+void bhkCharRigidBodyControllerCinfo_SetPositionImpl(bhkCharRigidBodyControllerCinfo* object, const __m128* arPosC)
 {
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
+    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *arPosC;
 }
 
 // @f4 0x141dc99d0  bshavok/bhkCharRigidBodyController.cpp:66
@@ -216,9 +216,9 @@ struct Arg1
 	unsigned int u98;
 };
 
-void bhkCharRigidBodyController_onPostSolve(void*, Arg1* apArg1)
+void bhkCharRigidBodyController_onPostSolve(void*, Arg1* apCharacterRB)
 {
-	apArg1->u98 = 0;
+	apCharacterRB->u98 = 0;
 }
 
 // @f4 0x141dc9f10  bshavok/bhkCharRigidBodyController.cpp:527
@@ -3528,8 +3528,8 @@ template hknpEventSignal::Slot* hknpEventSignal::hkSignal2_subscribe_bhkCharRigi
 // @f4 0x141dccf20  Havok/common/base/types/hkSignalSlots.hxx:110
 extern void hkSignal_unsubscribeInternal(void* a, void* b, void* c, void* d, int e);
 
-void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* c, void* d) {
-    hkSignal_unsubscribeInternal(a, b, c, d, 0x10);
+void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* object, void* method) {
+    hkSignal_unsubscribeInternal(a, b, object, method, 0x10);
     return b;
 }
 

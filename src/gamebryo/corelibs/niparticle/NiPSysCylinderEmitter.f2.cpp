@@ -16,9 +16,9 @@
 
 bool NiPSysVolumeEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEmitter* other);
 
-bool NiPSysCylinderEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEmitter* other)
+bool NiPSysCylinderEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEmitter* pkObject)
 {
-	return NiPSysVolumeEmitter_IsEqual(self, other) && self->m_fEmitterRadius == other->m_fEmitterRadius && self->m_fEmitterHeight == other->m_fEmitterHeight;
+	return NiPSysVolumeEmitter_IsEqual(self, pkObject) && self->m_fEmitterRadius == pkObject->m_fEmitterRadius && self->m_fEmitterHeight == pkObject->m_fEmitterHeight;
 }
 
 // @f4 0x141c625f0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:44

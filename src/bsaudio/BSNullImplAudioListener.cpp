@@ -23,10 +23,10 @@ ConstructedObject* BSNullImplAudioListener_ctor(ConstructedObject* object)
 
 // @f4 0x141af5040  bsaudio/BSNullImplAudioListener.cpp:21
 // src: REASONED copies the observed fields in order.
-void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
-    dest[2] = src[0];
-    dest[3] = src[1];
-    dest[4] = src[2];
+void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* arNewPosition) {
+    dest[2] = arNewPosition[0];
+    dest[3] = arNewPosition[1];
+    dest[4] = arNewPosition[2];
 }
 
 // @f4 0x141af5060  bsaudio/BSNullImplAudioListener.cpp:27
@@ -50,14 +50,14 @@ struct NullListenerState {
     uint32_t dirZ;
 };
 
-void BSNullImplAudioListener_SetOrientation(NullListenerState* self, const AudioVec3* position, const AudioVec3* direction)
+void BSNullImplAudioListener_SetOrientation(NullListenerState* self, const AudioVec3* aFront, const AudioVec3* aTop)
 {
-    self->dirX = direction->x;
-    self->dirY = direction->y;
-    self->dirZ = direction->z;
-    self->posX = position->x;
-    self->posY = position->y;
-    self->posZ = position->z;
+    self->dirX = aTop->x;
+    self->dirY = aTop->y;
+    self->dirZ = aTop->z;
+    self->posX = aFront->x;
+    self->posY = aFront->y;
+    self->posZ = aFront->z;
 }
 
 // @f4 0x141af5090  bsaudio/BSAudioListener.h:48

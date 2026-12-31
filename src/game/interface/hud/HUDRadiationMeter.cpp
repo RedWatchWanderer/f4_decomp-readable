@@ -1086,12 +1086,12 @@ struct NamedObject
         return name != 0;
     }
 
-    bool BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(const NamedObject* other) const;
+    bool BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(const NamedObject* arString) const;
 };
 
-bool NamedObject::BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(const NamedObject* other) const
+bool NamedObject::BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(const NamedObject* arString) const
 {
-    const char* theirs = other->name ? other->name : "";
+    const char* theirs = arString->name ? arString->name : "";
     return Compare(theirs) != 0;
 }
 

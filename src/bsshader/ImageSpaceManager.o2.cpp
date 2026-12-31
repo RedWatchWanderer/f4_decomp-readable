@@ -125,7 +125,7 @@ Descriptor* BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros(Describer* d
 }   // namespace ns_BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros
 
 // @f4 0x142803310  bsshader/shaders/BSImagespaceShaderLocalMap.h:46
-void* BSImagespaceShaderLocalMap_GetImagespaceFXMacros(BSImagespaceShaderLocalMap* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderLocalMap_GetImagespaceFXMacros(BSImagespaceShaderLocalMap* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803320  bsshader/shaders/BSImagespaceShaderLocalMap.h:75
 namespace ns_BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros {
@@ -154,16 +154,16 @@ Descriptor* BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros(Describer*
 }   // namespace ns_BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros
 
 // @f4 0x142803350  bsshader/shaders/BSImagespaceShaderMap.h:45
-void* BSImagespaceShaderMap_GetImagespaceFXMacros(BSImagespaceShaderMap* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderMap_GetImagespaceFXMacros(BSImagespaceShaderMap* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803360  bsshader/shaders/bsimagespaceshadermodmenu.h:53
-void* BSImagespaceShaderModMenuEffect_GetImagespaceFXMacros(BSImagespaceShaderModMenuEffect* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderModMenuEffect_GetImagespaceFXMacros(BSImagespaceShaderModMenuEffect* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803370  bsshader/shaders/bsimagespaceshadermodmenu.h:86
-void* BSImagespaceShaderModMenuGlowComposite_GetImagespaceFXMacros(BSImagespaceShaderModMenuGlowComposite* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderModMenuGlowComposite_GetImagespaceFXMacros(BSImagespaceShaderModMenuGlowComposite* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803380  bsshader/shaders/BSImagespaceShaderMotionBlur.h:49
-void* BSImagespaceShaderMotionBlur_GetImagespaceFXMacros(BSImagespaceShaderMotionBlur* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderMotionBlur_GetImagespaceFXMacros(BSImagespaceShaderMotionBlur* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803390  bsshader/shaders/bsimagespaceshadernoise.h:108
 namespace ns_BSImagespaceShaderNoiseNormalmap_GetImagespaceFXMacros {
@@ -400,7 +400,7 @@ Descriptor* BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros(Describer* descr
 }   // namespace ns_BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros
 
 // @f4 0x142803540  bsshader/shaders/BSImagespaceShaderPipboyScreen.h:53
-void* BSImagespaceShaderPipboyScreen_GetImagespaceFXMacros(BSImagespaceShaderPipboyScreen* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderPipboyScreen_GetImagespaceFXMacros(BSImagespaceShaderPipboyScreen* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803550  bsshader/shaders/BSImagespaceShaderRadialBlur.h:48
 namespace ns_BSImagespaceShaderRadialBlur_GetImagespaceFXMacros {
@@ -481,16 +481,16 @@ Descriptor* BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros(Describer* 
 }   // namespace ns_BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros
 
 // @f4 0x1428035e0  bsshader/shaders/BSImagespaceShaderRainSplash.h:78
-void* BSImagespaceShaderRainSplash_GetImagespaceFXMacros(BSImagespaceShaderRainSplash* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderRainSplash_GetImagespaceFXMacros(BSImagespaceShaderRainSplash* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x1428035f0  bsshader/shaders/BSImagespaceShaderRainSplash.h:167
-void* BSImagespaceShaderRainSplashDraw_GetImagespaceFXMacros(BSImagespaceShaderRainSplashDraw* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderRainSplashDraw_GetImagespaceFXMacros(BSImagespaceShaderRainSplashDraw* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803600  bsshader/shaders/BSImagespaceShaderRainSplash.h:106
-void* BSImagespaceShaderRainSplashUpdate_GetImagespaceFXMacros(BSImagespaceShaderRainSplashUpdate* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderRainSplashUpdate_GetImagespaceFXMacros(BSImagespaceShaderRainSplashUpdate* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803610  bsshader/shaders/BSImagespaceShaderRefraction.h:49
-void* BSImagespaceShaderRefraction_GetImagespaceFXMacros(BSImagespaceShaderRefraction* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderRefraction_GetImagespaceFXMacros(BSImagespaceShaderRefraction* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803620  bsshader/shaders/bsimagespaceshadersaoblur.h:46
 namespace ns_BSImagespaceShaderSAOBlurH_GetImagespaceFXMacros {
@@ -570,33 +570,33 @@ extern const char str_GRID_SIZE[];
 extern const char str_552[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** fields) {
-    fields[0] = str_AXIS_V;
-    fields[1] = str_empty;
-    fields[2] = str_GRID_SIZE;
-    fields[3] = str_552;
-    fields[4] = nullptr;
-    fields[5] = nullptr;
-    return fields;
+const char** BuildStringDescriptor(const void*, const char** apMacros) {
+    apMacros[0] = str_AXIS_V;
+    apMacros[1] = str_empty;
+    apMacros[2] = str_GRID_SIZE;
+    apMacros[3] = str_552;
+    apMacros[4] = nullptr;
+    apMacros[5] = nullptr;
+    return apMacros;
 }
 
 // @f4 0x142803700  bsshader/shaders/bsimagespaceshadersaocamerazandmipscs.h:45
-void* BSImagespaceShaderSAOCameraAndMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraAndMipsZCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderSAOCameraAndMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraAndMipsZCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803710  bsshader/shaders/BSImagespaceShaderSAOCameraZ.h:46
-void* BSImagespaceShaderSAOCameraZ_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZ* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderSAOCameraZ_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZ* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803720  bsshader/shaders/BSImagespaceShaderSAOCameraZCS.h:44
-void* BSImagespaceShaderSAOCameraZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderSAOCameraZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOCameraZCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803730  bsshader/shaders/BSImagespaceShaderSAOMinify.h:44
-void* BSImagespaceShaderSAOMinify_GetImagespaceFXMacros(BSImagespaceShaderSAOMinify* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderSAOMinify_GetImagespaceFXMacros(BSImagespaceShaderSAOMinify* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803740  bsshader/shaders/BSImagespaceShaderSAOMinifyCS.h:38
-void* BSImagespaceShaderSAOMinifyCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMinifyCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderSAOMinifyCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMinifyCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803750  bsshader/shaders/bsimagespaceshadersaomipscs.h:44
-void* BSImagespaceShaderSAOMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMipsZCS* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderSAOMipsZCS_GetImagespaceFXMacros(BSImagespaceShaderSAOMipsZCS* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803760  bsshader/shaders/BSImagespaceShaderSAORawAO.h:59
 namespace ns_BSImagespaceShaderSAORawAO_GetImagespaceFXMacros {
@@ -728,7 +728,7 @@ Descriptor* BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros(Describer* describ
 }   // namespace ns_BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros
 
 // @f4 0x142803860  bsshader/shaders/BSImagespaceShaderSunbeams.h:48
-void* BSImagespaceShaderSunbeams_GetImagespaceFXMacros(BSImagespaceShaderSunbeams* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderSunbeams_GetImagespaceFXMacros(BSImagespaceShaderSunbeams* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803870  bsshader/shaders/BSImagespaceShaderTemporalAAPipboy.h:91
 namespace ns_BSImagespaceShaderTemporalAAPowerArmorPipboy_GetImagespaceFXMacros {
@@ -783,7 +783,7 @@ Descriptor* BSImagespaceShaderTextureMask_GetImagespaceFXMacros(Describer* descr
 }   // namespace ns_BSImagespaceShaderTextureMask_GetImagespaceFXMacros
 
 // @f4 0x1428038d0  bsshader/shaders/BSImagespaceShaderUpsampleDynamicResolution.h:47
-void* BSImagespaceShaderUpsampleDynamicResolution_GetImagespaceFXMacros(BSImagespaceShaderUpsampleDynamicResolution* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderUpsampleDynamicResolution_GetImagespaceFXMacros(BSImagespaceShaderUpsampleDynamicResolution* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x1428038e0  bsshader/shaders/bsimagespaceshadervls.h:1414
 namespace ns_BSImagespaceShaderVLSApplication_GetImagespaceFXMacros {
@@ -848,13 +848,13 @@ struct ShaderVariant
 
 struct Shader;
 
-ShaderVariant* BSImagespaceShaderVLSScatterAccum_GetImagespaceFXMacros(const Shader*, ShaderVariant* variant)
+ShaderVariant* BSImagespaceShaderVLSScatterAccum_GetImagespaceFXMacros(const Shader*, ShaderVariant* apMacros)
 {
-    variant->name = "VLS_SCATTER_ACCUM";
-    variant->options = "";
-    variant->vertexShader = 0;
-    variant->pixelShader = 0;
-    return variant;
+    apMacros->name = "VLS_SCATTER_ACCUM";
+    apMacros->options = "";
+    apMacros->vertexShader = 0;
+    apMacros->pixelShader = 0;
+    return apMacros;
 }
 
 // @f4 0x142803970  bsshader/shaders/bsimagespaceshadervls.h:71
@@ -995,7 +995,7 @@ Descriptor* BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros(Describer* desc
 }   // namespace ns_BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros
 
 // @f4 0x142803a70  bsshader/shaders/BSImagespaceShaderVatsTarget.h:89
-void* BSImagespaceShaderVatsTarget_GetImagespaceFXMacros(BSImagespaceShaderVatsTarget* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderVatsTarget_GetImagespaceFXMacros(BSImagespaceShaderVatsTarget* self, void** apMacros) { apMacros[0] = 0; apMacros[1] = 0; return apMacros; }
 
 // @f4 0x142803a80  bsshader/shaders/BSImagespaceShaderVatsTarget.h:57
 namespace ns_BSImagespaceShaderVatsTargetDebug_GetImagespaceFXMacros {
@@ -1805,14 +1805,14 @@ struct BSShadowFrustumLight {
     char pad00[0x200];
     uint32_t fNearClip;   // 200
     uint32_t fFarClip;  // 204
-    void QNearAndFarClip(uint32_t* width, uint32_t* height);
+    void QNearAndFarClip(uint32_t* afNear, uint32_t* afFar);
 };
 
 // Reads the two values at +0x200 and +0x204.
-void BSShadowFrustumLight::QNearAndFarClip(uint32_t* width, uint32_t* height)
+void BSShadowFrustumLight::QNearAndFarClip(uint32_t* afNear, uint32_t* afFar)
 {
-    *width = fNearClip;
-    *height = fFarClip;
+    *afNear = fNearClip;
+    *afFar = fFarClip;
 }
 
 // @f4 0x142804270  bsshader/ImageSpaceManager.h:555
@@ -3521,14 +3521,14 @@ struct PointerArray
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(PointerArray* array, uint16_t newSize)
+void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(PointerArray* array, uint16_t uiMaxSize)
 {
-    if (newSize == array->capacity)
+    if (uiMaxSize == array->capacity)
         return;
 
-    if (newSize < array->size)
+    if (uiMaxSize < array->size)
     {
-        for (uint16_t i = newSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->size; ++i)
         {
             if (array->data[i])
             {
@@ -3536,15 +3536,15 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Poi
                 --array->count;
             }
         }
-        array->size = newSize;
+        array->size = uiMaxSize;
     }
 
     void** pSaveBase = array->data;
-    array->capacity = newSize;
+    array->capacity = uiMaxSize;
 
-    if (newSize != 0)
+    if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
+        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
             array->data[i] = pSaveBase[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)

@@ -207,17 +207,17 @@ uint32_t BGSMoviePlayer_GetMainThreadID()
 // @f4 0x140d1d620  game/misc/BGSMoviePlayer.h:32
 struct Object
 {
-    Object* MovieResource_ctor(void* pointer, uint32_t value);
+    Object* MovieResource_ctor(void* apTextureSet, uint32_t auiQueueFrame);
 
     void* pointer; // 0x00
     uint32_t value; // 0x08
 };
 
 // Constructor.
-Object* Object::MovieResource_ctor(void* pointer, uint32_t value)
+Object* Object::MovieResource_ctor(void* apTextureSet, uint32_t auiQueueFrame)
 {
-    this->pointer = pointer;
-    this->value = value;
+    this->pointer = apTextureSet;
+    this->value = auiQueueFrame;
     return this;
 }
 

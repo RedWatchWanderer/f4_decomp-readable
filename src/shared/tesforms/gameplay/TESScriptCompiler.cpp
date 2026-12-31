@@ -2200,12 +2200,12 @@ struct RecordDescriptor;
 extern RecordDescriptor scriptConsole[];
 extern RecordDescriptor scriptFunctions_2[];
 
-RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t recordId)
+RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t aeExpression)
 {
-    if (recordId >= 0x100 && recordId <= 0x308)
-        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptConsole) + static_cast<int64_t>(recordId - 0x100) * 0x50);
-    if (recordId >= 0x1000 && recordId <= 0x1331)
-        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions_2) + static_cast<int64_t>(recordId - 0x1000) * 0x50);
+    if (aeExpression >= 0x100 && aeExpression <= 0x308)
+        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptConsole) + static_cast<int64_t>(aeExpression - 0x100) * 0x50);
+    if (aeExpression >= 0x1000 && aeExpression <= 0x1331)
+        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions_2) + static_cast<int64_t>(aeExpression - 0x1000) * 0x50);
     return 0;
 }
 
@@ -3364,14 +3364,14 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
 
 // @f4 0x1404ed9b0  shared/tesforms/gameplay/TESScriptCompiler.cpp:2207
 // src: parser caller and the tab, space and comma delimiters.
-void SkipArgumentSeparators(const char* text, uint32_t& position)
+void SkipArgumentSeparators(const char* apExpLine, uint32_t& auiLineOffset)
 {
     for (;;) {
-        switch (text[position]) {
+        switch (apExpLine[auiLineOffset]) {
         case '\t':
         case ' ':
         case ',':
-            ++position;
+            ++auiLineOffset;
             break;
         default:
             return;
@@ -3381,10 +3381,10 @@ void SkipArgumentSeparators(const char* text, uint32_t& position)
 
 // @f4 0x1404ed9f0  shared/tesforms/gameplay/TESScriptCompiler.cpp:2180
 // src: reasoned balanced-quote check
-bool CheckQuotes(const char* base, int offset) {
+bool CheckQuotes(const char* apExpLine, int auiLineOffset) {
     int count = 0;
-    const char* p = base + (long long)offset;
-    if (*(base + offset) == count) goto fail;
+    const char* p = apExpLine + (long long)auiLineOffset;
+    if (*(apExpLine + auiLineOffset) == count) goto fail;
 loop:
     if (*p == '"') ++count;
     ++p;
@@ -3399,12 +3399,12 @@ fail:
 // @f4 0x1404eda30  shared/tesforms/gameplay/TESScriptCompiler.cpp:2148
 // Returns true when the parentheses from pos to the end of the
 // null-terminated string form a balanced sequence.
-bool AreParenthesesBalanced(const char* str, int pos) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
+bool AreParenthesesBalanced(const char* apExpLine, int auiLineOffset) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
 {
     int count = 0;
-    for (int i = pos; str[i]; ++i)
+    for (int i = auiLineOffset; apExpLine[i]; ++i)
     {
-        switch (str[i])
+        switch (apExpLine[i])
         {
         case '(':
             ++count;
@@ -3431,10 +3431,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, Closable21e* target)
+int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -3452,10 +3452,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl(Closable221* self)
+int TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -4003,9 +4003,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -4018,7 +4018,7 @@ void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4026,10 +4026,10 @@ void ListNode::BSSimpleList_SCRIPT_LINE_AddTail(void* const& value, ListNode* (*
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LINE_AddTail
 

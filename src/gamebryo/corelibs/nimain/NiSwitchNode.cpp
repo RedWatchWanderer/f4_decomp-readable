@@ -189,7 +189,7 @@ public:
     virtual void v27();
     virtual void v28();
     virtual void v29();
-    virtual void NiSwitchNode_SaveBinary(Stream_141ba7400* stream);
+    virtual void NiSwitchNode_SaveBinary(Stream_141ba7400* kStream);
 
     void NiNode_SaveBinary(Stream_141ba7400* stream);
 
@@ -199,12 +199,12 @@ public:
     uint32_t updateFlags;           // 0x144
 };
 
-void NiSwitchNode_NiNode_SaveBinary::NiSwitchNode_SaveBinary(Stream_141ba7400* stream)
+void NiSwitchNode_NiNode_SaveBinary::NiSwitchNode_SaveBinary(Stream_141ba7400* kStream)
 {
-    NiNode_SaveBinary(stream);
-    BinaryStream_141ba7400* out = stream->binary;
+    NiNode_SaveBinary(kStream);
+    BinaryStream_141ba7400* out = kStream->binary;
     out->position += out->Write(&index, 2);
-    out = stream->binary;
+    out = kStream->binary;
     out->position += out->Write(&updateFlags, 4);
 }
 
@@ -1526,10 +1526,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<int>(NiBinaryStream& stream, int* values, uint32_t count)
+void NiBinaryStreamSave<int>(NiBinaryStream& os, int* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(int);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_int
 
@@ -1580,10 +1580,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& stream, NiTFlags<uint16_t, NiSwitchNode>* values, uint32_t count)
+void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& os, NiTFlags<uint16_t, NiSwitchNode>* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiSwitchNode>);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiSwitchNode
 
@@ -1856,21 +1856,21 @@ template unsigned int NiTArray<unsigned int, NiTMallocInterface<unsigned int> >:
 
 // @f4 0x141ba8340  gamebryo/corelibs/nimain/niflags.h:43
 // src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
-    if (enabled) {
-        fields[0] |= mask;
+void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
+    if (abTF) {
+        fields[0] |= aMask;
     } else {
-        fields[0] &= ~mask;
+        fields[0] &= ~aMask;
     }
 }
 
 // @f4 0x141ba8360  gamebryo/corelibs/nimain/NiSwitchNode.h:30
 // src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt140(uint16_t* fields, bool enabled, uint16_t mask) {
-    if (enabled) {
-        fields[160] |= mask;
+void UpdateWordBitsAt140(uint16_t* fields, bool bVal, uint16_t uMask) {
+    if (bVal) {
+        fields[160] |= uMask;
     } else {
-        fields[160] &= ~mask;
+        fields[160] &= ~uMask;
     }
 }
 

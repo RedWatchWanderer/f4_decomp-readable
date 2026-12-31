@@ -3394,15 +3394,15 @@ readVariable:
 
 // @f4 0x1404e4400  shared/tesforms/gameplay/TESScript.cpp:2217
 // Script_PutNumericIDInFloat: copies the 32-bit value stored at src to the location dst points at.
-void Script_PutNumericIDInFloat(uint32_t* src, uint32_t* dst) {
-    *dst = *src;
+void Script_PutNumericIDInFloat(uint32_t* aiID, uint32_t* adVal) {
+    *adVal = *aiID;
 }
 
 // @f4 0x1404e4410  shared/tesforms/gameplay/TESScript.cpp:2225
 // Script_GetNumericIDFromFloat: copy one 32-bit value from the source into the
 // destination.
-void Script_GetNumericIDFromFloat(int* dst, const int* src) {
-  *dst = *src;
+void Script_GetNumericIDFromFloat(int* aiID, const int* adVal) {
+  *aiID = *adVal;
 }
 
 // @f4 0x1404e4670  shared/tesforms/gameplay/TESScript.cpp:825
@@ -4120,10 +4120,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScript_lambda_dc9725cb_operator_call(void* self, Closable21e* target)
+int TESScript_lambda_dc9725cb_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -4141,10 +4141,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESScript_lambda_dc9725cb_helper_func_cdecl(Closable221* self)
+int TESScript_lambda_dc9725cb_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -5068,9 +5068,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -5083,7 +5083,7 @@ void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* 
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5091,10 +5091,10 @@ void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* 
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_AddTail
 
@@ -5122,9 +5122,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -5137,7 +5137,7 @@ void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5145,10 +5145,10 @@ void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LOCAL_AddTail
 
@@ -5176,9 +5176,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -5191,7 +5191,7 @@ void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value,
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5199,10 +5199,10 @@ void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value,
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail
 
@@ -5230,9 +5230,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -5245,7 +5245,7 @@ void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode*
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5253,10 +5253,10 @@ void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode*
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_AddTail
 

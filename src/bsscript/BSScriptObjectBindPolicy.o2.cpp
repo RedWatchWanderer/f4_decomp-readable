@@ -9484,7 +9484,7 @@ extern "C" uint32_t BSStorage_PrepareStreamBuffer(BSStorage* object, uint64_t si
 
 
 // src: PC_PDB_2019 0x1426e48a0
-bool BSScript_ObjectBindPolicy_WriteString(BSStorage& object, BSFixedString* asStr)
+bool BSScript_ObjectBindPolicy_WriteString(BSStorage& arkStorage, BSFixedString* asStr)
 {
     const char* text = BSFixedString_QString(asStr);
     size_t rawLength = strlen(text);
@@ -9492,13 +9492,13 @@ bool BSScript_ObjectBindPolicy_WriteString(BSStorage& object, BSFixedString* asS
     uint16_t outParam = shortLength;
 
     uint32_t result;
-    if (object.lockOwner != 0 && object.pBindInterface != 0)
+    if (arkStorage.lockOwner != 0 && arkStorage.pBindInterface != 0)
     {
-        result = BSStorage_PrepareStreamBuffer(&object, 2);
+        result = BSStorage_PrepareStreamBuffer(&arkStorage, 2);
         if (result == 0)
         {
             uint16_t value = outParam;
-            StreamBuffer* iface = object.pBindInterface;
+            StreamBuffer* iface = arkStorage.pBindInterface;
             uint16_t* destination = iface->pHead;
             destination[0] = value;
             (&iface->pHead)[0] += 1;
@@ -9506,14 +9506,14 @@ bool BSScript_ObjectBindPolicy_WriteString(BSStorage& object, BSFixedString* asS
     }
     else
     {
-        result = object.unk28(2, &outParam);
+        result = arkStorage.unk28(2, &outParam);
     }
 
     bool bretVal = (result == 0);
     if (bretVal && shortLength != 0)
     {
         const char* sstrPtr = BSFixedString_QString(asStr);
-        return object.unk28(shortLength, (void *)(sstrPtr)) == 0;
+        return arkStorage.unk28(shortLength, (void *)(sstrPtr)) == 0;
     }
     return bretVal;
 }
@@ -13388,13 +13388,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x1426e9ee0  bscore/BSTObjectArena.h:367

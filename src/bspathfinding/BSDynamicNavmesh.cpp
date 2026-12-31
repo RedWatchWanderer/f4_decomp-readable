@@ -553,14 +553,14 @@ class Owner
 {
 public:
     float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(Target* target, int a, uint16_t id, void* extra);
-    float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* target, int a, const Vec3* position, void* extra);
+    float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA);
 };
 
-float Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* target, int a, const Vec3* position, void* extra)
+float Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA)
 {
-    Vec3 newVert(*position);
-    uint16_t newVertIndex = BSNavmesh_AddVertex(target, newVert);
-    return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(target, a, newVertIndex, extra);
+    Vec3 newVert(*arNewVertLoc);
+    uint16_t newVertIndex = BSNavmesh_AddVertex(apNavmesh, newVert);
+    return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(apNavmesh, aOpenEdgeArrayIndex, newVertIndex, arOpenEdgesA);
 }
 
 // @f4 0x1424deee0  bspathfinding/BSDynamicNavmesh.cpp:206
@@ -3571,34 +3571,34 @@ void* BSNavmesh::GetVertexArray() {
 }   // namespace ns_BSNavmesh_GetVertexArray
 
 // @f4 0x1424e5a50  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x1424e5a70  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x1424e5a90  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1424e5aa0  bscore/BSTArray.inl:1486
@@ -3651,8 +3651,8 @@ void DynamicNavmesh_OperationRecordArray::MoveItems(uint32_t aiDestIndex, uint32
 
 // @f4 0x1424e5ba0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x38);
+void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x38);
 }
 
 // @f4 0x1424e5bd0  bscore/BSTScatterTable.h:148
@@ -3664,9 +3664,9 @@ void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort
 
 // @f4 0x1424e5be0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_NavMesh(void* rcx)
+void* BSTObjectArena_PageEndT_NavMesh(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1424e5bf0  bspathfinding/BSDynamicNavmesh.h:64

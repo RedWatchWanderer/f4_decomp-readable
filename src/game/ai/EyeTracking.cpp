@@ -125,12 +125,12 @@ struct SomeClass {
     float array[16];  // at offset 0
 };
 
-float PickRandomFromArray(SomeClass* this_, uint32_t mask)
+float PickRandomFromArray(SomeClass* apFromValuesA, uint32_t auiMaskC)
 {
-    uint32_t ebx = mask;
-    uint32_t eax = BSRandom_UnsignedInt(this_);
+    uint32_t ebx = auiMaskC;
+    uint32_t eax = BSRandom_UnsignedInt(apFromValuesA);
     eax &= ebx;
-    return this_->array[eax];
+    return apFromValuesA->array[eax];
 }
 
 // @f4 0x1409bf5f0  game/ai/EyeTracking.cpp:512

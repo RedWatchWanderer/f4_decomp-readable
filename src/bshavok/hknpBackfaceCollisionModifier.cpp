@@ -31,14 +31,14 @@ __m128i hkMath_quadFabs_hknpBackfaceCollisionModifier(__m128i a_value)
 // @f4 0x141dd7180  bshavok/hknpBackfaceCollisionModifier.cpp:57
 extern "C" void hkVector4f_setRotatedDir_hkMatrix3f(void* out, void* a, void* b);
 
-extern "C" void* hknpBackfaceCollisionModifier_GetDotProductAgainstShape(void* out, void* a, void* b, void* c)
+extern "C" void* hknpBackfaceCollisionModifier_GetDotProductAgainstShape(void* out, void* arTri, void* arTriRot, void* arContactNormWS)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(a) + 0x40;
+    uint8_t* p = reinterpret_cast<uint8_t*>(arTri) + 0x40;
     uint16_t off = *reinterpret_cast<uint16_t*>(p + 2);
     void* src = p + off;
     __m128 tmp;
-    hkVector4f_setRotatedDir_hkMatrix3f(&tmp, b, src);
-    __m128 v = _mm_mul_ps(*reinterpret_cast<__m128*>(c), tmp);
+    hkVector4f_setRotatedDir_hkMatrix3f(&tmp, arTriRot, src);
+    __m128 v = _mm_mul_ps(*reinterpret_cast<__m128*>(arContactNormWS), tmp);
     __m128 x = _mm_shuffle_ps(v, v, 0x00);
     __m128 y = _mm_shuffle_ps(v, v, 0x55);
     __m128 z = _mm_shuffle_ps(v, v, 0xAA);

@@ -859,10 +859,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSAddonNodeSoundHandleExtra: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSAddonNodeSoundHandleExtra(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSAddonNodeSoundHandleExtra(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2584,12 +2584,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1402e3fd0  bscore/BSTScatterTable.h:301
@@ -2750,14 +2750,14 @@ struct Node140cd2190 {
     void* field10;
 };
 
-Node140cd2190* BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra(Node140cd2190* cur, Node140cd2190* end)
+Node140cd2190* BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra(Node140cd2190* apStart, Node140cd2190* apEnd)
 {
     auto keepGoing = [](Node140cd2190* c, Node140cd2190* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node140cd2190*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node140cd2190*)((char*)apStart + 0x18);
+    return apStart;
 }
 
 // @f4 0x1402e4120  bssystem/BSTSmartPointer.h:76

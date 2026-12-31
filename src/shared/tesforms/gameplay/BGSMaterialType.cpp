@@ -1643,29 +1643,29 @@ struct Cap150 {
     uint32_t f04;           // +0x04 capacity
 };
 
-void* BSTScatterTableKernel_HashToEntry_BGSMaterialType(Cap150* self, void* table, uint32_t key)
+void* BSTScatterTableKernel_HashToEntry_BGSMaterialType(Cap150* self, void* apTable, uint32_t auiHashValue)
 {
-    Elem150* t = (Elem150*)table;
-    return &t[(self->f04 - 1) & key];
+    Elem150* t = (Elem150*)apTable;
+    return &t[(self->f04 - 1) & auiHashValue];
 }
 
 // @f4 0x1404b42c0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialType_2(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialType_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1404b42e0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialType_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialType_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1404b42f0  bscore/BSTScatterTable.h:701
@@ -1675,14 +1675,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {
@@ -1917,10 +1917,10 @@ bool BSTHashMapBase_Remove_BGSMaterialType(UnkOwner* a_this, const uint32_t* aKe
 // @f4 0x1404b44f0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BGSMaterialType(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BGSMaterialType(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x1404b4510  bscore/BSTScatterTable.h:1159

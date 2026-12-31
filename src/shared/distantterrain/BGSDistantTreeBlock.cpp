@@ -1889,12 +1889,12 @@ struct OutputStream
 
     size_t bytesWritten;
 
-    void NiBinaryStreamLoad_float(const uint32_t* values, uint32_t count);
+    void NiBinaryStreamLoad_float(const uint32_t* apValue, uint32_t auiNumEls);
 };
 
-void OutputStream::NiBinaryStreamLoad_float(const uint32_t* values, uint32_t count)
+void OutputStream::NiBinaryStreamLoad_float(const uint32_t* apValue, uint32_t auiNumEls)
 {
-    bytesWritten += WriteBytes(values, static_cast<size_t>(count) * sizeof(*values));
+    bytesWritten += WriteBytes(apValue, static_cast<size_t>(auiNumEls) * sizeof(*apValue));
 }
 
 // @f4 0x1407b2290  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -3643,18 +3643,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiStreamInstanceTriShape_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSMultiStreamInstanceTriShape_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4559,13 +4559,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TreeGroup(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TreeGroup(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x1407b4cc0  bscore/BSTObjectArena.h:554
@@ -5704,9 +5704,9 @@ void* BSTObjectArena_PageEnd_BGSDistantTreeBlock(void* apPage)
 }   // namespace ns_BSTObjectArena_PageEnd_BGSDistantTreeBlock
 
 // @f4 0x1407b6030  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BGSDistantTreeBlock(void* rcx)
+void* BSTObjectArena_PageEndT_BGSDistantTreeBlock(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1407b6040  bsresource/bsresourceentryqueue.h:71

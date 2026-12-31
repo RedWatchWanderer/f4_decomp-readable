@@ -432,9 +432,9 @@ const NiRTTI* NiInterpController::GetRTTI() const
 }   // namespace ns_NiInterpController_GetRTTI
 
 // @f4 0x141c1b8d0  gamebryo/corelibs/nimain/BSGeometry.h:119
-unsigned __int64 BSGeometry_QProperty(const unsigned __int64* values, unsigned int index)
+unsigned __int64 BSGeometry_QProperty(const unsigned __int64* values, unsigned int auiIndex)
 {
-    return values[static_cast<unsigned __int64>(index) + 38];
+    return values[static_cast<unsigned __int64>(auiIndex) + 38];
 }
 
 // @f4 0x142af08c0  gamebryo/corelibs/nianimation/NiInterpController.cpp:24

@@ -104,10 +104,10 @@ void BSOcclusionBox::CopyMembers(Arg1* pDest)
 extern "C" void BSOcclusionBox_UpdateVertices(void* self);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-extern "C" void BSOcclusionBox_GetVertices(void* self, void* dest)
+extern "C" void BSOcclusionBox_GetVertices(void* self, void* apPoints)
 {
     BSOcclusionBox_UpdateVertices(self);
-    memcpy_s(dest, 0x80, reinterpret_cast<uint8_t*>(self) + 0x150, 0x80);
+    memcpy_s(apPoints, 0x80, reinterpret_cast<uint8_t*>(self) + 0x150, 0x80);
 }
 
 // @f4 0x141cc8820  bsmain/BSOcclusionBox.cpp:511

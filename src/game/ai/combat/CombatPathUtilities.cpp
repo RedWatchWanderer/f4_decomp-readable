@@ -1733,9 +1733,9 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
 
 extern "C" float CombatPath_GetNormalizedSpeed(int a);
 
-int CombatPathUtilities::GetSpeed(float a) {
+int CombatPathUtilities::GetSpeed(float afNormalizedSpeed) {
     for (int i = 5; i >= 1; --i) {
-        if (a >= CombatPath_GetNormalizedSpeed(i))
+        if (afNormalizedSpeed >= CombatPath_GetNormalizedSpeed(i))
             return i;
     }
     return 0;
@@ -1816,11 +1816,11 @@ BSPathingAvoidNode CombatPathUtilities::CreateActorAvoidNode(const Actor& arActo
 // @f4 0x1411f9150  game/ai/combat/CombatPathUtilities.cpp:561
 float Actor_GetRadius(void* object);
 
-float CombatPathUtilities_CalculateFollowDistance(void* first, void* second, float offset)
+float CombatPathUtilities_CalculateFollowDistance(void* arActor, void* arTarget, float afDistance)
 {
-    float firstValue = Actor_GetRadius(first);
-    float total = firstValue + offset;
-    float secondValue = Actor_GetRadius(second);
+    float firstValue = Actor_GetRadius(arActor);
+    float total = firstValue + afDistance;
+    float secondValue = Actor_GetRadius(arTarget);
     return secondValue + total;
 }
 
@@ -2369,9 +2369,9 @@ CombatFollowTargetPathController::CombatFollowTargetPathController(BSPointerHand
 // @f4 0x1411fa9b0  game/ai/combat/CombatPathUtilities.cpp:979
 extern void CombatPath_ResetSpeed(void* value);
 
-void CombatFollowTargetPathController_Shutdown(void*, void* value)
+void CombatFollowTargetPathController_Shutdown(void*, void* apPath)
 {
-    CombatPath_ResetSpeed(value);
+    CombatPath_ResetSpeed(apPath);
 }
 
 // @f4 0x1411faaa0  game/ai/combat/CombatPathUtilities.cpp:1013
@@ -2508,27 +2508,27 @@ struct PointRadius
     Point3 position;  // 08
     float  radius;    // 14
 
-    void CombatPathingGoalPolicyRetreat_SaveGame(ByteStream* stream) const;
+    void CombatPathingGoalPolicyRetreat_SaveGame(ByteStream* apSaveGameBuffer) const;
 };
 
-void PointRadius::CombatPathingGoalPolicyRetreat_SaveGame(ByteStream* stream) const
+void PointRadius::CombatPathingGoalPolicyRetreat_SaveGame(ByteStream* apSaveGameBuffer) const
 {
     Point3 pos = position;
-    uint32_t end = stream->size + sizeof(Point3);
-    if (end > stream->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(stream, end);
-    Point3* dst = (Point3*)(stream->data + stream->size);
+    uint32_t end = apSaveGameBuffer->size + sizeof(Point3);
+    if (end > apSaveGameBuffer->capacity)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
+    Point3* dst = (Point3*)(apSaveGameBuffer->data + apSaveGameBuffer->size);
     dst->x = pos.x;
     dst->y = pos.y;
     dst->z = pos.z;
-    stream->size = end;
+    apSaveGameBuffer->size = end;
 
     float r = radius;
-    end = stream->size + sizeof(float);
-    if (end > stream->capacity)
-        BGSSaveGameBuffer_ExpandBuffer(stream, end);
-    *(float*)(stream->data + stream->size) = r;
-    stream->size = end;
+    end = apSaveGameBuffer->size + sizeof(float);
+    if (end > apSaveGameBuffer->capacity)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
+    *(float*)(apSaveGameBuffer->data + apSaveGameBuffer->size) = r;
+    apSaveGameBuffer->size = end;
 }
 
 // @f4 0x1411facd0  game/ai/combat/CombatPathUtilities.cpp:1067
@@ -22312,8 +22312,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -22672,8 +22672,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)

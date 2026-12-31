@@ -64,16 +64,16 @@ struct Entry36
 
 void NiRotKey_SaveBinary(void* target, Entry36* entry);
 
-void NiBezRotKey_SaveToStream(void* target, Entry36* entries, uint32_t count)
+void NiBezRotKey_SaveToStream(void* stream, Entry36* pkKeys, uint32_t uiNumKeys)
 {
-    if (count == 0)
+    if (uiNumKeys == 0)
         return;
 
-    uint64_t remaining = count;
-    Entry36* current = entries;
+    uint64_t remaining = uiNumKeys;
+    Entry36* current = pkKeys;
     do
     {
-        NiRotKey_SaveBinary(target, current);
+        NiRotKey_SaveBinary(stream, current);
         current = (Entry36*)((uint8_t*)current + 0x24);
         --remaining;
     } while (remaining != 0);
@@ -82,11 +82,11 @@ void NiBezRotKey_SaveToStream(void* target, Entry36* entries, uint32_t count)
 // @f4 0x141c4c8a0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:49
 // Same code as 0x1402a2c30 (matched). Original name unknown.
 struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
-void NiBezRotKey_Copy(LocalS* self, LocalS* src)
+void NiBezRotKey_Copy(LocalS* pkNewKey, LocalS* pkOrigKey)
 {
-    self->f0 = src->f0; self->f1 = src->f1; self->f2 = src->f2;
-    self->f3 = src->f3; self->f4 = src->f4; self->f5 = src->f5;
-    self->f6 = src->f6; self->f7 = src->f7; self->f8 = src->f8;
+    pkNewKey->f0 = pkOrigKey->f0; pkNewKey->f1 = pkOrigKey->f1; pkNewKey->f2 = pkOrigKey->f2;
+    pkNewKey->f3 = pkOrigKey->f3; pkNewKey->f4 = pkOrigKey->f4; pkNewKey->f5 = pkOrigKey->f5;
+    pkNewKey->f6 = pkOrigKey->f6; pkNewKey->f7 = pkOrigKey->f7; pkNewKey->f8 = pkOrigKey->f8;
 }
 
 // @f4 0x141c4c9b0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:64

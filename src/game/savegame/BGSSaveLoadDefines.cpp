@@ -18,13 +18,13 @@ void BSCoreMessage_DoWarning(int channel, const char* format, va_list* args);
 void BGSSaveLoadGame_SaveGameWarningFunction(Log* log, const char* format, va_list args);
 
 // Logs a message on channel 6 and to the open log, if any.
-void SaveGameWarning(const char* format, ...)
+void SaveGameWarning(const char* apMessage, ...)
 {
     va_list varArgs;
-    va_start(varArgs, format);
-    BSCoreMessage_DoWarning(WARN_SAVELOAD, format, &varArgs);
+    va_start(varArgs, apMessage);
+    BSCoreMessage_DoWarning(WARN_SAVELOAD, apMessage, &varArgs);
     if (pSaveLoadGame)
-        BGSSaveLoadGame_SaveGameWarningFunction(pSaveLoadGame, format, varArgs);
+        BGSSaveLoadGame_SaveGameWarningFunction(pSaveLoadGame, apMessage, varArgs);
 }
 
 // @f4 0x140cd9e00  game/savegame/BGSSaveLoadDefines.cpp:41
@@ -51,21 +51,21 @@ void LoadGameDataFromFileFunction(void)
 
 // @f4 0x140cd9e20  game/savegame/BGSSaveLoadDefines.cpp:87
 // Returns 0 when the value fits in 8 bits, 1 when it fits in 16 bits, and 2 otherwise.  src: reasoned name
-int GetUnsignedWidthClass(unsigned int value)
+int GetUnsignedWidthClass(unsigned int aiSize)
 {
-    if (value <= 0xFF) {
+    if (aiSize <= 0xFF) {
         return 0;
     }
-    return value > 0xFFFF ? 2 : 1;
+    return aiSize > 0xFFFF ? 2 : 1;
 }
 
 // @f4 0x140cd9e40  game/savegame/BGSSaveLoadDefines.cpp:97
 extern const uint32_t iSizeTypeSize[]; // a global table
 
 // Reasoned: entry i of the global table.
-uint32_t GetSizeTypeSize(int32_t index)
+uint32_t GetSizeTypeSize(int32_t aeSizeType)
 {
-    return iSizeTypeSize[index];
+    return iSizeTypeSize[aeSizeType];
 }
 
 // @f4 0x140cd9e60  game/savegame/BGSSaveLoadDefines.cpp:102
@@ -158,14 +158,14 @@ uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destinat
 // @f4 0x140cd9fc0  game/savegame/BGSSaveLoadDefines.cpp:236
 // Returns how many bytes a value takes in an encoding with a 2-bit length prefix: 1 below 2^6, 2 below 2^14,
 // 4 below 2^30, and 0 when the value does not fit.  src: reasoned name
-int GetPackedUIntSize(unsigned int value)
+int GetPackedUIntSize(unsigned int aiVariableValue)
 {
     int isize = 0;
-    if (value < 0x40) {
+    if (aiVariableValue < 0x40) {
         isize = 1;
-    } else if (value < 0x4000) {
+    } else if (aiVariableValue < 0x4000) {
         isize = 2;
-    } else if (value < 0x40000000) {
+    } else if (aiVariableValue < 0x40000000) {
         isize = 4;
     }
     return isize;

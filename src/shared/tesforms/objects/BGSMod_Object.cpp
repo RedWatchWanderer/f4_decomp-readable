@@ -3686,10 +3686,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3697,10 +3697,10 @@ uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object(uint64_t* value, uint32
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
 // Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, (const void*)(*source), scale);
+    BSCRC32_GenerateCRC_uint64(&value, (const void*)(*aData), aInitialValue);
     return value;
 }
 
@@ -3854,11 +3854,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_93c84ac3(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_abce3312(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_abce3312(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_93c84ac3(object, &holderPtr);
 }
@@ -4276,9 +4276,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_36f28eb4 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_93c84ac3(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_36f28eb4(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_36f28eb4(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_93c84ac3(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_36f28eb4

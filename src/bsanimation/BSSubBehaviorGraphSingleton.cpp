@@ -1070,10 +1070,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_SubgraphHandle_BSSubBehaviorGraphSingleton: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_SubgraphHandle_BSSubBehaviorGraphSingleton(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_SubgraphHandle_BSSubBehaviorGraphSingleton(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 

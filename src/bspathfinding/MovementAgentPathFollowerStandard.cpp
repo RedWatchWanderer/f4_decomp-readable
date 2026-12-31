@@ -4533,13 +4533,13 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-TargetObject* BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrusiveRefCount(TargetObject* self, void* value) {
-    self->unk_field_0 = value;
-    if (value != nullptr) {
+TargetObject* BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrusiveRefCount(TargetObject* self, void* apRhs) {
+    self->unk_field_0 = apRhs;
+    if (apRhs != nullptr) {
 
-        void** vtable = *(void***)value;
+        void** vtable = *(void***)apRhs;
         void (*func)(void*) = (void (*)(void*))vtable[2];
-        func(value);
+        func(apRhs);
     }
     return self;
 }
@@ -5462,9 +5462,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerStandard, Movem
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 

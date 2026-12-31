@@ -3378,13 +3378,13 @@ struct ForwardingHolder {
 };
 
 // Forwards the three arguments to the holder's target when all of them are present.  src: reasoned name
-void ForwardToTarget(ForwardingHolder* self, void* arg2, void* arg3, void* arg4)
+void ForwardToTarget(ForwardingHolder* self, void* apCamera, void* apLocationRef, void* apTargetRef)
 {
-    if (arg3 != NULL && arg4 != NULL && arg2 != NULL)
+    if (apLocationRef != NULL && apTargetRef != NULL && apCamera != NULL)
     {
         void* pstate = self->target;
         if (pstate != NULL)
-            DialogueCameraState_PlayEventCamera(pstate, arg2, arg3, arg4);
+            DialogueCameraState_PlayEventCamera(pstate, apCamera, apLocationRef, apTargetRef);
     }
 }
 
@@ -4286,15 +4286,15 @@ extern void* pPlayer_2;
 extern void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(void* manager, unsigned char value);
 
 // src: reasoned name; notifies the manager before updating a changed byte property.
-void UpdateManagedByteProperty(void* owner, unsigned char value)
+void UpdateManagedByteProperty(void* owner, unsigned char abEnable)
 {
     void* pstate = *reinterpret_cast<void**>(static_cast<char*>(owner) + 0xe0);
     if (pstate) {
         unsigned char* currentValue =
             reinterpret_cast<unsigned char*>(static_cast<char*>(pstate) + 0x80);
-        if (*currentValue != value) {
-            PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(pPlayer_2, value);
-            *currentValue = value;
+        if (*currentValue != abEnable) {
+            PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(pPlayer_2, abEnable);
+            *currentValue = abEnable;
         }
     }
 }
@@ -6163,10 +6163,10 @@ void BSTArray_DestructItems_TESCameraState(ElementArray* object, uint32_t aiStar
 
 // @f4 0x14124ff70  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x70)->MoveItems(items, dest, source, count, 0x8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x70)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x1412500c0  bscore/BSTArray.inl:1040

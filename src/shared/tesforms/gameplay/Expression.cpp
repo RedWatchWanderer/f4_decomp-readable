@@ -417,11 +417,11 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
 extern "C" char scriptOperators_0_pOperator_0[16][8];
 extern "C" int (__cdecl* imp_strncmp)(const char*, const char*, size_t);
 
-int CExpression_GetOperator(void* unused, const char* name)
+int CExpression_GetOperator(void* unused, const char* apOperator)
 {
-    size_t iLen = strlen(name);
+    size_t iLen = strlen(apOperator);
     for (int i = 0; i < 16; ++i) {
-        if (imp_strncmp(scriptOperators_0_pOperator_0[i], name, iLen) == 0)
+        if (imp_strncmp(scriptOperators_0_pOperator_0[i], apOperator, iLen) == 0)
             return i;
     }
     return 16;

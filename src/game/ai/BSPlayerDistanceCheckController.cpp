@@ -187,14 +187,14 @@ struct TargetStruct
     float unk48[0x10];
 };
 
-extern "C" void BSPlayerDistanceCheckController_SetCheckDistance(TargetStruct* self, float val, uint32_t index)
+extern "C" void BSPlayerDistanceCheckController_SetCheckDistance(TargetStruct* self, float afDist, uint32_t auiThresholdIndex)
 {
-    uint32_t r8 = index;
+    uint32_t r8 = auiThresholdIndex;
     if (r8 > 1)
     {
         r8 = 1;
     }
-    self->unk48[r8] = val;
+    self->unk48[r8] = afDist;
 }
 
 // @f4 0x140e914f0  game/ai/BSPlayerDistanceCheckController.cpp:66

@@ -4228,9 +4228,9 @@ public:
 
 // src: RTTI (slot 2 of BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* object)
+void Destroy(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 
 // @f4 0x140f8bd30  bssystem/bstcreatefactory.h:111
@@ -4436,19 +4436,19 @@ struct BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* GetNewEntry(BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* entries);
+    BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* GetNewEntry(BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* entries)
+BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* apTable)
 {
     BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -4628,10 +4628,10 @@ void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(FixedScatterTable* table,
 // @f4 0x140f8c2a0  game/ai/ActorState.h:130
 extern "C" void ActorState_SetGunState(void* self, uint32_t size, uint8_t flag);
 
-extern "C" void ActorState_SetReloading(void* self, uint8_t flag)
+extern "C" void ActorState_SetReloading(void* self, uint8_t abReloading)
 {
-    uint8_t saved = flag;
-    ActorState_SetGunState(self, GUN_STATE_RELOADING, flag);
+    uint8_t saved = abReloading;
+    ActorState_SetGunState(self, GUN_STATE_RELOADING, abReloading);
     void** vtable = *reinterpret_cast<void***>(self);
     typedef void (*Func)(void*, uint8_t);
     Func fn = reinterpret_cast<Func>(vtable[0x130 / 8]);

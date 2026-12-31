@@ -247,15 +247,15 @@ uint32_t ExamineConfirmMenu_QLastResult()
 extern "C" void* ExamineConfirmMenu_pConfirmCallback;
 extern "C" uint8_t ExamineConfirmMenu_ConfirmDebounce;
 
-extern "C" void ExamineConfirmMenu_SetConfirmCallback(void* obj)
+extern "C" void ExamineConfirmMenu_SetConfirmCallback(void* apCallback)
 {
     void* old = ExamineConfirmMenu_pConfirmCallback;
     if (old != nullptr) {
         void** vtable = *reinterpret_cast<void***>(old);
         reinterpret_cast<void (*)(void*, int)>(vtable[0])(old, 1);
     }
-    ExamineConfirmMenu_pConfirmCallback = obj;
-    ExamineConfirmMenu_ConfirmDebounce = (obj != nullptr) ? 1 : 0;
+    ExamineConfirmMenu_pConfirmCallback = apCallback;
+    ExamineConfirmMenu_ConfirmDebounce = (apCallback != nullptr) ? 1 : 0;
 }
 
 // @f4 0x140b14f20  game/interface/menus/ExamineConfirmMenu.cpp:195

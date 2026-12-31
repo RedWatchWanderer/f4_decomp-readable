@@ -521,8 +521,8 @@ struct UnkObject {
     void* unk38;
 };
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_SetCurrent(UnkObject* self, void* value) {
-    self->unk38 = value;
+void BGSWaterCollisionManager_BGSWaterUpdateI_SetCurrent(UnkObject* self, void* apCurrents) {
+    self->unk38 = apCurrents;
 }
 
 // @f4 0x1407d7a00  shared/water/BGSWaterCollisionManager.cpp:818
@@ -1472,8 +1472,8 @@ bool AutoWater::BGSWaterCollisionManager_AutoWater_IsEnabled() const
 
 // @f4 0x1407d9320  shared/water/BGSWaterCollisionManager.cpp:764
 // src: REASONED compares the selected object field with the supplied field.
-bool CompareDwordAt18WithArgumentField0E(const uint32_t* fields, const uint32_t* expected) {
-    return fields[6] == expected[0];
+bool CompareDwordAt18WithArgumentField0E(const uint32_t* apObject1, const uint32_t* aHandle) {
+    return apObject1[6] == aHandle[0];
 }
 
 // @f4 0x1407d9330  shared/water/BGSWaterCollisionManager.cpp:770
@@ -3089,10 +3089,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
     RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(table, entries, count, key, &functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(table, apTable, auiHashValue, aKey, &functor);
 }
 
 // @f4 0x1407dabd0  shared/water/BGSWaterCollisionManager.cpp:635
@@ -3430,15 +3430,15 @@ struct hknpMotionPropertiesLibrary_getEntry_Entry
 // Reasoned: the entry at a 16-bit index (entries at 0x28).
 struct hknpMotionPropertiesLibrary_getEntry_Table
 {
-    hknpMotionPropertiesLibrary_getEntry_Entry* hknpMotionPropertiesLibrary_getEntry(uint16_t index);
+    hknpMotionPropertiesLibrary_getEntry_Entry* hknpMotionPropertiesLibrary_getEntry(uint16_t id);
 
     uint8_t              unk00[0x28];
     hknpMotionPropertiesLibrary_getEntry_Entry* entries; // 0x28
 };
 
-hknpMotionPropertiesLibrary_getEntry_Entry* hknpMotionPropertiesLibrary_getEntry_Table::hknpMotionPropertiesLibrary_getEntry(uint16_t index)
+hknpMotionPropertiesLibrary_getEntry_Entry* hknpMotionPropertiesLibrary_getEntry_Table::hknpMotionPropertiesLibrary_getEntry(uint16_t id)
 {
-    return &entries[index];
+    return &entries[id];
 }
 
 // @f4 0x1407db280  Havok/physics/physics/dynamics/world/hknpWorld.inl:10

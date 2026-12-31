@@ -101,15 +101,15 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
 class BGSBlockBashData : public BaseFormComponent
 {
 public:
-    void CopyComponent(BaseFormComponent* source);
+    void CopyComponent(BaseFormComponent* apCopyFC);
 
     BGSImpactDataSet* bashImpact;
     BGSSoundDescriptorForm* blockSound;
 };
 
-void BGSBlockBashData::CopyComponent(BaseFormComponent* source)
+void BGSBlockBashData::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    if (const BGSBlockBashData* pcopy = dynamic_cast<BGSBlockBashData*>(source))
+    if (const BGSBlockBashData* pcopy = dynamic_cast<BGSBlockBashData*>(apCopyFC))
     {
         bashImpact = pcopy->bashImpact;
         blockSound = pcopy->blockSound;

@@ -235,13 +235,13 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-TargetObject* BSTSmartPointer_ctor_NullMovementSelectIdleResult(TargetObject* self, void* value) {
-    self->unk_field_0 = value;
-    if (value != nullptr) {
+TargetObject* BSTSmartPointer_ctor_NullMovementSelectIdleResult(TargetObject* self, void* apRhs) {
+    self->unk_field_0 = apRhs;
+    if (apRhs != nullptr) {
 
-        void** vtable = *(void***)value;
+        void** vtable = *(void***)apRhs;
         void (*func)(void*) = (void (*)(void*))vtable[2];
-        func(value);
+        func(apRhs);
     }
     return self;
 }
@@ -544,20 +544,20 @@ struct Self {
 };
 
 // Calls the object's third virtual function when the object is not null; returns the object.
-Self* BSTSmartPointerIntrusiveRefCount_NullMovementSelectIdleResult_Acquire(Self* object)
+Self* BSTSmartPointerIntrusiveRefCount_NullMovementSelectIdleResult_Acquire(Self* apPtr)
 {
-    if (object) {
-        object->Notify();
+    if (apPtr) {
+        apPtr->Notify();
     }
-    return object;
+    return apPtr;
 }
 
 // @f4 0x142519110  bspathfinding/movementarbitrationmaxweight.h:62
 void MovementArbitrationMaxWeight_DoArbitrate(void*, void*, void*);
 
-void MovementArbitrationMaxWeight_Arbitrate(void* apArg1, void* apArg2, void* apArg3)
+void MovementArbitrationMaxWeight_Arbitrate(void* apArg1, void* arVisitor, void* arRetValue)
 {
-    MovementArbitrationMaxWeight_DoArbitrate(apArg2, apArg3, apArg3);
+    MovementArbitrationMaxWeight_DoArbitrate(arVisitor, arRetValue, arRetValue);
 }
 
 // @f4 0x142519120  bspathfinding/movementarbitrationmaxweight.h:62

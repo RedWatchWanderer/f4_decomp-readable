@@ -3863,18 +3863,18 @@ struct CatalogCallbackBinding : CatalogCallback
     CreationClubManager* manager;
     CatalogResponseHandler handler;
 
-    CatalogCallbackBinding* bnet_CallbackBind_ctor_Catalog(const CatalogCallbackBinding& source);
+    CatalogCallbackBinding* bnet_CallbackBind_ctor_Catalog(const CatalogCallbackBinding& other);
 };
 
 extern const void* const bnet_CallbackBind_vftable_Catalog[];
 void bnet_Callback_ctor_Catalog(CatalogCallback* callback, const CatalogCallback& source);
 
-CatalogCallbackBinding* CatalogCallbackBinding::bnet_CallbackBind_ctor_Catalog(const CatalogCallbackBinding& source)
+CatalogCallbackBinding* CatalogCallbackBinding::bnet_CallbackBind_ctor_Catalog(const CatalogCallbackBinding& other)
 {
-    bnet_Callback_ctor_Catalog(this, source);
+    bnet_Callback_ctor_Catalog(this, other);
     dispatch = bnet_CallbackBind_vftable_Catalog;
-    manager = source.manager;
-    handler = source.handler;
+    manager = other.manager;
+    handler = other.handler;
     return this;
 }
 

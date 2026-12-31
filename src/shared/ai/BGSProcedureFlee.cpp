@@ -3633,9 +3633,9 @@ void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(BST
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureFlee_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureFlee_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -3962,7 +3962,7 @@ extern "C" void BSPathingRequest_SetAvoidNodeArray(BSPathingRequest* self, BSPat
 }   // namespace ns_BSPathingRequest_SetAvoidNodeArray
 
 // @f4 0x1406d86f0  bspathfinding/BSPathingRequest.h:210
-extern "C" void BSPathingRequest_SetCantOpenDoors(void* self, uint8_t r8)
+extern "C" void BSPathingRequest_SetCantOpenDoors(void* self, uint8_t abCantOpenDoors)
 {
     struct TargetStruct {
         uint8_t unk00[0xd8];
@@ -3970,7 +3970,7 @@ extern "C" void BSPathingRequest_SetCantOpenDoors(void* self, uint8_t r8)
     };
 
     TargetStruct* target = (TargetStruct*)self;
-    uint32_t mask_bits = (r8 != 0) ? 8 : 12;
+    uint32_t mask_bits = (abCantOpenDoors != 0) ? 8 : 12;
 
     target->flags &= 0xFFFFFFF3;
     target->flags |= mask_bits;
@@ -3996,9 +3996,9 @@ struct ByteSetter
 };
 
 // Stores a byte into the object's field at 0x60.
-void BGSProcedureFleeExecState_SetFleeSucceeded(ByteSetter* target, uint8_t value)
+void BGSProcedureFleeExecState_SetFleeSucceeded(ByteSetter* target, uint8_t abflag)
 {
-    target->value = value;
+    target->value = abflag;
 }
 
 // @f4 0x1406d8720  bspathfinding/BSPathingGoal.h:130

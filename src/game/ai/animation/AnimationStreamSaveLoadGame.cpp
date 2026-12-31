@@ -303,13 +303,13 @@ public:
 
 extern SubgraphIdentifier* SubgraphIdentifier_ctor_uint64(SubgraphIdentifier* handle, void* value);
 
-bool AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier(AnimationStreamLoadGame* stream, SubgraphIdentifier* result)
+bool AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier(AnimationStreamLoadGame* stream, SubgraphIdentifier* arIdentifier)
 {
     void* ulidentifier;
     stream->ReadHandle(&ulidentifier);
 
     SubgraphIdentifier handle;
-    *result = *SubgraphIdentifier_ctor_uint64(&handle, ulidentifier);
+    *arIdentifier = *SubgraphIdentifier_ctor_uint64(&handle, ulidentifier);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier

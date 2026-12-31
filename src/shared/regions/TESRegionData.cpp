@@ -83,11 +83,11 @@ struct Record
 };
 
 // src: reasoned - stores a percentage up to one hundred and returns whether it was accepted.
-bool SetPercentageIfValid(Record* record, unsigned char value)
+bool SetPercentageIfValid(Record* record, unsigned char acPriority)
 {
-    bool blegit = value <= 100;
+    bool blegit = acPriority <= 100;
     if (blegit)
-        record->value = value;
+        record->value = acPriority;
     return blegit;
 }
 
@@ -132,4 +132,4 @@ struct Owner {
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionData_SetOverride(Owner* p, bool value) { p->value = value; }
+void TESRegionData_SetOverride(Owner* p, bool abNewOverride) { p->value = abNewOverride; }

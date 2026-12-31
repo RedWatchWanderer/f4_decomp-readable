@@ -345,11 +345,11 @@ void NiSphereBV::UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTran
 
 // @f4 0x141bf0b80  gamebryo/corelibs/nicollision/NiSphereBV.cpp:45
 // src: REASONED copies the observed fields in order.
-void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* src) {
-    dest[2] = src[2];
-    dest[3] = src[3];
-    dest[4] = src[4];
-    dest[5] = src[5];
+void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* kABV) {
+    dest[2] = kABV[2];
+    dest[3] = kABV[3];
+    dest[4] = kABV[4];
+    dest[5] = kABV[5];
 }
 
 // @f4 0x141bf0ba0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:386
@@ -424,13 +424,13 @@ struct BoundingVolume {
     virtual int32_t Type();
     Sphere sphere;  // 08
 
-    bool NiSphereBV_operator_eq(BoundingVolume* other);
+    bool NiSphereBV_operator_eq(BoundingVolume* kABV);
 };
 
 // src: RTTI - NiSphereBV, virtual function slot 9: equal to `other` when it is a sphere with the same bound.
-bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* other)
+bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* kABV)
 {
-    return other->Type() == 0 && NiSphere_operator_eq(&other->sphere, &sphere);
+    return kABV->Type() == 0 && NiSphere_operator_eq(&kABV->sphere, &sphere);
 }
 
 // @f4 0x141bf0ca0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:58

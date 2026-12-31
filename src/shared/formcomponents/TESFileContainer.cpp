@@ -181,18 +181,18 @@ void TESFileArray_AddNew(void* apFile)
 // Reasoned: BSTArray-style find: the index of the pointer, or the count when absent.
 struct TESFileArray_IndexInArray_Array
 {
-    uint32_t TESFileArray_IndexInArray(void* value) const;
+    uint32_t TESFileArray_IndexInArray(void* apFile) const;
 
     void**   data;  // 0x00
     uint32_t count; // 0x08
 };
 
-uint32_t TESFileArray_IndexInArray_Array::TESFileArray_IndexInArray(void* value) const
+uint32_t TESFileArray_IndexInArray_Array::TESFileArray_IndexInArray(void* apFile) const
 {
     uint32_t I = 0;
     for (; I < count; ++I)
     {
-        if (data[I] == value)
+        if (data[I] == apFile)
             break;
     }
     return I;
@@ -428,10 +428,10 @@ struct TargetObject {
     uint32_t unk_field_2;
 };
 
-TargetObject* BSStaticArray_TESFile_ctor(TargetObject* self, uint32_t unk_arg1) {
+TargetObject* BSStaticArray_TESFile_ctor(TargetObject* self, uint32_t aiNumElements) {
     self->unk_field_0 = 0;
-    self->unk_field_1 = unk_arg1;
-    BSStaticArray_TESFile_AllocateElements(self, unk_arg1);
+    self->unk_field_1 = aiNumElements;
+    BSStaticArray_TESFile_AllocateElements(self, aiNumElements);
     return self;
 }
 

@@ -454,11 +454,11 @@ struct SkyShaderProperty {
     SkyTexture* textures[3];
 };
 
-int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVisitor* visitor)
+int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVisitor* arVisitor)
 {
     int ires;
     for (int i = 0; i < 3; ++i) {
-        ires = visitor->Visit(property->textures[i]);
+        ires = arVisitor->Visit(property->textures[i]);
         if (ires <= 0)
             break;
     }

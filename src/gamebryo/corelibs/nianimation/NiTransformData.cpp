@@ -855,17 +855,17 @@ const NiRTTI* NiTransformData::GetRTTI() const
 // @f4 0x141c2fb80  gamebryo/corelibs/nianimation/NiPosKey.inl:152
 extern void* NiAnimationKey_ms_saves_6[];
 
-void* NiPosKey_GetSaveFunction(int32_t index)
+void* NiPosKey_GetSaveFunction(int32_t eType)
 {
-    return NiAnimationKey_ms_saves_6[index];
+    return NiAnimationKey_ms_saves_6[eType];
 }
 
 // @f4 0x141c2fb90  gamebryo/corelibs/nianimation/NiRotKey.inl:118
 extern void* NiAnimationKey_ms_saves_12[];
 
-void* NiRotKey_GetSaveFunction(int32_t index)
+void* NiRotKey_GetSaveFunction(int32_t eType)
 {
-    return NiAnimationKey_ms_saves_12[index];
+    return NiAnimationKey_ms_saves_12[eType];
 }
 
 // @f4 0x142af13c0  gamebryo/corelibs/nianimation/NiTransformData.cpp:21

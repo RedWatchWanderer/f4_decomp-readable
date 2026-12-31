@@ -70,9 +70,9 @@ struct ActorState_SetWeaponState_Object
     uint32_t unkHigh : 28;
 };
 
-bool ActorState_SetWeaponState_Object::ActorState_SetWeaponState(uint32_t value)
+bool ActorState_SetWeaponState_Object::ActorState_SetWeaponState(uint32_t aeState)
 {
-    mode = value;
+    mode = aeState;
     return true;
 }
 
@@ -83,11 +83,11 @@ struct FlagsHolder
     uint16_t flags;
 };
 
-uint16_t ActorState_GetMoveModeForMaxSpeed(FlagsHolder* holder, uint8_t mode)
+uint16_t ActorState_GetMoveModeForMaxSpeed(FlagsHolder* holder, uint8_t aeSpeed)
 {
     uint16_t iresult = holder->flags & 0x0f3f;
 
-    switch (mode)
+    switch (aeSpeed)
     {
     case 1:
         iresult |= 0x1000;
@@ -270,7 +270,7 @@ bool ActorState::DoSetMoveModeBits(uint16_t asBits)
 class ActorState : public IMovementState
 {
 public:
-    bool DoClearMoveModeBits(uint16_t bits);
+    bool DoClearMoveModeBits(uint16_t asBits);
 
     uint32_t moveMode : 14;           // 08:00
     uint32_t flyState : 3;            // 08:14
@@ -283,9 +283,9 @@ public:
     uint32_t headTracking : 1;        // 08:31
 };
 
-bool ActorState::DoClearMoveModeBits(uint16_t bits)
+bool ActorState::DoClearMoveModeBits(uint16_t asBits)
 {
-    moveMode &= ~bits;
+    moveMode &= ~asBits;
     return true;
 }
 
@@ -310,8 +310,8 @@ struct FlaggedObject {
     uint32_t flags;
 };
 
-bool ActorState_DoGetMoveMode_ushort(FlaggedObject* object, uint16_t mask) {
-    return (object->flags & mask & 0x3fff) != 0;
+bool ActorState_DoGetMoveMode_ushort(FlaggedObject* object, uint16_t anMoveMode) {
+    return (object->flags & anMoveMode & 0x3fff) != 0;
 }
 
 // @f4 0x140e23070  game/ai/ActorState.cpp:127
@@ -599,30 +599,30 @@ struct PackedState
 };
 
 
-void ActorState_LoadGame(PackedState* state, Reader* reader)
+void ActorState_LoadGame(PackedState* state, Reader* apLoadGameBuffer)
 {
-    state->primary0 = Read<uint16_t>(reader);
-    state->primary14 = Read<uint8_t>(reader);
-    state->primary17 = Read<uint8_t>(reader);
-    state->primary21 = Read<uint8_t>(reader);
-    state->primary25 = Read<uint8_t>(reader);
-    state->primary28 = Read<uint8_t>(reader);
-    state->primary29 = Read<uint8_t>(reader);
-    state->primary30 = Read<uint8_t>(reader);
-    state->primary31 = Read<uint8_t>(reader);
-    state->secondary0 = Read<uint8_t>(reader);
-    state->secondary1 = Read<uint8_t>(reader);
-    state->secondary4 = Read<uint8_t>(reader);
-    state->secondary6 = Read<uint8_t>(reader);
-    state->secondary8 = Read<uint8_t>(reader);
-    state->secondary9 = Read<uint8_t>(reader);
-    state->secondary5 = Read<uint8_t>(reader);
-    state->secondary11 = Read<uint8_t>(reader);
-    state->secondary14 = Read<uint8_t>(reader);
-    state->secondary18 = Read<uint8_t>(reader);
-    state->secondary20 = Read<uint8_t>(reader);
-    if (reader->GetVersion() >= 0x3C)
-        state->secondary21 = Read<uint8_t>(reader);
+    state->primary0 = Read<uint16_t>(apLoadGameBuffer);
+    state->primary14 = Read<uint8_t>(apLoadGameBuffer);
+    state->primary17 = Read<uint8_t>(apLoadGameBuffer);
+    state->primary21 = Read<uint8_t>(apLoadGameBuffer);
+    state->primary25 = Read<uint8_t>(apLoadGameBuffer);
+    state->primary28 = Read<uint8_t>(apLoadGameBuffer);
+    state->primary29 = Read<uint8_t>(apLoadGameBuffer);
+    state->primary30 = Read<uint8_t>(apLoadGameBuffer);
+    state->primary31 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary0 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary1 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary4 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary6 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary8 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary9 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary5 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary11 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary14 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary18 = Read<uint8_t>(apLoadGameBuffer);
+    state->secondary20 = Read<uint8_t>(apLoadGameBuffer);
+    if (apLoadGameBuffer->GetVersion() >= 0x3C)
+        state->secondary21 = Read<uint8_t>(apLoadGameBuffer);
     else
         state->secondary21 = 0;
 }

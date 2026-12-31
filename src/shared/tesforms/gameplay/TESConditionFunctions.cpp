@@ -3377,12 +3377,12 @@ struct ConditionCheckParams {
 
 
 // src: string in the executable (console command table: HasVMScript, condition function)
-bool Cmd_HasVMScript_Eval(ConditionCheckParams& params, void* apParam1, void* param2, float& afReturnValue)
+bool Cmd_HasVMScript_Eval(ConditionCheckParams& arData, void* apParam1, void* param2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (params.m_actionRef && apParam1) {
+    if (arData.m_actionRef && apParam1) {
         void* found;
-        afReturnValue = FindPapyrusObjectOnRef(params.m_actionRef, params.m_quest, apParam1, BSFixedString_QEmptyString(), &found) ? 1.0f : 0.0f;
+        afReturnValue = FindPapyrusObjectOnRef(arData.m_actionRef, arData.m_quest, apParam1, BSFixedString_QEmptyString(), &found) ? 1.0f : 0.0f;
     }
     return true;
 }
@@ -9186,9 +9186,9 @@ uint8_t Script_GetTargetHeightConditionFunction(uint64_t arData, uint64_t apPara
 
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
+bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0.0f;
+    afReturnValue = 0.0f;
     return true;
 }
 
@@ -9197,9 +9197,9 @@ bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams& params, 
 
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::GetTotalPersuasionNumberConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
+bool Script::GetTotalPersuasionNumberConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0.0f;
+    afReturnValue = 0.0f;
     return true;
 }
 
@@ -9980,9 +9980,9 @@ bool Cmd_GetIsClassDefault_Eval(ConditionCheckParams& arData, void* apParam1, vo
 
 // @f4 0x1404ce450  shared/tesforms/gameplay/TESConditionFunctions.cpp:5119
 // src: reasoned - clears the output integer and reports success.
-bool ClearOutputAndSucceed(const void*, const void*, const void*, unsigned int* output)
+bool ClearOutputAndSucceed(const void*, const void*, const void*, unsigned int* afReturnValue)
 {
-    *output = 0;
+    *afReturnValue = 0;
     return true;
 }
 
@@ -10270,9 +10270,9 @@ bool Script_IsTimeSpanNightAnyConditionFunction(void*, void*, void*, float* afRe
 
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::IsHorseStolenConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
+bool Script::IsHorseStolenConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0.0f;
+    afReturnValue = 0.0f;
     return true;
 }
 
@@ -10332,9 +10332,9 @@ bool Cmd_GetFriendHit_Eval(ConditionCheckParams& arData, void* apParam1, void* a
 
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
+bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    result = 0.0f;
+    afReturnValue = 0.0f;
     return true;
 }
 
@@ -11982,12 +11982,12 @@ unsigned char Script_ExistsConditionFunction(Object* arData, unsigned __int64 ap
 
 // @f4 0x1404d0480  shared/tesforms/gameplay/TESConditionFunctions.cpp:6293
 // Reasoned: a script condition: 1 when the reference is empty, else 0.
-bool Script_DoesNotExistConditionFunction(void* const* reference, void* unk2, void* unk3, float* result)
+bool Script_DoesNotExistConditionFunction(void* const* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    if (*reference)
-        *result = 0.0f;
+    if (*arData)
+        *afReturnValue = 0.0f;
     else
-        *result = 1.0f;
+        *afReturnValue = 1.0f;
     return true;
 }
 
@@ -12612,9 +12612,9 @@ bool Cmd_GetPlayerTeammateCount_Eval(ConditionCheckParams& arData, void* apParam
 
 // @f4 0x1404d0b40  shared/tesforms/gameplay/TESConditionFunctions.cpp:6703
 // Clears the result and returns true.
-bool Script_GetConcussedConditionFunction(void* unk1, void* unk2, void* unk3, float* result)
+bool Script_GetConcussedConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
     return true;
 }
 
@@ -13340,17 +13340,17 @@ bool Cmd_GetVATSTargetLimbVisible_Eval(ConditionCheckParams& arData, void* apPar
 
 // @f4 0x1404d1550  shared/tesforms/gameplay/TESConditionFunctions.cpp:7099
 // Clears the result and returns true.
-bool Script_GetXPForNextLevelConditionFunction(void* unk1, void* unk2, void* unk3, float* result)
+bool Script_GetXPForNextLevelConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
     return true;
 }
 
 // @f4 0x1404d1560  shared/tesforms/gameplay/TESConditionFunctions.cpp:7126
 // Clears the result and returns true.
-bool Script_GetIgnoreCrimeConditionFunction(void* unk1, void* unk2, void* unk3, float* result)
+bool Script_GetIgnoreCrimeConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
     return true;
 }
 
@@ -20650,17 +20650,17 @@ struct Script_ObjectTemplateItemGetLevelConditionFunction_Data
 // Reasoned: condition-style getter: the data's level (0x32 of 0x30) as a float, 0 without data.
 struct Script_ObjectTemplateItemGetLevelConditionFunction_Object
 {
-    bool Script_ObjectTemplateItemGetLevelConditionFunction(void* a, void* b, float* result) const;
+    bool Script_ObjectTemplateItemGetLevelConditionFunction(void* apParam1, void* apParam2, float* afReturnValue) const;
 
     uint8_t             unk00[0x30];
     Script_ObjectTemplateItemGetLevelConditionFunction_Data* data; // 0x30
 };
 
-bool Script_ObjectTemplateItemGetLevelConditionFunction_Object::Script_ObjectTemplateItemGetLevelConditionFunction(void* a, void* b, float* result) const
+bool Script_ObjectTemplateItemGetLevelConditionFunction_Object::Script_ObjectTemplateItemGetLevelConditionFunction(void* apParam1, void* apParam2, float* afReturnValue) const
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
     if (data)
-        *result = (float)data->level;
+        *afReturnValue = (float)data->level;
     return true;
 }
 

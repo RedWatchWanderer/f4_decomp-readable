@@ -191,16 +191,16 @@ bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolatorUpda
 
 // src: modding community (NiInterpolator::Update, slot 43, overridden by NiBlendQuaternionInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value)
+bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
     bool bReturnValue = false;
     if (interpolator->interpCount == 1) {
-        bReturnValue = NiBlendQuaternionInterpolator_StoreSingleValue(interpolator, time, target, value);
+        bReturnValue = NiBlendQuaternionInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->interpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        bReturnValue = NiBlendQuaternionInterpolator_BlendValues(interpolator, time, target, value);
+        bReturnValue = NiBlendQuaternionInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
-    interpolator->lastTime = time;
+    interpolator->lastTime = fTime;
     return bReturnValue;
 }
 

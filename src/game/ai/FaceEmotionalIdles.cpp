@@ -657,12 +657,12 @@ struct Message {
     uint32_t value;
 };
 
-void StartMaintainState(uint32_t id, const uint32_t* value, Message* message)
+void StartMaintainState(uint32_t auiState, const uint32_t* apSourceTransitionData, Message* arData)
 {
-    message->kind = 2;
-    message->id = id;
-    message->flags = 0;
-    message->value = *value;
+    arData->kind = 2;
+    arData->id = auiState;
+    arData->flags = 0;
+    arData->value = *apSourceTransitionData;
 }
 
 // @f4 0x1409c1d00  game/ai/FaceEmotionalIdles.cpp:237
@@ -729,17 +729,17 @@ struct StartMaintainThenBlendState_Struct {
     float unk14;
 };
 
-extern "C" void StartMaintainThenBlendState(uint32_t ecx, uint32_t* rdx, StartMaintainThenBlendState_Struct* r8)
+extern "C" void StartMaintainThenBlendState(uint32_t auiState, uint32_t* apSourceTransitionData, StartMaintainThenBlendState_Struct* arData)
 {
-    r8->unk04 = 4;
-    r8->unk08 = ecx;
-    r8->unk0c = 0;
-    r8->unk10 = rdx[0];
-    float blendTime = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rdx) + 4);
+    arData->unk04 = 4;
+    arData->unk08 = auiState;
+    arData->unk0c = 0;
+    arData->unk10 = apSourceTransitionData[0];
+    float blendTime = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(apSourceTransitionData) + 4);
     if (blendTime >= 0.0f) {
-        r8->unk14 = real_3f800000 / blendTime;
+        arData->unk14 = real_3f800000 / blendTime;
     } else {
-        r8->unk14 = 60.0f;
+        arData->unk14 = 60.0f;
     }
 }
 
@@ -875,15 +875,15 @@ struct Dst
     uint32_t m_u1c;
 };
 
-void EnterCatmullRomSplineContinue(uint32_t auiState, Src* src, Dst* dst)
+void EnterCatmullRomSplineContinue(uint32_t auiState, Src* apSourceTransitionData, Dst* arData)
 {
-    dst->m_u4 = 6;
-    dst->m_uc = 0;
-    _mm_store_ss(&dst->m_f10, _mm_load_ss(&src->m_f0));
-    dst->m_u14 = src->m_u4;
-    dst->m_u18 = dst->m_u0;
-    dst->m_u1c = src->m_u8;
-    dst->m_u0 = auiState;
+    arData->m_u4 = 6;
+    arData->m_uc = 0;
+    _mm_store_ss(&arData->m_f10, _mm_load_ss(&apSourceTransitionData->m_f0));
+    arData->m_u14 = apSourceTransitionData->m_u4;
+    arData->m_u18 = arData->m_u0;
+    arData->m_u1c = apSourceTransitionData->m_u8;
+    arData->m_u0 = auiState;
 }
 
 // @f4 0x1409c1ee0  game/ai/FaceEmotionalIdles.cpp:332

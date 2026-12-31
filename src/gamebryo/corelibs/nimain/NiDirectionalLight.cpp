@@ -19,12 +19,12 @@ struct Object {
     uint32_t unk178;
 };
 
-extern "C" void NiDirectionalLight_CopyMembers(Object* self, Object* other)
+extern "C" void NiDirectionalLight_CopyMembers(Object* self, Object* pDest)
 {
-    NiLight_CopyMembers(self, other);
-    other->unk170 = self->unk170;
-    other->unk174 = self->unk174;
-    other->unk178 = self->unk178;
+    NiLight_CopyMembers(self, pDest);
+    pDest->unk170 = self->unk170;
+    pDest->unk174 = self->unk174;
+    pDest->unk178 = self->unk178;
 }
 
 // @f4 0x141bc2c50  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:56

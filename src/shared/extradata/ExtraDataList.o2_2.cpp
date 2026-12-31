@@ -4682,9 +4682,9 @@ struct SourceValue
 
 typedef Node* (*Callback)(uint32_t* value, void* arg);
 
-void BSSimpleList_AddHead(Node* object, SourceValue* source, Callback apAllocateFn, void* apArg)
+void BSSimpleList_AddHead(Node* object, SourceValue* item, Callback apAllocateFn, void* apArg)
 {
-    uint32_t initial = source->value;
+    uint32_t initial = item->value;
 
     if (initial == 0)
         return;
@@ -4692,7 +4692,7 @@ void BSSimpleList_AddHead(Node* object, SourceValue* source, Callback apAllocate
     uint32_t currentValue = object->value;
     if (currentValue == 0)
     {
-        object->value = source->value;
+        object->value = item->value;
         return;
     }
 
@@ -4719,7 +4719,7 @@ void BSSimpleList_AddHead(Node* object, SourceValue* source, Callback apAllocate
 
     pkTmp->next = object->next;
     object->next = pkTmp;
-    object->value = source->value;
+    object->value = item->value;
 }
 }   // namespace ns_BSSimpleList_AddHead
 
@@ -4854,9 +4854,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_ExtraFollowerSwimBreadcrumb_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_ExtraFollowerSwimBreadcrumb_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -4869,7 +4869,7 @@ void ListNode::BSSimpleList_ExtraFollowerSwimBreadcrumb_AddTail(void* const& val
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4877,10 +4877,10 @@ void ListNode::BSSimpleList_ExtraFollowerSwimBreadcrumb_AddTail(void* const& val
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_ExtraFollowerSwimBreadcrumb_AddTail
 
@@ -6267,7 +6267,7 @@ struct PageTree
     TreePage* root;
     TreePage* freePages;
 
-    void BSTBTreePolicy_ClearImpl_BSPointerHandle(bool releasePages);
+    void BSTBTreePolicy_ClearImpl_BSPointerHandle(bool abFreeMemory);
 };
 
 struct PageReleaseContext {};
@@ -6275,11 +6275,11 @@ struct PageReleaseContext {};
 void BSTBTreePolicy_ClearNode_BSPointerHandle(PageTree* tree, TreePage** root, PageReleaseContext* releaseContext, bool releasePages);
 void BSTObjectArenaScrapAlloc_Deallocate(PageTree* tree, TreePage* page);
 
-void PageTree::BSTBTreePolicy_ClearImpl_BSPointerHandle(bool releasePages)
+void PageTree::BSTBTreePolicy_ClearImpl_BSPointerHandle(bool abFreeMemory)
 {
     PageReleaseContext context;
-    BSTBTreePolicy_ClearNode_BSPointerHandle(this, &root, &context, releasePages);
-    if (releasePages)
+    BSTBTreePolicy_ClearNode_BSPointerHandle(this, &root, &context, abFreeMemory);
+    if (abFreeMemory)
     {
         TreePage* page = freePages;
         while (page)
@@ -7980,9 +7980,9 @@ Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* apPage
 }   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1400b3800  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
+void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1400b3810  game/ai/RefrInteraction.h:75

@@ -12,14 +12,14 @@
 // @f4 0x141cfc620  bsmain/BSInvMarker.cpp:180
 
 // src: PC_PDB_2019 0x141cfc620
-uint16_t InvMarkerData::ClampRotation(float radians)
+uint16_t InvMarkerData::ClampRotation(float afRot)
 {
     const float fullTurn = 6.2831853071795864769f;
-    while (!(radians >= 0.0f))
-        radians += fullTurn;
-    while (radians >= fullTurn)
-        radians -= fullTurn;
-    return static_cast<uint16_t>(radians * 1000.0f);
+    while (!(afRot >= 0.0f))
+        afRot += fullTurn;
+    while (afRot >= fullTurn)
+        afRot -= fullTurn;
+    return static_cast<uint16_t>(afRot * 1000.0f);
 }
 
 // @f4 0x141cfc660  bsmain/BSInvMarker.cpp:203
@@ -27,17 +27,17 @@ uint16_t InvMarkerData::ClampRotation(float radians)
 struct AngleStorage {
     uint32_t reserved;
     int16_t angle;  // offset 4
-    void InvMarkerData_SetXRot(float radians);
+    void InvMarkerData_SetXRot(float afRot);
 };
 
-void AngleStorage::InvMarkerData_SetXRot(float radians) {
+void AngleStorage::InvMarkerData_SetXRot(float afRot) {
     const float kFullTurn = 6.283185307179586f;  // 2*pi
     const float kUnitsPerRadian = 1000.0f;
-    while (!(radians >= 0.0f))
-        radians += kFullTurn;
-    while (radians >= kFullTurn)
-        radians -= kFullTurn;
-    angle = static_cast<int16_t>(static_cast<int64_t>(radians * kUnitsPerRadian));
+    while (!(afRot >= 0.0f))
+        afRot += kFullTurn;
+    while (afRot >= kFullTurn)
+        afRot -= kFullTurn;
+    angle = static_cast<int16_t>(static_cast<int64_t>(afRot * kUnitsPerRadian));
 }
 
 // @f4 0x141cfc6b0  bsmain/BSInvMarker.cpp:213
@@ -86,9 +86,9 @@ void InvMarkerData::SetZRot(float afRot)
 
 // @f4 0x141cfc750  bsmain/BSInvMarker.cpp:232
 // Stores a float value through the destination pointer.
-void InvMarkerData_SetScale(float* dst, float value)
+void InvMarkerData_SetScale(float* dst, float afScale)
 {
-    *dst = value;
+    *dst = afScale;
 }
 
 // @f4 0x141cfc760  bsmain/BSInvMarker.cpp:241

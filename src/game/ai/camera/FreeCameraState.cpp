@@ -129,10 +129,10 @@ void FreeCameraState::GetRotation(void* arRotation)
 
 // @f4 0x1412455a0  game/ai/camera/FreeCameraState.cpp:207
 // src: REASONED copies the observed fields in order.
-void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[10];
-    dest[1] = src[11];
-    dest[2] = src[12];
+void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* arTranslation) {
+    arTranslation[0] = src[10];
+    arTranslation[1] = src[11];
+    arTranslation[2] = src[12];
 }
 
 // @f4 0x1412455c0  game/ai/camera/FreeCameraState.cpp:195

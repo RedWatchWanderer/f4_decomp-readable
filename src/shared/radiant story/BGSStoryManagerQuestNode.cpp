@@ -1281,12 +1281,12 @@ public:
 // Reasoned: presents this object to a visitor (with the flag set).
 struct BGSStoryManagerQuestNode_AcceptVisitor_Object
 {
-    void BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* visitor);
+    void BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* aVisitor);
 };
 
-void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* visitor)
+void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* aVisitor)
 {
-    visitor->Visit(this, true);
+    aVisitor->Visit(this, true);
 }
 
 // @f4 0x1407f5fa0  shared/radiant story/BGSStoryManagerQuestNode.cpp:461
@@ -1587,10 +1587,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(Closable221* self)
+int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2585,12 +2585,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESQuest_uint(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESQuest_uint(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1407f7990  bscore/BSTScatterTable.h:1666
@@ -3341,10 +3341,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_TESQuest_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_TESQuest_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESQuest_BSTScatterTableHeapAllocator
@@ -3361,10 +3361,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_float(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_TESQuest_float(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_TESQuest_float(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_float(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESQuest_float

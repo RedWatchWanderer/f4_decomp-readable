@@ -1461,9 +1461,9 @@ struct UpdateTreeAnimationsFunctor_InitCamV_Object
     float   values[4]; // 0xa0
 };
 
-void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeAnimationsFunctor_InitCamV_Object& object)
+void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeAnimationsFunctor_InitCamV_Object& apCamera)
 {
-    out.quad = _mm_loadu_ps(object.values);
+    out.quad = _mm_loadu_ps(apCamera.values);
 }
 
 // @f4 0x1406986c0  bscore/BSTArray.inl:1486

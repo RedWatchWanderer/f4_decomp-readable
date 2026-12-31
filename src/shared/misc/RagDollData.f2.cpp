@@ -14,13 +14,13 @@
 
 // @f4 0x1401e33b0  shared/misc/RagDollData.cpp:166
 struct Rag { unsigned char kind; char pad[7]; void* data; float a, b, c; };
-unsigned char RagDollData_Compare(const Rag* self, const Rag* other) {
+unsigned char RagDollData_Compare(const Rag* self, const Rag* apCompare) {
 
-    if (!other) return 1;
+    if (!apCompare) return 1;
     unsigned char k = self->kind;
-    if (k != other->kind) return 1;
-    if (self->a != other->a || self->b != other->b || self->c != other->c) return 1;
-    if (k && memcmp(self->data, other->data, (size_t)k * 0x1c) != 0) return 1;
+    if (k != apCompare->kind) return 1;
+    if (self->a != apCompare->a || self->b != apCompare->b || self->c != apCompare->c) return 1;
+    if (k && memcmp(self->data, apCompare->data, (size_t)k * 0x1c) != 0) return 1;
     return 0;
 }
 

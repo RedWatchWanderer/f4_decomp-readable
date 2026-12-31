@@ -185,9 +185,9 @@ struct Object
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
-void BGSPlayerMusicChanger_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSPlayerMusicChanger_SaveGame(Object* apThis, unsigned __int64 apSaveGameBuffer)
 {
-	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->u18, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apThis->u18, 0);
 }
 
 // @f4 0x140e90190  game/ai/BGSPlayerMusicChanger.cpp:123

@@ -152,7 +152,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual void TweenMenuCameraState_GetRotation(Quat* out);
+    virtual void TweenMenuCameraState_GetRotation(Quat* arRotation);
 
     char pad[0x20];
     Quat base;
@@ -161,13 +161,13 @@ public:
     float pitch;
 };
 
-void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* out)
+void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* arRotation)
 {
     Quat offset;
     NiQuaternion_FromEulerAnglesXYZ(&offset, yaw, 0.0f, pitch);
     Quat q = base;
     Quat r = *NiQuaternion_operator_mul_assign(&q, &offset);
-    *out = r;
+    *arRotation = r;
 }
 
 // @f4 0x1412560f0  game/ai/camera/TweenMenuCameraState.cpp:182

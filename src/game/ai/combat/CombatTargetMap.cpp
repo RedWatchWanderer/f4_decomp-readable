@@ -242,39 +242,39 @@ struct Dst {
     uint32_t size;
 };
 
-extern "C" void CombatTargetLocationAngle_SaveGame(Src* src, Dst* dst)
+extern "C" void CombatTargetLocationAngle_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
-    uint32_t idx = dst->size + 4;
+    uint32_t idx = apSaveGameBuffer->size + 4;
     float f = src->f00;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     idx += 4;
     f = src->f04;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     idx += 4;
     f = src->f08;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     idx += 4;
     f = src->f0c;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 }
 
 // @f4 0x1410920d0  game/ai/combat/CombatTargetMap.cpp:71
@@ -5788,16 +5788,16 @@ struct RangeEntry
     AngleRange range;
     NiPoint3 point;
 
-    RangeEntry* CombatTargetLocationData_ctor(uint32_t entryType, float centerAngle, float widthAngle, const NiPoint3& position);
+    RangeEntry* CombatTargetLocationData_ctor(uint32_t auiTriangleKey, float afAngle, float afWidth, const NiPoint3& arLocation);
 };
 
-RangeEntry* RangeEntry::CombatTargetLocationData_ctor(uint32_t entryType, float centerAngle, float widthAngle, const NiPoint3& position)
+RangeEntry* RangeEntry::CombatTargetLocationData_ctor(uint32_t auiTriangleKey, float afAngle, float afWidth, const NiPoint3& arLocation)
 {
-    type = entryType;
-    range.CombatTargetLocationAngle_ctor(centerAngle, widthAngle);
-    point.x = position.x;
-    point.y = position.y;
-    point.z = position.z;
+    type = auiTriangleKey;
+    range.CombatTargetLocationAngle_ctor(afAngle, afWidth);
+    point.x = arLocation.x;
+    point.y = arLocation.y;
+    point.z = arLocation.z;
     return this;
 }
 
@@ -6685,8 +6685,8 @@ void CombatTargetReservation::CombatTargetReservation_dtor()
 
 // @f4 0x14109ad80  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -10017,16 +10017,16 @@ void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ConstructDefaultItems()
 }
 
 // @f4 0x14109d5e0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_CombatTargetReservation(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_CombatTargetReservation(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
@@ -10685,9 +10685,9 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatTargetReservation(void*, void
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10699,9 +10699,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10713,9 +10713,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatTa
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatTargetMap(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatTargetMap(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10727,9 +10727,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatTargetMap(voi
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10741,9 +10741,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_C
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void*, BSPathingRequest* product)
+void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -10755,9 +10755,9 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10769,9 +10769,9 @@ void BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Destroy(void*, Comb
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -10783,9 +10783,9 @@ void BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatTargetLocationSearchResult(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatTargetLocationSearchResult(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -11992,9 +11992,9 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap_2(char* apThis, Entry
 
 // @f4 0x14109ffc0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatTargetReservation(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_CombatTargetReservation(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14109ffd0  bscore/BSTArray.inl:1486
@@ -12581,8 +12581,8 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, Comb
 
 // @f4 0x1410a0c00  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x18);
+void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x18);
 }
 
 // @f4 0x1410a0c30  bscore/BSTArray.inl:1478

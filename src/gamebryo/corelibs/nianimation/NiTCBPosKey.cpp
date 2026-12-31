@@ -260,9 +260,9 @@ struct TCBPositionKeyData
 };
 
 // Copy function in the table of the animation keys: assigns one position key with tension, continuity and bias to another.
-void NiTCBPosKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
+void NiTCBPosKey::Copy(NiAnimationKey* pkNewKey, const NiAnimationKey* pkOrigKey)
 {
-    *reinterpret_cast<TCBPositionKeyData*>(target) = *reinterpret_cast<const TCBPositionKeyData*>(source);
+    *reinterpret_cast<TCBPositionKeyData*>(pkNewKey) = *reinterpret_cast<const TCBPositionKeyData*>(pkOrigKey);
 }
 
 

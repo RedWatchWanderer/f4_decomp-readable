@@ -26,19 +26,19 @@ struct Arg {
     uint16_t unk12;
 };
 
-extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* arg)
+extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* kBounds)
 {
-    void* pkBound = *arg->data;
+    void* pkBound = *kBounds->data;
     self->unk00 = *static_cast<uint32_t*>(pkBound);
     self->unk04 = *(static_cast<uint32_t*>(pkBound) + 1);
     self->unk08 = *(static_cast<uint32_t*>(pkBound) + 2);
     self->unk0c = *(static_cast<uint32_t*>(pkBound) + 3);
     uint32_t i = 1;
-    if (i < arg->unk12) {
+    if (i < kBounds->unk12) {
         do {
-            void* rdx = arg->data[i];
+            void* rdx = kBounds->data[i];
             NiBound_Merge(self, rdx);
-            uint32_t n = arg->unk12;
+            uint32_t n = kBounds->unk12;
             ++i;
             if (i >= n) break;
         } while (true);

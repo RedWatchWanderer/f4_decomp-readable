@@ -26,9 +26,9 @@ struct Owner6 {
 };
 
 // BGSBGSSceneBindings_lambda_df608cef_operator_call: notify the optional object, then report success.
-int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, Owner6* obj)
+int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -45,10 +45,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSBGSSceneBindings_lambda_df608cef_helper_func_cdecl(Closable221* self)
+int BGSBGSSceneBindings_lambda_df608cef_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -451,9 +451,9 @@ unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_
 // @f4 0x1413b5fe0  game/script/bindings/BGSBGSSceneBindings.cpp:73
 void BGSScene_GetSceneActionComplete(void*, unsigned);
 
-void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* object, unsigned value)
+void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* apSelf, unsigned value)
 {
-    BGSScene_GetSceneActionComplete(object, value);
+    BGSScene_GetSceneActionComplete(apSelf, value);
 }
 
 // @f4 0x1413b6000  game/script/bindings/BGSBGSSceneBindings.cpp:74

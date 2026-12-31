@@ -150,12 +150,12 @@ struct Record
     RecordPayload payload;
 };
 
-void BSShaderMaterial_CopyMembers(Record* destination, const Record& source)
+void BSShaderMaterial_CopyMembers(Record* destination, const Record& apSource)
 {
-    memcpy(destination->payload.firstWordPair, source.payload.firstWordPair, sizeof(source.payload.firstWordPair));
-    memcpy(destination->payload.secondWordPair, source.payload.secondWordPair, sizeof(source.payload.secondWordPair));
-    memcpy(destination->payload.thirdWordPair, source.payload.thirdWordPair, sizeof(source.payload.thirdWordPair));
-    memcpy(destination->payload.fourthWordPair, source.payload.fourthWordPair, sizeof(source.payload.fourthWordPair));
+    memcpy(destination->payload.firstWordPair, apSource.payload.firstWordPair, sizeof(apSource.payload.firstWordPair));
+    memcpy(destination->payload.secondWordPair, apSource.payload.secondWordPair, sizeof(apSource.payload.secondWordPair));
+    memcpy(destination->payload.thirdWordPair, apSource.payload.thirdWordPair, sizeof(apSource.payload.thirdWordPair));
+    memcpy(destination->payload.fourthWordPair, apSource.payload.fourthWordPair, sizeof(apSource.payload.fourthWordPair));
 }
 
 // @f4 0x14283ad90  bsshader/BSShaderMaterial.cpp:127
@@ -193,10 +193,10 @@ struct Localm28
 void BSCRC32_GenerateCRC_2(void*, unsigned int, unsigned int);
 void BSCRC32_GenerateCRC(void*, void*, unsigned int, unsigned int);
 
-unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned int auiArg1)
+unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned int auiUnique)
 {
 	Localm28 db;
-	db.u10 = auiArg1;
+	db.u10 = auiUnique;
 	db.u14 = 0;
 	db.u0 = apThis->uc;
 	db.u8 = apThis->u1c;

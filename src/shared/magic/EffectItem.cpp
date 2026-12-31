@@ -1097,16 +1097,16 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting {
 struct BGSLoadGameBuffer
 {
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* value) throw();
-    bool LoadFormID(EffectSetting** result);
+    bool LoadFormID(EffectSetting** arpForm);
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formId) throw();
 
-bool BGSLoadGameBuffer::LoadFormID(EffectSetting** result)
+bool BGSLoadGameBuffer::LoadFormID(EffectSetting** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(&iformID);
-    *result = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting

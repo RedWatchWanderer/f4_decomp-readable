@@ -1294,13 +1294,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_MovementArbiter(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_MovementArbiter(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_MovementArbiter(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_MovementArbiter(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -1785,9 +1785,9 @@ MovementArbiter* Create(BSTDerivedCreator<MovementHandlerArbiter, MovementArbite
 #define MovementArbiter_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
+void BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
@@ -1813,19 +1813,19 @@ struct BSFixedStringIBSTCreatorMovementArbiterEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorMovementArbiterEntry* GetNewEntry(BSFixedStringIBSTCreatorMovementArbiterEntry* entries);
+    BSFixedStringIBSTCreatorMovementArbiterEntry* GetNewEntry(BSFixedStringIBSTCreatorMovementArbiterEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorMovementArbiterEntry* BSFixedStringIBSTCreatorMovementArbiterEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorMovementArbiterEntry* entries)
+BSFixedStringIBSTCreatorMovementArbiterEntry* BSFixedStringIBSTCreatorMovementArbiterEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorMovementArbiterEntry* apTable)
 {
     BSFixedStringIBSTCreatorMovementArbiterEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

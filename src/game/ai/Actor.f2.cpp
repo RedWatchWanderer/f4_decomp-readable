@@ -2669,25 +2669,25 @@ extern "C" float TESObjectREFR_GetRelevantWaterHeight();
 extern "C" void TESObjectCELL_GetWaterHeight(void*, void*, float*);
 extern "C" float Actor_GetHeight(void*);
 
-extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* range, void* apCell)
+extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* arPoint, void* apCell)
 {
     float value = 0.0f;
     if (apCell != nullptr)
     {
-        TESObjectCELL_GetWaterHeight(apCell, range, &value);
+        TESObjectCELL_GetWaterHeight(apCell, arPoint, &value);
     }
     else
     {
         value = TESObjectREFR_GetRelevantWaterHeight();
     }
-    if (value > range->z)
+    if (value > arPoint->z)
     {
         float factorHeight = Actor_GetHeight(self);
         if (factorHeight == 0.0f)
         {
             return 0.0f;
         }
-        return (value - range->z) / factorHeight;
+        return (value - arPoint->z) / factorHeight;
     }
     return 0.0f;
 }

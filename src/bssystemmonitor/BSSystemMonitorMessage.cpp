@@ -15,16 +15,16 @@ struct NameRecord {
     int flags;        // +0x08
     char name[0x20];  // +0x0c
 
-    NameRecord* BSSystemMonitorMessageTargetInfo_ctor(const char* source);
+    NameRecord* BSSystemMonitorMessageTargetInfo_ctor(const char* apcVersionString);
 };
 
-NameRecord* NameRecord::BSSystemMonitorMessageTargetInfo_ctor(const char* source) {
+NameRecord* NameRecord::BSSystemMonitorMessageTargetInfo_ctor(const char* apcVersionString) {
     capacity = 0x2c;
     flags = 1;
     count = 1;
     name[0] = '\0';
-    if (source)
-        strcpy_s(name, sizeof(name), source);
+    if (apcVersionString)
+        strcpy_s(name, sizeof(name), apcVersionString);
     return this;
 }
 
@@ -815,14 +815,14 @@ struct Request {
 };
 
 // Initializes a kind-1 request (240, 29) with the three pointers.
-Request* BSSystemMonitorMessagePageFault_ctor(Request* request, void* x, void* y, void* z)
+Request* BSSystemMonitorMessagePageFault_ctor(Request* request, void* auiThreadID, void* auiAddress, void* auiAddressSpaceStart)
 {
     request->a = 0xF0;
     request->b = 0x1D;
     request->kind = 1;
-    request->x = x;
-    request->y = y;
-    request->z = z;
+    request->x = auiThreadID;
+    request->y = auiAddress;
+    request->z = auiAddressSpaceStart;
     request->c = 0;
     return request;
 }
@@ -917,10 +917,10 @@ inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void Swap3
 
 // @f4 0x14292b820  bssystemmonitor/BSSystemMonitorMessage.cpp:42
 // Reverses the eight bytes of the buffer in place.
-void Swap64(uint8_t* a)
+void Swap64(uint8_t* apcValue)
 {
-    std::swap(a[0], a[7]);
-    std::swap(a[1], a[6]);
-    std::swap(a[2], a[5]);
-    std::swap(a[3], a[4]);
+    std::swap(apcValue[0], apcValue[7]);
+    std::swap(apcValue[1], apcValue[6]);
+    std::swap(apcValue[2], apcValue[5]);
+    std::swap(apcValue[3], apcValue[4]);
 }

@@ -884,10 +884,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_hkbCharacter_BGSFootIkRaycastInterfaceDB(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3244,10 +3244,10 @@ struct Owner
     Element* elements;
 };
 
-void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* ploc = &owner->elements[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Element* ploc = &owner->elements[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         ploc->unk00(0);
         ++ploc;
@@ -3853,9 +3853,9 @@ void BSTHashMapBase_RemoveAt_hkbCharacter(HashMap* map, void** aKey, void* value
 namespace ns_BSTScatterTableKernel_RemoveAt_hkbCharacter {
 void BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_hkbCharacter(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
+void BSTScatterTableKernel_RemoveAt_hkbCharacter(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* functor = value;
+    void* functor = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_hkbCharacter

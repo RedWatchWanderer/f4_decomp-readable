@@ -183,14 +183,14 @@ struct Local8
 
 unsigned char BSTBTreePolicy_Search_Setting(unsigned __int64, unsigned __int64, void*);
 
-unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 arID, unsigned __int64 arpGS)
 {
 	Local8 kLocal8;
 	unsigned __int64 u1282 = apThis->u128;
-	kLocal8.u0 = auiArg2;
+	kLocal8.u0 = arpGS;
 	if (u1282)
 	{
-	unsigned char setting = BSTBTreePolicy_Search_Setting(u1282, auiArg1, &kLocal8);
+	unsigned char setting = BSTBTreePolicy_Search_Setting(u1282, arID, &kLocal8);
 	return (unsigned char)setting;
 	}
 	return 0;

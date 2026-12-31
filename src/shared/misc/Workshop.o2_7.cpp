@@ -78,10 +78,10 @@ extern bool Workshop_AllowReentryOnExit;
 
 void Workshop_StartWorkshop(void*);
 
-void Workshop_ToggleWorkshopMode(void*, void* object)
+void Workshop_ToggleWorkshopMode(void*, void* apWorkshopRefr)
 {
     if (Workshop_bEnabled == 0) {
-        Workshop_StartWorkshop(object);
+        Workshop_StartWorkshop(apWorkshopRefr);
         return;
     }
     Workshop_ExitSignaled = true;

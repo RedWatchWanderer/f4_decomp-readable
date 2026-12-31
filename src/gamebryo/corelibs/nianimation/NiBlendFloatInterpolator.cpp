@@ -20,10 +20,10 @@ struct SlotHolder {
 };
 
 // Copies the slot from the source object into the destination object.
-int NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* destination) {
-    NiBlendInterpolator_CopyMembers(source, destination);
+int NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* pkDest) {
+    NiBlendInterpolator_CopyMembers(source, pkDest);
     int value = source->slot;
-    destination->slot = value;
+    pkDest->slot = value;
     return value;
 }
 
@@ -194,16 +194,16 @@ bool NiBlendFloatInterpolator_BlendValues(NiBlendFloatInterpolatorUpdateView* in
 
 // src: modding community (NiInterpolator::Update, slot 44, overridden by NiBlendFloatInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, float& value)
+bool Update(NiBlendFloatInterpolatorUpdateView* interpolator, float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
     bool bReturnValue = false;
     if (interpolator->interpCount == 1) {
-        bReturnValue = NiBlendFloatInterpolator_StoreSingleValue(interpolator, time, target, value);
+        bReturnValue = NiBlendFloatInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, fValue);
     } else if (interpolator->interpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        bReturnValue = NiBlendFloatInterpolator_BlendValues(interpolator, time, target, value);
+        bReturnValue = NiBlendFloatInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, fValue);
     }
-    interpolator->lastTime = time;
+    interpolator->lastTime = fTime;
     return bReturnValue;
 }
 

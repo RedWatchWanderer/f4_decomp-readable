@@ -251,14 +251,14 @@ void PipboyInventoryMenu_EnableItem3D()
 // @f4 0x140b8e9b0  game/interface/menus/PipboyInventoryMenu.cpp:611
 extern uint32_t TabFiltersC[7];
 
-int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t key)
+int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t aiFilterVal)
 {
     int returnVal = -1;
     uint32_t tabIdx = 0;
     do
     {
         if (tabIdx >= 7) break;
-        if (TabFiltersC[tabIdx] == key) returnVal = tabIdx;
+        if (TabFiltersC[tabIdx] == aiFilterVal) returnVal = tabIdx;
         ++tabIdx;
     } while (returnVal == -1);
     return returnVal;

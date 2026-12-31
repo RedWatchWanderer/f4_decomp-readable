@@ -699,10 +699,10 @@ void NamedEntryArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_dtor() {
 // @f4 0x141cf95f0  bsmain/BSBoneLODExtraData.h:49
 void BSFixedString_operator_assign(void* apThis, void* apOther);
 
-char* BSBoneLODTuple_operator_assign(char* apThis, char* apOther)
+char* BSBoneLODTuple_operator_assign(char* apThis, char* arBoneLOD)
 {
-	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(apOther);
-	BSFixedString_operator_assign(apThis + 8, apOther + 8);
+	*reinterpret_cast<int*>(apThis) = *reinterpret_cast<int*>(arBoneLOD);
+	BSFixedString_operator_assign(apThis + 8, arBoneLOD + 8);
 	return apThis;
 }
 

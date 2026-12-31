@@ -364,11 +364,11 @@ void* BSFixedString_QString(void* name);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, void* text, uint32_t mode, uint32_t seed);
 
 // The hash of the name (BSCRC32_GenerateCRC_char_ForceCaseMode, mode 2) masked to the table size.
-uint32_t BSScript_Internal_HashToSlot(void* name, uint32_t mask)
+uint32_t BSScript_Internal_HashToSlot(void* arKey, uint32_t auiMask)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, BSFixedString_QString(name), BSCRC32::FORCE_CASE_UPPER, 0);
-    return hash & mask;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, BSFixedString_QString(arKey), BSCRC32::FORCE_CASE_UPPER, 0);
+    return hash & auiMask;
 }
 
 // @f4 0x142b492e0  bsscript/bsscriptconstants.h:46

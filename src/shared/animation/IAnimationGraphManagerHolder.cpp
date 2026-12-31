@@ -544,9 +544,9 @@ void IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(void)
 void IAnimationGraphManagerHolder_SetGraphVariableHelper_bool(void* first, void* second, const uint8_t* value);  // takes the value by address
 
 // src: reasoned name (one instance of a template). Passes the value to 0x14081fbe0 by address.
-void IAnimationGraphManagerHolder_SetGraphVariable_bool(void* first, void* second, uint8_t value)
+void IAnimationGraphManagerHolder_SetGraphVariable_bool(void* first, void* arVariable, uint8_t abValue)
 {
-    IAnimationGraphManagerHolder_SetGraphVariableHelper_bool(first, second, &value);
+    IAnimationGraphManagerHolder_SetGraphVariableHelper_bool(first, arVariable, &abValue);
 }
 
 // @f4 0x14081d3f0  shared/animation/IAnimationGraphManagerHolder.cpp:284

@@ -17,7 +17,7 @@
 // @f4 0x141c393a0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:240
 // src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
 struct Clone;struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned field44;unsigned field48;unsigned field4c;unsigned field50;unsigned field54;unsigned field58;void NiBSplineInterpolator_CopyMembers(Object*,Clone&);void NiBSplineTransformInterpolator_CopyMembers(Object*,Clone&);};
-void Object::NiBSplineTransformInterpolator_CopyMembers(Object* destination,Clone& clone){NiBSplineInterpolator_CopyMembers(destination,clone);destination->field30=field30;destination->field34=field34;destination->field38=field38;destination->field3c=field3c;destination->field40=field40;destination->field44=field44;destination->field48=field48;destination->field4c=field4c;destination->field50=field50;destination->field54=field54;destination->field58=field58;}
+void Object::NiBSplineTransformInterpolator_CopyMembers(Object* pkDest,Clone& kCloning){NiBSplineInterpolator_CopyMembers(pkDest,kCloning);pkDest->field30=field30;pkDest->field34=field34;pkDest->field38=field38;pkDest->field3c=field3c;pkDest->field40=field40;pkDest->field44=field44;pkDest->field48=field48;pkDest->field4c=field4c;pkDest->field50=field50;pkDest->field54=field54;pkDest->field58=field58;}
 
 // @f4 0x141c39410  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:257
 extern "C" void NiBSplineInterpolator_LoadBinary(void* self);
@@ -50,22 +50,22 @@ struct Target {
     uint32_t unk58;
 };
 
-extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* reader)
+extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* kStream)
 {
     NiBSplineInterpolator_LoadBinary(self);
-    NiQuatTransform_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x30, reader);
+    NiQuatTransform_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x30, kStream);
 
-    Stream* stream = reader->stream;
+    Stream* stream = kStream->stream;
     VTable* vtbl = reinterpret_cast<VTable*>(stream->vtable);
     void* result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x50, 4);
     stream->unk08 += reinterpret_cast<uint64_t>(result);
 
-    stream = reader->stream;
+    stream = kStream->stream;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x54, 4);
     stream->unk08 += reinterpret_cast<uint64_t>(result);
 
-    stream = reader->stream;
+    stream = kStream->stream;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x58, 4);
     stream->unk08 += reinterpret_cast<uint64_t>(result);
@@ -140,13 +140,13 @@ void NiQuatTransform_SaveBinary(void* transform, SplineStream& stream);         
 // src: RTTI (slot 30 of NiBSplineTransformInterpolator's vtable) and Gamebryo
 // (NiBSplineTransformInterpolator::SaveBinary): the base interpolator, the transform, then the three control-point
 // handles.
-void SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineStream& stream)
+void SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineStream& kStream)
 {
-    NiBSplineInterpolator_SaveBinary(interpolator, stream);
-    NiQuatTransform_SaveBinary(interpolator->transform, stream);
-    SplineSaveBinary(stream, interpolator->translationHandle);
-    SplineSaveBinary(stream, interpolator->rotationHandle);
-    SplineSaveBinary(stream, interpolator->scaleHandle);
+    NiBSplineInterpolator_SaveBinary(interpolator, kStream);
+    NiQuatTransform_SaveBinary(interpolator->transform, kStream);
+    SplineSaveBinary(kStream, interpolator->translationHandle);
+    SplineSaveBinary(kStream, interpolator->rotationHandle);
+    SplineSaveBinary(kStream, interpolator->scaleHandle);
 }
 
 // @f4 0x141c39580  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:293
@@ -496,9 +496,9 @@ unsigned int NiBSplineTransformInterpolator_GetChannelCount(const NiBSplineCompT
 // Private stand-ins until include/ has the types.
 
 
-uint32_t NiBSplineTransformInterpolator::GetDimension(uint16_t channel) const
+uint32_t NiBSplineTransformInterpolator::GetDimension(uint16_t usChannel) const
 {
-    switch (channel)
+    switch (usChannel)
     {
     case 0:
         return 3;
@@ -518,9 +518,9 @@ uint32_t NiBSplineTransformInterpolator::GetDimension(uint16_t channel) const
 
 
 
-uint32_t NiBSplineTransformInterpolator::GetDegree(uint16_t channel) const
+uint32_t NiBSplineTransformInterpolator::GetDegree(uint16_t usChannel) const
 {
-    switch (channel)
+    switch (usChannel)
     {
     case 0:   // translation
         return 3;

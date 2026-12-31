@@ -119,10 +119,10 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush<11>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 11>(node, query, nmp);
+		updateNmp<15 ^ 11>(node, aabb, nmp);
 		if (11 & 1) { *stack++ = node->getChildData<0>(); }
 		if (11 & 2) { *stack++ = node->getChildData<1>(); }
 		if (11 & 4) { *stack++ = node->getChildData<2>(); }

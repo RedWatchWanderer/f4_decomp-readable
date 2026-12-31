@@ -433,9 +433,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<int>(NiStream& stream, int* values, uint32_t count)
+void NiStreamLoadBinary<int>(NiStream& kStream, int* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_int_uint
 
@@ -489,9 +489,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<int>(NiStream& stream, int* values, uint32_t count)
+void NiStreamSaveBinary<int>(NiStream& arStream, int* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_int_uint
 

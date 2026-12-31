@@ -2633,12 +2633,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_ParentSpaceNode {
 extern void BSTBTreePolicy_ClearNode_ParentSpaceNode(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaHeapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_ParentSpaceNode(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_ParentSpaceNode(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_ParentSpaceNode(self, base + 0x8, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_ParentSpaceNode(self, base + 0x8, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x10); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x540);
@@ -2744,10 +2744,10 @@ TeleportNode* TeleportNodeHelper::Create()
 // @f4 0x14077f610  bscore/bstbtree.h:1122
 void BSTObjectArenaHeapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_ParentSpaceNode(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_ParentSpaceNode(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaHeapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 4)) -= 0x54;
@@ -2755,9 +2755,9 @@ void BSTBTreePolicy_DeleteNode_ParentSpaceNode(void* apArg1, void* apArg2, uint8
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x10));
-        *((int32_t*)((uintptr_t)apArg2 + 0x7e8)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x540)) = value;
-        *((void**)((uintptr_t)obj + 0x10)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x7e8)) = 0;
+        *((void**)((uintptr_t)apNode + 0x540)) = value;
+        *((void**)((uintptr_t)obj + 0x10)) = apNode;
     }
 }
 

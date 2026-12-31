@@ -133,13 +133,13 @@ struct Out
 };
 
 // src: reasoned name
-void AIProcess_ProcessGuardInit(void* self, void* apActor, Out* out)
+void AIProcess_ProcessGuardInit(void* self, void* apActor, Out* apData)
 {
     AIProcess_ProcessGuardStartTravelToLocation(self, apActor);
     struct Zero { uint64_t m_v; };
     Zero zero = Zero();
-    out->m_uField10 = zero.m_v;
-    out->m_fField14 = fWarningTimer_uValue_str - real_3dcccccd;
+    apData->m_uField10 = zero.m_v;
+    apData->m_fField14 = fWarningTimer_uValue_str - real_3dcccccd;
 }
 
 // @f4 0x140e5d4b0  game/ai/AIProcess_High.cpp:14707
@@ -7210,9 +7210,9 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSKeyword_AITimeStamp_AI
 // @f4 0x140e681c0  bscore/bstarrayalg.h:305
 int Find_AnimationStateAdjustment(void* self, void* arg0, int arg1, void* arg2);
 
-bool IsInArray_AnimationSpeedInformationTypes_AnimationStateAdjustment_ArrayEqualFunctor(void* self, void* arValue, void* arFunctor)
+bool IsInArray_AnimationSpeedInformationTypes_AnimationStateAdjustment_ArrayEqualFunctor(void* arArray, void* arValue, void* arFunctor)
 {
-    return Find_AnimationStateAdjustment(self, arValue, 0, arFunctor) != -1;
+    return Find_AnimationStateAdjustment(arArray, arValue, 0, arFunctor) != -1;
 }
 
 // @f4 0x140e68280  bscore/BSTScatterTable.h:962
@@ -7263,11 +7263,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSListForm; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSListForm(Reader* reader, BGSListForm** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSListForm(Reader* reader, BGSListForm** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSListForm
@@ -8171,14 +8171,14 @@ struct IntAndByte
 	int m_value;          // 00
 	unsigned char m_tag;  // 04
 
-	IntAndByte* RandomDialogueStoryEventProcessor_VisitHighProcesses_ctor(int a_value, unsigned char a_tag);
+	IntAndByte* RandomDialogueStoryEventProcessor_VisitHighProcesses_ctor(int auiRandomEventID, unsigned char abStartedQuest);
 };
 
 // Sets both and returns the object.
-IntAndByte* IntAndByte::RandomDialogueStoryEventProcessor_VisitHighProcesses_ctor(int a_value, unsigned char a_tag)
+IntAndByte* IntAndByte::RandomDialogueStoryEventProcessor_VisitHighProcesses_ctor(int auiRandomEventID, unsigned char abStartedQuest)
 {
-	m_value = a_value;
-	m_tag = a_tag;
+	m_value = auiRandomEventID;
+	m_tag = abStartedQuest;
 	return this;
 }
 
@@ -9680,9 +9680,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_ObjectstoAcquire_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_ObjectstoAcquire_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -9695,7 +9695,7 @@ void ListNode::BSSimpleList_ObjectstoAcquire_AddTail(void* const& value, ListNod
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9703,10 +9703,10 @@ void ListNode::BSSimpleList_ObjectstoAcquire_AddTail(void* const& value, ListNod
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_ObjectstoAcquire_AddTail
 
@@ -10300,10 +10300,10 @@ struct Owner_140e6c4b0 {
     Item_140e6c4b0* items;
 };
 
-void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems(Owner_140e6c4b0* owner, uint32_t index, uint32_t count)
+void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems(Owner_140e6c4b0* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item_140e6c4b0* ploc = owner->items + index;
-    for (uint32_t i = 0; i < count; ++i)
+    Item_140e6c4b0* ploc = owner->items + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         ploc->unk00(0);
         ++ploc;
@@ -10931,16 +10931,16 @@ void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_AITimeStamp()
 
 // @f4 0x140e6ce00  bscore/BSTObjectArena.h:66
 // src: reasoned - address of subobject at 0x100
-void* BSTObjectArena_PageEnd_AnimationSpeedInformationTypes(void* self)
+void* BSTObjectArena_PageEnd_AnimationSpeedInformationTypes(void* apPage)
 {
-    return (char*)self + 0x100;
+    return (char*)apPage + 0x100;
 }
 
 // @f4 0x140e6ce10  bscore/BSTObjectArena.h:68
 // src: reasoned - address of subobject at 0x100
-void* BSTObjectArena_PageEndT_AnimationSpeedInformationTypes(void* self)
+void* BSTObjectArena_PageEndT_AnimationSpeedInformationTypes(void* apPage)
 {
-    return (char*)self + 0x100;
+    return (char*)apPage + 0x100;
 }
 
 // @f4 0x140e6d270  game/ai/AIProcess_High.cpp:1505

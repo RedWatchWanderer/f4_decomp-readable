@@ -388,9 +388,9 @@ extern void* pPlayer_2;
 
 void PlayerCharacter_AddNote(void*);
 
-bool BGSNote_Activate(void*, void*, void* value3)
+bool BGSNote_Activate(void*, void*, void* apActionRef)
 {
-    if (value3 == pPlayer_2) {
+    if (apActionRef == pPlayer_2) {
         PlayerCharacter_AddNote(pPlayer_2);
         return true;
     }
@@ -483,10 +483,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSNote_lambda_dd51502d_operator_call(void* self, Closable21e* target)
+int BGSNote_lambda_dd51502d_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -504,10 +504,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSNote_lambda_dd51502d_helper_func_cdecl(Closable221* self)
+int BGSNote_lambda_dd51502d_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

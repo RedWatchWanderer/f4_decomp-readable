@@ -127,56 +127,56 @@ public:
 };
 
 // src: RTTI and modding community, TESObjectWEAP::InstanceData fields
-bool TESObjectWEAP::InstanceData::operator==(const InstanceData& rhs) const {
-    return attackSound == rhs.attackSound &&
-           attackSound2D == rhs.attackSound2D &&
-           attackLoop == rhs.attackLoop &&
-           attackFailSound == rhs.attackFailSound &&
-           idleSound == rhs.idleSound &&
-           equipSound == rhs.equipSound &&
-           unEquipSound == rhs.unEquipSound &&
-           fastEquipSound == rhs.fastEquipSound &&
-           blockBashData == rhs.blockBashData &&
-           impactDataSet == rhs.impactDataSet &&
-           npcAddAmmoList == rhs.npcAddAmmoList &&
-           ammo == rhs.ammo &&
-           equipSlot == rhs.equipSlot &&
-           effect == rhs.effect &&
-           keywords == rhs.keywords &&
-           aimModel == rhs.aimModel &&
-           zoomData == rhs.zoomData &&
-           attackSeconds == rhs.attackSeconds &&
-           reloadSpeed == rhs.reloadSpeed &&
-           speed == rhs.speed &&
-           reach == rhs.reach &&
-           minRange == rhs.minRange &&
-           maxRange == rhs.maxRange &&
-           attackDelaySec == rhs.attackDelaySec &&
-           damageToWeaponMult == rhs.damageToWeaponMult &&
-           outOfRangeDamageMult == rhs.outOfRangeDamageMult &&
-           secondaryDamage == rhs.secondaryDamage &&
-           criticalChargeBonus == rhs.criticalChargeBonus &&
-           weight == rhs.weight &&
-           soundLevelMult == rhs.soundLevelMult &&
-           accuracyBonus == rhs.accuracyBonus &&
-           attackActionPointCost == rhs.attackActionPointCost &&
-           fullPowerSeconds == rhs.fullPowerSeconds &&
-           minPowerPerShot == rhs.minPowerPerShot &&
-           value == rhs.value &&
-           flags == rhs.flags &&
-           soundLevel == rhs.soundLevel &&
-           hitBehavior == rhs.hitBehavior &&
-           skill == rhs.skill &&
-           resistance == rhs.resistance &&
-           ammoCapacity == rhs.ammoCapacity &&
-           criticalDamageMult == rhs.criticalDamageMult &&
-           attackDamage == rhs.attackDamage &&
-           rank == rhs.rank &&
-           type == rhs.type &&
-           staggerValue == rhs.staggerValue &&
-           colorRemappingIndex == rhs.colorRemappingIndex &&
-           ((!rangedData && !rhs.rangedData) ||
-            (rangedData && rhs.rangedData && rangedData->TESObjectWEAP_RangedData_operator_eq(*rhs.rangedData)));
+bool TESObjectWEAP::InstanceData::operator==(const InstanceData& arCompare) const {
+    return attackSound == arCompare.attackSound &&
+           attackSound2D == arCompare.attackSound2D &&
+           attackLoop == arCompare.attackLoop &&
+           attackFailSound == arCompare.attackFailSound &&
+           idleSound == arCompare.idleSound &&
+           equipSound == arCompare.equipSound &&
+           unEquipSound == arCompare.unEquipSound &&
+           fastEquipSound == arCompare.fastEquipSound &&
+           blockBashData == arCompare.blockBashData &&
+           impactDataSet == arCompare.impactDataSet &&
+           npcAddAmmoList == arCompare.npcAddAmmoList &&
+           ammo == arCompare.ammo &&
+           equipSlot == arCompare.equipSlot &&
+           effect == arCompare.effect &&
+           keywords == arCompare.keywords &&
+           aimModel == arCompare.aimModel &&
+           zoomData == arCompare.zoomData &&
+           attackSeconds == arCompare.attackSeconds &&
+           reloadSpeed == arCompare.reloadSpeed &&
+           speed == arCompare.speed &&
+           reach == arCompare.reach &&
+           minRange == arCompare.minRange &&
+           maxRange == arCompare.maxRange &&
+           attackDelaySec == arCompare.attackDelaySec &&
+           damageToWeaponMult == arCompare.damageToWeaponMult &&
+           outOfRangeDamageMult == arCompare.outOfRangeDamageMult &&
+           secondaryDamage == arCompare.secondaryDamage &&
+           criticalChargeBonus == arCompare.criticalChargeBonus &&
+           weight == arCompare.weight &&
+           soundLevelMult == arCompare.soundLevelMult &&
+           accuracyBonus == arCompare.accuracyBonus &&
+           attackActionPointCost == arCompare.attackActionPointCost &&
+           fullPowerSeconds == arCompare.fullPowerSeconds &&
+           minPowerPerShot == arCompare.minPowerPerShot &&
+           value == arCompare.value &&
+           flags == arCompare.flags &&
+           soundLevel == arCompare.soundLevel &&
+           hitBehavior == arCompare.hitBehavior &&
+           skill == arCompare.skill &&
+           resistance == arCompare.resistance &&
+           ammoCapacity == arCompare.ammoCapacity &&
+           criticalDamageMult == arCompare.criticalDamageMult &&
+           attackDamage == arCompare.attackDamage &&
+           rank == arCompare.rank &&
+           type == arCompare.type &&
+           staggerValue == arCompare.staggerValue &&
+           colorRemappingIndex == arCompare.colorRemappingIndex &&
+           ((!rangedData && !arCompare.rangedData) ||
+            (rangedData && arCompare.rangedData && rangedData->TESObjectWEAP_RangedData_operator_eq(*arCompare.rangedData)));
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_operator_eq
 

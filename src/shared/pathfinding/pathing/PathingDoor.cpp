@@ -202,15 +202,15 @@ public:
 // Reasoned: hands this object's data (at 0x10) to a visitor.
 struct PathingDoor_FixupNumericID_Owner
 {
-    void PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* visitor);
+    void PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* arVisitor);
 
     uint8_t unk00[0x10];
     uint8_t data[8]; // 0x10
 };
 
-void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* visitor)
+void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* arVisitor)
 {
-    visitor->Visit(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
+    arVisitor->Visit(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
 }
 
 // @f4 0x140778020  shared/pathfinding/pathing/PathingDoor.cpp:228
@@ -1648,9 +1648,9 @@ void BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy(void*, BSPathingDoor* a
 #pragma pop_macro("BSPathingDoor_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407796a0  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BSPathingDoor(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BSPathingDoor(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x1407796b0  bscore/BSTScatterTable.h:236

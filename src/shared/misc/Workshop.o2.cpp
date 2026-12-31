@@ -518,10 +518,10 @@ PairB220* BSTObjectArena_Iterator_ctor_TESObjectREFR_Page(PairB220* self, void* 
 
 // @f4 0x140236070  bscore/BSTObjectArena.h:474
 
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_TESObjectREFR_32(TargetStruct* self, TargetStruct* source)
+extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_TESObjectREFR_32(TargetStruct* self, TargetStruct* aRhs)
 {
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
+    self->unk00 = aRhs->unk00;
+    self->unk08 = aRhs->unk08;
 
     return self;
 }
@@ -11401,15 +11401,15 @@ struct PageTree
     TreePage* root;
     TreePage* freePages;
 
-    void BSTHashMapBase_Clear_uint(bool releaseStorage);
+    void BSTHashMapBase_Clear_uint(bool abFreeMemory);
 };
 
-void PageTree::BSTHashMapBase_Clear_uint(bool releaseStorage)
+void PageTree::BSTHashMapBase_Clear_uint(bool abFreeMemory)
 {
     ClearPageVisitor visitor;
-    BSTBTreePolicy_ClearNode_uint_BSTScrapSet(this, &root, &visitor, releaseStorage);
+    BSTBTreePolicy_ClearNode_uint_BSTScrapSet(this, &root, &visitor, abFreeMemory);
 
-    if (releaseStorage)
+    if (abFreeMemory)
     {
         TreePage* page = freePages;
         while (page)
@@ -11729,12 +11729,12 @@ namespace ns_BSTScrapSet_unsigned_int_Clear {
 extern void BSTBTreePolicy_ClearNode_uint_BSTScrapSet(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTScrapSet_unsigned_int_Clear(void* self, bool freeNodes)
+void BSTScrapSet_unsigned_int_Clear(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_uint_BSTScrapSet(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_uint_BSTScrapSet(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x20);

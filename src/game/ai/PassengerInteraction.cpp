@@ -3325,18 +3325,18 @@ Result1* BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create()
 // @f4 0x1409c81e0  bssystem/bstcreatefactory.h:111
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
-    void BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy(DeletableObject* object) const;
+    void BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy(DeletableObject* apCreatedObject) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy(DeletableObject* apCreatedObject) const
 {
-    delete object;
+    delete apCreatedObject;
 }
 
 // @f4 0x1409c8200  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_RefrInteraction(void* rcx)
+void BSTScatterTableKernel_DestructEntry_RefrInteraction(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x1409c8210  bscore/BSTScatterTable.h:236

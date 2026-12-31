@@ -300,9 +300,9 @@ struct Self {
 };
 
 // src: reasoned - float accessor at offset 0x40
-void NiPSysEmitter_SetDeclinationVar(Self* self, float value)
+void NiPSysEmitter_SetDeclinationVar(Self* self, float fDeclinationVar)
 {
-    self->value = value;
+    self->value = fDeclinationVar;
 }
 
 // @f4 0x142af3320  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:20

@@ -311,15 +311,15 @@ void GameScript_MoveToNearestNavmeshLocFunctor_SaveImpl(void)
 void* TESForm_SetInGameFormFlags(void* object, unsigned int kind, bool flag);
 
 // src: reasoned; forwards to TESForm_SetInGameFormFlags with kind 0x10. Name unknown.
-void* TESObjectREFR_SetNoFavorAllowed(void* object, bool flag)
+void* TESObjectREFR_SetNoFavorAllowed(void* object, bool abVal)
 {
-    return TESForm_SetInGameFormFlags(object, 0x10, flag);
+    return TESForm_SetInGameFormFlags(object, 0x10, abVal);
 }
 
 // @f4 0x141444df0  game/script/bindings/BGSTESObjectREFRBindings.cpp:2400
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt1CMask4(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAt1CMask4(uint8_t* fields, bool aValue) {
+    if (aValue) {
         fields[28] |= 0x4;
     } else {
         fields[28] &= ~0x4;
@@ -2340,9 +2340,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_2836ae45(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_2836ae45(ScrapAllocator*, size_t aiCount)
 {
-    const size_t uiallocSizeC = count * 32;
+    const size_t uiallocSizeC = aiCount * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -2564,13 +2564,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_ad0c2d3e(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_ad0c2d3e(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 
 // @f4 0x141446510  bscore/bstscrapstlallocator.h:114

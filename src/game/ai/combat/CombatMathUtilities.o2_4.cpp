@@ -10189,10 +10189,10 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Spher
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule(CapsuleShape* arShape1, CapsuleShape* arShape2)
 {
-    float radius = capsuleFirst->radius + capsuleSecond->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
+    float radius = arShape1->radius + arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(arShape1->segment, arShape2->segment) <= radius * radius;
 }
 
 // @f4 0x1409b19d0  game/ai/combat/CombatMathUtilities.cpp:2080
@@ -10394,10 +10394,10 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_P
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
-bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Sphere(CapsuleShape* arShape1, SphereShape* arShape2)
 {
-    float radius = capsule->radius + sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+    float radius = arShape1->radius + arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape1->segment, arShape2->center) <= radius * radius;
 }
 
 // @f4 0x1409b1b60  game/ai/combat/CombatMathUtilities.cpp:2080
@@ -10957,9 +10957,9 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 
 void CombatMathUtilities_CheckIntersection_Box_Point(void*, void*);
 
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Box(void* apArg1, void* apArg2)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Box(void* arShape1, void* arShape2)
 {
-    CombatMathUtilities_CheckIntersection_Box_Point(apArg2, apArg1);
+    CombatMathUtilities_CheckIntersection_Box_Point(arShape2, arShape1);
 }
 
 // @f4 0x1409b1fb0  game/ai/combat/CombatMathUtilities.cpp:2080
@@ -11346,10 +11346,10 @@ bool CombatMathUtilities_CheckIntersection_Point_Capsule(PointShape* arPoint, Ca
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersection_Sphere_AABB(SphereShape* sphere, const void* shape)
+bool CombatMathUtilities_CheckIntersection_Sphere_AABB(SphereShape* arSphere, const void* arAABB)
 {
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+    float radius = arSphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->center) <= radius * radius;
 }
 
 // @f4 0x1409b24b0  game/ai/combat/CombatMathUtilities.h:421

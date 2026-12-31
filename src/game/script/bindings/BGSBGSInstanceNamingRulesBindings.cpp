@@ -580,9 +580,9 @@ struct Self {
 };
 
 // src: reasoned — true when the pointer field is non-null
-bool BSScript_SelfTraits_BGSInstanceNamingRules_IsValid(Self* self)
+bool BSScript_SelfTraits_BGSInstanceNamingRules_IsValid(Self* arSelf)
 {
-    return self->value != 0;
+    return arSelf->value != 0;
 }
 
 // @f4 0x1412c80b0  bsscript/bsscriptnativefunctionimpl.inl:149

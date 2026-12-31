@@ -1574,10 +1574,10 @@ const char* BSScript_StackStateToString(int iState)
 
 // @f4 0x142707100  bsscript/BSScriptStack.cpp:106
 // Returns the display name of a freeze state.
-const char* BSScript_StackFreezeStateToString(int state)
+const char* BSScript_StackFreezeStateToString(int aeState)
 {
 	const char* result = "<invalid freeze state>";
-	switch (state) {
+	switch (aeState) {
 	case 0: result = "Unfrozen"; break;
 	case 1: result = "Freezing"; break;
 	case 2: result = "Frozen"; break;
@@ -1591,10 +1591,10 @@ extern unsigned __int64 sInvalidC;
 extern unsigned __int64 sPropInitC;
 extern unsigned __int64 sNormalC;
 
-unsigned __int64 BSScript_StackTypeToString(unsigned int auiArg0)
+unsigned __int64 BSScript_StackTypeToString(unsigned int aeType)
 {
 	unsigned __int64 uResult = sInvalidC;
-	switch (auiArg0)
+	switch (aeType)
 	{
 	case 0:
 		uResult = sNormalC;
@@ -1614,8 +1614,8 @@ extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
 
-bool BSScriptStack_lambda_95c1f664_operator_call(void* self, void* param) {
-    uint64_t result = BSScript_Object_GetHandle(param);
+bool BSScriptStack_lambda_95c1f664_operator_call(void* self, void* aObjToTest) {
+    uint64_t result = BSScript_Object_GetHandle(aObjToTest);
     return result == *(uint64_t*)self;
 }
 
@@ -3812,13 +3812,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_07eb95b2(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_07eb95b2(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 
 // @f4 0x14270a050  bscore/bstscrapstlallocator.h:114

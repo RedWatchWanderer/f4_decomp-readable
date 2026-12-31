@@ -358,18 +358,18 @@ struct Object
     virtual void unk05();
     virtual void Update(); // slot 6
 
-    void HUDComponentBase_SetDisplayWarningColor(bool value);
+    void HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor);
 
     uint8_t unk08[0xEA];
     bool    flag; // 0xF2
 };
 
 // Sets the flag and updates the object when it changes.
-void Object::HUDComponentBase_SetDisplayWarningColor(bool value)
+void Object::HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor)
 {
-    if (flag != value)
+    if (flag != aDisplayWarningColor)
     {
-        flag = value;
+        flag = aDisplayWarningColor;
         Update();
     }
 }

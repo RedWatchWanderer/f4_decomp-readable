@@ -1256,12 +1256,12 @@ struct Obj {
     uint32_t unk34;
 };
 
-extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* arg)
+extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* apGeom)
 {
     int eresult = 0;
     if (self->unk34 != 6) {
-        VTable* vtbl = *reinterpret_cast<VTable**>(arg);
-        void* ptri = vtbl->func50(arg);
+        VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
+        void* ptri = vtbl->func50(apGeom);
         if (ptri != nullptr) {
             BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(self, ptri);
         }

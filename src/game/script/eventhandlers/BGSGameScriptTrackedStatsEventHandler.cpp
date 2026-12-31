@@ -903,16 +903,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_Internal_StatsEventList_SaveEmpty(BSStorage& object)
+bool GameScript_Internal_StatsEventList_SaveEmpty(BSStorage& arStorage)
 {
     int value = 0;
-    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
-        return object.Write(4, &value) == 0;
+    if (arStorage.UseStreamBuffer == 0 || arStorage.upStreamBuffer == 0)
+        return arStorage.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(&object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&arStorage, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object.upStreamBuffer;
+        StreamBuffer* buffer = arStorage.upStreamBuffer;
         *buffer->pHead = value;
         ++buffer->pHead;
     }
@@ -2712,13 +2712,13 @@ struct Record {
 };
 
 // src: reasoned; copies the object (with a reference, BSScript_Object_IncRef) and the value into the record. Name unknown.
-Record* BSTTuple_ctor_BSScript(Record* record, void* const* object, const unsigned int* value)
+Record* BSTTuple_ctor_BSScript(Record* record, void* const* arFirst, const unsigned int* arSecond)
 {
-    record->object = *object;
-    if (*object) {
-        BSScript_Object_IncRef(*object);
+    record->object = *arFirst;
+    if (*arFirst) {
+        BSScript_Object_IncRef(*arFirst);
     }
-    record->value = *value;
+    record->value = *arSecond;
     return record;
 }
 
@@ -3870,19 +3870,19 @@ struct BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPoi
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* entries)
+BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -3892,8 +3892,8 @@ BSFixedStringBSTSmartPointerGameScript_Internal_StatsEventListBSTSmartPointerInt
 
 // @f4 0x1414795e0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
+void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 
 // @f4 0x141479610  bscore/BSTScatterTable.h:148

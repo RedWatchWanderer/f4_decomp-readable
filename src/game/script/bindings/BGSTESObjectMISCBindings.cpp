@@ -126,10 +126,10 @@ void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* fram
 void* BSScript_TypeTraits_BGSComponent_ExtractFromVariable(void* variable, void* out);
 
 // src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
-void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint, void* out)
+void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
-    if (index < frame->size) {
-        return BSScript_TypeTraits_BGSComponent_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame->parent, frame, index, pageHint), out);
+    if (auiIndex < akFrame->size) {
+        return BSScript_TypeTraits_BGSComponent_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);
     }
     return nullptr;
 }

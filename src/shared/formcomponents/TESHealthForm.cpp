@@ -45,14 +45,14 @@ class TESHealthForm : public BaseFormComponent
 public:
     void InitializeDataComponent();
     void ClearDataComponent();
-    void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
+    void CopyComponent(BaseFormComponent* apCopyFC);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
 
     uint32_t health;   // 08
 };
 
-void TESHealthForm::CopyComponent(BaseFormComponent* copy)
+void TESHealthForm::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    TESHealthForm* pCopy = dynamic_cast<TESHealthForm*>(copy);
+    TESHealthForm* pCopy = dynamic_cast<TESHealthForm*>(apCopyFC);
     if (pCopy)
         health = pCopy->health;
 }

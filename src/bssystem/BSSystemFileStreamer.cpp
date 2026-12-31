@@ -2049,10 +2049,10 @@ uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* 
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
 // src: REASONED retains the source name and initializes the accompanying fields.
-uint8_t* InitializeRetainedNameAndMetadataAt8WithOwner(uint8_t* fields, const void* owner, const uintptr_t* name, const uint32_t* metadata) {
-    BSFixedString_ctor_2(fields, name);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *metadata;
-    *reinterpret_cast<const void**>(fields + 16) = owner;
+uint8_t* InitializeRetainedNameAndMetadataAt8WithOwner(uint8_t* fields, const void* apNext, const uintptr_t* aKey, const uint32_t* aValue) {
+    BSFixedString_ctor_2(fields, aKey);
+    *reinterpret_cast<uint32_t*>(fields + 8) = *aValue;
+    *reinterpret_cast<const void**>(fields + 16) = apNext;
     return fields;
 }
 
@@ -3360,19 +3360,19 @@ struct BSFixedStringUintEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringUintEntry* GetNewEntry(BSFixedStringUintEntry* entries);
+    BSFixedStringUintEntry* GetNewEntry(BSFixedStringUintEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringUintEntry* entries)
+BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringUintEntry* apTable)
 {
     BSFixedStringUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -3430,15 +3430,15 @@ void* Streamer::GetThreadEventFlag() const
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag
 
 // @f4 0x141b4bb90  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x141b4bbb0  bscore/bscoremath.h:144
@@ -3455,14 +3455,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BSFixedString_uint(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_BSFixedString_uint(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

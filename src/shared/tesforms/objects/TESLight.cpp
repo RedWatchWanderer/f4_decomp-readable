@@ -449,11 +449,11 @@ void TESObjectLIGH_SwitchLight(TESObjectREFR& arLight, bool abOff)
 // @f4 0x140320a00  shared/tesforms/objects/TESLight.cpp:906
 void TESObjectREFR_RemoveLight(void* object, void* argument);
 
-void TESObjectLIGH_HandleOpenStart(void* unused, void* object)
+void TESObjectLIGH_HandleOpenStart(void* unused, void* apItemActivated)
 {
-    if (object != NULL)
+    if (apItemActivated != NULL)
     {
-        TESObjectREFR_RemoveLight(object, NULL);
+        TESObjectREFR_RemoveLight(apItemActivated, NULL);
     }
 }
 
@@ -1245,18 +1245,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1267,10 +1267,10 @@ RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCoun
 // @f4 0x140322da0  bsmain/Setting.h:1052
 void SettingHandlerMap_SettingUpdated(void*, int);
 
-void* SettingT_INISettingCollection_operator_assign_int(void* apArg1, int aArg2)
+void* SettingT_INISettingCollection_operator_assign_int(void* apArg1, int aiValue)
 {
-    ((int*)((uint8_t*)apArg1 + 8))[0] = aArg2;
-    SettingHandlerMap_SettingUpdated(apArg1, aArg2);
+    ((int*)((uint8_t*)apArg1 + 8))[0] = aiValue;
+    SettingHandlerMap_SettingUpdated(apArg1, aiValue);
     return apArg1;
 }
 
@@ -2079,16 +2079,16 @@ struct FlagHolder
     char pad00[0x18];
     uint32_t flags;     // 0x18
 
-    void NiTexture_SetFlag(uint32_t mask, bool set);
+    void NiTexture_SetFlag(uint32_t aiFlag, bool abValue);
 };
 
 // Sets or clears the given flag bits.
-void FlagHolder::NiTexture_SetFlag(uint32_t mask, bool set)
+void FlagHolder::NiTexture_SetFlag(uint32_t aiFlag, bool abValue)
 {
-    if (set)
-        flags |= mask;
+    if (abValue)
+        flags |= aiFlag;
     else
-        flags &= ~mask;
+        flags &= ~aiFlag;
 }
 
 // @f4 0x140323480  gamebryo/corelibs/nimain/NiPointLight.inl:28

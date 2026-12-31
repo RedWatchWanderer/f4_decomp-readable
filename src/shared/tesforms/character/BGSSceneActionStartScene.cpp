@@ -273,25 +273,25 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(ByteBufferWriter_1402c8df0* buffer, vo
 void BGSSaveGameBuffer_ExpandBuffer(ByteBufferWriter_1402c8df0* buffer, uint32_t newSize);
 void BGSSceneAction_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* buffer);
 
-void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* buffer)
+void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, source->unk38, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, source->unk38, 0);
 
-    uint32_t position = buffer->position + 2;
+    uint32_t position = apSaveGameBuffer->position + 2;
     uint16_t word = source->unk40;
-    if (position > buffer->size)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, position);
-    *(uint16_t*)(buffer->data + buffer->position) = word;
-    buffer->position = position;
+    if (position > apSaveGameBuffer->size)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, position);
+    *(uint16_t*)(apSaveGameBuffer->data + apSaveGameBuffer->position) = word;
+    apSaveGameBuffer->position = position;
 
     uint8_t byte = source->unk42;
     ++position;
-    if (position > buffer->size)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, position);
-    buffer->data[buffer->position] = byte;
-    buffer->position = position;
+    if (position > apSaveGameBuffer->size)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, position);
+    apSaveGameBuffer->data[apSaveGameBuffer->position] = byte;
+    apSaveGameBuffer->position = position;
 
-    BGSSceneAction_SaveGame(source, buffer);
+    BGSSceneAction_SaveGame(source, apSaveGameBuffer);
 }
 
 // @f4 0x1402c8e90  shared/tesforms/character/BGSSceneActionStartScene.cpp:244
@@ -317,10 +317,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, Closable21e* target)
+int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -338,10 +338,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSceneActionStartScene_lambda_44aa3296_helper_func_cdecl(Closable221* self)
+int BGSSceneActionStartScene_lambda_44aa3296_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -450,10 +450,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSScene_BGSSceneActionStartScene: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSScene_BGSSceneActionStartScene(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSScene_BGSSceneActionStartScene(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1045,10 +1045,10 @@ float BGSScene::GetMaxDialogueDistanceRaw() const
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 

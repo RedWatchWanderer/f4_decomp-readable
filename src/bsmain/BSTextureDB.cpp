@@ -1355,13 +1355,13 @@ struct TextureQueue {
     char unknown000[0xc0];
     unsigned int queuedCount;
 
-    bool BSTextureDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize);
+    bool BSTextureDB_QueuedHandles_GetDescription(char* apDescription, unsigned int aiSize);
 };
 
 // Writes the queue's status line.
-bool TextureQueue::BSTextureDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize)
+bool TextureQueue::BSTextureDB_QueuedHandles_GetDescription(char* apDescription, unsigned int aiSize)
 {
-    FormatTextBuffer(buffer, bufferSize, "Queued %u queued Textures.", queuedCount);
+    FormatTextBuffer(apDescription, aiSize, "Queued %u queued Textures.", queuedCount);
     return true;
 }
 
@@ -1369,9 +1369,9 @@ bool TextureQueue::BSTextureDB_QueuedHandles_GetDescription(char* buffer, unsign
 namespace ns_BSTextureDB_QueuedHandles_DoOnRequeue {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712(void* apThis, int* apValue);
 
-void BSTextureDB_QueuedHandles_DoOnRequeue(void* apThis, void* apUnused, int aiValue)
+void BSTextureDB_QueuedHandles_DoOnRequeue(void* apThis, void* apUnused, int aeNewPriority)
 {
-	int proc = aiValue;
+	int proc = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712(apThis, &proc);
 }
 }   // namespace ns_BSTextureDB_QueuedHandles_DoOnRequeue
@@ -3586,11 +3586,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailImpl_NiTexture@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
+    Key** ppresult = BSResource_REntryCache_Search_NiTexture(self, arID, BSResource_REntryCache_deadbeef_NiTexture);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailable_NiTexture(*ppresult);
         }
     }
@@ -3693,11 +3693,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
+    Key** ppresult = BSResource_REntryCache_Search_NiTexture(self, arID, BSResource_REntryCache_deadbeef_NiTexture);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture(*ppresult);
         }
     }
@@ -4339,9 +4339,9 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_2(void* apThis, void* aeOldPriority, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_2(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(apThis, &iValue);
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_2

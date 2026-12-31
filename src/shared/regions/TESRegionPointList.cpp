@@ -66,9 +66,9 @@ struct S {
     uint32_t f30;
 };
 
-S* TESRegionPointList_ctor(S* self, uint8_t v)
+S* TESRegionPointList_ctor(S* self, uint8_t abOwnsPointMemory)
 {
-    self->flag = v;
+    self->flag = abOwnsPointMemory;
     self->f2c = 0x400;
     self->f30 = 0;
     self->a = 0;
@@ -662,7 +662,7 @@ public:
 
 class TESRegionPointList : public BSSimpleList<TESRegionPoint*> {
 public:
-    bool SegmentIntersects(const TESRegionPoint* start, const TESRegionPoint* end) const;
+    bool SegmentIntersects(const TESRegionPoint* apVertice1, const TESRegionPoint* apVertice2) const;
 
 private:
     struct CachedScale;
@@ -674,9 +674,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x140298800
-bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* start, const TESRegionPoint* end) const
+bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* apVertice1, const TESRegionPoint* apVertice2) const
 {
-    if (!start || !end || pointCount < 3)
+    if (!apVertice1 || !apVertice2 || pointCount < 3)
         return false;
 
     const BSSimpleList<TESRegionPoint*>* pcurrent = this;
@@ -684,7 +684,7 @@ bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* start, const TE
         const BSSimpleList<TESRegionPoint*>* pnext = pcurrent->m_pkNext;
         if (!pnext)
             pnext = this;
-        if (TESRegionPoint::LineSegmentsIntersect(start, end, pcurrent->m_item, pnext->m_item))
+        if (TESRegionPoint::LineSegmentsIntersect(apVertice1, apVertice2, pcurrent->m_item, pnext->m_item))
             return true;
         pcurrent = pnext;
     } while (pcurrent != this);

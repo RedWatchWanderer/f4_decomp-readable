@@ -240,17 +240,17 @@ void ScriptEffect_Update(SlowTimeEffectView* effect, float elapsed);       // th
 
 // src: modding community (ActiveEffect::Update, slot 5, overridden by SlowTimeEffect) and RTTI. Counts the effect's
 // elapsed time in real seconds while the world is slowed, handles a pending state change, then runs the base update.
-void Update(SlowTimeEffectView* effect, float elapsed)
+void Update(SlowTimeEffectView* effect, float afSecondsElapsed)
 {
     if (!ActiveEffect_IsExpired(effect) && BSTimer_fGlobalTimeMultiplier > 0.0f) {
-        effect->elapsedSeconds = effect->elapsedSeconds - elapsed + elapsed / BSTimer_fGlobalTimeMultiplier;
+        effect->elapsedSeconds = effect->elapsedSeconds - afSecondsElapsed + afSecondsElapsed / BSTimer_fGlobalTimeMultiplier;
     }
     if (_InterlockedCompareExchange(&effect->pendingState, 0, 1) == 1) {
         effect->unk88 = 0;
     } else if (_InterlockedCompareExchange(&effect->pendingState, 0, 2) == 2) {
         ActiveEffect_EvaluateActiveStatus(effect, 0.0f, true);
     }
-    ScriptEffect_Update(effect, elapsed);
+    ScriptEffect_Update(effect, afSecondsElapsed);
 }
 
 // @f4 0x140c83340  game/magic/SlowTimeEffect.cpp:182
@@ -360,15 +360,15 @@ struct Cls {
     uint32_t field0b8;
 };
 
-extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* obj)
+extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* apLoadGameBuffer)
 {
     ScriptEffect_LoadGame(self);
-    void** vtbl = *reinterpret_cast<void***>(obj);
+    void** vtbl = *reinterpret_cast<void***>(apLoadGameBuffer);
     typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(obj);
+    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(apLoadGameBuffer);
     if (result >= 0xc) {
         uint32_t out = 0;
-        BGSLoadGameBuffer_LoadDataEndian(obj, &out, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out, 4, 4);
         self->field0b8 = out;
     }
 }

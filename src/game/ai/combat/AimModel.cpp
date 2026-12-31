@@ -180,9 +180,9 @@ struct Object
 extern unsigned __int64 NiPoint2_ZERO;
 void BGSAimModel_Data_ctor_2(Object*, unsigned __int64);
 
-Object* AimModel_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+Object* AimModel_ctor(Object* apThis, unsigned __int64 arActor, unsigned __int64 arData)
 {
-	BGSAimModel_Data_ctor_2(apThis, auiArg2);
+	BGSAimModel_Data_ctor_2(apThis, arData);
 	apThis->u40 = NiPoint2_ZERO;
 	unsigned __int64 v0 = NiPoint2_ZERO;
 	apThis->u50 = 0x3f800000;
@@ -195,7 +195,7 @@ Object* AimModel_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64
 	apThis->u70 = NiPoint2_ZERO;
 	apThis->u78 = NiPoint2_ZERO;
 	unsigned __int64 v2 = NiPoint2_ZERO;
-	apThis->u88 = auiArg1;
+	apThis->u88 = arActor;
 	apThis->u80 = v2;
 	apThis->u90 = 0;
 	apThis->u98 = 0;

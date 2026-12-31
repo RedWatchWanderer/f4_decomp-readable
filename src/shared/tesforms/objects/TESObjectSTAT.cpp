@@ -581,9 +581,9 @@ void TESObjectSTAT_ClearData()
 // @f4 0x1403468d0  shared/tesforms/objects/TESObjectSTAT.cpp:176
 void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
-void TESObjectSTAT_SetIsSkyObject(unsigned __int64 auiArg0, unsigned char auiArg1)
+void TESObjectSTAT_SetIsSkyObject(unsigned __int64 auiArg0, unsigned char abSetting)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 0x20, (unsigned char)auiArg1);
+	TESForm_SetInGameFormFlags(auiArg0, 0x20, (unsigned char)abSetting);
 }
 
 // @f4 0x1403468f0  shared/tesforms/objects/TESObjectSTAT.cpp:186
@@ -1023,15 +1023,15 @@ struct Obj {
 float TESObjectSTAT_QLeafFrequency(Obj* self) { return self->m_value; }
 
 // @f4 0x140346f90  bsshader/BSLeafAnimNode.h:52
-void BSLeafAnimNode_SetFrequency(void* self, float value)
+void BSLeafAnimNode_SetFrequency(void* self, float afFrequency)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c8) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c8) = afFrequency;
 }
 
 // @f4 0x140346fa0  bsshader/BSLeafAnimNode.h:48
-void BSLeafAnimNode_SetReferenceAmplitude(void* self, float value)
+void BSLeafAnimNode_SetReferenceAmplitude(void* self, float afAmplitude)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c4) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c4) = afAmplitude;
 }
 
 // @f4 0x1429c64a0  bsanimation/BSSubGraphDataTypes.h:71

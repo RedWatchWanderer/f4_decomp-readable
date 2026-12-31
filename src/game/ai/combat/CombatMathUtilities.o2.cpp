@@ -283,13 +283,13 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* obj
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Cone(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Cone(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
     Vector3 base;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
+    CombatMathUtilities_CalculateSupport_HalfSpace(&base, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Cone(&offset, second, &negated);
+    CombatMathUtilities_CalculateSupport_Cone(&offset, arShape2, &negated);
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
@@ -1122,11 +1122,11 @@ Float3* CombatMathUtilities_CalculateSupport_Sphere(Float3* result, void* part, 
 
 // src: reasoned name (one instance of a template). The shape's extreme point along the vector: the part's own, moved
 // by the direction when the direction points along the vector.
-Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere(Float3* result, void* object, const Float3* along)
+Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere(Float3* result, void* arSweptShape, const Float3* arDirection)
 {
-    DirectedShape18* shape = static_cast<DirectedShape18*>(object);
-    CombatMathUtilities_CalculateSupport_Sphere(result, shape->part, along);
-    if (shape->direction.x * along->x + shape->direction.y * along->y + shape->direction.z * along->z > 0.0f) {
+    DirectedShape18* shape = static_cast<DirectedShape18*>(arSweptShape);
+    CombatMathUtilities_CalculateSupport_Sphere(result, shape->part, arDirection);
+    if (shape->direction.x * arDirection->x + shape->direction.y * arDirection->y + shape->direction.z * arDirection->z > 0.0f) {
         result->x += shape->direction.x;
         result->y += shape->direction.y;
         result->z += shape->direction.z;
@@ -22517,9 +22517,9 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 // @f4 0x14097e540  game/ai/combat/CombatMathUtilities.h:505
 void CombatMathUtilities_SweptShape_CombatMathUtilities_Cylinder_ctor(void*, void*, void*, int);
 
-void* CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder(void* apArg1, void* apArg2, void* apArg3)
+void* CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder(void* apArg1, void* arShape, void* arTranslation)
 {
-    CombatMathUtilities_SweptShape_CombatMathUtilities_Cylinder_ctor(apArg1, apArg2, apArg3, 0);
+    CombatMathUtilities_SweptShape_CombatMathUtilities_Cylinder_ctor(apArg1, arShape, arTranslation, 0);
     return apArg1;
 }
 
@@ -22566,9 +22566,9 @@ void GetShapePosition(const Shape& shape, NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that returns the position of a shape)
 template <>
-void GetShapePosition<SweptShape<SweptShape<AABB> >>(const Shape& shape, NiPoint3& position)
+void GetShapePosition<SweptShape<SweptShape<AABB> >>(const Shape& arShape, NiPoint3& arLocation)
 {
-    static_cast<const SweptShape<SweptShape<AABB> >&>(shape).GetPosition(position);
+    static_cast<const SweptShape<SweptShape<AABB> >&>(arShape).GetPosition(arLocation);
 }
 
 }
@@ -22615,9 +22615,9 @@ void GetShapePosition(const Shape& shape, NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that returns the position of a shape)
 template <>
-void GetShapePosition<SweptShape<SweptShape<Box> >>(const Shape& shape, NiPoint3& position)
+void GetShapePosition<SweptShape<SweptShape<Box> >>(const Shape& arShape, NiPoint3& arLocation)
 {
-    static_cast<const SweptShape<SweptShape<Box> >&>(shape).GetPosition(position);
+    static_cast<const SweptShape<SweptShape<Box> >&>(arShape).GetPosition(arLocation);
 }
 
 }
@@ -22726,9 +22726,9 @@ void GetShapePosition(const Shape& shape, NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that returns the position of a shape)
 template <>
-void GetShapePosition<SweptShape<AABB>>(const Shape& shape, NiPoint3& position)
+void GetShapePosition<SweptShape<AABB>>(const Shape& arShape, NiPoint3& arLocation)
 {
-    static_cast<const SweptShape<AABB>&>(shape).GetPosition(position);
+    static_cast<const SweptShape<AABB>&>(arShape).GetPosition(arLocation);
 }
 
 }
@@ -22840,9 +22840,9 @@ void GetShapePosition(const Shape& shape, NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that returns the position of a shape)
 template <>
-void GetShapePosition<AABB>(const Shape& shape, NiPoint3& position)
+void GetShapePosition<AABB>(const Shape& arShape, NiPoint3& arLocation)
 {
-    static_cast<const AABB&>(shape).GetPosition(position);
+    static_cast<const AABB&>(arShape).GetPosition(arLocation);
 }
 
 }

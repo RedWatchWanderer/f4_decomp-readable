@@ -86,8 +86,8 @@ struct UnkObject {
     void* unk10;
 };
 
-void NiAccumulator_StartAccumulating(UnkObject* self, void* value) {
-    self->unk10 = value;
+void NiAccumulator_StartAccumulating(UnkObject* self, void* pkCamera) {
+    self->unk10 = pkCamera;
 }
 
 // @f4 0x141bda650  gamebryo/corelibs/nimain/NiAccumulator.cpp:35

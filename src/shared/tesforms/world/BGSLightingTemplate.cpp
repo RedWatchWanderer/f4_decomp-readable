@@ -1272,9 +1272,9 @@ unsigned int LightingTemplateFormFactory::ConcreteObjectFormFactory_BGSLightingT
 
 // @f4 0x140379920  shared/misc/BGSDirectionalAmbientLightingColors.h:53
 // Indexed read of a 32-bit element from a contiguous array; the index is signed.
-int BGSDirectionalAmbientLightingColors_QColor(const int* elements, int index)
+int BGSDirectionalAmbientLightingColors_QColor(const int* elements, int aeColor)
 {
-    return elements[index];
+    return elements[aeColor];
 }
 
 // @f4 0x140379930  shared/misc/BGSDirectionalAmbientLightingColors.h:56

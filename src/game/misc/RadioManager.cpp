@@ -2664,13 +2664,13 @@ struct VisitorFrame {
 void BSTScatterTableBase_ForEachImpl_Handles(void* children, VisitorFrame* frame);
 
 // src: reasoned name (forwards the visitor's pair and the current entry to the walk over the entry's children; always continues)
-int VisitEntryChildren(const VisitorPair* pair, void* unused, VisitedEntry* entry)
+int VisitEntryChildren(const VisitorPair* pair, void* unused, VisitedEntry* apChannel)
 {
     VisitorFrame frame;
     frame.pair.first = pair->first;
     frame.pair.second = pair->second;
-    frame.entry = &entry;
-    BSTScatterTableBase_ForEachImpl_Handles(entry->children, &frame);
+    frame.entry = &apChannel;
+    BSTScatterTableBase_ForEachImpl_Handles(apChannel->children, &frame);
     return 1;
 }
 
@@ -9786,7 +9786,7 @@ StaticObjectCache::StaticObjectCache()
 }   // namespace ns_StaticObjectCache_TransmitterData_64_ctor
 
 // @f4 0x140cce210  bscore/BSTScatterTable.h:135
-void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_uint_SceneChannel(void** self, void* value) { *self = value; return self; }
+void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_uint_SceneChannel(void** self, void* apValueStore) { *self = apValueStore; return self; }
 
 // @f4 0x140cce220  bscore/BSTScatterTable.h:135
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData {
@@ -9794,7 +9794,7 @@ void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData(voi
 }   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData
 
 // @f4 0x140cce230  bscore/BSTScatterTable.h:135
-void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_Handles(void** self, void* value) { *self = value; return self; }
+void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_Handles(void** self, void* apValueStore) { *self = apValueStore; return self; }
 
 // @f4 0x140cce240  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager {
@@ -13059,13 +13059,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_Handles(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_Handles(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x140cd0f50  bscore/BSTArray.inl:1188
@@ -16806,10 +16806,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator
@@ -16826,10 +16826,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_ReceiverData(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_ReceiverData(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_ReceiverData(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ReceiverData(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_ReceiverData
@@ -16846,10 +16846,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_Handles(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_Handles(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_Handles(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_Handles(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Handles

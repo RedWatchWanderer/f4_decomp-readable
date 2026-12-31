@@ -248,16 +248,16 @@ struct ObjectEvent
 extern const RuntimeType NVFlex_DebrisNode_ms_RTTI;
 void NVFlex_DebrisNode_DetachRigidBody(SceneObject* object, ObjectEvent* event);
 
-void NVFlex_DebrisRenderer_RemoveDebris(void*, ObjectEvent* event)
+void NVFlex_DebrisRenderer_RemoveDebris(void*, ObjectEvent* node)
 {
-    SceneObject* parent = event->object;
+    SceneObject* parent = node->object;
     if (parent)
     {
         for (const RuntimeType* type = parent->GetType(); type; type = type->parent)
         {
             if (type == &NVFlex_DebrisNode_ms_RTTI)
             {
-                NVFlex_DebrisNode_DetachRigidBody(parent, event);
+                NVFlex_DebrisNode_DetachRigidBody(parent, node);
                 break;
             }
         }
@@ -421,10 +421,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESObjectCELL_DebrisRenderer: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESObjectCELL_DebrisRenderer(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESObjectCELL_DebrisRenderer(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -903,8 +903,8 @@ void BSTScatterTableBase_dtor_DebrisNode(Table* apThis)
 
 // @f4 0x140267390  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -934,18 +934,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1260,10 +1260,10 @@ TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* TESObjectCELLNiPointerNVFlex_Debri
 // @f4 0x1402677d0  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 

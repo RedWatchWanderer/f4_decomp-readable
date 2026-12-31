@@ -69,13 +69,13 @@ struct ToggleRadioStationCommand
     uint8_t base008[0x20];    // 0x08  the PipboyCommand part
     int32_t station;          // 0x28
 
-    ToggleRadioStationCommand(int32_t commandType);
+    ToggleRadioStationCommand(int32_t auiId);
 };
 
 // src: RTTI (??_7ToggleRadioStationCommand@@6B@)
-ToggleRadioStationCommand::ToggleRadioStationCommand(int32_t commandType)
+ToggleRadioStationCommand::ToggleRadioStationCommand(int32_t auiId)
 {
-    PipboyCommand_ctor(this, commandType);
+    PipboyCommand_ctor(this, auiId);
     this->vtable = &ToggleRadioStationCommand_vftable;
     this->station = -1;
 }
@@ -91,9 +91,9 @@ void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // 
 uint32_t Json_Value_asUInt(void* entry);  // the entry's value
 
 // src: reasoned name (one instance of a template). Stores the value of the source's first entry.
-void ToggleRadioStationCommand_Init(ComputedAt28* record, void* source)
+void ToggleRadioStationCommand_Init(ComputedAt28* record, void* arParams)
 {
-    record->value = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
+    record->value = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(arParams, 0));
 }
 
 // @f4 0x1409fbab0  game/interface/companionapp/commands/ToggleRadioStationCommand.cpp:48

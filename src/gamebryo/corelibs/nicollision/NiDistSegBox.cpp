@@ -699,8 +699,8 @@ struct BoxShape {
     uint8_t pad00[0x30];
     float halfExtents[3];
 
-    void Case00(int axis, int axisB, int axisC, float* point, const float* direction, float* t,
-                       float* distSq);
+    void Case00(int axis, int axisB, int axisC, float* rkPnt, const float* rkDir, float* fLParam,
+                       float* rfSqrDistance);
 };
 
 // Clamps one coordinate into [-extent, extent], accumulating the squared distance moved.
@@ -719,11 +719,11 @@ static inline void ClampAxis(const BoxShape* box, int axis, float* point, float*
     }
 }
 
-void BoxShape::Case00(int axis, int axisB, int axisC, float* point, const float* direction, float* t,
-                             float* distSq)
+void BoxShape::Case00(int axis, int axisB, int axisC, float* rkPnt, const float* rkDir, float* fLParam,
+                             float* rfSqrDistance)
 {
-    *t = (halfExtents[axis] - point[axis]) / direction[axis];
-    point[axis] = halfExtents[axis];
-    ClampAxis(this, axisB, point, distSq);
-    ClampAxis(this, axisC, point, distSq);
+    *fLParam = (halfExtents[axis] - rkPnt[axis]) / rkDir[axis];
+    rkPnt[axis] = halfExtents[axis];
+    ClampAxis(this, axisB, rkPnt, rfSqrDistance);
+    ClampAxis(this, axisC, rkPnt, rfSqrDistance);
 }

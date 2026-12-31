@@ -2194,9 +2194,9 @@ struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl_NiAVObject_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
+void BSTBTreePolicy_SetAtImpl_NiAVObject_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValue, Arg* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(a, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x140736570  bscore/bstbtree.h:1212
@@ -2473,12 +2473,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_NiAVObject {
 extern void BSTBTreePolicy_ClearNode_NiAVObject(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_NiAVObject(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_NiAVObject(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_NiAVObject(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_NiAVObject(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -2780,8 +2780,8 @@ void BGSParticleObjectCloneTask::Run()
 
 // @f4 0x140736f00  bscore/bstscrapset.h:35
 // Copies the leading pointer-sized value from src into dst.
-void BSTScrapSet_Entry_Set_NiAVObject(void** dst, void** src) {
-    *dst = *src;
+void BSTScrapSet_Entry_Set_NiAVObject(void** dst, void** arKey) {
+    *dst = *arKey;
 }
 
 // @f4 0x140736f10  bscore/bsthashmap.h:182

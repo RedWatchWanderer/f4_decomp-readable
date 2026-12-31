@@ -235,10 +235,10 @@ struct BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct {
     uint8_t unk0c;
 };
 
-extern "C" uint32_t BGSInventoryList_IsQuestObjectFunctor_operator_call(BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* self, BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* other)
+extern "C" uint32_t BGSInventoryList_IsQuestObjectFunctor_operator_call(BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* self, BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* arItem)
 {
-    if (*(uint64_t*)other == self->unk00) {
-        self->unk0c = BGSInventoryItem_IsQuestObject(other, self->unk08);
+    if (*(uint64_t*)arItem == self->unk00) {
+        self->unk0c = BGSInventoryItem_IsQuestObject(arItem, self->unk08);
         return 0;
     }
     return 1;
@@ -1251,10 +1251,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSInventoryList_lambda_43104165_operator_call(void* self, Closable21e* target)
+int BGSInventoryList_lambda_43104165_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1272,10 +1272,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSInventoryList_lambda_43104165_helper_func_cdecl(Closable221* self)
+int BGSInventoryList_lambda_43104165_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1962,9 +1962,9 @@ struct VisitEachFunctor {
 };
 
 // src: reasoned name. Visits one item; stops the outer walk only when the visit succeeded and keepGoing is false.
-BSContainer::ForEachResult VisitEachFunctor::operator()(VisitTarget* target) const
+BSContainer::ForEachResult VisitEachFunctor::operator()(VisitTarget* arItem) const
 {
-    if (BGSInventoryItem_FindAndWriteStackData(target, filter, visitor, false, key) && !keepGoing)
+    if (BGSInventoryItem_FindAndWriteStackData(arItem, filter, visitor, false, key) && !keepGoing)
         return BSContainer::kStop;
     return BSContainer::kContinue;
 }
@@ -4738,9 +4738,9 @@ void BGSInventoryListEvent_EventSource::BSTEventSource_BGSInventoryListEvent_Eve
 // @f4 0x1401b05a0  shared/misc/BGSInventoryList.cpp:337
 void BGSInventoryItem_SaveGame(void*, void*);
 
-int SaveGameFunctor_operator_call(void* apArg1, void* apArg2)
+int SaveGameFunctor_operator_call(void* apArg1, void* arItem)
 {
-    BGSInventoryItem_SaveGame(apArg2, *(void**)apArg1);
+    BGSInventoryItem_SaveGame(arItem, *(void**)apArg1);
     return 1;
 }
 

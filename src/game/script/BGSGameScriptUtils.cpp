@@ -136,11 +136,11 @@ struct VisitedObject {
 };
 
 // Visitor callback: apply slot 6 to `object` when there is one; always continue (returns 1).
-int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, VisitedObject* object)
+int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, VisitedObject* apAlias)
 {
-    if (object != NULL)
+    if (apAlias != NULL)
     {
-        object->Apply();
+        apAlias->Apply();
     }
     return 1;
 }
@@ -158,10 +158,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameScriptUtils_lambda_54585f80_helper_func_cdecl(Closable221* self)
+int BGSGameScriptUtils_lambda_54585f80_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -812,11 +812,11 @@ public:
 
 void BGSNumericIDIndex_SetNumericID(Result* result);
 
-bool GameScript_WriteFormIDToSave(BSStorage* object)
+bool GameScript_WriteFormIDToSave(BSStorage* arkStorage)
 {
     Result formIDIndex = {0, 0, 0};
     BGSNumericIDIndex_SetNumericID(&formIDIndex);
-    return object->Write(3, &formIDIndex) == 0;
+    return arkStorage->Write(3, &formIDIndex) == 0;
 }
 }   // namespace ns_GameScript_WriteFormIDToSave
 
@@ -897,10 +897,10 @@ struct LoadStream
 	virtual void Unk18();
 	virtual int32_t Read(uint32_t a_size, void* a_buffer);
 
-	bool GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out);
+	bool GameScript_ReadFormIDFromSaveNoRemap(uint32_t* arFormID);
 };
 
-bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out)
+bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* arFormID)
 {
 	Packed24 formIDIndex;
 	formIDIndex.byte0 = 0;
@@ -908,7 +908,7 @@ bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out)
 	formIDIndex.byte2 = 0;
 	bool retVal = Read(3, &formIDIndex) == 0;
 	if (retVal)
-		*a_out = formIDIndex.BGSNumericIDIndex_GetNumericID();
+		*arFormID = formIDIndex.BGSNumericIDIndex_GetNumericID();
 	return retVal;
 }
 
@@ -1124,16 +1124,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_SaveEmptyMap(BSStorage& object)
+bool GameScript_SaveEmptyMap(BSStorage& arStorage)
 {
     int value = 0;
-    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
-        return object.Write(4, &value) == 0;
+    if (arStorage.UseStreamBuffer == 0 || arStorage.upStreamBuffer == 0)
+        return arStorage.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(&object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&arStorage, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object.upStreamBuffer;
+        StreamBuffer* buffer = arStorage.upStreamBuffer;
         *buffer->pHead = value;
         ++buffer->pHead;
     }
@@ -1166,16 +1166,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_SaveEmptySet(BSStorage& object)
+bool GameScript_SaveEmptySet(BSStorage& arStorage)
 {
     int value = 0;
-    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
-        return object.Write(4, &value) == 0;
+    if (arStorage.UseStreamBuffer == 0 || arStorage.upStreamBuffer == 0)
+        return arStorage.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(&object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&arStorage, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object.upStreamBuffer;
+        StreamBuffer* buffer = arStorage.upStreamBuffer;
         *buffer->pHead = value;
         ++buffer->pHead;
     }
@@ -9650,7 +9650,7 @@ bool GameScript_StoryEventArguments_operator_call_UIntStoryEventArgConverter_Emp
 bool GameScript_SuspendedScript_Save(void* argument, void* item);
 
 struct Condition {
-    uint32_t GameScript_SaveSuspendedScriptArrayFunctor_operator_call(void* argument);
+    uint32_t GameScript_SaveSuspendedScriptArrayFunctor_operator_call(void* akValue);
 
     bool enabled;
     void* item;
@@ -9658,9 +9658,9 @@ struct Condition {
 
 // Re-evaluates the condition: it stays enabled only while it already was and the probe of its item still holds.
 // Returns the new state as an integer.
-uint32_t Condition::GameScript_SaveSuspendedScriptArrayFunctor_operator_call(void* argument)
+uint32_t Condition::GameScript_SaveSuspendedScriptArrayFunctor_operator_call(void* akValue)
 {
-    enabled = enabled && GameScript_SuspendedScript_Save(argument, item);
+    enabled = enabled && GameScript_SuspendedScript_Save(akValue, item);
     return enabled != false;
 }
 

@@ -979,9 +979,9 @@ extern void ExteriorCellLoader_QueueCellLoad(void *owner, uint32_t mode, void *o
     uint16_t kind, uint16_t subtype, uint8_t options, uint32_t extra,
     bool immediate);
 // src: reasoned forwarding with the default mode, extra value and delivery option.
-void DispatchDefaultObjectRequest(void *owner, void *object, uint16_t kind,
-                                  uint16_t subtype, uint8_t options) {
-  ExteriorCellLoader_QueueCellLoad(owner, 0, object, kind, subtype, options, IO_TASK_PRIORITY_CRITICAL, false);
+void DispatchDefaultObjectRequest(void *owner, void *apWorld, uint16_t aiCellX,
+                                  uint16_t aiCellY, uint8_t abFull3D) {
+  ExteriorCellLoader_QueueCellLoad(owner, 0, apWorld, aiCellX, aiCellY, abFull3D, IO_TASK_PRIORITY_CRITICAL, false);
 }
 
 // @f4 0x140392290  shared/tesforms/world/ExteriorCellLoader.cpp:575
@@ -1673,14 +1673,14 @@ extern "C" int BGSOpenCloseForm_GetOpenState(void* self);
 extern "C" void* TESObjectREFR_GetTeleport(void* self);
 extern "C" void TESObjectDOOR_AttachTransitionCell(void* self);
 
-extern "C" int ExteriorCellLoader_lambda_eac3d95a_operator_call(void** self, void* arg)
+extern "C" int ExteriorCellLoader_lambda_eac3d95a_operator_call(void** self, void* arRef)
 {
-    if (BGSOpenCloseForm_GetOpenState(arg) == 1) {
-        void* ptel = TESObjectREFR_GetTeleport(arg);
+    if (BGSOpenCloseForm_GetOpenState(arRef) == 1) {
+        void* ptel = TESObjectREFR_GetTeleport(arRef);
         if (ptel != nullptr) {
             void* v = *static_cast<void**>(*self);
             if (*static_cast<void**>(ptel) == v) {
-                TESObjectDOOR_AttachTransitionCell(arg);
+                TESObjectDOOR_AttachTransitionCell(arRef);
             }
         }
     }
@@ -3719,15 +3719,15 @@ void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask()
 }
 
 // @f4 0x140395740  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_CellLoaderTask(void* rcx)
+void* BSTObjectArena_PageEnd_CellLoaderTask(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x140395750  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_CellLoaderTask(void* rcx)
+void* BSTObjectArena_PageEndT_CellLoaderTask(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x140395760  bscore/bsthashmap.h:216
@@ -3998,10 +3998,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_CellLoaderTask(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_CellLoaderTask(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CellLoaderTask

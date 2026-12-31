@@ -299,13 +299,13 @@ struct Handler {
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* target, Node* node);
 
-void BGSProcedureWander_InitActorLocation(Handler* self, Request* request, void* target)
+void BGSProcedureWander_InitActorLocation(Handler* self, Request* arContext, void* arVisitor)
 {
-    Link* rexecState = request->link;
+    Link* rexecState = arContext->link;
     if (!(rexecState->node && rexecState->node->IsValid()))
-        self->Reject(request);
+        self->Reject(arContext);
     if (rexecState->node && rexecState->node->IsValid())
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(target, rexecState->node);
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rexecState->node);
 }
 
 // @f4 0x140714e90  shared/ai/BGSProcedureWander.cpp:96
@@ -2079,9 +2079,9 @@ void* BGSProcedureWanderExecState_scalar_deleting_dtor(BGSProcedureWanderExecSta
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureWander_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureWander_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

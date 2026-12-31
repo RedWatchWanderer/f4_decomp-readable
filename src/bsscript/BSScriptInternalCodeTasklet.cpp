@@ -137,16 +137,16 @@ public:
 
 struct ByteFieldOwner
 {
-    bool BSScript_Internal_CodeTasklet_SaveTasklet(Stream& stream);
+    bool BSScript_Internal_CodeTasklet_SaveTasklet(Stream& arkStorage);
 
     char unk00[0x28];
     uint8_t value;   // 28
 };
 
-bool ByteFieldOwner::BSScript_Internal_CodeTasklet_SaveTasklet(Stream& stream)
+bool ByteFieldOwner::BSScript_Internal_CodeTasklet_SaveTasklet(Stream& arkStorage)
 {
     uint8_t v = value;
-    return stream.Write(v) == 0;
+    return arkStorage.Write(v) == 0;
 }
 
 // @f4 0x14276e320  bsscript/BSScriptInternalCodeTasklet.cpp:386

@@ -112,7 +112,7 @@ class BGSOverridePackCollection : public BaseFormComponent
 public:
     void InitializeDataComponent();
     void ClearDataComponent();
-    void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
+    void CopyComponent(BaseFormComponent* apCopyFC);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
 
     BGSListForm* spectatorOverRidePackList;       // 08
     BGSListForm* observeCorpseOverRidePackList;   // 10
@@ -122,9 +122,9 @@ public:
     BGSListForm* elevatorOverRidePackList;        // 30
 };
 
-void BGSOverridePackCollection::CopyComponent(BaseFormComponent* copy)
+void BGSOverridePackCollection::CopyComponent(BaseFormComponent* apCopyFC)
 {
-    BGSOverridePackCollection* pcopy = dynamic_cast<BGSOverridePackCollection*>(copy);
+    BGSOverridePackCollection* pcopy = dynamic_cast<BGSOverridePackCollection*>(apCopyFC);
     if (pcopy)
     {
         spectatorOverRidePackList = pcopy->spectatorOverRidePackList;
@@ -357,10 +357,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSOverridePackCollection_lambda_c4960f00_operator_call(void* self, Closable21e* target)
+int BGSOverridePackCollection_lambda_c4960f00_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -378,10 +378,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl(Closable221* self)
+int BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

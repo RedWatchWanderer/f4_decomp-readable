@@ -246,19 +246,19 @@ struct BlendAccumTransformInterpolator : BlendInterpolator
 {
     AccumulatedTransform accumulatedTransform;
 
-    bool NiBlendAccumTransformInterpolator_IsEqual(const BlendInterpolator* other) const;
+    bool NiBlendAccumTransformInterpolator_IsEqual(const BlendInterpolator* pkObject) const;
 };
 
 bool NiQuatTransform_operator_ne(const AccumulatedTransform* left, const AccumulatedTransform* right);
 
-bool BlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_IsEqual(const BlendInterpolator* other) const
+bool BlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_IsEqual(const BlendInterpolator* pkObject) const
 {
-    const bool baseMatches = NiBlendInterpolator_IsEqual(other);
+    const bool baseMatches = NiBlendInterpolator_IsEqual(pkObject);
     if (!baseMatches)
         return baseMatches;
 
     const BlendAccumTransformInterpolator* accumulation =
-        static_cast<const BlendAccumTransformInterpolator*>(other);
+        static_cast<const BlendAccumTransformInterpolator*>(pkObject);
     return !NiQuatTransform_operator_ne(&accumulatedTransform, &accumulation->accumulatedTransform);
 }
 
@@ -510,11 +510,11 @@ extern "C" void NiQuatTransform_LoadBinary(void* apDest, Reader* apReader);
 extern "C" void NiMatrix3_LoadBinary(void* apDest, Reader* apReader);
 
 // Fills the three parts of the record.  src: reasoned name
-void NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary(LoadTarget* self, Reader* reader)
+void NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary(LoadTarget* self, Reader* kStream)
 {
-    NiQuatTransform_LoadBinary(self->first, reader);
-    NiQuatTransform_LoadBinary(self->second, reader);
-    NiMatrix3_LoadBinary(self->third, reader);
+    NiQuatTransform_LoadBinary(self->first, kStream);
+    NiQuatTransform_LoadBinary(self->second, kStream);
+    NiMatrix3_LoadBinary(self->third, kStream);
 }
 
 // @f4 0x141c29880  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:39

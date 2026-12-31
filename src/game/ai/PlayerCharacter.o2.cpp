@@ -1146,11 +1146,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESFaction; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESFaction_PlayerCharacter(Reader* reader, TESFaction** out)
+bool BGSLoadGameBuffer_LoadFormID_TESFaction_PlayerCharacter(Reader* reader, TESFaction** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESFaction*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 
@@ -5611,7 +5611,7 @@ public:
 
 // src: RTTI (vtable ??_7?$NiTMap@IE@@6B@)
 template <>
-NiTMap<unsigned int, unsigned char>::NiTMap(unsigned int hashSize) : NiTMapBase<DFALL<NiTMapItem<unsigned int, unsigned char> >, unsigned int, unsigned char>(hashSize)
+NiTMap<unsigned int, unsigned char>::NiTMap(unsigned int uiHashSize) : NiTMapBase<DFALL<NiTMapItem<unsigned int, unsigned char> >, unsigned int, unsigned char>(uiHashSize)
 {
 }
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_ctor
@@ -10090,18 +10090,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10373,10 +10373,10 @@ BSContainer::ForEachResult AnimationSystemUtils_VisithkbGraphFunctor_operator_ca
 // @f4 0x140eddf40  game/ai/PlayerCharacter.cpp:13524
 void ActorMagicCaster_AdjustLight(void*, void*);
 
-bool AdjustFirstPersonLightMagicCasterVisitor_operator_call(void* object, void* object2)
+bool AdjustFirstPersonLightMagicCasterVisitor_operator_call(void* object, void* apCaster)
 {
-    if (object2 != 0) {
-        ActorMagicCaster_AdjustLight(object2, object);
+    if (apCaster != 0) {
+        ActorMagicCaster_AdjustLight(apCaster, object);
     }
     return true;
 }
@@ -10735,10 +10735,10 @@ struct JigglerWSModifiers {
     char unk94;
 };
 
-bool ResetJigglerWSModifiersFunctor_Invoke(void* a1, void* a2, JigglerWSModifiers* ws)  // src: RTTI virtual slot 2
+bool ResetJigglerWSModifiersFunctor_Invoke(void* a1, void* a2, JigglerWSModifiers* arModifier)  // src: RTTI virtual slot 2
 {
-    if (ws->unk43 == 0x60 && ws->unk68 == 0)
-        ws->unk94 = true;
+    if (arModifier->unk43 == 0x60 && arModifier->unk68 == 0)
+        arModifier->unk94 = true;
     return true;
 }
 
@@ -10761,10 +10761,10 @@ uint32_t SetIsFirstPersonActiveVarFunctor_operator_call(uint64_t arg1, uint64_t 
 // @f4 0x140ede250  game/ai/PlayerCharacter.cpp:6922
 void ActorMagicCaster_SwitchCastingNode(void*);
 
-bool Show1stPersonMagicCasterVisitor_operator_call(void*, void* object)
+bool Show1stPersonMagicCasterVisitor_operator_call(void*, void* apCaster)
 {
-    if (object != 0) {
-        ActorMagicCaster_SwitchCastingNode(object);
+    if (apCaster != 0) {
+        ActorMagicCaster_SwitchCastingNode(apCaster);
     }
     return true;
 }

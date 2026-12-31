@@ -183,12 +183,12 @@ void NiPSysVolumeEmitter_SaveBinary(NiPSysBoxEmitterStreamView* object, PairStre
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPSysBoxEmitter) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream)
+void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& kStream)
 {
-    NiPSysVolumeEmitter_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value78);
-    PairSaveBinary(stream, object->value7C);
-    PairSaveBinary(stream, object->value80);
+    NiPSysVolumeEmitter_SaveBinary(object, kStream);
+    PairSaveBinary(kStream, object->value78);
+    PairSaveBinary(kStream, object->value7C);
+    PairSaveBinary(kStream, object->value80);
 }
 
 // @f4 0x141c6cd10  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:34

@@ -1005,9 +1005,9 @@ void* BGSProcedurePursue_scalar_deleting_dtor(void* apArg1, int apArg2)
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedurePursue_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedurePursue_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

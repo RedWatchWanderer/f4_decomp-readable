@@ -65,11 +65,11 @@ float GamePlayFormulas::GetActorWalkSpeed(ActorValueOwner* apActor, float afEqui
 extern float fEnchantmentPointsMult_uValue_str;
 extern float fEnchantmentEffectPointsMult_uValue_str;
 
-float GamePlayFormulas_CalculateEnchantmentCost(float first, float second, float third)
+float GamePlayFormulas_CalculateEnchantmentCost(float afBaseCost, float afEnchantpoints, float afMagicEffectpoints)
 {
-    if (first == 0.0f)
+    if (afBaseCost == 0.0f)
         return 0.0f;
-    return fEnchantmentPointsMult_uValue_str * second + first + fEnchantmentEffectPointsMult_uValue_str * third;
+    return fEnchantmentPointsMult_uValue_str * afEnchantpoints + afBaseCost + fEnchantmentEffectPointsMult_uValue_str * afMagicEffectpoints;
 }
 
 // @f4 0x140664840  shared/formulas/GamePlayFormulas.cpp:1330

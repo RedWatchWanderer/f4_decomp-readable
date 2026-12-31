@@ -4145,10 +4145,10 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_SuspendedStack(void** va
 // @f4 0x14275e4a0  bsscript/BSScriptInternalVirtualMachine.cpp:344
 uint64_t BSScript_Array_PreSave(uint64_t, uint64_t);
 
-uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uint64_t arg2)
+uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uint64_t apArray)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x18) + 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apArray);
     if (value2 == 0) {
         return 1;
     }
@@ -4176,10 +4176,10 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Object(uint64_t arg1, ui
 // @f4 0x14275e500  bsscript/BSScriptInternalVirtualMachine.cpp:328
 uint64_t BSScript_Struct_PreSave(uint64_t, uint64_t);
 
-uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, uint64_t arg2)
+uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, uint64_t apStruct)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x14) + 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apStruct);
     if (value2 == 0) {
         return 1;
     }
@@ -4315,9 +4315,9 @@ namespace BSScript
 // @f4 0x14275e600  bsscript/BSScriptInternalVirtualMachine.cpp:390
 uint64_t BSScript_Internal_EventRelay_PreSave(uint64_t, uint64_t);
 
-uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, uint64_t arg2, uint64_t aRelay)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aRelay);
     if (value1 == 0) {
         return 1;
     }
@@ -4800,17 +4800,17 @@ struct SmallArray
 extern "C" int32_t BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(VisitorCopy* pVisitor, const void* pElement);
 
 // Visits each element of the small array.  src: reasoned name
-int32_t BSScript_Internal_WriteObjectTableFunctor_operator_call(Visitor* pVisitor, void* pContext, SmallArray* pArray)
+int32_t BSScript_Internal_WriteObjectTableFunctor_operator_call(Visitor* pVisitor, void* akObjHandle, SmallArray* akList)
 {
     VisitorCopy kCopy;
     kCopy.m_kBase = pVisitor->m_kBase;
-    kCopy.m_pContext = pContext;
+    kCopy.m_pContext = akObjHandle;
     kCopy.m_bState = true;
 
-    uint64_t* pData = pArray->m_uiCount > 1 ? pArray->m_pData : pArray->m_auInline;
+    uint64_t* pData = akList->m_uiCount > 1 ? akList->m_pData : akList->m_auInline;
     int32_t iResult = 1;
     uint32_t i = 0;
-    if (pArray->m_uiCount != 0)
+    if (akList->m_uiCount != 0)
     {
         do
         {
@@ -4818,7 +4818,7 @@ int32_t BSScript_Internal_WriteObjectTableFunctor_operator_call(Visitor* pVisito
                 break;
             iResult = BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(&kCopy, &pData[i]);
             ++i;
-        } while (i < pArray->m_uiCount);
+        } while (i < akList->m_uiCount);
     }
     pVisitor->m_bResult = pVisitor->m_bResult && kCopy.m_bState;
     int32_t iReturn = pVisitor->m_bResult != 0;
@@ -8132,12 +8132,12 @@ uint32_t BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add(Obj* self, void* a
 // @f4 0x142761e40  bscore/BSTObjectArena.h:185
 void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternalVirtualMachine(void* apArg1, void* apArg2)
+int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternalVirtualMachine(void* apArg1, void* amValue)
 {
-    void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, apArg2);
+    void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, amValue);
     if (result != 0)
     {
-        *(int*)result = *(int*)apArg2;
+        *(int*)result = *(int*)amValue;
     }
     int value = *(int*)((uint8_t*)apArg1 + 0x38);
     value--;
@@ -9548,13 +9548,13 @@ struct Table {
     Node* head;
     void BSTBTreePolicy_ClearNode_BSScript(void* member, void* out, bool flag) throw();
     void BSTObjectArenaScrapAlloc_Deallocate(Node* node) throw();
-    void BSTBTreePolicy_ClearImpl_BSScript(bool flag);
+    void BSTBTreePolicy_ClearImpl_BSScript(bool abFreeMemory);
 };
 
-void Table::BSTBTreePolicy_ClearImpl_BSScript(bool flag) {
+void Table::BSTBTreePolicy_ClearImpl_BSScript(bool abFreeMemory) {
     char tmp;
-    BSTBTreePolicy_ClearNode_BSScript(member, &tmp, flag);
-    if (flag) {
+    BSTBTreePolicy_ClearNode_BSScript(member, &tmp, abFreeMemory);
+    if (abFreeMemory) {
         Node* n = head;
         while (n) {
             Node* cur = n;
@@ -13625,19 +13625,19 @@ struct BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusi
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entries)
+BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

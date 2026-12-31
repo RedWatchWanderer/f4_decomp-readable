@@ -185,16 +185,16 @@ struct ParticleSystem {
 };
 
 extern bool NiParticles_RegisterStreamables(ParticleSystem*, BinaryStream*);
-bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* stream)
+bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* kStream)
 {
-    if (!NiParticles_RegisterStreamables(system, stream))
+    if (!NiParticles_RegisterStreamables(system, kStream))
         return false;
 
     ParticleModifierEntry* kIter = system->modifiers.GetHeadPos();
     while (kIter)
     {
         ParticleModifier* pkModifier = system->modifiers.GetNext(kIter);
-        pkModifier->RegisterStreamables(stream);
+        pkModifier->RegisterStreamables(kStream);
     }
     return true;
 }
@@ -253,23 +253,23 @@ struct ChildNode {
 
 // Writes the writer's flag and value, then asks the serializer to visit every child.
 // src: reasoned name
-void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
+void NiParticleSystem_SaveBinary(Writer* self, Serializer* kStream)
 {
     NiParticles_SaveBinary(self);
 
     uint8_t flag = self->flag;
-    Stream* stream = serializer->stream;
+    Stream* stream = kStream->stream;
     stream->count += stream->vtable->write(stream, &flag, 1);
 
     uint32_t value = self->value;
-    stream = serializer->stream;
+    stream = kStream->stream;
     stream->count += stream->vtable->write(stream, &value, 4);
 
     ChildNode* kIter = (ChildNode*)self->children;
     while (kIter != NULL) {
         void*& child = kIter->child;
         kIter = kIter->next;
-        serializer->vtable->visit(serializer, child);
+        kStream->vtable->visit(kStream, child);
     }
 }
 
@@ -1558,10 +1558,10 @@ struct Holder {
     RefCounted* ptr;
 };
 
-Holder* NiPointer_NiPSysModifier_ctor(Holder* holder, RefCounted* p) {
-    holder->ptr = p;
-    if (p)
-        _InterlockedIncrement(&p->refCount);
+Holder* NiPointer_NiPSysModifier_ctor(Holder* holder, RefCounted* apObject) {
+    holder->ptr = apObject;
+    if (apObject)
+        _InterlockedIncrement(&apObject->refCount);
     return holder;
 }
 
@@ -1733,8 +1733,8 @@ void NiParticleSystem::NiParticleSystem_dtor()
 
 // @f4 0x141c583d0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1764,18 +1764,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

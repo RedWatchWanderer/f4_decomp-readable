@@ -784,32 +784,32 @@ struct Dst {
     uint32_t size;
 };
 
-extern "C" void BGSScenePhase_SaveGame(Src* src, Dst* dst)
+extern "C" void BGSScenePhase_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
-    uint32_t idx = dst->size;
+    uint32_t idx = apSaveGameBuffer->size;
     uint8_t b0 = src->unk14;
     ++idx;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    dst->data[dst->size] = b0;
-    dst->size = idx;
+    apSaveGameBuffer->data[apSaveGameBuffer->size] = b0;
+    apSaveGameBuffer->size = idx;
 
     uint8_t b1 = src->unk13;
     ++idx;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    dst->data[dst->size] = b1;
-    dst->size = idx;
+    apSaveGameBuffer->data[apSaveGameBuffer->size] = b1;
+    apSaveGameBuffer->size = idx;
 
     uint8_t b2 = src->unk12;
     ++idx;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    dst->data[dst->size] = b2;
-    dst->size = idx;
+    apSaveGameBuffer->data[apSaveGameBuffer->size] = b2;
+    apSaveGameBuffer->size = idx;
 }
 
 // @f4 0x14059f880  shared/tesforms/character/BGSScenePhase.cpp:432
@@ -844,10 +844,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSScenePhase_lambda_c5a9fa57_operator_call(void* self, Closable21e* target)
+int BGSScenePhase_lambda_c5a9fa57_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -865,10 +865,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSScenePhase_lambda_c5a9fa57_helper_func_cdecl(Closable221* self)
+int BGSScenePhase_lambda_c5a9fa57_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -983,10 +983,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSScenePhase: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSScenePhase(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSScenePhase(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1679,7 +1679,7 @@ struct ScatterState {
 };
 
 // src: reasoned name; masked probe of scatter-table slots beside BSTScatterTable::Grow at 0x1405a0900.
-ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* slots) {
+ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* apTable) {
     ScatterSlot* result = nullptr;
     if (state->count == 0) {
         return result;
@@ -1689,7 +1689,7 @@ ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* slots) {
     do {
         uint32_t index = uint32_t(hint - 1) & mask;
         hint = index;
-        ScatterSlot* pentry = &slots[index];
+        ScatterSlot* pentry = &apTable[index];
         state->hint = uint32_t(hint);
         if (pentry->link == nullptr) {
             result = pentry;
@@ -2172,12 +2172,12 @@ struct Owner58
 	Handler58* current;
 };
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_ScenePhaseResultsCallBack(Owner58* a_this, Handler58* a_new)
+void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_ScenePhaseResultsCallBack(Owner58* a_this, Handler58* apFactory)
 {
 	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
+		apFactory->TakeOver(a_this->current);
 	}
-	a_this->current = a_new;
+	a_this->current = apFactory;
 }
 
 // @f4 0x1429d5430  bsmain/bspointerhandlemanager.h:615

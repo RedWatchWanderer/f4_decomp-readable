@@ -67,37 +67,37 @@ typedef void (*ColorInterpolation)(float, const ColorKey *, const ColorKey *,
                                    KeyColor &);
 extern ColorInterpolation NiAnimationKey_ms_interps_18[];
 
-KeyColor NiColorKey_GenInterp(float time, const ColorKey *keys, int type,
-                       unsigned count, unsigned &lastIndex,
-                       unsigned char stride) {
-  if (count == 1 || time == -FLT_MAX)
-    return keys->value;
-  unsigned uiLastIdxCopy = lastIndex;
-  float fLastTime = keys->at(uiLastIdxCopy, stride)->time;
-  if (time < fLastTime) {
+KeyColor NiColorKey_GenInterp(float fTime, const ColorKey *pkKeys, int eType,
+                       unsigned uiNumKeys, unsigned &uiLastIdx,
+                       unsigned char ucSize) {
+  if (uiNumKeys == 1 || fTime == -FLT_MAX)
+    return pkKeys->value;
+  unsigned uiLastIdxCopy = uiLastIdx;
+  float fLastTime = pkKeys->at(uiLastIdxCopy, ucSize)->time;
+  if (fTime < fLastTime) {
     uiLastIdxCopy = 0;
-    fLastTime = keys->time;
+    fLastTime = pkKeys->time;
   }
   float fNextTime = 0.0f;
   unsigned uiNextIdx = uiLastIdxCopy + 1;
-  for (; uiNextIdx < count; ++uiNextIdx) {
-    fNextTime = keys->at(uiNextIdx, stride)->time;
-    if (time <= fNextTime)
+  for (; uiNextIdx < uiNumKeys; ++uiNextIdx) {
+    fNextTime = pkKeys->at(uiNextIdx, ucSize)->time;
+    if (fTime <= fNextTime)
       break;
     fLastTime = fNextTime;
     ++uiLastIdxCopy;
   }
-  if (uiNextIdx >= count)
-    uiNextIdx = count - 1;
-  ColorInterpolation interp = NiAnimationKey_ms_interps_18[type];
+  if (uiNextIdx >= uiNumKeys)
+    uiNextIdx = uiNumKeys - 1;
+  ColorInterpolation interp = NiAnimationKey_ms_interps_18[eType];
   float fNormTime = 1.0f;
   if (fNextTime != fLastTime)
-    fNormTime = (time - fLastTime) / (fNextTime - fLastTime);
+    fNormTime = (fTime - fLastTime) / (fNextTime - fLastTime);
 
   KeyColor kResult;
-  interp(fNormTime, keys->at(uiLastIdxCopy, stride), keys->at(uiNextIdx, stride),
+  interp(fNormTime, pkKeys->at(uiLastIdxCopy, ucSize), pkKeys->at(uiNextIdx, ucSize),
               kResult);
-  lastIndex = uiLastIdxCopy;
+  uiLastIdx = uiLastIdxCopy;
   return kResult;
 }
 

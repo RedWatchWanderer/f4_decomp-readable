@@ -5067,9 +5067,9 @@ void StartDeferredKill(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 // @f4 0x14138c930  game/script/bindings/BGSActorBindings.cpp:3124
 void Actor_EndDeferredKill(void*, bool);
 
-void GameScript_mem_Actor_EndDeferredKill(void*, void*, void* actor)
+void GameScript_mem_Actor_EndDeferredKill(void*, void*, void* apSelf)
 {
-    Actor_EndDeferredKill(actor, true);
+    Actor_EndDeferredKill(apSelf, true);
 }
 
 // @f4 0x14138c940  game/script/bindings/BGSActorBindings.cpp:3241
@@ -11470,9 +11470,9 @@ void ResurrectFunctor::GameScript_ResurrectFunctor_dtor()
 // @f4 0x141399970  game/script/bindings/BGSActorBindings.cpp:2523
 void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 
-int GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
+int GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* arManager)
 {
-    BSAnimationGraphManager_ForEachAnimationGraph_float(apArg2, apArg1);
+    BSAnimationGraphManager_ForEachAnimationGraph_float(arManager, apArg1);
     return 1;
 }
 

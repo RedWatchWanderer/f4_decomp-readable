@@ -2367,9 +2367,9 @@ int BSTHashMapBase_CopyKV_operator_call_BGSHeadPart(void* apArg1)
 void LooksMenu_CommitCharacterPresetChange(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LooksMenuUtils_ChangePresetConfirmCallback_operator_call(char* arg0, uint8_t arg1)
+void LooksMenuUtils_ChangePresetConfirmCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 {
-    if (arg1 == 0) {
+    if (acButtonPressed == 0) {
         uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
         char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
         LooksMenu_CommitCharacterPresetChange(value2, value1);

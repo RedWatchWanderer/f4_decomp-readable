@@ -466,17 +466,17 @@ struct ResourcePointer
 {
     RefCounted* resource;
 
-    ResourcePointer& NiPointer_BSShaderProperty_operator_assign(RefCounted* replacement);
+    ResourcePointer& NiPointer_BSShaderProperty_operator_assign(RefCounted* apObject);
 };
 
-ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(RefCounted* replacement)
+ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(RefCounted* apObject)
 {
     RefCounted* ptmp = resource;
-    if (ptmp != replacement)
+    if (ptmp != apObject)
     {
-        if (replacement)
-            _InterlockedIncrement(&replacement->references);
-        resource = replacement;
+        if (apObject)
+            _InterlockedIncrement(&apObject->references);
+        resource = apObject;
         if (ptmp && _InterlockedDecrement(&ptmp->references) == 0)
             ptmp->DeleteThis();
     }
@@ -542,19 +542,19 @@ struct Data {
 struct BSLightingShaderProperty {
     char pad00[0x58];
     Data* pMaterial;  // 58
-    void SetNormalTexture(NiTexture* object);
+    void SetNormalTexture(NiTexture* apTexture);
 };
 
 // Sets the reference-counted object at +0x50 of the data.
-void BSLightingShaderProperty::SetNormalTexture(NiTexture* object)
+void BSLightingShaderProperty::SetNormalTexture(NiTexture* apTexture)
 {
     Data* data = pMaterial;
     NiTexture* old = data->object;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->refCount);
+    if (old != apTexture) {
+        if (apTexture) {
+            _InterlockedIncrement(&apTexture->refCount);
         }
-        data->object = object;
+        data->object = apTexture;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             old->DeleteThis();
         }

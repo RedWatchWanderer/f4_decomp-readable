@@ -47,7 +47,7 @@ class SwitchedObject {
 public:
     void nsButtonBarMenu_SetButtonHintData();  // switches on
     void nsButtonBarMenu_HideButtons();  // switches off
-    void ButtonHintBar_SetIsTopButtonBar(bool on);
+    void ButtonHintBar_SetIsTopButtonBar(bool abIsTopButtonBar);
 
     char unk00[0xd0];
     bool active;     // d0
@@ -55,11 +55,11 @@ public:
 };
 
 // Records the requested state and, while active, switches on or off accordingly.
-void SwitchedObject::ButtonHintBar_SetIsTopButtonBar(bool on)
+void SwitchedObject::ButtonHintBar_SetIsTopButtonBar(bool abIsTopButtonBar)
 {
-    requested = on;
+    requested = abIsTopButtonBar;
     if (active) {
-        if (on) {
+        if (abIsTopButtonBar) {
             nsButtonBarMenu_SetButtonHintData();
         } else {
             nsButtonBarMenu_HideButtons();

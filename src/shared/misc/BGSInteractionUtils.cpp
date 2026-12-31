@@ -5522,14 +5522,14 @@ void Array::BSTArray_InitialReserve_InteractionData(uint32_t aiReserveSize)
 
 // @f4 0x1401a2270  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize30(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x30);
+void MoveHeapArrayItemsOfSize30(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x30);
 }
 
 // @f4 0x1401a22a0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x38);
+void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x38);
 }
 
 // @f4 0x1401a23f0  bscore/BSTArray.inl:1040
@@ -5863,13 +5863,13 @@ void NiQuaternion::ToRotation(NiMatrix3& rot) const
 
 extern uint8_t hknpConvexShape_convertVertexIdsToVertices_mask[];
 
-void hknpConvexShape_convertVertexIdsToVertices(const hknpConvexShape* src, const unsigned char* indices, int index, __m128* __restrict out)
+void hknpConvexShape_convertVertexIdsToVertices(const hknpConvexShape* src, const unsigned char* ids, int numIds, __m128* __restrict verticesOut)
 {
     uint16_t* arr = (uint16_t*)((char*)src + 0x30);
     __m128* table = (__m128*)((uintptr_t)arr + arr[1]);
-    _mm_store_ps((float*)&out[0], table[indices[0]]);
-    _mm_store_ps((float*)&out[1], table[hknpConvexShape_convertVertexIdsToVertices_mask[index + 1] & indices[1]]);
-    _mm_store_ps((float*)&out[2], table[hknpConvexShape_convertVertexIdsToVertices_mask[index] & indices[2]]);
+    _mm_store_ps((float*)&verticesOut[0], table[ids[0]]);
+    _mm_store_ps((float*)&verticesOut[1], table[hknpConvexShape_convertVertexIdsToVertices_mask[numIds + 1] & ids[1]]);
+    _mm_store_ps((float*)&verticesOut[2], table[hknpConvexShape_convertVertexIdsToVertices_mask[numIds] & ids[2]]);
 }
 
 // @f4 0x1401a2bd0  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.inl:36
@@ -6236,8 +6236,8 @@ uint32_t hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius,
 
 // @f4 0x1401a3130  Havok/physics/physics/collide/shape/hknpShape.inl:60
 // src: REASONED initializes selected object fields from the argument and defaults.
-void InitializeFieldsFromArgumentAt13And20And12And18And14And10(uint8_t* fields, uint8_t value) {
-    fields[19] = value;
+void InitializeFieldsFromArgumentAt13And20And12And18And14And10(uint8_t* fields, uint8_t dispatchType) {
+    fields[19] = dispatchType;
     *reinterpret_cast<uint64_t*>(fields + 32) = 0;
     fields[18] = 0;
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
@@ -6246,13 +6246,13 @@ void InitializeFieldsFromArgumentAt13And20And12And18And14And10(uint8_t* fields, 
 }
 
 // @f4 0x1401a3150  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.inl:20
-void hknpSphereShape_init(void* rcx, void* rdx)
+void hknpSphereShape_init(void* rcx, void* center)
 {
     uint16_t* wordPtr = (uint16_t*)((uint8_t*)rcx + 0x10);
     *wordPtr = 0x111;
 
     uint8_t* basePtr = (uint8_t*)rcx + 0x30;
-    __m128 xmm0 = *(__m128*)rdx;
+    __m128 xmm0 = *(__m128*)center;
     uint16_t offset = *((uint16_t*)(basePtr + 2));
     uint8_t* __restrict vertices = basePtr + offset;
 
@@ -6281,17 +6281,17 @@ struct LaneMasks {
 };
 
 // Produces the per-lane "first less than second" masks of the two four-float blocks.  src: reasoned name
-void hkMxRealf_4_less(const LaneMasks* a, const LaneMasks* b, LaneMasks* result)
+void hkMxRealf_4_less(const LaneMasks* a, const LaneMasks* v, LaneMasks* mask)
 {
     __m128 ax = a->x;
     __m128 ay = _mm_castsi128_ps(a->y);
     __m128 aw = _mm_castsi128_ps(a->w);
     __m128 az = _mm_castsi128_ps(a->z);
 
-    result->x = _mm_cmplt_ps(ax, b->x);
-    result->y = _mm_castps_si128(_mm_cmplt_ps(ay, _mm_castsi128_ps(b->y)));
-    result->z = _mm_castps_si128(_mm_cmplt_ps(az, _mm_castsi128_ps(b->z)));
-    result->w = _mm_castps_si128(_mm_cmplt_ps(aw, _mm_castsi128_ps(b->w)));
+    mask->x = _mm_cmplt_ps(ax, v->x);
+    mask->y = _mm_castps_si128(_mm_cmplt_ps(ay, _mm_castsi128_ps(v->y)));
+    mask->z = _mm_castps_si128(_mm_cmplt_ps(az, _mm_castsi128_ps(v->z)));
+    mask->w = _mm_castps_si128(_mm_cmplt_ps(aw, _mm_castsi128_ps(v->w)));
 }
 
 // @f4 0x1401a31e0  Havok/common/base/math/vector/mx/hkmxvectorf.inl:279
@@ -6347,12 +6347,12 @@ struct PackedFlags {
 };
 
 // Atomically replaces the upper 16 bits of the packed word, keeping the lower 16.
-void hkReferencedObject_setMemorySizeAndFlags(PackedFlags* flags, uint32_t high)
+void hkReferencedObject_setMemorySizeAndFlags(PackedFlags* flags, uint32_t newMemSizeAndFlags)
 {
-    high <<= 16;
+    newMemSizeAndFlags <<= 16;
     for (;;) {
         long oldVal = flags->bits;
-        long newVal = (oldVal & 0xffff) | high;
+        long newVal = (oldVal & 0xffff) | newMemSizeAndFlags;
         if (_InterlockedCompareExchange(&flags->bits, newVal, oldVal) == oldVal)
             break;
     }

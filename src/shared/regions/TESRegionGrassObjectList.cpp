@@ -13,8 +13,8 @@
 
 // @f4 0x140291550  shared/regions/TESRegionGrassObjectList.cpp:23
 struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
-class TESRegionGrassObjectList : public SimpleListHead { public: TESRegionGrassObjectList(bool owns); virtual ~TESRegionGrassObjectList(); bool ownsObjects; uint32_t count; };
-TESRegionGrassObjectList::TESRegionGrassObjectList(bool owns) : ownsObjects(owns), count(0) {}
+class TESRegionGrassObjectList : public SimpleListHead { public: TESRegionGrassObjectList(bool abOwnsTESRegionGrassObjectMemory); virtual ~TESRegionGrassObjectList(); bool ownsObjects; uint32_t count; };
+TESRegionGrassObjectList::TESRegionGrassObjectList(bool abOwnsTESRegionGrassObjectMemory) : ownsObjects(abOwnsTESRegionGrassObjectMemory), count(0) {}
 
 // @f4 0x140291580  shared/regions/TESRegionGrassObjectList.cpp:31
 namespace ns_TESRegionGrassObjectList_dtor {
@@ -538,9 +538,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -553,7 +553,7 @@ void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& value, Lis
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -561,10 +561,10 @@ void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& value, Lis
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_TESRegionGrassObject_AddTail
 

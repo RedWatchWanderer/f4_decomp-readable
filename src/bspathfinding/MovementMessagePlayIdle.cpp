@@ -628,9 +628,9 @@ Result1* BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create()
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
@@ -684,16 +684,16 @@ struct Cls_142537ff0 {
     uint32_t unkB0;
 };
 
-extern "C" void MovementMessagePlayIdle_Write(Cls_142537ff0* self, void* obj)
+extern "C" void MovementMessagePlayIdle_Write(Cls_142537ff0* self, void* arStream)
 {
-    void** vtable = *reinterpret_cast<void***>(obj);
+    void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn58)(void*, uint32_t);
-    reinterpret_cast<Fn58>(vtable[0x58 / 8])(obj, self->unkB0);
-    MovementCorrection_Write(self->unk10, obj);
-    vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn58>(vtable[0x58 / 8])(arStream, self->unkB0);
+    MovementCorrection_Write(self->unk10, arStream);
+    vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn70)(void*, uint32_t*);
-    reinterpret_cast<Fn70>(vtable[0x70 / 8])(obj, &self->unkA8);
-    vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn70>(vtable[0x70 / 8])(arStream, &self->unkA8);
+    vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn0)(void*, uint32_t*);
-    reinterpret_cast<Fn0>(vtable[0])(obj, &self->unkA0);
+    reinterpret_cast<Fn0>(vtable[0])(arStream, &self->unkA0);
 }

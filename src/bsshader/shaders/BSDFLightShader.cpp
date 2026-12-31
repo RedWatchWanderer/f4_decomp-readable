@@ -348,7 +348,7 @@ bool BSDFLightShader::SetupTechnique(uint32_t auiCurrentPass)
 
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
-void BSDFLightShader::SetupMaterial(const BSShaderMaterial* material)
+void BSDFLightShader::SetupMaterial(const BSShaderMaterial* apMaterial)
 {
 }
 
@@ -1210,10 +1210,10 @@ struct Matrix {
 Matrix* DirectX_XMMatrixMultiply(Matrix* result, const Matrix* a, const void* b);
 
 // Replaces the matrix with DirectX_XMMatrixMultiply's product of it and b.
-Matrix* DirectX_XMMATRIX_operator_mul_assign(Matrix* matrix, const void* b)
+Matrix* DirectX_XMMATRIX_operator_mul_assign(Matrix* matrix, const void* M)
 {
     Matrix product;
-    *matrix = *DirectX_XMMatrixMultiply(&product, matrix, b);
+    *matrix = *DirectX_XMMatrixMultiply(&product, matrix, M);
     return matrix;
 }
 

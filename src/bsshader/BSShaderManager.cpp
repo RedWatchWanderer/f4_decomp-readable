@@ -548,9 +548,9 @@ extern uint8_t BSShaderManager_St_bInterior;
 extern float BSShadowLight_fFadeDistance;
 extern float BSShadowLight_fFadeDistanceSquared;
 
-void BSShaderManager::SetInterior(bool value)
+void BSShaderManager::SetInterior(bool abIsInterior)
 {
-    BSShaderManager_St_bInterior = value;
+    BSShaderManager_St_bInterior = abIsInterior;
     BSShadowLight_fFadeDistance = 200000.0f;
     BSShadowLight_fFadeDistanceSquared = 40000000000.0f;
 }
@@ -593,9 +593,9 @@ class ShadowSceneNode;
 extern void* BSShaderManager_St[];
 
 // Stores value in slot index of the global table at 0x146721b70.
-void BSShaderManager::SetShadowSceneNode(int32_t index, ShadowSceneNode* value)
+void BSShaderManager::SetShadowSceneNode(int32_t aiIndex, ShadowSceneNode* apSSN)
 {
-    BSShaderManager_St[index] = value;
+    BSShaderManager_St[aiIndex] = apSSN;
 }
 
 
@@ -1161,9 +1161,9 @@ void* BSShaderManager_GetCurrentAccumulator()
 class BSShaderAccumulator;
 extern void* BSShaderManager_pCurrentShaderAccumulator;
 
-void BSShaderManager::SetCurrentAccumulator(BSShaderAccumulator* rcx)
+void BSShaderManager::SetCurrentAccumulator(BSShaderAccumulator* apAccum)
 {
-    BSShaderManager_pCurrentShaderAccumulator = rcx;
+    BSShaderManager_pCurrentShaderAccumulator = apAccum;
 }
 
 
@@ -1249,8 +1249,8 @@ inline float TangentOf(float angle) {
 }
 
 // Sets the field-of-view scale: tan of half the new angle relative to the reference half angle.
-void BSShaderManager::SetFOV(float fieldOfView) {
-    float a = fieldOfView * 0.5f * real_3c8efa2e;
+void BSShaderManager::SetFOV(float afFOV) {
+    float a = afFOV * 0.5f * real_3c8efa2e;
     BSParticleShader_fFOVAdjust = TangentOf(a) / TangentOf(real_3f278d36);
 }
 
@@ -3228,10 +3228,10 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
 {
-	RefCounted** ppEntry = *apThis + auiStart;
-	for (unsigned int i = 0; i < auiCount; ++i)
+	RefCounted** ppEntry = *apThis + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i)
 	{
 		RefCounted* pObject = ppEntry[i];
 		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
@@ -3325,19 +3325,19 @@ struct UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* GetNewEntry(UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* entries);
+    UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* GetNewEntry(UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel::GetNewEntry(UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* entries)
+UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntryKernel::GetNewEntry(UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* apTable)
 {
     UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

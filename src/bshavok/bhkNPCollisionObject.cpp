@@ -1465,12 +1465,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x141d830e0  bscore/BSTScatterTable.h:236
@@ -1489,14 +1489,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &entries[table->freeOffset];
+            HashEntry* pentry = &apTable[table->freeOffset];
             if (pentry->next == 0) {
                 presult = pentry;
             }
@@ -1583,10 +1583,10 @@ const NiRTTI* bhkNPCollisionProxyObject_GetRTTI(const bhkNPCollisionProxyObject*
 // @f4 0x141d83190  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_Hash_NiPointer(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_Hash_NiPointer(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 
@@ -1851,10 +1851,10 @@ void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(Table_BSTScatterTab
 // @f4 0x141d833f0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x141d83410  bscore/bstset.h:84

@@ -3383,13 +3383,13 @@ public:
 // Makes room for a CombatBehaviorRepeat on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorRepeat, CombatBehaviorRepeat::FLAGS>(CombatBehaviorRepeat::FLAGS& a1)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorRepeat, CombatBehaviorRepeat::FLAGS>(CombatBehaviorRepeat::FLAGS& arData1)
 {
     uint32_t newSize = size + ((sizeof(CombatBehaviorRepeat) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, size };
     size = newSize;
-    new (buffer + object.offset) CombatBehaviorRepeat(a1);
+    new (buffer + object.offset) CombatBehaviorRepeat(arData1);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorRepeat_FLAGS
@@ -6328,18 +6328,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatTargetSelectorFixed_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_CombatTargetSelectorFixed_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8589,9 +8589,9 @@ CombatObjectBase* BSTDerivedCreator<DiveBombPathController, CombatObjectBase>::C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -11517,12 +11517,12 @@ struct PointerArray {
     void** data;
 };
 
-void BSTArray_Swap_BSPointerHandleSmartPointer(PointerArray* array, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_Swap_BSPointerHandleSmartPointer(PointerArray* array, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     void** items = array->data;
 
-    void** firstSlot = &items[firstIndex];
-    void** secondSlot = &items[secondIndex];
+    void** firstSlot = &items[aiIndex1];
+    void** secondSlot = &items[aiIndex2];
 
     void* firstValue = *firstSlot;
     void* secondValue = *secondSlot;
@@ -11534,12 +11534,12 @@ void BSTArray_Swap_BSPointerHandleSmartPointer(PointerArray* array, uint32_t fir
 // @f4 0x14115b750  bscore/BSTArray.inl:1300
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* tmp, uint32_t size);
 
-extern "C" void BSTArray_NiPoint3_BSScrapArrayAllocator_Swap(void* self, uint32_t destIndex, uint32_t srcIndex)
+extern "C" void BSTArray_NiPoint3_BSScrapArrayAllocator_Swap(void* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint8_t* base = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 8);
     uint8_t tmp[12];
-    uint8_t* src = base + static_cast<uint64_t>(srcIndex) * 12;
-    uint8_t* dest = base + static_cast<uint64_t>(destIndex) * 12;
+    uint8_t* src = base + static_cast<uint64_t>(aiIndex2) * 12;
+    uint8_t* dest = base + static_cast<uint64_t>(aiIndex1) * 12;
     BSTArrayInternal_SwapElements(dest, src, tmp, 12);
 }
 

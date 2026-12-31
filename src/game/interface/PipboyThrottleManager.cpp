@@ -590,13 +590,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_IPipboyThrottledValue(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_IPipboyThrottledValue(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x140c474f0  bscore/BSTScatterTable.h:1666
@@ -634,19 +634,19 @@ struct UintIPipboyThrottledValueEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintIPipboyThrottledValueEntry* GetNewEntry(UintIPipboyThrottledValueEntry* entries);
+    UintIPipboyThrottledValueEntry* GetNewEntry(UintIPipboyThrottledValueEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIPipboyThrottledValueEntry* UintIPipboyThrottledValueEntryKernel::GetNewEntry(UintIPipboyThrottledValueEntry* entries)
+UintIPipboyThrottledValueEntry* UintIPipboyThrottledValueEntryKernel::GetNewEntry(UintIPipboyThrottledValueEntry* apTable)
 {
     UintIPipboyThrottledValueEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -845,9 +845,9 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(Registry* r
                    const uint32_t& key, const RemovedValue& callback);
 
 bool BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue(Registry* registry, RegistryEntry* apTable, uint32_t auiHashValue,
-                   const uint32_t& aKey, RegistryValue** output)
+                   const uint32_t& aKey, RegistryValue** aValue)
 {
-    RemovedValue functor = {output};
+    RemovedValue functor = {aValue};
     return BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(registry, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue

@@ -694,9 +694,9 @@ struct Record
     unsigned value;
 };
 
-unsigned GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID(void*, void*, const Record* self)
+unsigned GameScript_BindTESFormToScript_mem_Form_GetFormID_Form_GetFormID(void*, void*, const Record* apSelf)
 {
-    return self->value;
+    return apSelf->value;
 }
 
 // @f4 0x1413ee8d0  game/script/bindings/BGSTESFormBindings.cpp:189

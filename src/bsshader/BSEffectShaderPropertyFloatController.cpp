@@ -635,8 +635,8 @@ int BSEffectShaderPropertyFloatController::QType() {
 
 // @f4 0x1428c6130  bsshader/BSEffectShaderPropertyFloatController.h:112
 
-void BSEffectShaderPropertyFloatController::SetType(unsigned int value) {
-    uiType = value;
+void BSEffectShaderPropertyFloatController::SetType(unsigned int auiType) {
+    uiType = auiType;
 }
 
 // @f4 0x142b4fbe0  bsshader/BSEffectShaderPropertyFloatController.cpp:22

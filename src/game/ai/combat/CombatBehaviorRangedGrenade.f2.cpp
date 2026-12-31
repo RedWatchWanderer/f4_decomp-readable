@@ -472,14 +472,14 @@ struct RadiusObj {
 struct Target { ValueHolder* p00; Vec3* p08; RadiusObj** p10; void* p18; };
 void CombatUtilities_CalculateAnticipatedLocation(void* obj, float value, Vec3* out);
 void BSTArray_Add_NiPointer_NiPoint3(void* array, void* ctx, Vec3* out);
-int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void* ctx)
+int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void* apTarget)
 {
     Vec3 anticipatedLocation;
-    CombatUtilities_CalculateAnticipatedLocation(ctx, self->p00->value, &anticipatedLocation);
+    CombatUtilities_CalculateAnticipatedLocation(apTarget, self->p00->value, &anticipatedLocation);
     RadiusObj** holder = self->p10; float px=anticipatedLocation.x, py=anticipatedLocation.y, pz=anticipatedLocation.z;
     RadiusObj* ro = *holder; float r = ro->radius; Vec3* center = self->p08;
     float dx=center->x-px, dy=center->y-py, dz=center->z-pz; float r2=r*r, d2=dx*dx+dy*dy+dz*dz;
-    if (d2 < r2) { Vec3 hit; hit.x=px; hit.y=py; hit.z=pz; BSTArray_Add_NiPointer_NiPoint3(self->p18, ctx, &hit); }
+    if (d2 < r2) { Vec3 hit; hit.x=px; hit.y=py; hit.z=pz; BSTArray_Add_NiPointer_NiPoint3(self->p18, apTarget, &hit); }
 
     return 1;
 }
@@ -487,8 +487,8 @@ int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void
 // @f4 0x14088d800  game/ai/combat/CombatBlackboard.inl:470
 // src: reasoned name (std::max on floats, written out; the first parameter is unused). Keeps the larger of the two
 // values in the first.
-void CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp(void* owner, float* value, const float* other)
+void CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp(void* owner, float* apObject1, const float* apObject2)
 {
-    const float* larger = (*value < *other) ? other : value;
-    *value = *larger;
+    const float* larger = (*apObject1 < *apObject2) ? apObject2 : apObject1;
+    *apObject1 = *larger;
 }

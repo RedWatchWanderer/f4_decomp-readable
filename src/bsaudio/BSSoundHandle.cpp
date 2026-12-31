@@ -408,12 +408,12 @@ bool BSSoundHandle::SetFrequency(float afNewFrequency) const
 void* BSAudioManager_QInstance();
 void BSAudioManager_SetFrequencyVariance(void* manager, uint32_t id, bool flag);
 
-bool BSSoundHandle_SetFrequencyVariance(const uint32_t* handle, bool flag)
+bool BSSoundHandle_SetFrequencyVariance(const uint32_t* handle, bool aiFreqVariance)
 {
     uint32_t id = *handle;
     if (id != 0xffffffff)
     {
-        BSAudioManager_SetFrequencyVariance(BSAudioManager_QInstance(), id, flag);
+        BSAudioManager_SetFrequencyVariance(BSAudioManager_QInstance(), id, aiFreqVariance);
         return true;
     }
     return false;

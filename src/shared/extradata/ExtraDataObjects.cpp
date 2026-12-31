@@ -1061,10 +1061,10 @@ void REFR_LOCK::SetLocked(bool abLocked)
 }   // namespace ns_REFR_LOCK_SetLocked
 
 // @f4 0x1400b7e90  shared/extradata/ExtraDataObjects.cpp:533
-bool REFR_LOCK_IsInaccessible(unsigned int x)
+bool REFR_LOCK_IsInaccessible(unsigned int aeLevel)
 {
-    if (((x - 5u) & ~3u) == 0) {
-        if (x != 6u)
+    if (((aeLevel - 5u) & ~3u) == 0) {
+        if (aeLevel != 6u)
             return true;
     }
     return false;
@@ -1302,10 +1302,10 @@ public:
     ExtraTeleport() {}
 };
 
-ExtraTeleport* ExtraTeleport_ctor(ExtraTeleport* self, uint64_t a)
+ExtraTeleport* ExtraTeleport_ctor(ExtraTeleport* self, uint64_t apTeleport)
 {
     self->type = 0x2b;
-    self->unk18 = a;
+    self->unk18 = apTeleport;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraTeleport::ExtraTeleport();
@@ -1364,10 +1364,10 @@ public:
     ExtraMapMarker() {}
 };
 
-ExtraMapMarker* ExtraMapMarker_ctor(ExtraMapMarker* self, uint64_t a)
+ExtraMapMarker* ExtraMapMarker_ctor(ExtraMapMarker* self, uint64_t apMapData)
 {
     self->type = 0x2c;
-    self->unk18 = a;
+    self->unk18 = apMapData;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraMapMarker::ExtraMapMarker();
@@ -1491,14 +1491,14 @@ public:
     ExtraAction() {}
 };
 
-ExtraAction* ExtraAction_ctor_uchar_TESObjectREFR(ExtraAction* self, uint8_t a, uint64_t b)
+ExtraAction* ExtraAction_ctor_uchar_TESObjectREFR(ExtraAction* self, uint8_t aFlag, uint64_t apActionRef)
 {
     self->type = 0xd;
-    self->unk18 = a;
+    self->unk18 = aFlag;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraAction::ExtraAction();
-    self->unk20 = b;
+    self->unk20 = apActionRef;
     return self;
 }
 
@@ -1605,23 +1605,23 @@ bool ExtraStartingPosition_CompareImpl(const StartingPosition& self, const Start
 }   // namespace ns_ExtraStartingPosition_CompareImpl
 
 // @f4 0x1400b84c0  shared/extradata/ExtraDataObjects.cpp:958
-bool ExtraOriginalReference_CompareImpl(char* apA, char* apB)
+bool ExtraOriginalReference_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400b84d0  shared/extradata/ExtraDataObjects.cpp:1042
 extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t size);
 
 // src: reasoned name
-void ReadRecordFields(void* record, void* reader)
+void ReadRecordFields(void* record, void* apFile)
 {
     uint32_t loadData[3];
     loadData[0] = 0;
     loadData[1] = 0;
     reinterpret_cast<uint8_t*>(loadData)[8] = 0;
 
-    TESFile_GetChunkData_uint(reader, loadData, sizeof(loadData));
+    TESFile_GetChunkData_uint(apFile, loadData, sizeof(loadData));
 
     uint8_t* destination = static_cast<uint8_t*>(record);
     *reinterpret_cast<uint64_t*>(destination + 0x18) = loadData[0];
@@ -1729,10 +1729,10 @@ public:
     ExtraLockList() {}
 };
 
-ExtraLockList* ExtraLockList_ctor(ExtraLockList* self, uint64_t a)
+ExtraLockList* ExtraLockList_ctor(ExtraLockList* self, uint64_t apList)
 {
     self->type = 0xa3;
-    self->unk18 = a;
+    self->unk18 = apList;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraLockList::ExtraLockList();
@@ -1817,10 +1817,10 @@ public:
     ExtraRank() {}
 };
 
-ExtraRank* ExtraRank_ctor(ExtraRank* self, int a)
+ExtraRank* ExtraRank_ctor(ExtraRank* self, int aiRank)
 {
     self->type = 0x23;
-    self->unk18 = a;
+    self->unk18 = aiRank;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraRank::ExtraRank();
@@ -2016,11 +2016,11 @@ struct ExtraHealth {
     uint32_t unk14;      // 0x14
     float    health;     // 0x18
 
-    ExtraHealth* Init(float value);
+    ExtraHealth* Init(float afHealth);
 };
 
-ExtraHealth* ExtraHealth::Init(float value) {
-    this->health = value;
+ExtraHealth* ExtraHealth::Init(float afHealth) {
+    this->health = afHealth;
     this->typeTag = 0x25;
     this->unk08 = 0;
     this->unk10 = 0;
@@ -2043,9 +2043,9 @@ public:
     ExtraTimeLeft() {}
 };
 
-ExtraTimeLeft* ExtraTimeLeft_ctor(ExtraTimeLeft* self, float a)
+ExtraTimeLeft* ExtraTimeLeft_ctor(ExtraTimeLeft* self, float afTime)
 {
-    self->unk18 = a;
+    self->unk18 = afTime;
     self->type = 0x27;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -2147,9 +2147,9 @@ struct ExtraSeed {
     ExtraSeed() {}
 };
 
-ExtraSeed* ExtraSeed_ctor(ExtraSeed* self, uint8_t v) {
+ExtraSeed* ExtraSeed_ctor(ExtraSeed* self, uint8_t aiSeed) {
     self->type12 = 0x30;
-    self->unk18 = v;
+    self->unk18 = aiSeed;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraSeed::ExtraSeed();
@@ -2305,9 +2305,9 @@ struct ExtraLocation {
     ExtraLocation() {}
 };
 
-ExtraLocation* ExtraLocation_ctor(ExtraLocation* self, uint64_t v) {
+ExtraLocation* ExtraLocation_ctor(ExtraLocation* self, uint64_t apLoc) {
     self->type12 = 0x89;
-    self->unk18 = v;
+    self->unk18 = apLoc;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraLocation::ExtraLocation();
@@ -2345,9 +2345,9 @@ struct ExtraMasterLocation {
     ExtraMasterLocation() {}
 };
 
-ExtraMasterLocation* ExtraMasterLocation_ctor(ExtraMasterLocation* self, uint64_t v) {
+ExtraMasterLocation* ExtraMasterLocation_ctor(ExtraMasterLocation* self, uint64_t apLoc) {
     self->type12 = 0x8a;
-    self->unk18 = v;
+    self->unk18 = apLoc;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraMasterLocation::ExtraMasterLocation();
@@ -2449,9 +2449,9 @@ struct ExtraTresPassPackage {
     ExtraTresPassPackage() {}
 };
 
-ExtraTresPassPackage* ExtraTresPassPackage_ctor(ExtraTresPassPackage* self, uint64_t v) {
+ExtraTresPassPackage* ExtraTresPassPackage_ctor(ExtraTresPassPackage* self, uint64_t apPack) {
     self->type12 = 0x1a;
-    self->unk18 = v;
+    self->unk18 = apPack;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraTresPassPackage::ExtraTresPassPackage();
@@ -2770,14 +2770,14 @@ ExtraRagDollData* ExtraRagDollData_ctor(ExtraRagDollData* self) {
 extern "C" bool RagDollData_Compare(const void* left, const void* right);
 
 // src: reasoned name
-bool CompareOptionalEntries(const void* const* left, const void* const* right)
+bool CompareOptionalEntries(const void* const* left, const void* const* arCompare)
 {
     const void* leftEntry = left[3];
     if (!leftEntry) {
-        if (right[3] != leftEntry) {
+        if (arCompare[3] != leftEntry) {
             return true;
         }
-    } else if (RagDollData_Compare(leftEntry, right[3])) {
+    } else if (RagDollData_Compare(leftEntry, arCompare[3])) {
         return true;
     }
 
@@ -3485,9 +3485,9 @@ ExtraEnableStateChildren::~ExtraEnableStateChildren()
 }   // namespace ns_ExtraEnableStateChildren_dtor
 
 // @f4 0x1400b9cb0  shared/extradata/ExtraDataObjects.cpp:1735
-bool ExtraAttachRef_CompareImpl(char* apA, char* apB)
+bool ExtraAttachRef_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400b9cc0  shared/extradata/ExtraDataObjects.cpp:1740
@@ -4045,10 +4045,10 @@ class BGSKeyword;
 extern void* WorkshopStackedItemParentObject_pForm;
 extern void* WorkshopAcousticSpaceKeyword_DO_pForm;
 
-bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword* p) {
+bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword* apKeyword) {
     void* pcheck1 = WorkshopStackedItemParentObject_pForm;
     void* pcheck2 = WorkshopAcousticSpaceKeyword_DO_pForm;
-    if ((pcheck1 && p == pcheck1) || (pcheck2 && p == pcheck2))
+    if ((pcheck1 && apKeyword == pcheck1) || (pcheck2 && apKeyword == pcheck2))
         return true;
     return false;
 }
@@ -4061,15 +4061,15 @@ bool CompareArrays_ExtraLinkedRef(void* lhs, void* rhs);
 }
 
 // src: reasoned name
-bool DifferInValueOrData(uint8_t* lhs, uint8_t* rhs)
+bool DifferInValueOrData(uint8_t* lhs, uint8_t* arCompare)
 {
     bool bmismatch = *reinterpret_cast<const uint32_t*>(lhs + 0x30) !=
-                     *reinterpret_cast<const uint32_t*>(rhs + 0x30);
+                     *reinterpret_cast<const uint32_t*>(arCompare + 0x30);
     if (!bmismatch) {
         uint8_t* lhsData = lhs + 0x18;
         QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(lhsData);
-        QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(rhs + 0x18);
-        bmismatch = !CompareArrays_ExtraLinkedRef(lhsData, rhs + 0x18);
+        QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(arCompare + 0x18);
+        bmismatch = !CompareArrays_ExtraLinkedRef(lhsData, arCompare + 0x18);
     }
     return bmismatch;
 }
@@ -4520,17 +4520,17 @@ public:
 class ExtraActivateRef : public BSExtraData
 {
 public:
-    const REF_ACTIVATE_DATA* GetData(TESObjectREFR* ref) const;
+    const REF_ACTIVATE_DATA* GetData(TESObjectREFR* apRef) const;
 
     uint8_t                         cActivateFlags;   // 18
     BSSimpleList<REF_ACTIVATE_DATA*> ParentList;      // 20
 };
 
-const REF_ACTIVATE_DATA* ExtraActivateRef::GetData(TESObjectREFR* ref) const
+const REF_ACTIVATE_DATA* ExtraActivateRef::GetData(TESObjectREFR* apRef) const
 {
-    if (ref)
+    if (apRef)
     {
-        BSPointerHandle<TESObjectREFR> handle = ref->TESObjectREFR_GetHandle();
+        BSPointerHandle<TESObjectREFR> handle = apRef->TESObjectREFR_GetHandle();
         for (const BSSimpleList<REF_ACTIVATE_DATA*>* node = &ParentList; node && !node->IsEmpty(); node = node->GetNext())
         {
             REF_ACTIVATE_DATA* data = node->GetItem();
@@ -5506,9 +5506,9 @@ int ExtraLevCreaModifier::GetAllBelowForce() {
 }   // namespace ns_ExtraLevCreaModifier_GetAllBelowForce
 
 // @f4 0x1400bc3e0  shared/extradata/ExtraDataObjects.cpp:2625
-bool ExtraLevCreaModifier_CompareImpl(char* apA, char* apB)
+bool ExtraLevCreaModifier_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400bc3f0  shared/extradata/ExtraDataObjects.cpp:2678
@@ -5634,8 +5634,8 @@ struct Pair510 {
 };
 
 // src: inequality test shared by the Extra* value types
-bool ExtraPoison_CompareImpl(Pair510* a, Pair510* b) {
-    return b->f20 != a->f20 || b->f18 != a->f18;
+bool ExtraPoison_CompareImpl(Pair510* a, Pair510* arCompare) {
+    return arCompare->f20 != a->f20 || arCompare->f18 != a->f18;
 }
 
 // @f4 0x1400bc530  shared/extradata/ExtraDataObjects.cpp:2722
@@ -5649,8 +5649,8 @@ struct Pair530 {
 };
 
 // src: inequality test shared by the Extra* value types
-bool ExtraEnchantment_CompareImpl(Pair530* a, Pair530* b) {
-    return b->f20 != a->f20 || b->f18 != a->f18 || b->f1a != a->f1a;
+bool ExtraEnchantment_CompareImpl(Pair530* a, Pair530* arCompare) {
+    return arCompare->f20 != a->f20 || arCompare->f18 != a->f18 || arCompare->f1a != a->f1a;
 }
 
 // @f4 0x1400bc560  shared/extradata/ExtraDataObjects.cpp:2730
@@ -5785,9 +5785,9 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraSpawnContainer_dtor
 
 // @f4 0x1400bc660  shared/extradata/ExtraDataObjects.cpp:2782
-bool ExtraSpawnContainer_CompareImpl(char* apA, char* apB)
+bool ExtraSpawnContainer_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400bc670  shared/extradata/ExtraDataObjects.cpp:2790
@@ -5838,9 +5838,9 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraAcousticParent_dtor
 
 // @f4 0x1400bc6c0  shared/extradata/ExtraDataObjects.cpp:2802
-bool ExtraAcousticParent_CompareImpl(char* apA, char* apB)
+bool ExtraAcousticParent_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400bc6d0  shared/extradata/ExtraDataObjects.cpp:2808
@@ -6402,10 +6402,10 @@ public:
     ExtraRefractionProperty() {}
 };
 
-ExtraRefractionProperty* ExtraRefractionProperty_ctor(ExtraRefractionProperty* self, float a)
+ExtraRefractionProperty* ExtraRefractionProperty_ctor(ExtraRefractionProperty* self, float afRefractionPower)
 {
     self->type = 0x47;
-    self->unk18 = a;
+    self->unk18 = afRefractionPower;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraRefractionProperty::ExtraRefractionProperty();
@@ -6650,21 +6650,21 @@ void BGSSaveGameBuffer_SaveDataEndian(SaveBuffer* buffer, const void* data, uint
 }
 
 // src: reasoned name
-void SaveFloatAndField(const void* object, SaveBuffer* buffer)
+void SaveFloatAndField(const void* object, SaveBuffer* apSaveGameBuffer)
 {
     const uint8_t* fields = static_cast<const uint8_t*>(object);
-    uint8_t* storage = reinterpret_cast<uint8_t*>(buffer);
+    uint8_t* storage = reinterpret_cast<uint8_t*>(apSaveGameBuffer);
     uint32_t& offset = *reinterpret_cast<uint32_t*>(storage + 0x14);
     const uint32_t end = offset + 4;
     const float value = *reinterpret_cast<const float*>(fields + 0x24);
 
     if (end > *reinterpret_cast<const uint32_t*>(storage + 0x10))
-        BGSSaveGameBuffer_ExpandBuffer(buffer, end);
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, end);
 
     uint8_t* data = *reinterpret_cast<uint8_t**>(storage + 0x08);
     *reinterpret_cast<float*>(data + offset) = value;
     offset = end;
-    BGSSaveGameBuffer_SaveDataEndian(buffer, fields + 0x28, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, fields + 0x28, 4, 4, 0);
 }
 
 // @f4 0x1400bd210  shared/extradata/ExtraDataObjects.cpp:3065
@@ -6692,10 +6692,10 @@ void ExtraCreatureAwakeSound::ExtraCreatureAwakeSound_LoadGame(BGSLoadFormBuffer
 extern "C" float real_3a83126f;
 
 // src: reasoned name from the float tolerance and value comparison.
-bool DifferInFloatOrValue(const void* left, const void* right)
+bool DifferInFloatOrValue(const void* left, const void* arCompare)
 {
     const uint8_t* lhs = static_cast<const uint8_t*>(left);
-    const uint8_t* rhs = static_cast<const uint8_t*>(right);
+    const uint8_t* rhs = static_cast<const uint8_t*>(arCompare);
     const float rightValue = *reinterpret_cast<const float*>(rhs + 0x24);
     const float leftValue = *reinterpret_cast<const float*>(lhs + 0x24);
 
@@ -7273,17 +7273,17 @@ struct RADIO_DATA
     uint32_t fMinWeakSignalRange;
     uint32_t fMaxWeakSignalRange;
     uint8_t bIgnoreDistanceCheck;
-    void Copy(RADIO_DATA* src);
+    void Copy(RADIO_DATA* apCopy);
 };
 
-void RADIO_DATA::Copy(RADIO_DATA* src)
+void RADIO_DATA::Copy(RADIO_DATA* apCopy)
 {
-    if (src)
+    if (apCopy)
     {
-        fRadioStation = src->fRadioStation;
-        fMinWeakSignalRange = src->fMinWeakSignalRange;
-        fMaxWeakSignalRange = src->fMaxWeakSignalRange;
-        bIgnoreDistanceCheck = src->bIgnoreDistanceCheck;
+        fRadioStation = apCopy->fRadioStation;
+        fMinWeakSignalRange = apCopy->fMinWeakSignalRange;
+        fMaxWeakSignalRange = apCopy->fMaxWeakSignalRange;
+        bIgnoreDistanceCheck = apCopy->bIgnoreDistanceCheck;
     }
 }
 
@@ -7590,14 +7590,14 @@ public:
     uint32_t field18;
 };
 
-ExtraPatrolRefInUseData* ExtraPatrolRefInUseData_ctor(ExtraPatrolRefInUseData* self, PatrolSrc_dd60* src)
+ExtraPatrolRefInUseData* ExtraPatrolRefInUseData_ctor(ExtraPatrolRefInUseData* self, PatrolSrc_dd60* apUser)
 {
     self->unk08 = nullptr;
     self->type12 = 0x84;
     self->ExtraPatrolRefInUseData::ExtraPatrolRefInUseData();
     self->unk10 = 0;
-    if (src) {
-        self->field18 = src->field14;
+    if (apUser) {
+        self->field18 = apUser->field14;
         return self;
     }
     self->field18 = 0;
@@ -7834,9 +7834,9 @@ bool ExtraPatrolRefInUseData::GetCanBeUsedBy(const TESObjectREFR* apPotentialUse
 }   // namespace ns_ExtraPatrolRefInUseData_GetCanBeUsedBy
 
 // @f4 0x1400bdea0  shared/extradata/ExtraDataObjects.cpp:3452
-bool ExtraPatrolRefInUseData_CompareImpl(char* apA, char* apB)
+bool ExtraPatrolRefInUseData_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400bdeb0  shared/extradata/ExtraDataObjects.cpp:3459
@@ -7845,15 +7845,15 @@ struct ExtraOcclusionPlaneRefData {
     const uint32_t* values;
 };
 
-bool ExtraOcclusionPlaneRefData_CompareImpl(const ExtraOcclusionPlaneRefData* self, const ExtraOcclusionPlaneRefData* other)
+bool ExtraOcclusionPlaneRefData_CompareImpl(const ExtraOcclusionPlaneRefData* self, const ExtraOcclusionPlaneRefData* arCompare)
 {
-    if (!self->values && !other->values)
+    if (!self->values && !arCompare->values)
         return false;
-    if (!self->values || !other->values)
+    if (!self->values || !arCompare->values)
         return true;
 
     const uint32_t* lhs = self->values;
-    const uint32_t* rhs = other->values;
+    const uint32_t* rhs = arCompare->values;
     for (int64_t i = 0; i < 4; ++i) {
         if (lhs[i] != rhs[i])
             return true;
@@ -8221,9 +8221,9 @@ void GuardInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }   // namespace ns_ExtraGuardedRefData_GuardInfo_SaveGame
 
 // @f4 0x1400be580  shared/extradata/ExtraDataObjects.cpp:828
-bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* left, const unsigned int& right)
+bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* arGuardArrayEntry, const unsigned int& arGuardFormID)
 {
-    return *left == right;
+    return *arGuardArrayEntry == arGuardFormID;
 }
 
 // @f4 0x1400be590  shared/extradata/ExtraDataObjects.cpp:699
@@ -8548,9 +8548,9 @@ void ExtraSayToTopicInfo::SetTopic(TESTopic* apTopic) {
 }   // namespace ns_ExtraSayToTopicInfo_SetTopic
 
 // @f4 0x1400bea80  shared/extradata/ExtraDataObjects.cpp:3391
-void ExtraSayToTopicInfo_SetVoiceDone(unsigned char* owner, unsigned char value)
+void ExtraSayToTopicInfo_SetVoiceDone(unsigned char* owner, unsigned char abDone)
 {
-    owner[0x51] = value;
+    owner[0x51] = abDone;
 }
 
 // @f4 0x1400bea90  shared/extradata/ExtraDataObjects.cpp:3397
@@ -10006,9 +10006,9 @@ bool ExtraCellGodRays::ExtraSceneData_CompareImpl(const BSExtraData& arCompare) 
 }   // namespace ns_ExtraSceneData_CompareImpl
 
 // @f4 0x1400c0910  shared/extradata/ExtraDataObjects.cpp:4508
-bool ExtraModRank_CompareImpl(char* apA, char* apB)
+bool ExtraModRank_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400c0920  shared/extradata/ExtraDataObjects.cpp:4622
@@ -11802,21 +11802,21 @@ bool ExtraAlphaCutoff_CompareImpl(S_25d0* a, S_25d0* arCompare)
 }   // namespace ns_ExtraAlphaCutoff_CompareImpl
 
 // @f4 0x1400c25f0  shared/extradata/ExtraDataObjects.cpp:4484
-bool ExtraHorse_CompareImpl(char* apA, char* apB)
+bool ExtraHorse_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400c2600  shared/extradata/ExtraDataObjects.cpp:4491
-bool ExtraForcedTarget_CompareImpl(char* apA, char* apB)
+bool ExtraForcedTarget_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400c2610  shared/extradata/ExtraDataObjects.cpp:4498
-bool ExtraForcedLandingMarker_CompareImpl(char* apA, char* apB)
+bool ExtraForcedLandingMarker_CompareImpl(char* apA, char* arCompare)
 {
-	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
+	return *reinterpret_cast<int*>(arCompare + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
 // @f4 0x1400c2620  shared/extradata/ExtraDataObjects.cpp:2756
@@ -11826,12 +11826,12 @@ struct S_2620 {
     uint32_t d1c;
 };
 
-bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* b)
+bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* arCompare)
 {
     bool bretVal = false;
-    if (b->w18 != a->w18)
+    if (arCompare->w18 != a->w18)
         return true;
-    if (b->d1c != a->d1c)
+    if (arCompare->d1c != a->d1c)
         bretVal = true;
     return bretVal;
 }
@@ -12235,7 +12235,7 @@ struct ExtraInteraction
 {
 	char pad00[0x18];
 	Member18_Object k18;
-    unsigned char ShouldSave(unsigned __int64 auiArg1);
+    unsigned char ShouldSave(unsigned __int64 apRef);
 };
 
 struct Local18
@@ -12245,13 +12245,13 @@ struct Local18
 
 void BSTArray_ForEach_lambda_4842ca24(void*, void*);
 
-unsigned char ExtraInteraction::ShouldSave(unsigned __int64 auiArg1)
+unsigned char ExtraInteraction::ShouldSave(unsigned __int64 apRef)
 {
 	Localm18 kLocalm18;
 	Local18 kLocal18;
-	if (auiArg1)
+	if (apRef)
 	{
-	kLocalm18.p0 = &auiArg1;
+	kLocalm18.p0 = &apRef;
 	kLocal18.u0 = 1;
 	kLocalm18.p8 = &kLocal18;
 	BSTArray_ForEach_lambda_4842ca24(&k18, &kLocalm18);
@@ -15311,9 +15311,9 @@ void ExtraActorValueStorage::Revert()
 
 void* ActorValueStorage_Compare(void*, void*);
 
-void* ExtraActorValueStorage_CompareImpl(char* rcx, char* rdx)
+void* ExtraActorValueStorage_CompareImpl(char* rcx, char* arCompare)
 {
-    return ActorValueStorage_Compare(rcx + 24, rdx + 24);
+    return ActorValueStorage_Compare(rcx + 24, arCompare + 24);
 }
 
 // @f4 0x1400c6990  shared/extradata/ExtraDataObjects.cpp:6481

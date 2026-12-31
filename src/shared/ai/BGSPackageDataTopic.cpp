@@ -60,9 +60,9 @@ extern "C" void* IPackageData_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
 extern "C" void BGSTopicSubtypeUnion_Copy(void* dst, void* src);
 
-extern "C" void BGSPackageDataTopic_Copy(void* self, void* obj)
+extern "C" void BGSPackageDataTopic_Copy(void* self, void* apSource)
 {
-    void* pvalidSource = RTDynamicCast(obj, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataTopic_RTTI_Type_Descriptor, 0);
+    void* pvalidSource = RTDynamicCast(apSource, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataTopic_RTTI_Type_Descriptor, 0);
     if (pvalidSource != nullptr) {
         BGSTopicSubtypeUnion_Copy(reinterpret_cast<uint8_t*>(self) + 0x10, reinterpret_cast<uint8_t*>(pvalidSource) + 0x10);
     }
@@ -765,9 +765,9 @@ template IPackageData* BSTDerivedCreator<BGSPackageDataTopic, IPackageData>::Cre
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 

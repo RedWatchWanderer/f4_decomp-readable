@@ -114,10 +114,10 @@ struct Object
 void NiAnimationKey_LoadBinary();
 void NiPoint3_LoadBinary(void*, unsigned __int64);
 
-void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
+void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 stream)
 {
 	NiAnimationKey_LoadBinary();
-	NiPoint3_LoadBinary(&apThis->k4, auiArg1);
+	NiPoint3_LoadBinary(&apThis->k4, stream);
 }
 
 // @f4 0x141c2e630  gamebryo/corelibs/nianimation/NiPosKey.cpp:217
@@ -144,10 +144,10 @@ struct Arg1
 void NiAnimationKey_SaveBinary();
 void NiPoint3_SaveBinary(void*, unsigned __int64);
 
-void NiPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiPosKey_SaveBinary(unsigned __int64 stream, Arg1* pkKey)
 {
 	NiAnimationKey_SaveBinary();
-	NiPoint3_SaveBinary(&apArg1->k4, auiArg0);
+	NiPoint3_SaveBinary(&pkKey->k4, stream);
 }
 
 // @f4 0x141c2ebf0  gamebryo/corelibs/nianimation/NiPosKey.cpp:108
@@ -169,9 +169,9 @@ extern float NiPosKey_ms_kDefault_z;
 
 Vec3_141c2ebf0* NiPosKey_GenInterp(Vec3_141c2ebf0* out, float t, const char* keys, uint32_t a, uint32_t count, uint32_t* index, uint8_t stride);
 
-Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float fTime, const char* pkKeys, uint32_t eType, uint32_t count, uint8_t ucSize)
+Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float fTime, const char* pkKeys, uint32_t eType, uint32_t uiNumKeys, uint8_t ucSize)
 {
-    if (count != 0)
+    if (uiNumKeys != 0)
     {
         const Key_141c2ebf0* first = (const Key_141c2ebf0*)pkKeys;
         if (!(fTime >= first->time))
@@ -181,7 +181,7 @@ Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float fTime, cons
             out->z = first->z;
             return out;
         }
-        uint32_t offset = (count - 1) * ucSize;
+        uint32_t offset = (uiNumKeys - 1) * ucSize;
         if (fTime > ((const Key_141c2ebf0*)(pkKeys + offset))->time)
         {
             out->x = ((const Key_141c2ebf0*)(pkKeys + offset))->x;
@@ -190,7 +190,7 @@ Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float fTime, cons
             return out;
         }
         uint32_t index = 0;
-        NiPosKey_GenInterp(out, fTime, pkKeys, eType, count, &index, ucSize);
+        NiPosKey_GenInterp(out, fTime, pkKeys, eType, uiNumKeys, &index, ucSize);
         return out;
     }
     out->x = NiPosKey_ms_kDefault;
@@ -254,9 +254,9 @@ void NiPosKey_FillDerivedVals()
 
 
 // src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiPosKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+void NiPosKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+    *static_cast<NiPoint3*>(pResult) = NiPoint3::ZERO;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
@@ -266,9 +266,9 @@ void NiPosKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*
 
 
 // src: TABLE (InterpolateD1 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+void NiPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+    *static_cast<NiPoint3*>(pResult) = NiPoint3::ZERO;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
@@ -278,9 +278,9 @@ void NiPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* /*startKe
 
 
 // src: TABLE (InterpolateD2 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+void NiPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+    *static_cast<NiPoint3*>(pResult) = NiPoint3::ZERO;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 

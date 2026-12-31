@@ -14,12 +14,12 @@ protected:
 
 // src: PC_PDB_2019 0x141515e70
 template <>
-int hkcdGskBase::process_point_edge<1>(hkVector4f* __restrict point, hkVector4f* __restrict vertices, int,
-                                       hkVector4f* __restrict direction)
+int hkcdGskBase::process_point_edge<1>(hkVector4f* __restrict vertexA, hkVector4f* __restrict vertexB, int,
+                                       hkVector4f* __restrict support)
 {
-    const hkVector4f end = vertices[1];
-    const hkVector4f origin = *point;
-    const hkVector4f start = vertices[0];
+    const hkVector4f end = vertexB[1];
+    const hkVector4f origin = *vertexA;
+    const hkVector4f start = vertexB[0];
     hkVector4f edge;
     edge.setSub(end, start);
     hkVector4f fromPointToEnd;
@@ -44,13 +44,13 @@ int hkcdGskBase::process_point_edge<1>(hkVector4f* __restrict point, hkVector4f*
         invLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(edgeLen2);
         hkVector4f normal;
         normal.setCross(edge, c);
-        direction->setMul(normal, invLengthSquared);
+        support->setMul(normal, invLengthSquared);
         count = 2;
     } else {
         hkVector4f newVertexB;
         newVertexB.setSelect(adot.lessEqualZero(), end, start);
-        vertices[0] = newVertexB;
-        direction->setSub(origin, newVertexB);
+        vertexB[0] = newVertexB;
+        support->setSub(origin, newVertexB);
         count = 1;
     }
     return count;
@@ -69,18 +69,18 @@ protected:
 
 // src: PC_PDB_2019 0x141515fa0
 template <>
-int hkcdGskBase::process_point_edge<-1>(hkVector4f* __restrict point,
-                                      hkVector4f* __restrict edge, int,
-                                      hkVector4f* __restrict closest)
+int hkcdGskBase::process_point_edge<-1>(hkVector4f* __restrict vertexA,
+                                      hkVector4f* __restrict vertexB, int,
+                                      hkVector4f* __restrict support)
 {
-    const hkVector4f end = edge[1];
-    const hkVector4f start = edge[0];
+    const hkVector4f end = vertexB[1];
+    const hkVector4f start = vertexB[0];
     hkVector4f direction;
     direction.setSub(end, start);
     hkVector4f toEnd;
-    toEnd.setSub(end, point[0]);
+    toEnd.setSub(end, vertexA[0]);
     hkVector4f toStart;
-    toStart.setSub(start, point[0]);
+    toStart.setSub(start, vertexA[0]);
     const hkSimdFloat32 adot = toEnd.dot<3>(direction);
     const hkSimdFloat32 bdot = toStart.dot<3>(direction);
 
@@ -94,16 +94,16 @@ int hkcdGskBase::process_point_edge<-1>(hkVector4f* __restrict point,
         c.setCross(direction, toStart);
         hkSimdFloat32 inverseLengthSquared;
         inverseLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(edgeLen2);
-        closest->setCross(c, direction);
-        closest->mul(inverseLengthSquared);
+        support->setCross(c, direction);
+        support->mul(inverseLengthSquared);
         result = 2;
     } else {
         hkVector4f newVertexB;
         newVertexB.setSelect(adot.lessEqualZero(), end, start);
         hkVector4f distance;
-        distance.setSub(newVertexB, point[0]);
-        *closest = distance;
-        edge[0] = newVertexB;
+        distance.setSub(newVertexB, vertexA[0]);
+        *support = distance;
+        vertexB[0] = newVertexB;
         result = 1;
     }
     return result;

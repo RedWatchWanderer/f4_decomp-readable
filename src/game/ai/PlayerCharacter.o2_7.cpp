@@ -425,9 +425,9 @@ bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source);   // the c
 
 // src: the function's name is not known. Stores the inverse of BGSInstancedQuestObjective_IsValid(second argument) through the third and
 // returns 1.
-uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, NegatedResultSource* source, bool* result)
+uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, NegatedResultSource* iter, bool* abRemove)
 {
-    *result = !BGSInstancedQuestObjective_IsValid(source);
+    *abRemove = !BGSInstancedQuestObjective_IsValid(iter);
     return 1;
 }
 
@@ -436,9 +436,9 @@ class NegatedResultSource;
 bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source, bool* result);   // the check
 
 // src: the function's name is not known. Stores the inverse of BGSInstancedQuestObjective_IsValid through the second argument and returns 1.
-uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* source, bool* result)
+uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* iter, bool* abRemove)
 {
-    *result = !BGSInstancedQuestObjective_IsValid(source, result);
+    *abRemove = !BGSInstancedQuestObjective_IsValid(iter, abRemove);
     return 1;
 }
 
@@ -535,14 +535,14 @@ struct Obj {
     float* unk08;
 };
 
-extern "C" int PlayerCharacter_lambda_505fc073_operator_call(Obj* self, void* arg)
+extern "C" int PlayerCharacter_lambda_505fc073_operator_call(Obj* self, void* apColObj)
 {
-    if (arg != nullptr) {
-        float fmass = bhkNPCollisionObject_GetMass(arg);
+    if (apColObj != nullptr) {
+        float fmass = bhkNPCollisionObject_GetMass(apColObj);
         float* p = self->unk08;
         if (fmass > *p) {
             *p = fmass;
-            *self->unk00 = arg;
+            *self->unk00 = apColObj;
         }
     }
     return 0;

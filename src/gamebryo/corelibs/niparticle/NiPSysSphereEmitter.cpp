@@ -119,16 +119,16 @@ struct Record {
     char unknown000[0x78];
     uint32_t value;
 
-    void NiPSysSphereEmitter_SaveBinary(File* file);
+    void NiPSysSphereEmitter_SaveBinary(File* kStream);
 };
 
 void NiPSysVolumeEmitter_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiPSysSphereEmitter_SaveBinary(File* file)
+void Record::NiPSysSphereEmitter_SaveBinary(File* kStream)
 {
-    NiPSysVolumeEmitter_SaveBinary(this, file);
-    Stream* s = file->stream;
+    NiPSysVolumeEmitter_SaveBinary(this, kStream);
+    Stream* s = kStream->stream;
     s->position += s->Read(&value, 4);
 }
 

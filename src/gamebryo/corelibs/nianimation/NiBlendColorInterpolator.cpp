@@ -14,7 +14,7 @@ class ClonedObject
 {
 public:
 	void NiBlendInterpolator_CopyMembers(ClonedObject* a_dest, NiCloningProcess& a_cloning);  // base CopyMembers
-	void NiBlendColorInterpolator_CopyMembers(ClonedObject* a_dest, NiCloningProcess& a_cloning);
+	void NiBlendColorInterpolator_CopyMembers(ClonedObject* pkDest, NiCloningProcess& kCloning);
 
 	uint8_t  unk00[0x48];
 	float    value48;  // 48
@@ -24,14 +24,14 @@ public:
 	bool     flag58;   // 58
 };
 
-void ClonedObject::NiBlendColorInterpolator_CopyMembers(ClonedObject* a_dest, NiCloningProcess& a_cloning)
+void ClonedObject::NiBlendColorInterpolator_CopyMembers(ClonedObject* pkDest, NiCloningProcess& kCloning)
 {
-	NiBlendInterpolator_CopyMembers(a_dest, a_cloning);
-	a_dest->value48 = value48;
-	a_dest->value4C = value4C;
-	a_dest->value50 = value50;
-	a_dest->value54 = value54;
-	a_dest->flag58 = flag58;
+	NiBlendInterpolator_CopyMembers(pkDest, kCloning);
+	pkDest->value48 = value48;
+	pkDest->value4C = value4C;
+	pkDest->value50 = value50;
+	pkDest->value54 = value54;
+	pkDest->flag58 = flag58;
 }
 
 // @f4 0x141c31b80  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:171

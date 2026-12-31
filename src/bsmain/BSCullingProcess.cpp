@@ -3380,8 +3380,8 @@ extern "C" void CullingJob_SubGroupScrapHeap_dtor(void* self)
 
 // @f4 0x141cd0250  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -5175,16 +5175,16 @@ struct Item {
 
 // The storage of an array of the elements.
 struct ItemArray {
-    void BSTArray_DestructItems_CullingJob(uint32_t index, uint32_t count);
+    void BSTArray_DestructItems_CullingJob(uint32_t aiStartIndex, uint32_t aiCount);
 
     Item* data;
 };
 
 // Ends count elements starting at an index, dropping the objects they hold.
-void ItemArray::BSTArray_DestructItems_CullingJob(uint32_t index, uint32_t count)
+void ItemArray::BSTArray_DestructItems_CullingJob(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item* ploc = &data[index];
-    for (uint32_t i = 0; i < count; ++i) {
+    Item* ploc = &data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         ploc->~Item();
         ++ploc;
     }
@@ -5331,15 +5331,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
 
 // @f4 0x141cd26f0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x141cd2710  bscore/BSTScatterTable.h:213
@@ -5642,9 +5642,9 @@ Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* apPage) { r
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd
 
 // @f4 0x141cd2b20  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_CullingJob(void* rcx)
+void* BSTObjectArena_PageEndT_CullingJob(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x141cd2b30  bscore/BSTObjectArena.h:68

@@ -183,7 +183,7 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* apActor, const Destination* arDestination, void* aParameters) : Path(apActor, aParameters), Request(), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -373,7 +373,7 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* apActor, const Destination* arDestination, void* aParameters) : Path(apActor, aParameters), Request(), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -1648,8 +1648,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -2023,8 +2023,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -2159,7 +2159,7 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* apActor, const Destination* arDestination, void* aParameters) : Path(apActor, aParameters), Request(), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -3695,8 +3695,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -4079,8 +4079,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -4226,7 +4226,7 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* apActor, const Destination* arDestination, void* aParameters) : Path(apActor, aParameters), Request(), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -4384,7 +4384,7 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* apActor, const Destination* arDestination, void* aParameters) : Path(apActor, aParameters), Request(), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -5746,8 +5746,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -6076,8 +6076,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -6133,7 +6133,7 @@ template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* apActor, const Destination* arDestination, void* aParameters) : Path(apActor, aParameters), Request(), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)

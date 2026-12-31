@@ -1938,7 +1938,7 @@ struct RayBox
     BoxFrame model, world;
 };
 
-int NiOBBox_FindIntersection_2(const RayBox& box, const BoxVector& origin, const BoxVector& direction,
+int NiOBBox_FindIntersection_2(const RayBox& box, const BoxVector& origin, const BoxVector& dir,
                   float& distance, BoxVector& normal)
 {
     float fTMin = -FLT_MAX;
@@ -1951,7 +1951,7 @@ int NiOBBox_FindIntersection_2(const RayBox& box, const BoxVector& origin, const
     for (int i = 0; i < 3; ++i) {
         const BoxVector& axis = worldAxis[i];
         float fAxisDotDiff = axis.x * diff.x + axis.y * diff.y + axis.z * diff.z;
-        float fAxisDotDir = axis.x * direction.x + axis.y * direction.y + axis.z * direction.z;
+        float fAxisDotDir = axis.x * dir.x + axis.y * dir.y + axis.z * dir.z;
         if (fabsf(fAxisDotDir) > 1e-7f) {
             float inverse = 1.0f / fAxisDotDir;
             float fT1 = (fAxisDotDiff + halfSize[i]) * inverse;
@@ -1986,7 +1986,7 @@ int NiOBBox_FindIntersection_2(const RayBox& box, const BoxVector& origin, const
             return 0;
         normal = axes[iMaxAxis];
     }
-    if (normal.x * direction.x + normal.y * direction.y + normal.z * direction.z > 0.0f) {
+    if (normal.x * dir.x + normal.y * dir.y + normal.z * dir.z > 0.0f) {
         normal.x = -normal.x;
         normal.y = -normal.y;
         normal.z = -normal.z;

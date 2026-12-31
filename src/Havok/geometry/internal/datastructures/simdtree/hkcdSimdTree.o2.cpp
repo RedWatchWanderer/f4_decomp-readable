@@ -725,14 +725,14 @@ namespace hkcdSimdTreeUtils
 template <>
 void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>>(
 	const hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>& getLeafAabb,
-	const hkcdSimdTree::Node* base,
+	const hkcdSimdTree::Node* nodes,
 	hkcdSimdTree::Node* __restrict node)
 {
 	hkAabb aabb0, aabb1, aabb2, aabb3;
-	_getAabb<0>(getLeafAabb, base, node, &aabb0);
-	_getAabb<1>(getLeafAabb, base, node, &aabb1);
-	_getAabb<2>(getLeafAabb, base, node, &aabb2);
-	_getAabb<3>(getLeafAabb, base, node, &aabb3);
+	_getAabb<0>(getLeafAabb, nodes, node, &aabb0);
+	_getAabb<1>(getLeafAabb, nodes, node, &aabb1);
+	_getAabb<2>(getLeafAabb, nodes, node, &aabb2);
+	_getAabb<3>(getLeafAabb, nodes, node, &aabb3);
 	_MM_TRANSPOSE4_PS(aabb0.m_min.m_quad, aabb1.m_min.m_quad, aabb2.m_min.m_quad, aabb3.m_min.m_quad);
 	_MM_TRANSPOSE4_PS(aabb0.m_max.m_quad, aabb1.m_max.m_quad, aabb2.m_max.m_quad, aabb3.m_max.m_quad);
 	node->m_lx = aabb0.m_min;
@@ -959,14 +959,14 @@ namespace hkcdSimdTreeUtils
 template <>
 void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>(
 	const hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16& getLeafAabb,
-	const hkcdSimdTree::Node* base,
+	const hkcdSimdTree::Node* nodes,
 	hkcdSimdTree::Node* __restrict node)
 {
 	hkAabb aabb0, aabb1, aabb2, aabb3;
-	_getAabb<0>(getLeafAabb, base, node, &aabb0);
-	_getAabb<1>(getLeafAabb, base, node, &aabb1);
-	_getAabb<2>(getLeafAabb, base, node, &aabb2);
-	_getAabb<3>(getLeafAabb, base, node, &aabb3);
+	_getAabb<0>(getLeafAabb, nodes, node, &aabb0);
+	_getAabb<1>(getLeafAabb, nodes, node, &aabb1);
+	_getAabb<2>(getLeafAabb, nodes, node, &aabb2);
+	_getAabb<3>(getLeafAabb, nodes, node, &aabb3);
 	_MM_TRANSPOSE4_PS(aabb0.m_min.m_quad, aabb1.m_min.m_quad, aabb2.m_min.m_quad, aabb3.m_min.m_quad);
 	_MM_TRANSPOSE4_PS(aabb0.m_max.m_quad, aabb1.m_max.m_quad, aabb2.m_max.m_quad, aabb3.m_max.m_quad);
 	node->m_lx = aabb0.m_min;
@@ -1193,14 +1193,14 @@ namespace hkcdSimdTreeUtils
 template <>
 void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>(
 	const hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit& getLeafAabb,
-	const hkcdSimdTree::Node* base,
+	const hkcdSimdTree::Node* nodes,
 	hkcdSimdTree::Node* __restrict node)
 {
 	hkAabb aabb0, aabb1, aabb2, aabb3;
-	_getAabb<0>(getLeafAabb, base, node, &aabb0);
-	_getAabb<1>(getLeafAabb, base, node, &aabb1);
-	_getAabb<2>(getLeafAabb, base, node, &aabb2);
-	_getAabb<3>(getLeafAabb, base, node, &aabb3);
+	_getAabb<0>(getLeafAabb, nodes, node, &aabb0);
+	_getAabb<1>(getLeafAabb, nodes, node, &aabb1);
+	_getAabb<2>(getLeafAabb, nodes, node, &aabb2);
+	_getAabb<3>(getLeafAabb, nodes, node, &aabb3);
 	_MM_TRANSPOSE4_PS(aabb0.m_min.m_quad, aabb1.m_min.m_quad, aabb2.m_min.m_quad, aabb3.m_min.m_quad);
 	_MM_TRANSPOSE4_PS(aabb0.m_max.m_quad, aabb1.m_max.m_quad, aabb2.m_max.m_quad, aabb3.m_max.m_quad);
 	node->m_lx = aabb0.m_min;

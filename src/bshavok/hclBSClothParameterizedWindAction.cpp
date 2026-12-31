@@ -42,11 +42,11 @@ void hclBSClothParameterizedWindAction_updateAirVelocity(LocalHclBSClothParamete
 
 // src: RTTI (slot 7 of hclBSClothParameterizedWindAction's vtable); the function's name is not known. Advances the
 // action's time (+0x40) by the step; while it is active (+0x58) continues in hclBSClothParameterizedWindAction_updateAirVelocity with the new time.
-void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindAction* action, float step)
+void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindAction* action, float timestep)
 {
     char* bytes = reinterpret_cast<char*>(action);
     bool active = bytes[0x58] != 0;
-    float time = *reinterpret_cast<float*>(bytes + 0x40) + step;
+    float time = *reinterpret_cast<float*>(bytes + 0x40) + timestep;
     *reinterpret_cast<float*>(bytes + 0x40) = time;
     if (active) {
         hclBSClothParameterizedWindAction_updateAirVelocity(action, time);

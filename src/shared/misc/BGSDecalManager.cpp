@@ -2821,11 +2821,11 @@ struct RawHolder {
 bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(Source* source, RawHolder* result);
 
 // Fetches the object into result.
-bool BSLoadGameAVObject_NiAVObject(Source* source, NiPointer<NiRefObject>& result) {
+bool BSLoadGameAVObject_NiAVObject(Source* apLoadGameBuffer, NiPointer<NiRefObject>& arObject) {
     RawHolder pobject;
     pobject.object = 0;
-    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(source, &pobject);
-    result = pobject.object;
+    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
+    arObject = pobject.object;
     return found;
 }
 
@@ -4330,8 +4330,8 @@ RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self
 
 // @f4 0x140186290  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -4481,13 +4481,13 @@ struct Quad
 {
 	__m128 m_value;  // 00
 
-	Quad* NiPoint3A_operator_assign(const Quad& a_other);
+	Quad* NiPoint3A_operator_assign(const Quad& arRhs);
 };
 
 // Copies the other vector and returns this.
-Quad* Quad::NiPoint3A_operator_assign(const Quad& a_other)
+Quad* Quad::NiPoint3A_operator_assign(const Quad& arRhs)
 {
-	m_value = a_other.m_value;
+	m_value = arRhs.m_value;
 	return this;
 }
 
@@ -5870,9 +5870,9 @@ uint64_t* Object::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt(ui
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x1401874f0  gamebryo/corelibs/nimain/niflags.h:48
-bool NiTFlags_unsigned_short_NiProperty_GetBit(const unsigned short* flags, unsigned short mask)
+bool NiTFlags_unsigned_short_NiProperty_GetBit(const unsigned short* flags, unsigned short aMask)
 {
-    return (*flags & mask) != 0;
+    return (*flags & aMask) != 0;
 }
 
 // @f4 0x140187500  gamebryo/corelibs/nimain/NiAlphaProperty.h:41
@@ -8317,9 +8317,9 @@ void BSTempEffect_SetInterfaceEffect()
 }
 
 // @f4 0x140189250  bsshader/shaders/BSLightingShaderProperty.h:638
-void BSLightingShaderProperty_SetStencilRef(void* self, uint16_t value)
+void BSLightingShaderProperty_SetStencilRef(void* self, uint16_t auiValue)
 {
-    *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0xe2) = value;
+    *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0xe2) = auiValue;
 }
 
 // @f4 0x140189260  shared/misc/BGSDecalManager.cpp:181
@@ -8866,10 +8866,10 @@ void NiMatrix3_XMStore(Value* destination, const Value* arSource)
 
 // @f4 0x14018a350  WindowsKits/8.0/include/um/directxmathvector.inl:9477
 // Returns the dot product of two four-component float vectors.  src: reasoned name
-float Dot(const __m128& a, const __m128& b)
+float Dot(const __m128& V1, const __m128& V2)
 {
-    __m128 products = _mm_mul_ps(a, b);
-    __m128 vTemp2 = _mm_shuffle_ps(b, products, _MM_SHUFFLE(1, 0, 0, 0));
+    __m128 products = _mm_mul_ps(V1, V2);
+    __m128 vTemp2 = _mm_shuffle_ps(V2, products, _MM_SHUFFLE(1, 0, 0, 0));
     vTemp2 = _mm_add_ps(vTemp2, products);
     __m128 total = _mm_shuffle_ps(products, vTemp2, _MM_SHUFFLE(0, 3, 0, 0));
     total = _mm_add_ps(total, vTemp2);
@@ -8908,9 +8908,9 @@ struct C {
     float unk04;
 };
 
-float DirectX_XMVectorGetY(C* self)
+float DirectX_XMVectorGetY(C* V)
 {
-    return self->unk04;
+    return V->unk04;
 }
 
 // @f4 0x14018a3c0  WindowsKits/8.0/include/um/directxmathvector.inl:432
@@ -8924,9 +8924,9 @@ float DirectX_XMVectorGetZ(float* V)
 
 // @f4 0x14018a3d0  WindowsKits/8.0/include/um/directxmathvector.inl:2932
 // Reasoned: a * b + c on four floats.
-__m128 DirectX_XMVectorMultiplyAdd(const __m128& a, const __m128& b, const __m128& c)
+__m128 DirectX_XMVectorMultiplyAdd(const __m128& V1, const __m128& V2, const __m128& V3)
 {
-    return _mm_add_ps(_mm_mul_ps(a, b), c);
+    return _mm_add_ps(_mm_mul_ps(V1, V2), V3);
 }
 
 // @f4 0x14018a3e0  WindowsKits/8.0/include/um/directxmathvector.inl:2708
@@ -8938,9 +8938,9 @@ __m128 DirectX_XMVectorNegate(const __m128* V) {
 
 // @f4 0x14018a3f0  WindowsKits/8.0/include/um/directxmathvector.inl:2988
 // Reasoned: c - a * b on four floats.
-__m128 DirectX_XMVectorNegativeMultiplySubtract(const __m128& a, const __m128& b, const __m128& c)
+__m128 DirectX_XMVectorNegativeMultiplySubtract(const __m128& V1, const __m128& V2, const __m128& V3)
 {
-    return _mm_sub_ps(c, _mm_mul_ps(a, b));
+    return _mm_sub_ps(V3, _mm_mul_ps(V1, V2));
 }
 
 // @f4 0x14018a400  WindowsKits/8.0/include/um/directxmathvector.inl:2624
@@ -8956,9 +8956,9 @@ __m128i VectorOr(const __m128i* V1, const __m128i* V2)
 
 // @f4 0x14018a410  WindowsKits/8.0/include/um/directxmathvector.inl:1431
 // Lane select: the second value's bits where the mask is set, the first value's elsewhere.
-__m128 DirectX_XMVectorSelect(const __m128& a_first, const __m128& a_second, const __m128& a_mask)
+__m128 DirectX_XMVectorSelect(const __m128& V1, const __m128& V2, const __m128& Control)
 {
-	return _mm_or_ps(_mm_andnot_ps(a_mask, a_first), _mm_and_ps(a_second, a_mask));
+	return _mm_or_ps(_mm_andnot_ps(Control, V1), _mm_and_ps(V2, Control));
 }
 
 // @f4 0x14018a430  WindowsKits/8.0/include/um/directxmathvector.inl:273

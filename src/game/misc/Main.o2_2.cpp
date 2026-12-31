@@ -216,9 +216,9 @@ struct Owner6 {
 };
 
 // Main_lambda_f5be4cdf_operator_call: notify the optional object, then report success.
-int Main_lambda_f5be4cdf_operator_call(void* self, Owner6* obj)
+int Main_lambda_f5be4cdf_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -9713,11 +9713,11 @@ bool PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor
 void MovementControllerNPC_OnMoveToNotHigh(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_operator_call(void* arg0, char* arg1)
+uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_operator_call(void* arg0, char* arController)
 {
-    MovementControllerNPC_OnMoveToNotHigh(arg1);
-    char* value2 = *reinterpret_cast<char**>((arg1 + 0x128));
-    (*reinterpret_cast<void (***)(char*)>((arg1 + 0x128)))[2]((arg1 + 0x128));
+    MovementControllerNPC_OnMoveToNotHigh(arController);
+    char* value2 = *reinterpret_cast<char**>((arController + 0x128));
+    (*reinterpret_cast<void (***)(char*)>((arController + 0x128)))[2]((arController + 0x128));
     return 1;
 }
 
@@ -12120,12 +12120,12 @@ int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main(void* a
 // @f4 0x140d4ae40  bscore/BSTObjectArena.h:176
 void* BSTObjectArena_Reserve_BSPointerHandle_Actor(void*, void*);
 
-int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2(void* apArg1, void* apArg2)
+int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2(void* apArg1, void* arElem)
 {
-    void* result = BSTObjectArena_Reserve_BSPointerHandle_Actor(apArg1, apArg2);
+    void* result = BSTObjectArena_Reserve_BSPointerHandle_Actor(apArg1, arElem);
     if (result != 0)
     {
-        *(int*)result = *(int*)apArg2;
+        *(int*)result = *(int*)arElem;
     }
     int value = *(int*)((uint8_t*)apArg1 + 0x38);
     value--;

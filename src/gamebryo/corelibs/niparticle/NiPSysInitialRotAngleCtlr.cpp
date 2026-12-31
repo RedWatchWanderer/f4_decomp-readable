@@ -306,9 +306,9 @@ struct Self {
 };
 
 // src: reasoned - float accessor at offset 0x38
-void NiPSysRotationModifier_SetInitialRotAngle(Self* self, float value)
+void NiPSysRotationModifier_SetInitialRotAngle(Self* self, float fInitialRotAngle)
 {
-    self->value = value;
+    self->value = fInitialRotAngle;
 }
 
 // @f4 0x142af3860  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:20

@@ -1525,10 +1525,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathController>>(NiBinaryStream& stream, NiTFlags<uint16_t, NiPathController>* values, uint32_t count)
+void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathController>>(NiBinaryStream& os, NiTFlags<uint16_t, NiPathController>* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiPathController>);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathController
 
@@ -1541,10 +1541,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 
 // @f4 0x141c424a0  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -1587,10 +1587,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPathController_BankDir(char* apThis, void* apValue)
+void NiStreamLoadEnum_NiPathController_BankDir(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 
 // @f4 0x141c42500  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -1742,12 +1742,12 @@ void NiPathController::SetBankDir(int eDir) { m_eBankDir = eDir; }
 
 // @f4 0x141c426e0  gamebryo/corelibs/nimain/niflags.h:43
 // Sets or clears the given bits of a 16-bit flag word.
-void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool set, uint16_t mask)
+void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool abTF, uint16_t aMask)
 {
-    if (set)
-        *flags |= mask;
+    if (abTF)
+        *flags |= aMask;
     else
-        *flags &= ~mask;
+        *flags &= ~aMask;
 }
 
 // @f4 0x141c42700  gamebryo/corelibs/nianimation/NiPathController.h:43

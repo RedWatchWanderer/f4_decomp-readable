@@ -83,10 +83,10 @@ void BSGraphics_Utility_CreateSubIndexTriShape(int a, int b, void* c, int d, voi
                    void* l, void* m, void* n, void* o, void* p);
 
 // src: reasoned name (forwards every argument but the first to the worker)
-void BSShaderResourceManager_CreateSubIndexTriShape(void* owner, int a, int b, void* c, int d, void* e, void* f, void* g, void* h, void* i, void* j,
-                   void* k, void* l, void* m, void* n, void* o, void* p)
+void BSShaderResourceManager_CreateSubIndexTriShape(void* owner, int auiNumTriangles, int auiNumSegments, void* apIndices, int auiNumVertices, void* apPositions, void* apTexCoords0, void* apTexCoords1, void* apNormals, void* apBinormals, void* apTangents,
+                   void* apColors, void* apSkinBoneWeights, void* apSkinBoneIndices, void* apLandscapeData1, void* apLandscapeData2, void* apEyeData)
 {
-    BSGraphics_Utility_CreateSubIndexTriShape(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p);
+    BSGraphics_Utility_CreateSubIndexTriShape(auiNumTriangles, auiNumSegments, apIndices, auiNumVertices, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
 }
 
 // @f4 0x1428e0990  bsshader/BSShaderResourceManager.cpp:72
@@ -117,9 +117,9 @@ void* BSGraphics_Utility_CreateDynamicTriShape(uint32_t a, uint32_t b, void* c, 
 
 // src: RTTI (slot 9 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
 // arguments to BSGraphics_Utility_CreateDynamicTriShape in that call's order, with the parameters this slot does not take left at 0.
-void* BSShaderResourceManager_CreateDynamicTriShape(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, void* e, void* f, void* k, void* c)
+void* BSShaderResourceManager_CreateDynamicTriShape(BSShaderResourceManager* manager, uint32_t auiDynamicFlags, uint32_t auiNumTriangles, void* auiNumVertices, void* apPositions, void* apTexCoords, void* apColors, void* apIndices)
 {
-    return BSGraphics_Utility_CreateDynamicTriShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
+    return BSGraphics_Utility_CreateDynamicTriShape(auiDynamicFlags, auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0);
 }
 
 // @f4 0x1428e0a60  bsshader/BSShaderResourceManager.cpp:91
@@ -239,9 +239,9 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResour
 // src: Forwards the root to BSShaderData_ApplyMaterials.
 extern void BSShaderData_ApplyMaterials(void* value);
 
-void BSShaderResourceManager_ApplyMaterials(void*, void* value)
+void BSShaderResourceManager_ApplyMaterials(void*, void* apRoot)
 {
-    BSShaderData_ApplyMaterials(value);
+    BSShaderData_ApplyMaterials(apRoot);
 }
 
 // @f4 0x1428e0c50  bsshader/BSShaderResourceManager.cpp:139
@@ -730,30 +730,30 @@ bool BSGraphics_Renderer_TextureUpgrade(BSSpinLock* lock, Texture* holder, uint3
 void BSGraphics_Renderer_DecRef_Texture(BSSpinLock* lock, Texture* holder);
 Texture* BSGraphics_Renderer_TextureDegrade(BSSpinLock* lock, Texture* holder, uint32_t wanted, bool keep);
 
-bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* entry, unsigned int& aruiOldLevel) {
+bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* apTexture, unsigned int& aruiOldLevel) {
     uint32_t* out = &aruiOldLevel;
-    Texture* pbsgtex = entry->pRendererTexture;
-    uint8_t wanted = entry->DesiredDegradeLevel;
+    Texture* pbsgtex = apTexture->pRendererTexture;
+    uint8_t wanted = apTexture->DesiredDegradeLevel;
     uint32_t uidegradeLevel = pbsgtex->level;
     bool bresult;
     if (uidegradeLevel > wanted) {
         Texture* replacement = nullptr;
-        bresult = BSGraphics_Renderer_TextureUpgrade(&BSGraphics_gRenderer, pbsgtex, wanted, (entry->uiFlags >> 7) & 1, &replacement);
-        entry->uiFlags &= ~0x80u;
+        bresult = BSGraphics_Renderer_TextureUpgrade(&BSGraphics_gRenderer, pbsgtex, wanted, (apTexture->uiFlags >> 7) & 1, &replacement);
+        apTexture->uiFlags &= ~0x80u;
         if (replacement != pbsgtex) {
-            entry->pRendererTexture = replacement;
+            apTexture->pRendererTexture = replacement;
             BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, pbsgtex);
         }
         if (!bresult) {
-            entry->uiFlags &= ~0x10u;
+            apTexture->uiFlags &= ~0x10u;
         }
     } else if (uidegradeLevel < wanted) {
         Texture* replacement = BSGraphics_Renderer_TextureDegrade(&BSGraphics_gRenderer, pbsgtex, wanted, false);
         if (replacement != pbsgtex) {
-            entry->pRendererTexture = replacement;
+            apTexture->pRendererTexture = replacement;
             BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, pbsgtex);
         }
-        entry->uiFlags &= ~0x10u;
+        apTexture->uiFlags &= ~0x10u;
         bresult = true;
     } else {
         bresult = false;
@@ -1249,9 +1249,9 @@ void* BSShaderResourceManager_UpdateIndexBufferForInstancing(void) {
 void* BSGraphics_Utility_FindIntersectionsTriShapeFastPath(void* a, void* b, void* c, void* d);
 
 // Calls BSGraphics_Utility_FindIntersectionsTriShapeFastPath with the arguments rotated (the first one dropped).
-void* BSShaderResourceManager_FindIntersectionsTriShapeFastPath(void* unused, void* a, void* b, void* c, void* d)
+void* BSShaderResourceManager_FindIntersectionsTriShapeFastPath(void* unused, void* aOrigin, void* aDir, void* aPick, void* apTriShape)
 {
-    return BSGraphics_Utility_FindIntersectionsTriShapeFastPath(a, b, c, d);
+    return BSGraphics_Utility_FindIntersectionsTriShapeFastPath(aOrigin, aDir, aPick, apTriShape);
 }
 
 // @f4 0x1428e18d0  bsshader/BSShaderResourceManager.cpp:501

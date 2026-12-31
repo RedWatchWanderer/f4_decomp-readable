@@ -237,168 +237,168 @@ struct SweepPoint {
     }
 };
 
-int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float constant, const SweepPoint &velocity,
-                  const SweepPoint &a, const SweepPoint &b, float &firstTime, SweepPoint &firstPoint,
-                  float &lastTime, SweepPoint &lastPoint) {
+int NiOBBLeaf_TentativeCollision(float fDT, const SweepPoint &N, float fC, const SweepPoint &V,
+                  const SweepPoint &q0, const SweepPoint &q1, float &fT0, SweepPoint &firstPoint,
+                  float &fT1, SweepPoint &lastPoint) {
     const float startTime = 0.0f;
-    const float endTime = duration;
+    const float endTime = fDT;
     const float fDelTime = endTime - startTime;
-    SweepPoint aStartPosition = velocity;
+    SweepPoint aStartPosition = V;
     aStartPosition *= startTime;
-    aStartPosition += a;
-    const float fC00 = normal.dot(aStartPosition) - constant;
+    aStartPosition += q0;
+    const float fC00 = N.dot(aStartPosition) - fC;
 
-    SweepPoint bStartPosition = velocity;
+    SweepPoint bStartPosition = V;
     bStartPosition *= startTime;
-    bStartPosition += b;
-    const float fC10 = normal.dot(bStartPosition) - constant;
+    bStartPosition += q1;
+    const float fC10 = N.dot(bStartPosition) - fC;
 
-    SweepPoint aEndPosition = velocity;
+    SweepPoint aEndPosition = V;
     aEndPosition *= fDelTime;
-    aEndPosition += a;
-    const float fC01 = normal.dot(aEndPosition) - constant;
+    aEndPosition += q0;
+    const float fC01 = N.dot(aEndPosition) - fC;
 
-    SweepPoint bEndPosition = velocity;
+    SweepPoint bEndPosition = V;
     bEndPosition *= fDelTime;
-    bEndPosition += b;
-    const float fC11 = normal.dot(bEndPosition) - constant;
+    bEndPosition += q1;
+    const float fC11 = N.dot(bEndPosition) - fC;
 
     int iFirstFound = 0;
 
     if (fC00 * fC10 <= 0.0f) {
         if (fC00 == 0.0f && fC10 == 0.0f) {
-            firstTime = 0.0f;
-            lastTime = 0.0f;
-            firstPoint = velocity;
-            firstPoint *= firstTime;
-            firstPoint += a;
-            lastPoint = velocity;
-            lastPoint *= lastTime;
-            lastPoint += b;
+            fT0 = 0.0f;
+            fT1 = 0.0f;
+            firstPoint = V;
+            firstPoint *= fT0;
+            firstPoint += q0;
+            lastPoint = V;
+            lastPoint *= fT1;
+            lastPoint += q1;
             return 1;
         }
-        firstTime = 0.0f;
+        fT0 = 0.0f;
         float fraction = fC00 / (fC00 - fC10);
-        SweepPoint end = b;
-        firstPoint = a;
+        SweepPoint end = q1;
+        firstPoint = q0;
         firstPoint *= 1.0f - fraction;
         end *= fraction;
         firstPoint += end;
-        end = velocity;
-        end *= firstTime;
+        end = V;
+        end *= fT0;
         firstPoint += end;
         iFirstFound = 1;
     }
 
     if (fC00 * fC01 <= 0.0f) {
         if (fC00 == 0.0f && fC01 == 0.0f) {
-            firstTime = 0.0f;
-            lastTime = endTime;
-            firstPoint = velocity;
-            firstPoint *= firstTime;
-            firstPoint += a;
-            lastPoint = velocity;
-            lastPoint *= lastTime;
-            lastPoint += a;
+            fT0 = 0.0f;
+            fT1 = endTime;
+            firstPoint = V;
+            firstPoint *= fT0;
+            firstPoint += q0;
+            lastPoint = V;
+            lastPoint *= fT1;
+            lastPoint += q0;
             return 1;
         }
-        float time = duration * fC00 / (fC00 - fC01);
-        SweepPoint point = velocity;
+        float time = fDT * fC00 / (fC00 - fC01);
+        SweepPoint point = V;
         point *= time;
-        point += a;
+        point += q0;
         if (iFirstFound) {
-            lastTime = time;
+            fT1 = time;
             lastPoint = point;
-            if (firstTime > lastTime) {
-                float savedTime = firstTime;
-                firstTime = lastTime;
-                lastTime = savedTime;
+            if (fT0 > fT1) {
+                float savedTime = fT0;
+                fT0 = fT1;
+                fT1 = savedTime;
                 SweepPoint savedPoint = firstPoint;
                 firstPoint = lastPoint;
                 lastPoint = savedPoint;
             }
             return 1;
         }
-        firstTime = time;
+        fT0 = time;
         firstPoint = point;
         iFirstFound = 1;
     }
 
     if (fC10 * fC11 <= 0.0f) {
         if (fC10 == 0.0f && fC11 == 0.0f) {
-            firstTime = 0.0f;
-            lastTime = endTime;
-            firstPoint = velocity;
-            firstPoint *= firstTime;
-            firstPoint += b;
-            lastPoint = velocity;
-            lastPoint *= lastTime;
-            lastPoint += b;
+            fT0 = 0.0f;
+            fT1 = endTime;
+            firstPoint = V;
+            firstPoint *= fT0;
+            firstPoint += q1;
+            lastPoint = V;
+            lastPoint *= fT1;
+            lastPoint += q1;
             return 1;
         }
-        float time = duration * fC10 / (fC10 - fC11);
-        SweepPoint point = velocity;
+        float time = fDT * fC10 / (fC10 - fC11);
+        SweepPoint point = V;
         point *= time;
-        point += b;
+        point += q1;
         if (iFirstFound) {
-            lastTime = time;
+            fT1 = time;
             lastPoint = point;
-            if (firstTime > lastTime) {
-                float savedTime = firstTime;
-                firstTime = lastTime;
-                lastTime = savedTime;
+            if (fT0 > fT1) {
+                float savedTime = fT0;
+                fT0 = fT1;
+                fT1 = savedTime;
                 SweepPoint savedPoint = firstPoint;
                 firstPoint = lastPoint;
                 lastPoint = savedPoint;
             }
             return 1;
         }
-        firstTime = time;
+        fT0 = time;
         firstPoint = point;
         iFirstFound = 1;
     }
 
     if (fC01 * fC11 <= 0.0f) {
         if (fC01 == 0.0f && fC11 == 0.0f) {
-            firstTime = endTime;
-            lastTime = endTime;
-            firstPoint = velocity;
-            firstPoint *= firstTime;
-            firstPoint += a;
-            lastPoint = velocity;
-            lastPoint *= lastTime;
-            lastPoint += b;
+            fT0 = endTime;
+            fT1 = endTime;
+            firstPoint = V;
+            firstPoint *= fT0;
+            firstPoint += q0;
+            lastPoint = V;
+            lastPoint *= fT1;
+            lastPoint += q1;
             return 1;
         }
         float time = endTime;
         float fraction = fC01 / (fC01 - fC11);
-        SweepPoint motion = velocity;
-        SweepPoint point = a;
+        SweepPoint motion = V;
+        SweepPoint point = q0;
         point *= (1.0f - fraction);
         motion *= time;
         point += motion;
-        SweepPoint end = b;
+        SweepPoint end = q1;
         end *= fraction;
         point += end;
         if (iFirstFound) {
-            lastTime = time;
+            fT1 = time;
             lastPoint = point;
-            if (firstTime > lastTime) {
-                float savedTime = firstTime;
-                firstTime = lastTime;
-                lastTime = savedTime;
+            if (fT0 > fT1) {
+                float savedTime = fT0;
+                fT0 = fT1;
+                fT1 = savedTime;
                 SweepPoint savedPoint = firstPoint;
                 firstPoint = lastPoint;
                 lastPoint = savedPoint;
             }
             return 1;
         }
-        firstTime = time;
+        fT0 = time;
         firstPoint = point;
         iFirstFound = 1;
     }
     if (iFirstFound) {
-        lastTime = firstTime;
+        fT1 = fT0;
         lastPoint = firstPoint;
         return 1;
     }

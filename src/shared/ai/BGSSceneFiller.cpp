@@ -55,10 +55,10 @@ void AITimeStamp_LoadGame(float* angle, void* reader);
 void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t elementSize);
 
 // src: REASONED reads an actor handle, an angle and a trailing byte.
-void ReadActorRecordFields(ActorRecordFields* record, void* reader) {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &record->actorHandle);
-    AITimeStamp_LoadGame(&record->angle, reader);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->flags, 1, 1);
+void ReadActorRecordFields(ActorRecordFields* record, void* apLoadGameBuffer) {
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &record->actorHandle);
+    AITimeStamp_LoadGame(&record->angle, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->flags, 1, 1);
 }
 
 // @f4 0x14002a000  shared/ai/BGSSceneFiller.cpp:65

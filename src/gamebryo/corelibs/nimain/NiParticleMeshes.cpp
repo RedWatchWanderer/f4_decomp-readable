@@ -173,17 +173,17 @@ struct Mesh
     uint32_t flags;
 };
 
-void NiParticleMeshes_UpdateSelectedDownwardPass(Mesh* object, const uint32_t& flags)
+void NiParticleMeshes_UpdateSelectedDownwardPass(Mesh* object, const uint32_t& UpdateData)
 {
-    object->flags = flags;
+    object->flags = UpdateData;
     BSGeometry_UpdateSelectedDownwardPass();
 }
 
 // @f4 0x141bd4330  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:90
 void BSGeometry_UpdateRigidDownwardPass(void *object);
 
-void NiParticleMeshes_UpdateRigidDownwardPass(void *object, const uint32_t *source) {
-  uint32_t value = *source;
+void NiParticleMeshes_UpdateRigidDownwardPass(void *object, const uint32_t *UpdateData) {
+  uint32_t value = *UpdateData;
   *reinterpret_cast<uint32_t *>(static_cast<char *>(object) + 0x170) = value;
   BSGeometry_UpdateRigidDownwardPass(object);
 }

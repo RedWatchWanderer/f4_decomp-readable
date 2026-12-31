@@ -61,10 +61,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSRefCollectionAlias_lambda_9c86b252_operator_call(void* self, Closable21e* target)
+int BGSRefCollectionAlias_lambda_9c86b252_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -82,10 +82,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSRefCollectionAlias_lambda_9c86b252_helper_func_cdecl(Closable221* self)
+int BGSRefCollectionAlias_lambda_9c86b252_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -861,8 +861,8 @@ extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias* apBase
 
 // @f4 0x1402ac9d0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize4(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x4);
+void MoveHeapArrayItemsOfSize4(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x4);
 }
 
 // @f4 0x1402aca30  shared/tesforms/character/BGSRefAlias.h:207

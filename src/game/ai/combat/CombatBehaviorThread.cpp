@@ -739,7 +739,7 @@ struct CombatBehaviorThread_Descend_uint_Struct {
     uint32_t unk14c;
 };
 
-extern "C" void CombatBehaviorThread_Descend_uint(CombatBehaviorThread_Descend_uint_Struct* self, uint32_t index)
+extern "C" void CombatBehaviorThread_Descend_uint(CombatBehaviorThread_Descend_uint_Struct* self, uint32_t auiIndex)
 {
     void* p = self->unk138;
 
@@ -747,7 +747,7 @@ extern "C" void CombatBehaviorThread_Descend_uint(CombatBehaviorThread_Descend_u
     {
         self->unk140 = p;
         void** array = *reinterpret_cast<void***>(reinterpret_cast<uintptr_t>(p) + 0x18);
-        self->unk138 = array[index];
+        self->unk138 = array[auiIndex];
         self->unk14c = 2;
     }
 }
@@ -1229,9 +1229,9 @@ struct FlagOwner {
 
 // CombatBehaviorThread_SetFailed: while the state counter is still 0 or 1, replace it with the boolean argument.
 // src: reasoned name from the two-state guard on the field at 0x148
-void CombatBehaviorThread_SetFailed(FlagOwner* owner, bool value) {
+void CombatBehaviorThread_SetFailed(FlagOwner* owner, bool abFailed) {
     if (owner->state <= 1) {
-        owner->state = value ? 1u : 0u;
+        owner->state = abFailed ? 1u : 0u;
     }
 }
 
@@ -1802,11 +1802,11 @@ void CombatBehaviorThread::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t pstring[];
 
-extern "C" uint8_t* Indent(uint32_t index)
+extern "C" uint8_t* Indent(uint32_t auiCount)
 {
     uint8_t* base = pstring;
-    memset_2(base, 0x20, index);
-    base[index] = 0;
+    memset_2(base, 0x20, auiCount);
+    base[auiCount] = 0;
     return base;
 }
 
@@ -2536,10 +2536,10 @@ void SmallArray::BSTArray_Clear_CombatBehaviorTreeNode(bool abFreeMemory)
 
 // @f4 0x1410c9160  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, dest, source, count, 0x8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x1410c9230  bscore/BSTArray.inl:1040

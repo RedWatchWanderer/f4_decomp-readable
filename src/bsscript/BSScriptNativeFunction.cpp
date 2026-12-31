@@ -264,9 +264,9 @@ BSFixedString* NativeFunctionBase::GetSourceFile()
 
 // @f4 0x14270d430  bsscript/BSScriptNativeFunction.cpp:117
 // Clears the output count and answers false.
-bool BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber(void* object, void* argument, uint32_t* count)
+bool BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber(void* object, void* argument, uint32_t* aruiLineNumber)
 {
-    *count = 0;
+    *aruiLineNumber = 0;
     return false;
 }
 
@@ -300,9 +300,9 @@ bool NativeFunctionBase::BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTask
 // Writes the byte field at offset 0x41.
 // src: reasoned name (field setter)
 
-void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, bool value)
+void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, bool abTaskletCallable)
 {
-    *(static_cast<char*>(self) + 0x41) = value;
+    *(static_cast<char*>(self) + 0x41) = abTaskletCallable;
 }
 
 // @f4 0x14270d970  bsscript/BSScriptNativeFunction.cpp:165

@@ -1075,10 +1075,10 @@ void SmallArray::BSTSmallArray_NiPoint3_9_dtor()
 void BSSoundHandle_Stop(void*, void*);
 void BSSoundHandle_Release(void*, unsigned char);
 
-int SoundIDReleaseFunc_operator_call_BGSWaterAudio(void* apArg1, void* apArg2)
+int SoundIDReleaseFunc_operator_call_BGSWaterAudio(void* apArg1, void* arHandle)
 {
-    BSSoundHandle_Stop(apArg2, apArg2);
-    BSSoundHandle_Release(apArg2, 1);
+    BSSoundHandle_Stop(arHandle, arHandle);
+    BSSoundHandle_Release(arHandle, 1);
     return 1;
 }
 
@@ -1404,7 +1404,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 108); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 108); }
 
 // @f4 0x1407d58b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiNode_BSSoundHandle {
@@ -1527,12 +1527,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NiNode_BSSoundHandle(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiNode_BSSoundHandle(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1407d5a50  bscore/BSTArray.inl:1452
@@ -1743,10 +1743,10 @@ template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::InitialSetup(unsig
 
 // @f4 0x1407d5d50  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSizeC(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSizeC(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x78)->MoveItems(items, dest, source, count, 0xc);
+    reinterpret_cast<BSTArrayBase*>(array + 0x78)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0xc);
 }
 
 // @f4 0x1407d5d90  bscore/BSTScatterTable.h:148
@@ -2048,10 +2048,10 @@ struct ScatterTableEntry64;
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_NiNode_BSSoundHandle(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_NiNode_BSSoundHandle(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
     RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(table, entries, count, key, &functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(table, apTable, auiHashValue, aKey, &functor);
 }
 
 // @f4 0x1407d60b0  bscore/BSTArray.inl:1076

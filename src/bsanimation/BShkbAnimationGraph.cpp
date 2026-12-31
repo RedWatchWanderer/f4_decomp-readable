@@ -13481,9 +13481,9 @@ public:
 
 // src: PC_PDB_2019 0x141631710
 BSTScatterTableDefaultKVStorage<BSFixedString, BShkbUtils::SavedManualSelectorGeneratorData>::
-BSTScatterTableDefaultKVStorage(BSFixedString const& rKey, BShkbUtils::SavedManualSelectorGeneratorData const& rValue)
-    : Key(rKey)
-    , Value(rValue)
+BSTScatterTableDefaultKVStorage(BSFixedString const& aKey, BShkbUtils::SavedManualSelectorGeneratorData const& aValue)
+    : Key(aKey)
+    , Value(aValue)
 {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_SavedManualSelectorGeneratorData
@@ -13544,7 +13544,7 @@ struct BSTScatterTableDefaultKVStorage {
 
 // src: PC_PDB_2019 0x1416317b0
 template <class A, class B>
-BSTScatterTableDefaultKVStorage<A, B>::BSTScatterTableDefaultKVStorage(const A& arKey, const B& arValue) : Key(arKey), Value(arValue) {}
+BSTScatterTableDefaultKVStorage<A, B>::BSTScatterTableDefaultKVStorage(const A& aKey, const B& aValue) : Key(aKey), Value(aValue) {}
 
 template BSTScatterTableDefaultKVStorage<BSFixedString, BShkbUtils::SavedStateMachineData>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const BShkbUtils::SavedStateMachineData&);
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_SavedStateMachineData
@@ -15181,7 +15181,7 @@ hkRefPtrWithValue::hkRefPtrWithValue(const hkRefPtrWithValue& other) : object(ot
 }   // namespace ns_hkaSkeleton_LocalFrameOnBone_ctor
 
 // @f4 0x1416339d0  bsanimation/BShkbAnimationGraph.cpp:3337
-void* NonTransControllerSyncFunctor_ctor(void** self, void* value) { *self = value; return self; }
+void* NonTransControllerSyncFunctor_ctor(void** self, void* arOutput) { *self = arOutput; return self; }
 
 // @f4 0x1416339e0  bsanimation/BShkbAnimationGraph.cpp:3399
 namespace ns_NonTransControllerTargetFinder_ctor {

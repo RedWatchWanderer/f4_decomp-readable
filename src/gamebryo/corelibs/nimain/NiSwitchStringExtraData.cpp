@@ -207,23 +207,23 @@ struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();vi
 // @f4 0x141bd5720  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:182
 // Reference: FNV niswitchstringextradata.cpp; reference type identity unconfirmed.
 struct StringData {void* field00;void* field08;void* field10;unsigned int m_uiSize;char** m_ppcStrings;int m_iType;bool NiSwitchStringExtraData_IsEqual(StringData*);};
-bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pkOther)
+bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pObject)
 
 {
 
-    if (!pkOther)
+    if (!pObject)
 
         return false;
 
-    if (m_uiSize != pkOther->m_uiSize)
+    if (m_uiSize != pObject->m_uiSize)
 
         return false;
 
-    if (m_iType != pkOther->m_iType)
+    if (m_iType != pObject->m_iType)
 
         return false;
 
-    if ((m_ppcStrings && !pkOther->m_ppcStrings) || (!m_ppcStrings && pkOther->m_ppcStrings))
+    if ((m_ppcStrings && !pObject->m_ppcStrings) || (!m_ppcStrings && pObject->m_ppcStrings))
 
         return false;
 
@@ -235,11 +235,11 @@ bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pkOther)
 
         {
 
-            if ((m_ppcStrings[i] && !pkOther->m_ppcStrings[i]) || (!m_ppcStrings[i] && pkOther->m_ppcStrings[i]))
+            if ((m_ppcStrings[i] && !pObject->m_ppcStrings[i]) || (!m_ppcStrings[i] && pObject->m_ppcStrings[i]))
 
                 return false;
 
-            if (m_ppcStrings[i] && strcmp(m_ppcStrings[i], pkOther->m_ppcStrings[i]) != 0)
+            if (m_ppcStrings[i] && strcmp(m_ppcStrings[i], pObject->m_ppcStrings[i]) != 0)
 
                 return false;
 
@@ -363,30 +363,30 @@ public:
     char** m_ppcData;      // +0x20
     int m_iIndex;          // +0x28
 
-    void SetValue(unsigned int uiSize, const char** ppcData, int iIndex);
+    void SetValue(unsigned int auiSize, const char** appcValue, int aiIndex);
 };
 
 // src: PC_PDB_2019 0x141bd5950
-void NiSwitchStringExtraData::SetValue(unsigned int uiSize, const char** ppcData, int iIndex)
+void NiSwitchStringExtraData::SetValue(unsigned int auiSize, const char** appcValue, int aiIndex)
 {
     for (unsigned int i = 0; i < m_uiSize; ++i) {
         NiFree(m_ppcData[i]);
     }
     NiFree(m_ppcData);
 
-    if (ppcData && uiSize) {
-        m_uiSize = uiSize;
-        if (iIndex > -1 && iIndex < static_cast<int>(uiSize)) {
-            m_iIndex = iIndex;
+    if (appcValue && auiSize) {
+        m_uiSize = auiSize;
+        if (aiIndex > -1 && aiIndex < static_cast<int>(auiSize)) {
+            m_iIndex = aiIndex;
         } else {
             m_iIndex = -1;
         }
-        m_ppcData = static_cast<char**>(NiMalloc(sizeof(char*) * uiSize));
-        for (unsigned int i = 0; i < uiSize; ++i) {
-            if (ppcData[i]) {
-                size_t uiLen = strlen(ppcData[i]) + 1;
+        m_ppcData = static_cast<char**>(NiMalloc(sizeof(char*) * auiSize));
+        for (unsigned int i = 0; i < auiSize; ++i) {
+            if (appcValue[i]) {
+                size_t uiLen = strlen(appcValue[i]) + 1;
                 m_ppcData[i] = static_cast<char*>(NiMalloc(uiLen));
-                strcpy_s(m_ppcData[i], uiLen, ppcData[i]);
+                strcpy_s(m_ppcData[i], uiLen, appcValue[i]);
             } else {
                 m_ppcData[i] = 0;
             }

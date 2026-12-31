@@ -356,10 +356,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<NiTFlags<uint16_t, NiFogProperty>>(NiBinaryStream& stream, NiTFlags<uint16_t, NiFogProperty>* values, uint32_t count)
+void NiBinaryStreamSave<NiTFlags<uint16_t, NiFogProperty>>(NiBinaryStream& os, NiTFlags<uint16_t, NiFogProperty>* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiFogProperty>);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiFogProperty
 
@@ -490,18 +490,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -586,14 +586,14 @@ void Object::NiPointer_NiFogProperty_Release(NiFogProperty* apObject)
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short value, unsigned short clear, unsigned char shift);
+    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short m_field;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, unsigned char shift)
+BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~clear) | (value << shift));
+    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
     return this;
 }
 

@@ -475,9 +475,9 @@ struct BSAnimationGraphManager;
 
 void BSAnimationGraphManager_SendEventToSubManagers(BSAnimationGraphManager* self, void* data);
 
-int BSAnimationGraphManager_ProcessEvent(BSAnimationGraphManager* self, char* data)
+int BSAnimationGraphManager_ProcessEvent(BSAnimationGraphManager* self, char* arEvtC)
 {
-    BSAnimationGraphManager_SendEventToSubManagers(self, data + 8);
+    BSAnimationGraphManager_SendEventToSubManagers(self, arEvtC + 8);
     return false;
 }
 
@@ -1462,9 +1462,9 @@ bool PointerTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager(PointerEn
 int Find_BSAnimationGraphChannel(void* a, void* b, void* c, void* d);
 
 // src: reasoned; true when Find_BSAnimationGraphChannel (with a null third argument) finds an index (not -1). Name unknown.
-bool IsInArray_BSAnimationGraphChannel(void* a, void* b, void* d)
+bool IsInArray_BSAnimationGraphChannel(void* arArray, void* arValue, void* arFunctor)
 {
-    return Find_BSAnimationGraphChannel(a, b, 0, d) != -1;
+    return Find_BSAnimationGraphChannel(arArray, arValue, 0, arFunctor) != -1;
 }
 
 // @f4 0x14160a430  bscore/BSTScatterTable.h:962
@@ -1645,9 +1645,9 @@ extern "C" void* BSFixedString_QString(BSScriptVariable* variable);
 
 // Resolves a script variable and reports the resulting value through the
 // receiver's virtual at vtable+0x70.  src: reasoned name (call site)
-void BSScript_ReportVariableValue(BSScriptReporter* self, BSScriptVariable* variable)
+void BSScript_ReportVariableValue(BSScriptReporter* self, BSScriptVariable* arWriteMe)
 {
-    void* value = BSFixedString_QString(variable);
+    void* value = BSFixedString_QString(arWriteMe);
     self->vtbl->reportValue(self, &value);
 }
 
@@ -1824,11 +1824,11 @@ void* BSTSmallArray_ctor_BShkbAnimationGraph(void* apArg1)
 // @f4 0x14160bf80  bscore/bsttuple.h:31
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
-NiObject* BSTTuple_BSFixedString_BSFixedString_ctor_BSAnimationGraphManager(NiObject* object1, NiObject* object2)
+NiObject* BSTTuple_BSFixedString_BSFixedString_ctor_BSAnimationGraphManager(NiObject* object1, NiObject* arOtherPair)
 {
-    BSFixedString_ctor_2(object1, object2);
+    BSFixedString_ctor_2(object1, arOtherPair);
     BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
+                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(arOtherPair) + 8));
     return object1;
 }
 

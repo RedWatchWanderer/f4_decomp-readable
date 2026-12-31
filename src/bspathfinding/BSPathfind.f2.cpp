@@ -939,10 +939,10 @@ struct ClosestEdge
 };
 
 // edges within the usable height range come first, then the closer edge
-int EdgeSortFunction(const void* left, const void* right)
+int EdgeSortFunction(const void* apEdge1, const void* apEdge2)
 {
-    const ClosestEdge* a = static_cast<const ClosestEdge*>(left);
-    const ClosestEdge* b = static_cast<const ClosestEdge*>(right);
+    const ClosestEdge* a = static_cast<const ClosestEdge*>(apEdge1);
+    const ClosestEdge* b = static_cast<const ClosestEdge*>(apEdge2);
     bool bEdge1Within = a->IsWithinStepHeight();
     bool bEdge2Within = b->IsWithinStepHeight();
     if (bEdge1Within && !bEdge2Within)

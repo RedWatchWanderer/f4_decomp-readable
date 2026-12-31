@@ -138,11 +138,11 @@ void ShadowSceneNode_ToggleWireframe(uint64_t self)
 struct Atmosphere {
     uint8_t unknown0[48];
     bool bUpdateFogDistance;
-    void UpdateFogDistance(bool value);
+    void UpdateFogDistance(bool abUpdateFogDistance);
 };
 
 // Stores the incoming value into the object's field.
-void Atmosphere::UpdateFogDistance(bool value) { bUpdateFogDistance = value; }
+void Atmosphere::UpdateFogDistance(bool abUpdateFogDistance) { bUpdateFogDistance = abUpdateFogDistance; }
 
 // @f4 0x1405517b0  bsresource/bsresourceentryqueue.h:241
 namespace ns_BSResource_EntryBucketQueue_UpdateStep {
@@ -5428,9 +5428,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_8011a55e(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_8011a55e(ScrapAllocator*, size_t aiCount)
 {
-    const size_t uiallocSizeC = count * 16;
+    const size_t uiallocSizeC = aiCount * 16;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -6091,13 +6091,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_ba9be308(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_ba9be308(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 
 // @f4 0x1405552b0  bscore/bstscrapstlallocator.h:114
@@ -6281,13 +6281,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_SetPapyrusVarFunctor(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_SetPapyrusVarFunctor(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 
 // @f4 0x140555530  VC/xmemory0:585

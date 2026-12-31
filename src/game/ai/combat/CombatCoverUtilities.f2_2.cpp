@@ -1364,16 +1364,16 @@ struct Data
     float unknown004;
 };
 
-float CombatRange_CalculateDistanceFromRangeSquared(Data* object, float value)
+float CombatRange_CalculateDistanceFromRangeSquared(Data* object, float afDistanceSquared)
 {
     float first = object->unknown000;
     float firstSquared = first * first;
-    if (value < firstSquared)
-        return first - sqrtf(value);
+    if (afDistanceSquared < firstSquared)
+        return first - sqrtf(afDistanceSquared);
     float second = object->unknown004;
     float secondSquared = second * second;
-    if (value > secondSquared)
-        return sqrtf(value) - second;
+    if (afDistanceSquared > secondSquared)
+        return sqrtf(afDistanceSquared) - second;
     return 0.0f;
 }
 

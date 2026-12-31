@@ -775,9 +775,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamLoad<AnimationBoneTransform>(NiBinaryStream& stream, AnimationBoneTransform* values, uint32_t count)
+void NiBinaryStreamLoad<AnimationBoneTransform>(NiBinaryStream& is, AnimationBoneTransform* apValue, uint32_t auiNumEls)
 {
-    stream.Read(values, count * sizeof(AnimationBoneTransform));
+    is.Read(apValue, auiNumEls * sizeof(AnimationBoneTransform));
 }
 
 // @f4 0x1416af390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -1336,13 +1336,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_IAnimationStanceData(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_IAnimationStanceData(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_IAnimationStanceData(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_IAnimationStanceData(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -2529,9 +2529,9 @@ AnimationStanceData<NiPoint3>* BSTDerivedCreator<AnimationStanceData<NiPoint3>, 
 #define IAnimationStanceData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_AnimationBoneTransform(void*, IAnimationStanceData* product)
+void BSTDerivedCreator_Destroy_AnimationBoneTransform(void*, IAnimationStanceData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 
@@ -2543,9 +2543,9 @@ void BSTDerivedCreator_Destroy_AnimationBoneTransform(void*, IAnimationStanceDat
 #define IAnimationStanceData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_NiPoint3(void*, IAnimationStanceData* product)
+void BSTDerivedCreator_Destroy_NiPoint3(void*, IAnimationStanceData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 
@@ -3071,19 +3071,19 @@ struct BSFixedStringIBSTCreatorIAnimationStanceDataEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIAnimationStanceDataEntry* GetNewEntry(BSFixedStringIBSTCreatorIAnimationStanceDataEntry* entries);
+    BSFixedStringIBSTCreatorIAnimationStanceDataEntry* GetNewEntry(BSFixedStringIBSTCreatorIAnimationStanceDataEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnimationStanceDataEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorIAnimationStanceDataEntry* entries)
+BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnimationStanceDataEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorIAnimationStanceDataEntry* apTable)
 {
     BSFixedStringIBSTCreatorIAnimationStanceDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -3124,15 +3124,15 @@ const void* BGSProcedureRangeExecState::AnimationStanceData_NiPoint3_GetType() c
 }   // namespace ns_AnimationStanceData_NiPoint3_GetType
 
 // @f4 0x1416b1760  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IAnimationStanceData(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IAnimationStanceData(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1416b1780  bsanimation/AnimationStanceData.cpp:200
@@ -3235,15 +3235,15 @@ struct Source
 
 struct Triangle
 {
-    void SetPoints(const Source* sources);
+    void SetPoints(const Source* aTransformDataArray);
 
     LocalNiPoint3 points[3];     // 00
 };
 
-void Triangle::SetPoints(const Source* sources)
+void Triangle::SetPoints(const Source* aTransformDataArray)
 {
     for (int i = 0; i < 3; ++i) {
-        Converted converted = sources[i].AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform();
+        Converted converted = aTransformDataArray[i].AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform();
         points[i] = converted.point;
     }
 }
@@ -3624,15 +3624,15 @@ struct CountingRecordStream {
 };
 
 // src: reasoned transfer of three consecutive 28-byte records.
-void TransferThreeRecords(void *records, CountingRecordStream *stream) {
+void TransferThreeRecords(void *records, CountingRecordStream *arStream) {
   uint8_t *record = static_cast<uint8_t *>(records);
   uint64_t remaining = 3;
   do {
     typedef uint64_t (*Transfer)(CountingRecordStream *, void *, uint64_t);
     uint64_t transferred =
-        reinterpret_cast<Transfer>(stream->vtable[5])(stream, record, 0x1C);
+        reinterpret_cast<Transfer>(arStream->vtable[5])(arStream, record, 0x1C);
     record += 0x1C;
-    stream->transferred += transferred;
+    arStream->transferred += transferred;
   } while (--remaining);
 }
 

@@ -31,24 +31,24 @@ struct Bounds
     float upper[4];
 };
 
-bool hknpQueryAabbNmpUtil_checkNmpStillValid(const Bounds* inner, const Bounds* outer, uint8_t* counter)
+bool hknpQueryAabbNmpUtil_checkNmpStillValid(const Bounds* aabb, const Bounds* nmp, uint8_t* nmpTimeToLive)
 {
-    __m128 innerUpper = _mm_load_ps(inner->upper);
-    __m128 outerLower = _mm_load_ps(outer->lower);
-    uint32_t cacheTtl = *counter;
-    __m128 upperOk = _mm_cmple_ps(innerUpper, _mm_load_ps(outer->upper));
-    __m128 lowerOk = _mm_cmple_ps(outerLower, _mm_load_ps(inner->lower));
+    __m128 innerUpper = _mm_load_ps(aabb->upper);
+    __m128 outerLower = _mm_load_ps(nmp->lower);
+    uint32_t cacheTtl = *nmpTimeToLive;
+    __m128 upperOk = _mm_cmple_ps(innerUpper, _mm_load_ps(nmp->upper));
+    __m128 lowerOk = _mm_cmple_ps(outerLower, _mm_load_ps(aabb->lower));
     __m128 combined = _mm_and_ps(upperOk, lowerOk);
 
     if ((_mm_movemask_ps(combined) & 7) == 7 && cacheTtl != 0)
     {
         uint8_t remaining = (uint8_t)cacheTtl;
         --remaining;
-        *counter = remaining;
+        *nmpTimeToLive = remaining;
         return true;
     }
 
-    *counter = 0xff;
+    *nmpTimeToLive = 0xff;
     return false;
 }
 
@@ -64,14 +64,14 @@ unsigned int hknpQueryAabbNmpUtil::checkOverlapWithNmp(const hkAabb& queryAabb, 
 // @f4 0x1417c4670  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:23
 extern __m128 g_vectorfConstants_33_m128_f32_0;
 
-void hknpQueryAabbNmpUtil_clearNmp(__m128* out)
+void hknpQueryAabbNmpUtil_clearNmp(__m128* nmp)
 {
     __m128 v = g_vectorfConstants_33_m128_f32_0;
     __m128i mask = _mm_setzero_si128();
-    out[0] = v;
+    nmp[0] = v;
     mask = _mm_insert_epi16(mask, 0x8000, 1);
     __m128 shuffled = _mm_castsi128_ps(_mm_shuffle_epi32(mask, 0));
-    out[1] = _mm_xor_ps(shuffled, out[0]);
+    nmp[1] = _mm_xor_ps(shuffled, nmp[0]);
 }
 
 // @f4 0x1417c46a0  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:38

@@ -116,9 +116,9 @@ struct Record {
 };
 
 // src: reasoned name. Whether both records hold the same key.
-bool HUDInventoryChangeMessageEvent_MatchesDisplayName(const Record* record, const Record* other)
+bool HUDInventoryChangeMessageEvent_MatchesDisplayName(const Record* arLHS, const Record* arRHS)
 {
-    return record->key == other->key;
+    return arLHS->key == arRHS->key;
 }
 
 // @f4 0x140ae1250  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:66

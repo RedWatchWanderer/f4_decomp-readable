@@ -2395,14 +2395,14 @@ bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, fl
 
 // @f4 0x140ec71e0  game/ai/PlayerCharacter.cpp:15945
 
-extern "C" void ChangeColorSaturation(NiColor* self, float sat) {
-    float g = self->g;
-    float r = self->r;
-    float b = self->b;
+extern "C" void ChangeColorSaturation(NiColor* apColor, float afValue) {
+    float g = apColor->g;
+    float r = apColor->r;
+    float b = apColor->b;
     float lum = sqrtf(g * g * 0.89f + r * r * 0.75f + b * b * 0.8f);
-    self->r = (r - lum) * sat + lum;
-    self->g = (g - lum) * sat + lum;
-    self->b = (b - lum) * sat + lum;
+    apColor->r = (r - lum) * afValue + lum;
+    apColor->g = (g - lum) * afValue + lum;
+    apColor->b = (b - lum) * afValue + lum;
 }
 
 // @f4 0x140ec72e0  game/ai/PlayerCharacter.cpp:15964

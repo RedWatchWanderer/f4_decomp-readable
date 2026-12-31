@@ -92,13 +92,13 @@ struct FloatAndWords {
 };
 
 // src: reasoned name. Sets the value and two words; with the flag also copies the last word into +8 and clears +4.
-void CompanionWarpUtil_Initialize(FloatAndWords* fields, uint16_t w6, float value, uint16_t w, bool both)
+void CompanionWarpUtil_Initialize(FloatAndWords* fields, uint16_t aFailCountThreshold, float aPathToStraightLineRatio, uint16_t aFramesToWaitAfterWarp, bool aClearCount)
 {
-    fields->value = value;
-    fields->w6 = w6;
-    fields->wA = w;
-    if (both) {
-        fields->w8 = w;
+    fields->value = aPathToStraightLineRatio;
+    fields->w6 = aFailCountThreshold;
+    fields->wA = aFramesToWaitAfterWarp;
+    if (aClearCount) {
+        fields->w8 = aFramesToWaitAfterWarp;
         fields->w4 = 0;
     }
 }

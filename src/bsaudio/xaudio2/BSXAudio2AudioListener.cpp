@@ -147,20 +147,20 @@ struct Arg2
 	unsigned int u8;
 };
 
-void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* arFront, Arg2* arTop)
 {
-	apThis->u14 = apArg1->u0;
-	apThis->u18 = apArg1->u4;
-	apThis->u1c = apArg1->u8;
-	apThis->u20 = apArg2->u0;
-	apThis->u24 = apArg2->u4;
-	apThis->u28 = apArg2->u8;
-	apThis->u48 = apArg1->u0;
-	apThis->u4c = apArg1->u8;
-	apThis->u50 = apArg1->u4;
-	apThis->u54 = apArg2->u0;
-	apThis->u58 = apArg2->u8;
-	unsigned int v0 = apArg2->u4;
+	apThis->u14 = arFront->u0;
+	apThis->u18 = arFront->u4;
+	apThis->u1c = arFront->u8;
+	apThis->u20 = arTop->u0;
+	apThis->u24 = arTop->u4;
+	apThis->u28 = arTop->u8;
+	apThis->u48 = arFront->u0;
+	apThis->u4c = arFront->u8;
+	apThis->u50 = arFront->u4;
+	apThis->u54 = arTop->u0;
+	apThis->u58 = arTop->u8;
+	unsigned int v0 = arTop->u4;
 	apThis->u5c = v0;
 }
 
@@ -173,11 +173,11 @@ struct Point {
 };
 
 // src: reasoned; sets the three coordinates and returns the point. Name unknown.
-Point* D3DXVECTOR3_ctor(Point* point, float x, float y, float z)
+Point* D3DXVECTOR3_ctor(Point* point, float fx, float fy, float fz)
 {
-    point->x = x;
-    point->y = y;
-    point->z = z;
+    point->x = fx;
+    point->y = fy;
+    point->z = fz;
     return point;
 }
 

@@ -843,9 +843,9 @@ int MapKind(unsigned int kind)
 // @f4 0x14291b500  bsshader/shaders/BSUtilityShaderCommon.cpp:132
 extern "C" const char str_Add_your_constant_to_BSUtilityShaderSamp[];
 
-extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t index)
+extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "BaseSampler";
     case 1:

@@ -539,13 +539,13 @@ class MovementTweenerArbiter;
 
 // src: RTTI (slot 3 of MovementTweenerArbiter's vtable); the function's name is not known. Copies the three values at
 // +0x20 into the point it is given and the value at +0x2C into *heading; answers true.
-bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* point, uint32_t* heading)
+bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* arRetSpeedVector, uint32_t* afRetRotationSpeed)
 {
     const uint32_t* fields = reinterpret_cast<const uint32_t*>(object);
-    point[0] = fields[8];
-    point[1] = fields[9];
-    point[2] = fields[10];
-    *heading = fields[11];
+    arRetSpeedVector[0] = fields[8];
+    arRetSpeedVector[1] = fields[9];
+    arRetSpeedVector[2] = fields[10];
+    *afRetRotationSpeed = fields[11];
     return true;
 }
 
@@ -2043,9 +2043,9 @@ MovementArbiter* Create(BSTDerivedCreator<MovementTweenerArbiter, MovementArbite
 #define MovementArbiter_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
+void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 

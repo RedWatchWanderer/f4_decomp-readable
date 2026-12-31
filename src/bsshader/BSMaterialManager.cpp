@@ -374,32 +374,32 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void AcquireRead(volatile long* lock, uint32_t* spin)
+void AcquireRead(volatile long* aCtrl, uint32_t* aSleeper)
 {
-    long oldCount = *lock;
+    long oldCount = *aCtrl;
     oldCount &= 0x7fffffff;
     for (;;)
     {
         long comparand = oldCount;
         long exchange = oldCount + 1;
-        long prev = CompareExchange(lock, exchange, comparand);
+        long prev = CompareExchange(aCtrl, exchange, comparand);
         if (prev == oldCount)
         {
             break;
         }
         if (prev < 0)
         {
-            uint32_t n = *spin;
+            uint32_t n = *aSleeper;
             if (n < 10000)
             {
-                *spin = n + 1;
+                *aSleeper = n + 1;
                 Sleep(0);
-                oldCount = *lock;
+                oldCount = *aCtrl;
             }
             else
             {
                 Sleep(1);
-                oldCount = *lock;
+                oldCount = *aCtrl;
             }
         }
         else

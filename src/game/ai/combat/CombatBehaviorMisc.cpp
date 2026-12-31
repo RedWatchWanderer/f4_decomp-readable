@@ -689,9 +689,9 @@ void CombatBehaviorDisableAim::LoadGame(void* apLoadGameBuffer)
 }   // namespace ns_CombatBehaviorDisableAim_LoadGame
 
 // @f4 0x14116d600  game/ai/combat/CombatBehaviorMisc.cpp:219
-unsigned __int64* CombatBehaviorEnableBlackboardFlag_ctor(unsigned __int64* destination, unsigned __int64 value)
+unsigned __int64* CombatBehaviorEnableBlackboardFlag_ctor(unsigned __int64* destination, unsigned __int64 apFlag)
 {
-    *destination = value;
+    *destination = apFlag;
     return destination;
 }
 
@@ -1567,14 +1567,14 @@ struct CombatBehaviorFollowPath_ctor_NiPointer_Object
 // Reasoned: a counted pointer; the copy constructor.
 struct CombatBehaviorFollowPath_ctor_NiPointer_Ptr
 {
-    CombatBehaviorFollowPath_ctor_NiPointer_Ptr* CombatBehaviorFollowPath_ctor_NiPointer(const CombatBehaviorFollowPath_ctor_NiPointer_Ptr& other);
+    CombatBehaviorFollowPath_ctor_NiPointer_Ptr* CombatBehaviorFollowPath_ctor_NiPointer(const CombatBehaviorFollowPath_ctor_NiPointer_Ptr& arspPath);
     CombatBehaviorFollowPath_ctor_NiPointer_Object* object;
 };
 
-CombatBehaviorFollowPath_ctor_NiPointer_Ptr* CombatBehaviorFollowPath_ctor_NiPointer_Ptr::CombatBehaviorFollowPath_ctor_NiPointer(const CombatBehaviorFollowPath_ctor_NiPointer_Ptr& other)
+CombatBehaviorFollowPath_ctor_NiPointer_Ptr* CombatBehaviorFollowPath_ctor_NiPointer_Ptr::CombatBehaviorFollowPath_ctor_NiPointer(const CombatBehaviorFollowPath_ctor_NiPointer_Ptr& arspPath)
 {
-    object = other.object;
-    CombatBehaviorFollowPath_ctor_NiPointer_Object* p = other.object;
+    object = arspPath.object;
+    CombatBehaviorFollowPath_ctor_NiPointer_Object* p = arspPath.object;
     if (p)
         _InterlockedIncrement(&p->refCount);
     object = p;
@@ -8405,8 +8405,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -8494,8 +8494,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -8735,8 +8735,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -8843,8 +8843,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -9031,8 +9031,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -9229,8 +9229,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -10590,8 +10590,8 @@ void CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyReturnToCombatArea(
 
 // @f4 0x141176330  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -15968,9 +15968,9 @@ void* CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoa
 // @f4 0x14117a260  game/ai/combat/CombatUtilities.h:219
 float CombatUtilities_CalculatePathingDistanceSquared(uint64_t, uint64_t, float, float);
 
-uint64_t CombatUtilities_CheckPathingDistance(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4, float arg5)
+uint64_t CombatUtilities_CheckPathingDistance(uint64_t arg1, uint64_t arLocation1, uint64_t arLocation2, float afLocationHeight1, float afLocationHeight2)
 {
-    const float callResult271 = CombatUtilities_CalculatePathingDistanceSquared(arg2, arg3, arg4, arg5);
+    const float callResult271 = CombatUtilities_CalculatePathingDistanceSquared(arLocation1, arLocation2, afLocationHeight1, afLocationHeight2);
     *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0;
     *reinterpret_cast<float*>(arg1) = callResult271;
     return arg1;
@@ -16261,13 +16261,13 @@ struct PairEntry
     uint64_t data;
 };
 
-void BSTScatterTableKernel_ConstructEntry_AITimeStamp(PairEntry* dest, uint64_t data, uint32_t* srcFirst, uint32_t* srcSecond)
+void BSTScatterTableKernel_ConstructEntry_AITimeStamp(PairEntry* apEntry, uint64_t apNext, uint32_t* aKey, uint32_t* aValue)
 {
-    if (dest == 0)
+    if (apEntry == 0)
         return;
-    dest->first = *srcFirst;
-    dest->second = *srcSecond;
-    dest->data = data;
+    apEntry->first = *aKey;
+    apEntry->second = *aValue;
+    apEntry->data = apNext;
 }
 
 // @f4 0x14117a510  game/ai/combat/combatpathingrequestgeneric.inl:14
@@ -17369,9 +17369,9 @@ void BSTScatterTableHeapAllocator_Deallocate_Actor_AITimeStamp(void*, void* apBl
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17383,9 +17383,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc_2(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc_2(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17397,9 +17397,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17411,9 +17411,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc_2(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc_2(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17425,9 +17425,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatBehaviorMisc(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatBehaviorMisc(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17439,9 +17439,9 @@ void BSTDerivedCreator_Destroy_CombatBehaviorMisc(void*, CombatObjectBase* produ
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatBehaviorMisc_2(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatBehaviorMisc_2(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17453,9 +17453,9 @@ void BSTDerivedCreator_Destroy_CombatBehaviorMisc_2(void*, CombatObjectBase* pro
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17467,9 +17467,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -17481,9 +17481,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_C
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void*, BSPathingRequest* product)
+void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
@@ -17515,9 +17515,9 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatDisableActionController_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatDisableActionController_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 

@@ -2852,10 +2852,10 @@ struct ForwardingWrapper {
 };
 
 // Forwards the call to the wrapped interface, passing the first two arguments by reference.
-void NiMemManager_AllocateExternal(ForwardingWrapper* wrapper, void* first, void* second, void* third, bool flag, void* fifth,
-                   uint32_t sixth, void* seventh)
+void NiMemManager_AllocateExternal(ForwardingWrapper* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
+                   uint32_t iSourceLine, void* pcFunction)
 {
-    wrapper->target->Forward(first, second, third, flag, fifth, sixth, seventh);
+    wrapper->target->Forward(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);
 }
 
 // @f4 0x141b3dd30  gamebryo/corelibs/nisystem/NiMemManager.inl:51

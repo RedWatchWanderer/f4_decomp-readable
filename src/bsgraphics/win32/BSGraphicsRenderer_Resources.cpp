@@ -811,11 +811,11 @@ struct FlaggedObject
 };
 
 // Callback: hands the object back through the fifth argument, sets its flag from the third, and reports success.
-bool BSGraphics_Renderer_TextureUpgrade(void* a_context, FlaggedObject* a_object, bool a_flag, void* a_unused,
-	FlaggedObject** a_result)
+bool BSGraphics_Renderer_TextureUpgrade(void* a_context, FlaggedObject* apTexture, bool auiDegradeLevel, void* abForce,
+	FlaggedObject** apNewTexture)
 {
-	*a_result = a_object;
-	a_object->m_flag = a_flag;
+	*apNewTexture = apTexture;
+	apTexture->m_flag = auiDegradeLevel;
 	return true;
 }
 
@@ -1124,10 +1124,10 @@ struct BSGraphics_GetChunkSizes_Entry
 };
 
 // Reasoned: gathers the value of each entry.
-void BSGraphics_GetChunkSizes(uint32_t* out, const BSGraphics_GetChunkSizes_Entry* entries, uint32_t count)
+void BSGraphics_GetChunkSizes(uint32_t* apuiOutSizes, const BSGraphics_GetChunkSizes_Entry* apSrcA, uint32_t auiChunkCount)
 {
-    for (uint32_t i = 0; i < count; ++i)
-        out[i] = entries[i].value;
+    for (uint32_t i = 0; i < auiChunkCount; ++i)
+        apuiOutSizes[i] = apSrcA[i].value;
 }
 
 // @f4 0x141d36830  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:327
@@ -2545,9 +2545,9 @@ unsigned char BSGraphics_State_QImmediateTextureLoads(void* self, void* a2)
 }
 
 // @f4 0x141d37f70  bsgraphics/win32/BSD3DResourceCreator.h:177
-void BSD3DResourceCreator_TextureCreationRequest_Setup(uint64_t *destination, uint64_t first, uint64_t second,
-                   uint64_t third) {
-  destination[0] = first;
-  destination[1] = second;
-  destination[2] = third;
+void BSD3DResourceCreator_TextureCreationRequest_Setup(uint64_t *destination, uint64_t apTexture, uint64_t apSubResourceData,
+                   uint64_t apDesc) {
+  destination[0] = apTexture;
+  destination[1] = apSubResourceData;
+  destination[2] = apDesc;
 }

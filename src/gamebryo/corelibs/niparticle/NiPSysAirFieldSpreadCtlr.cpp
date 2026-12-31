@@ -280,12 +280,12 @@ bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* 
 
 // src: modding community (NiInterpController::InterpTargetIsCorrectType, slot 63, overridden by NiPSysAirFieldSpreadCtlr) and RTTI.
 // The target must pass the base check and have a modifier of this controller's name that is a NiPSysAirFieldModifier.
-bool InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* controller, PSysCtlrSystem* target)
+bool InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* controller, PSysCtlrSystem* pkTarget)
 {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, target)) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    PSysCtlrModifier* modifier = GetModifierByName(target, controller->modifierName);
+    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->modifierName);
     if (!modifier) {
         return false;
     }

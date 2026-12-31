@@ -282,10 +282,10 @@ struct BSCRC32 {
 
 // The checksum of the 12 bytes of data, continuing from seed.  src: modding community (Buffout 4 PDB)
 template <>
-uint32_t BSCRC32::CRC<BSResource::ID, 12>(BSResource::ID& data, uint32_t seed, BSIntToType<12>)
+uint32_t BSCRC32::CRC<BSResource::ID, 12>(BSResource::ID& aData, uint32_t aInitialValue, BSIntToType<12>)
 {
     uint32_t uiCRC;
-    BSCRC32_GenerateCRC(uiCRC, &data, 12, seed);
+    BSCRC32_GenerateCRC(uiCRC, &aData, 12, aInitialValue);
     return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSResource_ID_BSIntToType_12
@@ -356,15 +356,15 @@ typedef BSTScatterTableTraits<BSResource::ID, BSResource::ID, BSTSetKeyValuePoli
 template <>
 template <>
 bool BSTScatterTableKernel<ResourceTraits>::GetAt<BSResource::ID>(
-    const ResourceEntry* entries, unsigned capacity, const BSResource::ID& key, BSResource::ID& value) const
+    const ResourceEntry* apTable, unsigned auiHashValue, const BSResource::ID& aKey, BSResource::ID& aValue) const
 {
-    const ResourceEntry* pentry = GetAt(entries, capacity, key);
+    const ResourceEntry* pentry = GetAt(apTable, auiHashValue, aKey);
     const bool result = pentry != nullptr;
     if (result) {
-        value.directory = pentry->value.directory;
+        aValue.directory = pentry->value.directory;
         const uint64_t file = (static_cast<uint64_t>(pentry->value.extension) << 32) | pentry->value.file;
-        value.file = static_cast<unsigned>(file);
-        value.extension = static_cast<unsigned>(file >> 32);
+        aValue.file = static_cast<unsigned>(file);
+        aValue.extension = static_cast<unsigned>(file >> 32);
     }
     return result;
 }

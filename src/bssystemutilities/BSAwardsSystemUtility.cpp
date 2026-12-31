@@ -43,7 +43,7 @@ void BSAwardsSystemUtility::DoInitialize()
 // @f4 0x14292d230  bssystemutilities/BSAwardsSystemUtility.cpp:43
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
-void BSAwardsSystemUtility::DoClearAward(int id)
+void BSAwardsSystemUtility::DoClearAward(int aiID)
 {
 }
 
@@ -68,7 +68,7 @@ void BSSteamAwardsSystemUtility::DoRegister()
 // @f4 0x14292d260  bssystemutilities/BSAwardsSystemUtility.cpp:59
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
-void BSAwardsSystemUtility::DoUnlockAward(int id)
+void BSAwardsSystemUtility::DoUnlockAward(int aiID)
 {
 }
 

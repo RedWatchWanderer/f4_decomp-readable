@@ -134,7 +134,7 @@ struct Part
 struct Record
 {
     void              BSTArray_CopyTo_ParentSpaceNode(Record* target) const; // copies the first part into the target
-    Record* TeleportPath_operator_assign(const Record* source);
+    Record* TeleportPath_operator_assign(const Record* aPath);
 
     uint64_t       unk00;
     uint64_t       unk08;
@@ -145,17 +145,17 @@ struct Record
 };
 
 // Copies the source record into this one.
-Record* Record::TeleportPath_operator_assign(const Record* source)
+Record* Record::TeleportPath_operator_assign(const Record* aPath)
 {
-    source->BSTArray_CopyTo_ParentSpaceNode(this);
-    source->part.BSTArray_CopyTo_TeleportLink(&part);
-    values[0] = source->values[0];
-    values[1] = source->values[1];
-    values[2] = source->values[2];
-    values[3] = source->values[3];
-    values[4] = source->values[4];
-    values[5] = source->values[5];
-    flag = source->flag;
+    aPath->BSTArray_CopyTo_ParentSpaceNode(this);
+    aPath->part.BSTArray_CopyTo_TeleportLink(&part);
+    values[0] = aPath->values[0];
+    values[1] = aPath->values[1];
+    values[2] = aPath->values[2];
+    values[3] = aPath->values[3];
+    values[4] = aPath->values[4];
+    values[5] = aPath->values[5];
+    flag = aPath->flag;
     return this;
 }
 

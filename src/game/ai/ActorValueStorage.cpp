@@ -23,10 +23,10 @@ void** Modifiers_ctor_ActorValueStorage(void** apThis)
 }
 
 // @f4 0x140e25800  game/ai/ActorValueStorage.cpp:38
-uint32_t *Modifiers_ctor_ActorValueStorage_2(uint32_t *destination, const uint32_t *source) {
-  destination[0] = source[0];
-  destination[1] = source[1];
-  destination[2] = source[2];
+uint32_t *Modifiers_ctor_ActorValueStorage_2(uint32_t *destination, const uint32_t *arThat) {
+  destination[0] = arThat[0];
+  destination[1] = arThat[1];
+  destination[2] = arThat[2];
   return destination;
 }
 
@@ -38,11 +38,11 @@ struct TargetStruct
     uint32_t unk08;
 };
 
-extern "C" TargetStruct* Modifiers_operator_assign(TargetStruct* dest, TargetStruct* src)
+extern "C" TargetStruct* Modifiers_operator_assign(TargetStruct* dest, TargetStruct* arThat)
 {
-    dest->unk00 = src->unk00;
-    dest->unk04 = src->unk04;
-    dest->unk08 = src->unk08;
+    dest->unk00 = arThat->unk00;
+    dest->unk04 = arThat->unk04;
+    dest->unk08 = arThat->unk08;
 
     return dest;
 }
@@ -1102,11 +1102,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a ActorValueInfo; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_ActorValueInfo(Reader* reader, ActorValueInfo** out)
+bool BGSLoadGameBuffer_LoadFormID_ActorValueInfo(Reader* reader, ActorValueInfo** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_ActorValueInfo
@@ -1228,12 +1228,12 @@ void BSTTupleUintModifiersArray::Clear(bool abFreeMemory)
 // @f4 0x140e27740  game/ai/ActorValueStorage.cpp:273
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t a, uint32_t b);
 
-extern "C" void LoadValueData(void* self, uint8_t* src)
+extern "C" void LoadValueData(void* apLoadGameBuffer, uint8_t* arIntoData)
 {
     uint64_t count = 3;
     do {
-        BGSLoadGameBuffer_LoadDataEndian(self, src, 4, 4);
-        src += 4;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arIntoData, 4, 4);
+        arIntoData += 4;
     } while (--count);
 }
 

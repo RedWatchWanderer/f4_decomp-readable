@@ -148,9 +148,9 @@ class Actor;
 void* Bleedout_QEventSource();
 void BSTEventSource_Bleedout_Event_Notify(void* apThis, void** apValue);
 
-void Bleedout_NotifyOfBleedout(Actor* apValue)
+void Bleedout_NotifyOfBleedout(Actor* apBleeder)
 {
-	void* pValue = apValue;
+	void* pValue = apBleeder;
 	BSTEventSource_Bleedout_Event_Notify(Bleedout_QEventSource(), &pValue);
 }
 }   // namespace ns_Bleedout_NotifyOfBleedout
@@ -7070,11 +7070,11 @@ struct Self {
 //
 // The accumulator pointer is kept in rbx across the call, and eax is set to 1
 // before the add/store so the function returns true.
-int Actor_Combat_lambda_5eaa2077_operator_call(Self* self, void* pArg)
+int Actor_Combat_lambda_5eaa2077_operator_call(Self* self, void* arItem)
 {
     float* pValue = (float*)self->m_pValue00;
 
-    *pValue += CombatUtilities_CalculateItemDPS(self->m_pOwner08, pArg, 0,
+    *pValue += CombatUtilities_CalculateItemDPS(self->m_pOwner08, arItem, 0,
                              *(void**)self->m_pContext10);
 
     return 1;

@@ -610,10 +610,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSFixedString_BGSAIWorldLocation: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSFixedString_BGSAIWorldLocation(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSFixedString_BGSAIWorldLocation(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2081,8 +2081,8 @@ struct TEntry {
     uintptr_t second;
 };
 
-bool BSResource_StreamerTraits_StreamRequestKey_operator_lt_BSStaticTriShapeDB(TEntry** a, TEntry** b) {
-    TEntry* y = *b;
+bool BSResource_StreamerTraits_StreamRequestKey_operator_lt_BSStaticTriShapeDB(TEntry** a, TEntry** arRhs) {
+    TEntry* y = *arRhs;
     TEntry* x = *a;
     return ((x->second < y->second) & (x->first == y->first)) | (x->first < y->first);
 }
@@ -2564,9 +2564,9 @@ struct Context03b00
 void BSStaticTriShapeDB_DBTraits_Create(void* a_first, void* a_second, void* a_third, void** a_member);
 
 // A callback: drops its first argument, hands the next three on with the address of the record's member at +0x20.
-void BSResource_EntryDBBase_CallFactoryCreate_BSStaticTriShapeDB(Context03b00 a_context, void* a_first, void* a_second, void* a_third, Record03b00* a_record)
+void BSResource_EntryDBBase_CallFactoryCreate_BSStaticTriShapeDB(Context03b00 a_context, void* arspCurr, void* apNameText, void* arUserArgs, Record03b00* apEntry)
 {
-	BSStaticTriShapeDB_DBTraits_Create(a_first, a_second, a_third, &a_record->m_member);
+	BSStaticTriShapeDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, &apEntry->m_member);
 }
 
 // @f4 0x140003b30  bsresource/BSResourceEntryDB.h:620
@@ -2575,9 +2575,9 @@ void BSResource_EntryDBBase_CallFactoryCreate_BSStaticTriShapeDB(Context03b00 a_
 
 extern "C" void BShkbHkxDB_DBTraits_Create(void*, void*, void*, void*, void*);
 
-void BSResource_EntryDBBase_CallFactoryCreate_BShkbHkxDB(void* a, void* b, void* c, void* d, char* e)
+void BSResource_EntryDBBase_CallFactoryCreate_BShkbHkxDB(void* a, void* arspCurr, void* apNameText, void* arUserArgs, char* apEntry)
 {
-    BShkbHkxDB_DBTraits_Create(b, c, d, e + 0x20, e + 0x28);
+    BShkbHkxDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, apEntry + 0x20, apEntry + 0x28);
     goto done;
 done:;
 }
@@ -5104,10 +5104,10 @@ void BGSSaveGameBuffer_SaveDataEndian(void* self, const uint8_t* source, uint32_
 }
 
 // src: Fallout 4 1.10.163 disassembly
-void AppendBytes(void* self, const uint8_t* source, uint32_t count, uint32_t flags)
+void AppendBytes(void* self, const uint8_t* apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg)
 {
-    if (count == 1) {
-        uint8_t value = *source;
+    if (auiSize == 1) {
+        uint8_t value = *apData;
         uint8_t* object = static_cast<uint8_t*>(self);
         BSTArrayHeapAllocator* allocator =
             reinterpret_cast<BSTArrayHeapAllocator*>(object + 0x08);
@@ -5120,7 +5120,7 @@ void AppendBytes(void* self, const uint8_t* source, uint32_t count, uint32_t fla
         static_cast<uint8_t*>(allocator->data)[array->size] = value;
         array->size = newSize;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, source, count, 1, flags);
+        BGSSaveGameBuffer_SaveDataEndian(self, apData, auiSize, 1, aiUnusuedMetaDataArg);
     }
 }
 
@@ -5222,12 +5222,12 @@ struct Flagged28 {
 };
 
 // Clears or sets the low flag bit depending on the requested state.
-void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSStaticTriShapeDB(Flagged28* self, bool on)
+void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSStaticTriShapeDB(Flagged28* apReq, bool abRed)
 {
-    if (on) {
-        self->flags &= ~1ULL;
+    if (abRed) {
+        apReq->flags &= ~1ULL;
     } else {
-        self->flags |= 1ULL;
+        apReq->flags |= 1ULL;
     }
 }
 
@@ -5238,12 +5238,12 @@ struct FlagHolder
     uint64_t flags;
 };
 
-void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSAnimationDBData(FlagHolder* self, bool set)
+void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSAnimationDBData(FlagHolder* apReq, bool abRed)
 {
-    if (set)
-        self->flags &= ~uint64_t(1);
+    if (abRed)
+        apReq->flags &= ~uint64_t(1);
     else
-        self->flags |= uint64_t(1);
+        apReq->flags |= uint64_t(1);
 }
 
 // @f4 0x140006ea0  bsresource/bsresourcestreamer.h:149
@@ -5254,8 +5254,8 @@ struct UnkObject {
     void* unk18;
 };
 
-void BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSStaticTriShapeDB(UnkObject* self, void* value) {
-    self->unk18 = value;
+void BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSStaticTriShapeDB(UnkObject* apReq, void* apChild) {
+    apReq->unk18 = apChild;
 }
 
 // @f4 0x140006eb0  bsresource/bsresourcestreamer.h:149
@@ -5271,9 +5271,9 @@ struct REFR_Data_18
 };
 
 // Stores the given pointer in the object's slot at offset 0x18.
-void BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSAnimationDBData(REFR_Data_18 *pObject, void *pValue)
+void BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSAnimationDBData(REFR_Data_18 *apReq, void *apChild)
 {
-    pObject->unk18 = pValue;
+    apReq->unk18 = apChild;
 }
 
 // @f4 0x140006ec0  bsresource/bsresourcestreamer.h:153
@@ -5291,9 +5291,9 @@ struct REFR_Data_20
 };
 
 // Stores the given pointer in the object's slot at offset 0x20.
-void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSStaticTriShapeDB(REFR_Data_20 *pObject, void *pValue)
+void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSStaticTriShapeDB(REFR_Data_20 *apReq, void *appRoot)
 {
-    pObject->unk20 = pValue;
+    apReq->unk20 = appRoot;
 }
 
 // @f4 0x140006ed0  bsresource/bsresourcestreamer.h:153
@@ -5311,9 +5311,9 @@ struct REFR_Data_20B
 };
 
 // Stores the given pointer in the object's slot at offset 0x20.
-void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSAnimationDBData(REFR_Data_20B *pObject, void *pValue)
+void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSAnimationDBData(REFR_Data_20B *apReq, void *appRoot)
 {
-    pObject->unk20 = pValue;
+    apReq->unk20 = appRoot;
 }
 
 // @f4 0x140006ee0  bscore/bstintrusiverbtree.h:29
@@ -5327,9 +5327,9 @@ struct REFR_Data_10
 };
 
 // Stores the given pointer in the object's slot at offset 0x10.
-void BSTIntrusiveRBTree_LeftRight_SetThisSide_BSStaticTriShapeDB(REFR_Data_10 *pObject, void *pValue)
+void BSTIntrusiveRBTree_LeftRight_SetThisSide_BSStaticTriShapeDB(REFR_Data_10 *apParent, void *apChild)
 {
-    pObject->unk10 = pValue;
+    apParent->unk10 = apChild;
 }
 
 // @f4 0x140006ef0  bscore/bstintrusiverbtree.h:29
@@ -5343,9 +5343,9 @@ struct Object_Slot10
 };
 
 // Stores the given pointer in the object's slot at offset 0x10.
-void BSTIntrusiveRBTree_LeftRight_SetThisSide_BSAnimationDBData(Object_Slot10 *pObject, void *pValue)
+void BSTIntrusiveRBTree_LeftRight_SetThisSide_BSAnimationDBData(Object_Slot10 *apParent, void *apChild)
 {
-    pObject->unk10 = pValue;
+    apParent->unk10 = apChild;
 }
 
 // @f4 0x140006f00  bscore/bstintrusiverbtree.h:37
@@ -5361,9 +5361,9 @@ struct Object_Slot18
 };
 
 // Stores the given pointer in the object's slot at offset 0x18.
-void BSTIntrusiveRBTree_RightLeft_SetThisSide_BSStaticTriShapeDB(Object_Slot18 *pObject, void *pValue)
+void BSTIntrusiveRBTree_RightLeft_SetThisSide_BSStaticTriShapeDB(Object_Slot18 *apParent, void *apChild)
 {
-    pObject->unk18 = pValue;
+    apParent->unk18 = apChild;
 }
 
 // @f4 0x140006f10  bscore/bstintrusiverbtree.h:37
@@ -5379,9 +5379,9 @@ struct Object_Slot18B
 };
 
 // Stores the given pointer in the object's slot at offset 0x18.
-void BSTIntrusiveRBTree_RightLeft_SetThisSide_BSAnimationDBData(Object_Slot18B *pObject, void *pValue)
+void BSTIntrusiveRBTree_RightLeft_SetThisSide_BSAnimationDBData(Object_Slot18B *apParent, void *apChild)
 {
-    pObject->unk18 = pValue;
+    apParent->unk18 = apChild;
 }
 
 // @f4 0x140006f20  bscore/BSSafeSleep.h:36
@@ -5637,14 +5637,14 @@ void* BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(void* object);
 void BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(void* object);
 }
 
-void BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB_remove(void* self, void* object) // src: Fallout 4 1.10.163
+void BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB_remove(void* self, void* apReq) // src: Fallout 4 1.10.163
 {
     void*& current = *reinterpret_cast<void**>(
         static_cast<unsigned char*>(self) + 0x240490);
-    if (object == current)
-        current = BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(object);
+    if (apReq == current)
+        current = BSTIntrusiveRBTree_Iterate_BSStaticTriShapeDB(apReq);
 
-    BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(object);
+    BSTIntrusiveRBTree_Remove_BSStaticTriShapeDB(apReq);
 }
 
 // @f4 0x1400071f0  bsresource/bsresourcestreamer.h:352
@@ -5653,15 +5653,15 @@ void* BSTIntrusiveRBTree_Iterate_BSAnimationDBData(void* item);
 void BSTIntrusiveRBTree_Remove_BSAnimationDBData(void* item);
 }
 
-void BSResource_Streamer_UnscheduleRequest_BSAnimationDBData(void* self, void* item)
+void BSResource_Streamer_UnscheduleRequest_BSAnimationDBData(void* self, void* apReq)
 {
     void** current = reinterpret_cast<void**>(
         static_cast<unsigned char*>(self) + 0x22490);
 
-    if (item == *current)
-        *current = BSTIntrusiveRBTree_Iterate_BSAnimationDBData(item);
+    if (apReq == *current)
+        *current = BSTIntrusiveRBTree_Iterate_BSAnimationDBData(apReq);
 
-    BSTIntrusiveRBTree_Remove_BSAnimationDBData(item);
+    BSTIntrusiveRBTree_Remove_BSAnimationDBData(apReq);
 }
 
 // @f4 0x140007230  bscore/BSCoreMessage.h:216

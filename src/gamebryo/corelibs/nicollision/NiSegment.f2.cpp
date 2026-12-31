@@ -40,7 +40,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c076f0
-bool NiSegment::operator!=(const NiSegment& rhs) const
+bool NiSegment::operator!=(const NiSegment& kSegment) const
 {
-    return !(*this == rhs);
+    return !(*this == kSegment);
 }

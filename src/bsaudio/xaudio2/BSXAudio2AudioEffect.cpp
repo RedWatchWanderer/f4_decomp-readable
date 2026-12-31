@@ -992,11 +992,11 @@ struct BSDelayEffect_XAPO_DoApplyParams_Effect {
 };
 
 // Copies the delay, feedback and mix settings from the parameter block into the effect.
-void BSDelayEffect_XAPO_DoApplyParams(BSDelayEffect_XAPO_DoApplyParams_Effect* effect, const BSDelayEffect_XAPO_DoApplyParams_Parameters* parameters)
+void BSDelayEffect_XAPO_DoApplyParams(BSDelayEffect_XAPO_DoApplyParams_Effect* effect, const BSDelayEffect_XAPO_DoApplyParams_Parameters* arParams)
 {
-    effect->delay = parameters->delay;
-    effect->feedback = parameters->feedback;
-    effect->mix = parameters->mix;
+    effect->delay = arParams->delay;
+    effect->feedback = arParams->feedback;
+    effect->mix = arParams->mix;
 }
 
 // @f4 0x141b04690  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:126
@@ -1021,16 +1021,16 @@ struct RangeTarget
     float ratio;
 };
 
-void BSOverdrive_XAPO_DoApplyParams(RangeTarget* target, const RangeSource* source)
+void BSOverdrive_XAPO_DoApplyParams(RangeTarget* target, const RangeSource* arParams)
 {
-    target->start = source->start;
-    target->unk38 = source->unk0c;
-    target->unk3c = source->low;
-    target->high = source->high;
+    target->start = arParams->start;
+    target->unk38 = arParams->unk0c;
+    target->unk3c = arParams->low;
+    target->high = arParams->high;
 
-    float span = *(const float*)&source->high - *(const float*)&source->low;
+    float span = *(const float*)&arParams->high - *(const float*)&arParams->low;
     target->inverseSpan = 1.0f / span;
-    target->ratio = *(const float*)&source->high / *(const float*)&source->low;
+    target->ratio = *(const float*)&arParams->high / *(const float*)&arParams->low;
 }
 
 // @f4 0x141b046e0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:233

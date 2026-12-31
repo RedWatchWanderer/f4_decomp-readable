@@ -79,9 +79,9 @@ int32_t bhkVisualDebugger_QPortNumber()
 // @f4 0x141dc9370  bshavok/bhkVisualDebugger.cpp:726
 extern void* pColorQuery;
 
-void bhkVisualDebugger_SetColorQuery(void* rcx)
+void bhkVisualDebugger_SetColorQuery(void* apColorQuery)
 {
-    pColorQuery = rcx;
+    pColorQuery = apColorQuery;
 }
 
 // @f4 0x141dc9380  bshavok/bhkVisualDebugger.cpp:647

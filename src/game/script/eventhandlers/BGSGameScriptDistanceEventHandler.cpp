@@ -42,10 +42,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call(void* self, Closable21e* target)
+int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -63,10 +63,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_helper_func_cdecl(Closable221* self)
+int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

@@ -271,13 +271,13 @@ struct Node
     Node* next;
 };
 
-void BSRenderPass_SetNext(Node* object, Node* next)
+void BSRenderPass_SetNext(Node* object, Node* apPass)
 {
-    if (next != nullptr)
+    if (apPass != nullptr)
     {
-        next->next = object->next;
+        apPass->next = object->next;
     }
-    object->next = next;
+    object->next = apPass;
 }
 
 // @f4 0x14287d5b0  bsshader/BSRenderPass.cpp:89
@@ -304,9 +304,9 @@ void BSRenderPass_operator_new()
 extern void* pRenderPassCacheAlloc;
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(void*, void*);
 
-void BSRenderPass_operator_delete(void* apArg1)
+void BSRenderPass_operator_delete(void* apPtr)
 {
-    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(pRenderPassCacheAlloc, apArg1);
+    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(pRenderPassCacheAlloc, apPtr);
 }
 
 // @f4 0x14287d620  bsshader/BSRenderPass.cpp:267

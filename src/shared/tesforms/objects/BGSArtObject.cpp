@@ -1450,9 +1450,9 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1(LocalBS
 // @f4 0x1402e6bc0  bsmain/BSQueuedResourceCollection.h:213
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_1(void* apThis, void* apUnused, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_1(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f(apThis, &iValue);
 }
 

@@ -168,9 +168,9 @@ void Owner::BGSMusicTrack_InitItem()
 }
 
 // @f4 0x1404ba2a0  shared/tesforms/gameplay/BGSMusicTrack.cpp:73
-bool BGSMusicTrack_IsConditionChunk(void*, uint32_t value2)
+bool BGSMusicTrack_IsConditionChunk(void*, uint32_t aeChunk)
 {
-    return value2 == 0x43544943;
+    return aeChunk == 0x43544943;
 }
 
 // @f4 0x1404ba2b0  shared/tesforms/gameplay/BGSMusicTrack.cpp:80

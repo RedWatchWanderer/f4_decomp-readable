@@ -2463,10 +2463,10 @@ int BGSProcedureRange_lambda_544a6126_operator_call(void* self, int* a, int* ahA
 namespace ns_BGSProcedureRange_lambda_544a6126_helper_func_cdecl {
 extern "C" int BGSProcedureRange_lambda_544a6126_operator_call(void*, void*, void*);
 
-int BGSProcedureRange_lambda_544a6126_helper_func_cdecl(int* self, int* a)
+int BGSProcedureRange_lambda_544a6126_helper_func_cdecl(int* ahActorLeft, int* ahActorRight)
 {
-    int v1 = *a;
-    int v2 = *self;
+    int v1 = *ahActorRight;
+    int v2 = *ahActorLeft;
     return BGSProcedureRange_lambda_544a6126_operator_call(0, &v2, &v1);
 }
 }   // namespace ns_BGSProcedureRange_lambda_544a6126_helper_func_cdecl
@@ -3852,13 +3852,13 @@ extern void* TESForm_GetFormByNumericID(uint32_t);
 extern char Actor_RTTI_Type_Descriptor;
 extern char TESForm_RTTI_Type_Descriptor;
 
-bool BGSLoadGameBuffer_LoadFormID_Actor(void* self, void** out)
+bool BGSLoadGameBuffer_LoadFormID_Actor(void* self, void** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
     void* p = TESForm_GetFormByNumericID(iformID);
     void* casted = __RTDynamicCast(p, 0, &TESForm_RTTI_Type_Descriptor, &Actor_RTTI_Type_Descriptor, 0);
-    *out = casted;
+    *arpForm = casted;
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Actor
@@ -3934,9 +3934,9 @@ void EntryArray::QuickSort_lambda_544a6126(const SortOrder& arFunctor)
 // @f4 0x14001dfa0  bspathfinding/bspathingstream.h:122
 void BSPathingLocation_Read(void* object, void* source);
 
-bool BSPathingStreamRead_Read_BSPathingLocation(void* first, void* second)
+bool BSPathingStreamRead_Read_BSPathingLocation(void* first, void* arRetVal)
 {
-    BSPathingLocation_Read(second, first);
+    BSPathingLocation_Read(arRetVal, first);
     return true;
 }
 
@@ -4903,7 +4903,7 @@ void* hknpCollisionResult_BodyInfo_ctor(void* object)
 // @f4 0x14001f3b0  bshavok/bhkCollisionFilter.h:86
 // CFilter_ctor: set dword field to value, return self (fluent setter).
 // src: reasoned â€” store then return-this shape.
-int* CFilter_ctor(int* self, int v) { *self = v; return self; }
+int* CFilter_ctor(int* self, int iV) { *self = iV; return self; }
 
 // @f4 0x14001f3c0  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo {
@@ -7825,11 +7825,11 @@ struct S {
     Node* head;
 };
 
-void BSTBTreePolicy_ClearImpl_Setting(S* self, bool flag)
+void BSTBTreePolicy_ClearImpl_Setting(S* self, bool abFreeMemory)
 {
     char tmp;
-    BSTBTreePolicy_ClearNode_Setting(self, &self->list, &tmp, flag);
-    if (flag) {
+    BSTBTreePolicy_ClearNode_Setting(self, &self->list, &tmp, abFreeMemory);
+    if (abFreeMemory) {
         Node* p = self->head;
         while (p) {
             Node* cur = p;
@@ -7877,30 +7877,30 @@ void InitializeArrayItems(BSTArrayHeapAllocator* allocator, uint32_t aiStartInde
 }   // namespace ns_BSTArray_ConstructDefaultItems_Actor
 
 // @f4 0x1400228e0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
 // @f4 0x140022900  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
@@ -8113,9 +8113,9 @@ void BGSProcedureRangeCreator::BSTDerivedCreator_BGSProcedureRange_IProcedure_De
 }   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy
 
 // @f4 0x140022cd0  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_RangeFollowerInfo(void* rcx)
+void BSTScatterTableKernel_DestructEntry_RangeFollowerInfo(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x140022ce0  bscore/BSTScatterTable.h:211
@@ -9457,9 +9457,9 @@ void* LocalBGSPackageDataTypeCheck::BGSPackageDataTypeCheck_BGSPackageDataInt_BG
 }   // namespace ns_BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_GetTypeName
 
 // @f4 0x140023a80  bspathfinding/BSNavmeshTriangle.h:375
-unsigned short BSNavmeshTriangle_GetVert(const unsigned short* values, unsigned int index)
+unsigned short BSNavmeshTriangle_GetVert(const unsigned short* values, unsigned int aiVertIndex)
 {
-    return values[index];
+    return values[aiVertIndex];
 }
 
 // @f4 0x140023a90  bspathfinding/BSNavmesh.inl:33
@@ -11465,33 +11465,33 @@ bool BSTScatterTableBase_RemoveImpl_RangeFollowerInfo(ScatterTable* self, const 
 
 // @f4 0x140025db0  game/savegame/buffers/BGSSaveGameBuffer.h:87
     struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos;
-    void SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg);
+    void SaveData(void* apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg);
 };
 
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, uint32_t n);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer::SaveData(void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer::SaveData(void* apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg)
 {
-    if (type == 4) {
+    if (auiSize == 4) {
         uint32_t value = *(uint32_t*)apData;
-        uint32_t n = pos + type;
+        uint32_t n = pos + auiSize;
         if (n > cap)
             BGSSaveGameBuffer_ExpandBuffer(this, n);
         *(uint32_t*)(data + pos) = value;
         pos = n;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(this, apData, type, 4, aiUnusuedMetaDataArg);
+        BGSSaveGameBuffer_SaveDataEndian(this, apData, auiSize, 4, aiUnusuedMetaDataArg);
     }
 }
 
 // @f4 0x140025e20  bsmain/Setting.h:611
 extern "C" void BSFixedString_operator_assign(void* a, void* b);
 
-void SettingCollectionMap_Entry_Set(void* self, void* a, void* b)
+void SettingCollectionMap_Entry_Set(void* self, void* arK, void* apV)
 {
-    BSFixedString_operator_assign(self, a);
-    *(void**)((char*)self + 8) = b;
+    BSFixedString_operator_assign(self, arK);
+    *(void**)((char*)self + 8) = apV;
 }
 
 // @f4 0x140025ec0  bscore/BSTScatterTable.h:370
@@ -11960,9 +11960,9 @@ void BSSpinLock_Unlock(BSSpinLock* lock)
 // @f4 0x140026c80  bspathfinding/bspathingstream.h:64
 bool BSPathingLocation_Write(void*, void*);
 
-bool BSPathingStream_Trait_BSPathingLocation_Write(void* a, void* b)
+bool BSPathingStream_Trait_BSPathingLocation_Write(void* arStream, void* arVal)
 {
-    BSPathingLocation_Write(b, a);
+    BSPathingLocation_Write(arVal, arStream);
     return true;
 }
 
@@ -12086,11 +12086,11 @@ bool hkAtomic_CasImpl_32_apply(long* address, long* oldValue, long* newValue)
 }   // namespace ns_hkAtomic_CasImpl_32_apply
 
 // @f4 0x140026f40  Havok/common/base/math/vector/sse/hkssevector4.inl:1005
-void hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply(__m128* result, const __m128* values)
+void hkVector4_AdvancedInterface_unrollf_setReciprocal_1_0_apply(__m128* self, const __m128* values)
 {
     const __m128 estimate = _mm_rcp_ps(*values);
     const __m128 product = _mm_mul_ps(*values, estimate);
-    *result = _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
+    *self = _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
 // @f4 0x140026f60  bscore/BSTArray.inl:286

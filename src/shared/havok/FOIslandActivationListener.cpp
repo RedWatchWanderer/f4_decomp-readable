@@ -1062,9 +1062,9 @@ hkSignal2<hknpWorld*, hknpBodyId>::Slot* hkSignal2<hknpWorld*, hknpBodyId>::subs
 // @f4 0x140632f00  Havok/common/base/types/hkSignalSlots.hxx:114
 void hkSignal_unsubscribeInternal(void* object, void* result, void* context, uint64_t* value, int count);
 
-void* hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent(void* object, void* result, uint64_t value)
+void* hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent(void* object, void* result, uint64_t method)
 {
-    hkSignal_unsubscribeInternal(object, result, 0, &value, 8);
+    hkSignal_unsubscribeInternal(object, result, 0, &method, 8);
     return result;
 }
 
@@ -1274,9 +1274,9 @@ struct Object
     uint64_t unknown018;
 };
 
-int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod(Object* object, uint64_t* value, uint32_t kind)
+int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod(Object* object, uint64_t* methodData, uint32_t methodLength)
 {
-    if (kind == 8 && *value == object->unknown018)
+    if (methodLength == 8 && *methodData == object->unknown018)
         return 1;
     return 0;
 }

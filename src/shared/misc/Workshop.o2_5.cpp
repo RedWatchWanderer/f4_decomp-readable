@@ -2725,20 +2725,20 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(void*);
 unsigned char TESContainer_ContainerCanHoldForm(Object3*);
 void BSCRC32_GenerateCRC_2(void*, int, int);
 
-int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apArg2)
+int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apCreatedListItem)
 {
     int tmp;
     int tmp2;
     int tmp3;
     char tmp4;
-    unsigned __int64 value10 = (unsigned __int64)apArg2;
-    if (apArg2 != 0)
+    unsigned __int64 value10 = (unsigned __int64)apCreatedListItem;
+    if (apCreatedListItem != 0)
     {
         if (apArg1->m0->m0 != 0)
         {
             Object5* value2 = apArg1->m8->m0;
-            tmp = apArg2->m14;
-            int value3 = apArg2->m14;
+            tmp = apCreatedListItem->m14;
+            int value3 = apCreatedListItem->m14;
             tmp3 = value2->m14;
             BSCRC32_GenerateCRC_2(&tmp2, value3, 0);
             int value4 = tmp2;
@@ -2752,12 +2752,12 @@ int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apArg2)
             } while ((BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Workshop_ScrappableItemsMap_at_8, Workshop_ScrappableItemsMap_pTable, value4, &tmp, &tmp3, &tmp4)) == 0);
             return BSContainer::Continue;
         }
-        unsigned __int64 value9 = (unsigned __int64)apArg2;
-        if (TESContainer_ContainerCanHoldForm(apArg2) == 0)
+        unsigned __int64 value9 = (unsigned __int64)apCreatedListItem;
+        if (TESContainer_ContainerCanHoldForm(apCreatedListItem) == 0)
         {
             Object5* value6 = apArg1->m8->m0;
-            tmp = apArg2->m14;
-            int value7 = apArg2->m14;
+            tmp = apCreatedListItem->m14;
+            int value7 = apCreatedListItem->m14;
             tmp3 = value6->m14;
             BSCRC32_GenerateCRC_2(&tmp2, value7, 0);
             int value8 = tmp2;
@@ -2901,9 +2901,9 @@ uint32_t Collector::Workshop_lambda_1ffa9604_operator_call(Item* apRef)
 // @f4 0x140212dc0  shared/misc/Workshop.cpp:7585
 void TESObjectCELL_ForEachReference_lambda_1ffa9604(void*, void*);
 
-int Workshop_lambda_d67039b4_operator_call(void* apArg1, void* apArg2)
+int Workshop_lambda_d67039b4_operator_call(void* apArg1, void* arLoadedCell)
 {
-    TESObjectCELL_ForEachReference_lambda_1ffa9604(apArg2, *(void**)apArg1);
+    TESObjectCELL_ForEachReference_lambda_1ffa9604(arLoadedCell, *(void**)apArg1);
     return 1;
 }
 

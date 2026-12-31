@@ -1839,15 +1839,15 @@ struct Entry {
     char unknown025[3];
     void* data;
 
-    void* NiTransformData_GetRotAnim(uint32_t* outId, uint32_t* outCount, uint8_t* outKind) const;
+    void* NiTransformData_GetRotAnim(uint32_t* uiNumKeys, uint32_t* eType, uint8_t* ucSize) const;
 };
 
 // Reports the id, count and kind, and returns the data.
-void* Entry::NiTransformData_GetRotAnim(uint32_t* outId, uint32_t* outCount, uint8_t* outKind) const
+void* Entry::NiTransformData_GetRotAnim(uint32_t* uiNumKeys, uint32_t* eType, uint8_t* ucSize) const
 {
-    *outId = id;
-    *outCount = count;
-    *outKind = kind;
+    *uiNumKeys = id;
+    *eType = count;
+    *ucSize = kind;
     return data;
 }
 
@@ -2237,10 +2237,10 @@ void NiAVObject::SetWorldRotate(const NiMatrix3& kRot)
 
 // @f4 0x1404a6880  gamebryo/corelibs/nimain/NiAVObject.inl:289
 // src: REASONED copies the observed fields in order.
-void CopyDword0ToA0And4ToA4And8ToA8(uint32_t* dest, const uint32_t* src) {
-    dest[40] = src[0];
-    dest[41] = src[1];
-    dest[42] = src[2];
+void CopyDword0ToA0And4ToA4And8ToA8(uint32_t* dest, const uint32_t* kTrn) {
+    dest[40] = kTrn[0];
+    dest[41] = kTrn[1];
+    dest[42] = kTrn[2];
 }
 
 // @f4 0x1429cf6b0  bsmain/bspointerhandlemanager.h:615

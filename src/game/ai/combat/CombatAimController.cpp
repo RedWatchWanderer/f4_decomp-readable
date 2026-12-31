@@ -3573,17 +3573,17 @@ struct Out {
     uint64_t unk10;
 };
 
-extern "C" bool GetWorldLocation(void* self, Out* out)
+extern "C" bool GetWorldLocation(void* apRef, Out* arWorldLoc)
 {
     uint8_t buf[0x20];
-    void* result = TESObjectREFR_GetWorldLocation(self, buf);
+    void* result = TESObjectREFR_GetWorldLocation(apRef, buf);
     uint8_t* src = reinterpret_cast<uint8_t*>(result);
-    out->unk00 = *reinterpret_cast<uint32_t*>(src);
-    out->unk04 = *reinterpret_cast<uint32_t*>(src + 4);
+    arWorldLoc->unk00 = *reinterpret_cast<uint32_t*>(src);
+    arWorldLoc->unk04 = *reinterpret_cast<uint32_t*>(src + 4);
     uint32_t v = *reinterpret_cast<uint32_t*>(src + 8);
     uint64_t q = *reinterpret_cast<uint64_t*>(src + 0x10);
-    out->unk10 = q;
-    out->unk08 = v;
+    arWorldLoc->unk10 = q;
+    arWorldLoc->unk08 = v;
     return true;
 }
 
@@ -3832,9 +3832,9 @@ struct TargetObject {
     uint32_t unk_field_4;
 };
 
-void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3(TargetObject* self, void* param_rdx, void* param_r8) {
+void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3(TargetObject* self, void* param_rdx, void* arArg2) {
     void* param_rax = *(void**)param_rdx;
-    float result_xmm0 = CombatUtilities_CalculateDistanceSquared_NiPoint3(param_rax, param_r8);
+    float result_xmm0 = CombatUtilities_CalculateDistanceSquared_NiPoint3(param_rax, arArg2);
     self->unk_field_4 = 0;
     self->unk_field_0 = result_xmm0;
     return self;
@@ -8654,12 +8654,12 @@ struct FlagHolder
     uint32_t unk30;
     uint32_t flags;
 
-    bool CombatAimController_QFlags(uint32_t mask) const;
+    bool CombatAimController_QFlags(uint32_t aFlags) const;
 };
 
-bool FlagHolder::CombatAimController_QFlags(uint32_t mask) const
+bool FlagHolder::CombatAimController_QFlags(uint32_t aFlags) const
 {
-    return (flags & mask) == mask;
+    return (flags & aFlags) == aFlags;
 }
 
 // @f4 0x140ff92a0  game/ai/combat/CombatState.h:103

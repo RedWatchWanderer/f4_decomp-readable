@@ -140,9 +140,9 @@ namespace ReadBuffer
 // @f4 0x141b8efe0  bsresource/BSResourceReadBuffer.cpp:180
 void BSResource_ReadBuffer_AllocateAlign(void*, int);
 
-void BSResource_ReadBuffer_Allocate(void* apArg1)
+void BSResource_ReadBuffer_Allocate(void* aSize)
 {
-    BSResource_ReadBuffer_AllocateAlign(apArg1, 0x10);
+    BSResource_ReadBuffer_AllocateAlign(aSize, 0x10);
 }
 
 // @f4 0x141b8eff0  bsresource/BSResourceReadBuffer.cpp:190

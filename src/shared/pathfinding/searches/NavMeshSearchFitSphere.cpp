@@ -2668,12 +2668,12 @@ void BSTObjectArena<AStarNodeBSFastNavmeshTriLocationVoidItem, BSTObjectArenaHea
 extern void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaHeapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_3(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_3(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(self, base + 0x8, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(self, base + 0x8, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x10); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x540);
@@ -3173,14 +3173,14 @@ extern "C" void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap(voi
 
 // @f4 0x140789170  bspathfinding/BSPathingActorAttributes.h:212
 // src: reasoned name; flag predicate over two one-byte flag sets.
-bool TraversalFlagsAreCompatible(uint8_t c, uint8_t d)
+bool TraversalFlagsAreCompatible(uint8_t aucActorTraversalFlags, uint8_t aucNavmeshTraversalFlags)
 {
-    bool bactorCanTraverseNoLargeCreature = !((c >> 4) & 1);
-    bool bactorCanTraverseFloat = ((c >> 3) & 1) != 0;
-    bool c1 = ((c >> 1) & 1) != 0;
-    bool bnavmeshIsNoLargeCreature = (d & 1) != 0;
-    bool bnavmeshIsWater = ((d >> 2) & 1) != 0;
-    bool d4 = (d & 0x10) != 0;
+    bool bactorCanTraverseNoLargeCreature = !((aucActorTraversalFlags >> 4) & 1);
+    bool bactorCanTraverseFloat = ((aucActorTraversalFlags >> 3) & 1) != 0;
+    bool c1 = ((aucActorTraversalFlags >> 1) & 1) != 0;
+    bool bnavmeshIsNoLargeCreature = (aucNavmeshTraversalFlags & 1) != 0;
+    bool bnavmeshIsWater = ((aucNavmeshTraversalFlags >> 2) & 1) != 0;
+    bool d4 = (aucNavmeshTraversalFlags & 0x10) != 0;
 
     return (!d4 || bactorCanTraverseFloat) && (!bnavmeshIsNoLargeCreature || bactorCanTraverseNoLargeCreature) && (!bnavmeshIsWater || c1 || bactorCanTraverseFloat);
 }

@@ -616,9 +616,9 @@ struct Self141c64740 {
 };
 
 // src: reasoned - float accessor at offset 0x7c
-void NiParticlesData_SetAspectRatio(Self141c64740* self, float value)
+void NiParticlesData_SetAspectRatio(Self141c64740* self, float afRatio)
 {
-    self->value = value;
+    self->value = afRatio;
 }
 
 // @f4 0x141c64750  gamebryo/corelibs/nimain/NiParticlesData.h:114
@@ -645,12 +645,12 @@ struct Object_141c64750 {
     uint32_t unk88;  // 88
     uint16_t flags;  // 8C
 
-    void NiParticlesData_SetInitialRotationFromVelocity(bool a_set);
+    void NiParticlesData_SetInitialRotationFromVelocity(bool abInitialRotationFromVelocity);
 };
 
-void Object_141c64750::NiParticlesData_SetInitialRotationFromVelocity(bool a_set)
+void Object_141c64750::NiParticlesData_SetInitialRotationFromVelocity(bool abInitialRotationFromVelocity)
 {
-    if (a_set) {
+    if (abInitialRotationFromVelocity) {
         flags |= 0x2;
     } else {
         flags &= ~0x2;
@@ -679,12 +679,12 @@ struct Object_141c64770 {
     uint64_t unk78;  // 78
     float    value;  // 80
 
-    void NiParticlesData_SetSpeedToAspectAspect2(float a_value);
+    void NiParticlesData_SetSpeedToAspectAspect2(float afAspect2);
 };
 
-void Object_141c64770::NiParticlesData_SetSpeedToAspectAspect2(float a_value)
+void Object_141c64770::NiParticlesData_SetSpeedToAspectAspect2(float afAspect2)
 {
-    value = a_value;
+    value = afAspect2;
 }
 
 // @f4 0x141c64780  gamebryo/corelibs/nimain/NiParticlesData.h:125
@@ -711,12 +711,12 @@ struct Object_141c64780 {
     uint32_t unk88;  // 88
     uint16_t flags;  // 8C
 
-    void NiParticlesData_SetSpeedToAspectEnabled(bool a_set);
+    void NiParticlesData_SetSpeedToAspectEnabled(bool abEnabled);
 };
 
-void Object_141c64780::NiParticlesData_SetSpeedToAspectEnabled(bool a_set)
+void Object_141c64780::NiParticlesData_SetSpeedToAspectEnabled(bool abEnabled)
 {
-    if (a_set) {
+    if (abEnabled) {
         flags |= 0x100;
     } else {
         flags &= ~0x100;
@@ -746,12 +746,12 @@ struct Object_141c647a0 {
     uint32_t unk80;  // 80
     float    value;  // 84
 
-    void NiParticlesData_SetSpeedToAspectSpeed1(float a_value);
+    void NiParticlesData_SetSpeedToAspectSpeed1(float afSpeed1);
 };
 
-void Object_141c647a0::NiParticlesData_SetSpeedToAspectSpeed1(float a_value)
+void Object_141c647a0::NiParticlesData_SetSpeedToAspectSpeed1(float afSpeed1)
 {
-    value = a_value;
+    value = afSpeed1;
 }
 
 // @f4 0x141c647b0  gamebryo/corelibs/nimain/NiParticlesData.h:152
@@ -777,12 +777,12 @@ struct Object_141c647b0 {
     uint64_t unk80;  // 80
     float    value;  // 88
 
-    void NiParticlesData_SetSpeedToAspectSpeed2(float a_value);
+    void NiParticlesData_SetSpeedToAspectSpeed2(float afSpeed2);
 };
 
-void Object_141c647b0::NiParticlesData_SetSpeedToAspectSpeed2(float a_value)
+void Object_141c647b0::NiParticlesData_SetSpeedToAspectSpeed2(float afSpeed2)
 {
-    value = a_value;
+    value = afSpeed2;
 }
 
 // @f4 0x141c647c0  gamebryo/corelibs/nimain/NiParticlesData.h:103
@@ -790,15 +790,15 @@ void Object_141c647b0::NiParticlesData_SetSpeedToAspectSpeed2(float a_value)
 
 struct FlaggedNode
 {
-    void NiParticlesData_SetVelocityOrientation(bool a_set);
+    void NiParticlesData_SetVelocityOrientation(bool abVelocityOrientation);
 
     unsigned char pad00[0x8c];
     uint16_t flags;
 };
 
-void FlaggedNode::NiParticlesData_SetVelocityOrientation(bool a_set)
+void FlaggedNode::NiParticlesData_SetVelocityOrientation(bool abVelocityOrientation)
 {
-    if (a_set) {
+    if (abVelocityOrientation) {
         flags |= 1;
     } else {
         flags &= 0xfffe;

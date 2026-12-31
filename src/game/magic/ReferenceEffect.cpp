@@ -1405,9 +1405,9 @@ struct FlagObject
     unsigned char unk41;
 };
 
-void ReferenceEffect_SetOwnController(FlagObject *self, unsigned char value)
+void ReferenceEffect_SetOwnController(FlagObject *self, unsigned char abOwn)
 {
-    self->unk41 = value;
+    self->unk41 = abOwn;
 }
 
 // @f4 0x140c7ce10  game/magic/ReferenceEffect.h:127

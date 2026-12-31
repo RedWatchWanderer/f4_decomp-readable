@@ -411,14 +411,14 @@ struct Holder
     Vec3 pos;
     uint32_t index;
 
-    void NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* p);
+    void NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* rkPoseValue);
 };
 
-void Holder::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* p)
+void Holder::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* rkPoseValue)
 {
-    pos.x = p->x;
-    pos.y = p->y;
-    pos.z = p->z;
+    pos.x = rkPoseValue->x;
+    pos.y = rkPoseValue->y;
+    pos.z = rkPoseValue->z;
     Refd* o = object;
     if (o) {
         index = 0xffff;
@@ -580,16 +580,16 @@ class NiBSplinePoint3Interpolator
 {
 public:
     virtual ~NiBSplinePoint3Interpolator();
-    void SetControlHandle(uint32_t newHandle, uint16_t channel);
+    void SetControlHandle(uint32_t kControlHandle, uint16_t usChannel);
 
     unsigned char unknown008[0x34];
     uint32_t handle;    // 03C
 };
 
-void NiBSplinePoint3Interpolator::SetControlHandle(uint32_t newHandle, uint16_t channel)
+void NiBSplinePoint3Interpolator::SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
 {
-    if (channel == 0)
-        handle = newHandle;
+    if (usChannel == 0)
+        handle = kControlHandle;
 }
 
 // @f4 0x141c391b0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:159

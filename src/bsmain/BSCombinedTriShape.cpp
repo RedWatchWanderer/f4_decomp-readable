@@ -1355,8 +1355,8 @@ void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* r
 
 // @f4 0x141d01a50  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1480,9 +1480,9 @@ bool NiObject::BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(co
 
 // @f4 0x141d01d50  bscore/bsstaticarray.h:39
 // src: reasoned - returns an indexed element from an indirect 32-bit value array.
-unsigned int* GetIndirectDwordElement(unsigned int* const* values, unsigned int index)
+unsigned int* GetIndirectDwordElement(unsigned int* const* values, unsigned int aiIndex)
 {
-    return *values + index;
+    return *values + aiIndex;
 }
 
 // @f4 0x141d01d60  bscore/BSTArray.inl:462

@@ -85,18 +85,18 @@ int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...)
 
 extern const char str_Data_Meshes_Terrain_s_Local_s_i_i_BLT[];
 
-void BGSTerrainUtils::BuildLocalTerrainMeshFileName(char* buffer, uint32_t bufferSize, const char* name, int16_t first, int16_t second)
+void BGSTerrainUtils::BuildLocalTerrainMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellX, int16_t asCellY)
 {
-    FormatTextBuffer(buffer, bufferSize, str_Data_Meshes_Terrain_s_Local_s_i_i_BLT, name, name, first, second);
+    FormatTextBuffer(apBuf, auiBufLen, str_Data_Meshes_Terrain_s_Local_s_i_i_BLT, apWorldName, apWorldName, asCellX, asCellY);
 }
 
 
 // @f4 0x1407cac40  shared/distantterrain/BGSTerrainUtils.cpp:198
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-int BGSTerrainUtils_BuildObjectMeshFileName(char* buffer, uint32_t size, const char* worldName, int16_t x, int16_t y, uint32_t level)
+int BGSTerrainUtils_BuildObjectMeshFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension)
 {
-    return FormatTextBuffer(buffer, size, "Data\\Meshes\\Terrain\\%s\\Objects\\%s.%u.%i.%i.BTO", worldName, worldName, level, x, y);
+    return FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Objects\\%s.%u.%i.%i.BTO", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY);
 }
 
 // @f4 0x1407cac80  shared/distantterrain/BGSTerrainUtils.cpp:210
@@ -134,7 +134,7 @@ int BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName(char* apBuf, unsigned in
 
 // @f4 0x1407cad10  shared/distantterrain/BGSTerrainUtils.cpp:258
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-int FormatTerrainTreePath(char* buf, uint32_t size, const char* name, int16_t x, int16_t y, uint32_t lod) { return FormatTextBuffer(buf, size, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.%u.%i.%i.BTT", name, name, lod, x, y); }
+int FormatTerrainTreePath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.%u.%i.%i.BTT", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 
 // @f4 0x1407cad50  shared/distantterrain/BGSTerrainUtils.cpp:270
 namespace ns_BGSTerrainUtils_BuildTreeTextureFileName {
@@ -166,7 +166,7 @@ int FormatTerrainSourceTexturePath(char* apBuf, uint32_t auiBufLen, const char* 
 
 // @f4 0x1407cadf0  shared/distantterrain/BGSTerrainUtils.cpp:234
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-int FormatTerrainSourceNormalMapPath(char* buf, uint32_t size, const char* name, int16_t x, int16_t y, uint32_t lod) { return FormatTextBuffer(buf, size, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i_msn.tga", name, name, lod, x, y); }
+int FormatTerrainSourceNormalMapPath(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t asCellOriginX, int16_t asCellOriginY, uint32_t auiDimension) { return FormatTextBuffer(apBuf, auiBufLen, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i_msn.tga", apWorldName, apWorldName, auiDimension, asCellOriginX, asCellOriginY); }
 
 // @f4 0x1407cae30  shared/distantterrain/BGSTerrainUtils.cpp:240
 namespace ns_BGSTerrainUtils_BuildObjectDiffuseSourceTextureAtlasFileName {
@@ -206,9 +206,9 @@ int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...)
 
 extern const char str_Data_Vis_s_s_i_i_VIS[];
 
-void BGSTerrainUtils_BuildVisDataFileName(char* buffer, uint32_t bufferSize, const char* name, int16_t first, int16_t second)
+void BGSTerrainUtils_BuildVisDataFileName(char* apBuf, uint32_t auiBufLen, const char* apWorldName, int16_t ausCellX, int16_t ausCellY)
 {
-    FormatTextBuffer(buffer, bufferSize, str_Data_Vis_s_s_i_i_VIS, name, name, first, second);
+    FormatTextBuffer(apBuf, auiBufLen, str_Data_Vis_s_s_i_i_VIS, apWorldName, apWorldName, ausCellX, ausCellY);
 }
 
 // @f4 0x1407cb050  bsmain/BSQueuedResourceCollection.h:216
@@ -255,9 +255,9 @@ bool BGSTerrainUtils_lambda_69bb7b41_helper_func_cdecl(void* const& aHandle)
 // @f4 0x1407cb170  bsmain/bstiostream.h:73
 void BSIOStreamTraits_Read(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_short(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_short(unsigned __int64 auiArg0, unsigned __int64 arVal)
 {
-	BSIOStreamTraits_Read(auiArg0 + 8, auiArg1, 2);
+	BSIOStreamTraits_Read(auiArg0 + 8, arVal, 2);
 	return auiArg0;
 }
 

@@ -2453,13 +2453,13 @@ void* TESForm_GetFormByNumericID(uint32_t id);
 }
 
 // src: reasoned name
-bool ResolveStoredFormID(void* context, uint64_t* storedForm, uint32_t* formID)
+bool ResolveStoredFormID(void* context, uint64_t* apData, uint32_t* auiID)
 {
-    *formID = static_cast<uint32_t>(*storedForm);
-    if (*formID && context) {
-        TESForm_AddCompileIndex(formID, TESForm_GetFile(context, -1));
-        void* form = TESForm_GetFormByNumericID(*formID);
-        *storedForm = reinterpret_cast<uint64_t>(form);
+    *auiID = static_cast<uint32_t>(*apData);
+    if (*auiID && context) {
+        TESForm_AddCompileIndex(auiID, TESForm_GetFile(context, -1));
+        void* form = TESForm_GetFormByNumericID(*auiID);
+        *apData = reinterpret_cast<uint64_t>(form);
         return form != nullptr;
     }
     return true;
@@ -2905,10 +2905,10 @@ struct TaggedNode
     void* unk08;
 };
 
-TaggedNode* EffectSetting_SoundPair_ctor(TaggedNode* node, int id, void* payload)
+TaggedNode* EffectSetting_SoundPair_ctor(TaggedNode* node, int aeID, void* apSound)
 {
-    node->unk00 = id;
-    node->unk08 = payload;
+    node->unk00 = aeID;
+    node->unk08 = apSound;
     return node;
 }
 

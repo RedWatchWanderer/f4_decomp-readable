@@ -345,9 +345,9 @@ struct NiBlendInterpolator
     void NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& end);
 };
 
-void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& arEnd)
+void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& arBegin, float& arEnd)
 {
-    start = 3.402823466e+38f;
+    arBegin = 3.402823466e+38f;
     arEnd = -3.402823466e+38f;
     int n = m_ucArraySize;
     for (uint8_t curInterpolator = 0; curInterpolator < n; ++curInterpolator)
@@ -358,7 +358,7 @@ void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& star
             float curBegin = 0.0f;
             float hi = 0.0f;
             NiInterpolator_GetActiveTimeRange(pinterpolator, &curBegin, &hi, 0);
-            start = start < curBegin ? start : curBegin;
+            arBegin = arBegin < curBegin ? arBegin : curBegin;
             arEnd = arEnd > hi ? arEnd : hi;
         }
     }

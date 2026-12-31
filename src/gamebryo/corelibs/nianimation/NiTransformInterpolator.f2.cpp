@@ -487,10 +487,10 @@ void NiTransformInterpolator::Collapse() {
 // @f4 0x141c20d60  gamebryo/corelibs/nianimation/NiQuatTransform.inl:172
 // NiQuatTransform_operator_ne - NiQuatTransform::operator!=  // src: PDB 1.10.155
 // Tests two transforms for inequality across translation, rotation and scale.
-bool NiQuatTransform_operator_ne(const void* thisTransform, const void* otherTransform)
+bool NiQuatTransform_operator_ne(const void* thisTransform, const void* kTransform)
 {
     const float* a = (const float*)thisTransform;
-    const float* b = (const float*)otherTransform;
+    const float* b = (const float*)kTransform;
     int different = 0;
 
     if (a[0] != b[0] || a[1] != b[1] || a[2] != b[2]

@@ -1002,11 +1002,11 @@ namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
 bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** object);
 
 // Looks up an object and returns it as a BSTriShape when it is one.
-bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** shape)
+bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** arObject)
 {
     NiAVObject* pobject = 0;
     bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
-    *shape = dynamic_cast<BSTriShape*>(pobject);
+    *arObject = dynamic_cast<BSTriShape*>(pobject);
     return result;
 }
 }   // namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal
@@ -1050,11 +1050,11 @@ bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(BGSLoadGameBuffer* buffer, 
 
 // src: PDB 1.10.155 (function template name)
 template <class T>
-bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiPointer<T>& object, bool aIgnoreDecal, bool aIgnoreSkinnedDecal)
+bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiPointer<T>& arObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal)
 {
     NiAVObject* loaded = 0;
     bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, loaded, aIgnoreDecal, aIgnoreSkinnedDecal);
-    object = dynamic_cast<T*>(loaded);
+    arObject = dynamic_cast<T*>(loaded);
     return result;
 }
 
@@ -1069,12 +1069,12 @@ extern "C" void* NiAVObject_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* typeSrc, void* typeDst, void* typeNiNode, int flags);
 extern "C" bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* self, void** out);
 
-extern "C" bool BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal(void* apLoadGameBuffer, void** out)
+extern "C" bool BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal(void* apLoadGameBuffer, void** arObject)
 {
     void* pobject = nullptr;
     bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
     void* casted = RTDynamicCast(pobject, nullptr, &NiAVObject_RTTI_Type_Descriptor, &NiNode_RTTI_Type_Descriptor, 0);
-    *out = casted;
+    *arObject = casted;
     return result;
 }
 }   // namespace ns_BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal
@@ -1118,11 +1118,11 @@ struct ModelSource;
 bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(ModelSource* source, NiAVObject** object);
 
 // Loads the source's 3D and keeps it when it is a node; returns whether loading worked.
-bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* node)
+bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* arObject)
 {
     NiAVObject* object = 0;
     bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object);
-    *node = dynamic_cast<NiNode*>(object);
+    *arObject = dynamic_cast<NiNode*>(object);
     return loaded;
 }
 }   // namespace ns_BSLoadGameAVObject_NiNode_NiPointer
@@ -1487,17 +1487,17 @@ struct Inner {
 struct Obj {
     char pad[0x58];
     Inner* inner;
-    void BSEffectShaderProperty_SetClampMode(uint8_t v);
+    void BSEffectShaderProperty_SetClampMode(uint8_t aeClampMode);
 };
 
-void Obj::BSEffectShaderProperty_SetClampMode(uint8_t v) {
-    inner->value = v;
+void Obj::BSEffectShaderProperty_SetClampMode(uint8_t aeClampMode) {
+    inner->value = aeClampMode;
 }
 
 // @f4 0x140733f80  gamebryo/corelibs/nimain/NiAVObject.inl:303
-void NiAVObject_SetWorldScale(void* self, float value)
+void NiAVObject_SetWorldScale(void* self, float fScale)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xac) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xac) = fScale;
 }
 
 // @f4 0x140733f90  WindowsKits/8.0/include/um/directxmathconvert.inl:124
@@ -1543,10 +1543,10 @@ struct LocalNiPoint3
 };
 
 // Reasoned: a point loaded into a vector (x, y, z, 0).
-__m128 DirectX_XMLoadFloat3(const LocalNiPoint3& p)
+__m128 DirectX_XMLoadFloat3(const LocalNiPoint3& pSource)
 {
-    __m128 xy = _mm_unpacklo_ps(_mm_load_ss(&p.x), _mm_load_ss(&p.y));
-    return _mm_movelh_ps(xy, _mm_load_ss(&p.z));
+    __m128 xy = _mm_unpacklo_ps(_mm_load_ss(&pSource.x), _mm_load_ss(&pSource.y));
+    return _mm_movelh_ps(xy, _mm_load_ss(&pSource.z));
 }
 
 // @f4 0x140734220  WindowsKits/8.0/include/um/directxpackedvector.inl:1392

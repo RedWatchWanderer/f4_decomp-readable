@@ -950,12 +950,12 @@ struct Vec3 {
     float z;
 };
 
-extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* other, float a, float b, uint8_t flag)
+extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* aStartPoint, float afMaxRadius, float afMinRadius, uint8_t bRandZ)
 {
     float fRandx = BSRandom_Float0To1();
     float fRandy = BSRandom_Float0To1();
     float z = 0.0f;
-    if (flag != 0) {
+    if (bRandZ != 0) {
         z = BSRandom_Float0To1();
     }
     self->x = fRandx;
@@ -963,14 +963,14 @@ extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* other, float a, floa
     self->z = z;
     NiPoint3_Unitize(self);
     float fnumber = BSRandom_Float0To1();
-    float sum = b + a;
+    float sum = afMinRadius + afMaxRadius;
     float fRandomRadius = fnumber * sum;
-    if (fRandomRadius < b) {
-        fRandomRadius = b;
+    if (fRandomRadius < afMinRadius) {
+        fRandomRadius = afMinRadius;
     }
-    float sz = fRandomRadius * self->z + other->z;
-    float sx = fRandomRadius * self->x + other->x;
-    float sy = fRandomRadius * self->y + other->y;
+    float sz = fRandomRadius * self->z + aStartPoint->z;
+    float sx = fRandomRadius * self->x + aStartPoint->x;
+    float sy = fRandomRadius * self->y + aStartPoint->y;
     self->z = sz;
     self->x = sx;
     self->y = sy;

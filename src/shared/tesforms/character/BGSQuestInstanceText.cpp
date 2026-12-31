@@ -591,11 +591,11 @@ extern "C" {
     void BGSQuestInstanceText_ParseString(SaveContext*, SaveBuffer*, uint32_t);
 }
 
-void BGSQuestInstanceText_GetJournalText(const RecordHeader* record, SaveBuffer* buffer, SaveContext* context)
+void BGSQuestInstanceText_GetJournalText(const RecordHeader* record, SaveBuffer* apQuest, SaveContext* arOutText)
 {
-    if (buffer) {
-        TESQuest_GetJournalTextForStageItem(buffer, context, record->version, record->flags);
-        BGSQuestInstanceText_ParseString(context, buffer, record->recordId);
+    if (apQuest) {
+        TESQuest_GetJournalTextForStageItem(apQuest, arOutText, record->version, record->flags);
+        BGSQuestInstanceText_ParseString(arOutText, apQuest, record->recordId);
     }
 }
 
@@ -666,10 +666,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSQuestInstanceText_lambda_41165f27_operator_call(void* self, Closable21e* target)
+int BGSQuestInstanceText_lambda_41165f27_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -687,10 +687,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl(Closable221* self)
+int BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -930,11 +930,11 @@ bool BGSLoadGameBuffer_LoadFormID(ScriptReader* a_reader, unsigned int* a_formID
 TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 // Reads a form ID and looks the form up as a global variable; returns whether the read succeeded.
-bool BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText(ScriptReader* a_reader, TESGlobal** a_global)
+bool BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText(ScriptReader* a_reader, TESGlobal** arpForm)
 {
 	unsigned int iformID = 0;
 	bool bresult = BGSLoadGameBuffer_LoadFormID(a_reader, &iformID);
-	*a_global = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID(iformID));
+	*arpForm = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID(iformID));
 	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText

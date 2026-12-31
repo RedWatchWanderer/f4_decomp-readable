@@ -2675,9 +2675,9 @@ void BSTScatterTableKernel_NoOpFunctor_BGSActionData()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSActionData
 
 // @f4 0x1400daba0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
+void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1400dabb0  bscore/BSTObjectArena.h:68

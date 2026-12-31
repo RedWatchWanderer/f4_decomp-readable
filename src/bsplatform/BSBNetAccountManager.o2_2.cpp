@@ -16,8 +16,8 @@
 
 // @f4 0x1425b2790  bsplatform/BSBNetAccountManager.cpp:47
 // src: REASONED initializes selected object fields from the argument and defaults.
-uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
+uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t apParent) {
+    *reinterpret_cast<uint64_t*>(fields + 0) = apParent;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
@@ -1228,10 +1228,10 @@ struct FunctionStorage
 
 struct CallbackOwner;
 
-intptr_t BSPlatform_BSBNetAccountManager_LinkPS4Async(CallbackOwner* owner, FunctionStorage* callback)
+intptr_t BSPlatform_BSBNetAccountManager_LinkPS4Async(CallbackOwner* owner, FunctionStorage* aCallback)
 {
-    callback->Clear();
-    callback->~FunctionStorage();
+    aCallback->Clear();
+    aCallback->~FunctionStorage();
     return -1;
 }
 
@@ -3026,38 +3026,38 @@ uint64_t BSBNetAccountManager::GetEntitlementsListAsync(Fn_t aCallback) {
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425b64d0  bsplatform/BSBNetAccountManager.cpp:1976
-bool BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters(void* unused, const unsigned char* s)
+bool BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters(void* unused, const unsigned char* apUsername)
 {
-    if (s && *s)
+    if (apUsername && *apUsername)
     {
         do
         {
-            unsigned char c = *s;
+            unsigned char c = *apUsername;
             if ((unsigned char)(c - '0') <= 9)
-                s += 1;
+                apUsername += 1;
             else if ((unsigned char)(c - 'A') <= 25)
-                s += 1;
+                apUsername += 1;
             else if ((unsigned char)(c - 'a') <= 25)
-                s += 1;
+                apUsername += 1;
             else if (c == '+' || c == '-' || c == '.' || c == '_')
-                s += 1;
+                apUsername += 1;
             else if (c == 0xc3)
             {
-                unsigned char d = s[1];
+                unsigned char d = apUsername[1];
                 if ((unsigned char)(d + 0x80) > 0x3f || d == 0xb7)
                     return false;
-                s += 2;
+                apUsername += 2;
             }
             else if (c == 0xc5)
             {
-                unsigned char d = s[1];
+                unsigned char d = apUsername[1];
                 if (d != 0x92 && d != 0x93 && d != 0xa0 && d != 0xa1 && d != 0xb8 && d != 0xbd && d != 0xbe)
                     return false;
-                s += 2;
+                apUsername += 2;
             }
             else
                 return false;
-        } while (*s);
+        } while (*apUsername);
         return true;
     }
     return false;

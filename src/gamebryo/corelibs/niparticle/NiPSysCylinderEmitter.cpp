@@ -164,11 +164,11 @@ void NiPSysVolumeEmitter_SaveBinary(NiPSysCylinderEmitterView* object, PairStrea
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPSysCylinderEmitter) and RTTI. Streams the base part, then
 // the fields at +0x78 and +0x7C.
-void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream)
+void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& kStream)
 {
-    NiPSysVolumeEmitter_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value78);
-    PairSaveBinary(stream, object->value7C);
+    NiPSysVolumeEmitter_SaveBinary(object, kStream);
+    PairSaveBinary(kStream, object->value78);
+    PairSaveBinary(kStream, object->value7C);
 }
 
 // @f4 0x141c624b0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:34
@@ -333,9 +333,9 @@ struct C {
     void* unk70;
 };
 
-void NiPSysVolumeEmitter_SetEmitterObj(C* self, void* value)
+void NiPSysVolumeEmitter_SetEmitterObj(C* self, void* pkEmitterObj)
 {
-    self->unk70 = value;
+    self->unk70 = pkEmitterObj;
 }
 
 // @f4 0x142af2720  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:21

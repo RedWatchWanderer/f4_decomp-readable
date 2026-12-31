@@ -1651,9 +1651,9 @@ typedef hkcdStaticTree::DefaultTreeStorage6::NodeContext NodeContextT;
 template <>
 template <>
 template <>
-int hkcdDynamicQueries64::IfProcessChildren<SphereCastW, hkcdStaticTree::DefaultTreeStorage6>::Member::call<NodeContextT>(SphereCastW& q, const NodeContextT* c)
+int hkcdDynamicQueries64::IfProcessChildren<SphereCastW, hkcdStaticTree::DefaultTreeStorage6>::Member::call<NodeContextT>(SphereCastW& q, const NodeContextT* children)
 {
-    return q.processChildren<hkcdStaticTree::DefaultTreeStorage6>(c);
+    return q.processChildren<hkcdStaticTree::DefaultTreeStorage6>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_SphereCastWrapper_WrappedRaycastQuery
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1859,11 +1859,11 @@ unsigned int hkcdAabbTree_castSphere<hkcdStaticTree::DefaultTreeStorage6>(
 // @f4 0x141f3f4b0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:235
 void hkcdTreeQueries_allPairs_hkcdStaticTree(void* owner, void* value, void* valuePtr);
 
-void hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6(void* owner, void* value, void* third)
+void hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6(void* treePtr, void* otherTreePtr, void* collector)
 {
-    void* query = owner;
-    query = third;
-    hkcdTreeQueries_allPairs_hkcdStaticTree(owner, value, &query);
+    void* query = treePtr;
+    query = collector;
+    hkcdTreeQueries_allPairs_hkcdStaticTree(treePtr, otherTreePtr, &query);
 }
 
 // @f4 0x141f3f4d0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:223
@@ -2637,9 +2637,9 @@ typedef hkcdStaticTree::DefaultTreeStorage6::NodeContext NodeContextT;
 template <>
 template <>
 template <>
-int SphereCastW::processChildren<hkcdStaticTree::DefaultTreeStorage6, NodeContextT>(const NodeContextT* children)
+int SphereCastW::processChildren<hkcdStaticTree::DefaultTreeStorage6, NodeContextT>(const NodeContextT* nodes)
 {
-    return hkcdSphereCastProcessChildrenStandIn(*this, children);
+    return hkcdSphereCastProcessChildrenStandIn(*this, nodes);
 }
 }   // namespace ns_hkcdTreeQueries_SphereCastWrapper_processChildren_hkcdStaticTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -7485,14 +7485,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkcdStaticAabbTree_operator_delete(GameObject* object, uint64_t index)
+void hkcdStaticAabbTree_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f425a0
@@ -7581,10 +7581,10 @@ struct EntryArray
 };
 void hkArrayUtil_reserveMore(void*,PtrArray*,uint32_t);
 
-Entry* hkArrayBase_expandOne_DefaultTreeStorage6(EntryArray* array, void* lock)
+Entry* hkArrayBase_expandOne_DefaultTreeStorage6(EntryArray* array, void* alloc)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (PtrArray*)array, 0x60);
+        hkArrayUtil_reserveMore(alloc, (PtrArray*)array, 0x60);
 
     return array->data + array->size++;
 }

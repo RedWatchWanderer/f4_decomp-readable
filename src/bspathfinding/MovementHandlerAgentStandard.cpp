@@ -141,9 +141,9 @@ extern void* IMovementTweenerAgent_StageString;  // an interface id
 
 // src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable); the function's name is not known. Returns the object's interface for the id
 // it is asked for: +0x18 for IMovementHandlerAgent_StageString, +0x20 for IMovementTweenerAgent_StageString, otherwise null.
-void* MovementHandlerAgentStandard_GetPipelineStageInterface(MovementHandlerAgentStandard* object, void* const* id)
+void* MovementHandlerAgentStandard_GetPipelineStageInterface(MovementHandlerAgentStandard* object, void* const* arStage)
 {
-    void* key = *id;
+    void* key = *arStage;
     if (key == IMovementHandlerAgent_StageString) {
         return object ? reinterpret_cast<char*>(object) + 0x18 : 0;
     }
@@ -402,16 +402,16 @@ extern const float NiPoint3_ZERO[3];  // the zero point
 
 // src: RTTI (slot 2 of MovementHandlerAgentStandard's vtable); the function's name is not known. Writes the zero point
 // and the handler's point at +0x20 into the output.
-void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, void* unused, float* out)
+void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, void* unused, float* arRetData)
 {
     const uint32_t* point = reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(object) + 0x20);
-    uint32_t* target = reinterpret_cast<uint32_t*>(out + 3);
+    uint32_t* target = reinterpret_cast<uint32_t*>(arRetData + 3);
     target[0] = point[0];
     target[1] = point[1];
     target[2] = point[2];
-    out[0] = NiPoint3_ZERO[0];
-    out[1] = NiPoint3_ZERO[1];
-    out[2] = NiPoint3_ZERO[2];
+    arRetData[0] = NiPoint3_ZERO[0];
+    arRetData[1] = NiPoint3_ZERO[1];
+    arRetData[2] = NiPoint3_ZERO[2];
 }
 
 // @f4 0x142552710  bspathfinding/MovementHandlerAgentStandard.cpp:614

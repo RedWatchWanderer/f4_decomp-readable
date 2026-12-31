@@ -44,46 +44,46 @@ class NiTriShapeData : public NiTriBasedGeomData
 {
 public:
     // src: PC_PDB_2019 0x141bd5be0
-    void LoadBinary(NiStream& stream);
+    void LoadBinary(NiStream& kStream);
 
     char pad08[0x80 - 0x08];
     uint32_t vertexCount;  // 80
     void* vertices;  // 88
 };
 
-void NiTriShapeData::LoadBinary(NiStream& stream)
+void NiTriShapeData::LoadBinary(NiStream& kStream)
 {
-    NiTriBasedGeomData::LoadBinary(stream);
+    NiTriBasedGeomData::LoadBinary(kStream);
 
-    NiBinaryStream* reader = stream.reader;
+    NiBinaryStream* reader = kStream.reader;
     reader->m_uiAbsoluteCurrentPos += reader->Read(&vertexCount, 4);
 
     uint8_t bHasList;
-    reader = stream.reader;
+    reader = kStream.reader;
     reader->m_uiAbsoluteCurrentPos += reader->Read(&bHasList, 1);
 
     if (bHasList && vertexCount)
     {
         void* buffer = NiMalloc_uint64((uint64_t)vertexCount * 2);
         vertices = buffer;
-        reader = stream.reader;
+        reader = kStream.reader;
         reader->m_uiAbsoluteCurrentPos += reader->Read(buffer, (uint64_t)vertexCount * 2);
     }
 
     uint16_t num;
-    reader = stream.reader;
+    reader = kStream.reader;
     reader->m_uiAbsoluteCurrentPos += reader->Read(&num, 2);
 
     if (num)
     {
         for (uint16_t usI = 0; usI < num; ++usI)
         {
-            NiBinaryStream* r = stream.reader;
+            NiBinaryStream* r = kStream.reader;
             uint16_t usCount;
             r->m_uiAbsoluteCurrentPos += r->Read(&usCount, 2);
             if (usCount)
             {
-                NiBinaryStream* reader2 = stream.reader;
+                NiBinaryStream* reader2 = kStream.reader;
                 uint64_t size = (uint64_t)usCount * 2;
                 reader2->Advance(size);
             }

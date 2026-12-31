@@ -230,10 +230,10 @@ struct EntryCollection
     VisitEntry* entries;
     uint32_t count;
 
-    void BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor);
+    void BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor);
 };
 
-void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
+void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor)
 {
     if (entries)
     {
@@ -241,7 +241,7 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
         uint32_t i = 0;
         while (i < count && status == 1)
         {
-            status = visitor.Visit(entries[i]);
+            status = arVisitor.Visit(entries[i]);
             ++i;
         }
     }

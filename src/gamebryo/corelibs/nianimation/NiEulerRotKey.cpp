@@ -774,11 +774,11 @@ struct BoundsSource {
     uint8_t* arrays[3];
 };
 
-void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* minOut, float* maxOut)
+void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* arBegin, float* arEnd)
 {
-    *minOut = 3.4028234663852886e+38f;
+    *arBegin = 3.4028234663852886e+38f;
     uint8_t* stridePtr = source->strides;
-    *maxOut = -3.4028234663852886e+38f;
+    *arEnd = -3.4028234663852886e+38f;
     uint8_t** arrayPtr = source->arrays;
     uint32_t* countPtr = source->counts;
     uint64_t remaining = 3;
@@ -795,13 +795,13 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* minOut, float
             if (pkeyArrayStart != 0 && plastKey != 0)
             {
                 float firstValue = *(float*)pkeyArrayStart;
-                float currentMin = *minOut;
+                float currentMin = *arBegin;
                 if (currentMin >= firstValue)
                     currentMin = firstValue;
-                *minOut = currentMin;
+                *arBegin = currentMin;
 
                 float lastValue = *(float*)plastKey;
-                *maxOut = (*maxOut > lastValue) ? *maxOut : lastValue;
+                *arEnd = (*arEnd > lastValue) ? *arEnd : lastValue;
             }
         }
         ++countPtr;

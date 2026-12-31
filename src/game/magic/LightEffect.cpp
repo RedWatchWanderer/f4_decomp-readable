@@ -785,9 +785,9 @@ void UpdateStrongestLightEffect(MagicTarget* apTarget)
 
 
 
-void LightEffect::FinishLoadGame(BGSLoadFormBuffer* buffer)
+void LightEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    ActiveEffect::FinishLoadGame(buffer);
+    ActiveEffect::FinishLoadGame(apLoadGameBuffer);
     Start();
 }
 

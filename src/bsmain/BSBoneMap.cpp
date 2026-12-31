@@ -454,13 +454,13 @@ void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(SceneNode* node, Chi
 struct BSBoneMap {
     uint8_t unk00[0x18];
     uint8_t children[8];
-    void AddBone(SceneNode* node);
+    void AddBone(SceneNode* ap3D);
 };
 
 // Collects node's children (recursively) into the owner's set.
-void BSBoneMap::AddBone(SceneNode* node) {
+void BSBoneMap::AddBone(SceneNode* ap3D) {
     ChildCollector functor = { reinterpret_cast<ChildSet*>(children), true };
-    BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(node, &functor);
+    BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(ap3D, &functor);
 }
 
 // @f4 0x141cdd910  bsmain/BSBoneMap.cpp:145
@@ -750,16 +750,16 @@ struct TraversalVisitor;
 int FillBoneMapFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
-    if (node) {
-        result = FillBoneMapFunctor_operator_call(visitor, node);
+    if (apAVObject) {
+        result = FillBoneMapFunctor_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {

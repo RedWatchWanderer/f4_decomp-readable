@@ -61,7 +61,7 @@ PlayerControlsMovementData::PlayerControlsMovementData() throw()
 
 // @f4 0x140283630  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:43
 struct Blk40 { __m128 a, b; uint32_t c; uint32_t pad[3]; __m128 d; };
-Blk40* CopyVectorBlock(Blk40* dst, const Blk40* src) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&src->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&src->b)); dst->c = src->c; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&src->d)); return dst; }
+Blk40* CopyVectorBlock(Blk40* dst, const Blk40* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->c = arData->c; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&arData->d)); return dst; }
 
 // @f4 0x140283660  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:48
 struct PlayerControlsMovementData_operator_assign_Struct {
@@ -72,13 +72,13 @@ struct PlayerControlsMovementData_operator_assign_Struct {
     __m128 unk30;
 };
 
-extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMovementData_operator_assign(PlayerControlsMovementData_operator_assign_Struct* self, PlayerControlsMovementData_operator_assign_Struct* src) {
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk00));
+extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMovementData_operator_assign(PlayerControlsMovementData_operator_assign_Struct* self, PlayerControlsMovementData_operator_assign_Struct* arData) {
+    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk00));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v0);
-    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk10));
+    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk10));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v1);
-    self->unk20 = src->unk20;
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(&src->unk30));
+    self->unk20 = arData->unk20;
+    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk30));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v2);
     return self;
 }
@@ -619,9 +619,9 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
 
 // @f4 0x1402846a0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:590
 // Stores a float in the object's field at offset 0x54.
-void MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier(void* self, float value)
+void MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier(void* self, float aDampenAccelerationMultiplier)
 {
-    ((fields::MovementHandlerAgentPlayerControls *)self)->DisableLargeDeltaTimer = value;
+    ((fields::MovementHandlerAgentPlayerControls *)self)->DisableLargeDeltaTimer = aDampenAccelerationMultiplier;
 }
 
 // @f4 0x1402846b0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:598
@@ -653,11 +653,11 @@ struct Owner
 };
 
 // Stores a value under the object's lock.
-void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int value)
+void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int aeInputType)
 {
     ScopedLock writeLock((void*)&self->unk60);
 
-    self->unk68 = value;
+    self->unk68 = aeInputType;
 }
 
 // @f4 0x140284700  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:650
@@ -866,11 +866,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 

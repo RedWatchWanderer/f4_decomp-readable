@@ -530,16 +530,16 @@ struct HeldObjectEntry {
 
 // src: reasoned name. Fills the entry: clears the first word, takes a reference to the source's object and stores
 // the extra value.
-HeldObjectEntry* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(HeldObjectEntry* entry, CountedObject8* const* source, void* extra)
+HeldObjectEntry* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(HeldObjectEntry* entry, CountedObject8* const* aspObjectTarget, void* arState)
 {
     entry->unk00 = 0;
-    entry->object = *source;
-    CountedObject8* object = *source;
+    entry->object = *aspObjectTarget;
+    CountedObject8* object = *aspObjectTarget;
     if (object) {
         _InterlockedIncrement(&object->refCount);
     }
     entry->object = object;
-    entry->extra = extra;
+    entry->extra = arState;
     return entry;
 }
 
@@ -1299,9 +1299,9 @@ struct Invokable {
     virtual void invoke(void* value) = 0;
 };
 
-int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invokable* target)
+int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invokable* apMod)
 {
-    target->invoke(source->value);
+    apMod->invoke(source->value);
     return true;
 }
 

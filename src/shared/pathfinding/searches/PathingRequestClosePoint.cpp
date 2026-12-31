@@ -860,9 +860,9 @@ PathingRequestClosePoint* BSTDerivedCreator<PathingRequestClosePoint, BSPathingR
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

@@ -47,9 +47,9 @@ float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float 
 
 // @f4 0x1424e9fc0  bspathfinding/MovementUtils.cpp:151
 // Returns the elevation angle of a direction: atan2 of its z against the length of its x/y part.
-float MovementUtils_ComputePitchFromVector(const float* direction)
+float MovementUtils_ComputePitchFromVector(const float* aVector)
 {
-    return atan2f(direction[2], sqrtf(direction[0] * direction[0] + direction[1] * direction[1]));
+    return atan2f(aVector[2], sqrtf(aVector[0] * aVector[0] + aVector[1] * aVector[1]));
 }
 
 // @f4 0x1424e9ff0  bspathfinding/MovementUtils.cpp:160
@@ -393,24 +393,24 @@ bool EstimateTransitionDistance(float afCurrentSpeed, float afTargetSpeed, float
 
 // @f4 0x1424eaae0  bspathfinding/MovementUtils.cpp:479
 // Solves a constant-acceleration move for its duration and final speed:
-//   distance = initialSpeed * t + acceleration * t^2 / 2
-// so t = (sqrt(initialSpeed^2 + 2 * acceleration * distance) - initialSpeed)
-//     / acceleration, and the final speed is initialSpeed + acceleration * t.
+//   distance = afTargetSpeed * t + acceleration * t^2 / 2
+// so t = (sqrt(afTargetSpeed^2 + 2 * acceleration * distance) - afTargetSpeed)
+//     / acceleration, and the final speed is afTargetSpeed + acceleration * t.
 // The move is only solved when the acceleration is at least 5.0 and the
 // radicand is not negative.  src: reasoned name (movement module; the
 // neighbouring helpers in this unit are the MovementAgent/MovementArbiter
 // solvers)
-bool SolveAcceleratedMove(float acceleration, float distance, float initialSpeed,
-                          float* outDuration, float* outSpeed)
+bool SolveAcceleratedMove(float afDeceleration, float afDistance, float afTargetSpeed,
+                          float* arfOutTime, float* arfOutSpeed)
 {
-    bool bret = acceleration >= 5.0f;
+    bool bret = afDeceleration >= 5.0f;
     if (bret) {
-        float fdelta = 2.0f * acceleration * distance + initialSpeed * initialSpeed;
+        float fdelta = 2.0f * afDeceleration * afDistance + afTargetSpeed * afTargetSpeed;
         bret = fdelta >= 0.0f;
         if (bret) {
-            float duration = (sqrtf(fdelta) - initialSpeed) / acceleration;
-            *outDuration = duration;
-            *outSpeed = duration * acceleration + initialSpeed;
+            float duration = (sqrtf(fdelta) - afTargetSpeed) / afDeceleration;
+            *arfOutTime = duration;
+            *arfOutSpeed = duration * afDeceleration + afTargetSpeed;
         }
     }
     return bret;
@@ -1128,60 +1128,60 @@ float ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float aCurrentRotationSpeedC,
 }   // namespace ns_MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance
 
 // @f4 0x1424ebff0  bspathfinding/MovementUtils.cpp:984
-float MovementUtils_QuadraticSmoothing(float position, float velocity, float targetPosition,
-                    float targetVelocity, float dt, float acceleration,
-                    float maxSpeed, float positionTolerance, float velocityTolerance)
+float MovementUtils_QuadraticSmoothing(float afCurrentValue, float afCurrentSpeed, float afTargetValue,
+                    float afTargetSpeed, float afTimeDelta, float afAcceleration,
+                    float afMaxSpeed, float afValueThreshold, float afSpeedThreshold)
 {
-    float fdeltaValue = targetPosition - position;
-    float fdeltaSpeed = targetVelocity - velocity;
-    float newVelocity = targetVelocity;
-    if (fabsf(fdeltaValue) >= positionTolerance || fabsf(fdeltaSpeed) >= velocityTolerance) {
-        float faccAngle = fdeltaValue * acceleration;
+    float fdeltaValue = afTargetValue - afCurrentValue;
+    float fdeltaSpeed = afTargetSpeed - afCurrentSpeed;
+    float newVelocity = afTargetSpeed;
+    if (fabsf(fdeltaValue) >= afValueThreshold || fabsf(fdeltaSpeed) >= afSpeedThreshold) {
+        float faccAngle = fdeltaValue * afAcceleration;
         float fdeltaSpeedSqrOver2 = fdeltaSpeed * fdeltaSpeed * 0.5f;
-        float signedAcceleration = acceleration;
-        float fmaxVelDeltaThisFrame = dt * acceleration;
+        float signedAcceleration = afAcceleration;
+        float fmaxVelDeltaThisFrame = afTimeDelta * afAcceleration;
         if (faccAngle < -fdeltaSpeedSqrOver2) {
             faccAngle *= -1.0f;
-            signedAcceleration = -acceleration;
+            signedAcceleration = -afAcceleration;
         }
         float fdelta = fdeltaSpeedSqrOver2 + faccAngle;
-        if (fdelta > velocityTolerance * velocityTolerance * velocityTolerance) {
-            float brakeTime = sqrtf(fdelta) / acceleration;
+        if (fdelta > afSpeedThreshold * afSpeedThreshold * afSpeedThreshold) {
+            float brakeTime = sqrtf(fdelta) / afAcceleration;
             float switchTime = fdeltaSpeed / signedAcceleration + brakeTime;
             float change;
-            if (dt > switchTime) {
-                if (dt > switchTime + brakeTime)
-                    change = fdeltaValue / dt + fdeltaSpeed;
+            if (afTimeDelta > switchTime) {
+                if (afTimeDelta > switchTime + brakeTime)
+                    change = fdeltaValue / afTimeDelta + fdeltaSpeed;
                 else
-                    change = (2.0f * switchTime - switchTime * switchTime / dt - 0.5f * dt) * signedAcceleration;
+                    change = (2.0f * switchTime - switchTime * switchTime / afTimeDelta - 0.5f * afTimeDelta) * signedAcceleration;
             } else {
-                float targetTravel = (switchTime + brakeTime) * targetVelocity + fdeltaValue;
-                float predictedSpeed = signedAcceleration * dt + velocity;
-                float fframeAngleDelta = predictedSpeed * dt;
+                float targetTravel = (switchTime + brakeTime) * afTargetSpeed + fdeltaValue;
+                float predictedSpeed = signedAcceleration * afTimeDelta + afCurrentSpeed;
+                float fframeAngleDelta = predictedSpeed * afTimeDelta;
                 float fraction = 1.0f;
-                if (fabsf(fframeAngleDelta / dt) > velocityTolerance) {
+                if (fabsf(fframeAngleDelta / afTimeDelta) > afSpeedThreshold) {
                     float inverseStep = 1.0f / fframeAngleDelta;
-                    float switchFraction = (switchTime * signedAcceleration * switchTime * 0.5f + switchTime * velocity) * inverseStep;
+                    float switchFraction = (switchTime * signedAcceleration * switchTime * 0.5f + switchTime * afCurrentSpeed) * inverseStep;
                     if (switchFraction >= 0.0f && switchFraction < fraction)
                         fraction = switchFraction;
                     float fendVelAngleDeltaRatio = inverseStep * targetTravel;
                     if (fendVelAngleDeltaRatio >= 0.0f && fendVelAngleDeltaRatio < fraction)
                         fraction = fendVelAngleDeltaRatio;
                 }
-                change = (fraction * (velocity + signedAcceleration * dt)) - velocity;
+                change = (fraction * (afCurrentSpeed + signedAcceleration * afTimeDelta)) - afCurrentSpeed;
             }
             float lowerLimit = -fmaxVelDeltaThisFrame;
             if (change > fmaxVelDeltaThisFrame)
                 change = fmaxVelDeltaThisFrame;
             else if (change < lowerLimit)
                 change = lowerLimit;
-            newVelocity = change + velocity;
+            newVelocity = change + afCurrentSpeed;
         }
     }
-    float minSpeed = -maxSpeed;
-    if (newVelocity > maxSpeed)
-        newVelocity = maxSpeed;
+    float minSpeed = -afMaxSpeed;
+    if (newVelocity > afMaxSpeed)
+        newVelocity = afMaxSpeed;
     else if (newVelocity < minSpeed)
         newVelocity = minSpeed;
-    return newVelocity * dt + position;
+    return newVelocity * afTimeDelta + afCurrentValue;
 }

@@ -220,14 +220,14 @@ void ImageSpaceTexture::ClearTexture()
 
 // @f4 0x1428cdab0  bsshader/ImageSpaceTexture.cpp:146
 
-void ImageSpaceTexture::SetFilterMode(int value) {
-    iFilterMode = value;
+void ImageSpaceTexture::SetFilterMode(int aiMode) {
+    iFilterMode = aiMode;
 }
 
 // @f4 0x1428cdac0  bsshader/ImageSpaceTexture.cpp:156
 
-void ImageSpaceTexture::SetClampMode(int value) {
-    iClampMode = value;
+void ImageSpaceTexture::SetClampMode(int aiMode) {
+    iClampMode = aiMode;
 }
 
 // @f4 0x1428cdad0  bsshader/ImageSpaceTexture.cpp:165
@@ -1662,15 +1662,15 @@ struct Object
 	unsigned int u20;
 };
 
-Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* apArg1)
+Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* aTex)
 {
-	apThis->u0 = (unsigned char)apArg1->u0;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	apThis->u18 = apArg1->u18;
-	apThis->u8 = apArg1->u8;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
+	apThis->u0 = (unsigned char)aTex->u0;
+	apThis->u10 = aTex->u10;
+	apThis->u14 = aTex->u14;
+	apThis->u18 = aTex->u18;
+	apThis->u8 = aTex->u8;
+	apThis->u1c = aTex->u1c;
+	apThis->u20 = aTex->u20;
 	return apThis;
 }
 

@@ -133,10 +133,10 @@ struct BGSBaseAlias {
 };
 
 // Closes the object when it exists; always reports success.
-int TerminalMenu_lambda_c8d06e01_helper_func_cdecl(BGSBaseAlias* self)
+int TerminalMenu_lambda_c8d06e01_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2246,20 +2246,20 @@ int HackingGame_GetColNum(uint32_t auiIndex)
 }   // namespace ns_HackingGame_GetColNum
 
 // @f4 0x140bcdf50  game/interface/menus/TerminalMenu.cpp:1284
-extern "C" int HackingGame_CommonPositions(const char* str1, const char* str2)
+extern "C" int HackingGame_CommonPositions(const char* apString1, const char* apString2)
 {
     int uicnt = 0;
-    if (str1 != nullptr && str2 != nullptr) {
+    if (apString1 != nullptr && apString2 != nullptr) {
         uint32_t uilen = 0;
-        if (*str1 != '\0') {
+        if (*apString1 != '\0') {
             do {
-                char c = str2[uilen];
+                char c = apString2[uilen];
                 if (c == '\0') {
                     break;
                 }
-                uicnt += (str1[uilen] == c) ? 1 : 0;
+                uicnt += (apString1[uilen] == c) ? 1 : 0;
                 ++uilen;
-            } while (str1[uilen] != '\0');
+            } while (apString1[uilen] != '\0');
         }
     }
     return uicnt;
@@ -3483,10 +3483,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_void_TerminalMenu: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_void_TerminalMenu(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_void_TerminalMenu(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -4643,7 +4643,7 @@ inline void Swap(T& a_lhs, T& a_rhs)
 
 struct HeapSortArray
 {
-	void HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(void* a_compare);
+	void HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(void* arFunctor);
 	void ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(int32_t a_start, int32_t a_end, void* a_compare);
 
 	uint64_t unk00;   // 00
@@ -4652,15 +4652,15 @@ struct HeapSortArray
 	uint32_t count;   // 18
 };
 
-void HeapSortArray::HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(void* a_compare)
+void HeapSortArray::HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(void* arFunctor)
 {
 	uint32_t size = count;
 	if (size > 1) {
 		for (int32_t i = static_cast<int32_t>(size >> 1) - 1; i >= 0; --i)
-			ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(i, count, a_compare);
+			ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(i, count, arFunctor);
 		for (int32_t i = count - 1; i > 0; --i) {
 			Swap(data[0], data[i]);
-			ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(0, i, a_compare);
+			ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(0, i, arFunctor);
 		}
 	}
 }
@@ -6978,15 +6978,15 @@ struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object
 };
 
 // Returns the address of the embedded member at offset 0x100.
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object* object)
+void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object* apPage)
 {
-    return object->member;
+    return apPage->member;
 }
 
 // @f4 0x140bd2d30  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
+void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x140bd2d40  game/interface/menus/TerminalMenu.cpp:136

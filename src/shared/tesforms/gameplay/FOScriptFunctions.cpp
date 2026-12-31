@@ -104,17 +104,17 @@ void ConditionCheckParams_ctor_TESObjectREFR(CellIterator* iterator, QueryArea* 
 bool FOScriptFunctions_GetVATSValueConditionFunction(CellIterator* iterator, int64_t column, int64_t row, QueryResult* result);
 
 // Resolves the cell the request starts in, then runs the query from there; false if the start cannot be found.
-bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* owner, void* request, QueryArea* area, void* first, void* second, void* third, QueryResult* result,
-                   void* filter)
+bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* apParameters, void* apCompiledParams, QueryArea* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, QueryResult* afReturnValue,
+                   void* auiOffset)
 {
     int column = 0;
     int ival2 = 0;
-    if (!Script_ParseParameters(owner, request, filter, area, first, second, third, &column, &ival2))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &column, &ival2))
         return false;
 
     CellIterator iterator;
-    ConditionCheckParams_ctor_TESObjectREFR(&iterator, area);
-    return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, column, ival2, result);
+    ConditionCheckParams_ctor_TESObjectREFR(&iterator, apRefObject);
+    return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, column, ival2, afReturnValue);
 }
 
 // @f4 0x1404c6880  bsmain/BSQueuedResourceCollection.h:216

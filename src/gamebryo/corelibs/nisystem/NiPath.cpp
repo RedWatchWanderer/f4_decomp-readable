@@ -12,12 +12,12 @@ extern "C" bool NiPath_IsRelative(void* self);
 extern "C" char* NiPath_StripAbsoluteBase_NiPath_Win32(void* self);
 extern "C" char str_empty_31;
 
-extern "C" bool NiPath_IsUniqueAbsolute(void* self)
+extern "C" bool NiPath_IsUniqueAbsolute(void* pcPath)
 {
-    if (NiPath_IsRelative(self)) {
+    if (NiPath_IsRelative(pcPath)) {
         return false;
     }
-    char* s = NiPath_StripAbsoluteBase_NiPath_Win32(self);
+    char* s = NiPath_StripAbsoluteBase_NiPath_Win32(pcPath);
     if (strstr(s, &str_empty_31) != nullptr) {
         return false;
     }
@@ -31,18 +31,18 @@ void NiPath_RemoveDotDots(char *path);
 char *NiPath_StripAbsoluteBase_NiPath_Win32(char *path);
 
 // src: Windows path normalization and relative directory construction.
-size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *path,
-                     const char *baseDirectory) {
-  size_t length = strlen(path);
-  if (capacity <= length)
+size_t NiPath_ConvertToRelative(char *pcRelativePath, size_t stRelBytes, const char *pcAbsolutePath,
+                     const char *pcRelativeToHere) {
+  size_t length = strlen(pcAbsolutePath);
+  if (stRelBytes <= length)
     return 0;
   if (length >= 260)
     return 0;
 
   char acAbsolutePath[260];
   char acRelativeToHere[260];
-  strcpy_s(acAbsolutePath, sizeof(acAbsolutePath), path);
-  strcpy_s(acRelativeToHere, sizeof(acRelativeToHere), baseDirectory);
+  strcpy_s(acAbsolutePath, sizeof(acAbsolutePath), pcAbsolutePath);
+  strcpy_s(acRelativeToHere, sizeof(acRelativeToHere), pcRelativeToHere);
   if (acRelativeToHere[strlen(acRelativeToHere) - 1] != '\\')
     strcat_s(acRelativeToHere, sizeof(acRelativeToHere), "\\");
   NiPath_RemoveDotDots(acAbsolutePath);
@@ -55,7 +55,7 @@ size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *pat
   if (_strnicmp(acAbsolutePath, acRelativeToHere, dtRoot1Size))
     return 0;
 
-  strcpy_s(relative, capacity, ".\\");
+  strcpy_s(pcRelativePath, stRelBytes, ".\\");
   char common[260];
   strcpy_s(common, sizeof(common), pcRelativeNoRoot);
   length = strlen(common);
@@ -66,7 +66,7 @@ size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *pat
   do {
     if (_strnicmp(pcAbsoluteNoRoot, common, strlen(common)) == 0)
       break;
-    strcat_s(relative, capacity, "..\\");
+    strcat_s(pcRelativePath, stRelBytes, "..\\");
     separator = strrchr(common, '\\');
     if (separator)
       *separator = 0;
@@ -76,8 +76,8 @@ size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *pat
   size_t prefix = strlen(common);
   if (pcAbsoluteNoRoot[prefix] == '\\')
     ++prefix;
-  strcat_s(relative, capacity, pcAbsoluteNoRoot + prefix);
-  return strlen(relative);
+  strcat_s(pcRelativePath, stRelBytes, pcAbsoluteNoRoot + prefix);
+  return strlen(pcRelativePath);
 }
 
 // @f4 0x141b3e0e0  gamebryo/corelibs/nisystem/NiPath.cpp:154
@@ -85,11 +85,11 @@ extern char str_empty_3[];
 void NiPath_RemoveDotDots(char *path);
 
 // src: reasoned name - builds a normalized path from a directory and a name.
-size_t NiPath_ConvertToAbsolute(char *dst, size_t dstSize, const char *path)
+size_t NiPath_ConvertToAbsolute(char *pcPath, size_t stPathBytes, const char *pcRelativeToHere)
 {
-    size_t pathLen = strlen(path);
-    bool addSep = path[pathLen - 1] != '\\';
-    size_t nameLen = strlen(dst);
+    size_t pathLen = strlen(pcRelativeToHere);
+    bool addSep = pcRelativeToHere[pathLen - 1] != '\\';
+    size_t nameLen = strlen(pcPath);
     size_t total = pathLen + nameLen + (addSep ? 1 : 0) + 1;
 
     char acAbsPath[0x20a];
@@ -98,19 +98,19 @@ size_t NiPath_ConvertToAbsolute(char *dst, size_t dstSize, const char *path)
         acAbsPath[0] = 0;
         uiAbsBytes = 0;
     } else {
-        strcpy_s(acAbsPath, 0x20a, path);
+        strcpy_s(acAbsPath, 0x20a, pcRelativeToHere);
         if (addSep)
             strcat_s(acAbsPath, 0x20a, str_empty_3);
-        strcat_s(acAbsPath, 0x20a, dst);
+        strcat_s(acAbsPath, 0x20a, pcPath);
         NiPath_RemoveDotDots(acAbsPath);
         uiAbsBytes = strlen(acAbsPath);
     }
 
-    if (uiAbsBytes < dstSize) {
-        strcpy_s(dst, dstSize, acAbsPath);
+    if (uiAbsBytes < stPathBytes) {
+        strcpy_s(pcPath, stPathBytes, acAbsPath);
         return uiAbsBytes;
     }
-    dst[0] = 0;
+    pcPath[0] = 0;
     return 0;
 }
 
@@ -122,12 +122,12 @@ extern "C" bool NiPath_GetCurrentWorkingDirectory(char* aBuffer, unsigned int aS
 extern "C" int NiPath_ConvertToAbsolute(void* aArg1, void* aArg2, const char* aBuffer);
 
 // Parses the request through a stack buffer.  src: reasoned name
-int NiPath_ConvertToAbsolute_2(void* aArg1, void* aArg2)
+int NiPath_ConvertToAbsolute_2(void* pcPath, void* stPathBytes)
 {
     char acCWD[0x104];
     if (!NiPath_GetCurrentWorkingDirectory(acCWD, 0x104))
         return 0;
-    return NiPath_ConvertToAbsolute(aArg1, aArg2, acCWD);
+    return NiPath_ConvertToAbsolute(pcPath, stPathBytes, acCWD);
 }
 
 // @f4 0x141b3e250  gamebryo/corelibs/nisystem/NiPath.cpp:184

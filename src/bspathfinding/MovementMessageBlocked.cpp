@@ -401,9 +401,9 @@ void* BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create(void) {
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 

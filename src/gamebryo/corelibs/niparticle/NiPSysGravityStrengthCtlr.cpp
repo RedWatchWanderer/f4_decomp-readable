@@ -196,23 +196,23 @@ struct Inner
 
 struct Object
 {
-    void NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* value) const;
+    void NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* fValue) const;
 
     uint8_t unk00[0x58];
     Inner* inner; // 0x58
 };
 
 // Copies the inner object's value out.
-void Object::NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* value) const
+void Object::NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 
 // @f4 0x141c73800  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:53
-void NiPSysGravityStrengthCtlr_SetTargetFloatValue(void *object, float value) {
+void NiPSysGravityStrengthCtlr_SetTargetFloatValue(void *object, float fValue) {
   char *bytes = static_cast<char *>(object);
   void *nested = *reinterpret_cast<void **>(bytes + 0x58);
-  *reinterpret_cast<float *>(static_cast<char *>(nested) + 0x48) = value;
+  *reinterpret_cast<float *>(static_cast<char *>(nested) + 0x48) = fValue;
 }
 
 // @f4 0x141c73810  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:73
@@ -289,9 +289,9 @@ float NiPSysGravityModifier::GetStrength()
 // @f4 0x141c738b0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.inl:51
 
 // src: reasoned - float accessor at offset 0x48
-void NiPSysGravityModifier::SetStrength(float value)
+void NiPSysGravityModifier::SetStrength(float fStrength)
 {
-    m_fStrength = value;
+    m_fStrength = fStrength;
 }
 
 // @f4 0x142af3780  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:20

@@ -1487,12 +1487,12 @@ template void hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::copy(hknpCh
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_copy
 
 // @f4 0x141e1fec0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -1501,12 +1501,12 @@ int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigid
 }
 
 // @f4 0x141e1fee0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* b, int c)
+int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -1515,12 +1515,12 @@ int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* b, 
 }
 
 // @f4 0x141e1ff00  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }

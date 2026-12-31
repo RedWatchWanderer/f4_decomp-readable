@@ -303,10 +303,10 @@ float CombatFormulas::CalcResistedPercentage(const ActorValueInfo& arResistance,
 // @f4 0x1406606a0  shared/formulas/CombatFormulas.cpp:1960
 float BSRandom_Float(float, float);
 
-float CombatFormulas_GetRandomBetween(float first, float second)
+float CombatFormulas_GetRandomBetween(float afMin, float afMax)
 {
-    float fuseMin = first < second ? first : second;
-    float fuseMax = first > second ? first : second;
+    float fuseMin = afMin < afMax ? afMin : afMax;
+    float fuseMax = afMin > afMax ? afMin : afMax;
     if (fuseMin != fuseMax) {
         return BSRandom_Float(fuseMin, fuseMax);
     }
@@ -419,19 +419,19 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
 // @f4 0x140660b30  shared/formulas/CombatFormulas.cpp:1114
 extern float real_3f800000;
 
-float CombatFormulas_CalcExplosionPowerDistance(float first, float second, float third)
+float CombatFormulas_CalcExplosionPowerDistance(float afExplosionInnerRadius, float afExplosionOuterRadius, float afPower)
 {
-    float fresult = real_3f800000 - third;
+    float fresult = real_3f800000 - afPower;
     if (fresult < 0.0f)
         return 0.0f;
-    return sqrtf(fresult) * (second - first) + first;
+    return sqrtf(fresult) * (afExplosionOuterRadius - afExplosionInnerRadius) + afExplosionInnerRadius;
 }
 
 // @f4 0x140660b60  shared/formulas/CombatFormulas.cpp:1129
 // Eases from start to end by the square root of the remaining fraction; 0 once past the end.
-float CombatFormulas_CalcExplosionDamageDistance(float start, float end, float duration, float elapsed)
+float CombatFormulas_CalcExplosionDamageDistance(float afExplosionInnerRadius, float afExplosionOuterRadius, float afBaseExplosionDamage, float afActualDamage)
 {
-    float fraction = elapsed / duration;
+    float fraction = afActualDamage / afBaseExplosionDamage;
     if (fraction > 1.0f)
     {
         return 0.0f;
@@ -441,7 +441,7 @@ float CombatFormulas_CalcExplosionDamageDistance(float start, float end, float d
     {
         return 0.0f;
     }
-    return sqrtf(remaining) * (end - start) + start;
+    return sqrtf(remaining) * (afExplosionOuterRadius - afExplosionInnerRadius) + afExplosionInnerRadius;
 }
 
 // @f4 0x140660be0  shared/formulas/CombatFormulas.cpp:2316

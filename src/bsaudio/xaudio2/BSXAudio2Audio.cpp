@@ -932,13 +932,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_BSAudio(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_BSAudio(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -1457,12 +1457,12 @@ struct ObjectHolder
     VirtualObject* unknown008;
 };
 
-int MonitorReleaser_operator_call(void* self, ObjectHolder* holder)
+int MonitorReleaser_operator_call(void* self, ObjectHolder* arMonitor)
 {
-    if (holder->unknown008 != NULL)
-        holder->unknown008->unknown090();
-    if (holder->unknown000 != NULL)
-        holder->unknown000->unknown070(1);
+    if (arMonitor->unknown008 != NULL)
+        arMonitor->unknown008->unknown090();
+    if (arMonitor->unknown000 != NULL)
+        arMonitor->unknown000->unknown070(1);
     return 1;
 }
 
@@ -1938,7 +1938,7 @@ int MonitorAPO::CXAPOBase_CalcInputFrames(unsigned int OutputFrameCount)
 
 // @f4 0x141af3410  sdk/directx/include/xapobase.h:238
 // Returns the second argument unchanged.
-int CXAPOBase_CalcOutputFrames(int, int value) { return value; }
+int CXAPOBase_CalcOutputFrames(int, int InputFrameCount) { return InputFrameCount; }
 
 // @f4 0x141af3420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear {
@@ -2092,10 +2092,10 @@ struct Source
     Handler* handler;
 };
 
-bool BSXAudio2Graph_CreateMonitorSubmix(Source* source, uint64_t first, uint64_t second, uint64_t third, uint64_t value)
+bool BSXAudio2Graph_CreateMonitorSubmix(Source* source, uint64_t arpOutVoice, uint64_t aMonitorChannels, uint64_t aSampleRate, uint64_t apMonitorEffect)
 {
     Handler* target = source->handler;
-    return target->unknown048(first, second, third, 0, 0xffffffff, 0, value) >= 0;
+    return target->unknown048(arpOutVoice, aMonitorChannels, aSampleRate, 0, 0xffffffff, 0, apMonitorEffect) >= 0;
 }
 
 // @f4 0x141af35b0  bssystem/bstcreatefactory.h:111
@@ -2233,19 +2233,19 @@ struct BSFixedStringIBSTCreatorBSAudioEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorBSAudioEntry* GetNewEntry(BSFixedStringIBSTCreatorBSAudioEntry* entries);
+    BSFixedStringIBSTCreatorBSAudioEntry* GetNewEntry(BSFixedStringIBSTCreatorBSAudioEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorBSAudioEntry* BSFixedStringIBSTCreatorBSAudioEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorBSAudioEntry* entries)
+BSFixedStringIBSTCreatorBSAudioEntry* BSFixedStringIBSTCreatorBSAudioEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorBSAudioEntry* apTable)
 {
     BSFixedStringIBSTCreatorBSAudioEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -2270,14 +2270,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BSAudio(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_BSAudio(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {
@@ -2325,7 +2325,7 @@ struct ItemContainer {
 
 // Forwards a move request to the container's base part: the item buffer (its address, or the
 // block pointer stored in the slot when flag bit 31 is clear) plus a fixed 16-byte item size.
-void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_MoveItems(ItemContainer* container, unsigned int destIndex, unsigned int srcIndex, unsigned int count)
+void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_MoveItems(ItemContainer* container, unsigned int aiDestIndex, unsigned int aiSrcIndex, unsigned int aiCount)
 {
     void* items;
     if ((container->flags & 0x80000000u) != 0) {
@@ -2333,7 +2333,7 @@ void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_MoveItems(ItemContai
     } else {
         items = container->items;
     }
-    container->base.MoveItems(items, destIndex, srcIndex, count, 0x10);
+    container->base.MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 
 // @f4 0x141af3c40  bsaudio/xaudio2/BSXAudio2Audio.cpp:747
@@ -2945,11 +2945,11 @@ struct Fade_141af4530 {
 };
 
 // src: reasoned; resets the fade and stores its duration (at least 0.001). Name unknown.
-void MonitorAPO_Reset(Fade_141af4530* fade, float duration)
+void MonitorAPO_Reset(Fade_141af4530* fade, float afDecayHalflife)
 {
     fade->unk30 = 0;
     fade->unk38 = 0;
-    fade->duration = duration > 0.001f ? duration : 0.001f;
+    fade->duration = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
 }
 
 // @f4 0x141af47a0  bscore/BSTScatterTable.h:370

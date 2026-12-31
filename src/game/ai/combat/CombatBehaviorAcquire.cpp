@@ -2296,13 +2296,13 @@ public:
 // Makes room for a CombatBehaviorRepeat on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorRepeat, float>(float& a1)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorRepeat, float>(float& arData1)
 {
     uint32_t newSize = size + ((sizeof(CombatBehaviorRepeat) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, size };
     size = newSize;
-    new (buffer + object.offset) CombatBehaviorRepeat(a1);
+    new (buffer + object.offset) CombatBehaviorRepeat(arData1);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorRepeat_float
@@ -4074,11 +4074,11 @@ void** CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireFurniture(void** 
 extern void* CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorAcquireItem[];
 void CombatBehaviorTreeNode_ctor(void* apThis);
 
-void** CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireItem(void** apThis, void* const* apFunc)
+void** CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireItem(void** apThis, void* const* arData1)
 {
 	CombatBehaviorTreeNode_ctor(apThis);
 	*apThis = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorAcquireItem;
-	apThis[5] = *apFunc;
+	apThis[5] = *arData1;
 	return apThis;
 }
 
@@ -7164,9 +7164,9 @@ void CombatAcquireObject_Clear(uint8_t* self)
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -9354,9 +9354,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x1410d9560  game/ai/combat/CombatBehaviorTreeNode.h:89

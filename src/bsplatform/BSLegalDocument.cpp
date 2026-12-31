@@ -572,23 +572,23 @@ extern "C" const char str_PP[];
 extern "C" const char str_EULA[];
 extern "C" const char str_BETA[];
 
-extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, const char* name)
+extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, const char* apTypeString)
 {
     int edocumentType = 5;
-    if (name != nullptr && name[0] != '\0') {
-        if (_stricmp(name, str_ToS) == 0) {
+    if (apTypeString != nullptr && apTypeString[0] != '\0') {
+        if (_stricmp(apTypeString, str_ToS) == 0) {
             return 0;
         }
-        if (_stricmp(name, str_CoC) == 0) {
+        if (_stricmp(apTypeString, str_CoC) == 0) {
             return 1;
         }
-        if (_stricmp(name, str_PP) == 0) {
+        if (_stricmp(apTypeString, str_PP) == 0) {
             return 2;
         }
-        if (_stricmp(name, str_EULA) == 0) {
+        if (_stricmp(apTypeString, str_EULA) == 0) {
             return 3;
         }
-        if (_stricmp(name, str_BETA) == 0) {
+        if (_stricmp(apTypeString, str_BETA) == 0) {
             edocumentType = 4;
         }
     }

@@ -773,24 +773,24 @@ extern const char* sLanguage_uValue_str;
 extern const char* pStringsFileDirPathC;
 
 // Writes "<root>/<name without extension>_<middle><last>" into the buffer, optionally under Data/.
-void GetStringsFilePath(char* buffer, uint32_t size, const char* fileName, const char* last, const char* middle, bool underData)
+void GetStringsFilePath(char* apBuffer, uint32_t auiBufSize, const char* apTESFilename, const char* apStringsFileExt, const char* apLanguage, bool abPrependData)
 {
     char localNameCopy[0x104];
-    if (!middle)
-        middle = sLanguage_uValue_str;
-    const char* pext = strrchr(fileName, '.');
-    const char* pfilename = fileName;
+    if (!apLanguage)
+        apLanguage = sLanguage_uValue_str;
+    const char* pext = strrchr(apTESFilename, '.');
+    const char* pfilename = apTESFilename;
     if (pext)
     {
-        size_t length = pext - fileName;
-        strncpy_s(localNameCopy, length + 1, fileName, length);
+        size_t length = pext - apTESFilename;
+        strncpy_s(localNameCopy, length + 1, apTESFilename, length);
         localNameCopy[length] = 0;
         pfilename = localNameCopy;
     }
-    if (underData)
-        BSsprintf_char_uint64(buffer, size, "Data/%s/%s_%s%s", pStringsFileDirPathC, pfilename, middle, last);
+    if (abPrependData)
+        BSsprintf_char_uint64(apBuffer, auiBufSize, "Data/%s/%s_%s%s", pStringsFileDirPathC, pfilename, apLanguage, apStringsFileExt);
     else
-        BSsprintf_char_uint64(buffer, size, "%s/%s_%s%s", pStringsFileDirPathC, pfilename, middle, last);
+        BSsprintf_char_uint64(apBuffer, auiBufSize, "%s/%s_%s%s", pStringsFileDirPathC, pfilename, apLanguage, apStringsFileExt);
 }
 
 // @f4 0x1401b47c0  bscore/BSTScatterTable.h:342
@@ -1603,10 +1603,10 @@ RecordHead* BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedStringCS_ctor(Re
 // @f4 0x1401b55a0  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 
@@ -2809,14 +2809,14 @@ struct SortedEntry {
 };
 
 struct SortedArray {
-    uint32_t StringFileInfo_GetIndexForID(uint32_t key);
+    uint32_t StringFileInfo_GetIndexForID(uint32_t auiID);
 
     SortedEntry* data;
     uint32_t size;
 };
 
 // Binary search; index of key or -1.
-uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t key) {
+uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
     uint32_t iindex = 0xffffffff;
     if (size) {
         uint32_t low = 0;
@@ -2824,9 +2824,9 @@ uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t key) {
         do {
             uint32_t uimid = (uihigh + low) >> 1;
             uint32_t current = data[uimid].key;
-            if (key < current) {
+            if (auiID < current) {
                 uihigh = uimid;
-            } else if (key > current) {
+            } else if (auiID > current) {
                 low = uimid + 1;
             } else {
                 iindex = uimid;
@@ -2952,10 +2952,10 @@ BSFixedStringAnonymous_namespace_StringFileInfoEntry* BSFixedStringAnonymous_nam
 
 // @f4 0x1401b73b0  shared/misc/BGSLocalizedString.cpp:1310
 // src: localization IDs begin with the four characters "<ID=".
-bool HasLocalizationIdPrefix(const char* text)
+bool HasLocalizationIdPrefix(const char* apString)
 {
-    if (text)
-        return strncmp(text, "<ID=", 4) == 0;
+    if (apString)
+        return strncmp(apString, "<ID=", 4) == 0;
     return false;
 }
 
@@ -2985,9 +2985,9 @@ void BSTScatterTableKernel_NoOpFunctor_StringFileInfo()
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Writes a form ID tag in front of a text.  src: STRING "<ID="
-int PrintTaggedString(char* buffer, unsigned int bufferSize, unsigned int formID, const char* text)
+int PrintTaggedString(char* apBuf, unsigned int auiBufSize, unsigned int auiID, const char* apStringText)
 {
-    return FormatTextBuffer(buffer, bufferSize, "%s%08X%c%s", "<ID=", formID, '>', text);
+    return FormatTextBuffer(apBuf, auiBufSize, "%s%08X%c%s", "<ID=", auiID, '>', apStringText);
 }
 
 // @f4 0x1401b7540  bscore/BSTScatterTable.h:916

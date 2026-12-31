@@ -1728,11 +1728,11 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
     uint64_t unk20;
 };
 
-extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCopyGraphVariableChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t flag)
+extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCopyGraphVariableChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
     uint64_t unk20 = self->unk20;
     float val;
-    ActorCopyGraphVariableChannel_Actor_float_operator_call(&self->unk20, &self->unk10, flag, (void*)unk20, &val);
+    ActorCopyGraphVariableChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
     self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
 }

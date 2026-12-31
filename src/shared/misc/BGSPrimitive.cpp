@@ -664,12 +664,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSOcclusionShape_operator_new(uint64_t size)
+void* BSOcclusionShape_operator_new(uint64_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 
 // @f4 0x1401bcfe0  bsmain/BSOcclusionShape.h:54
@@ -707,18 +707,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1133,13 +1133,13 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* a_object);
+    void NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* apObject);
 };
 
-void Object::NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* a_object)
+void Object::NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 

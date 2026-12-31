@@ -3393,9 +3393,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperExt, hkcdStaticTree::DefaultTreeStorage6>::Member::call<NodeContext6>(
-    RayCastWrapperExt& q, const NodeContext6* c)
+    RayCastWrapperExt& q, const NodeContext6* children)
 {
-    return q.processChildren<hkcdStaticTree::DefaultTreeStorage6>(c);
+    return q.processChildren<hkcdStaticTree::DefaultTreeStorage6>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpExternMeshShapeInternals_RayCastQuery
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -3567,9 +3567,9 @@ template <>
 template <>
 template <>
 int hkcdDynamicQueries64::IfProcessChildren<hknpExternMeshShapeInternals::ShapeCastQueryScaled, hkcdStaticTree::DefaultTreeStorage6>::Member::call<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(
-    hknpExternMeshShapeInternals::ShapeCastQueryScaled& q, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext* c)
+    hknpExternMeshShapeInternals::ShapeCastQueryScaled& q, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext* children)
 {
-    return q.processChildren<hkcdStaticTree::DefaultTreeStorage6>(c);
+    return q.processChildren<hkcdStaticTree::DefaultTreeStorage6>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpExternMeshShapeInternals_ShapeCastQueryScaled
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -4226,9 +4226,9 @@ typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext NodeC
 template <>
 template <>
 template <>
-int RayCastWrapperExt::processChildren<hkcdStaticTree::DefaultTreeStorage6, NodeContext6>(const NodeContext6* children) const
+int RayCastWrapperExt::processChildren<hkcdStaticTree::DefaultTreeStorage6, NodeContext6>(const NodeContext6* nodes) const
 {
-    return hkcdRayCastProcessChildrenStandIn(*this, children);
+    return hkcdRayCastProcessChildrenStandIn(*this, nodes);
 }
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpExternMeshShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11643,18 +11643,18 @@ __declspec(align(16)) struct Input
     __m128 high;   // +0x10
 };
 
-uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpExternMeshShapeInternals(Bounds *self, Input *in)
+uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpExternMeshShapeInternals(Bounds *self, Input *node)
 {
     __m128 maskHigh;
     auto t1 = self->loA;
-    maskHigh = _mm_cmple_ps((t1), (in->high));
+    maskHigh = _mm_cmple_ps((t1), (node->high));
     __m128 maskLow;
-    auto t2 = in->low;
+    auto t2 = node->low;
     maskLow = _mm_cmple_ps((t2), self->hiA);
 
     __m128 upper = _mm_or_ps(_mm_and_ps(self->loB, maskHigh),
-                             _mm_andnot_ps(maskHigh, _mm_max_ps(self->loB, in->high)));
-    __m128 lower = _mm_or_ps(_mm_andnot_ps(maskLow, _mm_min_ps(self->hiB, in->low)), _mm_and_ps(self->hiB, maskLow));
+                             _mm_andnot_ps(maskHigh, _mm_max_ps(self->loB, node->high)));
+    __m128 lower = _mm_or_ps(_mm_andnot_ps(maskLow, _mm_min_ps(self->hiB, node->low)), _mm_and_ps(self->hiB, maskLow));
 
     self->loB = upper;
     self->hiB = lower;
@@ -20382,14 +20382,14 @@ struct AabbOverlaps
 
 // src: PC_PDB_2019 0x141690860
 template <>
-hkUint32 hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>::processLeaf(int triangleIndex)
+hkUint32 hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>::processLeaf(int leafShapeKey)
 {
-    const hkUint32 targetShapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(triangleIndex, m_shape->m_numShapeKeyBits);
+    const hkUint32 targetShapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(leafShapeKey, m_shape->m_numShapeKeyBits);
 
     if (m_queryContext->m_shapeTagCodec)
     {
         hknpQueryFilterData targetChildShapeFilterData = *m_targetShapeFilterData;
-        const hkUint16 targetShapeTag = m_shape->m_mesh->getTriangleShapeTag(triangleIndex);
+        const hkUint16 targetShapeTag = m_shape->m_mesh->getTriangleShapeTag(leafShapeKey);
         m_targetShapeTagCodec->decode(targetShapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
             m_targetShapeInfo->m_rootShape, m_shape, targetShapeKey, 0, &targetChildShapeFilterData);
 

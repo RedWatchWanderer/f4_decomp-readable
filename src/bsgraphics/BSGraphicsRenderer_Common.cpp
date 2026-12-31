@@ -22,19 +22,19 @@ struct RefCountedHolder
     void* ptr;
 };
 
-void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* holder, void* ptr)
+void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* apTriShape, void* apVB)
 {
-    if (ptr == holder->ptr)
+    if (apVB == apTriShape->ptr)
         return;
 
-    if (ptr)
-        BSGraphics_Renderer_IncRef_VertexBuffer(owner, ptr);
+    if (apVB)
+        BSGraphics_Renderer_IncRef_VertexBuffer(owner, apVB);
 
-    void* oldPtr = holder->ptr;
+    void* oldPtr = apTriShape->ptr;
     if (oldPtr)
         BSGraphics_Renderer_DecRef_VertexBuffer(owner, oldPtr);
 
-    holder->ptr = ptr;
+    apTriShape->ptr = apVB;
 }
 
 // @f4 0x141d35760  bsgraphics/BSGraphicsRenderer_Common.cpp:98
@@ -219,13 +219,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatile long* refcount)
+extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatile long* apData)
 {
-    if (_InterlockedDecrement(refcount) == 0) {
+    if (_InterlockedDecrement(apData) == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, const_cast<long*>(refcount), 0);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, const_cast<long*>(apData), 0);
     }
 }
 

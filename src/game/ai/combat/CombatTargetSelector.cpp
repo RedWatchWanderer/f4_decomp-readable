@@ -1259,11 +1259,11 @@ struct Target {
 Target* CombatPtr_GetObjectA(void* self);
 uint32_t* Actor_GetActorHandle(void* key, uint32_t* out);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void* arObjectPtr, CombatUnreachableTargetAddedEvent* arg)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void* arObjectPtr, CombatUnreachableTargetAddedEvent* aArgument1)
 {
     Target* t = CombatPtr_GetObjectA(arObjectPtr);
     uint32_t tmp;
-    if (*Actor_GetActorHandle(arg->pUnreachableTarget, &tmp) == t->id)
+    if (*Actor_GetActorHandle(aArgument1->pUnreachableTarget, &tmp) == t->id)
         t->value = -1.0f;
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard
@@ -1835,9 +1835,9 @@ struct TargetObject {
     uint64_t unk_field_3;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector(TargetObject* self, void* unk_arg1, void* unk_arg2) {
+TargetObject* CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector(TargetObject* self, void* apObject, void* apFunction) {
     CombatPtr_ctor(self);
-    (self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = apFunction;
     return self;
 }
 
@@ -3366,9 +3366,9 @@ CombatTargetSelectorStandard* BSTDerivedCreator_CombatTargetSelectorStandard_Com
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -3380,9 +3380,9 @@ void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*,
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -3394,9 +3394,9 @@ void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(vo
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -3408,9 +3408,9 @@ void BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 

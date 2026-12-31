@@ -85,13 +85,13 @@ public:
     void BSMasterParticleSystem_LoadBinary(P2_118* p2);
 };
 
-void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* self)
+void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* kStream)
 {
-    NiNode_LoadBinary(this, self);
-    Node118* n = self->f398;
+    NiNode_LoadBinary(this, kStream);
+    Node118* n = kStream->f398;
     uint64_t v = n->Slot5(&f17a, 2);
     n->f08 += v;
-    NiStream_ReadMultipleLinkIDs(self);
+    NiStream_ReadMultipleLinkIDs(kStream);
 }
 
 // @f4 0x141cf9e20  bsmain/BSMasterParticleSystem.cpp:464
@@ -378,9 +378,9 @@ void BSMasterParticleSystem_PostLinkObject(void)
 }
 
 // @f4 0x141cfa3e0  bsmain/BSMasterParticleSystem.cpp:61
-void BSMasterParticleSystem_SetMaxEmitterObj(void* self, uint16_t value)
+void BSMasterParticleSystem_SetMaxEmitterObj(void* self, uint16_t ausMaxEmitterObj)
 {
-    *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x17a) = value;
+    *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x17a) = ausMaxEmitterObj;
 }
 
 // @f4 0x141cfa3f0  bsmain/BSMasterParticleSystem.cpp:76
@@ -1121,17 +1121,17 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 // @f4 0x141cfac30  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int pivotPosition = ArrayPartitionRecursive_NiPointer_SortFunctor(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int pivotPosition = ArrayPartitionRecursive_NiPointer_SortFunctor(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition != 0) {
-            ArrayQuickSortRecursive_NiPointer_SortFunctor(range, items, low, pivotPosition - 1);
+            ArrayQuickSortRecursive_NiPointer_SortFunctor(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= range->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        low = pivotPosition + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 
@@ -1263,17 +1263,17 @@ void BSTArray_ConditionalRemove_NiAVObject(NiAVObjectArray* apArray, const Unuse
 uint32_t ArrayPartitionRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_NiPointer_NiAVObject_SortFunctor_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_NiPointer_NiAVObject_SortFunctor_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_NiPointer_SortFunctor(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_NiPointer_SortFunctor(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_NiPointer_SortFunctor(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_NiPointer_SortFunctor(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_NiPointer_SortFunctor(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_NiPointer_SortFunctor(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -1285,16 +1285,16 @@ struct TraversalVisitor;
 int FindNiParticlesFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
-    if (node) {
-        result = FindNiParticlesFunctor_operator_call(visitor, node);
+    if (apAVObject) {
+        result = FindNiParticlesFunctor_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {

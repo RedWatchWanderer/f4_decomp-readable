@@ -149,12 +149,12 @@ struct List {
 List* std_unique_ptr_operator_assign_InitActionI_unique_ptr(List* list, void* payload);
 List* InitActionI_ForEach_lambda_660a9935(InitActionI* head, InitActionI*** where);
 
-void InitActionI_Remove(List* self, InitActionI* apAction)
+void InitActionI_Remove(List* arHead, InitActionI* apAction)
 {
-    InitActionI* head = self->head;
+    InitActionI* head = arHead->head;
     if (head && apAction) {
         if (apAction == head) {
-            std_unique_ptr_operator_assign_InitActionI_unique_ptr(self, apAction->payload);
+            std_unique_ptr_operator_assign_InitActionI_unique_ptr(arHead, apAction->payload);
         } else {
             InitActionI** p = &apAction;
             InitActionI_ForEach_lambda_660a9935(head, &p);
@@ -309,8 +309,8 @@ struct UniquePtr {
 struct InitActionI { uint64_t pad; UniquePtr upNext; void ForEach(void* fn) { InitActionI_ForEach_lambda_660a9935(this, fn); } };
 struct ExtraInitActions { uint8_t pad[0x18]; UniquePtr upHead; bool Remove(InitActionI*); };
 struct Closure { InitActionI** pp; };
-bool ExtraInitActions::Remove(InitActionI* action) {
-    InitActionI* spill = action;
+bool ExtraInitActions::Remove(InitActionI* apAction) {
+    InitActionI* spill = apAction;
     InitActionI* cur = upHead.p;
     if (cur && spill) {
         if (spill == cur) upHead = static_cast<UniquePtr&&>(spill->upNext);
@@ -638,27 +638,27 @@ void ExtraInitActions::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_ExtraInitActions_LoadGame
 
 // @f4 0x1400450a0  shared/extradata/ExtraInitActions.h:136
-bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* b) {
-    void** vt = *(void***)b;
-    void* self = b;
+bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* arAction) {
+    void** vt = *(void***)arAction;
+    void* self = arAction;
     void* arg = *(void**)a;
     ((void(*)(void*, void*))vt[1])(self, arg);
     return true;
 }
 
 // @f4 0x1400450d0  shared/extradata/ExtraInitActions.h:139
-bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* b) {
-    void** vt = *(void***)b;
-    void* self = b;
+bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* arAction) {
+    void** vt = *(void***)arAction;
+    void* self = arAction;
     void* arg = *(void**)a;
     ((void(*)(void*, void*))vt[2])(self, arg);
     return true;
 }
 
 // @f4 0x140045100  shared/extradata/ExtraInitActions.h:150
-bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* b) {
-    void** vt = *(void***)b;
-    void* self = b;
+bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* arAction) {
+    void** vt = *(void***)arAction;
+    void* self = arAction;
     void* arg = *(void**)a;
     ((void(*)(void*, void*))vt[5])(self, arg);
     return true;
@@ -799,10 +799,10 @@ struct I {
 };
 struct Holder { void* ptr; };
 
-bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* b)
+bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* arAction)
 {
     void* x = **(void***)a;
-    b->vf3(x);
+    arAction->vf3(x);
     return true;
 }
 

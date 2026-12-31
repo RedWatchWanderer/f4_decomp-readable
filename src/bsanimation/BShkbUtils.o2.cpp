@@ -79,7 +79,7 @@ struct Elem1_8
 	char pad16[0x2];
 };
 
-unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned short auiArg4)
+unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 aP0, unsigned __int64 aP1, unsigned int aP2, unsigned short aP3)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -89,10 +89,10 @@ unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 au
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
-	v1->u8 = auiArg2;
-	v1->u14 = (unsigned short)((unsigned short)auiArg4);
-	v1->u10 = (unsigned int)auiArg3;
+	v1->u0 = aP0;
+	v1->u8 = aP1;
+	v1->u14 = (unsigned short)((unsigned short)aP3);
+	v1->u10 = (unsigned int)aP2;
 	}
 	}
 	return iindex;

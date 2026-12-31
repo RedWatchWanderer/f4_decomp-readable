@@ -86,9 +86,9 @@ struct Link
     void* next;             // 0x08
 };
 
-Link* ActorPackageLoadFormBuffer_ctor_ActorPackageData(Link* self, void* target)
+Link* ActorPackageLoadFormBuffer_ctor_ActorPackageData(Link* self, void* apBuffer)
 {
-    self->target = target;
+    self->target = apBuffer;
     self->next = 0;
     return self;
 }
@@ -101,10 +101,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* first, void* second)
+PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* apBuffer, void* apPackage)
 {
-    self->first = first;
-    self->second = second;
+    self->first = apBuffer;
+    self->second = apPackage;
     return self;
 }
 

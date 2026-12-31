@@ -10444,11 +10444,11 @@ struct DataSource {
 };
 
 // BSStorage_Read_unsigned_short: read a 16-bit value from the source into *out.
-int BSStorage_Read_unsigned_short(DataSource* source, uint16_t* out) {
+int BSStorage_Read_unsigned_short(DataSource* source, uint16_t* arkValue) {
     uint16_t ucbytes;
     int eresult = source->read(2, &ucbytes);
     if (eresult == 0)
-        *out = ucbytes;
+        *arkValue = ucbytes;
     return eresult;
 }
 
@@ -10464,12 +10464,12 @@ struct IValueSource {
 
 // BSStorage_Read_unsigned_int: ask the source for value 4 and, when the query fails,
 // return the value it wrote into the local out-parameter.
-int BSStorage_Read_unsigned_int(IValueSource* source, uint32_t* result)
+int BSStorage_Read_unsigned_int(IValueSource* source, uint32_t* arkValue)
 {
     uint32_t ucbytes;
     int eresult = source->ReadValue(4, &ucbytes);
     if (!eresult) {
-        *result = ucbytes;
+        *arkValue = ucbytes;
     }
     return eresult;
 }

@@ -482,10 +482,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<NiTFlags<uint16_t, NiLightColorController>>(NiBinaryStream& stream, NiTFlags<uint16_t, NiLightColorController>* values, uint32_t count)
+void NiBinaryStreamSave<NiTFlags<uint16_t, NiLightColorController>>(NiBinaryStream& os, NiTFlags<uint16_t, NiLightColorController>* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiLightColorController>);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 // @f4 0x141c3c740  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -661,13 +661,13 @@ struct Flags {
     char unknown000[0x50];
     uint16_t bits;
 
-    void NiLightColorController_SetAmbient(bool on);
+    void NiLightColorController_SetAmbient(bool bIsAmbient);
 };
 
 // Turns flag 0x1 on or off.
-void Flags::NiLightColorController_SetAmbient(bool on)
+void Flags::NiLightColorController_SetAmbient(bool bIsAmbient)
 {
-    if (on)
+    if (bIsAmbient)
         bits |= 0x1;
     else
         bits &= ~0x1;
@@ -675,11 +675,11 @@ void Flags::NiLightColorController_SetAmbient(bool on)
 
 // @f4 0x141c3c8e0  gamebryo/corelibs/nimain/niflags.h:43
 // src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
-    if (enabled) {
-        fields[0] |= mask;
+void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
+    if (abTF) {
+        fields[0] |= aMask;
     } else {
-        fields[0] &= ~mask;
+        fields[0] &= ~aMask;
     }
 }
 
@@ -691,12 +691,12 @@ struct FlaggedObject {
 };
 
 // Sets or clears the given bits.  src: reasoned name
-void FlaggedObject_SetBits(FlaggedObject* self, bool aSet, uint16_t aBits)
+void FlaggedObject_SetBits(FlaggedObject* self, bool bVal, uint16_t uMask)
 {
-    if (aSet)
-        self->flags |= aBits;
+    if (bVal)
+        self->flags |= uMask;
     else
-        self->flags &= ~aBits;
+        self->flags &= ~uMask;
 }
 
 // @f4 0x142af1880  gamebryo/corelibs/nianimation/NiLightColorController.cpp:22

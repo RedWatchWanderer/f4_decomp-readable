@@ -261,9 +261,9 @@ struct Cls_Arg {
     Cls_Inner* inner;
 };
 
-extern "C" void BGSProcedureEscort_InitActorLocation(void* self, Cls_Arg* arg, void* out)
+extern "C" void BGSProcedureEscort_InitActorLocation(void* self, Cls_Arg* arContext, void* arVisitor)
 {
-    Cls_Inner* rexecState = arg->inner;
+    Cls_Inner* rexecState = arContext->inner;
     void* obj = rexecState->unk08;
     if (obj != nullptr) {
         void** vt = *reinterpret_cast<void***>(obj);
@@ -275,7 +275,7 @@ extern "C" void BGSProcedureEscort_InitActorLocation(void* self, Cls_Arg* arg, v
     {
         void** vt = *reinterpret_cast<void***>(self);
         typedef void (*Fn48)(void*, Cls_Arg*);
-        reinterpret_cast<Fn48>(vt[0x48 / 8])(self, arg);
+        reinterpret_cast<Fn48>(vt[0x48 / 8])(self, arContext);
     }
 skip:
     obj = rexecState->unk08;
@@ -283,7 +283,7 @@ skip:
         void** vt = *reinterpret_cast<void***>(obj);
         typedef bool (*Fn98)(void*);
         if (reinterpret_cast<Fn98>(vt[0x98 / 8])(obj)) {
-            BGSVisitProceduresInitActorLocation_SetInitialLocation(out, rexecState->unk08);
+            BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rexecState->unk08);
         }
     }
 }
@@ -2479,9 +2479,9 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215Array::Add(BSPointerHandle
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -2705,9 +2705,9 @@ void BSPathingRequest_SetActorRadius(void* self, float value)
 
 // @f4 0x1406d1930  bspathfinding/BSPathingActorAttributes.h:166
 // Sets the flags the object keeps at offset 0x18; no other part of the type is visible here.
-void BSPathingActorAttributes_SetFlag(uint32_t* object, uint32_t flags)
+void BSPathingActorAttributes_SetFlag(uint32_t* object, uint32_t aeFlag)
 {
-    object[6] |= flags;
+    object[6] |= aeFlag;
 }
 
 // @f4 0x1406d1960  bspathfinding/BSPathingRequest.h:242
@@ -2731,10 +2731,10 @@ void BSPathingRequest::BSPathingRequest_SetIgnoreSmoothingIfFails(bool abIgnoreS
 }   // namespace ns_BSPathingRequest_SetIgnoreSmoothingIfFails
 
 // @f4 0x1406d1980  bspathfinding/BSPathingRequest.h:327
-void BSPathingRequest_SetPathAsLargeCreature(void *object, bool value) {
+void BSPathingRequest_SetPathAsLargeCreature(void *object, bool abLarge) {
   uint8_t *flag =
       reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0xdc);
-  if (value) {
+  if (abLarge) {
     *flag |= 0x10;
   } else {
     *flag &= 0xef;
@@ -2750,16 +2750,16 @@ void BSPathingActorAttributes_SetRadius(float* target, float value)
 
 // @f4 0x1406d19e0  bspathfinding/BSPathingActorAttributes.h:172
 // Adds the bits the object keeps at offset 0x1c; no other part of the type is visible here.
-void BSPathingActorAttributes_SetTraversalFlag(uint8_t* object, uint8_t bits)
+void BSPathingActorAttributes_SetTraversalFlag(uint8_t* object, uint8_t aeFlag)
 {
-    object[0x1c] |= bits;
+    object[0x1c] |= aeFlag;
 }
 
 // @f4 0x1406d19f0  bspathfinding/BSPathingActorAttributes.h:170
 // Stores the byte the object keeps at offset 0x1c; no other part of the type is visible here.
-void BSPathingActorAttributes_SetTraversalFlags(uint8_t* object, uint8_t value)
+void BSPathingActorAttributes_SetTraversalFlags(uint8_t* object, uint8_t aucTraversalFlags)
 {
-    object[0x1c] = value;
+    object[0x1c] = aucTraversalFlags;
 }
 
 // @f4 0x1406d1a00  bspathfinding/BSPathingRequest.h:189
@@ -2795,8 +2795,8 @@ void BSPathingRequest::BSPathingRequest_SetUsePreferredPath(bool abUsePreferredP
 
 // @f4 0x1406d1a30  bspathfinding/BSPathingRequest.h:228
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAtD8Mask80(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAtD8Mask80(uint32_t* fields, bool abAbort) {
+    if (abAbort) {
         fields[54] |= 0x80;
     } else {
         fields[54] &= ~0x80;

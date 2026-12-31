@@ -363,9 +363,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkcdStaticTree_DynamicStorage32_operator_delete(void* p, uint64_t __formal)
+void hkcdStaticTree_DynamicStorage32_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage32_operator_delete
 
@@ -393,9 +393,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkcdStaticTree_DynamicStorage4_operator_delete(void* p, uint64_t __formal)
+void hkcdStaticTree_DynamicStorage4_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage4_operator_delete
 
@@ -423,9 +423,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkcdStaticTree_DynamicStorage5_operator_delete(void* p, uint64_t __formal)
+void hkcdStaticTree_DynamicStorage5_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage5_operator_delete
 
@@ -453,9 +453,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkcdStaticTree_DynamicStorage6_operator_delete(void* p, uint64_t __formal)
+void hkcdStaticTree_DynamicStorage6_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage6_operator_delete
 

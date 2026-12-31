@@ -517,14 +517,14 @@ void BSPathingLocation_Write(void* location, WarpSaveStream* stream);  // saves 
 
 // src: RTTI (slot 11 of MovementPlannerAgentWarp's vtable); the function's name is not known. Saves the locations at
 // +0x28 and +0x58, the float at +0x88, the target's ID (0 without one) and the values at +0xB0 and +0xB4.
-void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, WarpSaveStream* stream)
+void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, WarpSaveStream* arStream)
 {
-    BSPathingLocation_Write(agent->unk28, stream);
-    BSPathingLocation_Write(agent->unk58, stream);
-    stream->WriteFloat(agent->unk88);
-    stream->WriteID(agent->target ? agent->target->id : 0);
-    stream->WriteUInt32(agent->unkB0);
-    stream->WriteUInt32(agent->unkB4);
+    BSPathingLocation_Write(agent->unk28, arStream);
+    BSPathingLocation_Write(agent->unk58, arStream);
+    arStream->WriteFloat(agent->unk88);
+    arStream->WriteID(agent->target ? agent->target->id : 0);
+    arStream->WriteUInt32(agent->unkB0);
+    arStream->WriteUInt32(agent->unkB4);
 }
 
 // @f4 0x140f3dc20  game/ai/movement/MovementPlannerAgentWarp.cpp:634
@@ -1001,11 +1001,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 

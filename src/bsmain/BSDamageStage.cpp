@@ -151,10 +151,10 @@ struct Record
 extern void NiNode_UpdateSelectedDownwardPass(Record* record, void* context, unsigned int mode);
 
 // src: reasoned - forwards the update when flag bit zero is clear.
-void UpdateWhenFirstFlagClear(Record* record, void* context, unsigned int mode)
+void UpdateWhenFirstFlagClear(Record* record, void* UpdateData, unsigned int uFlags)
 {
     if (!(record->flags & 1))
-        NiNode_UpdateSelectedDownwardPass(record, context, mode);
+        NiNode_UpdateSelectedDownwardPass(record, UpdateData, uFlags);
 }
 
 // @f4 0x141cc0950  bsmain/BSDamageStage.cpp:160

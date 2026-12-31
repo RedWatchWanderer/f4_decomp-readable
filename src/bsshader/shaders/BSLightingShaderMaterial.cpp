@@ -7174,9 +7174,9 @@ extern char ctextures_BSLightingShaderMaterial_6[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 6-entry table at 0x143096828.
-void* BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* b, void* a)
+void* BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(a, b, ctextures_BSLightingShaderMaterial_6, 6, 0);
+    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, ctextures_BSLightingShaderMaterial_6, 6, 0);
 }
 
 // @f4 0x1428295f0  bsshader/shaders/BSLightingShaderMaterial.cpp:2668
@@ -8909,16 +8909,16 @@ struct BSLightingShaderMaterialSnow {
     char unknown[0xc0];
     NiColorA color;
 
-    void LoadBinary(SnowMaterialStream* stream);
+    void LoadBinary(SnowMaterialStream* kStream);
 };
 
 void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialSnow* material, SnowMaterialStream* stream);
 void NiColorA_LoadBinary(NiColorA* color, SnowMaterialStream* stream);
 
-void BSLightingShaderMaterialSnow::LoadBinary(SnowMaterialStream* stream)
+void BSLightingShaderMaterialSnow::LoadBinary(SnowMaterialStream* kStream)
 {
-    BSLightingShaderMaterialBase_LoadBinary(this, stream);
-    NiColorA_LoadBinary(&color, stream);
+    BSLightingShaderMaterialBase_LoadBinary(this, kStream);
+    NiColorA_LoadBinary(&color, kStream);
 }
 
 // @f4 0x14282ab20  bsshader/shaders/BSLightingShaderMaterial.cpp:3822
@@ -10032,10 +10032,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_bool: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_bool(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_bool(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -10165,10 +10165,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 }
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
-void NiBinaryStreamSave_BSGraphics_TextureAddressMode(NiBinaryStream& stream, uint32_t* values, uint32_t count)
+void NiBinaryStreamSave_BSGraphics_TextureAddressMode(NiBinaryStream& os, uint32_t* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(uint32_t);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 // @f4 0x14282b7d0  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -10184,10 +10184,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadBinary_BSGraphics_TextureAddressMode(char* apThis, void* apValue)
+void NiStreamLoadBinary_BSGraphics_TextureAddressMode(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 
 // @f4 0x14282b800  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -10208,8 +10208,8 @@ void NiStreamSaveBinary_BSGraphics_TextureAddressMode(NiStream* kStream, void* c
 
 // @f4 0x14282b870  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -10953,9 +10953,9 @@ extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
 // Calls BSTextureSet_AttemptPrefetch for the third argument with the 5-entry table at 0x1430967d8.
-void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* b, void* a)
+void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* apOutHandles, void* apTextureSet)
 {
-    return BSTextureSet_AttemptPrefetch(a, b, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
+    return BSTextureSet_AttemptPrefetch(apTextureSet, apOutHandles, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 }
 
 // @f4 0x142b4b880  bsresource/bsresourcestreamer.h:162

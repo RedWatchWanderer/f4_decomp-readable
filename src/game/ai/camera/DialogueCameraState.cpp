@@ -607,16 +607,16 @@ void DialogueCameraState::HandleEvent(const MouseMoveEvent* apEvent)
 // src: reasoned name. An object with a position at +0x200.
 class PositionedObject {
 public:
-    void DialogueCameraState_GetTranslation(NiPoint3* out) const;
+    void DialogueCameraState_GetTranslation(NiPoint3* arTranslation) const;
 
     char unk000[0x200];
     NiPoint3 position;  // 200
 };
 
 // Copies the position out.
-void PositionedObject::DialogueCameraState_GetTranslation(NiPoint3* out) const
+void PositionedObject::DialogueCameraState_GetTranslation(NiPoint3* arTranslation) const
 {
-    *out = position;
+    *arTranslation = position;
 }
 
 // @f4 0x14083b070  game/ai/camera/DialogueCameraState.cpp:1085
@@ -643,16 +643,16 @@ void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float af
 // src: reasoned name. An object whose position at +0x200 is set from a point.
 class PositionedTarget {
 public:
-    void DialogueCameraState_SetCameraTranslation(const NiPoint3& point);
+    void DialogueCameraState_SetCameraTranslation(const NiPoint3& arTranslation);
 
     char unk000[0x200];
     NiPoint3 position;  // 200
 };
 
 // Sets the position.
-void PositionedTarget::DialogueCameraState_SetCameraTranslation(const NiPoint3& point)
+void PositionedTarget::DialogueCameraState_SetCameraTranslation(const NiPoint3& arTranslation)
 {
-    position = point;
+    position = arTranslation;
 }
 
 // @f4 0x14083b0c0  game/ai/camera/DialogueCameraState.cpp:1099
@@ -725,9 +725,9 @@ struct FieldHolder_u8_21b {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void DialogueCameraState_SetEnteredFrom1stP(FieldHolder_u8_21b* holder, uint8_t value)
+void DialogueCameraState_SetEnteredFrom1stP(FieldHolder_u8_21b* holder, uint8_t abEnteredFrom1stP)
 {
-    holder->field = value;
+    holder->field = abEnteredFrom1stP;
 }
 
 // @f4 0x14083b140  game/ai/camera/DialogueCameraState.cpp:1144
@@ -738,9 +738,9 @@ struct FieldHolder_u8_21c {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void DialogueCameraState_SetAllow1stP(FieldHolder_u8_21c* holder, uint8_t value)
+void DialogueCameraState_SetAllow1stP(FieldHolder_u8_21c* holder, uint8_t abAllow1stP)
 {
-    holder->field = value;
+    holder->field = abAllow1stP;
 }
 
 // @f4 0x14083b150  game/ai/camera/DialogueCameraState.cpp:1153
@@ -2090,13 +2090,13 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t DialogueCameraState_lambda_d4b35411_operator_call(SlotSixObject* object) const;
+    uint32_t DialogueCameraState_lambda_d4b35411_operator_call(SlotSixObject* apAlias) const;
 };
 
-uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotSixObject* apAlias) const
 {
-    if (object) {
-        object->Slot06();
+    if (apAlias) {
+        apAlias->Slot06();
     }
     return 1;
 }
@@ -2105,10 +2105,10 @@ uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotS
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t DialogueCameraState_lambda_d4b35411_helper_func_cdecl(BGSBaseAlias* object)
+uint32_t DialogueCameraState_lambda_d4b35411_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (object) {
-        object->UpdateFromExternalAlias();
+    if (apAlias) {
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

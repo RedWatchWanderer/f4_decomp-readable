@@ -5640,8 +5640,8 @@ template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >
 {
 public:
-    NiTPrimitiveArray(uint16_t initialSize, uint16_t grow) throw()
-        : NiTArray<T, NiTMallocInterface<T> >(initialSize, grow)
+    NiTPrimitiveArray(uint16_t uiMaxSize, uint16_t uiGrowBy) throw()
+        : NiTArray<T, NiTMallocInterface<T> >(uiMaxSize, uiGrowBy)
     {
     }
     virtual ~NiTPrimitiveArray() {}
@@ -6368,9 +6368,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_char_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_char_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -6383,7 +6383,7 @@ void ListNode::BSSimpleList_char_AddTail(void* const& value, ListNode* (*apAlloc
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6391,10 +6391,10 @@ void ListNode::BSSimpleList_char_AddTail(void* const& value, ListNode* (*apAlloc
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_char_AddTail
 
@@ -6422,9 +6422,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_ULARGE_INTEGER_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_ULARGE_INTEGER_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -6437,7 +6437,7 @@ void ListNode::BSSimpleList_ULARGE_INTEGER_AddTail(void* const& value, ListNode*
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6445,10 +6445,10 @@ void ListNode::BSSimpleList_ULARGE_INTEGER_AddTail(void* const& value, ListNode*
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_ULARGE_INTEGER_AddTail
 
@@ -6640,13 +6640,13 @@ struct PairEntry
     uint64_t data;
 };
 
-void BSTScatterTableKernel_ConstructEntry_ENUM_FORM_ID(PairEntry* dest, uint64_t data, uint32_t* srcFirst, uint32_t* srcSecond)
+void BSTScatterTableKernel_ConstructEntry_ENUM_FORM_ID(PairEntry* apEntry, uint64_t apNext, uint32_t* aKey, uint32_t* aValue)
 {
-    if (dest == 0)
+    if (apEntry == 0)
         return;
-    dest->first = *srcFirst;
-    dest->second = *srcSecond;
-    dest->data = data;
+    apEntry->first = *aKey;
+    apEntry->second = *aValue;
+    apEntry->data = apNext;
 }
 
 // @f4 0x140135580  bscore/BSTScatterTable.h:1666
@@ -7032,12 +7032,12 @@ struct PointerMap
     MapEntry** buckets;
     void __thiscall GetNext(MapEntry** position, unsigned int* outKey, void** outValue);
 };
-void PointerMap::GetNext(MapEntry** pos, unsigned int* outKey, void** val)
+void PointerMap::GetNext(MapEntry** pos, unsigned int* key, void** val)
 {
     unsigned int i;
     {
         MapEntry* pkItem = *pos;
-        *outKey = pkItem->key;
+        *key = pkItem->key;
         *val = pkItem->value;
         if (pkItem->next != 0)
         {
@@ -8179,18 +8179,18 @@ struct SparseUInt32Array {
 };
 
 // src: Reasoned from the indexed assignment and the count of nonzero entries.
-void SetSparseUInt32At(SparseUInt32Array* array, uint32_t index, const uint32_t& value) {
-    if (index >= array->size) {
-        array->size = static_cast<uint16_t>(index + 1);
-        if (value)
+void SetSparseUInt32At(SparseUInt32Array* array, uint32_t uiIndex, const uint32_t& element) {
+    if (uiIndex >= array->size) {
+        array->size = static_cast<uint16_t>(uiIndex + 1);
+        if (element)
             ++array->occupied;
-    } else if (value) {
-        if (!array->entries[index])
+    } else if (element) {
+        if (!array->entries[uiIndex])
             ++array->occupied;
-    } else if (array->entries[index]) {
+    } else if (array->entries[uiIndex]) {
         --array->occupied;
     }
-    array->entries[index] = value;
+    array->entries[uiIndex] = element;
 }
 
 // @f4 0x140136df0  gamebryo/corelibs/nimain/nitmapbase.inl:53

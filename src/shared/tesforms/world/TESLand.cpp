@@ -2493,11 +2493,11 @@ struct TESObjectLAND_GetLandHeight_int_Result
 void TESObjectLAND_GetVertex(void* a, void* b, void* c, TESObjectLAND_GetLandHeight_int_Result* result);
 
 // Reasoned: condition-style getter: the value of the computed result.
-bool TESObjectLAND_GetLandHeight_int(void* a, void* b, void* c, float* value)
+bool TESObjectLAND_GetLandHeight_int(void* a, void* iblock, void* vertidx, float* height)
 {
     TESObjectLAND_GetLandHeight_int_Result v0;
-    TESObjectLAND_GetVertex(a, b, c, &v0);
-    *value = v0.value;
+    TESObjectLAND_GetVertex(a, iblock, vertidx, &v0);
+    *height = v0.value;
     return true;
 }
 
@@ -2569,9 +2569,9 @@ struct Arg;
 void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
 
 // Passes the source's two values on; always succeeds.
-bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& source, Arg* arg)
+bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& cdata, Arg* color)
 {
-    TESObjectLAND_GetColorA(target, source.iBlock, source.iVertidx, arg);
+    TESObjectLAND_GetColorA(target, cdata.iBlock, cdata.iVertidx, color);
     return true;
 }
 
@@ -5007,10 +5007,10 @@ struct hkRefPtrArray {
 };
 
 // src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int count)
+void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    hkReferencedObject** pointers = array->data + start;
-    for (unsigned int i = 0; i < count; i++) {
+    hkReferencedObject** pointers = array->data + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; i++) {
         if (pointers[i])
             pointers[i]->removeReference();
         pointers[i] = 0;
@@ -5058,7 +5058,7 @@ struct Top {
     uint16_t unk132;
 };
 
-extern "C" void* TESObjectCELL_GetLandNode(void* self, uint32_t index)
+extern "C" void* TESObjectCELL_GetLandNode(void* self, uint32_t aiQuad)
 {
     Top* p = static_cast<Top*>(TESObjectCELL_Get3D(self));
     if (p != nullptr && static_cast<uint16_t>(2) < p->unk132) {
@@ -5066,7 +5066,7 @@ extern "C" void* TESObjectCELL_GetLandNode(void* self, uint32_t index)
         void* pn = m->unk10;
         if (pn != nullptr) {
             void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(pn) + 0x128);
-            return table[index];
+            return table[aiQuad];
         }
     }
     return nullptr;
@@ -5283,13 +5283,13 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiAlphaProperty_Release(NiAlphaProperty* a_object);
+    void NiPointer_NiAlphaProperty_Release(NiAlphaProperty* apObject);
 };
 
-void Object::NiPointer_NiAlphaProperty_Release(NiAlphaProperty* a_object)
+void Object::NiPointer_NiAlphaProperty_Release(NiAlphaProperty* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 

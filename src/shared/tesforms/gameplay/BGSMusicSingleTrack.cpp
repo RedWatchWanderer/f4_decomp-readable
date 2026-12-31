@@ -783,10 +783,10 @@ void BSSoundHandle_FadeInPlay(void*, uint32_t);
 void BSSoundHandle_FadeOutAndRelease(void*, uint32_t);
 uint16_t BSAudioUtil_ClampFadeTimeSeconds(float);
 
-void DoCrossFade(void* object, void* object2)
+void DoCrossFade(void* arTrack, void* arFinale)
 {
-    BSSoundHandle_FadeOutAndRelease(object, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeOut_uValue_str));
-    BSSoundHandle_FadeInPlay(object2, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeIn_uValue_str));
+    BSSoundHandle_FadeOutAndRelease(arTrack, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeOut_uValue_str));
+    BSSoundHandle_FadeInPlay(arFinale, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeIn_uValue_str));
 }
 
 // @f4 0x1404b9a00  bscore/bstarrayalg.inl:75
@@ -810,17 +810,17 @@ void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, voi
 uint32_t ArrayPartitionRecursive_float_ArrayQuickSortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -943,9 +943,9 @@ UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t aiRe
 // @f4 0x1404b9cf0  shared/audio/BGSAudio.h:90
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
-void* BGSAudio_MusicContext_ctor(char* apThis, const char* apName)
+void* BGSAudio_MusicContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "music\\");
+	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "music\\");
 	return apThis;
 }
 
@@ -1104,9 +1104,9 @@ BGSMusicSingleTrack* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create(
 #define BSIMusicTrack_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* product)
+void BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 

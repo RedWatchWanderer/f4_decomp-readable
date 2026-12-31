@@ -273,11 +273,11 @@ struct Record
 };
 
 // src: reasoned - stores a nonnull object pointer and marks the record as assigned.
-void AssignNonnullObject(Record* record, void* object)
+void AssignNonnullObject(Record* record, void* apTarg)
 {
-    if (object)
+    if (apTarg)
     {
-        record->object = object;
+        record->object = apTarg;
         record->assigned = 1;
     }
 }
@@ -346,9 +346,9 @@ public:
 	virtual void V11(unsigned __int64);
 };
 
-void BGSVisitProceduresInitActorAnimPose_Visit(void*, Arg1* apArg1, unsigned __int64 auiArg2)
+void BGSVisitProceduresInitActorAnimPose_Visit(void*, Arg1* apProcedure, unsigned __int64 arContext)
 {
-	apArg1->V11(auiArg2);
+	apProcedure->V11(arContext);
 }
 
 // @f4 0x140717010  shared/ai/BGSProcessContext.cpp:162

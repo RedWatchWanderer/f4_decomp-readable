@@ -97,12 +97,12 @@ const void* BGSProcedureRangeExecState::AnimationSpeedInformationSingleton_Anima
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 void* AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(void* manager, void* argument);
 
-void* AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(void* argument)
+void* AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(void* arIdentifierC)
 {
     void* manager = BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
     if (manager != NULL)
     {
-        return AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(manager, argument);
+        return AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(manager, arIdentifierC);
     }
     return NULL;
 }
@@ -1093,9 +1093,9 @@ void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedInformation(void*, vo
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData(void*, BSAnimationDBData* product)
+void BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData(void*, BSAnimationDBData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 

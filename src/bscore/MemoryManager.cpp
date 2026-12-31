@@ -1342,16 +1342,16 @@ int IsZeroAlloc(void* apMem)
 
 // @f4 0x141b0f5b0  bscore/bscoremath.inl:170
 // Atomically replaces the value when it equals the expected one; returns the previous value.
-int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap(volatile int64_t* value, int64_t expected, int64_t replacement)
+int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap(volatile int64_t* apAddress, int64_t aCompare, int64_t aValue)
 {
-    return _InterlockedCompareExchange64(value, replacement, expected);
+    return _InterlockedCompareExchange64(apAddress, aValue, aCompare);
 }
 
 // @f4 0x141b0f5c0  bscore/bscoremath.inl:165
 // Atomically replaces the value when it equals the expected one; returns the previous value.
-int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap_BSIntToType(volatile int64_t* value, int64_t expected, int64_t replacement)
+int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap_BSIntToType(volatile int64_t* apAddress, int64_t aCompare, int64_t aValue)
 {
-    return _InterlockedCompareExchange64(value, replacement, expected);
+    return _InterlockedCompareExchange64(apAddress, aValue, aCompare);
 }
 
 // @f4 0x141b0f5d0  bscore/BSTArray.inl:1352
@@ -1539,9 +1539,9 @@ struct Self {
 };
 
 // src: reasoned - stores a dword and returns the object
-Self* MemoryManagement_PMPEvent_ctor(Self* self, int value)
+Self* MemoryManagement_PMPEvent_ctor(Self* self, int aeStage)
 {
-    self->value = value;
+    self->value = aeStage;
     return self;
 }
 

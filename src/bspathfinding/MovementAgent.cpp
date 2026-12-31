@@ -280,10 +280,10 @@ struct BSCRC32 {
 
 // The checksum of the 1 bytes of data, continuing from seed.  src: modding community (Buffout 4 PDB)
 template <>
-uint32_t BSCRC32::CRC<uchar, 1>(uchar& data, uint32_t seed, BSIntToType<1>)
+uint32_t BSCRC32::CRC<uchar, 1>(uchar& aData, uint32_t aInitialValue, BSIntToType<1>)
 {
     uint32_t uiCRC;
-    BSCRC32_GenerateCRC(uiCRC, &data, 1, seed);
+    BSCRC32_GenerateCRC(uiCRC, &aData, 1, aInitialValue);
     return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_char_BSIntToType_1
@@ -869,19 +869,19 @@ struct UcharBSFixedStringEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UcharBSFixedStringEntry* GetNewEntry(UcharBSFixedStringEntry* entries);
+    UcharBSFixedStringEntry* GetNewEntry(UcharBSFixedStringEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixedStringEntry* entries)
+UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixedStringEntry* apTable)
 {
     UcharBSFixedStringEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -893,10 +893,10 @@ UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixed
 void BSCRC32_GenerateCRC(uint32_t* result, void* source, uint32_t first, uint32_t second);
 
 // Runs BSCRC32_GenerateCRC on the source with the arguments 1 and 0 and returns the 32-bit result it writes.
-uint32_t BSTScatterTableDefaultHashPolicy_unsigned_char_Hash(void* object, void* source)
+uint32_t BSTScatterTableDefaultHashPolicy_unsigned_char_Hash(void* object, void* aKey)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, source, 1, 0);
+    BSCRC32_GenerateCRC(&result, aKey, 1, 0);
     return result;
 }
 

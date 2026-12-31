@@ -90,11 +90,11 @@ public:
 };
 
 // src: reasoned; releases the held reference (a smart-pointer reset). Name unknown.
-void BSModelDB_DBTraits_Destroy(Counted** pointer)
+void BSModelDB_DBTraits_Destroy(Counted** arpNode)
 {
-    Counted* object = *pointer;
+    Counted* object = *arpNode;
     if (object) {
-        *pointer = 0;
+        *arpNode = 0;
         if (_InterlockedDecrement(&object->refCount) == 0) {
             object->DeleteThis();
         }
@@ -156,10 +156,10 @@ struct Arg4
 	unsigned int u0;
 };
 
-Arg4* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, void*, Arg4* apArg4)
+Arg4* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, void*, Arg4* aruiFlags)
 {
-	apArg4->u0 = 0;
-	return apArg4;
+	aruiFlags->u0 = 0;
+	return aruiFlags;
 }
 
 // @f4 0x141c8dca0  bsmain/BSModelDB.cpp:283
@@ -2663,11 +2663,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailImpl_NiNode@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_NiNode(self, key, BSResource_REntryCache_deadbeef_NiNode);
+    Key** ppresult = BSResource_REntryCache_Search_NiNode(self, arID, BSResource_REntryCache_deadbeef_NiNode);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_NiNode) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailable_NiNode(*ppresult);
         }
     }
@@ -2770,11 +2770,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiNode@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_NiNode(self, key, BSResource_REntryCache_deadbeef_NiNode);
+    Key** ppresult = BSResource_REntryCache_Search_NiNode(self, arID, BSResource_REntryCache_deadbeef_NiNode);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_NiNode) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailableOrBusy_NiNode(*ppresult);
         }
     }

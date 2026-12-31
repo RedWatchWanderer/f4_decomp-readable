@@ -529,11 +529,11 @@ struct Arg1
 
 unsigned __int64 Actor_ModifyAnimationUpdateData();
 
-void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* apArg1)
+void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* arUpdateData)
 {
 	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
 	unsigned __int64 v0 = modifyAnimationUpdateData;
-	apArg1->u8 = 0;
+	arUpdateData->u8 = 0;
 }
 
 // @f4 0x140ec0530  game/ai/PlayerCharacter.cpp:5833
@@ -2358,9 +2358,9 @@ struct Owner6 {
 };
 
 // PlayerCharacter_lambda_831ba88d_operator_call: notify the optional object, then report success.
-int PlayerCharacter_lambda_831ba88d_operator_call(void* self, Owner6* obj)
+int PlayerCharacter_lambda_831ba88d_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -2379,10 +2379,10 @@ public:
     virtual void Update();
 };
 
-unsigned int PlayerCharacter_lambda_831ba88d_helper_func_cdecl(SlotSixObject* a_object)
+unsigned int PlayerCharacter_lambda_831ba88d_helper_func_cdecl(SlotSixObject* apAlias)
 {
-    if (a_object) {
-        a_object->Update();
+    if (apAlias) {
+        apAlias->Update();
     }
     return 1;
 }
@@ -7719,10 +7719,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESFaction_PlayerCharacter: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESFaction_PlayerCharacter(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESFaction_PlayerCharacter(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -9998,10 +9998,10 @@ uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start)
 // @f4 0x140ecd970  bscore/bstarrayalg.inl:262
 void FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(void* apA, void* apB, void* apC, void* apOut);
 
-void FindFirstGreaterEqualSorted_TESObjectREFR(void* apA, void* apB, void* apC)
+void FindFirstGreaterEqualSorted_TESObjectREFR(void* arArray, void* arValue, void* arFunctor)
 {
 	char bignore[8];
-	FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(apA, apB, apC, bignore);
+	FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(arArray, arValue, arFunctor, bignore);
 }
 
 // @f4 0x140ecd990  bscore/bstarrayalg.inl:210
@@ -11961,9 +11961,9 @@ int AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6(void* process, const void* c
 int AIProcess_ForEachEquippedItem_lambda_dce27d52(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_382ea6cf(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_382ea6cf(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_dce27d52(process, 0x2b, &slot);
 }
 
@@ -12019,9 +12019,9 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 int AIProcess_ForEachEquippedItem_lambda_3ca1d188(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_a463d1e9(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_a463d1e9(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_3ca1d188(process, 0x2b, &slot);
 }
 

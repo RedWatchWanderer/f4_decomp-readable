@@ -123,9 +123,9 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(char* apThis, Ent
 
 // @f4 0x1410835d0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1410835e0  bscore/BSTScatterTable.h:701
@@ -135,14 +135,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

@@ -3103,13 +3103,13 @@ struct bnet_detail_Optional_bool_operator_assign_OptionalByte
 };
 
 // Assignment from a value.
-bnet_detail_Optional_bool_operator_assign_OptionalByte* bnet_detail_Optional_bool_operator_assign_OptionalByte::bnet_detail_Optional_bool_operator_assign(const uint8_t& v)
+bnet_detail_Optional_bool_operator_assign_OptionalByte* bnet_detail_Optional_bool_operator_assign_OptionalByte::bnet_detail_Optional_bool_operator_assign(const uint8_t& data)
 {
     if (engaged)
-        *bnet_detail_Optional_bool_GetRefData_BSModsManager() = v;
+        *bnet_detail_Optional_bool_GetRefData_BSModsManager() = data;
     else
     {
-        new (&value) uint8_t(v);
+        new (&value) uint8_t(data);
         engaged = true;
     }
     return this;
@@ -3302,9 +3302,9 @@ typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseIn
 
 // src: PC_PDB_2019 0x1425cc350
 template <>
-bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& a1)
+bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& arg1)
 {
-    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(a1));
+    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(arg1));
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_BSCreationClubManager
 
@@ -6332,9 +6332,9 @@ UniquePtr<CbT> UniquePtr<BindT>::StaticCast<CbT, BindT>(UniquePtr<BindT>&& ptr, 
 extern const char bnet_impl_Memory_Deleter_UniquePtr_UgcContent[];
 void bnet_UniquePtr_StaticCast_UgcContent_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_UgcContent_BSCreationClubManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_UgcContent_BSCreationClubManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_UgcContent_BSCreationClubManager(self, input, bnet_impl_Memory_Deleter_UniquePtr_UgcContent, key, 0);
+    bnet_UniquePtr_StaticCast_UgcContent_BSCreationClubManager(self, ptr, bnet_impl_Memory_Deleter_UniquePtr_UgcContent, key, 0);
     return self;
 }
 
@@ -6427,9 +6427,9 @@ template UniquePtr<UgcCreationCallback> UniquePtr<UgcCreationCallbackBind>::Stat
 extern const char bnet_impl_Memory_Deleter_UniquePtr_UgcCreationResult[];
 void bnet_UniquePtr_StaticCast_UgcCreationResult_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_UgcCreationResult_BSCreationClubManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_UgcCreationResult_BSCreationClubManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_UgcCreationResult_BSCreationClubManager(self, input, bnet_impl_Memory_Deleter_UniquePtr_UgcCreationResult, key, 0);
+    bnet_UniquePtr_StaticCast_UgcCreationResult_BSCreationClubManager(self, ptr, bnet_impl_Memory_Deleter_UniquePtr_UgcCreationResult, key, 0);
     return self;
 }
 
@@ -10222,24 +10222,24 @@ struct OwnedResource
     Resource* resource;
     ResourceRelease release;
 
-    OwnedResource& bnet_UniquePtr_bnet_VCCS_Catalog_Item_operator_assign(OwnedResource&& replacement);
+    OwnedResource& bnet_UniquePtr_bnet_VCCS_Catalog_Item_operator_assign(OwnedResource&& other);
 };
 
-OwnedResource& OwnedResource::bnet_UniquePtr_bnet_VCCS_Catalog_Item_operator_assign(OwnedResource&& replacement)
+OwnedResource& OwnedResource::bnet_UniquePtr_bnet_VCCS_Catalog_Item_operator_assign(OwnedResource&& other)
 {
-    ResourceRelease incomingRelease = replacement.release;
+    ResourceRelease incomingRelease = other.release;
     ResourceRelease oldRelease = release;
     release = incomingRelease;
-    replacement.release = oldRelease;
+    other.release = oldRelease;
 
-    Resource* incomingResource = replacement.resource;
+    Resource* incomingResource = other.resource;
     Resource* previous = resource;
     resource = incomingResource;
-    ResourceRelease releasePrevious = replacement.release;
-    replacement.resource = previous;
+    ResourceRelease releasePrevious = other.release;
+    other.resource = previous;
     if (releasePrevious)
         releasePrevious(previous);
-    replacement.resource = 0;
+    other.resource = 0;
     return *this;
 }
 

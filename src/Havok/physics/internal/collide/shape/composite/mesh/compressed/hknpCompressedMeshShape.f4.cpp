@@ -6874,16 +6874,16 @@ typedef hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned
 template <>
 template <>
 CmsMeshTree::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryProvider>::BuildGeometryProvider(
-    const hknpCompressedMeshShapeInternals::GeometryProvider& geometry)
-    : m_geometry(&geometry)
+    const hknpCompressedMeshShapeInternals::GeometryProvider& provider)
+    : m_geometry(&provider)
 {
-    const int numTriangles = geometry.m_geometry->getNumTriangles();
+    const int numTriangles = provider.m_geometry->getNumTriangles();
     m_triangleRemap.setSize(numTriangles);
     for (int i = 0; i < m_triangleRemap.getSize(); i++)
     {
         m_triangleRemap[i] = i;
     }
-    m_usedVertices.setSizeAndFill(geometry.m_geometry->getNumVertices(), 1);
+    m_usedVertices.setSizeAndFill(provider.m_geometry->getNumVertices(), 1);
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

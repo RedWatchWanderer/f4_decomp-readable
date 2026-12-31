@@ -33,22 +33,22 @@ struct State
     uint8_t counter;
 };
 
-int BSIdleInputWatcher_ProcessEvent(State* state, Key* key)
+int BSIdleInputWatcher_ProcessEvent(State* state, Key* arEvent)
 {
     void* a = *(void**)InterfaceStrings_QLoadingMenu();
-    if (key->value == a)
+    if (arEvent->value == a)
         goto matched;
 
     void* b = *(void**)InterfaceStrings_QConsole();
-    if (key->value == b)
+    if (arEvent->value == b)
         goto matched;
 
     void* c = *(void**)InterfaceStrings_QMainMenu();
-    if (key->value != c)
+    if (arEvent->value != c)
         return 0;
 
 matched:
-    if (key->flag != 0)
+    if (arEvent->flag != 0)
     {
         ++state->counter;
         return 0;

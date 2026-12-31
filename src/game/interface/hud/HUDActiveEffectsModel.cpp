@@ -231,13 +231,13 @@ float PlayerActiveEffectData_GetFullDuration(Outer** self)
 struct Block20 {
     char bytes[0x20];
 
-    Block20* PlayerActiveEffectIcons_ctor(const Block20* other);
+    Block20* PlayerActiveEffectIcons_ctor(const Block20* arRHS);
 };
 
 // Copies the other record (one instance of a block-copy helper) and returns this.
-Block20* Block20::PlayerActiveEffectIcons_ctor(const Block20* other)
+Block20* Block20::PlayerActiveEffectIcons_ctor(const Block20* arRHS)
 {
-    memcpy_s(this, 0x20, other, 0x20);
+    memcpy_s(this, 0x20, arRHS, 0x20);
     return this;
 }
 
@@ -269,9 +269,9 @@ struct ComparedBlock20 {
 };
 
 // src: reasoned name (operator== on the 0x20-byte value). Whether both values hold the same bytes.
-bool PlayerActiveEffectIcons_operator_eq(const ComparedBlock20* first, const ComparedBlock20* second)
+bool PlayerActiveEffectIcons_operator_eq(const ComparedBlock20* first, const ComparedBlock20* arRHS)
 {
-    return memcmp(first, second, sizeof(ComparedBlock20)) == 0;
+    return memcmp(first, arRHS, sizeof(ComparedBlock20)) == 0;
 }
 
 // @f4 0x140a0a140  game/interface/hud/HUDActiveEffectsModel.cpp:304
@@ -2510,9 +2510,9 @@ struct OptionalCompared20 {
 };
 
 // src: reasoned name. Whether the optional holds a value equal to the given one.
-bool BSTOptional_PlayerActiveEffectIcons_IsEqualValue(const OptionalCompared20* optional, const void* value)
+bool BSTOptional_PlayerActiveEffectIcons_IsEqualValue(const OptionalCompared20* optional, const void* arValue)
 {
-    if (optional->present && memcmp(optional, value, 0x20) == 0) {
+    if (optional->present && memcmp(optional, arValue, 0x20) == 0) {
         return true;
     }
     return false;

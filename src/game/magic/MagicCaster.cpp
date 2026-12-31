@@ -4167,12 +4167,12 @@ struct EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct {
     void* unk08;
 };
 
-extern "C" void EffectSetting_ForEachCastingSound_PrepareSoundFunctor(EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct* self)
+extern "C" void EffectSetting_ForEachCastingSound_PrepareSoundFunctor(EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct* functor)
 {
     int32_t eid = 0;
     do {
-        void* obj = self->unk00;
-        void* arg = self->unk08;
+        void* obj = functor->unk00;
+        void* arg = functor->unk08;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, int32_t, void*);
         Func func = reinterpret_cast<Func>(vtable[0x1C]);

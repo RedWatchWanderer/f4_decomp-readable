@@ -3792,11 +3792,11 @@ struct PositionedB {
 };
 
 // src: reasoned name. The distance between the two positions.
-float CombatPathingGoalPolicyLocation_GetHeuristic(const PositionedA* a, const PositionedB* b)
+float CombatPathingGoalPolicyLocation_GetHeuristic(const PositionedA* a, const PositionedB* arNode)
 {
-    float dx = b->x - a->x;
-    float dy = b->y - a->y;
-    float dz = b->z - a->z;
+    float dx = arNode->x - a->x;
+    float dy = arNode->y - a->y;
+    float dz = arNode->z - a->z;
     return sqrtf(dy * dy + dx * dx + dz * dz);
 }
 

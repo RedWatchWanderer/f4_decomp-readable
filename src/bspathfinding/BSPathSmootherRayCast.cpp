@@ -358,10 +358,10 @@ void PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(PathSmootherR
 void CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(void** object, void* first, void* second, void* third, void* fourth);
 
 // Calls CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor with the address of a local copy of the object pointer, passing the other four arguments through.
-void PathSmootherActorWidthCast_CheckArcAgainstNavMesh(void* object, void* first, void* second, void* third, void* fourth)
+void PathSmootherActorWidthCast_CheckArcAgainstNavMesh(void* object, void* arEntryLocation, void* arSphere, void* arArc, void* arReturnLocation)
 {
     void* target = object;
-    CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(&target, first, second, third, fourth);
+    CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(&target, arEntryLocation, arSphere, arArc, arReturnLocation);
 }
 
 // @f4 0x14252af20  bspathfinding/BSPathSmootherRayCast.cpp:605
@@ -459,9 +459,9 @@ struct Pack {
 void BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(Pack* pack, Scratch* first, Scratch* second, Extra* extra);
 
 // Runs the worker on the pair with one scratch slot.
-void BSPathSmootherRayCast_SimpleStraightLineRayCast(Object* object, Arg* arEndLocation, Extra* arReturnLocation)
+void BSPathSmootherRayCast_SimpleStraightLineRayCast(Object* arStartLocation, Arg* arEndLocation, Extra* arReturnLocation)
 {
-    Pack raycast = { object, arEndLocation };
+    Pack raycast = { arStartLocation, arEndLocation };
     Scratch scratch;
     BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(&raycast, &scratch, &scratch, arReturnLocation);
 }
@@ -473,10 +473,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSPathSmootherRayCast(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1599,19 +1599,19 @@ struct BSNavmeshTriangleUintEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSNavmeshTriangleUintEntry* GetNewEntry(BSNavmeshTriangleUintEntry* entries);
+    BSNavmeshTriangleUintEntry* GetNewEntry(BSNavmeshTriangleUintEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSNavmeshTriangleUintEntry* BSNavmeshTriangleUintEntryKernel::GetNewEntry(BSNavmeshTriangleUintEntry* entries)
+BSNavmeshTriangleUintEntry* BSNavmeshTriangleUintEntryKernel::GetNewEntry(BSNavmeshTriangleUintEntry* apTable)
 {
     BSNavmeshTriangleUintEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

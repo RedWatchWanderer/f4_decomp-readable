@@ -488,14 +488,14 @@ ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t apGodRa
 class ExtraCellGodRays : public BSExtraData
 {
 public:
-    bool CompareImpl(const BSExtraData& other) const;
+    bool CompareImpl(const BSExtraData& arCompare) const;
 private:
     BGSGodRays* godRays;
 };
 
-bool ExtraCellGodRays::CompareImpl(const BSExtraData& other) const
+bool ExtraCellGodRays::CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
+    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
 }
 
 // @f4 0x14007f500  gamebryo/corelibs/nimain/nismartpointer.h:106
@@ -505,11 +505,11 @@ struct RefObject
     long m_refCount;
 };
 
-RefObject** NiPointer_CellHfCollision_ctor_ExtraDataCell(RefObject** slot, RefObject* object)
+RefObject** NiPointer_CellHfCollision_ctor_ExtraDataCell(RefObject** slot, RefObject* apObject)
 {
-    *slot = object;
-    if (object)
-        _InterlockedIncrement(&object->m_refCount);
+    *slot = apObject;
+    if (apObject)
+        _InterlockedIncrement(&apObject->m_refCount);
     return slot;
 }
 

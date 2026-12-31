@@ -877,18 +877,18 @@ static inline float twiceArea(const NavPoint2& a, const NavPoint2& b, const NavP
     return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 }
 
-bool BSNavmeshMath_Find2DIntersection_NiPoint2(const NavPoint2& a, const NavPoint2& b, const NavPoint2& c, const NavPoint2& d,
-                   NavPoint2& result) {
-    float fa1 = twiceArea(d, a, b);
-    float fa2 = twiceArea(c, a, b);
+bool BSNavmeshMath_Find2DIntersection_NiPoint2(const NavPoint2& aSegment1Start, const NavPoint2& aSegment1End, const NavPoint2& aSegment2Start, const NavPoint2& aSegment2End,
+                   NavPoint2& apReturnIntersection) {
+    float fa1 = twiceArea(aSegment2End, aSegment1Start, aSegment1End);
+    float fa2 = twiceArea(aSegment2Start, aSegment1Start, aSegment1End);
     if (fa2 * fa1 < 0.0f || fa2 == 0.0f) {
-        float fa3 = twiceArea(a, c, d);
+        float fa3 = twiceArea(aSegment1Start, aSegment2Start, aSegment2End);
         float fa4 = fa3 + fa2 - fa1;
         if (fabsf(fa4) < 0.1f)
-            fa4 = twiceArea(b, c, d);
+            fa4 = twiceArea(aSegment1End, aSegment2Start, aSegment2End);
         if (fa3 * fa4 <= 0.0f) {
             float fraction = fa3 / (fa3 - fa4);
-            result = a + (b - a) * fraction;
+            apReturnIntersection = aSegment1Start + (aSegment1End - aSegment1Start) * fraction;
             return true;
         }
     }
@@ -1011,12 +1011,12 @@ bool BSNavmeshMath::LineSegmentToLine2DIntersection(const NiPoint3& arSegment1, 
 
 // @f4 0x1424c77c0  bspathfinding/BSNavmeshMath.cpp:1390
 struct Point{float x,y,z;Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& b){x=b.x;y=b.y;z=b.z;return *this;}Point operator-(const Point& b)const{Point p(x-b.x,y-b.y,z-b.z);return p;}Point operator+(const Point& b)const{Point p(x+b.x,y+b.y,z+b.z);return p;}Point operator*(float t)const{Point p(x*t,y*t,z*t);return p;}};
-bool BSNavmeshMath_Find2DIntersectionStable(const Point& a,const Point& b,const Point& start,const Point& end,Point& output){
- float fa1=(a.x-end.x)*(b.y-end.y)-(a.y-end.y)*(b.x-end.x);
- float fa2=(a.x-start.x)*(b.y-start.y)-(a.y-start.y)*(b.x-start.x);
- float fa3=(start.x-a.x)*(end.y-a.y)-(start.y-a.y)*(end.x-a.x);
- float fa4=(start.x-b.x)*(end.y-b.y)-(start.y-b.y)*(end.x-b.x);
- if(fa1*fa2<=0&&fa3*fa4<=0&&fa1!=0&&fa4!=0){float t=fa3/(fa3-fa4);output=(b-a)*t+a;return true;}return false;
+bool BSNavmeshMath_Find2DIntersectionStable(const Point& aSegment1Start,const Point& aSegment1End,const Point& aSegment2Start,const Point& aSegment2End,Point& apReturnIntersection){
+ float fa1=(aSegment1Start.x-aSegment2End.x)*(aSegment1End.y-aSegment2End.y)-(aSegment1Start.y-aSegment2End.y)*(aSegment1End.x-aSegment2End.x);
+ float fa2=(aSegment1Start.x-aSegment2Start.x)*(aSegment1End.y-aSegment2Start.y)-(aSegment1Start.y-aSegment2Start.y)*(aSegment1End.x-aSegment2Start.x);
+ float fa3=(aSegment2Start.x-aSegment1Start.x)*(aSegment2End.y-aSegment1Start.y)-(aSegment2Start.y-aSegment1Start.y)*(aSegment2End.x-aSegment1Start.x);
+ float fa4=(aSegment2Start.x-aSegment1End.x)*(aSegment2End.y-aSegment1End.y)-(aSegment2Start.y-aSegment1End.y)*(aSegment2End.x-aSegment1End.x);
+ if(fa1*fa2<=0&&fa3*fa4<=0&&fa1!=0&&fa4!=0){float t=fa3/(fa3-fa4);apReturnIntersection=(aSegment1End-aSegment1Start)*t+aSegment1Start;return true;}return false;
 }
 
 // @f4 0x1424c7980  bspathfinding/BSNavmeshMath.cpp:1476
@@ -1639,25 +1639,25 @@ bool BSNavmeshMath::CheckArcAgainstCircle(const Sphere& aCircle1, const AngleSin
 // @f4 0x1424c9160  bspathfinding/BSNavmeshMath.cpp:2251
 extern "C" const float TWOPI_BSNavmeshMath;
 
-bool BSNavmeshMath_AngleWithinRange(float value, float first, float second, bool flag)
+bool BSNavmeshMath_AngleWithinRange(float afAngle, float afRangeStart, float afRangeEnd, bool abCCW)
 {
     const float period = TWOPI_BSNavmeshMath;
     if (period >= 0.0f) {
-        if (value > period) {
-            value = fmodf(value, period);
-        } else if (value < 0.0f) {
-            value = fmodf(value, period) + period;
+        if (afAngle > period) {
+            afAngle = fmodf(afAngle, period);
+        } else if (afAngle < 0.0f) {
+            afAngle = fmodf(afAngle, period) + period;
         }
     }
 
-    if (flag) {
-        if (first > second)
-            return value >= first || value <= second;
-        return value >= first && value <= second;
+    if (abCCW) {
+        if (afRangeStart > afRangeEnd)
+            return afAngle >= afRangeStart || afAngle <= afRangeEnd;
+        return afAngle >= afRangeStart && afAngle <= afRangeEnd;
     }
-    if (first < second)
-        return value <= first || value >= second;
-    return value >= second && value <= first;
+    if (afRangeStart < afRangeEnd)
+        return afAngle <= afRangeStart || afAngle >= afRangeEnd;
+    return afAngle >= afRangeEnd && afAngle <= afRangeStart;
 }
 
 // @f4 0x1424c93a0  bspathfinding/BSNavmeshMath.cpp:2382

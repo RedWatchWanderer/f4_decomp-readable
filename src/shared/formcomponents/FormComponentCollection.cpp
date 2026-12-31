@@ -231,10 +231,10 @@ struct ComponentSlotSet
 };
 
 // src: reasoned name; copies 46 optional component slots and relinks each to the destination root.
-void ComponentSlotSet::CopyAndRelink(ComponentSlotSet* sourceSet)
+void ComponentSlotSet::CopyAndRelink(ComponentSlotSet* apFCC)
 {
-    if (sourceSet) {
-        LinkedComponent** source = sourceSet->components;
+    if (apFCC) {
+        LinkedComponent** source = apFCC->components;
         LinkedComponent** destination = components;
         LinkedComponent** root = destination;
         size_t remaining = 46;
@@ -264,15 +264,15 @@ struct RecordGroups {
     RecordGroup* groups[46];
 };
 
-void FormComponentCollection_InitAllComponents(const RecordGroups* collection, RecordVisitor* visitor)
+void FormComponentCollection_InitAllComponents(const RecordGroups* collection, RecordVisitor* apOwner)
 {
-    if (visitor) {
+    if (apOwner) {
         RecordGroup* const* slot = collection->groups;
         size_t remaining = sizeof(collection->groups) / sizeof(*slot);
         do {
             RecordGroup* group = *slot;
             if (group)
-                group->Accept(visitor);
+                group->Accept(apOwner);
             ++slot;
         } while (--remaining);
     }

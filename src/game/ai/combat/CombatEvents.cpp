@@ -126,23 +126,23 @@ struct OwnerAndCounted {
 
 // src: reasoned name (a constructor, written out). Stores the owner and the counted object, taking a reference;
 // returns the pair.
-OwnerAndCounted* CombatPathStartedEvent_ctor(OwnerAndCounted* pair, void* owner, CountedAtZero* const* counted)
+OwnerAndCounted* CombatPathStartedEvent_ctor(OwnerAndCounted* pair, void* apActor, CountedAtZero* const* arspPath)
 {
-    pair->owner = owner;
-    pair->counted = *counted;
-    if (*counted) {
-        _InterlockedIncrement(&(*counted)->refCount);
+    pair->owner = apActor;
+    pair->counted = *arspPath;
+    if (*arspPath) {
+        _InterlockedIncrement(&(*arspPath)->refCount);
     }
     return pair;
 }
 
 // @f4 0x1408bf4c0  game/ai/combat/CombatEvents.cpp:26
-void *CombatMovementRequestEvent_ctor(void *object, void *value) {
-  *reinterpret_cast<void **>(object) = value;
+void *CombatMovementRequestEvent_ctor(void *object, void *apRequest) {
+  *reinterpret_cast<void **>(object) = apRequest;
   void *result = object;
-  if (value) {
+  if (apRequest) {
     _InterlockedIncrement(
-        reinterpret_cast<long *>(static_cast<char *>(value) + 8));
+        reinterpret_cast<long *>(static_cast<char *>(apRequest) + 8));
   }
   return result;
 }

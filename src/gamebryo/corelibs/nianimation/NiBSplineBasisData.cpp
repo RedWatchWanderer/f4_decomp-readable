@@ -426,8 +426,8 @@ const NiRTTI* NiBSplineBasisData::GetRTTI() const
 
 // @f4 0x141c351d0  gamebryo/corelibs/nianimation/nibsplinebasis.inl:142
 // src: REASONED compares the two referenced 32-bit values.
-bool MatchReferencedDwords(const uint32_t* left, const uint32_t* right) {
-    return *left == *right;
+bool MatchReferencedDwords(const uint32_t* left, const uint32_t* pkOther) {
+    return *left == *pkOther;
 }
 
 // @f4 0x141c351e0  gamebryo/corelibs/nianimation/nibsplinebasis.inl:155

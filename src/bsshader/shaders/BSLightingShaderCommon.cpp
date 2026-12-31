@@ -349,37 +349,37 @@ ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 }
 
 // @f4 0x1428bda90  bsshader/shaders/BSLightingShaderCommon.cpp:263
-uint32_t BSLightingShaderMacros_GetVertexShaderID(uint32_t value)
+uint32_t BSLightingShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
-    return value & 0x3f0f;
+    return auiID & 0x3f0f;
 }
 
 // @f4 0x1428bdaa0  bsshader/shaders/BSLightingShaderCommon.cpp:293
-uint32_t BSLightingShaderMacros_GetHullShaderID(uint32_t value)
+uint32_t BSLightingShaderMacros_GetHullShaderID(uint32_t auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428bdab0  bsshader/shaders/BSLightingShaderCommon.cpp:298
-int BSLightingShaderMacros_GetDomainShaderID(int value)
+int BSLightingShaderMacros_GetDomainShaderID(int auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428bdac0  bsshader/shaders/BSLightingShaderCommon.cpp:281
 // Reasoned: sets flag 1, and clears flag 2 unless flag 4 is set.
-uint32_t BSLightingShaderMacros_GetPixelShaderID(uint32_t flags)
+uint32_t BSLightingShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
-    if (!(flags & 4))
-        flags &= ~2u;
-    flags |= 1;
-    return flags;
+    if (!(auiID & 4))
+        auiID &= ~2u;
+    auiID |= 1;
+    return auiID;
 }
 
 // @f4 0x1428bdae0  bsshader/shaders/BSLightingShaderCommon.cpp:304
-uint32_t BSLightingShaderMacros_GetBaseID(uint32_t value)
+uint32_t BSLightingShaderMacros_GetBaseID(uint32_t auiID)
 {
-    return value;
+    return auiID;
 }
 
 // @f4 0x1428bdaf0  bsshader/shaders/BSLightingShaderCommon.cpp:314

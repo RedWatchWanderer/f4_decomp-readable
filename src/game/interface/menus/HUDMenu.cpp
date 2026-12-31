@@ -1062,20 +1062,20 @@ unsigned __int64 HUDMode_QMovementDisabled();
 void SendHUDMessage_PushHudMode(unsigned __int64);
 void SendHUDMessage_PopHudMode(unsigned __int64);
 
-unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* apArg1)
+unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* arEvent)
 {
-	if (apArg1->u8 != 2)
+	if (arEvent->u8 != 2)
 	{
-	if (!(apArg1->u0 & 1))
+	if (!(arEvent->u0 & 1))
 	{
-	if ((apArg1->u4 & 1))
+	if ((arEvent->u4 & 1))
 	{
 	unsigned __int64 movementDisabled = HUDMode_QMovementDisabled();
 	SendHUDMessage_PushHudMode(movementDisabled);
 	return 0;
 	}
 	}
-	if ((apArg1->u0 & 1))
+	if ((arEvent->u0 & 1))
 	{
 	unsigned __int64 movementDisabled2 = HUDMode_QMovementDisabled();
 	SendHUDMessage_PopHudMode(movementDisabled2);
@@ -10873,12 +10873,12 @@ struct ElementStorage
     }
 };
 
-void BSTArray_DestructItems_HUDComponentBase(ElementStorage* storage, uint32_t first, uint32_t count)
+void BSTArray_DestructItems_HUDComponentBase(ElementStorage* storage, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element** cursor = storage->Data() + first;
-    if (count)
+    Element** cursor = storage->Data() + aiStartIndex;
+    if (aiCount)
     {
-        size_t remaining = count;
+        size_t remaining = aiCount;
         do
         {
             delete *cursor;
@@ -12813,9 +12813,9 @@ struct Request;
 
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived(RequestQueue* queue, const Request& request);
 
-uint32_t BSTValueEventSink_DirectionalHitIndicatorResultEvent_ProcessEvent(RequestQueue* queue, const Request& request)
+uint32_t BSTValueEventSink_DirectionalHitIndicatorResultEvent_ProcessEvent(RequestQueue* queue, const Request& arEvt)
 {
-    BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived(queue, request);
+    BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived(queue, arEvt);
     return 0;
 }
 

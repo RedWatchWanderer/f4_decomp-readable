@@ -993,14 +993,14 @@ struct DirtyTracked
     uint8_t unknown16[0x4a];
     SharedState* shared;  // 0x60
 
-    void NiGeometryData_MarkAsChanged(uint16_t flags);
+    void NiGeometryData_MarkAsChanged(uint16_t usFlags);
 };
 
 // Marks the given flags (low twelve bits) dirty unless the shared state is locked.
-void DirtyTracked::NiGeometryData_MarkAsChanged(uint16_t flags)
+void DirtyTracked::NiGeometryData_MarkAsChanged(uint16_t usFlags)
 {
     if (!shared || !shared->locked)
-        dirtyFlags |= flags & 0xFFF;
+        dirtyFlags |= usFlags & 0xFFF;
 }
 
 // @f4 0x141baf550  gamebryo/corelibs/nimain/NiGeometryData.cpp:336
@@ -1505,18 +1505,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1628,9 +1628,9 @@ void* ScalarDeletingDestructor(NiGeometryData* object, unsigned int flags)
 // @f4 0x141bb0520  gamebryo/corelibs/nimain/NiGeometryData.h:441
 void NiGeometryData_AllocateColors_bool(void*, int, int, unsigned char);
 
-void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int apArg3)
+void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int auiCount)
 {
-    NiGeometryData_AllocateColors_bool(apArg2, apArg3, 4, 1);
+    NiGeometryData_AllocateColors_bool(apArg2, auiCount, 4, 1);
     return apArg2;
 }
 
@@ -1699,9 +1699,9 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alig
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void* NiGeometryData_AllocateVertices(void* self, void** out, uint32_t count)
+extern "C" void* NiGeometryData_AllocateVertices(void* self, void** out, uint32_t auiCount)
 {
-    uint32_t size = count * 3 * 4;
+    uint32_t size = auiCount * 3 * 4;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -2117,15 +2117,15 @@ void NiGeometryData::SetNormalBinormalTangentMethod(unsigned short eNBTMethod)
 // Reasoned: sets bit 0 of the 16-bit flags at 0x16 from the argument's bit 0.
 struct NiGeometryData_SetNumTextureSets_Object
 {
-    void NiGeometryData_SetNumTextureSets(uint16_t value);
+    void NiGeometryData_SetNumTextureSets(uint16_t usNumTextureSets);
 
     uint8_t  unk00[0x16];
     uint16_t flags; // 0x16
 };
 
-void NiGeometryData_SetNumTextureSets_Object::NiGeometryData_SetNumTextureSets(uint16_t value)
+void NiGeometryData_SetNumTextureSets_Object::NiGeometryData_SetNumTextureSets(uint16_t usNumTextureSets)
 {
-    flags = (flags & 0xFFFE) | (value & 1);
+    flags = (flags & 0xFFFE) | (usNumTextureSets & 1);
 }
 
 // @f4 0x142aef0b0  gamebryo/corelibs/nimain/NiGeometryData.cpp:31

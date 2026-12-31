@@ -876,7 +876,7 @@ struct BSFile {
     uint64_t m_uiBufferAllocSize;
 };
 
-extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t uiMaxBytes, uint16_t cMark)
+extern "C" uint64_t BSFile_GetLine(BSFile* self, char* pBuffer, uint64_t uiMaxBytes, uint16_t cMark)
 {
     uint64_t uiBytesRead = 0;
     uint64_t i = 0;
@@ -893,12 +893,12 @@ extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t uiMaxBytes,
             if (static_cast<int32_t>(ch) == static_cast<int32_t>(cMark)) {
                 break;
             }
-            buf[idx - 1] = ch;
+            pBuffer[idx - 1] = ch;
             ++idx;
             ++i;
         } while (idx < uiMaxBytes);
     }
-    buf[i] = 0;
+    pBuffer[i] = 0;
     return uiBytesRead;
 }
 }   // namespace ns_BSFile_GetLine
@@ -1728,9 +1728,9 @@ Object* BSBTreeFile_PageCache_16_ctor(Object* apThis, unsigned __int64 appTable,
 // @f4 0x141b561d0  bscore/bsstring.h:540
 void BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 
-void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg1, void* apArg2)
+void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg1, void* apString)
 {
-    BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(apArg1, apArg2, 0);
+    BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(apArg1, apString, 0);
     return apArg1;
 }
 

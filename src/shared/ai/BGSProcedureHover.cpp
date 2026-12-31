@@ -1662,9 +1662,9 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureHover_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureHover_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

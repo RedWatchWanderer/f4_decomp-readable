@@ -289,10 +289,10 @@ float BSPathingAvoidNodeArray_GetCostForPoint(void* source, const void* point);
 
 // Scales *factor by the source's value at the point (+0xC of the record, BSPathingAvoidNodeArray_GetCostForPoint) plus real_3f800000, when the
 // holder has a source; always answers true.
-bool NavmeshSearchAvoidNodeFilter_CanCrossEdge(void** holder, const char* record, float* factor)
+bool NavmeshSearchAvoidNodeFilter_CanCrossEdge(void** holder, const char* arTraversalData, float* arfInOutCost)
 {
     if (*holder) {
-        *factor = (BSPathingAvoidNodeArray_GetCostForPoint(*holder, record + 0xC) + real_3f800000) * *factor;
+        *arfInOutCost = (BSPathingAvoidNodeArray_GetCostForPoint(*holder, arTraversalData + 0xC) + real_3f800000) * *arfInOutCost;
     }
     return true;
 }

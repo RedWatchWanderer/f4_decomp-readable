@@ -167,13 +167,13 @@ void NiExtraData_SaveBinary(NiVectorExtraDataStreamView* object, PairStream& str
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiVectorExtraData) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them.
-void SaveBinary(NiVectorExtraDataStreamView* object, PairStream& stream)
+void SaveBinary(NiVectorExtraDataStreamView* object, PairStream& kStream)
 {
-    NiExtraData_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value18);
-    PairSaveBinary(stream, object->value1C);
-    PairSaveBinary(stream, object->value20);
-    PairSaveBinary(stream, object->value24);
+    NiExtraData_SaveBinary(object, kStream);
+    PairSaveBinary(kStream, object->value18);
+    PairSaveBinary(kStream, object->value1C);
+    PairSaveBinary(kStream, object->value20);
+    PairSaveBinary(kStream, object->value24);
 }
 
 // @f4 0x141bd8150  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:28

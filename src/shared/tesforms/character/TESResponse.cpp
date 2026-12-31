@@ -154,10 +154,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESResponse_lambda_a86b6985_operator_call(void* self, Closable21e* target)
+int TESResponse_lambda_a86b6985_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -175,10 +175,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESResponse_lambda_a86b6985_helper_func_cdecl(Closable221* self)
+int TESResponse_lambda_a86b6985_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2834,10 +2834,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESResponse: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESResponse(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESResponse(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -4653,13 +4653,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESResponse_bool(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TESResponse_bool(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x1406166c0  bscore/BSTScatterTable.h:1666
@@ -5193,7 +5193,7 @@ struct SlotEntry { uint64_t unk00; uint64_t unk08; void* owner; };
 struct SlotPool { uint32_t unk00; uint32_t capacity; uint32_t count; uint32_t cursor; };
 // Walks the slot ring backwards from the cursor until an unowned entry is found.
 // src: reasoned name from the pool's cursor/count layout and the null-owner probe.
-SlotEntry* AcquireFreeSlot(SlotPool* pool, SlotEntry* slots)
+SlotEntry* AcquireFreeSlot(SlotPool* pool, SlotEntry* apTable)
 {
     SlotEntry* presult = nullptr;
     uint32_t count = pool->count;
@@ -5204,7 +5204,7 @@ SlotEntry* AcquireFreeSlot(SlotPool* pool, SlotEntry* slots)
             uint32_t slot = (uint32_t)(index - 1) & mask;
             index = slot;
             pool->cursor = (uint32_t)index;
-            SlotEntry* pentry = &slots[slot];
+            SlotEntry* pentry = &apTable[slot];
             if (pentry->owner == nullptr) { presult = pentry; }
         } while (presult == nullptr);
         pool->count = count - 1;

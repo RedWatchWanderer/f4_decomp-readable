@@ -139,9 +139,9 @@ void TableId_Lookup(TableId* self)
 }   // namespace ns_InventoryInterface_Handle_dtor
 
 // @f4 0x1401a3730  shared/misc/BGSInventoryInterface.cpp:226
-bool BGSInventoryInterface_IsValidHandle(const int* value)
+bool BGSInventoryInterface_IsValidHandle(const int* arHandleID)
 {
-    return *value != -1;
+    return *arHandleID != -1;
 }
 
 // @f4 0x1401a3740  shared/misc/BGSInventoryInterface.cpp:232
@@ -683,10 +683,10 @@ void BGSInventoryItem_FindAndWriteStackData(InventoryItem* item, const CheckStac
                    bool splitStack, const ReferenceHandle& owner);
 void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(InventoryListeners* listeners, InventoryItem* const& item);
 
-void BGSInventoryInterface_RemoveItemExtra(InventoryList* inventory, const FormID& arHandleID, uint32_t extraType, uint32_t auiStackID)
+void BGSInventoryInterface_RemoveItemExtra(InventoryList* inventory, const FormID& arHandleID, uint32_t aeExtraType, uint32_t auiStackID)
 {
     const CheckStackID comparitor = {BGSInventoryItem_CheckStackIDFunctor_vftable, auiStackID};
-    RemoveExtra writeControl = {{RemoveExtraFunctor_vftable, true, false}, extraType};
+    RemoveExtra writeControl = {{RemoveExtraFunctor_vftable, true, false}, aeExtraType};
     InventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
     if (pitem)
     {
@@ -695,7 +695,7 @@ void BGSInventoryInterface_RemoveItemExtra(InventoryList* inventory, const FormI
     }
 
     const uint32_t uniqueIDExtra = 0x49;
-    if (extraType == uniqueIDExtra)
+    if (aeExtraType == uniqueIDExtra)
     {
         const size_t listenersOffset = 0x60;
         unsigned char* storage = reinterpret_cast<unsigned char*>(inventory);
@@ -739,10 +739,10 @@ InventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* invento
 void BGSInventoryItem_FindAndWriteStackData(InventoryItem* item, const CheckStackID& check, ModifyStackCount& modify,
                    bool splitStack, const ReferenceHandle& owner);
 
-void BGSInventoryInterface_ModItemCount(InventoryList* inventory, const FormID& arHandleID, int32_t countDelta, uint32_t auiStackID)
+void BGSInventoryInterface_ModItemCount(InventoryList* inventory, const FormID& arHandleID, int32_t aiDelta, uint32_t auiStackID)
 {
     const CheckStackID comparitor = {BGSInventoryItem_CheckStackIDFunctor_vftable, auiStackID};
-    ModifyStackCount writeControl = {{BGSInventoryItem_ModCountFunctor_vftable, false, false}, countDelta};
+    ModifyStackCount writeControl = {{BGSInventoryItem_ModCountFunctor_vftable, false, false}, aiDelta};
     InventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
     if (pitem)
     {

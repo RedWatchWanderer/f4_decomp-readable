@@ -799,7 +799,7 @@ bool IMenu_IsMenuDisplayEnabled_Object::IMenu_IsMenuDisplayEnabled() const
 // A menu: flags at 0x58, depth at 0x64.  src: modding community (F4SE IMenu)
 class GameMenuBase {
 public:
-    bool CanAdvanceMovie(bool paused);
+    bool CanAdvanceMovie(bool abPauseMenuShowing);
 
     char unk00[0x58];
     uint32_t flags;
@@ -809,9 +809,9 @@ public:
 };
 
 // Whether the menu's movie runs: always when not paused, else for deep menus or menus flagged to run while paused.  src: modding community (F4SE 0.6.23)
-bool GameMenuBase::CanAdvanceMovie(bool paused)
+bool GameMenuBase::CanAdvanceMovie(bool abPauseMenuShowing)
 {
-    return !paused || depth >= 11 || (flags & 0x100000) > 0;
+    return !abPauseMenuShowing || depth >= 11 || (flags & 0x100000) > 0;
 }
 
 // @f4 0x14210f6c0  bsmenu/IMenu.cpp:106
@@ -830,18 +830,18 @@ public:
     virtual void Unk008();
     virtual void Unk009();    virtual void OnFlagChanged(bool value); // 0x50
 
-    void IMenu_SetMenuCanBeVisible(bool value);
+    void IMenu_SetMenuCanBeVisible(bool abMenuCanBeVisible);
 
     uint8_t unk08[0x59];
     bool    flag; // 0x61
 };
 
-void IMenu_SetMenuCanBeVisible_Object::IMenu_SetMenuCanBeVisible(bool value)
+void IMenu_SetMenuCanBeVisible_Object::IMenu_SetMenuCanBeVisible(bool abMenuCanBeVisible)
 {
-    if (flag != value)
+    if (flag != abMenuCanBeVisible)
     {
-        flag = value;
-        OnFlagChanged(value);
+        flag = abMenuCanBeVisible;
+        OnFlagChanged(abMenuCanBeVisible);
     }
 }
 

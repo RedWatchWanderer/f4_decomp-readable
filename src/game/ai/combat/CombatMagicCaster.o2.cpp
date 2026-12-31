@@ -789,9 +789,9 @@ int32_t CombatMagicCaster_lambda_2bae8ffb_operator_call(void** owner)
 
 extern void EffectItem_GetMagnitude(void* value);
 
-void GetEffectMagnitudeStandard(void*, void* value)
+void GetEffectMagnitudeStandard(void*, void* apEffect)
 {
-    EffectItem_GetMagnitude(value);
+    EffectItem_GetMagnitude(apEffect);
 }
 
 // @f4 0x141059d60  game/ai/combat/CombatMagicCaster.cpp:221
@@ -801,9 +801,9 @@ struct Record_141059d60
     float value;
 };
 
-float GetEffectMagnitudeCost(void*, const Record_141059d60* self)
+float GetEffectMagnitudeCost(void*, const Record_141059d60* apEffect)
 {
-    return self->value;
+    return apEffect->value;
 }
 
 // @f4 0x141059d70  game/ai/combat/CombatMagicCaster.cpp:232
@@ -3211,15 +3211,15 @@ struct RefCounted
 
 RefCounted* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void* apThis);
 
-void CombatObjectT_Load_CombatInventoryItemMagic(void* apThis, RefCounted** apOut)
+void CombatObjectT_Load_CombatInventoryItemMagic(void* apLoadGameBuffer, RefCounted** arspCombatObject)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apThis);
-	RefCounted* pOld = *apOut;
+	RefCounted* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
+	RefCounted* pOld = *arspCombatObject;
 	if (pOld != pNew)
 	{
 		if (pNew)
 			_InterlockedIncrement(&pNew->iRefCount);
-		*apOut = pNew;
+		*arspCombatObject = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
 			pOld->DeleteThis();
 	}

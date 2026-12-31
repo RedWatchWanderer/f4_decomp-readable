@@ -84,21 +84,21 @@ void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
 void NiExtraData_LoadBinary(NiBinaryExtraData*, NiStream*);  // NiExtraData::LoadBinary (src: f4decomp symbol map)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void NiBinaryExtraData::LoadBinary(NiStream& stream)
+void NiBinaryExtraData::LoadBinary(NiStream& kStream)
 {
     NiBinaryStream* entry;
     int64_t value;
     void* object;
 
-    NiExtraData_LoadBinary(this, &stream);
-    entry = stream.m_pkIstr;
+    NiExtraData_LoadBinary(this, &kStream);
+    entry = kStream.m_pkIstr;
     value = entry->DoRead(&this->m_uiSize, 4);
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     if (this->m_uiSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiSize);
         this->m_pcBinaryData = object;
-        entry = stream.m_pkIstr;
+        entry = kStream.m_pkIstr;
         value = entry->DoRead(object, this->m_uiSize);
         entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     }
@@ -172,12 +172,12 @@ void NiExtraData_SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream)
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiBinaryExtraData) and RTTI. Saves the base
 // part, the size, and then the bytes themselves when there are any.
-void SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream)
+void SaveBinary(BinaryExtraDataStreamView* data, PairStream& kStream)
 {
-    NiExtraData_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->size);
+    NiExtraData_SaveBinary(data, kStream);
+    PairSaveBinary(kStream, data->size);
     if (data->size) {
-        PairBinaryStream* output = stream.output;
+        PairBinaryStream* output = kStream.output;
         output->bytesDone += output->Write(data->binaryData, data->size);
     }
 }
@@ -193,16 +193,16 @@ struct NiBinaryExtraData_IsEqual_Struct {
     uint32_t size;
 };
 
-extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self, NiBinaryExtraData_IsEqual_Struct* other)
+extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self, NiBinaryExtraData_IsEqual_Struct* pObject)
 {
-    if (other == nullptr) {
+    if (pObject == nullptr) {
         return false;
     }
     uint32_t size = self->size;
-    if (size != other->size) {
+    if (size != pObject->size) {
         return false;
     }
-    return memcmp_2(self->data, other->data, size) == 0;
+    return memcmp_2(self->data, pObject->data, size) == 0;
 }
 
 // @f4 0x141bd0150  gamebryo/corelibs/nimain/NiBinaryExtraData.inl:18

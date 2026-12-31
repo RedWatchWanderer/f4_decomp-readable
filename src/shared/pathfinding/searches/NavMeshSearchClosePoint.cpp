@@ -2891,7 +2891,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 64); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 64); }
 
 // @f4 0x140784230  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint_2 {
@@ -3362,9 +3362,9 @@ struct EntryHolder;
 // does not apply to what is being asked about".
 int BSNavmesh_GetEdgeType(EntryLookup* entry);
 
-bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* holder)
+bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* arTraversalData)
 {
-    int edgeType = BSNavmesh_GetEdgeType((EntryLookup*)((char*)holder + 0x18));
+    int edgeType = BSNavmesh_GetEdgeType((EntryLookup*)((char*)arTraversalData + 0x18));
 
     return edgeType == -1 || edgeType == 0 || edgeType == 2;
 }
@@ -3730,11 +3730,11 @@ void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(P
 void BSTObjectArenaHeapAlloc_Deallocate(Pool* pool, Node* node);
 
 // Resets the pool; with release set, also frees every node in its chain.
-void BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Pool* pool, bool release)
+void BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Pool* pool, bool abFreeMemory)
 {
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pool, pool->list08, &scratch, release);
-    if (release)
+    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pool, pool->list08, &scratch, abFreeMemory);
+    if (abFreeMemory)
     {
         Node* node = pool->head;
         while (node)
@@ -3831,10 +3831,10 @@ void BSTSmallArrayHeapAllocator_64_Deallocate(void)
 // @f4 0x140784c70  bscore/bstbtree.h:1122
 void BSTObjectArenaHeapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaHeapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 4)) -= 0x54;
@@ -3842,9 +3842,9 @@ void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x10));
-        *((int32_t*)((uintptr_t)apArg2 + 0x7e8)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x540)) = value;
-        *((void**)((uintptr_t)obj + 0x10)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x7e8)) = 0;
+        *((void**)((uintptr_t)apNode + 0x540)) = value;
+        *((void**)((uintptr_t)obj + 0x10)) = apNode;
     }
 }
 

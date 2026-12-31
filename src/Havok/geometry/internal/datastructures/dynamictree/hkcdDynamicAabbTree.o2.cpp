@@ -121,20 +121,20 @@ __forceinline unsigned Tree<Storage>::insert(const hkAabb &aabb, T data) {
 class hkcdDynamicAabbTree : public hkReferencedObject {
 public:
     typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> Tree;
-    hkUint32 insert(const hkAabb& aabb, hkUint32 id);
+    hkUint32 insert(const hkAabb& aabb, hkUint32 key);
 
     hkBool m_shouldDeleteTree;
     Tree* m_treePtr;
 };
 
 // src: PC_PDB_2019 0x141f35170
-hkUint32 hkcdDynamicAabbTree::insert(const hkAabb& aabb, hkUint32 id)
+hkUint32 hkcdDynamicAabbTree::insert(const hkAabb& aabb, hkUint32 key)
 {
     Tree* tree = m_treePtr;
     unsigned leaf = tree->allocateNode();
     hkcdDynamicTree::CodecRawUint* added = tree->getNode(leaf);
     added->m_children[0] = 0;
-    added->m_children[1] = id;
+    added->m_children[1] = key;
     added->m_aabb = aabb;
     tree->internalInsert(leaf, tree->m_root);
     ++tree->m_numLeaves;

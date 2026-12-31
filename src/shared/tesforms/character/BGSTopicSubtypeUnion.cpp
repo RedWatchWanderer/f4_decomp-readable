@@ -144,14 +144,14 @@ struct KindAndValue
 	int m_kind;   // 00
 	int m_value;  // 04
 
-	void BGSTopicSubtypeUnion_SetTopicSubtype(int a_value);
+	void BGSTopicSubtypeUnion_SetTopicSubtype(int aeSubtype);
 };
 
 // Sets the kind to 1 and stores the value.
-void KindAndValue::BGSTopicSubtypeUnion_SetTopicSubtype(int a_value)
+void KindAndValue::BGSTopicSubtypeUnion_SetTopicSubtype(int aeSubtype)
 {
 	m_kind = 1;
-	m_value = a_value;
+	m_value = aeSubtype;
 }
 
 // @f4 0x1405a0f80  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:170
@@ -348,17 +348,17 @@ struct Referenced;
 
 Referenced* TESForm_GetFormByNumericID(uint32_t id);
 
-bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* b) const
+bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* apOther) const
 {
     uint32_t kind = eMode;
-    bool bdifferent = kind != b->eMode;
+    bool bdifferent = kind != apOther->eMode;
     if (!bdifferent) {
         if (kind == 0) {
             Referenced* first = TESForm_GetFormByNumericID(eGeneralTopicSubtype);
-            Referenced* second = b->eMode == 0 ? TESForm_GetFormByNumericID(b->eGeneralTopicSubtype) : 0;
+            Referenced* second = apOther->eMode == 0 ? TESForm_GetFormByNumericID(apOther->eGeneralTopicSubtype) : 0;
             bdifferent = first != second;
         } else {
-            bdifferent = eGeneralTopicSubtype != b->eGeneralTopicSubtype;
+            bdifferent = eGeneralTopicSubtype != apOther->eGeneralTopicSubtype;
         }
     }
     return bdifferent;

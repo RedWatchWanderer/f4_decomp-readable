@@ -53,9 +53,9 @@ uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStac
 
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*, void*, void*);
 
-void GameScript_mem_ImageSpaceModifier_Remove(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_ImageSpaceModifier_Remove(void* apVM, void* auiStackID, void* apSelf)
 {
-    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apArg3, apArg2, apArg3);
+    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x1413f13a0  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:73

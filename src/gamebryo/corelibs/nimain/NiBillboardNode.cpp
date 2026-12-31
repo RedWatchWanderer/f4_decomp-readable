@@ -462,13 +462,13 @@ struct NiCullingProcess
 void NiBillboardNode_RotateToCamera(unsigned __int64, unsigned __int64);
 void NiNode_OnVisible(unsigned __int64, NiCullingProcess*);
 
-void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess& apArg1)
+void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess& kCuller)
 {
-	if (apArg1.m_bCameraRelatedUpdates)
+	if (kCuller.m_bCameraRelatedUpdates)
 	{
-	NiBillboardNode_RotateToCamera(auiArg0, apArg1.m_pkCamera);
+	NiBillboardNode_RotateToCamera(auiArg0, kCuller.m_pkCamera);
 	}
-	NiNode_OnVisible(auiArg0, &apArg1);
+	NiNode_OnVisible(auiArg0, &kCuller);
 }
 
 // @f4 0x141bb8e70  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -483,9 +483,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* is, void* apValue, unsigned int auiNumEls)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	is->iPos += is->Op(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 
 // @f4 0x141bb8e90  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
@@ -533,10 +533,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<NiTFlags<uint16_t, NiBillboardNode>>(NiBinaryStream& stream, NiTFlags<uint16_t, NiBillboardNode>* values, uint32_t count)
+void NiBinaryStreamSave<NiTFlags<uint16_t, NiBillboardNode>>(NiBinaryStream& os, NiTFlags<uint16_t, NiBillboardNode>* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(NiTFlags<uint16_t, NiBillboardNode>);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 // @f4 0x141bb8eb0  gamebryo/corelibs/nimain/NiStream.inl:22

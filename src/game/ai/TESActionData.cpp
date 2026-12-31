@@ -407,14 +407,14 @@ class BGSActionData : public ActionInput, public ActionOutput {
 
 class TESActionData : public BGSActionData {
 protected:
-    void CopyTo(BGSActionData& result) const;
+    void CopyTo(BGSActionData& arDest) const;
 };
 
 // src: PC_PDB_2019 0x140f1eb10
-void TESActionData::CopyTo(BGSActionData& result) const
+void TESActionData::CopyTo(BGSActionData& arDest) const
 {
-    ActionInput::CopyTo(result);
-    ActionOutput::CopyTo(result);
+    ActionInput::CopyTo(arDest);
+    ActionOutput::CopyTo(arDest);
 }
 }   // namespace ns_TESActionData_CopyTo
 

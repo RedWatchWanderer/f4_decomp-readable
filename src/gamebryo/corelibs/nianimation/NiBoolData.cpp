@@ -447,8 +447,8 @@ NiBoolData::NiBoolData() throw()
 
 // @f4 0x141c33b70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -533,9 +533,9 @@ const NiRTTI* NiBoolData::GetRTTI() const
 // @f4 0x141c33d30  gamebryo/corelibs/nianimation/NiBoolKey.inl:139
 extern void* NiAnimationKey_ms_saves_30[];
 
-void* NiBoolKey_GetSaveFunction(int32_t index)
+void* NiBoolKey_GetSaveFunction(int32_t eType)
 {
-    return NiAnimationKey_ms_saves_30[index];
+    return NiAnimationKey_ms_saves_30[eType];
 }
 
 // @f4 0x141c33d40  gamebryo/corelibs/nimain/nismartpointer.h:82

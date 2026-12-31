@@ -429,10 +429,10 @@ extern "C" bool operator_eq_char_BSFixedString(void* self, void* arg);
 extern "C" void* InspectImageSpace_DO_pForm;
 extern "C" void* InspectImageSpacePowerArmor_DO_pForm;
 
-extern "C" void* TESImageSpaceModifier_GetInspectIMod(void* self)
+extern "C" void* TESImageSpaceModifier_GetInspectIMod(void* apMenuName)
 {
-    void* r = InterfaceStrings_QPowerArmorModMenu(self);
-    bool b = operator_eq_char_BSFixedString(self, r);
+    void* r = InterfaceStrings_QPowerArmorModMenu(apMenuName);
+    bool b = operator_eq_char_BSFixedString(apMenuName, r);
     void* result = InspectImageSpace_DO_pForm;
     if (b) {
         result = InspectImageSpacePowerArmor_DO_pForm;
@@ -1053,13 +1053,13 @@ public:
 struct Object_14039c2e0 {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* a_object);
+    void NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* apObject);
 };
 
-void Object_14039c2e0::NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* a_object)
+void Object_14039c2e0::NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 
@@ -1078,13 +1078,13 @@ public:
 struct Object_14039c300 {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiFloatInterpolator_Release(Inner_14039c300* a_object);
+    void NiPointer_NiFloatInterpolator_Release(Inner_14039c300* apObject);
 };
 
-void Object_14039c300::NiPointer_NiFloatInterpolator_Release(Inner_14039c300* a_object)
+void Object_14039c300::NiPointer_NiFloatInterpolator_Release(Inner_14039c300* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 

@@ -1786,9 +1786,9 @@ void ResetActorInPowerArmor(Actor &arWearer, bool abRemoveItems) {
 // @f4 0x1409cf550  game/ai/PowerArmor.cpp:2909
 void PowerArmor_SyncFurnitureVisualsToInventory(void*, int, int, int);
 
-void PowerArmor_HandleFurniture3DLoad(void* apArg1)
+void PowerArmor_HandleFurniture3DLoad(void* arFurniture)
 {
-    PowerArmor_SyncFurnitureVisualsToInventory(apArg1, 0, 0, 0);
+    PowerArmor_SyncFurnitureVisualsToInventory(arFurniture, 0, 0, 0);
 }
 
 // @f4 0x1409cfa00  game/ai/PowerArmor.cpp:610
@@ -2071,10 +2071,10 @@ struct CountAdder {
 
 // src: reasoned name (one instance of a visitor template). For the wanted object, adds the count to the total and
 // marks it found; asks for the next object until found.
-bool PowerArmor_lambda_f1e13723_operator_call(CountAdder* adder, void* object, uint32_t count)
+bool PowerArmor_lambda_f1e13723_operator_call(CountAdder* adder, void* apwArmorResistTypeForm, uint32_t auiArmorResistValue)
 {
-    if (*adder->wanted == object) {
-        *adder->total += static_cast<float>(count);
+    if (*adder->wanted == apwArmorResistTypeForm) {
+        *adder->total += static_cast<float>(auiArmorResistValue);
         *adder->found = true;
     }
     return *adder->found == false;
@@ -2280,9 +2280,9 @@ void* PowerArmor_lambda_0b2ee2bb_ctor(void** self, void* value) { *self = value;
 
 // @f4 0x1409d1450  game/ai/PowerArmor.cpp:451
 // src: reasoned name. Stores the value through the held pointer and returns 0.
-uint32_t PowerArmor_lambda_0b2ee2bb_operator_call(void*** holder, void* value)
+uint32_t PowerArmor_lambda_0b2ee2bb_operator_call(void*** holder, void* apObj)
 {
-    **holder = value;
+    **holder = apObj;
     return 0;
 }
 
@@ -10214,11 +10214,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_1574ab7f(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_1574ab7f(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(object, &holderPtr);
 }
@@ -10274,11 +10274,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(object, &holderPtr);
 }
@@ -12829,9 +12829,9 @@ class PassedValue;
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(ValueOwner* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_098d265c(ValueOwner* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_098d265c(ValueOwner* owner, PassedValue* arFunctor)
 {
-    PassedValue* copy = value;
+    PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(owner, &copy);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_098d265c
@@ -12871,9 +12871,9 @@ class PassedValue;
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(ValueOwner* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11(ValueOwner* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11(ValueOwner* owner, PassedValue* arFunctor)
 {
-    PassedValue* copy = value;
+    PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(owner, &copy);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11

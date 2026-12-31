@@ -1966,12 +1966,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap(void*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap(void*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
+    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 32, 0, false);
 }
 
 // @f4 0x1402d8420  bscore/BSTArray.inl:1188
@@ -2332,15 +2332,15 @@ struct Element {
 
 // Returns the first element in [begin, end) whose +0x18 pointer is null, or
 // end when none is.  src: reasoned name
-Element* BSTScatterTableKernel_GetOccupied_BGSMaterialSwap(Element* begin, Element* end)
+Element* BSTScatterTableKernel_GetOccupied_BGSMaterialSwap(Element* apStart, Element* apEnd)
 {
     for (;;) {
-        bool stop = begin >= end || begin->m_field18 != NULL;
+        bool stop = apStart >= apEnd || apStart->m_field18 != NULL;
         if (stop)
             break;
-        ++begin;
+        ++apStart;
     }
-    return begin;
+    return apStart;
 }
 
 // @f4 0x1402d8830  bscore/BSTScatterTable.h:217
@@ -2385,9 +2385,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2(TargetSt
 
 // @f4 0x1402d8870  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialSwap(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialSwap(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1402d8880  bscore/BSTScatterTable.h:701
@@ -2399,12 +2399,12 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSMaterialSwap(char* apThis, Entry20* apEntries)
+void BSTScatterTableKernel_InitializeTable_BGSMaterialSwap(char* apThis, Entry20* apTable)
 {
-	if (!apEntries)
+	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apEntries)
-		apEntries->pD = 0;
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+		apTable->pD = 0;
 }
 
 // @f4 0x1402d88a0  bscore/BSTArray.inl:1478

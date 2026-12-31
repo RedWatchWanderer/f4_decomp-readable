@@ -360,26 +360,26 @@ struct BSOverdriveParams {
     float gain, mix, output, drive;
 };
 
-bool BSAudioEffects_BSOverdriveParams_Serialize(const BSOverdriveParams* effect, BSStorage& stream) {
+bool BSAudioEffects_BSOverdriveParams_Serialize(const BSOverdriveParams* effect, BSStorage& arBuffer) {
     {
         unsigned version = 1;
-        if (stream.put(version)) goto failed;
+        if (arBuffer.put(version)) goto failed;
     }
     {
         float gain = effect->gain;
-        if (stream.put(gain)) goto failed;
+        if (arBuffer.put(gain)) goto failed;
     }
     {
         float mix = effect->mix;
-        if (stream.put(mix)) goto failed;
+        if (arBuffer.put(mix)) goto failed;
     }
     {
         float drive = effect->drive;
-        if (stream.put(drive)) goto failed;
+        if (arBuffer.put(drive)) goto failed;
     }
     {
         float output = effect->output;
-        if (stream.put(output)) goto failed;
+        if (arBuffer.put(output)) goto failed;
     }
     return true;
 failed:
@@ -2669,9 +2669,9 @@ BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilte
 #define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParameters* product)
+void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParameters* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
@@ -2683,9 +2683,9 @@ void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParamete
 #define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters* product)
+void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
@@ -2697,9 +2697,9 @@ void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters
 #define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffectParameters* product)
+void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffectParameters* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
@@ -2725,19 +2725,19 @@ struct UintIBSTCreatorBSIAudioEffectParametersEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorBSIAudioEffectParametersEntry* GetNewEntry(UintIBSTCreatorBSIAudioEffectParametersEntry* entries);
+    UintIBSTCreatorBSIAudioEffectParametersEntry* GetNewEntry(UintIBSTCreatorBSIAudioEffectParametersEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParametersEntryKernel::GetNewEntry(UintIBSTCreatorBSIAudioEffectParametersEntry* entries)
+UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParametersEntryKernel::GetNewEntry(UintIBSTCreatorBSIAudioEffectParametersEntry* apTable)
 {
     UintIBSTCreatorBSIAudioEffectParametersEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

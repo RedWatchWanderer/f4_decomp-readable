@@ -2823,7 +2823,7 @@ struct bhkCharacterController {
     __m128 velocity;
     char unknown190[0x178];
     float fVelocityTime;
-    void SetVelocityModifier(const __m128* input, float time);
+    void SetVelocityModifier(const __m128* arVelocity, float afTime);
 };
 
 extern float real_3f800000;
@@ -2840,14 +2840,14 @@ static inline __m128 SumOfSquares(__m128 v)
 }
 
 // Replaces the stored vector with the scaled, masked input when the input is longer and the time is positive.
-void bhkCharacterController::SetVelocityModifier(const __m128* input, float time)
+void bhkCharacterController::SetVelocityModifier(const __m128* arVelocity, float afTime)
 {
-    if (time > 0.0f) {
-        __m128 scale = _mm_set1_ps(real_3f800000 / time);
-        __m128 nvm = _mm_and_ps(_mm_mul_ps(*input, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
+    if (afTime > 0.0f) {
+        __m128 scale = _mm_set1_ps(real_3f800000 / afTime);
+        __m128 nvm = _mm_and_ps(_mm_mul_ps(*arVelocity, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
         nvm = _mm_mul_ps(nvm, scale);
         if (_mm_ucomigt_ss(SumOfSquares(nvm), SumOfSquares(velocity))) {
-            fVelocityTime = time;
+            fVelocityTime = afTime;
             velocity = nvm;
         }
     }
@@ -3725,12 +3725,12 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* apW
 }   // namespace ns_bhkCharacterController_IsShapeConsideredPenetrating
 
 // @f4 0x141d9dd30  bshavok/bhkCharacterController.cpp:2875
-bool bhkCharacterController_CheckLayerPenetration(int type)
+bool bhkCharacterController_CheckLayerPenetration(int aeLayer)
 {
-    if (type == 4 || type == 5 || type == 6 || type == 7 ||
-        type == 10 || type == 11 || type == 12 ||
-        type == 16 || type == 17 ||
-        type == 22 || type == 23 || type == 24 || type == 29)
+    if (aeLayer == 4 || aeLayer == 5 || aeLayer == 6 || aeLayer == 7 ||
+        aeLayer == 10 || aeLayer == 11 || aeLayer == 12 ||
+        aeLayer == 16 || aeLayer == 17 ||
+        aeLayer == 22 || aeLayer == 23 || aeLayer == 24 || aeLayer == 29)
     {
         return false;
     }
@@ -5193,10 +5193,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 

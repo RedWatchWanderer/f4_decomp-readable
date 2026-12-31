@@ -173,7 +173,7 @@ class NiOBBRoot
 {
 public:
     virtual ~NiOBBRoot();
-    virtual bool TestCollision(NiOBBRoot* other, void* a, void* b, uint32_t c, uint32_t d);
+    virtual bool TestCollision(NiOBBRoot* pTestRoot, void* pThisObj, void* pOtherObj, uint32_t iMaxDepth, uint32_t iTestMaxDepth);
 
     void* unk08;          // 08
     NiOBBNode* root;      // 10
@@ -181,11 +181,11 @@ public:
     uint32_t timeStamp;   // 70
 };
 
-bool NiOBBRoot::TestCollision(NiOBBRoot* other, void* a, void* b, uint32_t c, uint32_t d)
+bool NiOBBRoot::TestCollision(NiOBBRoot* pTestRoot, void* pThisObj, void* pOtherObj, uint32_t iMaxDepth, uint32_t iTestMaxDepth)
 {
-    if (this == other || !other)
+    if (this == pTestRoot || !pTestRoot)
         return false;
-    return root->TestCollision(other->root, a, b, c, d, timeStamp, other->timeStamp);
+    return root->TestCollision(pTestRoot->root, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, timeStamp, pTestRoot->timeStamp);
 }
 
 // @f4 0x141bf3c50  gamebryo/corelibs/nicollision/NiOBBRoot.cpp:76
@@ -247,15 +247,15 @@ public:
 // Reasoned: forwards to the target at 0x10.
 struct NiOBBRoot_FindIntersections_Forwarder
 {
-    void* NiOBBRoot_FindIntersections(void* a, void* b, void* c, void* d);
+    void* NiOBBRoot_FindIntersections(void* origin, void* dir, void* pick, void* bIntersects);
 
     uint8_t                unk00[0x10];
     NiOBBRoot_FindIntersections_Target* target; // 0x10
 };
 
-void* NiOBBRoot_FindIntersections_Forwarder::NiOBBRoot_FindIntersections(void* a, void* b, void* c, void* d)
+void* NiOBBRoot_FindIntersections_Forwarder::NiOBBRoot_FindIntersections(void* origin, void* dir, void* pick, void* bIntersects)
 {
-    return target->Handle(a, b, c, d);
+    return target->Handle(origin, dir, pick, bIntersects);
 }
 
 // @f4 0x141bf3cf0

@@ -788,11 +788,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 
@@ -1358,9 +1358,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentAvoidBox, Moveme
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy(void*, MovementAgent* product)
+void BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 

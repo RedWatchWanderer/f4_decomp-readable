@@ -117,21 +117,21 @@ struct Entry
     uint32_t unknown008;
 };
 
-uint8_t PackageSchedule_Compare(Entry* first, Entry* second)
+uint8_t PackageSchedule_Compare(Entry* first, Entry* apCompare)
 {
-    if (second == nullptr)
+    if (apCompare == nullptr)
         return 1;
-    if (first->unknown001 != second->unknown001)
+    if (first->unknown001 != apCompare->unknown001)
         return 1;
-    if (first->unknown000 != second->unknown000)
+    if (first->unknown000 != apCompare->unknown000)
         return 1;
-    if (first->unknown002 != second->unknown002)
+    if (first->unknown002 != apCompare->unknown002)
         return 1;
-    if (first->unknown003 != second->unknown003)
+    if (first->unknown003 != apCompare->unknown003)
         return 1;
-    if (first->unknown004 != second->unknown004)
+    if (first->unknown004 != apCompare->unknown004)
         return 1;
-    return first->unknown008 != second->unknown008;
+    return first->unknown008 != apCompare->unknown008;
 }
 
 // @f4 0x140728fc0  shared/ai/PackageSchedule.cpp:181
@@ -175,41 +175,41 @@ unsigned int PackageSchedule_QStartMins(UnkObject* self) {
 // @f4 0x140729030  shared/ai/PackageSchedule.h:146
 // Stores a 32-bit value at offset 8 of the object.
 // src: reasoned name from the stored field offset
-void PackageSchedule_SetDuration(int* object, int value)
+void PackageSchedule_SetDuration(int* object, int aiDur)
 {
-    object[2] = value;
+    object[2] = aiDur;
 }
 
 // @f4 0x140729040  shared/ai/PackageSchedule.h:123
 // Stores a byte at offset 2 of the object.
 // src: reasoned name from the stored field offset
-void PackageSchedule_SetStartDate(unsigned char* object, unsigned char value)
+void PackageSchedule_SetStartDate(unsigned char* object, unsigned char acDate)
 {
-    object[2] = value;
+    object[2] = acDate;
 }
 
 // @f4 0x140729050  shared/ai/PackageSchedule.h:116
 // Stores a byte at offset 1 of the object.
 // src: reasoned name from the stored field offset
-void PackageSchedule_SetStartDayOfWeek(unsigned char* object, unsigned char value)
+void PackageSchedule_SetStartDayOfWeek(unsigned char* object, unsigned char aeWeekday)
 {
-    object[1] = value;
+    object[1] = aeWeekday;
 }
 
 // @f4 0x140729060  shared/ai/PackageSchedule.h:130
 // Stores a byte at offset 3 of the object.
 // src: reasoned name from the stored field offset
-void PackageSchedule_SetStartHour(unsigned char* object, unsigned char value)
+void PackageSchedule_SetStartHour(unsigned char* object, unsigned char acHour)
 {
-    object[3] = value;
+    object[3] = acHour;
 }
 
 // @f4 0x140729070  shared/ai/PackageSchedule.h:137
 // Stores a byte at offset 4 of the object.
 // src: reasoned name from the stored field offset
-void PackageSchedule_SetStartMins(unsigned char* object, unsigned char value)
+void PackageSchedule_SetStartMins(unsigned char* object, unsigned char acMin)
 {
-    object[4] = value;
+    object[4] = acMin;
 }
 
 // @f4 0x140729080  shared/ai/PackageSchedule.h:109
@@ -219,7 +219,7 @@ struct Owner {
 };
 
 // Stores the incoming flag into the object's leading byte.
-void PackageSchedule_SetStartMonth(Owner* self, bool value)
+void PackageSchedule_SetStartMonth(Owner* self, bool aeMonth)
 {
-    self->flag = value;
+    self->flag = aeMonth;
 }

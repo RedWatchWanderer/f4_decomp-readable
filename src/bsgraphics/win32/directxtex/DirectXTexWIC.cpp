@@ -2232,11 +2232,11 @@ WICBitmapDitherType DirectX_GetWICDither(unsigned long flags)
 }   // namespace ns_DirectX_GetWICDither
 
 // @f4 0x141d3ed60  bsgraphics/win32/directxtex/directxtexp.h:98
-uint32_t DirectX_GetWICInterp(uint32_t value)
+uint32_t DirectX_GetWICInterp(uint32_t flags)
 {
-    if ((value & 0xf00000) != 0x100000) {
-        if ((value & 0xf00000) != 0x200000) {
-            return ((value & 0xf00000) != 0x300000) + 2;
+    if ((flags & 0xf00000) != 0x100000) {
+        if ((flags & 0xf00000) != 0x200000) {
+            return ((flags & 0xf00000) != 0x300000) + 2;
         }
         return 1;
     }

@@ -15,21 +15,21 @@ struct PathParts {
     char fname[0x100];
     char unk303;
 
-    PathParts(const char* path);
+    PathParts(const char* pcFullPath);
 };
 
-PathParts::PathParts(const char* path) {
+PathParts::PathParts(const char* pcFullPath) {
     unk303 = 0;
-    _splitpath_s(path, drive, 3, dir, 0x100, fname, 0x100, ext, 0x100);
+    _splitpath_s(pcFullPath, drive, 3, dir, 0x100, fname, 0x100, ext, 0x100);
 }
 
 // @f4 0x141b3ef10  gamebryo/corelibs/nisystem/win32/NiFilename.cpp:32
 void NiFilename_Makepath(void* a, void* b, uint64_t value);
 
 // Forwards with the value widened.
-void NiFilename_GetFullPath(void* a, void* b, uint32_t value)
+void NiFilename_GetFullPath(void* a, void* pcFullPath, uint32_t uiStrLen)
 {
-    NiFilename_Makepath(a, b, value);
+    NiFilename_Makepath(a, pcFullPath, uiStrLen);
 }
 
 // @f4 0x141b3ef20  gamebryo/corelibs/nisystem/win32/NiFilename.cpp:40

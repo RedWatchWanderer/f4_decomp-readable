@@ -998,14 +998,14 @@ void CombatSearchLocation::LoadGame(unsigned __int64 apLoadGameBuffer)
 
 extern void *pCombatSearchLocationPriorityScoreArray[];
 
-int CombatSearchLocation::CalculatePriority(float value) const {
+int CombatSearchLocation::CalculatePriority(float afScore) const {
   int i = 3;
   __int64 cursor = reinterpret_cast<__int64>(&pCombatSearchLocationPriorityScoreArray[3]);
   __int64 end = reinterpret_cast<__int64>(&pCombatSearchLocationPriorityScoreArray[0]);
   int result = 0;
   do {
     const char *object = *reinterpret_cast<const char *const *>(cursor);
-    if (value >= *reinterpret_cast<const float *>(object + 8)) {
+    if (afScore >= *reinterpret_cast<const float *>(object + 8)) {
       result = i;
       break;
     }
@@ -1720,8 +1720,8 @@ bool CombatGroup::IsTarget(ActorHandle ahActor) const
 // @f4 0x1410264d0  game/ai/combat/CombatGroup.cpp:983
 extern "C" void BSTArray_CopyTo_CombatTarget(void* rcx, void* rdx);
 
-void CombatGroup_CopyTargets(void* rcx, void* rdx) {
-    BSTArray_CopyTo_CombatTarget((uint8_t*)rdx + 8, (uint8_t*)rcx + 8);
+void CombatGroup_CopyTargets(void* rcx, void* apGroup) {
+    BSTArray_CopyTo_CombatTarget((uint8_t*)apGroup + 8, (uint8_t*)rcx + 8);
 }
 
 // @f4 0x1410264f0  game/ai/combat/CombatGroup.cpp:990
@@ -5309,10 +5309,10 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t self)
 void CombatGroup_AddDetectionListenerForMember(void* a_object, void* a_target);
 
 // A callback of four arguments: runs CombatGroup_AddDetectionListenerForMember on the first two only when the fourth is zero.
-void CombatGroup_ChangeMemberProcessLevel(void* a_object, void* a_target, void* a_extra, int a_code)
+void CombatGroup_ChangeMemberProcessLevel(void* a_object, void* apMember, void* aeOldLevel, int aeNewLevel)
 {
-	if (a_code == 0)
-		CombatGroup_AddDetectionListenerForMember(a_object, a_target);
+	if (aeNewLevel == 0)
+		CombatGroup_AddDetectionListenerForMember(a_object, apMember);
 }
 
 // @f4 0x14102ef20  game/ai/combat/CombatGroup.cpp:4015
@@ -7381,18 +7381,18 @@ struct PointCandidate
 extern float fCombatSearchLocationInvestigateDistance_uValue_str;
 float BGSWorldLocation_GetModifiedDistanceSquared(const BGSWorldLocation* candidate, const BGSWorldLocation* origin, const NiPoint3* scale);
 
-uint32_t CombatGroup_lambda_69579594_operator_call(const PointQuery* query, PointCandidate* candidate)
+uint32_t CombatGroup_lambda_69579594_operator_call(const PointQuery* query, PointCandidate* arCombatTarget)
 {
     StoredFloat firstScore;
     StoredFloat secondScore;
-    firstScore.bits = candidate->firstScore.bits;
-    secondScore.bits = candidate->secondScore.bits;
-    const BGSWorldLocation* lastSuspectedLocation = firstScore.value > secondScore.value ? &candidate->first : &candidate->second;
+    firstScore.bits = arCombatTarget->firstScore.bits;
+    secondScore.bits = arCombatTarget->secondScore.bits;
+    const BGSWorldLocation* lastSuspectedLocation = firstScore.value > secondScore.value ? &arCombatTarget->first : &arCombatTarget->second;
     const float radius = fCombatSearchLocationInvestigateDistance_uValue_str;
     const float distanceSquared = BGSWorldLocation_GetModifiedDistanceSquared(lastSuspectedLocation, query->origin, query->scale);
     if (!(distanceSquared >= radius * radius))
     {
-        candidate->flags |= 0x400000;
+        arCombatTarget->flags |= 0x400000;
     }
     return BSContainer::Continue;
 }
@@ -8263,13 +8263,13 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSTTuple3(Cls* self, uint32_t a, uint32_t b, float c)
+extern "C" uint32_t BSTObjectArena_Add_BSTTuple3(Cls* self, uint32_t aP0, uint32_t aP1, float aP2)
 {
     void* p = BSTObjectArena_Reserve_BSTTuple3(self);
     if (p != nullptr) {
-        *reinterpret_cast<float*>(static_cast<uint8_t*>(p) + 8) = c;
-        *reinterpret_cast<uint32_t*>(p) = a;
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(p) + 4) = b;
+        *reinterpret_cast<float*>(static_cast<uint8_t*>(p) + 8) = aP2;
+        *reinterpret_cast<uint32_t*>(p) = aP0;
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(p) + 4) = aP1;
     }
     return self->count - 1;
 }
@@ -8608,10 +8608,10 @@ void ArrayQuickSortRecursive_BGSWorldLocation(Sorter* arArray, void* arFunctor, 
 // @f4 0x1410336c0  game/ai/combat/CombatUtilities.h:209
 float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(uint64_t, uint64_t);
 
-uint64_t CombatUtilities_CheckDistance_Actor_Actor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatUtilities_CheckDistance_Actor_Actor(uint64_t arg1, uint64_t arArg1, uint64_t arArg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arArg2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arArg1);
     const float callResult1 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(value2, value1);
     *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0;
     *reinterpret_cast<float*>(arg1) = callResult1;
@@ -8628,9 +8628,9 @@ struct TargetObject {
     uint32_t unk_field_4;
 };
 
-void* CombatUtilities_CheckDistance_Actor_BGSWorldLocation(TargetObject* self, void* param_rdx, void* param_r8) {
+void* CombatUtilities_CheckDistance_Actor_BGSWorldLocation(TargetObject* self, void* param_rdx, void* arArg2) {
     void* param_rax = *(void**)param_rdx;
-    float result_xmm0 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(param_rax, param_r8);
+    float result_xmm0 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(param_rax, arArg2);
     self->unk_field_4 = 0;
     self->unk_field_0 = result_xmm0;
     return self;
@@ -12801,9 +12801,9 @@ ActorHandleSet& CombatBlackboard::GetData<ActorHandleSet>(const CombatBlackboard
 // @f4 0x141036e10  bscore/bstarrayalg.h:305
 int Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(void* self, void* arg0, int arg1, void* arg2);
 
-bool IsInArray_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(void* self, void* arValue, void* arFunctor)
+bool IsInArray_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(void* arArray, void* arValue, void* arFunctor)
 {
-    return Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(self, arValue, 0, arFunctor) != -1;
+    return Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int(arArray, arValue, 0, arFunctor) != -1;
 }
 
 // @f4 0x141037010  bscore/BSTScatterTable.h:962
@@ -13123,11 +13123,11 @@ void BSTScatterTableBase_ForEachImpl_lambda_9fd29d7d(void* target, void* argumen
 
 // src: the function's name is not known. Passes owner + 8 and the address of a pointer to the first argument to
 // BSTScatterTableBase_ForEachImpl_lambda_9fd29d7d, then returns true.
-bool CombatBlackboardUtilities_MergeObjects_Actor(void* value, PointerTargetOwner* owner)
+bool CombatBlackboardUtilities_MergeObjects_Actor(void* arObject1, PointerTargetOwner* arObject2)
 {
-    void* copy = value;
+    void* copy = arObject1;
     void* pointer = &copy;
-    BSTScatterTableBase_ForEachImpl_lambda_9fd29d7d(owner->target, &pointer);
+    BSTScatterTableBase_ForEachImpl_lambda_9fd29d7d(arObject2->target, &pointer);
     return true;
 }
 }   // namespace ns_CombatBlackboardUtilities_MergeObjects_Actor
@@ -13323,13 +13323,13 @@ struct Object
     uint32_t unknown010;
 };
 
-void CombatBlackboardUtilities_SaveObject_Actor(Source* apSaveGameBuffer, Object* object)
+void CombatBlackboardUtilities_SaveObject_Actor(Source* apSaveGameBuffer, Object* arObject)
 {
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, object ? object->unknown00c - object->unknown010 : 0);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, arObject ? arObject->unknown00c - arObject->unknown010 : 0);
 
     Source** sourceRef = &apSaveGameBuffer;
     Source*** chain = &sourceRef;
-    BSTScatterTableBase_ForEachImpl_lambda_39929875(&object->unknown008, &chain);
+    BSTScatterTableBase_ForEachImpl_lambda_39929875(&arObject->unknown008, &chain);
 }
 }   // namespace ns_CombatBlackboardUtilities_SaveObject_BSTSet_Actor
 
@@ -14109,12 +14109,12 @@ ConstructedObject* CombatBlackboardMember_ctor_Actor(ConstructedObject* object)
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-BSPrecisionTimer* BSPrecisionTimer_ctor(BSPrecisionTimer* apThis, float afArg1)
+BSPrecisionTimer* BSPrecisionTimer_ctor(BSPrecisionTimer* apThis, float afTarget)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
 	apThis->iStartTime = v0;
-	float v1 = BSPrecisionTimer_fFrequencyMS * afArg1;
+	float v1 = BSPrecisionTimer_fFrequencyMS * afTarget;
 	apThis->iTargetTime = (__int64)(v1);
 	return apThis;
 }
@@ -14410,10 +14410,10 @@ PairB220* BSTObjectArena_Iterator_ctor_BSTTuple3_uint_float_128_Page(PairB220* s
 
 // @f4 0x141038dc0  bscore/BSTObjectArena.h:474
 
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_CombatGroup(TargetStruct* self, TargetStruct* source)
+extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_CombatGroup(TargetStruct* self, TargetStruct* aRhs)
 {
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
+    self->unk00 = aRhs->unk00;
+    self->unk08 = aRhs->unk08;
 
     return self;
 }
@@ -14437,10 +14437,10 @@ PairB220* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_Page(PairB220
 
 // @f4 0x141038df0  bscore/BSTObjectArena.h:474
 
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32(TargetStruct* self, TargetStruct* source)
+extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMember_32(TargetStruct* self, TargetStruct* aRhs)
 {
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
+    self->unk00 = aRhs->unk00;
+    self->unk08 = aRhs->unk08;
 
     return self;
 }
@@ -14456,17 +14456,17 @@ uint64_t BSTObjectArena_Page_ctor_BSTTuple3(uint64_t self, uint64_t appTail)
 }
 
 // @f4 0x141038e30  bscore/BSTObjectArena.h:55
-// Appends the node to the intrusive list whose head/tail link is held in aLink.
+// Appends the node to the intrusive list whose head/tail link is held in appTail.
 // The node's forward link lives at offset 0x200.
-void* BSTObjectArena_Page_ctor_BSTTuple(void* aNode, void** aLink)
+void* BSTObjectArena_Page_ctor_BSTTuple(void* aNode, void** appTail)
 {
     void** nodeNext = (void**)((uintptr_t)aNode + 0x200);
     *nodeNext = nullptr;
 
-    void** previousNext = (void**)*aLink;
+    void** previousNext = (void**)*appTail;
     *previousNext = aNode;
 
-    *aLink = nodeNext;
+    *appTail = nodeNext;
     return aNode;
 }
 
@@ -15085,8 +15085,8 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* other)
 
 // @f4 0x1410396c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -15388,9 +15388,9 @@ bool NiObject::BSTArrayConstIterator_CombatTarget_operator_ne(const NiObject* aC
 }   // namespace ns_BSTArrayConstIterator_CombatTarget_operator_ne
 
 // @f4 0x141039a00  gamebryo/corelibs/nimain/nismartpointer.h:173
-bool NiPointer_CombatCluster_operator_ne(const unsigned __int64* value, unsigned __int64 expected)
+bool NiPointer_CombatCluster_operator_ne(const unsigned __int64* value, unsigned __int64 pObject)
 {
-    return *value != expected;
+    return *value != pObject;
 }
 
 // @f4 0x141039a10  bscore/BSTScatterTable.h:825
@@ -17755,12 +17755,12 @@ struct BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy_Pair
 };
 
 // Reasoned: constructs a pair in place (the storage may be NULL).
-void BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy(BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy_Pair* pair, void* object, const uint32_t& id)
+void BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy(BSTScatterTableKernel_ConstructEntry_Actor_BSTSetKeyValuePolicy_Pair* apEntry, void* apNext, const uint32_t& aKey)
 {
-    if (pair)
+    if (apEntry)
     {
-        new (&pair->id) uint32_t(id);
-        pair->object = object;
+        new (&apEntry->id) uint32_t(aKey);
+        apEntry->object = apNext;
     }
 }
 
@@ -17863,8 +17863,8 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_Actor(void*, void* 
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatCluster_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatCluster_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")

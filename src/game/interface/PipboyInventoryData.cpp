@@ -5393,10 +5393,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSComponent_PipboyInventoryData: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSComponent_PipboyInventoryData(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSComponent_PipboyInventoryData(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -5427,10 +5427,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSInventoryItem_Stack_PipboyInventoryData: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSInventoryItem_Stack_PipboyInventoryData(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSInventoryItem_Stack_PipboyInventoryData(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -7644,12 +7644,12 @@ struct AddStacks3d2fbbf5 {
 
 // Calls the lambda on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_3d2fbbf5<AddStacks3d2fbbf5>(AddStacks3d2fbbf5& functor)
+BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_3d2fbbf5<AddStacks3d2fbbf5>(AddStacks3d2fbbf5& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     Stack* pstack = stacks;
     while (result == BSContainer::kContinue && pstack) {
-        result = functor(*pstack);
+        result = arFunctor(*pstack);
         pstack = pstack->nextStack;
     }
     return result;
@@ -7850,12 +7850,12 @@ struct AddStacksF61abdd6 {
 
 // Calls the lambda on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_f61abdd6<AddStacksF61abdd6>(AddStacksF61abdd6& functor)
+BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_f61abdd6<AddStacksF61abdd6>(AddStacksF61abdd6& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     Stack* pstack = stacks;
     while (result == BSContainer::kContinue && pstack) {
-        result = functor(*pstack);
+        result = arFunctor(*pstack);
         pstack = pstack->nextStack;
     }
     return result;
@@ -8403,9 +8403,9 @@ uint32_t BSBinarySerializer_Serialize_int(void** holder, void* aValue)
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
-uint32_t BSBinarySerializer_Serialize_float(void** holder, void* argument)
+uint32_t BSBinarySerializer_Serialize_float(void** holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, argument, 4);
+    BSByteBuffer_Write(*holder, aValue, 4);
     return 4;
 }
 
@@ -9287,15 +9287,15 @@ public:
     uint8_t unk08[0x10];
     bool enabled;  // 0x18
 
-    Option& PipboyPrimitiveValue_bool_operator_assign(bool value);
+    Option& PipboyPrimitiveValue_bool_operator_assign(bool aValue);
 };
 
 // Sets the flag, notifying the object only when the value actually changes.
-Option& Option::PipboyPrimitiveValue_bool_operator_assign(bool value)
+Option& Option::PipboyPrimitiveValue_bool_operator_assign(bool aValue)
 {
-    if (enabled != value)
+    if (enabled != aValue)
     {
-        enabled = value;
+        enabled = aValue;
         OnChanged();
     }
     return *this;

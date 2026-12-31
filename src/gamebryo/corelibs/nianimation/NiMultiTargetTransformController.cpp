@@ -582,9 +582,9 @@ struct Controller_141c1c8f0
     TargetEntry_141c1c8f0* entries; // 0x48
 };
 
-TargetEntry_141c1c8f0* NiMultiTargetTransformController_GetInterpolator(Controller_141c1c8f0* self, uint16_t index)
+TargetEntry_141c1c8f0* NiMultiTargetTransformController_GetInterpolator(Controller_141c1c8f0* self, uint16_t usIndex)
 {
-    return &self->entries[index];
+    return &self->entries[usIndex];
 }
 
 // @f4 0x141c1c910  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:121

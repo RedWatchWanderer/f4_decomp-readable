@@ -107,10 +107,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSBGSMessageBindings_lambda_b36daa5a_operator_call(void* self, Closable21e* target)
+int BGSBGSMessageBindings_lambda_b36daa5a_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

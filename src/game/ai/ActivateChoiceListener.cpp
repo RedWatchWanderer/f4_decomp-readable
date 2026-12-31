@@ -248,11 +248,11 @@ inline const char* TextOf(const CountedString16* string)
 
 // src: reasoned name (BSStringT::rfind for one character). The index of the last occurrence of the character,
 // or -1 when it does not occur.
-size_t BSStrrchr_char_1_DynamicMemoryManagementPol(const CountedString16* string, char character)
+size_t BSStrrchr_char_1_DynamicMemoryManagementPol(const CountedString16* arString, char acCharToFind)
 {
     size_t uireturn = static_cast<size_t>(-1);
-    for (size_t ui = static_cast<size_t>(LengthOf(string)) - 1; ui < static_cast<size_t>(-1) && uireturn == static_cast<size_t>(-1); --ui) {
-        if (TextOf(string)[ui] == character) {
+    for (size_t ui = static_cast<size_t>(LengthOf(arString)) - 1; ui < static_cast<size_t>(-1) && uireturn == static_cast<size_t>(-1); --ui) {
+        if (TextOf(arString)[ui] == acCharToFind) {
             uireturn = ui;
         }
     }

@@ -4982,12 +4982,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESObjectACTIDefs(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESObjectACTIDefs(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x14032bfe0  bscore/BSTScatterTable.h:1666
@@ -5589,30 +5589,30 @@ Entry18* BSTScatterTableKernel_HashToEntry_TESObjectACTI_6(char* apThis, Entry18
 
 // @f4 0x14032c640  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_TESObjectACTIDefs(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_TESObjectACTIDefs(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14032c650  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_TESCondition(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_TESCondition(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14032c660  bscore/BSTScatterTable.h:213
 class DecrementAndMask {
 public:
-    uint32_t BSTScatterTableKernel_HashToIndex_BGSLocalizedString(uint32_t mask) const;
+    uint32_t BSTScatterTableKernel_HashToIndex_BGSLocalizedString(uint32_t auiHashValue) const;
 
     uint32_t value;
     uint32_t count;
 };
 
-uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLocalizedString(uint32_t mask) const
+uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLocalizedString(uint32_t auiHashValue) const
 {
-    return (count - 1) & mask;
+    return (count - 1) & auiHashValue;
 }
 
 // @f4 0x14032c670  bscore/BSTScatterTable.h:701
@@ -5622,14 +5622,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_TESObjectACTIDefs(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_TESObjectACTIDefs(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {
@@ -6246,19 +6246,19 @@ void Owner::BSTHashMapBase_RemoveAt_TESCondition(const uint32_t& aKey, void* a_v
 // @f4 0x14032ccd0  bscore/BSTScatterTable.h:681
 void BSTScatterTableKernel_ConditionalRemoveAt_TESObjectACTIDefs(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_TESObjectACTIDefs(void* object, void* source, void* count, void* context, void* value)
+void BSTScatterTableKernel_RemoveAt_TESObjectACTIDefs(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* functor = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESObjectACTIDefs(object, source, count, context, functor);
+    void* functor = aValue;
+    BSTScatterTableKernel_ConditionalRemoveAt_TESObjectACTIDefs(object, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x14032cd00  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_TESCondition {
 void BSTScatterTableKernel_ConditionalRemoveAt_TESCondition(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_TESCondition(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
+void BSTScatterTableKernel_RemoveAt_TESCondition(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* functor = value;
+    void* functor = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_TESCondition(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESCondition

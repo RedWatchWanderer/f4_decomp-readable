@@ -159,11 +159,11 @@ struct OutputObject
 void hkTransformf_setMul(Float4x4* out, void* third, Float4x4* source);
 void hkMatrix3f_mul(Float4x4* out, void* second);
 
-void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* second, void* third)
+void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* arUserRotation, void* arUserWorldTransf)
 {
     Float4x4 local;
-    hkTransformf_setMul(&local, third, &output->source);
-    hkMatrix3f_mul(&local, second);
+    hkTransformf_setMul(&local, arUserWorldTransf, &output->source);
+    hkMatrix3f_mul(&local, arUserRotation);
     output->result = local.rows;
 }
 
@@ -208,14 +208,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpBSMouseSpringAction_operator_delete(GameObject* object, uint64_t index)
+void hknpBSMouseSpringAction_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->unknown010(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141dc2690

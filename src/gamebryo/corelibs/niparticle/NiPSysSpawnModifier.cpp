@@ -38,18 +38,18 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	apArg1->u30 = (unsigned short)apThis->u30;
-	apArg1->u34 = apThis->u34;
-	apArg1->u38 = (unsigned short)apThis->u38;
-	apArg1->u3a = (unsigned short)apThis->u3a;
-	apArg1->u3c = apThis->u3c;
-	apArg1->u40 = apThis->u40;
-	apArg1->u44 = apThis->u44;
+	pkDest->u30 = (unsigned short)apThis->u30;
+	pkDest->u34 = apThis->u34;
+	pkDest->u38 = (unsigned short)apThis->u38;
+	pkDest->u3a = (unsigned short)apThis->u3a;
+	pkDest->u3c = apThis->u3c;
+	pkDest->u40 = apThis->u40;
+	pkDest->u44 = apThis->u44;
 	unsigned int u482 = apThis->u48;
-	apArg1->u48 = u482;
+	pkDest->u48 = u482;
 }
 
 // @f4 0x141c78e50  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:273

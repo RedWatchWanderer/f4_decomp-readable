@@ -378,7 +378,7 @@ __int64 hkaPose_accessUnsyncedPoseModelSpace(__int64);
 __int64 bhkNPCollisionObject_GetCollisionFilterInfo(__int64, __int64);
 unsigned char bhkNPCollisionObject_IsAddedToWorld(__int64);
 
-int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int value, __int64 value2)
+int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int aiBoneIdx, __int64 arColObj)
 {
     short idx;
     __int64 i;
@@ -389,16 +389,16 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int val
     __m128 v;
     __int64 ptr4;
     __int64 value8;
-    if (bhkNPCollisionObject_IsAddedToWorld(value2) != 0) {
-        if (((unsigned char)((unsigned int)*(int*)bhkNPCollisionObject_GetCollisionFilterInfo(value2, (__int64)&value8) >> 14) & 1) == 0) return 1;
+    if (bhkNPCollisionObject_IsAddedToWorld(arColObj) != 0) {
+        if (((unsigned char)((unsigned int)*(int*)bhkNPCollisionObject_GetCollisionFilterInfo(arColObj, (__int64)&value8) >> 14) & 1) == 0) return 1;
     }
-    idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)value * 2);
+    idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)aiBoneIdx * 2);
     if (idx != -1) {
         i = idx;
         ptr = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)(obj + 8));
         ptr2 = ((i + (i << 1)) << 4) + *(__int64*)ptr;
         ptr3 = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)(obj + 8));
-        value6 = (__int64)value + ((__int64)value << 1);
+        value6 = (__int64)aiBoneIdx + ((__int64)aiBoneIdx << 1);
         v = *(__m128*)ptr2;
         ptr4 = (value6 << 4) + *(__int64*)ptr3;
         *(__m128*)ptr4 = v;
@@ -1237,24 +1237,24 @@ struct Node {
 int bhkRagdollPenetrationUtil_lambda_831599da_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
     int result = 0;
-    if (node) {
-        Node* pcolObj = node->child;
+    if (apAVObject) {
+        Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
-            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(context, pcolObj);
+            result = bhkRagdollPenetrationUtil_lambda_831599da_operator_call(visitor, pcolObj);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* pnode = node->vtable->getOwner(node);
+            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && result != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, context);
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_831599da(item, visitor);
                 }
             }
         }
@@ -1785,18 +1785,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -243,10 +243,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSPathingRequest_BSPathEventManager: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSPathingRequest_BSPathEventManager(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSPathingRequest_BSPathEventManager(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1001,19 +1001,19 @@ struct BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* GetNewEntry(BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* entries);
+    BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* GetNewEntry(BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntryKernel::GetNewEntry(BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* entries)
+BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntryKernel::GetNewEntry(BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* apTable)
 {
     BSPathingRequestBSTArrayUintBSTArrayHeapAllocatorEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

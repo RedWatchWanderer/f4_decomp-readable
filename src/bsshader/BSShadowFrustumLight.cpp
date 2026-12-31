@@ -645,16 +645,16 @@ struct BSLight {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38, u40, u48;
     uint64_t u50, u58, u60, u68, u70, u78, u80, u88, u90, u98;  // up to 0xa0
     float value[6];                                              // 0xa0
-    void SetShapeCenterAndScale(float a, float b, float c, float d, float e, float f);
+    void SetShapeCenterAndScale(float aCx, float aCy, float aCz, float aSx, float aSy, float aSz);
 };
 
-void BSLight::SetShapeCenterAndScale(float a, float b, float c,
-                   float d, float e, float f)
+void BSLight::SetShapeCenterAndScale(float aCx, float aCy, float aCz,
+                   float aSx, float aSy, float aSz)
 {
-    value[0] = a;
-    value[1] = b;
-    value[2] = c;
-    value[3] = d;
-    value[4] = e;
-    value[5] = f;
+    value[0] = aCx;
+    value[1] = aCy;
+    value[2] = aCz;
+    value[3] = aSx;
+    value[4] = aSy;
+    value[5] = aSz;
 }

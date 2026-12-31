@@ -1012,11 +1012,11 @@ extern "C" {
     extern void* AmmoSyringer_DO_pForm;
 }
 
-extern "C" bool TESAmmo_GetReloadsWithAmmoRef(void* self)
+extern "C" bool TESAmmo_GetReloadsWithAmmoRef(void* apAmmo)
 {
-    if (self != nullptr)
+    if (apAmmo != nullptr)
     {
-        if (self == AmmoJunkJet_DO_pForm || self == AmmoSyringer_DO_pForm)
+        if (apAmmo == AmmoJunkJet_DO_pForm || apAmmo == AmmoSyringer_DO_pForm)
         {
             return true;
         }

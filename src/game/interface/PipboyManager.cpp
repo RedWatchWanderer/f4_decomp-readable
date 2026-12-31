@@ -3713,9 +3713,9 @@ struct SubCollection { char entries[0x18]; };
 struct Registration { char prefix[0x68]; SubCollection list; };
 struct Update { Registration* registration; };
 struct Owner { void* store; bool add; bool pending; };
-int PipboyListeningFunctor_operator_call(Owner* self, Update* update)
+int PipboyListeningFunctor_operator_call(Owner* self, Update* arspAnimGraph)
 {
-    Registration* registration = update->registration;
+    Registration* registration = arspAnimGraph->registration;
     if (!registration) { self->pending = false; return 1; }
     if (self->pending) { self->pending = false; return 1; }
     if (self->add) { BSTEventSource_BSAnimationGraphEvent_RegisterSink(&registration->list, self->store); self->pending = false; return 1; }

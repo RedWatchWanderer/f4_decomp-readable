@@ -364,13 +364,13 @@ struct UniquePtr {
 };
 
 struct ControllerOwner {
-    void InitActionI_SetNext(UniquePtr<Controller> controller);
+    void InitActionI_SetNext(UniquePtr<Controller> aAction);
 
     uint64_t unk00;
     UniquePtr<Controller> current;
 };
 
 // Takes ownership of the controller.
-void ControllerOwner::InitActionI_SetNext(UniquePtr<Controller> controller) {
-    current = static_cast<UniquePtr<Controller>&&>(controller);
+void ControllerOwner::InitActionI_SetNext(UniquePtr<Controller> aAction) {
+    current = static_cast<UniquePtr<Controller>&&>(aAction);
 }

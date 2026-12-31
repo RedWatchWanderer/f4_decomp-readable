@@ -197,20 +197,20 @@ struct SubGraphData {
     uint32_t eRole;
 };
 
-extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(CollectCalculationIdentifiers* self, SubGraphData* arg)
+extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(CollectCalculationIdentifiers* self, SubGraphData* arSubGraphData)
 {
-    if (arg->eRole <= BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
-        if (SubGraphDataUtils_GetAllKeywordsMatch(self->rRaceKeywordBaseA, &arg->rImportantIdentifiersA)) {
-            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->rImportantIdentifiersA, arg, arg);
+    if (arSubGraphData->eRole <= BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
+        if (SubGraphDataUtils_GetAllKeywordsMatch(self->rRaceKeywordBaseA, &arSubGraphData->rImportantIdentifiersA)) {
+            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->rImportantIdentifiersA, arSubGraphData, arSubGraphData);
             return BSContainer::Continue;
         }
     }
-    if (arg->eRole == BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
+    if (arSubGraphData->eRole == BGSAnimationSubGraphDataSingleton::SGR_WEAPON) {
         uint8_t flag = 0;
         void* ptr = &flag;
-        BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(&arg->rImportantIdentifiersA, &ptr);
+        BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(&arSubGraphData->rImportantIdentifiersA, &ptr);
         if (flag == 0) {
-            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->rImportantIdentifiersA, arg, arg);
+            BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->rImportantIdentifiersA, arSubGraphData, arSubGraphData);
         }
     }
     return BSContainer::Continue;
@@ -373,16 +373,16 @@ class BGSEquipType
 {
 public:
     virtual ~BGSEquipType();
-    BGSEquipSlot* TESObjectWEAP_GetEquipSlot(const void* instanceData) const;
+    BGSEquipSlot* TESObjectWEAP_GetEquipSlot(const void* apData) const;
 private:
     BGSEquipSlot* equipSlot;
 };
 
-BGSEquipSlot* BGSEquipType::TESObjectWEAP_GetEquipSlot(const void* instanceData) const
+BGSEquipSlot* BGSEquipType::TESObjectWEAP_GetEquipSlot(const void* apData) const
 {
-    if (instanceData)
+    if (apData)
     {
-        const char* data = static_cast<const char*>(instanceData);
+        const char* data = static_cast<const char*>(apData);
         return *reinterpret_cast<BGSEquipSlot* const*>(data + 0x70);
     }
     return equipSlot;
@@ -621,14 +621,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &entries[table->freeOffset];
+            HashEntry* pentry = &apTable[table->freeOffset];
             if (pentry->next == 0) {
                 presult = pentry;
             }
@@ -1762,10 +1762,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED

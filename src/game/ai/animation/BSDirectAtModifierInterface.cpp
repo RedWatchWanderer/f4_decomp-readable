@@ -77,9 +77,9 @@ extern "C" BSDirectAtModifierInterface* BSDirectAtModifierInterface_ctor(BSDirec
 // @f4 0x140f9b060  game/ai/animation/BSDirectAtModifierInterface.cpp:162
 void BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(void*, void*, void*);
 
-void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl(void* apArg1, void* apArg2, void* apArg3)
+void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl(void* apArg1, void* arContext, void* arLocation)
 {
-    BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(apArg2, apArg3, apArg3);
+    BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(arContext, arLocation, arLocation);
 }
 
 // @f4 0x140f9b080  game/ai/AIProcess.h:1380

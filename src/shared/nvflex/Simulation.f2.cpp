@@ -658,20 +658,20 @@ inline float Abs(float value)
 
 // Tells whether two 12-float records agree component by component within the
 // given tolerance.  src: reasoned name
-bool WithinTolerance(const float* first, const float* second, float tolerance)
+bool WithinTolerance(const float* first, const float* arSrc, float afEpsilon)
 {
-    return Abs(first[0] - second[0]) < tolerance
-        && Abs(first[1] - second[1]) < tolerance
-        && Abs(first[2] - second[2]) < tolerance
-        && Abs(first[3] - second[3]) < tolerance
-        && Abs(first[4] - second[4]) < tolerance
-        && Abs(first[5] - second[5]) < tolerance
-        && Abs(first[6] - second[6]) < tolerance
-        && Abs(first[7] - second[7]) < tolerance
-        && Abs(first[8] - second[8]) < tolerance
-        && Abs(first[9] - second[9]) < tolerance
-        && Abs(first[10] - second[10]) < tolerance
-        && Abs(first[11] - second[11]) < tolerance;
+    return Abs(first[0] - arSrc[0]) < afEpsilon
+        && Abs(first[1] - arSrc[1]) < afEpsilon
+        && Abs(first[2] - arSrc[2]) < afEpsilon
+        && Abs(first[3] - arSrc[3]) < afEpsilon
+        && Abs(first[4] - arSrc[4]) < afEpsilon
+        && Abs(first[5] - arSrc[5]) < afEpsilon
+        && Abs(first[6] - arSrc[6]) < afEpsilon
+        && Abs(first[7] - arSrc[7]) < afEpsilon
+        && Abs(first[8] - arSrc[8]) < afEpsilon
+        && Abs(first[9] - arSrc[9]) < afEpsilon
+        && Abs(first[10] - arSrc[10]) < afEpsilon
+        && Abs(first[11] - arSrc[11]) < afEpsilon;
 }
 
 // @f4 0x14026ffa0  gamebryo/corelibs/nimain/NiPoint4.h:62

@@ -1163,7 +1163,7 @@ struct CombatCoverSearchData_CheckUseEdgeMiddle_Item
 // Reasoned: whether the item is allowed: not flagged (bit 2 at 0x06), and below level 5 unless the option (bit 1 at 0x04) is set.
 struct CombatCoverSearchData_CheckUseEdgeMiddle_Object
 {
-    bool CombatCoverSearchData_CheckUseEdgeMiddle(const CombatCoverSearchData_CheckUseEdgeMiddle_Item* item) const;
+    bool CombatCoverSearchData_CheckUseEdgeMiddle(const CombatCoverSearchData_CheckUseEdgeMiddle_Item* arCoverData) const;
     bool IsA() const { return a ? true : false; }
 
     uint32_t unk00;
@@ -1172,9 +1172,9 @@ struct CombatCoverSearchData_CheckUseEdgeMiddle_Object
     uint32_t unkHigh : 30;
 };
 
-bool CombatCoverSearchData_CheckUseEdgeMiddle_Object::CombatCoverSearchData_CheckUseEdgeMiddle(const CombatCoverSearchData_CheckUseEdgeMiddle_Item* item) const
+bool CombatCoverSearchData_CheckUseEdgeMiddle_Object::CombatCoverSearchData_CheckUseEdgeMiddle(const CombatCoverSearchData_CheckUseEdgeMiddle_Item* arCoverData) const
 {
-    return (IsA() || item->level < 5) && !item->IsB();
+    return (IsA() || arCoverData->level < 5) && !arCoverData->IsB();
 }
 
 // @f4 0x141009f90  game/ai/combat/CombatCoverUtilities.cpp:751
@@ -3161,9 +3161,9 @@ bool CombatCoverUtilities::CheckCoverAngle(CombatCoverEdge const& arCoverEdge, N
 extern const float fCombatCoverReservationRadius_uValue_str;
 extern const float real_40000000;
 
-float CombatCoverUtilities::CalculateReservationWidth(float value)
+float CombatCoverUtilities::CalculateReservationWidth(float afActorWidth)
 {
-    return (real_40000000 * fCombatCoverReservationRadius_uValue_str) + value;
+    return (real_40000000 * fCombatCoverReservationRadius_uValue_str) + afActorWidth;
 }
 
 
@@ -3305,7 +3305,7 @@ void CombatCoverUtilities::GetCoverHeight(const CombatCoverEdge& arCoverEdge, fl
 extern "C" uint32_t S27_CombatCoverUtilities;
 extern "C" uint32_t uioffset_CombatCoverUtilities;
 
-extern "C" void CombatCoverUtilities_SetCoverOffsetData(uint8_t* self, uint8_t value, uint8_t flag)
+extern "C" void CombatCoverUtilities_SetCoverOffsetData(uint8_t* arfCoverOffset, uint8_t auiDirection, uint8_t abEdge)
 {
     uint32_t state = S27_CombatCoverUtilities;
     if ((state & 1) == 0) {
@@ -3315,10 +3315,10 @@ extern "C" void CombatCoverUtilities_SetCoverOffsetData(uint8_t* self, uint8_t v
     } else {
         state = uioffset_CombatCoverUtilities;
     }
-    uint8_t* uclastByte = self + state;
+    uint8_t* uclastByte = arfCoverOffset + state;
     *uclastByte &= 0xFC;
-    uint8_t bits = (flag != 0) ? 2 : 0;
-    *uclastByte |= bits | value;
+    uint8_t bits = (abEdge != 0) ? 2 : 0;
+    *uclastByte |= bits | auiDirection;
 }
 
 // @f4 0x14100dab0  game/ai/combat/CombatCoverUtilities.cpp:2558
@@ -13761,8 +13761,8 @@ void CoverHeightArray::CoverHeightArray_dtor()
 
 // @f4 0x141019870  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatCoverLocation_operator_assign_CombatCoverUtilities(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatCoverLocation_operator_assign_CombatCoverUtilities(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -19364,9 +19364,9 @@ void CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathing
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -19378,9 +19378,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -19408,9 +19408,9 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGe
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -19438,9 +19438,9 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -19452,9 +19452,9 @@ void BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Destroy(void*, Comba
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -19466,9 +19466,9 @@ void BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Destroy(void*, CombatO
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -19480,9 +19480,9 @@ void BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatCoverSearchResult_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatCoverSearchResult_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -19510,9 +19510,9 @@ void BSTDerivedCreator_Destroy_CombatEnterCoverPathController(void*, CombatObjec
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMantlePathController_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMantlePathController_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 

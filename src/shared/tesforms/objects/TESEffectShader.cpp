@@ -1224,15 +1224,15 @@ struct CheckNodeFilter_Object
     void* func;
 };
 
-extern "C" uint8_t CheckNodeFilter(CheckNodeFilter_Object* rcx, void* rdx)
+extern "C" uint8_t CheckNodeFilter(CheckNodeFilter_Object* apData, void* arNodeName)
 {
-    if (rcx != nullptr)
+    if (apData != nullptr)
     {
-        void* func = rcx->func;
+        void* func = apData->func;
         if (func != nullptr)
         {
             typedef uint8_t (*FuncPtr)(void*);
-            return ((FuncPtr)func)(rdx);
+            return ((FuncPtr)func)(arNodeName);
         }
     }
 
@@ -1681,9 +1681,9 @@ bool __fastcall TESEffectShader_IsFlagSet(const TESEffectShader* a_this, unsigne
 
 // @f4 0x140313290  gamebryo/corelibs/nimain/win32/NiMath.inl:132
 // The larger of two floats (the second when they are equal or unordered).
-float NiMax(float a_first, float a_second)
+float NiMax(float fA, float fB)
 {
-	return a_first > a_second ? a_first : a_second;
+	return fA > fB ? fA : fB;
 }
 
 // @f4 0x1403132b0  shared/tesforms/objects/TESEffectShader.h:261
@@ -1944,10 +1944,10 @@ struct RefObject
 };
 
 
-extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject* rdx)
+extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject* apTex)
 {
     RefObject* self = rcx;
-    RefObject* other = rdx;
+    RefObject* other = apTex;
 
     RefObject* current_ptr = self->unk20;
 
@@ -2159,11 +2159,11 @@ void BSEffectShaderData::SetRimAlpha(float afAlpha) { RimColor_a = afAlpha; }
 
 // @f4 0x140313480  bsshader/shaders/BSEffectShaderData.h:160
 // src: REASONED copies the observed fields in order.
-void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src) {
-    dest[15] = src[0];
-    dest[16] = src[1];
-    dest[17] = src[2];
-    dest[18] = src[3];
+void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* aColor) {
+    dest[15] = aColor[0];
+    dest[16] = aColor[1];
+    dest[17] = aColor[2];
+    dest[18] = aColor[3];
 }
 
 // @f4 0x1403134a0  bsshader/shaders/BSEffectShaderData.h:190
@@ -2255,8 +2255,8 @@ struct ObjectWithFloat64 {
   float value64;
 };
 
-void BSEffectShaderData_SetVScale(ObjectWithFloat64 *object, float value) {
-  object->value64 = value;
+void BSEffectShaderData_SetVScale(ObjectWithFloat64 *object, float afScale) {
+  object->value64 = afScale;
 }
 
 // @f4 0x1403134e0  bsshader/shaders/BSEffectShaderData.h:270

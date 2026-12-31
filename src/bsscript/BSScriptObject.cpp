@@ -1262,8 +1262,8 @@ extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
 
-bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* param) {
-    uint64_t result = BSScript_Object_GetHandle(param);
+bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* aObjToTest) {
+    uint64_t result = BSScript_Object_GetHandle(aObjToTest);
     return result == *(uint64_t*)self;
 }
 
@@ -2230,9 +2230,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04(ScrapAllocator*, size_t aiCount)
 {
-    const size_t uiallocSizeC = count * 24;
+    const size_t uiallocSizeC = aiCount * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 

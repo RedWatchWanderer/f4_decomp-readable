@@ -298,13 +298,13 @@ extern "C" __declspec(dllimport) void __stdcall GetLocalTime(void* lpSystemTime)
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const void* lpSystemTime, void* lpFileTime);
 extern "C" __declspec(dllimport) int __stdcall LocalFileTimeToFileTime(const void* lpLocalFileTime, void* lpFileTime);
 
-extern "C" int BGSSaveLoadHeader_GetFileCreationDate(void* out)
+extern "C" int BGSSaveLoadHeader_GetFileCreationDate(void* aFileTime)
 {
     uint8_t localSysTime[16];
     uint8_t localFileTime[8];
     GetLocalTime(localSysTime);
     SystemTimeToFileTime(localSysTime, localFileTime);
-    return LocalFileTimeToFileTime(localFileTime, out);
+    return LocalFileTimeToFileTime(localFileTime, aFileTime);
 }
 
 // @f4 0x140ce96c0  bsmain/BSQueuedResourceCollection.h:216

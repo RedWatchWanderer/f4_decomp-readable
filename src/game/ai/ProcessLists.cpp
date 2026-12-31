@@ -841,13 +841,13 @@ void ProcessLists::RemoveReference(const int32_t* ahActor, int aWhichList)
 struct ProcessLists_ProcessEvent_Sink
 {
     void ProcessLists_RemoveStaleHandles(const int32_t* kind);
-    int32_t ProcessLists_ProcessEvent(const int32_t* kind);
+    int32_t ProcessLists_ProcessEvent(const int32_t* arEvent);
 };
 
-int32_t ProcessLists_ProcessEvent_Sink::ProcessLists_ProcessEvent(const int32_t* kind)
+int32_t ProcessLists_ProcessEvent_Sink::ProcessLists_ProcessEvent(const int32_t* arEvent)
 {
-    if (*kind == 4)
-        ProcessLists_RemoveStaleHandles(kind);
+    if (*arEvent == 4)
+        ProcessLists_RemoveStaleHandles(arEvent);
     return 0;
 }
 
@@ -2198,16 +2198,16 @@ struct ProcessLists_IsInIdleChatterActorList_Node
 // Reasoned: whether the list at 0x190 contains the item.
 struct ProcessLists_IsInIdleChatterActorList_Object
 {
-    bool ProcessLists_IsInIdleChatterActorList(const uint32_t* item) const;
+    bool ProcessLists_IsInIdleChatterActorList(const uint32_t* ahActor) const;
 
     uint8_t            unk00[0x190];
     ProcessLists_IsInIdleChatterActorList_Node list; // 0x190
 };
 
-bool ProcessLists_IsInIdleChatterActorList_Object::ProcessLists_IsInIdleChatterActorList(const uint32_t* item) const
+bool ProcessLists_IsInIdleChatterActorList_Object::ProcessLists_IsInIdleChatterActorList(const uint32_t* ahActor) const
 {
     const ProcessLists_IsInIdleChatterActorList_Node* node = &list;
-    while (node && node->item != *item)
+    while (node && node->item != *ahActor)
         node = node->next;
     return node != NULL;
 }
@@ -6267,10 +6267,10 @@ extern uint32_t ActorRelativeToPlayer_uiFront;
 extern uint32_t ActorRelativeToPlayer_uiCount[];
 extern Entry ActorRelativeToPlayer_ActorsA[][64];
 
-bool ActorRelativeToPlayer_Find(const uint32_t* ahHandle, uint32_t auiCount, float radius, bool (*apFunc)(uint32_t*))
+bool ActorRelativeToPlayer_Find(const uint32_t* ahHandle, uint32_t auiCount, float afDistance, bool (*apFunc)(uint32_t*))
 {
     uint32_t buf = ActorRelativeToPlayer_uiFront;
-    float r2 = radius * radius;
+    float r2 = afDistance * afDistance;
     Entry* psrc = ActorRelativeToPlayer_ActorsA[buf];
     uint32_t uicount = ActorRelativeToPlayer_uiCount[buf];
     uint32_t uinumChecked = 0;
@@ -7261,18 +7261,18 @@ struct StateObject
     virtual int unk08();
 };
 
-int32_t ProcessLists_lambda_060480bd_operator_call(void* context, StateObject** holder, uint8_t* result)
+int32_t ProcessLists_lambda_060480bd_operator_call(void* context, StateObject** arObj, uint8_t* abRemove)
 {
-    StateObject* state = *holder;
+    StateObject* state = *arObj;
     if (state != 0)
     {
         if (state->unk08() == 1)
         {
-            *result = 0;
+            *abRemove = 0;
             return 1;
         }
     }
-    *result = 1;
+    *abRemove = 1;
     return 1;
 }
 
@@ -7282,13 +7282,13 @@ struct VirtualObject {
   virtual int Type();
 };
 
-int32_t ProcessLists_lambda_060480bd_helper_func_cdecl(void *object, uint8_t *output) {
-  VirtualObject *nested = *static_cast<VirtualObject **>(object);
+int32_t ProcessLists_lambda_060480bd_helper_func_cdecl(void *arObj, uint8_t *abRemove) {
+  VirtualObject *nested = *static_cast<VirtualObject **>(arObj);
   if (nested && nested->Type() == 1) {
-    *output = 0;
+    *abRemove = 0;
     return 1;
   }
-  *output = 1;
+  *abRemove = 1;
   return 1;
 }
 
@@ -13102,12 +13102,12 @@ uint32_t BSTempEffectNiPtrArray::Add(const NiPointer<BSTempEffect>& aValue)
 // @f4 0x140f19e90  bscore/BSTObjectArena.h:185
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
-int BSTObjectArena_Add_ProcessLists(void* apArg1, void* apArg2)
+int BSTObjectArena_Add_ProcessLists(void* apArg1, void* amValue)
 {
-    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, apArg2);
+    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, amValue);
     if (result != 0)
     {
-        *(int*)result = *(int*)apArg2;
+        *(int*)result = *(int*)amValue;
     }
     int value = *(int*)((uint8_t*)apArg1 + 0x38);
     value--;
@@ -13259,9 +13259,9 @@ struct SourceValue
 
 typedef Node* (*Callback)(uint32_t* value, void* arg);
 
-void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead(Node* object, SourceValue* source, Callback apAllocateFn, void* apArg)
+void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead(Node* object, SourceValue* item, Callback apAllocateFn, void* apArg)
 {
-    uint32_t initial = source->value;
+    uint32_t initial = item->value;
 
     if (initial == 0)
         return;
@@ -13269,7 +13269,7 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead(Node
     uint32_t currentValue = object->value;
     if (currentValue == 0)
     {
-        object->value = source->value;
+        object->value = item->value;
         return;
     }
 
@@ -13296,7 +13296,7 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead(Node
 
     pkTmp->next = object->next;
     object->next = pkTmp;
-    object->value = source->value;
+    object->value = item->value;
 }
 }   // namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead
 
@@ -13324,9 +13324,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_Actor_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_Actor_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -13339,7 +13339,7 @@ void ListNode::BSSimpleList_Actor_AddTail(void* const& value, ListNode* (*apAllo
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -13347,10 +13347,10 @@ void ListNode::BSSimpleList_Actor_AddTail(void* const& value, ListNode* (*apAllo
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_Actor_AddTail
 
@@ -14409,16 +14409,16 @@ bool LowListIndex_Next(uint32_t& arIndex)
 
 // @f4 0x140f1b0c0  bscore/BSTObjectArena.h:66
 // src: reasoned - address of subobject at 0x80
-void* BSTObjectArena_PageEnd_BSPointerHandle(void* self)
+void* BSTObjectArena_PageEnd_BSPointerHandle(void* apPage)
 {
-    return (char*)self + 0x80;
+    return (char*)apPage + 0x80;
 }
 
 // @f4 0x140f1b0d0  bscore/BSTObjectArena.h:68
 // src: reasoned - address of subobject at 0x80
-void* BSTObjectArena_PageEndT_BSPointerHandle(void* self)
+void* BSTObjectArena_PageEndT_BSPointerHandle(void* apPage)
 {
-    return (char*)self + 0x80;
+    return (char*)apPage + 0x80;
 }
 
 // @f4 0x140f1b0e0  game/ai/ProcessLists.cpp:1412

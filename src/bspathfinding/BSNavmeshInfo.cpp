@@ -259,9 +259,9 @@ bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const char* object, Counted** out)
 
 // @f4 0x14250ee00  bspathfinding/BSNavmeshInfo.cpp:109
 // Copies the object's pointer at offset 0x40 into *out and answers whether it is set.
-bool BSNavmeshInfo_GetNavMesh(char* object, void** out)
+bool BSNavmeshInfo_GetNavMesh(char* object, void** aReturnNavMeshPtr)
 {
-    *out = *reinterpret_cast<void**>(object + 0x40);
+    *aReturnNavMeshPtr = *reinterpret_cast<void**>(object + 0x40);
     return *reinterpret_cast<void**>(object + 0x40) != 0;
 }
 
@@ -278,8 +278,8 @@ struct UnkObject {
     void* unk40;
 };
 
-void BSNavmeshInfo_SetNavMesh(UnkObject* self, void* value) {
-    self->unk40 = value;
+void BSNavmeshInfo_SetNavMesh(UnkObject* self, void* apNavMesh) {
+    self->unk40 = apNavMesh;
 }
 
 // @f4 0x14250ee30  bspathfinding/BSNavmeshInfo.cpp:65
@@ -479,10 +479,10 @@ public:
     virtual void unk08(uint32_t* value);
 };
 
-void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_unsigned_int(Writer* writer, uint32_t* values, uint16_t count)
+void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_unsigned_int(Writer* arVisitor, uint32_t* aInOutArray, uint16_t ausSize)
 {
-    for (uint32_t i = 0; i < count; ++i)
-        writer->unk08(&values[i]);
+    for (uint32_t i = 0; i < ausSize; ++i)
+        arVisitor->unk08(&aInOutArray[i]);
 }
 
 // @f4 0x14250f1e0  bspathfinding/bspathingnumericidvisitorhelper.h:62

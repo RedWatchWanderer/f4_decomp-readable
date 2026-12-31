@@ -41,6 +41,6 @@ public:
     bool operator!=(const NiCapsule&) const;
 };
 // src: PC_PDB_2019 0x141bfe360
-bool NiCapsule::operator!=(const NiCapsule& other) const {
-    return !(*this == other);
+bool NiCapsule::operator!=(const NiCapsule& kCapsule) const {
+    return !(*this == kCapsule);
 }

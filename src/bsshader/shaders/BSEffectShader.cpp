@@ -626,83 +626,83 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
 }   // namespace ns_BSEffectShader_SetupGeometryMembrane
 
 // @f4 0x1428887a0  bsshader/shaders/BSEffectShader.cpp:1198
-void BSEffectShader_GetTechniqueName(const void* shader, unsigned int flags, char* name, unsigned int capacity)
+void BSEffectShader_GetTechniqueName(const void* shader, unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize)
 {
-    strcpy_s(name, capacity, "BSEffect");
-    if (flags & (1u << 0))
-        strcat_s(name, capacity, "Vc");
-    if (flags & (1u << 1))
-        strcat_s(name, capacity, "Sk");
-    if (flags & (1u << 2))
-        strcat_s(name, capacity, "Tex");
-    if (flags & (1u << 3))
-        strcat_s(name, capacity, "I");
-    if (flags & (1u << 4))
-        strcat_s(name, capacity, "Fo");
-    if (flags & (1u << 5))
-        strcat_s(name, capacity, "Ab");
-    if (flags & (1u << 6))
-        strcat_s(name, capacity, "Mb");
-    if (flags & (1u << 7))
-        strcat_s(name, capacity, "Ptcl");
-    if (flags & (1u << 8))
-        strcat_s(name, capacity, "Sptcl");
-    if (flags & (1u << 9))
-        strcat_s(name, capacity, "Mem");
-    if (flags & (1u << 10))
-        strcat_s(name, capacity, "Lit");
-    if (flags & (1u << 11))
-        strcat_s(name, capacity, "Projuv");
-    if (flags & (1u << 12))
-        strcat_s(name, capacity, "Soft");
-    if ((flags & (1u << 13)) && (flags & (1u << 14)))
-        strcat_s(name, capacity, "Grayca");
-    else if (flags & (1u << 13))
-        strcat_s(name, capacity, "Grayc");
-    else if (flags & (1u << 14))
-        strcat_s(name, capacity, "Graya");
-    if (flags & (1u << 15))
-        strcat_s(name, capacity, "Notexa");
-    if (flags & (1u << 16))
-        strcat_s(name, capacity, "Mbdecal");
-    if (flags & (1u << 17))
-        strcat_s(name, capacity, "At");
-    if (flags & (1u << 18))
-        strcat_s(name, capacity, "Sky");
-    if (flags & (1u << 19))
-        strcat_s(name, capacity, "Env");
-    if (flags & (1u << 20))
-        strcat_s(name, capacity, "Pip");
-    if (flags & (1u << 21))
-        strcat_s(name, capacity, "Rgbfo");
-    if (flags & (1u << 22))
-        strcat_s(name, capacity, "Dist");
-    if (flags & (1u << 23))
-        strcat_s(name, capacity, "N");
-    if (flags & (1u << 24))
-        strcat_s(name, capacity, "Envr");
-    if (flags & (1u << 25))
-        strcat_s(name, capacity, "Envs");
-    if (flags & (1u << 26))
-        strcat_s(name, capacity, "Eye");
-    if (flags & (1u << 27))
-        strcat_s(name, capacity, "Uimr");
-    if (flags & (1u << 28))
-        strcat_s(name, capacity, "D");
-    if (flags & (1u << 29))
-        strcat_s(name, capacity, "Mi");
-    if (flags & (1u << 30))
-        strcat_s(name, capacity, "Pma");
+    strcpy_s(apBuffer, auiBufferSize, "BSEffect");
+    if (auiTechniqueID & (1u << 0))
+        strcat_s(apBuffer, auiBufferSize, "Vc");
+    if (auiTechniqueID & (1u << 1))
+        strcat_s(apBuffer, auiBufferSize, "Sk");
+    if (auiTechniqueID & (1u << 2))
+        strcat_s(apBuffer, auiBufferSize, "Tex");
+    if (auiTechniqueID & (1u << 3))
+        strcat_s(apBuffer, auiBufferSize, "I");
+    if (auiTechniqueID & (1u << 4))
+        strcat_s(apBuffer, auiBufferSize, "Fo");
+    if (auiTechniqueID & (1u << 5))
+        strcat_s(apBuffer, auiBufferSize, "Ab");
+    if (auiTechniqueID & (1u << 6))
+        strcat_s(apBuffer, auiBufferSize, "Mb");
+    if (auiTechniqueID & (1u << 7))
+        strcat_s(apBuffer, auiBufferSize, "Ptcl");
+    if (auiTechniqueID & (1u << 8))
+        strcat_s(apBuffer, auiBufferSize, "Sptcl");
+    if (auiTechniqueID & (1u << 9))
+        strcat_s(apBuffer, auiBufferSize, "Mem");
+    if (auiTechniqueID & (1u << 10))
+        strcat_s(apBuffer, auiBufferSize, "Lit");
+    if (auiTechniqueID & (1u << 11))
+        strcat_s(apBuffer, auiBufferSize, "Projuv");
+    if (auiTechniqueID & (1u << 12))
+        strcat_s(apBuffer, auiBufferSize, "Soft");
+    if ((auiTechniqueID & (1u << 13)) && (auiTechniqueID & (1u << 14)))
+        strcat_s(apBuffer, auiBufferSize, "Grayca");
+    else if (auiTechniqueID & (1u << 13))
+        strcat_s(apBuffer, auiBufferSize, "Grayc");
+    else if (auiTechniqueID & (1u << 14))
+        strcat_s(apBuffer, auiBufferSize, "Graya");
+    if (auiTechniqueID & (1u << 15))
+        strcat_s(apBuffer, auiBufferSize, "Notexa");
+    if (auiTechniqueID & (1u << 16))
+        strcat_s(apBuffer, auiBufferSize, "Mbdecal");
+    if (auiTechniqueID & (1u << 17))
+        strcat_s(apBuffer, auiBufferSize, "At");
+    if (auiTechniqueID & (1u << 18))
+        strcat_s(apBuffer, auiBufferSize, "Sky");
+    if (auiTechniqueID & (1u << 19))
+        strcat_s(apBuffer, auiBufferSize, "Env");
+    if (auiTechniqueID & (1u << 20))
+        strcat_s(apBuffer, auiBufferSize, "Pip");
+    if (auiTechniqueID & (1u << 21))
+        strcat_s(apBuffer, auiBufferSize, "Rgbfo");
+    if (auiTechniqueID & (1u << 22))
+        strcat_s(apBuffer, auiBufferSize, "Dist");
+    if (auiTechniqueID & (1u << 23))
+        strcat_s(apBuffer, auiBufferSize, "N");
+    if (auiTechniqueID & (1u << 24))
+        strcat_s(apBuffer, auiBufferSize, "Envr");
+    if (auiTechniqueID & (1u << 25))
+        strcat_s(apBuffer, auiBufferSize, "Envs");
+    if (auiTechniqueID & (1u << 26))
+        strcat_s(apBuffer, auiBufferSize, "Eye");
+    if (auiTechniqueID & (1u << 27))
+        strcat_s(apBuffer, auiBufferSize, "Uimr");
+    if (auiTechniqueID & (1u << 28))
+        strcat_s(apBuffer, auiBufferSize, "D");
+    if (auiTechniqueID & (1u << 29))
+        strcat_s(apBuffer, auiBufferSize, "Mi");
+    if (auiTechniqueID & (1u << 30))
+        strcat_s(apBuffer, auiBufferSize, "Pma");
 }
 
 // @f4 0x142888af0  bsshader/shaders/BSEffectShader.cpp:1278
 extern float BSEffectShader_fFalloffThreshold;
 extern float BSEffectShader_fAlphaToRGBScale;
 
-void BSEffectShader_SetBloodParams(float value, float value2)
+void BSEffectShader_SetBloodParams(float afFalloffThreshold, float afAlphaToRGBScale)
 {
-    BSEffectShader_fFalloffThreshold = value;
-    BSEffectShader_fAlphaToRGBScale = value2;
+    BSEffectShader_fFalloffThreshold = afFalloffThreshold;
+    BSEffectShader_fAlphaToRGBScale = afAlphaToRGBScale;
 }
 
 // @f4 0x142888b10  bsshader/shaders/BSEffectShader.cpp:99

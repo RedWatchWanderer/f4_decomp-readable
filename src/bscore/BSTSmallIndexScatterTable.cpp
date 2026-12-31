@@ -23,10 +23,10 @@ unsigned int RoundUpToPowerOfTwo(unsigned int value)
 
 // @f4 0x141b16980  bscore/BSTSmallIndexScatterTable.cpp:25
 // Reasoned: fills a run of 32-bit values with -1.
-void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(uint32_t* values, uint32_t count)
+void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(uint32_t* apTableA, uint32_t auiCount)
 {
-    for (uint32_t i = 0; i < count; ++i)
-        values[i] = 0xFFFFFFFF;
+    for (uint32_t i = 0; i < auiCount; ++i)
+        apTableA[i] = 0xFFFFFFFF;
 }
 
 // @f4 0x141b169b0  bscore/BSTSmallIndexScatterTable.cpp:51
@@ -123,13 +123,13 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" char BSTSmallIndexScatterTableUtil_uiInvalidTableA;
 
-extern "C" void BSTSmallIndexScatterTableUtil_DeleteTable(void* self)
+extern "C" void BSTSmallIndexScatterTableUtil_DeleteTable(void* apTable)
 {
-    if (self == &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
+    if (apTable == &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apTable, false);
 }

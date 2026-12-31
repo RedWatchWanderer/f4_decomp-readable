@@ -85,9 +85,9 @@ float CombatFormulas_GetDamageSkillMultiplier(ActorValueOwner* apActor, float af
 void CombatFormulas_CalcWeaponDamage_TESAmmo(void* a, void* b, void* c, float d, float e);
 
 // Reasoned: CombatFormulas_CalcWeaponDamage_TESAmmo without the third argument.
-void CombatFormulas_CalcWeaponDamage(void* a, void* b, float d, float e)
+void CombatFormulas_CalcWeaponDamage(void* apActorForm, void* apWeapon, float afCondition, float afDamageMultiplier)
 {
-    CombatFormulas_CalcWeaponDamage_TESAmmo(a, b, NULL, d, e);
+    CombatFormulas_CalcWeaponDamage_TESAmmo(apActorForm, apWeapon, NULL, afCondition, afDamageMultiplier);
 }
 
 // @f4 0x14065f030  shared/formulas/CombatFormulas.cpp:1206
@@ -634,10 +634,10 @@ float CombatFormulas_CalcBlock(float afRating, float afBlockSkill, float afShiel
 // @f4 0x14065fff0  shared/formulas/CombatFormulas.cpp:1801
 extern "C" float fCombatDistance_uValue_str;
 
-float CombatFormulas_CalcWeaponReach(float scalar)
+float CombatFormulas_CalcWeaponReach(float afReachMultiplier)
 {
     float factor = fCombatDistance_uValue_str;
-    return scalar * factor;
+    return afReachMultiplier * factor;
 }
 
 // @f4 0x1406601f0  shared/formulas/CombatFormulas.cpp:1837
@@ -1001,10 +1001,10 @@ struct CombatFormulas_CalcBlockActionPointsDrain_Struct {
     int32_t unkac;
 };
 
-extern "C" float CombatFormulas_CalcBlockActionPointsDrain(CombatFormulas_CalcBlockActionPointsDrain_Struct* self)
+extern "C" float CombatFormulas_CalcBlockActionPointsDrain(CombatFormulas_CalcBlockActionPointsDrain_Struct* arHitData)
 {
-    float fblockedDamage = self->unka0 * self->unk94;
-    float b = (float)self->unkac * fActionPointsBlockStaggerMult_uValue_str + fActionPointsBlockBase_uValue_str;
+    float fblockedDamage = arHitData->unka0 * arHitData->unk94;
+    float b = (float)arHitData->unkac * fActionPointsBlockStaggerMult_uValue_str + fActionPointsBlockBase_uValue_str;
     return fblockedDamage * fActionPointsBlockDmgMult_uValue_str + b;
 }
 
@@ -1282,11 +1282,11 @@ extern float fBloodSplatterCountDamageBase_uValue_str;
 
 float BSRandom_Float(float lo, float hi);
 
-int CombatFormulas_GetScreenSplatterCount(float level)
+int CombatFormulas_GetScreenSplatterCount(float fDamage)
 {
     float range = fBloodSplatterCountRandomMargin_uValue_str;
     float fbase = fBloodSplatterCountBase_uValue_str;
-    float fdamage = fBloodSplatterCountDamageMult_uValue_str * level + fBloodSplatterCountDamageBase_uValue_str;
+    float fdamage = fBloodSplatterCountDamageMult_uValue_str * fDamage + fBloodSplatterCountDamageBase_uValue_str;
     float frandom = BSRandom_Float(-range, range);
     int value = (int)((fdamage + fbase) + frandom);
     return value < 0 ? 0 : value;
@@ -2022,11 +2022,11 @@ extern float fScopeSteadyAPDrainPerSec_uValue_str;
 
 bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject, float* result, ...);
 
-float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* subject, float magnitude)
+float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* arActor, float afDeltaSec)
 {
     float fdrainMult = real_3f800000;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SCOPE_HOLD_BREATH_AP_DRAIN_MULT, subject, &fdrainMult);
-    return -(fScopeSteadyAPDrainPerSec_uValue_str * fdrainMult * magnitude);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SCOPE_HOLD_BREATH_AP_DRAIN_MULT, arActor, &fdrainMult);
+    return -(fScopeSteadyAPDrainPerSec_uValue_str * fdrainMult * afDeltaSec);
 }
 
 // @f4 0x140661c40  shared/formulas/CombatFormulas.cpp:2670
@@ -3581,8 +3581,8 @@ bool TESObjectWEAP_IsVariablePowerWeapon(UnknownData* object, UnknownData* other
 
 // @f4 0x140663560  gamebryo/corelibs/nimain/win32/NiMath.inl:142
 // Returns the larger of the two values.
-int NiMax(int a, int b) {
-    return a > b ? a : b;
+int NiMax(int iA, int iB) {
+    return iA > iB ? iA : iB;
 }
 
 // @f4 0x140663570  shared/ai/ActorValue.h:195

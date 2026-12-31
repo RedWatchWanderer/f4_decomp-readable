@@ -100,9 +100,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x142510220
-void BSNavmeshBounds::Read(BSPathingStreamRead &arStream) {
-  BoundingBoxMin.Read(arStream);
-  BoundingBoxMax.Read(arStream);
+void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
+  BoundingBoxMin.Read(aStream);
+  BoundingBoxMax.Read(aStream);
   if (pTriangles) {
     GetManager().GetThreadScrapHeap()->Deallocate(pTriangles);
     pTriangles = 0;
@@ -112,23 +112,23 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &arStream) {
     pVertices = 0;
   }
   unsigned uisize = 0;
-  arStream.ReadUnsigned(uisize);
+  aStream.ReadUnsigned(uisize);
   uiNumTriangles = static_cast<unsigned short>(uisize);
   if (uiNumTriangles) {
     unsigned bytes = uiNumTriangles * unsigned(sizeof(*pTriangles));
     pTriangles = static_cast<NavMeshBoundsTriangle *>(
         GetManager().GetThreadScrapHeap()->Allocate(bytes, 8));
     for (unsigned short i = 0; i < uiNumTriangles; ++i)
-      pTriangles[i].Read(arStream);
+      pTriangles[i].Read(aStream);
   }
-  arStream.ReadUnsigned(uisize);
+  aStream.ReadUnsigned(uisize);
   uiNumVertices = static_cast<unsigned short>(uisize);
   if (uiNumVertices) {
     unsigned bytes = uiNumVertices * unsigned(sizeof(*pVertices));
     pVertices = static_cast<NiPoint3 *>(
         GetManager().GetThreadScrapHeap()->Allocate(bytes, 8));
     for (unsigned short i = 0; i < uiNumVertices; ++i)
-      pVertices[i].Read(arStream);
+      pVertices[i].Read(aStream);
   }
 }
 }   // namespace ns_BSNavmeshBounds_Read

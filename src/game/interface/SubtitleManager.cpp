@@ -138,9 +138,9 @@ extern char bGeneralSubtitles_G;
 extern uint8_t bGeneralSubtitles_G_uValue_str;
 void SettingHandlerMap_SettingUpdated(void *object);
 
-void SubtitleManager::SetGeneralSubtitlesEnabled(bool value) {
+void SubtitleManager::SetGeneralSubtitlesEnabled(bool abFlag) {
   void *global = &bGeneralSubtitles_G;
-  bGeneralSubtitles_G_uValue_str = value;
+  bGeneralSubtitles_G_uValue_str = abFlag;
   SettingHandlerMap_SettingUpdated(global);
 }
 
@@ -197,10 +197,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int SubtitleManager_lambda_bbd91feb_operator_call(void* self, Closable21e* target)
+int SubtitleManager_lambda_bbd91feb_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -218,10 +218,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int SubtitleManager_lambda_bbd91feb_helper_func_cdecl(Closable221* self)
+int SubtitleManager_lambda_bbd91feb_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -248,11 +248,11 @@ struct LookupContext {
     int* expected;
 };
 
-bool SubtitleManager_lambda_28f16390_operator_call(LookupContext* self, unsigned int arg)
+bool SubtitleManager_lambda_28f16390_operator_call(LookupContext* self, unsigned int auiAliasID)
 {
     LookupResult result;
     int* expected = self->expected;
-    int* found = (int*)TESQuest_GetAliasedRef(self->holder->object, &result, arg);
+    int* found = (int*)TESQuest_GetAliasedRef(self->holder->object, &result, auiAliasID);
     *self->matched = (*found == *expected);
     return *self->matched == false;
 }

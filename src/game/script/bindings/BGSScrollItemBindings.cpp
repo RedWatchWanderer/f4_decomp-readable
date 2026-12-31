@@ -88,7 +88,7 @@ struct Type1_10
 unsigned char GameScript_WriteFormIDToSave(unsigned __int64, unsigned int);
 unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 
-unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __int64 auiArg1)
+unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __int64 arStorage)
 {
 	Type1_10* p102 = apThis->p10;
 	unsigned int formID;
@@ -97,17 +97,17 @@ unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __i
 	{
 	formID = p102->u14;
 	}
-	unsigned char retVal = GameScript_WriteFormIDToSave(auiArg1, formID);
+	unsigned char retVal = GameScript_WriteFormIDToSave(arStorage, formID);
 	unsigned __int64 v3;
 	v3 = retVal;
 	if ((unsigned char)retVal)
 	{
-	unsigned char k182 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->k18);
+	unsigned char k182 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k18);
 	unsigned __int64 v2;
 	v2 = k182;
 	if ((unsigned char)k182)
 	{
-	unsigned char k1c2 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->k1c);
+	unsigned char k1c2 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k1c);
 	if ((unsigned char)k1c2)
 	{
 	return 1;

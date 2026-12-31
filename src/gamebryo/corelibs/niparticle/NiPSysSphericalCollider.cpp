@@ -28,13 +28,13 @@ struct PhysicsObject {
     uint32_t shapeFlags;
 
     void NiPSysCollider_CopyMembers(PhysicsObject* target, CloneContext* context) const;
-    void NiPSysSphericalCollider_CopyMembers(PhysicsObject* target, CloneContext* context) const;
+    void NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const;
 };
 
-void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* target, CloneContext* context) const
+void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const
 {
-    NiPSysCollider_CopyMembers(target, context);
-    target->shapeFlags = shapeFlags;
+    NiPSysCollider_CopyMembers(pkDest, kCloning);
+    pkDest->shapeFlags = shapeFlags;
 }
 
 // @f4 0x141c79bf0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:218
@@ -107,13 +107,13 @@ struct Cls {
     uint8_t unk48[0x358];
 };
 
-extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, void* arg)
+extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, void* kStream)
 {
     NiPSysCollider_SaveBinary(self);
-    void** vtbl = *reinterpret_cast<void***>(arg);
+    void** vtbl = *reinterpret_cast<void***>(kStream);
     typedef void (*Fn58)(void*, void*);
-    reinterpret_cast<Fn58>(vtbl[0x58 / 8])(arg, self->unk40);
-    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x3a0);
+    reinterpret_cast<Fn58>(vtbl[0x58 / 8])(kStream, self->unk40);
+    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(kStream) + 0x3a0);
     void** vtbl2 = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, void*, uint32_t);
     uint64_t result = reinterpret_cast<Fn30>(vtbl2[0x30 / 8])(rbx, reinterpret_cast<uint8_t*>(self) + 0x48, 4);
@@ -756,10 +756,10 @@ struct Object {
 };
 
 // src: reasoned; stores the value unless it is negative. Name unknown.
-void NiPSysSphericalCollider_SetRadius(Object* object, float value)
+void NiPSysSphericalCollider_SetRadius(Object* object, float fRadius)
 {
-    if (value >= 0.0f) {
-        object->value = value;
+    if (fRadius >= 0.0f) {
+        object->value = fRadius;
     }
 }
 

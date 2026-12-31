@@ -162,9 +162,9 @@ uint32_t __fastcall target(uint32_t aeType, float afIntensity) {
 
 // @f4 0x141b26490  bsdevices/BSRumble.cpp:184
 extern unsigned char bRumble;
-void Rumble_SetRumble(unsigned char value)
+void Rumble_SetRumble(unsigned char abRumble)
 {
-    bRumble = value;
+    bRumble = abRumble;
 }
 
 // @f4 0x141b268c0  bsdevices/bsrumble_xinput.cpp:53

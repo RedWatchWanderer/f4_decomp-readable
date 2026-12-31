@@ -408,30 +408,30 @@ struct Object
 	unsigned char uc;
 };
 
-unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1* apArg1)
+unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1* arOther)
 {
-	if (apThis->u0 == (unsigned short)apArg1->u0)
+	if (apThis->u0 == (unsigned short)arOther->u0)
 	{
-	if (apThis->u2 == (unsigned short)apArg1->u2)
+	if (apThis->u2 == (unsigned short)arOther->u2)
 	{
-	if (apThis->u4 == (unsigned char)apArg1->u4)
+	if (apThis->u4 == (unsigned char)arOther->u4)
 	{
-	if (apThis->u5 == (unsigned char)apArg1->u5)
+	if (apThis->u5 == (unsigned char)arOther->u5)
 	{
-	if (apThis->u6 == (unsigned char)apArg1->u6)
+	if (apThis->u6 == (unsigned char)arOther->u6)
 	{
-	unsigned char v0 = apArg1->u7;
+	unsigned char v0 = arOther->u7;
 	if (apThis->u7 == (unsigned char)v0)
 	{
-	if (apThis->u8 == (unsigned char)apArg1->u8)
+	if (apThis->u8 == (unsigned char)arOther->u8)
 	{
-	if (apThis->u9 == (unsigned char)apArg1->u9)
+	if (apThis->u9 == (unsigned char)arOther->u9)
 	{
 	if (apThis->ua == (signed char)((unsigned char)v0))
 	{
-	if (apThis->ub == (unsigned char)apArg1->ub)
+	if (apThis->ub == (unsigned char)arOther->ub)
 	{
-	unsigned char v1 = apArg1->uc;
+	unsigned char v1 = arOther->uc;
 	if (apThis->uc == (unsigned char)v1)
 	{
 	return 1;

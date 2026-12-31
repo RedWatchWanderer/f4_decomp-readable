@@ -634,11 +634,11 @@ struct FreeList {
 };
 
 // Pushes a free block onto the list: links it to the old head, counts it and makes it the new head.
-void bhkThreadMemorySource_BlockPage_PushBlock(FreeList* list, void** block)
+void bhkThreadMemorySource_BlockPage_PushBlock(FreeList* list, void** apBlock)
 {
-    *block = list->head;
+    *apBlock = list->head;
     ++list->count;
-    list->head = block;
+    list->head = apBlock;
 }
 
 // @f4 0x141e229f0  bshavok/bhkThreadMemorySource.cpp:171
@@ -1954,13 +1954,13 @@ __declspec(dllimport) int VirtualFree(void* lpAddress, size_t dwSize, unsigned l
 // DecommitRegionTail: releases the decommitable tail of a growable region and
 // marks the region released.  src: reasoned name from VirtualFree(MEM_DECOMMIT)
 // and the packed release bit in the region's state word.
-void DecommitRegionTail(int /* managerState */, uint64_t* state) {
-    uint64_t used = *state & 0x1fffffffffffffffULL;
-    uintptr_t uimemStart = ((uintptr_t)state + 0x4003fULL) & ~0x3ffffULL;
-    uintptr_t uimemEnd = ((uintptr_t)state + 0x20ULL + used) & ~0x3ffffULL;
+void DecommitRegionTail(int /* managerState */, uint64_t* apBlock) {
+    uint64_t used = *apBlock & 0x1fffffffffffffffULL;
+    uintptr_t uimemStart = ((uintptr_t)apBlock + 0x4003fULL) & ~0x3ffffULL;
+    uintptr_t uimemEnd = ((uintptr_t)apBlock + 0x20ULL + used) & ~0x3ffffULL;
     if (uimemStart < uimemEnd) {
         VirtualFree((void*)uimemStart, uimemEnd - uimemStart, 0x4000UL);
-        *state |= 0x2000000000000000ULL;
+        *apBlock |= 0x2000000000000000ULL;
     }
 }
 
@@ -2322,9 +2322,9 @@ void bhkThreadMemorySourceRunPMP(unsigned __int64 apHeap, unsigned int auiMemory
 // @f4 0x141e24850  bshavok/bhkThreadMemorySource.cpp:98
 // True for 1024, 2048, 4096 and 8192.  src: reasoned name
 // What the sizes are used for is not known yet.
-bool IsSize1KTo8K(int size)
+bool IsSize1KTo8K(int aSize)
 {
-    switch (size) {
+    switch (aSize) {
     case 0x400:
     case 0x800:
     case 0x1000:

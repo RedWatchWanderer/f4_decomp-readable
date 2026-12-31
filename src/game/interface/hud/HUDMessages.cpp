@@ -6122,11 +6122,11 @@ struct OwnedSlotArray {
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, here owning
 // pointers, so each one deletes its object).
-void BSTArray_DestructItems_BSGFxFunctionBase(OwnedSlotArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BSGFxFunctionBase(OwnedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    OwnedSlotObject** slot = array->data + index;
-    if (count) {
-        uint64_t i = count;
+    OwnedSlotObject** slot = array->data + aiStartIndex;
+    if (aiCount) {
+        uint64_t i = aiCount;
         do {
             delete *slot;
             ++slot;

@@ -3748,8 +3748,8 @@ struct hknpAabbQueryUtil
 		hits->pushBack(shapeKey);
 	}
 
-	static void addHit(const hknpBody* __restrict queryBody, const hknpQueryFilterData& queryFilterData,
-		const hknpBody* __restrict targetBody, hkUint32 shapeKey, const hknpQueryFilterData& targetFilterData,
+	static void addHit(const hknpBody* __restrict queryBody, const hknpQueryFilterData& queryShapeFilterData,
+		const hknpBody* __restrict targetBody, hkUint32 targetShapeKey, const hknpQueryFilterData& targetShapeFilterData,
 		hknpCollisionQueryCollector* collector);
 };
 
@@ -4070,21 +4070,21 @@ struct hknpCompressedMeshShapeTree : public hkcdStaticMeshTreeBase
 class hknpCompressedMeshShapeKeyMask;
 
 // src: PC_PDB_2019 0x1414f92c0
-void hknpAabbQueryUtil::addHit(const hknpBody* __restrict queryBody, const hknpQueryFilterData& queryFilterData,
-	const hknpBody* __restrict targetBody, hkUint32 shapeKey, const hknpQueryFilterData& targetFilterData,
+void hknpAabbQueryUtil::addHit(const hknpBody* __restrict queryBody, const hknpQueryFilterData& queryShapeFilterData,
+	const hknpBody* __restrict targetBody, hkUint32 targetShapeKey, const hknpQueryFilterData& targetShapeFilterData,
 	hknpCollisionQueryCollector* collector)
 {
 	hknpCollisionResult result;
 	result.m_queryType = hknpCollisionQueryType::QUERY_AABB;
 	result.m_queryBodyInfo.m_bodyId = getBodyId(queryBody);
-	result.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
-	result.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
-	result.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
+	result.m_queryBodyInfo.m_shapeMaterialId = queryShapeFilterData.m_materialId;
+	result.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryShapeFilterData.m_collisionFilterInfo;
+	result.m_queryBodyInfo.m_shapeUserData = queryShapeFilterData.m_userData;
 	result.m_hitBodyInfo.m_bodyId = getBodyId(targetBody);
-	result.m_hitBodyInfo.m_shapeKey = shapeKey;
-	result.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
-	result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
-	result.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+	result.m_hitBodyInfo.m_shapeKey = targetShapeKey;
+	result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
+	result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+	result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
 	collector->addHit(result);
 }
 }   // namespace ns_hknpAabbQueryUtil_addHit_hknpQueryFilterData_hknpCollisionQueryCollector

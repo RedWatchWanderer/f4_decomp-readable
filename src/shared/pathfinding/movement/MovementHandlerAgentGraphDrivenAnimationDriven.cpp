@@ -193,8 +193,8 @@ struct UnkObject {
     void* unk28;
 };
 
-void MovementHandlerAgentGraphDrivenAnimationDriven_RegisterWithController(UnkObject* self, void* value) {
-    self->unk28 = value;
+void MovementHandlerAgentGraphDrivenAnimationDriven_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
+    self->unk28 = arRegisterInterface;
 }
 
 // @f4 0x140282ca0  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:83
@@ -289,9 +289,9 @@ struct TargetObject
     void** vtable;
 };
 
-void MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame(SourceObject* source, TargetObject* target)
+void MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame(SourceObject* source, TargetObject* arStream)
 {
-    ((void (*)(TargetObject*, uint32_t))target->vtable[4])(target, source->unk20);
+    ((void (*)(TargetObject*, uint32_t))arStream->vtable[4])(arStream, source->unk20);
 }
 
 // @f4 0x140282ed0  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:160
@@ -488,11 +488,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 

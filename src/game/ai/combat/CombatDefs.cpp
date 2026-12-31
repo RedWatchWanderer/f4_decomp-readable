@@ -107,10 +107,10 @@ void CombatRange::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
 // src: reasoned name (one instance of a save template). Writes both 4-byte values to the stream.
-void CombatRange::LoadGame(BGSLoadGameBuffer* stream)
+void CombatRange::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fMinRange, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &fMaxRange, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fMinRange, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fMaxRange, 4, 4);
 }
 
 // @f4 0x1408aacc0  bsmain/BSQueuedResourceCollection.h:216
@@ -244,9 +244,9 @@ class DataStream;
 void BGSLoadGameBuffer_LoadDataEndian(DataStream* stream, void* buffer, uint32_t size, uint32_t alignment);
 
 // src: reasoned name (one instance of a typed read). Reads a 4-byte value from the stream.
-void CombatFlagsT_int_LoadGame(uint32_t* value, DataStream* stream)
+void CombatFlagsT_int_LoadGame(uint32_t* value, DataStream* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, value, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, value, 4, 4);
 }
 
 // @f4 0x1408ab040  game/ai/combat/CombatDefs.h:43

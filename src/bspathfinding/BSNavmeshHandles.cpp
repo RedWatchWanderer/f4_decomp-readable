@@ -89,11 +89,11 @@ int BSNavmeshTriHandle::Print(char* apBuffer, uint32_t aiSize) const
 void* BSNavmesh_QNavmeshInfo(void* navmesh);
 
 // Copies a navmesh location: the navmesh through BSNavmesh_QNavmeshInfo, the 16-bit index at +0x8 and the 32-bit value at +0x10.
-char* BSNavmeshEdgeHandle_ctor(char* target, const char* source)
+char* BSNavmeshEdgeHandle_ctor(char* target, const char* aFastEdgeHandle)
 {
-    *reinterpret_cast<void**>(target) = BSNavmesh_QNavmeshInfo(*reinterpret_cast<void* const*>(source));
-    *reinterpret_cast<uint16_t*>(target + 8) = *reinterpret_cast<const uint16_t*>(source + 8);
-    *reinterpret_cast<uint32_t*>(target + 0x10) = *reinterpret_cast<const uint32_t*>(source + 0x10);
+    *reinterpret_cast<void**>(target) = BSNavmesh_QNavmeshInfo(*reinterpret_cast<void* const*>(aFastEdgeHandle));
+    *reinterpret_cast<uint16_t*>(target + 8) = *reinterpret_cast<const uint16_t*>(aFastEdgeHandle + 8);
+    *reinterpret_cast<uint32_t*>(target + 0x10) = *reinterpret_cast<const uint32_t*>(aFastEdgeHandle + 0x10);
     return target;
 }
 

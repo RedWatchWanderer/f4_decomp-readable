@@ -757,10 +757,10 @@ struct Object {
 };
 
 // Constructs the object for owner and kind, clearing its 0x5460-byte data block.
-Object* BSInstanceGroupPass_ctor(Object* object, void* owner, uint32_t kind)
+Object* BSInstanceGroupPass_ctor(Object* object, void* apGroup, uint32_t aiShader)
 {
-    object->owner = owner;
-    object->kind = kind;
+    object->owner = apGroup;
+    object->kind = aiShader;
     object->pointer = 0;
     object->count = 0;
     memset(object->data, 0, sizeof(object->data));

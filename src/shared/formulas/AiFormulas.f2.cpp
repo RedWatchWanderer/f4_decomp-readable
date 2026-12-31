@@ -13,12 +13,12 @@
 extern "C" float BSRandom_Float(float, float);
 extern "C" float real_41c00000;
 
-extern "C" float AiFormulas_RandomHour(float a, float b)
+extern "C" float AiFormulas_RandomHour(float afMin, float afMax)
 {
-    if (a > b) {
-        b += real_41c00000;
+    if (afMin > afMax) {
+        afMax += real_41c00000;
     }
-    float fhour = BSRandom_Float(a, b);
+    float fhour = BSRandom_Float(afMin, afMax);
     float orig = fhour;
     float fadjustedHour = fhour - real_41c00000;
     if (fadjustedHour < 0.0f) {
@@ -416,9 +416,9 @@ extern float fAIEnergyLevelMult_uValue_str;   // scale
 extern float fAIEnergyLevelBase_uValue_str;   // offset
 extern float fAIIdleWaitTime_uValue_str;   // extra offset
 
-float AiFormulas_ComputeTimeTillNextIdle(int level)
+float AiFormulas_ComputeTimeTillNextIdle(int aiEngergyLevel)
 {
-    float value = (float)level * fAIEnergyLevelMult_uValue_str + fAIEnergyLevelBase_uValue_str + fAIIdleWaitTime_uValue_str;
+    float value = (float)aiEngergyLevel * fAIEnergyLevelMult_uValue_str + fAIEnergyLevelBase_uValue_str + fAIIdleWaitTime_uValue_str;
     float distance = fabsf((100.0f - value) * 0.01f);
     if (distance > 0.0f) {
         float result = 60.0f - distance * 40.0f;

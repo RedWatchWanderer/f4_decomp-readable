@@ -918,11 +918,11 @@ struct EventRegistrationObjectList
 };
 
 // src: reasoned (writes the entry count to the stream and serializes each entry on success)
-bool EventRegistrationObjectList::SaveEventList(void* owner, void*, BSStorage* arStorage)
+bool EventRegistrationObjectList::SaveEventList(void* aSaveLoadInterface, void*, BSStorage* arStorage)
 {
     ScriptEventSaveContext context;
     context.stream = arStorage;
-    context.owner = owner;
+    context.owner = aSaveLoadInterface;
     ScriptEventEntryList* entries = &list;
     uint32_t count = entries->end - entries->begin;
     bool ok = WriteUInt32(arStorage, count) == 0;
@@ -3139,9 +3139,9 @@ int BSTSetBase_ForEach_lambda_5fa9d02a(Table* table, void* arFunctor) {
 // @f4 0x14133ab50  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_641fe83a(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_641fe83a(void* self, void* value)
+void BSTSetBase_ForEach_lambda_641fe83a(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_641fe83a((uint8_t*)self + 8, &saved);
 }
 
@@ -6240,19 +6240,19 @@ struct BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectLi
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* entries)
+BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSFixedStringBSTSmartPointerGameScript_Internal_EventRegistrationObjectListBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

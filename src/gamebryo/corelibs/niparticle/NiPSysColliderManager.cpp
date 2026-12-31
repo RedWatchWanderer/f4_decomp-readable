@@ -103,10 +103,10 @@ struct NiStream;
 void NiPSysModifier_LoadBinary(NiPSysColliderManager* self, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* stream)
+void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* kStream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
+	NiPSysModifier_LoadBinary(self, kStream);
+	NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c6d270  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:141
@@ -124,7 +124,7 @@ void NiPSysModifier_LinkObject(LoadedObject_141c6d270* a_object, LoadSource* a_s
 class LoadedObject_141c6d270
 {
 public:
-	void NiPSysColliderManager_LinkObject(LoadSource* a_source);
+	void NiPSysColliderManager_LinkObject(LoadSource* kStream);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -135,10 +135,10 @@ public:
 	NiPointer<NiRefObject> m_object;  // 30
 };
 
-void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(LoadSource* a_source)
+void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(LoadSource* kStream)
 {
-	NiPSysModifier_LinkObject(this, a_source);
-	m_object = NiStream_GetObjectFromLinkID(a_source);
+	NiPSysModifier_LinkObject(this, kStream);
+	m_object = NiStream_GetObjectFromLinkID(kStream);
 }
 
 // @f4 0x141c6d2d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:148
@@ -546,18 +546,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -645,13 +645,13 @@ public:
 struct Object_141c6d8b0 {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* a_object);
+    void NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* apObject);
 };
 
-void Object_141c6d8b0::NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* a_object)
+void Object_141c6d8b0::NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 
@@ -666,9 +666,9 @@ struct C {
     void* unk30;
 };
 
-void NiPSysCollider_SetManager(C* self, void* value)
+void NiPSysCollider_SetManager(C* self, void* pkManager)
 {
-    self->unk30 = value;
+    self->unk30 = pkManager;
 }
 
 // @f4 0x141c6d8e0  gamebryo/corelibs/niparticle/NiPSysCollider.inl:67

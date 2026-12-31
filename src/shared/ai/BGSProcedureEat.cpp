@@ -254,18 +254,18 @@ int32_t Actor_GetProcessLevel(void *object);
 void BGSProcedureEatExecState_ProcessHigh(void *object, void *input);
 void BGSProcessContext_SetNodeSucceeded(void *input);
 
-void BGSProcedureEatExecState_Process(void *object, void *input) {
-  void *root = *static_cast<void **>(input);
+void BGSProcedureEatExecState_Process(void *object, void *arContext) {
+  void *root = *static_cast<void **>(arContext);
   void *nested = *static_cast<void **>(root);
   int32_t status = Actor_GetProcessLevel(nested);
   switch (status) {
   case 0:
   case 1:
-    BGSProcedureEatExecState_ProcessHigh(object, input);
+    BGSProcedureEatExecState_ProcessHigh(object, arContext);
     break;
   case 2:
   case 3:
-    BGSProcessContext_SetNodeSucceeded(input);
+    BGSProcessContext_SetNodeSucceeded(arContext);
     break;
   default:
     break;
@@ -291,33 +291,33 @@ struct Buf {
     uint32_t unk14;
 };
 
-extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* buf)
+extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(buf, self->unk08, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->unk08, 0);
 
-    uint32_t edi = buf->unk14 + 4;
+    uint32_t edi = apSaveGameBuffer->unk14 + 4;
     uint32_t ebp = self->unk10;
-    if (edi > buf->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, edi);
+    if (edi > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    *reinterpret_cast<uint32_t*>(buf->data + buf->unk14) = ebp;
-    buf->unk14 = edi;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->data + apSaveGameBuffer->unk14) = ebp;
+    apSaveGameBuffer->unk14 = edi;
 
     uint8_t b1 = self->unk14;
     ++edi;
-    if (edi > buf->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, edi);
+    if (edi > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    buf->data[buf->unk14] = b1;
-    buf->unk14 = edi;
+    apSaveGameBuffer->data[apSaveGameBuffer->unk14] = b1;
+    apSaveGameBuffer->unk14 = edi;
 
     uint8_t b2 = self->unk15;
     ++edi;
-    if (edi > buf->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, edi);
+    if (edi > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
-    buf->data[buf->unk14] = b2;
-    buf->unk14 = edi;
+    apSaveGameBuffer->data[apSaveGameBuffer->unk14] = b2;
+    apSaveGameBuffer->unk14 = edi;
 }
 
 // @f4 0x1406cc0c0  shared/ai/BGSProcedureEat.cpp:387
@@ -411,10 +411,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureEat_lambda_ab951320_operator_call(void* self, Closable21e* target)
+int BGSProcedureEat_lambda_ab951320_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -432,10 +432,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSProcedureEat_lambda_ab951320_helper_func_cdecl(Closable221* self)
+int BGSProcedureEat_lambda_ab951320_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1350,9 +1350,9 @@ void* BGSProcedureEat::BGSProcedureEat_scalar_deleting_dtor(unsigned int flags)
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureEat_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureEat_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

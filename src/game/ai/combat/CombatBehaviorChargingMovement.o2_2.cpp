@@ -124,20 +124,20 @@ void ObjectDeleter::BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_
 }   // namespace ns_BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy
 
 // @f4 0x14086eb30  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BSTSmallArray(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BSTSmallArray(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x14086eb40  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_CombatObjectBase(void* rcx)
+void BSTScatterTableKernel_DestructEntry_CombatObjectBase(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x14086eb50  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_uchar(void *object) {
-  char *bytes = static_cast<char *>(object);
+void BSTScatterTableKernel_DestructEntry_uchar(void *apEntry) {
+  char *bytes = static_cast<char *>(apEntry);
   *reinterpret_cast<uint64_t *>(bytes + 8) = 0;
 }
 
@@ -2774,10 +2774,10 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
-uint32_t CombatPathingGoalPolicy::GenerateClassType(const char* name)
+uint32_t CombatPathingGoalPolicy::GenerateClassType(const char* apString)
 {
     uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apString, 0, 0);
     return id;
 }
 
@@ -2788,10 +2788,10 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
-uint32_t CombatPathingRequest::GenerateClassType(const char* name)
+uint32_t CombatPathingRequest::GenerateClassType(const char* apString)
 {
     uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apString, 0, 0);
     return id;
 }
 
@@ -2802,10 +2802,10 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
 // there is none).
-uint32_t CombatPathingSearchPolicy::GenerateClassType(const char* name)
+uint32_t CombatPathingSearchPolicy::GenerateClassType(const char* apString)
 {
     uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apString, 0, 0);
     return id;
 }
 
@@ -4802,9 +4802,9 @@ Item28* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetLast(Item28Arr
 
 // @f4 0x140872920  game/ai/combat/CombatDefs.h:41
 // Returns the bits of *value that are also set in mask.
-unsigned int CombatFlagsT_int_GetMasked(const unsigned int* value, unsigned int mask)
+unsigned int CombatFlagsT_int_GetMasked(const unsigned int* value, unsigned int aMask)
 {
-    return *value & mask;
+    return *value & aMask;
 }
 
 // @f4 0x140872930  game/ai/ActorState.h:56
@@ -4856,19 +4856,19 @@ struct UintBSTSmallArrayCombatDelegateBase2EntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintBSTSmallArrayCombatDelegateBase2Entry* GetNewEntry(UintBSTSmallArrayCombatDelegateBase2Entry* entries);
+    UintBSTSmallArrayCombatDelegateBase2Entry* GetNewEntry(UintBSTSmallArrayCombatDelegateBase2Entry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSTSmallArrayCombatDelegateBase2Entry* UintBSTSmallArrayCombatDelegateBase2EntryKernel::GetNewEntry(UintBSTSmallArrayCombatDelegateBase2Entry* entries)
+UintBSTSmallArrayCombatDelegateBase2Entry* UintBSTSmallArrayCombatDelegateBase2EntryKernel::GetNewEntry(UintBSTSmallArrayCombatDelegateBase2Entry* apTable)
 {
     UintBSTSmallArrayCombatDelegateBase2Entry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -4976,9 +4976,9 @@ struct PackedIdParts {
 };
 
 // src: reasoned name (the first parameter is the unused owner). Packs the high part and the low 16 bits.
-uint32_t CombatPathingSearchPolicy_GetNodeKey(void* owner, const PackedIdParts* parts)
+uint32_t CombatPathingSearchPolicy_GetNodeKey(void* owner, const PackedIdParts* arNode)
 {
-    return (parts->source->High() << 16) | parts->low;
+    return (arNode->source->High() << 16) | arNode->low;
 }
 
 // @f4 0x140874c60  game/ai/combat/CombatBehaviorContext.inl:67
@@ -10369,9 +10369,9 @@ struct MemberOwnerd000 {
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_PageEnd_AStarNode(MemberOwnerd000* owner)
+void* BSTObjectArena_PageEnd_AStarNode(MemberOwnerd000* apPage)
 {
-    return owner->member;
+    return apPage->member;
 }
 
 // @f4 0x140878e70  game/ai/combat/CombatBehaviorThread.h:91
@@ -11662,9 +11662,9 @@ bool PositionedValue::RandomBool_CombatBehaviorChargingMovement()
 float BSRandom_Float0To1();
 
 // Whether the given value is at least the number the call returns.
-bool RandomBoolChance(float value)
+bool RandomBoolChance(float afPercent)
 {
-    return value >= BSRandom_Float0To1();
+    return afPercent >= BSRandom_Float0To1();
 }
 
 // @f4 0x14087a550  bssystem/bstfactory.h:100

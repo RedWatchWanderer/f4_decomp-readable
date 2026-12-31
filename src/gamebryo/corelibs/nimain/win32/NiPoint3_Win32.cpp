@@ -57,9 +57,9 @@ struct MeshNormal
 };
 
 // src: triangle geometry callers and the shared square-root table
-void NormalizeMeshNormals(MeshNormal* pkV, unsigned count, unsigned uiStride)
+void NormalizeMeshNormals(MeshNormal* pkV, unsigned uiNum, unsigned uiStride)
 {
-    for (unsigned i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < uiNum; ++i) {
         pkV->Normalize();
         pkV = reinterpret_cast<MeshNormal*>(reinterpret_cast<char*>(pkV) + uiStride);
     }
@@ -169,10 +169,10 @@ struct BlendPoint {
     }
 };
 
-void NiPoint3_WeightedPointsPlusWeightedPoints(BlendPoint* points, float weight, const BlendPoint* target, unsigned count)
+void NiPoint3_WeightedPointsPlusWeightedPoints(BlendPoint* pkDst, float fWeight, const BlendPoint* pkSrc, unsigned uiVerts)
 {
-    const float fOneMinusWeight = 1.0f - weight;
-    for (unsigned i = 0; i < count; ++i) {
-        points[i] = target[i] * fOneMinusWeight + points[i] * weight;
+    const float fOneMinusWeight = 1.0f - fWeight;
+    for (unsigned i = 0; i < uiVerts; ++i) {
+        pkDst[i] = pkSrc[i] * fOneMinusWeight + pkDst[i] * fWeight;
     }
 }

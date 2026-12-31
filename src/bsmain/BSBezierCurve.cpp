@@ -336,10 +336,10 @@ void BSBezierCurve_Sample_SetApproximateDistance(void* self, float afApprox)
 
 // @f4 0x141cf8b20  bsmain/BSBezierCurve.h:52
 // src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    dest[2] = src[2];
+void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* arPos) {
+    dest[0] = arPos[0];
+    dest[1] = arPos[1];
+    dest[2] = arPos[2];
 }
 
 // @f4 0x141cf8b40  bscore/BSTArray.inl:380

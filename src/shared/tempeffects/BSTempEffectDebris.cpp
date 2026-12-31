@@ -380,13 +380,13 @@ extern uint32_t      BSTempEffectDebris_DebrisLimitList_m_uiCount;  // element c
 
 // BSTempEffectDebris_AddtoDebrisCounter: insert value at the head of the global list.
 // Name unknown; kept as the address placeholder (Q9).
-void BSTempEffectDebris::AddtoDebrisCounter(BSTempEffectDebris* value) {
-    if (!value)
+void BSTempEffectDebris::AddtoDebrisCounter(BSTempEffectDebris* abDebrisObject) {
+    if (!abDebrisObject)
         return;
 
     NodeAllocator* allocator = &BSTempEffectDebris_DebrisLimitList;
     ListNode* node = allocator->allocate();
-    node->value = value;
+    node->value = abDebrisObject;
     node->prev = nullptr;
     node->next = BSTempEffectDebris_DebrisLimitList_m_pkHead;
 

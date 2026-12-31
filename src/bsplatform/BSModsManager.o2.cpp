@@ -527,19 +527,19 @@ struct Owned {
 };
 
 // Give the first object the second object's contents and free the first object's old data.  src: reasoned from code
-Owned& takeOver(Owned& a, Owned& b) {
+Owned& takeOver(Owned& a, Owned& other) {
     void (*oldRelease)(void*) = a.release;
-    a.release = b.release;
-    b.release = oldRelease;
+    a.release = other.release;
+    other.release = oldRelease;
     void* oldData = a.data;
-    a.data = b.data;
-    b.data = oldData;
-    if (b.release) {
-        b.release(b.data);
-        b.data = nullptr;
+    a.data = other.data;
+    other.data = oldData;
+    if (other.release) {
+        other.release(other.data);
+        other.data = nullptr;
         return a;
     }
-    b.data = nullptr;
+    other.data = nullptr;
     return a;
 }
 
@@ -644,22 +644,22 @@ struct CompletionContext
     void* context;
     Cleanup cleanup;
 
-    CompletionContext& bnet_UniquePtr_bnet_UgcPagedContentListResult_operator_assign(CompletionContext&& incoming);
+    CompletionContext& bnet_UniquePtr_bnet_UgcPagedContentListResult_operator_assign(CompletionContext&& other);
 };
 
-CompletionContext& CompletionContext::bnet_UniquePtr_bnet_UgcPagedContentListResult_operator_assign(CompletionContext&& incoming)
+CompletionContext& CompletionContext::bnet_UniquePtr_bnet_UgcPagedContentListResult_operator_assign(CompletionContext&& other)
 {
     Cleanup previousCleanup = cleanup;
-    cleanup = incoming.cleanup;
-    void* nextContext = incoming.context;
-    incoming.cleanup = previousCleanup;
+    cleanup = other.cleanup;
+    void* nextContext = other.context;
+    other.cleanup = previousCleanup;
     void* previousContext = context;
     context = nextContext;
-    Cleanup release = incoming.cleanup;
-    incoming.context = previousContext;
+    Cleanup release = other.cleanup;
+    other.context = previousContext;
     if (release)
         release(previousContext);
-    incoming.context = 0;
+    other.context = 0;
     return *this;
 }
 
@@ -1490,7 +1490,7 @@ public:
         return diff ? (diff - 1) : 9;
     }
 
-    void bnet_impl_detail_FixedString_Append_10_uint64(const char* src, size_t count);
+    void bnet_impl_detail_FixedString_Append_10_uint64(const char* pSrc, size_t count);
 
     char* heapStart;
     uint64_t unk08;
@@ -1499,8 +1499,8 @@ public:
     char inlineBuf[16];
 };
 
-void FixedString::bnet_impl_detail_FixedString_Append_10_uint64(const char* src, size_t count) {
-    if (src) {
+void FixedString::bnet_impl_detail_FixedString_Append_10_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             size_t newLength = length + count;
             bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
@@ -1511,7 +1511,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_10_uint64(const char* src,
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
-                memcpy(heapStart + length, src, count);
+                memcpy(heapStart + length, pSrc, count);
                 heapStart[newLength] = '\0';
                 length = newLength;
             } else {
@@ -1520,7 +1520,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_10_uint64(const char* src,
                 }
                 size_t avail = GetCapacity() - length;
                 size_t countToAppend = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, countToAppend);
+                memcpy(inlineBuf + length, pSrc, countToAppend);
                 length += countToAppend;
                 inlineBuf[length] = '\0';
             }
@@ -1584,7 +1584,7 @@ public:
         return diff ? (diff - 1) : 255;
     }
 
-    void bnet_impl_detail_FixedString_Append_256_uint64(const char* src, size_t count);
+    void bnet_impl_detail_FixedString_Append_256_uint64(const char* pSrc, size_t count);
 
     char* heapStart;
     uint64_t unk08;
@@ -1593,8 +1593,8 @@ public:
     char inlineBuf[256];
 };
 
-void FixedString::bnet_impl_detail_FixedString_Append_256_uint64(const char* src, size_t count) {
-    if (src) {
+void FixedString::bnet_impl_detail_FixedString_Append_256_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             size_t newLength = length + count;
             bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
@@ -1605,7 +1605,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_256_uint64(const char* src
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
-                memcpy(heapStart + length, src, count);
+                memcpy(heapStart + length, pSrc, count);
                 heapStart[newLength] = '\0';
                 length = newLength;
             } else {
@@ -1614,7 +1614,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_256_uint64(const char* src
                 }
                 size_t avail = GetCapacity() - length;
                 size_t countToAppend = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, countToAppend);
+                memcpy(inlineBuf + length, pSrc, countToAppend);
                 length += countToAppend;
                 inlineBuf[length] = '\0';
             }
@@ -1636,15 +1636,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_char_512_1(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_512_1_0(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_512_1_0(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_char_512_1(self, src, srcLength);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_char_512_1(self, pSrc, srcLength);
 }
 
 // @f4 0x142594930  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
@@ -1658,15 +1658,15 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 void bnet_impl_detail_FixedString_Append_50_uint64(void* self, const char* src, size_t count);
 }
 
-void bnet_impl_detail_FixedString_Append_char_50(void* self, const char* src) {
-    if (!src) {
+void bnet_impl_detail_FixedString_Append_char_50(void* self, const char* pSrc) {
+    if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
         return;
     }
-    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(src);
-    bnet_impl_detail_FixedString_Append_50_uint64(self, src, srcLength);
+    size_t srcLength = bnet_impl_StringUtil_CodePointLength_char(pSrc);
+    bnet_impl_detail_FixedString_Append_50_uint64(self, pSrc, srcLength);
 }
 
 // @f4 0x1425949a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
@@ -1698,7 +1698,7 @@ public:
         return diff ? (diff - 1) : 49;
     }
 
-    void bnet_impl_detail_FixedString_Append_50_uint64(const char* src, size_t count);
+    void bnet_impl_detail_FixedString_Append_50_uint64(const char* pSrc, size_t count);
 
     char* heapStart;
     uint64_t unk08;
@@ -1707,8 +1707,8 @@ public:
     char inlineBuf[50];
 };
 
-void FixedString::bnet_impl_detail_FixedString_Append_50_uint64(const char* src, size_t count) {
-    if (src) {
+void FixedString::bnet_impl_detail_FixedString_Append_50_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             size_t newLength = length + count;
             bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
@@ -1719,7 +1719,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_50_uint64(const char* src,
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
-                memcpy(heapStart + length, src, count);
+                memcpy(heapStart + length, pSrc, count);
                 heapStart[newLength] = '\0';
                 length = newLength;
             } else {
@@ -1728,7 +1728,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_50_uint64(const char* src,
                 }
                 size_t avail = GetCapacity() - length;
                 size_t countToAppend = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, countToAppend);
+                memcpy(inlineBuf + length, pSrc, countToAppend);
                 length += countToAppend;
                 inlineBuf[length] = '\0';
             }
@@ -1792,7 +1792,7 @@ public:
         return diff ? (diff - 1) : 63;
     }
 
-    void bnet_impl_detail_FixedString_Append_64_uint64(const char* src, size_t count);
+    void bnet_impl_detail_FixedString_Append_64_uint64(const char* pSrc, size_t count);
 
     char* heapStart;
     uint64_t unk08;
@@ -1801,8 +1801,8 @@ public:
     char inlineBuf[64];
 };
 
-void FixedString::bnet_impl_detail_FixedString_Append_64_uint64(const char* src, size_t count) {
-    if (src) {
+void FixedString::bnet_impl_detail_FixedString_Append_64_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             size_t newLength = length + count;
             bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
@@ -1813,7 +1813,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_64_uint64(const char* src,
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
-                memcpy(heapStart + length, src, count);
+                memcpy(heapStart + length, pSrc, count);
                 heapStart[newLength] = '\0';
                 length = newLength;
             } else {
@@ -1822,7 +1822,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_64_uint64(const char* src,
                 }
                 size_t avail = GetCapacity() - length;
                 size_t countToAppend = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, countToAppend);
+                memcpy(inlineBuf + length, pSrc, countToAppend);
                 length += countToAppend;
                 inlineBuf[length] = '\0';
             }
@@ -1890,7 +1890,7 @@ public:
         return diff ? (diff - 1) : 127;
     }
 
-    void bnet_impl_detail_FixedString_Append_128_uint64(const char* src, size_t count);
+    void bnet_impl_detail_FixedString_Append_128_uint64(const char* pSrc, size_t count);
 
     char* heapStart;
     uint64_t unk08;
@@ -1899,8 +1899,8 @@ public:
     char inlineBuf[128];
 };
 
-void FixedString::bnet_impl_detail_FixedString_Append_128_uint64(const char* src, size_t count) {
-    if (src) {
+void FixedString::bnet_impl_detail_FixedString_Append_128_uint64(const char* pSrc, size_t count) {
+    if (pSrc) {
         if (count) {
             size_t newLength = length + count;
             bool isAlreadyDynamicBuffer = (heapEnd - heapStart) != 0;
@@ -1911,7 +1911,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_128_uint64(const char* src
                     memcpy(heapStart, inlineBuf, length + 1);
                     inlineBuf[0] = '\0';
                 }
-                memcpy(heapStart + length, src, count);
+                memcpy(heapStart + length, pSrc, count);
                 heapStart[newLength] = '\0';
                 length = newLength;
             } else {
@@ -1920,7 +1920,7 @@ void FixedString::bnet_impl_detail_FixedString_Append_128_uint64(const char* src
                 }
                 size_t avail = GetCapacity() - length;
                 size_t countToAppend = MinSize(avail, count);
-                memcpy(inlineBuf + length, src, countToAppend);
+                memcpy(inlineBuf + length, pSrc, countToAppend);
                 length += countToAppend;
                 inlineBuf[length] = '\0';
             }
@@ -9627,23 +9627,23 @@ struct InlineIntVector {
 
     void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(size_t capacity);
     void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(const int& value);
-    void PushBack(const int& value);
+    void PushBack(const int& val);
 };
 
 // src: reasoned name from inline insertion and fallback to heap storage.
-void InlineIntVector::PushBack(const int& value) {
+void InlineIntVector::PushBack(const int& val) {
     if (heapBegin == heapEnd) {
         size_t newSize = inlineSize + 1;
         if (newSize > 10) {
             bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(newSize);
-            std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(value);
+            std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(val);
             inlineSize = heapEnd - heapBegin;
         } else {
-            new (inlineValues + newSize - 1) int(value);
+            new (inlineValues + newSize - 1) int(val);
             ++inlineSize;
         }
     } else {
-        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(value);
+        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(val);
         inlineSize = heapEnd - heapBegin;
     }
 }

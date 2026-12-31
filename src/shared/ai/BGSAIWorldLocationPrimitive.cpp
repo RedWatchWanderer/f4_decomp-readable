@@ -439,10 +439,10 @@ void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void
 void BGSLoadGameBuffer_LoadDataEndian(void* context, void* member, uint32_t first, uint32_t second);
 }
 
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5_wrapper(uint8_t* self, void* context)
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5_wrapper(uint8_t* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(context, self + 0x08);
-    BGSLoadGameBuffer_LoadDataEndian(context, self + 0x70, 1, 1);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x08);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x70, 1, 1);
 }
 
 // @f4 0x140009560  shared/ai/BGSAIWorldLocationPrimitive.cpp:385
@@ -609,19 +609,19 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR {
 // Stand-in owner of BGSLoadGameBuffer_LoadFormID_TESObjectREFR.  src: reasoned (staging file, no RTTI for it yet)
 class BGSLoadGameBuffer {
 public:
-    bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** out);
+    bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** arpForm);
 };
 
 // Placeholder callees (Q9 debt): bound by address, signatures inferred from this call site.
 extern bool     BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* helper, uint32_t* outHandle);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t handle);
 
-bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** out)
+bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(this, &iformID);
     TESForm* form = TESForm_GetFormByNumericID(iformID);
-    *out = dynamic_cast<TESObjectREFR*>(form);
+    *arpForm = dynamic_cast<TESObjectREFR*>(form);
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR
@@ -900,9 +900,9 @@ void ConstructFindTriangleForLocationFilter(FindTriangleForLocationFilter* objec
 
 // @f4 0x14000a350  bsmain/BSPointerHandle.h:283
 // Copies a 32-bit value from source to destination and returns the destination.
-uint32_t* BSPointerHandle_operator_assign(uint32_t* destination, const uint32_t* source)
+uint32_t* BSPointerHandle_operator_assign(uint32_t* destination, const uint32_t* ahThat)
 {
-    *destination = *source;
+    *destination = *ahThat;
     return destination;
 }
 
@@ -1547,10 +1547,10 @@ bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(uint32_
 }   // namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid
 
 // @f4 0x14000af40  bsmain/bspointerhandlemanager.h:193
-bool BSPointerHandleManager_Entry_IsValid(uint32_t* handlePtr, uint32_t idx)
+bool BSPointerHandleManager_Entry_IsValid(uint32_t* handlePtr, uint32_t aiAge)
 {
     uint32_t v = *handlePtr;
-    if ((v & (1u << 26)) == 0 || (v & 0x3e00000) != idx)
+    if ((v & (1u << 26)) == 0 || (v & 0x3e00000) != aiAge)
         return false;
     return true;
 }
@@ -1798,10 +1798,10 @@ void BSUntypedPointerHandle_21_5_SetBitwiseNull(Obj* self) { self->m_value = 0; 
 // @f4 0x14000b130  bsmain/BSHandleRefObject.inl:141
 struct Holder130a { void* ptr; uint32_t raw; };
 
-void BSHandleRefObject_SetHandleEntryIndex(Holder130a* self, uint32_t value)
+void BSHandleRefObject_SetHandleEntryIndex(Holder130a* self, uint32_t aiIndex)
 {
     self->raw &= 0x3ff;
-    self->raw |= (value << 11) | (1u << 10);
+    self->raw |= (aiIndex << 11) | (1u << 10);
 }
 
 // @f4 0x14000b150  bsmain/bspointerhandlemanager.h:202
@@ -1824,9 +1824,9 @@ struct VectorHolder
 };
 
 // Stores a 16-byte aligned vector into the member at offset 0x30.
-void NiTransform_SetTranslateScale(VectorHolder* holder, const __m128* value)
+void NiTransform_SetTranslateScale(VectorHolder* holder, const __m128* aXM)
 {
-    holder->value = *value;
+    holder->value = *aXM;
 }
 
 // @f4 0x14000b170  gamebryo/corelibs/nimain/NiMatrix3.h:224
@@ -1838,8 +1838,8 @@ void NiMatrix3_SetXMCol(__m128* vectors, uint32_t index, const __m128& value)
 
 // @f4 0x14000b180  gamebryo/corelibs/nimain/NiPoint4.h:87
 // NiPoint4_SetXMVector: copy one aligned 16-byte SSE vector from src to dst.
-void NiPoint4_SetXMVector(__m128* dst, const __m128* src) {
-    *dst = *src;
+void NiPoint4_SetXMVector(__m128* dst, const __m128* arVector) {
+    *dst = *arVector;
 }
 
 // @f4 0x14000b190  bscore/bsautolock.h:80
@@ -1869,34 +1869,34 @@ void NiMatrix3_Verify()
 
 // @f4 0x14000b1b0  WindowsKits/8.0/include/um/directxmathconvert.inl:728
 // Returns the 128-bit vector stored at the argument.
-__m128 DirectX_XMLoadFloat4A(__m128* p)
+__m128 DirectX_XMLoadFloat4A(__m128* pSource)
 {
-    return *p;
+    return *pSource;
 }
 
 // @f4 0x14000b1c0  WindowsKits/8.0/include/um/directxmathconvert.inl:1611
-void DirectX_XMStoreFloat4A(__m128* destination, const __m128* source)
+void DirectX_XMStoreFloat4A(__m128* pDestination, const __m128* V)
 {
-    *destination = *source;
+    *pDestination = *V;
 }
 
 // @f4 0x14000b1d0  WindowsKits/8.0/include/um/directxmathvector.inl:2737
-__m128 DirectX_XMVectorAdd(const __m128* left, const __m128* right)
+__m128 DirectX_XMVectorAdd(const __m128* V1, const __m128* V2)
 {
-    return _mm_add_ps(*left, *right);
+    return _mm_add_ps(*V1, *V2);
 }
 
 // @f4 0x14000b1e0  WindowsKits/8.0/include/um/directxmathvector.inl:2907
-__m128 DirectX_XMVectorMultiply(const __m128* left, const __m128* right)
+__m128 DirectX_XMVectorMultiply(const __m128* V1, const __m128* V2)
 {
-    return _mm_mul_ps(*left, *right);
+    return _mm_mul_ps(*V1, *V2);
 }
 
 // @f4 0x14000b1f0  WindowsKits/8.0/include/um/directxmathvector.inl:99
 // Broadcast a scalar float across all four lanes of the vector.
-__m128 DirectX_XMVectorReplicate(float f)
+__m128 DirectX_XMVectorReplicate(float Value)
 {
-    return _mm_set1_ps(f);
+    return _mm_set1_ps(Value);
 }
 
 // @f4 0x14000b200  gamebryo/corelibs/nimain/nismartpointer.h:191

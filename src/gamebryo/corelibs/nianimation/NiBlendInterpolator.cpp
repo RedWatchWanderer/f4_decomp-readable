@@ -1098,9 +1098,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads one value from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<char>(NiStream& stream, char& value)
+void NiStreamLoadBinary<char>(NiStream& kStream, char& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*kStream.input, &value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiStream
 
@@ -1157,9 +1157,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads one value from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& stream, NiTFlags<uint8_t, NiBlendInterpolator>& value)
+void NiStreamLoadBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& kStream, NiTFlags<uint8_t, NiBlendInterpolator>& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*kStream.input, &value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_NiBlendInterpolator
 
@@ -1213,9 +1213,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes one value to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<char>(NiStream& stream, char& value)
+void NiStreamSaveBinary<char>(NiStream& kStream, char& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*kStream.output, &value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_char_NiStream
 
@@ -1272,9 +1272,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes one value to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& stream, NiTFlags<uint8_t, NiBlendInterpolator>& value)
+void NiStreamSaveBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& kStream, NiTFlags<uint8_t, NiBlendInterpolator>& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*kStream.output, &value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_NiBlendInterpolator
 

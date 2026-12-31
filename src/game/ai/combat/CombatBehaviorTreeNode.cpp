@@ -187,13 +187,13 @@ struct CombatBehaviorTreeNode_FindChild_Struct {
     uint32_t unk24;
 };
 
-extern "C" void* CombatBehaviorTreeNode_FindChild(CombatBehaviorTreeNode_FindChild_Struct* self, uint64_t* keyPtr)
+extern "C" void* CombatBehaviorTreeNode_FindChild(CombatBehaviorTreeNode_FindChild_Struct* self, uint64_t* arID)
 {
     uint32_t count = self->unk20;
     uint32_t index = 0;
     if (count != 0) {
         uint64_t* items = self->unk18;
-        uint64_t key = *keyPtr;
+        uint64_t key = *arID;
         uint64_t* item = items;
         do {
             if (*(uint64_t*)(*item + 8) == key) {
@@ -216,12 +216,12 @@ struct Cls {
     uint32_t unk20;
 };
 
-extern "C" int CombatBehaviorTreeNode_FindChildIndex(Cls* self, void** key)
+extern "C" int CombatBehaviorTreeNode_FindChildIndex(Cls* self, void** arID)
 {
     uint32_t count = self->unk20;
     uint32_t i = 0;
     if (count != 0) {
-        void* k = *key;
+        void* k = *arID;
         void** p = self->unk18;
         do {
             void* entry = *p;

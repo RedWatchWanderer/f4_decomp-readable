@@ -316,17 +316,17 @@ void ButtonHintData_SetButtonVisible(char* self, bool abVisible)
 
 struct FlashingWidget
 {
-    void ButtonHintData_SetButtonFlashing(bool a_flashing);
+    void ButtonHintData_SetButtonFlashing(bool abFlashing);
     void BSGFxObject_SetMemberBool(const char* a_property, bool a_value);
 
     unsigned char pad00[0x94];
     bool flashing;
 };
 
-void FlashingWidget::ButtonHintData_SetButtonFlashing(bool a_flashing)
+void FlashingWidget::ButtonHintData_SetButtonFlashing(bool abFlashing)
 {
-    flashing = a_flashing;
-    BSGFxObject_SetMemberBool("ButtonFlashing", a_flashing);
+    flashing = abFlashing;
+    BSGFxObject_SetMemberBool("ButtonFlashing", abFlashing);
 }
 
 // @f4 0x140b05390  game/interface/menus/ButtonBarMenu.cpp:332

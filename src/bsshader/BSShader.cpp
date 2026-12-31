@@ -3840,73 +3840,73 @@ struct Owner {
 };
 
 // Reads the value through the second argument.
-int BSGraphics_Renderer_GetShaderID_ComputeShader(void*, Owner* p)
+int BSGraphics_Renderer_GetShaderID_ComputeShader(void*, Owner* apShader)
 {
-    return p->value;
+    return apShader->value;
 }
 
 // @f4 0x142894aa0  bsgraphics/win32/BSGraphicsRenderer.inl:1473
-int BSGraphics_Renderer_GetShaderID_DomainShader(void* self, int* value)
+int BSGraphics_Renderer_GetShaderID_DomainShader(void* self, int* apShader)
 {
-    return *value;
+    return *apShader;
 }
 
 // @f4 0x142894ab0  bsgraphics/win32/BSGraphicsRenderer.inl:1464
-int BSGraphics_Renderer_GetShaderID_HullShader(void* self, int* value)
+int BSGraphics_Renderer_GetShaderID_HullShader(void* self, int* apShader)
 {
-    return *value;
+    return *apShader;
 }
 
 // @f4 0x142894ac0  bsshader/BSShader.h:97
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* format, uint32_t value);
 
 // Writes "BSShader - Unspecified: <value>" into the buffer.
-void BSShader_GetTechniqueName(void* unused, uint32_t value, void* buffer, uint32_t size)
+void BSShader_GetTechniqueName(void* unused, uint32_t auiTechniqueID, void* apBuffer, uint32_t auiBufferSize)
 {
-    BSsprintf_char_uint64(buffer, size, "BSShader - Unspecified: %u", value);
+    BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSShader - Unspecified: %u", auiTechniqueID);
 }
 
 // @f4 0x142894ae0  bscore/BSTScatterTable.h:217
-void *BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader(const void *object, void *base, uint32_t mask) {
+void *BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader(const void *object, void *apTable, uint32_t auiHashValue) {
   const char *bytes = static_cast<const char *>(object);
-  uint64_t index = (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & mask;
-  return static_cast<char *>(base) + index * 16;
+  uint64_t index = (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & auiHashValue;
+  return static_cast<char *>(apTable) + index * 16;
 }
 
 // @f4 0x142894b00  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x142894b20  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x142894b40  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x142894b60  bscore/BSTScatterTable.h:217
@@ -3947,48 +3947,48 @@ HashEntry* HashTable::BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_T
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_6
 
 // @f4 0x142894ba0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PixelShader(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PixelShader(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x142894bc0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_VertexShader(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_VertexShader(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x142894be0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_ComputeShader(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_ComputeShader(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x142894bf0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_DomainShader(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_DomainShader(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x142894c00  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_HullShader(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_HullShader(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x142894c10  bscore/BSTScatterTable.h:701
@@ -4024,14 +4024,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_DomainShader(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_DomainShader(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

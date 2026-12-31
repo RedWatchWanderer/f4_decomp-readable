@@ -127,13 +127,13 @@ struct CubicPath {
 };
 extern void BSPathingSpline_Interpolate(const CubicPath *, float, CurvePoint &);
 
-float BSPathingSpline_ApproxLength(const CubicPath *path, float start, float end, unsigned segments) {
+float BSPathingSpline_ApproxLength(const CubicPath *path, float afStartParam, float afEndParam, unsigned aiSubdivisions) {
     CurvePoint lastPoint;
-    BSPathingSpline_Interpolate(path, start, lastPoint);
+    BSPathingSpline_Interpolate(path, afStartParam, lastPoint);
     float ftotalDistance = 0.0f;
-    for (unsigned i = 0; i < segments; ++i) {
-        float step = 1.0f / segments;
-        float t = start + (end - start) * (i + 1) * step;
+    for (unsigned i = 0; i < aiSubdivisions; ++i) {
+        float step = 1.0f / aiSubdivisions;
+        float t = afStartParam + (afEndParam - afStartParam) * (i + 1) * step;
         if (t > 1.0f) t = 1.0f;
         else if (t < 0.0f) t = 0.0f;
         CurvePoint newPoint;

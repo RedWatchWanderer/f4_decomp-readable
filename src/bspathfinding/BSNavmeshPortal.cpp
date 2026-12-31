@@ -25,11 +25,11 @@ struct BSPathingStreamWrite {
 };
 
 // Writes the record's 32-bit id, 16-bit index and byte (offsets 0, 4 and 6) to the stream.
-void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite& stream)
+void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite& arStream)
 {
-    stream.WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
-    stream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
-    stream.WriteUInt8(*(record + 6));
+    arStream.WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
+    arStream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
+    arStream.WriteUInt8(*(record + 6));
 }
 
 // @f4 0x14250ffb0  bspathfinding/BSNavmeshPortal.cpp:52
@@ -114,9 +114,9 @@ struct Visitor {
 };
 
 // Lets the visitor it is given visit the object (the visitor's second virtual function).
-void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor* visitor)
+void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor* arVisitor)
 {
-    visitor->Visit(object);
+    arVisitor->Visit(object);
 }
 
 // @f4 0x142510040  bspathfinding/BSNavmeshPortal.cpp:82
@@ -191,10 +191,10 @@ struct BSPathingStreamRead {
 void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* stream, void* object);
 
 // Writes the object's member at +0x8 to the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSPathingDoor.
-void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead& stream)
+void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead& arStream)
 {
-    stream.Write(object + 8);
-    BSTPathingFactoryManager_Read_BSPathingDoor(&stream, object);
+    arStream.Write(object + 8);
+    BSTPathingFactoryManager_Read_BSPathingDoor(&arStream, object);
 }
 
 // @f4 0x142510120  bspathfinding/BSNavmeshPortal.cpp:127

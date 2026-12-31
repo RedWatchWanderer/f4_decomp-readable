@@ -129,13 +129,13 @@ struct Record {
 };
 
 // AnimationSystemUtils_UtilsClipData_ctor_float: fills a record and returns it.  src: reasoned name (placeholder kept)
-Record* AnimationSystemUtils_UtilsClipData_ctor_float(Record* self, void* first, void* second, float x, float y, float z)
+Record* AnimationSystemUtils_UtilsClipData_ctor_float(Record* self, void* apClipData, void* apAnimData, float afPlaybackSpeed, float afMotionWeight, float afCurrentTime)
 {
-    self->first = first;
-    self->second = second;
-    self->x = x;
-    self->y = y;
-    self->z = z;
+    self->first = apClipData;
+    self->second = apAnimData;
+    self->x = afPlaybackSpeed;
+    self->y = afMotionWeight;
+    self->z = afCurrentTime;
     return self;
 }
 
@@ -172,13 +172,13 @@ struct DataBlock
     uint32_t field18;
 };
 
-extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_operator_assign(DataBlock* dest, const DataBlock* src)
+extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_operator_assign(DataBlock* dest, const DataBlock* arCopy)
 {
-    dest->field00 = src->field00;
-    dest->field08 = src->field08;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
-    dest->field18 = src->field18;
+    dest->field00 = arCopy->field00;
+    dest->field08 = arCopy->field08;
+    dest->field10 = arCopy->field10;
+    dest->field14 = arCopy->field14;
+    dest->field18 = arCopy->field18;
 
     return dest;
 }
@@ -323,10 +323,10 @@ class MeasureTarget;
 bool AnimationSystemUtils_GetTimesForClipDataFromEvent(MeasureSource* source, MeasureTarget* target, float* primary, float* secondary, bool flag);
 
 // The same measurement when only the first result is wanted.
-bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* source, MeasureTarget* target, float* primary, bool flag)
+bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* arClipData, MeasureTarget* arEventName, float* arfTime, bool abRelativeToCurrent)
 {
     float unused;
-    return AnimationSystemUtils_GetTimesForClipDataFromEvent(source, target, primary, &unused, flag);
+    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &unused, abRelativeToCurrent);
 }
 
 // @f4 0x140800520  shared/animation/AnimationSystemUtils.cpp:503
@@ -1053,10 +1053,10 @@ struct VisitedAny6B0 {
 
 // src: reasoned name (one instance of a functor template). Visits the item when there is one and notes it;
 // asks to continue.
-uint32_t AnimationSystemUtils_SyncFromTargetFunctor_operator_call(VisitedAny6B0* functor, VisitedItem6B0* const* item)
+uint32_t AnimationSystemUtils_SyncFromTargetFunctor_operator_call(VisitedAny6B0* functor, VisitedItem6B0* const* aspGraph)
 {
-    if (*item) {
-        BShkbAnimationGraph_SyncFromTargetImpl(*item);
+    if (*aspGraph) {
+        BShkbAnimationGraph_SyncFromTargetImpl(*aspGraph);
         functor->visited = true;
     }
     return 1;
@@ -1071,9 +1071,9 @@ struct MemberOwner1C8 {
 
 // src: reasoned name (one instance of a getter template). Hands out the address of the member at +0x1c8; returns
 // whether that address is null.
-uint32_t AnimationSystemUtils_GetAnimCharacterFunctor_operator_call(char** result, MemberOwner1C8* owner)
+uint32_t AnimationSystemUtils_GetAnimCharacterFunctor_operator_call(char** result, MemberOwner1C8* arGraph)
 {
-    char* member = owner->member;
+    char* member = arGraph->member;
     *result = member;
     return member == 0;
 }
@@ -1090,10 +1090,10 @@ struct TestFunctor700 {
 
 // src: reasoned name (one instance of a functor template). Tests the item with the stored argument when there is
 // one and keeps the answer.
-void AnimationSystemUtils_GetMotionStateFunctor_operator_call(TestFunctor700* functor, TestedItem700* const* item)
+void AnimationSystemUtils_GetMotionStateFunctor_operator_call(TestFunctor700* functor, TestedItem700* const* aspGraph)
 {
-    if (*item) {
-        functor->result = BShkbAnimationGraph_GetStateImpl(*item, functor->argument);
+    if (*aspGraph) {
+        functor->result = BShkbAnimationGraph_GetStateImpl(*aspGraph, functor->argument);
     }
 }
 
@@ -3797,9 +3797,9 @@ struct AnyPartVisitor {
 
 // src: reasoned name (one instance of a visitor template). Remembers whether any element's part passes the test;
 // always asks for the next one.
-uint32_t GraphInTransitionFunctor_operator_call(AnyPartVisitor* visitor, TestedPartOwner* element)
+uint32_t GraphInTransitionFunctor_operator_call(AnyPartVisitor* visitor, TestedPartOwner* arAnimationGraph)
 {
-    visitor->any = visitor->any || BShkbUtils_IsGraphInTransition(element->part);
+    visitor->any = visitor->any || BShkbUtils_IsGraphInTransition(arAnimationGraph->part);
     return 1;
 }
 
@@ -4377,12 +4377,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_SubgraphIdentifier {
 extern void BSTBTreePolicy_ClearNode_SubgraphIdentifier(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_SubgraphIdentifier(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_SubgraphIdentifier(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_SubgraphIdentifier(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_SubgraphIdentifier(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);

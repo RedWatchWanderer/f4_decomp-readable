@@ -387,11 +387,11 @@ bool BGSStandardSoundDef_DoGetMultiResolves(const BGSStandardSoundDef*)
 extern unsigned __int64 pPlayer_2;
 unsigned char TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned char TestConditions(unsigned __int64 auiArg0)
+unsigned char TestConditions(unsigned __int64 apConditions)
 {
-	if (auiArg0)
+	if (apConditions)
 	{
-	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(auiArg0, pPlayer_2, pPlayer_2);
+	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer_2, pPlayer_2);
 	if (!(unsigned char)tESObjectREFR)
 	{
 	return (unsigned char)tESObjectREFR;

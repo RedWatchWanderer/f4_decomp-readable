@@ -393,9 +393,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete(void* p, uint64_t __formal)
+void hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete
 

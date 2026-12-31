@@ -25,17 +25,17 @@ struct ValueSource
 };
 
 // src: reasoned name — sends the eight values and the trailing count.
-void BSPathingAvoidNode_Write(ValueSource* self, ValueSink* sink)
+void BSPathingAvoidNode_Write(ValueSource* self, ValueSink* arStream)
 {
-    sink->m_vfunc08(self->m_afValues[0]);
-    sink->m_vfunc08(self->m_afValues[1]);
-    sink->m_vfunc08(self->m_afValues[2]);
-    sink->m_vfunc08(self->m_afValues[3]);
-    sink->m_vfunc08(self->m_afValues[4]);
-    sink->m_vfunc08(self->m_afValues[5]);
-    sink->m_vfunc08(self->m_afValues[6]);
-    sink->m_vfunc08(self->m_afValues[7]);
-    sink->m_vfunc20(self->m_uField20);
+    arStream->m_vfunc08(self->m_afValues[0]);
+    arStream->m_vfunc08(self->m_afValues[1]);
+    arStream->m_vfunc08(self->m_afValues[2]);
+    arStream->m_vfunc08(self->m_afValues[3]);
+    arStream->m_vfunc08(self->m_afValues[4]);
+    arStream->m_vfunc08(self->m_afValues[5]);
+    arStream->m_vfunc08(self->m_afValues[6]);
+    arStream->m_vfunc08(self->m_afValues[7]);
+    arStream->m_vfunc20(self->m_uField20);
 }
 
 // @f4 0x1425196a0  bspathfinding/BSPathingAvoidNode.cpp:146
@@ -217,10 +217,10 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_BSPathingAvoidNode_AVOID_NODE_TYPE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_BSPathingAvoidNode_AVOID_NODE_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }

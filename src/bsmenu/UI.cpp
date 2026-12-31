@@ -610,12 +610,12 @@ void UI_BeginRender(Menu* menu)
 // @f4 0x142043830  bsmenu/UI.cpp:905
 void UI_EnumerateMenuStack_lambda_b9571ee6(void* object, void** data);
 
-bool UI_CustomRendererHasQuads(void* object, void* source)
+bool UI_CustomRendererHasQuads(void* object, void* arCustomRenderName)
 {
     bool result;
     void* searchFunc[2];
     searchFunc[0] = &result;
-    searchFunc[1] = source;
+    searchFunc[1] = arCustomRenderName;
     result = false;
     UI_EnumerateMenuStack_lambda_b9571ee6(object, searchFunc);
     return result;
@@ -624,12 +624,12 @@ bool UI_CustomRendererHasQuads(void* object, void* source)
 // @f4 0x142043870  bsmenu/UI.cpp:925
 void UI_EnumerateMenuStack_lambda_b5de1dde(void* object, void** data);
 
-bool UI_CustomRenderHasMenus(void* object, void* source)
+bool UI_CustomRenderHasMenus(void* object, void* arCustomRenderName)
 {
     bool result;
     void* searchFunc[2];
     searchFunc[0] = &result;
-    searchFunc[1] = source;
+    searchFunc[1] = arCustomRenderName;
     result = false;
     UI_EnumerateMenuStack_lambda_b5de1dde(object, searchFunc);
     return result;
@@ -638,12 +638,12 @@ bool UI_CustomRenderHasMenus(void* object, void* source)
 // @f4 0x1420438b0  bsmenu/UI.cpp:945
 void UI_EnumerateMenuStack_lambda_cac9fe86(void* object, void** data);
 
-bool UI_CopyQuadsToCustomRenderer(void* object, void* source)
+bool UI_CopyQuadsToCustomRenderer(void* object, void* arCustomRenderName)
 {
     bool result;
     void* customRenderFunc[2];
     customRenderFunc[0] = &result;
-    customRenderFunc[1] = source;
+    customRenderFunc[1] = arCustomRenderName;
     result = false;
     UI_EnumerateMenuStack_lambda_cac9fe86(object, customRenderFunc);
     return result;
@@ -2012,10 +2012,10 @@ struct ObjectHandle {
     VirtualObject* object;
 };
 
-int UI_lambda_9442a515_helper_func_cdecl(ObjectHandle* handle, bool* result) {
-    VirtualObject* object = handle->object;
+int UI_lambda_9442a515_helper_func_cdecl(ObjectHandle* aspMenu, bool* abRemove) {
+    VirtualObject* object = aspMenu->object;
     object->Slot12();
-    *result = true;
+    *abRemove = true;
     return 1;
 }
 
@@ -5047,15 +5047,15 @@ ObjectSlot* Scaleform_Ptr_IMenu_operator_assign_UI(ObjectSlot* slot, void* src)
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_IMenu_operator_assign_UI_2(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_IMenu_operator_assign_UI_2(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -5149,8 +5149,8 @@ extern "C" {
     void IMenu_SetCaptureThreadID(void* param_rcx);
 }
 
-int32_t SetCaptureThreadIDFunc_operator_call(void* param_rcx, void* param_rdx, void* param_r8) {
-    void* ptr = *(void**)param_r8;
+int32_t SetCaptureThreadIDFunc_operator_call(void* param_rcx, void* param_rdx, void* arMenuEntry) {
+    void* ptr = *(void**)arMenuEntry;
 
     if (ptr != nullptr) {
         IMenu_SetCaptureThreadID(ptr);
@@ -5419,11 +5419,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_UIMenuEntry(EntryAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_UIMenuEntry(EntryAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<size_t>(count) * 40, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<size_t>(auiCount) * 40, 0, false);
 }
 
 // @f4 0x142048480  bscore/BSTArray.inl:1188
@@ -5712,15 +5712,15 @@ struct ElementArray
     Element* elements;
 };
 
-void BSTArray_DestructItems_UIMessage(ElementArray* object, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_UIMessage(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
     Element** elements;
     if (object->flags & 0x80000000)
         elements = &object->elements;
     else
         elements = (Element**)object->elements;
-    Element** current = elements + index;
-    for (uint32_t i = 0; i < count; ++i)
+    Element** current = elements + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         Element* element = *current;
         if (element != NULL)
@@ -5841,10 +5841,10 @@ void Table::BSTScatterTableBase_GetAtImpl_UIMenuEntry(void* const& aKey, void* a
 void* UI_GetMenuOpen_BSTArrayIterator(void* a, void* b, void* scratch);
 
 // Calls UI_GetMenuOpen_BSTArrayIterator with a scratch value in the third argument's slot.
-void* UI_GetMenuOpen_IMenu(void* a, void* b)
+void* UI_GetMenuOpen_IMenu(void* a, void* apMenu)
 {
     char iter;
-    return UI_GetMenuOpen_BSTArrayIterator(a, b, &iter);
+    return UI_GetMenuOpen_BSTArrayIterator(a, apMenu, &iter);
 }
 
 // @f4 0x142048a80  bscore/BSTScatterTable.h:236

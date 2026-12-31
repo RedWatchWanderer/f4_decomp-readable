@@ -827,11 +827,11 @@ struct SizedData {
 };
 
 // src: reasoned name: compares byte buffers with 32-bit lengths.
-bool EqualSizedData(const SizedData *left, const SizedData *right) {
-  if (left->size != right->size) {
+bool EqualSizedData(const SizedData *left, const SizedData *pkOther) {
+  if (left->size != pkOther->size) {
     return false;
   }
-  return memcmp(left->data, right->data, left->size) == 0;
+  return memcmp(left->data, pkOther->data, left->size) == 0;
 }
 
 // @f4 0x141bda0e0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:602
@@ -1062,13 +1062,13 @@ struct Processor
     uint64_t accumulated;
 };
 
-void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* processor, void* arg, uint32_t factor, uint32_t* values, uint32_t count)
+void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* is, void* apvValue, uint32_t auiNumEls, uint32_t* apuiComponentSizes, uint32_t auiNumComponents)
 {
     uint64_t uiSize = 0;
-    for (uint64_t uiComp = 0; uiComp < count; ++uiComp)
-        uiSize += values[uiComp];
+    for (uint64_t uiComp = 0; uiComp < auiNumComponents; ++uiComp)
+        uiSize += apuiComponentSizes[uiComp];
 
-    processor->accumulated += processor->unk28(arg, uiSize * factor);
+    is->accumulated += is->unk28(apvValue, uiSize * auiNumEls);
 }
 
 // @f4 0x141bda430  gamebryo/corelibs/nisystem/nibinaryloadsave.h:106

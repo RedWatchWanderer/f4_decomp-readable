@@ -232,9 +232,9 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector(hkVecto
 
 // @f4 0x141db4d40  bshavok/hknpUniqueBodyIdHitCollector.cpp:73
 // Stores a 16-byte vector into the object's member at offset 0x400.
-void hknpClosestUniqueBodyIdHitCollector_SetCenter(char* object, const __m128* value)
+void hknpClosestUniqueBodyIdHitCollector_SetCenter(char* object, const __m128* arCenter)
 {
-    *reinterpret_cast<__m128*>(object + 0x400) = *value;
+    *reinterpret_cast<__m128*>(object + 0x400) = *arCenter;
 }
 
 // @f4 0x141db4d50  Havok/common/base/types/hkSignalSlots.hxx:23
@@ -584,12 +584,12 @@ template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpUniqueBodyIdHitC
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpUniqueBodyIdHitCollector
 
 // @f4 0x141db4fe0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -608,20 +608,20 @@ struct Entry96
 
 struct Entry96List
 {
-    void hkArrayBase_hknpCollisionResult_removeAt(int a_index);
+    void hkArrayBase_hknpCollisionResult_removeAt(int index);
 
     Entry96* entries;
     int count;
 };
 
-void Entry96List::hkArrayBase_hknpCollisionResult_removeAt(int a_index)
+void Entry96List::hkArrayBase_hknpCollisionResult_removeAt(int index)
 {
     --count;
     int last = count;
-    if (last != a_index) {
+    if (last != index) {
         Entry96* list = entries;
         const unsigned long long* source = list[last].data;
-        unsigned long long* destination = list[a_index].data;
+        unsigned long long* destination = list[index].data;
         for (unsigned long long i = 0; i < 12; ++i) {
             destination[i] = source[i];
         }

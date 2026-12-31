@@ -770,73 +770,73 @@ void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 }   // namespace ns_BSDFPrePassShader_RestoreGeometry
 
 // @f4 0x142867950  bsshader/shaders/BSDFPrePassShader.cpp:2347
-void BSDFPrePassShader_GetTechniqueName(const void* shader, unsigned int flags, char* name, unsigned int capacity)
+void BSDFPrePassShader_GetTechniqueName(const void* shader, unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize)
 {
-    strcpy_s(name, capacity, "PP");
-    if (flags & (1u << 0))
-        strcat_s(name, capacity, "Vc");
-    if (flags & (1u << 1))
-        strcat_s(name, capacity, "T");
-    if (flags & (1u << 2))
-        strcat_s(name, capacity, "Sk");
-    if (flags & (1u << 3))
-        strcat_s(name, capacity, "N");
-    if (flags & (1u << 4))
-        strcat_s(name, capacity, "BT");
-    if (flags & (1u << 5))
-        strcat_s(name, capacity, "L");
-    if (flags & (1u << 6))
-        strcat_s(name, capacity, "E");
-    if (flags & (1u << 7))
-        strcat_s(name, capacity, "G");
-    if (flags & (1u << 8))
-        strcat_s(name, capacity, "At");
-    if (flags & (1u << 9))
-        strcat_s(name, capacity, "Lodl");
-    if (flags & (1u << 10))
-        strcat_s(name, capacity, "Tree");
-    if (flags & (1u << 11))
-        strcat_s(name, capacity, "Lodi");
-    if (flags & (1u << 12))
-        strcat_s(name, capacity, "Clm");
-    if (flags & (1u << 13))
-        strcat_s(name, capacity, "Msn");
-    if (flags & (1u << 14))
-        strcat_s(name, capacity, "Glow");
-    if (flags & (1u << 15))
-        strcat_s(name, capacity, "Blnd");
-    if (flags & (1u << 16))
-        strcat_s(name, capacity, "Ms");
-    if (flags & (1u << 17))
-        strcat_s(name, capacity, "H");
-    if (flags & (1u << 18))
-        strcat_s(name, capacity, "St");
-    if (flags & (1u << 19))
-        strcat_s(name, capacity, "Th");
-    if (flags & (1u << 20))
-        strcat_s(name, capacity, "Tn");
-    if (flags & (1u << 21))
-        strcat_s(name, capacity, "D");
-    if (flags & (1u << 22))
-        strcat_s(name, capacity, "Dm");
-    if (flags & (1u << 23))
-        strcat_s(name, capacity, "Ps");
-    if (flags & (1u << 24))
-        strcat_s(name, capacity, "Aam");
-    if (flags & (1u << 25))
-        strcat_s(name, capacity, "Llodb");
-    if (flags & (1u << 26))
-        strcat_s(name, capacity, "Gr");
-    if (flags & (1u << 27))
-        strcat_s(name, capacity, "I");
-    if (flags & (1u << 28))
-        strcat_s(name, capacity, "C");
-    if (flags & (1u << 29))
-        strcat_s(name, capacity, "Cv");
-    if (flags & (1u << 30))
-        strcat_s(name, capacity, "Bt");
-    if (flags & (1u << 31))
-        strcat_s(name, capacity, "Face");
+    strcpy_s(apBuffer, auiBufferSize, "PP");
+    if (auiTechniqueID & (1u << 0))
+        strcat_s(apBuffer, auiBufferSize, "Vc");
+    if (auiTechniqueID & (1u << 1))
+        strcat_s(apBuffer, auiBufferSize, "T");
+    if (auiTechniqueID & (1u << 2))
+        strcat_s(apBuffer, auiBufferSize, "Sk");
+    if (auiTechniqueID & (1u << 3))
+        strcat_s(apBuffer, auiBufferSize, "N");
+    if (auiTechniqueID & (1u << 4))
+        strcat_s(apBuffer, auiBufferSize, "BT");
+    if (auiTechniqueID & (1u << 5))
+        strcat_s(apBuffer, auiBufferSize, "L");
+    if (auiTechniqueID & (1u << 6))
+        strcat_s(apBuffer, auiBufferSize, "E");
+    if (auiTechniqueID & (1u << 7))
+        strcat_s(apBuffer, auiBufferSize, "G");
+    if (auiTechniqueID & (1u << 8))
+        strcat_s(apBuffer, auiBufferSize, "At");
+    if (auiTechniqueID & (1u << 9))
+        strcat_s(apBuffer, auiBufferSize, "Lodl");
+    if (auiTechniqueID & (1u << 10))
+        strcat_s(apBuffer, auiBufferSize, "Tree");
+    if (auiTechniqueID & (1u << 11))
+        strcat_s(apBuffer, auiBufferSize, "Lodi");
+    if (auiTechniqueID & (1u << 12))
+        strcat_s(apBuffer, auiBufferSize, "Clm");
+    if (auiTechniqueID & (1u << 13))
+        strcat_s(apBuffer, auiBufferSize, "Msn");
+    if (auiTechniqueID & (1u << 14))
+        strcat_s(apBuffer, auiBufferSize, "Glow");
+    if (auiTechniqueID & (1u << 15))
+        strcat_s(apBuffer, auiBufferSize, "Blnd");
+    if (auiTechniqueID & (1u << 16))
+        strcat_s(apBuffer, auiBufferSize, "Ms");
+    if (auiTechniqueID & (1u << 17))
+        strcat_s(apBuffer, auiBufferSize, "H");
+    if (auiTechniqueID & (1u << 18))
+        strcat_s(apBuffer, auiBufferSize, "St");
+    if (auiTechniqueID & (1u << 19))
+        strcat_s(apBuffer, auiBufferSize, "Th");
+    if (auiTechniqueID & (1u << 20))
+        strcat_s(apBuffer, auiBufferSize, "Tn");
+    if (auiTechniqueID & (1u << 21))
+        strcat_s(apBuffer, auiBufferSize, "D");
+    if (auiTechniqueID & (1u << 22))
+        strcat_s(apBuffer, auiBufferSize, "Dm");
+    if (auiTechniqueID & (1u << 23))
+        strcat_s(apBuffer, auiBufferSize, "Ps");
+    if (auiTechniqueID & (1u << 24))
+        strcat_s(apBuffer, auiBufferSize, "Aam");
+    if (auiTechniqueID & (1u << 25))
+        strcat_s(apBuffer, auiBufferSize, "Llodb");
+    if (auiTechniqueID & (1u << 26))
+        strcat_s(apBuffer, auiBufferSize, "Gr");
+    if (auiTechniqueID & (1u << 27))
+        strcat_s(apBuffer, auiBufferSize, "I");
+    if (auiTechniqueID & (1u << 28))
+        strcat_s(apBuffer, auiBufferSize, "C");
+    if (auiTechniqueID & (1u << 29))
+        strcat_s(apBuffer, auiBufferSize, "Cv");
+    if (auiTechniqueID & (1u << 30))
+        strcat_s(apBuffer, auiBufferSize, "Bt");
+    if (auiTechniqueID & (1u << 31))
+        strcat_s(apBuffer, auiBufferSize, "Face");
 }
 
 // @f4 0x142867cc0  bsshader/shaders/BSDFPrePassShader.cpp:225

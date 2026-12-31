@@ -710,12 +710,12 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedurePlayIdle {
 extern "C" bool BGSLoadGameBuffer_LoadFormID(void*, uint32_t*);
 class TESIdleForm : public TESForm { public: virtual ~TESIdleForm() {} };
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t);
-bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedurePlayIdle(void* self, TESIdleForm** out)
+bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedurePlayIdle(void* self, TESIdleForm** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(self, &iformID);
     TESForm* form = TESForm_GetFormByNumericID(iformID);
-    *out = dynamic_cast<TESIdleForm*>(form);
+    *arpForm = dynamic_cast<TESIdleForm*>(form);
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedurePlayIdle
@@ -1450,13 +1450,13 @@ public:
 };
 void BSFixedString_operator_assign(void* a, void* b);
 
-void ActionOutput_CopyTo(C* src, C* dst)
+void ActionOutput_CopyTo(C* src, C* arDest)
 {
-    BSFixedString_operator_assign(dst, src);
-    dst->f10 = src->f10;
+    BSFixedString_operator_assign(arDest, src);
+    arDest->f10 = src->f10;
     int t = src->f28;
-    dst->f18 = src->f18;
-    dst->f28 = t;
+    arDest->f18 = src->f18;
+    arDest->f28 = t;
 }
 
 // @f4 0x140014490  shared/misc/BGSActionData.h:172
@@ -1515,14 +1515,14 @@ private:
 
 class BGSActionData : public ActionInput, public ActionOutput {
 public:
-    void CopyTo(BGSActionData& result) const;
+    void CopyTo(BGSActionData& arDest) const;
 };
 
 // src: PC_PDB_2019 0x140014490
-void BGSActionData::CopyTo(BGSActionData& result) const
+void BGSActionData::CopyTo(BGSActionData& arDest) const
 {
-    ActionInput::CopyTo(result);
-    ActionOutput::CopyTo(result);
+    ActionInput::CopyTo(arDest);
+    ActionOutput::CopyTo(arDest);
 }
 }   // namespace ns_BGSActionData_CopyTo
 
@@ -1590,7 +1590,7 @@ int ActionInput_GetAnimationSequencer()
 // @f4 0x1400146a0  gamebryo/corelibs/nimain/niflags.h:48
 // NiTFlags_unsigned_int_Actor_GetBit: true if any mask bit is set in the flags dword.
 // src: reasoned â€” test/setne pair is a bool bit test.
-bool NiTFlags_unsigned_int_Actor_GetBit(int* self, int mask) { return (*self & mask) != 0; }
+bool NiTFlags_unsigned_int_Actor_GetBit(int* self, int aMask) { return (*self & aMask) != 0; }
 
 // @f4 0x1400146b0  game/ai/Actor.h:568
 struct Record
@@ -2077,17 +2077,17 @@ struct DwordSlot {                    // Q5 debt
 };
 
 // Stores the caller's word into the slot.
-void ActionOutput_SetResult(DwordSlot* slot, unsigned int value)
+void ActionOutput_SetResult(DwordSlot* slot, unsigned int aiInt)
 {
-    slot->value = value;
+    slot->value = aiInt;
 }
 
 // @f4 0x140014960  shared/misc/BGSActionData.h:126
 // Unknown object type: stores two fields, one 64-bit value at 0x18 and one 32-bit value at 0x28.
-void ActionOutput_SetSequence(void *obj, uint64_t value18, uint32_t value28)
+void ActionOutput_SetSequence(void *obj, uint64_t apSeq, uint32_t auiIndex)
 {
-    *(uint64_t *)&((fields::ActionOutput *)obj)->pSequence = value18;
-    ((fields::ActionOutput *)obj)->uiSequenceIndex = value28;
+    *(uint64_t *)&((fields::ActionOutput *)obj)->pSequence = apSeq;
+    ((fields::ActionOutput *)obj)->uiSequenceIndex = auiIndex;
 }
 
 // @f4 0x140014970  bscore/BSTArray.inl:1300
@@ -2097,22 +2097,22 @@ struct ElementList
     uint32_t* elements;
 };
 
-void BSTArray_unsigned_int_BSScrapArrayAllocator_Swap(ElementList* self, uint32_t left, uint32_t right)
+void BSTArray_unsigned_int_BSScrapArrayAllocator_Swap(ElementList* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     uint32_t* elements = self->elements;
-    uint32_t* leftSlot = &elements[left];
-    uint32_t* rightSlot = &elements[right];
+    uint32_t* leftSlot = &elements[aiIndex1];
+    uint32_t* rightSlot = &elements[aiIndex2];
     uint32_t value = *leftSlot;
     *leftSlot = *rightSlot;
     *rightSlot = value;
 }
 
 // @f4 0x140014990  bscore/BSTArray.inl:1272
-void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apA, int* apB)
+void BSTArrayInternal_SwapItems_unsigned_int_4_Swap(int* apItem1, int* apItem2)
 {
-	int ctemp = *apA;
-	*apA = *apB;
-	*apB = ctemp;
+	int ctemp = *apItem1;
+	*apItem1 = *apItem2;
+	*apItem2 = ctemp;
 }
 
 // @f4 0x1400149a0  bscore/BSTArray.inl:286

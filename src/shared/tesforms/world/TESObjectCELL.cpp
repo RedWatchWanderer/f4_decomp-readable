@@ -1084,19 +1084,19 @@ int32_t TESObjectCELL_GetGroupSubBlockKey(TESForm* form)
 
 // @f4 0x1403ae840  shared/tesforms/world/TESObjectCELL.cpp:2456
 // src: groups signed cell coordinates in 32-cell intervals and packs the resulting pair.
-uint32_t PackCellBlockCoordinates(int x, int y)
+uint32_t PackCellBlockCoordinates(int aiX, int aiY)
 {
-    int16_t column = static_cast<int16_t>(x >> 5);
-    uint16_t row = static_cast<uint16_t>(y >> 5);
+    int16_t column = static_cast<int16_t>(aiX >> 5);
+    uint16_t row = static_cast<uint16_t>(aiY >> 5);
     return (static_cast<uint32_t>(column) << 16) | row;
 }
 
 // @f4 0x1403ae860  shared/tesforms/world/TESObjectCELL.cpp:2471
 // src: groups signed cell coordinates in 8-cell intervals and packs the resulting pair.
-uint32_t PackCellSubBlockCoordinates(int x, int y)
+uint32_t PackCellSubBlockCoordinates(int aiX, int aiY)
 {
-    int16_t column = static_cast<int16_t>(x >> 3);
-    uint16_t row = static_cast<uint16_t>(y >> 3);
+    int16_t column = static_cast<int16_t>(aiX >> 3);
+    uint16_t row = static_cast<uint16_t>(aiY >> 3);
     return (static_cast<uint32_t>(column) << 16) | row;
 }
 
@@ -1295,8 +1295,8 @@ uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 
 // @f4 0x1403af4b0  shared/tesforms/world/TESObjectCELL.cpp:9419
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask400(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask400(uint32_t* fields, bool abVal) {
+    if (abVal) {
         fields[4] |= 0x400;
     } else {
         fields[4] &= ~0x400;
@@ -8061,8 +8061,8 @@ bool TESObjectCELL::GetOffLimits()
 
 // @f4 0x1403b5670  shared/tesforms/world/TESObjectCELL.cpp:2577
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask20000(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask20000(uint32_t* fields, bool abVal) {
+    if (abVal) {
         fields[4] |= 0x20000;
     } else {
         fields[4] &= ~0x20000;
@@ -17850,16 +17850,16 @@ uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(uint64_t arspNode)
 extern "C" bool bhkNPCollisionObject_HasInstance(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 
-extern "C" int TESObjectCELL_lambda_5939b18c_operator_call(void** out, void* obj)
+extern "C" int TESObjectCELL_lambda_5939b18c_operator_call(void** out, void* apColObj)
 {
-    if (obj != nullptr &&
-        bhkNPCollisionObject_HasInstance(obj) &&
-        bhkNPCollisionObject_GetBody(obj) != nullptr)
+    if (apColObj != nullptr &&
+        bhkNPCollisionObject_HasInstance(apColObj) &&
+        bhkNPCollisionObject_GetBody(apColObj) != nullptr)
     {
-        void* rax = bhkNPCollisionObject_GetBody(obj);
+        void* rax = bhkNPCollisionObject_GetBody(apColObj);
         uint32_t layer = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x44) & 0x7f;
         if (layer == 0xb) {
-            *reinterpret_cast<void**>(*out) = obj;
+            *reinterpret_cast<void**>(*out) = apColObj;
             return static_cast<int>(layer - 0xa);
         }
     }
@@ -19219,12 +19219,12 @@ struct WeightedObject : SceneObject
     }
 };
 
-int TESObjectCELL_lambda_bda5cc1b_operator_call(void*, SceneObject* object)
+int TESObjectCELL_lambda_bda5cc1b_operator_call(void*, SceneObject* apObject)
 {
     const unsigned enabledBit = 14;
-    if (object && static_cast<uint8_t>((object->Flags().lowFlags >> enabledBit) & 1))
+    if (apObject && static_cast<uint8_t>((apObject->Flags().lowFlags >> enabledBit) & 1))
     {
-        WeightedObject* pfadeNode = object->AsWeightedObject();
+        WeightedObject* pfadeNode = apObject->AsWeightedObject();
         if (pfadeNode)
         {
             pfadeNode->Weights().blendWeight = 1.0f;
@@ -19309,16 +19309,16 @@ struct SceneNode : SceneNodeBase {
     float    unk1B4_f;
 };
 
-int TESObjectCELL_lambda_bda5cc1b_helper_func_cdecl(SceneNode* node)
+int TESObjectCELL_lambda_bda5cc1b_helper_func_cdecl(SceneNode* apObject)
 {
-    if (node == 0)
+    if (apObject == 0)
         return 1;
 
-    uint32_t flags = (uint32_t)(node->flags108 >> 14);
+    uint32_t flags = (uint32_t)(apObject->flags108 >> 14);
     if ((flags & 1) == 0)
         return 1;
 
-    SceneNode* target = node->GetNodeObject();
+    SceneNode* target = apObject->GetNodeObject();
     if (target == 0)
         return 1;
 
@@ -19655,9 +19655,9 @@ uint32_t TESObjectCELL_lambda_30bdec80_operator_call(void*, void* arRef)
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(void*);
 void BGSObjectVisibilityManager_RemoveReference(void*, void*);
 
-uint32_t TESObjectCELL_lambda_30bdec80_helper_func_cdecl(void* object)
+uint32_t TESObjectCELL_lambda_30bdec80_helper_func_cdecl(void* arRef)
 {
-    BGSObjectVisibilityManager_RemoveReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(object), object);
+    BGSObjectVisibilityManager_RemoveReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(arRef), arRef);
     return 1;
 }
 
@@ -21057,10 +21057,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_NiNode_TESObjectCELL: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_NiNode_TESObjectCELL(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_NiNode_TESObjectCELL(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -21083,10 +21083,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_bhkPhysicsSystem_TESObjectCELL: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_bhkPhysicsSystem_TESObjectCELL(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_bhkPhysicsSystem_TESObjectCELL(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -21108,10 +21108,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESObjectCELL: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESObjectCELL(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESObjectCELL(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 

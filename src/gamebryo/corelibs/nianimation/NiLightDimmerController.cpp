@@ -259,16 +259,16 @@ public:
 class NiLightDimmerController : public NiObject
 {
 public:
-    void GetTargetFloatValue(float& value) const;
+    void GetTargetFloatValue(float& fValue) const;
 
     unsigned char unknown010[0x28];
     NiObjectNET* target;   // 038
 };
 
-void NiLightDimmerController::GetTargetFloatValue(float& value) const
+void NiLightDimmerController::GetTargetFloatValue(float& fValue) const
 {
     if (target)
-        value = static_cast<NiLight*>(target)->dimmer;
+        fValue = static_cast<NiLight*>(target)->dimmer;
 }
 
 // @f4 0x141c3cca0  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:93

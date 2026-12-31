@@ -382,7 +382,7 @@ extern "C" void MemoryManager_Deallocate(void* manager, void* pointer, bool noFr
 
 // Replaces the pointer held in the slot, releasing the previous one.
 // src: reasoned name
-void AssignPointer(void** slot, void* value)
+void AssignPointer(void** slot, void* aTargetVerts)
 {
     void* old = *slot;
 
@@ -391,7 +391,7 @@ void AssignPointer(void** slot, void* value)
 
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
 
-    *slot = value;
+    *slot = aTargetVerts;
 }
 
 // @f4 0x141c3fcd0  gamebryo/corelibs/nianimation/NiMorphData.cpp:56
@@ -737,13 +737,13 @@ struct RecordArray
     uint32_t capacity;
     Record* records;
 
-    Record* NiMorphData_GetTarget(uint32_t index) const;
+    Record* NiMorphData_GetTarget(uint32_t uiIndex) const;
 };
 
-Record* RecordArray::NiMorphData_GetTarget(uint32_t index) const
+Record* RecordArray::NiMorphData_GetTarget(uint32_t uiIndex) const
 {
-    if (index < count)
-        return records + index;
+    if (uiIndex < count)
+        return records + uiIndex;
     return 0;
 }
 
@@ -758,9 +758,9 @@ struct TripleArray_141c40250
     uint32_t* data;
 };
 
-Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* array, Triple_141c40250* out, uint32_t index)
+Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* array, Triple_141c40250* out, uint32_t uiIndex)
 {
-    uint64_t i = (uint64_t)index * 3;
+    uint64_t i = (uint64_t)uiIndex * 3;
     uint32_t* d = array->data;
     out->a = d[i];
     out->b = d[i + 1];
@@ -787,9 +787,9 @@ struct UnknownRecord
     int unk1c;
     unsigned char unk20;
 };
-void NiMorphData_SetRelativeTargets(UnknownRecord* record, unsigned char value)
+void NiMorphData_SetRelativeTargets(UnknownRecord* record, unsigned char bRelativeTargets)
 {
-    record->unk20 = value;
+    record->unk20 = bRelativeTargets;
 }
 
 // @f4 0x142af1ab0  gamebryo/corelibs/nianimation/NiMorphData.cpp:23

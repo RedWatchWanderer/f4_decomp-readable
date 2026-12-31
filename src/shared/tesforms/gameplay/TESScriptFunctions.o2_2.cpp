@@ -2072,10 +2072,10 @@ extern "C" void RequestIdleFunctor_dtor(RequestIdleFunctor* self)
 // @f4 0x140515b40  bsmain/Setting.h:1052
 void SettingHandlerMap_SettingUpdated(void*, int);
 
-void* SettingT_GameSettingCollection_operator_assign_int(void* apArg1, int aArg2)
+void* SettingT_GameSettingCollection_operator_assign_int(void* apArg1, int aiValue)
 {
-    ((int*)((uint8_t*)apArg1 + 8))[0] = aArg2;
-    SettingHandlerMap_SettingUpdated(apArg1, aArg2);
+    ((int*)((uint8_t*)apArg1 + 8))[0] = aiValue;
+    SettingHandlerMap_SettingUpdated(apArg1, aiValue);
     return apArg1;
 }
 
@@ -2295,17 +2295,17 @@ uint32_t CollectFormsVisitor::AddToRemoveAFunctor_operator_call(TESForm* apForm)
 // not known yet.
 class DefaultMessageBoxCallback {
 public:
-    virtual void DefaultMessageBoxCallback_operator_call(uint8_t button);  // vtable slot 1
+    virtual void DefaultMessageBoxCallback_operator_call(uint8_t acButtonPressed);  // vtable slot 1
 
     uint64_t unk08;
     void (*callback)(uint8_t button);  // 10
 };
 
 // Forwards the chosen button to the stored callback, if there is one.
-void DefaultMessageBoxCallback::DefaultMessageBoxCallback_operator_call(uint8_t button)
+void DefaultMessageBoxCallback::DefaultMessageBoxCallback_operator_call(uint8_t acButtonPressed)
 {
     if (callback) {
-        callback(button);
+        callback(acButtonPressed);
     }
 }
 
@@ -2828,20 +2828,20 @@ struct NamedEntryNode {
 // src: reasoned name. An owner with a list of named entries at +0x118.
 class NamedEntryOwner {
 public:
-    NamedEntry* SettingCollectionList_Setting_GetPtr(const char* name);
+    NamedEntry* SettingCollectionList_Setting_GetPtr(const char* apID);
 
     char unk000[0x118];
     NamedEntryNode entries;  // 118
 };
 
 // Returns the entry whose name equals name (case-insensitive), or null.
-NamedEntry* NamedEntryOwner::SettingCollectionList_Setting_GetPtr(const char* name)
+NamedEntry* NamedEntryOwner::SettingCollectionList_Setting_GetPtr(const char* apID)
 {
     NamedEntry* found = 0;
-    if (name) {
+    if (apID) {
         for (NamedEntryNode* node = &entries; node && (node->next || node->item); node = node->next) {
             NamedEntry* entry = node->item;
-            if (_stricmp(entry->name, name) == 0) {
+            if (_stricmp(entry->name, apID) == 0) {
                 found = entry;
                 break;
             }
@@ -2928,12 +2928,12 @@ bool bhkCharacterController_QIsFlying(bhkCharacterController_QIsFlying_Param* se
 
 // Marks the actor base essential or not. An essential actor is no longer only protected, so the
 // protected flag (0x800) is cleared first.
-void TESActorBaseData::SetEssential(bool essential)
+void TESActorBaseData::SetEssential(bool abVal)
 {
-    if (essential) {
+    if (abVal) {
         SetFlagBit(0x800, false, true);
     }
-    SetFlagBit(2, essential, true);
+    SetFlagBit(2, abVal, true);
 }
 
 // @f4 0x1405172f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17766

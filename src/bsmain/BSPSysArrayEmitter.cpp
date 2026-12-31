@@ -621,9 +621,9 @@ BSPSysArrayEmitter* BSPSysArrayEmitter_ctor(BSPSysArrayEmitter* apThis)
 // @f4 0x141cc1f10  bsmain/BSPSysArrayEmitter.cpp:114
 void BSPSysArrayEmitter_GetAPoint(void*, void*, void*, void*);
 
-void BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity(void* apArg1, void* apArg2, void* arPosition, void* arVelocity)
 {
-    BSPSysArrayEmitter_GetAPoint(apArg1, apArg3, apArg4, apArg4);
+    BSPSysArrayEmitter_GetAPoint(apArg1, arPosition, arVelocity, arVelocity);
 }
 
 // @f4 0x141cc1f30  bsmain/BSPSysArrayEmitter.cpp:260

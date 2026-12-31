@@ -321,9 +321,9 @@ struct UnknownRecord
     int unk2c;
     unsigned char unk30;
 };
-void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char value)
+void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char abTF)
 {
-    record->unk30 = value;
+    record->unk30 = abTF;
 }
 
 // @f4 0x142af9270  bshavok/BSPistonController.cpp:27

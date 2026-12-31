@@ -40,28 +40,28 @@ void BSPlatform_BSBNetEnvironment_SetToStaging(ServiceConfiguration *, bool);
 void BSPlatform_BSBNetEnvironment_SetToCertification(ServiceConfiguration *, bool);
 void BSPlatform_BSBNetEnvironment_ApplyINIOverrides(ServiceConfiguration *);
 
-void BSPlatform_BSBNetEnvironment_SetEnvironment(ServiceConfiguration *configuration, const char *name,
-                   bool refresh, bool save) {
-  if (_stricmp(name, "Auto") == 0)
-    BSPlatform_BSBNetEnvironment_SetToProduction(configuration, save);
-  else if (_stricmp(name, "Dev") == 0 || _stricmp(name, "Development") == 0 ||
-           _stricmp(name, "Sandbox") == 0)
-    BSPlatform_BSBNetEnvironment_SetToDevelopment(configuration, save);
-  else if (_stricmp(name, "Test") == 0 || _stricmp(name, "Testing") == 0 ||
-           _stricmp(name, "QA") == 0)
-    BSPlatform_BSBNetEnvironment_SetToTesting(configuration, save);
-  else if (_stricmp(name, "Int") == 0 || _stricmp(name, "Integration") == 0 ||
-           _stricmp(name, "BGS") == 0)
-    BSPlatform_BSBNetEnvironment_SetToIntegration(configuration, save);
-  else if (_stricmp(name, "Stage") == 0 || _stricmp(name, "Staging") == 0)
-    BSPlatform_BSBNetEnvironment_SetToStaging(configuration, save);
-  else if (_stricmp(name, "Cert") == 0 || _stricmp(name, "CertB") == 0 ||
-           _stricmp(name, "Certification") == 0)
-    BSPlatform_BSBNetEnvironment_SetToCertification(configuration, save);
-  else if (_stricmp(name, "Prod") == 0 || _stricmp(name, "Production") == 0 ||
-           _stricmp(name, "Live") == 0)
-    BSPlatform_BSBNetEnvironment_SetToProduction(configuration, save);
-  if (refresh)
+void BSPlatform_BSBNetEnvironment_SetEnvironment(ServiceConfiguration *configuration, const char *apEnvironment,
+                   bool abAllowINIOverrides, bool abEditor) {
+  if (_stricmp(apEnvironment, "Auto") == 0)
+    BSPlatform_BSBNetEnvironment_SetToProduction(configuration, abEditor);
+  else if (_stricmp(apEnvironment, "Dev") == 0 || _stricmp(apEnvironment, "Development") == 0 ||
+           _stricmp(apEnvironment, "Sandbox") == 0)
+    BSPlatform_BSBNetEnvironment_SetToDevelopment(configuration, abEditor);
+  else if (_stricmp(apEnvironment, "Test") == 0 || _stricmp(apEnvironment, "Testing") == 0 ||
+           _stricmp(apEnvironment, "QA") == 0)
+    BSPlatform_BSBNetEnvironment_SetToTesting(configuration, abEditor);
+  else if (_stricmp(apEnvironment, "Int") == 0 || _stricmp(apEnvironment, "Integration") == 0 ||
+           _stricmp(apEnvironment, "BGS") == 0)
+    BSPlatform_BSBNetEnvironment_SetToIntegration(configuration, abEditor);
+  else if (_stricmp(apEnvironment, "Stage") == 0 || _stricmp(apEnvironment, "Staging") == 0)
+    BSPlatform_BSBNetEnvironment_SetToStaging(configuration, abEditor);
+  else if (_stricmp(apEnvironment, "Cert") == 0 || _stricmp(apEnvironment, "CertB") == 0 ||
+           _stricmp(apEnvironment, "Certification") == 0)
+    BSPlatform_BSBNetEnvironment_SetToCertification(configuration, abEditor);
+  else if (_stricmp(apEnvironment, "Prod") == 0 || _stricmp(apEnvironment, "Production") == 0 ||
+           _stricmp(apEnvironment, "Live") == 0)
+    BSPlatform_BSBNetEnvironment_SetToProduction(configuration, abEditor);
+  if (abAllowINIOverrides)
     BSPlatform_BSBNetEnvironment_ApplyINIOverrides(configuration);
 }
 

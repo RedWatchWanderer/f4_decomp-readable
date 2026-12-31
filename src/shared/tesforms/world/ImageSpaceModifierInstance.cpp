@@ -1468,18 +1468,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1682,9 +1682,9 @@ struct ObjectNode
 
 typedef ObjectNode* (*NodeFactory)(ObjectPointer* value, void* context);
 
-void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head, const ObjectPointer& value, NodeFactory apAllocateFn, void* apArg)
+void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head, const ObjectPointer& item, NodeFactory apAllocateFn, void* apArg)
 {
-    ImageSpaceModifierInstance* object = value.object;
+    ImageSpaceModifierInstance* object = item.object;
     if (object)
     {
         ObjectNode* pkCur = head;
@@ -1703,7 +1703,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head,
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ObjectNode), 0, false);
-                pkCur->next = storage ? new (storage) ObjectNode(value) : 0;
+                pkCur->next = storage ? new (storage) ObjectNode(item) : 0;
             }
         }
         else
@@ -1780,9 +1780,9 @@ struct Record
     unsigned int unk20;
     unsigned int unk24;
 };
-bool ImageSpaceModifierInstance_QFlagSet(const Record* record, unsigned int mask)
+bool ImageSpaceModifierInstance_QFlagSet(const Record* record, unsigned int aeFlag)
 {
-    return (record->unk24 & mask) != 0;
+    return (record->unk24 & aeFlag) != 0;
 }
 
 // @f4 0x1403986c0  bscore/BSSimpleList.inl:125

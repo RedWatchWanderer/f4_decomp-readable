@@ -222,11 +222,11 @@ bool NiBoundingVolume::FindTriIntersect(float fTime, const NiBoundingVolume& kBV
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Fast)(float value, NiBound* event);
 
 // src: reasoned; passes the event value and the event to the global hook when one is installed. Name unknown.
-void NiBoundingVolume_ConvertToSphereBV_Fast(NiBound* event)
+void NiBoundingVolume_ConvertToSphereBV_Fast(NiBound* kBound)
 {
-    void (*hook)(float value, NiBound* event) = NiBoundingVolume_ms_pfnConvertToSphereBV_Fast;
+    void (*hook)(float value, NiBound* kBound) = NiBoundingVolume_ms_pfnConvertToSphereBV_Fast;
     if (hook) {
-        hook(event->m_fRadius, event);
+        hook(kBound->m_fRadius, kBound);
     }
 }
 
@@ -235,11 +235,11 @@ void NiBoundingVolume_ConvertToSphereBV_Fast(NiBound* event)
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Safe)(float value, NiBound* event);
 
 // src: reasoned; passes the event value and the event to the second global hook when one is installed. Name unknown.
-void NiBoundingVolume_ConvertToSphereBV_Safe(NiBound* event)
+void NiBoundingVolume_ConvertToSphereBV_Safe(NiBound* kBound)
 {
-    void (*hook)(float value, NiBound* event) = NiBoundingVolume_ms_pfnConvertToSphereBV_Safe;
+    void (*hook)(float value, NiBound* kBound) = NiBoundingVolume_ms_pfnConvertToSphereBV_Safe;
     if (hook) {
-        hook(event->m_fRadius, event);
+        hook(kBound->m_fRadius, kBound);
     }
 }
 
@@ -296,12 +296,12 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadEnum_int(void* buffer);
+    void NiStreamLoadEnum_int(void* value);
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadEnum_int(void* buffer)
+void Reader::NiStreamLoadEnum_int(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }

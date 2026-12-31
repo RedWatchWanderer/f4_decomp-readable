@@ -151,15 +151,15 @@ extern bool bFormFactoriesInitialized;              // the table has been cleare
 extern void* pFormFactoriesA[0x9F];       // one entry per form type
 
 // Clears the entry for the form type, clearing the whole table on first use.
-void IFormFactory::UnregisterFormFactory(uint8_t formType)
+void IFormFactory::UnregisterFormFactory(uint8_t aucType)
 {
     if (!bFormFactoriesInitialized)
     {
         memset(pFormFactoriesA, 0, sizeof(pFormFactoriesA));
         bFormFactoriesInitialized = true;
     }
-    if (formType < 0x9F)
-        pFormFactoriesA[formType] = 0;
+    if (aucType < 0x9F)
+        pFormFactoriesA[aucType] = 0;
 }
 
 
@@ -747,12 +747,12 @@ void TESForm::MakeUniqueEditorID(char* apBuf, unsigned int auiBufSize, bool abIn
 extern void* pSaveLoadGame;
 bool BGSSaveLoadGame_AddChange(void* manager, void* a, int b, void* c);
 
-bool TESForm::AddChange(int b)
+bool TESForm::AddChange(int aiChangeFlags)
 {
     void* manager = pSaveLoadGame;
     if (manager != NULL)
     {
-        return BGSSaveLoadGame_AddChange(manager, this, b, NULL);
+        return BGSSaveLoadGame_AddChange(manager, this, aiChangeFlags, NULL);
     }
     return false;
 }
@@ -786,10 +786,10 @@ extern void* pSaveLoadGame;   // the save-load system's change records
 void BGSSaveLoadGame_RemoveChange(void* changes, TESForm* form, uint32_t changeFlags);   // drops the form's change flags there
 
 
-void TESForm::RemoveChange(int changeFlags)
+void TESForm::RemoveChange(int aiChangeFlags)
 {
     if (pSaveLoadGame)
-        BGSSaveLoadGame_RemoveChange(pSaveLoadGame, this, changeFlags);
+        BGSSaveLoadGame_RemoveChange(pSaveLoadGame, this, aiChangeFlags);
 }
 
 // @f4 0x1401529e0  shared/formcomponents/TESForm.cpp:1864
@@ -2377,9 +2377,9 @@ void AlchemyItem::TESForm_SetOnLocalMap(bool abVal)
 }   // namespace ns_TESForm_SetOnLocalMap
 
 // @f4 0x140153c30  shared/formcomponents/TESForm.cpp:1667
-bool TESForm_CanBeOnLocalMap(int32_t type)
+bool TESForm_CanBeOnLocalMap(int32_t aeID)
 {
-    switch (type) {
+    switch (aeID) {
     case 27:
     case 28:
     case 36:
@@ -2497,8 +2497,8 @@ void TESForm::IsCreated()
 
 // @f4 0x140153ce0  shared/formcomponents/TESForm.cpp:1300
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask10(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask10(uint32_t* fields, bool abNonOccluder) {
+    if (abNonOccluder) {
         fields[4] |= 0x10;
     } else {
         fields[4] &= ~0x10;
@@ -2507,8 +2507,8 @@ void SetDwordBitAt10Mask10(uint32_t* fields, bool enabled) {
 
 // @f4 0x140153d00  shared/formcomponents/TESForm.cpp:1292
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask1(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask1(uint32_t* fields, bool abMaster) {
+    if (abMaster) {
         fields[4] |= 0x1;
     } else {
         fields[4] &= ~0x1;
@@ -2568,8 +2568,8 @@ void TESForm::SetDelete(bool abDeleted)
 
 // @f4 0x140153d70  shared/formcomponents/TESForm.cpp:1804
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask8(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask8(uint32_t* fields, bool abInit) {
+    if (abInit) {
         fields[4] |= 0x8;
     } else {
         fields[4] &= ~0x8;
@@ -2661,15 +2661,15 @@ public:
         return ((flags >> 6) & 1) != 0;
     }
 
-    void TESForm_SetKnownFlag(bool enable);
+    void TESForm_SetKnownFlag(bool abKnown);
 };
 
 // Sets or clears flag bit 6 and notifies the object when the value changes.
-void FlaggedObject::TESForm_SetKnownFlag(bool enable)
+void FlaggedObject::TESForm_SetKnownFlag(bool abKnown)
 {
-    if (IsEnabled() != enable)
+    if (IsEnabled() != abKnown)
     {
-        if (enable)
+        if (abKnown)
             flags |= 0x40;
         else
             flags &= ~0x40;
@@ -2933,8 +2933,8 @@ void TESForm::SetLockMultiBound(bool abVal)
 
 // @f4 0x140154020  shared/formcomponents/TESForm.cpp:1796
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask40(uint32_t* fields, bool abValue) {
+    if (abValue) {
         fields[4] |= 0x40;
     } else {
         fields[4] &= ~0x40;
@@ -3183,12 +3183,12 @@ public:
 };
 
 // Sets or clears flag bit 26 and refreshes the object when the value changes.
-void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool state)
+void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool abVal)
 {
     bool current = owner->unkBit26;
-    if (current != state)
+    if (current != abVal)
     {
-        if (state)
+        if (abVal)
             owner->unkBit26 = 1;
         else
             owner->unkBit26 = 0;
@@ -3225,9 +3225,9 @@ void TESForm::SetHasResults(bool abHasResults)
 // Answers whether the value lies in the accepted window: one through 2047 inclusive.
 // Zero is not accepted, and neither is anything above the last accepted value, so the
 // window is written with both of its real bounds rather than as a pair of exclusions.
-bool TESForm_IsDefaultForm_uint(unsigned int value)
+bool TESForm_IsDefaultForm_uint(unsigned int aiID)
 {
-    if (value >= 1 && value <= 2047)
+    if (aiID >= 1 && aiID <= 2047)
     {
         return true;
     }
@@ -3352,9 +3352,9 @@ void TESForm::LoadSoundTagComponent(unsigned __int64 apFile)
 
 void* TESFile_LoadForm(void*, void*);
 
-void* TESForm_LoadForm(char* rcx, char* rdx)
+void* TESForm_LoadForm(char* rcx, char* apFile)
 {
-    return TESFile_LoadForm(rdx, rcx);
+    return TESFile_LoadForm(apFile, rcx);
 }
 
 // @f4 0x140154540  shared/formcomponents/TESForm.cpp:2237
@@ -3561,9 +3561,9 @@ struct TESForm_FormIDMatchesWithoutIndex_Form
     uint32_t formID; // 0x14
 };
 
-bool TESForm_FormIDMatchesWithoutIndex_Form::TESForm_FormIDMatchesWithoutIndex(uint32_t id) const
+bool TESForm_FormIDMatchesWithoutIndex_Form::TESForm_FormIDMatchesWithoutIndex(uint32_t aiID) const
 {
-    return ((formID ^ id) & 0xFFFFFF) == 0;
+    return ((formID ^ aiID) & 0xFFFFFF) == 0;
 }
 
 // @f4 0x1401549f0  shared/formcomponents/TESForm.cpp:4026
@@ -3574,14 +3574,14 @@ void TESFile_AdjustFormIDFileIndex(TESFile* file, uint32_t& id);
 
 
 // Turns a file-relative form id into a load-order one (hard-coded ids 1-0x7ff stay as they are).  src: modding community (CommonLibF4 + Address Library)
-void TESForm::AddCompileIndex(uint32_t& id, TESFile* file)
+void TESForm::AddCompileIndex(uint32_t& aiID, TESFile* apFile)
 {
-    if (id - 1 > 0x7FE && file) {
-        TESFile* pownerfile = TESFile_GetIndexFile(file, (id >> 24) + 1);
+    if (aiID - 1 > 0x7FE && apFile) {
+        TESFile* pownerfile = TESFile_GetIndexFile(apFile, (aiID >> 24) + 1);
         if (!pownerfile) {
-            pownerfile = file;
+            pownerfile = apFile;
         }
-        TESFile_AdjustFormIDFileIndex(pownerfile, id);
+        TESFile_AdjustFormIDFileIndex(pownerfile, aiID);
     }
 }
 
@@ -4251,9 +4251,9 @@ void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 
 // @f4 0x1401554f0  shared/formcomponents/TESForm.cpp:6696
 // src: REASONED reads the selected field, or returns zero for a null pointer.
-uint32_t ReadDwordAt10OrZero(const uint32_t* fields) {
-    if (fields) {
-        return fields[4];
+uint32_t ReadDwordAt10OrZero(const uint32_t* apPairs) {
+    if (apPairs) {
+        return apPairs[4];
     }
     return 0;
 }
@@ -4686,10 +4686,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESForm: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESForm(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESForm(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -5845,14 +5845,14 @@ extern unsigned char BSVMLoadTask_vftable[];
 
 struct LoadTask { void* vtable; char pad[0x58]; };
 
-LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* a, unsigned int b, void* c, void* d, char e)
+LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* apBuffer, unsigned int auiBufferSize, void* akObjHandle, void* apDestFile, char abReference)
 {
-    IOTask_ctor(self, e != 0, true);
-    *(void* *)&((fields::BSVMLoadTask *)self)->pBuffer = a;
+    IOTask_ctor(self, abReference != 0, true);
+    *(void* *)&((fields::BSVMLoadTask *)self)->pBuffer = apBuffer;
     self->vtable = BSVMLoadTask_vftable;
-    *(void* *)&((fields::BSVMLoadTask *)self)->pDestFile = d;
-    *(void* *)&((fields::BSVMLoadTask *)self)->uiBufferSize = (void*)(uint64_t)b;
-    *(void* *)&((fields::BSVMLoadTask *)self)->kObjHandle = c;
+    *(void* *)&((fields::BSVMLoadTask *)self)->pDestFile = apDestFile;
+    *(void* *)&((fields::BSVMLoadTask *)self)->uiBufferSize = (void*)(uint64_t)auiBufferSize;
+    *(void* *)&((fields::BSVMLoadTask *)self)->kObjHandle = akObjHandle;
     return self;
 }
 
@@ -7498,10 +7498,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator
@@ -7981,16 +7981,16 @@ public:
 class SkipTypeVisitor : public ObjectVisitor
 {
 public:
-    virtual int Visit(VisitedObject* object);
+    virtual int Visit(VisitedObject* arFactory);
 
     ObjectVisitor* inner;
 };
 
 // src: reasoned name (filtering visitor forwarding to an inner visitor)
-int SkipTypeVisitor::Visit(VisitedObject* object)
+int SkipTypeVisitor::Visit(VisitedObject* arFactory)
 {
-    if (object->GetType() != 0x7e) {
-        return inner->Visit(object);
+    if (arFactory->GetType() != 0x7e) {
+        return inner->Visit(arFactory);
     }
     return 1;
 }

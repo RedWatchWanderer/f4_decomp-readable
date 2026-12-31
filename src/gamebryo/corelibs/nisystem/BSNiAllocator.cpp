@@ -426,7 +426,7 @@ void* ScalarDeletingDestructor(NiAllocator* object, unsigned int flags)
 // @f4 0x141b3f8a0  bscore/MemoryManager.h:172
 void MemoryManager_Reallocate_uint(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
-void MemoryManager_ReallocateAligned(void* first, void* second, void* third, void* fourth)
+void MemoryManager_ReallocateAligned(void* first, void* apMem, void* auiSize, void* auiAlignment)
 {
-    MemoryManager_Reallocate_uint(first, second, third, fourth, 1);
+    MemoryManager_Reallocate_uint(first, apMem, auiSize, auiAlignment, 1);
 }

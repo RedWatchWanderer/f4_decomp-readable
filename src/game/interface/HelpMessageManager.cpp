@@ -22,9 +22,9 @@ struct Object_141276af0 {
     void HelpMessageManager_DeactivateMessageIndex(int);
     void HelpMessageManager_ResetHelpMessage(int, float, Actor_141276af0*);
 };
-void Object_141276af0::HelpMessageManager_ResetHelpMessage(int arg, float value, Actor_141276af0* actor)
+void Object_141276af0::HelpMessageManager_ResetHelpMessage(int arEvent, float value, Actor_141276af0* actor)
 {
-    HelpMessageManager_DeactivateMessageIndex(HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString(arg, value, actor));
+    HelpMessageManager_DeactivateMessageIndex(HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString(arEvent, value, actor));
 }
 
 // @f4 0x141276b20  game/interface/HelpMessageManager.cpp:129
@@ -611,10 +611,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int HelpMessageManager_lambda_987a7f71_operator_call(void* self, Closable21e* target)
+int HelpMessageManager_lambda_987a7f71_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -632,10 +632,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int HelpMessageManager_lambda_987a7f71_helper_func_cdecl(Closable221* self)
+int HelpMessageManager_lambda_987a7f71_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -920,11 +920,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSMessage; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager(Reader* reader, BGSMessage** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager(Reader* reader, BGSMessage** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager

@@ -451,19 +451,19 @@ struct DualValueModifierEffect
 void ValueModifierEffect_ModifyActorValue(DualValueModifierEffect*, void*, float, void*);  // ValueModifierEffect::ModifyActorValue (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-void DualValueModifierEffect::ModifyActorValue(void* actor, float modifier, void* overrideActorValue)
+void DualValueModifierEffect::ModifyActorValue(void* apActor, float afModifier, void* apOverrideActorValue)
 {
     void* padditionalAV;
     float amount;
 
-    if (actor != NULL)
+    if (apActor != NULL)
     {
-        ValueModifierEffect_ModifyActorValue(this, actor, modifier, overrideActorValue);
+        ValueModifierEffect_ModifyActorValue(this, apActor, afModifier, apOverrideActorValue);
         padditionalAV = this->GetAdditionalActorValue();
         if (padditionalAV != NULL)
         {
             amount = this->GetSecondaryAVWeight();
-            ValueModifierEffect_ModifyActorValue(this, actor, amount * modifier, padditionalAV);
+            ValueModifierEffect_ModifyActorValue(this, apActor, amount * afModifier, padditionalAV);
         }
     }
 }

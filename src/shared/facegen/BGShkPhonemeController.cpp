@@ -479,10 +479,10 @@ const void** AutoRegisterFactory_BGShkPhonemeController(const void** creator, co
 // @f4 0x140666f00  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 
@@ -638,18 +638,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiRefObject_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiRefObject_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1022,9 +1022,9 @@ BShkNonTransformController* BSTDerivedCreator_Create_BGShkPhonemeController()
 #define BShkNonTransformController_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGShkPhonemeController(void*, BShkNonTransformController* product)
+void BSTDerivedCreator_Destroy_BGShkPhonemeController(void*, BShkNonTransformController* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
@@ -1089,11 +1089,11 @@ struct TargetStruct
     float data[54];
 };
 
-extern "C" float BSFaceGenAnimationData_GetMorphValue(TargetStruct* self, uint32_t index)
+extern "C" float BSFaceGenAnimationData_GetMorphValue(TargetStruct* self, uint32_t auiMorph)
 {
-    if (index < 0x36)
+    if (auiMorph < 0x36)
     {
-        return self->data[index];
+        return self->data[auiMorph];
     }
 
     return real_bf800000;

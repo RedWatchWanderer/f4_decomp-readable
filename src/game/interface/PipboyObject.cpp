@@ -1681,12 +1681,12 @@ struct TargetInterface
     uint8_t unknown00d;
 };
 
-int PipboyObject_lambda_63c61677_operator_call(SourceObject* object, void* owner, TargetInterface* target)
+int PipboyObject_lambda_63c61677_operator_call(SourceObject* object, void* owner, TargetInterface* apMember)
 {
     uint8_t flag = object->unknown000->value;
-    if (flag != 0 || target->unknown00d != 0)
+    if (flag != 0 || apMember->unknown00d != 0)
     {
-        target->unknown018(object->unknown008, flag);
+        apMember->unknown018(object->unknown008, flag);
     }
     return 1;
 }
@@ -2299,13 +2299,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_PipboyValue(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_PipboyValue(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_PipboyValue(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_PipboyValue(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -2438,13 +2438,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_PipboyValue(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_PipboyValue(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x140c32b70  bscore/BSTScatterTable.h:209
@@ -2560,15 +2560,15 @@ void BSTScatterTableBase_GetValueImpl_PipboyValue(uint64_t* a, StandInStruct* aW
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_PipboyValue
 
 // @f4 0x140c32de0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyValue(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyValue(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140c32e00  bscore/BSTScatterTable.h:701
@@ -2578,14 +2578,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_PipboyValue(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_PipboyValue(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {
@@ -2776,10 +2776,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_PipboyValue(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_PipboyValue(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_PipboyValue

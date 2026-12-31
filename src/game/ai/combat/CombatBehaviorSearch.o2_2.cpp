@@ -2553,14 +2553,14 @@ struct CombatPathingGoalPolicyInvestigateLocation_SetData_Obj {
     float unk38;
 };
 
-extern "C" void CombatPathingGoalPolicyInvestigateLocation_SetData(CombatPathingGoalPolicyInvestigateLocation_SetData_Obj* self, CombatPathingGoalPolicyInvestigateLocation_SetData_Ref* ref, float value)
+extern "C" void CombatPathingGoalPolicyInvestigateLocation_SetData(CombatPathingGoalPolicyInvestigateLocation_SetData_Obj* self, CombatPathingGoalPolicyInvestigateLocation_SetData_Ref* apCoverSearch, float afLOSDistance)
 {
     CombatPathingGoalPolicyInvestigateLocation_SetData_Ref* old = self->ref;
-    if (old != ref) {
-        if (ref != nullptr) {
-            _InterlockedIncrement(&ref->refCount);
+    if (old != apCoverSearch) {
+        if (apCoverSearch != nullptr) {
+            _InterlockedIncrement(&apCoverSearch->refCount);
         }
-        self->ref = ref;
+        self->ref = apCoverSearch;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(old);
@@ -2568,7 +2568,7 @@ extern "C" void CombatPathingGoalPolicyInvestigateLocation_SetData(CombatPathing
             }
         }
     }
-    self->unk38 = value;
+    self->unk38 = afLOSDistance;
 }
 
 // @f4 0x1411b8d40  game/ai/combat/CombatBehaviorSearch.h:77
@@ -2633,8 +2633,8 @@ struct UnkObject {
     uint16_t unk24;
 };
 
-void CombatNavmeshSearchNode_SetUserData(UnkObject* self, uint16_t value) {
-    self->unk24 = value;
+void CombatNavmeshSearchNode_SetUserData(UnkObject* self, uint16_t ausUserData) {
+    self->unk24 = ausUserData;
 }
 
 // @f4 0x1411b8dc0  game/ai/combat/CombatBehaviorSearch.cpp:657
@@ -4129,9 +4129,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearch>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearch>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearch>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x1411b9af0  game/ai/combat/CombatBehaviorTreeNode.h:89
@@ -4161,9 +4161,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSearchInvestigateDoor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSearchInvestigateDoor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x1411b9b10  game/ai/combat/CombatBehaviorTreeNode.h:89
@@ -4193,9 +4193,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchLocation>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchLocation>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchLocation>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x1411b9b30  game/ai/combat/CombatBehaviorTreeNode.h:89
@@ -4225,9 +4225,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x142abf530  bsmain/bspointerhandlemanager.h:615

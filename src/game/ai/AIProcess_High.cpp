@@ -7155,9 +7155,9 @@ extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueCallForHelp(void*);
 
-void AIProcess_CallforHelp(void*, void*, void* value3)
+void AIProcess_CallforHelp(void*, void*, void* apCrime)
 {
-    if (value3 != 0) {
+    if (apCrime != 0) {
         TaskQueueInterface_QueueCallForHelp(TaskQueueInterface_pInstance);
     }
 }

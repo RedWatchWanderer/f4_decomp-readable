@@ -72,17 +72,17 @@ struct RotationKey {
   }
 };
 
-void NiRotKey_FillDerivedVals(RotationKey *keys, unsigned count, unsigned char stride) {
-  for (unsigned i = 0; i < count - 1; ++i) {
-    RotationKey *current = keys->at(i, stride);
-    RotationKey *pkKey1 = keys->at(i + 1, stride);
+void NiRotKey_FillDerivedVals(RotationKey *pkKeys, unsigned uiNumKeys, unsigned char ucSize) {
+  for (unsigned i = 0; i < uiNumKeys - 1; ++i) {
+    RotationKey *current = pkKeys->at(i, ucSize);
+    RotationKey *pkKey1 = pkKeys->at(i + 1, ucSize);
     if (current->rotation.dot(pkKey1->rotation) < 0.0f) {
       KeyQuaternion &rotation = pkKey1->rotation;
       rotation = rotation.NiQuaternion_operator_sub();
     }
   }
-  for (unsigned i = 0; i < count; ++i) {
-    RotationKey *key = keys->at(i, stride);
+  for (unsigned i = 0; i < uiNumKeys; ++i) {
+    RotationKey *key = pkKeys->at(i, ucSize);
 
     if (key->rotation.w < -1.0f)
       key->rotation.w = -1.0f;

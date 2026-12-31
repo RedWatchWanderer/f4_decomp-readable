@@ -351,7 +351,7 @@ bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(const float* arLin
 
 // @f4 0x1408c51a0  game/ai/combat/CombatMathUtilities.cpp:158
 void CombatMathUtilities_CalculateIntersection_LineSegment_Box(void* self, void* arg, float* a, float* b);
-void QueryPair(void* self, void* arg) { float a = 0.0f; float fignore2 = 0.0f; CombatMathUtilities_CalculateIntersection_LineSegment_Box(self, arg, &a, &fignore2); }
+void QueryPair(void* arLineSegment, void* arBox) { float a = 0.0f; float fignore2 = 0.0f; CombatMathUtilities_CalculateIntersection_LineSegment_Box(arLineSegment, arBox, &a, &fignore2); }
 
 // @f4 0x1408c5320  game/ai/combat/CombatMathUtilities.cpp:200
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Point {
@@ -382,10 +382,10 @@ bool CombatMathUtilities_CheckIntersection_Capsule_Sphere(CapsuleShape* arCapsul
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersection_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
+bool CombatMathUtilities_CheckIntersection_Capsule(CapsuleShape* arCapsule1, CapsuleShape* arCapsule2)
 {
-    float radius = capsuleFirst->radius + capsuleSecond->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
+    float radius = arCapsule1->radius + arCapsule2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(arCapsule1->segment, arCapsule2->segment) <= radius * radius;
 }
 
 // @f4 0x1408c53e0  game/ai/combat/CombatMathUtilities.cpp:235
@@ -544,20 +544,20 @@ bool CombatMathUtilities::CheckIntersection(const Cone& arCone, const Point& arP
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersection_Cone_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersection_Cone_Sphere(const void* arCone, SphereShape* arSphere)
 {
-    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, sphere->center);
-    return fdistanceSquared <= sphere->radius * sphere->radius;
+    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arCone, arSphere->center);
+    return fdistanceSquared <= arSphere->radius * arSphere->radius;
 }
 
 // @f4 0x1408c55c0  game/ai/combat/CombatMathUtilities.cpp:291
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersection_AABB_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersection_AABB_Sphere(const void* arAABB, SphereShape* arSphere)
 {
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+    float radius = arSphere->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->center) <= radius * radius;
 }
 
 // @f4 0x1408c5650  game/ai/combat/CombatMathUtilities.cpp:310
@@ -652,10 +652,10 @@ bool CheckIntersection(const Box& arBox, const Point& arPoint) {
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersection_Box_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersection_Box_Sphere(const void* arBox, SphereShape* arSphere)
 {
-    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, sphere->center);
-    return fdistanceSquared <= sphere->radius * sphere->radius;
+    float fdistanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arBox, arSphere->center);
+    return fdistanceSquared <= arSphere->radius * arSphere->radius;
 }
 
 // @f4 0x1408c5e00  game/ai/combat/CombatMathUtilities.cpp:551
@@ -718,11 +718,11 @@ inline float AxisSqrDistance(float value, const float& lo, const float& hi)
 }
 
 // src: reasoned name (squared distance from a point to an axis-aligned box)
-float BoundsAABB_SqrDistanceToPoint(const BoundsAABB* box, const float* point)
+float BoundsAABB_SqrDistanceToPoint(const BoundsAABB* arAABB, const float* arPoint)
 {
-    float fdistanceSquared = AxisSqrDistance(point[0], box->min[0], box->max[0]);
-    fdistanceSquared += AxisSqrDistance(point[1], box->min[1], box->max[1]);
-    fdistanceSquared += AxisSqrDistance(point[2], box->min[2], box->max[2]);
+    float fdistanceSquared = AxisSqrDistance(arPoint[0], arAABB->min[0], arAABB->max[0]);
+    fdistanceSquared += AxisSqrDistance(arPoint[1], arAABB->min[1], arAABB->max[1]);
+    fdistanceSquared += AxisSqrDistance(arPoint[2], arAABB->min[2], arAABB->max[2]);
     return fdistanceSquared;
 }
 
@@ -1111,13 +1111,13 @@ struct Segment2 {
 };
 
 // Projects a point onto the segment and returns the clamped parameter in [0, 1].
-float CombatMathUtilities_CalculateClosestPosition2D(const Segment2* segment, const Point2* point)
+float CombatMathUtilities_CalculateClosestPosition2D(const Segment2* arSegment, const Point2* arPoint)
 {
     Point2 baseVec;
-    baseVec.x = point->x - segment->start.x;
-    baseVec.y = point->y - segment->start.y;
-    float fdot = segment->direction.Dot(baseVec);
-    float fsegmentSquaredXYLength = segment->direction.SqrLength();
+    baseVec.x = arPoint->x - arSegment->start.x;
+    baseVec.y = arPoint->y - arSegment->start.y;
+    float fdot = arSegment->direction.Dot(baseVec);
+    float fsegmentSquaredXYLength = arSegment->direction.SqrLength();
     if (fdot > 0.0f) {
         if (fdot >= fsegmentSquaredXYLength)
             return 1.0f;
@@ -2203,13 +2203,13 @@ bool CombatMathUtilities_lambda_026cca66_helper_func_cdecl(ManagedObject* const&
 struct BlockA0_2C {
     char bytes[0xa0];
 
-    BlockA0_2C* CombatMathUtilities_GenericShape_ctor_SweptShape_AABB(const void* source);
+    BlockA0_2C* CombatMathUtilities_GenericShape_ctor_SweptShape_AABB(const void* arShape);
 };
 
 // Copies 0x2c bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_2C* BlockA0_2C::CombatMathUtilities_GenericShape_ctor_SweptShape_AABB(const void* source)
+BlockA0_2C* BlockA0_2C::CombatMathUtilities_GenericShape_ctor_SweptShape_AABB(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x2c);
+    memcpy_s(this, 0xa0, arShape, 0x2c);
     return this;
 }
 
@@ -2218,13 +2218,13 @@ BlockA0_2C* BlockA0_2C::CombatMathUtilities_GenericShape_ctor_SweptShape_AABB(co
 struct BlockA0_80 {
     char bytes[0xa0];
 
-    BlockA0_80* CombatMathUtilities_GenericShape_ctor_SweptShape_Box(const void* source);
+    BlockA0_80* CombatMathUtilities_GenericShape_ctor_SweptShape_Box(const void* arShape);
 };
 
 // Copies 0x80 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_80* BlockA0_80::CombatMathUtilities_GenericShape_ctor_SweptShape_Box(const void* source)
+BlockA0_80* BlockA0_80::CombatMathUtilities_GenericShape_ctor_SweptShape_Box(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x80);
+    memcpy_s(this, 0xa0, arShape, 0x80);
     return this;
 }
 
@@ -2233,13 +2233,13 @@ BlockA0_80* BlockA0_80::CombatMathUtilities_GenericShape_ctor_SweptShape_Box(con
 struct BlockA0_34 {
     char bytes[0xa0];
 
-    BlockA0_34* CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule(const void* source);
+    BlockA0_34* CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule(const void* arShape);
 };
 
 // Copies 0x34 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_34* BlockA0_34::CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule(const void* source)
+BlockA0_34* BlockA0_34::CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x34);
+    memcpy_s(this, 0xa0, arShape, 0x34);
     return this;
 }
 
@@ -2248,13 +2248,13 @@ BlockA0_34* BlockA0_34::CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule
 struct BlockA0 {
     char bytes[0xa0];
 
-    BlockA0* CombatMathUtilities_GenericShape_ctor_SweptShape_Cone(const void* source);
+    BlockA0* CombatMathUtilities_GenericShape_ctor_SweptShape_Cone(const void* arShape);
 };
 
 // Copies 0x38 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0* BlockA0::CombatMathUtilities_GenericShape_ctor_SweptShape_Cone(const void* source)
+BlockA0* BlockA0::CombatMathUtilities_GenericShape_ctor_SweptShape_Cone(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x38);
+    memcpy_s(this, 0xa0, arShape, 0x38);
     return this;
 }
 
@@ -2263,20 +2263,20 @@ BlockA0* BlockA0::CombatMathUtilities_GenericShape_ctor_SweptShape_Cone(const vo
 struct BlockA0_30 {
     char bytes[0xa0];
 
-    BlockA0_30* CombatMathUtilities_GenericShape_ctor_SweptShape_HalfSpace(const void* source);
+    BlockA0_30* CombatMathUtilities_GenericShape_ctor_SweptShape_HalfSpace(const void* arShape);
 };
 
 // Copies 0x30 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_30* BlockA0_30::CombatMathUtilities_GenericShape_ctor_SweptShape_HalfSpace(const void* source)
+BlockA0_30* BlockA0_30::CombatMathUtilities_GenericShape_ctor_SweptShape_HalfSpace(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x30);
+    memcpy_s(this, 0xa0, arShape, 0x30);
     return this;
 }
 
 // @f4 0x1408ce600  game/ai/combat/CombatMathUtilities.h:321
-void* CombatMathUtilities_GenericShape_ctor_SweptShape_Point(void* destination, const void* source)
+void* CombatMathUtilities_GenericShape_ctor_SweptShape_Point(void* destination, const void* arShape)
 {
-    memcpy_s(destination, 0xa0, source, 0x20);
+    memcpy_s(destination, 0xa0, arShape, 0x20);
     return destination;
 }
 
@@ -2302,13 +2302,13 @@ GenericShape* GenericShape::CombatMathUtilities_GenericShape_ctor_SweptShape_Sph
 struct BlockA0_1C {
     char bytes[0xa0];
 
-    BlockA0_1C* CombatMathUtilities_GenericShape_ctor_AABB(const void* source);
+    BlockA0_1C* CombatMathUtilities_GenericShape_ctor_AABB(const void* arShape);
 };
 
 // Copies 0x1c bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_1C* BlockA0_1C::CombatMathUtilities_GenericShape_ctor_AABB(const void* source)
+BlockA0_1C* BlockA0_1C::CombatMathUtilities_GenericShape_ctor_AABB(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x1c);
+    memcpy_s(this, 0xa0, arShape, 0x1c);
     return this;
 }
 
@@ -2334,13 +2334,13 @@ GenericShape* GenericShape::CombatMathUtilities_GenericShape_ctor_Capsule(const 
 struct BlockA0_20 {
     char bytes[0xa0];
 
-    BlockA0_20* CombatMathUtilities_GenericShape_ctor_HalfSpace(const void* source);
+    BlockA0_20* CombatMathUtilities_GenericShape_ctor_HalfSpace(const void* arShape);
 };
 
 // Copies 0x20 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_20* BlockA0_20::CombatMathUtilities_GenericShape_ctor_HalfSpace(const void* source)
+BlockA0_20* BlockA0_20::CombatMathUtilities_GenericShape_ctor_HalfSpace(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x20);
+    memcpy_s(this, 0xa0, arShape, 0x20);
     return this;
 }
 
@@ -2349,13 +2349,13 @@ BlockA0_20* BlockA0_20::CombatMathUtilities_GenericShape_ctor_HalfSpace(const vo
 struct BlockA0_10 {
     char bytes[0xa0];
 
-    BlockA0_10* CombatMathUtilities_GenericShape_ctor_Point(const void* source);
+    BlockA0_10* CombatMathUtilities_GenericShape_ctor_Point(const void* arShape);
 };
 
 // Copies 0x10 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_10* BlockA0_10::CombatMathUtilities_GenericShape_ctor_Point(const void* source)
+BlockA0_10* BlockA0_10::CombatMathUtilities_GenericShape_ctor_Point(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x10);
+    memcpy_s(this, 0xa0, arShape, 0x10);
     return this;
 }
 
@@ -2669,11 +2669,11 @@ bool CalculateIntersection(const Line& line, const Shape& shape, float& entry, f
 
 // src: reasoned name (the shape table's line entry of AABB; for HalfSpace the table holds CalculateIntersection)
 template <>
-bool CalculateIntersection<AABB>(const Line& line, const Shape& shape, float& entry, float& exit)
+bool CalculateIntersection<AABB>(const Line& arLine, const Shape& arShape, float& arfIntersection1, float& arfIntersection2)
 {
-    entry = -FLT_MAX;
-    exit = FLT_MAX;
-    return CombatMathUtilities_CalculateIntersectionInternal(line, static_cast<const AABB&>(shape), entry, exit);
+    arfIntersection1 = -FLT_MAX;
+    arfIntersection2 = FLT_MAX;
+    return CombatMathUtilities_CalculateIntersectionInternal(arLine, static_cast<const AABB&>(arShape), arfIntersection1, arfIntersection2);
 }
 
 }
@@ -3046,11 +3046,11 @@ bool CalculateIntersection(const LineSegment& segment, const Shape& shape, float
 
 // src: reasoned name (the shape table's line segment entry of AABB; for HalfSpace the table holds CalculateIntersection)
 template <>
-bool CalculateIntersection<AABB>(const LineSegment& segment, const Shape& shape, float& entry, float& exit)
+bool CalculateIntersection<AABB>(const LineSegment& arSegment, const Shape& arShape, float& arfIntersection1, float& arfIntersection2)
 {
-    entry = 0.0f;
-    exit = 1.0f;
-    return CombatMathUtilities_CalculateIntersectionInternal(segment, static_cast<const AABB&>(shape), entry, exit);
+    arfIntersection1 = 0.0f;
+    arfIntersection2 = 1.0f;
+    return CombatMathUtilities_CalculateIntersectionInternal(arSegment, static_cast<const AABB&>(arShape), arfIntersection1, arfIntersection2);
 }
 
 }
@@ -11169,13 +11169,13 @@ void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* resu
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
     Vector3 base;
-    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
+    CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&base, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Cone(&offset, second, &negated);
+    CombatMathUtilities_CalculateSupport_Cone(&offset, arShape2, &negated);
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
@@ -18519,13 +18519,13 @@ void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, c
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Box_Capsule(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Box_Capsule(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
     Vector3 base;
-    CombatMathUtilities_CalculateSupport_Box(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
+    CombatMathUtilities_CalculateSupport_Box(&base, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Capsule(&offset, second, &negated);
+    CombatMathUtilities_CalculateSupport_Capsule(&offset, arShape2, &negated);
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
@@ -19211,13 +19211,13 @@ void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* objec
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Capsule_Box(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Capsule_Box(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
     Vector3 base;
-    CombatMathUtilities_CalculateSupport_Capsule(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
+    CombatMathUtilities_CalculateSupport_Capsule(&base, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
-    CombatMathUtilities_CalculateSupport_Box(&offset, second, &negated);
+    CombatMathUtilities_CalculateSupport_Box(&offset, arShape2, &negated);
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
@@ -19981,13 +19981,13 @@ void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, 
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
 
 // Difference of two transformed copies of one vector, the second taken for the opposite vector.
-Vector3 CombatMathUtilities_CalculateSupport_Cone_HalfSpace(Object* first, Object* second, const Vector3& vector)
+Vector3 CombatMathUtilities_CalculateSupport_Cone_HalfSpace(Object* arShape1, Object* arShape2, const Vector3& arDirection)
 {
     Vector3 base;
-    CombatMathUtilities_CalculateSupport_Cone(&base, first, &vector);
-    Vector3 negated = { -vector.x, -vector.y, -vector.z };
+    CombatMathUtilities_CalculateSupport_Cone(&base, arShape1, &arDirection);
+    Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&offset, second, &negated);
+    CombatMathUtilities_CalculateSupport_HalfSpace(&offset, arShape2, &negated);
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }

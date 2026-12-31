@@ -546,14 +546,14 @@ public:
     virtual void v5();
     virtual uint64_t Write(const void* buffer, uint64_t size);
 
-    void NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController(const void* buffer, uint32_t count);
+    void NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController(const void* pValue, uint32_t uiNumEls);
 
     uint64_t total;     // 0x08
 };
 
-void Stream_141c3dd60::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController(const void* buffer, uint32_t count)
+void Stream_141c3dd60::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController(const void* pValue, uint32_t uiNumEls)
 {
-    total += Write(buffer, count * 2);
+    total += Write(pValue, uiNumEls * 2);
 }
 
 // @f4 0x141c3dd80  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -696,21 +696,21 @@ void NiLookAtController::SetAxis(unsigned short eAxis)
 
 // @f4 0x141c3def0  gamebryo/corelibs/nimain/niflags.h:43
 // src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool enabled, uint16_t mask) {
-    if (enabled) {
-        fields[0] |= mask;
+void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool abTF, uint16_t aMask) {
+    if (abTF) {
+        fields[0] |= aMask;
     } else {
-        fields[0] &= ~mask;
+        fields[0] &= ~aMask;
     }
 }
 
 // @f4 0x141c3df10  gamebryo/corelibs/nianimation/NiLookAtController.h:40
 // src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt48(uint16_t* fields, bool enabled, uint16_t mask) {
-    if (enabled) {
-        fields[36] |= mask;
+void UpdateWordBitsAt48(uint16_t* fields, bool bVal, uint16_t uMask) {
+    if (bVal) {
+        fields[36] |= uMask;
     } else {
-        fields[36] &= ~mask;
+        fields[36] &= ~uMask;
     }
 }
 
@@ -723,14 +723,14 @@ void UpdateWordBitsAt48(uint16_t* fields, bool enabled, uint16_t mask) {
 class BitFieldMerge_141c3df30
 {
 public:
-    BitFieldMerge_141c3df30* Merge(unsigned short value, unsigned short clear, unsigned char shift);
+    BitFieldMerge_141c3df30* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short m_field;   // +0x00
 };
 
-BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::Merge(unsigned short value, unsigned short clear, unsigned char shift)
+BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~clear) | (value << shift));
+    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
     return this;
 }
 
@@ -741,9 +741,9 @@ struct Object_141c3df50 {
 };
 
 // src: reasoned; replaces the masked bits of the +0x48 flags with value << shift, returning the object. Name unknown.
-Object_141c3df50* NiLookAtController_SetField(Object_141c3df50* object, unsigned short value, unsigned short mask, unsigned char shift)
+Object_141c3df50* NiLookAtController_SetField(Object_141c3df50* object, unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
-    object->flags = (value << shift) | (object->flags & ~mask);
+    object->flags = (uVal << uPos) | (object->flags & ~uMask);
     return object;
 }
 
@@ -780,9 +780,9 @@ struct C {
 };
 
 // src: reasoned - trivial 8-byte field setter at offset 0x50
-void NiLookAtController_SetLookAt(C* self, long long value)
+void NiLookAtController_SetLookAt(C* self, long long pkLookAt)
 {
-    self->value = value;
+    self->value = pkLookAt;
 }
 
 // @f4 0x141c3dfa0  gamebryo/corelibs/nianimation/NiLookAtController.inl:56

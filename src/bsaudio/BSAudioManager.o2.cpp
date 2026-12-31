@@ -3084,9 +3084,9 @@ unsigned BSGameSound::IsInaudible() { return (uiStateFlags >> 13) & 1; }
 
 // @f4 0x141ae54f0  bsaudio/BSAudioManager.h:375
 // src: reasoned - checks whether the unsigned value is one or two.
-bool IsOneOrTwo(const void*, unsigned int value)
+bool IsOneOrTwo(const void*, unsigned int aMsg)
 {
-    return value - 1u <= 1u;
+    return aMsg - 1u <= 1u;
 }
 
 // @f4 0x141ae5500  bsaudio/BSGameSound.h:234
@@ -3306,13 +3306,13 @@ struct SmallArray
     };
     BSTArrayBase base;          // 0x10
 
-    void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(uint32_t a, uint32_t b, uint32_t c);
+    void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount);
 };
 
-void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(uint32_t a, uint32_t b, uint32_t c)
+void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
     void* data = (flags & 0x80000000) ? (void*)inlineData : heapData;
-    base.MoveItems(data, a, b, c, 4);
+    base.MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4);
 }
 
 // @f4 0x141ae5620  bscore/BSTArray.inl:1478
@@ -5389,10 +5389,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSGameSound(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BSGameSound(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSGameSound
@@ -5409,9 +5409,9 @@ struct Handle
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(void* a1, void* a2, void* a3, void* a4, const Handle& handle);
 
 // Forwards to the form that takes the last argument by reference.
-void* BSTScatterTableKernel_RemoveAt_BSMultisound(void* self, void* apTable, void* auiHashValue, void* aKey, uint64_t handle)
+void* BSTScatterTableKernel_RemoveAt_BSMultisound(void* self, void* apTable, void* auiHashValue, void* aKey, uint64_t aValue)
 {
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(self, apTable, auiHashValue, aKey, handle);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(self, apTable, auiHashValue, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSMultisound
 
@@ -5427,10 +5427,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSSoundInfo(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BSSoundInfo(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSSoundInfo
@@ -5447,10 +5447,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_SyncedSeekInfo(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_SyncedSeekInfo(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_SyncedSeekInfo
@@ -5467,10 +5467,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_VolumeFadeDesc(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_VolumeFadeDesc(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_VolumeFadeDesc
@@ -5487,10 +5487,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_NiPointer_NiAVObject(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_NiPointer_NiAVObject(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_NiPointer_NiAVObject
@@ -6230,29 +6230,29 @@ struct Target
     uint32_t unknown024;
 };
 
-void VolumeFadeDesc_Reset(Target* object, float first, float second, uint16_t countA, uint16_t countB, uint16_t countC, float threshold)
+void VolumeFadeDesc_Reset(Target* object, float afStartVolume, float afTargetVolume, uint16_t ausFadeDurMS, uint16_t ausDuckDurMS, uint16_t ausReturnDurMS, float afEndVolume)
 {
-    object->unknown010 = first;
+    object->unknown010 = afStartVolume;
     object->unknown008 = nullptr;
     object->unknown020 = 0;
     object->unknown024 = 0;
-    uint16_t primaryCount = countB;
-    object->unknown014 = second;
-    object->unknown018 = first;
-    object->unknown01c = countA;
+    uint16_t primaryCount = ausDuckDurMS;
+    object->unknown014 = afTargetVolume;
+    object->unknown018 = afStartVolume;
+    object->unknown01c = ausFadeDurMS;
     if (primaryCount == 0)
         return;
-    uint16_t extraCount = countC;
-    uint32_t sum = (uint32_t)primaryCount + (uint32_t)countA;
+    uint16_t extraCount = ausReturnDurMS;
+    uint32_t sum = (uint32_t)primaryCount + (uint32_t)ausFadeDurMS;
     uint32_t total;
     if (extraCount != 0)
         total = (uint32_t)extraCount + sum;
     else
-        total = (uint32_t)countA + sum;
+        total = (uint32_t)ausFadeDurMS + sum;
     object->unknown020 = sum;
     object->unknown024 = total;
-    if (threshold >= 0.0f)
-        object->unknown018 = threshold;
+    if (afEndVolume >= 0.0f)
+        object->unknown018 = afEndVolume;
 }
 
 // @f4 0x141ae89b0  bsaudio/BSAudioManager.cpp:1063
@@ -7999,12 +7999,12 @@ struct Unk_Obj
 };
 
 // True when obj is set, its sub-object (if flagged) does not exceed limit, bit 0x80 at +0x94 is clear and +0xBE is at most 0x80.
-bool ShouldCache(Unk_Obj* obj, unsigned int limit)
+bool ShouldCache(Unk_Obj* apToCache, unsigned int auiMaxSize)
 {
-	if (obj) {
-		Unk_Inner* inner = obj->unk68;
-		if (!inner || !(inner->flags & 0x3000000) || inner->Unk08() <= limit) {
-			if (!(obj->flags94 & 0x80) && obj->unkBE <= 0x80)
+	if (apToCache) {
+		Unk_Inner* inner = apToCache->unk68;
+		if (!inner || !(inner->flags & 0x3000000) || inner->Unk08() <= auiMaxSize) {
+			if (!(apToCache->flags94 & 0x80) && apToCache->unkBE <= 0x80)
 				return true;
 		}
 	}

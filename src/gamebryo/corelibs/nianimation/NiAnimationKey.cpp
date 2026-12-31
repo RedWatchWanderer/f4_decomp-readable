@@ -28,9 +28,9 @@ struct AccumTarget {
     uint64_t total;
 };
 
-void NiAnimationKey_LoadBinary(uint64_t value, void* owner)
+void NiAnimationKey_LoadBinary(uint64_t value, void* stream)
 {
-    AccumTarget* target = *(AccumTarget**)((char*)owner + 0x398);
+    AccumTarget* target = *(AccumTarget**)((char*)stream + 0x398);
     uint64_t delta = target->accum(value, 4);
     target->total += delta;
 }
@@ -42,10 +42,10 @@ struct NiStream
     VirtualObject* m_pkOstr;
 };
 
-void NiAnimationKey_SaveBinary(NiStream& object, NiAnimationKey* context)
+void NiAnimationKey_SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 {
-    VirtualObject* vo = object.m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    VirtualObject* vo = stream.m_pkOstr;
+    uint64_t value = vo->unknown030(pkKey, 4);
     vo->total += value;
 }
 

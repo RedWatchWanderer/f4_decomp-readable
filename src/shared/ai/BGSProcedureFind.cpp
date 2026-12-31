@@ -156,9 +156,9 @@ struct Arg1
 
 void BGSProcedureBase_AllocateLocation(unsigned __int64, Arg1*, unsigned int, unsigned __int64);
 
-void BGSProcedureFind_InitExecState(unsigned __int64 auiArg0, Arg1* apArg1)
+void BGSProcedureFind_InitExecState(unsigned __int64 auiArg0, Arg1* arContext)
 {
-	BGSProcedureBase_AllocateLocation(auiArg0, apArg1, 0, apArg1->u8 + 8);
+	BGSProcedureBase_AllocateLocation(auiArg0, arContext, 0, arContext->u8 + 8);
 }
 
 // @f4 0x1406d1b90  shared/ai/BGSProcedureFind.cpp:138
@@ -713,14 +713,14 @@ struct Owner {
     char unknown000[0x8];
     Part* part;
 
-    void BGSProcedureFindExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureFindExecState_InitLoadGame(Arg* apLoadGameBuffer);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureFindExecState_InitLoadGame(Arg* arg)
+void Owner::BGSProcedureFindExecState_InitLoadGame(Arg* apLoadGameBuffer)
 {
     if (part)
-        part->Handle(arg);
+        part->Handle(apLoadGameBuffer);
 }
 
 // @f4 0x1406d2af0  game/ai/AIProcess.h:1380
@@ -765,10 +765,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureFind_lambda_86440b62_operator_call(void* self, Closable21e* target)
+int BGSProcedureFind_lambda_86440b62_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -786,10 +786,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSProcedureFind_lambda_86440b62_helper_func_cdecl(Closable221* self)
+int BGSProcedureFind_lambda_86440b62_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1712,9 +1712,9 @@ void* BGSProcedureFind::BGSProcedureFind_scalar_deleting_dtor(unsigned int flags
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureFind_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureFind_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -1879,11 +1879,11 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_QTypeS()
 struct BGSProcessContext
 {
     BGSProcessParams* rParams;
-    void SetContinueProcessing(bool value);
+    void SetContinueProcessing(bool abContinue);
 };
-void BGSProcessContext::SetContinueProcessing(bool value)
+void BGSProcessContext::SetContinueProcessing(bool abContinue)
 {
-    rParams->bContinueProcessing = value;
+    rParams->bContinueProcessing = abContinue;
 }
 
 // @f4 0x1406d3bf0  shared/ai/BGSProcessContext.h:195
@@ -1901,9 +1901,9 @@ struct SetterTarget
 };
 
 // Stores a byte into the object's field at 0x32.
-void BGSProcessParams_SetContinueProcessing(SetterTarget* target, uint8_t value)
+void BGSProcessParams_SetContinueProcessing(SetterTarget* target, uint8_t abContinue)
 {
-    target->value = value;
+    target->value = abContinue;
 }
 
 // @f4 0x1406d3c00  shared/ai/BGSProcedureFind.cpp:254
@@ -1918,9 +1918,9 @@ struct ByteFieldObject
 };
 
 // Stores a byte into the object's field at 0x20.
-void ValidateAndAddToObjectListFunctor_SetStopAfterFirstFind(ByteFieldObject* target, uint8_t value)
+void ValidateAndAddToObjectListFunctor_SetStopAfterFirstFind(ByteFieldObject* target, uint8_t abSetting)
 {
-    target->value = value;
+    target->value = abSetting;
 }
 
 // @f4 0x142a59d80  bsmain/bspointerhandlemanager.h:615

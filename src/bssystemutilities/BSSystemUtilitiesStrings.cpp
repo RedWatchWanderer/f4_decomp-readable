@@ -102,13 +102,13 @@ struct BSSystemUtilitiesStrings {
     void* header;
     char* strings[1];
 
-    void SetString(int index, const char* text);
+    void SetString(int aeType, const char* apcString);
 };
 
 // src: reasoned name (frees the slot's old copy and stores a heap copy of the new string)
-void BSSystemUtilitiesStrings::SetString(int index, const char* text)
+void BSSystemUtilitiesStrings::SetString(int aeType, const char* apcString)
 {
-    char*& slot = strings[index];
+    char*& slot = strings[aeType];
     char* old = slot;
     if (old) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -116,13 +116,13 @@ void BSSystemUtilitiesStrings::SetString(int index, const char* text)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
         slot = 0;
     }
-    if (text) {
-        size_t size = strlen(text) + 1;
+    if (apcString) {
+        size_t size = strlen(apcString) + 1;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         slot = static_cast<char*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false));
         memset(slot, 0, size);
-        strcpy_s(slot, size, text);
+        strcpy_s(slot, size, apcString);
     }
 }
 

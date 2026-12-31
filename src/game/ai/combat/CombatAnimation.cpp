@@ -1288,7 +1288,7 @@ Object* CombatAnimation_lambda_a537aee3_ctor(Object* apThis, unsigned __int64 au
 // @f4 0x140ffaac0  game/ai/combat/CombatAnimation.cpp:367
 extern "C" void CombatAnimation_CheckAnimation(void* self, float a, float b, float c, float d);
 
-extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* out)
+extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* arAnim)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     float* f0 = *reinterpret_cast<float**>(p + 0x00);
@@ -1299,7 +1299,7 @@ extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* 
     float v2 = f2[0];
     float v1 = f1[0];
     float v0 = f0[0];
-    CombatAnimation_CheckAnimation(out, v0, v1, v2, v3);
+    CombatAnimation_CheckAnimation(arAnim, v0, v1, v2, v3);
 }
 
 // @f4 0x140ffab10  bsmain/BSQueuedResourceCollection.h:216

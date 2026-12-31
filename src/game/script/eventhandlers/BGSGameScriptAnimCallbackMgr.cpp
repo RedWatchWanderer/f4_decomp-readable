@@ -864,20 +864,20 @@ extern "C" void GameScript_GetEventSources(uint32_t id, Cls* self)
 // @f4 0x1412cc1a0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:158
 void GameScript_Internal_AnimationEventCallback_Send(void* ptr);
 
-int32_t GameScript_SendEventFunctor(void* unused, const void** value)
+int32_t GameScript_SendEventFunctor(void* unused, const void** apEvent)
 {
-    if (*value != nullptr)
-        GameScript_Internal_AnimationEventCallback_Send(const_cast<void*>(*value));
+    if (*apEvent != nullptr)
+        GameScript_Internal_AnimationEventCallback_Send(const_cast<void*>(*apEvent));
     return 1;
 }
 
 // @f4 0x1412cc1d0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:169
 void GameScript_Internal_AnimationEventCallback_SendGraphDead(void* ptr);
 
-int32_t GameScript_GraphDeadFunctor(void* unused, const void** value)
+int32_t GameScript_GraphDeadFunctor(void* unused, const void** apEvent)
 {
-    if (*value != nullptr)
-        GameScript_Internal_AnimationEventCallback_SendGraphDead(const_cast<void*>(*value));
+    if (*apEvent != nullptr)
+        GameScript_Internal_AnimationEventCallback_SendGraphDead(const_cast<void*>(*apEvent));
     return 1;
 }
 
@@ -1491,10 +1491,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSScript_Object_BGSGameScriptAnimCallbackMgr: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSScript_Object_BGSGameScriptAnimCallbackMgr(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSScript_Object_BGSGameScriptAnimCallbackMgr(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -7707,9 +7707,9 @@ void BSTScatterTableKernel_NoOpFunctor_CallbackList()
 }
 
 // @f4 0x1412d2d00  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_GameScript(void* rcx)
+void* BSTObjectArena_PageEnd_GameScript(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1412d2d10  bscore/BSTObjectArena.h:157

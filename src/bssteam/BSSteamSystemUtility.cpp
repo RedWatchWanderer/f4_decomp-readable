@@ -214,10 +214,10 @@ extern char UserAuthID;
 extern unsigned int UserAuthIDSize;
 
 // src: reasoned; hands out a global buffer and its 32-bit length through two out parameters. Name unknown.
-void BSSteamSystemUtility_GetAuthenticationInfo(void* unused, void** buffer, unsigned long long* length)
+void BSSteamSystemUtility_GetAuthenticationInfo(void* unused, void** astrAuthID, unsigned long long* aAuthIDSize)
 {
-    *buffer = &UserAuthID;
-    *length = UserAuthIDSize;
+    *astrAuthID = &UserAuthID;
+    *aAuthIDSize = UserAuthIDSize;
 }
 
 // @f4 0x1414818a0  bssteam/BSSteamSystemUtility.cpp:64
@@ -472,15 +472,15 @@ class BSSteamSystemUtility;
 
 // src: RTTI (slot 15 of BSSteamSystemUtility's vtable); the function's name is not known. Says whether the DLC at the
 // index is available (index 0, the base game, always is) through Steam.
-bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemUtility* utility, uint32_t index)
+bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {
-    bool available = index == 0;
+    bool available = aDLCIndex == 0;
     ISteamApps* papps = SteamApps();
-    if (papps && index) {
+    if (papps && aDLCIndex) {
         uint32_t appID = 0;
         char szname[0x104];
         memset(szname, 0, sizeof(szname));
-        papps->BGetDLCDataByIndex(index, &appID, &available, szname, sizeof(szname));
+        papps->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
     }
     return available;
 }
@@ -498,12 +498,12 @@ class BSSteamSystemUtility;
 
 // src: RTTI (slot 16 of BSSteamSystemUtility's vtable); the function's name is not known. Says whether the content
 // file for the index is present (index 0, the base game, always is) by opening Data\<name>.
-bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtility* utility, uint32_t index)
+bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {
-    bool isDownloaded = index == 0;
-    if (index != 0) {
+    bool isDownloaded = aDLCIndex == 0;
+    if (aDLCIndex != 0) {
         char filename[0x104];
-        BSsprintf_char_uint64(filename, sizeof(filename), "Data\\%s", BSGameDataSystemUtility_GetDLCMasterFile(index - 1));
+        BSsprintf_char_uint64(filename, sizeof(filename), "Data\\%s", BSGameDataSystemUtility_GetDLCMasterFile(aDLCIndex - 1));
         _iobuf* pfile = fopen(filename, "r");
         isDownloaded = pfile != 0;
         if (pfile) {
@@ -654,11 +654,11 @@ struct OnceView {
 };
 
 // src: reasoned; marks the flag set and calls the callback with its previous value. Name unknown.
-void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*callback)(bool wasDone))
+void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*apfnValidateCB)(bool wasDone))
 {
     bool userAlreadyEngagedC = object->done;
     object->done = true;
-    callback(userAlreadyEngagedC);
+    apfnValidateCB(userAlreadyEngagedC);
 }
 
 // @f4 0x141481ed0  bssystemutilities/BSSystemUtility.h:319
@@ -685,10 +685,10 @@ bool BSSystemUtility_DoGetUserIcon(const BSSteamSystemUtility*)
 
 // @f4 0x141481ef0  bssystemutilities/BSSystemUtility.h:287
 // src: reasoned; clears *result when both pointers are given. Name unknown.
-void BSSystemUtility_DoGetUserName(void* unused, bool* result, void* other)
+void BSSystemUtility_DoGetUserName(void* unused, bool* apBuffer, void* auiBufferSize)
 {
-    if (result && other) {
-        *result = false;
+    if (apBuffer && auiBufferSize) {
+        *apBuffer = false;
     }
 }
 

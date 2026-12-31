@@ -636,10 +636,10 @@ struct BSCRC32 {
 
 // The checksum of the 12 bytes of data, continuing from seed.  src: modding community (Buffout 4 PDB)
 template <>
-uint32_t BSCRC32::CRC<NiPoint3, 12>(NiPoint3& data, uint32_t seed, BSIntToType<12>)
+uint32_t BSCRC32::CRC<NiPoint3, 12>(NiPoint3& aData, uint32_t aInitialValue, BSIntToType<12>)
 {
     uint32_t uiCRC;
-    BSCRC32_GenerateCRC(uiCRC, &data, 12, seed);
+    BSCRC32_GenerateCRC(uiCRC, &aData, 12, aInitialValue);
     return uiCRC;
 }
 

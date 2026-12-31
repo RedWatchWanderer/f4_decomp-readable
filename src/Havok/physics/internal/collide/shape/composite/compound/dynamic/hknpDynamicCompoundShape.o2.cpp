@@ -64,17 +64,17 @@ typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin::Sorter
 
 // src: PC_PDB_2019 0x141525e70
 template <>
-void _explicitStackQuickSort<hkUint16, NodeSorter>(hkUint16* values, int count, NodeSorter less)
+void _explicitStackQuickSort<hkUint16, NodeSorter>(hkUint16* base, int numMem, NodeSorter cmpLess)
 {
-    if (count <= 1) {
+    if (numMem <= 1) {
         return;
     }
 
     hkUint16* lbStack[64];
     hkUint16* ubStack[64];
     int stackPos = 0;
-    lbStack[stackPos] = values;
-    ubStack[stackPos] = values + (count - 1);
+    lbStack[stackPos] = base;
+    ubStack[stackPos] = base + (numMem - 1);
 
     do {
         hkUint16* lb = lbStack[stackPos];
@@ -85,10 +85,10 @@ void _explicitStackQuickSort<hkUint16, NodeSorter>(hkUint16* values, int count, 
             const hkUint16 pivot = lb[(ub - lb) >> 1];
 
             do {
-                while (less(*left, pivot)) {
+                while (cmpLess(*left, pivot)) {
                     ++left;
                 }
-                while (less(pivot, *right)) {
+                while (cmpLess(pivot, *right)) {
                     --right;
                 }
                 if (right < left) {

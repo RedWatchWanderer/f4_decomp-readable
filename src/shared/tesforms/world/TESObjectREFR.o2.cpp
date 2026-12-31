@@ -3018,13 +3018,13 @@ uint32_t TESObjectREFR_lambda_5ec7cd0a_helper_func_cdecl_Object::TESObjectREFR_l
 }
 
 // @f4 0x1404169d0  shared/tesforms/world/TESObjectREFR.cpp:13948
-extern "C" uint32_t TESObjectREFR_lambda_f3a0daef_operator_call(void** self, void* obj)
+extern "C" uint32_t TESObjectREFR_lambda_f3a0daef_operator_call(void** self, void* apObj)
 {
     void* result;
-    if (obj != nullptr) {
-        void** vtable = *static_cast<void***>(obj);
+    if (apObj != nullptr) {
+        void** vtable = *static_cast<void***>(apObj);
         typedef void* (__fastcall *Fn)(void*);
-        result = reinterpret_cast<Fn>(vtable[0x14])(obj);
+        result = reinterpret_cast<Fn>(vtable[0x14])(apObj);
     } else {
         result = nullptr;
     }
@@ -7469,10 +7469,10 @@ struct IdHolder {
 };
 
 // Returns the lookup key for the holder's id.  src: reasoned name
-uint32_t BSCRC32_CRC_unsigned_short_BSIntToType(IdHolder* holder, uint32_t aInitialValue)
+uint32_t BSCRC32_CRC_unsigned_short_BSIntToType(IdHolder* aData, uint32_t aInitialValue)
 {
     uint32_t key;
-    BSCRC32_GenerateCRC_2(&key, holder->id, aInitialValue);
+    BSCRC32_GenerateCRC_2(&key, aData->id, aInitialValue);
     return key;
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_short_BSIntToType
@@ -20862,9 +20862,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectREFR(CollisionDetect
 // @f4 0x1404246e0  Havok/common/base/types/hkSignalSlots.hxx:90
 void* hkSignal_find(void* a, void* b, const void* data, uint32_t size);
 
-bool hkSignal2_hasSubscription(void* a, void* b, void* value)
+bool hkSignal2_hasSubscription(void* a, void* object, void* method)
 {
-    return hkSignal_find(a, b, &value, sizeof(value)) != NULL;
+    return hkSignal_find(a, object, &method, sizeof(method)) != NULL;
 }
 
 // @f4 0x140424750  Havok/common/base/types/hkSignalSlots.hxx:77
@@ -21815,7 +21815,7 @@ public:
 
 // src: RTTI (vtable ??_7?$NiTMap@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@V1@@@6B@)
 template <>
-NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >>::NiTMap(unsigned int hashSize) : NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >>(hashSize)
+NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >>::NiTMap(unsigned int uiHashSize) : NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >>(uiHashSize)
 {
 }
 }   // namespace ns_NiTMap_ctor_TESObjectREFR

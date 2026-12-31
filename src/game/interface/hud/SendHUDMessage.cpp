@@ -585,13 +585,13 @@ extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
 extern "C" void* HUDCRC32_HDT_SET_MODE;
 
-extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t flag)
+extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t abInPowerArmor)
 {
     void* rbx = HUDMode_QPowerArmor();
     void* rax = HUDMode_QInvalid();
     void* rdx = *reinterpret_cast<void**>(rax);
     if (*reinterpret_cast<void**>(rbx) != rdx) {
-        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, flag, rbx);
+        GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, abInPowerArmor, rbx);
     }
 }
 
@@ -1015,13 +1015,13 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObject* object) const;
+    uint32_t SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObject* apAlias) const;
 };
 
-uint32_t SlotSixVisitor::SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObject* apAlias) const
 {
-    if (object) {
-        object->Slot06();
+    if (apAlias) {
+        apAlias->Slot06();
     }
     return 1;
 }

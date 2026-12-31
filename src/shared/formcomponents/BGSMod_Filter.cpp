@@ -96,13 +96,13 @@ struct Scratch
 
 // Runs the query when the object is present.
 // src: reasoned name
-int BGSMod_Filter_Compile(void* aObject)
+int BGSMod_Filter_Compile(void* apSource)
 {
-    if (aObject != NULL)
+    if (apSource != NULL)
     {
         Scratch scratch;
         scratch.m_u800 = 0;
-        return BGSMod_Filter_Compiler_2048_Run(&scratch, aObject);
+        return BGSMod_Filter_Compiler_2048_Run(&scratch, apSource);
     }
     return 0;
 }
@@ -112,12 +112,12 @@ extern "C" void BGSMod_Filter_Tester_Run(void* a);
 
 struct EE_S { uint64_t a; uint32_t b; uint32_t c; void* d; };
 
-void BGSMod_Filter_Test(void* p)
+void BGSMod_Filter_Test(void* arData)
 {
     EE_S test;
     test.a = 0;
     test.b = 0;
-    test.d = p;
+    test.d = arData;
     BGSMod_Filter_Tester_Run(&test);
 }
 
@@ -172,9 +172,9 @@ struct Object
 	unsigned int uiValue;
 };
 
-void BGSMod_Filter_Reader_Init(Object* apThis, void* apValue)
+void BGSMod_Filter_Reader_Init(Object* apThis, void* apData)
 {
-	apThis->pValue = apValue;
+	apThis->pValue = apData;
 	apThis->uiValue = 0;
 }
 
@@ -341,9 +341,9 @@ struct F4Buffer400 {
     uint32_t pos;
 };
 
-void BGSMod_Filter_Compiler_2048_Push_OP(F4Buffer400* self, uint16_t value) {
+void BGSMod_Filter_Compiler_2048_Push_OP(F4Buffer400* self, uint16_t aeValue) {
     if (self->pos < 0x800) {
-        *(uint16_t*)(self->data + self->pos) = value;
+        *(uint16_t*)(self->data + self->pos) = aeValue;
         self->pos += 2;
     }
 }
@@ -448,19 +448,19 @@ void BGSMod_Filter_Compiler_2048_Push_char(void* target, const char* str);
 void BGSMod_Filter_Compiler_2048_Push_int(void* target, int value);
 void BGSMod_Filter_Compiler_2048_Push_float(void* target, float value);
 
-bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int type, const char* str)
+bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int aeType, const char* apValue)
 {
     bool ok = false;
-    switch (type)
+    switch (aeType)
     {
     case 2:
-        BGSMod_Filter_Compiler_2048_Push_char(target, str);
+        BGSMod_Filter_Compiler_2048_Push_char(target, apValue);
         ok = true;
         break;
     case 1:
     {
         int value;
-        if (sscanf_s(str, &str_d, &value) == 1)
+        if (sscanf_s(apValue, &str_d, &value) == 1)
         {
             BGSMod_Filter_Compiler_2048_Push_int(target, value);
             ok = true;
@@ -470,7 +470,7 @@ bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int type, const char
     case 0:
     {
         float value;
-        if (sscanf_s(str, &str_f, &value) == 1)
+        if (sscanf_s(apValue, &str_f, &value) == 1)
         {
             BGSMod_Filter_Compiler_2048_Push_float(target, value);
             ok = true;
@@ -673,39 +673,39 @@ bool Tester::Run() {
 
 const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(
     void* unused,
-    const char* in,
-    char* out,
-    int32_t* state) {
+    const char* apString,
+    char* apDest,
+    int32_t* arType) {
     bool bdone = false;
     bool bquote = false;
-    *state = 0xFF;
+    *arType = 0xFF;
     do {
-        char c = *in++;
-        switch (*state) {
+        char c = *apString++;
+        switch (*arType) {
         case 0:
             if (c == '\0') {
-                in = nullptr;
+                apString = nullptr;
                 bdone = true;
             } else if (c == ',') {
                 c = '\0';
                 bdone = true;
             } else if ((uint8_t)(c - '0') > 9) {
-                *state = 0xFF;
+                *arType = 0xFF;
                 c = '\0';
                 bdone = true;
             }
             break;
         case 1:
             if (c == '\0') {
-                in = nullptr;
+                apString = nullptr;
                 bdone = true;
             } else if (c == ',') {
                 c = '\0';
                 bdone = true;
             } else if (c == '.') {
-                *state = 0;
+                *arType = 0;
             } else if ((uint8_t)(c - '0') > 9) {
-                *state = 0xFF;
+                *arType = 0xFF;
                 c = '\0';
                 bdone = true;
             }
@@ -713,7 +713,7 @@ const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(
         case 2:
             if (bquote) {
                 if (c == '\0') {
-                    *state = 0xFF;
+                    *arType = 0xFF;
                     bdone = true;
                 } else if (c == '"') {
                     bquote = false;
@@ -721,39 +721,39 @@ const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(
                     bdone = true;
                 }
             } else if (c == '\0') {
-                in = nullptr;
+                apString = nullptr;
                 bdone = true;
             }
             break;
         case 0xFF:
             if (c == '\0') {
-                in = nullptr;
+                apString = nullptr;
                 bdone = true;
             } else if (c == ',') {
                 c = '\0';
                 bdone = true;
             } else if (c == '-') {
-                *state = 1;
+                *arType = 1;
             } else if ((uint8_t)(c - '0') <= 9) {
-                *state = 1;
+                *arType = 1;
             } else if (c == '"') {
-                *state = 2;
+                *arType = 2;
                 bquote = true;
                 continue;
-            } else if ((c == 'T' || c == 't') && _strnicmp(in, "rue", 3) == 0) {
+            } else if ((c == 'T' || c == 't') && _strnicmp(apString, "rue", 3) == 0) {
                 c = '1';
-                *state = 1;
-                in += 3;
-            } else if ((c == 'F' || c == 'f') && _strnicmp(in, "alse", 4) == 0) {
+                *arType = 1;
+                apString += 3;
+            } else if ((c == 'F' || c == 'f') && _strnicmp(apString, "alse", 4) == 0) {
                 c = '0';
-                *state = 1;
-                in += 4;
+                *arType = 1;
+                apString += 4;
             } else {
-                *state = 2;
+                *arType = 2;
             }
             break;
         }
-        *out++ = c;
+        *apDest++ = c;
     } while (!bdone);
-    return (*state == 0xFF) ? nullptr : in;
+    return (*arType == 0xFF) ? nullptr : apString;
 }

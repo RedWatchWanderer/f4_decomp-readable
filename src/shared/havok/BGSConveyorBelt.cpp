@@ -495,9 +495,9 @@ struct ObjectHolder
 };
 
 // Hands the held object to the visitor; always reports success.
-bool BGSConveyorBelt_lambda_583494ea_operator_call(ObjectHolder* holder, Visitor* visitor)
+bool BGSConveyorBelt_lambda_583494ea_operator_call(ObjectHolder* holder, Visitor* arAction)
 {
-    visitor->Visit(holder->object);
+    arAction->Visit(holder->object);
     return true;
 }
 
@@ -1779,14 +1779,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

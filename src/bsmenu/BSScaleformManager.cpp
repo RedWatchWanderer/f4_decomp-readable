@@ -844,15 +844,15 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScalef
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_GFx_Movie_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager_2(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager_2(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_GFx_Movie_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -2398,9 +2398,9 @@ void Scaleform_GFx_Translator_Translate() {
 }
 
 // @f4 0x142113920  bsmenu/BSScaleformManager.cpp:143
-bool BSScaleformSysMemMapper_UnmapPages(void* object, void* address, SIZE_T size)
+bool BSScaleformSysMemMapper_UnmapPages(void* object, void* apPtr, SIZE_T auiSize)
 {
-    return VirtualFree(address, size, MEM_DECOMMIT) == 1;
+    return VirtualFree(apPtr, auiSize, MEM_DECOMMIT) == 1;
 }
 
 // @f4 0x142113950  bscore/bstevent.h:166

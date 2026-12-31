@@ -33,9 +33,9 @@ Owner* DefaultObjectsReadyEvent_QEventSource(Object* object);
 void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DefaultObjectsReadyEvent_UnregisterSink(Object* object)
+void DefaultObjectsReadyEvent_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(DefaultObjectsReadyEvent_QEventSource(object), object);
+    BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(DefaultObjectsReadyEvent_QEventSource(apSink), apSink);
 }
 
 // @f4 0x1404a8e80  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:508

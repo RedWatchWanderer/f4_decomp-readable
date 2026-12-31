@@ -1021,15 +1021,15 @@ extern uint32_t BSResource_Archive2_ReaderStream_StandardRead(void *stream, uint
                               uint64_t *transferred);
 
 // src: reasoned stream advance with a cumulative position output.
-uint32_t AdvanceCountedStream(void *stream, uint64_t distance,
-                              uint64_t *position) {
+uint32_t AdvanceCountedStream(void *stream, uint64_t aBytes,
+                              uint64_t *arPos) {
   uint64_t readb = 0;
-  uint32_t eresult = BSResource_Archive2_ReaderStream_StandardRead(stream, 0, distance, &readb);
+  uint32_t eresult = BSResource_Archive2_ReaderStream_StandardRead(stream, 0, aBytes, &readb);
   uint8_t **context = reinterpret_cast<uint8_t **>(
       static_cast<uint8_t *>(stream) + 0x18);
   *reinterpret_cast<uint32_t *>(*context + 0xAC) +=
       static_cast<uint32_t>(readb);
-  *position = *reinterpret_cast<uint32_t *>(*context + 0xAC);
+  *arPos = *reinterpret_cast<uint32_t *>(*context + 0xAC);
   return eresult;
 }
 
@@ -1187,10 +1187,10 @@ void UnitTestBSResourceArchive()
 
 // @f4 0x141b715c0  bsresource/BSResourceArchive2.cpp:1989
 // src: reasoned; takes the held pointer out, leaving null (a release). Name unknown.
-void* BSResource_SDirectory2_HandlePolicy_Acquire(void** slot)
+void* BSResource_SDirectory2_HandlePolicy_Acquire(void** arpPtr)
 {
-    void* pres = *slot;
-    *slot = 0;
+    void* pres = *arpPtr;
+    *arpPtr = 0;
     return pres;
 }
 
@@ -6818,10 +6818,10 @@ uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, u
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
-void BSBTreeFile_BPTree_CursorBalancedInsert_Archive2(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags)
+void BSBTreeFile_BPTree_CursorBalancedInsert_Archive2(uint64_t object, uint64_t arCursor, uint64_t apLeaf, uint64_t arEntry, uint32_t auiLeafPos, uint32_t auiParentIndex)
 {
-    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2(object, source, value, context, count, flags))
-        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2(object, source, value, context, count, flags);
+    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex))
+        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex);
 }
 
 // @f4 0x141b779c0  bssystem/BSTBTreeFile.h:859
@@ -7008,12 +7008,12 @@ public:
         Tree::Cursor cursor;
         Entry entry;
     };
-    bool CursorGetAt(CursorWithEntry& cursor) const;
+    bool CursorGetAt(CursorWithEntry& arCursor) const;
 };
 
 // src: PC_PDB_2019 0x141b77a20
-bool Index::CursorGetAt(CursorWithEntry& cursor) const {
-    return tree.CursorGetAt(cursor.cursor, cursor.entry);
+bool Index::CursorGetAt(CursorWithEntry& arCursor) const {
+    return tree.CursorGetAt(arCursor.cursor, arCursor.entry);
 }
 }
 }

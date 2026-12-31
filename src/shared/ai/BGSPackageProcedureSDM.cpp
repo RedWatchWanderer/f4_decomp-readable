@@ -12178,9 +12178,9 @@ void BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Destr
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell(void*, IAIWorldLocation* product)
+void BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell(void*, IAIWorldLocation* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
@@ -12192,9 +12192,9 @@ void BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell(void*, IAIWorldLoc
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy(void*, IAIWorldLocation* product)
+void BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy(void*, IAIWorldLocation* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
@@ -12206,9 +12206,9 @@ void BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy(vo
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy(void*, IAIWorldLocation* product)
+void BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy(void*, IAIWorldLocation* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
@@ -12220,9 +12220,9 @@ void BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy(void
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy(void*, IAIWorldLocation* product)
+void BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy(void*, IAIWorldLocation* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
@@ -12234,9 +12234,9 @@ void BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy(void
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12248,9 +12248,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState(void*, IProcedureTre
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureActivateExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureActivateExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12262,9 +12262,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureActivateExecState(void*, IProcedureTr
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12276,9 +12276,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState(void*, IPro
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12290,9 +12290,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState(void*, IProcedureTr
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureDoneExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureDoneExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12304,9 +12304,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureDoneExecState(void*, IProcedureTreeEx
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureEatExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureEatExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12318,9 +12318,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureEatExecState(void*, IProcedureTreeExe
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureEscortExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureEscortExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12332,9 +12332,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureEscortExecState(void*, IProcedureTree
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureFindExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureFindExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12346,9 +12346,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureFindExecState(void*, IProcedureTreeEx
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureFleeExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureFleeExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12360,9 +12360,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureFleeExecState(void*, IProcedureTreeEx
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12374,9 +12374,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState(void*, IProcedure
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureFollowExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureFollowExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12388,9 +12388,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureFollowExecState(void*, IProcedureTree
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureGuardExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureGuardExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12402,9 +12402,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureGuardExecState(void*, IProcedureTreeE
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12416,9 +12416,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState(void*, IProcedureT
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12430,9 +12430,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState(void*, IProcedu
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureHoverExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureHoverExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12444,9 +12444,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureHoverExecState(void*, IProcedureTreeE
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12458,9 +12458,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState(void*, IProcedur
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12472,9 +12472,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState(void*, IProcedure
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12486,9 +12486,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState(void*, IProcedureTreeE
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12500,9 +12500,9 @@ void BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState(void*, IProcedureTree
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12514,9 +12514,9 @@ void BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState(void*, IProcedureTr
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureRangeExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureRangeExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12528,9 +12528,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureRangeExecState(void*, IProcedureTreeE
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12542,9 +12542,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState(void*, IProcedureTre
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureSayExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureSayExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12556,9 +12556,9 @@ void BSTDerivedCreator_Destroy_BGSProcedureSayExecState(void*, IProcedureTreeExe
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
@@ -12570,8 +12570,8 @@ void BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState(void*, IProcedureTr
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_BGSProcedureStayAwayExecState(void*, IProcedureTreeExecState* product)
+void BSTDerivedCreator_Destroy_BGSProcedureStayAwayExecState(void*, IProcedureTreeExecState* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")

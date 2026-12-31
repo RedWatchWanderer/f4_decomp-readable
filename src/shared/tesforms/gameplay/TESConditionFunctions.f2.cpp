@@ -4292,12 +4292,12 @@ extern const float real_40490fdb;
 float acosf_2(float x);
 
 // Reasoned: piecewise: a constant up to the lower limit, the curve below the upper limit, 0 above.
-float NiACos(float x)
+float NiACos(float fValue)
 {
-    if (x > real_bf800000)
+    if (fValue > real_bf800000)
     {
-        if (x < real_3f800000)
-            return acosf_2(x);
+        if (fValue < real_3f800000)
+            return acosf_2(fValue);
         return 0.0f;
     }
     return real_40490fdb;

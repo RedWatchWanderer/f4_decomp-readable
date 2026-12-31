@@ -348,7 +348,7 @@ void NiTPointerListBase_RemovePos_BSOcclusionShape(KeyedList168* list, KeyedList
 
 class KeyedListOwner168 {
 public:
-    void BSMultiBoundRoom_RemoveOccluder(uint64_t key);
+    void BSMultiBoundRoom_RemoveOccluder(uint64_t apOccluder);
 
     uint8_t unk000[0x168];
     KeyedList168 list;  // +0x168
@@ -367,10 +367,10 @@ static inline KeyedListNode168* FindNode(KeyedList168* list, uint64_t key) {
     return nullptr;
 }
 
-void KeyedListOwner168::BSMultiBoundRoom_RemoveOccluder(uint64_t key) {
-    if (key) {
+void KeyedListOwner168::BSMultiBoundRoom_RemoveOccluder(uint64_t apOccluder) {
+    if (apOccluder) {
         KeyedList168* l = &list;
-        KeyedListNode168* node = FindNode(l, key);
+        KeyedListNode168* node = FindNode(l, apOccluder);
         if (node) {
             NiTPointerListBase_RemovePos_BSOcclusionShape(l, &node);
         }

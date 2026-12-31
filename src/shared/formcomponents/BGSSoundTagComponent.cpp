@@ -656,10 +656,10 @@ uint32_t BSCRC32_CRC_BGSSoundTagComponent(uint64_t* aData, uint32_t aInitialValu
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
 // Scales the value the source points at and returns the result.
-uint32_t BSCRC32_CRC_BGSSoundTagComponent_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BGSSoundTagComponent_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, (const void*)(*source), scale);
+    BSCRC32_GenerateCRC_uint64(&value, (const void*)(*aData), aInitialValue);
     return value;
 }
 
@@ -1048,8 +1048,8 @@ void BSTScatterTableBase_dtor_BGSSoundTagComponent(Collection* object)
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" char TESForm_RTTI_Type_Descriptor[];
 extern "C" char BGSSoundTagSet_RTTI_Type_Descriptor[];
-void* TESForm_DefaultFormIDResolver_BGSSoundTagSet_operator_call(void* a, uint32_t* b) {
-    void* p = TESForm_GetFormByNumericID(*b);
+void* TESForm_DefaultFormIDResolver_BGSSoundTagSet_operator_call(void* a, uint32_t* auiID) {
+    void* p = TESForm_GetFormByNumericID(*auiID);
     return __RTDynamicCast(p, 0, TESForm_RTTI_Type_Descriptor, BGSSoundTagSet_RTTI_Type_Descriptor, 0);
 }
 
@@ -1317,9 +1317,9 @@ BGSSoundTagComponentBGSSoundTagSetEntry* BGSSoundTagComponentBGSSoundTagSetEntry
 
 // @f4 0x140056780  bscore/BSTScatterTable.h:1634
 extern "C" void BSCRC32_GenerateCRC_uint64(int* out, uint64_t value, int zero);
-int BSTScatterTableDefaultHashPolicy_BGSSoundTagComponent_Hash(void* a, uint64_t* b) {
+int BSTScatterTableDefaultHashPolicy_BGSSoundTagComponent_Hash(void* a, uint64_t* aKey) {
     int n;
-    BSCRC32_GenerateCRC_uint64(&n, *b, 0);
+    BSCRC32_GenerateCRC_uint64(&n, *aKey, 0);
     return n;
 }
 
@@ -1541,9 +1541,9 @@ bool BSTHashMapBase_RemoveAt_BGSSoundTagComponent(TableOwner* owner, void* const
 namespace ns_BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent {
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
+void BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* functor = value;
+    void* functor = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent

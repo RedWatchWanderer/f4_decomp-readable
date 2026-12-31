@@ -363,12 +363,12 @@ struct Object
 extern void* ReanimateEffect_vftable[];
 void CommandEffect_ctor();
 
-Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, bool auiArg4)
+Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, bool abPermanent)
 {
 	CommandEffect_ctor();
 	apThis->pVtable = ReanimateEffect_vftable;
 	apThis->ua0 = 1;
-	apThis->ua1 = (unsigned char)((unsigned char)auiArg4);
+	apThis->ua1 = (unsigned char)((unsigned char)abPermanent);
 	return apThis;
 }
 

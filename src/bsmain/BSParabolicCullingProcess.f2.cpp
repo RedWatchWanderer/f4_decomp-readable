@@ -119,9 +119,9 @@ unsigned int BSParabolicCullingProcess::TestParabolicCulling(NiBound const& arBo
 
 // @f4 0x142977af0  gamebryo/corelibs/nimain/NiPlane.h:49
 // Classifies a value: 0 for zero, 1 for positive, 2 for negative.
-int NiPlane_WhichSideDistance(float value)
+int NiPlane_WhichSideDistance(float afDistance)
 {
-    if (value < 0.0f)
+    if (afDistance < 0.0f)
         return 2;
-    return value > 0.0f ? 1 : 0;
+    return afDistance > 0.0f ? 1 : 0;
 }

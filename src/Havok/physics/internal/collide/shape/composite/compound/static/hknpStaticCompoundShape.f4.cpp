@@ -3454,12 +3454,12 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<StaticRayCast0> >(
     const hknpStaticCompoundShapeTree&,
     hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot>&,
-    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<StaticRayCast0>& wrapper,
-    const StaticNodeContext& leaf) {
-    StaticRayCast0* rc = wrapper.m_query;
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<StaticRayCast0>& query,
+    const StaticNodeContext& context) {
+    StaticRayCast0* rc = query.m_query;
     hkMonitorStreamLite* ms = static_cast<hkMonitorStreamLite*>(TlsGetValue(hkMonitorStream_m_instance));
     ScopeTimer _t(ms, "TtprocessLeaf", str_Et);
-    processRayCastLeaf<false>(rc, leaf);
+    processRayCastLeaf<false>(rc, context);
     rc->m_collector->hasHit();
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpStaticCompoundShape_14

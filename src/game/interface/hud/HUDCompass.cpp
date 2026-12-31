@@ -996,11 +996,11 @@ struct FindContext {
 void BSTArray_ConditionalRemove_HUDCompassMarker(void* owner, FindContext* context, bool deep);  // the walk
 
 // src: reasoned name. Whether the walk finds a match for the two values.
-bool nsFlashCompass_FindFirstMatchAndRemove(void* owner, void* first, void* second)
+bool nsFlashCompass_FindFirstMatchAndRemove(void* arArray, void* arRHS, void* arResult)
 {
     bool found = false;
-    FindContext context = {first, second, &found};
-    BSTArray_ConditionalRemove_HUDCompassMarker(owner, &context, true);
+    FindContext context = {arRHS, arResult, &found};
+    BSTArray_ConditionalRemove_HUDCompassMarker(arArray, &context, true);
     return found;
 }
 
@@ -3349,9 +3349,9 @@ struct ScrapArrayParts {
 
 // src: reasoned name (BSTArray<T>::MoveItems for 8-byte items, one instance of the template). Moves count items
 // within the array's block.
-void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_MoveItems(ScrapArrayParts* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_MoveItems(ScrapArrayParts* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->base.MoveItems(array->allocator.data, destIndex, srcIndex, count, 8);
+    array->base.MoveItems(array->allocator.data, aiDestIndex, aiSrcIndex, aiCount, 8);
 }
 
 // @f4 0x140a20140  bscore/bstevent.h:207

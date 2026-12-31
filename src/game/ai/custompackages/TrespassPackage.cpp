@@ -85,9 +85,9 @@ class Actor;
 void* Trespass_QEventSource();
 void BSTEventSource_Trespass_Event_Notify(void* apThis, void** apValue);
 
-void Trespass_NotifyOfTrespass(void* apValue)
+void Trespass_NotifyOfTrespass(void* apTrespasser)
 {
-	void* pValue = apValue;
+	void* pValue = apTrespasser;
 	BSTEventSource_Trespass_Event_Notify(Trespass_QEventSource(), &pValue);
 }
 }   // namespace ns_Trespass_NotifyOfTrespass

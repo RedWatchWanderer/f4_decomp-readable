@@ -14,9 +14,9 @@
 
 void BSTempEffectSPG_FadeInSPG(void* a_target, float a_value);
 
-void GameScript_mem_ShaderParticleGeometry_Apply(void* a_context, void* a_source, void* a_target, float a_value)
+void GameScript_mem_ShaderParticleGeometry_Apply(void* apVM, void* auiStackID, void* apSelf, float a_value)
 {
-	BSTempEffectSPG_FadeInSPG(a_target, a_value);
+	BSTempEffectSPG_FadeInSPG(apSelf, a_value);
 }
 
 // @f4 0x1413b72e0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:37
@@ -24,9 +24,9 @@ void GameScript_mem_ShaderParticleGeometry_Apply(void* a_context, void* a_source
 
 void BSTempEffectSPG_FadeOutSPG(void* a_target, float a_value);
 
-void GameScript_mem_ShaderParticleGeometry_Remove(void* a_context, void* a_source, void* a_target, float a_value)
+void GameScript_mem_ShaderParticleGeometry_Remove(void* apVM, void* auiStackID, void* apSelf, float a_value)
 {
-	BSTempEffectSPG_FadeOutSPG(a_target, a_value);
+	BSTempEffectSPG_FadeOutSPG(apSelf, a_value);
 }
 
 // @f4 0x1413b7300  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:47

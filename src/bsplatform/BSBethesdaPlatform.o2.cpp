@@ -490,14 +490,14 @@ struct UpdateState
 
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(UpdateHandler* handler, bool advance);
 
-bool BSPlatform_BSBethesdaPlatform_IsLoggedIn(const UpdateState* state, bool advance)
+bool BSPlatform_BSBethesdaPlatform_IsLoggedIn(const UpdateState* state, bool abValidateCDP)
 {
     if (state->attached && state->ready)
     {
         UpdateHandler* handler = state->handler;
         if (handler)
         {
-            return BSPlatform_BSBNetAccountManager_IsLoggedIn(handler, advance);
+            return BSPlatform_BSBNetAccountManager_IsLoggedIn(handler, abValidateCDP);
         }
     }
     return false;

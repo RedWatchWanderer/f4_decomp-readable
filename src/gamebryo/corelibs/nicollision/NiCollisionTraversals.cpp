@@ -685,10 +685,10 @@ void NiCollisionTraversals_TestPropagateCollisions(float t, Record* a, Record* b
 int NiCollisionTraversals_TestHandleCollisions(Shape* shape, Record* a, Record* b, bool* out);
 void NiCollisionTraversals_TestCollisionDataAndCollisions(float t, Record* a, Record* b, bool* out);
 
-bool NiCollisionTraversals_TestCollisions(float fDeltaTime, Record* a, Record* kRecord1)
+bool NiCollisionTraversals_TestCollisions(float fDeltaTime, Record* kRecord0, Record* kRecord1)
 {
     bool bCollision = false;
-    Shape* shapeA = a->body->m_spCollisionObject;
+    Shape* shapeA = kRecord0->body->m_spCollisionObject;
     Shape* shapeB = kRecord1->body->m_spCollisionObject;
     if (shapeA && shapeB)
     {
@@ -699,15 +699,15 @@ bool NiCollisionTraversals_TestCollisions(float fDeltaTime, Record* a, Record* k
         {
             bCollision = true;
         }
-        else if (NiCollisionTraversals_TestHandleCollisions(shapeB, a, kRecord1, &bCollision) == 1)
+        else if (NiCollisionTraversals_TestHandleCollisions(shapeB, kRecord0, kRecord1, &bCollision) == 1)
         {
             return bCollision;
         }
-        NiCollisionTraversals_TestPropagateCollisions(fDeltaTime, a, kRecord1, &bCollision);
+        NiCollisionTraversals_TestPropagateCollisions(fDeltaTime, kRecord0, kRecord1, &bCollision);
     }
     else
     {
-        NiCollisionTraversals_TestCollisionDataAndCollisions(fDeltaTime, a, kRecord1, &bCollision);
+        NiCollisionTraversals_TestCollisionDataAndCollisions(fDeltaTime, kRecord0, kRecord1, &bCollision);
     }
     return bCollision;
 }

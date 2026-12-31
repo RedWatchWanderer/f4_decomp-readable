@@ -471,9 +471,9 @@ extern uint32_t TESSoulGem_iSoulLevelValueCommon_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueGreater_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueGrand_uValue_str;
 // src: reasoned selection of a configured value by its one-based category.
-uint32_t GetConfiguredCategoryValue(uint32_t category) {
+uint32_t GetConfiguredCategoryValue(uint32_t aeVal) {
   uint32_t value = 0;
-  switch (category) {
+  switch (aeVal) {
   case 1:
     value = TESSoulGem_iSoulLevelValuePetty_uValue_str;
     break;

@@ -1486,9 +1486,9 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
 // @f4 0x14018db60  bscore/bstbtree.h:280
 void BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
-void BSTBTreePolicy_SetAtIfNotPresentImpl_uint_NoOpFunctor(void* first, void* second, void* third, void* fourth)
+void BSTBTreePolicy_SetAtIfNotPresentImpl_uint_NoOpFunctor(void* first, void* arKey, void* arValue, void* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(first, second, third, fourth, 1);
+    BSTBTreePolicy_InsertEntryAtRoot_uint_BSTScrapSet(first, arKey, arValue, arPreviousValue, 1);
 }
 
 // @f4 0x14018db90  bscore/BSScrapArray.inl:35
@@ -2750,12 +2750,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_uint_BSTScrapSet {
 extern void BSTBTreePolicy_ClearNode_uint_BSTScrapSet(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_uint_BSTScrapSet(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_uint_BSTScrapSet(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_uint_BSTScrapSet(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_uint_BSTScrapSet(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x20);

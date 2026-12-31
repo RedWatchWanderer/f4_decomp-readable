@@ -966,9 +966,9 @@ struct Owner6 {
 };
 
 // BGSSaveLoadStructs_lambda_9072a7e4_operator_call: notify the optional object, then report success.
-int BGSSaveLoadStructs_lambda_9072a7e4_operator_call(void* self, Owner6* obj)
+int BGSSaveLoadStructs_lambda_9072a7e4_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -985,10 +985,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl(Closable221* self)
+int BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -3379,12 +3379,12 @@ struct PointerMap
     MapEntry** buckets;
     void __thiscall NiTMapBase_GetNext_ENUM_FORM_ID(MapEntry** position, unsigned int* outKey, void** outValue);
 };
-void PointerMap::NiTMapBase_GetNext_ENUM_FORM_ID(MapEntry** pos, unsigned int* outKey, void** val)
+void PointerMap::NiTMapBase_GetNext_ENUM_FORM_ID(MapEntry** pos, unsigned int* key, void** val)
 {
     unsigned int i;
     {
         MapEntry* pkItem = *pos;
-        *outKey = pkItem->key;
+        *key = pkItem->key;
         *val = pkItem->value;
         if (pkItem->next != 0)
         {

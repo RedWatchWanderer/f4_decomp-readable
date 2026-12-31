@@ -444,11 +444,11 @@ bool BSUtilities_HasMorpherController()
 // @f4 0x141c944e0  bsmain/BSUtilities.cpp:663
 void BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(void* apThis, bool** appResult);
 
-bool BSUtilities_HasParticleSystem(void* apThis)
+bool BSUtilities_HasParticleSystem(void* apObj)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
-	BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(apThis, &pResult);
+	BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(apObj, &pResult);
 	return bResult;
 }
 
@@ -649,11 +649,11 @@ void BSUtilities::GetInverseWorldMatrix(const NiTransform& aWorld, bool abSkinne
 void BSVisit_TraverseScenegraphNodes_lambda_0df06984(void* object, void*** output);
 
 // src: reasoned; runs BSVisit_TraverseScenegraphNodes_lambda_0df06984 with a pointer to a null result it may fill, and returns the result. Name unknown.
-void* BSUtilities_GetFlattenedBoneTree(void* object)
+void* BSUtilities_GetFlattenedBoneTree(void* apObj)
 {
     void* result = 0;
     void** findFlattendedBoneTree = &result;
-    BSVisit_TraverseScenegraphNodes_lambda_0df06984(object, &findFlattendedBoneTree);
+    BSVisit_TraverseScenegraphNodes_lambda_0df06984(apObj, &findFlattendedBoneTree);
     return result;
 }
 
@@ -760,9 +760,9 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigne
 extern char BSUtilities_pLocalAppDataPath[];
 
 // src: CRT import (strcpy_s); copies the text into the first global MAX_PATH buffer. Name unknown.
-int BSUtilities_SetLocalAppDataPath(const char* text)
+int BSUtilities_SetLocalAppDataPath(const char* apPath)
 {
-    return strcpy_s(BSUtilities_pLocalAppDataPath, 0x104, text);
+    return strcpy_s(BSUtilities_pLocalAppDataPath, 0x104, apPath);
 }
 
 // @f4 0x141c95310  bsmain/BSUtilities.cpp:688
@@ -771,9 +771,9 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigne
 extern char BSUtilities_pPersonalPath[];
 
 // src: CRT import (strcpy_s); copies the text into the second global MAX_PATH buffer. Name unknown.
-int BSUtilities_SetPersonalPath(const char* text)
+int BSUtilities_SetPersonalPath(const char* apPath)
 {
-    return strcpy_s(BSUtilities_pPersonalPath, 0x104, text);
+    return strcpy_s(BSUtilities_pPersonalPath, 0x104, apPath);
 }
 
 // @f4 0x141c95330  bsmain/BSUtilities.cpp:563
@@ -843,9 +843,9 @@ struct FlagHolder {
 
 // Stores whether the query returned anything and returns the stored flag.
 // src: reasoned name
-bool StoreQueryResult(FlagHolder* self, QuerySource* source)
+bool StoreQueryResult(FlagHolder* self, QuerySource* apObject)
 {
-    *self->m_flag = source->Query() != NULL;
+    *self->m_flag = apObject->Query() != NULL;
     return *self->m_flag != 0;
 }
 
@@ -1012,10 +1012,10 @@ uint64_t BSGraphics_Renderer_QPosAdjust()
 
 // @f4 0x141c95aa0  WindowsKits/8.0/include/um/directxmathconvert.inl:1879
 // src: reasoned; copies a 4x4 float matrix from aligned rows into an unaligned destination. Name unknown.
-void DirectX_XMStoreFloat4x4(float* destination, const __m128* source)
+void DirectX_XMStoreFloat4x4(float* pDestination, const __m128* M)
 {
-    _mm_storeu_ps(destination, source[0]);
-    _mm_storeu_ps(destination + 4, source[1]);
-    _mm_storeu_ps(destination + 8, source[2]);
-    _mm_storeu_ps(destination + 12, source[3]);
+    _mm_storeu_ps(pDestination, M[0]);
+    _mm_storeu_ps(pDestination + 4, M[1]);
+    _mm_storeu_ps(pDestination + 8, M[2]);
+    _mm_storeu_ps(pDestination + 12, M[3]);
 }

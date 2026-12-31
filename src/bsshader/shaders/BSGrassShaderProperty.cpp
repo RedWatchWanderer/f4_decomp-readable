@@ -27,12 +27,12 @@ struct Arg1
 
 void BSLightingShaderProperty_CopyMembers();
 
-void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* pDest)
 {
 	BSLightingShaderProperty_CopyMembers();
-	apArg1->uf0 = apThis->uf0;
+	pDest->uf0 = apThis->uf0;
 	unsigned int uf42 = apThis->uf4;
-	apArg1->uf4 = uf42;
+	pDest->uf4 = uf42;
 }
 
 // @f4 0x1428255c0  bsshader/shaders/BSGrassShaderProperty.cpp:56
@@ -72,9 +72,9 @@ void BSGrassShaderProperty_SaveBinary(void)
 }
 
 // @f4 0x142825600  bsshader/shaders/BSGrassShaderProperty.cpp:96
-bool BSGrassShaderProperty_IsEqual(const void* left, const void* right)
+bool BSGrassShaderProperty_IsEqual(const void* left, const void* pkObject)
 {
-    return left == right;
+    return left == pkObject;
 }
 
 // @f4 0x142825610  bsshader/shaders/BSGrassShaderProperty.cpp:23
@@ -163,12 +163,12 @@ extern float BSGrassShaderProperty_fGrassFadeParameters_3;
 
 // BSGrassShaderProperty_SetFadeParameters: stores two float intervals (start, size) to globals.
 // src: reasoned name from the store pattern and float bounds layout
-void BSGrassShaderProperty_SetFadeParameters(float a, float b, float c, float d)
+void BSGrassShaderProperty_SetFadeParameters(float afLowMinFade, float afLowMin, float afLowMax, float afLowMaxFade)
 {
-    BSGrassShaderProperty_fGrassFadeParameters = a;
-    BSGrassShaderProperty_fGrassFadeParameters_1 = b - a;
-    BSGrassShaderProperty_fGrassFadeParameters_3 = d - c;
-    BSGrassShaderProperty_fGrassFadeParameters_2 = c;
+    BSGrassShaderProperty_fGrassFadeParameters = afLowMinFade;
+    BSGrassShaderProperty_fGrassFadeParameters_1 = afLowMin - afLowMinFade;
+    BSGrassShaderProperty_fGrassFadeParameters_3 = afLowMaxFade - afLowMax;
+    BSGrassShaderProperty_fGrassFadeParameters_2 = afLowMax;
 }
 
 // @f4 0x142825860  bsshader/shaders/BSGrassShaderProperty.cpp:23

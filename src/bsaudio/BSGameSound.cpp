@@ -1783,15 +1783,15 @@ bool BSGameSound_IsLoopingSound_Object::BSGameSound_IsLoopingSound() const
 // Reasoned: orders two objects by the priority byte at 0xbe.
 struct BSGameSound_PriorityTest_Object
 {
-    bool BSGameSound_PriorityTest(const BSGameSound_PriorityTest_Object* other) const;
+    bool BSGameSound_PriorityTest(const BSGameSound_PriorityTest_Object* apToCompare) const;
 
     uint8_t unk00[0xbe];
     uint8_t priority; // 0xbe
 };
 
-bool BSGameSound_PriorityTest_Object::BSGameSound_PriorityTest(const BSGameSound_PriorityTest_Object* other) const
+bool BSGameSound_PriorityTest_Object::BSGameSound_PriorityTest(const BSGameSound_PriorityTest_Object* apToCompare) const
 {
-    return priority < other->priority;
+    return priority < apToCompare->priority;
 }
 
 // @f4 0x141aefd90  bsaudio/BSGameSound.h:367
@@ -1881,16 +1881,16 @@ void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(BSAudioDataSrcB
 
 // @f4 0x141aefde0  bsaudio/BSGameSound.h:366
 // src: REASONED copies the observed fields in order.
-void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
-    dest[15] = src[0];
-    dest[16] = src[1];
-    dest[17] = src[2];
+void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* arPosition) {
+    dest[15] = arPosition[0];
+    dest[16] = arPosition[1];
+    dest[17] = arPosition[2];
 }
 
 // @f4 0x141aefe00  bsaudio/BSGameSound.h:193
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask2000(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt98Mask2000(uint32_t* fields, bool abIn) {
+    if (abIn) {
         fields[38] |= 0x2000;
     } else {
         fields[38] &= ~0x2000;
@@ -1899,8 +1899,8 @@ void SetDwordBitAt98Mask2000(uint32_t* fields, bool enabled) {
 
 // @f4 0x141aefe20  bsaudio/BSGameSound.h:154
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask4(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt98Mask4(uint32_t* fields, bool abIn) {
+    if (abIn) {
         fields[38] |= 0x4;
     } else {
         fields[38] &= ~0x4;
@@ -1909,8 +1909,8 @@ void SetDwordBitAt98Mask4(uint32_t* fields, bool enabled) {
 
 // @f4 0x141aefe40  bsaudio/BSGameSound.h:169
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt98Mask8(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt98Mask8(uint32_t* fields, bool abIn) {
+    if (abIn) {
         fields[38] |= 0x8;
     } else {
         fields[38] &= ~0x8;

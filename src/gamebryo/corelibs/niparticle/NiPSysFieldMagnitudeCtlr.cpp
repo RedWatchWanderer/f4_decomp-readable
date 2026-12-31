@@ -317,8 +317,8 @@ struct ObjectWithFloat38 {
   float value38;
 };
 
-void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float value) {
-  object->value38 = value;
+void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float fMagnitude) {
+  object->value38 = fMagnitude;
 }
 
 // @f4 0x142af3630  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:20

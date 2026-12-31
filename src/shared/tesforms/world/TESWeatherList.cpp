@@ -395,9 +395,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -410,7 +410,7 @@ void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -418,10 +418,10 @@ void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_AddTail
 
@@ -474,7 +474,7 @@ void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, i
 // src: PC_PDB_2019 0x14048fdc0
 struct WeatherEntry;
 
-void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int (*aCompare)(WeatherEntry*, WeatherEntry*), int aiCount)
+void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int (*apCompareFn)(WeatherEntry*, WeatherEntry*), int aiCount)
 {
     int iright = aiCount - 1;
     int h = 1;
@@ -484,7 +484,7 @@ void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int
         for (int i = h; i <= iright; i++) {
             WeatherEntry* pswap = apArray[i];
             int j = i;
-            while (j >= h && aCompare(pswap, apArray[j - h]) < 0) {
+            while (j >= h && apCompareFn(pswap, apArray[j - h]) < 0) {
                 apArray[j] = apArray[j - h];
                 j -= h;
             }

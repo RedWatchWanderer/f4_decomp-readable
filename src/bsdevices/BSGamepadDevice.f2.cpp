@@ -98,10 +98,10 @@ extern uint32_t uRepeatsUntilShort_uValue_str;
 extern float real_3f800000;
 
 
-bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float threshold)
+bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float afHeldDownSecs)
 {
     float current = fRepeatTimer;
-    if (threshold > current)
+    if (afHeldDownSecs > current)
     {
         float frepeatRatio;
         if (uRepeatsUntilShort_uValue_str > 0)

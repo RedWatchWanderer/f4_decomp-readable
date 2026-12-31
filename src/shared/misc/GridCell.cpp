@@ -169,14 +169,14 @@ struct Self
     void**   m_pData18;
 };
 
-void GridCellArray_Set_TESObjectCELL(Self* self, uint32_t x, uint32_t y, void* value)
+void GridCellArray_Set_TESObjectCELL(Self* self, uint32_t aiX, uint32_t aiY, void* apCell)
 {
-    if (value)
+    if (apCell)
     {
-        void** p = (x < self->m_uWidth10 && y < self->m_uWidth10)
-                 ? &self->m_pData18[x * self->m_uWidth10 + y]
+        void** p = (aiX < self->m_uWidth10 && aiY < self->m_uWidth10)
+                 ? &self->m_pData18[aiX * self->m_uWidth10 + aiY]
                  : NULL;
-        *p = value;
+        *p = apCell;
     }
     else
     {
@@ -341,10 +341,10 @@ bool GridArray_SetCenter(GridMover* mover, int32_t cellX, int32_t cellY);
 void TESObjectCELL_MoveExteriorWorld(GridPosition* position);
 
 // Moves to the given cell (4096 units per cell); false when the cell did not change.
-bool GridCellArray_SetCenter(GridMover* mover, int32_t cellX, int32_t cellY) {
-    if (GridArray_SetCenter(mover, cellX, cellY)) {
-        mover->position.x = static_cast<float>(cellX << 12);
-        mover->position.y = static_cast<float>(cellY << 12);
+bool GridCellArray_SetCenter(GridMover* mover, int32_t aiX, int32_t aiY) {
+    if (GridArray_SetCenter(mover, aiX, aiY)) {
+        mover->position.x = static_cast<float>(aiX << 12);
+        mover->position.y = static_cast<float>(aiY << 12);
         mover->position.z = 0.0f;
         TESObjectCELL_MoveExteriorWorld(&mover->position);
         mover->moving = false;
@@ -857,10 +857,10 @@ void GridCellArray::ReleaseCell(TESObjectCELL* apCell)
 // @f4 0x1401d3cf0  shared/misc/GridCell.cpp:178
 extern const float fCellAppTime;
 
-void UpdateManagedNodesJob(TESObjectCELL* cell)
+void UpdateManagedNodesJob(TESObjectCELL* apData)
 {
-    if (cell)
-        cell->UpdateManagedNodes(fCellAppTime);
+    if (apData)
+        apData->UpdateManagedNodes(fCellAppTime);
 }
 
 // @f4 0x1401d3d10  shared/misc/GridCell.cpp:624

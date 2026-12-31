@@ -77,9 +77,9 @@ extern "C" float fSinEyeUpMaximumAngle;
 extern "C" float real_3f800000;
 extern "C" float fSinEyeUpMaximumAngleRecip;
 
-extern "C" void UpdateEyeUpMaximumAngleConstants(void* self)
+extern "C" void UpdateEyeUpMaximumAngleConstants(void* arSetting)
 {
-    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(arSetting) + 8);
     float s = sinf_2(angle);
     fSinEyeUpMaximumAngle = s;
     if (s != 0.0f) {

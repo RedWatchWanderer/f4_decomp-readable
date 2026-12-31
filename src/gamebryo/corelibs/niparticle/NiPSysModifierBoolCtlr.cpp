@@ -24,11 +24,11 @@ void NiPSysModifierBoolCtlr_CopyMembers(void)
 void NiPSysModifierCtlr_LoadBinary(void* record, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysModifierBoolCtlr_LoadBinary(NiPSysModifierBoolCtlr* record, NiStream& stream)
+void NiPSysModifierBoolCtlr_LoadBinary(NiPSysModifierBoolCtlr* record, NiStream& kStream)
 {
-    NiPSysModifierCtlr_LoadBinary(record, &stream);
-    if (stream.m_uiNifFileVersion < 0x0a010068)
-        return NiStream_ReadLinkID(&stream);
+    NiPSysModifierCtlr_LoadBinary(record, &kStream);
+    if (kStream.m_uiNifFileVersion < 0x0a010068)
+        return NiStream_ReadLinkID(&kStream);
 }
 
 // @f4 0x141c80860  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:128

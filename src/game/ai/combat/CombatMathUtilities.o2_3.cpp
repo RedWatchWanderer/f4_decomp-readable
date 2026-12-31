@@ -1870,9 +1870,9 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_S
 
 void CombatMathUtilities_CalculateDistance_SweptShape_Capsule(void*, void*);
 
-void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_2(void* apArg1, void* apArg2)
+void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_SweptShape_2(void* arShape1, void* arShape2)
 {
-    CombatMathUtilities_CalculateDistance_SweptShape_Capsule(apArg2, apArg1);
+    CombatMathUtilities_CalculateDistance_SweptShape_Capsule(arShape2, arShape1);
 }
 
 // @f4 0x14099d2d0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -3879,30 +3879,30 @@ namespace CombatMathUtilities
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_AABB_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_AABB_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+    float radius = arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->center) <= radius * radius;
 }
 
 // @f4 0x1409a0220  game/ai/combat/CombatMathUtilities.cpp:2076
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Box_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Box_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, sphere->center);
-    return distanceSquared <= sphere->radius * sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape1, arShape2->center);
+    return distanceSquared <= arShape2->radius * arShape2->radius;
 }
 
 // @f4 0x1409a0250  game/ai/combat/CombatMathUtilities.cpp:2076
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule(CapsuleShape* arShape1, CapsuleShape* arShape2)
 {
-    float radius = capsuleFirst->radius + capsuleSecond->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
+    float radius = arShape1->radius + arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(arShape1->segment, arShape2->segment) <= radius * radius;
 }
 
 // @f4 0x1409a03b0  game/ai/combat/CombatMathUtilities.cpp:2076
@@ -3910,40 +3910,40 @@ float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const fl
 
 // src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
 // (squared distance to the segment at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Point(CapsuleShape* capsule, PointShape* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Point(CapsuleShape* arShape1, PointShape* arShape2)
 {
-    float radius = capsule->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+    float radius = arShape1->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape1->segment, arShape2->point) <= radius * radius;
 }
 
 // @f4 0x1409a03e0  game/ai/combat/CombatMathUtilities.cpp:2076
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Sphere(CapsuleShape* arShape1, SphereShape* arShape2)
 {
-    float radius = capsule->radius + sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+    float radius = arShape1->radius + arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape1->segment, arShape2->center) <= radius * radius;
 }
 
 // @f4 0x1409a0560  game/ai/combat/CombatMathUtilities.cpp:2076
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Cone_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Cone_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, sphere->center);
-    return distanceSquared <= sphere->radius * sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape1, arShape2->center);
+    return distanceSquared <= arShape2->radius * arShape2->radius;
 }
 
 // @f4 0x1409a0870  game/ai/combat/CombatMathUtilities.cpp:2076
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the point lies inside the capsule.
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Point_Capsule(PointShape* other, CapsuleShape* capsule)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Point_Capsule(PointShape* arShape1, CapsuleShape* arShape2)
 {
-    float radius = capsule->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+    float radius = arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape2->segment, arShape1->point) <= radius * radius;
 }
 
 // @f4 0x1409a0990  game/ai/combat/CombatMathUtilities.cpp:2077
@@ -5113,10 +5113,10 @@ bool Sphere::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_AABB(SphereShape* sphere, const void* shape)
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_AABB(SphereShape* arShape1, const void* arShape2)
 {
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+    float radius = arShape1->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center) <= radius * radius;
 }
 
 // @f4 0x1409a1750  game/ai/combat/CombatMathUtilities.cpp:2076
@@ -5206,14 +5206,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5227,8 +5227,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(arShape1, &segment);
 }
 
 // @f4 0x1409a1b30  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -5236,14 +5236,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5257,8 +5257,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(arShape1, &segment);
 }
 
 // @f4 0x1409a1d10  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -5387,14 +5387,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5408,8 +5408,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(arShape1, &segment);
 }
 
 // @f4 0x1409a22b0  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -5477,14 +5477,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5498,8 +5498,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(arShape1, &segment);
 }
 
 // @f4 0x1409a2670  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -5567,14 +5567,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere_2(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere_2(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5588,8 +5588,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6(arShape1, &segment);
 }
 
 // @f4 0x1409a2ca0  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -5643,14 +5643,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5664,8 +5664,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(arShape1, &segment);
 }
 
 // @f4 0x1409a3060  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -5673,14 +5673,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere_2(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere_2(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5694,8 +5694,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(arShape1, &segment);
 }
 
 // @f4 0x1409a32d0  game/ai/combat/CombatMathUtilities.cpp:2072
@@ -5703,14 +5703,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5724,7 +5724,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB(&segment);
 }
 
@@ -5733,14 +5733,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5754,7 +5754,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box(&segment);
 }
 
@@ -5763,14 +5763,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5784,7 +5784,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape(&segment);
 }
 
@@ -5793,14 +5793,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5814,7 +5814,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone(&segment);
 }
 
@@ -5823,14 +5823,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5844,7 +5844,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace(&segment);
 }
 
@@ -5853,14 +5853,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5874,7 +5874,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point(&segment);
 }
 
@@ -5883,14 +5883,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Sphere(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_2(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_2(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5904,7 +5904,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Sphere(&segment);
 }
 
@@ -5962,14 +5962,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box_2(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_2(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_2(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5983,7 +5983,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box_2(&segment);
 }
 
@@ -5992,14 +5992,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone_2(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_2(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_2(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6013,7 +6013,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone_2(&segment);
 }
 
@@ -6022,14 +6022,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_2(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_2(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6043,7 +6043,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(&segment);
 }
 
@@ -6052,14 +6052,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_2(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_2(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6073,7 +6073,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2(&segment);
 }
 
@@ -6082,14 +6082,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_AABB(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_3(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_3(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6103,7 +6103,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_AABB(&segment);
 }
 
@@ -6112,14 +6112,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_Box(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_3(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_3(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6133,7 +6133,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_Box(&segment);
 }
 
@@ -6218,14 +6218,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_Cone(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6239,7 +6239,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_Cone(&segment);
 }
 
@@ -6248,14 +6248,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CheckIntersection_Capsule_HalfSpace(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_3(SegmentSource* source) {
+void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_3(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6269,7 +6269,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CheckIntersection_Capsule_HalfSpace(&segment);
 }
 
@@ -6382,14 +6382,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_AABB_Capsule(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_SweptShape(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_SweptShape(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6403,18 +6403,18 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_AABB_Capsule(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_AABB_Capsule(arShape1, &segment);
 }
 
 // @f4 0x1409a42f0  game/ai/combat/CombatMathUtilities.cpp:2071
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+    float radius = arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->center) <= radius * radius;
 }
 
 // @f4 0x1409a4400  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -6422,14 +6422,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_Box_Capsule(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_SweptShape(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_SweptShape(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6443,28 +6443,28 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_Box_Capsule(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_Box_Capsule(arShape1, &segment);
 }
 
 // @f4 0x1409a4500  game/ai/combat/CombatMathUtilities.cpp:2071
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, sphere->center);
-    return distanceSquared <= sphere->radius * sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(arShape1, arShape2->center);
+    return distanceSquared <= arShape2->radius * arShape2->radius;
 }
 
 // @f4 0x1409a4530  game/ai/combat/CombatMathUtilities.cpp:2071
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule(CapsuleShape* capsuleFirst, CapsuleShape* capsuleSecond)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule(CapsuleShape* arShape1, CapsuleShape* arShape2)
 {
-    float radius = capsuleFirst->radius + capsuleSecond->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
+    float radius = arShape1->radius + arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment(arShape1->segment, arShape2->segment) <= radius * radius;
 }
 
 // @f4 0x1409a4750  game/ai/combat/CombatMathUtilities.cpp:2071
@@ -6472,20 +6472,20 @@ float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const fl
 
 // src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
 // (squared distance to the segment at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Point(CapsuleShape* capsule, PointShape* other)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Point(CapsuleShape* arShape1, PointShape* arShape2)
 {
-    float radius = capsule->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+    float radius = arShape1->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape1->segment, arShape2->point) <= radius * radius;
 }
 
 // @f4 0x1409a4780  game/ai/combat/CombatMathUtilities.cpp:2071
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Sphere(CapsuleShape* arShape1, SphereShape* arShape2)
 {
-    float radius = capsule->radius + sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+    float radius = arShape1->radius + arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape1->segment, arShape2->center) <= radius * radius;
 }
 
 // @f4 0x1409a48a0  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -6493,14 +6493,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_Cone_Capsule(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_SweptShape(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_SweptShape(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6514,18 +6514,18 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_Cone_Capsule(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_Cone_Capsule(arShape1, &segment);
 }
 
 // @f4 0x1409a49a0  game/ai/combat/CombatMathUtilities.cpp:2071
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_Sphere(const void* shape, SphereShape* sphere)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_Sphere(const void* arShape1, SphereShape* arShape2)
 {
-    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, sphere->center);
-    return distanceSquared <= sphere->radius * sphere->radius;
+    float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape1, arShape2->center);
+    return distanceSquared <= arShape2->radius * arShape2->radius;
 }
 
 // @f4 0x1409a4ab0  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -6533,14 +6533,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -6554,8 +6554,8 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Half
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(arShape1, &segment);
 }
 
 // @f4 0x1409a4cf0  game/ai/combat/CombatMathUtilities.cpp:2073
@@ -6650,20 +6650,20 @@ bool CheckIntersectionDispatcher3<Point, SweptShape<Sphere> >::CheckIntersection
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the point lies inside the capsule.
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_Capsule(PointShape* other, CapsuleShape* capsule)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_Capsule(PointShape* arShape1, CapsuleShape* arShape2)
 {
-    float radius = capsule->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, other->point) <= radius * radius;
+    float radius = arShape2->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape2->segment, arShape1->point) <= radius * radius;
 }
 
 // @f4 0x1409a4f20  game/ai/combat/CombatMathUtilities.cpp:2071
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_AABB(SphereShape* sphere, const void* shape)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_AABB(SphereShape* arShape1, const void* arShape2)
 {
-    float radius = sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
+    float radius = arShape1->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center) <= radius * radius;
 }
 
 // @f4 0x1409a4f60  game/ai/combat/CombatMathUtilities.cpp:2071
@@ -6688,10 +6688,10 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_B
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the sphere and the capsule overlap.
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Capsule(SphereShape* sphere, CapsuleShape* capsule)
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Capsule(SphereShape* arShape1, CapsuleShape* arShape2)
 {
-    float radius = capsule->radius + sphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
+    float radius = arShape2->radius + arShape1->radius;
+    return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(arShape2->segment, arShape1->center) <= radius * radius;
 }
 
 // @f4 0x1409a4fd0  game/ai/combat/CombatMathUtilities.cpp:2071

@@ -506,12 +506,12 @@ struct Local18
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int aeFind, const NiPoint2& apArg2, unsigned __int64 apWorldSpace)
+void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int aeFind, const NiPoint2& arPoint, unsigned __int64 apWorldSpace)
 {
 	Local18 kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
-	float v0 = apArg2.x;
-	float v1 = apArg2.y;
+	float v0 = arPoint.x;
+	float v1 = arPoint.y;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &kLocal18, apWorldSpace);
@@ -532,12 +532,12 @@ struct Local18
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int aeFind, const NiPoint3& apArg2, unsigned __int64 apWorldSpace)
+void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int aeFind, const NiPoint3& arPoint, unsigned __int64 apWorldSpace)
 {
 	Local18 kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
-	float v0 = apArg2.x;
-	float v1 = apArg2.y;
+	float v0 = arPoint.x;
+	float v1 = arPoint.y;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &kLocal18, apWorldSpace);

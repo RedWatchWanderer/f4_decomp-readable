@@ -4929,7 +4929,7 @@ public:
 
 // src: RTTI (vtable ??_7?$NiTPointerMap@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVWadingWaterData@@@@6B@)
 template <>
-NiTPointerMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, WadingWaterData*>::NiTPointerMap(unsigned int hashSize) : NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, WadingWaterData*>(hashSize)
+NiTPointerMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, WadingWaterData*>::NiTPointerMap(unsigned int uiHashSize) : NiTMapBase<NiTPointerAllocator<unsigned __int64>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, WadingWaterData*>(uiHashSize)
 {
 }
 }   // namespace ns_NiTPointerMap_ctor
@@ -5262,8 +5262,8 @@ RefCell42a* NiPointer_BSCubeMapCamera_operator_assign(RefCell42a* self, NiRefObj
 
 // @f4 0x1407e3f30  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -5316,8 +5316,8 @@ RefCell42a* NiPointer_TESWaterDisplacement_operator_assign_2(RefCell42a* self, N
 
 // @f4 0x1407e3fb0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -5333,8 +5333,8 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, Own
 
 // @f4 0x1407e3ff0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, OwnedRef* other) {
-    auto next = other;
+OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, OwnedRef* apObject) {
+    auto next = apObject;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -5350,8 +5350,8 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, O
 
 // @f4 0x1407e4030  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -6780,16 +6780,16 @@ struct FreeNodeList {
     TreeNode** buckets;
 };
 
-void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** cursorSlot, uint32_t* outKey, void** outValue)
+void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** pos, uint32_t* outKey, void** val)
 {
-    TreeNode* node = *cursorSlot;
+    TreeNode* node = *pos;
     *outKey = node->key;
-    *outValue = node->value;
+    *val = node->value;
 
     TreeNode* next = node->next;
     if (next != 0)
     {
-        *cursorSlot = next;
+        *pos = next;
         return;
     }
 
@@ -6802,12 +6802,12 @@ void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** curso
         TreeNode* bucket = list->buckets[index];
         if (bucket != 0)
         {
-            *cursorSlot = bucket;
+            *pos = bucket;
             return;
         }
     }
 
-    *cursorSlot = 0;
+    *pos = 0;
 }
 
 // @f4 0x1407e5670  bscore/bstsingleton.h:184
@@ -6843,9 +6843,9 @@ void BSTSingletonSDMBase_InitSDM_BGSWaterAudio()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSWaterAudio
 
 // @f4 0x1407e56d0  gamebryo/corelibs/nimain/nitmapbase.inl:181
-bool NiTMapBase_IsKeysEqual_Actor(const uint32_t& first, const uint32_t& second, const uint32_t& third)
+bool NiTMapBase_IsKeysEqual_Actor(const uint32_t& first, const uint32_t& key1, const uint32_t& key2)
 {
-    return second == third;
+    return key1 == key2;
 }
 
 // @f4 0x1407e56e0  shared/water/TESWater.h:367
@@ -7065,9 +7065,9 @@ uint32_t Main_QFrameCount()
 
 // @f4 0x1407e5870  bsshader/ImageSpaceManager.h:468
 // src: reasoned - reads an indexed float after thirty-two leading elements.
-float GetIndexedFloat32(const float* values, unsigned int index)
+float GetIndexedFloat32(const float* values, unsigned int auiData)
 {
-    return values[static_cast<unsigned __int64>(index) + 32];
+    return values[static_cast<unsigned __int64>(auiData) + 32];
 }
 
 // @f4 0x1407e5880  bscore/bstsingleton.h:98

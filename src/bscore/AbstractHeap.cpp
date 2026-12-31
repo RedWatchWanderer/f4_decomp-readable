@@ -825,9 +825,9 @@ void* AbstractHeap::AbstractHeap_AllocateAlignImpl(size_t auiSize, uint32_t auiA
 void* AbstractHeap_BaseAllocate(void* heap, void* memory, unsigned long long size, bool flag);
 
 // src: reasoned; AbstractHeap_BaseAllocate with the 32-bit size widened and the flag clear. Name unknown.
-void* AbstractHeap_TryAllocateImpl(void* heap, void* memory, unsigned int size)
+void* AbstractHeap_TryAllocateImpl(void* heap, void* auiSize, unsigned int auiAlignment)
 {
-    return AbstractHeap_BaseAllocate(heap, memory, size, false);
+    return AbstractHeap_BaseAllocate(heap, auiSize, auiAlignment, false);
 }
 
 // @f4 0x141b1f430

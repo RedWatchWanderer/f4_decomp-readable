@@ -174,10 +174,10 @@ void VATSCameraState_End(VATSCameraState* apThis)
 
 // @f4 0x1412571b0  game/ai/camera/VATSCameraState.cpp:209
 // src: REASONED copies the observed fields in order.
-void CopyDword3CTo0And40To4And44To8(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[15];
-    dest[1] = src[16];
-    dest[2] = src[17];
+void CopyDword3CTo0And40To4And44To8(const uint32_t* src, uint32_t* arTranslation) {
+    arTranslation[0] = src[15];
+    arTranslation[1] = src[16];
+    arTranslation[2] = src[17];
 }
 
 // @f4 0x1412571d0  game/ai/camera/VATSCameraState.cpp:218
@@ -186,20 +186,20 @@ struct VATSCameraState_SetCameraRotation_Param
     uint64_t unk00[6];
 };
 
-void VATSCameraState_SetCameraRotation(VATSCameraState_SetCameraRotation_Param* self, float val1, float val2, float val3)
+void VATSCameraState_SetCameraRotation(VATSCameraState_SetCameraRotation_Param* self, float afXRot, float afYRot, float afZRot)
 {
     float* out = (float*)&self->unk00[6];
-    out[0] = val1;
-    out[1] = val2;
-    out[2] = val3;
+    out[0] = afXRot;
+    out[1] = afYRot;
+    out[2] = afZRot;
 }
 
 // @f4 0x1412571f0  game/ai/camera/VATSCameraState.cpp:225
 // src: REASONED copies the observed fields in order.
-void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
-    dest[15] = src[0];
-    dest[16] = src[1];
-    dest[17] = src[2];
+void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* arTranslation) {
+    dest[15] = arTranslation[0];
+    dest[16] = arTranslation[1];
+    dest[17] = arTranslation[2];
 }
 
 // @f4 0x141257210  game/ai/AIProcess.h:1380

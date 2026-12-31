@@ -1061,12 +1061,12 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: Sin)
-bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     float value = 0;
     int32_t barc = 0;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &value,
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &value,
             &barc))
         return false;
     if (barc) {
@@ -1075,10 +1075,10 @@ bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
             clamped = -1.0f;
         else if (clamped > 1.0f)
             clamped = 1.0f;
-        result = asinf(clamped) * RAD_TO_DEG_TESScriptFunctions;
+        afReturnValue = asinf(clamped) * RAD_TO_DEG_TESScriptFunctions;
         return true;
     }
-    result = sinf(value * DEG_TO_RAD_TESScriptFunctions);
+    afReturnValue = sinf(value * DEG_TO_RAD_TESScriptFunctions);
     return true;
 }
 
@@ -1091,10 +1091,10 @@ extern float RAD_TO_DEG_TESScriptFunctions;
 extern float DEG_TO_RAD_TESScriptFunctions;
 
 // Runs the lookup and converts its result: an angle cosine back to degrees, or degrees to a cosine.
-bool Script_CosFunction(void* a, void* b, void* c, void* d, void* e, void* f, float* result, void* h) {
+bool Script_CosFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float* afReturnValue, void* auiOffset) {
     float value = 0.0f;
     int32_t barc = 0;
-    if (!Script_ParseParameters(a, b, h, c, d, e, f, &value, &barc)) {
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &value, &barc)) {
         return false;
     }
     if (barc) {
@@ -1104,9 +1104,9 @@ bool Script_CosFunction(void* a, void* b, void* c, void* d, void* e, void* f, fl
         } else if (clamped > real_3f800000) {
             clamped = real_3f800000;
         }
-        *result = acosf(clamped) * RAD_TO_DEG_TESScriptFunctions;
+        *afReturnValue = acosf(clamped) * RAD_TO_DEG_TESScriptFunctions;
     } else {
-        *result = cosf(DEG_TO_RAD_TESScriptFunctions * value);
+        *afReturnValue = cosf(DEG_TO_RAD_TESScriptFunctions * value);
     }
     return true;
 }
@@ -1125,15 +1125,15 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 // src: STRING "Sqrt", opcode 0x121c; this is the command's execute function, named the way
 // the modding community names command handlers (Cmd_<command>_Execute).
 // Returns the square root of its float argument as the command result.
-bool Cmd_Sqrt_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledParams, TESObjectREFR* refObject,
-                      TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals, float& result,
-                      uint32_t& offset)
+bool Cmd_Sqrt_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+                      TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
+                      uint32_t& auiOffset)
 {
     float farg = 0.0f;
-    if (!Script_ParseParameters(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &farg)) {
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &farg)) {
         return false;
     }
-    result = sqrtf(farg);
+    afReturnValue = sqrtf(farg);
     return true;
 }
 
@@ -1147,18 +1147,18 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: Log)
-bool Cmd_Log_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, TESObjectREFR* thisObj,
-    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result, uint32_t& opcodeOffset)
+bool Cmd_Log_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     float value = 0;
     float fbase = 2.7182817f;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &value, &fbase))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &value, &fbase))
         return false;
 
     if (fbase == 1.0f)
-        result = 0;
+        afReturnValue = 0;
     else
-        result = logf(value) / logf(fbase);
+        afReturnValue = logf(value) / logf(fbase);
     return true;
 }
 

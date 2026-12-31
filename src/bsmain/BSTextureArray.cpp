@@ -1504,17 +1504,17 @@ unsigned int ArrayPartitionRecursive(BSTArray<unsigned int, BSTArrayHeapAllocato
 // @f4 0x141ce7770  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_lambda_b179ea54(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_lambda_b179ea54(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_b179ea54(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_b179ea54(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int pivotPosition = ArrayPartitionRecursive_lambda_b179ea54(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition != 0) {
-            ArrayQuickSortRecursive_lambda_b179ea54(range, items, low, pivotPosition - 1);
+            ArrayQuickSortRecursive_lambda_b179ea54(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= range->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        low = pivotPosition + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 
@@ -3065,20 +3065,20 @@ void ScrapArr::BSTArray_Clear_BSTextureArray(bool abFreeMemory) {
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTextureDB(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTextureDB(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
-void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTextureDB(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags)
+void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTextureDB(uint64_t object, uint64_t arCursor, uint64_t apLeaf, uint64_t arEntry, uint32_t auiLeafPos, uint32_t auiParentIndex)
 {
-    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTextureDB(object, source, value, context, count, flags))
-        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTextureDB(object, source, value, context, count, flags);
+    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTextureDB(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex))
+        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTextureDB(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex);
 }
 
 // @f4 0x141cea130  bssystem/BSTBTreeFile.h:1271
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTexture(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTexture(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
-void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTexture(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags)
+void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTexture(uint64_t object, uint64_t arCursor, uint64_t apLeaf, uint64_t arEntry, uint32_t auiLeafPos, uint32_t auiParentIndex)
 {
-    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTexture(object, source, value, context, count, flags))
-        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTexture(object, source, value, context, count, flags);
+    if (!BSBTreeFile_BPTree_CursorTrySiblingOverflow_MasterTexture(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex))
+        BSBTreeFile_BPTree_CursorInsertSplitNonRoot_MasterTexture(object, arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex);
 }
 
 // @f4 0x141cea1b0  bssystem/BSTBTreeFile.h:859

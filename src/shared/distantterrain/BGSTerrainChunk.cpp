@@ -482,15 +482,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BGSBtrDB_DBTraits_Destroy(void** self) {
-    uint8_t* ptr = static_cast<uint8_t*>(self[0]);
+void BGSBtrDB_DBTraits_Destroy(void** arpChunk) {
+    uint8_t* ptr = static_cast<uint8_t*>(arpChunk[0]);
     if (ptr != nullptr) {
         BGSTerrainChunk_dtor(ptr);
         HeapFree(ptr);
-        self[0] = nullptr;
+        arpChunk[0] = nullptr;
         return;
     }
-    self[0] = nullptr;
+    arpChunk[0] = nullptr;
 }
 
 // @f4 0x1407b8c60  shared/distantterrain/BGSTerrainChunk.cpp:723
@@ -4779,18 +4779,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -6193,7 +6193,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* apNameT
 
 // @f4 0x1407be220  bsresource/BSResourceEntryDB.h:1371
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(char*, int, unsigned char);
-void BSResource_EntryDB_BGSBtrDB_DBTraits_DoLoadIfSameOrBetter(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(self + 0x100, a, 1); }
+void BSResource_EntryDB_BGSBtrDB_DBTraits_DoLoadIfSameOrBetter(char* self, int aPriority) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(self + 0x100, aPriority, 1); }
 
 // @f4 0x1407be230  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_DoMergeLoadsFromTo {

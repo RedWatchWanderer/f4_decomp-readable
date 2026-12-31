@@ -2809,17 +2809,17 @@ bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object
 void* NiControllerManager_CreateTempBlendSequence(void*, NiControllerSequence*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
 bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
 
-bool NiControllerManager::BlendFromPose(NiControllerSequence* object2, float amount, float scale, int value, NiControllerSequence* entry)
+bool NiControllerManager::BlendFromPose(NiControllerSequence* pkSequence, float fDestFrame, float fDuration, int iPriority, NiControllerSequence* pkSequenceToSynchronize)
 {
     bool flag;
     void* pkTempSequence;
 
-    if (object2->m_eState != 0)
+    if (pkSequence->m_eState != 0)
     {
         return false;
     }
-    pkTempSequence = NiControllerManager_CreateTempBlendSequence(this, object2, entry);
-    flag = NiControllerSequence_StartBlend(pkTempSequence, object2, scale, amount, value, 1.0, 1.0, NULL);
+    pkTempSequence = NiControllerManager_CreateTempBlendSequence(this, pkSequence, pkSequenceToSynchronize);
+    flag = NiControllerSequence_StartBlend(pkTempSequence, pkSequence, fDuration, fDestFrame, iPriority, 1.0, 1.0, NULL);
     return flag;
 }
 
@@ -4113,10 +4113,10 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatter
 // @f4 0x141c0ff60  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_ctor(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_ctor(void* apArg1, void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
+    BSFixedString_ctor_2(apArg1, aKey, aValue);
+    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
     return apArg1;
 }
 
@@ -4130,13 +4130,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_NiControllerSequence(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_NiControllerSequence(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_NiControllerSequence(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_NiControllerSequence(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -4213,8 +4213,8 @@ public:
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
 {
 public:
-    NiTObjectArray(unsigned short maxSize, unsigned short growBy)
-        : NiTArray<T, NiTNewInterface<T> >(maxSize, growBy)
+    NiTObjectArray(unsigned short uiMaxSize, unsigned short uiGrowBy)
+        : NiTArray<T, NiTNewInterface<T> >(uiMaxSize, uiGrowBy)
     {
     }
     virtual ~NiTObjectArray() {}
@@ -4431,8 +4431,8 @@ Object* BSTScatterTableEntry_operator_assign_NiControllerSequence(Object* apThis
 
 // @f4 0x141c104c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -4462,18 +4462,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4870,10 +4870,10 @@ void* BSFixedString_QString(void* name);
 void NiControllerSequence_StartBlend_char(void* first, void* second, float scale, void* resolved, int32_t mode, float a, float b, void* extra);
 
 // Forward to NiControllerSequence_StartBlend_char, resolving the name first (the first argument is unused).
-void NiControllerManager_BlendFromSequence(void* unused, void* first, void* second, float scale, void* name, int32_t mode, float a, float b, void* extra)
+void NiControllerManager_BlendFromSequence(void* unused, void* pkSourceSequence, void* pkDestSequence, float fDuration, void* kDestTextKey, int32_t iPriority, float fSourceWeight, float fDestWeight, void* pkTimeSyncSeq)
 {
-    void* resolved = BSFixedString_QString(name);
-    NiControllerSequence_StartBlend_char(first, second, scale, resolved, mode, a, b, extra);
+    void* resolved = BSFixedString_QString(kDestTextKey);
+    NiControllerSequence_StartBlend_char(pkSourceSequence, pkDestSequence, fDuration, resolved, iPriority, fSourceWeight, fDestWeight, pkTimeSyncSeq);
 }
 
 // @f4 0x141c10d40  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:67
@@ -5075,19 +5075,19 @@ struct BSFixedStringNiControllerSequenceEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringNiControllerSequenceEntry* GetNewEntry(BSFixedStringNiControllerSequenceEntry* entries);
+    BSFixedStringNiControllerSequenceEntry* GetNewEntry(BSFixedStringNiControllerSequenceEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringNiControllerSequenceEntry* BSFixedStringNiControllerSequenceEntryKernel::GetNewEntry(BSFixedStringNiControllerSequenceEntry* entries)
+BSFixedStringNiControllerSequenceEntry* BSFixedStringNiControllerSequenceEntryKernel::GetNewEntry(BSFixedStringNiControllerSequenceEntry* apTable)
 {
     BSFixedStringNiControllerSequenceEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -5193,9 +5193,9 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_NiControllerSequence(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_NiControllerSequence(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 
 // @f4 0x141c11210  bscore/BSTScatterTable.h:701
@@ -5862,9 +5862,9 @@ void NiQuatTransform_SetTranslate(Value* destination, const Value* kTranslate)
 
 // @f4 0x141c11ca0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:145
 // src: reasoned - initializes the float to its lowest finite value unless preservation is requested.
-void InitializeLowestFloat(float* value, bool preserve)
+void InitializeLowestFloat(float* value, bool bValid)
 {
-    if (!preserve)
+    if (!bValid)
         *value = -FLT_MAX;
 }
 

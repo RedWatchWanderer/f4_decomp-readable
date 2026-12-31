@@ -2771,9 +2771,9 @@ struct UnknownRecord
     int unk1c;
     int unk20;
 };
-void Main_RequestDeferredLocalMapRender(UnknownRecord* record, int value)
+void Main_RequestDeferredLocalMapRender(UnknownRecord* record, int auiNbFrameDelay)
 {
-    record->unk20 = value;
+    record->unk20 = auiNbFrameDelay;
 }
 
 // @f4 0x140d3cbd0  game/misc/Main.cpp:9173
@@ -3220,9 +3220,9 @@ extern "C" void PipboyCompanionService_KillSDM();
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
 
-extern "C" void Main_OnCompanionEnabledSettingChanged(void* self)
+extern "C" void Main_OnCompanionEnabledSettingChanged(void* arSetting)
 {
-    if (*(reinterpret_cast<uint8_t*>(self) + 8) != 0) {
+    if (*(reinterpret_cast<uint8_t*>(arSetting) + 8) != 0) {
         return;
     }
     if (BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover != nullptr) {

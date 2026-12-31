@@ -542,7 +542,7 @@ struct ParameterBlock
     Components components;
 };
 
-void NiPick_Record_SetNormal(ParameterBlock* block, const Components& components)
+void NiPick_Record_SetNormal(ParameterBlock* block, const Components& normal)
 {
-    block->components = components;
+    block->components = normal;
 }

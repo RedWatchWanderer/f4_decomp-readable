@@ -2615,9 +2615,9 @@ bool StateIsOneFilter::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
 // @f4 0x14089c510  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x142a71a70  bsmain/bspointerhandlemanager.h:615

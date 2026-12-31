@@ -690,9 +690,9 @@ void BSSmallBlockAllocator_AllocateAlignImpl(BSSmallBlockAllocator* apArg1, void
 // @f4 0x141b1c400  bscore/BSSmallBlockAllocator.cpp:1041
 void BSSmallBlockAllocator_BaseAllocate(void*, void*, void*, int);
 
-void BSSmallBlockAllocator_TryAllocateImpl(void* apArg1, void* apArg2, void* apArg3)
+void BSSmallBlockAllocator_TryAllocateImpl(void* apArg1, void* auiSize, void* auiAlignment)
 {
-    BSSmallBlockAllocator_BaseAllocate(apArg1, apArg2, apArg3, 0);
+    BSSmallBlockAllocator_BaseAllocate(apArg1, auiSize, auiAlignment, 0);
 }
 
 // @f4 0x141b1c410  bscore/BSSmallBlockAllocator.cpp:1047

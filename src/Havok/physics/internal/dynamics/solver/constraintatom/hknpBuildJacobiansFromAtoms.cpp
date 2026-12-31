@@ -330,13 +330,13 @@ public:
 	Transform localA;
 	Transform localB;
 
-	void NpJacobianBuilder_setLocalTransformsFromAtom(const ConstraintAtom* apAtom, Transform& arOutA, Transform& arOutB);
+	void NpJacobianBuilder_setLocalTransformsFromAtom(const ConstraintAtom* in, Transform& baseA, Transform& baseB);
 };
 
-void JacobianBuilder::NpJacobianBuilder_setLocalTransformsFromAtom(const ConstraintAtom* apAtom, Transform& arOutA, Transform& arOutB)
+void JacobianBuilder::NpJacobianBuilder_setLocalTransformsFromAtom(const ConstraintAtom* in, Transform& baseA, Transform& baseB)
 {
-	SetMul(arOutA, *apAtom->pTransformA, localA);
-	SetMul(arOutB, *apAtom->pTransformB, localB);
+	SetMul(baseA, *in->pTransformA, localA);
+	SetMul(baseB, *in->pTransformB, localB);
 }
 
 // @f4 0x1419d80a0  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:262
@@ -521,15 +521,15 @@ struct Local {
 
 void hk1dLinearLimitBuildJacobian(Local* local, void* context, void* result, __m128* vectors);
 
-void NpJacobianBuilder_buildJacobianFromLinLimitAtom(Input* input, void* context, __m128* first, __m128* vectors, void* result)
+void NpJacobianBuilder_buildJacobianFromLinLimitAtom(Input* atom, void* in, __m128* baseA, __m128* baseB, void* out)
 {
     Local local;
-    local.unk00 = first[3];
-    local.unk10 = vectors[3];
-    local.unk30 = input->unk04;
-    local.unk34 = input->unk08;
-    local.unk20 = vectors[input->index];
-    hk1dLinearLimitBuildJacobian(&local, context, result, vectors);
+    local.unk00 = baseA[3];
+    local.unk10 = baseB[3];
+    local.unk30 = atom->unk04;
+    local.unk34 = atom->unk08;
+    local.unk20 = baseB[atom->index];
+    hk1dLinearLimitBuildJacobian(&local, in, out, baseB);
 }
 
 // @f4 0x1419d87e0  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:457

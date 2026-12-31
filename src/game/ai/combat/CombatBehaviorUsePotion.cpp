@@ -303,12 +303,12 @@ extern "C" void* RTDynamicCast(void* object, int32_t offset, void* sourceType, v
 
 // Reads the form id, resolves it and stores the alchemy item cast.
 // src: RTTI
-void CombatBehaviorContextUsePotion_LoadGame(Owner* self, void* reader)
+void CombatBehaviorContextUsePotion_LoadGame(Owner* self, void* apLoadGameBuffer)
 {
     CombatBehaviorContextMagic_LoadGame(self);
 
     uint32_t id = 0;
-    BGSLoadGameBuffer_LoadFormID(reader, &id);
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &id);
     void* form = TESForm_GetFormByNumericID(id);
     void* item = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, AlchemyItem_RTTI_Type_Descriptor, 0);
 
@@ -1728,9 +1728,9 @@ struct CombatBehaviorThread;
 bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
 
 // src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>* node, CombatBehaviorThread* thread)
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>* node, CombatBehaviorThread* apNode)
 {
-    return CombatBehaviorAction_Validate(thread);
+    return CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x142abff40  bsmain/bspointerhandlemanager.h:615

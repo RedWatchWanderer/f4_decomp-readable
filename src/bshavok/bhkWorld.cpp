@@ -3036,18 +3036,18 @@ extern "C" void* bhkNPCollisionObject_AccessWorld(void* self);
 extern "C" void* bhkNPCollisionObject_GetBodyId(void* self, void* out);
 extern "C" void hknpBSWorld_activateBody(void* self, uint32_t value);
 
-extern "C" void bhkWorld_ActivateObject(void* self)
+extern "C" void bhkWorld_ActivateObject(void* apCollision)
 {
-    if (self == nullptr) {
+    if (apCollision == nullptr) {
         return;
     }
-    void* p = bhkNPCollisionObject_AccessWorld(self);
+    void* p = bhkNPCollisionObject_AccessWorld(apCollision);
     if (p == nullptr) {
         return;
     }
     void* out;
-    void* r = bhkNPCollisionObject_GetBodyId(self, &out);
-    void* q = bhkNPCollisionObject_AccessWorld(self);
+    void* r = bhkNPCollisionObject_GetBodyId(apCollision, &out);
+    void* q = bhkNPCollisionObject_AccessWorld(apCollision);
     hknpBSWorld_activateBody(q, *reinterpret_cast<uint32_t*>(r));
 }
 }   // namespace ns_bhkWorld_ActivateObject
@@ -3147,9 +3147,9 @@ unsigned char bhkWorld::SaveSnapshot(unsigned __int64 apFileName)
 
 extern "C" { extern unsigned char bhkWorld_bPickCountOverride; }
 
-void bhkWorld_SetPickCountOverride(char v)
+void bhkWorld_SetPickCountOverride(char abVal)
 {
-    bhkWorld_bPickCountOverride = v;
+    bhkWorld_bPickCountOverride = abVal;
 }
 
 // @f4 0x141d722a0  bshavok/bhkWorld.cpp:2712
@@ -4434,10 +4434,10 @@ struct QueryRecord
 void hknpBodyManager_relocateBodyBuffer(QueryRecord* aRecord, int* aOut, unsigned int aFlags, int aLimit);
 
 // Starts the query for the record with the raised limit.  src: reasoned name
-void onBodyBufferFullSignal(void* aUnused, QueryRecord* aRecord)
+void onBodyBufferFullSignal(void* aUnused, QueryRecord* apBodyManager)
 {
     int out;
-    hknpBodyManager_relocateBodyBuffer(aRecord, &out, 0, aRecord->m_iField58 + 0x1000);
+    hknpBodyManager_relocateBodyBuffer(apBodyManager, &out, 0, apBodyManager->m_iField58 + 0x1000);
 }
 }   // namespace ns_onBodyBufferFullSignal
 
@@ -4459,10 +4459,10 @@ struct Local10
 
 void hknpMotionManager_relocateMotionBuffer(Arg1*, void*, unsigned int, unsigned int);
 
-void onMotionBufferFullSignal(void*, Arg1* apArg1)
+void onMotionBufferFullSignal(void*, Arg1* apMotionManager)
 {
 	Local10 kLocal10;
-	hknpMotionManager_relocateMotionBuffer(apArg1, &kLocal10, 0, apArg1->u24 + 0x1000);
+	hknpMotionManager_relocateMotionBuffer(apMotionManager, &kLocal10, 0, apMotionManager->u24 + 0x1000);
 }
 }   // namespace ns_onMotionBufferFullSignal
 
@@ -4484,10 +4484,10 @@ struct Local10
 
 void hknpConstraintManager_relocateConstraintBuffer(Arg1*, void*, unsigned int, unsigned int);
 
-void onConstarintBufferFullSignal(void*, Arg1* apArg1)
+void onConstarintBufferFullSignal(void*, Arg1* apConstraintManager)
 {
 	Local10 kLocal10;
-	hknpConstraintManager_relocateConstraintBuffer(apArg1, &kLocal10, 0, apArg1->u20 + 0x1000);
+	hknpConstraintManager_relocateConstraintBuffer(apConstraintManager, &kLocal10, 0, apConstraintManager->u20 + 0x1000);
 }
 }   // namespace ns_onConstarintBufferFullSignal
 
@@ -4997,10 +4997,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_hknpBSWorld_bhkWorld: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_hknpBSWorld_bhkWorld(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_hknpBSWorld_bhkWorld(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -10494,12 +10494,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void bhkWorld_operator_delete(void* block)
+void bhkWorld_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 
 // @f4 0x141d79240  Havok/cloth/cloth/world/hclWorld.h:28
@@ -12086,13 +12086,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_hknpBSWorld(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_hknpBSWorld(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x141d7a970  bscore/BSTArray.inl:1188
@@ -13002,10 +13002,10 @@ struct hkRefPtrArray {
 };
 
 // src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int count)
+void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    hkReferencedObject** pointers = array->data + start;
-    for (unsigned int i = 0; i < count; i++) {
+    hkReferencedObject** pointers = array->data + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; i++) {
         if (pointers[i])
             pointers[i]->removeReference();
         pointers[i] = 0;
@@ -13114,9 +13114,9 @@ const NiRTTI* bhkWorld_GetRTTI(const bhkWorld*)
 // @f4 0x141d7b810  bshavok/bhkWorld.h:436
 extern void* bhkWorld_pRecFunctionA[];
 
-void* bhkWorld_GetRecFunction(int32_t index)
+void* bhkWorld_GetRecFunction(int32_t aeAction)
 {
-    return bhkWorld_pRecFunctionA[index];
+    return bhkWorld_pRecFunctionA[aeAction];
 }
 
 // @f4 0x141d7b820  bshavok/bhkWorld.h:358
@@ -14989,12 +14989,12 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod(void* 
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod
 
 // @f4 0x141d7db10  Havok/common/base/types/hkSignalSlots.hxx:41
-int hkSignal2_GlobalSlot_matchMethod(void* a, void* b, int c)
+int hkSignal2_GlobalSlot_matchMethod(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -15003,12 +15003,12 @@ int hkSignal2_GlobalSlot_matchMethod(void* a, void* b, int c)
 }
 
 // @f4 0x141d7db30  Havok/common/base/types/hkSignalSlots.hxx:41
-int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void* a, void* b, int c)
+int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -15017,12 +15017,12 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void
 }
 
 // @f4 0x141d7db50  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_bhkTrapListener(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_bhkTrapListener(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -15079,12 +15079,12 @@ int hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld(void* a, void* methodD
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld
 
 // @f4 0x141d7dbd0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpBSWorld(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpBSWorld(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }

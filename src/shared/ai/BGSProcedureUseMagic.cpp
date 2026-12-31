@@ -1576,17 +1576,17 @@ struct Cls {
     void* ptr28;
 };
 
-extern "C" void BGSProcedureUseMagicExecState_InitLoadGame(Cls* self, void* arg)
+extern "C" void BGSProcedureUseMagicExecState_InitLoadGame(Cls* self, void* apLoadGameBuffer)
 {
     void* p = self->ptr20;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
-        reinterpret_cast<void(*)(void*, void*)>(vt[0x1a])(p, arg);
+        reinterpret_cast<void(*)(void*, void*)>(vt[0x1a])(p, apLoadGameBuffer);
     }
     void* q = self->ptr28;
     if (q != nullptr) {
         void** vt = *reinterpret_cast<void***>(q);
-        reinterpret_cast<void(*)(void*, void*)>(vt[0x1a])(q, arg);
+        reinterpret_cast<void(*)(void*, void*)>(vt[0x1a])(q, apLoadGameBuffer);
     }
 }
 
@@ -1626,10 +1626,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureUseMagic_lambda_11e89701_operator_call(void* self, Closable21e* target)
+int BGSProcedureUseMagic_lambda_11e89701_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1647,10 +1647,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSProcedureUseMagic_lambda_11e89701_helper_func_cdecl(Closable221* self)
+int BGSProcedureUseMagic_lambda_11e89701_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2200,11 +2200,11 @@ class LoadStream;
 bool BGSLoadGameBuffer_LoadFormID(LoadStream* a_stream, unsigned int* a_formID);
 TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
-bool BGSLoadGameBuffer_LoadFormID_MagicItem(LoadStream* a_stream, MagicItem** a_item)
+bool BGSLoadGameBuffer_LoadFormID_MagicItem(LoadStream* a_stream, MagicItem** arpForm)
 {
     unsigned int iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
-    *a_item = dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_MagicItem
@@ -2695,9 +2695,9 @@ void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(BGSProcedureUseMagicExe
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

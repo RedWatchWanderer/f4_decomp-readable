@@ -221,16 +221,16 @@ struct Record {
     char unknown000[0x70];
     uint32_t value;
 
-    void BSWaterShaderProperty_SaveBinary(File* file);
+    void BSWaterShaderProperty_SaveBinary(File* kStream);
 };
 
 void BSShaderProperty_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSWaterShaderProperty_SaveBinary(File* file)
+void Record::BSWaterShaderProperty_SaveBinary(File* kStream)
 {
-    BSShaderProperty_SaveBinary(this, file);
-    Stream* s = file->stream;
+    BSShaderProperty_SaveBinary(this, kStream);
+    Stream* s = kStream->stream;
     s->position += s->Read(&value, 4);
 }
 
@@ -1012,11 +1012,11 @@ unsigned int BSWaterShaderProperty_GetMaterialType(const BSWaterShaderProperty*)
 
 // @f4 0x142832570  bsshader/shaders/BSWaterShaderCommon.h:96
 // A level clamped to at most 7, shifted into bits 13-15.
-unsigned int BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask(unsigned int a_level)
+unsigned int BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask(unsigned int auiNumLights)
 {
-	if (a_level > 7)
-		a_level = 7;
-	return a_level << 13;
+	if (auiNumLights > 7)
+		auiNumLights = 7;
+	return auiNumLights << 13;
 }
 
 // @f4 0x142832580  bsshader/shaders/BSWaterShaderProperty.h:39
@@ -1038,9 +1038,9 @@ const NiRTTI* BSWaterShaderProperty::GetRTTI() const
 
 // @f4 0x142832590  bsshader/shaders/BSWaterShaderCommon.h:87
 // src: reasoned - transforms the argument
-unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int value)
+unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int auiFeature)
 {
-    return value << 13;
+    return auiFeature << 13;
 }
 
 // @f4 0x1428325a0  bsshader/shaders/BSWaterShaderMaterial.h:66

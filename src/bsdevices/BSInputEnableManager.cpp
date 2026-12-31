@@ -1263,14 +1263,14 @@ struct Pair {
     unsigned second;
 };
 
-bool BSInputEnableManager_EnableLayer_Save(const Pair* pair, BinaryOutput* stream) {
+bool BSInputEnableManager_EnableLayer_Save(const Pair* pair, BinaryOutput* arkSaveBuffer) {
     {
         unsigned first = pair->first;
-        if (stream->put(first)) goto failed;
+        if (arkSaveBuffer->put(first)) goto failed;
     }
     {
         unsigned second = pair->second;
-        if (stream->put(second)) goto failed;
+        if (arkSaveBuffer->put(second)) goto failed;
     }
     return true;
 failed:

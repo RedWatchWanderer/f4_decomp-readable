@@ -752,15 +752,15 @@ struct TESDataHandler_GetSizeOfFormList_Entry
 // Reasoned: the value of entry i (24-byte entries at 0x78).
 struct TESDataHandler_GetSizeOfFormList_Table
 {
-    uint32_t TESDataHandler_GetSizeOfFormList(uint8_t index) const;
+    uint32_t TESDataHandler_GetSizeOfFormList(uint8_t aeType) const;
 
     uint8_t             unk00[0x78];
     TESDataHandler_GetSizeOfFormList_Entry entries[1]; // 0x78
 };
 
-uint32_t TESDataHandler_GetSizeOfFormList_Table::TESDataHandler_GetSizeOfFormList(uint8_t index) const
+uint32_t TESDataHandler_GetSizeOfFormList_Table::TESDataHandler_GetSizeOfFormList(uint8_t aeType) const
 {
-    return entries[index].value;
+    return entries[aeType].value;
 }
 
 // @f4 0x1401128b0  shared/fileio/TESDataHandler.cpp:2127
@@ -3840,9 +3840,9 @@ TESFile* TESDataHandler::GetHighestMasterFile() const
 
 // @f4 0x14011b060  shared/fileio/TESDataHandler.cpp:8472
 // True when the second argument is 0xFF000000 or above; the first argument is not read.
-bool TESDataHandler_IsFormIDCreated(void* a_unused, unsigned int a_value)
+bool TESDataHandler_IsFormIDCreated(void* a_unused, unsigned int aiFormID)
 {
-	return a_value >= 0xFF000000u;
+	return aiFormID >= 0xFF000000u;
 }
 
 // @f4 0x14011b070  shared/fileio/TESDataHandler.cpp:4418
@@ -4592,10 +4592,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESDataHandler_lambda_936d0afb_operator_call(void* self, Closable21e* target)
+int TESDataHandler_lambda_936d0afb_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -4613,10 +4613,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESDataHandler_lambda_936d0afb_helper_func_cdecl(Closable221* self)
+int TESDataHandler_lambda_936d0afb_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -10616,13 +10616,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_BSFixedString_TESForm(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_BSFixedString_TESForm(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_BSFixedString_TESForm(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_BSFixedString_TESForm(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -12456,11 +12456,11 @@ extern "C" std_unique_ptr_InitJL_std_default_delete_InitJL_operator_assign_Struc
 }   // namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_operator_assign
 
 // @f4 0x140125840  bscore/bstarrayalg.h:114
-int BSContainer_ArrayElementDeleter_TESForm_operator_call(void* owner, Interface* object)
+int BSContainer_ArrayElementDeleter_TESForm_operator_call(void* owner, Interface* apThing)
 {
-    if (object != NULL)
+    if (apThing != NULL)
     {
-        object->unknown000(1);
+        apThing->unknown000(1);
     }
     return 1;
 }
@@ -13963,9 +13963,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESFile_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_TESFile_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -13978,7 +13978,7 @@ void ListNode::BSSimpleList_TESFile_AddTail(void* const& value, ListNode* (*apAl
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -13986,10 +13986,10 @@ void ListNode::BSSimpleList_TESFile_AddTail(void* const& value, ListNode* (*apAl
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_TESFile_AddTail
 

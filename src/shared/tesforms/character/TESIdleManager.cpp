@@ -149,13 +149,13 @@ struct OptionalInt
 	int m_value;  // 00
 	bool m_set;   // 04
 
-	OptionalInt* EVENT_COLLECT_FILTER_ctor_uint(int a_value);
+	OptionalInt* EVENT_COLLECT_FILTER_ctor_uint(int aAnimationFilter);
 };
 
 // Stores the value, marks it set and returns the object.
-OptionalInt* OptionalInt::EVENT_COLLECT_FILTER_ctor_uint(int a_value)
+OptionalInt* OptionalInt::EVENT_COLLECT_FILTER_ctor_uint(int aAnimationFilter)
 {
-	m_value = a_value;
+	m_value = aAnimationFilter;
 	m_set = true;
 	return this;
 }
@@ -281,20 +281,20 @@ struct TESIdleManager_AddIdleForAction_Table {
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(TESIdleManager_AddIdleForAction_Table* table, uint32_t size);
 
 // Stores the value in the table slot named by the source's index, growing the table and counting newly used slots.
-void TESIdleManager_AddIdleForAction(void* unused, void* value, TESIdleManager_AddIdleForAction_Source* source, TESIdleManager_AddIdleForAction_Table* table)
+void TESIdleManager_AddIdleForAction(void* unused, void* apIdle, TESIdleManager_AddIdleForAction_Source* apAction, TESIdleManager_AddIdleForAction_Table* apRoot)
 {
-    if (value && source && table) {
-        uint32_t uiindex = source->index;
-        if (uiindex >= table->size) {
-            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(table, uiindex + 1);
+    if (apIdle && apAction && apRoot) {
+        uint32_t uiindex = apAction->index;
+        if (uiindex >= apRoot->size) {
+            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(apRoot, uiindex + 1);
         }
-        if (uiindex >= table->size) {
-            table->size = uiindex + 1;
-            table->used++;
-        } else if (!table->slots[uiindex]) {
-            table->used++;
+        if (uiindex >= apRoot->size) {
+            apRoot->size = uiindex + 1;
+            apRoot->used++;
+        } else if (!apRoot->slots[uiindex]) {
+            apRoot->used++;
         }
-        table->slots[uiindex] = value;
+        apRoot->slots[uiindex] = apIdle;
     }
 }
 
@@ -2504,8 +2504,8 @@ public:
 };
 
 template <>
-BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT*>::BSTCaseInsensitiveStringMap(uint32_t hashSize, bool copy)
-    : StringMapBase<NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*> >, const char*, IDLE_ANIM_ROOT*>, IDLE_ANIM_ROOT*>(hashSize, copy)
+BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT*>::BSTCaseInsensitiveStringMap(uint32_t uiHashSize, bool bCopy)
+    : StringMapBase<NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*> >, const char*, IDLE_ANIM_ROOT*>, IDLE_ANIM_ROOT*>(uiHashSize, bCopy)
 {
 }
 }   // namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_ctor
@@ -2547,7 +2547,7 @@ public:
 
 // src: RTTI (vtable ??_7?$NiTMap@PEBDPEAVIDLE_ANIM_ROOT@@@@6B@)
 template <>
-NiTMap<const char*, IDLE_ANIM_ROOT*>::NiTMap(unsigned int hashSize) : NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*> >, const char*, IDLE_ANIM_ROOT*>(hashSize)
+NiTMap<const char*, IDLE_ANIM_ROOT*>::NiTMap(unsigned int uiHashSize) : NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*> >, const char*, IDLE_ANIM_ROOT*>(uiHashSize)
 {
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_ctor
@@ -2629,12 +2629,12 @@ class NiTStringMap;
 template <>
 class NiTStringMap<IDLE_ANIM_ROOT* > : public StringMapBase<NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT* > >, const char*, IDLE_ANIM_ROOT* >, IDLE_ANIM_ROOT* > {
 public:
-    NiTStringMap(uint32_t hashSize, bool copy);
+    NiTStringMap(uint32_t uiHashSize, bool bCopy);
     virtual ~NiTStringMap();
 };
 
-NiTStringMap<IDLE_ANIM_ROOT* >::NiTStringMap(uint32_t hashSize, bool copy)
-    : StringMapBase<NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT* > >, const char*, IDLE_ANIM_ROOT* >, IDLE_ANIM_ROOT* >(hashSize, copy)
+NiTStringMap<IDLE_ANIM_ROOT* >::NiTStringMap(uint32_t uiHashSize, bool bCopy)
+    : StringMapBase<NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT* > >, const char*, IDLE_ANIM_ROOT* >, IDLE_ANIM_ROOT* >(uiHashSize, bCopy)
 {
 }
 }   // namespace ns_NiTStringMap_IDLE_ANIM_ROOT_ctor
@@ -2837,11 +2837,11 @@ extern "C" void IDLE_ANIM_ROOT_dtor(IDLE_ANIM_ROOT* self)
 }   // namespace ns_IDLE_ANIM_ROOT_dtor
 
 // @f4 0x1405ad0d0  bscore/bstarrayalg.h:114
-int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Interface* object)
+int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Interface* apThing)
 {
-    if (object != NULL)
+    if (apThing != NULL)
     {
-        object->unknown000(1);
+        apThing->unknown000(1);
     }
     return 1;
 }
@@ -3453,7 +3453,7 @@ struct Cls {
     void** buckets;
 };
 
-extern "C" bool NiTMapBase_GetAt_char(Cls* self, void* key, void** out)
+extern "C" bool NiTMapBase_GetAt_char(Cls* self, void* key, void** val)
 {
     uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
     void* pkItem = self->buckets[uiIndex];
@@ -3461,7 +3461,7 @@ extern "C" bool NiTMapBase_GetAt_char(Cls* self, void* key, void** out)
         do {
             void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 8);
             if (reinterpret_cast<bool(*)(Cls*, void*, void*)>(self->vtable[2])(self, key, value)) {
-                *out = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 0x10);
+                *val = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 0x10);
                 return true;
             }
             pkItem = *reinterpret_cast<void**>(pkItem);
@@ -3540,21 +3540,21 @@ bool ScrapPointerArray::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialRes
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x1405add80  bsmain/bstcaseinsensitivestringmap.h:70
-bool BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual(void*, const char* object, const char* object2)
+bool BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual(void*, const char* apcKey1, const char* apcKey2)
 {
-    return _stricmp(object, object2) == 0;
+    return _stricmp(apcKey1, apcKey2) == 0;
 }
 
 // @f4 0x1405adda0  gamebryo/corelibs/nimain/nitmapbase.inl:181
-bool NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT(const void* context, const void* left, const void* right)
+bool NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT(const void* context, const void* key1, const void* key2)
 {
-    return left == right;
+    return key1 == key2;
 }
 
 // @f4 0x1405addb0  gamebryo/corelibs/nimain/nitstringmap.inl:79
-bool NiTStringTemplateMap_IsKeysEqual_NiTMap(void*, const char* object, const char* object2)
+bool NiTStringTemplateMap_IsKeysEqual_NiTMap(void*, const char* pcKey1, const char* pcKey2)
 {
-    return _stricmp(object, object2) == 0;
+    return _stricmp(pcKey1, pcKey2) == 0;
 }
 
 // @f4 0x1405addd0  bsmain/bstcaseinsensitivestringmap.h:55
@@ -3573,19 +3573,19 @@ uint32_t BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex(LookupTable* 
 }
 
 // @f4 0x1405ade30  gamebryo/corelibs/nimain/nitmapbase.inl:171
-unsigned int NiTMapBase_KeyToHashIndex_IDLE_ANIM_ROOT(char* apThis, unsigned __int64 auiKey)
+unsigned int NiTMapBase_KeyToHashIndex_IDLE_ANIM_ROOT(char* apThis, unsigned __int64 key)
 {
-	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
+	return static_cast<unsigned int>(key % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
 // @f4 0x1405ade40  gamebryo/corelibs/nimain/nitstringmap.inl:59
-unsigned int NiTStringTemplateMap_KeyToHashIndex_NiTMap(unsigned int* divisor, const char* text)
+unsigned int NiTStringTemplateMap_KeyToHashIndex_NiTMap(unsigned int* divisor, const char* pKey)
 {
     unsigned int hash = 0;
-    while (*text != '\0')
+    while (*pKey != '\0')
     {
-        hash = hash * 0x21 + (int)(signed char)*text;
-        ++text;
+        hash = hash * 0x21 + (int)(signed char)*pKey;
+        ++pKey;
     }
 
     return hash % divisor[2];
@@ -3822,9 +3822,9 @@ public:
     void NiTMapBase_SetValue_IDLE_ANIM_ROOT(WorldOffsetMapItem* item, TESFile* file, TESWorldSpace::OFFSET_DATA* offsets);
 };
 
-void WorldOffsetMap::NiTMapBase_SetValue_IDLE_ANIM_ROOT(WorldOffsetMapItem* pkItem, TESFile* file, TESWorldSpace::OFFSET_DATA* val)
+void WorldOffsetMap::NiTMapBase_SetValue_IDLE_ANIM_ROOT(WorldOffsetMapItem* pkItem, TESFile* key, TESWorldSpace::OFFSET_DATA* val)
 {
-    pkItem->key = file;
+    pkItem->key = key;
     pkItem->value = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_IDLE_ANIM_ROOT

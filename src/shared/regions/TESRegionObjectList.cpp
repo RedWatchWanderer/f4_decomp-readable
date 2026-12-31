@@ -12,8 +12,8 @@
 
 // @f4 0x140295a70  shared/regions/TESRegionObjectList.cpp:21
 struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
-class TESRegionObjectList : public SimpleListHead { public: TESRegionObjectList(bool owns); virtual ~TESRegionObjectList(); bool ownsObjects; uint32_t count; };
-TESRegionObjectList::TESRegionObjectList(bool owns) : ownsObjects(owns), count(0) {}
+class TESRegionObjectList : public SimpleListHead { public: TESRegionObjectList(bool abOwnsTESRegionObjectMemory); virtual ~TESRegionObjectList(); bool ownsObjects; uint32_t count; };
+TESRegionObjectList::TESRegionObjectList(bool abOwnsTESRegionObjectMemory) : ownsObjects(abOwnsTESRegionObjectMemory), count(0) {}
 
 // @f4 0x140295aa0  shared/regions/TESRegionObjectList.cpp:29
 namespace ns_TESRegionObjectList_dtor {
@@ -106,7 +106,7 @@ struct ItemList {
 };
 
 struct ItemOwner {
-    bool TESRegionObjectList_RemoveTOL(ListItem* item);
+    bool TESRegionObjectList_RemoveTOL(ListItem* apObject);
 
     void* unk00;
     ItemList items;
@@ -115,13 +115,13 @@ struct ItemOwner {
 };
 
 // Removes the item from the list, destroying it when the list owns its items. Returns whether it was found.
-bool ItemOwner::TESRegionObjectList_RemoveTOL(ListItem* item)
+bool ItemOwner::TESRegionObjectList_RemoveTOL(ListItem* apObject)
 {
-    if (item) {
-        ListItem* target = item;
+    if (apObject) {
+        ListItem* target = apObject;
         for (ItemList* node = &items; node; node = node->next) {
             if (node->item == target) {
-                items.BSSimpleList_TESRegionObject_Remove(item, 0, 0);
+                items.BSSimpleList_TESRegionObject_Remove(apObject, 0, 0);
                 --count;
                 if (ownsItems) {
                     target->Destroy(1);
@@ -530,9 +530,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -545,7 +545,7 @@ void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -553,10 +553,10 @@ void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_TESRegionObject_AddTail
 

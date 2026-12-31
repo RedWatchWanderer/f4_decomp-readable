@@ -33,8 +33,8 @@ Point* Point::init()
 }
 
 // @f4 0x141baaca0  gamebryo/corelibs/nimain/NiPlane.cpp:27
-struct Plane { Vector3 normal; float constant; Plane(const Vector3& n,float c); };
-Plane::Plane(const Vector3& n,float c):normal(n),constant(c) {}
+struct Plane { Vector3 normal; float constant; Plane(const Vector3& kNormal,float fConstant); };
+Plane::Plane(const Vector3& kNormal,float fConstant):normal(kNormal),constant(fConstant) {}
 
 // @f4 0x141baacc0  gamebryo/corelibs/nimain/NiPlane.cpp:33
 struct Vec4
@@ -45,12 +45,12 @@ struct Vec4
     float w;
 };
 
-Vec4* NiPlane_ctor_NiPoint3(Vec4* result, const Vec4* a, const Vec4* b)
+Vec4* NiPlane_ctor_NiPoint3(Vec4* result, const Vec4* kNormal, const Vec4* kPoint)
 {
-    result->x = a->x;
-    result->y = a->y;
-    result->z = a->z;
-    result->w = a->x * b->x + a->y * b->y + a->z * b->z;
+    result->x = kNormal->x;
+    result->y = kNormal->y;
+    result->z = kNormal->z;
+    result->w = kNormal->x * kPoint->x + kNormal->y * kPoint->y + kNormal->z * kPoint->z;
     return result;
 }
 

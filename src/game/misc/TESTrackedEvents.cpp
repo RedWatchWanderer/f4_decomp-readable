@@ -79,9 +79,9 @@ struct Owner6 {
 };
 
 // TESTrackedEvents_lambda_2fa34147_operator_call: notify the optional object, then report success.
-int TESTrackedEvents_lambda_2fa34147_operator_call(void* self, Owner6* obj)
+int TESTrackedEvents_lambda_2fa34147_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -4038,9 +4038,9 @@ extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strFatmanDeaths;
 
-extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* obj)
+extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* arEvt)
 {
-    void* p = *reinterpret_cast<void**>(obj);
+    void* p = *reinterpret_cast<void**>(arEvt);
     if (p != nullptr && p == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strFatmanDeaths, 1);
     }

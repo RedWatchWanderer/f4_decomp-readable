@@ -4523,9 +4523,9 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValuePolicy(Has
 
 // @f4 0x1427b5740  bsshader/visibility/BSPrecomputedVisibility.h:330
 // Keeps the low 24 bits and sets the top seven.
-uint32_t BSPrecomputedVisibility_GetOcclusionObjectID(uint32_t value)
+uint32_t BSPrecomputedVisibility_GetOcclusionObjectID(uint32_t auiID)
 {
-    return (value & 0xFFFFFF) | 0xFE000000;
+    return (auiID & 0xFFFFFF) | 0xFE000000;
 }
 
 // @f4 0x1427b5750  bscore/BSTScatterTable.h:171
@@ -4562,13 +4562,13 @@ void* BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome(void** block)
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome
 
 // @f4 0x1427b5780  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPrecomputedVisibility(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }

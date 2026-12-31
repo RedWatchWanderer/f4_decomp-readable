@@ -67,10 +67,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call(void* self, Closable21e* target)
+int BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -88,10 +88,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSceneActionConversationBase_lambda_3c1ce62d_helper_func_cdecl(Closable221* self)
+int BGSSceneActionConversationBase_lambda_3c1ce62d_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1379,31 +1379,31 @@ bool BGSScene::BGSScene_QPlayerDialogueScene()
 // @f4 0x1402c2210  shared/tesforms/character/BGSSceneActionConversationBase.h:93
 struct Object_1402c2210
 {
-    void* BGSSceneActionConversationBase_QResponseSubtypeKeyword(int32_t index) const;
+    void* BGSSceneActionConversationBase_QResponseSubtypeKeyword(int32_t aeType) const;
 
     uint8_t unk00[0x40];
     void* items[1]; // 0x40
 };
 
 // Returns the item at the index.
-void* Object_1402c2210::BGSSceneActionConversationBase_QResponseSubtypeKeyword(int32_t index) const
+void* Object_1402c2210::BGSSceneActionConversationBase_QResponseSubtypeKeyword(int32_t aeType) const
 {
-    return items[index];
+    return items[aeType];
 }
 
 // @f4 0x1402c2220  shared/tesforms/character/BGSSceneActionConversationBase.h:83
 struct Object_1402c2220
 {
-    void* BGSSceneActionConversationBase_QResponseTopic(int32_t index) const;
+    void* BGSSceneActionConversationBase_QResponseTopic(int32_t aeType) const;
 
     uint8_t unk00[0x20];
     void* items[1]; // 0x20
 };
 
 // Returns the item at the index.
-void* Object_1402c2220::BGSSceneActionConversationBase_QResponseTopic(int32_t index) const
+void* Object_1402c2220::BGSSceneActionConversationBase_QResponseTopic(int32_t aeType) const
 {
-    return items[index];
+    return items[aeType];
 }
 
 // @f4 0x1402c2230  shared/tesforms/character/BGSSceneActionConversationBase.h:31

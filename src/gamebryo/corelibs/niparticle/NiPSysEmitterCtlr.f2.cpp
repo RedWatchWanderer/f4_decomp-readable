@@ -927,9 +927,9 @@ void NiPSysEmitterCtlr::Update(NiUpdateData& UpdateData)
 
 // @f4 0x141c5eb60  gamebryo/corelibs/nimain/win32/NiMath.inl:75
 // src: PC_PDB_2019 0x141c5eb60
-float NiFloor(float value)
+float NiFloor(float fValue)
 {
-    return floorf(value);
+    return floorf(fValue);
 }
 
 // @f4 0x142af2500  gamebryo/corelibs/nimain/NiQuaternion.inl:220

@@ -448,15 +448,15 @@ int D3DX_BC6H::Unquantize(int comp, uint8_t uBitsPerComp, bool bSigned)
 
 // @f4 0x141d5c180  bsgraphics/win32/directxtex/BC6HBC7.cpp:1362
 // Reasoned: scales a value by 31/32 (rounded toward zero when signed), or by 31/64 when not.
-int32_t DirectX_D3DX_BC6H_FinishUnquantize(int32_t value, bool signedScale)
+int32_t DirectX_D3DX_BC6H_FinishUnquantize(int32_t comp, bool bSigned)
 {
-    if (signedScale)
+    if (bSigned)
     {
-        if (value < 0)
-            return -((-value * 31) >> 5);
-        return (value * 31) >> 5;
+        if (comp < 0)
+            return -((-comp * 31) >> 5);
+        return (comp * 31) >> 5;
     }
-    return (value * 31) >> 6;
+    return (comp * 31) >> 6;
 }
 
 // @f4 0x141d5c1b0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1376
@@ -1676,16 +1676,16 @@ float DirectX_D3DX_BC7_MapColors(const BC7Encoder*, const BC7EncodeParams*, cons
                     size_t, size_t, const BC7EndpointPair&, float) throw();
 
 float DirectX_D3DX_BC7_PerturbOne(const BC7Encoder* encoder, const BC7EncodeParams* pEP,
-                    const BC7Color* aColors, size_t np, size_t uIndexMode, size_t channel,
+                    const BC7Color* aColors, size_t np, size_t uIndexMode, size_t ch,
                     const BC7EndpointPair& oldEndPts, BC7EndpointPair& newEndPts,
                     float fOldErr, uint8_t do_b) throw()
 {
-    const int prec = DirectX_D3DX_BC7_ms_aInfo_0_RGBAPrecWithP_r[pEP->mode].withParity[channel];
+    const int prec = DirectX_D3DX_BC7_ms_aInfo_0_RGBAPrecWithP_r[pEP->mode].withParity[ch];
     newEndPts = oldEndPts;
     BC7EndpointPair tmp_endPts(newEndPts);
     float fMinErr = fOldErr;
-    uint8_t* const resultChannel = do_b ? &newEndPts.b[channel] : &newEndPts.a[channel];
-    uint8_t* const trialChannel = do_b ? &tmp_endPts.b[channel] : &tmp_endPts.a[channel];
+    uint8_t* const resultChannel = do_b ? &newEndPts.b[ch] : &newEndPts.a[ch];
+    uint8_t* const trialChannel = do_b ? &tmp_endPts.b[ch] : &tmp_endPts.a[ch];
 
     for (int step = 1 << (prec - 1); step; step >>= 1) {
         bool bImproved = false;
@@ -2412,9 +2412,9 @@ void DirectX_D3DXDecodeBC6HS(DirectX::HDRColorA* pColor, const DirectX::D3DX_BC6
 
 void DirectX_D3DX_BC7_Decode(void*, void*);
 
-void DirectX_D3DXDecodeBC7(void* apArg1, void* apArg2)
+void DirectX_D3DXDecodeBC7(void* pColor, void* pBC)
 {
-    DirectX_D3DX_BC7_Decode(apArg2, apArg1);
+    DirectX_D3DX_BC7_Decode(pBC, pColor);
 }
 
 // @f4 0x141d62a00  bsgraphics/win32/directxtex/BC6HBC7.cpp:2789
@@ -2422,9 +2422,9 @@ void DirectX_D3DXDecodeBC7(void* apArg1, void* apArg2)
 
 void DirectX_D3DX_BC6H_Encode(void*, int, void*);
 
-void DirectX_D3DXEncodeBC6HU(void* apArg1, void* apArg2)
+void DirectX_D3DXEncodeBC6HU(void* pBC, void* pColor)
 {
-    DirectX_D3DX_BC6H_Encode(apArg1, 0, apArg2);
+    DirectX_D3DX_BC6H_Encode(pBC, 0, pColor);
 }
 
 // @f4 0x141d62a10  bsgraphics/win32/directxtex/BC6HBC7.cpp:2797
@@ -2503,7 +2503,7 @@ void TransformInverse(INTEndPntPair aEndPts[], const LDRColorA& Prec, bool bSign
 #pragma pop_macro("NDEBUG")
 
 // @f4 0x141d62d30  bsgraphics/win32/directxtex/BC6HBC7.cpp:643
-int DirectX_NBits(int value, uint8_t roundUp)
+int DirectX_NBits(int value, uint8_t bIsSigned)
 {
     if (value == 0)
         return 0;
@@ -2515,7 +2515,7 @@ int DirectX_NBits(int value, uint8_t roundUp)
             ++count;
             shifted >>= 1;
         } while (shifted != 0);
-        return count + (roundUp != 0 ? 1 : 0);
+        return count + (bIsSigned != 0 ? 1 : 0);
     }
 
     int count = 0;
@@ -2562,9 +2562,9 @@ extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self,
 }   // namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor
 
 // @f4 0x141d65a00  bsgraphics/win32/directxtex/BC.h:111
-uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7(uintptr_t value, uint64_t count)
+uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7(uintptr_t value, uint64_t uElement)
 {
-    switch (count)
+    switch (uElement)
     {
     case 0:
         return value;
@@ -2580,9 +2580,9 @@ uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7(uintptr_t value, uint64_t cou
 }
 
 // @f4 0x141d65a30  bsgraphics/win32/directxtex/BC.h:99
-uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7_2(uintptr_t value, uint64_t count)
+uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7_2(uintptr_t value, uint64_t uElement)
 {
-    switch (count)
+    switch (uElement)
     {
     case 0:
         return value;
@@ -2623,16 +2623,16 @@ Vector4 Vector4::DirectX_HDRColorA_operator_mul_float(float f) const
 
 // @f4 0x141d65aa0  bsgraphics/win32/directxtex/BC.h:199
 
-struct LocalV4 { float x, y, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const; };
-float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const
+struct LocalV4 { float x, y, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& c) const; };
+float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& c) const
 {
-    return x * o.x + y * o.y + z * o.z + w * o.w;
+    return x * c.x + y * c.y + z * c.z + w * c.w;
 }
 
 // @f4 0x141d65ae0  bsgraphics/win32/directxtex/BC.h:183
 namespace ns_DirectX_HDRColorA_operator_sub {
 struct Float4 { float x, y, z, w; Float4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} Float4 operator-(const Float4& o) const; };
-Float4 Float4::operator-(const Float4& o) const { return Float4(x - o.x, y - o.y, z - o.z, w - o.w); }
+Float4 Float4::operator-(const Float4& c) const { return Float4(x - c.x, y - c.y, z - c.z, w - c.w); }
 }   // namespace ns_DirectX_HDRColorA_operator_sub
 
 // @f4 0x141d65b30  bsgraphics/win32/directxtex/BC.h:178
@@ -2664,11 +2664,11 @@ struct Vec4_DirectX_HDRColorA_operator_mul_assign {
     float x, y, z, w;
 };
 
-Vec4_DirectX_HDRColorA_operator_mul_assign* DirectX_HDRColorA_operator_mul_assign(Vec4_DirectX_HDRColorA_operator_mul_assign* v, float s) {
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
-    v->w *= s;
+Vec4_DirectX_HDRColorA_operator_mul_assign* DirectX_HDRColorA_operator_mul_assign(Vec4_DirectX_HDRColorA_operator_mul_assign* v, float f) {
+    v->x *= f;
+    v->y *= f;
+    v->z *= f;
+    v->w *= f;
     return v;
 }
 
@@ -2773,36 +2773,36 @@ struct IntTriple
     int unknown008;
 };
 
-IntTriple* DirectX_INTColor_Clamp(IntTriple* object, int lo, int hi)
+IntTriple* DirectX_INTColor_Clamp(IntTriple* object, int iMin, int iMax)
 {
-    object->unknown000 = std::min(hi, std::max(lo, object->unknown000));
-    object->unknown004 = std::min(hi, std::max(lo, object->unknown004));
-    object->unknown008 = std::min(hi, std::max(lo, object->unknown008));
+    object->unknown000 = std::min(iMax, std::max(iMin, object->unknown000));
+    object->unknown004 = std::min(iMax, std::max(iMin, object->unknown004));
+    object->unknown008 = std::min(iMax, std::max(iMin, object->unknown008));
     return object;
 }
 
 // @f4 0x141d65df0  bsgraphics/win32/directxtex/BC.h:470
-extern "C" uint8_t DirectX_CBits_16_GetBits(const uint8_t* self, uint64_t* pos, uint64_t count)
+extern "C" uint8_t DirectX_CBits_16_GetBits(const uint8_t* self, uint64_t* uStartBit, uint64_t uNumBits)
 {
-    if (count == 0) {
+    if (uNumBits == 0) {
         return 0;
     }
-    uint64_t bitPos = *pos;
+    uint64_t bitPos = *uStartBit;
     uint64_t uIndex = bitPos >> 3;
     uint64_t uBase = bitPos - (uIndex << 3);
     uint8_t result;
-    if (uBase + count > 8) {
+    if (uBase + uNumBits > 8) {
         uint8_t first = self[uIndex];
         uint64_t uFirstIndexBits = 8 - uBase;
-        uint8_t mask = static_cast<uint8_t>((1U << (count - uFirstIndexBits)) - 1U);
+        uint8_t mask = static_cast<uint8_t>((1U << (uNumBits - uFirstIndexBits)) - 1U);
         uint8_t second = static_cast<uint8_t>(mask & self[uIndex + 1]);
         result = static_cast<uint8_t>((second << uFirstIndexBits) | (first >> uBase));
     } else {
         uint8_t byte = self[uIndex];
-        uint8_t mask = static_cast<uint8_t>((1U << count) - 1U);
+        uint8_t mask = static_cast<uint8_t>((1U << uNumBits) - 1U);
         result = static_cast<uint8_t>(mask & (byte >> uBase));
     }
-    *pos = bitPos + count;
+    *uStartBit = bitPos + uNumBits;
     return result;
 }
 
@@ -2924,25 +2924,25 @@ LDRColorA D3DX_BC7::Quantize(const LDRColorA& c, const LDRColorA& RGBAPrec) {
 }   // namespace ns_DirectX_D3DX_BC7_Quantize
 
 // @f4 0x141d663e0  bsgraphics/win32/directxtex/BC.h:504
-void DirectX_CBits_16_SetBits(uint8_t* dst, uint64_t* bitOffset, uint64_t numBits, uint8_t val) {
-    if (numBits == 0) {
+void DirectX_CBits_16_SetBits(uint8_t* dst, uint64_t* uStartBit, uint64_t uNumBits, uint8_t uValue) {
+    if (uNumBits == 0) {
         return;
     }
-    uint64_t pos = *bitOffset;
+    uint64_t pos = *uStartBit;
     uint64_t uIndex = pos >> 3;
     uint64_t bitIdx = pos - (uIndex * 8);
-    if (bitIdx + numBits > 8) {
+    if (bitIdx + uNumBits > 8) {
         uint64_t uFirstIndexBits = 8 - bitIdx;
         uint8_t mask1 = (uint8_t)(((1 << uFirstIndexBits) - 1) << bitIdx);
-        dst[uIndex] = (uint8_t)((dst[uIndex] & ~mask1) | (val << bitIdx));
-        uint8_t remBits = (uint8_t)numBits - (uint8_t)uFirstIndexBits;
+        dst[uIndex] = (uint8_t)((dst[uIndex] & ~mask1) | (uValue << bitIdx));
+        uint8_t remBits = (uint8_t)uNumBits - (uint8_t)uFirstIndexBits;
         uint8_t mask2 = (uint8_t)((1 << remBits) - 1);
-        dst[uIndex + 1] = (uint8_t)((dst[uIndex + 1] & ~mask2) | (val >> (uint8_t)uFirstIndexBits));
+        dst[uIndex + 1] = (uint8_t)((dst[uIndex + 1] & ~mask2) | (uValue >> (uint8_t)uFirstIndexBits));
     } else {
-        uint8_t mask = (uint8_t)(((1 << numBits) - 1) << bitIdx);
-        dst[uIndex] = (uint8_t)((dst[uIndex] & ~mask) | (val << bitIdx));
+        uint8_t mask = (uint8_t)(((1 << uNumBits) - 1) << bitIdx);
+        dst[uIndex] = (uint8_t)((dst[uIndex] & ~mask) | (uValue << bitIdx));
     }
-    *bitOffset += numBits;
+    *uStartBit += uNumBits;
 }
 
 // @f4 0x141d664b0  bsgraphics/win32/directxtex/BC.h:389

@@ -140,9 +140,9 @@ unsigned char BSCoreMessage_QWarningDisabled(int aeType)
 extern uint8_t BSCoreMessage_bConvertMessageNewlines;
 
 // Sets the global value.
-void BSCoreMessage_SetConvertNewlineMessages(uint8_t value)
+void BSCoreMessage_SetConvertNewlineMessages(uint8_t abSet)
 {
-    BSCoreMessage_bConvertMessageNewlines = value;
+    BSCoreMessage_bConvertMessageNewlines = abSet;
 }
 
 // @f4 0x141b15f40  bscore/BSCoreMessage.cpp:633

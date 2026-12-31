@@ -11331,7 +11331,7 @@ void bhkPickData::SetIncrementPickTime(bool aValue) { IncrementPickTime = aValue
 // @f4 0x14042eeb0  shared/extradata/ExtraDataObjects.h:223
 
 // Stores the incoming value into the object's field.
-void ExtraDismemberedLimbs::SetLastHitLimb(int value) { eLastHitLimb = value; }
+void ExtraDismemberedLimbs::SetLastHitLimb(int aeLimb) { eLastHitLimb = aeLimb; }
 
 // @f4 0x14042eec0  bscore/bsstring.h:597
 namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_SetLength {
@@ -11481,8 +11481,8 @@ void NiAVObject::SetSelectiveUpdateRigid(bool bRigid) {
 
 // @f4 0x14042eff0  gamebryo/corelibs/nimain/NiAVObject.inl:49
 struct S { char pad[0x108]; uint64_t flags; };
-void NiAVObject_SetSelectiveUpdateTransforms(S* self, bool set) {
-    if (set) self->flags |= 4;
+void NiAVObject_SetSelectiveUpdateTransforms(S* self, bool bUpdate) {
+    if (bUpdate) self->flags |= 4;
     else self->flags &= ~4ull;
 }
 

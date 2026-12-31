@@ -1647,9 +1647,9 @@ Self* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainV
 // @f4 0x1407cd610  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:31
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
-void* BGSTerrainVisibilityDataDB_NameContext_ctor(char* apThis, const char* apName)
+void* BGSTerrainVisibilityDataDB_NameContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "vis\\");
+	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "vis\\");
 	return apThis;
 }
 
@@ -2895,7 +2895,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(void* first, c
 
 // @f4 0x1407ce9c0  bsresource/BSResourceEntryDB.h:1371
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB(char*, int, unsigned char);
-void BSResource_EntryDB_DoLoadIfSameOrBetter_BGSTerrainVisibilityDataDB(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB(self + 0x100, a, 1); }
+void BSResource_EntryDB_DoLoadIfSameOrBetter_BGSTerrainVisibilityDataDB(char* self, int aPriority) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB(self + 0x100, aPriority, 1); }
 
 // @f4 0x1407ce9d0  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_DoMergeLoadsFromTo_BGSTerrainVisibilityDataDB {
@@ -3280,15 +3280,15 @@ void* PopPointer(LockFreePointerRing* ring)
 void __stdcall BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData() {}
 
 // @f4 0x1407cf1b0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BGSTerrainVisibilityData(void* rcx)
+void* BSTObjectArena_PageEnd_BGSTerrainVisibilityData(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1407cf1c0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BGSTerrainVisibilityData(void* rcx)
+void* BSTObjectArena_PageEndT_BGSTerrainVisibilityData(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1407cf1d0  bsresource/bsresourceentryqueue.h:71

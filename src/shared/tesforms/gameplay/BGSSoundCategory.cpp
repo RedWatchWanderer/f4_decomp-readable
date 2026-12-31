@@ -577,12 +577,12 @@ public:
     uint64_t unk20;
     float unk28;
 
-    void SetCategoryFrequency(float value);
+    void SetCategoryFrequency(float afNewFreq);
 };
 
-void BGSSoundCategory::SetCategoryFrequency(float value)
+void BGSSoundCategory::SetCategoryFrequency(float afNewFreq)
 {
-    unk28 = value;
+    unk28 = afNewFreq;
 }
 
 // @f4 0x1404bd670  shared/tesforms/gameplay/BGSSoundCategory.cpp:306
@@ -689,16 +689,16 @@ unsigned short BGSSoundCategory::GetCategoryAttenuation(FadeType aeType) const
 // Reasoned: six 16-bit slots at 0x34; sets one when the index is in range.
 struct BGSSoundCategory_SetCategoryAttenuation_Object
 {
-    void BGSSoundCategory_SetCategoryAttenuation(int32_t index, uint16_t value);
+    void BGSSoundCategory_SetCategoryAttenuation(int32_t aeType, uint16_t ausAttenuation);
 
     uint8_t  unk00[0x34];
     uint16_t slots[6]; // 0x34
 };
 
-void BGSSoundCategory_SetCategoryAttenuation_Object::BGSSoundCategory_SetCategoryAttenuation(int32_t index, uint16_t value)
+void BGSSoundCategory_SetCategoryAttenuation_Object::BGSSoundCategory_SetCategoryAttenuation(int32_t aeType, uint16_t ausAttenuation)
 {
-    if (index < 6)
-        slots[(uint32_t)index] = value;
+    if (aeType < 6)
+        slots[(uint32_t)aeType] = ausAttenuation;
 }
 
 // @f4 0x1404bd770  shared/tesforms/gameplay/BGSSoundCategory.cpp:362
@@ -804,7 +804,7 @@ void BGSSoundCategory::SetCategoryPaused(bool abPaused, bool abExclusive)
 
 // @f4 0x1404bd830  shared/tesforms/gameplay/BGSSoundCategory.cpp:401
 struct C { unsigned char pad[0x40]; unsigned short flags; };
-void SetCategoryMute(C* self, bool set, bool high) { unsigned short bit = high ? 2 : 1; C* q=self; q->flags = (unsigned short)(set ? (q->flags | bit) : (q->flags & ~bit)); }
+void SetCategoryMute(C* self, bool abMute, bool abExclusive) { unsigned short bit = abExclusive ? 2 : 1; C* q=self; q->flags = (unsigned short)(abMute ? (q->flags | bit) : (q->flags & ~bit)); }
 
 // @f4 0x1404bd860  shared/tesforms/gameplay/BGSSoundCategory.cpp:275
 // src: RTTI for BGSSoundCategory, reasoned maximum along the category chain.
@@ -977,12 +977,12 @@ void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(RegistrationEntry* apSink,
 // @f4 0x1404bd930  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_BGSSoundCategoryUtils(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_BGSSoundCategoryUtils(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* value)
 {
-    void** ploc = static_cast<void**>(block->data) + index;
-    if (count != 0)
+    void** ploc = static_cast<void**>(block->data) + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             new (ploc) void*(*value);
@@ -1576,9 +1576,9 @@ OBJECT_TYPE GetBGSSoundCategoryFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectType
 
 // @f4 0x1404be160  bsaudio/BSISoundCategory.h:34
-bool BSISoundCategoryUtils_IsExclusiveFadeType(unsigned int value)
+bool BSISoundCategoryUtils_IsExclusiveFadeType(unsigned int aeType)
 {
-    return value <= 0x2u;
+    return aeType <= 0x2u;
 }
 
 // @f4 0x1404be170  bscore/BSTArray.inl:1478

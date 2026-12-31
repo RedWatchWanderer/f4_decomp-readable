@@ -877,7 +877,7 @@ struct Owner {
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionObject_SetFlags(Owner* p, bool value) { p->value = value; }
+void TESRegionObject_SetFlags(Owner* p, bool acFlags) { p->value = acFlags; }
 
 // @f4 0x140295a40  shared/regions/TESRegionObject.h:179
 namespace ns_TESRegionObject_SetParent {

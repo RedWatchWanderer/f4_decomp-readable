@@ -98,10 +98,10 @@ void RagdollFurnitureModifier::manifoldProcessCallback(const hknpSimulationThrea
 // @f4 0x14063aff0  shared/havok/RagdollFurnitureListener.cpp:28
 void BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(void* b, const bool* flag);
 
-void RagdollFurnitureModifier_SetRagdollInFurnitureForScene(void* unused, void* b, bool flag)
+void RagdollFurnitureModifier_SetRagdollInFurnitureForScene(void* unused, void* arObject, bool abInFurniture)
 {
-    bool copy = flag;
-    BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(b, &copy);
+    bool copy = abInFurniture;
+    BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(arObject, &copy);
 }
 
 // @f4 0x14063b030  shared/havok/RagdollFurnitureListener.cpp:30
@@ -135,15 +135,15 @@ struct hknpBody
 Result0* bhkNPCollisionObject_GetBodyId(unsigned __int64, void*);
 hknpBody* bhkNPCollisionObject_AccessBody(unsigned __int64);
 
-unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apThis, unsigned __int64 apColObj)
 {
 	Local10 kLocal10;
-	if (auiArg1)
+	if (apColObj)
 	{
-	Result0* bodyId = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal10);
+	Result0* bodyId = bhkNPCollisionObject_GetBodyId(apColObj, &kLocal10);
 	if (bodyId->u0 != 0x7fffffff)
 	{
-	hknpBody* accessBody = bhkNPCollisionObject_AccessBody(auiArg1);
+	hknpBody* accessBody = bhkNPCollisionObject_AccessBody(apColObj);
 	if (accessBody)
 	{
 	if (apThis->u0)

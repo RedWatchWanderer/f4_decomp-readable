@@ -880,7 +880,7 @@ extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(BGSAIWorldLocationRefRadi
 }   // namespace ns_BGSAIWorldLocationRefRadius_IsAirborne
 
 // @f4 0x14000bcc0  shared/ai/BGSAIWorldLocationRefRadius.cpp:363
-void BGSAIWorldLocationRefRadius_SetRadius(BGSAIWorldLocationRefRadius* self, float v) { self->fRadius = v; }
+void BGSAIWorldLocationRefRadius_SetRadius(BGSAIWorldLocationRefRadius* self, float afRadius) { self->fRadius = afRadius; }
 
 // @f4 0x14000bdf0  shared/ai/BGSAIWorldLocationRefRadius.cpp:382
 namespace ns_BGSAIWorldLocationRefRadius_LoadGame {

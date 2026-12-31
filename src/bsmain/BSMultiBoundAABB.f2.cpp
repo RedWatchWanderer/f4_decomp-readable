@@ -264,12 +264,12 @@ struct Box
     float centerW;
     Point3 halfExtent;
 
-    bool BSMultiBoundAABB_GetPointWithin(const Point3& point) const;
+    bool BSMultiBoundAABB_GetPointWithin(const Point3& kpoint) const;
 };
 
-bool Box::BSMultiBoundAABB_GetPointWithin(const Point3& point) const
+bool Box::BSMultiBoundAABB_GetPointWithin(const Point3& kpoint) const
 {
-    const Point3 relative = {point.x - center.x, point.y - center.y, point.z - center.z};
+    const Point3 relative = {kpoint.x - center.x, kpoint.y - center.y, kpoint.z - center.z};
     const float tolerance = 0.01f;
     if (fabsf(relative.x) - halfExtent.x > tolerance ||
         fabsf(relative.y) - halfExtent.y > tolerance ||

@@ -3823,11 +3823,11 @@ struct TargetObject {
     uint8_t unk00[0x68];
 };
 
-int32_t MovementControllerNPC_lambda_72653824_helper_func_cdecl(TargetObject* self) {
-    if (self != nullptr) {
-        void** vtable = (void**)self->vtable;
+int32_t MovementControllerNPC_lambda_72653824_helper_func_cdecl(TargetObject* apAgent) {
+    if (apAgent != nullptr) {
+        void** vtable = (void**)apAgent->vtable;
         void* func = *(void**)((uint8_t*)vtable + 0x68);
-        ((void (*)(void*))func)(self);
+        ((void (*)(void*))func)(apAgent);
     }
 
     return 1;
@@ -4983,11 +4983,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementControllerNPC_MOVEMENT_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 
@@ -7836,9 +7836,9 @@ void BSTScatterTableKernel_NoOpFunctor_MovementArbiter()
 
 // @f4 0x140f2f5e0  bscore/BSTObjectArena.h:66
 // src: reasoned - address of subobject at 0x1c00
-void* BSTObjectArena_PageEnd_IdleResultMovementData(void* self)
+void* BSTObjectArena_PageEnd_IdleResultMovementData(void* apPage)
 {
-    return (char*)self + 0x1c00;
+    return (char*)apPage + 0x1c00;
 }
 
 // @f4 0x140f2f5f0  bspathfinding/MovementControllerAI.h:234
@@ -9441,7 +9441,7 @@ struct WrittenBase {
 
 // Adds three numbers and a count to what its base writes.
 struct WrittenObject : WrittenBase {
-    void OptWarpToMessage_Write(ValueWriter* writer);
+    void OptWarpToMessage_Write(ValueWriter* arStream);
 
     float unk30;
     float unk34;
@@ -9450,13 +9450,13 @@ struct WrittenObject : WrittenBase {
 };
 
 // Writes the base's part, then the three numbers and the count.
-void WrittenObject::OptWarpToMessage_Write(ValueWriter* writer)
+void WrittenObject::OptWarpToMessage_Write(ValueWriter* arStream)
 {
-    BSPathingLocation_Write(writer);
-    writer->WriteFloat(unk30);
-    writer->WriteFloat(unk34);
-    writer->WriteFloat(unk38);
-    writer->WriteUInt32(unk3C);
+    BSPathingLocation_Write(arStream);
+    arStream->WriteFloat(unk30);
+    arStream->WriteFloat(unk34);
+    arStream->WriteFloat(unk38);
+    arStream->WriteUInt32(unk3C);
 }
 
 // @f4 0x142aae7d0  bsmain/bspointerhandlemanager.h:615

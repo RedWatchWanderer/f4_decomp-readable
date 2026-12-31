@@ -46,13 +46,13 @@ void* NiBinaryStream_GetPosition(UnkObject* self) {
 
 // @f4 0x141b3f1d0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:39
 // src: REASONED clears the selected fields in the output object.
-void ClearOutputFieldsAt0And8And10And18And20And28(const void*, uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
+void ClearOutputFieldsAt0And8And10And18And20And28(const void*, uint8_t* aInfo) {
+    *reinterpret_cast<uint64_t*>(aInfo + 0) = 0;
+    *reinterpret_cast<uint64_t*>(aInfo + 8) = 0;
+    *reinterpret_cast<uint64_t*>(aInfo + 16) = 0;
+    *reinterpret_cast<uint64_t*>(aInfo + 24) = 0;
+    *reinterpret_cast<uint64_t*>(aInfo + 32) = 0;
+    *reinterpret_cast<uint64_t*>(aInfo + 40) = 0;
 }
 
 // @f4 0x141b3f1f0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:49

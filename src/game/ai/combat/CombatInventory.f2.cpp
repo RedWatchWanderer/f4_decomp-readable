@@ -153,12 +153,12 @@ bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem* ap
 }   // namespace ns_CombatInventoryResourceManager_CheckResourceUnused
 
 // @f4 0x141046290  game/ai/combat/CombatInventory.cpp:1138
-extern "C" uint32_t CompareSortedItems(float* rcx, float* rdx)
+extern "C" uint32_t CompareSortedItems(float* arItem1, float* arItem2)
 {
-    float val_rdx = *rdx;
+    float val_rdx = *arItem2;
     uint32_t result = 0xFFFFFFFFU;
 
-    if (val_rdx < *rcx)
+    if (val_rdx < *arItem1)
     {
         result = 1;
     }

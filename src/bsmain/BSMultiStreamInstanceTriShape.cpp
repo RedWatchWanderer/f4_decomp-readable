@@ -29,12 +29,12 @@
 extern "C" void BSTriShape_CopyMembers(void* self, void* other);
 
 
-extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(BSMultiStreamInstanceTriShape* self, BSMultiStreamInstanceTriShape* other)
+extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(BSMultiStreamInstanceTriShape* self, BSMultiStreamInstanceTriShape* pkDest)
 {
-    BSTriShape_CopyMembers(self, other);
-    other->uiNumTrianglesPerInstance = self->uiNumTrianglesPerInstance;
-    other->uiMaxInstancesPerGroup = self->uiMaxInstancesPerGroup;
-    other->fMaxFar = self->fMaxFar;
+    BSTriShape_CopyMembers(self, pkDest);
+    pkDest->uiNumTrianglesPerInstance = self->uiNumTrianglesPerInstance;
+    pkDest->uiMaxInstancesPerGroup = self->uiMaxInstancesPerGroup;
+    pkDest->fMaxFar = self->fMaxFar;
 }
 
 // @f4 0x141cc2fd0  bsmain/BSMultiStreamInstanceTriShape.cpp:147

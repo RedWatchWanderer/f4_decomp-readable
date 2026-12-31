@@ -656,10 +656,10 @@ uint32_t BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer(Object* aD
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0x30-byte object, continuing from seed.
-uint32_t BSCRC32_CRC_BSEffectShaderMaterial(const void* object, uint32_t seed, void* unused)
+uint32_t BSCRC32_CRC_BSEffectShaderMaterial(const void* aData, uint32_t aInitialValue, void* unused)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, object, 0x30, seed);
+    BSCRC32_GenerateCRC(&result, aData, 0x30, aInitialValue);
     return result;
 }
 

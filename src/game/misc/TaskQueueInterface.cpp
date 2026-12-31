@@ -7926,18 +7926,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8264,30 +8264,30 @@ void* BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr(v
 
 // @f4 0x140d65520  game/misc/TaskQueueInterface.cpp:140
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t ShiftRightQwordAt0By4(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[0]) >> 0x4;
+uint64_t ShiftRightQwordAt0By4(const uint64_t* arKey) {
+    return static_cast<uint64_t>(arKey[0]) >> 0x4;
 }
 
 // @f4 0x140d65530  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x140d65550  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
@@ -8295,15 +8295,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPo
 // @f4 0x140d65570  bscore/BSTScatterTable.h:213
 class DecrementAndMask {
 public:
-    uint32_t BSTScatterTableKernel_HashToIndex_NiNode(uint32_t mask) const;
+    uint32_t BSTScatterTableKernel_HashToIndex_NiNode(uint32_t auiHashValue) const;
 
     uint32_t value;
     uint32_t count;
 };
 
-uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_NiNode(uint32_t mask) const
+uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_NiNode(uint32_t auiHashValue) const
 {
-    return (count - 1) & mask;
+    return (count - 1) & auiHashValue;
 }
 
 // @f4 0x140d65580  bscore/BSTScatterTable.h:701
@@ -8321,12 +8321,12 @@ struct ScatterTableHeader
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slots)
+void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
-    if (slots)
+    if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
-            slots->next = 0;
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
+            apTable->next = 0;
     }
 }
 

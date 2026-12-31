@@ -564,14 +564,14 @@ struct SearchNode
 bool NiBoundingVolume_FindTriIntersect(float value, SearchNode* node, void* arg3, void* arg4, void* arg5, void* arg6, void* arg7,
                    void* arg8, void* arg9, bool arg10, void* arg11, void* arg12);
 
-bool NiUnionBV_UnionTriFindIntersect(float value, SearchNode* node, void* kV0, void* kVert0, void* kVert1, void* kVert2, void* kV1,
+bool NiUnionBV_UnionTriFindIntersect(float fTime, SearchNode* kABV0, void* kV0, void* kVert0, void* kVert1, void* kVert2, void* kV1,
                    void* fIntrTime, void* kIntrPt, bool bCalcNormals, void* kNormal0, void* kNormal1)
 {
-    for (uint32_t i = 0; i < node->children.GetSize(); ++i)
+    for (uint32_t i = 0; i < kABV0->children.GetSize(); ++i)
     {
-        if (NiBoundingVolume_FindTriIntersect(value, node->children.GetAt(i), kV0, kVert0, kVert1, kVert2, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1))
+        if (NiBoundingVolume_FindTriIntersect(fTime, kABV0->children.GetAt(i), kV0, kVert0, kVert1, kVert2, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1))
         {
-            node->foundIndex = i;
+            kABV0->foundIndex = i;
             return true;
         }
     }

@@ -346,10 +346,10 @@ void hknpSolverIntegrator_subIntegrateLastStepBatch(void* a, void* b, void* c, v
                    void* i, void* j, void* k, int32_t l, int32_t m);
 
 // Forwards all its arguments.  src: reasoned name
-void hknpSolverIntegrator_subIntegrateLastStep(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h,
-                   void* i, void* j, void* k, int32_t l, int32_t m)
+void hknpSolverIntegrator_subIntegrateLastStep(void* solverStep, void* solverVels, void* sumVels, void* numSolverVel, void* motions, void* deactivationState, void* motionProperties, void* solverStepInfo,
+                   void* tl, void* spaceSplitterData, void* solverVelOkToDeactivateBits, int32_t solverVelOkToDeactivateBitOffset, int32_t bitCapacity)
 {
-    hknpSolverIntegrator_subIntegrateLastStepBatch(a, b, c, d, e, f, g, h, i, j, k, l, m);
+    hknpSolverIntegrator_subIntegrateLastStepBatch(solverStep, solverVels, sumVels, numSolverVel, motions, deactivationState, motionProperties, solverStepInfo, tl, spaceSplitterData, solverVelOkToDeactivateBits, solverVelOkToDeactivateBitOffset, bitCapacity);
 }
 
 // @f4 0x14199ca10  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:66
@@ -676,9 +676,9 @@ void calcLinearVelocityLimits_forEntireFrame<4>(const hknpSolverVelocity* __rest
 
 // @f4 0x1419a0160  Havok/common/base/math/vector/mx/hkmxvectorf.inl:1115
 // src: PC_PDB_2019 0x1419a0160
-void hkMxVectorf_4_scatter_128(hkMxVectorf<4>* self, hkVector4f* dst, const int* idx)
+void hkMxVectorf_4_scatter_128(hkMxVectorf<4>* self, hkVector4f* base, const int* indices)
 {
-	self->scatter<128>(dst, idx);
+	self->scatter<128>(base, indices);
 }
 
 // @f4 0x1419a1dc0  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:49

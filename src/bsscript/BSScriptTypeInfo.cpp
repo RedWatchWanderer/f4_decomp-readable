@@ -88,11 +88,11 @@ uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjType
 // @f4 0x1426fcbc0  bsscript/BSScriptTypeInfo.cpp:48
 // Sets a tag/handle: bit 0 of an existing non-zero handle is set when asked,
 // otherwise a small default code is stored. Returns the destination.
-uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, uint64_t* handle, bool setBit)
+uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, uint64_t* arStructTypeInfo, bool abIsArray)
 {
-    if (*handle) {
-        uint64_t value = *handle;
-        if (setBit) {
+    if (*arStructTypeInfo) {
+        uint64_t value = *arStructTypeInfo;
+        if (abIsArray) {
             value |= 1;
         }
         *out = value;
@@ -101,7 +101,7 @@ uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, u
             uint32_t code;
             uint64_t value;
         } newType;
-        newType.code = setBit ? 0x11 : 7;
+        newType.code = abIsArray ? 0x11 : 7;
         *out = newType.value;
     }
     return out;
@@ -323,11 +323,11 @@ void BSScript_IComplexType_dtor(void* self)
 
 // @f4 0x1426fcdd0  bscore/BSCoreUtils.h:112
 // src: REASONED exchanges the selected fields after reading both values.
-void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
-    const uint64_t first = a[0];
-    const uint64_t temp = b[0];
-    b[0] = first;
-    a[0] = temp;
+void ExchangeQwordFieldsAt0And0(uint64_t* at1, uint64_t* at2) {
+    const uint64_t first = at1[0];
+    const uint64_t temp = at2[0];
+    at2[0] = first;
+    at1[0] = temp;
 }
 
 // @f4 0x1426fcde0  VC/type_traits:1790

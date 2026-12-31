@@ -307,7 +307,7 @@ NiColorA AnimateValueT_NiColorA(const float* apKeyTimes, const NiColorA* apKeyVa
 
 // @f4 0x1403132a0  gamebryo/corelibs/nimain/win32/NiMath.inl:127
 // The smaller of two floats.
-float NiMin(float a, float b)
+float NiMin(float fA, float fB)
 {
-    return a < b ? a : b;
+    return fA < fB ? fA : fB;
 }

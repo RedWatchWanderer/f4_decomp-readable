@@ -249,10 +249,10 @@ struct Arg1
 	unsigned int u0;
 };
 
-void SpecificItemCollector_Init(Object* apThis, Arg1* apArg1)
+void SpecificItemCollector_Init(Object* apThis, Arg1* arFilter)
 {
 	apThis->u94 = 0;
-	unsigned int v0 = apArg1->u0;
+	unsigned int v0 = arFilter->u0;
 	apThis->u90 = v0;
 }
 

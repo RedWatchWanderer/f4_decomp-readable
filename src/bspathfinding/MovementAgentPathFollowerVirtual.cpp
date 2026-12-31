@@ -1045,11 +1045,11 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerVirtual(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = source->GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 
@@ -1347,9 +1347,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerVirtual, Moveme
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(void*, MovementAgent* product)
+void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -1372,9 +1372,9 @@ struct Record
     unsigned int unk14;
     unsigned int unk18;
 };
-bool BSPathingActorAttributes_QFlag(const Record* record, unsigned int mask)
+bool BSPathingActorAttributes_QFlag(const Record* record, unsigned int aeFlag)
 {
-    return (record->unk18 & mask) != 0;
+    return (record->unk18 & aeFlag) != 0;
 }
 
 // @f4 0x142b3d640  bscore/bscoremath.h:47

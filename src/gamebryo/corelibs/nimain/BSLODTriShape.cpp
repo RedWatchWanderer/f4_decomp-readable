@@ -515,12 +515,12 @@ struct ValueTable
     uint32_t m_auValues[1];  // 0x150
 };
 
-int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t flags)
+int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t aLodLevel)
 {
     int uistartPrimitive = 0;
-    if ((flags & 0x80) > 0)
+    if ((aLodLevel & 0x80) > 0)
     {
-        uint32_t uiactiveindex = flags & ~0x80u;
+        uint32_t uiactiveindex = aLodLevel & ~0x80u;
         for (uint32_t i = 0; i < uiactiveindex; ++i)
             uistartPrimitive += table->m_auValues[i];
     }

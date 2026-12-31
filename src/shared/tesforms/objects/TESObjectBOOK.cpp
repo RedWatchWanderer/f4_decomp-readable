@@ -2749,9 +2749,9 @@ void TESObjectBOOK_GetText(unsigned __int64 auiArg0, unsigned __int64 arOutStrin
 }   // namespace ns_TESObjectBOOK_GetText
 
 // @f4 0x140338160  shared/tesforms/objects/TESObjectBOOK.h:116
-bool OBJ_BOOK_IsFlagSet(uint8_t* flags, uint32_t bit)
+bool OBJ_BOOK_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
 {
-    return (*flags & (1 << bit)) != 0;
+    return (*flags & (1 << aeFlag)) != 0;
 }
 
 // @f4 0x140338180  shared/tesforms/objects/TESObjectBOOK.cpp:179
@@ -2765,9 +2765,9 @@ bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
 // @f4 0x1403381a0  shared/tesforms/objects/TESObjectBOOK.h:134
 // src: reasoned — recognizes the three even operation codes at the start of the
 // range.
-bool IsInitialEvenOperation(uint32_t operation) {
+bool IsInitialEvenOperation(uint32_t aeFlag) {
   bool bisTeachingFlag = false;
-  switch (operation) {
+  switch (aeFlag) {
   case 0:
   case 2:
   case 4:
@@ -3195,11 +3195,11 @@ extern "C" void TESObjectBOOK_SetTeachesSpell(TESObjectBOOK* self, bool abVal)
 
 void OBJ_BOOK_SetFlag(OBJ_BOOK* flags, int32_t mode, bool enable);
 
-void OBJ_BOOK::TurnOffTeachingFlagsExcept(int32_t keepMode)
+void OBJ_BOOK::TurnOffTeachingFlagsExcept(int32_t aeException)
 {
     for (int32_t eflag = 0; eflag < 5; ++eflag)
     {
-        if ((eflag == 0 || eflag == 2 || eflag == 4) && eflag != keepMode)
+        if ((eflag == 0 || eflag == 2 || eflag == 4) && eflag != aeException)
             OBJ_BOOK_SetFlag(this, eflag, false);
     }
 }

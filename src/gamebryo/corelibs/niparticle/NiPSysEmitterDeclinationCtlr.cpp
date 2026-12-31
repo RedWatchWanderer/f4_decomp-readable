@@ -291,12 +291,12 @@ bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysEmitterDeclinationCtlrVi
 
 // src: modding community (NiInterpController::InterpTargetIsCorrectType, slot 63, overridden by NiPSysEmitterDeclinationCtlr) and RTTI.
 // The target must pass the base check and have a modifier of this controller's name that is a NiPSysEmitter.
-bool InterpTargetIsCorrectType(NiPSysEmitterDeclinationCtlrView* controller, PSysCtlrSystem* target)
+bool InterpTargetIsCorrectType(NiPSysEmitterDeclinationCtlrView* controller, PSysCtlrSystem* pkTarget)
 {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, target)) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    PSysCtlrModifier* modifier = GetModifierByName(target, controller->modifierName);
+    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->modifierName);
     if (!modifier) {
         return false;
     }
@@ -427,9 +427,9 @@ struct Self {
 };
 
 // src: reasoned - float accessor at offset 0x3c
-void NiPSysEmitter_SetDeclination(Self* self, float value)
+void NiPSysEmitter_SetDeclination(Self* self, float fDeclination)
 {
-    self->value = value;
+    self->value = fDeclination;
 }
 
 // @f4 0x142af32b0  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:20

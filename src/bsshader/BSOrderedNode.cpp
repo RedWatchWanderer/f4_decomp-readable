@@ -89,11 +89,11 @@ struct Cls_arg {
     void* field3a0;
 };
 
-extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* arg)
+extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* kStream)
 {
-    NiNode_SaveBinary(self, arg);
-    NiBound_SaveBinary(self->field140, arg);
-    void* obj = arg->field3a0;
+    NiNode_SaveBinary(self, kStream);
+    NiBound_SaveBinary(self->field140, kStream);
+    void* obj = kStream->field3a0;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint64_t(__fastcall* Fn)(void*, void*, uint32_t);
     uint64_t result = reinterpret_cast<Fn>(vtable[6])(obj, self->field150, 1);

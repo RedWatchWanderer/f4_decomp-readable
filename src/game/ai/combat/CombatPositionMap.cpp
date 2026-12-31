@@ -125,10 +125,10 @@ void CombatPosition::SaveGame(Writer* apSaveGameBuffer)
 // @f4 0x1408bf950  game/ai/combat/CombatPositionMap.cpp:61
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t size, uint32_t align);
 
-extern "C" void CombatPosition_LoadGame(void* self, void* writer)
+extern "C" void CombatPosition_LoadGame(void* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(writer, self, 0xC, 4);
-    BGSLoadGameBuffer_LoadDataEndian(writer, reinterpret_cast<uint8_t*>(self) + 0xC, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 0xC, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 0xC, 4, 4);
 }
 
 // @f4 0x1408bf9a0  game/ai/combat/CombatPositionMap.cpp:68
@@ -409,10 +409,10 @@ void* Actor_GetActorHandle(void* key, LookupScratch* scratch);           // look
 void* CombatPositionMap_UnreservePosition_BSPointerHandle(void* owner, void* found, uint32_t flags);    // handles what was found
 
 // src: reasoned name. Looks the key up and hands the result to the owner with the flags.
-void* CombatPositionMap_UnreservePosition(void* owner, void* key, uint32_t flags)
+void* CombatPositionMap_UnreservePosition(void* owner, void* apActor, uint32_t aePosition)
 {
     LookupScratch scratch;
-    return CombatPositionMap_UnreservePosition_BSPointerHandle(owner, Actor_GetActorHandle(key, &scratch), flags);
+    return CombatPositionMap_UnreservePosition_BSPointerHandle(owner, Actor_GetActorHandle(apActor, &scratch), aePosition);
 }
 
 // @f4 0x1408c1790  game/ai/combat/CombatPositionMap.cpp:605
@@ -736,9 +736,9 @@ extern float real_3f000000;  // the scale
 float Actor_GetWidth(void* object);  // the measured value
 
 // src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
-float CombatPositionMap::CalculateLOFRadius(Actor* object) const
+float CombatPositionMap::CalculateLOFRadius(Actor* apActor) const
 {
-    return Actor_GetWidth(object) * real_3f000000;
+    return Actor_GetWidth(apActor) * real_3f000000;
 }
 
 
@@ -746,9 +746,9 @@ float CombatPositionMap::CalculateLOFRadius(Actor* object) const
 extern float fCombatPositionRadiusBuffer_uValue_str;
 extern "C" float Actor_GetRadius(void* target);
 
-float CombatPositionMap_CalculatePositionRadius(void*, void* target)
+float CombatPositionMap_CalculatePositionRadius(void*, void* apActor)
 {
-    float value = Actor_GetRadius(target);
+    float value = Actor_GetRadius(apActor);
     return fCombatPositionRadiusBuffer_uValue_str + value;
 }
 
@@ -757,11 +757,11 @@ float CombatPositionMap_CalculatePositionRadius(void*, void* target)
 class Actor;
 uint8_t Actor_IsInCombatWithActor(void*, void*);
 
-bool CombatPositionMap::CheckReservedActorValid(Actor* object, Actor* object2) const
+bool CombatPositionMap::CheckReservedActorValid(Actor* apActor, Actor* apReservedActor) const
 {
-    if (object2 != 0) {
-        if (object2 != object) {
-            if (Actor_IsInCombatWithActor(object, object2) == 0) {
+    if (apReservedActor != 0) {
+        if (apReservedActor != apActor) {
+            if (Actor_IsInCombatWithActor(apActor, apReservedActor) == 0) {
                 return true;
             }
         }
@@ -1301,20 +1301,20 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_CombatPositionMap_Key: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_CombatPositionMap_Key(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_CombatPositionMap_Key(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
 // @f4 0x1408c2760  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
     return value;
 }
 
@@ -1864,9 +1864,9 @@ struct TargetObject {
     uint64_t unk_field_3;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatMovementEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
+TargetObject* CombatDelegate_void_cdecl_CombatMovementEvent_ctor(TargetObject* self, void* apObject, void* apFunction) {
     CombatPtr_ctor(self);
-    (self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = apFunction;
     return self;
 }
 
@@ -2236,9 +2236,9 @@ void ObjectDeleter::BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Des
 }   // namespace ns_BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy
 
 // @f4 0x1408c3a60  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_CombatPositionMap(void* self)
+void BSTScatterTableKernel_DestructEntry_CombatPositionMap(void* apEntry)
 {
-    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x18) = 0;
+    *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(apEntry) + 0x18) = 0;
 }
 
 // @f4 0x1408c3a70  bscore/bsthashmap.h:369

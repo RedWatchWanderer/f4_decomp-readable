@@ -1257,13 +1257,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x141341740  bscore/BSTScatterTable.h:1666
@@ -1388,19 +1388,19 @@ struct ScanEntry {
 
 // Returns the first entry in [begin, end) with a nonzero handle, or end.
 // src: reasoned from the table walk and the handle-field test.
-ScanEntry* FindFirstMarkedEntry(ScanEntry* begin, ScanEntry* end) {
+ScanEntry* FindFirstMarkedEntry(ScanEntry* apStart, ScanEntry* apEnd) {
     uint64_t h;
     do {
-        if (begin >= end) {
+        if (apStart >= apEnd) {
             break;
         }
-        h = begin->handle;
+        h = apStart->handle;
         if (h != 0) {
             break;
         }
-        ++begin;
+        ++apStart;
     } while (h == 0);
-    return begin;
+    return apStart;
 }
 
 // @f4 0x141341960  bscore/BSTScatterTable.h:217
@@ -1445,9 +1445,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_Game
 
 // @f4 0x1413419a0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_GameScript(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_GameScript(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1413419b0  bscore/BSTScatterTable.h:701
@@ -1459,12 +1459,12 @@ struct Entry20
 	void* pD;
 };
 
-void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apEntries)
+void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apTable)
 {
-	if (!apEntries)
+	if (!apTable)
 		return;
-	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apEntries)
-		apEntries->pD = 0;
+	for (int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
+		apTable->pD = 0;
 }
 
 // @f4 0x1413419d0  bscore/BSTArray.inl:1478
@@ -1798,10 +1798,10 @@ bool BSTHashMapBase_Remove_LatentPathingCallback(UnkOwner* a_this, const uint32_
 // @f4 0x141341dc0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x141341de0  bscore/BSTArray.inl:1146

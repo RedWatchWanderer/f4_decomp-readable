@@ -161,11 +161,11 @@ struct Cls {
     uint8_t unk10;
 };
 
-extern "C" bool TESRegionDataMap_LoadRegionDataMap(Cls* self, void* ptr)
+extern "C" bool TESRegionDataMap_LoadRegionDataMap(Cls* self, void* apFile)
 {
-    if (ptr != nullptr) {
-        if (TESFile_GetTESChunk(ptr) == 0x504D4452U) {
-            BGSLocalizedString_LoadChunk(&self->unk10, ptr);
+    if (apFile != nullptr) {
+        if (TESFile_GetTESChunk(apFile) == 0x504D4452U) {
+            BGSLocalizedString_LoadChunk(&self->unk10, apFile);
             return true;
         }
     }
@@ -232,11 +232,11 @@ struct TESRegionDataGrass_Blend_Object {
     TESRegionDataGrass_Blend_Vtable* vtable;
 };
 
-extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataMap_Blend(TESRegionDataGrass_Blend_Object* self, void* param)
+extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataMap_Blend(TESRegionDataGrass_Blend_Object* self, void* apRegionData)
 {
     TESRegionDataGrass_Blend_Object* pdata = self->vtable->func20(self);
     TESRegionDataGrass_Blend_Vtable* vt = pdata->vtable;
-    vt->func30(pdata, param, 2);
+    vt->func30(pdata, apRegionData, 2);
     return pdata;
 }
 

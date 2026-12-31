@@ -330,24 +330,24 @@ void BSGFxShaderFXTarget_EnableColorMultipliers(void* target, Color4f* color, fl
 struct BSGFxShaderFXTarget {
     uint8_t unk00[0xa8];
     int eHUDColorType;
-    void CreateAndSetFiltersToColor(uint8_t r, uint8_t g, uint8_t b, float alpha);
+    void CreateAndSetFiltersToColor(uint8_t aColorRed, uint8_t aColorGreen, uint8_t aColorBlue, float aBrightness);
 };
 
-void BSGFxShaderFXTarget::CreateAndSetFiltersToColor(uint8_t r, uint8_t g, uint8_t b, float alpha)
+void BSGFxShaderFXTarget::CreateAndSetFiltersToColor(uint8_t aColorRed, uint8_t aColorGreen, uint8_t aColorBlue, float aBrightness)
 {
     float scale = real_3b808081;
     Color4f color;
-    color.r = (float)r * scale;
+    color.r = (float)aColorRed * scale;
     eHUDColorType = 7;
-    color.g = (float)g * scale;
-    color.b = (float)b * scale;
-    BSGFxShaderFXTarget_EnableColorMultipliers(this, &color, alpha);
+    color.g = (float)aColorGreen * scale;
+    color.b = (float)aColorBlue * scale;
+    BSGFxShaderFXTarget_EnableColorMultipliers(this, &color, aBrightness);
 }
 
 // @f4 0x1420f1e70  bsmenu/components/BSGFxShaderFXTarget.cpp:423
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt8CMask8(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt8CMask8(uint32_t* fields, bool aUseAlpha) {
+    if (aUseAlpha) {
         fields[35] |= 0x8;
     } else {
         fields[35] &= ~0x8;
@@ -704,9 +704,9 @@ struct NiRectF
 };
 
 // Offsets the rectangle (x by dx, y by dy) and scales the result (x by sx, y by sy).
-NiRectF ShaderFXUtils_TransformQuad(const NiRectF& rect, float dx, float dy, float sx, float sy)
+NiRectF ShaderFXUtils_TransformQuad(const NiRectF& arQuad, float afLeft, float afTop, float afScaleX, float afScaleY)
 {
-    return NiRectF((dx + rect.left) * sx, (dx + rect.right) * sx, (dy + rect.top) * sy, (dy + rect.bottom) * sy);
+    return NiRectF((afLeft + arQuad.left) * afScaleX, (afLeft + arQuad.right) * afScaleX, (afTop + arQuad.top) * afScaleY, (afTop + arQuad.bottom) * afScaleY);
 }
 
 // @f4 0x1420f2de0  bscore/BSTObjectArena.h:207

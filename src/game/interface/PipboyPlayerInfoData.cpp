@@ -2618,9 +2618,9 @@ bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& arArray, BSTEventSink
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).
-uint32_t BSBinarySerializer_Serialize_char(void** holder, void* argument)
+uint32_t BSBinarySerializer_Serialize_char(void** holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, argument, 1);
+    BSByteBuffer_Write(*holder, aValue, 1);
     return 1;
 }
 

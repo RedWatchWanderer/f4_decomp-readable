@@ -6646,9 +6646,9 @@ struct NamedBoundsEntry {
 };
 
 // Constructs an entry in place.
-void BSTScatterTableKernel_ConstructEntry_SavedPoseMatchingGenData(void* memory, void* owner, const BSFixedString& name, const NamedBounds& bounds) {
-    if (memory) {
-        new (memory) NamedBoundsEntry(owner, name, bounds);
+void BSTScatterTableKernel_ConstructEntry_SavedPoseMatchingGenData(void* apEntry, void* apNext, const BSFixedString& aKey, const NamedBounds& aValue) {
+    if (apEntry) {
+        new (apEntry) NamedBoundsEntry(apNext, aKey, aValue);
     }
 }
 

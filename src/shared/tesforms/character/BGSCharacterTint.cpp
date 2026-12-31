@@ -74,10 +74,10 @@ bool BGSCharacterTint_lambda_4b841932_operator_call(void* context, ManagedObject
 }   // namespace ns_BGSCharacterTint_lambda_4b841932_operator_call
 
 // @f4 0x1402a4560  shared/tesforms/character/BGSCharacterTint.cpp:70
-int BGSCharacterTint_GetEntryType(int x)
+int BGSCharacterTint_GetEntryType(int aeSlot)
 {
-    if (x < 7) return 0;
-    return 1 + (x >= 0x15);
+    if (aeSlot < 7) return 0;
+    return 1 + (aeSlot >= 0x15);
 }
 
 // @f4 0x1402a4580  shared/tesforms/character/BGSCharacterTint.cpp:84
@@ -91,9 +91,9 @@ bool BGSCharacterTint_CheckTypes(unsigned int left, unsigned int right)
 extern const char* const BGSCharacterTint_ppSlotNamesA[26];
 
 // src: the tint category table includes Forehead mask, Lip color and Eyeliner.
-const char* GetFaceTintCategoryName(int category)
+const char* GetFaceTintCategoryName(int aSlot)
 {
-    return category < 26 ? BGSCharacterTint_ppSlotNamesA[category] : 0;
+    return aSlot < 26 ? BGSCharacterTint_ppSlotNamesA[aSlot] : 0;
 }
 
 // @f4 0x1402a45b0  shared/tesforms/character/BGSCharacterTint.cpp:305
@@ -3443,10 +3443,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSCharacterTint_Entry: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSCharacterTint_Entry(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSCharacterTint_Entry(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -5744,11 +5744,11 @@ extern "C" void BGSCharacterTint_Template_TextureSet_dtor(TextureSet* self)
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_dtor
 
 // @f4 0x1402aa0e0  bscore/bstarrayalg.h:114
-int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* owner, Interface* object)
+int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* owner, Interface* apThing)
 {
-    if (object != NULL)
+    if (apThing != NULL)
     {
-        object->unknown000(1);
+        apThing->unknown000(1);
     }
     return 1;
 }
@@ -6415,12 +6415,12 @@ void BSTArray_ConstructDefaultItems_BGSCharacterTint(uint8_t *self, uint32_t aiS
 
 // @f4 0x1402aaa80  bscore/BSTScatterTable.h:209
 struct S { void* f0; uint32_t f8; char pc[4]; void* f10; };
-void BSTScatterTableKernel_ConstructEntry_BGSCharacterTint_Entry(S* self, void* b, void* c, uint32_t* d)
+void BSTScatterTableKernel_ConstructEntry_BGSCharacterTint_Entry(S* apEntry, void* apNext, void* aKey, uint32_t* aValue)
 {
-    if (!self) return;
-    self->f0 = *(void**)c;
-    self->f8 = *d;
-    self->f10 = b;
+    if (!apEntry) return;
+    apEntry->f0 = *(void**)aKey;
+    apEntry->f8 = *aValue;
+    apEntry->f10 = apNext;
 }
 
 // @f4 0x1402aaaa0  bscore/bstscraphashmap.h:43
@@ -6434,9 +6434,9 @@ void BSTScatterTableScrapAllocator_Deallocate_BGSCharacterTint(void* apArg1)
 }   // namespace ns_BSTScatterTableScrapAllocator_Deallocate_BGSCharacterTint
 
 // @f4 0x1402aaab0  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BGSCharacterTint(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BGSCharacterTint(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x1402aaac0  bscore/BSTArray.inl:1452

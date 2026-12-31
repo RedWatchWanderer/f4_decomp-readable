@@ -913,9 +913,9 @@ void PipboyArray::RecordRemovedElement(unsigned auiRemovedElementId)
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 2, then answers 2).
-uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* argument)
+uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, argument, 2);
+    BSByteBuffer_Write(*holder, aValue, 2);
     return 2;
 }
 
@@ -923,9 +923,9 @@ uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* argume
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
-uint32_t BSBinarySerializer_Serialize_unsigned_int(void** holder, void* argument)
+uint32_t BSBinarySerializer_Serialize_unsigned_int(void** holder, void* aValue)
 {
-    BSByteBuffer_Write(*holder, argument, 4);
+    BSByteBuffer_Write(*holder, aValue, 4);
     return 4;
 }
 

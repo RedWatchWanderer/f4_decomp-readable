@@ -485,10 +485,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSSoundCategory_BGSSoundCategorySnapshot: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSSoundCategory_BGSSoundCategorySnapshot(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSSoundCategory_BGSSoundCategorySnapshot(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1388,12 +1388,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSSoundCategory_float(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSSoundCategory_float(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1402da630  bscore/BSTScatterTable.h:301
@@ -1592,14 +1592,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_BGSSoundCategory_float(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_BGSSoundCategory_float(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 
 // @f4 0x1402da800  bscore/BSTScatterTable.h:1634

@@ -1896,9 +1896,9 @@ uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 bool TESContainer_ContainerCanHoldForm(void* object);  // the test
 
 // src: reasoned name. True when the first object passes 0x14014f2a0 and the second does not.
-bool IsPreferrablePickTarget(void* first, void* second)
+bool IsPreferrablePickTarget(void* apRef1, void* apRef2)
 {
-    if (TESContainer_ContainerCanHoldForm(first) && !TESContainer_ContainerCanHoldForm(second)) {
+    if (TESContainer_ContainerCanHoldForm(apRef1) && !TESContainer_ContainerCanHoldForm(apRef2)) {
         return true;
     }
     return false;
@@ -2997,14 +2997,14 @@ SnapshotData& SnapshotData::ViewCasterUpdateData_operator_assign(const SnapshotD
 // @f4 0x1409e3ab0  bscore/BSTArray.inl:1595
 class NiObject {
 public:
-    bool BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne(const NiObject* other);
+    bool BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne(const NiObject* aCIt);
 
     void* vtable;
 };
 
-bool NiObject::BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne(const NiObject* other)
+bool NiObject::BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne(const NiObject* aCIt)
 {
-    return vtable != other->vtable;
+    return vtable != aCIt->vtable;
 }
 
 // @f4 0x1409e3ac0  bscore/BSTArray.inl:471
@@ -3065,15 +3065,15 @@ uintptr_t BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc(Objec
 }   // namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc
 
 // @f4 0x1409e3b00  bscore/bstarrayalg.h:184
-bool ArrayEqualFunctor_operator_call_BSTValueRequestEvent(void* apThis, void** appLeft, void** appRight)
+bool ArrayEqualFunctor_operator_call_BSTValueRequestEvent(void* apThis, void** arOne, void** arTwo)
 {
-	return *appLeft == *appRight;
+	return *arOne == *arTwo;
 }
 
 // @f4 0x1409e3b10  bscore/bstarrayalg.h:184
-bool ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent(void* apThis, void** appLeft, void** appRight)
+bool ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent(void* apThis, void** arOne, void** arTwo)
 {
-	return *appLeft == *appRight;
+	return *arOne == *arTwo;
 }
 
 // @f4 0x1409e3b20

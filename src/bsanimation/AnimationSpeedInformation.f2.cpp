@@ -33,12 +33,12 @@ bool AreDirectionsCloseEnough(const float afDirection1C, const float afDirection
 // @f4 0x1416ec020  bsanimation/AnimationSpeedInformation.cpp:164
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 
-bool AreDirectionsAligned(float angle, float reference)
+bool AreDirectionsAligned(float afDirection1C, float afDirection2C)
 {
     const float pi = 3.14159274f;
     const float lowerLimit = -pi;
     const float fullTurn = 6.28318548f;
-    float difference = angle - reference;
+    float difference = afDirection1C - afDirection2C;
     if (difference > pi)
     {
         difference = fmodf(difference - lowerLimit, fullTurn) - pi;

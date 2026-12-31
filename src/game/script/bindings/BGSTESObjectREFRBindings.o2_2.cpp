@@ -5265,8 +5265,8 @@ uint64_t BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable(u
 uint64_t GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(uint64_t);
 
 uint64_t *
-BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *argument1,uint64_t *argument2,uint32_t argument3,uint64_t argument4,
-             uint64_t argument5)
+BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *argument1,uint64_t *aFrame,uint32_t auiIndex,uint64_t auiPageHint,
+             uint64_t arVM)
 
 {
   uint64_t stackFrameVariable;
@@ -5274,9 +5274,9 @@ BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *ar
   uint8_t value3 [24];
   uint8_t value4 [24];
 
-  if (argument3 < *(uint32_t *)(argument2 + 7)) {
-    stackFrameVariable = BSScript_Stack_GetStackFrameVariable((uint64_t)(*argument2));
-    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),(uint64_t)(stackFrameVariable),(uint64_t)(argument5));
+  if (auiIndex < *(uint32_t *)(aFrame + 7)) {
+    stackFrameVariable = BSScript_Stack_GetStackFrameVariable((uint64_t)(*aFrame));
+    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),(uint64_t)(stackFrameVariable),(uint64_t)(arVM));
   }
   else {
     value2 = (uint64_t *)GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj((uint64_t)(value4));

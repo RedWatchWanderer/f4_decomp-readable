@@ -279,11 +279,11 @@ struct SourceStruct
     uint32_t unk08;
 };
 
-extern "C" void BSMultiBoundSphere_SetCenter(TargetStruct* dest, SourceStruct* src)
+extern "C" void BSMultiBoundSphere_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 {
-    dest->unk18 = src->unk00;
-    dest->unk1c = src->unk04;
-    dest->unk20 = src->unk08;
+    dest->unk18 = arCenter->unk00;
+    dest->unk1c = arCenter->unk04;
+    dest->unk20 = arCenter->unk08;
 }
 
 // @f4 0x141cc78e0  bsmain/BSMultiBoundSphere.cpp:348

@@ -87,10 +87,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call(void* self, Closable21e* target)
+int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -108,10 +108,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_helper_func_cdecl(Closable221* self)
+int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1221,13 +1221,13 @@ struct ObjectBindPolicy {
 };
 
 // Reads a count, then that many handles, loading the object behind each one.
-void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* arkHandleReaderWriter, uint16_t ausHandleVersion, BSStorage* reader)
+void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* arkHandleReaderWriter, uint16_t ausHandleVersion, BSStorage* arkStorage)
 {
-    uint16_t count = reader->ReadCount();
+    uint16_t count = arkStorage->ReadCount();
     uint64_t halias = machine->GetHandlePolicy()->EmptyHandle();
     for (uint16_t uscurAlias = 0; uscurAlias < count; ++uscurAlias) {
-        BSScript_ObjectBindPolicy_ReadObjectHandle(reader, arkHandleReaderWriter, ausHandleVersion, &halias);
-        BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(halias, arkHandleReaderWriter, reader);
+        BSScript_ObjectBindPolicy_ReadObjectHandle(arkStorage, arkHandleReaderWriter, ausHandleVersion, &halias);
+        BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(halias, arkHandleReaderWriter, arkStorage);
     }
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadAliases
@@ -1280,16 +1280,16 @@ struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Obje
     GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Target* unknown008;
 };
 
-int GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call(GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Object* object, GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source* source)
+int GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call(GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Object* object, GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source* arQueuedObj)
 {
-    if (source->unknown000 != 0)
+    if (arQueuedObj->unknown000 != 0)
     {
-        uint64_t* second = &source->unknown008;
-        if (source->unknown008 != 0 || second[1] != 0)
+        uint64_t* second = &arQueuedObj->unknown008;
+        if (arQueuedObj->unknown008 != 0 || second[1] != 0)
         {
             GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Target* target = object->unknown008;
             uint64_t firstArg = object->unknown000;
-            target->unknown060(firstArg, source, second, false);
+            target->unknown060(firstArg, arQueuedObj, second, false);
         }
     }
     return 1;
@@ -8656,9 +8656,9 @@ void BSTHashMapBase_RemoveAt_ObjectBindPolicy(Container* container, Source* aKey
 namespace ns_BSTScatterTableKernel_RemoveAt_GameScript {
 void BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_GameScript(void* object, void* apTable, void* auiHashValue, void* aKey, void* value)
+void BSTScatterTableKernel_RemoveAt_GameScript(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* functor = value;
+    void* functor = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(object, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_GameScript

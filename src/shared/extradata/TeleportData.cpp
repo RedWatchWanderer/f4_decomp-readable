@@ -1183,13 +1183,13 @@ void DoorTeleportData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 extern void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, unsigned int size, unsigned int alignment);
 extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, void* reference);
 // src: reasoned name; streams two three-component vectors, a flag, and a reference.
-void SerializeVectorPairRecord(void* record, void* stream)
+void SerializeVectorPairRecord(void* record, void* apLoadGameBuffer)
 {
     char* state = static_cast<char*>(record);
-    BGSLoadGameBuffer_LoadDataEndian(stream, state + 0xc, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, state + 0x18, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, state + 0x24, 1, 1);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, state + 8);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, state + 0xc, 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, state + 0x18, 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, state + 0x24, 1, 1);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, state + 8);
 }
 
 // @f4 0x1400e08c0  bsmain/BSQueuedResourceCollection.h:216

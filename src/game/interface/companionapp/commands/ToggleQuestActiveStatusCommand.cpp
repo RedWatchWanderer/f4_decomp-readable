@@ -21,13 +21,13 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call(SlotSixObject* object) const;
+    uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call(SlotSixObject* apAlias) const;
 };
 
-uint32_t SlotSixVisitor::ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call(SlotSixObject* apAlias) const
 {
-    if (object) {
-        object->Slot06();
+    if (apAlias) {
+        apAlias->Slot06();
     }
     return 1;
 }
@@ -36,10 +36,10 @@ uint32_t SlotSixVisitor::ToggleQuestActiveStatusCommand_lambda_81e2778a_operator
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl(BGSBaseAlias* object)
+uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (object) {
-        object->UpdateFromExternalAlias();
+    if (apAlias) {
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -72,19 +72,19 @@ ToggleQuestActiveStatusCommand* ToggleQuestActiveStatusCommand_ctor(ToggleQuestA
 unsigned __int64 Json_Value_operator_index_uint_jsoncpp(unsigned __int64, unsigned int);
 unsigned int Json_Value_asUInt(unsigned __int64);
 
-void ToggleQuestActiveStatusCommand_Init(ToggleQuestActiveStatusCommand* apThis, unsigned __int64 auiArg1)
+void ToggleQuestActiveStatusCommand_Init(ToggleQuestActiveStatusCommand* apThis, unsigned __int64 arParams)
 {
-	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(auiArg1, 0);
+	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
 	unsigned __int64 v0 = jsoncpp;
 	unsigned int asUInt = Json_Value_asUInt(v0);
 	apThis->uiQuestId = (unsigned int)asUInt;
 	unsigned __int64 v1 = asUInt;
-	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 1);
+	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(arParams, 1);
 	unsigned __int64 v2 = jsoncpp2;
 	unsigned int asUInt2 = Json_Value_asUInt(v2);
 	apThis->uiInstanceId = (unsigned int)asUInt2;
 	unsigned __int64 v3 = asUInt2;
-	unsigned __int64 jsoncpp3 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 2);
+	unsigned __int64 jsoncpp3 = Json_Value_operator_index_uint_jsoncpp(arParams, 2);
 	unsigned __int64 v4 = jsoncpp3;
 	unsigned int asUInt3 = Json_Value_asUInt(v4);
 	unsigned __int64 v5 = asUInt3;

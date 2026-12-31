@@ -196,13 +196,13 @@ void BSCRC32::GenerateCRC(unsigned int& aiCRC, const void* apData, unsigned int 
 
 extern "C" extern const uint32_t uiCRCTable[];
 
-void BSCRC32_GenerateCRC_2(uint32_t& out, uint32_t val, uint32_t seed) {
-    uint32_t uiCRC = seed;
+void BSCRC32_GenerateCRC_2(uint32_t& aiCRC, uint32_t auiData, uint32_t aInitialValue) {
+    uint32_t uiCRC = aInitialValue;
     for (int i = 0; i < 4; ++i) {
-        uiCRC = uiCRCTable[(uiCRC ^ val) & 0xff] ^ (uiCRC >> 8);
-        val >>= 8;
+        uiCRC = uiCRCTable[(uiCRC ^ auiData) & 0xff] ^ (uiCRC >> 8);
+        auiData >>= 8;
     }
-    out = uiCRC;
+    aiCRC = uiCRC;
 }
 
 // @f4 0x141b10830  bscore/BSCRC32.cpp:229

@@ -213,16 +213,16 @@ void DebugText::Reset()
 // Reasoned: adds count times the unit (0x40) to total i (0x44).
 struct DebugText_SkipLine_Object
 {
-    void DebugText_SkipLine(int32_t index, int32_t count);
+    void DebugText_SkipLine(int32_t aeLocation, int32_t aiSkip);
 
     uint8_t unk00[0x40];
     int32_t unit;      // 0x40
     int32_t totals[1]; // 0x44
 };
 
-void DebugText_SkipLine_Object::DebugText_SkipLine(int32_t index, int32_t count)
+void DebugText_SkipLine_Object::DebugText_SkipLine(int32_t aeLocation, int32_t aiSkip)
 {
-    totals[index] += unit * count;
+    totals[aeLocation] += unit * aiSkip;
 }
 
 // @f4 0x14211ac90  bsmenu/DebugText.cpp:386
@@ -237,11 +237,11 @@ struct Log
 };
 
 // printf-style front end for slot 5.
-void DebugText_PrintX(Log* log, void* channel, const char* format, ...)
+void DebugText_PrintX(Log* log, void* aiX, const char* apFormatString, ...)
 {
     va_list args;
-    va_start(args, format);
-    log->Print(channel, 0, 1, format, args, NULL);
+    va_start(args, apFormatString);
+    log->Print(aiX, 0, 1, apFormatString, args, NULL);
 }
 
 // @f4 0x14211acd0  bsmenu/DebugText.cpp:406
@@ -255,9 +255,9 @@ struct DebugText_PrintX_DEBUGTEXT_LOCATION_object
     virtual void unknown028(uint64_t first, uint64_t second, uint64_t third, uint64_t fourth, uint64_t* source, uint64_t reserved);
 };
 
-void DebugText_PrintX_DEBUGTEXT_LOCATION(DebugText_PrintX_DEBUGTEXT_LOCATION_object* object, uint64_t first, uint64_t second, uint64_t third, uint64_t fourth, uint64_t source)
+void DebugText_PrintX_DEBUGTEXT_LOCATION(DebugText_PrintX_DEBUGTEXT_LOCATION_object* object, uint64_t aiX, uint64_t aeLocation, uint64_t aeJustify, uint64_t apFormatString, uint64_t source)
 {
-    object->unknown028(first, second, third, fourth, &source, 0);
+    object->unknown028(aiX, aeLocation, aeJustify, apFormatString, &source, 0);
 }
 
 // @f4 0x14211ad10  bsmenu/DebugText.cpp:426
@@ -376,9 +376,9 @@ struct Callback
     virtual void unknown028(uint64_t firstValue, uint32_t thirdValue, uint32_t fourthValue, uint64_t fifthValue, uint64_t* context, uint64_t secondValue);
 };
 
-void DebugText_PrintXC_DEBUGTEXT_LOCATION(Callback* object, uint64_t firstValue, uint64_t secondValue, uint32_t thirdValue, uint32_t fourthValue, uint64_t fifthValue, uint64_t contextValue)
+void DebugText_PrintXC_DEBUGTEXT_LOCATION(Callback* object, uint64_t aiX, uint64_t aColor, uint32_t aeLocation, uint32_t aeJustify, uint64_t apFormatString, uint64_t contextValue)
 {
-    object->unknown028(firstValue, thirdValue, fourthValue, fifthValue, &contextValue, secondValue);
+    object->unknown028(aiX, aeLocation, aeJustify, apFormatString, &contextValue, aColor);
 }
 
 // @f4 0x14211af20  bsmenu/DebugText.cpp:495
@@ -534,23 +534,23 @@ public:
 };
 
 // src: PC_PDB_2019 0x14211bb10
-void DebugText::SetColor(DebugTextData& text, const NiColorA* apColor)
+void DebugText::SetColor(DebugTextData& arText, const NiColorA* apColor)
 {
     if (apColor) {
-        text.color = *apColor;
+        arText.color = *apColor;
     } else {
         const float normalize = 1.0f / 255.0f;
-        text.color = NiColorA(static_cast<int>(xDebugTextColor_uValue_str.channels.red) * normalize,
+        arText.color = NiColorA(static_cast<int>(xDebugTextColor_uValue_str.channels.red) * normalize,
                              static_cast<unsigned short>(xDebugTextColor_uValue_str.halves[1] & 0xFF) * normalize,
                              static_cast<int>(xDebugTextColor_uValue_str.channels.blue) * normalize,
                              static_cast<float>(xDebugTextColor_uValue_str.value & 0xFF) * normalize);
     }
     const float scale = 255.0f;
-    const Scaleform::Render::Color color(static_cast<unsigned int>(text.color.r * scale),
-                                          static_cast<unsigned int>(text.color.g * scale),
-                                          static_cast<unsigned int>(text.color.b * scale),
-                                          static_cast<unsigned int>(text.color.a * scale));
-    text.drawText->SetColor(color, 0, size_t(-1));
+    const Scaleform::Render::Color color(static_cast<unsigned int>(arText.color.r * scale),
+                                          static_cast<unsigned int>(arText.color.g * scale),
+                                          static_cast<unsigned int>(arText.color.b * scale),
+                                          static_cast<unsigned int>(arText.color.a * scale));
+    arText.drawText->SetColor(color, 0, size_t(-1));
 }
 }   // namespace ns_DebugText_SetColor
 
@@ -563,19 +563,19 @@ struct Cls {
     void* ptr28;
 };
 
-extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value)
+extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* apTarget, uint32_t aiHeight)
 {
-    if (self == nullptr) {
+    if (apTarget == nullptr) {
         return;
     }
-    void* pnode = reinterpret_cast<void*(*)(Cls*)>(self->vtable[4])(self);
+    void* pnode = reinterpret_cast<void*(*)(Cls*)>(apTarget->vtable[4])(apTarget);
     if (pnode == nullptr) {
-        pnode = self->ptr28;
+        pnode = apTarget->ptr28;
         if (pnode == nullptr) {
             return;
         }
     }
-    DebugText_ClearFloatingText_NiNode(pnode, value);
+    DebugText_ClearFloatingText_NiNode(pnode, aiHeight);
 }
 
 // @f4 0x14211bc70  bsmenu/DebugText.cpp:844
@@ -700,10 +700,10 @@ public:
 };
 
 // Reasoned: stops the object, if any; always returns false.
-bool DebugText_AddFloatingText(DebugText_AddFloatingText_Object* object)
+bool DebugText_AddFloatingText(DebugText_AddFloatingText_Object* apTarget)
 {
-    if (object)
-        object->Stop();
+    if (apTarget)
+        apTarget->Stop();
     return false;
 }
 
@@ -1361,9 +1361,9 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(List* self)
 
 // @f4 0x14211ccc0  bsmenu/DebugText.h:104
 // src: reasoned - assigns an indexed 32-bit slot after seventeen leading slots.
-void SetIndexedDword(unsigned int* values, int index, unsigned int value)
+void SetIndexedDword(unsigned int* values, int aeLoc, unsigned int aiLine)
 {
-    values[static_cast<__int64>(index) + 17] = value;
+    values[static_cast<__int64>(aeLoc) + 17] = aiLine;
 }
 
 // @f4 0x14211ccd0  Scaleform/src/render/Render_Color.h:493
@@ -1410,9 +1410,9 @@ void Color::SetRGBFloat(float r, float g, float b)
 
 // @f4 0x14211cd40  Scaleform/src/render/render_types2d.h:422
 // src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
+void CopyDword0To0And4To4(uint32_t* dest, const uint32_t* pt) {
+    dest[0] = pt[0];
+    dest[1] = pt[1];
 }
 
 // @f4 0x14211cd50  bscore/BSTArray.inl:286

@@ -889,9 +889,9 @@ struct Self {
 };
 
 // src: reasoned - field accessor at offset 0x2c
-void MenuTopicManager_SetOutofDialogueMenuTimer(Self* self, float value)
+void MenuTopicManager_SetOutofDialogueMenuTimer(Self* self, float afTime)
 {
-    self->value = value;
+    self->value = afTime;
 }
 
 // @f4 0x140ca30d0  game/dialogue/MenuTopic.cpp:95
@@ -1377,9 +1377,9 @@ struct Owner6 {
 };
 
 // MenuTopic_lambda_8d1841b5_operator_call: notify the optional object, then report success.
-int MenuTopic_lambda_8d1841b5_operator_call(void* self, Owner6* obj)
+int MenuTopic_lambda_8d1841b5_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -1396,10 +1396,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int MenuTopic_lambda_8d1841b5_helper_func_cdecl(Closable221* self)
+int MenuTopic_lambda_8d1841b5_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

@@ -1033,15 +1033,15 @@ public:
 // Reasoned: functor; applies the (index, value) pair to the target; continues.
 struct FinishFunctor_operator_call_Functor
 {
-    int32_t FinishFunctor_operator_call(FinishFunctor_operator_call_Target** target);
+    int32_t FinishFunctor_operator_call(FinishFunctor_operator_call_Target** apTrack);
 
     uint8_t index; // 0x00
     float   value; // 0x04
 };
 
-int32_t FinishFunctor_operator_call_Functor::FinishFunctor_operator_call(FinishFunctor_operator_call_Target** target)
+int32_t FinishFunctor_operator_call_Functor::FinishFunctor_operator_call(FinishFunctor_operator_call_Target** apTrack)
 {
-    (*target)->Set(index, value);
+    (*apTrack)->Set(index, value);
     return 1;
 }
 
@@ -1448,16 +1448,16 @@ BGSMusicPaletteTrack* BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>::Cr
 #define BSIMusicTrack_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* product)
+void BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b7ff0  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x1404b8000  bscore/BSTArray.inl:1452

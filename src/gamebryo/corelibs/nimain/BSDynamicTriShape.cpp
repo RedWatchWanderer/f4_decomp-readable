@@ -856,18 +856,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -942,17 +942,17 @@ struct Holder {
     char unknown000[0x188];
     RefObject* object;
 
-    void BSDynamicTriShape_SetSegmentData(RefObject* other);
+    void BSDynamicTriShape_SetSegmentData(RefObject* apNewSegments);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSDynamicTriShape_SetSegmentData(RefObject* other)
+void Holder::BSDynamicTriShape_SetSegmentData(RefObject* apNewSegments)
 {
     RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
+    if (old != apNewSegments) {
+        if (apNewSegments)
+            _InterlockedIncrement(&apNewSegments->refCount);
+        object = apNewSegments;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }

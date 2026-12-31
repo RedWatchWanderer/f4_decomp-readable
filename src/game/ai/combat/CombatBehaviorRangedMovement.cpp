@@ -7877,9 +7877,9 @@ SingletonArray* GetSingletonArray()
 void* BSTSmallArrayHeapAllocatorCore_Reallocate(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, uint32_t a_arg5, uint32_t a_arg6,
                     uint32_t a_size);
 
-void* BSTSmallArrayHeapAllocator_80_Reallocate(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, uint32_t a_arg5, uint32_t a_arg6)
+void* BSTSmallArrayHeapAllocator_80_Reallocate(void* a_arg1, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-	return BSTSmallArrayHeapAllocatorCore_Reallocate(a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, 0x50);
+	return BSTSmallArrayHeapAllocatorCore_Reallocate(a_arg1, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x50);
 }
 
 // @f4 0x1411958f0  game/ai/combat/CombatBehavior.inl:59

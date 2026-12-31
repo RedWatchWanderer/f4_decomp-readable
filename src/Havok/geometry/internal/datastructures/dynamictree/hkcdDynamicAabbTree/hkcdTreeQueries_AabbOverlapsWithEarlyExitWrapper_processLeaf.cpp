@@ -75,7 +75,7 @@ template <>
 template <>
 void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsWithEarlyExitWrapper<
     WrappedAabbQuery<hkcdDynamicTree::DefaultTree48Storage> >::processLeaf(
-    const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& context)
+    const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf)
 {
-    m_continue = m_continue && m_query.processLeaf(context);
+    m_continue = m_continue && m_query.processLeaf(leaf);
 }

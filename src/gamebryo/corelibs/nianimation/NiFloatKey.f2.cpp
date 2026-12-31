@@ -92,18 +92,18 @@ struct KeyF { float time; float value; };
 float NiFloatKey_GenInterp(unsigned lo, const char* table, int a, unsigned count, unsigned* tmp, uint8_t stride);
 extern float NiFloatKey_ms_fDefault;
 
-float NiFloatKey_GenInterpDefault(float fTime, const char* pkKeys, int eType, unsigned count, uint8_t ucSize)
+float NiFloatKey_GenInterpDefault(float fTime, const char* pkKeys, int eType, unsigned uiNumKeys, uint8_t ucSize)
 {
-    if (count != 0) {
+    if (uiNumKeys != 0) {
         const KeyF* first = (const KeyF*)pkKeys;
         if (fTime < first->time)
             return first->value;
-        unsigned last = (count - 1) * ucSize;
+        unsigned last = (uiNumKeys - 1) * ucSize;
         const KeyF* end = (const KeyF*)(pkKeys + last);
         if (fTime > end->time)
             return end->value;
         unsigned tmp = 0;
-        return NiFloatKey_GenInterp(last, pkKeys, eType, count, &tmp, ucSize);
+        return NiFloatKey_GenInterp(last, pkKeys, eType, uiNumKeys, &tmp, ucSize);
     }
     return NiFloatKey_ms_fDefault;
 }

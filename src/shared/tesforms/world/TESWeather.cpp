@@ -30,7 +30,7 @@
 #include "enums/BSContainer.h"
 
 // @f4 0x14048bd70  shared/tesforms/world/TESWeather.cpp:412
-uint32_t WeatherUtils_AverageColors(uint32_t first, uint32_t second)
+uint32_t WeatherUtils_AverageColors(uint32_t auiColor1, uint32_t auiColor2)
 {
     uint32_t result = 0;
     uint32_t shift = 24;
@@ -38,8 +38,8 @@ uint32_t WeatherUtils_AverageColors(uint32_t first, uint32_t second)
 
     for (uimask = 0xff000000; uimask != 0; uimask >>= 8)
     {
-        uint32_t uisrc1 = (first & uimask) >> shift;
-        uint32_t uisrc2 = (second & uimask) >> shift;
+        uint32_t uisrc1 = (auiColor1 & uimask) >> shift;
+        uint32_t uisrc2 = (auiColor2 & uimask) >> shift;
         uint32_t averaged = (uisrc1 + uisrc2) >> 1;
 
         result = (result << 8) | averaged;
@@ -861,14 +861,14 @@ void TESWeather::MakeDefault()
 
 // @f4 0x14048dde0  shared/tesforms/world/TESWeather.cpp:395
 // src: the weather loader interpolates two time-of-day color slots in each row.
-void BlendWeatherColorRows(uint32_t* row, uint32_t rows, uint32_t stride,
-                           uint32_t destination, uint32_t first, uint32_t second) {
-    for (uint32_t i = 0; i < rows; ++i, row += stride) {
-        row[destination] = 0;
+void BlendWeatherColorRows(uint32_t* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
+                           uint32_t auiDstCol, uint32_t auiSrcCol1, uint32_t auiSrcCol2) {
+    for (uint32_t i = 0; i < auiNumRows; ++i, apData += auiNumColumns) {
+        apData[auiDstCol] = 0;
         uint32_t uishift = 24;
         for (uint32_t uimask = 0xff000000; uimask; uimask >>= 8, uishift -= 8) {
-            row[destination] <<= 8;
-            row[destination] |= (((row[first] & uimask) >> uishift) + ((row[second] & uimask) >> uishift)) >> 1;
+            apData[auiDstCol] <<= 8;
+            apData[auiDstCol] |= (((apData[auiSrcCol1] & uimask) >> uishift) + ((apData[auiSrcCol2] & uimask) >> uishift)) >> 1;
         }
     }
 }
@@ -997,10 +997,10 @@ bool TESWeather_lambda_217fefff_helper_func_cdecl(Record* const& aHandle)
 
 // @f4 0x14048e170  shared/tesforms/world/TESWeather.cpp:386
 // src: the weather loader fills intermediate time-of-day slots in cloud alpha rows.
-void BlendWeatherAlphaRows(float* row, uint32_t rows, uint32_t stride,
-                           uint32_t destination, uint32_t first, uint32_t second) {
-    for (uint32_t i = 0; i < rows; ++i, row += stride)
-        row[destination] = (row[first] + row[second]) * 0.5f;
+void BlendWeatherAlphaRows(float* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
+                           uint32_t auiDstCol, uint32_t auiSrcCol1, uint32_t auiSrcCol2) {
+    for (uint32_t i = 0; i < auiNumRows; ++i, apData += auiNumColumns)
+        apData[auiDstCol] = (apData[auiSrcCol1] + apData[auiSrcCol2]) * 0.5f;
 }
 
 // @f4 0x14048e270  bscore/BSTArray.h:676
@@ -1275,27 +1275,27 @@ uint32_t RemoveAllEqual_TESObjectSTAT(MaterialSwapArray& arArray, BGSMaterialSwa
 
 // @f4 0x14048e690  shared/tesforms/world/TESWeather.cpp:370
 // Copies count packed 32-bit values into rows of width values, stepping stride values between row starts.
-void ShuffleData_unsigned_int(const uint32_t* source, uint32_t count, uint32_t* destination, uint32_t width, uint32_t stride)
+void ShuffleData_unsigned_int(const uint32_t* apSrc, uint32_t auiCount, uint32_t* apDest, uint32_t auiOldWidth, uint32_t auiNewWidth)
 {
-    const uint32_t* pend = source + count;
-    while (source != pend)
+    const uint32_t* pend = apSrc + auiCount;
+    while (apSrc != pend)
     {
-        uint32_t* row = destination;
-        for (uint32_t x = 0; x < width; ++x)
-            row[x] = *source++;
-        destination += stride;
+        uint32_t* row = apDest;
+        for (uint32_t x = 0; x < auiOldWidth; ++x)
+            row[x] = *apSrc++;
+        apDest += auiNewWidth;
     }
 }
 
 // @f4 0x14048e6e0  shared/tesforms/world/TESWeather.cpp:370
 // src: the weather loader expands compact cloud alpha rows to their in-memory stride.
-void ExpandWeatherAlphaRows(const float* source, uint32_t count, float* row,
-                            uint32_t width, uint32_t stride) {
-    const float* pend = source + count;
-    while (source != pend) {
-        for (uint32_t i = 0; i < width; ++i)
-            row[i] = *source++;
-        row += stride;
+void ExpandWeatherAlphaRows(const float* apSrc, uint32_t auiCount, float* apDest,
+                            uint32_t auiOldWidth, uint32_t auiNewWidth) {
+    const float* pend = apSrc + auiCount;
+    while (apSrc != pend) {
+        for (uint32_t i = 0; i < auiOldWidth; ++i)
+            apDest[i] = *apSrc++;
+        apDest += auiNewWidth;
     }
 }
 
@@ -1718,9 +1718,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -1733,7 +1733,7 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, 
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1741,10 +1741,10 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, 
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail
 

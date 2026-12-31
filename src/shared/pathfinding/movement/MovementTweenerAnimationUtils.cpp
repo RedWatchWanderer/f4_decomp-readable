@@ -140,11 +140,11 @@ struct Arg4
 void BSFixedString_operator_assign(void*, unsigned __int64);
 void MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(unsigned __int64, unsigned __int64, Arg4*, unsigned int);
 
-void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, Arg4* apArg4, unsigned char auiArg5)
+void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int64 arObjectToCheckC, unsigned int aIdleFormIDC, unsigned __int64 arDynamicAnimationFilenameC, unsigned __int64 arClipDataC, Arg4* arOutMovementData, unsigned char abRequireTweenability)
 {
-	apArg4->ud8 = (unsigned int)auiArg1;
-	BSFixedString_operator_assign(&apArg4->kd0, auiArg2);
-	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(auiArg0, auiArg3, apArg4, (unsigned char)auiArg5);
+	arOutMovementData->ud8 = (unsigned int)aIdleFormIDC;
+	BSFixedString_operator_assign(&arOutMovementData->kd0, arDynamicAnimationFilenameC);
+	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(arObjectToCheckC, arClipDataC, arOutMovementData, (unsigned char)abRequireTweenability);
 }
 
 // @f4 0x140286020  shared/pathfinding/movement/MovementTweenerAnimationUtils.cpp:93

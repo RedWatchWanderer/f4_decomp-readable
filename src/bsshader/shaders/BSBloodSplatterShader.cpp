@@ -422,9 +422,9 @@ struct Holder
 };
 
 // Returns the object's pointer at +0x38, or null when there is no object.
-void* BSShader_QBSGraphicsTexture(const Holder* a_holder)
+void* BSShader_QBSGraphicsTexture(const Holder* apTexture)
 {
-	return a_holder ? a_holder->m_value : 0;
+	return apTexture ? apTexture->m_value : 0;
 }
 
 // @f4 0x142833a10  bsshader/ImageSpaceTexture.h:80
@@ -446,10 +446,10 @@ int Signed::ImageSpaceTexture_QIsRenderTarget()
 
 // @f4 0x142833a20  bsshader/BSShaderUtil.h:241
 // Replaces the w component of a with the x component of b.
-__m128 BSShaderUtil_SetW(const __m128* a, const __m128* b)
+__m128 BSShaderUtil_SetW(const __m128* aXYZ, const __m128* aW)
 {
-    __m128 r = _mm_shuffle_ps(*a, *a, 0x27);
-    r = _mm_move_ss(r, *b);
+    __m128 r = _mm_shuffle_ps(*aXYZ, *aXYZ, 0x27);
+    r = _mm_move_ss(r, *aW);
     return _mm_shuffle_ps(r, r, 0x27);
 }
 

@@ -2867,9 +2867,9 @@ void* BGSProcedureSleep::BGSProcedureSleep_scalar_deleting_dtor(unsigned int fla
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureSit_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureSit_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -2881,9 +2881,9 @@ void BSTDerivedCreator_BGSProcedureSit_IProcedure_Destroy(void*, IProcedure* pro
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureSleep_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureSleep_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

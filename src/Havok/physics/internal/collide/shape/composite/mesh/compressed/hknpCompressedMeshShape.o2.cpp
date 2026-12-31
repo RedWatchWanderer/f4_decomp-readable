@@ -3420,9 +3420,9 @@ struct Table
     uint32_t* entries;
 };
 
-uint32_t* hkcdStaticMeshTree_Decoder_getPrimitive(Table* table, int index)
+uint32_t* hkcdStaticMeshTree_Decoder_getPrimitive(Table* table, int localIndex)
 {
-    return table->entries + index;
+    return table->entries + localIndex;
 }
 
 // @f4 0x1415e6700  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.inl:542
@@ -4483,13 +4483,13 @@ struct Shape {
     unsigned int m_count;
 };
 
-unsigned int isTriangleInterior(Shape const* s, unsigned int k)
+unsigned int isTriangleInterior(Shape const* shape, unsigned int primitiveKey)
 {
-    if (s->m_count != 0)
+    if (shape->m_count != 0)
     {
-        unsigned int bit = k & 0x1f;
-        __int64 idx = (__int64)(int)k >> 5;
-        unsigned int w = s->m_data->m_words[idx];
+        unsigned int bit = primitiveKey & 0x1f;
+        __int64 idx = (__int64)(int)primitiveKey >> 5;
+        unsigned int w = shape->m_data->m_words[idx];
         w >>= bit;
         if (w & 1) return 1;
     }

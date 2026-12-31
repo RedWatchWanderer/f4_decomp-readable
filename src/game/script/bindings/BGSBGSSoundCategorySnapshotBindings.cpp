@@ -13,9 +13,9 @@
 
 void TESAudio_PushCategorySnapshot(void* a_target, float a_value);
 
-void GameScript_mem_SoundCategorySnapshot_Push(void* a_context, void* a_source, void* a_target, float a_value)
+void GameScript_mem_SoundCategorySnapshot_Push(void* apVM, void* auiStackID, void* apSelf, float a_value)
 {
-	TESAudio_PushCategorySnapshot(a_target, a_value);
+	TESAudio_PushCategorySnapshot(apSelf, a_value);
 }
 
 // @f4 0x1412c82f0  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:37
@@ -23,9 +23,9 @@ void GameScript_mem_SoundCategorySnapshot_Push(void* a_context, void* a_source, 
 
 void TESAudio_RemoveCategorySnapshot(void*, void*, void*);
 
-void GameScript_mem_SoundCategorySnapshot_Remove(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_SoundCategorySnapshot_Remove(void* apVM, void* auiStackID, void* apSelf)
 {
-    TESAudio_RemoveCategorySnapshot(apArg3, apArg2, apArg3);
+    TESAudio_RemoveCategorySnapshot(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x1412c8300  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:47

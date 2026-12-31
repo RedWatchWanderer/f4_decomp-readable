@@ -423,10 +423,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSSoundHandle_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSSoundHandle(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BSSoundHandle(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSSoundHandle_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSSoundHandle
@@ -815,11 +815,11 @@ void* BSTScatterTableBase_RemoveImpl_CategoryDuckingType(UnkMap* map, const uint
 // BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF: variadic wrapper that forwards its arguments as a va_list.
 void BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
 
-void BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* format, ...)
+void BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(target, format, args);
+    va_start(args, apFormat);
+    BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
 }
 
 // @f4 0x140c9ea80  bscore/bsstring.h:717
@@ -1584,16 +1584,16 @@ void BSTScatterTableBase_SetAtImpl_TESAudio_6(HashMap_140c9fb00* map, const uint
 // Reasoned: six 16-bit slots at 0x10; sets one when the index is in range.
 struct NonDialogSubCategory_SetCategoryAttenuation_Object
 {
-    void NonDialogSubCategory_SetCategoryAttenuation(int32_t index, uint16_t value);
+    void NonDialogSubCategory_SetCategoryAttenuation(int32_t aType, uint16_t aAttenuation);
 
     uint8_t  unk00[0x10];
     uint16_t slots[6]; // 0x10
 };
 
-void NonDialogSubCategory_SetCategoryAttenuation_Object::NonDialogSubCategory_SetCategoryAttenuation(int32_t index, uint16_t value)
+void NonDialogSubCategory_SetCategoryAttenuation_Object::NonDialogSubCategory_SetCategoryAttenuation(int32_t aType, uint16_t aAttenuation)
 {
-    if (index < 6)
-        slots[(uint32_t)index] = value;
+    if (aType < 6)
+        slots[(uint32_t)aType] = aAttenuation;
 }
 
 // @f4 0x140c9fba0  game/audio/TESAudio.cpp:240
@@ -1638,9 +1638,9 @@ struct UnkState_140c9fbe0 {
     int32_t unk08;  // +0x08
 };
 
-void TESAudio_VoiceCategoryMgmt_DuckingModeManager_SetCooldownMS(UnkState_140c9fbe0 *state, int32_t value)
+void TESAudio_VoiceCategoryMgmt_DuckingModeManager_SetCooldownMS(UnkState_140c9fbe0 *state, int32_t aMillisecs)
 {
-    state->unk08 = value;
+    state->unk08 = aMillisecs;
 }
 
 // @f4 0x140c9fbf0  bscore/bsstring.h:597
@@ -1651,9 +1651,9 @@ struct Object_141d306b0 {
 };
 
 // src: reasoned; stores the width, capped at 0xffff. Name unknown.
-void BSStringT_char_128_FixedLengthMemoryManagementPol_SetLength(Object_141d306b0* object, unsigned long long width)
+void BSStringT_char_128_FixedLengthMemoryManagementPol_SetLength(Object_141d306b0* object, unsigned long long auiLen)
 {
-    object->width = (unsigned short)(width <= 0xffff ? width : 0xffff);
+    object->width = (unsigned short)(auiLen <= 0xffff ? auiLen : 0xffff);
 }
 
 // @f4 0x140c9fc10  bscore/bsstring.h:600
@@ -1666,9 +1666,9 @@ struct BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength_Object
     uint16_t count; // 0x8a
 };
 
-void BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength_Object::BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength(uint64_t value)
+void BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength_Object::BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength(uint64_t auiLen)
 {
-    count = (uint16_t)(value <= 0xFFFF ? value : 0xFFFF);
+    count = (uint16_t)(auiLen <= 0xFFFF ? auiLen : 0xFFFF);
 }
 
 // @f4 0x140c9fc30  bscore/BSTArray.inl:380
@@ -2062,9 +2062,9 @@ struct Object
 
 unsigned short BSAudioUtil_ClampAttenDecibels(float);
 
-void TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal(Object* apThis, Arg1* apArg1)
+void TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal(Object* apThis, Arg1* arSetting)
 {
-	float v0 = apArg1->f8 * -1.0f;
+	float v0 = arSetting->f8 * -1.0f;
 	unsigned short clampAttenDecibels = BSAudioUtil_ClampAttenDecibels(v0);
 	unsigned __int64 v1 = clampAttenDecibels;
 	apThis->u20 = (unsigned short)v1;

@@ -811,10 +811,10 @@ struct Actor;
 extern float fCombatChargingGoCloseIfNotHittingDistance_uValue_str;
 float Actor_GetWidth(const Actor* actor);
 
-float CombatAIFormulas::CalcGoCloseIfNotHittingDistance(Actor* first, Actor* second)
+float CombatAIFormulas::CalcGoCloseIfNotHittingDistance(Actor* apActor, Actor* apTarget)
 {
     const float separationMargin = fCombatChargingGoCloseIfNotHittingDistance_uValue_str;
-    return (Actor_GetWidth(first) + Actor_GetWidth(second)) + separationMargin;
+    return (Actor_GetWidth(apActor) + Actor_GetWidth(apTarget)) + separationMargin;
 }
 
 

@@ -137,9 +137,9 @@ struct Block_141b1ab40 {
 };
 
 // src: reasoned; true when the address lies strictly after the base and before the end. Name unknown.
-bool ZeroOverheadHeap_PointerInHeap(const Block_141b1ab40* block, const char* address)
+bool ZeroOverheadHeap_PointerInHeap(const Block_141b1ab40* block, const char* apPointer)
 {
-    return address > block->base && address < block->base + block->size;
+    return apPointer > block->base && apPointer < block->base + block->size;
 }
 
 // @f4 0x141b1ab70  bscore/ZeroOverheadHeap.cpp:146
@@ -336,9 +336,9 @@ struct Block_141b1ad80 {
 };
 
 // src: reasoned; true when the address lies strictly after the base and before the end (a second heap type). Name unknown.
-bool ZeroOverheadHeap_ContainsBlockImpl(const Block_141b1ad80* block, const char* address)
+bool ZeroOverheadHeap_ContainsBlockImpl(const Block_141b1ad80* block, const char* apPointer)
 {
-    return address > block->base && address < block->base + block->size;
+    return apPointer > block->base && apPointer < block->base + block->size;
 }
 
 // @f4 0x141b1adb0  bscore/ZeroOverheadHeap.cpp:225
@@ -350,14 +350,14 @@ void ZeroOverheadHeap_ctor(UnitTestZeroOverheadHeap_ctor_Heap* heap, uint64_t si
 // Reasoned: UnitTestZeroOverheadHeap constructor: base heap set-up, then its own vtable.
 struct UnitTestZeroOverheadHeap_ctor_Heap
 {
-    UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor(uint32_t size);
+    UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor(uint32_t auiSize);
 
     void** vtable;
 };
 
-UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor_Heap::UnitTestZeroOverheadHeap_ctor(uint32_t size)
+UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor_Heap::UnitTestZeroOverheadHeap_ctor(uint32_t auiSize)
 {
-    ZeroOverheadHeap_ctor(this, size);
+    ZeroOverheadHeap_ctor(this, auiSize);
     vtable = UnitTestZeroOverheadHeap_vftable;
     return this;
 }

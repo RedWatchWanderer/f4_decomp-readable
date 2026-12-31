@@ -110,9 +110,9 @@ extern "C" void* TESRaceForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* dstType, int flag);
 
-extern "C" void* TESRaceForm_GetFormRace(void* obj)
+extern "C" void* TESRaceForm_GetFormRace(void* apForm)
 {
-    void* pRF = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
+    void* pRF = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
     if (pRF != nullptr) {
         return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pRF) + 8);
     }
@@ -147,9 +147,9 @@ struct Record
     unsigned __int64 unk00;
     unsigned __int64 unk08;
 };
-bool TESRaceForm_SwitchRace(Record* record, unsigned __int64 value)
+bool TESRaceForm_SwitchRace(Record* record, unsigned __int64 apRace)
 {
-    record->unk08 = value;
+    record->unk08 = apRace;
     return true;
 }
 

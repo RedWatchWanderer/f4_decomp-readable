@@ -99,9 +99,9 @@ extern const float real_7f7fffff;
 extern const float real_ff7fffff;
 extern const float AITimer_fTimer;
 
-void AITimeStamp_LoadGame(float* value, SaveStream* stream)
+void AITimeStamp_LoadGame(float* value, SaveStream* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, value, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, value, 4, 4);
     if (*value < real_7f7fffff && *value > real_ff7fffff)
         *value += AITimer_fTimer;
 }

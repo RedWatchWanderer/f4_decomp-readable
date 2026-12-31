@@ -235,14 +235,14 @@ public:
 };
 extern "C" uint32_t __fastcall BSVisit_TraverseScenegraphAVObjects_FindCollisionObjectFunctor(NiAVObject* obj, bhkNPCollisionObject*& out);
 
-bhkNPCollisionObject* FindbhkNiCollisionObject(NiAVObject* obj) {
+bhkNPCollisionObject* FindbhkNiCollisionObject(NiAVObject* apObject) {
     bhkNPCollisionObject* out = 0;
-    if (obj) {
-        bhkNPCollisionObject* col = bhkNPCollisionObject::GetbhkNPCollisionObject(obj);
+    if (apObject) {
+        bhkNPCollisionObject* col = bhkNPCollisionObject::GetbhkNPCollisionObject(apObject);
         out = col;
         uint32_t res = (col != 0);
         if (res != 2) {
-            NiNode* node = obj->IsNode();
+            NiNode* node = apObject->IsNode();
             if (node) {
                 uint32_t count = node->childrenCount;
                 for (uint32_t i = 0; i < count && res != 1; ++i) {
@@ -460,9 +460,9 @@ namespace BSVisit
 char* bhkNPCollisionObject_GetbhkNPCollisionObject(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FindCollisionObjectFunctor_operator_call(char* arg0, char* arg1)
+uint32_t FindCollisionObjectFunctor_operator_call(char* arg0, char* apObject)
 {
-    char* result1 = bhkNPCollisionObject_GetbhkNPCollisionObject(arg1);
+    char* result1 = bhkNPCollisionObject_GetbhkNPCollisionObject(apObject);
     *reinterpret_cast<char**>(arg0) = result1;
     bool value2 = result1 != 0;
     return value2;

@@ -44,11 +44,11 @@ struct Cls_arg {
     void* unk398;
 };
 
-extern "C" void BSBehaviorGraphExtraData_LoadBinary(Cls* self, Cls_arg* arg)
+extern "C" void BSBehaviorGraphExtraData_LoadBinary(Cls* self, Cls_arg* arStream)
 {
     NiExtraData_LoadBinary(self);
-    NiStream_LoadFixedString(arg, &self->unk18);
-    void* p = arg->unk398;
+    NiStream_LoadFixedString(arStream, &self->unk18);
+    void* p = arStream->unk398;
     void** vtbl = *reinterpret_cast<void***>(p);
     uint64_t r = reinterpret_cast<uint64_t(__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, &self->unk20, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;

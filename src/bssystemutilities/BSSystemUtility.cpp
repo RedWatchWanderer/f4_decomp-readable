@@ -708,12 +708,12 @@ struct ModeOwner {
 
 // Notifies the owner when the mode changes, then records the new mode.
 // src: reasoned name
-void SetMode(ModeOwner* self, uint8_t mode)
+void SetMode(ModeOwner* self, uint8_t abLostFocus)
 {
-    if (mode != self->m_modeBC && self->m_callback != 0)
-        self->m_callback(mode);
+    if (abLostFocus != self->m_modeBC && self->m_callback != 0)
+        self->m_callback(abLostFocus);
 
-    self->m_modeBC = mode;
+    self->m_modeBC = abLostFocus;
 }
 
 // @f4 0x14292c830  bssystemutilities/BSSystemUtility.cpp:115

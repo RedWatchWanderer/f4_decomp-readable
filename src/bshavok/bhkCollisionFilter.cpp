@@ -103,16 +103,16 @@ struct Palette
     char pad[0x5b0];
     uint32_t colors[128];   // 0x5b0
 
-    void bhkCollisionFilter_GetDebugColor(uint32_t index, float* out);
+    void bhkCollisionFilter_GetDebugColor(uint32_t aiFilter, float* arColor);
 };
 
-void Palette::bhkCollisionFilter_GetDebugColor(uint32_t index, float* out)
+void Palette::bhkCollisionFilter_GetDebugColor(uint32_t aiFilter, float* arColor)
 {
-    uint32_t c = colors[index & 0x7f];
+    uint32_t c = colors[aiFilter & 0x7f];
     float scale = real_3b808081;
-    out[0] = (float)(c & 0xff) * scale;
-    out[1] = (float)((c >> 8) & 0xff) * scale;
-    out[2] = (float)((c >> 16) & 0xff) * scale;
+    arColor[0] = (float)(c & 0xff) * scale;
+    arColor[1] = (float)((c >> 8) & 0xff) * scale;
+    arColor[2] = (float)((c >> 16) & 0xff) * scale;
 }
 
 // @f4 0x141d89040  bshavok/bhkCollisionFilter.cpp:986

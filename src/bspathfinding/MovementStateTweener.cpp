@@ -1131,9 +1131,9 @@ MovementStateTweener* CreateMovementStateTweener()
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy(void*, MovementAgent* product)
+void BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 

@@ -38,15 +38,15 @@ struct Obj_141c7eba0 {
     uint32_t unk44;
 };
 
-extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_141c7eba0* other)
+extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_141c7eba0* apDest)
 {
-    NiPSysModifier_CopyMembers(self, other);
-    other->unk30 = self->unk30;
-    other->unk34 = self->unk34;
-    other->unk38 = self->unk38;
-    other->unk3c = self->unk3c;
-    other->unk40 = self->unk40;
-    other->unk44 = self->unk44;
+    NiPSysModifier_CopyMembers(self, apDest);
+    apDest->unk30 = self->unk30;
+    apDest->unk34 = self->unk34;
+    apDest->unk38 = self->unk38;
+    apDest->unk3c = self->unk3c;
+    apDest->unk40 = self->unk40;
+    apDest->unk44 = self->unk44;
 }
 
 // @f4 0x141c7ebf0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:132

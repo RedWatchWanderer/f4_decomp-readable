@@ -1545,10 +1545,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController
@@ -1780,9 +1780,9 @@ bool Array::BSTArray_SetSize_bhkCharRigidBodyManager(uint32_t aiNewSize)
 // @f4 0x141dd5be0  bshavok/bhkCharRigidBodyManager.cpp:61
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void CharRigidBodyBetweenCollideAndSolveTask_getName(void* apArg1, void* apArg2)
+void CharRigidBodyBetweenCollideAndSolveTask_getName(void* apArg1, void* arNameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Character Rigid Body BetweenCollideAndSolve");
+    hkStringBuf_operator_assign_char(arNameOut, "Character Rigid Body BetweenCollideAndSolve");
 }
 
 // @f4 0x141dd5bf0  bshavok/bhkCharRigidBodyManager.cpp:38

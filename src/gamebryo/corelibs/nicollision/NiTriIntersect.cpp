@@ -125,48 +125,48 @@ struct Tracker
     float    unk250;
 };
 
-bool NiTriIntersect_FindIntervals(Tracker* tracker, uint32_t id, Vec3* a, Vec3* b,
-                   Vec3* c, Vec3* d, float deltaTime)
+bool NiTriIntersect_FindIntervals(Tracker* tracker, uint32_t uiAxis, Vec3* afPSort, Vec3* aiPIndex,
+                   Vec3* afQSort, Vec3* aiQIndex, float fW)
 {
-    float zA = a->z;
-    float zC = c->x;
+    float zA = afPSort->z;
+    float zC = afQSort->x;
 
     if (zC > zA)
     {
-        float reach = deltaTime * tracker->unk24c + zC;
+        float reach = fW * tracker->unk24c + zC;
         if (reach > zA)
             return false;
 
-        float t = (zA - zC) / deltaTime;
+        float t = (zA - zC) / fW;
         if (t > tracker->unk250)
         {
-            tracker->unk218 = id;
+            tracker->unk218 = uiAxis;
             tracker->unk250 = t;
-            memcpy_s(&tracker->unk21c, 0xc, a, 0xc);
-            memcpy_s(&tracker->unk234, 0xc, b, 0xc);
-            memcpy_s(&tracker->unk228, 0xc, c, 0xc);
-            memcpy_s(&tracker->unk240, 0xc, d, 0xc);
+            memcpy_s(&tracker->unk21c, 0xc, afPSort, 0xc);
+            memcpy_s(&tracker->unk234, 0xc, aiPIndex, 0xc);
+            memcpy_s(&tracker->unk228, 0xc, afQSort, 0xc);
+            memcpy_s(&tracker->unk240, 0xc, aiQIndex, 0xc);
         }
         return true;
     }
 
-    float zC2 = c->z;
-    float zA2 = a->x;
+    float zC2 = afQSort->z;
+    float zA2 = afPSort->x;
     if (zC2 >= zA2)
         return true;
 
-    float reach = deltaTime * tracker->unk24c + zC2;
+    float reach = fW * tracker->unk24c + zC2;
     if (reach >= zA2)
     {
-        float t = (zA2 - zC2) / deltaTime;
+        float t = (zA2 - zC2) / fW;
         if (t > tracker->unk250)
         {
-            tracker->unk218 = id;
+            tracker->unk218 = uiAxis;
             tracker->unk250 = t;
-            memcpy_s(&tracker->unk21c, 0xc, a, 0xc);
-            memcpy_s(&tracker->unk234, 0xc, b, 0xc);
-            memcpy_s(&tracker->unk228, 0xc, c, 0xc);
-            memcpy_s(&tracker->unk240, 0xc, d, 0xc);
+            memcpy_s(&tracker->unk21c, 0xc, afPSort, 0xc);
+            memcpy_s(&tracker->unk234, 0xc, aiPIndex, 0xc);
+            memcpy_s(&tracker->unk228, 0xc, afQSort, 0xc);
+            memcpy_s(&tracker->unk240, 0xc, aiQIndex, 0xc);
         }
         return true;
     }

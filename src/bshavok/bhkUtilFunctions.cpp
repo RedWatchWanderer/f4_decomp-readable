@@ -347,9 +347,9 @@ void NiAVObject::bhkUtilFunctions_SyncInstanceTo3d(bhkWorld* item)
 void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* map, const uint32_t* key);
 
 // Looks the key up with bhkNPCollisionObject_Getbhk_hknpBSWorld and returns the found entry's value (+0x10), or null.
-void* bhkUtilFunctions_GetAVObjectFromBodyID(void* map, uint32_t key)
+void* bhkUtilFunctions_GetAVObjectFromBodyID(void* arWorld, uint32_t aBodyId)
 {
-    char* pcol = static_cast<char*>(bhkNPCollisionObject_Getbhk_hknpBSWorld(map, &key));
+    char* pcol = static_cast<char*>(bhkNPCollisionObject_Getbhk_hknpBSWorld(arWorld, &aBodyId));
     if (pcol) {
         return *reinterpret_cast<void**>(pcol + 0x10);
     }
@@ -402,9 +402,9 @@ class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe(void* owner, void* value);
 
-void bhkUtilFunctions_GatherBodies(NiAVObject* apObject, void* value)
+void bhkUtilFunctions_GatherBodies(NiAVObject* apObject, void* arBodyA)
 {
-    void* saved = value;
+    void* saved = arBodyA;
     BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe(apObject, &saved);
 }
 }   // namespace ns_bhkUtilFunctions_GatherBodies
@@ -413,10 +413,10 @@ void bhkUtilFunctions_GatherBodies(NiAVObject* apObject, void* value)
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(void* owner, void* value);
 
-void bhkUtilFunctions_GatherNPCollisionObjects(void* owner, void* value)
+void bhkUtilFunctions_GatherNPCollisionObjects(void* apObject, void* arColObjA)
 {
-    void* saved = value;
-    BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(owner, &saved);
+    void* saved = arColObjA;
+    BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(apObject, &saved);
 }
 
 // @f4 0x141d8ce70  bshavok/bhkUtilFunctions.cpp:385
@@ -469,13 +469,13 @@ struct Vector4
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(void* object, void** results);
 
-void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject* apObject, Vector3* aVelocity, bool flag)
+void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject* apObject, Vector3* aVelocity, bool abReset)
 {
     float scale = fBS2HkScaleSC_bhkUtilFunctions;
     Vector4 vec;
     void* results[2];
     results[0] = &vec;
-    uint8_t flagValue = flag;
+    uint8_t flagValue = abReset;
     vec.x = scale * aVelocity->x;
     vec.y = scale * aVelocity->y;
     vec.z = scale * aVelocity->z;
@@ -519,13 +519,13 @@ struct Vector4
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(void* object, void** results);
 
-void bhkUtilFunctions_AddAngularVelocity_NiPoint3(NiAVObject* apObject, Vector3* aVelocity, bool flag)
+void bhkUtilFunctions_AddAngularVelocity_NiPoint3(NiAVObject* apObject, Vector3* aVelocity, bool abReset)
 {
     float scale = fBS2HkScaleSC_bhkUtilFunctions;
     Vector4 vec;
     void* results[2];
     results[0] = &vec;
-    uint8_t flagValue = flag;
+    uint8_t flagValue = abReset;
     vec.x = scale * aVelocity->x;
     vec.y = scale * aVelocity->y;
     vec.z = scale * aVelocity->z;
@@ -538,11 +538,11 @@ void bhkUtilFunctions_AddAngularVelocity_NiPoint3(NiAVObject* apObject, Vector3*
 // @f4 0x141d8cff0  bshavok/bhkUtilFunctions.cpp:669
 void BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(void* apThis, bool** appResult);
 
-bool bhkUtilFunctions_CheckForDynamicBody(void* apThis)
+bool bhkUtilFunctions_CheckForDynamicBody(void* apObject)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
-	BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(apThis, &pResult);
+	BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(apObject, &pResult);
 	return bResult;
 }
 
@@ -1507,10 +1507,10 @@ bool IsShapecastResultBackfaceHit(const hknpShapeCastQueryResult &arResult,
 void BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(void* object, const uint32_t* value);
 
 // Hands a local copy of the 32-bit value, by address, to BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a.
-void bhkUtilFunctions_SetLayer(void* object, uint32_t value)
+void bhkUtilFunctions_SetLayer(void* apObject, uint32_t aeLayer)
 {
-    uint32_t copy = value;
-    BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(object, &copy);
+    uint32_t copy = aeLayer;
+    BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(apObject, &copy);
 }
 
 // @f4 0x141d8da50  bshavok/bhkUtilFunctions.cpp:148
@@ -1560,11 +1560,11 @@ void bhkUtilFunctions_SetLayerAndSync(NiAVObject* apObject, uint32_t aeLayer, bo
 void BSVisit_TraverseScenegraphAVObjects_ScaleDynamicMassFunctor(void* object, const float* value);
 
 // Hands a local copy of a positive value, by address, to BSVisit_TraverseScenegraphAVObjects_ScaleDynamicMassFunctor; ignores values that are not positive.
-void bhkUtilFunctions_ScaleDynamicMass(void* object, float value)
+void bhkUtilFunctions_ScaleDynamicMass(void* apObject, float afScale)
 {
-    if (value > 0.0f) {
-        float functor = value;
-        BSVisit_TraverseScenegraphAVObjects_ScaleDynamicMassFunctor(object, &functor);
+    if (afScale > 0.0f) {
+        float functor = afScale;
+        BSVisit_TraverseScenegraphAVObjects_ScaleDynamicMassFunctor(apObject, &functor);
     }
 }
 
@@ -2035,9 +2035,9 @@ unsigned bhkUtilFunctions::GetTriangleCountOfShape(const hknpShape &arShape) {
 // @f4 0x141d8f640  bshavok/bhkUtilFunctions.cpp:249
 extern void* pfGetMaterialStairCallback;
 
-void bhkUtilFunctions_SetCallbackIsStairs(void* rcx)
+void bhkUtilFunctions_SetCallbackIsStairs(void* apfFunction)
 {
-    pfGetMaterialStairCallback = rcx;
+    pfGetMaterialStairCallback = apfFunction;
 }
 
 // @f4 0x141d8f650  bshavok/bhkUtilFunctions.cpp:260
@@ -2399,12 +2399,12 @@ int Owner::bhkUtilFunctions_lambda_cbe814fe_operator_call(void* apColObj)
 void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(void* table);
 
 // Stores the value into a new slot of the table (BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve), when there is a value and a slot; returns 0.
-int bhkUtilFunctions_lambda_9472f4b7_operator_call(void** table, void* value)
+int bhkUtilFunctions_lambda_9472f4b7_operator_call(void** table, void* apColObj)
 {
-    if (value) {
+    if (apColObj) {
         void** slot = BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(*table);
         if (slot) {
-            *slot = value;
+            *slot = apColObj;
         }
     }
     return 0;
@@ -3036,9 +3036,9 @@ struct Lambda
     BSContainer::ForEachResult operator()(unsigned int auiIndex) const;
 };
 
-BSContainer::ForEachResult Lambda::operator()(unsigned int auiIndex) const
+BSContainer::ForEachResult Lambda::operator()(unsigned int auiSystemBodyIdx) const
 {
-    hknpBodyId bodyId = pSystem->GetBodyId(auiIndex);
+    hknpBodyId bodyId = pSystem->GetBodyId(auiSystemBodyIdx);
     if (bodyId.isValid() && kExclude != bodyId)
     {
         if (rBodies.indexOf(bodyId) == -1)
@@ -3268,10 +3268,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_MaterialData_bhkUtilFunctions: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_MaterialData_bhkUtilFunctions(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_MaterialData_bhkUtilFunctions(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -5874,9 +5874,9 @@ extern "C" float bhkNPCollisionObject_GetMass(void* self);
 extern "C" bool bhkNPCollisionObject_IsBodyStaticOrKeyframed(void* self);
 extern "C" void bhkNPCollisionObject_SetMass(void* self, float value);
 
-extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* arg)
+extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* apObject)
 {
-    void* pco = bhkNPCollisionObject_GetbhkNPCollisionObject(arg);
+    void* pco = bhkNPCollisionObject_GetbhkNPCollisionObject(apObject);
     float value = bhkNPCollisionObject_GetMass(pco);
     bool flag = bhkNPCollisionObject_IsBodyStaticOrKeyframed(pco);
     if (!flag && value > 0.0f) {

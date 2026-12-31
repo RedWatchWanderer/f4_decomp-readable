@@ -5141,11 +5141,11 @@ void BSResource_REntryCache_AcquireWriteCtrl_BGSDistantObjectBlock(Ctrl* apCtrl,
 void** BSTObjectArena_Reserve_BGSDistantObjectBlock(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_BGSDistantObjectBlock(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_Add_BGSDistantObjectBlock(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_Reserve_BGSDistantObjectBlock(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 

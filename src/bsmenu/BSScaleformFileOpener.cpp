@@ -6147,11 +6147,11 @@ struct FlagHolder {
 };
 
 // Sets or clears bit 0 of the 64-bit flags at +0x28
-void BSResource_StreamerTraits_RBTNodeAccess_SetBlack(FlagHolder* apObj, bool abSet) {
-    if (abSet)
-        apObj->uiFlags |= 1;
+void BSResource_StreamerTraits_RBTNodeAccess_SetBlack(FlagHolder* apReq, bool abBlack) {
+    if (abBlack)
+        apReq->uiFlags |= 1;
     else
-        apObj->uiFlags &= ~static_cast<uint64_t>(1);
+        apReq->uiFlags &= ~static_cast<uint64_t>(1);
 }
 
 // @f4 0x14211a2f0  bsresource/bsresourcestreamer.h:147
@@ -6291,16 +6291,16 @@ void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<Scalef
 class FlagWord
 {
 public:
-	void SetFlag(bool a_bValue);
+	void SetFlag(bool abRed);
 
 private:
 	unsigned char      m_reserved[0x28];
 	unsigned long long m_flags;        // +0x28
 };
 
-void FlagWord::SetFlag(bool a_bValue)
+void FlagWord::SetFlag(bool abRed)
 {
-	if (a_bValue)
+	if (abRed)
 		m_flags &= ~1ull;
 	else
 		m_flags |= 1ull;
@@ -6396,16 +6396,16 @@ struct BufferState {
     uint32_t size;
 };
 
-uint32_t Scaleform_MemoryFile_SkipBytes(BufferState* state, uint32_t count)
+uint32_t Scaleform_MemoryFile_SkipBytes(BufferState* state, uint32_t numBytes)
 {
     uint32_t size = state->size;
     uint32_t capacity = state->capacity;
 
-    if ((int)(size + count) > (int)capacity)
-        count = capacity - size;
+    if ((int)(size + numBytes) > (int)capacity)
+        numBytes = capacity - size;
 
-    state->size = size + count;
-    return count;
+    state->size = size + numBytes;
+    return numBytes;
 }
 
 // @f4 0x14211a3e0  bscore/bstlocklessqueue.h:215

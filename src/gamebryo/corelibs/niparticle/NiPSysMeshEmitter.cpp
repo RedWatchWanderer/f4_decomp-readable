@@ -755,13 +755,13 @@ public:
 
     uint64_t position;  // 0x08
 
-    void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint32_t* value);
+    void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint32_t* pValue);
 };
 
 // Reads a 32-bit value and advances the position by the bytes read.
-void DataStream::NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint32_t* value)
+void DataStream::NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint32_t* pValue)
 {
-    position += ReadBytes(value, sizeof(*value));
+    position += ReadBytes(pValue, sizeof(*pValue));
 }
 
 // @f4 0x141c5af00  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
@@ -982,8 +982,8 @@ public:
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 public:
-    NiTObjectArray(uint16_t count, uint16_t growBy)
-        : NiTArray<T, NiTNewInterface<T> >(count, growBy) {}
+    NiTObjectArray(uint16_t uiMaxSize, uint16_t uiGrowBy)
+        : NiTArray<T, NiTNewInterface<T> >(uiMaxSize, uiGrowBy) {}
 };
 #pragma pack(pop)
 
@@ -1140,12 +1140,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* NiPSysMeshEmitter_operator_new(size_t bytes)
+void* NiPSysMeshEmitter_operator_new(size_t blocksize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
 }
 
 // @f4 0x141c5b3d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.h:38
@@ -1169,8 +1169,8 @@ void NiPSysMeshEmitter_operator_delete(void* ptr)
 
 // @f4 0x141c5b410  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

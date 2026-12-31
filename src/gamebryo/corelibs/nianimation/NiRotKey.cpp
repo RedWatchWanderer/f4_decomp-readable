@@ -125,10 +125,10 @@ struct Arg1
 void NiAnimationKey_SaveBinary();
 void NiQuaternion_SaveBinary(void*, unsigned __int64);
 
-void NiRotKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiRotKey_SaveBinary(unsigned __int64 stream, Arg1* pkKey)
 {
 	NiAnimationKey_SaveBinary();
-	NiQuaternion_SaveBinary(&apArg1->k4, auiArg0);
+	NiQuaternion_SaveBinary(&pkKey->k4, stream);
 }
 
 // @f4 0x141c2ddc0  gamebryo/corelibs/nianimation/NiRotKey.cpp:146

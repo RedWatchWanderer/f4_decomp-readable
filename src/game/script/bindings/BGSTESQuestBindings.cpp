@@ -66,10 +66,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, Closable21e* target)
+int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -87,10 +87,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSTESQuestBindings_lambda_3aa5d32d_helper_func_cdecl(Closable221* self)
+int BGSTESQuestBindings_lambda_3aa5d32d_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -956,9 +956,9 @@ void GameScript_BindTESQuestToScript(IVirtualMachine*& apVM)
 
 void TESQuest_SetAllObjectivesComplete(void*, void*, void*);
 
-void GameScript_BindTESQuestToScript_mem_Quest_CompleteAllObjectives_Quest_CompleteAllObjectives(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESQuestToScript_mem_Quest_CompleteAllObjectives_Quest_CompleteAllObjectives(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESQuest_SetAllObjectivesComplete(apArg3, apArg2, apArg3);
+    TESQuest_SetAllObjectivesComplete(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x14144aa80  game/script/bindings/BGSTESQuestBindings.cpp:430
@@ -1200,9 +1200,9 @@ bool mem_Quest_IsStopped(BSScript::IVirtualMachine*, unsigned int, TESQuest* apS
 
 void TESQuest_ResetAllSpeechChallenges(void*, void*, void*);
 
-void GameScript_BindTESQuestToScript_mem_Quest_ResetSpeechChallenges_Quest_ResetSpeechChallenges(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESQuestToScript_mem_Quest_ResetSpeechChallenges_Quest_ResetSpeechChallenges(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESQuest_ResetAllSpeechChallenges(apArg3, apArg2, apArg3);
+    TESQuest_ResetAllSpeechChallenges(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x14144abc0  game/script/bindings/BGSTESQuestBindings.cpp:446

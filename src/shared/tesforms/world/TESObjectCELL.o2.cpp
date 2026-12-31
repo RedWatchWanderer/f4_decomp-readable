@@ -7089,9 +7089,9 @@ struct FloatHolder {
 
 void SettingHandlerMap_SettingUpdated(FloatHolder* self);
 
-FloatHolder* SettingT_GameSettingCollection_operator_assign_float(FloatHolder* self, float value)
+FloatHolder* SettingT_GameSettingCollection_operator_assign_float(FloatHolder* self, float afValue)
 {
-    self->value = value;
+    self->value = afValue;
     SettingHandlerMap_SettingUpdated(self);
     return self;
 }
@@ -8576,11 +8576,11 @@ uint32_t NiPoint3ArrayScrap::Add(const NiPoint3& aValue)
 void** BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 
@@ -8734,9 +8734,9 @@ struct ListNode {
 };
 
 // BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* const& value, ListNode* (*apAllocateFn)(void* value, void* apArg), void* apArg)
+void ListNode::BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
-    if (value == NULL)
+    if (item == NULL)
     {
         return;
     }
@@ -8749,7 +8749,7 @@ void ListNode::BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* cons
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(value, apArg);
+            pkCur->next = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -8757,10 +8757,10 @@ void ListNode::BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* cons
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(value) : NULL;
+        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
         return;
     }
-    pkCur->item = value;
+    pkCur->item = item;
 }
 }   // namespace ns_BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail
 
@@ -10640,12 +10640,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_CollectedObjectData {
 extern void BSTBTreePolicy_ClearNode_CollectedObjectData(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_CollectedObjectData(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_CollectedObjectData(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_CollectedObjectData(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_CollectedObjectData(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0xa0);
@@ -10838,12 +10838,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_TESForm(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_TESForm(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x1403d9e40  bscore/BSTScatterTable.h:1666
@@ -12646,15 +12646,15 @@ void* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEnd(vo
 }   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1403dba20  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_NiPointer_TESObjectREFR(void* rcx)
+void* BSTObjectArena_PageEnd_NiPointer_TESObjectREFR(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1403dba30  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_TESObjectREFR_64(void* rcx)
+void* BSTObjectArena_PageEnd_TESObjectREFR_64(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x1403dba40  bscore/BSTObjectArena.h:68
@@ -12712,9 +12712,9 @@ void* BSTObjectArena_PageEndT_NiPointer_TESObjectREFR(void* apPage)
 }   // namespace ns_BSTObjectArena_PageEndT_NiPointer_TESObjectREFR
 
 // @f4 0x1403dbab0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_TESObjectREFR_64(void* rcx)
+void* BSTObjectArena_PageEndT_TESObjectREFR_64(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x1403dbac0  shared/tesforms/world/TESObjectCELL.cpp:9955
@@ -15070,12 +15070,12 @@ extern "C" float BSShaderManager_St_fBoneTintingTiming;
 
 // Fills the five slots and advances the timing counters.
 // src: reasoned name
-void BSShaderManager::UpdateTimers(bool flag)
+void BSShaderManager::UpdateTimers(bool abMenuMode)
 {
     for (int32_t i = 0; i < 5; ++i) {
         float value;
         if (BSShaderManager_pTimerFunction != NULL)
-            value = BSShaderManager_pTimerFunction(i, flag);
+            value = BSShaderManager_pTimerFunction(i, abMenuMode);
         else
             value = 0.0f;
         BSShaderManager_St_fTimerValues_0[i] = value;

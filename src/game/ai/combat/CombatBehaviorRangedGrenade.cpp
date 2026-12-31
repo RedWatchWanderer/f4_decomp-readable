@@ -1936,10 +1936,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_CombatBlackboardMemberBase_CombatBehaviorRangedGrenade: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_CombatBlackboardMemberBase_CombatBehaviorRangedGrenade(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_CombatBlackboardMemberBase_CombatBehaviorRangedGrenade(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3261,9 +3261,9 @@ namespace ns_CombatBlackboard_Set_AITimeStamp_float {
 void CombatBlackboard_Set_AITimeStamp(void* first, void* second, float* value);  // takes the value by address
 
 // src: reasoned name (one instance of a template). Copies the float and passes the copy by address.
-void CombatBlackboard_Set_AITimeStamp_float(void* first, void* arKey, const float* value)
+void CombatBlackboard_Set_AITimeStamp_float(void* first, void* arKey, const float* arData)
 {
-    float copy = *value;
+    float copy = *arData;
     CombatBlackboard_Set_AITimeStamp(first, arKey, &copy);
 }
 }   // namespace ns_CombatBlackboard_Set_AITimeStamp_float
@@ -4946,9 +4946,9 @@ template class BSTArray<BSTTuple<NiPointer<Actor>, NiPoint3>, BSScrapArrayAlloca
 // @f4 0x14088c510  game/ai/combat/CombatBlackboard.h:58
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Copies the
 // 32-bit value into the slot when there is one (placement new).
-void CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_AITimeStamp_CombatBehaviorRangedGrenade(void* owner, uint32_t* slot, const uint32_t* value)
+void CombatBlackboardMember_CreateObject_CombatBlackboardMemberBase_AITimeStamp_CombatBehaviorRangedGrenade(void* owner, uint32_t* apObject, const uint32_t* apCopyObject)
 {
-    new (slot) uint32_t(*value);
+    new (apObject) uint32_t(*apCopyObject);
 }
 
 // @f4 0x14088c520  game/ai/combat/CombatBlackboard.h:57
@@ -6738,9 +6738,9 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade(void*
 // @f4 0x14088d7f0  game/ai/combat/CombatBlackboard.inl:488
 void AITimeStamp_LoadGame(void*, void*, void*);
 
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_LoadObject(void* apArg1, void* apArg2, void* apArg3)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_LoadObject(void* apArg1, void* apLoadGameBuffer, void* apObject)
 {
-    AITimeStamp_LoadGame(apArg3, apArg2, apArg3);
+    AITimeStamp_LoadGame(apObject, apLoadGameBuffer, apObject);
 }
 
 // @f4 0x14088d820  bscore/BSTScatterTable.h:148

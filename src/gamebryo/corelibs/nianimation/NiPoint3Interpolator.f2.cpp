@@ -163,7 +163,7 @@ extern NiPoint3 NiInterpolator_INVALID_POINT3;   // the point that marks an inte
 class NiPoint3Interpolator : public NiObject
 {
 public:
-    bool GetChannelPosed(uint16_t channel) const;
+    bool GetChannelPosed(uint16_t usChannel) const;
 
     unsigned char unknown010[0x8];
     NiPoint3 value;
@@ -171,7 +171,7 @@ public:
     NiPosData* data;
 };
 
-bool NiPoint3Interpolator::GetChannelPosed(uint16_t channel) const
+bool NiPoint3Interpolator::GetChannelPosed(uint16_t usChannel) const
 {
     if (data != NULL)
         return false;

@@ -33,11 +33,11 @@ struct NonActorMagicTarget {
     uint64_t pPostUpdateDispelList;
     uint64_t unk28;
     void* pTargetObject;
-    void SetTargetStatsObject(TESObjectREFR* value);
+    void SetTargetStatsObject(TESObjectREFR* apTarget);
 };
 
-void NonActorMagicTarget::SetTargetStatsObject(TESObjectREFR* value) {
-    pTargetObject = value;
+void NonActorMagicTarget::SetTargetStatsObject(TESObjectREFR* apTarget) {
+    pTargetObject = apTarget;
 }
 
 // @f4 0x140c783f0  game/magic/NonActorMagicTarget.cpp:48

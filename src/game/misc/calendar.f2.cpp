@@ -328,7 +328,7 @@ extern __int64 pGSTimeSpan_0_pStart;
 extern unsigned char pGSTimeSpan_0_pEnd[];
 extern __int64 pGSTimeSpan_2_pEnd;
 
-int FindTimeSpanForHour(float x, __int64 unused, int value)
+int FindTimeSpanForHour(float afHour, __int64 unused, int value)
 {
     __int64 ptr;
     __int64 ptr2;
@@ -362,13 +362,13 @@ int FindTimeSpanForHour(float x, __int64 unused, int value)
             f2 = *(float*)(ptr2 + 8);
             done:
             if (!(f2 <= f)) {
-                if (x < f) goto done4;
-                if (x < f2) goto done3;
+                if (afHour < f) goto done4;
+                if (afHour < f2) goto done3;
                 goto done4;
             }
             done2:
-            if (!(x >= f)) {
-                if (x >= f2) goto done4;
+            if (!(afHour >= f)) {
+                if (afHour >= f2) goto done4;
             }
             done3:
             result = i;

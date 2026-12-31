@@ -35,13 +35,13 @@ public:
     bool unk19;
 };
 
-void BSCacheDriveSystemUtility_Initialize(TaskState* self, bool enable) {
+void BSCacheDriveSystemUtility_Initialize(TaskState* self, bool abClearCacheDrive) {
     if (self->unk18)
         return;
-    if (self->unk14 != 0 && (self->unk14 != 2 || enable != 1 || self->unk19))
+    if (self->unk14 != 0 && (self->unk14 != 2 || abClearCacheDrive != 1 || self->unk19))
         return;
     self->onDeactivate();
-    self->unk19 = enable;
+    self->unk19 = abClearCacheDrive;
     self->unk14 = 1;
     self->unk18 = true;
     self->onActivate();
@@ -63,11 +63,11 @@ void BSCacheDriveSystemUtility_Destroy(__int64 self)
 }
 
 // @f4 0x14292d3b0  bssystemutilities/BSCacheDriveSystemUtility.cpp:60
-void *BSCacheDriveSystemUtility_QPartitionPrefix(const void *object, uint32_t index) {
+void *BSCacheDriveSystemUtility_QPartitionPrefix(const void *object, uint32_t auiPartitionIndex) {
   const char *bytes = static_cast<const char *>(object);
   void *const *entries = *reinterpret_cast<void *const *const *>(bytes + 8);
-  if (entries && index < *reinterpret_cast<const uint32_t *>(bytes + 0x10)) {
-    return entries[index];
+  if (entries && auiPartitionIndex < *reinterpret_cast<const uint32_t *>(bytes + 0x10)) {
+    return entries[auiPartitionIndex];
   }
   return nullptr;
 }

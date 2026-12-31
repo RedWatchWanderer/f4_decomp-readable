@@ -421,14 +421,14 @@ struct CreationClubMenu_HandleEvent_Struct {
     float unk3c;
 };
 
-extern "C" void CreationClubMenu_HandleEvent(void* self, CreationClubMenu_HandleEvent_Struct* obj)
+extern "C" void CreationClubMenu_HandleEvent(void* self, CreationClubMenu_HandleEvent_Struct* apEvent)
 {
-    if (obj->unk30 == 0xC) {
-        float f1 = obj->unk38;
-        float f2 = obj->unk3c;
+    if (apEvent->unk30 == 0xC) {
+        float f1 = apEvent->unk38;
+        float f2 = apEvent->unk3c;
         CreationClubMenu_OnRightStickInput(reinterpret_cast<uint8_t*>(self) - 0x10, f1, f2);
     }
-    obj->unk24 = 2;
+    apEvent->unk24 = 2;
 }
 
 // @f4 0x140b46d60  game/interface/menus/CreationClubMenu.cpp:3834
@@ -9018,11 +9018,11 @@ void CreationClub_StringStringRequest_dtor(uint64_t *self)
 }   // namespace ns_CreationClub_StringStringRequest_dtor
 
 // @f4 0x140b5bbd0  bscore/bstarrayalg.h:114
-int BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest(void* owner, Interface* object)
+int BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest(void* owner, Interface* apThing)
 {
-    if (object != NULL)
+    if (apThing != NULL)
     {
-        object->unknown000(1);
+        apThing->unknown000(1);
     }
     return 1;
 }

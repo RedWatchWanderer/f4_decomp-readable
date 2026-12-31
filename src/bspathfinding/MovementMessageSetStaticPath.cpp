@@ -111,9 +111,9 @@ public:
 };
 
 // src: reasoned name (forwards the holder's flag to the target's virtual setter).
-void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* target)
+void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* arStream)
 {
-    target->Slot10(self->flag);
+    arStream->Slot10(self->flag);
 }
 
 // @f4 0x142538600  bspathfinding/MovementMessageSetStaticPath.cpp:80
@@ -515,9 +515,9 @@ MovementMessageSetStaticPath* BSTDerivedCreator_MovementMessageSetStaticPath_Mov
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 

@@ -288,11 +288,11 @@ void BSPathingLocation_ctor_2(void* object, const void* source);
 
 // Copies the common part from the source with BSPathingLocation_ctor_2, clears the pointer at +0x30 and stores the flags byte at
 // +0x2B; returns the object.
-char* BSVirtualPathingNode_ctor_uchar(char* object, const void* source, char flags)
+char* BSVirtualPathingNode_ctor_uchar(char* object, const void* arLocation, char aucFlags)
 {
-    BSPathingLocation_ctor_2(object, source);
+    BSPathingLocation_ctor_2(object, arLocation);
     *reinterpret_cast<void**>(object + 0x30) = 0;
-    object[0x2B] = flags;
+    object[0x2B] = aucFlags;
     return object;
 }
 
@@ -301,10 +301,10 @@ void BSPathingLocation_Read(void* object, void* target);
 void BSTPathingFactoryManager_Read_MovementMessage(void* target, void* member);
 
 // Runs BSPathingLocation_Read for the object and the target, then BSTPathingFactoryManager_Read_MovementMessage on the target with the object's member at +0x30.
-void BSVirtualPathingNode_Read(char* object, void* target)
+void BSVirtualPathingNode_Read(char* object, void* arStream)
 {
-    BSPathingLocation_Read(object, target);
-    BSTPathingFactoryManager_Read_MovementMessage(target, object + 0x30);
+    BSPathingLocation_Read(object, arStream);
+    BSTPathingFactoryManager_Read_MovementMessage(arStream, object + 0x30);
 }
 
 // @f4 0x1424fb880  bspathfinding/BSVirtualPathingNode.cpp:267

@@ -55,11 +55,11 @@ extern "C" bool BSResource_LooseFileLocation_FileExists(const char* apCanonicalF
 }   // namespace ns_BSResource_LooseFileLocation_FileExists
 
 // @f4 0x141b8f590  bsresource/win32/BSResourceLooseFiles_Win32.cpp:39
-bool BSResource_LooseFileLocation_DirectoryExists(LPCSTR fileName)
+bool BSResource_LooseFileLocation_DirectoryExists(LPCSTR apCanonicalFullPath)
 {
     WIN32_FILE_ATTRIBUTE_DATA attr;
     bool bresult = false;
-    if (GetFileAttributesExA(fileName, GetFileExInfoStandard, &attr))
+    if (GetFileAttributesExA(apCanonicalFullPath, GetFileExInfoStandard, &attr))
     {
         if (attr.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
             bresult = true;

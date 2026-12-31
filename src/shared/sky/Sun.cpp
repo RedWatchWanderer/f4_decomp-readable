@@ -107,14 +107,14 @@ struct Float3 {
     float z;
 };
 
-void Sun_CalcDirectionalAmbient(Float3* out, const Float3* scale, const Color32* color)
+void Sun_CalcDirectionalAmbient(Float3* arOutColor, const Float3* arBaseColor, const Color32* arScaleSetting)
 {
-    uint32_t packed = color->value;
+    uint32_t packed = arScaleSetting->value;
     const float inv255 = 0.0078125f;
 
-    out->x = (float)(packed >> 24) * scale->x * inv255;
-    out->y = (float)((packed >> 16) & 0xFF) * scale->y * inv255;
-    out->z = (float)((packed >> 8) & 0xFF) * scale->z * inv255;
+    arOutColor->x = (float)(packed >> 24) * arBaseColor->x * inv255;
+    arOutColor->y = (float)((packed >> 16) & 0xFF) * arBaseColor->y * inv255;
+    arOutColor->z = (float)((packed >> 8) & 0xFF) * arBaseColor->z * inv255;
 }
 
 // @f4 0x140659ad0  shared/sky/Sun.cpp:87
@@ -664,18 +664,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

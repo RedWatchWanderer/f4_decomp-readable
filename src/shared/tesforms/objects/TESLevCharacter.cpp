@@ -448,12 +448,12 @@ struct RefCountedObject
     long refCount;
 };
 
-void TESLevCharacter_Clone3D(void* unusedRdx, void* unusedRcx, RefCountedObject** handle)
+void TESLevCharacter_Clone3D(void* unusedRdx, void* unusedRcx, RefCountedObject** arsp3d)
 {
-    RefCountedObject* object = *handle;
+    RefCountedObject* object = *arsp3d;
     if (object != 0)
     {
-        *handle = 0;
+        *arsp3d = 0;
         if (_InterlockedDecrement(&object->refCount) == 0)
             object->unk01();
     }

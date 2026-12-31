@@ -215,10 +215,10 @@ struct PlacedObject
 };
 
 // Copies the new position into the object and marks it changed.
-void CombatViewController_SetView(PlacedObject* object, const NiPoint3* newPosition)
+void CombatViewController_SetView(PlacedObject* object, const NiPoint3* arViewLocation)
 {
     NiPoint3* destination = &object->position;
-    *destination = *newPosition;
+    *destination = *arViewLocation;
     object->dirtyFlags |= 1;
 }
 

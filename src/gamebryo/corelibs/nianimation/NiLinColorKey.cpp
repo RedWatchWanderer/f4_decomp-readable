@@ -81,7 +81,7 @@ void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int
 // @f4 0x141c4e590  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:127
 struct Element20 { uint32_t v[5]; };
 void NiColorKey_SaveBinary(void* self, Element20* e);
-void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiColorKey_SaveBinary(self, p + i); }
+void ProcessElements(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiColorKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c4e5f0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:37
 namespace ns_NiLinColorKey_Copy {

@@ -3187,11 +3187,11 @@ MoveNode* BSQueuedResourceCollection_HandleEntry_ctor_BShkbHkxDB_2(MoveNode* dst
 // @f4 0x1414a9b60  bsmain/BSQueuedResourceCollection.h:104
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BSAnimationDBData(void** apThis, void** apOther, void* apArg)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSAnimationDBData(void** apThis, void** amHandle, void* amName)
 {
-	apThis[0] = *apOther;
-	*apOther = 0;
-	BSFixedString_ctor_3(apThis + 1, apArg);
+	apThis[0] = *amHandle;
+	*amHandle = 0;
+	BSFixedString_ctor_3(apThis + 1, amName);
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }
@@ -4937,9 +4937,9 @@ void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFi
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* product)
+void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
@@ -4951,9 +4951,9 @@ void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*,
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* product)
+void BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
@@ -4981,9 +4981,9 @@ struct Self {
     void* value;
 };
 
-void BSTScatterTableKernel_DestructEntry_ushort(Self* self)
+void BSTScatterTableKernel_DestructEntry_ushort(Self* apEntry)
 {
-    self->value = nullptr;
+    apEntry->value = nullptr;
 }
 
 // @f4 0x1414ac250  bscore/BSTScatterTable.h:211
@@ -5248,7 +5248,7 @@ template void BSTArray<HkxHandle, BSTArrayHeapAllocator>::DestructItems(unsigned
 
 // @f4 0x1414ac390  bsresource/BSResourceEntryDB.h:1371
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(char*, int, unsigned char);
-void BSResource_EntryDB_BShkbHkxDB_DBTraits_DoLoadIfSameOrBetter(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(self + 0x100, a, 1); }
+void BSResource_EntryDB_BShkbHkxDB_DBTraits_DoLoadIfSameOrBetter(char* self, int aPriority) { BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(self + 0x100, aPriority, 1); }
 
 // @f4 0x1414ac3a0  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_DoMergeLoadsFromTo {
@@ -5427,7 +5427,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_4bc9d576(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BShkbHkxDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BShkbHkxDB(Owner* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -5444,7 +5444,7 @@ bool BSResource_EntryDBBase_GetEntry_BShkbHkxDB(Owner* owner, void* arNameID, vo
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BShkbHkxDB
@@ -5513,19 +5513,19 @@ struct BSFixedStringIBSTCreatorBSAnimationDBDataEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorBSAnimationDBDataEntry* GetNewEntry(BSFixedStringIBSTCreatorBSAnimationDBDataEntry* entries);
+    BSFixedStringIBSTCreatorBSAnimationDBDataEntry* GetNewEntry(BSFixedStringIBSTCreatorBSAnimationDBDataEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorBSAnimationDBDataEntry* BSFixedStringIBSTCreatorBSAnimationDBDataEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorBSAnimationDBDataEntry* entries)
+BSFixedStringIBSTCreatorBSAnimationDBDataEntry* BSFixedStringIBSTCreatorBSAnimationDBDataEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorBSAnimationDBDataEntry* apTable)
 {
     BSFixedStringIBSTCreatorBSAnimationDBDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -5643,15 +5643,15 @@ void BSQueuedResourceCollection_OnErrorImpl_BShkbHkxDB()
 }
 
 // @f4 0x1414ac990  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSAnimationDBData(void* rcx)
+void* BSTObjectArena_PageEnd_BSAnimationDBData(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1414ac9a0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSAnimationDBData(void* rcx)
+void* BSTObjectArena_PageEndT_BSAnimationDBData(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1414acea0  bsresource/bsresourcestreamer.h:273

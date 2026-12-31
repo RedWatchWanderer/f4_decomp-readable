@@ -5627,42 +5627,42 @@ struct StackObj58
 
 extern "C" void BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_f0cb45f3(void*, void*, void*, void*);
 
-unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e170(BSFastNavmeshTriLocation* apArg1, Object2* apArg2, Object3* ariLastEdge, void* arFunctor)
+unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e170(BSFastNavmeshTriLocation* arStart, Object2* arEnd, Object3* ariLastEdge, void* arFunctor)
 {
     unsigned char tmp;
     StackObj58 traverseFunctor;
     StackObj30 edgeLocation;
     StackObj20 rayCast;
     int tmp5;
-    unsigned short value = apArg1->usTriangle;
+    unsigned short value = arStart->usTriangle;
     tmp = 0;
-    if (value != apArg2->m8)
+    if (value != arEnd->m8)
     {
         goto rest;
     }
-    if (apArg1->pNavMesh != apArg2->m0)
+    if (arStart->pNavMesh != arEnd->m0)
     {
         goto rest;
     }
     return true;
 rest:
-    float value2 = apArg1->Location_x;
-    float value3 = apArg1->Location_y;
+    float value2 = arStart->Location_x;
+    float value3 = arStart->Location_y;
     traverseFunctor.m8 = &tmp;
-    void* value4 = apArg1->pNavMesh;
-    traverseFunctor.m0 = apArg2;
+    void* value4 = arStart->pNavMesh;
+    traverseFunctor.m0 = arEnd;
     edgeLocation.m18 = value2;
-    float value5 = apArg1->Location_z;
+    float value5 = arStart->Location_z;
     edgeLocation.m1c = value3;
     edgeLocation.m0 = value4;
     int value6 = ariLastEdge->m0;
-    traverseFunctor.m10 = apArg1;
+    traverseFunctor.m10 = arStart;
     edgeLocation.m20 = value5;
     edgeLocation.m10 = value6;
     traverseFunctor.m18 = arFunctor;
     rayCast.m0 = &edgeLocation;
     traverseFunctor.m20 = ariLastEdge;
-    rayCast.m8 = &apArg2->m10;
+    rayCast.m8 = &arEnd->m10;
     edgeLocation.m8 = value;
     BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_f0cb45f3(&rayCast, &tmp5, &traverseFunctor, &edgeLocation);
     return tmp;
@@ -7467,12 +7467,12 @@ struct Outer
 void BSTBTreePolicy_ClearNode_BSNavmeshInfo(BlockPool* pool, PoolRoot* root, uint32_t* scratch, bool release);
 void BSTObjectArenaHeapAlloc_Deallocate(BlockPool* pool, PoolBlock* block);
 
-void BSTHashMapBase_Clear_BSNavmeshInfo(Outer* object, bool release)
+void BSTHashMapBase_Clear_BSNavmeshInfo(Outer* object, bool abFreeMemory)
 {
     BlockPool* pool = &object->pool;
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_BSNavmeshInfo(pool, &pool->root, &scratch, release);
-    if (release)
+    BSTBTreePolicy_ClearNode_BSNavmeshInfo(pool, &pool->root, &scratch, abFreeMemory);
+    if (abFreeMemory)
     {
         PoolBlock* block = pool->blocks;
         if (block)
@@ -7508,7 +7508,7 @@ struct PoolRoot
 
 struct BlockPool
 {
-    void BSTBTreePolicy_ClearImpl_BSNavmeshInfo(bool release);
+    void BSTBTreePolicy_ClearImpl_BSNavmeshInfo(bool abFreeMemory);
     void BSTBTreePolicy_ClearNode_BSNavmeshInfo(PoolRoot* root, uint32_t* scratch, bool release);
     void BSTObjectArenaHeapAlloc_Deallocate(PoolBlock* block);   // gives a block back
 
@@ -7518,11 +7518,11 @@ struct BlockPool
     PoolBlock* blocks;
 };
 
-void BlockPool::BSTBTreePolicy_ClearImpl_BSNavmeshInfo(bool release)
+void BlockPool::BSTBTreePolicy_ClearImpl_BSNavmeshInfo(bool abFreeMemory)
 {
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_BSNavmeshInfo(&root, &scratch, release);
-    if (release)
+    BSTBTreePolicy_ClearNode_BSNavmeshInfo(&root, &scratch, abFreeMemory);
+    if (abFreeMemory)
     {
         PoolBlock* block = blocks;
         while (block)
@@ -8235,9 +8235,9 @@ void* BSPathingAvoidNode_GetPoint1(void* value)
 }
 
 // @f4 0x1411ebba0  bssystem/BSTSmartPointer.h:74
-__int64 GetPtr_CombatNavmeshSearch(const __int64* value)
+__int64 GetPtr_CombatNavmeshSearch(const __int64* aPtr)
 {
-    return *value;
+    return *aPtr;
 }
 
 // @f4 0x1411ebbb0  bspathfinding/BSPathingAvoidNode.h:64
@@ -8336,9 +8336,9 @@ struct ScrapArrayParts {
 
 // src: reasoned name (BSTArray<T>::MoveItems for 8-byte items, one instance of the template). Moves count items
 // within the array's block.
-void BSTArray_MoveItems_BSNavmesh(ScrapArrayParts* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSNavmesh(ScrapArrayParts* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    array->base.MoveItems(array->allocator.data, destIndex, srcIndex, count, 8);
+    array->base.MoveItems(array->allocator.data, aiDestIndex, aiSrcIndex, aiCount, 8);
 }
 
 // @f4 0x1411ebc50  game/ai/combat/CombatPathUtilities.h:284

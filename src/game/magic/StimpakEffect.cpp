@@ -670,16 +670,16 @@ struct Vec {
     uint32_t size;
 };
 
-extern "C" void StimpakEffect_SaveGame(Cls* self, Vec* vec)
+extern "C" void StimpakEffect_SaveGame(Cls* self, Vec* apSaveGameBuffer)
 {
     DualValueModifierEffect_SaveGame(self);
     uint8_t value = self->b0b8;
-    uint32_t newSize = vec->size + 1;
-    if (newSize > vec->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(vec, newSize);
+    uint32_t newSize = apSaveGameBuffer->size + 1;
+    if (newSize > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    vec->data[vec->size] = value;
-    vec->size = newSize;
+    apSaveGameBuffer->data[apSaveGameBuffer->size] = value;
+    apSaveGameBuffer->size = newSize;
 }
 
 // @f4 0x142a98aa0  bsmain/bspointerhandlemanager.h:615

@@ -672,10 +672,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_FlexTriangleMesh_CollisionGeometryCache: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_FlexTriangleMesh_CollisionGeometryCache(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_FlexTriangleMesh_CollisionGeometryCache(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -706,10 +706,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_NVFlex_CollisionGeometryCache_ShapeRef(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 

@@ -1153,11 +1153,11 @@ bool TESWorldSpace::GetCantWaitHere()
 }   // namespace ns_TESWorldSpace_GetCantWaitHere
 
 // @f4 0x1404931b0  shared/tesforms/world/TESWorldSpace.cpp:2442
-extern "C" void TESWorldSpace_SetCantWaitHere(void* rcx, uint8_t r8)
+extern "C" void TESWorldSpace_SetCantWaitHere(void* rcx, uint8_t abVal)
 {
     uint32_t* target = (uint32_t*)((uint8_t*)rcx + 0x10);
 
-    if (r8 != 0)
+    if (abVal != 0)
     {
         *target |= 0x80000;
     }
@@ -1969,10 +1969,10 @@ inline float Floor(float value)
 }
 
 // Packs the 4096-unit cell coordinates of a point into one key: x in the high half, y in the low half.
-uint32_t TESWorldSpace_GetKeyForWorldCoord(const NiPoint3& point)
+uint32_t TESWorldSpace_GetKeyForWorldCoord(const NiPoint3& aCoord)
 {
-    int icellx = static_cast<int>(Floor(point.x)) >> 12;
-    int icelly = static_cast<int>(Floor(point.y)) >> 12;
+    int icellx = static_cast<int>(Floor(aCoord.x)) >> 12;
+    int icelly = static_cast<int>(Floor(aCoord.y)) >> 12;
     return (icellx << 16) | static_cast<uint16_t>(icelly);
 }
 
@@ -2951,8 +2951,8 @@ struct PositionQuery {
 };
 extern void TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(void *owner, PositionQuery *query);
 // src: reasoned — resolves a result from a position and the shared query scale.
-void *QueryResultAtPosition(void *owner, const float *position) {
-  PositionQuery functor = {{position[0], position[1], position[2], real_7f7fffff},
+void *QueryResultAtPosition(void *owner, const float *arLocation) {
+  PositionQuery functor = {{arLocation[0], arLocation[1], arLocation[2], real_7f7fffff},
                          0};
   TESWorldSpace_ForEachPerch_FindClosestPerchFunctor(owner, &functor);
   return functor.result;
@@ -4332,13 +4332,13 @@ bool TESWorldSpace_IsFormTypeChild(TESWorldSpace* unused, unsigned char aeType)
 bool IsCellChildFormType(unsigned char a_formType);
 
 // True for form types 0x3F and 0x4D, else whatever IsCellChildFormType says.
-bool TESWorldSpace_IsFormTypeWorldChild(unsigned char a_formType)
+bool TESWorldSpace_IsFormTypeWorldChild(unsigned char aeType)
 {
-	if (a_formType == 0x3F)
+	if (aeType == 0x3F)
 		return true;
-	if (a_formType == 0x4D)
+	if (aeType == 0x4D)
 		return true;
-	return IsCellChildFormType(a_formType);
+	return IsCellChildFormType(aeType);
 }
 
 // @f4 0x140497fe0  shared/tesforms/world/TESWorldSpace.cpp:4218
@@ -7162,7 +7162,7 @@ public:
 
 // src: RTTI (vtable ??_7?$NiTMap@PEAVTESFile@@PEAUOFFSET_DATA@TESWorldSpace@@@@6B@)
 template <>
-NiTMap<TESFile*, TESWorldSpace::OFFSET_DATA*>::NiTMap(unsigned int hashSize) : NiTMapBase<DFALL<NiTMapItem<TESFile*, TESWorldSpace::OFFSET_DATA*> >, TESFile*, TESWorldSpace::OFFSET_DATA*>(hashSize)
+NiTMap<TESFile*, TESWorldSpace::OFFSET_DATA*>::NiTMap(unsigned int uiHashSize) : NiTMapBase<DFALL<NiTMapItem<TESFile*, TESWorldSpace::OFFSET_DATA*> >, TESFile*, TESWorldSpace::OFFSET_DATA*>(uiHashSize)
 {
 }
 }   // namespace ns_NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_ctor
@@ -7707,10 +7707,10 @@ public:
 };
 
 // Reasoned: functor; deletes the object if any, continues.
-int32_t BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call(void* unused1, void* unused2, BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call_Object* object)
+int32_t BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call(void* unused1, void* unused2, BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call_Object* apItem)
 {
-    if (object)
-        delete object;
+    if (apItem)
+        delete apItem;
     return 1;
 }
 
@@ -8060,9 +8060,9 @@ extern "C" {
     void BGSLargeRefData_AddOverlapDataForRef(void* param_rcx);
 }
 
-int32_t LargeRefDataUpdateFunc_operator_call(void* param_rcx, void* param_rdx)
+int32_t LargeRefDataUpdateFunc_operator_call(void* param_rcx, void* apRef)
 {
-    if (param_rdx != nullptr)
+    if (apRef != nullptr)
     {
         void* val = *(void**)param_rcx;
         BGSLargeRefData_AddOverlapDataForRef(val);
@@ -8872,58 +8872,58 @@ void BSTArray_ConstructDefaultItems_WorldSkyCellSaveData(Arr* arr, uint32_t aiSt
 }   // namespace ns_BSTArray_ConstructDefaultItems_WorldSkyCellSaveData
 
 // @f4 0x14049c760  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_TESObjectCELL(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_TESObjectCELL(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
 // @f4 0x14049c780  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_BSSimpleList(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_BSSimpleList(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
 // @f4 0x14049c7a0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_BSTArray_NiPointer(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
 // @f4 0x14049c7c0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_uint_BGSLocation(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_uint_BGSLocation(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        int value = *(int*)apArg3;
-        *(int*)apArg1 = value;
+        int value = *(int*)aKey;
+        *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
@@ -9704,15 +9704,15 @@ bool BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup(BSTArray* 
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x14049d490  gamebryo/corelibs/nimain/nitmapbase.inl:181
-bool NiTMapBase_IsKeysEqual_TESWorldSpace(const void* context, const void* left, const void* right)
+bool NiTMapBase_IsKeysEqual_TESWorldSpace(const void* context, const void* key1, const void* key2)
 {
-    return left == right;
+    return key1 == key2;
 }
 
 // @f4 0x14049d5e0  gamebryo/corelibs/nimain/nitmapbase.inl:171
-unsigned int NiTMapBase_KeyToHashIndex_TESWorldSpace(char* apThis, unsigned __int64 auiKey)
+unsigned int NiTMapBase_KeyToHashIndex_TESWorldSpace(char* apThis, unsigned __int64 key)
 {
-	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
+	return static_cast<unsigned int>(key % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
 // @f4 0x14049d5f0  gamebryo/corelibs/nimain/nitmap.inl:26
@@ -10836,9 +10836,9 @@ public:
     void NiTMapBase_SetValue_TESWorldSpace(WorldOffsetMapItem* item, TESFile* file, TESWorldSpace::OFFSET_DATA* offsets);
 };
 
-void WorldOffsetMap::NiTMapBase_SetValue_TESWorldSpace(WorldOffsetMapItem* pkItem, TESFile* file, TESWorldSpace::OFFSET_DATA* val)
+void WorldOffsetMap::NiTMapBase_SetValue_TESWorldSpace(WorldOffsetMapItem* pkItem, TESFile* key, TESWorldSpace::OFFSET_DATA* val)
 {
-    pkItem->key = file;
+    pkItem->key = key;
     pkItem->value = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_TESWorldSpace

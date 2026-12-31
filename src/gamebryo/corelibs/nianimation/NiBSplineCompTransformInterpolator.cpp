@@ -23,15 +23,15 @@ struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
     uint32_t unk74;
 };
 
-extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTransformInterpolator_CopyMembers_Struct* self, NiBSplineCompTransformInterpolator_CopyMembers_Struct* other)
+extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTransformInterpolator_CopyMembers_Struct* self, NiBSplineCompTransformInterpolator_CopyMembers_Struct* pkDest)
 {
-    NiBSplineTransformInterpolator_CopyMembers(self, other);
-    other->unk60 = self->unk60;
-    other->unk64 = self->unk64;
-    other->unk68 = self->unk68;
-    other->unk6c = self->unk6c;
-    other->unk70 = self->unk70;
-    other->unk74 = self->unk74;
+    NiBSplineTransformInterpolator_CopyMembers(self, pkDest);
+    pkDest->unk60 = self->unk60;
+    pkDest->unk64 = self->unk64;
+    pkDest->unk68 = self->unk68;
+    pkDest->unk6c = self->unk6c;
+    pkDest->unk70 = self->unk70;
+    pkDest->unk74 = self->unk74;
 }
 
 // @f4 0x141c37e20  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:207
@@ -56,10 +56,10 @@ typedef int64_t (*SplineFn)(SplineInterp*, void*, unsigned int);
 
 void NiBSplineTransformInterpolator_LoadBinary(TransformInterp*, TransformInterpArg*);
 
-void NiBSplineCompTransformInterpolator_LoadBinary(TransformInterp* self, TransformInterpArg* arg)
+void NiBSplineCompTransformInterpolator_LoadBinary(TransformInterp* self, TransformInterpArg* kStream)
 {
-    NiBSplineTransformInterpolator_LoadBinary(self, arg);
-    SplineInterp* spline = arg->spline;
+    NiBSplineTransformInterpolator_LoadBinary(self, kStream);
+    SplineInterp* spline = kStream->spline;
     spline->total += ((SplineFn)spline->vtable[5])(spline, self->buffer, 0x18u);
 }
 
@@ -151,9 +151,9 @@ struct Object
 extern void* NiBSplineCompTransformInterpolator_vftable[];
 void NiBSplineTransformInterpolator_ctor_NiBSplineData(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-Object* NiBSplineCompTransformInterpolator_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+Object* NiBSplineCompTransformInterpolator_ctor(Object* apThis, unsigned __int64 pkData, unsigned __int64 kTransCPHandle, unsigned __int64 kRotCPHandle, unsigned int kScaleCPHandle, unsigned __int64 pkBasisData)
 {
-	NiBSplineTransformInterpolator_ctor_NiBSplineData(apThis, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	NiBSplineTransformInterpolator_ctor_NiBSplineData(apThis, pkData, kTransCPHandle, kRotCPHandle, (unsigned int)kScaleCPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompTransformInterpolator_vftable;
 	apThis->u60 = 0x7f7fffff7f7fffff;
 	apThis->u68 = 0x7f7fffff7f7fffff;

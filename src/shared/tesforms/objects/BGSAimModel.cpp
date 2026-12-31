@@ -602,9 +602,9 @@ struct Copy64
     int unk3c;
 };
 
-Copy64* BGSAimModel_Data_ctor_2(Copy64* dst, const Copy64* src)
+Copy64* BGSAimModel_Data_ctor_2(Copy64* dst, const Copy64* arCopy)
 {
-    *dst = *src;
+    *dst = *arCopy;
     return dst;
 }
 
@@ -616,28 +616,28 @@ struct Matrix4 {
     float m20, m21, m22, m23;
     float m30, m31, m32, m33;
 
-    Matrix4* BGSAimModel_Data_operator_assign(const Matrix4& other);
+    Matrix4* BGSAimModel_Data_operator_assign(const Matrix4& arCopy);
 };
 
 // Copies every element from other and returns this.
-Matrix4* Matrix4::BGSAimModel_Data_operator_assign(const Matrix4& other)
+Matrix4* Matrix4::BGSAimModel_Data_operator_assign(const Matrix4& arCopy)
 {
-    m00 = other.m00;
-    m01 = other.m01;
-    m02 = other.m02;
-    m03 = other.m03;
-    m10 = other.m10;
-    m11 = other.m11;
-    m12 = other.m12;
-    m13 = other.m13;
-    m20 = other.m20;
-    m21 = other.m21;
-    m22 = other.m22;
-    m23 = other.m23;
-    m30 = other.m30;
-    m31 = other.m31;
-    m32 = other.m32;
-    m33 = other.m33;
+    m00 = arCopy.m00;
+    m01 = arCopy.m01;
+    m02 = arCopy.m02;
+    m03 = arCopy.m03;
+    m10 = arCopy.m10;
+    m11 = arCopy.m11;
+    m12 = arCopy.m12;
+    m13 = arCopy.m13;
+    m20 = arCopy.m20;
+    m21 = arCopy.m21;
+    m22 = arCopy.m22;
+    m23 = arCopy.m23;
+    m30 = arCopy.m30;
+    m31 = arCopy.m31;
+    m32 = arCopy.m32;
+    m33 = arCopy.m33;
     return this;
 }
 

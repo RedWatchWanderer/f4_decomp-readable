@@ -26,10 +26,10 @@ struct FirstPassedVisitor {
 
 // src: reasoned name (one instance of a visitor template). Remembers whether an object passes the test; asks for the
 // next one until one has.
-uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* visitor, SlotOneTested** object)
+uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* visitor, SlotOneTested** aspGraph)
 {
-    if (*object) {
-        visitor->found = visitor->found || (*object)->Test();
+    if (*aspGraph) {
+        visitor->found = visitor->found || (*aspGraph)->Test();
     }
     return visitor->found == false;
 }
@@ -48,12 +48,12 @@ struct Visitor
 {
     bool found;
 
-    int RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Object** entry);
+    int RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Object** aspGraph);
 };
 
-int Visitor::RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Object** entry)
+int Visitor::RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Object** aspGraph)
 {
-    Object* object = *entry;
+    Object* object = *aspGraph;
     if (object)
         found = found || object->Check();
     return 1;
@@ -76,10 +76,10 @@ struct AnyPassedVisitor {
 
 // src: reasoned name (one instance of a visitor template). Remembers whether any object passes the test; always
 // asks for the next one.
-uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisitor* visitor, SlotThreeTested** object)
+uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisitor* visitor, SlotThreeTested** aspGraph)
 {
-    if (*object) {
-        visitor->any = visitor->any || (*object)->Test();
+    if (*aspGraph) {
+        visitor->any = visitor->any || (*aspGraph)->Test();
     }
     return 1;
 }
@@ -135,10 +135,10 @@ struct FlaggedRunVisitor {
 
 // src: reasoned name (one instance of a visitor template). Runs the item when there is one, marks the visitor as
 // having seen an item, and asks for the next.
-uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor* visitor, FlaggedVisitItem** item)
+uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor* visitor, FlaggedVisitItem** aspGraph)
 {
-    if (*item) {
-        (*item)->Run();
+    if (*aspGraph) {
+        (*aspGraph)->Run();
         visitor->visited = true;
     }
     return 1;
@@ -230,16 +230,16 @@ public:
 
 // src: reasoned name. A visitor that applies its mode to each object and remembers that it did.
 struct ApplyModeVisitor {
-    uint32_t RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(ModeTarget* const& target);
+    uint32_t RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(ModeTarget* const& aspGraph);
 
     bool applied;  // 00
     uint8_t mode;  // 01
 };
 
 // Applies the mode to a non-null object, notes it, and asks for the next one.
-uint32_t ApplyModeVisitor::RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(ModeTarget* const& target)
+uint32_t ApplyModeVisitor::RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(ModeTarget* const& aspGraph)
 {
-    ModeTarget* object = target;
+    ModeTarget* object = aspGraph;
     if (object) {
         object->SetMode(mode);
         applied = true;
@@ -543,7 +543,7 @@ public:
 // src: reasoned name. A visitor that asks each object to fill in a result and stops once it has one.
 class QueryVisitor {
 public:
-    bool RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(QueriedObject* const& object);
+    bool RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(QueriedObject* const& aspGraph);
 
     void* result;  // 00
     void* extra;   // 08
@@ -552,9 +552,9 @@ public:
 
 // Lets a non-null object fill in the result and the extra field, notes that it asked, and returns whether there is
 // still no result.
-bool QueryVisitor::RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(QueriedObject* const& object)
+bool QueryVisitor::RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(QueriedObject* const& aspGraph)
 {
-    QueriedObject* target = object;
+    QueriedObject* target = aspGraph;
     if (target) {
         target->Fill(this, &extra);
         asked = true;
@@ -591,16 +591,16 @@ public:
 
 // src: reasoned name. A visitor that offers its value to each object and remembers that it did.
 struct OfferVisitor {
-    uint32_t RagdollSystemUtils_RagdollInstanceCreated_operator_call(OfferTarget* const& target);
+    uint32_t RagdollSystemUtils_RagdollInstanceCreated_operator_call(OfferTarget* const& aspGraph);
 
     OfferedValue* value;  // 00
     bool offered;         // 08
 };
 
 // Offers the value to a non-null object, notes it, and asks for the next one.
-uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(OfferTarget* const& target)
+uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(OfferTarget* const& aspGraph)
 {
-    OfferTarget* object = target;
+    OfferTarget* object = aspGraph;
     if (object) {
         object->Offer(value);
         offered = true;

@@ -116,19 +116,19 @@ void NiStream_ReadLinkID(ChunkRecord* aRecord);
 
 // Writes the chunk's two blocks into the record's writer.
 // src: reasoned name
-void bhkNPCollisionObject_LoadBinary(Chunk* aChunk, ChunkRecord* aRecord)
+void bhkNPCollisionObject_LoadBinary(Chunk* aChunk, ChunkRecord* arStream)
 {
-    NiCollisionObject_LoadBinary(aChunk, aRecord);
+    NiCollisionObject_LoadBinary(aChunk, arStream);
 
-    ChunkWriter* writer = aRecord->m_pWriter;
+    ChunkWriter* writer = arStream->m_pWriter;
     writer->m_uiOffset += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x18, 2);
 
-    if (aRecord->m_uiField08 < 0x78)
-        NiStream_ReadLinkID(aRecord);
+    if (arStream->m_uiField08 < 0x78)
+        NiStream_ReadLinkID(arStream);
     aChunk->m_usFlags18 |= 0x80;
-    NiStream_ReadLinkID(aRecord);
+    NiStream_ReadLinkID(arStream);
 
-    writer = aRecord->m_pWriter;
+    writer = arStream->m_pWriter;
     writer->m_uiOffset += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x28, 4);
 }
 
@@ -219,12 +219,12 @@ struct EventForwarder {
     void bhkNPCollisionObject_RegisterStreamables(const Event*);
 };
 
-void EventForwarder::bhkNPCollisionObject_RegisterStreamables(const Event* event)
+void EventForwarder::bhkNPCollisionObject_RegisterStreamables(const Event* arStream)
 {
-    if (NiCollisionObject_RegisterStreamables(event)) {
+    if (NiCollisionObject_RegisterStreamables(arStream)) {
         EventTarget* target = secondaryTarget;
         if (target) {
-            target->dispatch->onEvent(target, event);
+            target->dispatch->onEvent(target, arStream);
         }
     }
 }

@@ -37,11 +37,11 @@ struct NiStream
 void NiPSysModifierCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysModifierFloatCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream* stream)
+void NiPSysModifierFloatCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream* kStream)
 {
-	NiPSysModifierCtlr_LoadBinary(self, stream);
-	if (stream->fileVersion < 0x0A010068)
-		NiStream_ReadLinkID(stream);
+	NiPSysModifierCtlr_LoadBinary(self, kStream);
+	if (kStream->fileVersion < 0x0A010068)
+		NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c7ff10  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:129

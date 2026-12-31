@@ -5982,18 +5982,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -6678,11 +6678,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailImpl_BSTSmartPointer@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_CoordData(self, key, BSResource_REntryCache_deadbeef_CoordData);
+    Key** ppresult = BSResource_REntryCache_Search_CoordData(self, arID, BSResource_REntryCache_deadbeef_CoordData);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_CoordData) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailable_CoordData(*ppresult);
         }
     }
@@ -6785,11 +6785,11 @@ void* LookupAndApply(void*, const Key*)
     __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSTSmartPointer@@YAIPEAXPEBUKey@1@@Z");
 void* LookupAndApply(void* self, const Key* key) {
 #else
-uint32_t LookupAndApply(void* self, const Key* key) {
+uint32_t LookupAndApply(void* self, const Key* arID) {
 #endif
-    Key** ppresult = BSResource_REntryCache_Search_CoordData(self, key, BSResource_REntryCache_deadbeef_CoordData);
+    Key** ppresult = BSResource_REntryCache_Search_CoordData(self, arID, BSResource_REntryCache_deadbeef_CoordData);
     if (ppresult && *ppresult && *ppresult != (Key*)BSResource_REntryCache_deadbeef_CoordData) {
-        if (*key == **ppresult) {
+        if (*arID == **ppresult) {
             return BSResource_Entry_ReplicateIfAvailableOrBusy_BSTSmartPointer(*ppresult);
         }
     }
@@ -8770,8 +8770,8 @@ struct Obj {
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
-void FlushRange(Obj* self, bool all) {
-    if (all) {
+void FlushRange(Obj* self, bool abFullQueue) {
+    if (abFullQueue) {
         Inner* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x20; ++i) {
@@ -8819,8 +8819,8 @@ struct Obj {
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
-void FlushRange(Obj* self, bool all) {
-    if (all) {
+void FlushRange(Obj* self, bool abFullQueue) {
+    if (abFullQueue) {
         Inner* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x20; ++i) {

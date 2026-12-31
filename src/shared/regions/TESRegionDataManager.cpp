@@ -173,10 +173,10 @@ class TESRegionDataObjects : public TESRegionData
 };
 
 
-TESRegionDataObjects* TESRegionDataManager::IsRegionDataObjects(TESRegionData* data) const
+TESRegionDataObjects* TESRegionDataManager::IsRegionDataObjects(TESRegionData* apData) const
 {
-    if (data && data->unknown018() == 2)
-        return static_cast<TESRegionDataObjects*>(data);
+    if (apData && apData->unknown018() == 2)
+        return static_cast<TESRegionDataObjects*>(apData);
     return 0;
 }
 
@@ -190,10 +190,10 @@ class TESRegionDataWeather : public TESRegionData
 };
 
 
-TESRegionDataWeather* TESRegionDataManager::IsRegionDataWeather(TESRegionData* data) const
+TESRegionDataWeather* TESRegionDataManager::IsRegionDataWeather(TESRegionData* apData) const
 {
-    if (data && data->unknown018() == 3)
-        return static_cast<TESRegionDataWeather*>(data);
+    if (apData && apData->unknown018() == 3)
+        return static_cast<TESRegionDataWeather*>(apData);
     return 0;
 }
 
@@ -207,10 +207,10 @@ class TESRegionDataMap : public TESRegionData
 };
 
 
-TESRegionDataMap* TESRegionDataManager::IsRegionDataMap(TESRegionData* data) const
+TESRegionDataMap* TESRegionDataManager::IsRegionDataMap(TESRegionData* apData) const
 {
-    if (data && data->unknown018() == 4)
-        return static_cast<TESRegionDataMap*>(data);
+    if (apData && apData->unknown018() == 4)
+        return static_cast<TESRegionDataMap*>(apData);
     return 0;
 }
 
@@ -224,10 +224,10 @@ class TESRegionDataLandscape : public TESRegionData
 };
 
 
-TESRegionDataLandscape* TESRegionDataManager::IsRegionDataLandscape(TESRegionData* data) const
+TESRegionDataLandscape* TESRegionDataManager::IsRegionDataLandscape(TESRegionData* apData) const
 {
-    if (data && data->unknown018() == 5)
-        return static_cast<TESRegionDataLandscape*>(data);
+    if (apData && apData->unknown018() == 5)
+        return static_cast<TESRegionDataLandscape*>(apData);
     return 0;
 }
 
@@ -241,10 +241,10 @@ class TESRegionDataGrass : public TESRegionData
 };
 
 
-TESRegionDataGrass* TESRegionDataManager::IsRegionDataGrass(TESRegionData* data) const
+TESRegionDataGrass* TESRegionDataManager::IsRegionDataGrass(TESRegionData* apData) const
 {
-    if (data && data->unknown018() == 6)
-        return static_cast<TESRegionDataGrass*>(data);
+    if (apData && apData->unknown018() == 6)
+        return static_cast<TESRegionDataGrass*>(apData);
     return 0;
 }
 
@@ -258,10 +258,10 @@ class TESRegionDataSound : public TESRegionData
 };
 
 
-TESRegionDataSound* TESRegionDataManager::IsRegionDataSound(TESRegionData* data) const
+TESRegionDataSound* TESRegionDataManager::IsRegionDataSound(TESRegionData* apData) const
 {
-    if (data && data->unknown018() == 7)
-        return static_cast<TESRegionDataSound*>(data);
+    if (apData && apData->unknown018() == 7)
+        return static_cast<TESRegionDataSound*>(apData);
     return 0;
 }
 

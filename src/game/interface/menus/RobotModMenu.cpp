@@ -103,9 +103,9 @@ struct Context;
 void BuildABot_HandleActorCastPermanentMagicEvent(uint32_t* value);
 
 // Hands a copy of the value on; returns 0.
-int RobotModMenu_ProcessEvent(Context* context, const uint32_t* value)
+int RobotModMenu_ProcessEvent(Context* context, const uint32_t* arEvt)
 {
-    uint32_t copy = *value;
+    uint32_t copy = *arEvt;
     BuildABot_HandleActorCastPermanentMagicEvent(&copy);
     return Continue;
 }
@@ -532,9 +532,9 @@ void RobotModMenu_HighlightWeaponPart(RobotModMenu* object)
 // @f4 0x140bac610  game/interface/menus/RobotModMenu.cpp:359
 void RobotModMenu_ShouldShowModSlot_uchar(void*, void*, int);
 
-void RobotModMenu_ShouldShowModSlot(void* apArg1, void* apArg2)
+void RobotModMenu_ShouldShowModSlot(void* apArg1, void* apKeyword)
 {
-    RobotModMenu_ShouldShowModSlot_uchar(apArg1, apArg2, 0);
+    RobotModMenu_ShouldShowModSlot_uchar(apArg1, apKeyword, 0);
 }
 
 // @f4 0x140bac620  game/interface/menus/RobotModMenu.cpp:1756
@@ -3469,10 +3469,10 @@ int RobotModMenu_lambda_3a1663c6_operator_call(void** object, uint32_t* arData)
 void* BGSObjectInstanceExtra_GetModFromID(int id);
 int RobotModMenu_lambda_19891e11_operator_call(void* a, void* b, int* c);
 
-int RobotModMenu_lambda_c3fe7db8_operator_call(void** a, int* b) {
-    void* pmod = BGSObjectInstanceExtra_GetModFromID(*b);
+int RobotModMenu_lambda_c3fe7db8_operator_call(void** a, int* arData) {
+    void* pmod = BGSObjectInstanceExtra_GetModFromID(*arData);
     if (pmod) {
-        return RobotModMenu_lambda_19891e11_operator_call(*a, pmod, b);
+        return RobotModMenu_lambda_19891e11_operator_call(*a, pmod, arData);
     }
     return 1;
 }
@@ -4844,11 +4844,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_573cf02c(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_573cf02c(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(object, &holderPtr);
 }
@@ -4864,11 +4864,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_c3fe7db8(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_d1db0db0(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_d1db0db0(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_c3fe7db8(object, &holderPtr);
 }
@@ -4892,11 +4892,11 @@ struct IndexRankAdapter
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(BGSObjectInstanceExtra* apThis, IndexRankAdapter*& arpAdapter);
 
 // BGSObjectInstanceExtra::ForEachAttachmentIndexAndRank<lambda>  // src: PDB 1.10.155
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3e9a314c(BGSObjectInstanceExtra* apThis, AttachmentIndexRankFunctor* apFunctor, bool abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3e9a314c(BGSObjectInstanceExtra* apThis, AttachmentIndexRankFunctor* arFunctor, bool abIgnoreCollections)
 {
     IndexRankAdapter adapter;
     adapter.pbIgnoreCollections = &abIgnoreCollections;
-    adapter.pFunctor = apFunctor;
+    adapter.pFunctor = arFunctor;
 
     IndexRankAdapter* pAdapter = &adapter;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(apThis, pAdapter);
@@ -5442,9 +5442,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_19891e11 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_c3fe7db8(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_19891e11(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_19891e11(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_c3fe7db8(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_19891e11
@@ -5454,9 +5454,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8c5fcc8b {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_8c5fcc8b(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_8c5fcc8b(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8c5fcc8b
@@ -5466,9 +5466,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_a3a37862 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_a3a37862(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_a3a37862(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_a3a37862
@@ -7325,13 +7325,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BuildABot(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BuildABot(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x140bb5440  bscore/BSTScatterTable.h:1665
@@ -7781,19 +7781,19 @@ struct NiAVObjectBuildABot_ModTreeNodeEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    NiAVObjectBuildABot_ModTreeNodeEntry* GetNewEntry(NiAVObjectBuildABot_ModTreeNodeEntry* entries);
+    NiAVObjectBuildABot_ModTreeNodeEntry* GetNewEntry(NiAVObjectBuildABot_ModTreeNodeEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-NiAVObjectBuildABot_ModTreeNodeEntry* NiAVObjectBuildABot_ModTreeNodeEntryKernel::GetNewEntry(NiAVObjectBuildABot_ModTreeNodeEntry* entries)
+NiAVObjectBuildABot_ModTreeNodeEntry* NiAVObjectBuildABot_ModTreeNodeEntryKernel::GetNewEntry(NiAVObjectBuildABot_ModTreeNodeEntry* apTable)
 {
     NiAVObjectBuildABot_ModTreeNodeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -7874,27 +7874,27 @@ HashEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_Bu
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu
 
 // @f4 0x140bb5c40  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140bb5c60  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140bb5c80  bscore/BSTScatterTable.h:215
@@ -7913,9 +7913,9 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu_2(void* rcx, 
 
 // @f4 0x140bb5ca0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BuildABot(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BuildABot(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140bb5cb0  bscore/BSTScatterTable.h:213
@@ -7941,14 +7941,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BuildABot(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_BuildABot(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

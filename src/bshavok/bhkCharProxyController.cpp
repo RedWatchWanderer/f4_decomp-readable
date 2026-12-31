@@ -122,9 +122,9 @@ class bhkCharProxyControllerCinfo;
 
 // src: RTTI (slot 1 of bhkCharProxyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
 // vector it is given at +0xB0.
-void bhkCharProxyControllerCinfo_SetPositionImpl(bhkCharProxyControllerCinfo* object, const __m128* value)
+void bhkCharProxyControllerCinfo_SetPositionImpl(bhkCharProxyControllerCinfo* object, const __m128* arPosC)
 {
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xB0) = *value;
+    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xB0) = *arPosC;
 }
 
 // @f4 0x141dc28e0  bshavok/bhkCharProxyController.cpp:101
@@ -751,9 +751,9 @@ void bhkCharProxyController_contactRemovedCallback(bhkCharProxyController* objec
 // @f4 0x141dc4040  bshavok/bhkCharProxyController.cpp:299
 void bhkCharacterController_HandleBumpedObject(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void bhkCharProxyController_objectInteractionCallback(unsigned __int64 auiArg0, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void bhkCharProxyController_objectInteractionCallback(unsigned __int64 auiArg0, void*, unsigned __int64 arInput, unsigned __int64 arOutput)
 {
-	bhkCharacterController_HandleBumpedObject(auiArg0 + 0x10, auiArg2, auiArg3);
+	bhkCharacterController_HandleBumpedObject(auiArg0 + 0x10, arInput, arOutput);
 }
 
 // @f4 0x141dc4060  bshavok/bhkCharProxyController.cpp:308
@@ -2411,13 +2411,13 @@ void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(char* controller, v
 
 // src: RTTI (slot 74 of bhkCharProxyController's vtable, a base at -0x88); the function's name is not known. Forwards
 // to BSTEventSource_bhkNonSupportContactEvent_RegisterSink when the flag is set, otherwise to BSTEventSource_bhkNonSupportContactEvent_UnregisterSink, for the full controller.
-void bhkCharProxyController_SendEventOnNonSupportContactsImpl(char* base, void* argument, bool flag)
+void bhkCharProxyController_SendEventOnNonSupportContactsImpl(char* base, void* arSink, bool abReceiveEvent)
 {
     char* controller = base + 0x88;
-    if (flag) {
-        BSTEventSource_bhkNonSupportContactEvent_RegisterSink(controller, argument);
+    if (abReceiveEvent) {
+        BSTEventSource_bhkNonSupportContactEvent_RegisterSink(controller, arSink);
     } else {
-        BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(controller, argument);
+        BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(controller, arSink);
     }
 }
 

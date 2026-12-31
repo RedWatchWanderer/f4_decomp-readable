@@ -80,11 +80,11 @@ struct HandlerEntry {
 
 extern HandlerEntry BGSEntryPointFunction_EntryPointFunctions_0_pFunction[];
 
-void BGSEntryPointFunction_ExecuteFunction(int32_t index, void* target, uint32_t value, bool flag, void* first, void* second)
+void BGSEntryPointFunction_ExecuteFunction(int32_t aeFunction, void* apPerkOwner, uint32_t aeFunctionType, bool acArgumentCount, void* apFunctionArgument, void* apData)
 {
-    Handler handler = BGSEntryPointFunction_EntryPointFunctions_0_pFunction[index].handler;
+    Handler handler = BGSEntryPointFunction_EntryPointFunctions_0_pFunction[aeFunction].handler;
     if (handler)
-        handler(target, value, flag, first, second);
+        handler(apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData);
 }
 
 // @f4 0x140561450  shared/tesforms/character/BGSEntryPointFunction.cpp:167
@@ -1748,10 +1748,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e* target)
+int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1769,10 +1769,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* self)
+int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2197,9 +2197,9 @@ void BGSEntryPointFunctionDataText_dtor(BGSEntryPointFunctionDataText* apThis)
 // @f4 0x140563400  shared/tesforms/character/BGSEntryPointFunction.cpp:844
 uint64_t BGSEntryPoint_HandleEntryPoint(uint32_t, uint64_t, uint64_t);
 
-uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(uint64_t arg1, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
     if (value1 == 0) {
         return 1;
     }

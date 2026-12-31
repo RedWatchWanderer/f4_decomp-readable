@@ -87,10 +87,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* self)
+int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -3310,10 +3310,10 @@ bool TESObjectWEAP::TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions()
 
 // @f4 0x1404de720  shared/tesforms/objects/TESObjectWEAP.h:766
 // Reasoned: whether a value is in 5..7.
-bool TESObjectWEAP_IsTwoHandedWeapon_WEAPON_TYPE(int32_t value)
+bool TESObjectWEAP_IsTwoHandedWeapon_WEAPON_TYPE(int32_t aeType)
 {
     bool bresult = false;
-    if (value >= 5 && value <= 7)
+    if (aeType >= 5 && aeType <= 7)
         bresult = true;
     return bresult;
 }
@@ -4965,15 +4965,15 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_Object_dtor(void*);
 uint32_t BSScript_Object_DecRef(void*);
 
-void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* object)
+void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* apPtr)
 {
-    if (object != 0) {
-        if (BSScript_Object_DecRef(object) == 0) {
-            BSScript_Object_dtor(object);
+    if (apPtr != 0) {
+        if (BSScript_Object_DecRef(apPtr) == 0) {
+            BSScript_Object_dtor(apPtr);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apPtr, 0);
         }
     }
 }

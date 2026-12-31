@@ -105,11 +105,11 @@ struct DoorState {
 
 void BSTPathingFactoryManager_Read_BSPathingDoor(DoorMessage* msg, int* state);
 
-void MovementMessageDoor_Read(DoorState* state, DoorMessage* msg) {
+void MovementMessageDoor_Read(DoorState* state, DoorMessage* arStream) {
     bool bhasDoor;
-    msg->queryFlag(&bhasDoor);
+    arStream->queryFlag(&bhasDoor);
     if (bhasDoor) {
-        BSTPathingFactoryManager_Read_BSPathingDoor(msg, &state->unk10);
+        BSTPathingFactoryManager_Read_BSPathingDoor(arStream, &state->unk10);
     }
 }
 
@@ -602,8 +602,8 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
 
 // @f4 0x142535140  bspathfinding/MovementMessageActivateDoor.cpp:261
 // src: REASONED copies the selected field to the output and reports success.
-bool CopyDwordAt48ToOutput0(const void*, const uint32_t* fields, uint32_t* output) {
-    output[0] = fields[18];
+bool CopyDwordAt48ToOutput0(const void*, const uint32_t* arUpdateData, uint32_t* arOutExecuteData) {
+    arOutExecuteData[0] = arUpdateData[18];
     return true;
 }
 
@@ -614,11 +614,11 @@ struct Counted {
 };
 
 // Copies a reference-counted pointer into the target and adds a reference to the object it points to; returns the target.
-Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageApproachingDoor(Counted** target, Counted* const* source)
+Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageApproachingDoor(Counted** target, Counted* const* aRhs)
 {
-    *target = *source;
-    if (*source) {
-        _InterlockedIncrement(&(*source)->refCount);
+    *target = *aRhs;
+    if (*aRhs) {
+        _InterlockedIncrement(&(*aRhs)->refCount);
     }
     return target;
 }
@@ -1072,9 +1072,9 @@ MovementMessage* Creator::BSTDerivedCreator_MovementMessageActivateDoor_Movement
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 

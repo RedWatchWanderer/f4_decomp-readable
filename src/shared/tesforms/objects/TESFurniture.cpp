@@ -2183,10 +2183,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESFurniture: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESFurniture(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESFurniture(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2348,11 +2348,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_5ceb06b2(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_5ceb06b2(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(object, &holderPtr);
 }
@@ -2368,11 +2368,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_9317639b(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_9317639b(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63(object, &holderPtr);
 }
@@ -2383,9 +2383,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6ab927c8 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_6ab927c8(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_6ab927c8(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6ab927c8
@@ -2395,9 +2395,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6df4dd12 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_6df4dd12(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_6df4dd12(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6df4dd12
@@ -3443,10 +3443,10 @@ RefPtr& NiPointer_Actor_operator_assign_TESFurniture(RefPtr* self, RefPtr* arPtr
 // addr: 0x140319020
 // src: reasoned name — compares a stored name with an optional name, ignoring case.
 
-bool BGSMod_Property_Bridge_Entry_operator_eq_TESFurniture(const void *object, const char *name) {
+bool BGSMod_Property_Bridge_Entry_operator_eq_TESFurniture(const void *object, const char *apName) {
   const char *stored = *reinterpret_cast<const char *const *>(
       static_cast<const uint8_t *>(object) + 0x10);
-  return (stored && name) ? (_stricmp(stored, name) == 0) : false;
+  return (stored && apName) ? (_stricmp(stored, apName) == 0) : false;
 }
 
 // @f4 0x140319100  shared/tesforms/objects/BGSMod_Bridge.h:298
@@ -4157,16 +4157,16 @@ void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructDefaultItems(u
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140319930  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_TESFurniture(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_TESFurniture(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        void* ptr = *(void**)apArg3;
-        *(void**)apArg1 = ptr;
+        void* ptr = *(void**)aKey;
+        *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 

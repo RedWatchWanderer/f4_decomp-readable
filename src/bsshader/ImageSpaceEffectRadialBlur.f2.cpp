@@ -67,8 +67,8 @@ struct ProjectionCamera {
 };
 extern ProjectionCamera *ImageSpaceEffectRadialBlur_pWorldCamera;
 
-void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &sphere, NiPoint2 &aCenter, float &afStartBias) {
-    float x = sphere.x, y = sphere.y, z = sphere.z;
+void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &aBound, NiPoint2 &aCenter, float &afStartBias) {
+    float x = aBound.x, y = aBound.y, z = aBound.z;
     bool behind = false;
     ProjectionMatrix m_aafWorldToCam = ImageSpaceEffectRadialBlur_pWorldCamera->getTransform();
     Viewport view = ImageSpaceEffectRadialBlur_pWorldCamera->viewport;
@@ -79,7 +79,7 @@ void ImageSpaceEffectRadialBlur::GetBoundParams(const NiBound &sphere, NiPoint2 
     float sx = m_aafWorldToCam.projectRow(0, x, y, z) * inverse;
     float sy = m_aafWorldToCam.projectRow(1, x, y, z) * inverse;
     if ((sx >= -1.0f && sx <= 1.0f && sy >= -1.0f && sy <= 1.0f) || !behind) {
-        float upper = z + sphere.radius;
+        float upper = z + aBound.radius;
         float upperW = m_aafWorldToCam.projectRow(3, x, y, upper);
         float scale = 1.0f / upperW;
         NiPoint2 kcenter = {sx, 1.0f - sy};

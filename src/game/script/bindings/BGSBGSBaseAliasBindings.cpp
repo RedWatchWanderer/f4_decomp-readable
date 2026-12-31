@@ -25,10 +25,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call(void* self, Closable21e* target)
+int BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -46,10 +46,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSBGSBaseAliasBindings_lambda_47a56b7f_helper_func_cdecl(Closable221* self)
+int BGSBGSBaseAliasBindings_lambda_47a56b7f_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

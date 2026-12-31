@@ -452,13 +452,13 @@ struct Wrapper
 
 bool BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(NiAVObject* task, Wrapper* wrapper);
 
-bool TESHavokUtilities_CheckTransChangeCallback(NiAVObject* task)
+bool TESHavokUtilities_CheckTransChangeCallback(NiAVObject* apObject)
 {
-    if (task == NULL || task->m_spCollisionObject != NULL)
+    if (apObject == NULL || apObject->m_spCollisionObject != NULL)
         return true;
     Info counts = {};
     Wrapper wrapper = { &counts };
-    BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(task, &wrapper);
+    BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(apObject, &wrapper);
     if (counts.state == 0 || counts.counter != 0 || counts.flags != 0)
         return true;
     return false;
@@ -469,10 +469,10 @@ bool TESHavokUtilities_CheckTransChangeCallback(NiAVObject* task)
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b(void* owner, void* value);
 
-void TESHavokUtilities_InspectHavokObjects(void* owner, void* value)
+void TESHavokUtilities_InspectHavokObjects(void* apObject, void* aiColTriCount)
 {
-    void* saved = value;
-    BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b(owner, &saved);
+    void* saved = aiColTriCount;
+    BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b(apObject, &saved);
 }
 
 // @f4 0x14063bdc0  shared/havok/TEShavokUtilities.cpp:416
@@ -922,12 +922,12 @@ uint8_t bhkNPCollisionObject_HasProperty_float(void*, uint32_t);
 void bhkTelekinesisListener_UnsubscribeForContacts(void*);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
 
-void TESHavokUtilities_ClearTelekinesisObject(void* object)
+void TESHavokUtilities_ClearTelekinesisObject(void* apBody)
 {
-    if (object != 0) {
-        if (bhkNPCollisionObject_HasProperty_float(object, 0xcb2f) != 0) {
-            bhkNPCollisionObject_RemoveProperty(object, 0xcb2f);
-            bhkTelekinesisListener_UnsubscribeForContacts(object);
+    if (apBody != 0) {
+        if (bhkNPCollisionObject_HasProperty_float(apBody, 0xcb2f) != 0) {
+            bhkNPCollisionObject_RemoveProperty(apBody, 0xcb2f);
+            bhkTelekinesisListener_UnsubscribeForContacts(apBody);
         }
     }
 }
@@ -952,14 +952,14 @@ bool TESHavokUtilities_IsTelekinesisObject(bhkNPCollisionObject* apBody)
 void bhkNPCollisionObject_GetProperty_float(void*, int, void*);
 unsigned char bhkNPCollisionObject_HasProperty_float(void*, int);
 
-float TESHavokUtilities_GetTelekinesisValue(void* apArg1)
+float TESHavokUtilities_GetTelekinesisValue(void* apBody)
 {
     float fresult;
     __m128 zero = _mm_setzero_ps();
     fresult = _mm_cvtss_f32(zero);
-    if (apArg1 != 0 && (bhkNPCollisionObject_HasProperty_float(apArg1, 0xcb2f)) != 0)
+    if (apBody != 0 && (bhkNPCollisionObject_HasProperty_float(apBody, 0xcb2f)) != 0)
     {
-        bhkNPCollisionObject_GetProperty_float(apArg1, 0xcb2f, &fresult);
+        bhkNPCollisionObject_GetProperty_float(apBody, 0xcb2f, &fresult);
         return fresult;
     }
     return _mm_cvtss_f32(zero);
@@ -974,14 +974,14 @@ void bhkNPCollisionObject_GetProperty_float(Actor* actor, uint32_t avId, float* 
 void bhkNPCollisionObject_SetMass(Actor* actor, float value);
 void bhkNPCollisionObject_RemoveProperty(Actor* actor, uint32_t avId);
 
-void TESHavokUtilities_PopTemporaryMass(Actor* actor)
+void TESHavokUtilities_PopTemporaryMass(Actor* apBody)
 {
-    if (actor && bhkNPCollisionObject_HasProperty_float(actor, 0xcb30))
+    if (apBody && bhkNPCollisionObject_HasProperty_float(apBody, 0xcb30))
     {
         float fmass = 0.0f;
-        bhkNPCollisionObject_GetProperty_float(actor, 0xcb30, &fmass);
-        bhkNPCollisionObject_SetMass(actor, fmass);
-        bhkNPCollisionObject_RemoveProperty(actor, 0xcb30);
+        bhkNPCollisionObject_GetProperty_float(apBody, 0xcb30, &fmass);
+        bhkNPCollisionObject_SetMass(apBody, fmass);
+        bhkNPCollisionObject_RemoveProperty(apBody, 0xcb30);
     }
 }
 }   // namespace ns_TESHavokUtilities_PopTemporaryMass
@@ -990,11 +990,11 @@ void TESHavokUtilities_PopTemporaryMass(Actor* actor)
 uint8_t bhkNPCollisionObject_HasProperty_unsigned_int(void*, uint32_t);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
 
-void TESHavokUtilities_ClearNonSelfDamagingThrownObject(void* object)
+void TESHavokUtilities_ClearNonSelfDamagingThrownObject(void* apBody)
 {
-    if (object != 0) {
-        if (bhkNPCollisionObject_HasProperty_unsigned_int(object, 0xcb31) != 0) {
-            bhkNPCollisionObject_RemoveProperty(object, 0xcb31);
+    if (apBody != 0) {
+        if (bhkNPCollisionObject_HasProperty_unsigned_int(apBody, 0xcb31) != 0) {
+            bhkNPCollisionObject_RemoveProperty(apBody, 0xcb31);
         }
     }
 }
@@ -1022,11 +1022,11 @@ bool bhkNPCollisionObject_HasProperty_unsigned_int(TESHavokUtilities_GetNonSelfD
 void bhkNPCollisionObject_GetProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue, uint32_t* result);
 
 // Reads actor value 0xcb31 from the object when it has one, otherwise 0.
-uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object)
+uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* apBody)
 {
     uint32_t iresult = 0;
-    if (object && bhkNPCollisionObject_HasProperty_unsigned_int(object, 0xcb31)) {
-        bhkNPCollisionObject_GetProperty_unsigned_int(object, 0xcb31, &iresult);
+    if (apBody && bhkNPCollisionObject_HasProperty_unsigned_int(apBody, 0xcb31)) {
+        bhkNPCollisionObject_GetProperty_unsigned_int(apBody, 0xcb31, &iresult);
         return iresult;
     }
     return 0;
@@ -1051,10 +1051,10 @@ void TESHavokUtilities_ClearPlayerGrabThrownObject(bhkNPCollisionObject* apBody)
 // @f4 0x14063c4c0  shared/havok/TEShavokUtilities.cpp:585
 uint8_t bhkNPCollisionObject_HasProperty_bool(void*, uint32_t);
 
-bool TESHavokUtilities_IsPlayerGrabThrownObject(void* object)
+bool TESHavokUtilities_IsPlayerGrabThrownObject(void* apBody)
 {
-    if (object != 0) {
-        if (bhkNPCollisionObject_HasProperty_bool(object, 0xcb32) != 0) {
+    if (apBody != 0) {
+        if (bhkNPCollisionObject_HasProperty_bool(apBody, 0xcb32) != 0) {
             return true;
         }
     }

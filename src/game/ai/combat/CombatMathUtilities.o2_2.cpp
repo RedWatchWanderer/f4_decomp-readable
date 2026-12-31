@@ -871,9 +871,9 @@ void CombatMathUtilities_LoadShape_Sphere(BGSLoadGameBuffer* apLoadGameBuffer, u
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_AABB_2(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_AABB_2(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 40, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 40, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -967,9 +967,9 @@ void CombatMathUtilities_LoadShape_Sphere_2(BGSLoadGameBuffer* apLoadGameBuffer,
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_CombatMathUtilities_AABB(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_CombatMathUtilities_AABB(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 24, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 24, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -979,9 +979,9 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_AABB(BGSLoadGameBuffer* b
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_CombatMathUtilities_Box(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_CombatMathUtilities_Box(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 92, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 92, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -991,9 +991,9 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Box(BGSLoadGameBuffer* bu
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 32, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 32, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -1003,9 +1003,9 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule(BGSLoadGameBuffer
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_CombatMathUtilities_Cone(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_CombatMathUtilities_Cone(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 36, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 36, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -1015,9 +1015,9 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Cone(BGSLoadGameBuffer* b
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 28, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 28, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -1027,9 +1027,9 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace(BGSLoadGameBuff
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_CombatMathUtilities_Point(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_CombatMathUtilities_Point(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 12, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 12, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -1039,9 +1039,9 @@ void CombatMathUtilities_LoadShape_CombatMathUtilities_Point(BGSLoadGameBuffer* 
 #define F4_BGSLOADGAMEBUFFER_DECL
 #endif
 
-void CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere(BGSLoadGameBuffer* buffer, unsigned* record)
+void CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere(BGSLoadGameBuffer* apLoadGameBuffer, unsigned* arShape)
 {
-    buffer->LoadDataEndian(record + 1, 16, sizeof(unsigned));
+    apLoadGameBuffer->LoadDataEndian(arShape + 1, 16, sizeof(unsigned));
 }
 #pragma pop_macro("F4_BGSLOADGAMEBUFFER_DECL")
 
@@ -1143,9 +1143,9 @@ void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uin
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
 // of the record, this copy's id 0x44 and size 4.
-void CombatMathUtilities_SaveShape_Cone(void* object, char* record)
+void CombatMathUtilities_SaveShape_Cone(void* apSaveGameBuffer, char* arShape)
 {
-    BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x44, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape + 4, 0x44, 4, 0);
 }
 
 // @f4 0x140988100  game/ai/combat/CombatMathUtilities.cpp:2240
@@ -1189,9 +1189,9 @@ void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uin
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
 // of the record, this copy's id 0x28 and size 4.
-void CombatMathUtilities_SaveShape_AABB_2(void* object, char* record)
+void CombatMathUtilities_SaveShape_AABB_2(void* apSaveGameBuffer, char* arShape)
 {
-    BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x28, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape + 4, 0x28, 4, 0);
 }
 
 // @f4 0x1409881c0  game/ai/combat/CombatMathUtilities.cpp:2240
@@ -1236,9 +1236,9 @@ void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uin
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
 // of the record, this copy's id 0x2c and size 4.
-void CombatMathUtilities_SaveShape_HalfSpace_2(void* object, char* record)
+void CombatMathUtilities_SaveShape_HalfSpace_2(void* apSaveGameBuffer, char* arShape)
 {
-    BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x2c, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape + 4, 0x2c, 4, 0);
 }
 
 // @f4 0x140988280  game/ai/combat/CombatMathUtilities.cpp:2240
@@ -1321,9 +1321,9 @@ void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uin
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
 // of the record, this copy's id 0x24 and size 4.
-void CombatMathUtilities_SaveShape_CombatMathUtilities_Cone(void* object, char* record)
+void CombatMathUtilities_SaveShape_CombatMathUtilities_Cone(void* apSaveGameBuffer, char* arShape)
 {
-    BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x24, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape + 4, 0x24, 4, 0);
 }
 
 // @f4 0x1409883a0  game/ai/combat/CombatMathUtilities.cpp:2240
@@ -1426,9 +1426,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<SweptShape<AABB> >>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<SweptShape<AABB> >>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<SweptShape<AABB> >&>(shape).SetPosition(position);
+    static_cast<SweptShape<SweptShape<AABB> >&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1475,9 +1475,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<SweptShape<Box> >>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<SweptShape<Box> >>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<SweptShape<Box> >&>(shape).SetPosition(position);
+    static_cast<SweptShape<SweptShape<Box> >&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1565,9 +1565,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<SweptShape<HalfSpace> >>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<SweptShape<HalfSpace> >>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<SweptShape<HalfSpace> >&>(shape).SetPosition(position);
+    static_cast<SweptShape<SweptShape<HalfSpace> >&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1658,9 +1658,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<AABB>>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<AABB>>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<AABB>&>(shape).SetPosition(position);
+    static_cast<SweptShape<AABB>&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1707,9 +1707,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<Box>>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<Box>>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<Box>&>(shape).SetPosition(position);
+    static_cast<SweptShape<Box>&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1755,9 +1755,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<Capsule>>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<Capsule>>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<Capsule>&>(shape).SetPosition(position);
+    static_cast<SweptShape<Capsule>&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1804,9 +1804,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<Cone>>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<Cone>>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<Cone>&>(shape).SetPosition(position);
+    static_cast<SweptShape<Cone>&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1858,9 +1858,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<HalfSpace>>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<HalfSpace>>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<HalfSpace>&>(shape).SetPosition(position);
+    static_cast<SweptShape<HalfSpace>&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1904,9 +1904,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<Point>>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<Point>>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<Point>&>(shape).SetPosition(position);
+    static_cast<SweptShape<Point>&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1950,9 +1950,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<SweptShape<Sphere>>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<SweptShape<Sphere>>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<SweptShape<Sphere>&>(shape).SetPosition(position);
+    static_cast<SweptShape<Sphere>&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -1995,9 +1995,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<AABB>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<AABB>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<AABB&>(shape).SetPosition(position);
+    static_cast<AABB&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -2033,9 +2033,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<Box>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<Box>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<Box&>(shape).SetPosition(position);
+    static_cast<Box&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -2070,9 +2070,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<Capsule>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<Capsule>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<Capsule&>(shape).SetPosition(position);
+    static_cast<Capsule&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -2108,9 +2108,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<Cone>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<Cone>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<Cone&>(shape).SetPosition(position);
+    static_cast<Cone&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -2151,9 +2151,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<HalfSpace>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<HalfSpace>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<HalfSpace&>(shape).SetPosition(position);
+    static_cast<HalfSpace&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -2186,9 +2186,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<Point>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<Point>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<Point&>(shape).SetPosition(position);
+    static_cast<Point&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -2221,9 +2221,9 @@ void SetShapePosition(Shape& shape, const NiPoint3& position);
 
 // src: reasoned name (the shape table's entry that moves a shape to a new position)
 template <>
-void SetShapePosition<Sphere>(Shape& shape, const NiPoint3& position)
+void SetShapePosition<Sphere>(Shape& arShape, const NiPoint3& arLocation)
 {
-    static_cast<Sphere&>(shape).SetPosition(position);
+    static_cast<Sphere&>(arShape).SetPosition(arLocation);
 }
 
 }
@@ -2519,16 +2519,16 @@ struct Plane4 {
     float z;
     float d;
 
-    Plane4* CombatMathUtilities_Plane_ctor(const Vector3Pair* point, const Vector3Pair* source);
+    Plane4* CombatMathUtilities_Plane_ctor(const Vector3Pair* arPoint, const Vector3Pair* arVector);
 };
 
-Plane4* Plane4::CombatMathUtilities_Plane_ctor(const Vector3Pair* point, const Vector3Pair* source)
+Plane4* Plane4::CombatMathUtilities_Plane_ctor(const Vector3Pair* arPoint, const Vector3Pair* arVector)
 {
-    this->x = source->x;
-    this->y = source->y;
-    this->z = source->z;
-    NiPoint3_Unitize(this, point);
-    this->d = point->y * this->y + point->x * this->x + point->z * this->z;
+    this->x = arVector->x;
+    this->y = arVector->y;
+    this->z = arVector->z;
+    NiPoint3_Unitize(this, arPoint);
+    this->d = arPoint->y * this->y + arPoint->x * this->x + arPoint->z * this->z;
     return this;
 }
 
@@ -4435,14 +4435,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -4456,8 +4456,8 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4(arShape1, &segment);
 }
 
 // @f4 0x14098d9b0  game/ai/combat/CombatMathUtilities.cpp:2086
@@ -4561,14 +4561,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -4582,8 +4582,8 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3(arShape1, &segment);
 }
 
 // @f4 0x14098e130  game/ai/combat/CombatMathUtilities.cpp:2086
@@ -4687,14 +4687,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Cone_Sphere_2(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Cone_Sphere_2(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -4708,8 +4708,8 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6(arShape1, &segment);
 }
 
 // @f4 0x14098e8b0  game/ai/combat/CombatMathUtilities.cpp:2086
@@ -4813,14 +4813,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box(SegmentSource* source) {
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -4834,7 +4834,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box(&segment);
 }
 
@@ -4998,14 +4998,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3(SegmentSource* source) {
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5019,7 +5019,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere(&segment);
 }
 
@@ -5197,14 +5197,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_2(SegmentSource* source) {
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_2(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5218,7 +5218,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2(&segment);
 }
 
@@ -5323,14 +5323,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 void CombatMathUtilities_CalculateDistance_Capsule_Cone(Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3(SegmentSource* source) {
+void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3(SegmentSource* arShape1) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape1->origin.x;
+    float startY = arShape1->origin.y;
+    float startZ = arShape1->origin.z;
+    float endX = startX + arShape1->extent.x;
+    float endY = startY + arShape1->extent.y;
+    float endZ = startZ + arShape1->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5344,7 +5344,7 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
+    segment.extra = arShape1->extra;
     CombatMathUtilities_CalculateDistance_Capsule_Cone(&segment);
 }
 
@@ -5449,14 +5449,14 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTyp
 uint64_t CombatMathUtilities_CalculateDistance_Cone_Capsule(void* context, Segment* segment);
 
 // Builds a segment from an origin, an extent and a scalar, then passes it on.
-uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape(void* context, SegmentSource* source) {
+uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape(void* arShape1, SegmentSource* arShape2) {
     Segment segment;
-    float startX = source->origin.x;
-    float startY = source->origin.y;
-    float startZ = source->origin.z;
-    float endX = startX + source->extent.x;
-    float endY = startY + source->extent.y;
-    float endZ = startZ + source->extent.z;
+    float startX = arShape2->origin.x;
+    float startY = arShape2->origin.y;
+    float startZ = arShape2->origin.z;
+    float endX = startX + arShape2->extent.x;
+    float endY = startY + arShape2->extent.y;
+    float endZ = startZ + arShape2->extent.z;
     float dx = endX - startX;
     float dy = endY - startY;
     float dz = endZ - startZ;
@@ -5470,8 +5470,8 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone
     segment.delta.y = dy;
     segment.delta.z = dz;
     segment.lengthSquared = dx * dx + dy * dy + dz * dz;
-    segment.extra = source->extra;
-    return CombatMathUtilities_CalculateDistance_Cone_Capsule(context, &segment);
+    segment.extra = arShape2->extra;
+    return CombatMathUtilities_CalculateDistance_Cone_Capsule(arShape1, &segment);
 }
 
 // @f4 0x140990550  game/ai/combat/CombatMathUtilities.cpp:2086

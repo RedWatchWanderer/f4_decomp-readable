@@ -75,9 +75,9 @@ extern "C" void* BGSSkinForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* dstType, int flag);
 
-extern "C" void* BGSSkinForm_QFormSkin(void* self)
+extern "C" void* BGSSkinForm_QFormSkin(void* apForm)
 {
-    void* pRF = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
+    void* pRF = RTDynamicCast(apForm, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
     if (pRF != nullptr) {
         return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pRF) + 8);
     }

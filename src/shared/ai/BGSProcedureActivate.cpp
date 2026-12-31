@@ -1512,11 +1512,11 @@ void LocalActivationCompletionInfo::Save(LocalBGSSaveGameBuffer* apSaveGameBuffe
 extern "C" void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* self, void* src);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t size, uint32_t count);
 
-extern "C" void BGSProcedureActivateExecState_ActivationCompletionInfo_LoadGame(void* self, void* writer)
+extern "C" void BGSProcedureActivateExecState_ActivationCompletionInfo_LoadGame(void* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, self);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(writer, reinterpret_cast<uint8_t*>(self) + 4);
-    BGSLoadGameBuffer_LoadDataEndian(writer, reinterpret_cast<uint8_t*>(self) + 8, 4, 4);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 8, 4, 4);
 }
 
 // @f4 0x1406c6e40  game/ai/AIProcess.h:1380
@@ -2817,9 +2817,9 @@ void* BGSProcedureActivateExecState_scalar_deleting_dtor(void* apArg1, int apArg
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureActivate_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureActivate_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -3092,9 +3092,9 @@ struct CBlkPredicate
     CBlkPredicateVtbl *vtable;
 };
 
-bool QValidLocation(CBlkPredicate *obj)
+bool QValidLocation(CBlkPredicate *apLoc)
 {
-    if (obj != nullptr && obj->vtable->test(obj))
+    if (apLoc != nullptr && apLoc->vtable->test(apLoc))
         return true;
     return false;
 }
@@ -3103,15 +3103,15 @@ bool QValidLocation(CBlkPredicate *obj)
 // Reasoned: bit 4 of the flag byte at 0x83.
 struct BSPathingRequest_SetGoalHeightFixed_Object
 {
-    void BSPathingRequest_SetGoalHeightFixed(bool on);
+    void BSPathingRequest_SetGoalHeightFixed(bool abIsHeightFixed);
 
     uint8_t unk00[0x83];
     uint8_t flags; // 0x83
 };
 
-void BSPathingRequest_SetGoalHeightFixed_Object::BSPathingRequest_SetGoalHeightFixed(bool on)
+void BSPathingRequest_SetGoalHeightFixed_Object::BSPathingRequest_SetGoalHeightFixed(bool abIsHeightFixed)
 {
-    flags = (flags & ~0x10) | (on ? 0x10 : 0);
+    flags = (flags & ~0x10) | (abIsHeightFixed ? 0x10 : 0);
 }
 
 // @f4 0x1406c8170  bspathfinding/BSPathingRequest.h:167

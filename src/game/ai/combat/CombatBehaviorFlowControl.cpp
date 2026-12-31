@@ -202,13 +202,13 @@ struct NextChildSelector_SelectChild_Array
 // Reasoned: the index after i, or -1 at the end (the iterator itself is not used).
 struct NextChildSelector_SelectChild_Iterator
 {
-    uint32_t NextChildSelector_SelectChild(const NextChildSelector_SelectChild_Array* array, uint32_t index) const;
+    uint32_t NextChildSelector_SelectChild(const NextChildSelector_SelectChild_Array* apNode, uint32_t auiCurrentChild) const;
 };
 
-uint32_t NextChildSelector_SelectChild_Iterator::NextChildSelector_SelectChild(const NextChildSelector_SelectChild_Array* array, uint32_t index) const
+uint32_t NextChildSelector_SelectChild_Iterator::NextChildSelector_SelectChild(const NextChildSelector_SelectChild_Array* apNode, uint32_t auiCurrentChild) const
 {
-    uint32_t uiselectedChild = index + 1;
-    return uiselectedChild >= array->size ? 0xFFFFFFFF : uiselectedChild;
+    uint32_t uiselectedChild = auiCurrentChild + 1;
+    return uiselectedChild >= apNode->size ? 0xFFFFFFFF : uiselectedChild;
 }
 
 // @f4 0x1410c38d0  game/ai/combat/CombatBehaviorFlowControl.cpp:102
@@ -515,9 +515,9 @@ struct FixedString;
 const FixedString* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
 bool ChildSelectorBase_ValidateChildren(const BehaviorNodeGroup* group, const FixedString* nodeType);
 
-bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* group)
+bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* apNode)
 {
-    return ChildSelectorBase_ValidateChildren(group, CombatBehaviorTreeValueNode_unsigned_int_GetClassType());
+    return ChildSelectorBase_ValidateChildren(apNode, CombatBehaviorTreeValueNode_unsigned_int_GetClassType());
 }
 
 // @f4 0x1410c3fe0  game/ai/combat/CombatBehaviorFlowControl.cpp:345
@@ -1561,14 +1561,14 @@ struct SavedValue : SavedBase
     float unk04;
     SavedState unk08;
 
-    void CombatBehaviorRepeat_SaveGame(SaveBuffer* buffer);
+    void CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer);
 };
 
-void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* buffer)
+void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer)
 {
-    CombatFlagsT_int_SaveGame(buffer);
-    buffer->WriteValue(unk04);
-    unk08.AITimer_SaveGame(buffer);
+    CombatFlagsT_int_SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->WriteValue(unk04);
+    unk08.AITimer_SaveGame(apSaveGameBuffer);
 }
 
 // @f4 0x1410c4f80  game/ai/combat/CombatBehaviorFlowControl.cpp:756

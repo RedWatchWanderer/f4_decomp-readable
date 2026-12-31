@@ -1208,10 +1208,10 @@ Entry** List::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast()
 
 // @f4 0x140d135c0  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x48)->MoveItems(items, dest, source, count, 0x8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x48)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x140d13620  bscore/BSTArray.inl:1040

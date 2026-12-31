@@ -281,9 +281,9 @@ bhkCharacterPointCollector::bhkCharacterPointCollector(hknpBodyId aCharBodyId, b
 // @f4 0x141e1b0d0  bshavok/bhkCharacterPointCollector.cpp:69
 void bhkCharacterPointCollector_addHit_bool(void*, void*, unsigned char);
 
-void bhkCharacterPointCollector_addHit(void* apArg1, void* apArg2)
+void bhkCharacterPointCollector_addHit(void* apArg1, void* arEvent)
 {
-    bhkCharacterPointCollector_addHit_bool(apArg1, apArg2, 1);
+    bhkCharacterPointCollector_addHit_bool(apArg1, arEvent, 1);
 }
 
 // @f4 0x141e1b900  bshavok/bhkCharacterPointCollector.cpp:51
@@ -1154,13 +1154,13 @@ struct Arr {
     uint32_t cap;
     uint32_t extra;
     uint32_t size;
-    void DestructItems(uint32_t idx, uint32_t count);
+    void DestructItems(uint32_t aiStartIndex, uint32_t aiCount);
 };
 
 // src: PC_PDB_2019 0x141e1c8b0
-void Arr::DestructItems(uint32_t idx, uint32_t count) {
-    Elem* ploc = &data[idx];
-    for (uint32_t i = 0; i < count; ++i) {
+void Arr::DestructItems(uint32_t aiStartIndex, uint32_t aiCount) {
+    Elem* ploc = &data[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         ploc->~Elem();
         ++ploc;
     }

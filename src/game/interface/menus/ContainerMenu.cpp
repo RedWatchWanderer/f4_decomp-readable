@@ -586,10 +586,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* target)
+int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -607,10 +607,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int ContainerMenu_lambda_5d929b74_helper_func_cdecl(Closable221* self)
+int ContainerMenu_lambda_5d929b74_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2748,15 +2748,15 @@ struct nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data
 // Reasoned: records whether bit 21 of the data's flags is clear; returns it as 0 or 1.
 struct nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object
 {
-    uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call(const nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data* data);
+    uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call(const nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data* arRefAlias);
 
     uint64_t unk00;
     bool     clear; // 0x08
 };
 
-uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object::nsContainerMenu_CanPickPocketAliasChecker_operator_call(const nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data* data)
+uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object::nsContainerMenu_CanPickPocketAliasChecker_operator_call(const nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data* arRefAlias)
 {
-    clear = data->IsBit21() ? false : true;
+    clear = arRefAlias->IsBit21() ? false : true;
     return clear ? 1 : 0;
 }
 
@@ -2767,9 +2767,9 @@ void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 extern char strTakeAllTheThings[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call(char* arg0, uint8_t arg1)
+void nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 {
-    if (arg1 == 0) {
+    if (acButtonPressed == 0) {
         char* result1 = InterfaceStrings_QContainerMenu();
         BSUIMessageData_SendUIStringMessage(result1, UIMT_USER_EVENT, strTakeAllTheThings);
     }

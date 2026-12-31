@@ -11738,14 +11738,14 @@ struct SaveGameMagicCasterVisitor
     virtual bool V1(int i);
 };
 
-void Actor_ForEachCastingSource_SaveGameMagicCasterVisitor(void* self, SaveGameMagicCasterVisitor* obj)
+void Actor_ForEachCastingSource_SaveGameMagicCasterVisitor(void* self, SaveGameMagicCasterVisitor* visitor)
 {
     bool ok = true;
     for (int esource = 0; esource < 4; ++esource)
     {
         if (!ok)
             break;
-        ok = obj->V1(esource);
+        ok = visitor->V1(esource);
     }
 }
 
@@ -14442,9 +14442,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_25d22f8b {
 int AIProcess_ForEachEquippedItem_lambda_085c1c85(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_25d22f8b(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_25d22f8b(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_085c1c85(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_25d22f8b
@@ -14454,9 +14454,9 @@ int AIProcess_ForEachEquippedWeapon_lambda_25d22f8b(void* process, const void* c
 int AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_27e767d5(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_27e767d5(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_bc7914cb(process, 0x2b, &slot);
 }
 
@@ -14585,9 +14585,9 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 int AIProcess_ForEachEquippedItem_lambda_8c842921(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_41e2e89f(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_41e2e89f(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_8c842921(process, 0x2b, &slot);
 }
 
@@ -14643,9 +14643,9 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 int AIProcess_ForEachEquippedItem_lambda_78a1ec2e(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_620db403(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_620db403(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_78a1ec2e(process, 0x2b, &slot);
 }
 
@@ -14655,9 +14655,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_74ec4ce6 {
 int AIProcess_ForEachEquippedItem_lambda_db9b5a7e(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_74ec4ce6(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_74ec4ce6(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_db9b5a7e(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_74ec4ce6
@@ -14713,9 +14713,9 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_777d0212 {
 void AIProcess_ForEachEquippedItem_lambda_04f11981(void* owner, uint8_t eventType, void** eventData);
 
-void AIProcess_ForEachEquippedWeapon_lambda_777d0212(void* owner, void* eventData)
+void AIProcess_ForEachEquippedWeapon_lambda_777d0212(void* owner, void* arFunctor)
 {
-    void* data = eventData;
+    void* data = arFunctor;
     AIProcess_ForEachEquippedItem_lambda_04f11981(owner, 0x2b, &data);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_777d0212
@@ -14821,9 +14821,9 @@ int AIProcess_ForEachEquippedWeapon_lambda_8f1e6343(void* process, const void* c
 int AIProcess_ForEachEquippedItem_lambda_0024e561(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_95afeccb(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_95afeccb(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_0024e561(process, 0x2b, &slot);
 }
 

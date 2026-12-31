@@ -1026,19 +1026,19 @@ struct RefCountedObject
 };
 
 
-extern "C" void BSSubIndexTriShape_SetSegmentData(RefCountedObject* self, RefCountedObject* target)
+extern "C" void BSSubIndexTriShape_SetSegmentData(RefCountedObject* self, RefCountedObject* apData)
 {
     RefCountedObject* rax = self;
     RefCountedObject* current = *(RefCountedObject* *)&((fields::BSSubIndexTriShape *)self)->spSegmentData_m_pObject;
 
-    if (current != target)
+    if (current != apData)
     {
-        if (target != nullptr)
+        if (apData != nullptr)
         {
-            _InterlockedIncrement(&target->refCount);
+            _InterlockedIncrement(&apData->refCount);
         }
 
-        *(RefCountedObject**)((uint8_t*)rax + 0x170) = target;
+        *(RefCountedObject**)((uint8_t*)rax + 0x170) = apData;
 
         if (current != nullptr)
         {

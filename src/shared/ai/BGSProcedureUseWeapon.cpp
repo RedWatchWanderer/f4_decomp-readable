@@ -1696,10 +1696,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureUseWeapon_lambda_44e31d93_operator_call(void* self, Closable21e* target)
+int BGSProcedureUseWeapon_lambda_44e31d93_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1717,10 +1717,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSProcedureUseWeapon_lambda_44e31d93_helper_func_cdecl(Closable221* self)
+int BGSProcedureUseWeapon_lambda_44e31d93_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2910,8 +2910,8 @@ void EquippedWeapon_dtor(uint64_t self)
 
 // @f4 0x140713580  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -3365,9 +3365,9 @@ template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAl
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

@@ -115,10 +115,10 @@ struct SpatialRecord
 
 void BSTriShape_SaveBinary(SpatialRecord* record, SaveContext* context);
 
-void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* context)
+void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* kStream)
 {
-    BSTriShape_SaveBinary(record, context);
-    context->stream->WriteField(&record->position, sizeof(record->position));
+    BSTriShape_SaveBinary(record, kStream);
+    kStream->stream->WriteField(&record->position, sizeof(record->position));
 }
 
 // @f4 0x1428bd020  bsshader/BSMeshLODTriShape.cpp:75

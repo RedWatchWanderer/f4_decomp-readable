@@ -482,10 +482,10 @@ bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, NavMesh** aRetur
 // @f4 0x14074ba80  shared/pathfinding/navmesh/NavMeshArray.cpp:165
 void NavMeshArray_FindClosestNavmeshAndTriangleForPoint(void* apA, void* apB, void* apC, void* apOut);
 
-void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
+void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* aPoint, void* aReturnNavMeshPtr)
 {
 	char dummy[8];
-	NavMeshArray_FindClosestNavmeshAndTriangleForPoint(apA, apB, apC, dummy);
+	NavMeshArray_FindClosestNavmeshAndTriangleForPoint(apA, aPoint, aReturnNavMeshPtr, dummy);
 }
 
 // @f4 0x14074bcd0  shared/pathfinding/navmesh/NavMeshArray.cpp:78

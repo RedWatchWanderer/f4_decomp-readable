@@ -1233,13 +1233,13 @@ void* BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve(voi
 extern void* BShkbAnimationGraph_GraphTypeName;
 }
 
-int BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call(void** aOwner, void** aObject)
+int BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call(void** aOwner, void** aspAnimationGraphC)
 {
-    void* object = *aObject;
+    void* object = *aspAnimationGraphC;
     if (object) {
         void* found = BShkbAnimationGraph_GetGraphTypeImpl(object);
         if (*(void**)found == BShkbAnimationGraph_GraphTypeName) {
-            void* value = *aObject;
+            void* value = *aspAnimationGraphC;
             void* slot = BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve(*aOwner);
             if (slot) {
                 *(void**)slot = value;
@@ -6000,9 +6000,9 @@ Node* BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers(Node* ap
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fafc0  bssystem/BSTSmartPointer.h:74
-__int64 GetPtr_hkbAnimationBindingWithTriggers(const __int64* value)
+__int64 GetPtr_hkbAnimationBindingWithTriggers(const __int64* aPtr)
 {
-    return *value;
+    return *aPtr;
 }
 
 // @f4 0x1416fafd0  bscore/bsthashmap.h:394
@@ -6117,16 +6117,16 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers(char* apThis, Entry18* apTable, unsigned int auiHashValue)
 {
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
+	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 
 // @f4 0x1416fb0c0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1416fb0d0  bscore/bstsingleton.h:184
@@ -6607,10 +6607,10 @@ int DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize()
 // @f4 0x1416fbd20  bssystem/BSTSmartPointer.h:509
 
 // src: reasoned name (drops one reference of a Havok object, if any)
-void RemoveHavokReference(hkReferencedObject* object)
+void RemoveHavokReference(hkReferencedObject* apPtr)
 {
-    if (object)
-        object->removeReference();
+    if (apPtr)
+        apPtr->removeReference();
 }
 
 // @f4 0x1416fbd60  bscore/BSTArray.inl:1146
@@ -7194,15 +7194,15 @@ public:
     uint8_t unknown000[0xf0];
     hkbSymbolIdMap* m_eventIdMap;
 public:
-    uint32_t getExternalEventId(int value);
+    uint32_t getExternalEventId(int internalEventId);
 };
 
-uint32_t hkbBehaviorGraph::getExternalEventId(int value)
+uint32_t hkbBehaviorGraph::getExternalEventId(int internalEventId)
 {
     hkbSymbolIdMap* target = m_eventIdMap;
     if (target == NULL)
-        return value;
-    return target->getExternal(value);
+        return internalEventId;
+    return target->getExternal(internalEventId);
 }
 
 // @f4 0x1416fc660  Havok/behavior/behavior/linker/hkbSymbolIdMap.inl:20

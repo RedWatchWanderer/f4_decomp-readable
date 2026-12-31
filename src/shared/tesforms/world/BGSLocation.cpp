@@ -3159,10 +3159,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSLocation_lambda_78a43bf7_operator_call(void* self, Closable21e* target)
+int BGSLocation_lambda_78a43bf7_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -3180,10 +3180,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSLocation_lambda_78a43bf7_helper_func_cdecl(Closable221* self)
+int BGSLocation_lambda_78a43bf7_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -3942,10 +3942,10 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint3
 
 // Prepares the referenced object and then appends an eight-byte data block.
 // src: reasoned name
-int32_t BGSLocation_lambda_b76d3fb3_operator_call(ObjectRef** self, const int32_t* value, void* data)
+int32_t BGSLocation_lambda_b76d3fb3_operator_call(ObjectRef** self, const int32_t* uirefID, void* metadata)
 {
-    BGSSaveGameBuffer_SaveFormID((*self)->m_pObject, *value, 0);
-    BGSSaveGameBuffer_SaveDataEndian((*self)->m_pObject, data, 8, 1, 0);
+    BGSSaveGameBuffer_SaveFormID((*self)->m_pObject, *uirefID, 0);
+    BGSSaveGameBuffer_SaveDataEndian((*self)->m_pObject, metadata, 8, 1, 0);
     return 1;
 }
 
@@ -9745,13 +9745,13 @@ extern "C" void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultI
 }   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140389950  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_BSTArray_BSTTuple(void *destination, void *value, const uint32_t *first,
-                   const void *const *second) {
-  if (destination) {
-    char *bytes = static_cast<char *>(destination);
-    *reinterpret_cast<uint32_t *>(destination) = *first;
-    const void *secondValue = *second;
-    *reinterpret_cast<void **>(bytes + 0x10) = value;
+void BSTScatterTableKernel_ConstructEntry_BSTArray_BSTTuple(void *apEntry, void *apNext, const uint32_t *aKey,
+                   const void *const *aValue) {
+  if (apEntry) {
+    char *bytes = static_cast<char *>(apEntry);
+    *reinterpret_cast<uint32_t *>(apEntry) = *aKey;
+    const void *secondValue = *aValue;
+    *reinterpret_cast<void **>(bytes + 0x10) = apNext;
     *reinterpret_cast<const void **>(bytes + 8) = secondValue;
   }
 }
@@ -9779,9 +9779,9 @@ struct BSTScatterTableKernel_ConstructEntry_EnableParentData_Record
 };
 
 // Constructs the record in place (the allocator's construct: the storage may be NULL).
-void BSTScatterTableKernel_ConstructEntry_EnableParentData(BSTScatterTableKernel_ConstructEntry_EnableParentData_Record* record, void* owner, const uint32_t& id, const BSTScatterTableKernel_ConstructEntry_EnableParentData_Info& info)
+void BSTScatterTableKernel_ConstructEntry_EnableParentData(BSTScatterTableKernel_ConstructEntry_EnableParentData_Record* apEntry, void* apNext, const uint32_t& aKey, const BSTScatterTableKernel_ConstructEntry_EnableParentData_Info& aValue)
 {
-    new (record) BSTScatterTableKernel_ConstructEntry_EnableParentData_Record(owner, id, info);
+    new (apEntry) BSTScatterTableKernel_ConstructEntry_EnableParentData_Record(apNext, aKey, aValue);
 }
 
 // @f4 0x140389990  bscore/BSTScatterTable.h:209
@@ -9814,13 +9814,13 @@ struct PairEntry
     uint64_t data;
 };
 
-void BSTScatterTableKernel_ConstructEntry_BSPointerHandle_TESObjectREFR(PairEntry* dest, uint64_t data, uint32_t* srcFirst, uint32_t* srcSecond)
+void BSTScatterTableKernel_ConstructEntry_BSPointerHandle_TESObjectREFR(PairEntry* apEntry, uint64_t apNext, uint32_t* aKey, uint32_t* aValue)
 {
-    if (dest == 0)
+    if (apEntry == 0)
         return;
-    dest->first = *srcFirst;
-    dest->second = *srcSecond;
-    dest->data = data;
+    apEntry->first = *aKey;
+    apEntry->second = *aValue;
+    apEntry->data = apNext;
 }
 
 // @f4 0x1403899d0  shared/formcomponents/TESForm.h:210
@@ -10738,134 +10738,134 @@ void* QueuedPromoteReferencesTask::GetPromotedRefsArray() {
 }
 
 // @f4 0x14038a3d0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x14038a3f0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation_2(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSTArray_BSTTuple_BGSLocation_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x14038a410  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x14038a430  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_2(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x14038a450  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_3(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_3(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x14038a470  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_4(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_4(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x14038a490  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_5(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_5(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x14038a4b0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_6(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLocation_6(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x14038a4d0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTArray(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTArray(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14038a4e0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_EnableParentData(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_EnableParentData(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14038a4f0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_SpecialRefMetaData(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_SpecialRefMetaData(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14038a500  bscore/BSTScatterTable.h:213
 class DecrementAndMask {
 public:
-    uint32_t BSTScatterTableKernel_HashToIndex_BGSLocation(uint32_t mask) const;
+    uint32_t BSTScatterTableKernel_HashToIndex_BGSLocation(uint32_t auiHashValue) const;
 
     uint32_t value;
     uint32_t count;
 };
 
-uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLocation(uint32_t mask) const
+uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLocation(uint32_t auiHashValue) const
 {
-    return (count - 1) & mask;
+    return (count - 1) & auiHashValue;
 }
 
 // @f4 0x14038a510  bscore/BSTScatterTable.h:701
@@ -10962,12 +10962,12 @@ struct ScatterTableHeader
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slots)
+void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
-    if (slots)
+    if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++slots)
-            slots->next = 0;
+        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
+            apTable->next = 0;
     }
 }
 

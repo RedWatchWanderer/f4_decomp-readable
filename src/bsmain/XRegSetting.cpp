@@ -102,13 +102,13 @@ struct RegSettingCollection {
     void* vtable;
     char keyName[264];
     HKEY handle;
-    bool Open(bool create);
+    bool Open(bool bWrite);
 };
-bool RegSettingCollection::Open(bool create)
+bool RegSettingCollection::Open(bool bWrite)
 {
     DWORD dwthrowAway;
     bool bres = false;
-    if (create)
+    if (bWrite)
         bres = RegCreateKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, 0, 0, KEY_ALL_ACCESS, 0, &handle, &dwthrowAway) == 0;
     else
         bres = RegOpenKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, KEY_ALL_ACCESS, &handle) == 0;

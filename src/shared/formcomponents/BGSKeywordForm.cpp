@@ -123,8 +123,8 @@ inline void *QueryOptionalObject(void *object) {
 }
 
 // src: reasoned optional virtual result with a caller-provided fallback.
-void *QueryObjectOrFallback(void *fallback, void *object) {
-  void *pkwform = QueryOptionalObject(object);
+void *QueryObjectOrFallback(void *fallback, void *apData) {
+  void *pkwform = QueryOptionalObject(apData);
   return pkwform ? pkwform : fallback;
 }
 

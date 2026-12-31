@@ -8506,9 +8506,9 @@ void CloseModManagerConfirmCallback::ModManager_CloseModManager_ConfirmCallback_
 void ModManager_DoDeleteAllMods(void* a_object);
 
 // Runs ModManager_DoDeleteAllMods on the object only when the event code is 1.
-void ModManager_DeleteAllMods_ConfirmCallback_operator_call(void* a_object, char a_code)
+void ModManager_DeleteAllMods_ConfirmCallback_operator_call(void* a_object, char acButtonPressed)
 {
-	if (a_code == 1)
+	if (acButtonPressed == 1)
 		ModManager_DoDeleteAllMods(a_object);
 }
 
@@ -8533,9 +8533,9 @@ extern "C" {
     extern void ModManager_DoDeleteMod(void* rcx);
 }
 
-extern "C" void ModManager_DeleteMod_ConfirmCallback_operator_call(void* rcx, uint8_t dl)
+extern "C" void ModManager_DeleteMod_ConfirmCallback_operator_call(void* rcx, uint8_t acButtonPressed)
 {
-    if (dl == 1)
+    if (acButtonPressed == 1)
     {
         void* next_rcx = (reinterpret_cast<uint8_t*>(rcx) + 0x10);
         ModManager_DoDeleteMod(next_rcx);
@@ -8575,14 +8575,14 @@ void ModManager_ModsChanged_ConfirmResetCallback_operator_call_Object::ModManage
 // @f4 0x140b78460  game/interface/menus/MainMenu_ModManager.cpp:2023
 uint64_t ModManager_DoReportMod(uint64_t, uint32_t);
 
-void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t arg2)
+void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t acButtonPressed)
 {
-    if (!(static_cast<uint8_t>(arg2) != 7)) {
+    if (!(static_cast<uint8_t>(acButtonPressed) != 7)) {
         ModManager_DoReportMod((arg1 + 16), 0);
         return;
     }
-    if (!(static_cast<uint8_t>(arg2) == 8)) {
-        ModManager_DoReportMod((arg1 + 16), (static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(arg2)))) + 1));
+    if (!(static_cast<uint8_t>(acButtonPressed) == 8)) {
+        ModManager_DoReportMod((arg1 + 16), (static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(acButtonPressed)))) + 1));
         return;
     }
     return;

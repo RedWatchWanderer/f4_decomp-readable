@@ -4461,7 +4461,7 @@ uint8_t* InitializeFields0And8And10And18And20And28(uint8_t* fields) {
 }
 
 // @f4 0x141c86f70  bscore/bstbtree.h:100
-void* BSTBTreePolicy_ExtractValueFunctor_ctor(void** self, void* value) { *self = value; return self; }
+void* BSTBTreePolicy_ExtractValueFunctor_ctor(void** self, void* arValueStore) { *self = arValueStore; return self; }
 
 // @f4 0x141c86f80  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSStaticTriShapeDB_2 {
@@ -5767,9 +5767,9 @@ extern "C" {
     void* imp_memcpy_s[];
 }
 
-void* BSSHA1_Value_operator_assign(void* param_rcx, void* param_rdx) {
+void* BSSHA1_Value_operator_assign(void* param_rcx, void* aRhs) {
     void* dest = param_rcx;
-    void* src = param_rdx;
+    void* src = aRhs;
     uint32_t count = 0x14;
     uint32_t destSize = 0x14;
 
@@ -6514,12 +6514,12 @@ uint32_t Unknown::BSTArray_Add_BSStaticTriShapeDB(Unknown_Item& amValue)
 // @f4 0x141c88b60  bscore/BSTObjectArena.h:176
 void* BSTObjectArena_Reserve_Builder(void*, void*);
 
-int BSTObjectArena_Add_Builder(void* apArg1, void* apArg2)
+int BSTObjectArena_Add_Builder(void* apArg1, void* arElem)
 {
-    void* result = BSTObjectArena_Reserve_Builder(apArg1, apArg2);
+    void* result = BSTObjectArena_Reserve_Builder(apArg1, arElem);
     if (result != 0)
     {
-        *(void**)result = *(void**)apArg2;
+        *(void**)result = *(void**)arElem;
     }
     int value = *(int*)((uint8_t*)apArg1 + 0x30);
     value--;
@@ -7070,12 +7070,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_BSSHA1 {
 extern void BSTBTreePolicy_ClearNode_BSSHA1_BSStaticTriShapeDB(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaHeapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_BSSHA1(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_BSSHA1(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_BSSHA1_BSStaticTriShapeDB(self, base + 0x8, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_BSSHA1_BSStaticTriShapeDB(self, base + 0x8, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x10); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x320);
@@ -8080,9 +8080,9 @@ void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_DoMergeLoadsFromTo(Object* a
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSStaticTriShapeDB {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSStaticTriShapeDB(void* apThis, void* aeOldPriority, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSStaticTriShapeDB(void* apThis, void* aeOldPriority, int aeNewPriority)
 {
-	int iValue = aiValue;
+	int iValue = aeNewPriority;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a(apThis, &iValue);
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSStaticTriShapeDB
@@ -8475,8 +8475,8 @@ int32_t BSStaticTriShapeDB_CsgStream_DoSeek(CsgStream* self, int64_t aOffset, in
 
 // @f4 0x141c8a7b0  bsmain/BSStaticTriShapeDB.cpp:654
 // src: REASONED clears the output field and returns the constant result.
-uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* output) {
-    output[0] = 0;
+uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arWrite) {
+    arWrite[0] = 0;
     return 0x8;
 }
 
@@ -9221,15 +9221,15 @@ Obj* BSTObjectArena_PageEnd_Builder(Obj* apPage) { return (Obj*)(apPage + 0x2000
 }   // namespace ns_BSTObjectArena_PageEnd_Builder
 
 // @f4 0x141c8b510  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_CpuBuffer(void* rcx)
+void* BSTObjectArena_PageEnd_CpuBuffer(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x141c8b520  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSStaticTriShapeDB(void* rcx)
+void* BSTObjectArena_PageEndT_BSStaticTriShapeDB(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x141c8b530  bsresource/bsresourceentryqueue.h:71

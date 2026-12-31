@@ -319,13 +319,13 @@ struct ListChildren6de13da0 {
 
 // Calls the lambda on each child until it says to stop.
 template <>
-BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_6de13da0<ListChildren6de13da0>(ListChildren6de13da0& functor)
+BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_6de13da0<ListChildren6de13da0>(ListChildren6de13da0& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
         NiAVObject* pchild = children.data[uicurChild].get();
         if (pchild) {
-            result = functor(pchild);
+            result = aFunctor(pchild);
         }
     }
     return result;

@@ -1741,15 +1741,15 @@ void bhkCharacterController::HasPhysicsStepSubscriptions()
 }   // namespace ns_bhkCharacterController_HasPhysicsStepSubscriptions
 
 // @f4 0x140deb930  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140deb950  bscore/BSTScatterTable.h:215
@@ -1767,15 +1767,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_2(void* rcx, uint64_
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_Actor_2
 
 // @f4 0x140deb970  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPathingRequest(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPathingRequest(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140deb990  bscore/BSTScatterTable.h:217
@@ -1793,15 +1793,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_3(void* rcx, uint64_
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_Actor_3
 
 // @f4 0x140deb9b0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_4(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_Actor_4(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x140deb9d0  bscore/BSTScatterTable.h:215
@@ -1820,23 +1820,23 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IHandlerFunctor(void* rcx,
 
 // @f4 0x140deb9f0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTFreeListElem(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTFreeListElem(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140deba00  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSResponse(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSResponse(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140deba10  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_IHandlerFunctor(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_IHandlerFunctor(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140deba20  game/ai/PlayerCharacter.h:992
@@ -2102,9 +2102,9 @@ bool Actor_MagicTargetIsActor(const Actor*)
 }   // namespace ns_Actor_MagicTargetIsActor
 
 // @f4 0x140dec040  bshavok/bhkCharacterController.h:308
-void bhkCharacterControllerCinfo::MarkFlag(unsigned int value)
+void bhkCharacterControllerCinfo::MarkFlag(unsigned int auiFlags)
 {
-    uiFlags |= value;
+    uiFlags |= auiFlags;
 }
 
 // @f4 0x140dec050  game/ai/custompackages/FleePackage.h:42
@@ -4410,10 +4410,10 @@ struct Channel {
     void* actor;
 };
 
-int BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWantBlockChannel(Channel* self, bool b)
+int BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWantBlockChannel(Channel* self, bool abAllowEventQueuesC)
 {
     int value;
-    ActorWantBlockChannel_Actor_int_operator_call(&self->actor, &self->unk10, b, self->actor, &value);
+    ActorWantBlockChannel_Actor_int_operator_call(&self->actor, &self->unk10, abAllowEventQueuesC, self->actor, &value);
     return self->result = value;
 }
 
@@ -7076,10 +7076,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSTFreeListElem(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BSTFreeListElem(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSTFreeListElem(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSTFreeListElem
@@ -8002,9 +8002,9 @@ void BSPathingRequest::SetActorHeight(float aHeight)
 
 // @f4 0x140df2ad0  game/ai/combat/HitData.h:192
 // Stores the 32-bit value pointed at by src into the object's field at offset 0x40.
-void HitData_SetAggressor(int* dest, const int* src)
+void HitData_SetAggressor(int* dest, const int* ahActor)
 {
-    dest[16] = *src;
+    dest[16] = *ahActor;
 }
 
 // @f4 0x140df2ae0  bscore/BSTArray.inl:451
@@ -8503,9 +8503,9 @@ void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140df32f0  shared/extradata/ExtraDataObjects.h:226
-void ExtraDismemberedLimbs::SetEaten(bool value)
+void ExtraDismemberedLimbs::SetEaten(bool abflag)
 {
-    bEaten = value;
+    bEaten = abflag;
 }
 
 // @f4 0x140df3300  game/ai/BSSimpleScaleController.h:46
@@ -8534,9 +8534,9 @@ void BSSimpleScaleController::SetEndScale(float afEndScale) {
 
 // @f4 0x140df3310  game/ai/BSSimpleScaleController.h:47
 // Stores value into the object's float slot at offset 0x50, its twenty-first float field.
-void BSSimpleScaleController_SetEndTime(float* fields, float value)
+void BSSimpleScaleController_SetEndTime(float* fields, float afEndTime)
 {
-    fields[20] = value;
+    fields[20] = afEndTime;
 }
 
 // @f4 0x140df3320  game/ai/Actor.h:766
@@ -8674,11 +8674,11 @@ void ActorPackage::ActorPackage_SetFOEnableGreetCorpseBehavior(bool abVal)
 }   // namespace ns_ActorPackage_SetFOEnableGreetCorpseBehavior
 
 // @f4 0x140df33f0  game/ai/ActorPackage.h:146
-void ActorPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool enabled)
+void ActorPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool abVal)
 {
     char* property = static_cast<char*>(alphaProperty);
     uint16_t& flags = *reinterpret_cast<uint16_t*>(property + 0x28);
-    if (enabled)
+    if (abVal)
         flags |= 1;
     else
         flags &= ~1;
@@ -8777,16 +8777,16 @@ struct ActorKnowledge {
     char unknown000[0x48];
     uint32_t iFlags;
 
-    void ActorKnowledge_SetFlag(uint32_t mask, bool on);
+    void ActorKnowledge_SetFlag(uint32_t aeFlag, bool abValue);
 };
 
 // Sets or clears the masked flags.
-void ActorKnowledge::ActorKnowledge_SetFlag(uint32_t mask, bool on)
+void ActorKnowledge::ActorKnowledge_SetFlag(uint32_t aeFlag, bool abValue)
 {
-    if (on)
-        iFlags |= mask;
+    if (abValue)
+        iFlags |= aeFlag;
     else
-        iFlags &= ~mask;
+        iFlags &= ~aeFlag;
 }
 
 // @f4 0x140df34b0  game/ai/CachedValues.h:128
@@ -8964,8 +8964,8 @@ void BSPathingActorAttributes::SetHeight(float afHeight)
 
 // @f4 0x140df3590  shared/havok/BGSZoneTargetListener.h:80
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt8Mask1(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt8Mask1(uint32_t* fields, bool abTF) {
+    if (abTF) {
         fields[2] |= 0x1;
     } else {
         fields[2] &= ~0x1;
@@ -9002,10 +9002,10 @@ extern "C" void HitData_SetHitDirection(HitData* dest, const NiPoint3& arVal)
 
 // @f4 0x140df35c0  game/ai/combat/HitData.h:138
 // src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    dest[2] = src[2];
+void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* arVal) {
+    dest[0] = arVal[0];
+    dest[1] = arVal[1];
+    dest[2] = arVal[2];
 }
 
 // @f4 0x140df35e0  bshavok/bhkCharacterController.h:328
@@ -9095,11 +9095,11 @@ struct GuardActorPackageData
     int unk38;
     int unk3c;
     unsigned char bInterruptMode;
-    void SetInterruptMode(bool value);
+    void SetInterruptMode(bool abmode);
 };
-void GuardActorPackageData::SetInterruptMode(bool value)
+void GuardActorPackageData::SetInterruptMode(bool abmode)
 {
-    bInterruptMode = value;
+    bInterruptMode = abmode;
 }
 
 // @f4 0x140df3680  game/magic/MagicTarget.h:276
@@ -9303,8 +9303,8 @@ void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3fb0  bshavok/bhkCharacterController.h:273
 
-void bhkCharacterControllerCinfo::SetWorld(bhkWorld* value) {
-    pWorld = value;
+void bhkCharacterControllerCinfo::SetWorld(bhkWorld* apWorld) {
+    pWorld = apWorld;
 }
 
 // @f4 0x140df3fc0  bspathfinding/BSPathfind.h:154
@@ -9447,9 +9447,9 @@ void NiPoint3_UnitizeVector(float* v){float reciprocal=ReciprocalLength(v[0]*v[0
 // @f4 0x140df4140  game/misc/Calendar.h:92
 
 // src: reasoned — masks a value to its low 9 bits
-unsigned int Calendar::UnpackDay(unsigned int value)
+unsigned int Calendar::UnpackDay(unsigned int auiPackedDate)
 {
-    return value & 0x1ff;
+    return auiPackedDate & 0x1ff;
 }
 
 
@@ -10826,10 +10826,10 @@ uint64_t BSResponse_handleEvent(uint64_t self, uint64_t arEventType, uint64_t ar
 }   // namespace ns_BSResponse_handleEvent
 
 // @f4 0x140df5e20  Havok/common/base/math/quaternion/hkQuaternionf.inl:120
-void hkQuaternionf_mul(__m128* a, const __m128* b)
+void hkQuaternionf_mul(__m128* a, const __m128* q)
 {
     __m128 thisImag = *a;
-    __m128 vb = *b;
+    __m128 vb = *q;
     __m128 cross = _mm_shuffle_ps(
         _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(vb, vb, 0xc9), thisImag),
                    _mm_mul_ps(_mm_shuffle_ps(thisImag, thisImag, 0xc9), vb)),

@@ -73,12 +73,12 @@ void BGSDefaultObject_ClearDataComponent(BGSDefaultObject* self) { self->pForm =
 // @f4 0x1402d2030  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_BGSDefaultObject(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_BGSDefaultObject(BSTArrayHeapAllocator* block, uint32_t aiStartIndex, uint32_t aiCount, void* const* value)
 {
-    void** ploc = static_cast<void**>(block->data) + index;
-    if (count != 0)
+    void** ploc = static_cast<void**>(block->data) + aiStartIndex;
+    if (aiCount != 0)
     {
-        uint64_t remaining = count;
+        uint64_t remaining = aiCount;
         do
         {
             new (ploc) void*(*value);

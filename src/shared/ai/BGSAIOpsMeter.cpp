@@ -221,15 +221,15 @@ struct TargetStruct {
     uint32_t max_val;
 };
 
-extern "C" void BGSAIOperationsMeter_LogWanderPointsTried(TargetStruct* self, uint32_t val) {
+extern "C" void BGSAIOperationsMeter_LogWanderPointsTried(TargetStruct* self, uint32_t auiPointsTried) {
     self->count++;
-    self->sum += val;
+    self->sum += auiPointsTried;
 
-    if (val > self->max_val) {
-        self->max_val = val;
+    if (auiPointsTried > self->max_val) {
+        self->max_val = auiPointsTried;
     }
 
-    if (val * 2 > self->max_val) {
+    if (auiPointsTried * 2 > self->max_val) {
         self->unk38++;
     }
 }

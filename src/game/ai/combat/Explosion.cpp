@@ -5096,9 +5096,9 @@ struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
+void BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValue, Arg* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(a, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x140fb4880  bscore/bstarrayalg.inl:336
@@ -6508,12 +6508,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_hknpBodyId {
 extern void BSTBTreePolicy_ClearNode_hknpBodyId(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_hknpBodyId(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_hknpBodyId(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_hknpBodyId(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_hknpBodyId(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x20);
@@ -7330,15 +7330,15 @@ void hknpClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector,
 
 // src: RTTI (slot 3 of ExplosionClosestHitCollector's vtable); the function's name is not known. Takes a closer hit
 // unless it belongs to one of the two references the explosion ignores.
-void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& hit)
+void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& arHit)
 {
-    if (collector->earlyOutHitFraction > hit.hitFraction) {
+    if (collector->earlyOutHitFraction > arHit.hitFraction) {
         if (!collector->ignoredA) {
-            hknpClosestHitCollector_addHit(collector, hit);
+            hknpClosestHitCollector_addHit(collector, arHit);
         } else {
-            void* ptarget = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions_GetAVObjectFromBodyID(collector->world, hit.bodyID));
+            void* ptarget = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions_GetAVObjectFromBodyID(collector->world, arHit.bodyID));
             if (ptarget != collector->ignoredA && ptarget != collector->ignoredB) {
-                hknpClosestHitCollector_addHit(collector, hit);
+                hknpClosestHitCollector_addHit(collector, arHit);
             }
         }
     }

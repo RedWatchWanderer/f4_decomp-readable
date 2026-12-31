@@ -104,10 +104,10 @@ struct Object
 void NiAnimationKey_LoadBinary();
 void NiColorA_LoadBinary(void*, unsigned __int64);
 
-void NiColorKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
+void NiColorKey_LoadBinary(Object* apThis, unsigned __int64 stream)
 {
 	NiAnimationKey_LoadBinary();
-	NiColorA_LoadBinary(&apThis->k4, auiArg1);
+	NiColorA_LoadBinary(&apThis->k4, stream);
 }
 
 // @f4 0x141c2d790  gamebryo/corelibs/nianimation/NiColorKey.cpp:158
@@ -134,10 +134,10 @@ struct Arg1
 void NiAnimationKey_SaveBinary();
 void NiColorA_SaveBinary(void*, unsigned __int64);
 
-void NiColorKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiColorKey_SaveBinary(unsigned __int64 stream, Arg1* pkKey)
 {
 	NiAnimationKey_SaveBinary();
-	NiColorA_SaveBinary(&apArg1->k4, auiArg0);
+	NiColorA_SaveBinary(&pkKey->k4, stream);
 }
 
 // @f4 0x141c2db60  gamebryo/corelibs/nianimation/NiColorKey.cpp:22

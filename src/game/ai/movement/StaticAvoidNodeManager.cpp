@@ -536,10 +536,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BSNavmeshInfo_StaticAvoidNodeManager: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSNavmeshInfo_StaticAvoidNodeManager(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BSNavmeshInfo_StaticAvoidNodeManager(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -662,10 +662,10 @@ struct Element20Array
     Element20* data;
 };
 
-void BSTArray_ConstructItems_StaticAvoidNode(Element20Array* array, uint32_t start, uint32_t count, const Element20& value)
+void BSTArray_ConstructItems_StaticAvoidNode(Element20Array* array, uint32_t aiStartIndex, uint32_t aiCount, const Element20& value)
 {
-    Element20* ploc = array->data + start;
-    for (uint32_t i = 0; i < count; ++i, ++ploc)
+    Element20* ploc = array->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
         new (ploc) Element20(value);
     }
@@ -1507,19 +1507,19 @@ struct BSNavmeshInfoStaticAvoidNodeArrayEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSNavmeshInfoStaticAvoidNodeArrayEntry* GetNewEntry(BSNavmeshInfoStaticAvoidNodeArrayEntry* entries);
+    BSNavmeshInfoStaticAvoidNodeArrayEntry* GetNewEntry(BSNavmeshInfoStaticAvoidNodeArrayEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSNavmeshInfoStaticAvoidNodeArrayEntry* BSNavmeshInfoStaticAvoidNodeArrayEntryKernel::GetNewEntry(BSNavmeshInfoStaticAvoidNodeArrayEntry* entries)
+BSNavmeshInfoStaticAvoidNodeArrayEntry* BSNavmeshInfoStaticAvoidNodeArrayEntryKernel::GetNewEntry(BSNavmeshInfoStaticAvoidNodeArrayEntry* apTable)
 {
     BSNavmeshInfoStaticAvoidNodeArrayEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -1550,8 +1550,8 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash(Context* context, K
 
 // @f4 0x140f4f830  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize14(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x14);
+void MoveHeapArrayItemsOfSize14(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x14);
 }
 
 // @f4 0x140f4f860  bscore/BSTScatterTable.h:148
@@ -1746,10 +1746,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray

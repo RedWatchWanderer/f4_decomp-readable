@@ -192,26 +192,26 @@ const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
 // kinds (0x40-0x49 and 0x50), with a narrower set for kind 0x41.
 // src: reasoned name from the accepted value sets
 
-bool BGSChangeFlags_IsForcedChange(int value, int kind)
+bool BGSChangeFlags_IsForcedChange(int aiFlags, int aiFormType)
 {
-    if (kind >= 0x40)
+    if (aiFormType >= 0x40)
     {
-        if (kind > 0x49)
+        if (aiFormType > 0x49)
         {
-            if (kind == 0x50 && value == 0x40000000)
+            if (aiFormType == 0x50 && aiFlags == 0x40000000)
                 return true;
             return false;
         }
 
-        if (value == 0)
+        if (aiFlags == 0)
             return true;
-        if (value == 0x10000000)
+        if (aiFlags == 0x10000000)
             return true;
-        if (value == 0x02000000)
+        if (aiFlags == 0x02000000)
             return true;
-        if (value == 0x08000000)
+        if (aiFlags == 0x08000000)
             return true;
-        if (kind == 0x41 && value == 0x00040000)
+        if (aiFormType == 0x41 && aiFlags == 0x00040000)
             return true;
         return false;
     }
@@ -295,12 +295,12 @@ struct QueryFlags {
 };
 
 // Clears the masked flags; for actors (type 0x41) also clears 0x400 when asked.
-QueryFlags BGSChangeFlags_GetUnrevertibleChanges(uint32_t flags, uint32_t mask, uint32_t formType, bool clearActorFlag) {
-    flags &= ~mask & 0xffff;
-    if (clearActorFlag && formType == 0x41) {
-        flags &= ~0x400u;
+QueryFlags BGSChangeFlags_GetUnrevertibleChanges(uint32_t aiOldChangeFlags, uint32_t aiNewChangeFlags, uint32_t aiFormType, bool abWillLoad) {
+    aiOldChangeFlags &= ~aiNewChangeFlags & 0xffff;
+    if (abWillLoad && aiFormType == 0x41) {
+        aiOldChangeFlags &= ~0x400u;
     }
-    return QueryFlags(flags);
+    return QueryFlags(aiOldChangeFlags);
 }
 
 // @f4 0x140cd7800  bsmain/BSQueuedResourceCollection.h:216

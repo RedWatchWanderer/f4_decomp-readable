@@ -25,14 +25,14 @@ CompactPairHeader::CompactPairHeader() : first(0), second(0) {}
 // src: reasoned (a pair of 16-bit values)
 struct WordPair
 {
-    WordPair(uint16_t a, uint16_t b);
+    WordPair(uint16_t asDate, uint16_t asYear);
 
     uint16_t first;  // 0x00
     uint16_t second; // 0x02
 };
 
 // Constructor.
-WordPair::WordPair(uint16_t a, uint16_t b) : first(a), second(b)
+WordPair::WordPair(uint16_t asDate, uint16_t asYear) : first(asDate), second(asYear)
 {
 }
 
@@ -336,9 +336,9 @@ extern "C" bool Date_operator_eq(TargetStruct* self, TargetStruct* aDate)
 }   // namespace ns_Date_operator_eq
 
 // @f4 0x1401ce6e0  shared/misc/Date.cpp:281
-extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* other)
+extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* aDate)
 {
-    if (self[0] == other[0] && self[1] == other[1])
+    if (self[0] == aDate[0] && self[1] == aDate[1])
     {
         return false;
     }
@@ -350,57 +350,57 @@ extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* other)
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_lt_Version
 {
-    bool Date_operator_lt(const Date_operator_lt_Version& other) const;
+    bool Date_operator_lt(const Date_operator_lt_Version& aDate) const;
 
     uint16_t minor; // 0x00
     uint16_t major; // 0x02
 };
 
-bool Date_operator_lt_Version::Date_operator_lt(const Date_operator_lt_Version& other) const
+bool Date_operator_lt_Version::Date_operator_lt(const Date_operator_lt_Version& aDate) const
 {
-    if (major < other.major)
+    if (major < aDate.major)
         return true;
-    if (major > other.major)
+    if (major > aDate.major)
         return false;
-    return minor < other.minor ? true : false;
+    return minor < aDate.minor ? true : false;
 }
 
 // @f4 0x1401ce730  shared/misc/Date.cpp:309
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_le_Version
 {
-    bool Date_operator_le(const Date_operator_le_Version& other) const;
+    bool Date_operator_le(const Date_operator_le_Version& aDate) const;
 
     uint16_t minor; // 0x00
     uint16_t major; // 0x02
 };
 
-bool Date_operator_le_Version::Date_operator_le(const Date_operator_le_Version& other) const
+bool Date_operator_le_Version::Date_operator_le(const Date_operator_le_Version& aDate) const
 {
-    if (major < other.major)
+    if (major < aDate.major)
         return true;
-    if (major > other.major)
+    if (major > aDate.major)
         return false;
-    return minor <= other.minor ? true : false;
+    return minor <= aDate.minor ? true : false;
 }
 
 // @f4 0x1401ce760  shared/misc/Date.cpp:325
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_gt_Version
 {
-    bool Date_operator_gt(const Date_operator_gt_Version& other) const;
+    bool Date_operator_gt(const Date_operator_gt_Version& aDate) const;
 
     uint16_t minor; // 0x00
     uint16_t major; // 0x02
 };
 
-bool Date_operator_gt_Version::Date_operator_gt(const Date_operator_gt_Version& other) const
+bool Date_operator_gt_Version::Date_operator_gt(const Date_operator_gt_Version& aDate) const
 {
-    if (major < other.major)
+    if (major < aDate.major)
         return false;
-    if (major > other.major)
+    if (major > aDate.major)
         return true;
-    return minor > other.minor ? true : false;
+    return minor > aDate.minor ? true : false;
 }
 
 // @f4 0x1401ce790  shared/misc/Date.cpp:341
@@ -449,10 +449,10 @@ uint16_t Date_GetDaysInMonth(int aIndex)
 extern uint16_t Date_DaysBeforeMonth[13];
 
 // Reasoned: the value for 1..12, else the default (entry 0).
-uint16_t Date_GetDaysBeforeMonth(int32_t index)
+uint16_t Date_GetDaysBeforeMonth(int32_t aIndex)
 {
-    if ((uint32_t)(index - 1) <= 11)
-        return Date_DaysBeforeMonth[index];
+    if ((uint32_t)(aIndex - 1) <= 11)
+        return Date_DaysBeforeMonth[aIndex];
     return Date_DaysBeforeMonth[0];
 }
 
@@ -572,10 +572,10 @@ FullDate Date::CalculateFullDate(uint16_t aDate)
 
 // @f4 0x1401ce9d0  bscore/bscoremath.inl:47
 // src: reasoned — clamps a stored unsigned word to an inclusive interval.
-void ClampStoredWord(uint16_t *value, uint16_t minimum, uint16_t maximum) {
-  if (*value > maximum) {
-    *value = maximum;
-  } else if (*value < minimum) {
-    *value = minimum;
+void ClampStoredWord(uint16_t *aVal, uint16_t aMin, uint16_t aMax) {
+  if (*aVal > aMax) {
+    *aVal = aMax;
+  } else if (*aVal < aMin) {
+    *aVal = aMin;
   }
 }

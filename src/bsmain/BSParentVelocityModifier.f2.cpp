@@ -14,11 +14,11 @@
 
 
 
-bool BSParentVelocityModifier::IsEqual(NiObject* pkObject)
+bool BSParentVelocityModifier::IsEqual(NiObject* apObject)
 {
-    bool bres = NiPSysModifier::IsEqual(pkObject);
+    bool bres = NiPSysModifier::IsEqual(apObject);
     if (bres)
-        bres = static_cast<BSParentVelocityModifier*>(pkObject)->fDamping == fDamping;
+        bres = static_cast<BSParentVelocityModifier*>(apObject)->fDamping == fDamping;
     return bres;
 }
 

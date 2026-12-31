@@ -1957,9 +1957,9 @@ typedef hkcdDynamicTree::DefaultTree48Storage::NodeContext NodeContextT;
 template <>
 template <>
 template <>
-int hkcdDynamicQueries64::IfProcessChildren<SphereCastW, hkcdDynamicTree::DefaultTree48Storage>::Member::call<NodeContextT>(SphereCastW& q, const NodeContextT* c)
+int hkcdDynamicQueries64::IfProcessChildren<SphereCastW, hkcdDynamicTree::DefaultTree48Storage>::Member::call<NodeContextT>(SphereCastW& q, const NodeContextT* children)
 {
-    return q.processChildren<hkcdDynamicTree::DefaultTree48Storage>(c);
+    return q.processChildren<hkcdDynamicTree::DefaultTree48Storage>(children);
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_SphereCastWrapper_DefaultTree48Storage
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2164,11 +2164,11 @@ unsigned int hkcdAabbTree_castSphere<hkcdDynamicTree::DefaultTree48Storage>(
 // @f4 0x141f381f0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:235
 void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(void* owner, void* value, void* valuePtr);
 
-void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(void* owner, void* value, void* third)
+void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(void* treePtr, void* otherTreePtr, void* collector)
 {
-    void* query = owner;
-    query = third;
-    hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(owner, value, &query);
+    void* query = treePtr;
+    query = collector;
+    hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(treePtr, otherTreePtr, &query);
 }
 
 // @f4 0x141f38210  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:223
@@ -2806,9 +2806,9 @@ typedef hkcdDynamicTree::DefaultTree48Storage::NodeContext NodeContextT;
 template <>
 template <>
 template <>
-int SphereCastW::processChildren<hkcdDynamicTree::DefaultTree48Storage, NodeContextT>(const NodeContextT* children)
+int SphereCastW::processChildren<hkcdDynamicTree::DefaultTree48Storage, NodeContextT>(const NodeContextT* nodes)
 {
-    return hkcdSphereCastProcessChildrenStandIn(*this, children);
+    return hkcdSphereCastProcessChildrenStandIn(*this, nodes);
 }
 }   // namespace ns_hkcdTreeQueries_SphereCastWrapper_processChildren_hkcdDynamicTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -3027,9 +3027,9 @@ template <>
 void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::processLeaf(
     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SphereCastWrapper<
         WrappedRaycastQuery<hkcdDynamicTree::DefaultTree48Storage>>& query,
-    const NodeContext& context) const
+    const NodeContext& leaf) const
 {
-    query.m_query.processLeaf(context, query.m_ray);
+    query.m_query.processLeaf(leaf, query.m_ray);
 }
 }   // namespace ns_hkcdDynamicTree_Tree_processLeaf_SphereCastWrapper
 
@@ -7366,17 +7366,17 @@ struct Obj {
     hkArray<int, hkContainerTempAllocator>* m_arr;
     hkResult* m_res;
 
-    void WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(const Arg* arg);
+    void WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(const Arg* leaf);
 };
 
-void Obj::WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(const Arg* arg) {
+void Obj::WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(const Arg* leaf) {
     if (*m_res == HK_SUCCESS) {
         hkResult res = m_arr->reserve(m_arr->getSize() + 1);
         if (res != HK_SUCCESS) {
             *m_res = HK_FAILURE;
             return;
         }
-        int val = arg->m_20->m_28;
+        int val = leaf->m_20->m_28;
         m_arr->pushBackUnchecked(val);
     }
 }

@@ -17,13 +17,13 @@
 // @f4 0x1407fde70  shared/los/BGSLOSUtilities.cpp:21
 
 // src: PC_PDB_2019 0x1407fde70
-void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value) {
-    const unsigned int uibyte = index >> 3;
-    index &= 7;
-    if (value) {
-        bits[uibyte] |= static_cast<unsigned char>(1u << index);
+void BGSLOSUtilities::SetBit(unsigned char* apBuffer, unsigned int auiBit, bool abValue) {
+    const unsigned int uibyte = auiBit >> 3;
+    auiBit &= 7;
+    if (abValue) {
+        apBuffer[uibyte] |= static_cast<unsigned char>(1u << auiBit);
     } else {
-        bits[uibyte] &= static_cast<unsigned char>(~(1u << index));
+        apBuffer[uibyte] &= static_cast<unsigned char>(~(1u << auiBit));
     }
 }
 
@@ -31,9 +31,9 @@ void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value
 // name: bit test in byte array
 
 // src: reasoned name (tests bit `index` of a byte array)
-bool IsBitSet(const uint8_t* bits, uint32_t index)
+bool IsBitSet(const uint8_t* apBuffer, uint32_t auiBit)
 {
-    return (bits[index >> 3] & (1 << (index & 7))) != 0;
+    return (apBuffer[auiBit >> 3] & (1 << (auiBit & 7))) != 0;
 }
 
 // @f4 0x1407fded0  shared/los/BGSLOSUtilities.cpp:49
@@ -45,12 +45,12 @@ struct Object
 	unsigned int u4;
 };
 
-unsigned short BGSLOSUtilities_CalculateCellIndex(Object* apThis)
+unsigned short BGSLOSUtilities_CalculateCellIndex(Object* arCellOffset)
 {
-	unsigned int v0 = apThis->u0;
+	unsigned int v0 = arCellOffset->u0;
 	if ((v0 + 2) <= 4)
 	{
-	unsigned int v1 = apThis->u4;
+	unsigned int v1 = arCellOffset->u4;
 	if ((v1 + 2) <= 4)
 	{
 	return ((v0 + (v1 * 4)) + 0xc) + v1;

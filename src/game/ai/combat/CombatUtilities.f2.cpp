@@ -2492,12 +2492,12 @@ extern "C" {
     extern float real_40490fdb;
 }
 
-extern "C" bool CombatUtilities_CheckMovementAngle(float val1, float val2)
+extern "C" bool CombatUtilities_CheckMovementAngle(float afMovementAngle, float afMaxAngle)
 {
-    float v0 = val1;
+    float v0 = afMovementAngle;
     if (v0 <= DEG_90_CombatUtilities)
     {
-        if (val2 > v0)
+        if (afMaxAngle > v0)
         {
             return true;
         }
@@ -2509,7 +2509,7 @@ extern "C" bool CombatUtilities_CheckMovementAngle(float val1, float val2)
     else
     {
         float pi = real_40490fdb;
-        float diff = pi - val2;
+        float diff = pi - afMaxAngle;
         if (v0 > diff)
         {
             return true;

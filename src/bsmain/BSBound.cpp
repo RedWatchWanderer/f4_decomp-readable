@@ -46,16 +46,16 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void BSBound_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSBound_CopyMembers(Object* apThis, Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	apArg1->u1c = apThis->u1c;
-	apArg1->u20 = apThis->u20;
-	apArg1->u24 = apThis->u24;
-	apArg1->u28 = apThis->u28;
+	pDest->u18 = apThis->u18;
+	pDest->u1c = apThis->u1c;
+	pDest->u20 = apThis->u20;
+	pDest->u24 = apThis->u24;
+	pDest->u28 = apThis->u28;
 	unsigned int u2c2 = apThis->u2c;
-	apArg1->u2c = u2c2;
+	pDest->u2c = u2c2;
 }
 
 // @f4 0x141cd7740  bsmain/BSBound.cpp:63
@@ -349,19 +349,19 @@ struct SourceStruct
     uint32_t unk08;
 };
 
-extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* src)
+extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 {
-    dest->unk18 = src->unk00;
-    dest->unk1c = src->unk04;
-    dest->unk20 = src->unk08;
+    dest->unk18 = arCenter->unk00;
+    dest->unk1c = arCenter->unk04;
+    dest->unk20 = arCenter->unk08;
 }
 
 // @f4 0x141cd7b00  bsmain/BSBound.h:69
 // src: REASONED copies the observed fields in order.
-void CopyDword0To24And4To28And8To2C(uint32_t* dest, const uint32_t* src) {
-    dest[9] = src[0];
-    dest[10] = src[1];
-    dest[11] = src[2];
+void CopyDword0To24And4To28And8To2C(uint32_t* dest, const uint32_t* arExtents) {
+    dest[9] = arExtents[0];
+    dest[10] = arExtents[1];
+    dest[11] = arExtents[2];
 }
 
 // @f4 0x142af4d80  bsmain/BSBound.cpp:29

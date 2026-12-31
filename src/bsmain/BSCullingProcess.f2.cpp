@@ -316,22 +316,22 @@ extern "C" void BSCullingGroup_AddP1FadeNode(Controller* controller, Node* node,
 extern "C" void NiNode_ForEachChild_lambda_e672c220(Node* node, Local* local);
 
 // src: PC_PDB_2019 0x141cceab0
-int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* item)
+int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* apAVObject)
 {
-    uint64_t flags = item->flags;
-    if (((uint8_t)(flags >> 11) & 1) == 0 && 0.0f == item->unkBC)
+    uint64_t flags = apAVObject->flags;
+    if (((uint8_t)(flags >> 11) & 1) == 0 && 0.0f == apAVObject->unkBC)
         goto done;
     if (flags & 1)
         goto done;
 
-    void* source = item->getSource();
+    void* source = apAVObject->getSource();
     if (source != 0)
     {
-        BSCullingGroup_AddP1(context->unk00, item, item->unkB0, 0, false, false, *context->unk08);
+        BSCullingGroup_AddP1(context->unk00, apAVObject, apAVObject->unkB0, 0, false, false, *context->unk08);
         goto done;
     }
 
-    Node* pnode = item->getLinked();
+    Node* pnode = apAVObject->getLinked();
     if (pnode == 0)
         goto done;
 

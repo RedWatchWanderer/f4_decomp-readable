@@ -619,9 +619,9 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_RefStoryEventArgConverter_FormStoryEventArgConverter(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_RefStoryEventArgConverter_FormStoryEventArgConverter(ScrapAllocator*, size_t aiCount)
 {
-    const size_t uiallocSizeC = count * 56;
+    const size_t uiallocSizeC = aiCount * 56;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -1388,13 +1388,13 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(ScrapAllocator*, void* apPointer)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 
 // @f4 0x142ad4960  game/script/BGSGameScriptUtils.cpp:1082

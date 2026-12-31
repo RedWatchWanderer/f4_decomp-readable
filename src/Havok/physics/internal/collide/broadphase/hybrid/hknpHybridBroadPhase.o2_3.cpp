@@ -177,11 +177,11 @@ public:
 	T* m_pData;
 	int m_iSize;
 
-	hkLocalBuffer(int iSize, const char* pName)
+	hkLocalBuffer(int capacity, const char* what)
 	{
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-		m_pData = (T*)pAlloc->allocate(iSize * (int)sizeof(T));
-		m_iSize = iSize;
+		m_pData = (T*)pAlloc->allocate(capacity * (int)sizeof(T));
+		m_iSize = capacity;
 	}
 
 	~hkLocalBuffer()
@@ -357,11 +357,11 @@ public:
 	T* m_pData;
 	int m_iSize;
 
-	hkLocalBuffer(int iSize, const char* pName)
+	hkLocalBuffer(int capacity, const char* what)
 	{
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-		m_pData = (T*)pAlloc->allocate(iSize * (int)sizeof(T));
-		m_iSize = iSize;
+		m_pData = (T*)pAlloc->allocate(capacity * (int)sizeof(T));
+		m_iSize = capacity;
 	}
 
 	~hkLocalBuffer()

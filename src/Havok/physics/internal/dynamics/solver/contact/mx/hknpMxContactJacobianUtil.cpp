@@ -85,9 +85,9 @@ struct FloatArray
     float values[1];
 };
 
-void hknpMxContactJacobianUtil_setMaxImpulse(FloatArray* self, int index, float value)
+void hknpMxContactJacobianUtil_setMaxImpulse(FloatArray* mxJac, int mxId, float impulse)
 {
-    self->values[index] = value;
+    mxJac->values[mxId] = impulse;
 }
 
 // @f4 0x141997cf0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:120
@@ -97,10 +97,10 @@ struct Object
     float value;
 };
 
-void hknpMxContactJacobianUtil_setMaxFrictionImpulse(uint8_t* base, int index, float value)
+void hknpMxContactJacobianUtil_setMaxFrictionImpulse(uint8_t* mxJac, int mxId, float friction)
 {
-    Object* entry = (Object*)(base + (int64_t)index * 0x70);
-    entry->value = value;
+    Object* entry = (Object*)(mxJac + (int64_t)mxId * 0x70);
+    entry->value = friction;
 }
 
 // @f4 0x141997d10  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:29
@@ -112,12 +112,12 @@ struct FogData {
     float row3[8];
 };
 
-void hknpMxContactJacobianUtil_scaleEffectiveMass(FogData* __restrict obj, int index, const float* __restrict scale)
+void hknpMxContactJacobianUtil_scaleEffectiveMass(FogData* __restrict mxJac, int mxIdx, const float* __restrict scale)
 {
-    obj->row0[index] *= scale[0];
-    obj->row1[index] *= scale[1];
-    obj->row2[index] *= scale[2];
-    obj->row3[index] *= scale[3];
+    mxJac->row0[mxIdx] *= scale[0];
+    mxJac->row1[mxIdx] *= scale[1];
+    mxJac->row2[mxIdx] *= scale[2];
+    mxJac->row3[mxIdx] *= scale[3];
 }
 
 // @f4 0x141997d80  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:42
@@ -636,10 +636,10 @@ void hknpMxContactJacobianUtil::calculateContactPointsPosition(
 // @f4 0x141998a40  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1514
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
-void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1(const __m128* a, const __m128* b, __m128* out)
+void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1(const __m128* mat, const __m128* vIn, __m128* vOut)
 {
-    __m128 va = *a;
-    __m128 vb = *b;
+    __m128 va = *mat;
+    __m128 vb = *vIn;
 
     __m128 vaShuf = _mm_shuffle_ps(va, va, 0xc9);
     __m128 prod = _mm_mul_ps(vb, va);
@@ -667,7 +667,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1(const __m128* a,
     prodHi = _mm_add_ps(prodHi, cross);
     prodHi = _mm_add_ps(prodHi, prodHi);
 
-    *out = prodHi;
+    *vOut = prodHi;
 }
 
 // @f4 0x141998ac0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1508

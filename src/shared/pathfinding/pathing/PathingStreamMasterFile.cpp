@@ -281,27 +281,27 @@ int MasterFilePathingStreamWriteToBuffer_GetType()
 
 // @f4 0x14077c380  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:169
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, bool value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, bool aBool)
 {
-    memcpy_s(object->pPointer, 1, &value, 1);
+    memcpy_s(object->pPointer, 1, &aBool, 1);
     ++object->pPointer;
     return true;
 }
 
 // @f4 0x14077c3c0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:175
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, char value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, char aChar)
 {
-    memcpy_s(object->pPointer, 1, &value, 1);
+    memcpy_s(object->pPointer, 1, &aChar, 1);
     ++object->pPointer;
     return true;
 }
 
 // @f4 0x14077c400  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:181
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamWriteToBuffer* object, uint8_t aByte)
 {
-    memcpy_s(object->pPointer, 1, &value, 1);
+    memcpy_s(object->pPointer, 1, &aByte, 1);
     ++object->pPointer;
     return true;
 }
@@ -323,17 +323,17 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePat
 class BufferWriter
 {
 public:
-    bool MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t value);
+    bool MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t aShort);
 
     void* start;        // 0x00
     char* cursor;       // 0x08
 };
 
 // Appends a 16-bit value at the cursor.
-bool BufferWriter::MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t value)
+bool BufferWriter::MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t aShort)
 {
-    memcpy_s(cursor, sizeof(value), &value, sizeof(value));
-    cursor += sizeof(value);
+    memcpy_s(cursor, sizeof(aShort), &aShort, sizeof(aShort));
+    cursor += sizeof(aShort);
     return true;
 }
 

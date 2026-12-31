@@ -291,14 +291,14 @@ struct ItemSlot
 	void* unk50;
 	Item* item;
 
-	void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* a_item);
+	void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* apFactory);
 };
 
-void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* a_item)
+void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* apFactory)
 {
 	if (item)
-		a_item->TakeOver(item);
-	item = a_item;
+		apFactory->TakeOver(item);
+	item = apFactory;
 }
 
 // @f4 0x140bd3690  bscore/BSTArray.inl:1300

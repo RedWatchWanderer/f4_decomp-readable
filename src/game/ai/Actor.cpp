@@ -214,9 +214,9 @@ Owner* ActorItemEquipped_QEventSource(Object* object);
 void BSTEventSource_ActorItemEquipped_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ActorItemEquipped_UnregisterSink(Object* object)
+void ActorItemEquipped_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ActorItemEquipped_Event_UnregisterSink(ActorItemEquipped_QEventSource(object), object);
+    BSTEventSource_ActorItemEquipped_Event_UnregisterSink(ActorItemEquipped_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140d6da30  game/ai/Actor.cpp:1035
@@ -240,9 +240,9 @@ Owner* ActorKill_QEventSource(Object* object);
 void BSTEventSource_ActorKill_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void ActorKill_UnregisterSink(Object* object)
+void ActorKill_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_ActorKill_Event_UnregisterSink(ActorKill_QEventSource(object), object);
+    BSTEventSource_ActorKill_Event_UnregisterSink(ActorKill_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140d6da90  game/ai/Actor.cpp:1140
@@ -266,9 +266,9 @@ Owner* AssaultCrime_QEventSource(Object* object);
 void BSTEventSource_AssaultCrime_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void AssaultCrime_UnregisterSink(Object* object)
+void AssaultCrime_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_AssaultCrime_Event_UnregisterSink(AssaultCrime_QEventSource(object), object);
+    BSTEventSource_AssaultCrime_Event_UnregisterSink(AssaultCrime_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140d6daf0  game/ai/Actor.cpp:1166
@@ -292,9 +292,9 @@ Owner* MurderCrime_QEventSource(Object* object);
 void BSTEventSource_MurderCrime_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void MurderCrime_UnregisterSink(Object* object)
+void MurderCrime_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_MurderCrime_Event_UnregisterSink(MurderCrime_QEventSource(object), object);
+    BSTEventSource_MurderCrime_Event_UnregisterSink(MurderCrime_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140d6db50  game/ai/Actor.cpp:1192
@@ -318,9 +318,9 @@ Owner* GrandTheftHorse_QEventSource(Object* object);
 void BSTEventSource_GrandTheftHorse_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void GrandTheftHorse_UnregisterSink(Object* object)
+void GrandTheftHorse_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_GrandTheftHorse_Event_UnregisterSink(GrandTheftHorse_QEventSource(object), object);
+    BSTEventSource_GrandTheftHorse_Event_UnregisterSink(GrandTheftHorse_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140d6dbb0  game/ai/Actor.cpp:1061
@@ -344,9 +344,9 @@ Owner* DisarmedEvent_QEventSource(Object* object);
 void BSTEventSource_DisarmedEvent_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void DisarmedEvent_UnregisterSink(Object* object)
+void DisarmedEvent_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_DisarmedEvent_Event_UnregisterSink(DisarmedEvent_QEventSource(object), object);
+    BSTEventSource_DisarmedEvent_Event_UnregisterSink(DisarmedEvent_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140d6dc10  game/ai/Actor.cpp:1088
@@ -370,9 +370,9 @@ Owner* FactionRankChange_QEventSource(Object* object);
 void BSTEventSource_FactionRankChange_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void FactionRankChange_UnregisterSink(Object* object)
+void FactionRankChange_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_FactionRankChange_Event_UnregisterSink(FactionRankChange_QEventSource(object), object);
+    BSTEventSource_FactionRankChange_Event_UnregisterSink(FactionRankChange_QEventSource(apSink), apSink);
 }
 
 // @f4 0x140d6dc70  game/ai/Actor.cpp:1211
@@ -550,9 +550,9 @@ void* AttachReference_RegisterSink(char* apSink)
 extern char AttachReference_BGSAttachReferenceEventSource;
 void BSTEventSource_AttachReference_Event_UnregisterSink(void *registry, void *object);
 
-void AttachReference_UnregisterSink(void *object)
+void AttachReference_UnregisterSink(void *apSink)
 {
-    BSTEventSource_AttachReference_Event_UnregisterSink(&AttachReference_BGSAttachReferenceEventSource, object);
+    BSTEventSource_AttachReference_Event_UnregisterSink(&AttachReference_BGSAttachReferenceEventSource, apSink);
 }
 
 // @f4 0x140d6df50  game/ai/Actor.cpp:1122
@@ -18473,9 +18473,9 @@ extern "C" uint8_t Actor_CanTalk(Actor* self)
 // @f4 0x140d88a40  game/ai/Actor.cpp:11867
 void Actor_InitPackageLocations_BSTSmartPointer(void*, void*, int);
 
-void Actor_InitPackageLocations(void* apArg1, void* apArg2)
+void Actor_InitPackageLocations(void* apArg1, void* abUseInitialPackage)
 {
-    Actor_InitPackageLocations_BSTSmartPointer(apArg1, apArg2, 0);
+    Actor_InitPackageLocations_BSTSmartPointer(apArg1, abUseInitialPackage, 0);
 }
 
 // @f4 0x140d89200  game/ai/Actor.cpp:11855
@@ -20685,10 +20685,10 @@ bool Actor::Actor_GetCommandWorkshopState()
 // @f4 0x140d8a650  game/ai/Actor.cpp:32192
 uint32_t TESObjectREFR_CalculateWouldDoFavor(void*, void*);
 
-bool Actor_WouldDoPlayerAFavor(void* object, void* object2)
+bool Actor_WouldDoPlayerAFavor(void* object, void* apRef)
 {
-    if (object2 != 0) {
-        if (TESObjectREFR_CalculateWouldDoFavor(object2, object) != 0) {
+    if (apRef != 0) {
+        if (TESObjectREFR_CalculateWouldDoFavor(apRef, object) != 0) {
             return false;
         }
     }
@@ -28969,9 +28969,9 @@ extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueActorTriggerPain(void*, void*, uint32_t, uint32_t);
 
-void Actor_TriggerPain(void* object, uint8_t value, uint8_t value2)
+void Actor_TriggerPain(void* object, uint8_t abVoice, uint8_t abBlur)
 {
-    TaskQueueInterface_QueueActorTriggerPain(TaskQueueInterface_pInstance, object, value, value2);
+    TaskQueueInterface_QueueActorTriggerPain(TaskQueueInterface_pInstance, object, abVoice, abBlur);
 }
 
 // @f4 0x140da2610  game/ai/Actor.cpp:20587

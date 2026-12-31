@@ -16,10 +16,10 @@
 void NiStream_ReadLinkID(void*);
 void NiParticlesData_LoadBinary(void*, void*);
 
-void NiParticleMeshesData_LoadBinary(void* apArg1, void* apArg2)
+void NiParticleMeshesData_LoadBinary(void* apArg1, void* kStream)
 {
-    NiParticlesData_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
+    NiParticlesData_LoadBinary(apArg1, kStream);
+    NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141bd3af0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:114

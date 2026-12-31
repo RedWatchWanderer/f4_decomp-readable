@@ -395,7 +395,7 @@ class NiPick{public:class Record;};void* NiBSScrapAdapter_AllocateFromBSScrap(un
 template<class T>class NiTScrapHeapInterface{public:static T* Allocate(unsigned count){return (T*)NiBSScrapAdapter_AllocateFromBSScrap(count*sizeof(T));}};
 template<class T,class Allocator>class NiTArray{public:virtual ~NiTArray();T* data;unsigned short capacity,size,occupied,growth;NiTArray(unsigned cap,unsigned grow){capacity=(unsigned short)cap;growth=(unsigned short)grow;size=0;occupied=0;if(capacity)data=Allocator::Allocate(capacity);else data=0;}};
 template<class T>class NiTScrapArray:public NiTArray<T,NiTScrapHeapInterface<T>>{public:NiTScrapArray(unsigned cap,unsigned grow);virtual ~NiTScrapArray();};
-template<class T>NiTScrapArray<T>::NiTScrapArray(unsigned cap,unsigned grow):NiTArray<T,NiTScrapHeapInterface<T>>(cap,grow){}
+template<class T>NiTScrapArray<T>::NiTScrapArray(unsigned uiMaxSize,unsigned uiGrowBy):NiTArray<T,NiTScrapHeapInterface<T>>(uiMaxSize,uiGrowBy){}
 template NiTScrapArray<NiPick::Record*>::NiTScrapArray(unsigned,unsigned);
 }   // namespace ns_NiTScrapArray_NiPick_Record_ctor
 
@@ -810,4 +810,4 @@ void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
 // @f4 0x141bdc1c0  gamebryo/corelibs/nimain/NiTArray.inl:151
 // src: FNV sparse NiTArray SetAt reference; concrete template identity unknown.
 struct Array{void* vptr;void** data;unsigned short capacity,size,occupied,growth;void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned,void* const&);};
-void Array::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned index,void* const& element){if(index>=size){size=(unsigned short)(index+1);if(element)++occupied;}else if(element){if(!data[index])++occupied;}else if(data[index])--occupied;data[index]=element;}
+void Array::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned uiIndex,void* const& element){if(uiIndex>=size){size=(unsigned short)(uiIndex+1);if(element)++occupied;}else if(element){if(!data[uiIndex])++occupied;}else if(data[uiIndex])--occupied;data[uiIndex]=element;}

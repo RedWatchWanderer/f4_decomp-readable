@@ -104,18 +104,18 @@ BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* text)
 extern const char str_s_s_s_u_log[];
 
 // Builds "<directory><separator><name>.<number>.log" into the result string, using backslash separators.
-void BSLog_MakeLogFilename(const char* directory, const char* name, uint32_t number, BSFixedString* result)
+void BSLog_MakeLogFilename(const char* apLogPath, const char* apLogName, uint32_t aLogIndex, BSFixedString* arOutFilename)
 {
     char pfilenameBuffer[0x104];
     bool hasSlash = true;
 
-    if (directory && *directory) {
-        const char* end = directory + strlen(directory);
+    if (apLogPath && *apLogPath) {
+        const char* end = apLogPath + strlen(apLogPath);
         char last = end[-1];
         hasSlash = (last == '/' || last == '\\');
     }
     char pterminatingSlash[2] = { hasSlash ? 0 : '\\', 0 };
-    BSsprintf_char_uint64(pfilenameBuffer, sizeof(pfilenameBuffer), str_s_s_s_u_log, directory, pterminatingSlash, name, number);
+    BSsprintf_char_uint64(pfilenameBuffer, sizeof(pfilenameBuffer), str_s_s_s_u_log, apLogPath, pterminatingSlash, apLogName, aLogIndex);
     char* cursor = pfilenameBuffer;
     do {
         char c = *cursor;
@@ -124,7 +124,7 @@ void BSLog_MakeLogFilename(const char* directory, const char* name, uint32_t num
         if (c == '/')
             *cursor = '\\';
     } while (++cursor != pfilenameBuffer + sizeof(pfilenameBuffer));
-    BSFixedString_operator_shl(result, pfilenameBuffer);
+    BSFixedString_operator_shl(arOutFilename, pfilenameBuffer);
 }
 
 // @f4 0x141cf4130  bsmain/BSLog.cpp:499
@@ -611,13 +611,13 @@ extern "C" __declspec(dllimport) int __cdecl _localtime64_s(void* tm, const int6
 extern "C" __declspec(dllimport) size_t __cdecl strftime(char* dest, size_t count, const char* format, const void* tm);
 extern "C" char str_m_d_Y_I_M_S_p;
 
-extern "C" size_t GenerateTimestamp(char* dest, uint32_t count)
+extern "C" size_t GenerateTimestamp(char* apBuffer, uint32_t auiBufferSize)
 {
     int64_t kcurTime;
     _time64(&kcurTime);
     uint8_t newTime[0x30];
     _localtime64_s(newTime, &kcurTime);
-    return strftime(dest, count, &str_m_d_Y_I_M_S_p, newTime);
+    return strftime(apBuffer, auiBufferSize, &str_m_d_Y_I_M_S_p, newTime);
 }
 
 // @f4 0x141cf49c0  bsmain/BSLog.cpp:148
@@ -677,11 +677,11 @@ extern "C" {
     bool CreateFolderAndParents(const char *);
 }
 
-bool CreateFolderAndParents(const char *path)
+bool CreateFolderAndParents(const char *asPath)
 {
     char soriginalPath[260];
-    __imp_strcpy_s(soriginalPath, sizeof(soriginalPath), path);
-    size_t uilastChar = strlen(path);
+    __imp_strcpy_s(soriginalPath, sizeof(soriginalPath), asPath);
+    size_t uilastChar = strlen(asPath);
     if (soriginalPath[uilastChar - 1] == '/' || soriginalPath[uilastChar - 1] == '\\')
         soriginalPath[uilastChar - 1] = 0;
     int ecMakeDir = BSSystemDir_MakeDir(soriginalPath);
@@ -712,14 +712,14 @@ bool CreateFolderAndParents(const char *path)
 namespace ns_WriteToFile {
 int BSSystemFile_DoWrite(__int64, __int64, __int64, __int64);
 
-int WriteToFile_BSSystemFile_char(__int64 akFile, __int64 value, int auiBufferLength)
+int WriteToFile_BSSystemFile_char(__int64 akFile, __int64 pBuffer, int auiBufferLength)
 {
     __int64 scurBufferPos;
     __int64 uiremainingSize;
     __int64 uibytesWritten;
     unsigned char bsuccess;
     unsigned int doWrite;
-    scurBufferPos = value;
+    scurBufferPos = pBuffer;
     uiremainingSize = (unsigned int)auiBufferLength;
     uibytesWritten = 0;
     bsuccess = 1;

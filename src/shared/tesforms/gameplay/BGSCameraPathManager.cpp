@@ -860,16 +860,16 @@ struct StringArray
     unsigned short capacity, size, occupied, growth;
     void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(unsigned int capacity);
     void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(unsigned int index, char* const& element);
-    unsigned int NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow(unsigned int index, char* const& element);
+    unsigned int NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow(unsigned int uiIndex, char* const& element);
 };
 
 // src: New Vegas growable array reference.
-unsigned int StringArray::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow(unsigned int index, char* const& element)
+unsigned int StringArray::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow(unsigned int uiIndex, char* const& element)
 {
-    if (index >= capacity)
-        NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(index + growth);
-    NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(index, element);
-    return index;
+    if (uiIndex >= capacity)
+        NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(uiIndex + growth);
+    NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(uiIndex, element);
+    return uiIndex;
 }
 
 // @f4 0x1404a29d0  gamebryo/corelibs/nimain/NiTArray.inl:77

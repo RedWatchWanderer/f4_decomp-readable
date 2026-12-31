@@ -159,12 +159,12 @@ struct GridMap
     float offsetY;
     float height;
 
-    Vec3 BSNavmeshGrid_GetGridPosition(uint32_t x, uint32_t y) const;
+    Vec3 BSNavmeshGrid_GetGridPosition(uint32_t aiColumn, uint32_t aiRow) const;
 };
 
-Vec3 GridMap::BSNavmeshGrid_GetGridPosition(uint32_t x, uint32_t y) const
+Vec3 GridMap::BSNavmeshGrid_GetGridPosition(uint32_t aiColumn, uint32_t aiRow) const
 {
-    return Vec3((float)x * scaleX + offsetX, (float)y * scaleY + offsetY, height);
+    return Vec3((float)aiColumn * scaleX + offsetX, (float)aiRow * scaleY + offsetY, height);
 }
 
 // @f4 0x14250caf0  bspathfinding/BSNavmeshGrid.cpp:302
@@ -365,24 +365,24 @@ struct IndexArray
     size_t capacity;
     uint32_t count;
 
-    void HeapSort_ushort(const Comparison& compare);
+    void HeapSort_ushort(const Comparison& arFunctor);
 };
 
 void ArrayBuildHeap_ushort(IndexArray* array, int32_t root, uint32_t limit, const Comparison& compare);
 
-void IndexArray::HeapSort_ushort(const Comparison& compare)
+void IndexArray::HeapSort_ushort(const Comparison& arFunctor)
 {
     const uint32_t size = count;
     if (size > 1)
     {
         for (int32_t i = (size >> 1) - 1; i >= 0; --i)
-            ArrayBuildHeap_ushort(this, i, count, compare);
+            ArrayBuildHeap_ushort(this, i, count, arFunctor);
 
         for (int32_t last = count - 1; last > 0; --last)
         {
             uint16_t* values = entries;
             std::swap(values[0], values[last]);
-            ArrayBuildHeap_ushort(this, 0, last, compare);
+            ArrayBuildHeap_ushort(this, 0, last, arFunctor);
         }
     }
 }
@@ -763,8 +763,8 @@ uint32_t BSTArrayUshortBSTArrayHeapAllocatorPtrArray::AddUninitialized()
 
 // @f4 0x14250e140  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize2(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x2);
+void MoveHeapArrayItemsOfSize2(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x2);
 }
 
 // @f4 0x14250e170  bscore/BSTArray.inl:1146

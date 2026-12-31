@@ -2000,10 +2000,10 @@ float ActiveEffect_GetCustomSkillUseMagnitudeMultiplier()
 // @f4 0x140c50d70  game/magic/ActiveEffect.cpp:394
 void* TESObjectREFR_Get3D(void*);
 
-bool ShouldDeferAudioVisual(void* object)
+bool ShouldDeferAudioVisual(void* apTarget)
 {
-    if (object != 0) {
-        if (TESObjectREFR_Get3D(object) == 0) {
+    if (apTarget != 0) {
+        if (TESObjectREFR_Get3D(apTarget) == 0) {
             return true;
         }
     }
@@ -3175,10 +3175,10 @@ int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** ars
 
 // @f4 0x140c51df0  game/magic/ActiveEffect.cpp:1022
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arg1)
+uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arHitEffect)
 {
-    *((arg1 + 0x40)) = 0x1;
-    *reinterpret_cast<char**>((arg1 + 0x30)) = 0;
+    *((arHitEffect + 0x40)) = 0x1;
+    *reinterpret_cast<char**>((arHitEffect + 0x30)) = 0;
     return 1;
 }
 
@@ -3346,10 +3346,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
+void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* context),
                    void* context)
 {
-    void* value = *source;
+    void* value = *item;
     if (value == 0) {
         return;
     }
@@ -3358,8 +3358,8 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** source, V
         return;
     }
     ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
+    if (apAllocateFn != 0) {
+        node = apAllocateFn(head->value, context);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3369,7 +3369,7 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** source, V
     }
     node->next = head->next;
     head->next = node;
-    head->value = *source;
+    head->value = *item;
 }
 
 // @f4 0x140c52070  game/magic/ActiveEffect.h:334

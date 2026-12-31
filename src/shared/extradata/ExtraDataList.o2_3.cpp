@@ -229,9 +229,9 @@ struct StatusRecord
 };
 
 // Sets the record's status word.
-void ExtraMissingRefIDs_SetEnableParentID(StatusRecord* record, uint32_t status)
+void ExtraMissingRefIDs_SetEnableParentID(StatusRecord* record, uint32_t auiID)
 {
-    record->status = status;
+    record->status = auiID;
 }
 
 // @f4 0x1400b5e10  shared/extradata/ExtraDataObjects.h:4103
@@ -262,7 +262,7 @@ void BSExtraData::SetExtraType(bool acType) { cEtype = acType; }
 
 // @f4 0x1400b5e30  shared/extradata/ExtraDataObjects.h:3202
 struct Flags18 { char pad[0x18]; uint32_t flags; };
-void SetFlagMask(Flags18* s, uint32_t mask, bool set) { if (set) s->flags |= mask; else s->flags &= ~mask; }
+void SetFlagMask(Flags18* s, uint32_t aeFlag, bool abValue) { if (abValue) s->flags |= aeFlag; else s->flags &= ~aeFlag; }
 
 // @f4 0x1400b5e40  shared/extradata/ExtraDataList.h:749
 void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
@@ -278,11 +278,11 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
 struct MapMarkerData {
     uint8_t unknown0[16];
     bool cFlags;
-    void SetFlags(bool value);
+    void SetFlags(bool acFlags);
 };
 
 // Stores the incoming value into the object's field.
-void MapMarkerData::SetFlags(bool value) { cFlags = value; }
+void MapMarkerData::SetFlags(bool acFlags) { cFlags = acFlags; }
 
 // @f4 0x1400b5e70  game/savegame/buffers/BGSSaveFormBuffer.h:46
 struct BGSSaveFormBuffer {
@@ -292,11 +292,11 @@ struct BGSSaveFormBuffer {
     uint64_t unk18;
     uint64_t unk20;
     void* pForm;
-    void SetForm(TESForm* value);
+    void SetForm(TESForm* apForm);
 };
 
-void BGSSaveFormBuffer::SetForm(TESForm* value) {
-    pForm = value;
+void BGSSaveFormBuffer::SetForm(TESForm* apForm) {
+    pForm = apForm;
 }
 
 // @f4 0x1400b5e80  bscore/bstbtree.h:188
@@ -322,9 +322,9 @@ void BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle(Self* self, unsigned int i
 // @f4 0x1400b5ea0  shared/tesforms/world/TESObjectREFR.h:2100
 void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
-void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char auiArg1)
+void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char abVal)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 4, (unsigned char)auiArg1);
+	TESForm_SetInGameFormFlags(auiArg0, 4, (unsigned char)abVal);
 }
 
 // @f4 0x1400b5eb0  shared/extradata/ExtraDataObjects.h:1157
@@ -347,17 +347,17 @@ void SetFirstFlag(Record* record, bool abVal)
 
 // @f4 0x1400b5ec0  bscore/BSSimpleList.inl:62
 // src: reasoned - copies the source integer only when it is nonzero.
-void CopyNonzeroInteger(unsigned int* destination, const unsigned int* source)
+void CopyNonzeroInteger(unsigned int* destination, const unsigned int* item)
 {
-    if (*source != 0)
-        *destination = *source;
+    if (*item != 0)
+        *destination = *item;
 }
 
 // @f4 0x1400b5ed0  shared/extradata/ExtraDataObjects.h:2390
 // Stores a 32-bit value through the destination pointer.
-void CollisionData_SetLayer(int* dst, int value)
+void CollisionData_SetLayer(int* dst, int aeLayer)
 {
-    *dst = value;
+    *dst = aeLayer;
 }
 
 // @f4 0x1400b5ee0  bscore/bstbtree.h:182
@@ -371,16 +371,16 @@ void BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle(unsigned __int64* valu
 
 void* BSCurrent_Velocities_SetVel(void*, void*);
 
-void* BSCurrent_Velocities_SetLinear3(char* rcx, char* rdx)
+void* BSCurrent_Velocities_SetLinear3(char* rcx, char* arVel)
 {
-    return BSCurrent_Velocities_SetVel(rdx, rcx);
+    return BSCurrent_Velocities_SetVel(arVel, rcx);
 }
 
 // @f4 0x1400b5f00  bsmain/BSOcclusionPlane.h:115
 // src: reasoned - assigns a 64-bit slot after thirty-four leading slots.
-void SetIndexedSlot34(unsigned __int64* values, int index, unsigned __int64 value)
+void SetIndexedSlot34(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
 {
-    values[static_cast<__int64>(index) + 34] = value;
+    values[static_cast<__int64>(akConnection) + 34] = apPlane;
 }
 
 // @f4 0x1400b5f10  game/savegame/buffers/BGSLoadFormBuffer.h:88
@@ -430,11 +430,11 @@ struct ExtraOcclusionPlaneRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
-    void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* value);
+    void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* apData);
 };
 
-void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* value) {
-    pData = value;
+void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* apData) {
+    pData = apData;
 }
 
 // @f4 0x1400b5f60  game/savegame/buffers/BGSLoadFormBuffer.h:73
@@ -456,9 +456,9 @@ void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = a
 struct ExtraReferenceHandles {
     void* f00; void* f08; void* f10;
     int hOriginalRef;
-    void SetOrigReference(int* src);
+    void SetOrigReference(int* ahRef);
 };
-void ExtraReferenceHandles::SetOrigReference(int* src) { hOriginalRef = *src; }
+void ExtraReferenceHandles::SetOrigReference(int* ahRef) { hOriginalRef = *ahRef; }
 
 // @f4 0x1400b5f80  shared/extradata/ExtraDataObjects.h:2236
 struct ExtraPatrolRefData {
@@ -466,11 +466,11 @@ struct ExtraPatrolRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pPatrolData;
-    void SetPatrolRefData(PatrolRefData* value);
+    void SetPatrolRefData(PatrolRefData* apPatrolRefData);
 };
 
-void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* value) {
-    pPatrolData = value;
+void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* apPatrolRefData) {
+    pPatrolData = apPatrolRefData;
 }
 
 // @f4 0x1400b5f90  shared/extradata/ExtraDataObjects.h:1159
@@ -515,11 +515,11 @@ struct ExtraPortalRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
-    void SetPortalLinkedRefData(PortalLinkedRefData* value);
+    void SetPortalLinkedRefData(PortalLinkedRefData* apData);
 };
 
-void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* value) {
-    pData = value;
+void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* apData) {
+    pData = apData;
 }
 
 // @f4 0x1400b5fc0  shared/extradata/ExtraDataObjects.h:4105
@@ -527,22 +527,22 @@ void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* value) {
 struct ExtraEssentialProtected {
     uint8_t unknown0[25];
     bool Protected;
-    void SetProtected(bool value);
+    void SetProtected(bool aStatus);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraEssentialProtected::SetProtected(bool value) { Protected = value; }
+void ExtraEssentialProtected::SetProtected(bool aStatus) { Protected = aStatus; }
 
 // @f4 0x1400b5fd0  game/savegame/buffers/BGSLoadFormBuffer.h:84
 struct BGSLoadFormData {
     unsigned char unk00[0x20];
     unsigned short usFlags;   // 0x20
-    void SetReconstructedForm(bool set);
+    void SetReconstructedForm(bool abValue);
 };
 
-void BGSLoadFormData::SetReconstructedForm(bool set)
+void BGSLoadFormData::SetReconstructedForm(bool abValue)
 {
-    if (set)
+    if (abValue)
         usFlags |= 8;
     else
         usFlags &= (unsigned short)0xfff7;
@@ -554,9 +554,9 @@ void BGSLoadFormData::SetReconstructedForm(bool set)
 struct ExtraOriginalReference {
     void* f00; void* f08; void* f10;
     int hReference;
-    void SetReference(int* src);
+    void SetReference(int* ahRef);
 };
-void ExtraOriginalReference::SetReference(int* src) { hReference = *src; }
+void ExtraOriginalReference::SetReference(int* ahRef) { hReference = *ahRef; }
 
 // @f4 0x1400b6000  bscore/bstbtree.h:186
 void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
@@ -570,11 +570,11 @@ struct ExtraRoomRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
-    void SetRoomLinkedRefData(RoomRefData* value);
+    void SetRoomLinkedRefData(RoomRefData* apData);
 };
 
-void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* value) {
-    pData = value;
+void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* apData) {
+    pData = apData;
 }
 
 // @f4 0x1400b6020  bscore/BSTArray.inl:380
@@ -1219,11 +1219,11 @@ void MagicCaster_SetSkipCheckCast()
 struct ExtraSayToTopicInfo {
     uint8_t unknown0[84];
     int SoundID;
-    void SetSoundID(unsigned int value);
+    void SetSoundID(unsigned int aiId);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraSayToTopicInfo::SetSoundID(unsigned int value) { SoundID = value; }
+void ExtraSayToTopicInfo::SetSoundID(unsigned int aiId) { SoundID = aiId; }
 
 // @f4 0x1400b6820  bscore/BSTScatterTable.h:221
 struct ThreeInts {
@@ -1246,9 +1246,9 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
 struct ExtraHeadingTarget {
     void* f00; void* f08; void* f10;
     int hTarget;
-    void SetTarget(int* src);
+    void SetTarget(int* ahTarget);
 };
-void ExtraHeadingTarget::SetTarget(int* src) { hTarget = *src; }
+void ExtraHeadingTarget::SetTarget(int* ahTarget) { hTarget = *ahTarget; }
 
 // @f4 0x1400b68f0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle {
@@ -1305,7 +1305,7 @@ void MagicCaster_StartReadyImpl(void* self) { MagicCaster_StartCast(self); }
 // @f4 0x1400b6a00  bscore/BSTArray.h:346
 struct Swap18 { void* p; uint32_t a; uint32_t pad; uint32_t b; };
 template <class T> inline void Swap2(T& x, T& y) { T t = x; x = y; y = t; }
-void SwapEntryFields(Swap18* x, Swap18* y) { Swap2(y->b, x->b); Swap2(y->a, x->a); Swap2(y->p, x->p); }
+void SwapEntryFields(Swap18* x, Swap18* other) { Swap2(other->b, x->b); Swap2(other->a, x->a); Swap2(other->p, x->p); }
 
 // @f4 0x1400b6a30  shared/extradata/ExtraDataList.h:860
 namespace ns_ExtraDataList_UnlinkExtra {
@@ -1429,10 +1429,10 @@ EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_
 }
 
 // @f4 0x1400b6fb0  bscore/newoverloads.inl:22
-void* ourMemcpy(void* dst, const void* src, size_t n)
+void* ourMemcpy(void* apDest, const void* apSrc, size_t aCount)
 {
-    memcpy(dst, src, n);
-    return dst;
+    memcpy(apDest, apSrc, aCount);
+    return apDest;
 }
 
 // @f4 0x1429a5ec0  shared/extradata/ExtraDataList.cpp:278

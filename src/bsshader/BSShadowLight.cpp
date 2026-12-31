@@ -503,9 +503,9 @@ uint32_t BSShadowLight_QIsGodrayEmitter(const void* self)
 }
 
 // @f4 0x1428c9ab0  bsshader/BSShadowLight.cpp:306
-void BSShadowLight_SetGodrayIntensity(void* self, float value)
+void BSShadowLight_SetGodrayIntensity(void* self, float afIntensity)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e0) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e0) = afIntensity;
 }
 
 // @f4 0x1428c9ac0  bsshader/BSShadowLight.cpp:311
@@ -515,9 +515,9 @@ float BSShadowLight_QGodrayIntensity(const void* self)
 }
 
 // @f4 0x1428c9ad0  bsshader/BSShadowLight.cpp:316
-void BSShadowLight_SetGodrayNearClipDistance(void* self, float value)
+void BSShadowLight_SetGodrayNearClipDistance(void* self, float afNearClipDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e4) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e4) = afNearClipDistance;
 }
 
 // @f4 0x1428c9ae0  bsshader/BSShadowLight.cpp:321

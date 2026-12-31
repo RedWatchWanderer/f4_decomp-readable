@@ -70,14 +70,14 @@ struct NiAVObject
 };
 
 // Passes the value and flag to the target when it exists and is active.
-void BSShaderUtil_SetMaterialAlpha(NiAVObject* target, float afAlpha, bool abOnlyFade)
+void BSShaderUtil_SetMaterialAlpha(NiAVObject* apAVObj, float afAlpha, bool abOnlyFade)
 {
-    if (target && target->m_kWorldBound_m_fRadius)
+    if (apAVObj && apAVObj->m_kWorldBound_m_fRadius)
     {
         Arguments alphaFunc;
         alphaFunc.value = afAlpha;
         alphaFunc.flag = abOnlyFade;
-        BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(target, &alphaFunc);
+        BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(apAVObj, &alphaFunc);
     }
 }
 }   // namespace ns_BSShaderUtil_SetMaterialAlpha
@@ -707,10 +707,10 @@ void* BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* apRoot, bool abEnable)
 void BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(void* object, void** value);
 
 // Asks BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor for a pointer, starting from null.
-void* BSShaderUtil_FindBloodDecalGeometry(void* object)
+void* BSShaderUtil_FindBloodDecalGeometry(void* apRoot)
 {
     void* visitor = 0;
-    BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(object, &visitor);
+    BSVisit_TraverseScenegraphAVObjects_FindBloodDecalGeometryVisitor(apRoot, &visitor);
     return visitor;
 }
 
@@ -1713,9 +1713,9 @@ class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(void* owner, void* value);
 
-void BSShaderUtil_RecursiveSetProjectedUVParams(NiAVObject* apObject, void* value)
+void BSShaderUtil_RecursiveSetProjectedUVParams(NiAVObject* apObject, void* arParams)
 {
-    void* setfunc = value;
+    void* setfunc = arParams;
     BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(apObject, &setfunc);
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedUVParams
@@ -1726,9 +1726,9 @@ class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(void* owner, void* value);
 
-void BSShaderUtil_RecursiveSetProjectedUVColor(NiAVObject* apObject, void* value)
+void BSShaderUtil_RecursiveSetProjectedUVColor(NiAVObject* apObject, void* arColor)
 {
-    void* setfunc = value;
+    void* setfunc = arColor;
     BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(apObject, &setfunc);
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedUVColor
@@ -1737,9 +1737,9 @@ void BSShaderUtil_RecursiveSetProjectedUVColor(NiAVObject* apObject, void* value
 void DoInvalidateRenderPasses();
 void BSVisit_TraverseScenegraphGeometries_BSVisitControl(void*, void (*)());
 
-void BSShaderUtil_InvalidateRenderPasses(void* apArg1)
+void BSShaderUtil_InvalidateRenderPasses(void* apRoot)
 {
-    BSVisit_TraverseScenegraphGeometries_BSVisitControl(apArg1, DoInvalidateRenderPasses);
+    BSVisit_TraverseScenegraphGeometries_BSVisitControl(apRoot, DoInvalidateRenderPasses);
 }
 
 // @f4 0x1428201d0  bsshader/BSShaderUtil.cpp:2926
@@ -1950,25 +1950,25 @@ struct ScaledTransform {
     float scale;
 };
 
-void BSShaderUtil_GetD3DFromNiNoAdjust_NiTransform(Matrix4x4* dest, const ScaledTransform* src)
+void BSShaderUtil_GetD3DFromNiNoAdjust_NiTransform(Matrix4x4* kD3D, const ScaledTransform* kNi)
 {
-    float s = src->scale;
-    dest->m00 = src->r00 * s;
-    dest->m01 = src->r01 * s;
-    dest->m02 = src->r02 * s;
-    dest->m03 = 0.0f;
-    dest->m10 = src->r10 * s;
-    dest->m11 = src->r11 * s;
-    dest->m12 = src->r12 * s;
-    dest->m13 = 0.0f;
-    dest->m20 = src->r20 * s;
-    dest->m21 = src->r21 * s;
-    dest->m22 = src->r22 * s;
-    dest->m23 = 0.0f;
-    dest->m30 = src->t0;
-    dest->m31 = src->t1;
-    dest->m32 = src->t2;
-    dest->m33 = 1.0f;
+    float s = kNi->scale;
+    kD3D->m00 = kNi->r00 * s;
+    kD3D->m01 = kNi->r01 * s;
+    kD3D->m02 = kNi->r02 * s;
+    kD3D->m03 = 0.0f;
+    kD3D->m10 = kNi->r10 * s;
+    kD3D->m11 = kNi->r11 * s;
+    kD3D->m12 = kNi->r12 * s;
+    kD3D->m13 = 0.0f;
+    kD3D->m20 = kNi->r20 * s;
+    kD3D->m21 = kNi->r21 * s;
+    kD3D->m22 = kNi->r22 * s;
+    kD3D->m23 = 0.0f;
+    kD3D->m30 = kNi->t0;
+    kD3D->m31 = kNi->t1;
+    kD3D->m32 = kNi->t2;
+    kD3D->m33 = 1.0f;
 }
 
 // @f4 0x142820770  bsshader/BSShaderUtil.cpp:3094
@@ -2017,24 +2017,24 @@ struct Vector3Int {
     uint32_t z;
 };
 
-void BSShaderUtil_GetD3DFromNiNoAdjust_NiMatrix3(Matrix4x3Scaled* result, const Matrix3x3Float* matrix, const Vector3Int* translation, float scale)
+void BSShaderUtil_GetD3DFromNiNoAdjust_NiMatrix3(Matrix4x3Scaled* kD3D, const Matrix3x3Float* kNiRot, const Vector3Int* kNiTrans, float fNiScale)
 {
-    result->m00 = scale * matrix->m00;
-    result->m01 = scale * matrix->m01;
-    result->m02 = scale * matrix->m02;
-    result->unk0c = 0;
-    result->m10 = scale * matrix->m10;
-    result->m11 = scale * matrix->m11;
-    result->m12 = scale * matrix->m12;
-    result->unk1c = 0;
-    result->m20 = scale * matrix->m20;
-    result->m21 = scale * matrix->m21;
-    result->m22 = scale * matrix->m22;
-    result->unk2c = 0;
-    *(uint32_t*)&result->x = translation->x;
-    *(uint32_t*)&result->y = translation->y;
-    *(uint32_t*)&result->z = translation->z;
-    result->w = 1.0f;
+    kD3D->m00 = fNiScale * kNiRot->m00;
+    kD3D->m01 = fNiScale * kNiRot->m01;
+    kD3D->m02 = fNiScale * kNiRot->m02;
+    kD3D->unk0c = 0;
+    kD3D->m10 = fNiScale * kNiRot->m10;
+    kD3D->m11 = fNiScale * kNiRot->m11;
+    kD3D->m12 = fNiScale * kNiRot->m12;
+    kD3D->unk1c = 0;
+    kD3D->m20 = fNiScale * kNiRot->m20;
+    kD3D->m21 = fNiScale * kNiRot->m21;
+    kD3D->m22 = fNiScale * kNiRot->m22;
+    kD3D->unk2c = 0;
+    *(uint32_t*)&kD3D->x = kNiTrans->x;
+    *(uint32_t*)&kD3D->y = kNiTrans->y;
+    *(uint32_t*)&kD3D->z = kNiTrans->z;
+    kD3D->w = 1.0f;
 }
 
 // @f4 0x142820810  bsshader/BSShaderUtil.cpp:3114
@@ -2094,25 +2094,25 @@ struct Matrix44 {
     float m[4][4];
 };
 
-void BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiTransform(Matrix44* out, const Matrix44* in)
+void BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiTransform(Matrix44* kD3D, const Matrix44* kNi)
 {
-    float s = in->m[3][3];
-    out->m[0][0] = in->m[0][0] * s;
-    out->m[0][1] = in->m[1][0] * s;
-    out->m[0][2] = in->m[2][0] * s;
-    out->m[0][3] = in->m[3][0];
-    out->m[1][0] = in->m[0][1] * s;
-    out->m[1][2] = in->m[2][1] * s;
-    out->m[1][1] = in->m[1][1] * s;
-    out->m[1][3] = in->m[3][1];
-    out->m[2][0] = in->m[0][2] * s;
-    out->m[2][1] = in->m[1][2] * s;
-    out->m[2][2] = in->m[2][2] * s;
-    out->m[2][3] = in->m[3][2];
-    out->m[3][0] = 0.0f;
-    out->m[3][1] = 0.0f;
-    out->m[3][2] = 0.0f;
-    out->m[3][3] = 1.0f;
+    float s = kNi->m[3][3];
+    kD3D->m[0][0] = kNi->m[0][0] * s;
+    kD3D->m[0][1] = kNi->m[1][0] * s;
+    kD3D->m[0][2] = kNi->m[2][0] * s;
+    kD3D->m[0][3] = kNi->m[3][0];
+    kD3D->m[1][0] = kNi->m[0][1] * s;
+    kD3D->m[1][2] = kNi->m[2][1] * s;
+    kD3D->m[1][1] = kNi->m[1][1] * s;
+    kD3D->m[1][3] = kNi->m[3][1];
+    kD3D->m[2][0] = kNi->m[0][2] * s;
+    kD3D->m[2][1] = kNi->m[1][2] * s;
+    kD3D->m[2][2] = kNi->m[2][2] * s;
+    kD3D->m[2][3] = kNi->m[3][2];
+    kD3D->m[3][0] = 0.0f;
+    kD3D->m[3][1] = 0.0f;
+    kD3D->m[3][2] = 0.0f;
+    kD3D->m[3][3] = 1.0f;
 }
 
 // @f4 0x1428209c0  bsshader/BSShaderUtil.cpp:3142
@@ -5342,18 +5342,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-bool FindBloodDecalGeometryVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+bool FindBloodDecalGeometryVisitor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
-    const uint64_t pgeom = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
+    const uint64_t pgeom = reinterpret_cast<DispatchInterface_16*>(apAVObject)->Invoke();
     if (!(pgeom == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(pgeom + 0x138);
         if (!(value301 == 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301 + 0x30);
             if ((value421 & 0x4000000) > 0) {
-                *reinterpret_cast<uint64_t*>(arg1) = arg2;
+                *reinterpret_cast<uint64_t*>(arg1) = apAVObject;
             } else {
                 if (!((0x2000000000000ULL & value421) <= 0)) {
-                    *reinterpret_cast<uint64_t*>(arg1) = arg2;
+                    *reinterpret_cast<uint64_t*>(arg1) = apAVObject;
                 }
             }
         }
@@ -5761,13 +5761,13 @@ class NiTexture;
 struct BSCombinedTriShape {
     char pad00[0x198];
     void* entries[1];  // 198
-    void* GetNiTexture(uint32_t index);
+    void* GetNiTexture(uint32_t aTexType);
 };
 
 // Returns entry index of the pointer array at +0x198.
-void* BSCombinedTriShape::GetNiTexture(uint32_t index)
+void* BSCombinedTriShape::GetNiTexture(uint32_t aTexType)
 {
-    return entries[index];
+    return entries[aTexType];
 }
 
 // @f4 0x142824ba0  bsshader/BSShaderAccumulator.h:214

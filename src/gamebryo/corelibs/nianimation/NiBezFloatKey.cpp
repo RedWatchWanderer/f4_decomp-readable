@@ -214,11 +214,11 @@ struct FourU32 {
     uint32_t d;
 };
 
-void NiBezFloatKey_Copy(FourU32* dst, const FourU32* src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->d = src->d;
+void NiBezFloatKey_Copy(FourU32* pkNewKey, const FourU32* pkOrigKey) {
+    pkNewKey->a = pkOrigKey->a;
+    pkNewKey->b = pkOrigKey->b;
+    pkNewKey->c = pkOrigKey->c;
+    pkNewKey->d = pkOrigKey->d;
 }
 
 // @f4 0x141c4b070  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:85

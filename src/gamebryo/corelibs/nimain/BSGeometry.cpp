@@ -571,22 +571,22 @@ struct Geometry141bb0d20 {
     char pad110[0x30];
     void* skinInstance;  // 140
 
-    void BSGeometry_SetSelectiveUpdateFlags(bool* first, bool* second, bool* third);
+    void BSGeometry_SetSelectiveUpdateFlags(bool* bSelectiveUpdate, bool* bSelectiveUpdateTransforms, bool* bRigid);
 };
 // NiAVObject's implementation of this slot.
 void NiAVObject_SetSelectiveUpdateFlags(Geometry141bb0d20* object, bool* first, bool* second, bool* third);
 
 // src: RTTI - BSGeometry, virtual function slot 47: the base behaviour, then for skinned geometry set flag bits
 // 4 and 2, *first = true and *third = false.
-void Geometry141bb0d20::BSGeometry_SetSelectiveUpdateFlags(bool* first, bool* second, bool* third)
+void Geometry141bb0d20::BSGeometry_SetSelectiveUpdateFlags(bool* bSelectiveUpdate, bool* bSelectiveUpdateTransforms, bool* bRigid)
 {
-    NiAVObject_SetSelectiveUpdateFlags(this, first, second, third);
+    NiAVObject_SetSelectiveUpdateFlags(this, bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid);
     if (skinInstance != NULL)
     {
         flags |= 4;
-        *first = true;
+        *bSelectiveUpdate = true;
         flags |= 2;
-        *third = false;
+        *bRigid = false;
     }
 }
 
@@ -1448,12 +1448,12 @@ struct BSGeometry_SetVertexDesc_Object
     void*   value;  // 0x150
 };
 
-void BSGeometry_SetVertexDesc_Object::BSGeometry_SetVertexDesc(void* v)
+void BSGeometry_SetVertexDesc_Object::BSGeometry_SetVertexDesc(void* auiVertexDesc)
 {
     void** m = mirror;
-    value = v;
+    value = auiVertexDesc;
     if (m)
-        *m = v;
+        *m = auiVertexDesc;
 }
 
 // @f4 0x141bb1620  gamebryo/corelibs/nimain/BSGeometry.cpp:475
@@ -1567,9 +1567,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamLoad<uint64_t>(NiBinaryStream& stream, uint64_t* values, uint32_t count)
+void NiBinaryStreamLoad<uint64_t>(NiBinaryStream& is, uint64_t* apValue, uint32_t auiNumEls)
 {
-    stream.Read(values, count * sizeof(uint64_t));
+    is.Read(apValue, auiNumEls * sizeof(uint64_t));
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_int64
 
@@ -1614,7 +1614,7 @@ public:
 };
 
 struct Object {
-    void NiStreamLoadBinary_unsigned_int64(const void* a_data);
+    void NiStreamLoadBinary_unsigned_int64(const void* value);
 
     uint64_t unk000;  // 000
     uint64_t unk008;  // 008
@@ -1734,10 +1734,10 @@ struct Object {
     Stream* stream;  // 398
 };
 
-void Object::NiStreamLoadBinary_unsigned_int64(const void* a_data)
+void Object::NiStreamLoadBinary_unsigned_int64(const void* value)
 {
     Stream* s = stream;
-    s->position += s->Write(a_data, 8);
+    s->position += s->Write(value, 8);
 }
 
 // @f4 0x141bb17b0  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -1790,9 +1790,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes one value to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamSaveBinary<uint64_t>(NiStream& stream, uint64_t& value)
+void NiStreamSaveBinary<uint64_t>(NiStream& kStream, uint64_t& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*kStream.output, &value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_int64
 
@@ -1831,16 +1831,16 @@ struct Particles {
     ParticleData* data;
 };
 
-void BSGeometry_AttachProperty_NiAlphaProperty(Particles* particles, ParticleData* replacement)
+void BSGeometry_AttachProperty_NiAlphaProperty(Particles* particles, ParticleData* apProp)
 {
     ParticleData* previous = particles->data;
-    if (previous == replacement)
+    if (previous == apProp)
         return;
 
-    if (replacement)
-        _InterlockedIncrement(&replacement->referenceCount);
+    if (apProp)
+        _InterlockedIncrement(&apProp->referenceCount);
 
-    particles->data = replacement;
+    particles->data = apProp;
     if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
         previous->Destroy();
 }
@@ -1911,10 +1911,10 @@ uint64_t get_packed_flag_bit46(const FlagHolder* holder)
 // name: set/clear bit at +0x30
 
 // src: reasoned name (sets or clears one bit of a 64-bit flag word at offset 0x30)
-void SetFlagBit64(void* object, uint32_t bit, bool set)
+void SetFlagBit64(void* object, uint32_t aiFlag, bool abSetFlag)
 {
-    uint64_t uimask = static_cast<uint64_t>(1) << bit;
-    if (set) {
+    uint64_t uimask = static_cast<uint64_t>(1) << aiFlag;
+    if (abSetFlag) {
         *(uint64_t*)((char*)object + 0x30) |= uimask;
     } else {
         *(uint64_t*)((char*)object + 0x30) &= ~uimask;

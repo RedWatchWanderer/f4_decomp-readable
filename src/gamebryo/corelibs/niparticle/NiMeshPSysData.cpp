@@ -583,12 +583,12 @@ struct MeshParticleData {
 
 extern bool NiPSysData_IsEqual(const MeshParticleData*, const MeshParticleData*);
 
-bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData* other)
+bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData* pkObject)
 {
-    if (!NiPSysData_IsEqual(data, other))
+    if (!NiPSysData_IsEqual(data, pkObject))
         return false;
 
-    return data->geometry->IsEqual(other->geometry) != false;
+    return data->geometry->IsEqual(pkObject->geometry) != false;
 }
 
 // @f4 0x141c66cd0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:109
@@ -1021,21 +1021,21 @@ struct SlotArray
     unsigned short  occupied;
 };
 
-void NiTArray_SetAt_NiTObjectArray(SlotArray* array, unsigned int index, void** value)
+void NiTArray_SetAt_NiTObjectArray(SlotArray* array, unsigned int uiIndex, void** element)
 {
-    if (index >= array->size) {
-        array->size = (unsigned short)(index + 1);
-        if (*value) {
+    if (uiIndex >= array->size) {
+        array->size = (unsigned short)(uiIndex + 1);
+        if (*element) {
             ++array->occupied;
         }
-    } else if (*value) {
-        if (!array->slots[index]) {
+    } else if (*element) {
+        if (!array->slots[uiIndex]) {
             ++array->occupied;
         }
-    } else if (array->slots[index]) {
+    } else if (array->slots[uiIndex]) {
         --array->occupied;
     }
-    array->slots[index] = *value;
+    array->slots[uiIndex] = *element;
 }
 
 // @f4 0x141c67440  gamebryo/corelibs/niparticle/NiMeshPSysData.inl:135
@@ -1044,7 +1044,7 @@ struct Obj {
     unsigned char m_value;
 };
 
-void NiMeshPSysData_SetFillPoolsOnLoad(Obj* self, unsigned char v) { self->m_value = v; }
+void NiMeshPSysData_SetFillPoolsOnLoad(Obj* self, unsigned char bFill) { self->m_value = bFill; }
 
 // @f4 0x141c67450  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiTObjectArray {

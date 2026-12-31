@@ -393,13 +393,13 @@ namespace AiFormulas
 extern "C" float fFollowStopZoneMinMult_uValue_str;
 extern "C" float fFollowSlowdownZoneWidth_uValue_str;
 
-extern "C" float AiFormulas_GetFollowRadiusStop(float scalar)
+extern "C" float AiFormulas_GetFollowRadiusStop(float afbasePackRadius)
 {
     float half = fFollowStopZoneMinMult_uValue_str;
     float threshold = fFollowSlowdownZoneWidth_uValue_str;
 
-    float diff = scalar - threshold;
-    float product = half * scalar;
+    float diff = afbasePackRadius - threshold;
+    float product = half * afbasePackRadius;
 
     if (product > diff)
     {
@@ -411,9 +411,9 @@ extern "C" float AiFormulas_GetFollowRadiusStop(float scalar)
 
 // @f4 0x14065cfe0  shared/formulas/AiFormulas.cpp:1446
 // Gives the radius back as it is.
-float AiFormulas_GetFollowRadiusSlow(float afBasePackRadius)
+float AiFormulas_GetFollowRadiusSlow(float afbasePackRadius)
 {
-    return afBasePackRadius;
+    return afbasePackRadius;
 }
 
 // @f4 0x14065cff0  shared/formulas/AiFormulas.cpp:1453
@@ -421,9 +421,9 @@ float AiFormulas_GetFollowRadiusSlow(float afBasePackRadius)
 extern const float fFollowMatchSpeedZoneWidth_uValue_str;
 extern const float real_3f000000;
 
-float AiFormulas::GetFollowRadiusStartMoving(float value)
+float AiFormulas::GetFollowRadiusStartMoving(float afbasePackRadius)
 {
-    return (real_3f000000 * fFollowMatchSpeedZoneWidth_uValue_str) + value;
+    return (real_3f000000 * fFollowMatchSpeedZoneWidth_uValue_str) + afbasePackRadius;
 }
 
 
@@ -441,10 +441,10 @@ float AiFormulas_GetFollowRadiusMatchSpeed(float afbasePackRadius)
 // @f4 0x14065d030  shared/formulas/AiFormulas.cpp:1440
 extern "C" float fFollowWalkZoneMult_uValue_str;
 
-float AiFormulas_GetFollowRadiusWalk(float scalar)
+float AiFormulas_GetFollowRadiusWalk(float afbasePackRadius)
 {
     float factor = fFollowWalkZoneMult_uValue_str;
-    return scalar * factor;
+    return afbasePackRadius * factor;
 }
 
 // @f4 0x14065d360  shared/formulas/AiFormulas.cpp:1288

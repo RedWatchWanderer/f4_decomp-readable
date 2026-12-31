@@ -608,18 +608,18 @@ struct FlagTarget
     uint8_t value;
 };
 
-void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
+void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* apOverrides)
 {
-    if (source == 0)
+    if (apOverrides == 0)
         return;
 
-    target->flags &= ~source->mask;
-    target->flags16 &= (uint16_t)~source->unk0a;
-    target->flags |= source->flags;
-    target->flags16 |= source->flags16;
+    target->flags &= ~apOverrides->mask;
+    target->flags16 &= (uint16_t)~apOverrides->unk0a;
+    target->flags |= apOverrides->flags;
+    target->flags16 |= apOverrides->flags16;
 
-    if (source->flags & 0x2000)
-        target->value = source->value;
+    if (apOverrides->flags & 0x2000)
+        target->value = apOverrides->value;
 }
 
 // @f4 0x140e22430  game/ai/ActorPackage.cpp:447

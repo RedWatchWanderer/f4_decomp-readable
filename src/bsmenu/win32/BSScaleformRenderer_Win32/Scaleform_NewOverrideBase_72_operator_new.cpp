@@ -54,10 +54,10 @@ namespace Scaleform {
 
 // Allocates size bytes from the owner's heap, counted under statistic 72.  src: modding community (Buffout 4 PDB)
 template <>
-void* NewOverrideBase<72>::operator new(size_t size, MemAddressStub* owner)
+void* NewOverrideBase<72>::operator new(size_t sz, MemAddressStub* adr)
 {
     AllocInfo info(72);
-    return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(owner, size, &info);
+    return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &info);
 }
 
 }

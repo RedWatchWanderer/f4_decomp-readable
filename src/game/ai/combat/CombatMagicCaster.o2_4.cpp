@@ -1556,9 +1556,9 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData(void*, void* 
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1570,9 +1570,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterBoundItem(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterBoundItem(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1584,9 +1584,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterBoundIt
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterChameleon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1598,9 +1598,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterChamele
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterCloak(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterCloak(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1612,9 +1612,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterCloak(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterDisarm(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1626,9 +1626,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterDisarm(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterInvisibility(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1640,9 +1640,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterInvisib
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterLight(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterLight(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1654,9 +1654,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterLight(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensive(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1668,9 +1668,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensi
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyze(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1682,9 +1682,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyz
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterReanimate(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1696,9 +1696,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterReanima
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterRestore(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterRestore(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1710,9 +1710,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterRestore
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterScript(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterScript(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1724,9 +1724,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterScript(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterStagger(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterStagger(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1738,9 +1738,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterStagger
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterSummon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterSummon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1752,9 +1752,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterSummon(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1766,9 +1766,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterTargetE
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1780,9 +1780,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard(vo
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterArmor(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterArmor(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1808,9 +1808,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterBoundI
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterChameleon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1822,9 +1822,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterChamel
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterCloak(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterCloak(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1836,9 +1836,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterCloak(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterDisarm(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1850,9 +1850,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterDisarm
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterInvisibility(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1864,9 +1864,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterInvisi
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterLight(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterLight(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1878,9 +1878,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterLight(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterOffensive(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1892,9 +1892,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterOffens
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParalyze(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1906,9 +1906,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParaly
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanimate(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1920,9 +1920,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanim
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterRestore(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterRestore(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1934,9 +1934,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterRestor
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterScript(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterScript(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1948,9 +1948,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterScript
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterStagger(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterStagger(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1962,9 +1962,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterStagge
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterSummon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterSummon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1976,9 +1976,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterSummon
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -1990,9 +1990,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterTarget
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterWard(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterWard(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2004,9 +2004,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterWard(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2018,9 +2018,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundItem(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundItem(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2032,9 +2032,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundI
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterChameleon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2046,9 +2046,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterChamel
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterCloak(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterCloak(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2060,9 +2060,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterCloak(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterDisarm(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2074,9 +2074,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterDisarm
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterInvisibility(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2088,9 +2088,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterInvisi
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterLight(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterLight(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2102,9 +2102,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterLight(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterOffensive(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2116,9 +2116,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterOffens
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParalyze(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2130,9 +2130,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParaly
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanimate(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2144,9 +2144,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanim
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterRestore(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterRestore(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2158,9 +2158,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterRestor
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterScript(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterScript(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2172,9 +2172,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterScript
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterStagger(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterStagger(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2186,9 +2186,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterStagge
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterSummon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterSummon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2200,9 +2200,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterSummon
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2214,9 +2214,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterTarget
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterWard(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterWard(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2228,9 +2228,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterWard(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2242,9 +2242,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundItem(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundItem(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2256,9 +2256,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundIt
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterChameleon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2270,9 +2270,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterChamele
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterCloak(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterCloak(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2284,9 +2284,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterCloak(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterDisarm(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2298,9 +2298,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterDisarm(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterInvisibility(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2312,9 +2312,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterInvisib
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterLight(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterLight(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2326,9 +2326,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterLight(v
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterOffensive(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2340,9 +2340,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterOffensi
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyze(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2354,9 +2354,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyz
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanimate(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2368,9 +2368,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanima
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterRestore(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterRestore(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2382,9 +2382,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterRestore
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterScript(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterScript(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2396,9 +2396,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterScript(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterStagger(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterStagger(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2410,9 +2410,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterStagger
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterSummon(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterSummon(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2424,9 +2424,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterSummon(
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2438,9 +2438,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterTargetE
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterWard(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterWard(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2452,9 +2452,9 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterWard(vo
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2466,9 +2466,9 @@ void BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy(void*, Co
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2480,9 +2480,9 @@ void BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2494,9 +2494,9 @@ void BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2508,9 +2508,9 @@ void BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy(void*, Co
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2522,9 +2522,9 @@ void BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy(void*, C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2536,9 +2536,9 @@ void BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Destroy(vo
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2550,9 +2550,9 @@ void BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy(void*, Co
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2564,9 +2564,9 @@ void BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2578,9 +2578,9 @@ void BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy(void*,
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2592,9 +2592,9 @@ void BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy(void*
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2606,9 +2606,9 @@ void BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy(void*, 
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2620,9 +2620,9 @@ void BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy(void*, C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2634,9 +2634,9 @@ void BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy(void*, 
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2648,9 +2648,9 @@ void BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy(void*, C
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2662,9 +2662,9 @@ void BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Destroy(vo
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
@@ -2675,9 +2675,9 @@ struct Self {
     void* value;
 };
 
-void BSTScatterTableKernel_DestructEntry_uint64(Self* self)
+void BSTScatterTableKernel_DestructEntry_uint64(Self* apEntry)
 {
-    self->value = nullptr;
+    apEntry->value = nullptr;
 }
 
 // @f4 0x14107eee0  game/ai/combat/CombatInventoryItem.h:447
@@ -7417,19 +7417,19 @@ struct UInt64CombatMagicEffectDataEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64CombatMagicEffectDataEntry* GetNewEntry(UInt64CombatMagicEffectDataEntry* entries);
+    UInt64CombatMagicEffectDataEntry* GetNewEntry(UInt64CombatMagicEffectDataEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64CombatMagicEffectDataEntry* UInt64CombatMagicEffectDataEntryKernel::GetNewEntry(UInt64CombatMagicEffectDataEntry* entries)
+UInt64CombatMagicEffectDataEntry* UInt64CombatMagicEffectDataEntryKernel::GetNewEntry(UInt64CombatMagicEffectDataEntry* apTable)
 {
     UInt64CombatMagicEffectDataEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;

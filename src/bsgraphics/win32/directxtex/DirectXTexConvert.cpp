@@ -1094,13 +1094,13 @@ struct Object2
 };
 
 
-int DirectX_ConvertCompare(void* apArg1, Object* apArg2, Object2* apArg3)
+int DirectX_ConvertCompare(void* context, Object* ptr1, Object2* ptr2)
 {
-    if (apArg2->m0 == apArg3->m0)
+    if (ptr1->m0 == ptr2->m0)
     {
         return 0;
     }
-    return (apArg2->m0 < apArg3->m0 ? -1 : 1);
+    return (ptr1->m0 < ptr2->m0 ? -1 : 1);
 }
 
 // @f4 0x141d44f20  bsgraphics/win32/directxtex/DirectXTexConvert.cpp:2026
@@ -1692,10 +1692,10 @@ extern "C" {
     extern __m128 DirectX_Internal_PermuteHelper_198_0_0_0_1_Permute_selectMask;
 }
 
-extern "C" __m128 DirectX_Internal_PermuteHelper_198_0_0_0_1_Permute(__m128 a1, __m128 a2)
+extern "C" __m128 DirectX_Internal_PermuteHelper_198_0_0_0_1_Permute(__m128 a1, __m128 v2)
 {
     __m128 mask = DirectX_Internal_PermuteHelper_198_0_0_0_1_Permute_selectMask;
-    __m128 v0 = _mm_load_ps(reinterpret_cast<float*>(&a2));
+    __m128 v0 = _mm_load_ps(reinterpret_cast<float*>(&v2));
     __m128 v1 = _mm_load_ps(reinterpret_cast<float*>(&a1));
     __m128 shuffled2 = _mm_shuffle_ps(v0, v0, 0xC6);
     __m128 shuffled1 = _mm_shuffle_ps(v1, v1, 0xC6);
@@ -1794,10 +1794,10 @@ XMVECTOR XMConvertVectorFloatToUInt(FXMVECTOR VFloat, uint32_t MulExponent)
 
 // @f4 0x141d45af0  WindowsKits/8.0/include/um/directxmathconvert.inl:35
 // Reasoned: four fixed-point integers to floats, scaled by 2^-shift (the scale built from its float bits).
-__m128 DirectX_XMConvertVectorIntToFloat(const __m128i& value, int32_t shift)
+__m128 DirectX_XMConvertVectorIntToFloat(const __m128i& VInt, int32_t DivExponent)
 {
-    __m128 scale = _mm_castsi128_ps(_mm_set1_epi32(0x3F800000 - (shift << 23)));
-    return _mm_mul_ps(scale, _mm_cvtepi32_ps(value));
+    __m128 scale = _mm_castsi128_ps(_mm_set1_epi32(0x3F800000 - (DivExponent << 23)));
+    return _mm_mul_ps(scale, _mm_cvtepi32_ps(VInt));
 }
 
 // @f4 0x141d45b10  WindowsKits/8.0/include/um/directxpackedvector.inl:394
@@ -1820,18 +1820,18 @@ __m128 DirectX_PackedVector_XMLoadByte2(const int8_t* pSource)
 // @f4 0x141d45b80  WindowsKits/8.0/include/um/directxpackedvector.inl:377
 extern "C" float real_3c010204;
 
-extern "C" __m128 DirectX_PackedVector_XMLoadByteN2(const uint8_t* self)
+extern "C" __m128 DirectX_PackedVector_XMLoadByteN2(const uint8_t* pSource)
 {
     __declspec(align(16)) float buf[4];
-    if (self[0] == 0x80) {
+    if (pSource[0] == 0x80) {
         buf[0] = -1.0f;
     } else {
-        buf[0] = static_cast<float>(static_cast<int8_t>(self[0])) * real_3c010204;
+        buf[0] = static_cast<float>(static_cast<int8_t>(pSource[0])) * real_3c010204;
     }
-    if (self[1] == 0x80) {
+    if (pSource[1] == 0x80) {
         buf[1] = -1.0f;
     } else {
-        buf[1] = static_cast<float>(static_cast<int8_t>(self[1])) * real_3c010204;
+        buf[1] = static_cast<float>(static_cast<int8_t>(pSource[1])) * real_3c010204;
     }
     buf[2] = 0.0f;
     buf[3] = 0.0f;
@@ -2148,11 +2148,11 @@ struct Color
     uint8_t green;
 };
 
-__m128 DirectX_PackedVector_XMLoadUByte2(const Color* color)
+__m128 DirectX_PackedVector_XMLoadUByte2(const Color* pSource)
 {
     __m128 result;
-    result.m128_f32[0] = (float)color->red;
-    result.m128_f32[1] = (float)color->green;
+    result.m128_f32[0] = (float)pSource->red;
+    result.m128_f32[1] = (float)pSource->green;
     result.m128_f32[2] = 0.0f;
     result.m128_f32[3] = 0.0f;
     return result;
@@ -2177,13 +2177,13 @@ extern "C" float real_3b808081;
 
 // Converts the first two colour bytes to floats and clears the other two
 // components.  src: reasoned name
-__m128 DirectX_PackedVector_XMLoadUByteN2(const uint8_t* bytes)
+__m128 DirectX_PackedVector_XMLoadUByteN2(const uint8_t* pSource)
 {
     ColorVector vResult;
     vResult.f.z = 0.0f;
     vResult.f.w = 0.0f;
-    vResult.f.x = bytes[0] * real_3b808081;
-    vResult.f.y = bytes[1] * real_3b808081;
+    vResult.f.x = pSource[0] * real_3b808081;
+    vResult.f.y = pSource[1] * real_3b808081;
     return vResult.v;
 }
 

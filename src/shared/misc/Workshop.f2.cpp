@@ -678,13 +678,13 @@ float Workshop_GetWorkshopResourceDamage(TESObjectREFR& arWorkshop, const ActorV
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
 // src: the setting is named fWorkshopRepairComponentMult.
-unsigned int GetWorkshopComponentCount(bool repairing, unsigned int count)
+unsigned int GetWorkshopComponentCount(bool abRepair, unsigned int auiCount)
 {
-    if (repairing) {
-        float scaled = count * Workshop_fWorkshopRepairComponentMult_uValue_str;
-        count = static_cast<unsigned int>(scaled < 1.0f ? 1.0f : scaled);
+    if (abRepair) {
+        float scaled = auiCount * Workshop_fWorkshopRepairComponentMult_uValue_str;
+        auiCount = static_cast<unsigned int>(scaled < 1.0f ? 1.0f : scaled);
     }
-    return count;
+    return auiCount;
 }
 
 // @f4 0x1401fc140  shared/misc/Workshop.cpp:2014
@@ -1221,11 +1221,11 @@ extern float real_3f800000;
 extern float fWorkshopSplineMaxSlack_uValue_str;
 extern float fWorkshopSplineMinSlack_uValue_str;
 
-float SplineUtils_GetSplineSlack(float value)
+float SplineUtils_GetSplineSlack(float afLengthSquared)
 {
     float fmaxLength = fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
-    float fcurrentLength = value;
-    if (!(value < fmaxLength))
+    float fcurrentLength = afLengthSquared;
+    if (!(afLengthSquared < fmaxLength))
         fcurrentLength = fmaxLength;
     float f;
     if (fmaxLength != 0.0f)
@@ -2297,17 +2297,17 @@ bool Workshop_CheckFreeMovePosition();
 
 struct Handler
 {
-    void Step(bool increase, float delta);
+    void Step(bool abPushAway, float afGain);
 };
 
-void Handler::Step(bool increase, float delta)
+void Handler::Step(bool abPushAway, float afGain)
 {
-    float value = Workshop_fItemHoldDistantSpeed_uValue_str * delta;
+    float value = Workshop_fItemHoldDistantSpeed_uValue_str * afGain;
     float prev = Workshop_PlacementItemTranslLS_y;
-    if (!increase)
+    if (!abPushAway)
         value = -value;
     value += prev;
-    if (increase) {
+    if (abPushAway) {
         if (value < Workshop_fMaxPushAwayDistance_uValue_str)
             Workshop_PlacementItemTranslLS_y = value;
         else
@@ -2798,11 +2798,11 @@ template <class Event>
 BSTEventSource<Event>& QSource();
 
 // src: PC_PDB_2019 0x140217400
-void CheckPlayerPosition(TESObjectREFR* workshop)
+void CheckPlayerPosition(TESObjectREFR* apWorkshop)
 {
     bool boutside = false;
-    if (workshop)
-        boutside = !IsReferenceWithinBuildableArea(*workshop, *pPlayer_2);
+    if (apWorkshop)
+        boutside = !IsReferenceWithinBuildableArea(*apWorkshop, *pPlayer_2);
 
     if (boutside) {
         if (fPlayerOutsideBuildAreaTimer == 0.0f) {
@@ -3153,9 +3153,9 @@ extern "C" float fmodf(float value, float divisor);
 extern float DEG_360_Workshop;
 
 // src: reasoned from the floating remainder and negative result adjustment.
-float WrapValueToPeriod(float value)
+float WrapValueToPeriod(float afAngle)
 {
-    float fangle = fmodf(value, DEG_360_Workshop);
+    float fangle = fmodf(afAngle, DEG_360_Workshop);
     if (fangle < 0.0f)
         fangle += DEG_360_Workshop;
     return fangle;
@@ -3255,15 +3255,15 @@ struct SourceClock
 class TimedEvent
 {
 public:
-    void Workshop_GroundInfo_CorrectZLocation(const void* source, float* time);
+    void Workshop_GroundInfo_CorrectZLocation(const void* arItemData, float* arfZLocation);
 };
 
 // Moves the event's time so that it ends a duration after the source's start; with a lead, schedules the event once,
 // a lead earlier, when its window is not longer than its duration.
-void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float* time)
+void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* arItemData, float* arfZLocation)
 {
     EventTiming* timing = (EventTiming*)(this + 0x38);
-    const SourceClock* clock = (const SourceClock*)((const char*)source + 0x80);
+    const SourceClock* clock = (const SourceClock*)((const char*)arItemData + 0x80);
     if (clock->paused)
         return;
     float lead = clock->lead;
@@ -3272,7 +3272,7 @@ void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float*
         float duration = timing->duration;
         if (duration > -FLT_MAX && !timing->fired && !(timing->windowEnd - timing->windowStart > duration))
         {
-            *time = duration - lead + clock->startTime;
+            *arfZLocation = duration - lead + clock->startTime;
             timing->fired = true;
         }
         return;
@@ -3281,8 +3281,8 @@ void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float*
     if (duration > -FLT_MAX)
     {
         float startTime = clock->startTime;
-        if (*time - startTime < duration)
-            *time = startTime + duration;
+        if (*arfZLocation - startTime < duration)
+            *arfZLocation = startTime + duration;
     }
 }
 
@@ -3530,12 +3530,12 @@ struct hknpCollisionResult {
     uint32_t m_hitBodyInfo_m_bodyId;
 };
 
-extern "C" void Workshop_CheckBuildRadiusCollector_addHit(CheckBuildRadiusCollector* self, hknpCollisionResult* arg)
+extern "C" void Workshop_CheckBuildRadiusCollector_addHit(CheckBuildRadiusCollector* self, hknpCollisionResult* arHit)
 {
-    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(self->pPhysicsWorld, arg->m_hitBodyInfo_m_bodyId);
+    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(self->pPhysicsWorld, arHit->m_hitBodyInfo_m_bodyId);
     if (pdetectRefr != nullptr && pdetectRefr != self->pIgnoreRef) {
         if (Workshop_GetRestrictedBuildRadius(pdetectRefr) != 0.0f) {
-            hknpAnyHitCollector_addHit(self, arg);
+            hknpAnyHitCollector_addHit(self, arHit);
         }
     }
 }

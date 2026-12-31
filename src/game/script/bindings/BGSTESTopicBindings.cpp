@@ -202,8 +202,8 @@ bool BSScript_NativeFunction0_TESTopic_void_HasStub(Attached12ed* self)
 }
 
 // @f4 0x14144ecc0  bsscript/bsscripttypetraits.h:94
-bool BSScript_SelfTraits_TESTopic_IsValid(const void *object) {
-  return *reinterpret_cast<void *const *>(object) != nullptr;
+bool BSScript_SelfTraits_TESTopic_IsValid(const void *arSelf) {
+  return *reinterpret_cast<void *const *>(arSelf) != nullptr;
 }
 
 // @f4 0x14144ecd0  bsscript/bsscriptnativefunctionimpl.inl:149

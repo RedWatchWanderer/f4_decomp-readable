@@ -242,7 +242,7 @@ struct FirstPersonStateRotationView {
 
 // src: RTTI (slot 12 of FirstPersonState's vtable); the function's name is not known. Gives the node's rotation with
 // the state's two angle offsets added, or the identity rotation without a node.
-void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* rotation)
+void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* arRotation)
 {
     if (state->node) {
         float x;
@@ -256,9 +256,9 @@ void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQua
         y += state->unk64;
         CameraMatrix3 matrix;
         NiMatrix3_FromEulerAnglesZXY(&matrix, x, y, froll);
-        NiQuaternion_FromRotation(rotation, &matrix);
+        NiQuaternion_FromRotation(arRotation, &matrix);
     } else {
-        *rotation = NiQuaternion_IDENTITY;
+        *arRotation = NiQuaternion_IDENTITY;
     }
 }
 
@@ -609,63 +609,63 @@ struct Dst {
     uint32_t size;
 };
 
-extern "C" void FirstPersonState_SaveGame(Src* src, Dst* dst)
+extern "C" void FirstPersonState_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
-    uint32_t idx = dst->size + 4;
+    uint32_t idx = apSaveGameBuffer->size + 4;
     float f = src->f60;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     idx += 4;
     f = src->f64;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     idx += 4;
     f = src->f68;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     idx += 4;
     f = src->f6c;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->data + apSaveGameBuffer->size) = f;
+    apSaveGameBuffer->size = idx;
 
     uint8_t b0 = src->b80;
     idx += 1;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *(dst->data + dst->size) = b0;
-    dst->size = idx;
+    *(apSaveGameBuffer->data + apSaveGameBuffer->size) = b0;
+    apSaveGameBuffer->size = idx;
 
     uint8_t b1 = src->b81;
     idx += 1;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *(dst->data + dst->size) = b1;
-    dst->size = idx;
+    *(apSaveGameBuffer->data + apSaveGameBuffer->size) = b1;
+    apSaveGameBuffer->size = idx;
 
     uint8_t b2 = src->b82;
     idx += 1;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *(dst->data + dst->size) = b2;
-    dst->size = idx;
+    *(apSaveGameBuffer->data + apSaveGameBuffer->size) = b2;
+    apSaveGameBuffer->size = idx;
 }
 
 // @f4 0x141244330  game/ai/camera/FirstPersonState.cpp:585
@@ -687,15 +687,15 @@ struct FirstPersonStateLoadView {
 
 // src: RTTI (slot 15 of FirstPersonState's vtable); the function's name is not known. Reads the 4-byte fields at
 // +0x60 to +0x6C and the bytes at +0x80, +0x81 and +0x82.
-void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonStateLoadBuffer* buffer)
+void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonStateLoadBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk60, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk64, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk68, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk6C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk80, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk81, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &state->unk82, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk60, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk64, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk68, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk6C, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk80, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk81, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->unk82, 1, 1);
 }
 
 // @f4 0x1412443f0  game/ai/camera/FirstPersonState.cpp:597

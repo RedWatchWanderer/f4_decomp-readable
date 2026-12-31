@@ -524,22 +524,22 @@ void BSiStateTaggingUtils_TagStateMachinesForiState(Expression* expression);
 void BShkbUtils_GraphInspection(Params* params, Expression* expression, Functor* functor);
 void hkbCharacter_dtor(Expression* expression);
 
-void BShkbUtils_LinkSubBehavior(hkbBehaviorGraph& state, void* arLoadedSubBehaviorA, unsigned char ucNodeIDPrefix)
+void BShkbUtils_LinkSubBehavior(hkbBehaviorGraph& arRootSubBehavior, void* arLoadedSubBehaviorA, unsigned char ucNodeIDPrefix)
 {
     Params params;
     Expression tempCharacter;
     Expression fakeCharacter;
 
-    state.m_isLinked = true;
-    BShkbUtils_LinkSubBehaviorSymbols(&state);
-    LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(&state, arLoadedSubBehaviorA, 1, ucNodeIDPrefix, 1);
+    arRootSubBehavior.m_isLinked = true;
+    BShkbUtils_LinkSubBehaviorSymbols(&arRootSubBehavior);
+    LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(&arRootSubBehavior, arLoadedSubBehaviorA, 1, ucNodeIDPrefix, 1);
 
     hkbCharacter_ctor(&fakeCharacter);
-    hkbCharacter_setBehavior(&fakeCharacter, &state);
+    hkbCharacter_setBehavior(&fakeCharacter, &arRootSubBehavior);
     BSiStateTaggingUtils_TagStateMachinesForiState(&fakeCharacter);
 
     hkbCharacter_ctor(&tempCharacter);
-    hkbCharacter_setBehavior(&tempCharacter, &state);
+    hkbCharacter_setBehavior(&tempCharacter, &arRootSubBehavior);
 
     if (tempCharacter.unk80 != 0)
     {
@@ -1052,21 +1052,21 @@ struct IndexList {
     int32_t count;
 };
 
-bool BShkbUtils_GetRootIndex(IndexList* list, int16_t* result)
+bool BShkbUtils_GetRootIndex(IndexList* arSkeleton, int16_t* arsRootIdx)
 {
     bool bmultipleRoots = false;
-    *result = -1;
-    for (int i = 0; i < list->count; ++i) {
+    *arsRootIdx = -1;
+    for (int i = 0; i < arSkeleton->count; ++i) {
         if (bmultipleRoots)
             break;
-        if (list->indices[i] == -1) {
-            if (*result == -1)
-                *result = (int16_t)i;
+        if (arSkeleton->indices[i] == -1) {
+            if (*arsRootIdx == -1)
+                *arsRootIdx = (int16_t)i;
             else
                 bmultipleRoots = true;
         }
     }
-    if (!bmultipleRoots && *result != -1)
+    if (!bmultipleRoots && *arsRootIdx != -1)
         return true;
     return false;
 }
@@ -1076,12 +1076,12 @@ extern "C" void* NiObjectNET_GetController(void* self, const void* key);
 extern "C" void NiObjectNET_RemoveController(void* self, void* entry);
 extern "C" void* NiTransformController_ms_RTTI;
 
-extern "C" void* BShkbUtils_RemoveControllersFunctor_operator_call(void* self, void* obj)
+extern "C" void* BShkbUtils_RemoveControllersFunctor_operator_call(void* self, void* pkNode)
 {
-    void* ptransformController = NiObjectNET_GetController(obj, &NiTransformController_ms_RTTI);
+    void* ptransformController = NiObjectNET_GetController(pkNode, &NiTransformController_ms_RTTI);
     while (ptransformController != nullptr) {
-        NiObjectNET_RemoveController(obj, ptransformController);
-        ptransformController = NiObjectNET_GetController(obj, &NiTransformController_ms_RTTI);
+        NiObjectNET_RemoveController(pkNode, ptransformController);
+        ptransformController = NiObjectNET_GetController(pkNode, &NiTransformController_ms_RTTI);
     }
     return nullptr;
 }
@@ -1239,14 +1239,14 @@ struct PathText {
 };
 
 // Builds "<parent name>/<name>", or just the name when there is no parent.
-void BShkbUtils_CreateBehaviorPrependedName(const GraphNode* parent, const TaggedString& name, PathText& path)
+void BShkbUtils_CreateBehaviorPrependedName(const GraphNode* apUpdateGraph, const TaggedString& arStringName, PathText& arBehaviorStateString)
 {
-    path.BSStringT_char_260_FixedLengthMemoryManagementPol_Set("", 0);
-    if (parent) {
-        path.BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(parent->name.c_str());
-        path.BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign("/");
+    arBehaviorStateString.BSStringT_char_260_FixedLengthMemoryManagementPol_Set("", 0);
+    if (apUpdateGraph) {
+        arBehaviorStateString.BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(apUpdateGraph->name.c_str());
+        arBehaviorStateString.BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign("/");
     }
-    path.BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(name.c_str());
+    arBehaviorStateString.BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arStringName.c_str());
 }
 
 // @f4 0x141706020  bsanimation/BShkbUtils.cpp:1256
@@ -1958,18 +1958,18 @@ struct Local8
 extern void* CompileExpressionFunctor_vftable[];
 void BShkbUtils_GraphInspection(void*, Object*, void*);
 
-void CompileBehaviorExpressions(Object* apThis)
+void CompileBehaviorExpressions(Object* arCharacter)
 {
 	Localm18 compileExpressionConfiguration;
 	Local8 compileExpressionFunctor;
-	if (apThis->u80)
+	if (arCharacter->u80)
 	{
 	compileExpressionConfiguration.u4 = 0x1010100;
 	compileExpressionConfiguration.f0 = 0.0f;
 	compileExpressionFunctor.pVtable = CompileExpressionFunctor_vftable;
 	compileExpressionConfiguration.u9 = 0x101;
 	compileExpressionConfiguration.u8 = 1;
-	BShkbUtils_GraphInspection(&compileExpressionConfiguration, apThis, &compileExpressionFunctor);
+	BShkbUtils_GraphInspection(&compileExpressionConfiguration, arCharacter, &compileExpressionFunctor);
 	}
 }
 }   // namespace ns_CompileBehaviorExpressions
@@ -5846,10 +5846,10 @@ public:
 };
 
 // src: reasoned; calls slot 14 on forms of type 0x49, always returns true (a visitor). Name unknown.
-bool CompileExpressionFunctor_operator_call_hkbModifier(void* unused0, void* unused1, Form* form)
+bool CompileExpressionFunctor_operator_call_hkbModifier(void* unused0, void* arContext, Form* arModifier)
 {
-    if (form->type == 0x49) {
-        form->Slot14();
+    if (arModifier->type == 0x49) {
+        arModifier->Slot14();
     }
     return true;
 }
@@ -6361,15 +6361,15 @@ struct RecordPool
     int count;  // 0x38
 
     StateMachineActivated* BSTObjectArena_Reserve_StateMachineActivated();
-    int BSTObjectArena_Add_StateMachineActivated(const StateMachineActivated* record);
+    int BSTObjectArena_Add_StateMachineActivated(const StateMachineActivated* arElem);
 };
 
 // Adds a copy of the record and returns its index.
-int RecordPool::BSTObjectArena_Add_StateMachineActivated(const StateMachineActivated* record)
+int RecordPool::BSTObjectArena_Add_StateMachineActivated(const StateMachineActivated* arElem)
 {
     StateMachineActivated* slot = BSTObjectArena_Reserve_StateMachineActivated();
     if (slot)
-        new (slot) StateMachineActivated(*record);
+        new (slot) StateMachineActivated(*arElem);
     return count - 1;
 }
 
@@ -7490,40 +7490,40 @@ void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSFixedString_BSTSc
 }
 
 // @f4 0x14170e380  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
+void* BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x14170e390  bscore/BSTObjectArena.h:66
 // Returns the address of the object at offset 0x200 from the given base pointer.
-char* BSTObjectArena_PageEnd_int(char* p)
+char* BSTObjectArena_PageEnd_int(char* apPage)
 {
-    return p + 0x200;
+    return apPage + 0x200;
 }
 
 // @f4 0x14170e3a0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSResourceAssetLoader(void* rcx)
+void* BSTObjectArena_PageEnd_BSResourceAssetLoader(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x14170e3b0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BShkbUtils(void* rcx)
+void* BSTObjectArena_PageEnd_BShkbUtils(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x14170e3c0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_int(void* rcx)
+void* BSTObjectArena_PageEndT_int(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x14170e3d0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSResourceAssetLoader(void* rcx)
+void* BSTObjectArena_PageEndT_BSResourceAssetLoader(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x200);
+    return (void*)((uintptr_t)apPage + 0x200);
 }
 
 // @f4 0x14170e3e0  bscore/BSTArray.inl:367

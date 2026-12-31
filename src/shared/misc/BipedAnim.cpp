@@ -392,7 +392,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
 }   // namespace ns_BIPOBJECT_operator_assign
 
 // @f4 0x1401bda20  shared/misc/BipedAnim.cpp:273
-void* UpdateAnimationBIPObjectVisitor_ctor(void** self, void* value) { *self = value; return self; }
+void* UpdateAnimationBIPObjectVisitor_ctor(void** self, void* arUpdateData) { *self = arUpdateData; return self; }
 
 // @f4 0x1401bda30  shared/misc/BipedAnim.cpp:280
 namespace ns_UpdateAnimationBIPObjectVisitor_operator_call {
@@ -2101,11 +2101,11 @@ uint32_t BipedAnim_GetSkinModelFlags(NiAVObject* apObj)
 class NiAVObject;
 void BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(void* apThis, bool** appResult);
 
-bool BipedAnim::FindSkinnedNode(NiAVObject* apThis)
+bool BipedAnim::FindSkinnedNode(NiAVObject* apAVObject)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
-	BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(apThis, &pResult);
+	BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(apAVObject, &pResult);
 	return bResult;
 }
 
@@ -2113,11 +2113,11 @@ bool BipedAnim::FindSkinnedNode(NiAVObject* apThis)
 // @f4 0x1401c26a0  shared/misc/BipedAnim.cpp:3280
 void BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void* object, uint64_t** output);
 
-uint64_t BipedAnim_FindParentExtra(void* object)
+uint64_t BipedAnim_FindParentExtra(void* ap3D)
 {
     uint64_t result = 0;
     uint64_t* resultPointer = &result;
-    BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(object, &resultPointer);
+    BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(ap3D, &resultPointer);
     return result;
 }
 
@@ -2355,10 +2355,10 @@ extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_79cae000(void* aObje
 
 // Forwards the parameter by address to the callee.
 // src: reasoned name
-void BipedAnim::HideHeadTri(NiAVObject* aObject, int aCount)
+void BipedAnim::HideHeadTri(NiAVObject* apObj, int aeBipedObject)
 {
-    int* pCount = &aCount;
-    BSVisit_TraverseScenegraphGeometries_lambda_79cae000(aObject, &pCount);
+    int* pCount = &aeBipedObject;
+    BSVisit_TraverseScenegraphGeometries_lambda_79cae000(apObj, &pCount);
 }
 
 
@@ -3594,11 +3594,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_48165cac(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_48165cac(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(object, &holderPtr);
 }
@@ -3781,13 +3781,13 @@ struct AddBones61e0ec46 {
 
 // Calls the lambda on each child until it says to stop.
 template <>
-BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_61e0ec46<AddBones61e0ec46>(AddBones61e0ec46& functor)
+BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_61e0ec46<AddBones61e0ec46>(AddBones61e0ec46& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
         NiAVObject* pchild = children.data[uicurChild].get();
         if (pchild) {
-            result = functor(pchild);
+            result = aFunctor(pchild);
         }
     }
     return result;
@@ -4001,9 +4001,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_e8e6ca59 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_e8e6ca59(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_e8e6ca59(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_e8e6ca59
@@ -5206,8 +5206,8 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(WeaponAnimationGraph
 
 // @f4 0x1401c78c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

@@ -284,12 +284,12 @@ bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityC
 
 // src: modding community (NiInterpController::InterpTargetIsCorrectType, slot 63, overridden by NiPSysAirFieldInheritVelocityCtlr) and RTTI.
 // The target must pass the base check and have a modifier of this controller's name that is a NiPSysAirFieldModifier.
-bool InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityCtlrView* controller, PSysCtlrSystem* target)
+bool InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityCtlrView* controller, PSysCtlrSystem* pkTarget)
 {
-    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, target)) {
+    if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    PSysCtlrModifier* modifier = GetModifierByName(target, controller->modifierName);
+    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->modifierName);
     if (!modifier) {
         return false;
     }
@@ -437,13 +437,13 @@ public:
     uint32_t unk78;
     float m_f7c;
 
-    void NiPSysAirFieldModifier_SetInheritVelocity(float v);
+    void NiPSysAirFieldModifier_SetInheritVelocity(float fInherit);
 };
-void Cls::NiPSysAirFieldModifier_SetInheritVelocity(float v)
+void Cls::NiPSysAirFieldModifier_SetInheritVelocity(float fInherit)
 {
-    float t = v;
-    if (!(v >= 0.0f)) { t = 0.0f; }
-    else if (v > 1.0f) { t = 1.0f; }
+    float t = fInherit;
+    if (!(fInherit >= 0.0f)) { t = 0.0f; }
+    else if (fInherit > 1.0f) { t = 1.0f; }
     m_f7c = t;
 }
 

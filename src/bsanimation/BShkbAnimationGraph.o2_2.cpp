@@ -1968,11 +1968,11 @@ void BShkbAnimationGraph_ctor(void*, unsigned int, unsigned int);
 void BShkbAnimationGraph_LoadImpl(void*, unsigned __int64);
 void BShkbAnimationGraph_dtor(void*);
 
-void BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl(void*, unsigned __int64 auiArg1)
+void BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl(void*, unsigned __int64 arReadFrom)
 {
 	Localm3d8 kLocalm3d8;
 	BShkbAnimationGraph_ctor(&kLocalm3d8, 0, 0);
-	BShkbAnimationGraph_LoadImpl(&kLocalm3d8, auiArg1);
+	BShkbAnimationGraph_LoadImpl(&kLocalm3d8, arReadFrom);
 	BShkbAnimationGraph_dtor(&kLocalm3d8);
 }
 
@@ -3755,16 +3755,16 @@ struct ExternalPointerArray
     uint32_t size;      // 08
     uint32_t capacity;  // 0C
 
-    void hkArrayBase_hkbAnimationBindingWithTriggers_clearAndDeallocate(ArrayBlockAllocator& allocator);
+    void hkArrayBase_hkbAnimationBindingWithTriggers_clearAndDeallocate(ArrayBlockAllocator& alloc);
 };
 
 // Empty the array and give its block back to `allocator`.
-void ExternalPointerArray::hkArrayBase_hkbAnimationBindingWithTriggers_clearAndDeallocate(ArrayBlockAllocator& allocator)
+void ExternalPointerArray::hkArrayBase_hkbAnimationBindingWithTriggers_clearAndDeallocate(ArrayBlockAllocator& alloc)
 {
     size = 0;
     if (static_cast<int32_t>(capacity) >= 0)
     {
-        allocator.Free(data, (capacity & 0x3fffffff) * sizeof(void*));
+        alloc.Free(data, (capacity & 0x3fffffff) * sizeof(void*));
     }
     data = NULL;
     capacity = 0x80000000;
@@ -3961,12 +3961,12 @@ struct OwnedBlock {
     int count;
 };
 
-void hkArrayBase_hkQsTransformf_clearAndDeallocate(OwnedBlock* block, BlockReleaseTarget* target)
+void hkArrayBase_hkQsTransformf_clearAndDeallocate(OwnedBlock* block, BlockReleaseTarget* alloc)
 {
     block->field08 = 0;
     int count = block->count;
     if (count >= 0) {
-        target->release(block->data, (count & 0x3fffffff) * 48);
+        alloc->release(block->data, (count & 0x3fffffff) * 48);
     }
     block->data = nullptr;
     block->count = (int)0x80000000;
@@ -5495,9 +5495,9 @@ void hkQueue_hkbEvent_enqueue(hkQueue<hkbEvent>* queue, hkbEvent const& element)
 // @f4 0x14164a260  bsanimation/BShkbAnimationGraph.cpp:279
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hkBSFinishGraphPhysicsUpdateTask_getName(void* apArg1, void* apArg2)
+void hkBSFinishGraphPhysicsUpdateTask_getName(void* apArg1, void* arNameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Graph Finish Physics Step");
+    hkStringBuf_operator_assign_char(arNameOut, "Graph Finish Physics Step");
 }
 
 // @f4 0x14164a270  Havok/behavior/behavior/generator/hkbGeneratorOutput.inl:340
@@ -6101,16 +6101,16 @@ struct LocalHkRefPtr {
 
 // An object holding an hkRefPtr<T> at +0x88.  src: reasoned
 struct HavokReferenceOwner {
-    void SetReference(hkReferencedObject* pointer);
+    void SetReference(hkReferencedObject* projectData);
 
     uint8_t unk000[0x88];
     LocalHkRefPtr object;
 };
 
 // src: reasoned name (replaces the held object)
-void HavokReferenceOwner::SetReference(hkReferencedObject* pointer)
+void HavokReferenceOwner::SetReference(hkReferencedObject* projectData)
 {
-    object = pointer;
+    object = projectData;
 }
 
 // @f4 0x142ae00c0  bsanimation/BShkbAnimationGraph.cpp:598

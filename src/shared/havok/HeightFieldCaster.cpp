@@ -2754,9 +2754,9 @@ class BSObjectRef;
 bool BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet(void* apThis, BSObjectRef* const& arKey, BSObjectRef* const& arValue, void* apFunctor, bool abValue);
 
 // src: PC_PDB_2019 0x140063fe0
-bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_NoOpFunctor(void* apThis, BSObjectRef* const& arKey, BSObjectRef* const& arValue, void* apFunctor)
+bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_NoOpFunctor(void* apThis, BSObjectRef* const& arKey, BSObjectRef* const& arValue, void* arPreviousValue)
 {
-    return BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet(apThis, arKey, arValue, apFunctor, false);
+    return BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet(apThis, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x140064000  bscore/BSTScatterTable.h:1058
@@ -4682,10 +4682,10 @@ template class BSTScatterTableDefaultHashPolicy<int>;
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_HeightFieldCaster(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_HeightFieldCaster(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 
@@ -6028,7 +6028,7 @@ __forceinline void closestPointOnTriangle(const hkVector4f& point, const hkcdVer
 }
 
 // src: PC_PDB_2019 0x140068530
-bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShapeVertices, int numQueryVertices,
+bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShapeVertices, int numQueryShapeVertices,
                                                    const hknpQueryFilterData& queryShapeFilterData,
                                                    const hknpShapeQueryInfo& queryShapeInfo,
                                                    const hkcdVertex* targetShapeVertices, int numTargetShapeVertices,
@@ -6038,8 +6038,8 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
                                                    hknpCollisionQueryCollector* __restrict collector)
 {
     if (queryShapeInfo.m_shapeIsScaled) {
-        hkcdVertex* scaledVertices = hkAllocateStack<hkcdVertex>(numQueryVertices);
-        scaleVertices<hkLong>(scaledVertices, queryShapeVertices, numQueryVertices, queryShapeInfo);
+        hkcdVertex* scaledVertices = hkAllocateStack<hkcdVertex>(numQueryShapeVertices);
+        scaleVertices<hkLong>(scaledVertices, queryShapeVertices, numQueryShapeVertices, queryShapeInfo);
         queryShapeVertices = scaledVertices;
     }
     if (targetShapeInfo.m_shapeIsScaled) {
@@ -6059,7 +6059,7 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
     const hkSimdFloat32 radiusSum = hkSimdFloat32::fromFloat(queryRadiusValue) + targetRadius;
     bool result;
 
-    if (numQueryVertices == 1 && numTargetShapeVertices == 3) {
+    if (numQueryShapeVertices == 1 && numTargetShapeVertices == 3) {
         hkVector4f point, pointOnTriangle, direction;
         point._setTransformedPos(queryToTarget, queryShapeVertices[0]);
         closestPointOnTriangle(point, targetShapeVertices, pointOnTriangle);
@@ -6082,7 +6082,7 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         input.m_bToA = queryToTarget;
         hkcdGsk::GetClosestPointOutput output;
         const hkcdGsk::GetClosestPointStatus status = hkcdGsk::getClosestPoint(
-            targetShapeVertices, numTargetShapeVertices, queryShapeVertices, numQueryVertices, input, &cache, output);
+            targetShapeVertices, numTargetShapeVertices, queryShapeVertices, numQueryShapeVertices, input, &cache, output);
         hkSimdFloat32 separation;
         separation.setSub(output.m_distance, radiusSum);
         if (status <= hkcdGsk::LAST_HIT_STATUS && separation.isLess(distance)) {
@@ -6101,7 +6101,7 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         hkDeallocateStack(const_cast<hkcdVertex*>(targetShapeVertices), numTargetShapeVertices);
     }
     if (queryShapeInfo.m_shapeIsScaled) {
-        hkDeallocateStack(const_cast<hkcdVertex*>(queryShapeVertices), numQueryVertices);
+        hkDeallocateStack(const_cast<hkcdVertex*>(queryShapeVertices), numQueryShapeVertices);
     }
 
     if (result) {

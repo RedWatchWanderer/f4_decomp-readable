@@ -208,10 +208,10 @@ struct Vec4 {
 };
 
 // Tells whether the two vectors differ.  src: reasoned name
-bool NiBound_operator_ne(const Vec4* a, const Vec4* b)
+bool NiBound_operator_ne(const Vec4* a, const Vec4* kBound)
 {
-    int nEqual = a->m_fX == b->m_fX && a->m_fY == b->m_fY &&
-                 a->m_fZ == b->m_fZ && a->m_fW == b->m_fW;
+    int nEqual = a->m_fX == kBound->m_fX && a->m_fY == kBound->m_fY &&
+                 a->m_fZ == kBound->m_fZ && a->m_fW == kBound->m_fW;
 
     return (uint8_t)nEqual == 0;
 }

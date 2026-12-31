@@ -223,13 +223,13 @@ public:
     uint32_t value;     // 0x0c
 };
 
-bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t aScriptSaveVersion, void* arDataValid)
+bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* aStorage, uint32_t aScriptSaveVersion, void* arDataValid)
 {
     uint32_t v;
-    if (stream->Read(4, &v) == 0)
+    if (aStorage->Read(4, &v) == 0)
     {
         value = v;
-        if (Load(stream, aScriptSaveVersion, arDataValid))
+        if (Load(aStorage, aScriptSaveVersion, arDataValid))
             return true;
     }
     return false;
@@ -294,7 +294,7 @@ extern "C" void GameScript_DelayFunctorFactory_RegisterFactory(int aeType, void*
 extern uint8_t GameScript_bDelayFunctorFactoriesInitialized;
 extern void* GameScript_pDelayFunctorFactoriesA[31];
 
-void GameScript_DelayFunctorFactory_UnregisterFactory(int index)
+void GameScript_DelayFunctorFactory_UnregisterFactory(int aeType)
 {
     if (!GameScript_bDelayFunctorFactoriesInitialized)
     {
@@ -302,8 +302,8 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int index)
         GameScript_bDelayFunctorFactoriesInitialized = 1;
     }
 
-    if (index < 0x1f)
-        GameScript_pDelayFunctorFactoriesA[index] = 0;
+    if (aeType < 0x1f)
+        GameScript_pDelayFunctorFactoriesA[aeType] = 0;
 }
 
 // @f4 0x1412d49d0  bssystem/BSTSmartPointer.h:175

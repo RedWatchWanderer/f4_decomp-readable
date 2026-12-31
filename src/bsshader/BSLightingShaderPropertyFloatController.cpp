@@ -536,7 +536,7 @@ class BSLightingShaderPropertyFloatController
 {
 public:
     virtual ~BSLightingShaderPropertyFloatController();
-    void GetTargetFloatValue(float& value) const;
+    void GetTargetFloatValue(float& fValue) const;
 
     unsigned char unknown008[0x30];
     BSShaderProperty* target;
@@ -544,11 +544,11 @@ public:
     uint32_t controlledVariable;
 };
 
-void BSLightingShaderPropertyFloatController::GetTargetFloatValue(float& value) const
+void BSLightingShaderPropertyFloatController::GetTargetFloatValue(float& fValue) const
 {
     uint32_t index = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[controlledVariable];
     const float* floats = reinterpret_cast<const float*>(target->material);
-    value = floats[index];
+    fValue = floats[index];
 }
 
 // @f4 0x1428c4ce0  bsshader/BSLightingShaderPropertyFloatController.cpp:24
@@ -826,8 +826,8 @@ struct UnkObject {
     int unk50;
 };
 
-void BSLightingShaderPropertyFloatController_SetType(UnkObject* self, int value) {
-    self->unk50 = value;
+void BSLightingShaderPropertyFloatController_SetType(UnkObject* self, int auiType) {
+    self->unk50 = auiType;
 }
 
 // @f4 0x142b4fb60  bsshader/BSLightingShaderPropertyFloatController.cpp:22

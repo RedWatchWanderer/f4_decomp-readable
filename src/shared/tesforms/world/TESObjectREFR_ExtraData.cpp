@@ -6573,10 +6573,10 @@ int TESObjectREFR_ExtraData_lambda_bd2b512d_operator_call(void*, void* apColObj)
 void bhkNPCollisionObject_SetMotionType(void*, uint32_t);
 uint8_t bhkNPCollisionObject_IsBodyConstrainedChild(void*);
 
-int TESObjectREFR_ExtraData_lambda_bd2b512d_helper_func_cdecl(void* object)
+int TESObjectREFR_ExtraData_lambda_bd2b512d_helper_func_cdecl(void* apColObj)
 {
-    if (bhkNPCollisionObject_IsBodyConstrainedChild(object) == 0) {
-        bhkNPCollisionObject_SetMotionType(object, hknpMotionPropertiesId::PRESET_KEYFRAMED);
+    if (bhkNPCollisionObject_IsBodyConstrainedChild(apColObj) == 0) {
+        bhkNPCollisionObject_SetMotionType(apColObj, hknpMotionPropertiesId::PRESET_KEYFRAMED);
     }
     return 0;
 }
@@ -8425,18 +8425,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

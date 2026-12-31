@@ -1046,9 +1046,9 @@ void BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy(void*, BSPathin
 #pragma pop_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
 
 // @f4 0x14077aee0  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BSPathingLockData(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BSPathingLockData(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x14077aef0  bscore/BSTScatterTable.h:236

@@ -235,14 +235,14 @@ class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** found); // visits the object, setting *found on a hit
 
 // Whether the visit finds anything in the object (false without an object).
-bool BGSDebris::TestHavokLayer(NiAVObject* object)
+bool BGSDebris::TestHavokLayer(NiAVObject* apObj)
 {
     bool* pointer;
     bool found = false;
-    if (!object)
+    if (!apObj)
         return false;
     pointer = &found;
-    BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(object, &pointer);
+    BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(apObj, &pointer);
     return found;
 }
 

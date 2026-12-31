@@ -872,9 +872,9 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 // @f4 0x1416f0bf0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:468
 extern float fDirectionAngleDifferenceToUseBinForSC;
 
-bool DirectionCloseEnough(float* a, float* b)
+bool DirectionCloseEnough(float* arElementInArray, float* arElementToAdd)
 {
-    float fdirectionDiff = *a - *b;
+    float fdirectionDiff = *arElementInArray - *arElementToAdd;
     if (fdirectionDiff > 3.1415927f) {
         fdirectionDiff = fmodf(fdirectionDiff - -3.1415927f, 6.2831855f) - 3.1415927f;
     } else if (fdirectionDiff < -3.1415927f) {

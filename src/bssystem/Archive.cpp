@@ -436,9 +436,9 @@ void ArchiveManager::CloseAll() {
 void* ArchiveManager_GetArchiveForFile(void* object, void* key);
 
 // src: reasoned; true when ArchiveManager_GetArchiveForFile finds something. Name unknown.
-bool ArchiveManager_FindFile(void* object, void* key)
+bool ArchiveManager_FindFile(void* apFileName, void* aeArchiveType)
 {
-    return ArchiveManager_GetArchiveForFile(object, key) != 0;
+    return ArchiveManager_GetArchiveForFile(apFileName, aeArchiveType) != 0;
 }
 
 // @f4 0x141b5b3a0  bssystem/Archive.cpp:929
@@ -2699,10 +2699,10 @@ extern "C" {
     };
 }
 
-void CompressedArchiveFile_RdNoSwap(void* self) {
-    VTable* vtable = *(VTable**)self;
-    uint64_t result = vtable->func_0x28(self);
-    uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
+void CompressedArchiveFile_RdNoSwap(void* apThis) {
+    VTable* vtable = *(VTable**)apThis;
+    uint64_t result = vtable->func_0x28(apThis);
+    uint64_t* field_ptr = (uint64_t*)((uint8_t*)apThis + 8);
     *field_ptr += result;
 }
 

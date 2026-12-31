@@ -3221,8 +3221,8 @@ void CombatMovementRequestFollowActor_dtor(CombatMovementRequestFollowActor* hol
 
 // @f4 0x140884e80  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -4148,12 +4148,12 @@ CombatObjectBase* BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObje
 // @f4 0x140885960  bssystem/bstcreatefactory.h:111
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
-    void BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* object) const;
+    void BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* apCreatedObject) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* apCreatedObject) const
 {
-    delete object;
+    delete apCreatedObject;
 }
 
 // @f4 0x140885980  game/ai/combat/CombatBehaviorContext.h:54
@@ -5720,17 +5720,17 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Validate(voi
 // @f4 0x140886e00  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorAction_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate(void*, void* apNode)
 {
-    CombatBehaviorAction_Validate(value);
+    CombatBehaviorAction_Validate(apNode);
 }
 
 // @f4 0x140886e10  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorBranch_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorWaitForMovementRequest(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorWaitForMovementRequest(void*, void* apNode)
 {
-    CombatBehaviorBranch_Validate(value);
+    CombatBehaviorBranch_Validate(apNode);
 }
 
 // @f4 0x142a71360  bsmain/bspointerhandlemanager.h:615

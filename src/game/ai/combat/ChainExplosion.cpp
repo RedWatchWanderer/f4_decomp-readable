@@ -529,11 +529,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a Projectile; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_Projectile(Reader* reader, Projectile** out)
+bool BGSLoadGameBuffer_LoadFormID_Projectile(Reader* reader, Projectile** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<Projectile*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<Projectile*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile

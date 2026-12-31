@@ -215,8 +215,8 @@ struct UnkObject {
     void* unk58;
 };
 
-void MovementHandlerAgentAnimationDriven_RegisterWithController(UnkObject* self, void* value) {
-    self->unk58 = value;
+void MovementHandlerAgentAnimationDriven_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
+    self->unk58 = arRegisterInterface;
 }
 
 // @f4 0x140280d20  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:108
@@ -760,14 +760,14 @@ struct BSPathingStreamWrite_Write_NiPoint3_Struct
 
 typedef void (*BSPathingStreamWrite_Write_NiPoint3_VFunc)(void*, float);
 
-extern "C" bool BSPathingStreamWrite_Write_NiPoint3(BSPathingStreamWrite_Write_NiPoint3_Struct* self, float* values)
+extern "C" bool BSPathingStreamWrite_Write_NiPoint3(BSPathingStreamWrite_Write_NiPoint3_Struct* self, float* arVal)
 {
     BSPathingStreamWrite_Write_NiPoint3_VFunc fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[0]);
+    fn(self, arVal[0]);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[1]);
+    fn(self, arVal[1]);
     fn = reinterpret_cast<BSPathingStreamWrite_Write_NiPoint3_VFunc>(self->vtable[1]);
-    fn(self, values[2]);
+    fn(self, arVal[2]);
     return true;
 }
 
@@ -863,13 +863,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_MovementAgent(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_MovementAgent(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_MovementAgent(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_MovementAgent(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -1432,9 +1432,9 @@ void BSTScatterTableKernel_ConstructEntry_MovementAgent(ChainTarget* apEntry, vo
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementHandlerAgentAnimationDriven(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementHandlerAgentAnimationDriven(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -1870,11 +1870,11 @@ public:
     virtual void WriteFloat(float value);
 };
 
-bool BSPathingStream_Trait_NiPoint3_Write(FloatWriter* writer, const Vector3& vector)
+bool BSPathingStream_Trait_NiPoint3_Write(FloatWriter* arStream, const Vector3& arVal)
 {
-    writer->WriteFloat(vector.x);
-    writer->WriteFloat(vector.y);
-    writer->WriteFloat(vector.z);
+    arStream->WriteFloat(arVal.x);
+    arStream->WriteFloat(arVal.y);
+    arStream->WriteFloat(arVal.z);
     return true;
 }
 

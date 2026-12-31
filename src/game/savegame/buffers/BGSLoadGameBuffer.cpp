@@ -51,12 +51,12 @@ void BGSLoadGameBuffer_dtor(uint64_t *self)
 extern "C" void LoadGameDataFromFileFunction(void* self, void* src, uint32_t size);
 extern "C" void BGSLoadGameBuffer_Load_uint(void* self, void* dst, uint32_t size);
 
-extern "C" void BGSLoadGameBuffer_Load(void* self, void* dst)
+extern "C" void BGSLoadGameBuffer_Load(void* self, void* apFile)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    LoadGameDataFromFileFunction(dst, p + 0x20, 4);
+    LoadGameDataFromFileFunction(apFile, p + 0x20, 4);
     uint32_t size = *reinterpret_cast<uint32_t*>(p + 0x20);
-    BGSLoadGameBuffer_Load_uint(self, dst, size);
+    BGSLoadGameBuffer_Load_uint(self, apFile, size);
 }
 
 // @f4 0x140d06a60  game/savegame/buffers/BGSLoadGameBuffer.cpp:47

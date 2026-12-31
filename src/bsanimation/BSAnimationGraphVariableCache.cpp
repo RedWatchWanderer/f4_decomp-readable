@@ -329,11 +329,11 @@ struct MatchResult
     void* value;
 };
 
-void* GetVariableSlotFromGraph(void* target, void* object)
+void* GetVariableSlotFromGraph(void* arVariableName, void* arGraph)
 {
-    MatchResult* result = (MatchResult*)BShkbAnimationGraph_GetGraphTypeImpl(object);
+    MatchResult* result = (MatchResult*)BShkbAnimationGraph_GetGraphTypeImpl(arGraph);
     if (result->value == BShkbAnimationGraph_GraphTypeName)
-        return BShkbAnimationGraph_GetVariableSlot(object, target);
+        return BShkbAnimationGraph_GetVariableSlot(arGraph, arVariableName);
     return 0;
 }
 
@@ -786,9 +786,9 @@ uint32_t BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_AddUninitialized(B
 // @f4 0x141722320  bsanimation/BSAnimationGraphVariableCache.cpp:59
 void* BSFixedString_QString(void*, void*);
 
-bool AnimVariableCacheInfoFindFunctor(void* apArg1, void* apArg2)
+bool AnimVariableCacheInfoFindFunctor(void* arCacheInfo, void* apVariableToFind)
 {
-    return (apArg2 == BSFixedString_QString(apArg1, apArg2));
+    return (apVariableToFind == BSFixedString_QString(arCacheInfo, apVariableToFind));
 }
 
 // @f4 0x141722340  bscore/BSTArray.inl:1188

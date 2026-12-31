@@ -603,9 +603,9 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 // @f4 0x141c1b080  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:291
 
 
-NiInterpolator* BSMultiTargetTreadTransfController_GetInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
+NiInterpolator* BSMultiTargetTreadTransfController_GetInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t ausIndex)
 {
-    uint64_t scaled = (uint64_t)index * 5;
+    uint64_t scaled = (uint64_t)ausIndex * 5;
     return (NiInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
 
@@ -717,9 +717,9 @@ void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float a
 // @f4 0x141c1b130  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:334
 
 
-NiBlendInterpolator* BSMultiTargetTreadTransfController_CreateBlendInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
+NiBlendInterpolator* BSMultiTargetTreadTransfController_CreateBlendInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t ausIndex)
 {
-    uint64_t scaled = (uint64_t)index * 5;
+    uint64_t scaled = (uint64_t)ausIndex * 5;
     return (NiBlendInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
 

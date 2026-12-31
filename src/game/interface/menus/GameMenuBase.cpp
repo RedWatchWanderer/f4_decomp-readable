@@ -585,11 +585,11 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 // @f4 0x140b32e40  game/interface/hud/HUDModes.h:34
 void BSFixedString_operator_assign(void*, void*);
 
-void* HUDModeType_operator_assign(void* apArg1, void* apArg2)
+void* HUDModeType_operator_assign(void* apArg1, void* arRHS)
 {
-    if (apArg1 != apArg2)
+    if (apArg1 != arRHS)
     {
-        BSFixedString_operator_assign(apArg1, apArg2);
+        BSFixedString_operator_assign(apArg1, arRHS);
     }
     return apArg1;
 }

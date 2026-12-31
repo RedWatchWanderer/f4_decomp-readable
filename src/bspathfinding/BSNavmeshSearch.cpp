@@ -55,11 +55,11 @@ class BSNavmeshSearch;
 
 // src: RTTI (slot 2 of BSNavmeshSearch's vtable); the function's name is not known. Accepts an entry whose navmesh
 // (+0x8) and 16-bit triangle (+0x10) are the ones the search holds at +0x188 and +0x190.
-bool BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* object, const char* entry)
+bool BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* object, const char* apNode)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
-    if (*reinterpret_cast<void* const*>(entry + 8) == *reinterpret_cast<void* const*>(bytes + 0x188) &&
-        *reinterpret_cast<const uint16_t*>(entry + 0x10) == *reinterpret_cast<const uint16_t*>(bytes + 0x190)) {
+    if (*reinterpret_cast<void* const*>(apNode + 8) == *reinterpret_cast<void* const*>(bytes + 0x188) &&
+        *reinterpret_cast<const uint16_t*>(apNode + 0x10) == *reinterpret_cast<const uint16_t*>(bytes + 0x190)) {
         return true;
     }
     return false;

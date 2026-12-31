@@ -588,9 +588,9 @@ float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
 extern float real_bfb8aa3b;
 
 // base raised to log(x) times the constant at 0x14309e188.
-float ImageSpaceEffectNoise_Bias(void* unused, float base, float x)
+float ImageSpaceEffectNoise_Bias(void* unused, float base, float b)
 {
-    return powf(base, logf(x) * real_bfb8aa3b);
+    return powf(base, logf(b) * real_bfb8aa3b);
 }
 
 // @f4 0x1428d6430
@@ -762,10 +762,10 @@ void ImageSpaceEffectNoise::Shutdown()
 }   // namespace ns_ImageSpaceEffectNoise_Shutdown
 
 // @f4 0x1428d64c0  bsshader/ImageSpaceEffectNoise.cpp:215
-float fade(float afArg0)
+float fade(float t)
 {
 
-	return ((((afArg0 * 6.0f) - 15.0f) * afArg0) + 10.0f) * ((afArg0 * afArg0) * afArg0);
+	return ((((t * 6.0f) - 15.0f) * t) + 10.0f) * ((t * t) * t);
 }
 
 // @f4 0x1428d6500  bsshader/ImageSpaceEffectNoise.cpp:227
@@ -795,9 +795,9 @@ float grad_ImageSpaceEffectNoise(int mode, float a, float b)
 // @f4 0x1428d6570  bsshader/ImageSpaceEffectNoise.cpp:218
 // Gradient function of improved Perlin noise: picks two of x, y, z from the low four bits of the hash
 // and adds them with signs taken from bits 0 and 1. // src: reasoned (Ken Perlin's reference grad())
-float grad_ImageSpaceEffectNoise_2(int aiHash, float afX, float afY, float afZ)
+float grad_ImageSpaceEffectNoise_2(int hash, float afX, float afY, float afZ)
 {
-    int h = aiHash & 15;
+    int h = hash & 15;
     float u = h < 8 ? afX : afY;
     float v = h < 4 ? afY : (h == 12 || h == 14) ? afX : afZ;
     return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);

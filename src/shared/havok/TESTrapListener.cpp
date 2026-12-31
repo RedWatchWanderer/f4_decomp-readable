@@ -3470,11 +3470,11 @@ struct FormatArg {
 extern "C" int Find_hknpBody_lambda_3510f43e_BSTObjectArenaScrapAlloc_hknpBodyId_32(void* formatter, void* arg, uint32_t* outCode);
 extern "C" void hknpAnyHitCollector_addHit(FormatState* state, void* arg);
 
-void ActiveTriggers_hknpBSSpecificBodiesCollector_addHit(FormatState* state, void* arg)
+void ActiveTriggers_hknpBSSpecificBodiesCollector_addHit(FormatState* state, void* hit)
 {
     uint32_t code;
-    if (Find_hknpBody_lambda_3510f43e_BSTObjectArenaScrapAlloc_hknpBodyId_32(state->formatter, (uint8_t*)arg + 0x40, &code) != -1)
-        hknpAnyHitCollector_addHit(state, arg);
+    if (Find_hknpBody_lambda_3510f43e_BSTObjectArenaScrapAlloc_hknpBodyId_32(state->formatter, (uint8_t*)hit + 0x40, &code) != -1)
+        hknpAnyHitCollector_addHit(state, hit);
 }
 
 // @f4 0x1406445f0  bscore/BSTObjectArena.h:555

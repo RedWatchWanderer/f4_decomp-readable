@@ -61,7 +61,7 @@ Vector4 Vector4::NiQuaternion_operator_add(const Vector4& right) const
 
 // @f4 0x141ba8b70  gamebryo/corelibs/nimain/NiQuaternion.cpp:42
 struct Float4 { float x, y, z, w; Float4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} Float4 operator-(const Float4& o) const; };
-Float4 Float4::operator-(const Float4& o) const { return Float4(x - o.x, y - o.y, z - o.z, w - o.w); }
+Float4 Float4::operator-(const Float4& q) const { return Float4(x - q.x, y - q.y, z - q.z, w - q.w); }
 
 // @f4 0x141ba8bc0  gamebryo/corelibs/nimain/NiQuaternion.cpp:48
 namespace ns_NiQuaternion_operator_sub_2 {
@@ -125,13 +125,13 @@ NiQuaternion NiQuaternion_UnitInverse(const NiQuaternion& p) {
 // @f4 0x141ba9200  gamebryo/corelibs/nimain/NiQuaternion.cpp:88
 void NiQuaternion_Slerp(void*, float, void*, void*);
 
-void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
+void NiQuaternion_Squad(void* apArg1, float t, void* p, void* a, void* b, void* q)
 {
     unsigned char q1[16];
     unsigned char q2[16];
-    NiQuaternion_Slerp(q1, apArg2, apArg3, apArg6);
-    NiQuaternion_Slerp(q2, apArg2, apArg4, apArg5);
-    NiQuaternion_Slerp(apArg1, (1.0f - apArg2) * (apArg2 * 2.0f), q1, q2);
+    NiQuaternion_Slerp(q1, t, p, q);
+    NiQuaternion_Slerp(q2, t, a, b);
+    NiQuaternion_Slerp(apArg1, (1.0f - t) * (t * 2.0f), q1, q2);
 }
 
 // @f4 0x141ba9370  gamebryo/corelibs/nimain/NiQuaternion.cpp:239

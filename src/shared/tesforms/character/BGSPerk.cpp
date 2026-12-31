@@ -2225,22 +2225,22 @@ struct CompareItem {
     uint8_t subPriority;
 };
 
-int BGSPerk_PerkEntryRankSortFunction(CompareItem* a, CompareItem* b)
+int BGSPerk_PerkEntryRankSortFunction(CompareItem* apPerkEntry1, CompareItem* apPerkEntry2)
 {
-    if (a->priority < b->priority)
+    if (apPerkEntry1->priority < apPerkEntry2->priority)
         return -1;
-    if (a->priority > b->priority)
+    if (apPerkEntry1->priority > apPerkEntry2->priority)
         return 1;
-    if (a->subPriority > b->subPriority)
+    if (apPerkEntry1->subPriority > apPerkEntry2->subPriority)
         return -1;
-    if (a->subPriority < b->subPriority)
+    if (apPerkEntry1->subPriority < apPerkEntry2->subPriority)
         return 1;
-    int va = a->unk20();
-    int vb = b->unk20();
+    int va = apPerkEntry1->unk20();
+    int vb = apPerkEntry2->unk20();
     if (va < vb)
         return -1;
-    va = a->unk20();
-    vb = b->unk20();
+    va = apPerkEntry1->unk20();
+    vb = apPerkEntry2->unk20();
     return va > vb ? 1 : 0;
 }
 
@@ -2559,13 +2559,13 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 }   // namespace ns_BGSPerk_GetSPECIALForPerk
 
 // @f4 0x140571740  shared/tesforms/character/BGSPerk.cpp:121
-uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
 {
-    if (!(arg2 == 0)) {
+    if (!(apPerkRankData == 0)) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
         if (!(value2 != value1)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
+            *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apPerkRankData;
             return 0;
         }
         return 1;
@@ -2649,10 +2649,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* target)
+int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -4323,11 +4323,11 @@ struct Interface
     virtual void unknown018(int value) = 0;
 };
 
-int BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call(void* context, Interface* target)
+int BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call(void* context, Interface* apThing)
 {
-    if (target != NULL)
+    if (apThing != NULL)
     {
-        target->unknown018(1);
+        apThing->unknown018(1);
     }
     return 1;
 }
@@ -4355,16 +4355,16 @@ public:
 // Visit callback: attaches the value to direct children (one level deeper) of type 2.
 struct AttachVisitor
 {
-    uint32_t ApplyPerkEntryPointsVisitor_operator_call(Node* node);
+    uint32_t ApplyPerkEntryPointsVisitor_operator_call(Node* apPerkEntry);
 
     void* value;                // 0x00
     uint8_t depth;              // 0x08
 };
 
-uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* node)
+uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* apPerkEntry)
 {
-    if (node && node->depth + 1 == depth && node->GetType() == 2)
-        node->Attach(value);
+    if (apPerkEntry && apPerkEntry->depth + 1 == depth && apPerkEntry->GetType() == 2)
+        apPerkEntry->Attach(value);
     return 1;
 }
 
@@ -4372,23 +4372,23 @@ uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* node)
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 
-uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry)
 
 {
 
-  if (argument2 != (int64_t *)0x0) {
+  if (apPerkEntry != (int64_t *)0x0) {
 
-    if (*(uint8_t *)(argument2 + 1) + 1 == (uint32_t)*(uint8_t *)(argument1 + 1)) {
+    if (*(uint8_t *)(apPerkEntry + 1) + 1 == (uint32_t)*(uint8_t *)(argument1 + 1)) {
 
-      (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x60)))((uint64_t)(argument2), (uint64_t)(*argument1));
+      (*reinterpret_cast<const StoredCallback1*>((*apPerkEntry + 0x60)))((uint64_t)(apPerkEntry), (uint64_t)(*argument1));
 
       return 1;
 
     }
 
-    if (*(uint8_t *)(argument2 + 1) + 1 == (uint32_t)*(uint8_t *)((int64_t)argument1 + 9)) {
+    if (*(uint8_t *)(apPerkEntry + 1) + 1 == (uint32_t)*(uint8_t *)((int64_t)argument1 + 9)) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*argument2 + 0x58)))((uint64_t)(argument2), (uint64_t)(*argument1));
+      (*reinterpret_cast<const StoredCallback2*>((*apPerkEntry + 0x58)))((uint64_t)(apPerkEntry), (uint64_t)(*argument1));
 
     }
 

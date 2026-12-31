@@ -249,17 +249,17 @@ struct Holder {
     char unknown000[0x120];
     RefObject* object;
 
-    void NiGeometry_AttachProperty(RefObject* other);
+    void NiGeometry_AttachProperty(RefObject* apProp);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::NiGeometry_AttachProperty(RefObject* other)
+void Holder::NiGeometry_AttachProperty(RefObject* apProp)
 {
     RefObject* old = object;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
+    if (old != apProp) {
+        if (apProp)
+            _InterlockedIncrement(&apProp->refCount);
+        object = apProp;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }

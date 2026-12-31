@@ -725,11 +725,11 @@ bool BGSLoadGameBuffer_LoadFormID(void* stream, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // src: reasoned name (reads a form ID and resolves it to a worldspace)
-bool ReadWorldSpace(void* stream, TESWorldSpace** worldSpace)
+bool ReadWorldSpace(void* stream, TESWorldSpace** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(stream, &iformID);
-    *worldSpace = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESWorldSpace
@@ -874,19 +874,19 @@ struct BGSSaveGameBuffer
     unsigned char* Buffer;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
-    void SaveData(const float& source, uint32_t byteCount, uint32_t writeFlags);
+    void SaveData(const float& apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg);
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredCapacity);
 void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, const void* source, uint32_t byteCount,
                    uint32_t elementSize, uint32_t writeFlags);
 
-void BGSSaveGameBuffer::SaveData(const float& source, uint32_t byteCount, uint32_t writeFlags)
+void BGSSaveGameBuffer::SaveData(const float& apData, uint32_t auiSize, uint32_t aiUnusuedMetaDataArg)
 {
-    if (byteCount == sizeof(float))
+    if (auiSize == sizeof(float))
     {
-        const float value = source;
-        const uint32_t newSize = iBufferPosition + byteCount;
+        const float value = apData;
+        const uint32_t newSize = iBufferPosition + auiSize;
         if (newSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, newSize);
         *reinterpret_cast<float __unaligned*>(Buffer + iBufferPosition) = value;
@@ -894,7 +894,7 @@ void BGSSaveGameBuffer::SaveData(const float& source, uint32_t byteCount, uint32
     }
     else
     {
-        BGSSaveGameBuffer_SaveDataEndian(this, &source, byteCount, sizeof(float), writeFlags);
+        BGSSaveGameBuffer_SaveDataEndian(this, &apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
     }
 }
 

@@ -1658,11 +1658,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hknpClosestPointsQuery>(hknpClosestPointsQuery* elements, int numElements)
+void hkDeallocateStack<hknpClosestPointsQuery>(hknpClosestPointsQuery* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hknpClosestPointsQuery)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hknpClosestPointsQuery
 
@@ -1705,11 +1705,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hknpRayCastQuery>(hknpRayCastQuery* elements, int numElements)
+void hkDeallocateStack<hknpRayCastQuery>(hknpRayCastQuery* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hknpRayCastQuery)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hknpRayCastQuery
 
@@ -1752,11 +1752,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hknpShapeCastQuery>(hknpShapeCastQuery* elements, int numElements)
+void hkDeallocateStack<hknpShapeCastQuery>(hknpShapeCastQuery* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hknpShapeCastQuery)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hknpShapeCastQuery
 
@@ -1799,11 +1799,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hkRotationf>(hkRotationf* elements, int numElements)
+void hkDeallocateStack<hkRotationf>(hkRotationf* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkRotationf)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkRotationf
 
@@ -1846,11 +1846,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hkTransformf>(hkTransformf* elements, int numElements)
+void hkDeallocateStack<hkTransformf>(hkTransformf* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkTransformf)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkTransformf
 

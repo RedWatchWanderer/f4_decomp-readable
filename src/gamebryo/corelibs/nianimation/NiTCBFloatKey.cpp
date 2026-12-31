@@ -345,21 +345,21 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c52a30
-void NiTCBFloatKey::FillDerivedVals(NiAnimationKey* animationKeys, unsigned int keyCount, unsigned char)
+void NiTCBFloatKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys, unsigned char)
 {
-    if (keyCount < 2)
+    if (uiNumKeys < 2)
         return;
 
-    NiTCBFloatKey* keys = static_cast<NiTCBFloatKey*>(animationKeys);
+    NiTCBFloatKey* keys = static_cast<NiTCBFloatKey*>(pkKeys);
     CalculateDVals(keys[0], 2.0f * keys[0].value - keys[1].value, keys[1].value, 1.0f, 1.0f);
 
-    const unsigned int uiNumKeysM1 = keyCount - 1;
+    const unsigned int uiNumKeysM1 = uiNumKeys - 1;
     for (unsigned int index = 1; index < uiNumKeysM1; ++index) {
         CalculateDVals(keys[index], keys[index - 1].value, keys[index + 1].value,
                        keys[index].time - keys[index - 1].time, keys[index + 1].time - keys[index].time);
     }
 
-    const unsigned int uiNumKeysM2 = keyCount - 2;
+    const unsigned int uiNumKeysM2 = uiNumKeys - 2;
     CalculateDVals(keys[uiNumKeysM1], keys[uiNumKeysM2].value, keys[uiNumKeysM1].value * 2.0f - keys[uiNumKeysM2].value, 1.0f, 1.0f);
 }
 

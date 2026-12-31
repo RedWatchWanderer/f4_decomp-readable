@@ -85,9 +85,9 @@ extern uint32_t BSSocketError_NOTCONN;
 extern uint32_t BSSocketError_CONNRESET;
 extern uint32_t BSSocketError_TIMEDOUT;
 
-bool BSCompanionSocket_IsDisconnectionError(uint32_t type, bool flag)
+bool BSCompanionSocket_IsDisconnectionError(uint32_t asocketError, bool abDisconnectOnTimeout)
 {
-    if (BSSocketError_NOTCONN == type || BSSocketError_CONNRESET == type || (BSSocketError_TIMEDOUT == type && flag))
+    if (BSSocketError_NOTCONN == asocketError || BSSocketError_CONNRESET == asocketError || (BSSocketError_TIMEDOUT == asocketError && abDisconnectOnTimeout))
         return true;
     return false;
 }
@@ -184,10 +184,10 @@ public:
 
 // src: RTTI (slot 1 of BSCompanionSocket's vtable); the function's name is not known. Runs the base socket's
 // transfer and, when nothing moved and the result is one of the disconnect codes, marks the companion disconnected.
-CompanionSocketResult BSCompanionSocket::BSCompanionSocket_Receive(void* apBuffer, void* auiBufferSize, uint64_t* transferred)
+CompanionSocketResult BSCompanionSocket::BSCompanionSocket_Receive(void* apBuffer, void* auiBufferSize, uint64_t* aruiBytesReceived)
 {
-    CompanionSocketResult result = BSSocket_Receive(apBuffer, auiBufferSize, transferred);
-    if (*transferred == 0 && (BSSocketError_NONE == result.code || BSSocketError_NOTCONN == result.code || BSSocketError_CONNRESET == result.code)) {
+    CompanionSocketResult result = BSSocket_Receive(apBuffer, auiBufferSize, aruiBytesReceived);
+    if (*aruiBytesReceived == 0 && (BSSocketError_NONE == result.code || BSSocketError_NOTCONN == result.code || BSSocketError_CONNRESET == result.code)) {
         bisConnected = false;
         CompanionConnectionEvent event = CompanionConnectionEvent();
         BSTEventSource_OnCompanionDisconnected_Event_Notify(connection, event);

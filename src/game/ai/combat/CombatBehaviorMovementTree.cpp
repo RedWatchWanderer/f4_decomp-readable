@@ -3204,9 +3204,9 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorTrackTarget(CombatB
 // @f4 0x141188340  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorWaitForCondition_Validate(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_Validate(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_Validate(void*, void* apNode)
 {
-    CombatBehaviorWaitForCondition_Validate(value);
+    CombatBehaviorWaitForCondition_Validate(apNode);
 }
 
 // @f4 0x142abebc0  bsmain/bspointerhandlemanager.h:615

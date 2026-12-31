@@ -245,14 +245,14 @@ void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short value, unsigned short clear, unsigned char shift);
+    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short m_field;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, unsigned char shift)
+BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~clear) | (value << shift));
+    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
     return this;
 }
 
@@ -260,13 +260,13 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
 struct NiTimeController {
     char unk00[0x10];
     unsigned short m_uFlags;  // 10
-    NiTimeController* SetField(unsigned short value, unsigned short mask, unsigned char shift);
+    NiTimeController* SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos);
 };
 
 // src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object. Name unknown.
-NiTimeController* NiTimeController::SetField(unsigned short value, unsigned short mask, unsigned char shift)
+NiTimeController* NiTimeController::SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
-    m_uFlags = (value << shift) | (m_uFlags & ~mask);
+    m_uFlags = (uVal << uPos) | (m_uFlags & ~uMask);
     return this;
 }
 

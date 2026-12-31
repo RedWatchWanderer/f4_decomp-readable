@@ -714,9 +714,9 @@ struct Owner6 {
 };
 
 // BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call: notify the optional object, then report success.
-int BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call(void* self, Owner6* obj)
+int BGSStoryManagerQuestFinder_lambda_e37ddb7f_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -733,10 +733,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSStoryManagerQuestFinder_lambda_e37ddb7f_helper_func_cdecl(Closable221* self)
+int BGSStoryManagerQuestFinder_lambda_e37ddb7f_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -882,10 +882,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSStoryManagerQuestNode_BGSStoryManagerQuestFinder: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSStoryManagerQuestNode_BGSStoryManagerQuestFinder(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSStoryManagerQuestNode_BGSStoryManagerQuestFinder(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -916,10 +916,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESQuest_BGSStoryManagerQuestFinder: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESQuest_BGSStoryManagerQuestFinder(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESQuest_BGSStoryManagerQuestFinder(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 

@@ -85,21 +85,21 @@ uint32_t IMenu_ProcessMessage(EventHandler* a_handler, InputEvent* a_event);
 
 struct EventHandler
 {
-	uint32_t CreditsMenu_ProcessMessage(InputEvent* a_event);
+	uint32_t CreditsMenu_ProcessMessage(InputEvent* arMessage);
 };
 
 // Passes every event on to IMenu_ProcessMessage; for an event of type 5 whose state code is 3 the result is 2, for other
 // events of type 5 it is 0, and other events return what IMenu_ProcessMessage returns.
-uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* a_event)
+uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* arMessage)
 {
 	uint32_t eresult = 0;
-	if (a_event->m_type != 5) {
-		return IMenu_ProcessMessage(this, a_event);
+	if (arMessage->m_type != 5) {
+		return IMenu_ProcessMessage(this, arMessage);
 	}
-	if (a_event->GetData()->m_state->m_code == 3) {
+	if (arMessage->GetData()->m_state->m_code == 3) {
 		eresult = 2;
 	}
-	IMenu_ProcessMessage(this, a_event);
+	IMenu_ProcessMessage(this, arMessage);
 	return eresult;
 }
 

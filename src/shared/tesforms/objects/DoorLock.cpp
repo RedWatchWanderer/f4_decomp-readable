@@ -494,12 +494,12 @@ public:
 
 // Copies the header fields, reallocates the entry block when the counts differ, then copies the entries.
 // src: PC_PDB_2019 0x14030b020
-ActorLockData& ActorLockData::operator=(const ActorLockData& other)
+ActorLockData& ActorLockData::operator=(const ActorLockData& aData)
 {
-    pActorBase = other.pActorBase;
-    pKey1 = other.pKey1;
-    pKey2 = other.pKey2;
-    if (entryCount != other.entryCount) {
+    pActorBase = aData.pActorBase;
+    pKey1 = aData.pKey1;
+    pKey2 = aData.pKey2;
+    if (entryCount != aData.entryCount) {
         delete[] entries;
         if (entryCount) {
             entries = new ActorLockEntry[entryCount];
@@ -508,11 +508,11 @@ ActorLockData& ActorLockData::operator=(const ActorLockData& other)
         }
     }
     if (entryCount) {
-        memcpy_s(entries, entryCount * 4, other.entries, entryCount * 4);
+        memcpy_s(entries, entryCount * 4, aData.entries, entryCount * 4);
     }
-    bHasLockPick = other.bHasLockPick;
-    bIsAlarmed = other.bIsAlarmed;
-    bIsGuard = other.bIsGuard;
+    bHasLockPick = aData.bHasLockPick;
+    bIsAlarmed = aData.bIsAlarmed;
+    bIsGuard = aData.bIsGuard;
     return *this;
 }
 }   // namespace ns_ActorLockData_operator_assign

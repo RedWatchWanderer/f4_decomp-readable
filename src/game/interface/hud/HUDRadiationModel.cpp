@@ -2087,7 +2087,7 @@ struct SortableArray
 {
 	uint32_t ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(void* a_compare, uint32_t a_low, uint32_t a_high);
 	void ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(void* a_compare, uint32_t a_low, uint32_t a_high);
-	void QuickSort_BSTSmallArrayHeapAllocator_104(void* a_compare);
+	void QuickSort_BSTSmallArrayHeapAllocator_104(void* arFunctor);
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -2106,16 +2106,16 @@ struct SortableArray
 	uint32_t size;   // 70
 };
 
-void SortableArray::QuickSort_BSTSmallArrayHeapAllocator_104(void* a_compare)
+void SortableArray::QuickSort_BSTSmallArrayHeapAllocator_104(void* arFunctor)
 {
 	if (size > 1) {
 		uint32_t high = size - 1;
 		if (high) {
-			uint32_t pivot = ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(a_compare, 0, high);
+			uint32_t pivot = ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(arFunctor, 0, high);
 			if (pivot)
-				ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(a_compare, 0, pivot - 1);
+				ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arFunctor, 0, pivot - 1);
 			if (pivot < size - 1)
-				ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(a_compare, pivot + 1, high);
+				ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arFunctor, pivot + 1, high);
 		}
 	}
 }
@@ -3892,9 +3892,9 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate(Obj* self,
 // @f4 0x140aae8e0  bscore/BSTSmallArray.inl:36
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
-void BSTSmallArrayHeapAllocator_104_Allocate(void* apArg1, void* apArg2, void* apArg3)
+void BSTSmallArrayHeapAllocator_104_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x68);
+    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x68);
 }
 
 // @f4 0x140aae8f0  bscore/BSTSmallArray.inl:36

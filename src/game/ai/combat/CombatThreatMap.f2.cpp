@@ -32,21 +32,21 @@ struct Cls {
     float unk60;
 };
 
-extern "C" void CombatThreat_GetThreatHeading(Cls* self, float* out)
+extern "C" void CombatThreat_GetThreatHeading(Cls* self, float* arThreatHeading)
 {
-    out[0] = NiPoint3_ZERO;
-    out[1] = NiPoint3_ZERO_y;
-    out[2] = NiPoint3_ZERO_z;
+    arThreatHeading[0] = NiPoint3_ZERO;
+    arThreatHeading[1] = NiPoint3_ZERO_y;
+    arThreatHeading[2] = NiPoint3_ZERO_z;
     if (0.0f < self->unk38) {
         float angle = self->unk2c;
-        out[0] = sinf_2(angle);
-        out[1] = cosf_2(angle);
+        arThreatHeading[0] = sinf_2(angle);
+        arThreatHeading[1] = cosf_2(angle);
         return;
     }
-    out[0] = self->unk5c;
-    out[1] = self->unk60;
-    out[2] = 0.0f;
-    NiPoint3_Unitize(out);
+    arThreatHeading[0] = self->unk5c;
+    arThreatHeading[1] = self->unk60;
+    arThreatHeading[2] = 0.0f;
+    NiPoint3_Unitize(arThreatHeading);
 }
 
 // @f4 0x1410a6a90  game/ai/combat/CombatThreatMap.cpp:202

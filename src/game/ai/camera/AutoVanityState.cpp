@@ -383,13 +383,13 @@ struct Object {
     VTable* vtable;
 };
 
-extern "C" void AutoVanityState_GetTranslation(Object* self, void* arg)
+extern "C" void AutoVanityState_GetTranslation(Object* self, void* arTranslation)
 {
     uint8_t rotation[0x10];
     uint8_t rotMatrix[0x30];
     self->vtable->func60(self, rotation);
     NiQuaternion_ToRotation(rotation, rotMatrix);
-    AutoVanityState_GetTranslation_NiMatrix3(self, arg, rotMatrix);
+    AutoVanityState_GetTranslation_NiMatrix3(self, arTranslation, rotMatrix);
 }
 
 // @f4 0x141241ec0  game/ai/camera/AutoVanityState.cpp:135

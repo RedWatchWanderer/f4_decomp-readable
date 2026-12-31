@@ -144,7 +144,7 @@ public:
 class FindTriangleForLocationWaterFilter : public FindTriangleForLocationTraversableFilter
 {
 public:
-    FindTriangleForLocationWaterFilter(float height, uint8_t flags, float a, float b);
+    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
 
     virtual void Unk00();
 
@@ -152,11 +152,11 @@ public:
     uint8_t water;          // 0x1c
 };
 
-FindTriangleForLocationWaterFilter::FindTriangleForLocationWaterFilter(float height, uint8_t flags, float a, float b)
-    : FindTriangleForLocationTraversableFilter(a, flags, b)
+FindTriangleForLocationWaterFilter::FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow)
+    : FindTriangleForLocationTraversableFilter(afMaxDistAbove, aucTraversalFlags, afMaxDistBelow)
 {
-    this->height = height;
-    water = (flags >> 3) & 1;
+    this->height = afWaterHeight;
+    water = (aucTraversalFlags >> 3) & 1;
 }
 
 // @f4 0x14248c7a0  bspathfinding/BSPathfind.cpp:85
@@ -368,9 +368,9 @@ extern "C" uint8_t BSPathing_Pathfind()
 // @f4 0x14248ccd0  bspathfinding/BSPathfind.cpp:281
 void FindClosestEdgesInternal_BSPathfind(void* a, uint8_t b, uint32_t c, void* d, float e, void* f);
 
-void BSPathing_FindClosestEdges_BSTSmartPointer_BSNavmesh(void* unused, void* a, uint8_t b, uint32_t c, void* d, float e, void* f)
+void BSPathing_FindClosestEdges_BSTSmartPointer_BSNavmesh(void* unused, void* aLocation, uint8_t aucActorTraversalFlags, uint32_t aiMaxCount, void* arMeshesArray, float afDistance, void* aRetEdges)
 {
-    FindClosestEdgesInternal_BSPathfind(a, b, c, d, e, f);
+    FindClosestEdgesInternal_BSPathfind(aLocation, aucActorTraversalFlags, aiMaxCount, arMeshesArray, afDistance, aRetEdges);
 }
 
 // @f4 0x14248cd20  bspathfinding/BSPathfind.cpp:294
@@ -484,9 +484,9 @@ bool BSPathing::FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSm
 // @f4 0x14248ddb0  bspathfinding/BSPathfind.cpp:896
 void BSPathing_ComputeApproximatePathingDistance(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 aStartLocation, unsigned __int64 aGoalLocation, unsigned __int64 apAvoidNodeArray)
 {
-	BSPathing_ComputeApproximatePathingDistance(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0);
+	BSPathing_ComputeApproximatePathingDistance(auiArg0, aStartLocation, aGoalLocation, apAvoidNodeArray, 0, 0);
 }
 
 // @f4 0x14248ddd0  bspathfinding/BSPathfind.cpp:956
@@ -3400,17 +3400,17 @@ void* BSTAlignedScrapArrayAllocator_Allocator_ctor(void* apThis)
 
 // @f4 0x142499180  bspathfinding/AngleSinCos.h:71
 struct Vector2 {
-    Vector2* AngleSinCos_ctor(float angle);
+    Vector2* AngleSinCos_ctor(float afAngle);
 
     float x;
     float y;
 };
 
 // Sets the vector to the unit vector at the given angle (in radians) and returns it.
-Vector2* Vector2::AngleSinCos_ctor(float angle)
+Vector2* Vector2::AngleSinCos_ctor(float afAngle)
 {
-    x = cosf(angle);
-    y = sinf(angle);
+    x = cosf(afAngle);
+    y = sinf(afAngle);
     return this;
 }
 
@@ -4278,7 +4278,7 @@ bool BSNavmesh_GetEdgeVertices_NiPoint3(void* source, uint16_t index, uint32_t f
 bool BSNavmeshMath_DoCircleAndSegmentIntersect(void* shape, float radius, Vector16* first, Vector16* second);
 
 struct ClearanceVisitor {
-    uint32_t CheckSphereVisitor_operator_call(void* source, uint16_t index, uint32_t flags);
+    uint32_t CheckSphereVisitor_operator_call(void* apMesh, uint16_t ausTriangle, uint32_t aiEdge);
 
     uint64_t unk00;
     uint8_t shape[0xc];
@@ -4287,10 +4287,10 @@ struct ClearanceVisitor {
 };
 
 // Records whether the segment is clear of the shape.
-uint32_t ClearanceVisitor::CheckSphereVisitor_operator_call(void* source, uint16_t index, uint32_t flags) {
+uint32_t ClearanceVisitor::CheckSphereVisitor_operator_call(void* apMesh, uint16_t ausTriangle, uint32_t aiEdge) {
     Vector16 edgeVert1;
     Vector16 first;
-    blocked = BSNavmesh_GetEdgeVertices_NiPoint3(source, index, flags, &first, &edgeVert1) && !BSNavmeshMath_DoCircleAndSegmentIntersect(shape, radius, &first, &edgeVert1);
+    blocked = BSNavmesh_GetEdgeVertices_NiPoint3(apMesh, ausTriangle, aiEdge, &first, &edgeVert1) && !BSNavmeshMath_DoCircleAndSegmentIntersect(shape, radius, &first, &edgeVert1);
     return blocked != false;
 }
 
@@ -5200,15 +5200,15 @@ void BSTAlignedScrapArrayAllocatorBase_Allocate(void* target, uint8_t type, uint
 // Reasoned: forwards to the target at 0x08 as type 16.
 struct BSTAlignedScrapArrayAllocator_AllocatorFunctor_Allocate_Owner
 {
-    void BSTAlignedScrapArrayAllocator_AllocatorFunctor_Allocate(uint32_t a, uint32_t b);
+    void BSTAlignedScrapArrayAllocator_AllocatorFunctor_Allocate(uint32_t auiSize, uint32_t auiElemSize);
 
     uint64_t unk00;
     void*    target; // 0x08
 };
 
-void BSTAlignedScrapArrayAllocator_AllocatorFunctor_Allocate_Owner::BSTAlignedScrapArrayAllocator_AllocatorFunctor_Allocate(uint32_t a, uint32_t b)
+void BSTAlignedScrapArrayAllocator_AllocatorFunctor_Allocate_Owner::BSTAlignedScrapArrayAllocator_AllocatorFunctor_Allocate(uint32_t auiSize, uint32_t auiElemSize)
 {
-    BSTAlignedScrapArrayAllocatorBase_Allocate(target, 0x10, a, b);
+    BSTAlignedScrapArrayAllocatorBase_Allocate(target, 0x10, auiSize, auiElemSize);
 }
 
 // @f4 0x14249aed0  bspathfinding/BSPathfind.cpp:3041
@@ -5624,8 +5624,8 @@ struct Point2 {
 void BSNavmeshMath_Find2DIntersection_NiPoint2_2(Point2 a, Point2 b, Point2 c, Point2 d);
 
 // Forwards four points to BSNavmeshMath_Find2DIntersection_NiPoint2_2 by value.
-void BSNavmeshMath_Find2DIntersection_BSPathfind(const Point2& a, const Point2& b, const Point2& c, const Point2& d) {
-    BSNavmeshMath_Find2DIntersection_NiPoint2_2(a, b, c, d);
+void BSNavmeshMath_Find2DIntersection_BSPathfind(const Point2& aSegment1Start, const Point2& aSegment1End, const Point2& aSegment2Start, const Point2& aSegment2End) {
+    BSNavmeshMath_Find2DIntersection_NiPoint2_2(aSegment1Start, aSegment1End, aSegment2Start, aSegment2End);
 }
 
 // @f4 0x14249b4c0  bspathfinding/BSPathfind.cpp:2067
@@ -6045,8 +6045,8 @@ bool BSTArray_InsertUninitialized_BSFastNavmeshEdgeLocation(ScrapArray* array, u
 
 // @f4 0x14249bbf0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x18);
+void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x18);
 }
 
 // @f4 0x14249bc20  bscore/BSTArray.inl:1478

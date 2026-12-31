@@ -1402,10 +1402,10 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
 void BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(void*);
 void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(void*);
 
-void BSShaderAccumulator_FinishAccumulating_Standard(void* apArg1)
+void BSShaderAccumulator_FinishAccumulating_Standard(void* apAccumulator)
 {
-    BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(apArg1);
-    BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(apArg1);
+    BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(apAccumulator);
+    BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(apAccumulator);
 }
 
 // @f4 0x14282dc50  bsshader/BSShaderAccumulator.cpp:1127
@@ -3601,14 +3601,14 @@ BSTriShape* ImageSpaceManager::QPartialScreenTriShape() {
 struct BSBatchRenderer {
     char pad00[0x358];
     void* entries[1];  // 358
-    void RenderGeometryGroup(int32_t index, bool flag);
+    void RenderGeometryGroup(int32_t aeGroup, bool abAlphaPass);
 };
 void BSBatchRenderer_GeometryGroup_Render(void* entry, bool flag);
 
 // Calls BSBatchRenderer_GeometryGroup_Render on entry index of the array at +0x358.
-void BSBatchRenderer::RenderGeometryGroup(int32_t index, bool flag)
+void BSBatchRenderer::RenderGeometryGroup(int32_t aeGroup, bool abAlphaPass)
 {
-    BSBatchRenderer_GeometryGroup_Render(entries[index], flag);
+    BSBatchRenderer_GeometryGroup_Render(entries[aeGroup], abAlphaPass);
 }
 
 // @f4 0x14282fad0  bsshader/ImageSpaceEffectRefraction.h:50

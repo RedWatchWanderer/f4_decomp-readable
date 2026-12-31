@@ -3842,22 +3842,22 @@ struct Self {
 };
 
 // src: reasoned — compare the dwords behind the two pointer arguments
-bool ArrayEqualFunctor_unsigned_int_unsigned_int_operator_call(void* self, Self* a, Self* b)
+bool ArrayEqualFunctor_unsigned_int_unsigned_int_operator_call(void* self, Self* arOne, Self* arTwo)
 {
-    return a->value == b->value;
+    return arOne->value == arTwo->value;
 }
 
 // @f4 0x1400354e0  bscore/bstarrayalg.h:184
-bool ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSAnimationSubGraphDataSingleton(void* apThis, void** appLeft, void** appRight)
+bool ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSAnimationSubGraphDataSingleton(void* apThis, void** arOne, void** arTwo)
 {
-	return *appLeft == *appRight;
+	return *arOne == *arTwo;
 }
 
 // @f4 0x1400354f0  bscore/BSTScatterTable.h:137
 // BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSTScatterTableHeapAllocator: stores a 32-bit value through the pointer held by the first argument and reports success.  src: reasoned name (placeholder kept)
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSTScatterTableHeapAllocator(uint32_t** destination, void* unused, const uint32_t* value)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSTScatterTableHeapAllocator(uint32_t** destination, void* unused, const uint32_t* arValue)
 {
-    **destination = *value;
+    **destination = *arValue;
     return true;
 }
 
@@ -4470,8 +4470,8 @@ extern void RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(void *registry,
                           const VisitorReference *visitor);
 // src: reasoned — visits the objects associated with a group identifier.
 void VisitObjectGroup(void *registry, uint32_t aAddedRaceFilterID,
-                      ObjectGroupVisitor *visitor) {
-  VisitorReference reference = {visitor};
+                      ObjectGroupVisitor *arFunctor) {
+  VisitorReference reference = {arFunctor};
   RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(registry, aAddedRaceFilterID, &reference);
 }
 }   // namespace ns_RaceSubGraphData_ForEachData_uint
@@ -4598,12 +4598,12 @@ struct RaceSubGraphData {
     uint8_t unk0b;
     uint8_t unk0c;
     uint8_t unk0d;
-    RaceSubGraphData* GetSubGraphDataArray(uint32_t index, uint8_t flag);
+    RaceSubGraphData* GetSubGraphDataArray(uint32_t aeRole, uint8_t abFirst);
 };
 
-RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t index, uint8_t flag)
+RaceSubGraphData* RaceSubGraphData::GetSubGraphDataArray(uint32_t aeRole, uint8_t abFirst)
 {
-    uint32_t combined = (index << 1) | flag;
+    uint32_t combined = (aeRole << 1) | abFirst;
     return (RaceSubGraphData*)((uint8_t*)this + ((uint64_t)combined * 48));
 }
 
@@ -4651,9 +4651,9 @@ uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSu
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140036250  bscore/BSTArray.inl:1478
-void BSTArray_BGSKeyword_BSScrapArrayAllocator_MoveItems(char* self, uint32_t a, uint32_t b, uint32_t c)
+void BSTArray_BGSKeyword_BSScrapArrayAllocator_MoveItems(char* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    ((BSTArrayBase*)(self + 0x18))->MoveItems(*(void**)(self + 8), a, b, c, 8);
+    ((BSTArrayBase*)(self + 0x18))->MoveItems(*(void**)(self + 8), aiDestIndex, aiSrcIndex, aiCount, 8);
 }
 
 // @f4 0x140036280  bscore/BSTArray.inl:1478
@@ -4680,9 +4680,9 @@ void __stdcall BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSinglet
 
 // @f4 0x1400362c0  bscore/BSTObjectArena.h:66
 // Addresses the table area sitting behind the block header.
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEnd(char* block)
+void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEnd(char* apPage)
 {
-    return block + 0x100;
+    return apPage + 0x100;
 }
 
 // @f4 0x1400362d0  bscore/BSTObjectArena.h:68
@@ -5070,10 +5070,10 @@ void BSTHashMapBase_RemoveAt_uint_BSTDefaultScatterTable(char* self, uint32_t* a
 // @f4 0x140036770  bscore/BSTScatterTable.h:681
 void BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(void* object, void* source, void* count, void* context, void*& value);
 
-void BSTScatterTableKernel_RemoveAt_BSTScatterTableHeapAllocator_8(void* object, void* source, void* count, void* context, void* value)
+void BSTScatterTableKernel_RemoveAt_BSTScatterTableHeapAllocator_8(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* functor = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(object, source, count, context, functor);
+    void* functor = aValue;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(object, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x1400367a0  bscore/BSTScatterTable.h:1150

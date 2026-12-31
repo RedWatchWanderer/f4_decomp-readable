@@ -2475,9 +2475,9 @@ struct VisitNode
 };
 
 // Records the index the walk reached.
-void SpellItem_Data_SetDelivery(VisitNode* node, int index)
+void SpellItem_Data_SetDelivery(VisitNode* node, int aeDelivery)
 {
-    node->index = index;
+    node->index = aeDelivery;
 }
 
 // @f4 0x1429a5c50  bscore/bscoremath.h:47

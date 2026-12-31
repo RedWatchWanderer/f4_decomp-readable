@@ -1282,9 +1282,9 @@ bool CombatState::CombatState_CheckTargetRecentlySeen() const
 // @f4 0x14108e050  game/ai/combat/CombatState.cpp:359
 bool CombatState_IsLocationUnreachable(void* a, void* b, float value);
 
-bool CombatState_CheckMovement(void* a, void* b)
+bool CombatState_CheckMovement(void* a, void* arWorldLocation)
 {
-    return !CombatState_IsLocationUnreachable(a, b, -1.0f);
+    return !CombatState_IsLocationUnreachable(a, arWorldLocation, -1.0f);
 }
 
 // @f4 0x14108e080  game/ai/combat/CombatState.cpp:367
@@ -1919,7 +1919,7 @@ extern "C" float AITimer_fTimer;
 extern "C" float real_ff7fffff;
 
 // Subtracts the looked-up value from the base.  src: reasoned name
-float CombatState::GetUnreachableTargetTime(Actor* unused2) const
+float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
 {
     Result* punreachableTarget = CombatState_GetUnreachableTarget();
     if (punreachableTarget != NULL)
@@ -2259,9 +2259,9 @@ struct Interface
     virtual uint32_t unknown010();
 };
 
-bool CombatState_lambda_2306ea0c_operator_call(void* context, Interface* object, uint32_t expected)
+bool CombatState_lambda_2306ea0c_operator_call(void* context, Interface* apThreat, uint32_t auiThreatType)
 {
-    return object->unknown010() == expected;
+    return apThreat->unknown010() == auiThreatType;
 }
 
 // @f4 0x14108f720  game/ai/combat/CombatState.cpp:851
@@ -3249,8 +3249,8 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 
 // @f4 0x141090e40  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -3280,18 +3280,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -3151,11 +3151,11 @@ struct ValuePair300 {
 void BuildABot_lambda_a986462d_operator_call(void* owner, ValuePair300* pair);  // the call
 
 // src: reasoned name. Passes a copy of the pair to 0x1409eb240 with no owner.
-void BuildABot_lambda_a986462d_helper_func_cdecl(const ValuePair300* pair)
+void BuildABot_lambda_a986462d_helper_func_cdecl(const ValuePair300* exclusionAndRemovalForms)
 {
     ValuePair300 copy;
-    copy.first = pair->first;
-    copy.second = pair->second;
+    copy.first = exclusionAndRemovalForms->first;
+    copy.second = exclusionAndRemovalForms->second;
     BuildABot_lambda_a986462d_operator_call(0, &copy);
 }
 }   // namespace ns_BuildABot_lambda_a986462d_helper_func_cdecl
@@ -4554,9 +4554,9 @@ struct AnswerFunctor {
 
 // src: reasoned name (one instance of a visitor template). Stores the object's answer for the argument; asks for the
 // next one while the answer is false.
-uint32_t BuildABot_lambda_5b65a8b5_operator_call(AnswerFunctor* functor, void* argument)
+uint32_t BuildABot_lambda_5b65a8b5_operator_call(AnswerFunctor* functor, void* apKeyword)
 {
-    *functor->answer = functor->holder->object->Answer(argument, 0);
+    *functor->answer = functor->holder->object->Answer(apKeyword, 0);
     return *functor->answer == false;
 }
 
@@ -5490,10 +5490,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_NiPointer_BSGeometry_BuildABot: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_NiPointer_BSGeometry_BuildABot(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_NiPointer_BSGeometry_BuildABot(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -7345,11 +7345,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_afbc0fb9(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_afbc0fb9(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(object, &holderPtr);
 }
@@ -7365,11 +7365,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_f3875e8c(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_f3875e8c(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(object, &holderPtr);
 }
@@ -8640,9 +8640,9 @@ class PassedValue;
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(ValueOwner* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1(ValueOwner* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1(ValueOwner* owner, PassedValue* arFunctor)
 {
-    PassedValue* copy = value;
+    PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(owner, &copy);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1
@@ -8668,9 +8668,9 @@ class PassedValue;
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(ValueOwner* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5(ValueOwner* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5(ValueOwner* owner, PassedValue* arFunctor)
 {
-    PassedValue* copy = value;
+    PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(owner, &copy);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5
@@ -11542,13 +11542,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_uchar_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_uchar_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x1409f3ec0  bscore/BSTScatterTable.h:1665
@@ -13513,9 +13513,9 @@ struct RecordArray : ScratchArrayStorage
 int BSTArrayBase_MoveItems(ArrayState* state, RecordBuffer* buffer, uint32_t destinationIndex,
                     uint32_t sourceIndex, uint32_t count, uint32_t elementSize);
 
-int BSTArray_MoveItems_BGSMod(RecordArray* array, uint32_t destinationIndex, uint32_t sourceIndex, uint32_t count)
+int BSTArray_MoveItems_BGSMod(RecordArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    return BSTArrayBase_MoveItems(&array->state, array->buffer, destinationIndex, sourceIndex, count, 16);
+    return BSTArrayBase_MoveItems(&array->state, array->buffer, aiDestIndex, aiSrcIndex, aiCount, 16);
 }
 
 // @f4 0x1409f5800  bscore/BSTScatterTable.h:148

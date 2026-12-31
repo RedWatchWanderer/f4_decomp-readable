@@ -1150,9 +1150,9 @@ struct Self {
 };
 
 // src: reasoned — field ANDed with the value behind the second pointer
-unsigned int BSNavmeshCoverEdge_QData(Self* self, const unsigned int* other)
+unsigned int BSNavmeshCoverEdge_QData(Self* self, const unsigned int* arBitMask)
 {
-    return self->value & *other;
+    return self->value & *arBitMask;
 }
 
 // @f4 0x14074b470  bspathfinding/BSNavmeshCoverEdge.h:73
@@ -1195,14 +1195,14 @@ struct IndexList {
     void* owner;
     uint16_t* indices;
 
-    void BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t first, uint32_t second);
+    void BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t aiIndex1, uint32_t aiIndex2);
 };
 
 // Swaps two entries of the index block.
-void IndexList::BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t first, uint32_t second)
+void IndexList::BSTArray_unsigned_short_BSScrapArrayAllocator_Swap(uint32_t aiIndex1, uint32_t aiIndex2)
 {
-    uint16_t& a = indices[first];
-    uint16_t& b = indices[second];
+    uint16_t& a = indices[aiIndex1];
+    uint16_t& b = indices[aiIndex2];
     uint16_t saved = a;
     a = b;
     b = saved;
@@ -1222,12 +1222,12 @@ struct Object
 	unsigned short u0;
 };
 
-void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apThis, Arg1* apArg1)
+void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apItem1, Arg1* apItem2)
 {
-	unsigned short ctemp = apThis->u0;
-	unsigned short v1 = apArg1->u0;
-	apThis->u0 = (unsigned short)v1;
-	apArg1->u0 = (unsigned short)ctemp;
+	unsigned short ctemp = apItem1->u0;
+	unsigned short v1 = apItem2->u0;
+	apItem1->u0 = (unsigned short)v1;
+	apItem2->u0 = (unsigned short)ctemp;
 }
 
 // @f4 0x142a648f0  bsmain/bspointerhandlemanager.h:615

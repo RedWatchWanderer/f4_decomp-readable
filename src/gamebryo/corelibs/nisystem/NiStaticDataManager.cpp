@@ -53,10 +53,10 @@ extern "C" void NiStaticDataManager_Shutdown()
 extern void* NiStaticDataManager_ms_pfnRootInitFunction;
 extern void* NiStaticDataManager_ms_pfnRootShutdownFunction;
 
-void NiStaticDataManager_SetRootLibrary(void* value, void* value2)
+void NiStaticDataManager_SetRootLibrary(void* pfnInit, void* pfnShutdown)
 {
-    NiStaticDataManager_ms_pfnRootInitFunction = value;
-    NiStaticDataManager_ms_pfnRootShutdownFunction = value2;
+    NiStaticDataManager_ms_pfnRootInitFunction = pfnInit;
+    NiStaticDataManager_ms_pfnRootShutdownFunction = pfnShutdown;
 }
 
 // @f4 0x141b3fbf0  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:103

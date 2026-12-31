@@ -964,10 +964,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, Closable21e* target)
+int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1105,10 +1105,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSSceneActionTimer: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSSceneActionTimer(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSSceneActionTimer(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2557,12 +2557,12 @@ struct Owner58
 	Handler58* current;
 };
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneActionResultsCallBack(Owner58* a_this, Handler58* a_new)
+void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneActionResultsCallBack(Owner58* a_this, Handler58* apFactory)
 {
 	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
+		apFactory->TakeOver(a_this->current);
 	}
-	a_this->current = a_new;
+	a_this->current = apFactory;
 }
 
 // @f4 0x1429d52e0  bsresource/bsresourcestreamer.h:162

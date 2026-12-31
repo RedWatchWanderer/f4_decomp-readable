@@ -1374,13 +1374,13 @@ extern "C" {
     extern void TESObjectREFR_SetLinkedRef(void* rcx, uint32_t rdx, void* r8);
 }
 
-extern "C" void Workshop_UnstackItem(void* rcx, uint32_t rdx, void* r8)
+extern "C" void Workshop_UnstackItem(void* arChild, uint32_t rdx, void* r8)
 {
     void* pkeyword = WorkshopStackedItemParentObject_pForm;
 
     if (pkeyword != nullptr)
     {
-        TESObjectREFR_SetLinkedRef(rcx, 0, pkeyword);
+        TESObjectREFR_SetLinkedRef(arChild, 0, pkeyword);
     }
 }
 
@@ -4315,9 +4315,9 @@ int PowerUtils_CheckLogicGate(int aMode, unsigned int aValue, unsigned int aTest
 
 // @f4 0x1401fc2c0  shared/misc/Workshop.cpp:4084
 // True unless the id is set and equals the other.
-bool PowerUtils_CheckConnectionType(int id, int other)
+bool PowerUtils_CheckConnectionType(int aProposedLinkType, int aPreviousLinkType)
 {
-    if (id && id == other)
+    if (aProposedLinkType && aProposedLinkType == aPreviousLinkType)
         return false;
     return true;
 }
@@ -8700,7 +8700,7 @@ struct NumericSettingRequest
 
 void BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(SettingReader* reader, NumericSettingRequest* request);
 
-void Workshop_Budget_Count(SettingReader* ap3D, uint32_t* result, const SettingKey* arTriangleCount)
+void Workshop_Budget_Count(SettingReader* ap3D, uint32_t* arDrawCount, const SettingKey* arTriangleCount)
 {
     float value = 0.0f;
     NumericSettingRequest request = { &value, arTriangleCount };
@@ -8711,7 +8711,7 @@ void Workshop_Budget_Count(SettingReader* ap3D, uint32_t* result, const SettingK
     {
         rounded += 1.0f;
     }
-    *result = static_cast<uint32_t>(!(rounded >= zero) ? zero : rounded);
+    *arDrawCount = static_cast<uint32_t>(!(rounded >= zero) ? zero : rounded);
 }
 }   // namespace ns_Workshop_Budget_Count
 
@@ -9823,9 +9823,9 @@ void TESBoundObject::RemoveItemFromWorkshopContainers(TESBoundObject* apObj, uns
 extern uint32_t Workshop_hCurrentPowerConnection;
 
 // Stores the value globally.
-void Workshop_SetPowerConnectionItem(const uint32_t* value)
+void Workshop_SetPowerConnectionItem(const uint32_t* ahRef)
 {
-    Workshop_hCurrentPowerConnection = *value;
+    Workshop_hCurrentPowerConnection = *ahRef;
 }
 
 // @f4 0x140207a30  shared/misc/Workshop.cpp:14291
@@ -12422,13 +12422,13 @@ struct StackKeywordVisitor
 BGSKeywordForm* BGSKeywordForm_GetFormAsKeywordForm(TESBoundObject* object);
 uint32_t BGSInventoryItem_ForEachStack_lambda_2a35e3c5(InventoryItem* item, StackKeywordVisitor* visitor);
 
-uint32_t Workshop_lambda_b936e10c_operator_call(const KeywordCounts* counts, InventoryItem* item)
+uint32_t Workshop_lambda_b936e10c_operator_call(const KeywordCounts* counts, InventoryItem* arInventoryItem)
 {
-    BGSKeywordForm* keywordForm = BGSKeywordForm_GetFormAsKeywordForm(item->object);
+    BGSKeywordForm* keywordForm = BGSKeywordForm_GetFormAsKeywordForm(arInventoryItem->object);
     if (keywordForm)
     {
         StackKeywordVisitor visitor = { &keywordForm, *counts };
-        BGSInventoryItem_ForEachStack_lambda_2a35e3c5(item, &visitor);
+        BGSInventoryItem_ForEachStack_lambda_2a35e3c5(arInventoryItem, &visitor);
     }
     return BSContainer::Continue;
 }
@@ -13418,15 +13418,15 @@ struct Sink
 {
     Owner* owner;
 
-    int Workshop_lambda_f4853aa7_operator_call(Obj* obj);
+    int Workshop_lambda_f4853aa7_operator_call(Obj* apColObj);
 };
 
-int Sink::Workshop_lambda_f4853aa7_operator_call(Obj* obj)
+int Sink::Workshop_lambda_f4853aa7_operator_call(Obj* apColObj)
 {
-    if (obj)
+    if (apColObj)
     {
         int status;
-        int* value = bhkNPCollisionObject_GetBodyId(obj, &status);
+        int* value = bhkNPCollisionObject_GetBodyId(apColObj, &status);
         uint32_t* entry = owner->queue.AddEntry();
         if (entry)
             *entry = *value;
@@ -13443,12 +13443,12 @@ void SplineUtils_GetSplineSnapPointLocation(Object* a_object, void* a_arg, Point
 
 extern float fWorkshopWireMaxLength_uValue_str;  // range
 
-bool Workshop_CheckSplineConnectionDistance(Object* a_lhs, Object* a_rhs)
+bool Workshop_CheckSplineConnectionDistance(Object* arRefr1, Object* arRefr2)
 {
 	Point3 snapPoint1;
-	SplineUtils_GetSplineSnapPointLocation(a_lhs, 0, snapPoint1);
+	SplineUtils_GetSplineSnapPointLocation(arRefr1, 0, snapPoint1);
 	Point3 snapPoint2;
-	SplineUtils_GetSplineSnapPointLocation(a_rhs, 0, snapPoint2);
+	SplineUtils_GetSplineSnapPointLocation(arRefr2, 0, snapPoint2);
 	float dx = snapPoint1.x - snapPoint2.x;
 	float dy = snapPoint1.y - snapPoint2.y;
 	float dz = snapPoint1.z - snapPoint2.z;
@@ -13459,9 +13459,9 @@ bool Workshop_CheckSplineConnectionDistance(Object* a_lhs, Object* a_rhs)
 // @f4 0x140214f60  shared/misc/Workshop.cpp:9969
 void TESObjectCELL_ForEachReference_lambda_d1f6400f(void*, void*);
 
-int Workshop_lambda_67ebf12b_operator_call(void* apArg1, void* apArg2)
+int Workshop_lambda_67ebf12b_operator_call(void* apArg1, void* arCell)
 {
-    TESObjectCELL_ForEachReference_lambda_d1f6400f(apArg2, *(void**)apArg1);
+    TESObjectCELL_ForEachReference_lambda_d1f6400f(arCell, *(void**)apArg1);
     return 1;
 }
 
@@ -14740,12 +14740,12 @@ int32_t Workshop_lambda_21945b2c_operator_call(Workshop_lambda_21945b2c_operator
 // it reaches simply tests it for zero, so a flag is all that is known of it.
 extern void TESObjectREFR_ModifyKeyword(void* context, void* target, unsigned char flag);
 
-bool SetKeywordValue(void* context, unsigned char flag, void* target)
+bool SetKeywordValue(void* arRefr, unsigned char abValue, void* apKeyword)
 {
-    bool bresult = (target != 0);
+    bool bresult = (apKeyword != 0);
     if (bresult)
     {
-        TESObjectREFR_ModifyKeyword(context, target, flag);
+        TESObjectREFR_ModifyKeyword(arRefr, apKeyword, abValue);
     }
     return bresult;
 }

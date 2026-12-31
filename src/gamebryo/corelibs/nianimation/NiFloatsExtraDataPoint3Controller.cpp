@@ -25,10 +25,10 @@ struct UnkObject {
     uint32_t unk60;
 };
 
-void NiFloatsExtraDataPoint3Controller_CopyMembers(UnkObject* self, UnkObject* target) {
-    NiExtraDataController_CopyMembers(self, target);
+void NiFloatsExtraDataPoint3Controller_CopyMembers(UnkObject* self, UnkObject* pkDest) {
+    NiExtraDataController_CopyMembers(self, pkDest);
     uint32_t val = self->unk60;
-    target->unk60 = val;
+    pkDest->unk60 = val;
 }
 
 // @f4 0x141c3aaf0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:165
@@ -147,15 +147,15 @@ struct ComparedRecord
 	void* m_unk58;
 	int m_unk60;
 
-	unsigned char NiFloatsExtraDataPoint3Controller_IsEqual(const ComparedRecord* a_other) const;
+	unsigned char NiFloatsExtraDataPoint3Controller_IsEqual(const ComparedRecord* pkObject) const;
 };
 
 // Equal when the base comparison holds and the values at +0x60 are the same.
-unsigned char ComparedRecord::NiFloatsExtraDataPoint3Controller_IsEqual(const ComparedRecord* a_other) const
+unsigned char ComparedRecord::NiFloatsExtraDataPoint3Controller_IsEqual(const ComparedRecord* pkObject) const
 {
-	if (!NiExtraDataController_IsEqual(this, a_other))
+	if (!NiExtraDataController_IsEqual(this, pkObject))
 		return false;
-	return m_unk60 == a_other->m_unk60;
+	return m_unk60 == pkObject->m_unk60;
 }
 
 // @f4 0x141c3abf0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:162

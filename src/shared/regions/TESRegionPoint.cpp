@@ -64,10 +64,10 @@ struct FloatPair {
     float y;
 };
 
-FloatPair* TESRegionPoint_ctor_float(FloatPair* point, float x, float y)
+FloatPair* TESRegionPoint_ctor_float(FloatPair* point, float afX, float afY)
 {
-    point->x = x;
-    point->y = y;
+    point->x = afX;
+    point->y = afY;
     return point;
 }
 
@@ -116,9 +116,9 @@ Object& Object::TESRegionPoint_operator_assign(const Object& aNP2)
 
 // @f4 0x140296850  shared/regions/TESRegionPoint.cpp:105
 // src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
-    dest[0] = src[0];
-    dest[1] = src[1];
+uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
+    dest[0] = aNP3[0];
+    dest[1] = aNP3[1];
     return dest;
 }
 
@@ -244,9 +244,9 @@ inline bool NearlyEqual(float a, float b)
 }
 
 // Inequality with tolerance: true unless both coordinates match.
-bool TESRegionPoint_operator_ne(const Point2* point, const Point2* other)
+bool TESRegionPoint_operator_ne(const Point2* point, const Point2* aRP)
 {
-    return !(NearlyEqual(point->x, other->x) && NearlyEqual(point->y, other->y));
+    return !(NearlyEqual(point->x, aRP->x) && NearlyEqual(point->y, aRP->y));
 }
 
 // @f4 0x1402969f0  shared/regions/TESRegionPoint.cpp:160
@@ -334,9 +334,9 @@ struct IdPair {
     static void operator delete(void*) {}
 };
 
-IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* dest)
+IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* apCopyInto)
 {
-    IdPair* pcopy = dest ? dest : new IdPair();
+    IdPair* pcopy = apCopyInto ? apCopyInto : new IdPair();
     pcopy->first = source->first;
     pcopy->second = source->second;
     return pcopy;
@@ -348,15 +348,15 @@ extern float real_bf800000;
 struct TESRegionPoint {
     float Point_x;
     float Point_y;
-    float GetDistanceSquared(const TESRegionPoint* b) const;
+    float GetDistanceSquared(const TESRegionPoint* apOther) const;
 };
 
-float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* b) const
+float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
 {
-    if (!b)
+    if (!apOther)
         return real_bf800000;
-    float dx = Point_x - b->Point_x;
-    float fyDiff = Point_y - b->Point_y;
+    float dx = Point_x - apOther->Point_x;
+    float fyDiff = Point_y - apOther->Point_y;
     return fyDiff * fyDiff + dx * dx;
 }
 

@@ -70,15 +70,15 @@ float MagicSystem_GetInvisibilityMinRefraction()
 extern "C" float fMagicBallOptimalDistance_uValue_str, fMagicBallMaximumDistance_uValue_str, fMagicBoltOptimalDistance_uValue_str, fMagicBoltMaximumDistance_uValue_str;
 extern "C" float fMagicSprayOptimalDistance_uValue_str, fMagicSprayMaximumDistance_uValue_str, fMagicFogOptimalDistance_uValue_str, fMagicFogMaximumDistance_uValue_str;
 
-void MagicSystem_GetProjectileDistance(int mode, float* a, float* b)
+void MagicSystem_GetProjectileDistance(int aeProjectileType, float* a, float* afMaximumDistance)
 {
     *a = 1000.0f;
-    *b = 2000.0f;
-    switch (mode) {
-    case 1: *a = fMagicBoltOptimalDistance_uValue_str; *b = fMagicBoltMaximumDistance_uValue_str; break;
-    case 2: *a = fMagicSprayOptimalDistance_uValue_str; *b = fMagicSprayMaximumDistance_uValue_str; break;
-    case 3: *a = fMagicFogOptimalDistance_uValue_str; *b = fMagicFogMaximumDistance_uValue_str; break;
-    default: *a = fMagicBallOptimalDistance_uValue_str; *b = fMagicBallMaximumDistance_uValue_str; break;
+    *afMaximumDistance = 2000.0f;
+    switch (aeProjectileType) {
+    case 1: *a = fMagicBoltOptimalDistance_uValue_str; *afMaximumDistance = fMagicBoltMaximumDistance_uValue_str; break;
+    case 2: *a = fMagicSprayOptimalDistance_uValue_str; *afMaximumDistance = fMagicSprayMaximumDistance_uValue_str; break;
+    case 3: *a = fMagicFogOptimalDistance_uValue_str; *afMaximumDistance = fMagicFogMaximumDistance_uValue_str; break;
+    default: *a = fMagicBallOptimalDistance_uValue_str; *afMaximumDistance = fMagicBallMaximumDistance_uValue_str; break;
     }
 }
 
@@ -107,10 +107,10 @@ const BSFixedString& GetMagicCastingNodeName(unsigned int aeSource)
 extern const char* const pCastingSourceNames[];
 
 // src: the table contains the names Left, Right, Voice, Instant.
-const char* GetCastingSourceName(int source)
+const char* GetCastingSourceName(int aeCastingSource)
 {
-    if (source < 4)
-        return pCastingSourceNames[source];
+    if (aeCastingSource < 4)
+        return pCastingSourceNames[aeCastingSource];
     return "unknown";
 }
 
@@ -118,10 +118,10 @@ const char* GetCastingSourceName(int source)
 extern const char* const pWardStateNames[];
 
 // src: the table contains the names None, Absorb, Break.
-const char* GetWardStateName(int state)
+const char* GetWardStateName(int aeState)
 {
-    if (state < 3)
-        return pWardStateNames[state];
+    if (aeState < 3)
+        return pWardStateNames[aeState];
     return "unknown";
 }
 

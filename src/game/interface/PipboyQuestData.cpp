@@ -716,14 +716,14 @@ struct QueryOwner {
 
 // Queries the object's value when it is in a queryable state.
 // src: reasoned name
-bool QueryOwner_GetValue(QueryOwner* self, uint32_t* ariFormId)
+bool QueryOwner_GetValue(QueryOwner* apQuestObjective, uint32_t* ariFormId)
 {
     bool result = false;
 
-    if ((uint32_t)(self->state - 2) > 3) {
+    if ((uint32_t)(apQuestObjective->state - 2) > 3) {
         void* pactiveTargets = NULL;
         LookupKey key;
-        key.value = *(void**)((char*)self->object + 8);
+        key.value = *(void**)((char*)apQuestObjective->object + 8);
 
         PlayerCharacter_GetQuestTargetArray(pPlayer_2, &key, &pactiveTargets);
         if (pactiveTargets != NULL) {
@@ -731,7 +731,7 @@ bool QueryOwner_GetValue(QueryOwner* self, uint32_t* ariFormId)
             ftor.object = pactiveTargets;
             ftor.found = 0;
             ftor.value = 0;
-            BGSQuestObjective_VisitTargets_nsQuestMenuUtils(self->object, &ftor);
+            BGSQuestObjective_VisitTargets_nsQuestMenuUtils(apQuestObjective->object, &ftor);
 
             if (ftor.found != 0) {
                 *ariFormId = ftor.value;
@@ -1084,9 +1084,9 @@ struct Owner6 {
 };
 
 // PipboyQuestData_lambda_66d059c1_operator_call: notify the optional object, then report success.
-int PipboyQuestData_lambda_66d059c1_operator_call(void* self, Owner6* obj)
+int PipboyQuestData_lambda_66d059c1_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -1103,10 +1103,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int PipboyQuestData_lambda_66d059c1_helper_func_cdecl(Closable221* self)
+int PipboyQuestData_lambda_66d059c1_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1322,10 +1322,10 @@ struct BSCRC32 {
 
 // The checksum of the 16 bytes of data, continuing from seed.  src: modding community (Buffout 4 PDB)
 template <>
-uint32_t BSCRC32::CRC<BSTTupleTESQuestUInt64, 16>(BSTTupleTESQuestUInt64& data, uint32_t seed, BSIntToType<16>)
+uint32_t BSCRC32::CRC<BSTTupleTESQuestUInt64, 16>(BSTTupleTESQuestUInt64& aData, uint32_t aInitialValue, BSIntToType<16>)
 {
     uint32_t uiCRC;
-    BSCRC32_GenerateCRC(uiCRC, &data, 16, seed);
+    BSCRC32_GenerateCRC(uiCRC, &aData, 16, aInitialValue);
     return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64_BSIntToType_16
@@ -2233,11 +2233,11 @@ uint32_t ScrapArray::BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocat
 void** BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
 {
     void** slot = BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(pool);
     if (slot)
-        *slot = *value;
+        *slot = *arElem;
     return pool->count - 1;
 }
 
@@ -2733,15 +2733,15 @@ void PipboyPrimitiveValue_BSFixedString_OnValueChanged(void)
 }
 
 // @f4 0x140c3a560  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
+void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x140c3a570  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
+void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x140c3a580  bscore/BSTObjectArena.h:157
@@ -2954,10 +2954,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective

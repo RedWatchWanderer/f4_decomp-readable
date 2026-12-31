@@ -13,16 +13,16 @@
 
 bool NiPSysModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* other);
 
-bool NiPSysSpawnModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* other)
+bool NiPSysSpawnModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, other) && other->m_usNumSpawnGenerations == self->m_usNumSpawnGenerations
-		&& other->m_fPercentageSpawned == self->m_fPercentageSpawned
-		&& other->m_usMinNumToSpawn == self->m_usMinNumToSpawn
-		&& other->m_usMaxNumToSpawn == self->m_usMaxNumToSpawn
-		&& other->m_fSpawnSpeedChaos == self->m_fSpawnSpeedChaos
-		&& other->m_fSpawnDirChaos == self->m_fSpawnDirChaos
-		&& other->m_fLifeSpan == self->m_fLifeSpan
-		&& other->m_fLifeSpanVar == self->m_fLifeSpanVar;
+	return NiPSysModifier_IsEqual(self, pkObject) && pkObject->m_usNumSpawnGenerations == self->m_usNumSpawnGenerations
+		&& pkObject->m_fPercentageSpawned == self->m_fPercentageSpawned
+		&& pkObject->m_usMinNumToSpawn == self->m_usMinNumToSpawn
+		&& pkObject->m_usMaxNumToSpawn == self->m_usMaxNumToSpawn
+		&& pkObject->m_fSpawnSpeedChaos == self->m_fSpawnSpeedChaos
+		&& pkObject->m_fSpawnDirChaos == self->m_fSpawnDirChaos
+		&& pkObject->m_fLifeSpan == self->m_fLifeSpan
+		&& pkObject->m_fLifeSpanVar == self->m_fLifeSpanVar;
 }
 
 // @f4 0x141c792d0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:58

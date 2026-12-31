@@ -18,12 +18,12 @@ struct Pair
     Pair(uint16_t l, uint16_t h) : low(l), high(h), extra(0) {}
 };
 
-Pair* BSNavmeshCoverEdge_ctor(Pair* self, uint16_t l, uint16_t h)
+Pair* BSNavmeshCoverEdge_ctor(Pair* self, uint16_t ausLeftVertex, uint16_t ausRightVertex)
 {
     uint16_t* w = &self->low;
     self->extra = 0;
-    w[0] = l;
-    w[1] = h;
+    w[0] = ausLeftVertex;
+    w[1] = ausRightVertex;
     return self;
 }
 
@@ -55,11 +55,11 @@ struct BSPathingStreamWrite
 };
 
 
-void BSNavmeshCoverEdge_Write(BSNavmeshCoverEdge* edge, BSPathingStreamWrite* stream)
+void BSNavmeshCoverEdge_Write(BSNavmeshCoverEdge* edge, BSPathingStreamWrite* arStream)
 {
-    stream->vtable->doWrite7(stream, edge->usVertexArray[0]);
-    stream->vtable->doWrite7(stream, edge->usVertexArray[1]);
-    stream->vtable->doWrite5(stream, edge->uiData);
+    arStream->vtable->doWrite7(arStream, edge->usVertexArray[0]);
+    arStream->vtable->doWrite7(arStream, edge->usVertexArray[1]);
+    arStream->vtable->doWrite5(arStream, edge->uiData);
 }
 
 // @f4 0x1424f9ee0  bspathfinding/BSNavmeshCoverEdge.cpp:177
@@ -77,14 +77,14 @@ struct BSNavmeshCoverEdge_Read_Object {
     BSNavmeshCoverEdge_Read_VTable* vtable;
 };
 
-extern "C" void BSNavmeshCoverEdge_Read(void* dst, BSNavmeshCoverEdge_Read_Object* obj)
+extern "C" void BSNavmeshCoverEdge_Read(void* dst, BSNavmeshCoverEdge_Read_Object* arStream)
 {
-    BSNavmeshCoverEdge_Read_VTable* vt = obj->vtable;
-    vt->unk30(obj, dst);
-    vt = obj->vtable;
-    vt->unk30(obj, static_cast<uint8_t*>(dst) + 2);
-    vt = obj->vtable;
-    vt->unk20(obj, static_cast<uint8_t*>(dst) + 4);
+    BSNavmeshCoverEdge_Read_VTable* vt = arStream->vtable;
+    vt->unk30(arStream, dst);
+    vt = arStream->vtable;
+    vt->unk30(arStream, static_cast<uint8_t*>(dst) + 2);
+    vt = arStream->vtable;
+    vt->unk20(arStream, static_cast<uint8_t*>(dst) + 4);
 }
 
 // @f4 0x1424f9f30  bspathfinding/BSNavmeshCoverEdge.cpp:60
@@ -792,9 +792,9 @@ NiPoint3* GetVertex(char* apNavmesh, uint16_t ausVertexIndex)
 
 // @f4 0x1424fada0  bscore/win32/bscoremath_win32.inl:562
 // The smaller of a 32-bit unsigned value and an 8-bit one.
-unsigned int BSMIN(unsigned int a_value, unsigned char a_limit)
+unsigned int BSMIN(unsigned int iA, unsigned char iB)
 {
-	return a_value < a_limit ? a_value : a_limit;
+	return iA < iB ? iA : iB;
 }
 
 // @f4 0x1424fadb0  bspathfinding/BSNavmeshCoverEdge.h:80

@@ -3314,10 +3314,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 
 // @f4 0x141c18a30  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -3333,10 +3333,10 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiTimeController_CycleType(char* apThis, void* apValue)
+void NiStreamLoadEnum_NiTimeController_CycleType(char* kStream, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
-	pStream->iPos += pStream->Read(apValue, 4);
+	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	pStream->iPos += pStream->Read(value, 4);
 }
 
 // @f4 0x141c18a60  gamebryo/corelibs/nimain/NiStream.inl:69
@@ -3351,10 +3351,10 @@ struct Virtual7
 	virtual __int64 F6(void* apArg, int aiSize);
 };
 
-void NiStreamSaveEnum_NiTimeController_CycleType(char* apThis, void* apArg)
+void NiStreamSaveEnum_NiTimeController_CycleType(char* kStream, void* value)
 {
-	Virtual7* pStream = *reinterpret_cast<Virtual7**>(apThis + 0x3a0);
-	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(apArg, 4);
+	Virtual7* pStream = *reinterpret_cast<Virtual7**>(kStream + 0x3a0);
+	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(value, 4);
 }
 
 // @f4 0x141c18bb0  gamebryo/corelibs/nimain/nitset.inl:230
@@ -3575,8 +3575,8 @@ uint64_t NiTextKeyMatch_dtor(uint64_t self)
 
 // @f4 0x141c190d0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -3666,8 +3666,8 @@ RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell
 
 // @f4 0x141c19190  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -3874,16 +3874,16 @@ struct LocalNiRefObject
 // src: modding community (NiPointer)
 struct LocalNiPointer
 {
-    LocalNiPointer& NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& other);
+    LocalNiPointer& NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& arPtr);
 
     LocalNiRefObject* object;
 };
 
 // Assignment: takes a reference to the other object and releases the current one.
-LocalNiPointer& LocalNiPointer::NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& other)
+LocalNiPointer& LocalNiPointer::NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& arPtr)
 {
     LocalNiRefObject* ptmp = object;
-    LocalNiRefObject* next = other.object;
+    LocalNiRefObject* next = arPtr.object;
     if (ptmp != next)
     {
         if (next)
@@ -3939,17 +3939,17 @@ RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(
 // @f4 0x141c19390  gamebryo/corelibs/nianimation/NiControllerSequence.inl:76
 void BSFixedString_operator_assign(void*, void*);
 
-void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* apArg2)
+void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* kTag)
 {
-    BSFixedString_operator_assign(apArg1, apArg2);
+    BSFixedString_operator_assign(apArg1, kTag);
     BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 8));
+                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(kTag) + 8));
     BSFixedString_operator_assign((reinterpret_cast<uintptr_t>(apArg1) + 0x10),
-                   (reinterpret_cast<uintptr_t>(apArg2) + 0x10));
+                   (reinterpret_cast<uintptr_t>(kTag) + 0x10));
     BSFixedString_operator_assign((reinterpret_cast<uintptr_t>(apArg1) + 0x18),
-                   (reinterpret_cast<uintptr_t>(apArg2) + 0x18));
+                   (reinterpret_cast<uintptr_t>(kTag) + 0x18));
     BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20),
-                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x20));
+                   reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(kTag) + 0x20));
     return apArg1;
 }
 
@@ -4786,20 +4786,20 @@ struct NiControllerSequence
     uint32_t m_eState;
     uint32_t m_fOffset;
     uint32_t m_fStartTime;
-    void SetState(uint32_t mode);
+    void SetState(uint32_t eState);
 };
 
 void NiControllerManager_NotifySequenceActivate(void* target, NiControllerSequence* owner);
 
-void NiControllerSequence::SetState(uint32_t mode)
+void NiControllerSequence::SetState(uint32_t eState)
 {
-    bool bActivating = m_eState == 0 && mode != 0;
-    m_eState = mode;
+    bool bActivating = m_eState == 0 && eState != 0;
+    m_eState = eState;
 
     if (bActivating)
         NiControllerManager_NotifySequenceActivate(m_pkOwner, this);
 
-    if (mode == 1)
+    if (eState == 1)
         m_fStartTime = 0;
 }
 

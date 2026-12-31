@@ -1470,11 +1470,11 @@ struct BatchedHandlerList {
     BatchedHandler* handlers;
     uint32_t count;
 
-    uint32_t ProcessAll(void* target, void* arg2, void* arg3, bool flag, void* arg5);
+    uint32_t ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser);
 };
 
 // src: reasoned name (runs each handler in turn until one returns 0; 2 when there is no target)
-uint32_t BatchedHandlerList::ProcessAll(void* target, void* arg2, void* arg3, bool flag, void* arg5)
+uint32_t BatchedHandlerList::ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser)
 {
     uint32_t uicount = count;
     BatchedHandler* ppart = handlers;
@@ -1484,8 +1484,8 @@ uint32_t BatchedHandlerList::ProcessAll(void* target, void* arg2, void* arg3, bo
         if (!result) {
             break;
         }
-        if (target) {
-            result = ppart->Process(target, arg2, arg3, flag, arg5);
+        if (apPath) {
+            result = ppart->Process(apPath, arspResult, arpLocation, abWritable, apTraverser);
         } else {
             result = 2;
         }
@@ -1846,17 +1846,17 @@ unsigned ArrayPartitionRecursive(OpArray& arArray, const OpOrder& arFunctor,
 // @f4 0x141b8a8d0  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_BSResource(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int pivotPosition = ArrayPartitionRecursive_BSResource(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int pivotPosition = ArrayPartitionRecursive_BSResource(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition != 0) {
-            ArrayQuickSortRecursive_BSResource(range, items, low, pivotPosition - 1);
+            ArrayQuickSortRecursive_BSResource(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= range->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        low = pivotPosition + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 

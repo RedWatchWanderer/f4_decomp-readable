@@ -785,18 +785,18 @@ void CombatBehaviorAcquireOptimalRange::Update() throw() {
 // Reasoned: a range (min at 0x00, max at 0x04); clamps a value into it.
 struct CombatRange_ClampDistance_Range
 {
-    float CombatRange_ClampDistance(float value) const;
+    float CombatRange_ClampDistance(float afDistance) const;
 
     float minimum; // 0x00
     float maximum; // 0x04
 };
 
-float CombatRange_ClampDistance_Range::CombatRange_ClampDistance(float value) const
+float CombatRange_ClampDistance_Range::CombatRange_ClampDistance(float afDistance) const
 {
     float lo = minimum;
-    if (value > maximum)
+    if (afDistance > maximum)
         return maximum;
-    if (value < lo)
+    if (afDistance < lo)
         return lo;
-    return value;
+    return afDistance;
 }

@@ -106,7 +106,7 @@ void Rumble_Update(float timeDelta); // polls the remaining input sources
 class BSInputDeviceManager
 {
 public:
-    void PollInputDevices(float timeDelta);
+    void PollInputDevices(float afPollDelta);
 
     uint64_t       unk00;
     BSInputDevice* devices[5]; // 0x08
@@ -115,7 +115,7 @@ public:
 };
 
 // Polls every device, then the other input sources, while enabled.
-void BSInputDeviceManager::PollInputDevices(float timeDelta)
+void BSInputDeviceManager::PollInputDevices(float afPollDelta)
 {
     if (enabled)
     {
@@ -123,21 +123,21 @@ void BSInputDeviceManager::PollInputDevices(float timeDelta)
         {
             if (devices[i])
             {
-                devices[i]->Poll(timeDelta);
+                devices[i]->Poll(afPollDelta);
             }
         }
-        Rumble_Update(timeDelta);
+        Rumble_Update(afPollDelta);
     }
 }
 
 // @f4 0x141b2bea0  bsdevices/BSInputDeviceManager.cpp:114
 extern "C" bool BSInputDevice_GetButtonNameFromID(void* self, uint32_t index, void* arg);
 
-extern "C" bool BSInputDeviceManager_GetButtonNameFromID(void* self, int32_t index, uint32_t arg, void* ptr)
+extern "C" bool BSInputDeviceManager_GetButtonNameFromID(void* self, int32_t aeDevice, uint32_t aiButtonID, void* arOutName)
 {
-    void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + (static_cast<int64_t>(index) * 8) + 8);
+    void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + (static_cast<int64_t>(aeDevice) * 8) + 8);
     if (entry != nullptr) {
-        if (BSInputDevice_GetButtonNameFromID(entry, arg, ptr)) {
+        if (BSInputDevice_GetButtonNameFromID(entry, aiButtonID, arOutName)) {
             return true;
         }
     }
@@ -154,11 +154,11 @@ struct Table {
 };
 
 // src: reasoned; BSInputDevice_GetButtonIDFromName on slot i with the value, or -1 for an empty slot. Name unknown.
-int BSInputDeviceManager_GetButtonIDFromName(const Table* table, int i, void* value)
+int BSInputDeviceManager_GetButtonIDFromName(const Table* table, int aeDevice, void* arButtonName)
 {
-    void* slot = table->slots[i];
+    void* slot = table->slots[aeDevice];
     if (slot) {
-        return BSInputDevice_GetButtonIDFromName(slot, value);
+        return BSInputDevice_GetButtonIDFromName(slot, arButtonName);
     }
     return -1;
 }
@@ -166,11 +166,11 @@ int BSInputDeviceManager_GetButtonIDFromName(const Table* table, int i, void* va
 // @f4 0x141b2bf00  bsdevices/BSInputDeviceManager.cpp:133
 extern "C" bool BSInputDevice_GetKeyCodeFromID(void* self, uint32_t index, void* arg);
 
-extern "C" bool BSInputDeviceManager_GetKeyCodeFromID(void* self, int32_t index, uint32_t arg, void* ptr)
+extern "C" bool BSInputDeviceManager_GetKeyCodeFromID(void* self, int32_t aeDevice, uint32_t aiButtonID, void* arOutCode)
 {
-    void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + (static_cast<int64_t>(index) * 8) + 8);
+    void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + (static_cast<int64_t>(aeDevice) * 8) + 8);
     if (entry != nullptr) {
-        if (BSInputDevice_GetKeyCodeFromID(entry, arg, ptr)) {
+        if (BSInputDevice_GetKeyCodeFromID(entry, aiButtonID, arOutCode)) {
             return true;
         }
     }

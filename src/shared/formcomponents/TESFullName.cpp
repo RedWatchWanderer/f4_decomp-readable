@@ -145,11 +145,11 @@ struct LocalTESFullName
     BGSLocalizedString fullName;
 };
 
-bool TESFullName_CompareComponent(LocalTESFullName* self, void* other)
+bool TESFullName_CompareComponent(LocalTESFullName* self, void* apCompareFC)
 {
     bool bretval = true;
     if (LocalTESFullName* pcompare =
-            (LocalTESFullName*)__RTDynamicCast(other, 0, BaseFormComponent_RTTI_Type_Descriptor, TESFullName_RTTI_Type_Descriptor, 0))
+            (LocalTESFullName*)__RTDynamicCast(apCompareFC, 0, BaseFormComponent_RTTI_Type_Descriptor, TESFullName_RTTI_Type_Descriptor, 0))
     {
         bretval = !self->fullName.BGSLocalizedString_GetEquals_char(pcompare->GetFullName());
     }
@@ -169,12 +169,12 @@ int32_t TESFile_GetTESChunk(void* arg);
 void BGSLocalizedString_LoadChunk(void* field, void* arg);
 
 // Accepts the argument when it is tagged 'FULL' and the owner exists.
-void TESFullName_LoadFullNameChunk(RecordOwner* owner, void* arg)
+void TESFullName_LoadFullNameChunk(RecordOwner* apFullName, void* apFile)
 {
-    if (arg == 0)
+    if (apFile == 0)
         return;
-    if (owner != 0 && TESFile_GetTESChunk(arg) == 0x4C4C5546)
-        BGSLocalizedString_LoadChunk(&owner->unk08, arg);
+    if (apFullName != 0 && TESFile_GetTESChunk(apFile) == 0x4C4C5546)
+        BGSLocalizedString_LoadChunk(&apFullName->unk08, apFile);
 }
 
 // @f4 0x1401598c0  shared/formcomponents/TESFullName.cpp:55
@@ -405,10 +405,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESForm_TESFullName: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESForm_TESFullName(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESForm_TESFullName(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -1063,10 +1063,10 @@ TESFormBGSLocalizedStringEntry* TESFormBGSLocalizedStringEntryKernel::BSTScatter
 // @f4 0x14015a720  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_TESForm_Hash_TESFullName(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_TESForm_Hash_TESFullName(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 

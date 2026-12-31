@@ -24,9 +24,9 @@ __m128i hkMath_quadFabs_bhkStream(const __m128i* value)
 
 // @f4 0x141db99b0  bshavok/bhkStream.cpp:24
 extern unsigned int CurrentLayout;
-void bhkStream_SetSaveTargetLayout(unsigned int value)
+void bhkStream_SetSaveTargetLayout(unsigned int aLayout)
 {
-    CurrentLayout = value;
+    CurrentLayout = aLayout;
 }
 
 // @f4 0x141db99c0  bshavok/bhkStream.cpp:28
@@ -592,10 +592,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<hkVector4f>(NiBinaryStream& stream, hkVector4f* values, uint32_t count)
+void NiBinaryStreamSave<hkVector4f>(NiBinaryStream& os, hkVector4f* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(hkVector4f);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_hkVector4f
 
@@ -606,9 +606,9 @@ struct Object
     VirtualObject* unknown3a0;
 };
 
-void NiStreamSaveBinary_hkVector4f(Object* object, void* context)
+void NiStreamSaveBinary_hkVector4f(Object* kStream, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = kStream->unknown3a0;
     uint64_t value = vo->unknown030(context, 16);
     vo->total += value;
 }

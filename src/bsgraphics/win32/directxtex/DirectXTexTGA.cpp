@@ -538,16 +538,16 @@ extern "C" void DirectX_CopyScanline(void* dest, uint64_t byteCount, void* src,
                               uint64_t srcByteCount, uint32_t elementType,
                               uint32_t fill);
 
-extern "C" int32_t ResetTypedArrayElements(TypedArrayStorage* array)
+extern "C" int32_t ResetTypedArrayElements(TypedArrayStorage* image)
 {
-    void* pPixels = array->elements;
+    void* pPixels = image->elements;
     if (!pPixels)
         return (int32_t)0x80004003;
 
-    for (uint64_t y = 0; y < array->count; ++y) {
-        DirectX_CopyScanline(pPixels, array->elementSize, pPixels,
-                      array->elementSize, array->elementType, 1);
-        pPixels = (uint8_t*)pPixels + array->elementSize;
+    for (uint64_t y = 0; y < image->count; ++y) {
+        DirectX_CopyScanline(pPixels, image->elementSize, pPixels,
+                      image->elementSize, image->elementType, 1);
+        pPixels = (uint8_t*)pPixels + image->elementSize;
     }
     return 0;
 }

@@ -1413,9 +1413,9 @@ struct Self {
 };
 
 // src: reasoned - float accessor at offset 0x8
-void NiOBBRoot_SetDeltaTime(Self* self, float value)
+void NiOBBRoot_SetDeltaTime(Self* self, float fDeltaTime)
 {
-    self->value = value;
+    self->value = fDeltaTime;
 }
 
 // @f4 0x141be1210  gamebryo/corelibs/nicollision/NiCollisionData.inl:84
@@ -1436,10 +1436,10 @@ void NiCollisionData::SetPropagationMode(uint32_t ePropagation)
 
 // @f4 0x141be1220  gamebryo/corelibs/nicollision/NiOBBRoot.inl:32
 // src: REASONED copies the observed fields in order.
-void CopyDword0To1CAnd4To20And8To24(uint32_t* dest, const uint32_t* src) {
-    dest[7] = src[0];
-    dest[8] = src[1];
-    dest[9] = src[2];
+void CopyDword0To1CAnd4To20And8To24(uint32_t* dest, const uint32_t* velocity) {
+    dest[7] = velocity[0];
+    dest[8] = velocity[1];
+    dest[9] = velocity[2];
 }
 
 // @f4 0x142af0720  gamebryo/corelibs/nicollision/NiCollisionData.cpp:25

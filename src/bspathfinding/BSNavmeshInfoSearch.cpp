@@ -67,9 +67,9 @@ class BSNavmeshInfoSearch;
 
 // src: RTTI (slot 2 of BSNavmeshInfoSearch's vtable); the function's name is not known. Answers whether the entry's
 // pointer at +0x8 is the navmesh info the search holds at +0x228.
-bool BSNavmeshInfoSearch_IsGoalNode(BSNavmeshInfoSearch* object, void** entry)
+bool BSNavmeshInfoSearch_IsGoalNode(BSNavmeshInfoSearch* object, void** apNode)
 {
-    return entry[1] == *reinterpret_cast<void**>(reinterpret_cast<char*>(object) + 0x228);
+    return apNode[1] == *reinterpret_cast<void**>(reinterpret_cast<char*>(object) + 0x228);
 }
 
 // @f4 0x1424fc640  bspathfinding/BSNavmeshInfoSearch.cpp:376
@@ -138,9 +138,9 @@ class BSPrecomputedNavmeshInfoSearch;
 
 // src: RTTI (slot 2 of BSPrecomputedNavmeshInfoSearch's vtable); the function's name is not known. Accepts an entry
 // whose navmesh info (+0x8) is the one the search holds at +0x228, or whose info has flag 0x40 set in its byte at +0x5A.
-bool BSPrecomputedNavmeshInfoSearch_IsGoalNode(BSPrecomputedNavmeshInfoSearch* object, void** entry)
+bool BSPrecomputedNavmeshInfoSearch_IsGoalNode(BSPrecomputedNavmeshInfoSearch* object, void** apNode)
 {
-    char* info = static_cast<char*>(entry[1]);
+    char* info = static_cast<char*>(apNode[1]);
     if (info == *reinterpret_cast<char**>(reinterpret_cast<char*>(object) + 0x228) || (info[0x5A] & 0x40)) {
         return true;
     }
@@ -945,10 +945,10 @@ struct CompletionContext;
 bool BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo(RequestQueue* queue, const RequestKey* key, const RequestData* data,
                    CompletionContext* completion, bool allowRetry);
 
-bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(RequestQueue* queue, const RequestKey* key, const RequestData* data,
-                   CompletionContext* completion)
+bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch(RequestQueue* queue, const RequestKey* arKey, const RequestData* arValue,
+                   CompletionContext* arPreviousValue)
 {
-    return BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo(queue, key, data, completion, false);
+    return BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo(queue, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x1424fd420  bspathfinding/astarqueue.h:77

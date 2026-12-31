@@ -189,10 +189,10 @@ extern char BSXFlags_TagS;
 void* NiObjectNET_GetExtraData(void* object, void* table);
 
 // src: reasoned; NiObjectNET_GetExtraData against the global table, or null without an object. Name unknown.
-void* BSXFlags_Find(void* object)
+void* BSXFlags_Find(void* apObject)
 {
-    if (object) {
-        return NiObjectNET_GetExtraData(object, &BSXFlags_TagS);
+    if (apObject) {
+        return NiObjectNET_GetExtraData(apObject, &BSXFlags_TagS);
     }
     return 0;
 }

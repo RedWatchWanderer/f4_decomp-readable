@@ -1616,10 +1616,10 @@ struct SetFormFlagOne {
 };
 
 // Sets in-game flag 1 on the form.  src: reasoned
-uint32_t SetFormFlagOne::operator()(TESForm* form) const
+uint32_t SetFormFlagOne::operator()(TESForm* apCreatedListItem) const
 {
-    if (form) {
-        form->SetInGameFormFlags(1, true);
+    if (apCreatedListItem) {
+        apCreatedListItem->SetInGameFormFlags(1, true);
     }
     return 1;
 }
@@ -1995,10 +1995,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSConstructibleObject: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSConstructibleObject(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSConstructibleObject(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2328,12 +2328,12 @@ bool Map::BSTScatterTableKernel_GetAt_BGSConstructibleObject(Node* apTable, uint
 // @f4 0x1402e94f0  shared/fileio/TESFile.h:600
 extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t size);
 
-extern "C" bool TESFile_GetChunkFormID_BGSArtObject(void* self, uint64_t* out)
+extern "C" bool TESFile_GetChunkFormID_BGSArtObject(void* self, uint64_t* arpFormPtr)
 {
     uint32_t value = 0;
     bool result = TESFile_GetChunkData_uint(self, &value, 4);
     if (result) {
-        *out = value;
+        *arpFormPtr = value;
     }
     return result;
 }

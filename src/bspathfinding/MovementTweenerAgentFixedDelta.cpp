@@ -371,32 +371,32 @@ public:
 	virtual void V1(float);
 };
 
-void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* apArg1)
+void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* arStream)
 {
-	apArg1->V1(apThis->f38);
-	apArg1->V1(apThis->f3c);
-	apArg1->V1(apThis->f40);
-	apArg1->V1(apThis->f44);
-	apArg1->V1(apThis->f48);
-	apArg1->V1(apThis->f4c);
-	apArg1->V1(apThis->f50);
-	apArg1->V1(apThis->f54);
-	apArg1->V1(apThis->f58);
-	apArg1->V1(apThis->f5c);
-	apArg1->V1(apThis->f60);
-	apArg1->V1(apThis->f64);
-	apArg1->V1(apThis->f68);
-	apArg1->V1(apThis->f6c);
-	apArg1->V1(apThis->f70);
-	apArg1->V1(apThis->f74);
-	apArg1->V1(apThis->f78);
-	apArg1->V1(apThis->f7c);
-	apArg1->V1(apThis->f80);
-	apArg1->V1(apThis->f84);
-	apArg1->V1(apThis->f30);
-	apArg1->V1(apThis->f90);
-	apArg1->V1(apThis->f88);
-	apArg1->V1(apThis->f8c);
+	arStream->V1(apThis->f38);
+	arStream->V1(apThis->f3c);
+	arStream->V1(apThis->f40);
+	arStream->V1(apThis->f44);
+	arStream->V1(apThis->f48);
+	arStream->V1(apThis->f4c);
+	arStream->V1(apThis->f50);
+	arStream->V1(apThis->f54);
+	arStream->V1(apThis->f58);
+	arStream->V1(apThis->f5c);
+	arStream->V1(apThis->f60);
+	arStream->V1(apThis->f64);
+	arStream->V1(apThis->f68);
+	arStream->V1(apThis->f6c);
+	arStream->V1(apThis->f70);
+	arStream->V1(apThis->f74);
+	arStream->V1(apThis->f78);
+	arStream->V1(apThis->f7c);
+	arStream->V1(apThis->f80);
+	arStream->V1(apThis->f84);
+	arStream->V1(apThis->f30);
+	arStream->V1(apThis->f90);
+	arStream->V1(apThis->f88);
+	arStream->V1(apThis->f8c);
 }
 
 // @f4 0x1424f8840  bspathfinding/MovementTweenerAgentFixedDelta.cpp:413
@@ -949,9 +949,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentFixedDelta, Movement
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy(void*, MovementAgent* product)
+void BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 

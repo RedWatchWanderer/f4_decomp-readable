@@ -950,13 +950,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_BGSKeywordFunc(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_BGSKeywordFunc(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_BGSKeywordFunc(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_BGSKeywordFunc(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -1475,34 +1475,34 @@ extern "C" const NiRTTI* BSConnectPoint_ChildOrigin_GetRTTI(const NiObject*)
 }   // namespace ns_BSConnectPoint_ChildOrigin_GetRTTI
 
 // @f4 0x1401b27e0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1401b2800  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx, uint64_t rdx, uint32_t r8) {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
-    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t mask = static_cast<uint64_t>(auiHashValue);
     uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
 
     uint64_t offset = intermediate + (intermediate * 2);
 
-    return rdx + (offset * 8);
+    return apTable + (offset * 8);
 }
 
 // @f4 0x1401b2820  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSKeywordFunc(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSKeywordFunc(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x1401b2830  bshavok/BSConnectPoint.h:345
@@ -1515,13 +1515,13 @@ struct BSConnectPoint_ChildOrigin_IncOrigin_Object
 // Reasoned: adds a reference unless told the caller already holds one (the owner is not used).
 struct BSConnectPoint_ChildOrigin_IncOrigin_Owner
 {
-    void BSConnectPoint_ChildOrigin_IncOrigin(BSConnectPoint_ChildOrigin_IncOrigin_Object* object, bool alreadyHeld);
+    void BSConnectPoint_ChildOrigin_IncOrigin(BSConnectPoint_ChildOrigin_IncOrigin_Object* apOrigin, bool aWeak);
 };
 
-void BSConnectPoint_ChildOrigin_IncOrigin_Owner::BSConnectPoint_ChildOrigin_IncOrigin(BSConnectPoint_ChildOrigin_IncOrigin_Object* object, bool alreadyHeld)
+void BSConnectPoint_ChildOrigin_IncOrigin_Owner::BSConnectPoint_ChildOrigin_IncOrigin(BSConnectPoint_ChildOrigin_IncOrigin_Object* apOrigin, bool aWeak)
 {
-    if (!alreadyHeld && object)
-        _InterlockedIncrement(&object->refCount);
+    if (!aWeak && apOrigin)
+        _InterlockedIncrement(&apOrigin->refCount);
 }
 
 // @f4 0x1401b2840  bscore/BSTScatterTable.h:701
@@ -1531,14 +1531,14 @@ struct ArrayObject
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSKeywordFunc(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_BGSKeywordFunc(ArrayObject* obj, void** apTable)
 {
-    if (!data)
+    if (!apTable)
         return;
     if (obj->count == 0)
         return;
 
-    void** p = (void**)((uint8_t*)data + 0x10);
+    void** p = (void**)((uint8_t*)apTable + 0x10);
     int uisize = obj->count;
     while (uisize--)
     {

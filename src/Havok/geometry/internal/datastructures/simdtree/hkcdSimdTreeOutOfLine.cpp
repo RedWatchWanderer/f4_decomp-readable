@@ -22,10 +22,10 @@ struct WorkBuffer
 
 void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(void* arg0, void* arg1, WorkBuffer* buffer);
 
-void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget* target)
+void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget* collector)
 {
     WorkBuffer buffer;
-    buffer.target = target;
+    buffer.target = collector;
     buffer.count = 0;
     hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(self, aabb, &buffer);
     int32_t count = buffer.count;
@@ -47,12 +47,12 @@ struct Context {
 
 extern "C" void hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(void* first, void* second, void* buffer, void* fourth, uint32_t value);
 
-void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* second, Handler* handler, void* fourth, uint32_t value)
+void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* aabb, Handler* collector, void* nmp, uint32_t root)
 {
     Context query;
-    query.handler = handler;
+    query.handler = collector;
     query.count = 0;
-    hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, second, query.buffer, fourth, value);
+    hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, aabb, query.buffer, nmp, root);
     int32_t count = query.count;
     if (count > 0)
         query.handler->unk08(query.buffer, count);

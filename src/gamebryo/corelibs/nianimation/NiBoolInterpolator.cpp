@@ -782,18 +782,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBoolData_operator_assign_NiBoolInterpolator(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiBoolData_operator_assign_NiBoolInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -867,10 +867,10 @@ struct RefObject
 };
 
 
-extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* rdx)
+extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* pkBoolData)
 {
     RefObject* self = rcx;
-    RefObject* other = rdx;
+    RefObject* other = pkBoolData;
 
     RefObject* current_ptr = self->unk20;
 

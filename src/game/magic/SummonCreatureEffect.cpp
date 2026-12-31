@@ -2277,18 +2277,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2702,10 +2702,10 @@ void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* apOb
 
 // @f4 0x140c87d80  game/magic/SummonCreatureEffect.h:62
 // src: REASONED copies the observed fields in order.
-void CopyDword0To98And4To9CAnd8ToA0(uint32_t* dest, const uint32_t* src) {
-    dest[38] = src[0];
-    dest[39] = src[1];
-    dest[40] = src[2];
+void CopyDword0To98And4To9CAnd8ToA0(uint32_t* dest, const uint32_t* arLocation) {
+    dest[38] = arLocation[0];
+    dest[39] = arLocation[1];
+    dest[40] = arLocation[2];
 }
 
 // @f4 0x142a98c70  bsmain/bspointerhandlemanager.h:615

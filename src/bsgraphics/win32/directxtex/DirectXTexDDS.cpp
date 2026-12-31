@@ -19,12 +19,12 @@ struct TexMetadata;
 // _DecodeDDSHeader
 long DirectX_DecodeDDSHeader(const void* source, uint64_t size, uint32_t flags, TexMetadata* metadata, uint32_t* convFlags);
 
-long DirectX_GetMetadataFromDDSMemory(const void* source, uint64_t size, uint32_t flags, TexMetadata* metadata)
+long DirectX_GetMetadataFromDDSMemory(const void* pSource, uint64_t size, uint32_t flags, TexMetadata* metadata)
 {
-    if (!source || size == 0)
+    if (!pSource || size == 0)
         return 0x80070057; // E_INVALIDARG
 
-    return DirectX_DecodeDDSHeader(source, size, flags, metadata, 0);
+    return DirectX_DecodeDDSHeader(pSource, size, flags, metadata, 0);
 }
 
 // @f4 0x141d38a30  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1224
@@ -1836,30 +1836,30 @@ struct ResourceSet {
 extern int32_t DirectX_CopyScanline(uint8_t* data, uint64_t size, uint8_t* data2, uint64_t size2, int32_t param, int32_t flags);
 extern int32_t DirectX_SwizzleScanline(uint8_t* data, uint64_t size, uint8_t* data2, uint64_t size2, int32_t param, int32_t flags);
 
-int32_t DirectX_CopyImageInPlace(uint32_t options, ResourceSet* set)
+int32_t DirectX_CopyImageInPlace(uint32_t convFlags, ResourceSet* image)
 {
-    if (set->field_50 == 0) {
+    if (image->field_50 == 0) {
         return 0x80004005;
     }
-    ResourceEntry* images = set->entries;
+    ResourceEntry* images = image->entries;
     if (images == 0) {
         return 0x80004005;
     }
-    int32_t flags = (options >> 1) & 1;
-    if (options & 4) {
+    int32_t flags = (convFlags >> 1) & 1;
+    if (convFlags & 4) {
         flags |= 2;
     }
-    for (uint64_t i = 0; i < set->entryCount; ++i, ++images) {
+    for (uint64_t i = 0; i < image->entryCount; ++i, ++images) {
         uint8_t* pPixels = images->data;
         if (pPixels == 0) {
             return 0x80004003;
         }
         uint64_t rowPitch = images->elementSize;
         for (uint64_t h = 0; h < images->count; ++h) {
-            if (options & 4) {
-                DirectX_SwizzleScanline(pPixels, rowPitch, pPixels, rowPitch, set->sharedParam, flags);
+            if (convFlags & 4) {
+                DirectX_SwizzleScanline(pPixels, rowPitch, pPixels, rowPitch, image->sharedParam, flags);
             } else {
-                DirectX_CopyScanline(pPixels, rowPitch, pPixels, rowPitch, set->sharedParam, flags);
+                DirectX_CopyScanline(pPixels, rowPitch, pPixels, rowPitch, image->sharedParam, flags);
             }
             pPixels += rowPitch;
         }

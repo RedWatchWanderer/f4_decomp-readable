@@ -605,10 +605,10 @@ struct BSSortLess
 void hkAlgorithm_quickSortRecursive_TreeSortData(void* apData, int start, int end, BSSortLess less);
 
 // src: PC_PDB_2019 0x141797a60
-void hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData(void* apData, int count, BSSortLess less)
+void hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData(void* pArr, int iSize, BSSortLess cmpLess)
 {
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive_TreeSortData(apData, 0, count - 1, less);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_TreeSortData(pArr, 0, iSize - 1, cmpLess);
 }
 
 // @f4 0x141797aa0  Havok/common/base/algorithm/sort/hkSort.inl:143

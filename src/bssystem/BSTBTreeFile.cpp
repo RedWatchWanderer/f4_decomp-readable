@@ -834,10 +834,10 @@ void BSBTreeFile_MemoryPager_dtor()
 void* BSBTreeFile_MemoryPager_AllocatePage(void* a, void* b, void* c, int* done);
 
 // src: reasoned; sets *done, then forwards everything to BSBTreeFile_MemoryPager_AllocatePage. Name unknown.
-void* BSBTreeFile_MemoryPager_AcquireRoot(void* a, void* b, void* c, int* done)
+void* BSBTreeFile_MemoryPager_AcquireRoot(void* a, void* arpPage, void* aruiRootPageIndex, int* aruiFresh)
 {
-    *done = 1;
-    return BSBTreeFile_MemoryPager_AllocatePage(a, b, c, done);
+    *aruiFresh = 1;
+    return BSBTreeFile_MemoryPager_AllocatePage(a, arpPage, aruiRootPageIndex, aruiFresh);
 }
 
 // @f4 0x141b59dd0  bssystem/BSTBTreeFile.cpp:695

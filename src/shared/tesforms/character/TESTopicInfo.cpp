@@ -4802,13 +4802,13 @@ uint64_t TESTopicInfo_CloneResponseList(uint64_t self, uint64_t aResponseListWra
 struct TESTopicInfo_CheckCondition_Object
 {
     void* TESTopicInfo_CheckCondition_bool(uint32_t* scratch, void* a, void* b);
-    void* TESTopicInfo_CheckCondition(void* a, void* b);
+    void* TESTopicInfo_CheckCondition(void* apActionRef, void* apTargetRef);
 };
 
-void* TESTopicInfo_CheckCondition_Object::TESTopicInfo_CheckCondition(void* a, void* b)
+void* TESTopicInfo_CheckCondition_Object::TESTopicInfo_CheckCondition(void* apActionRef, void* apTargetRef)
 {
     uint32_t scratch;
-    return TESTopicInfo_CheckCondition_bool(&scratch, a, b);
+    return TESTopicInfo_CheckCondition_bool(&scratch, apActionRef, apTargetRef);
 }
 
 // @f4 0x140623150  shared/tesforms/character/TESTopicInfo.cpp:1581
@@ -5508,10 +5508,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESTopicInfo_lambda_0d339d89_operator_call(void* self, Closable21e* target)
+int TESTopicInfo_lambda_0d339d89_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -5529,10 +5529,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESTopicInfo_lambda_0d339d89_helper_func_cdecl(Closable221* self)
+int TESTopicInfo_lambda_0d339d89_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -5558,10 +5558,10 @@ extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(ConfigObject* object, void*
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(ConfigObject* object, void* value, uint32_t first, uint32_t second, uint32_t third);
 
 // Configures the object owned by the slot.  src: reasoned name
-int ConfigureObject(ConfigOwner* self, ConfigArg* arg, void* value)
+int ConfigureObject(ConfigOwner* self, ConfigArg* ptopicinfo, void* esuccess)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(*self->object, arg->value, 0);
-    BGSSaveGameBuffer_SaveDataEndian(*self->object, value, 4, 4, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(*self->object, ptopicinfo->value, 0);
+    BGSSaveGameBuffer_SaveDataEndian(*self->object, esuccess, 4, 4, 0);
     return 1;
 }
 
@@ -5675,10 +5675,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESTopicInfo: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESTopicInfo(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESTopicInfo(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -7428,11 +7428,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a TESTopicInfo; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_TESTopicInfo(Reader* reader, TESTopicInfo** out)
+bool BGSLoadGameBuffer_LoadFormID_TESTopicInfo(Reader* reader, TESTopicInfo** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<TESTopicInfo*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<TESTopicInfo*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopicInfo
@@ -12077,14 +12077,14 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_TESTopicInfo(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_TESTopicInfo(Node* apStart, Node* apEnd)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
     };
-    while (keepGoing(cur, end))
-        cur = (Node*)((char*)cur + 0x18);
-    return cur;
+    while (keepGoing(apStart, apEnd))
+        apStart = (Node*)((char*)apStart + 0x18);
+    return apStart;
 }
 
 // @f4 0x14062b860  shared/tesforms/character/TESTopicInfo.cpp:1811
@@ -14662,12 +14662,12 @@ struct Owner58
 	Handler58* current;
 };
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TopicResultCallBack(Owner58* a_this, Handler58* a_new)
+void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TopicResultCallBack(Owner58* a_this, Handler58* apFactory)
 {
 	if (a_this->current) {
-		a_new->TakeOver(a_this->current);
+		apFactory->TakeOver(a_this->current);
 	}
-	a_this->current = a_new;
+	a_this->current = apFactory;
 }
 
 // @f4 0x14062f5e0  shared/tesforms/character/TESTopicInfo.cpp:2184

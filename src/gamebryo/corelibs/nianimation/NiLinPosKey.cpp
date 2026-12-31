@@ -232,9 +232,9 @@ void NiLinPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* pKey0,
 
 
 // src: TABLE (InterpolateD2 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
-void NiLinPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+void NiLinPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* pResult)
 {
-    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+    *static_cast<NiPoint3*>(pResult) = NiPoint3::ZERO;
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 

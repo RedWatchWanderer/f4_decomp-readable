@@ -827,10 +827,10 @@ namespace ns_WorkshopMenu_CanBuildCurrentItem {
 class WorkshopMenu;
 extern "C" bool Workshop_GetAvailableCount(uint32_t* puiOut, uint32_t uiId, uint32_t uiValue);
 
-bool WorkshopMenu_CanBuildCurrentItem(WorkshopMenu* pUnused, uint16_t uiId, uint32_t uicolumn)
+bool WorkshopMenu_CanBuildCurrentItem(WorkshopMenu* pUnused, uint16_t uiCurrentRow, uint32_t uicolumn)
 {
     uint32_t uiOut;
-    bool bFound = Workshop_GetAvailableCount(&uiOut, uiId, uicolumn);
+    bool bFound = Workshop_GetAvailableCount(&uiOut, uiCurrentRow, uicolumn);
     uint32_t uiValue2 = uiOut;
     if (!bFound) uiValue2 = 0;
     return uiValue2 != 0;

@@ -108,9 +108,9 @@ void BGSCraftingUseSound::InitComponent(TESForm* owner)
 
 // @f4 0x1400499f0  shared/formcomponents/BGSCraftingUseSound.cpp:74
 extern "C" void* TESForm_GetFormComponent_2(void* a, uint32_t tag);
-void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
+void* BGSCraftingUseSound_GetCraftingUseSound(void* apForm)
 {
-    void* pcomponent = TESForm_GetFormComponent_2(a, 0x53554343);
+    void* pcomponent = TESForm_GetFormComponent_2(apForm, 0x53554343);
     if (pcomponent) return *(void**)((char*)pcomponent + 8);
     return nullptr;
 }

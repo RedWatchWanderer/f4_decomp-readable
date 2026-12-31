@@ -85,15 +85,15 @@ namespace hkcdDynamicTree {
 // src: shared decorated symbol
 template <>
 template <>
-void Tree<DynamicStoragePtr>::copyTo<StaticMeshDynamicTree>(StaticMeshDynamicTree& destination) const
+void Tree<DynamicStoragePtr>::copyTo<StaticMeshDynamicTree>(StaticMeshDynamicTree& output) const
 {
     typedef DynamicStoragePtr Storage;
     typedef StaticMeshDynamicTree Destination;
     typedef Storage::NodeIndex SourceIndex;
     typedef Destination::NodeIndex DestinationIndex;
 
-    destination.clear();
-    destination.reserveNodes(2 * this->m_numLeaves);
+    output.clear();
+    output.reserveNodes(2 * this->m_numLeaves);
     if (this->m_root)
     {
         hkArray<DestinationIndex> parents;
@@ -109,14 +109,14 @@ void Tree<DynamicStoragePtr>::copyTo<StaticMeshDynamicTree>(StaticMeshDynamicTre
             const DestinationIndex dstParent = parents[static_cast<int>(current)];
             const hkAabb srcAabb = srcPtr.m_aabb;
 
-            const DestinationIndex index = destination.allocateNode();
-            Destination::Node& dstNode = destination.m_nodes.begin()[index];
+            const DestinationIndex index = output.allocateNode();
+            Destination::Node& dstNode = output.m_nodes.begin()[index];
             dstNode.m_parent = dstParent;
             dstNode.m_aabb = srcAabb;
             if (dstParent)
-                destination.m_nodes.begin()[dstParent].m_children[childSlot] = index;
+                output.m_nodes.begin()[dstParent].m_children[childSlot] = index;
             else
-                destination.m_root = index;
+                output.m_root = index;
 
             const SourceIndex left = srcPtr.m_children[0];
             const SourceIndex right = srcPtr.m_children[1];
@@ -138,8 +138,8 @@ void Tree<DynamicStoragePtr>::copyTo<StaticMeshDynamicTree>(StaticMeshDynamicTre
             }
         } while (current);
     }
-    destination.m_numLeaves = this->m_numLeaves;
-    destination.m_path = this->m_path;
+    output.m_numLeaves = this->m_numLeaves;
+    output.m_path = this->m_path;
 }
 
 } // namespace hkcdDynamicTree

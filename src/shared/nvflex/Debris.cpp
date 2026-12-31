@@ -31,55 +31,55 @@
 #include "enums/BSVisit.h"
 
 // @f4 0x14025dfc0  shared/nvflex/Debris.cpp:29
-int NVFlex_StringToDebrisType(const char* name)
+int NVFlex_StringToDebrisType(const char* material)
 {
-    if (strcmp(name, "DT_STONE") == 0)
+    if (strcmp(material, "DT_STONE") == 0)
         return 11;
-    if (strcmp(name, "DT_STONE_BRICK") == 0)
+    if (strcmp(material, "DT_STONE_BRICK") == 0)
         return 12;
-    if (strcmp(name, "DT_STONE_CONCRETE") == 0)
+    if (strcmp(material, "DT_STONE_CONCRETE") == 0)
         return 13;
-    if (strcmp(name, "DT_DIRT") == 0)
+    if (strcmp(material, "DT_DIRT") == 0)
         return 3;
-    if (strcmp(name, "DT_EGG") == 0)
+    if (strcmp(material, "DT_EGG") == 0)
         return 4;
-    if (strcmp(name, "DT_GLASS") == 0)
+    if (strcmp(material, "DT_GLASS") == 0)
         return 5;
-    if (strcmp(name, "DT_GLASS_CERAMIC") == 0)
+    if (strcmp(material, "DT_GLASS_CERAMIC") == 0)
         return 6;
-    if (strcmp(name, "DT_PLASTIC") == 0)
+    if (strcmp(material, "DT_PLASTIC") == 0)
         return 10;
-    if (strcmp(name, "DT_WOOD") == 0)
+    if (strcmp(material, "DT_WOOD") == 0)
         return 15;
-    if (strcmp(name, "DT_METAL") == 0)
+    if (strcmp(material, "DT_METAL") == 0)
         return 8;
-    if (strcmp(name, "DT_BONE") == 0)
+    if (strcmp(material, "DT_BONE") == 0)
         return 0;
-    if (strcmp(name, "DT_TIRE") == 0)
+    if (strcmp(material, "DT_TIRE") == 0)
         return 14;
-    if (strcmp(name, "DT_PAPER") == 0)
+    if (strcmp(material, "DT_PAPER") == 0)
         return 9;
-    if (strcmp(name, "DT_CLOTH") == 0)
+    if (strcmp(material, "DT_CLOTH") == 0)
         return 1;
-    if (strcmp(name, "DT_DEATHCLAW") == 0)
+    if (strcmp(material, "DT_DEATHCLAW") == 0)
         return 17;
-    if (strcmp(name, "DT_GOO") == 0)
+    if (strcmp(material, "DT_GOO") == 0)
         return 7;
-    if (strcmp(name, "DT_CREATURE") == 0)
+    if (strcmp(material, "DT_CREATURE") == 0)
         return 2;
-    if (strcmp(name, "DT_EXTRA_A") == 0)
+    if (strcmp(material, "DT_EXTRA_A") == 0)
         return 18;
-    if (strcmp(name, "DT_EXTRA_B") == 0)
+    if (strcmp(material, "DT_EXTRA_B") == 0)
         return 19;
-    if (strcmp(name, "DT_EXTRA_C") == 0)
+    if (strcmp(material, "DT_EXTRA_C") == 0)
         return 20;
-    if (strcmp(name, "DT_EXTRA_D") == 0)
+    if (strcmp(material, "DT_EXTRA_D") == 0)
         return 21;
-    if (strcmp(name, "DT_EXTRA_E") == 0)
+    if (strcmp(material, "DT_EXTRA_E") == 0)
         return 22;
-    if (strcmp(name, "DT_EXTRA_F") == 0)
+    if (strcmp(material, "DT_EXTRA_F") == 0)
         return 23;
-    if (strcmp(name, "DT_EXPLOSION") == 0)
+    if (strcmp(material, "DT_EXPLOSION") == 0)
         return 16;
     return 25;
 }
@@ -164,58 +164,58 @@ void ShutdownDebris() {
 extern const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* fragment);
 extern const char* BSFixedString_QString(const void* material);
 
-int NVFlex_CalculateBaseDebrisType(const char* path, const void* material, const char* model)
+int NVFlex_CalculateBaseDebrisType(const char* nifName, const void* matName, const char* collideeName)
 {
     int returnType = 25;
-    if (_strnicmp("Explosion", path, 9) == 0)
+    if (_strnicmp("Explosion", nifName, 9) == 0)
         return 16;
 
-    if (_strnicmp("Effects\\ImpactBallistic", path, 23) == 0) {
-        path += 23;
-        if (_strnicmp("Dirt", path, 4) == 0) {
+    if (_strnicmp("Effects\\ImpactBallistic", nifName, 23) == 0) {
+        nifName += 23;
+        if (_strnicmp("Dirt", nifName, 4) == 0) {
             returnType = 3;
-        } else if (_strnicmp("Glass", path, 5) == 0) {
+        } else if (_strnicmp("Glass", nifName, 5) == 0) {
             returnType = 5;
-            if (BSstristr_BGSModelMaterialSwap(model, "Egg"))
+            if (BSstristr_BGSModelMaterialSwap(collideeName, "Egg"))
                 returnType = 4;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Ceramic"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Ceramic"))
                 returnType = 6;
-        } else if (_strnicmp("Metal", path, 5) == 0) {
+        } else if (_strnicmp("Metal", nifName, 5) == 0) {
             returnType = 8;
-        } else if (_strnicmp("Generic", path, 7) == 0) {
-            if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Plastic"))
+        } else if (_strnicmp("Generic", nifName, 7) == 0) {
+            if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Plastic"))
                 returnType = 10;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Bone"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Bone"))
                 returnType = 0;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "cloth"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "cloth"))
                 returnType = 1;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Tire"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Tire"))
                 returnType = 14;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Paper"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Paper"))
                 returnType = 9;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "wood"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "wood"))
                 returnType = 15;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "stone"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "stone"))
                 returnType = 11;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "concrete"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "concrete"))
                 returnType = 13;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "brick"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "brick"))
                 returnType = 12;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Ceramic"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Ceramic"))
                 returnType = 6;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "metal"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "metal"))
                 returnType = 8;
-        } else if (_strnicmp("Stone", path, 5) == 0) {
+        } else if (_strnicmp("Stone", nifName, 5) == 0) {
             returnType = 11;
-            if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Brick"))
+            if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Brick"))
                 returnType = 12;
-            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(material), "Concrete"))
+            else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Concrete"))
                 returnType = 13;
-        } else if (_strnicmp("Wood", path, 4) == 0) {
+        } else if (_strnicmp("Wood", nifName, 4) == 0) {
             returnType = 15;
         }
     } else {
-        printf("UNKNOWN NIF %s : %s\n", path, BSFixedString_QString(material));
+        printf("UNKNOWN NIF %s : %s\n", nifName, BSFixedString_QString(matName));
     }
     return returnType;
 }
@@ -2007,11 +2007,11 @@ uint32_t NiPoint3Array::AddUninitialized()
 
 // @f4 0x140261a40  gamebryo/corelibs/nimain/BSGeometry.h:184
 // src: tests corresponding flags in two groups whose starting bits are 44 and 54.
-int ArePairedFlagsEqual(uint64_t flags, unsigned int index)
+int ArePairedFlagsEqual(uint64_t auiVertexDesc, unsigned int aiAttrib)
 {
-    uint64_t mask = (uint64_t(1) << (44 + index)) |
-                    (uint64_t(1) << (54 + index));
-    uint64_t uimaskeddesc = flags & mask;
+    uint64_t mask = (uint64_t(1) << (44 + aiAttrib)) |
+                    (uint64_t(1) << (54 + aiAttrib));
+    uint64_t uimaskeddesc = auiVertexDesc & mask;
     return uimaskeddesc == mask || uimaskeddesc == 0;
 }
 
@@ -2249,9 +2249,9 @@ float DirectX::PackedVector::XMConvertHalfToFloat(HALF Value) {
 }
 
 // @f4 0x140261d30  WindowsKits/8.0/include/um/directxmathconvert.inl:705
-__m128 DirectX_XMLoadFloat4(const float* values)
+__m128 DirectX_XMLoadFloat4(const float* pSource)
 {
-    return _mm_loadu_ps(values);
+    return _mm_loadu_ps(pSource);
 }
 
 // @f4 0x140261d40  WindowsKits/8.0/include/um/directxpackedvector.inl:703

@@ -34,10 +34,10 @@ float DecalCaster_QSmallDecalWidth()
 // @f4 0x141da5830  bshavok/DecalCaster.cpp:46
 // DecalCaster_GenerateDecalLayerCollisions: choose a bit mask for the given variant and, when requested,
 // clear the reserved bit groups from it.
-uint64_t DecalCaster_GenerateDecalLayerCollisions(int index, bool filter)
+uint64_t DecalCaster_GenerateDecalLayerCollisions(int aeCustomPick, bool abIgnoreActorRagdoll)
 {
     uint64_t mask = 0;
-    switch (index)
+    switch (aeCustomPick)
     {
     case 0:
         mask = 0x20026636ULL;
@@ -47,7 +47,7 @@ uint64_t DecalCaster_GenerateDecalLayerCollisions(int index, bool filter)
         break;
     }
 
-    if (filter)
+    if (abIgnoreActorRagdoll)
         return mask & 0xfffffffcfffffeffULL;
     return mask;
 }

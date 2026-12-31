@@ -815,10 +815,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<BSShaderProperty::TextureTypeEnum>(NiBinaryStream& stream, BSShaderProperty::TextureTypeEnum* values, uint32_t count)
+void NiBinaryStreamSave<BSShaderProperty::TextureTypeEnum>(NiBinaryStream& os, BSShaderProperty::TextureTypeEnum* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(BSShaderProperty::TextureTypeEnum);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_BSShaderProperty_TextureTypeEnum
 
@@ -840,14 +840,14 @@ struct Reader {
     char unknown000[0x3a0];
     Stream* stream;
 
-    void NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* buffer);
+    void NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* value);
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* buffer)
+void Reader::NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 
 // @f4 0x142b49ba0  bsresource/bsresourcestreamer.h:162

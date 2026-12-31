@@ -2383,10 +2383,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptFunctions_Console_lambda_b12aabf0_operator_call(void* self, Closable21e* target)
+int TESScriptFunctions_Console_lambda_b12aabf0_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2406,10 +2406,10 @@ public:
 };
 
 // Updates the object when there is one; always reports success.
-int TESScriptFunctions_Console_lambda_b12aabf0_helper_func_cdecl(Updatable* object)
+int TESScriptFunctions_Console_lambda_b12aabf0_helper_func_cdecl(Updatable* apAlias)
 {
-    if (object)
-        object->Update();
+    if (apAlias)
+        apAlias->Update();
     return 1;
 }
 
@@ -3582,7 +3582,7 @@ void BGSInventoryItem_ForEachStack_lambda_700a3085(Element*& element, ElementRef
 // walk.
 class ElementRefVisitor {
 public:
-    uint32_t TESScriptFunctions_Console_lambda_309542c3_operator_call(Element*& element);
+    uint32_t TESScriptFunctions_Console_lambda_309542c3_operator_call(Element*& arItem);
 
     void* first;   // 00
     void* second;  // 08
@@ -3590,12 +3590,12 @@ public:
 };
 
 // Walks the element when there is one; always asks for the next element.
-uint32_t ElementRefVisitor::TESScriptFunctions_Console_lambda_309542c3_operator_call(Element*& element)
+uint32_t ElementRefVisitor::TESScriptFunctions_Console_lambda_309542c3_operator_call(Element*& arItem)
 {
-    Element* item = element;
+    Element* item = arItem;
     if (item) {
         ElementRefContext context = {&item, first, second, third};
-        BGSInventoryItem_ForEachStack_lambda_700a3085(element, context);
+        BGSInventoryItem_ForEachStack_lambda_700a3085(arItem, context);
     }
     return BSContainer::Continue;
 }
@@ -4472,10 +4472,10 @@ struct NameSearchFunctor {
 const char* BSFixedString_QString(const BSFixedString* str);
 const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* substring);
 
-bool NameSearchFunctor::operator()(NamedObject*& candidate) // src: reasoned
+bool NameSearchFunctor::operator()(NamedObject*& arspNode) // src: reasoned
 {
-    if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&candidate->name), this->text)) {
-        *this->result = candidate;
+    if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&arspNode->name), this->text)) {
+        *this->result = arspNode;
     }
     return *this->result == nullptr;
 }
@@ -5985,9 +5985,9 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(TESObj
 
 // @f4 0x140536450  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:19479
 // Reasoned: parses a float.
-float ConvertFloat(const char* text)
+float ConvertFloat(const char* apText)
 {
-    return (float)atof(text);
+    return (float)atof(apText);
 }
 
 // @f4 0x140536490  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:20898
@@ -14259,10 +14259,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<uint32_t>(NiBinaryStream& stream, uint32_t* values, uint32_t count)
+void NiBinaryStreamSave<uint32_t>(NiBinaryStream& os, uint32_t* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(uint32_t);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 // @f4 0x140541170  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -15327,7 +15327,7 @@ class SortedArray {
 public:
     uint32_t ArrayPartitionRecursive_FormSortFunc(SortCompare& compare, uint32_t low, uint32_t high);  // partitions [low, high], returns the pivot
     void ArrayQuickSortRecursive_FormSortFunc(SortCompare& compare, uint32_t low, uint32_t high);        // sorts [low, high] recursively
-    void QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& compare);
+    void QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& arFunctor);
 
     void* data;         // 00
     uint32_t capacity;  // 08
@@ -15336,17 +15336,17 @@ public:
 };
 
 // Sorts the whole array: the first quicksort step is done here, the halves recursively.
-void SortedArray::QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& compare)
+void SortedArray::QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& arFunctor)
 {
     if (size > 1) {
         uint32_t last = size - 1;
         if (0 < last) {
-            uint32_t pivot = ArrayPartitionRecursive_FormSortFunc(compare, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_FormSortFunc(arFunctor, 0, last);
             if (0 < pivot) {
-                ArrayQuickSortRecursive_FormSortFunc(compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_FormSortFunc(arFunctor, 0, pivot - 1);
             }
             if (pivot < size - 1) {
-                ArrayQuickSortRecursive_FormSortFunc(compare, pivot + 1, last);
+                ArrayQuickSortRecursive_FormSortFunc(arFunctor, pivot + 1, last);
             }
         }
     }
@@ -15360,7 +15360,7 @@ class SortedScrapArray {
 public:
     uint32_t ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR(ScrapSortCompare& compare, uint32_t low, uint32_t high);  // partitions [low, high], returns the pivot
     void ArrayQuickSortRecursive_BSPointerHandle_TESObjectREFR(ScrapSortCompare& compare, uint32_t low, uint32_t high);        // sorts [low, high] recursively
-    void QuickSort_BSPointerHandle_TESObjectREFR(ScrapSortCompare& compare);
+    void QuickSort_BSPointerHandle_TESObjectREFR(ScrapSortCompare& arFunctor);
 
     void* heap;         // 00
     void* data;         // 08
@@ -15370,17 +15370,17 @@ public:
 };
 
 // Sorts the whole array: the first quicksort step is done here, the halves recursively.
-void SortedScrapArray::QuickSort_BSPointerHandle_TESObjectREFR(ScrapSortCompare& compare)
+void SortedScrapArray::QuickSort_BSPointerHandle_TESObjectREFR(ScrapSortCompare& arFunctor)
 {
     if (size > 1) {
         uint32_t last = size - 1;
         if (0 < last) {
-            uint32_t pivot = ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR(compare, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR(arFunctor, 0, last);
             if (0 < pivot) {
-                ArrayQuickSortRecursive_BSPointerHandle_TESObjectREFR(compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_BSPointerHandle_TESObjectREFR(arFunctor, 0, pivot - 1);
             }
             if (pivot < size - 1) {
-                ArrayQuickSortRecursive_BSPointerHandle_TESObjectREFR(compare, pivot + 1, last);
+                ArrayQuickSortRecursive_BSPointerHandle_TESObjectREFR(arFunctor, pivot + 1, last);
             }
         }
     }
@@ -15394,7 +15394,7 @@ class SortedScrapList {
 public:
     uint32_t ArrayPartitionRecursive_BSFixedString_int(ScrapListCompare& compare, uint32_t low, uint32_t high);  // partitions [low, high], returns the pivot
     void ArrayQuickSortRecursive_BSFixedString_int(ScrapListCompare& compare, uint32_t low, uint32_t high);        // sorts [low, high] recursively
-    void QuickSort_BSFixedString_int(ScrapListCompare& compare);
+    void QuickSort_BSFixedString_int(ScrapListCompare& arFunctor);
 
     void* heap;         // 00
     void* data;         // 08
@@ -15404,17 +15404,17 @@ public:
 };
 
 // Sorts the whole array: the first quicksort step is done here, the halves recursively.
-void SortedScrapList::QuickSort_BSFixedString_int(ScrapListCompare& compare)
+void SortedScrapList::QuickSort_BSFixedString_int(ScrapListCompare& arFunctor)
 {
     if (size > 1) {
         uint32_t last = size - 1;
         if (0 < last) {
-            uint32_t pivot = ArrayPartitionRecursive_BSFixedString_int(compare, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_BSFixedString_int(arFunctor, 0, last);
             if (0 < pivot) {
-                ArrayQuickSortRecursive_BSFixedString_int(compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_BSFixedString_int(arFunctor, 0, pivot - 1);
             }
             if (pivot < size - 1) {
-                ArrayQuickSortRecursive_BSFixedString_int(compare, pivot + 1, last);
+                ArrayQuickSortRecursive_BSFixedString_int(arFunctor, pivot + 1, last);
             }
         }
     }
@@ -17297,16 +17297,16 @@ void BSScript_Object_IncRef(LockedRefObject* object);  // takes a reference (spi
 // reasoned name: a smart pointer whose constructor takes a reference on the pointee
 struct LockedRefObjectPtr
 {
-    LockedRefObjectPtr(LockedRefObject* object);
+    LockedRefObjectPtr(LockedRefObject* apRhs);
 
     LockedRefObject* ptr;  // 00
 };
 
-LockedRefObjectPtr::LockedRefObjectPtr(LockedRefObject* object)
+LockedRefObjectPtr::LockedRefObjectPtr(LockedRefObject* apRhs)
 {
-    ptr = object;
-    if (object)
-        BSScript_Object_IncRef(object);
+    ptr = apRhs;
+    if (apRhs)
+        BSScript_Object_IncRef(apRhs);
 }
 
 // @f4 0x140549120  VC/xrefwrap:409

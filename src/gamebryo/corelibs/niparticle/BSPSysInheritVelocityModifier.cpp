@@ -258,9 +258,9 @@ struct C {
 };
 
 // src: reasoned - trivial 8-byte field setter at offset 0x30
-void BSPSysInheritVelocityModifier_SetEmitter(C* self, long long value)
+void BSPSysInheritVelocityModifier_SetEmitter(C* self, long long apEmitter)
 {
-    self->value = value;
+    self->value = apEmitter;
 }
 
 // @f4 0x141c5cc70  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:62
@@ -530,9 +530,9 @@ struct Value
     uint32_t elements[3];
 };
 
-void NiParticleInfo_SetVelocity(Value* destination, const Value* source)
+void NiParticleInfo_SetVelocity(Value* destination, const Value* arVel)
 {
-    *destination = *source;
+    *destination = *arVel;
 }
 
 // @f4 0x142af2470  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:17

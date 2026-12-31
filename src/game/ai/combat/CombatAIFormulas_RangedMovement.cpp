@@ -242,10 +242,10 @@ struct Pair {
 };
 void CombatAIFormulas_CalcOptimalRanges(void* a, void* b, Pair* out);
 
-float CombatAIFormulas_CalcOptimalMaxRange(void* a, void* b)
+float CombatAIFormulas_CalcOptimalMaxRange(void* arActor, void* arTargetLocation)
 {
     Pair optimalRange;
-    CombatAIFormulas_CalcOptimalRanges(a, b, &optimalRange);
+    CombatAIFormulas_CalcOptimalRanges(arActor, arTargetLocation, &optimalRange);
     return optimalRange.second;
 }
 

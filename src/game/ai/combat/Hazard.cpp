@@ -2988,11 +2988,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSHazard; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSHazard(Reader* reader, BGSHazard** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSHazard(Reader* reader, BGSHazard** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSHazard*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHazard
@@ -3375,12 +3375,12 @@ struct BGSHazard_IsFlagSet_Data
 struct BGSHazard_IsFlagSet_Object
 {
     BGSHazard_IsFlagSet_Data* BGSHazard_GetData();
-    bool BGSHazard_IsFlagSet(uint32_t mask);
+    bool BGSHazard_IsFlagSet(uint32_t aeFlag);
 };
 
-bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t mask)
+bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t aeFlag)
 {
-    return (BGSHazard_GetData()->flags & mask) != 0;
+    return (BGSHazard_GetData()->flags & aeFlag) != 0;
 }
 
 // @f4 0x140fbda90  bscore/BSTArray.inl:1478

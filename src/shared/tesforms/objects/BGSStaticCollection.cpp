@@ -1706,12 +1706,12 @@ struct ListVisitor
     const std::function<void(VisitContext*, ListNode&) >* callback;
 };
 
-uint32_t BGSStaticCollection_lambda_49257cc9_operator_call(const ListVisitor* visitor, VisitContext* context, ListNode* node)
+uint32_t BGSStaticCollection_lambda_49257cc9_operator_call(const ListVisitor* visitor, VisitContext* apObj, ListNode* apList)
 {
-    while (node)
+    while (apList)
     {
-        (*visitor->callback)(context, *node);
-        node = node->next;
+        (*visitor->callback)(apObj, *apList);
+        apList = apList->next;
     }
     return 1;
 }
@@ -2081,10 +2081,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESBoundObject_BGSStaticCollection: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESBoundObject_BGSStaticCollection(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESBoundObject_BGSStaticCollection(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -3262,11 +3262,11 @@ template <class T>
 void hkDeallocateStack(T* elements, int numElements);
 
 template <>
-void hkDeallocateStack<hknpBodyCinfo>(hknpBodyCinfo* elements, int numElements)
+void hkDeallocateStack<hknpBodyCinfo>(hknpBodyCinfo* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hknpBodyCinfo)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hknpBodyCinfo
 
@@ -4469,19 +4469,19 @@ struct PackedRefPointer
 {
     PackedRefObject* object;
 
-    void hkRefPtr_hkLocalFrame_operator_assign_BGSStaticCollection(const PackedRefPointer& other);
+    void hkRefPtr_hkLocalFrame_operator_assign_BGSStaticCollection(const PackedRefPointer& rp);
 };
 
 // Copy assignment: takes a reference on the new object, then drops the old one.
-void PackedRefPointer::hkRefPtr_hkLocalFrame_operator_assign_BGSStaticCollection(const PackedRefPointer& other)
+void PackedRefPointer::hkRefPtr_hkLocalFrame_operator_assign_BGSStaticCollection(const PackedRefPointer& rp)
 {
-    PackedRefObject* newObject = other.object;
+    PackedRefObject* newObject = rp.object;
     if (newObject && newObject->ownerCount)
         newObject->AddRef();
     PackedRefObject* oldObject = object;
     if (oldObject && oldObject->ownerCount)
         oldObject->Release();
-    object = other.object;
+    object = rp.object;
 }
 
 // @f4 0x140302f40  bsmain/Setting.h:213
@@ -4614,10 +4614,10 @@ extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
 
-bool BGSStaticCollection_REF_COL_DATA_operator_eq(const void* param_rdi, const void* param_rsi, const void* param_rdx)
+bool BGSStaticCollection_REF_COL_DATA_operator_eq(const void* param_rdi, const void* data, const void* param_rdx)
 {
     uint32_t compare_size = 0x1c;
-    int32_t result = memcmp_2(param_rdi, param_rsi, compare_size);
+    int32_t result = memcmp_2(param_rdi, data, compare_size);
 
     return (result == 0);
 }
@@ -4696,10 +4696,10 @@ extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
 
-extern "C" bool BGSStaticCollection_REF_COL_DATA_operator_ne(const void* param_rdi, const void* param_rsi, const void* param_rdx)
+extern "C" bool BGSStaticCollection_REF_COL_DATA_operator_ne(const void* param_rdi, const void* data, const void* param_rdx)
 {
     uint32_t compare_size = 0x1c;
-    int32_t result = memcmp_2(param_rdi, param_rsi, compare_size);
+    int32_t result = memcmp_2(param_rdi, data, compare_size);
 
     return (result != 0);
 }
@@ -5473,12 +5473,12 @@ uint32_t Array::BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Add(
 // @f4 0x140303cc0  bscore/BSTObjectArena.h:185
 void* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Add(void* apArg1, void* apArg2)
+int BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Add(void* apArg1, void* amValue)
 {
-    void* result = BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, apArg2);
+    void* result = BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, amValue);
     if (result != 0)
     {
-        *(int*)result = *(int*)apArg2;
+        *(int*)result = *(int*)amValue;
     }
     int value = *(int*)((uint8_t*)apArg1 + 0x38);
     value--;
@@ -6868,15 +6868,15 @@ void BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection
 
 // @f4 0x140304ff0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
+void* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x140305000  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
+void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x140305010  bscore/BSTObjectArena.h:66
@@ -6886,9 +6886,9 @@ Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* apPage) {
 }   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x140305020  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
+void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x140305030  bscore/BSTObjectArena.h:68

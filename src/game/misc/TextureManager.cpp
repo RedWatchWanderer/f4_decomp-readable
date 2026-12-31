@@ -1481,13 +1481,13 @@ struct UpdateChildA5847fce {
 
 // Calls the lambda on each child until it says to stop.
 template <>
-BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChildA5847fce>(UpdateChildA5847fce& functor)
+BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChildA5847fce>(UpdateChildA5847fce& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
         NiAVObject* pchild = children.data[uicurChild].get();
         if (pchild) {
-            result = functor(pchild);
+            result = aFunctor(pchild);
         }
     }
     return result;
@@ -2385,10 +2385,10 @@ extern bool TextureUpdateStage_Timer_bStopped;
 
 int64_t BSPrecisionTimer_GetTimer();
 
-bool TextureUpdateStage_CheckStop(uint32_t checkInterval)
+bool TextureUpdateStage_CheckStop(uint32_t auiCount)
 {
     bool expired = TextureUpdateStage_Timer_bStopped;
-    if (!expired && ++TextureUpdateStage_Timer_uiUpdateCount >= checkInterval)
+    if (!expired && ++TextureUpdateStage_Timer_uiUpdateCount >= auiCount)
     {
         TextureUpdateStage_Timer_uiUpdateCount = 0;
         const int64_t elapsed = BSPrecisionTimer_GetTimer() - TextureUpdateStage_Timer;

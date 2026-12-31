@@ -530,12 +530,12 @@ struct Container {
     uint32_t size;
 };
 
-extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*fn)(void*))
+extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*aFunc)(void*))
 {
     uint32_t I = 0;
     if (self->size > 0) {
         do {
-            fn(&self->data[I]);
+            aFunc(&self->data[I]);
             ++I;
         } while (I < self->size);
     }

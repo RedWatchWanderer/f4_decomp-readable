@@ -365,15 +365,15 @@ struct NiQuaternion
     float m_fX;
     float m_fY;
     float m_fZ;
-    void SetValues(float x, float y, float z, float w);
+    void SetValues(float w, float x, float y, float z);
 };
 
-void NiQuaternion::SetValues(float x, float y, float z, float w)
+void NiQuaternion::SetValues(float w, float x, float y, float z)
 {
-    m_fW = x;
-    m_fX = y;
-    m_fZ = w;
-    m_fY = z;
+    m_fW = w;
+    m_fX = x;
+    m_fZ = z;
+    m_fY = y;
 }
 
 // @f4 0x141c25080  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.h:58

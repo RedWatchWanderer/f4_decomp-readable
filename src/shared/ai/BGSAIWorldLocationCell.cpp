@@ -269,12 +269,12 @@ public:
     char pad0[8];
     TESObjectCELL* cell;
     char data[12];
-    void LoadGame(void* stream);
+    void LoadGame(void* apLoadGameBuffer);
 };
-void BGSAIWorldLocationInteriorCell::LoadGame(void* stream)
+void BGSAIWorldLocationInteriorCell::LoadGame(void* apLoadGameBuffer)
 {
-    cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(ReadFormID(stream)));
-    BGSLoadGameBuffer_LoadDataEndian(stream, data, 12, 4);
+    cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(ReadFormID(apLoadGameBuffer)));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, data, 12, 4);
 }
 
 // @f4 0x140007530  shared/ai/BGSAIWorldLocationCell.cpp:132
@@ -426,14 +426,14 @@ class BGSLoadGameBuffer
 {
 public:
     bool BGSLoadGameBuffer_LoadFormID(uint32_t& formID);  // reads a form ID
-    bool BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& cell);
+    bool BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& arpForm);
 };
 
-bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& cell)
+bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(iformID);
-    cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(iformID));
+    arpForm = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectCELL
@@ -533,10 +533,10 @@ struct ScalarTriple {
 };
 
 // src: reasoned name from copying three scalar fields and returning the target.
-ScalarTriple* CopyScalarTriple(ScalarTriple* target, const ScalarTriple* source) {
-    target->first = source->first;
-    target->second = source->second;
-    target->third = source->third;
+ScalarTriple* CopyScalarTriple(ScalarTriple* target, const ScalarTriple* arOther) {
+    target->first = arOther->first;
+    target->second = arOther->second;
+    target->third = arOther->third;
     return target;
 }
 
@@ -612,11 +612,11 @@ struct A04_79e0_S {
     uint32_t c;
 };
 
-A04_79e0_S* NiPoint3_operator_assign(A04_79e0_S* dst, A04_79e0_S* src)
+A04_79e0_S* NiPoint3_operator_assign(A04_79e0_S* dst, A04_79e0_S* arOther)
 {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
+    dst->a = arOther->a;
+    dst->b = arOther->b;
+    dst->c = arOther->c;
     return dst;
 }
 
@@ -819,16 +819,16 @@ void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* source, uint32_t s
 }
 
 // src: Fallout 4 1.10.163 disassembly
-void AppendFloatTriple(void* self, const float* source, uint32_t size,
-                       uint32_t flags)
+void AppendFloatTriple(void* self, const float* apData, uint32_t auiSize,
+                       uint32_t aiUnusuedMetaDataArg)
 {
-    if (size == 12) {
+    if (auiSize == 12) {
         uint8_t* buffer = static_cast<uint8_t*>(self);
         uint32_t& used = *reinterpret_cast<uint32_t*>(buffer + 0x14);
-        const uint32_t end = used + size;
-        const float x = source[0];
-        const float y = source[1];
-        const float z = source[2];
+        const uint32_t end = used + auiSize;
+        const float x = apData[0];
+        const float y = apData[1];
+        const float z = apData[2];
 
         if (end > *reinterpret_cast<const uint32_t*>(buffer + 0x10))
             BGSSaveGameBuffer_ExpandBuffer(self, end);
@@ -840,7 +840,7 @@ void AppendFloatTriple(void* self, const float* source, uint32_t size,
         destination[2] = z;
         used = end;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, source, size, 4, flags);
+        BGSSaveGameBuffer_SaveDataEndian(self, apData, auiSize, 4, aiUnusuedMetaDataArg);
     }
 }
 

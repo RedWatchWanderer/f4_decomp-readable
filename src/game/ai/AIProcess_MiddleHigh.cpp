@@ -1916,11 +1916,11 @@ struct FlagTargetHolder {
 };
 
 // Sets the flag on the held target when there is one.
-void AIProcess_SetPickpocketed(FlagTargetHolder* holder, bool value)
+void AIProcess_SetPickpocketed(FlagTargetHolder* holder, bool abPick)
 {
     FlagTarget* target = holder->target;
     if (target)
-        target->flag = value;
+        target->flag = abPick;
 }
 
 // @f4 0x140e70530  game/ai/AIProcess_MiddleHigh.cpp:1536
@@ -4211,11 +4211,11 @@ struct ResponseTableHolder {
     ResponseBlock* block;
 };
 
-float GetCombatResponseValue(ResponseTableHolder* self, const ResponseKey* key)
+float GetCombatResponseValue(ResponseTableHolder* self, const ResponseKey* arStance)
 {
     ResponseBlock* block = self->block;
     if (block) {
-        const size_t index = (size_t)key->category * 2 + (size_t)key->subCategory;
+        const size_t index = (size_t)arStance->category * 2 + (size_t)arStance->subCategory;
         return block->values[index];
     }
     return 0.0f;
@@ -4790,16 +4790,16 @@ struct AIProcess_AddToRunOnceProcedureIndex_Data
 // Reasoned: adds to the total of the optional data at 0x08.
 struct AIProcess_AddToRunOnceProcedureIndex_Owner
 {
-    void AIProcess_AddToRunOnceProcedureIndex(int32_t amount);
+    void AIProcess_AddToRunOnceProcedureIndex(int32_t aiOffset);
 
     uint64_t            unk00;
     AIProcess_AddToRunOnceProcedureIndex_Data* data; // 0x08
 };
 
-void AIProcess_AddToRunOnceProcedureIndex_Owner::AIProcess_AddToRunOnceProcedureIndex(int32_t amount)
+void AIProcess_AddToRunOnceProcedureIndex_Owner::AIProcess_AddToRunOnceProcedureIndex(int32_t aiOffset)
 {
     if (data)
-        data->total += amount;
+        data->total += aiOffset;
 }
 
 // @f4 0x140e72d10  game/ai/AIProcess_MiddleHigh.cpp:2495
@@ -5714,11 +5714,11 @@ float ReadOptionalFloatAt8OffsetBC(const float* const* pointers) {
 }
 
 // @f4 0x140e73ab0  game/ai/AIProcess_MiddleHigh.cpp:3751
-void AIProcess_SetRoll(void *object, float value) {
+void AIProcess_SetRoll(void *object, float afRollC) {
   char *bytes = static_cast<char *>(object);
   void *nested = *reinterpret_cast<void **>(bytes + 8);
   if (nested) {
-    *reinterpret_cast<float *>(static_cast<char *>(nested) + 0xbc) = value;
+    *reinterpret_cast<float *>(static_cast<char *>(nested) + 0xbc) = afRollC;
   }
 }
 
@@ -6465,16 +6465,16 @@ struct AIProcess_Set3DUpdateFlag_Data
 // Reasoned: updates the 16-bit value of the optional data at 0x8.
 struct AIProcess_Set3DUpdateFlag_Owner
 {
-    void AIProcess_Set3DUpdateFlag(uint16_t v);
+    void AIProcess_Set3DUpdateFlag(uint16_t aeFlag);
 
     uint8_t        unk00[0x8];
     AIProcess_Set3DUpdateFlag_Data* data; // 0x8
 };
 
-void AIProcess_Set3DUpdateFlag_Owner::AIProcess_Set3DUpdateFlag(uint16_t v)
+void AIProcess_Set3DUpdateFlag_Owner::AIProcess_Set3DUpdateFlag(uint16_t aeFlag)
 {
     if (data)
-        data->value |= v;
+        data->value |= aeFlag;
 }
 
 // @f4 0x140e74940  game/ai/AIProcess_MiddleHigh.cpp:4437
@@ -6518,15 +6518,15 @@ struct AIProcess_Get3DUpdateFlag_State
 // Reasoned: whether the state (0x08) has any of the mask's flags.
 struct AIProcess_Get3DUpdateFlag_Owner
 {
-    bool AIProcess_Get3DUpdateFlag(uint32_t mask) const;
+    bool AIProcess_Get3DUpdateFlag(uint32_t aeFlag) const;
 
     uint64_t             unk00;
     AIProcess_Get3DUpdateFlag_State* state; // 0x08
 };
 
-bool AIProcess_Get3DUpdateFlag_Owner::AIProcess_Get3DUpdateFlag(uint32_t mask) const
+bool AIProcess_Get3DUpdateFlag_Owner::AIProcess_Get3DUpdateFlag(uint32_t aeFlag) const
 {
-    if (state && (mask & state->flags))
+    if (state && (aeFlag & state->flags))
         return true;
     return false;
 }
@@ -7296,13 +7296,13 @@ struct AIProcess_SetFurnitureSubgraphID_Struct
     uint64_t* unk08;
 };
 
-extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphID_Struct* self, uint64_t* val_rdx)
+extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphID_Struct* self, uint64_t* arNewSubgraphID)
 {
     uint64_t* r8 = self->unk08;
 
     if (r8 != nullptr)
     {
-        uint64_t rax = *val_rdx;
+        uint64_t rax = *arNewSubgraphID;
         uint64_t* target = r8;
         target[0x470 / 8] = rax;
     }
@@ -10237,13 +10237,13 @@ struct AIProcess_SetArchetypeChangeType_Target
     uint64_t target_ptr;
 };
 
-extern "C" void AIProcess_SetArchetypeChangeType(AIProcess_SetArchetypeChangeType_Target* self, uint8_t* val_rdx)
+extern "C" void AIProcess_SetArchetypeChangeType(AIProcess_SetArchetypeChangeType_Target* self, uint8_t* aeAnimArchetypeChangeTypeC)
 {
     uint64_t r8_val = self->target_ptr;
 
     if (r8_val != 0)
     {
-        uint8_t rdx_val = *val_rdx;
+        uint8_t rdx_val = *aeAnimArchetypeChangeTypeC;
         uint8_t* target = (uint8_t*)r8_val;
         target[0x499] = rdx_val;
     }
@@ -13118,11 +13118,11 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x140e7a7b0  game/ai/AIProcess_MiddleHigh.cpp:9802
 void MiddleHighUtil_AddActorWeaponsToTargetKeywords(void* object, void* argument);
 
-void AIProcess_GetCurrentEquipmentArray(void* unused, void* object, void* argument)
+void AIProcess_GetCurrentEquipmentArray(void* unused, void* apActor, void* arEquipmentArray)
 {
-    if (object != NULL)
+    if (apActor != NULL)
     {
-        MiddleHighUtil_AddActorWeaponsToTargetKeywords(object, argument);
+        MiddleHighUtil_AddActorWeaponsToTargetKeywords(apActor, arEquipmentArray);
     }
 }
 
@@ -13616,16 +13616,16 @@ struct AIProcess_SetAnimActionSuccess_Data
 // Reasoned: updates the 16-bit value of the optional data at 0x8.
 struct AIProcess_SetAnimActionSuccess_Owner
 {
-    void AIProcess_SetAnimActionSuccess(uint16_t v);
+    void AIProcess_SetAnimActionSuccess(uint16_t aivalue);
 
     uint8_t        unk00[0x8];
     AIProcess_SetAnimActionSuccess_Data* data; // 0x8
 };
 
-void AIProcess_SetAnimActionSuccess_Owner::AIProcess_SetAnimActionSuccess(uint16_t v)
+void AIProcess_SetAnimActionSuccess_Owner::AIProcess_SetAnimActionSuccess(uint16_t aivalue)
 {
     if (data)
-        data->value = v;
+        data->value = aivalue;
 }
 
 // @f4 0x140e7c040  game/ai/AIProcess_MiddleHigh.cpp:5681
@@ -21114,9 +21114,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_72b2000f {
 int AIProcess_ForEachEquippedItem_lambda_8f8fe562(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_72b2000f(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_72b2000f(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_8f8fe562(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_72b2000f

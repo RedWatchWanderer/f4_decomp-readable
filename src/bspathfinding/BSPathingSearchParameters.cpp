@@ -32,18 +32,18 @@ InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
 
 // @f4 0x142562460  bspathfinding/BSPathingSearchParameters.cpp:45
 
-extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters* self, void* obj)
+extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters* self, void* arStream)
 {
-    void** vtable = *reinterpret_cast<void***>(obj);
+    void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn8)(void*, float);
-    reinterpret_cast<Fn8>(vtable[1])(obj, self->fPreferredCostFactor);
-    vtable = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<Fn8>(vtable[1])(obj, self->fTangentSmoothingFactor);
-    vtable = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn8>(vtable[1])(arStream, self->fPreferredCostFactor);
+    vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<Fn8>(vtable[1])(arStream, self->fTangentSmoothingFactor);
+    vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn30)(void*, uint16_t);
-    reinterpret_cast<Fn30>(vtable[6])(obj, self->uiRetryCount);
-    vtable = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<Fn30>(vtable[6])(obj, self->uiFlags);
+    reinterpret_cast<Fn30>(vtable[6])(arStream, self->uiRetryCount);
+    vtable = *reinterpret_cast<void***>(arStream);
+    reinterpret_cast<Fn30>(vtable[6])(arStream, self->uiFlags);
 }
 
 // @f4 0x1425624c0  bspathfinding/BSPathingSearchParameters.cpp:56

@@ -2506,19 +2506,19 @@ struct Offset2D
     float x;
     float y;
 
-    void RandomizeXZPosition(float low, float high);
+    void RandomizeXZPosition(float afMinAxisOffset, float afMaxAxisOffset);
 };
 
 // Adds an independent random offset to each axis, flipping its sign about half of the time.
-void Offset2D::RandomizeXZPosition(float low, float high)
+void Offset2D::RandomizeXZPosition(float afMinAxisOffset, float afMaxAxisOffset)
 {
-    float deltaX = BSRandom_Float(low, high);
+    float deltaX = BSRandom_Float(afMinAxisOffset, afMaxAxisOffset);
     if (BSRandom_UnsignedInt() < 0x7fffffff)
     {
         deltaX *= -1.0f;
     }
     x += deltaX;
-    float deltaY = BSRandom_Float(low, low);
+    float deltaY = BSRandom_Float(afMinAxisOffset, afMinAxisOffset);
     if (BSRandom_UnsignedInt() < 0x7fffffff)
     {
         deltaY *= -1.0f;
@@ -2532,9 +2532,9 @@ extern "C" void BSSoundCategoryHandle_ctor(void* self);
 extern "C" void BSSoundCategoryHandle_Pause(void* self, uint8_t a, uint16_t b);
 extern "C" void BSSoundCategoryHandle_Unpause(void* self, uint8_t a, uint16_t b);
 
-extern "C" void PauseUnpauseCategory(uint8_t aPause, void* arg, uint8_t aExclusive, uint16_t aFadeMS)
+extern "C" void PauseUnpauseCategory(uint8_t aPause, void* apCategory, uint8_t aExclusive, uint16_t aFadeMS)
 {
-    if (arg == nullptr) {
+    if (apCategory == nullptr) {
         return;
     }
     uint8_t catHandle[8];
@@ -4888,12 +4888,12 @@ void BSSoundCategoryHandle_ctor(Handle* handle, void* object);
 void BSSoundCategoryHandle_FadeTo(Handle* handle, uint8_t kind, uint16_t first, uint16_t second);
 
 // Send (kind, first, second) to `object` through a handle, when there is an object.
-void TESAudio_DuckingMgmt_FadeCategory(BSISoundCategory* object, uint16_t ausTarget, uint16_t ausTime, bool aExclusive)
+void TESAudio_DuckingMgmt_FadeCategory(BSISoundCategory* apCategory, uint16_t ausTarget, uint16_t ausTime, bool aExclusive)
 {
-    if (object != NULL)
+    if (apCategory != NULL)
     {
         Handle handle;
-        BSSoundCategoryHandle_ctor(&handle, object);
+        BSSoundCategoryHandle_ctor(&handle, apCategory);
         BSSoundCategoryHandle_FadeTo(&handle, aExclusive, ausTarget, ausTime);
     }
 }
@@ -8510,11 +8510,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSSoundCategorySnapshot; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSSoundCategorySnapshot(Reader* reader, BGSSoundCategorySnapshot** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSSoundCategorySnapshot(Reader* reader, BGSSoundCategorySnapshot** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSSoundCategorySnapshot*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSSoundCategorySnapshot*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundCategorySnapshot
@@ -8530,11 +8530,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSMusicType; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSMusicType(Reader* reader, BGSMusicType** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSMusicType(Reader* reader, BGSMusicType** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSMusicType*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSMusicType*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMusicType
@@ -15044,10 +15044,10 @@ void BSTEventSinkMenuModeCounterChangedEventPtrArray::MoveItems(uint32_t aiDestI
 
 // @f4 0x140c9c7c0  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, dest, source, count, 0x8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x140c9c800  bscore/BSTArray.inl:1478
@@ -15282,13 +15282,13 @@ struct Resolved {
 
 // Copies the request word onto the resolved object.
 // src: reasoned name
-int32_t Request_Resolve(void* self, Request* request)
+int32_t Request_Resolve(void* self, Request* arEvt)
 {
     void* psliderSetting = NULL;
-    if (request->object != NULL
-        && GetSliderSettingFor(((Resolved*)request->object)->id, &psliderSetting)
+    if (arEvt->object != NULL
+        && GetSliderSettingFor(((Resolved*)arEvt->object)->id, &psliderSetting)
         && psliderSetting != NULL) {
-        ((Resolved*)psliderSetting)->field20 = request->word08;
+        ((Resolved*)psliderSetting)->field20 = arEvt->word08;
     }
     return 0;
 }

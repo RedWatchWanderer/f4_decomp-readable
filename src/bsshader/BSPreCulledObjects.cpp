@@ -3236,12 +3236,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSTTuple_bool(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSTTuple_bool(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x14280cc10  bscore/BSTScatterTable.h:1666
@@ -3524,16 +3524,16 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 
 // @f4 0x14280cfc0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTTuple_bool_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSTTuple_bool_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14280cfd0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTTuple_bool(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_BSTTuple_bool(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x14280cfe0  bscore/BSTScatterTable.h:701
@@ -3592,7 +3592,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTTuple()
 
 // @f4 0x14280d040  bscore/BSTObjectArena.h:68
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_BSPreCulledObjects(Obj* self) { return (Obj*)(self + 0x2000); }
+Obj* BSTObjectArena_PageEndT_BSPreCulledObjects(Obj* apPage) { return (Obj*)(apPage + 0x2000); }
 
 // @f4 0x14280d050  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_BSTTuple_bool {
@@ -4126,10 +4126,10 @@ uintptr_t BSTScatterTableKernel_Remove_NiPointer_NiAVObject(void* self, void* ap
 // @f4 0x14280d620  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_NiAVObject_BSTTuple_bool(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_NiAVObject_BSTTuple_bool(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(self, a, b, c, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(self, apTable, auiHashValue, aKey, functor);
 }
 
 // @f4 0x14280d640  bscore/BSTObjectArena.h:105

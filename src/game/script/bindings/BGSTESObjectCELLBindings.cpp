@@ -462,9 +462,9 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower(
 // @f4 0x1413f85f0  game/script/bindings/BGSTESObjectCELLBindings.cpp:167
 void TESObjectCELL_SetPublic(void*, bool);
 
-void GameScript_BindTESObjectCELLToScript_mem_Cell_SetPublic_Cell_SetPublic(void*, void*, void* object, bool value)
+void GameScript_BindTESObjectCELLToScript_mem_Cell_SetPublic_Cell_SetPublic(void*, void*, void* apSelf, bool value)
 {
-    TESObjectCELL_SetPublic(object, value);
+    TESObjectCELL_SetPublic(apSelf, value);
 }
 
 // @f4 0x1413f8620  bsmain/BSQueuedResourceCollection.h:216

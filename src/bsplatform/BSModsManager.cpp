@@ -2413,73 +2413,73 @@ void* BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, vo
 }   // namespace ns_BSPlatform_BSModsManager_GetUGCSyncCallback
 
 // @f4 0x142584870  bsplatform/BSModsManager.cpp:608
-void BSPlatform_BSModsManager_DeleteUGCSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_DeleteUGCSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x142584880  bsplatform/BSModsManager.cpp:785
-void BSPlatform_BSModsManager_UploadBinaryDataSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_UploadBinaryDataSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x142584890  bsplatform/BSModsManager.cpp:943
-void BSPlatform_BSModsManager_DownloadBinaryDataSyncCallback(void*, unsigned value, void*, void*, unsigned* result)
+void BSPlatform_BSModsManager_DownloadBinaryDataSyncCallback(void*, unsigned aeResult, void*, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x1425848b0  bsplatform/BSModsManager.cpp:1073
-void BSPlatform_BSModsManager_DownloadImageSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_DownloadImageSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x1425848c0  bsplatform/BSModsManager.cpp:1181
-void BSPlatform_BSModsManager_SubscribeSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_SubscribeSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x1425848d0  bsplatform/BSModsManager.cpp:1289
-void BSPlatform_BSModsManager_UnsubscribeSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_UnsubscribeSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x1425848e0  bsplatform/BSModsManager.cpp:1397
-void BSPlatform_BSModsManager_FollowSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_FollowSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x1425848f0  bsplatform/BSModsManager.cpp:1505
-void BSPlatform_BSModsManager_UnfollowSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_UnfollowSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x142584900  bsplatform/BSModsManager.cpp:1608
-void BSPlatform_BSModsManager_RateContentSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_RateContentSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x142584910  bsplatform/BSModsManager.cpp:1711
-void BSPlatform_BSModsManager_FlagContentSyncCallback(void*, unsigned value, void*, unsigned* result)
+void BSPlatform_BSModsManager_FlagContentSyncCallback(void*, unsigned aeResult, void*, unsigned* apResultOut)
 {
-    if (result)
-        *result = value;
+    if (apResultOut)
+        *apResultOut = aeResult;
 }
 
 // @f4 0x142584920  bsplatform/BSModsManager.cpp:1835
@@ -3398,9 +3398,9 @@ typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseIn
 
 // src: PC_PDB_2019 0x1425862f0
 template <>
-bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& a1)
+bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bind& arg1)
 {
-    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(a1));
+    return _impl::UniquePtrFactory::Create(_impl::Memory::New<Bind, const Bind&>(arg1));
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_BSModsManager
 
@@ -5369,9 +5369,9 @@ typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseIn
 
 // src: PC_PDB_2019 0x142587880
 template <>
-Bind* bnet::_impl::Memory::New<Bind, const Bind&>(const Bind& a1)
+Bind* bnet::_impl::Memory::New<Bind, const Bind&>(const Bind& arg1)
 {
-    return new (bnet_impl_Memory_s_allocator(sizeof(Bind))) Bind(a1);
+    return new (bnet_impl_Memory_s_allocator(sizeof(Bind))) Bind(arg1);
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_BSModsManager
 
@@ -6372,17 +6372,17 @@ extern "C" void bnet_impl_Memory_PlacementDelete_FixedString_32(void* ptr)
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
-extern "C" void bnet_impl_Memory_PlacementDelete_FixedString_64(void* self)
+extern "C" void bnet_impl_Memory_PlacementDelete_FixedString_64(void* ptr)
 {
-    if (self == nullptr) {
+    if (ptr == nullptr) {
         return;
     }
-    if (*reinterpret_cast<void**>(self) != nullptr) {
-        reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-        reinterpret_cast<void(__fastcall*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(*reinterpret_cast<void**>(self));
-        *reinterpret_cast<void**>(self) = nullptr;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8) = nullptr;
-        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = nullptr;
+    if (*reinterpret_cast<void**>(ptr) != nullptr) {
+        reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(ptr);
+        reinterpret_cast<void(__fastcall*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(*reinterpret_cast<void**>(ptr));
+        *reinterpret_cast<void**>(ptr) = nullptr;
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 8) = nullptr;
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x10) = nullptr;
     }
 }
 
@@ -6719,9 +6719,9 @@ template UniquePtr<ResponseCallback> UniquePtr<BoundCallback>::StaticCast<Respon
 extern const char bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_UgcContent[];
 void bnet_UniquePtr_StaticCast_UgcContent_25_BSModsManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_UgcContent_25_BSModsManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_UgcContent_25_BSModsManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_UgcContent_25_BSModsManager(self, input, bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_UgcContent, key, 0);
+    bnet_UniquePtr_StaticCast_UgcContent_25_BSModsManager(self, ptr, bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_UgcContent, key, 0);
     return self;
 }
 
@@ -7210,9 +7210,9 @@ template UniquePtr<UgcListCategoriesCallback> UniquePtr<UgcListCategoriesCallbac
 extern const char bnet_impl_Memory_Deleter_UniquePtr_UgcListCategoriesResult[];
 void bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BSModsManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSModsManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSModsManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BSModsManager(self, input, bnet_impl_Memory_Deleter_UniquePtr_UgcListCategoriesResult, key, 0);
+    bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BSModsManager(self, ptr, bnet_impl_Memory_Deleter_UniquePtr_UgcListCategoriesResult, key, 0);
     return self;
 }
 
@@ -12036,11 +12036,11 @@ template <int N, int A, int B, class Alloc>
 class FixedString
 {
 public:
-    FixedString(const char* text) : m_length(0)
+    FixedString(const char* ptr) : m_length(0)
     {
         m_buffer[0] = 0;
         m_data.Clear();
-        Append(text);
+        Append(ptr);
     }
     void Append(const char* text);
 
@@ -12454,12 +12454,12 @@ public:
 };
 
 template <class C, int N, int A, int B, class Alloc>
-FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
+FixedString<C, N, A, B, Alloc>::FixedString(const C *other)
 {
 	this->fourth = 0;
 	this->flag = 0;
 	this->clear();
-	bnet_impl_detail_FixedString_Append_char_512_1_0(this, ptr);
+	bnet_impl_detail_FixedString_Append_char_512_1_0(this, other);
 }
 
 template FixedString<char, 512, 1, 0, StdAllocator<char> >::FixedString(const char *);
@@ -12574,12 +12574,12 @@ public:
 };
 
 template <class C, int N, int A, int B, class Alloc>
-FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
+FixedString<C, N, A, B, Alloc>::FixedString(const C *other)
 {
 	this->fourth = 0;
 	this->flag = 0;
 	this->clear();
-	bnet_impl_detail_FixedString_Append_char_50(this, ptr);
+	bnet_impl_detail_FixedString_Append_char_50(this, other);
 }
 
 template FixedString<char, 50, 1, 1, StdAllocator<char> >::FixedString(const char *);
@@ -12724,12 +12724,12 @@ public:
 };
 
 template <class C, int N, int A, int B, class Alloc>
-FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
+FixedString<C, N, A, B, Alloc>::FixedString(const C *other)
 {
 	this->fourth = 0;
 	this->flag = 0;
 	this->clear();
-	bnet_impl_detail_FixedString_Append_char_64(this, ptr);
+	bnet_impl_detail_FixedString_Append_char_64(this, other);
 }
 
 template FixedString<char, 64, 1, 1, StdAllocator<char> >::FixedString(const char *);
@@ -12903,12 +12903,12 @@ public:
 };
 
 template <class C, int N, int A, int B, class Alloc>
-FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
+FixedString<C, N, A, B, Alloc>::FixedString(const C *other)
 {
 	this->fourth = 0;
 	this->flag = 0;
 	this->clear();
-	bnet_impl_detail_FixedString_Append_char_128(this, ptr);
+	bnet_impl_detail_FixedString_Append_char_128(this, other);
 }
 
 template FixedString<char, 128, 1, 1, StdAllocator<char> >::FixedString(const char *);

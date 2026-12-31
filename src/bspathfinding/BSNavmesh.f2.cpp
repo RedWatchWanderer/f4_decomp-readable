@@ -1457,24 +1457,24 @@ struct Grid
     float originX;
     float originY;
 
-    void BSNavmeshGrid_GetGridRowAndColumn(const float* p, int* outY, int* outX) const;
+    void BSNavmeshGrid_GetGridRowAndColumn(const float* aLoc, int* apRetRow, int* apRetCol) const;
 };
 
-void Grid::BSNavmeshGrid_GetGridRowAndColumn(const float* p, int* outY, int* outX) const
+void Grid::BSNavmeshGrid_GetGridRowAndColumn(const float* aLoc, int* apRetRow, int* apRetCol) const
 {
-    float nx = (p[0] - originX) / cellW;
-    float ny = (p[1] - originY) / cellH;
+    float nx = (aLoc[0] - originX) / cellW;
+    float ny = (aLoc[1] - originY) / cellH;
     int x = (int)(float)floor(nx);
     int cx = count - 1;
     if (x <= count - 1)
         cx = x < 0 ? 0 : x;
-    *outX = cx;
+    *apRetCol = cx;
     int y = (int)(float)floor(ny);
     int last = count - 1;
     if (y > last)
-        *outY = last;
+        *apRetRow = last;
     else
-        *outY = y < 0 ? 0 : y;
+        *apRetRow = y < 0 ? 0 : y;
 }
 
 // @f4 0x1424c0050  bspathfinding/BSNavmeshGrid.h:51

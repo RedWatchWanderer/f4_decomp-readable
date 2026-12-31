@@ -177,11 +177,11 @@ int ShapeFilter::CombatCoverMap_lambda_e34e79dd_operator_call(ShapeKey* arShape)
 
 // @f4 0x141003c00  game/ai/combat/CombatCoverMap.cpp:62
 
-extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment& other)
+extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment& arSegment)
 {
-    if (self->fEnd >= other.fStart)
+    if (self->fEnd >= arSegment.fStart)
     {
-        if (other.fEnd >= self->fStart)
+        if (arSegment.fEnd >= self->fStart)
         {
             return true;
         }
@@ -198,14 +198,14 @@ struct FloatRange
     float m_fMax;  // 0x0c
 };
 
-float CombatCoverSegment_CalculateDistance(FloatRange* self, float value)
+float CombatCoverSegment_CalculateDistance(FloatRange* self, float afOffset)
 {
-    if (value > self->m_fMax)
-        return value - self->m_fMax;
-    if (!(value >= self->m_fMin))
-        return self->m_fMin - value;
+    if (afOffset > self->m_fMax)
+        return afOffset - self->m_fMax;
+    if (!(afOffset >= self->m_fMin))
+        return self->m_fMin - afOffset;
     return 0.0f;
-    return self->m_fMin - value;
+    return self->m_fMin - afOffset;
 }
 
 // @f4 0x141003c60  game/ai/combat/CombatCoverMap.cpp:85
@@ -947,9 +947,9 @@ struct TargetStruct
     uint32_t flags;
 };
 
-extern "C" int32_t CombatCoverMap_lambda_37417139_operator_call(void* rcx, TargetStruct** rdx)
+extern "C" int32_t CombatCoverMap_lambda_37417139_operator_call(void* rcx, TargetStruct** arCoverSegment)
 {
-    TargetStruct* obj = rdx[0];
+    TargetStruct* obj = arCoverSegment[0];
 
     if (obj != nullptr)
     {
@@ -2234,19 +2234,19 @@ struct UintCombatCoverReservationEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintCombatCoverReservationEntry* GetNewEntry(UintCombatCoverReservationEntry* entries);
+    UintCombatCoverReservationEntry* GetNewEntry(UintCombatCoverReservationEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintCombatCoverReservationEntry* UintCombatCoverReservationEntryKernel::GetNewEntry(UintCombatCoverReservationEntry* entries)
+UintCombatCoverReservationEntry* UintCombatCoverReservationEntryKernel::GetNewEntry(UintCombatCoverReservationEntry* apTable)
 {
     UintCombatCoverReservationEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -2528,8 +2528,8 @@ float CombatCoverSegment_QEnd(FloatHolder* self)
 // @f4 0x141007710  game/ai/combat/CombatCoverUtilities.h:108
 // CombatCoverData_QFlag: true if any mask bit is set in the word at 0x6.
 // src: reasoned â€” test/setne pair is a bool bit test (Q4).
-bool CombatCoverData_QFlag(void* self, unsigned short mask) {
-    return (*(unsigned short*)((char*)self + 6) & mask) != 0;
+bool CombatCoverData_QFlag(void* self, unsigned short aFlags) {
+    return (*(unsigned short*)((char*)self + 6) & aFlags) != 0;
 }
 
 // @f4 0x141007720  game/ai/combat/CombatCoverMap.h:44
@@ -2641,13 +2641,13 @@ unsigned int ShortFlagObject::CombatCoverData_QNarrowCover() const
 struct CombatCoverEdgeSegment {
     void* f00;
     float value;
-    float QOffset(unsigned int index);
+    float QOffset(unsigned int auiDirection);
 };
 
 // src: reasoned — indexed float array read
-float CombatCoverEdgeSegment::QOffset(unsigned int index)
+float CombatCoverEdgeSegment::QOffset(unsigned int auiDirection)
 {
-    return (&value)[index];
+    return (&value)[auiDirection];
 }
 
 // @f4 0x1410077b0  game/ai/combat/CombatCoverUtilities.h:115

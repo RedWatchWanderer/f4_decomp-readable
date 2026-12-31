@@ -5816,12 +5816,12 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSTSet(HashTable* table, HashIter
 // @f4 0x14024a790  shared/misc/Workshop.cpp:2249
 void PowerUtils_PowerGrid_RemoveEdgeFromNode(void* a, void* b, void* c, void* d);
 
-void PowerUtils_PowerGrid_RemoveEdge(void* a, void* b, void* c, void* d)
+void PowerUtils_PowerGrid_RemoveEdge(void* a, void* apNode0, void* apNode1, void* apConnection)
 {
-    if (b == c)
+    if (apNode0 == apNode1)
         return;
-    PowerUtils_PowerGrid_RemoveEdgeFromNode(a, b, c, d);
-    PowerUtils_PowerGrid_RemoveEdgeFromNode(a, c, b, d);
+    PowerUtils_PowerGrid_RemoveEdgeFromNode(a, apNode0, apNode1, apConnection);
+    PowerUtils_PowerGrid_RemoveEdgeFromNode(a, apNode1, apNode0, apConnection);
 }
 
 // @f4 0x14024a7f0  shared/misc/Workshop.cpp:3597
@@ -10134,11 +10134,11 @@ struct Entry32Array
     int capacity;
 };
 
-void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, ScrapAllocator* a_allocator)
+void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, ScrapAllocator* alloc)
 {
     a_array->size = 0;
     if (a_array->capacity >= 0) {
-        a_allocator->Deallocate(a_array->data, (a_array->capacity & 0x3fffffff) * sizeof(Entry32));
+        alloc->Deallocate(a_array->data, (a_array->capacity & 0x3fffffff) * sizeof(Entry32));
     }
     a_array->data = 0;
     a_array->capacity = 0x80000000;
@@ -13506,15 +13506,15 @@ void hknpConvexPolytopeShape::getFaceInfo(int faceId, hkVector4f& planeOut, int&
 }   // namespace ns_hknpConvexPolytopeShape_getFaceInfo
 
 // @f4 0x140254230  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:1258
-void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpClosestPointsQuery(void** table, int row, int col)
+void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpClosestPointsQuery(void** table, int queryType, int targetType)
 {
-    return table[(int64_t)row * 11 + (int64_t)col];
+    return table[(int64_t)queryType * 11 + (int64_t)targetType];
 }
 
 // @f4 0x140254250  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:1258
-void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpShapeCastQuery(void** table, int row, int col)
+void* hknpCollisionQueryDispatcherBase_DispatchTable_getFunction_hknpShapeCastQuery(void** table, int queryType, int targetType)
 {
-    return table[(int64_t)row * 11 + (int64_t)col];
+    return table[(int64_t)queryType * 11 + (int64_t)targetType];
 }
 
 // @f4 0x140254270  Havok/physics/physics/collide/query/hknpCollisionResult.inl:268
@@ -13813,9 +13813,9 @@ void hknpFlippedShapeCastQueryCollector_hasHit(const hknpFlippedShapeCastQueryCo
 // The helper has no name in the development build's symbols; it takes the
 // component-wise minimum of two four-float vectors in place.
 
-extern "C" void hknpShapeQueryInterface_setEOT(const __m128* a, __m128* b)
+extern "C" void hknpShapeQueryInterface_setEOT(const __m128* maxFractionOrDistance, __m128* collectorEOT)
 {
-    *b = _mm_min_ps(*b, *a);
+    *collectorEOT = _mm_min_ps(*collectorEOT, *maxFractionOrDistance);
 }
 
 // @f4 0x140254440  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.inl:44

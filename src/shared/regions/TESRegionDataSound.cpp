@@ -32,8 +32,8 @@ struct TESRegionSound_ctor_BGSSoundDescriptorForm_Obj {
     uint64_t capacity;
 };
 
-TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* TESRegionSound_ctor_BGSSoundDescriptorForm(TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* self, void* storage) {
-    self->storage = storage;
+TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* TESRegionSound_ctor_BGSSoundDescriptorForm(TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* self, void* apIn) {
+    self->storage = apIn;
     self->capacity = 15;
     return self;
 }
@@ -404,11 +404,11 @@ struct TESRegionDataGrass_Blend_Object {
     TESRegionDataGrass_Blend_Vtable* vtable;
 };
 
-extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataSound_Blend(TESRegionDataGrass_Blend_Object* self, void* param)
+extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataSound_Blend(TESRegionDataGrass_Blend_Object* self, void* apRegionData)
 {
     TESRegionDataGrass_Blend_Object* pdata = self->vtable->func20(self);
     TESRegionDataGrass_Blend_Vtable* vt = pdata->vtable;
-    vt->func30(pdata, param, 2);
+    vt->func30(pdata, apRegionData, 2);
     return pdata;
 }
 

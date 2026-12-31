@@ -571,10 +571,10 @@ long long NiBSplineInterpolator_GetData(Self* self)
 
 // src: PC_PDB_2019 0x141c55de0 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types)
-void NiBSplineInterpolator::SetData(NiBSplineData* data, NiBSplineBasisData* basisData)
+void NiBSplineInterpolator::SetData(NiBSplineData* pkData, NiBSplineBasisData* pkBasisData)
 {
-    this->m_spData = data;
-    this->m_spBasisData = basisData;
+    this->m_spData = pkData;
+    this->m_spBasisData = pkBasisData;
 }
 
 // @f4 0x141c55e90  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:39
@@ -667,18 +667,18 @@ struct RefObject
     long m_refCount;
 };
 
-RefObject** NiPointer_NiBSplineBasisData_ctor(RefObject** slot, RefObject* object)
+RefObject** NiPointer_NiBSplineBasisData_ctor(RefObject** slot, RefObject* apObject)
 {
-    *slot = object;
-    if (object)
-        _InterlockedIncrement(&object->m_refCount);
+    *slot = apObject;
+    if (apObject)
+        _InterlockedIncrement(&apObject->m_refCount);
     return slot;
 }
 
 // @f4 0x141c55f50  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObj { void* vt; volatile long refCount; };
-struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* o); };
-RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p->refCount); }
+struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* apObject); };
+RefCountedPtr::RefCountedPtr(RefObj* apObject) : p(apObject) { if (p) _InterlockedIncrement(&p->refCount); }
 
 // @f4 0x141c55f70  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_NiBSplineBasisData_dtor {
@@ -730,18 +730,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -751,8 +751,8 @@ RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCo
 
 // @f4 0x141c55ff0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {

@@ -22,9 +22,9 @@ public:
     static void * operator new(unsigned __int64, void *);
 };
 
-void * hkcdFourAabb::operator new(unsigned __int64, void * arg1)
+void * hkcdFourAabb::operator new(unsigned __int64, void * p)
 {
-    return arg1;
+    return p;
 }
 
 // @f4 0x142b046e0  Havok/geometry/internal/classes/reflections/InternalhkcdFourAabbReflection.cpp:88

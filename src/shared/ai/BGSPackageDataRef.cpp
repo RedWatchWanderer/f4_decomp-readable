@@ -486,18 +486,18 @@ unsigned int PackageTarget_GetTargInterruptData(unsigned __int64);
 void PackageTarget_SetTargType(unsigned __int64, unsigned int);
 void PackageTarget_SetTargReference_BSPointerHandle(unsigned __int64, void*);
 
-void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int auiArg1, void*, Arg3* apArg3)
+void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int aeTargetData, void*, Arg3* ahRef)
 {
 	Local8 kLocal8;
 	unsigned int u102 = PackageTarget_GetTargType(apThis->u10);
 	if ((unsigned int)u102 == 5)
 	{
 	unsigned int u103 = PackageTarget_GetTargInterruptData(apThis->u10);
-	if ((unsigned int)u103 == (unsigned int)auiArg1)
+	if ((unsigned int)u103 == (unsigned int)aeTargetData)
 	{
 	PackageTarget_SetTargType(apThis->u10, 0);
 	unsigned __int64 u104 = apThis->u10;
-	kLocal8.u0 = apArg3->u0;
+	kLocal8.u0 = ahRef->u0;
 	PackageTarget_SetTargReference_BSPointerHandle(u104, &kLocal8);
 	}
 	}
@@ -1198,9 +1198,9 @@ void* CreateBGSPackageDataRef()
 #define IPackageData_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy(void*, IPackageData* product)
+void BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 

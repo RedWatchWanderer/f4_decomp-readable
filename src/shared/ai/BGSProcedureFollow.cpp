@@ -2424,7 +2424,7 @@ struct Container {
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int EnterIntoCombatToProtectLeaderFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(Container* self, void* visitor, void* arg)
+int CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(Container* self, void* arFunctor, void* apTarget)
 {
     int result = 1;
     for (uint32_t i = 0; i < self->count; i++)
@@ -2434,9 +2434,9 @@ int CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeade
             break;
         }
         Item* pgroup = self->items[i];
-        if (pgroup && CombatGroup_IsTarget(pgroup, arg))
+        if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = EnterIntoCombatToProtectLeaderFunctor_operator_call(visitor, pgroup);
+            result = EnterIntoCombatToProtectLeaderFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
@@ -3368,9 +3368,9 @@ void* BGSProcedureFollowTo::BGSProcedureFollowTo_scalar_deleting_dtor(unsigned i
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -3382,9 +3382,9 @@ void BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy(void*, IProcedure* 
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -3470,14 +3470,14 @@ struct BSPathingGoal
 {
 	char pad00[0x10];
 	Member10_Object k10;
-    void GetGoalAngleToFace(float afArg1);
+    void GetGoalAngleToFace(float afOnFailureValue);
 };
 
 void BSPathingGoal_GetZAngle(BSPathingGoal*, void*, float);
 
-void BSPathingGoal::GetGoalAngleToFace(float afArg1)
+void BSPathingGoal::GetGoalAngleToFace(float afOnFailureValue)
 {
-	BSPathingGoal_GetZAngle(this, &k10, afArg1);
+	BSPathingGoal_GetZAngle(this, &k10, afOnFailureValue);
 }
 
 // @f4 0x1406e08d0  bspathfinding/BSPathingRequest.h:174
@@ -3497,15 +3497,15 @@ struct BSPathingRequest_GetGoalAngleToFace_Part
 // Reasoned: updates the part at 0x48 toward the target at 0x58.
 struct BSPathingRequest_GetGoalAngleToFace_Owner
 {
-    void BSPathingRequest_GetGoalAngleToFace(float amount);
+    void BSPathingRequest_GetGoalAngleToFace(float afOnFailureValue);
 
     uint8_t              unk00[0x48];
     BSPathingRequest_GetGoalAngleToFace_Part   part;   // 0x48 (its target at 0x58)
 };
 
-void BSPathingRequest_GetGoalAngleToFace_Owner::BSPathingRequest_GetGoalAngleToFace(float amount)
+void BSPathingRequest_GetGoalAngleToFace_Owner::BSPathingRequest_GetGoalAngleToFace(float afOnFailureValue)
 {
-    part.Update(amount);
+    part.Update(afOnFailureValue);
 }
 
 // @f4 0x1406e08e0  game/ai/combat/CombatGroup.h:425

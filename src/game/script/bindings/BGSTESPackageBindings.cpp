@@ -98,10 +98,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, Closable21e* target)
+int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -119,10 +119,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
+int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -133,9 +133,9 @@ int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
 TESCustomPackageData* TESPackage_GetCustomPackageData(void* key);
 
 // src: reasoned; looks up the third argument and returns the record's +0x30 pointer, or null. Name unknown.
-void* GameScript_mem_Package_GetTemplate(void* unused0, void* unused1, void* key)
+void* GameScript_mem_Package_GetTemplate(void* apVM, void* auiStackID, void* apSelf)
 {
-    TESCustomPackageData* pdata = TESPackage_GetCustomPackageData(key);
+    TESCustomPackageData* pdata = TESPackage_GetCustomPackageData(apSelf);
     return pdata ? pdata->pTemplateParent : 0;
 }
 

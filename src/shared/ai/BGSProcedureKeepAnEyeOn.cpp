@@ -1084,7 +1084,7 @@ struct BGSProcedureDialogueActivateExecState_InitLoadGame_Obj {
     BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* unk10;
 };
 
-extern "C" void BGSProcedureKeepAnEyeOnExecState_InitLoadGame(BGSProcedureDialogueActivateExecState_InitLoadGame_Obj* self, void* arg)
+extern "C" void BGSProcedureKeepAnEyeOnExecState_InitLoadGame(BGSProcedureDialogueActivateExecState_InitLoadGame_Obj* self, void* apLoadGameBuffer)
 {
     BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* a = self->unk08;
     if (a != nullptr) {
@@ -1094,7 +1094,7 @@ extern "C" void BGSProcedureKeepAnEyeOnExecState_InitLoadGame(BGSProcedureDialog
     BGSProcedureDialogueActivateExecState_InitLoadGame_Sub* b = self->unk10;
     if (b != nullptr) {
         void** vt = *reinterpret_cast<void***>(b);
-        reinterpret_cast<void(*)(BGSProcedureDialogueActivateExecState_InitLoadGame_Sub*, void*)>(vt[0x1A])(b, arg);
+        reinterpret_cast<void(*)(BGSProcedureDialogueActivateExecState_InitLoadGame_Sub*, void*)>(vt[0x1A])(b, apLoadGameBuffer);
     }
 }
 
@@ -1716,9 +1716,9 @@ void* BGSProcedureKeepAnEyeOn::BGSProcedureKeepAnEyeOn_scalar_deleting_dtor(unsi
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureKeepAnEyeOn_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureKeepAnEyeOn_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

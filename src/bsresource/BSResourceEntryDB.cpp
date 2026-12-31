@@ -76,12 +76,12 @@ struct Record {
     uint64_t data;
 };
 
-Record* BSResource_EntryBase_ctor_uint(Record* dest, const Record* src, uint32_t index)
+Record* BSResource_EntryBase_ctor_uint(Record* dest, const Record* arID, uint32_t auiInitialCtrl)
 {
-    dest->unk00 = src->unk00;
-    dest->unk04 = src->unk04;
-    dest->unk08 = src->unk08;
-    dest->index = AtomicValue(index + 1);
+    dest->unk00 = arID->unk00;
+    dest->unk04 = arID->unk04;
+    dest->unk08 = arID->unk08;
+    dest->index = AtomicValue(auiInitialCtrl + 1);
     dest->data = 0;
     return dest;
 }
@@ -596,10 +596,10 @@ namespace BSResource
 extern void* BSResource_IEntryDB_QRequestQueuedCB_instance;
 
 // src: reasoned; replaces the global pointer and returns the previous one. Name unknown.
-void* BSResource_IEntryDB_SetRequestQueuedCB(void* value)
+void* BSResource_IEntryDB_SetRequestQueuedCB(void* apCB)
 {
     void* result = BSResource_IEntryDB_QRequestQueuedCB_instance;
-    BSResource_IEntryDB_QRequestQueuedCB_instance = value;
+    BSResource_IEntryDB_QRequestQueuedCB_instance = apCB;
     return result;
 }
 
@@ -628,9 +628,9 @@ bool BSResource_IEntryDB_QIsPrimaryLoadingThread()
 extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
 
 // Sets the global value.
-void BSResource_IEntryDB_SetPrimaryLoadingThreadID(uint32_t value)
+void BSResource_IEntryDB_SetPrimaryLoadingThreadID(uint32_t aThreadID)
 {
-    BSResource_IEntryDB_PrimaryLoadingThreadID = value;
+    BSResource_IEntryDB_PrimaryLoadingThreadID = aThreadID;
 }
 
 // @f4 0x141b6d6f0  bsresource/BSResourceEntryDB.cpp:69
@@ -1882,11 +1882,11 @@ public:
     virtual int Query(void* key, unsigned int mode, long long* found, char flag, long long value);
 };
 
-int BSResource_Location_CreateStream(BSResourceEntryDB* db, void* key, unsigned int mode, char flag, long long value)
+int BSResource_Location_CreateStream(BSResourceEntryDB* db, void* apPath, unsigned int arpResult, char abWritable, long long apTraverser)
 {
     long long found = 0;
-    if (key)
-        return db->Query(key, mode, &found, flag, value);
+    if (apPath)
+        return db->Query(apPath, arpResult, &found, abWritable, apTraverser);
     return 2;
 }
 

@@ -4348,11 +4348,11 @@ public:
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
-bool BGSLoadGameBuffer_LoadFormID_BGSArtObject(void* a_stream, BGSArtObject** a_spell)
+bool BGSLoadGameBuffer_LoadFormID_BGSArtObject(void* a_stream, BGSArtObject** arpForm)
 {
 	uint32_t iformID = 0;
 	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
-	*a_spell = dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(iformID));
+	*arpForm = dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(iformID));
 	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSArtObject

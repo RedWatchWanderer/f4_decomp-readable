@@ -1174,10 +1174,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int MainMenu_lambda_27ab0f2e_operator_call(void* self, Closable21e* target)
+int MainMenu_lambda_27ab0f2e_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1195,10 +1195,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int MainMenu_lambda_27ab0f2e_helper_func_cdecl(Closable221* self)
+int MainMenu_lambda_27ab0f2e_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -3302,15 +3302,15 @@ void MainMenu_ShowLoading(nsMainMenu_DLCChanged_ConfirmResetCallback_operator_ca
 // Reasoned: unless skipped, refreshes the part (0x10) and turns both settings on.
 struct nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Object
 {
-    void nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call(bool skip);
+    void nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call(bool acButtonPressed);
 
     uint8_t             unk00[0x10];
     nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Part* part; // 0x10
 };
 
-void nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Object::nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call(bool skip)
+void nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Object::nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call(bool acButtonPressed)
 {
-    if (!skip)
+    if (!acButtonPressed)
     {
         MainMenu_ShowLoading(part, NULL);
         nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Settings* settings = appMain;

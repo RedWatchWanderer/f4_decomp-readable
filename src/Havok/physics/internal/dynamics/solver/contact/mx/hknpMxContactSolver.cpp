@@ -445,9 +445,9 @@ void hknpMxContactSolver_setMergeFriction(hknpMxContactSolver* apArg1, Object* i
 // solver constants to the shared setup helper.
 
 
-extern "C" void hknpMxContactSolver_initConstants(void* self, float a, float b)
+extern "C" void hknpMxContactSolver_initConstants(void* self, float linearErrorRecoveryVelocity, float exponentialErrorRecoveryVelocity)
 {
-    hknpMxContactSolverSetup::initConstants(a, b);
+    hknpMxContactSolverSetup::initConstants(linearErrorRecoveryVelocity, exponentialErrorRecoveryVelocity);
 }
 
 // @f4 0x1417ac6f0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:232
@@ -1653,19 +1653,19 @@ void rotateInverseDirection(const hkMxVectorf<4>& rotation, const hkMxVectorf<M>
 
 // src: PC_PDB_2019 0x1417b5750
 template <>
-void rotateInverseDirection<3>(const hkMxVectorf<4>& rotation, const hkMxVectorf<3>& direction, hkMxVectorf<3>& result)
+void rotateInverseDirection<3>(const hkMxVectorf<4>& mat, const hkMxVectorf<3>& vIn, hkMxVectorf<3>& vOut)
 {
     hkMatrix3f matrix;
-    matrix.setCols(rotation.m_vec.v[0], rotation.m_vec.v[1], rotation.m_vec.v[2]);
+    matrix.setCols(mat.m_vec.v[0], mat.m_vec.v[1], mat.m_vec.v[2]);
     hkMatrix3f inverse;
     inverse._setTranspose(matrix);
     hkVector4f in0, in1, in2;
-    direction.getVector<0>(in0);
-    direction.getVector<1>(in1);
-    direction.getVector<2>(in2);
-    result.m_vec.v[0]._setRotatedDir(inverse, in0);
-    result.m_vec.v[1]._setRotatedDir(inverse, in1);
-    result.m_vec.v[2]._setRotatedDir(inverse, in2);
+    vIn.getVector<0>(in0);
+    vIn.getVector<1>(in1);
+    vIn.getVector<2>(in2);
+    vOut.m_vec.v[0]._setRotatedDir(inverse, in0);
+    vOut.m_vec.v[1]._setRotatedDir(inverse, in1);
+    vOut.m_vec.v[2]._setRotatedDir(inverse, in2);
 }
 }
 

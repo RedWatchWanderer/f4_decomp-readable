@@ -603,10 +603,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESQuestTarget_lambda_e9195cdc_operator_call(void* self, Closable21e* target)
+int TESQuestTarget_lambda_e9195cdc_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -624,10 +624,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESQuestTarget_lambda_e9195cdc_helper_func_cdecl(Closable221* self)
+int TESQuestTarget_lambda_e9195cdc_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }

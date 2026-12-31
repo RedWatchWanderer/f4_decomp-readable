@@ -215,14 +215,14 @@ void BSDistantTreeShader::RestoreGeometry(BSRenderPass* currentPass)
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes the name of distant-tree pass index into the buffer.
-void BSDistantTreeShader_GetTechniqueName(void* unused, uint32_t index, void* buffer, uint32_t size)
+void BSDistantTreeShader_GetTechniqueName(void* unused, uint32_t auiTechniqueID, void* apBuffer, uint32_t auiBufferSize)
 {
-    switch (index) {
+    switch (auiTechniqueID) {
     case 0:
-        BSsprintf_char_uint64(buffer, size, "BSDistantTree");
+        BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSDistantTree");
         break;
     case 1:
-        BSsprintf_char_uint64(buffer, size, "BSDistantTreeDepth");
+        BSsprintf_char_uint64(apBuffer, auiBufferSize, "BSDistantTreeDepth");
         break;
     }
 }

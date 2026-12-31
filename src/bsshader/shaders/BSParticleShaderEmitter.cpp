@@ -1714,16 +1714,16 @@ struct StringArray
     unsigned short capacity, size, occupied, growth;
     void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize(unsigned int capacity);
     void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt(unsigned int index, char* const& element);
-    unsigned int NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow(unsigned int index, char* const& element);
+    unsigned int NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow(unsigned int uiIndex, char* const& element);
 };
 
 // src: New Vegas growable array reference.
-unsigned int StringArray::NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow(unsigned int index, char* const& element)
+unsigned int StringArray::NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow(unsigned int uiIndex, char* const& element)
 {
-    if (index >= capacity)
-        NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize(index + growth);
-    NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt(index, element);
-    return index;
+    if (uiIndex >= capacity)
+        NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize(uiIndex + growth);
+    NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt(uiIndex, element);
+    return uiIndex;
 }
 
 // @f4 0x142b4bfc0  bsresource/bsresourcestreamer.h:162

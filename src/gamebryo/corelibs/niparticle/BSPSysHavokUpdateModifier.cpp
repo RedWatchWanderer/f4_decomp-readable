@@ -113,10 +113,10 @@ uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t self, uint64_t apDest, u
 void NiStream_ReadLinkID(void*);
 void NiPSysMeshUpdateModifier_LoadBinary(void*, void*);
 
-void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* apArg2)
+void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* arStream)
 {
-    NiPSysMeshUpdateModifier_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
+    NiPSysMeshUpdateModifier_LoadBinary(apArg1, arStream);
+    NiStream_ReadLinkID(arStream);
 }
 
 // @f4 0x141c60670  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:185
@@ -134,7 +134,7 @@ void NiPSysMeshUpdateModifier_LinkObject(LoadedObject* a_object, LoadSource* a_s
 class LoadedObject
 {
 public:
-	void BSPSysHavokUpdateModifier_LinkObject(LoadSource* a_source);
+	void BSPSysHavokUpdateModifier_LinkObject(LoadSource* arStream);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -149,10 +149,10 @@ public:
 	NiPointer<NiRefObject> m_object;  // 50
 };
 
-void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(LoadSource* a_source)
+void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(LoadSource* arStream)
 {
-	NiPSysMeshUpdateModifier_LinkObject(this, a_source);
-	m_object = NiStream_GetObjectFromLinkID(a_source);
+	NiPSysMeshUpdateModifier_LinkObject(this, arStream);
+	m_object = NiStream_GetObjectFromLinkID(arStream);
 }
 
 // @f4 0x141c606d0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:195
@@ -1075,8 +1075,8 @@ void NiPSysMeshUpdateModifier_dtor(NiPSysMeshUpdateModifier* apThis)
 
 // @f4 0x141c60ed0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1106,18 +1106,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

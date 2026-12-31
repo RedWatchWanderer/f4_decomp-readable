@@ -506,11 +506,11 @@ struct SourceRecord {
 
 int BSNavmesh_GetEdgeVertices_NiPoint3(void* owner, uint16_t kind, uint32_t flags, PairRecord* first, PairRecord* second);
 
-void BSPathingSearchRayCast_DrawEdge(void* context, SourceRecord* record)
+void BSPathingSearchRayCast_DrawEdge(void* context, SourceRecord* aEdge)
 {
     PairRecord point2;
     PairRecord second;
-    BSNavmesh_GetEdgeVertices_NiPoint3(record->owner, record->kind, record->flags, &second, &point2);
+    BSNavmesh_GetEdgeVertices_NiPoint3(aEdge->owner, aEdge->kind, aEdge->flags, &second, &point2);
 }
 
 // @f4 0x142557080  bscore/bstarrayalg.inl:404
@@ -1099,9 +1099,9 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(Obj* self,
 // @f4 0x1425577a0  bscore/BSTSmallArray.inl:36
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
-void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* apArg2, void* apArg3)
+void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x240);
+    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x240);
 }
 
 // @f4 0x1425577b0  bspathfinding/BSPathingSearchRayCast.h:99
@@ -1211,18 +1211,18 @@ struct SmallElementArray
 		return (header & 0x80000000) ? reinterpret_cast<ArrayElement48*>(&heapData) : heapData;
 	}
 
-	void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems(uint32_t a_start, uint32_t a_count);
+	void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems(uint32_t aiStartIndex, uint32_t aiCount);
 
 	uint32_t        header;    // 00
 	uint32_t        unk04;     // 04
 	ArrayElement48* heapData;  // 08 (or the first inline element)
 };
 
-// src: reasoned - destroys a_count elements starting at a_start.
-void SmallElementArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems(uint32_t a_start, uint32_t a_count)
+// src: reasoned - destroys aiCount elements starting at aiStartIndex.
+void SmallElementArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-	ArrayElement48* element = GetData() + a_start;
-	for (uint32_t i = 0; i < a_count; ++i)
+	ArrayElement48* element = GetData() + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i)
 		element[i].BSPathingNode_dtor();
 }
 
@@ -1314,10 +1314,10 @@ void InlineEntryArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swa
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Calls BSTArrayInternal_SwapElements for 0x48-byte items, giving it room for one item on the stack.
-void BSTArrayInternal_SwapItems_BSPathingNode_72_Swap(void* target, void* source)
+void BSTArrayInternal_SwapItems_BSPathingNode_72_Swap(void* apItem1, void* apItem2)
 {
     char tempBuffer[0x48];
-    BSTArrayInternal_SwapElements(target, source, tempBuffer, 0x48);
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, 0x48);
 }
 
 // @f4 0x142b3fc40  bspathfinding/BSPathingSearchRayCast.cpp:43

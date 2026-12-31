@@ -195,15 +195,15 @@ void NiNode_SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream);   // NiN
 
 // src: RTTI (slot 30 of BSRangeNode's vtable) and Gamebryo (SaveBinary): the base node, then the bytes at +0x142,
 // +0x143 and +0x141.
-void SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream)
+void SaveBinary(BSRangeNodeView* node, RangeNodeStream& arStream)
 {
-    NiNode_SaveBinary(node, stream);
+    NiNode_SaveBinary(node, arStream);
     uint8_t cval = node->unk142;
-    RangeNodeSaveBinary(stream, cval);
+    RangeNodeSaveBinary(arStream, cval);
     cval = node->unk143;
-    RangeNodeSaveBinary(stream, cval);
+    RangeNodeSaveBinary(arStream, cval);
     cval = node->unk141;
-    RangeNodeSaveBinary(stream, cval);
+    RangeNodeSaveBinary(arStream, cval);
 }
 
 // @f4 0x141cbff70  bsmain/BSRangeNode.cpp:161
@@ -570,7 +570,7 @@ struct Obj {
     unsigned char m_value;
 };
 
-void BSRangeNode_SetMax(Obj* self, unsigned char v) { self->m_value = v; }
+void BSRangeNode_SetMax(Obj* self, unsigned char acVal) { self->m_value = acVal; }
 
 // @f4 0x141cc0330  bsmain/BSRangeNode.h:56
 namespace ns_BSRangeNode_SetMin {

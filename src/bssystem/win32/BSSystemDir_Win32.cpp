@@ -48,9 +48,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 int BSTranslateFileError_ulong(unsigned long error);
 
 // src: Windows import (CreateDirectoryA, GetLastError); 0 on success, else the translated error. Name unknown.
-int BSSystemDir_MakeDir(const char* path)
+int BSSystemDir_MakeDir(const char* apcPath)
 {
-    if (!CreateDirectoryA(path, 0)) {
+    if (!CreateDirectoryA(apcPath, 0)) {
         return BSTranslateFileError_ulong(GetLastError());
     }
     return 0;

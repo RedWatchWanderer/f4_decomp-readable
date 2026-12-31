@@ -3869,10 +3869,10 @@ struct Vec2
     float y;
 };
 
-void Scaleform_Render_Point_float_SetPoint_AS3_All_3(Vec2* out, float x, float y)
+void Scaleform_Render_Point_float_SetPoint_AS3_All_3(Vec2* out, float x2, float y2)
 {
-    out->x = x;
-    out->y = y;
+    out->x = x2;
+    out->y = y2;
 }
 
 // @f4 0x1420d1080  Scaleform/gfx/gfx_player.h:548

@@ -166,17 +166,17 @@ struct SpacePosition
     uint32_t unk0C;
     void* space;
 
-    float BGSWorldLocation_GetDistanceSquared(const SpacePosition& other) const;
+    float BGSWorldLocation_GetDistanceSquared(const SpacePosition& arWorldLocation) const;
 };
 
 // Squared distance to another position in the same space; FLT_MAX across spaces.
-float SpacePosition::BGSWorldLocation_GetDistanceSquared(const SpacePosition& other) const
+float SpacePosition::BGSWorldLocation_GetDistanceSquared(const SpacePosition& arWorldLocation) const
 {
-    if (space != other.space)
+    if (space != arWorldLocation.space)
         return FLT_MAX;
-    float dx = other.x - x;
-    float dy = other.y - y;
-    float dz = other.z - z;
+    float dx = arWorldLocation.x - x;
+    float dy = arWorldLocation.y - y;
+    float dz = arWorldLocation.z - z;
     return dx * dx + dy * dy + dz * dz;
 }
 
@@ -195,13 +195,13 @@ struct Position
 
 extern float real_7f7fffff;
 
-float BGSWorldLocation_GetModifiedDistanceSquared(const Position* a, const Position* b, const Vec3* scale)
+float BGSWorldLocation_GetModifiedDistanceSquared(const Position* a, const Position* arWorldLocation, const Vec3* arCoordMult)
 {
-    if (a->cell != b->cell)
+    if (a->cell != arWorldLocation->cell)
         return real_7f7fffff;
-    float dx = (b->x - a->x) * scale->x;
-    float dy = (b->y - a->y) * scale->y;
-    float dz = (b->z - a->z) * scale->z;
+    float dx = (arWorldLocation->x - a->x) * arCoordMult->x;
+    float dy = (arWorldLocation->y - a->y) * arCoordMult->y;
+    float dz = (arWorldLocation->z - a->z) * arCoordMult->z;
     return dx * dx + dy * dy + dz * dz;
 }
 

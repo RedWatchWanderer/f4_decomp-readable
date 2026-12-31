@@ -240,15 +240,15 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
 struct Src_fa30 { char pad[0xc]; uint8_t val; };
 struct Arr_fa30 { char pad[8]; uint8_t* data; uint32_t cap; uint32_t pos; };
 
-void BGSProcedureHeadtrackExecState_SaveGame(Src_fa30* src, Arr_fa30* arr)
+void BGSProcedureHeadtrackExecState_SaveGame(Src_fa30* src, Arr_fa30* apSaveGameBuffer)
 {
     AITimeStamp_SaveGame((char*)src + 8);
     uint8_t v = src->val;
-    uint32_t n = arr->pos + 1;
-    if (n > arr->cap)
-        BGSSaveGameBuffer_ExpandBuffer(arr, n);
-    arr->data[arr->pos] = v;
-    arr->pos = n;
+    uint32_t n = apSaveGameBuffer->pos + 1;
+    if (n > apSaveGameBuffer->cap)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, n);
+    apSaveGameBuffer->data[apSaveGameBuffer->pos] = v;
+    apSaveGameBuffer->pos = n;
 }
 
 // @f4 0x14000fa90  shared/ai/BGSProcedureHeadtrack.cpp:192
@@ -3896,11 +3896,11 @@ void Table::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IB
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2
 
 // @f4 0x140012920  shared/ai/BGSProcedure.h:207
-void BGSProcedureBase_SetSuccessCompletesPackage(void* procedure, bool enabled)
+void BGSProcedureBase_SetSuccessCompletesPackage(void* procedure, bool abVal)
 {
     char* record = static_cast<char*>(procedure);
     uint32_t& flags = *reinterpret_cast<uint32_t*>(record + 0x28);
-    if (enabled)
+    if (abVal)
         flags |= 1;
     else
         flags &= ~1u;
@@ -3925,16 +3925,16 @@ void BSTScatterTableKernel_SetTableCounters_IProcedure(ThreeInts* ptr, int auiSi
 
 // @f4 0x140012940  bscore/BSTScatterTable.h:1617
 // Copies the given 64-bit value into the second 8-byte slot of the object.
-void BSTScatterTableDefaultKVStorage_SetValue_IProcedure(uint64_t* object, const uint64_t* newValue)
+void BSTScatterTableDefaultKVStorage_SetValue_IProcedure(uint64_t* object, const uint64_t* aValue)
 {
-    object[1] = *newValue;
+    object[1] = *aValue;
 }
 
 // @f4 0x140012950  bscore/BSTScatterTable.h:79
 // Copies the given 64-bit value into the second 8-byte slot of the object.
-void BSTScatterTableEntry_SetValue_IProcedure(uint64_t* object, const uint64_t* newValue)
+void BSTScatterTableEntry_SetValue_IProcedure(uint64_t* object, const uint64_t* aValue)
 {
-    object[1] = *newValue;
+    object[1] = *aValue;
 }
 
 // @f4 0x140012960  WindowsKits/8.0/include/um/directxmathvector.inl:2822

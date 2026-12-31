@@ -845,9 +845,9 @@ void* BSTSmallArray_BSAudioMonitor_Request_3_ctor(void* apArg1)
 // @f4 0x1402cc100  shared/audio/BGSAudio.h:78
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
-void* BGSAudio_FXContext_ctor(char* apThis, const char* apName)
+void* BGSAudio_FXContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "sound\\");
+	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "sound\\");
 	return apThis;
 }
 
@@ -1758,9 +1758,9 @@ void BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Destroy(BGSSo
 }   // namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Destroy
 
 // @f4 0x1402ccb90  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_BGSSoundDescriptor(void* rcx)
+void BSTScatterTableKernel_DestructEntry_BGSSoundDescriptor(void* apEntry)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void**)((char*)apEntry + 0x10) = nullptr;
 }
 
 // @f4 0x1402ccba0  bscore/BSTArray.inl:1452

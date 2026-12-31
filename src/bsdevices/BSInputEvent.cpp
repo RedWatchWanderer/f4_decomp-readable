@@ -327,11 +327,11 @@ struct BSInputEventReceiver
     uint32_t uiCurrInputTimeCount;
 };
 
-void BSInputEventQueue::RestartTimeCount(BSInputEventReceiver& output)
+void BSInputEventQueue::RestartTimeCount(BSInputEventReceiver& arReceiver)
 {
     ScopedReadLock readLock((void*)&InputLock);
 
-    output.uiCurrInputTimeCount = uiEventTimeCounter;
+    arReceiver.uiCurrInputTimeCount = uiEventTimeCounter;
 }
 
 
@@ -411,18 +411,18 @@ struct BSInputEventQueue_AddCursorMoveEvent_Queue
 {
     BSInputEventQueue_AddCursorMoveEvent_Entry* BSInputEventQueue_GetCachedEvent_CursorMoveEvent(int32_t type, void* pool, uint8_t flags);
     void                 BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue_AddCursorMoveEvent_Entry* entry);
-    void                 BSInputEventQueue_AddCursorMoveEvent(int32_t a, int32_t b, int32_t c);
+    void                 BSInputEventQueue_AddCursorMoveEvent(int32_t aDeviceID, int32_t aiPosX, int32_t aiPosY);
 
     uint8_t unk000[0xb18];
     uint8_t pool[8]; // 0xb18
 };
 
-void BSInputEventQueue_AddCursorMoveEvent_Queue::BSInputEventQueue_AddCursorMoveEvent(int32_t a, int32_t b, int32_t c)
+void BSInputEventQueue_AddCursorMoveEvent_Queue::BSInputEventQueue_AddCursorMoveEvent(int32_t aDeviceID, int32_t aiPosX, int32_t aiPosY)
 {
     BSInputEventQueue_AddCursorMoveEvent_Entry* pevent = BSInputEventQueue_GetCachedEvent_CursorMoveEvent(IET_CURSOR_MOVE, pool, 3);
     if (pevent)
     {
-        pevent->CursorMoveEvent_Init(a, b, c);
+        pevent->CursorMoveEvent_Init(aDeviceID, aiPosX, aiPosY);
         BSInputEventQueue_PushOntoInputQueue(pevent);
     }
 }

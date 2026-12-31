@@ -388,9 +388,9 @@ class BGShkMatFadeController;
 
 // src: RTTI (slot 2 of BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>* creator, BShkNonTransformController* object)
+void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>* creator, BShkNonTransformController* apCreatedObject)
 {
-    delete object;
+    delete apCreatedObject;
 }
 
 // @f4 0x140f9a9b0  game/ai/animation/BGShkMatFadeController.cpp:92

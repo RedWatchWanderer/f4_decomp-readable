@@ -2127,12 +2127,12 @@ namespace ns_HasKeyframedDoorLayer {
 class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(void* self, void** out);
 
-extern "C" uint8_t HasKeyframedDoorLayer(NiAVObject* self)
+extern "C" uint8_t HasKeyframedDoorLayer(NiAVObject* apAV)
 {
     uint8_t result = 0;
-    if (self != nullptr) {
+    if (apAV != nullptr) {
         void* ptr = &result;
-        BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(self, &ptr);
+        BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(apAV, &ptr);
         return result;
     }
     return 0;
@@ -2176,12 +2176,12 @@ struct BipedLayerCheck
 	bool* result;  // 00
 };
 
-int BipedLayerCheck::operator()(bhkNPCollisionObject* a_object)
+int BipedLayerCheck::operator()(bhkNPCollisionObject* apColObj)
 {
-	if (a_object && a_object->GetBodyId().serialAndIndex != 0x7FFFFFFF) {
-		CFilter filter = a_object->GetCollisionFilterInfo();
+	if (apColObj && apColObj->GetBodyId().serialAndIndex != 0x7FFFFFFF) {
+		CFilter filter = apColObj->GetCollisionFilterInfo();
 		int32_t layer;
-		*result = (a_object->GetBody()->flags & 4) && ((unsigned)((layer = filter.GetCollisionLayer()) - 2) <= 1);
+		*result = (apColObj->GetBody()->flags & 4) && ((unsigned)((layer = filter.GetCollisionLayer()) - 2) <= 1);
 	}
 	return *result != false ? 1 : 0;
 }

@@ -292,10 +292,10 @@ void UISaveLoadManager::ResetSaveList()
 typedef void (*CallbackFunc)();
 
 // src: reasoned name; calls the given callback if there is one and always reports success
-bool InvokeOptionalCallback(void* a_context, CallbackFunc a_callback)
+bool InvokeOptionalCallback(void* a_context, CallbackFunc apWinCallback)
 {
-    if (a_callback)
-        a_callback();
+    if (apWinCallback)
+        apWinCallback();
     return true;
 }
 
@@ -377,16 +377,16 @@ struct State
 void Scaleform_GFx_Value_operator_assign(void** slot, void* context);
 int Scaleform_GFx_Value_ObjectInterface_GetArraySize(void* first, void* second);
 
-void UISaveLoadManager_SetSaveLoadListParams(State* state, void* context, uint8_t flag)
+void UISaveLoadManager_SetSaveLoadListParams(State* state, void* arEntryList, uint8_t abyBatchSize)
 {
-    Scaleform_GFx_Value_operator_assign(&state->unk28, context);
+    Scaleform_GFx_Value_operator_assign(&state->unk28, arEntryList);
     if ((state->unk30 & 0x8f) == 9) {
         int result = Scaleform_GFx_Value_ObjectInterface_GetArraySize(state->unk28, state->unk38);
-        state->unk58 = flag;
+        state->unk58 = abyBatchSize;
         if (result == 0)
             state->unk5b = (uint8_t)result;
     } else {
-        state->unk58 = flag;
+        state->unk58 = abyBatchSize;
     }
 }
 

@@ -96,17 +96,17 @@ struct Owner {
     char unknown000[0x18];
     Member member;
 
-    void BSNonUniformScaleExtraData_SaveBinary(Arg* arg);
+    void BSNonUniformScaleExtraData_SaveBinary(Arg* arStream);
 };
 
 void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
 void NiPoint3_SaveBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::BSNonUniformScaleExtraData_SaveBinary(Arg* arg)
+void Owner::BSNonUniformScaleExtraData_SaveBinary(Arg* arStream)
 {
-    NiExtraData_SaveBinary(this, arg);
-    NiPoint3_SaveBinary(&member, arg);
+    NiExtraData_SaveBinary(this, arStream);
+    NiPoint3_SaveBinary(&member, arStream);
 }
 
 // @f4 0x141cff710  bsmain/BSNonUniformScaleExtraData.cpp:108

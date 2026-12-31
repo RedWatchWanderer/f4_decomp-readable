@@ -956,11 +956,11 @@ extern "C" bool BGSAnimSoundStateManager_IsAnimSoundTag(void* self, uint32_t val
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void UIUtils_PlayMenuSound_char(void* self);
 
-extern "C" int BookMenu_ProcessEvent(void* self, uint8_t* obj)
+extern "C" int BookMenu_ProcessEvent(void* self, uint8_t* arEventC)
 {
-    uint32_t value = BSFixedString_QLength(obj + 0x10);
-    if (BGSAnimSoundStateManager_IsAnimSoundTag(obj + 8, value)) {
-        void* p = BSFixedString_QString(obj + 0x10);
+    uint32_t value = BSFixedString_QLength(arEventC + 0x10);
+    if (BGSAnimSoundStateManager_IsAnimSoundTag(arEventC + 8, value)) {
+        void* p = BSFixedString_QString(arEventC + 0x10);
         UIUtils_PlayMenuSound_char(p);
     }
     return 1;
@@ -1751,23 +1751,23 @@ void NiQuaternion_FromRotation(Vector4* out, const Int3* in);
 Vector4* NiQuaternion_operator_sub(Vector4* value, Vector4* scratch);
 
 void LocationRotationInterpolator_StartInterpolation(State* state,
-                               const Int3* sourceA,
-                               const Int3* sourceB,
-                               const Int3* sourceC,
-                               const Int3* sourceD,
-                               float value1, float value2,
-                               float value3, float value4,
-                               uint32_t value5, float value6)
+                               const Int3* aStartLocation,
+                               const Int3* aStartRotation,
+                               const Int3* aEndLocation,
+                               const Int3* aEndRotation,
+                               float afOffsetStart, float afOffsetEnd,
+                               float afScaleStart, float afScaleEnd,
+                               uint32_t aeEaseType, float afDuration)
 {
-    state->unk00 = sourceA->x;
-    state->unk04 = sourceA->y;
-    state->unk08 = sourceA->z;
-    NiQuaternion_FromRotation(&state->direction, sourceB);
+    state->unk00 = aStartLocation->x;
+    state->unk04 = aStartLocation->y;
+    state->unk08 = aStartLocation->z;
+    NiQuaternion_FromRotation(&state->direction, aStartRotation);
 
-    state->unk0c = sourceC->x;
-    state->unk10 = sourceC->y;
-    state->unk14 = sourceC->z;
-    NiQuaternion_FromRotation(&state->opposite, sourceD);
+    state->unk0c = aEndLocation->x;
+    state->unk10 = aEndLocation->y;
+    state->unk14 = aEndLocation->z;
+    NiQuaternion_FromRotation(&state->opposite, aEndRotation);
 
     float dot = state->opposite.Dot(state->direction);
     if (!(dot >= 0.0f)) {
@@ -1779,13 +1779,13 @@ void LocationRotationInterpolator_StartInterpolation(State* state,
         state->opposite.w.bits = result->w.bits;
     }
 
-    state->unk38 = value1;
-    state->unk3c = value2;
-    state->unk40 = value3;
-    state->unk48 = value5;
+    state->unk38 = afOffsetStart;
+    state->unk3c = afOffsetEnd;
+    state->unk40 = afScaleStart;
+    state->unk48 = aeEaseType;
     state->unk54 = false;
-    state->unk4c = value6;
-    state->unk44 = value4;
+    state->unk4c = afDuration;
+    state->unk44 = afScaleEnd;
     state->unk50 = (float)appTimer_uiLastTime;
 }
 

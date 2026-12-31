@@ -193,10 +193,10 @@ void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32
 }
 
 // @f4 0x1428ca780  bsshader/BSShadowDirectionalLight.cpp:1009
-int BSShadowDirectionalLight_GetPassExtraParam(int handle, int value)
+int BSShadowDirectionalLight_GetPassExtraParam(int handle, int auiAccumFlag)
 {
     (void)handle;
-    return value;
+    return auiAccumFlag;
 }
 
 // @f4 0x1428ca790  bsshader/BSShadowDirectionalLight.cpp:1018
@@ -265,12 +265,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSShadowDirectionalLight_operator_delete(void* block)
+void BSShadowDirectionalLight_operator_delete(void* ptr)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
 }
 
 // @f4 0x1428cd1d0
@@ -325,7 +325,7 @@ void BSShaderAccumulator::SetDepthPassIndex(unsigned int v) { uiDepthPassIndex =
 
 // @f4 0x1428cd260  gamebryo/corelibs/nimain/NiCullingProcess.h:113
 
-void NiCullingProcess::SetIgnorePreprocess(bool v) { bIgnorePreprocess = v; }
+void NiCullingProcess::SetIgnorePreprocess(bool abIgnore) { bIgnorePreprocess = abIgnore; }
 
 // @f4 0x1428cd270  bsmain/BSCullingProcess.h:450
 

@@ -121,7 +121,7 @@ struct NiPSysRotationModifier {
     virtual void IsBhkLimitedHingeConstraint();
     virtual void IsbhkNPCollisionObject();
     virtual void CreateClone();
-    virtual void LoadBinary(NiStream& stream);
+    virtual void LoadBinary(NiStream& kStream);
 
     uint8_t base_8[0x28];
     float initialRotSpeed;
@@ -134,22 +134,22 @@ struct NiPSysRotationModifier {
 };
 
 // src: RTTI (NiPSysRotationModifier, virtual function slot 27); field names from the New Vegas twin; the method name is reasoned from what the slot does (it reads the object from a stream)
-void NiPSysRotationModifier::LoadBinary(NiStream& stream)
+void NiPSysRotationModifier::LoadBinary(NiStream& kStream)
 {
-    NiPSysModifier_LoadBinary(this, &stream);
-    stream.ReadBytes(&initialRotSpeed, 4);
-    if (stream.nifVersion >= 0x14000002) {
-        stream.ReadBytes(&initialRotSpeedVar, 4);
-        stream.ReadBytes(&initialRotAngle, 4);
-        stream.ReadBytes(&initialRotAngleVar, 4);
+    NiPSysModifier_LoadBinary(this, &kStream);
+    kStream.ReadBytes(&initialRotSpeed, 4);
+    if (kStream.nifVersion >= 0x14000002) {
+        kStream.ReadBytes(&initialRotSpeedVar, 4);
+        kStream.ReadBytes(&initialRotAngle, 4);
+        kStream.ReadBytes(&initialRotAngleVar, 4);
         uint8_t bRandomRotSpeedSign;
-        stream.ReadBytes(&bRandomRotSpeedSign, 1);
+        kStream.ReadBytes(&bRandomRotSpeedSign, 1);
         randomInitialAxis = bRandomRotSpeedSign != 0;
     }
     uint8_t signFlag;
-    stream.ReadBytes(&signFlag, 1);
+    kStream.ReadBytes(&signFlag, 1);
     randomRotSpeedSign = signFlag != 0;
-    NiPoint3_LoadBinary(initialAxis, &stream);
+    NiPoint3_LoadBinary(initialAxis, &kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
 

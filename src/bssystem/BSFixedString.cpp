@@ -362,11 +362,11 @@ BSFixedString::BSFixedString(const BSFixedStringCS& aRhs)
 }   // namespace ns_BSFixedString_ctor_BSFixedStringCS
 
 // @f4 0x141b41e40  bssystem/BSFixedString.cpp:1002
-void* BSFixedString_ctor_3(void* rcx, void* rdx)
+void* BSFixedString_ctor_3(void* rcx, void* aRhs)
 {
-    void* temp = *static_cast<void**>(rdx);
+    void* temp = *static_cast<void**>(aRhs);
     *static_cast<void**>(rcx) = temp;
-    *static_cast<void**>(rdx) = nullptr;
+    *static_cast<void**>(aRhs) = nullptr;
     return rcx;
 }
 
@@ -501,15 +501,15 @@ FixedString& FixedString::BSFixedString_operator_assign_BSFixedStringCS(const Fi
 }   // namespace ns_BSFixedString_operator_assign_BSFixedStringCS
 
 // @f4 0x141b41fc0  bssystem/BSFixedString.cpp:1057
-extern "C" void* BSFixedString_operator_assign_2(void* dest, void* src)
+extern "C" void* BSFixedString_operator_assign_2(void* dest, void* aRhs)
 {
-    void* src_val = *static_cast<void**>(src);
+    void* src_val = *static_cast<void**>(aRhs);
     void* dest_val = *static_cast<void**>(dest);
 
     if (src_val != dest_val)
     {
         *static_cast<void**>(dest) = src_val;
-        *static_cast<void**>(src) = dest_val;
+        *static_cast<void**>(aRhs) = dest_val;
     }
 
     return dest;
@@ -609,9 +609,9 @@ bool operator_ne_BSFixedString_char()
 
 void* operator_eq_BSFixedString_char(void*, void*);
 
-void* operator_eq_char_BSFixedString(char* rcx, char* rdx)
+void* operator_eq_char_BSFixedString(char* apLhs, char* aRhs)
 {
-    return operator_eq_BSFixedString_char(rdx, rcx);
+    return operator_eq_BSFixedString_char(aRhs, apLhs);
 }
 
 // @f4 0x141b42140  bssystem/BSFixedString.cpp:1126
@@ -939,9 +939,9 @@ bool operator_ne_BSFixedStringW_wchar_t()
 // @f4 0x141b42640  bssystem/BSFixedString.cpp:1297
 uint8_t operator_eq_BSFixedStringW(void*, void*);
 
-bool operator_ne_wchar_t_BSFixedStringW(void* object, void* object2)
+bool operator_ne_wchar_t_BSFixedStringW(void* apLhs, void* aRhs)
 {
-    return operator_eq_BSFixedStringW(object2, object) == 0;
+    return operator_eq_BSFixedStringW(aRhs, apLhs) == 0;
 }
 
 // @f4 0x141b426a0  bssystem/BSFixedString.cpp:1306
@@ -1034,26 +1034,26 @@ struct Entry {
 
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(const BSFixedStringCS& other);
+    BSFixedStringCS(const BSFixedStringCS& aRhs);
 
 private:
     BSStringPool::Entry* entry;
 };
 
 // src: PC_PDB_2019 0x141b42770
-BSFixedStringCS::BSFixedStringCS(const BSFixedStringCS& other)
+BSFixedStringCS::BSFixedStringCS(const BSFixedStringCS& aRhs)
 {
-    BSStringPool::Entry* value = other.entry;
+    BSStringPool::Entry* value = aRhs.entry;
     if (value)
         value->Acquire();
     entry = value;
 }
 
 // @f4 0x141b427c0  bssystem/BSFixedString.cpp:1335
-extern "C" void* BSFixedStringCS_ctor_3(void* dest, void* src)
+extern "C" void* BSFixedStringCS_ctor_3(void* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)src;
-    *(uint64_t*)src = 0;
+    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    *(uint64_t*)aRhs = 0;
 
     return dest;
 }
@@ -1376,17 +1376,17 @@ void GetEntry_wchar_t(BSStringPool::Entry*& result, const wchar_t* string, bool 
 // A pooled string: the pool entry it holds.  src: Fallout 3 twin (BSFixedString), modding community (F4SE StringCache::Ref)
 class BSFixedString {
 public:
-    BSFixedString(const wchar_t* string);
+    BSFixedString(const wchar_t* apString);
 
     BSStringPool::Entry* data;
 };
 
 // Looks the wide text up in the string pool (empty for a null pointer).  src: modding community (F4SE 0.6.23, Ref::ctor_w)
-BSFixedString::BSFixedString(const wchar_t* string)
+BSFixedString::BSFixedString(const wchar_t* apString)
     : data(0)
 {
-    if (string) {
-        GetEntry_wchar_t(data, string, true);
+    if (apString) {
+        GetEntry_wchar_t(data, apString, true);
     }
 }
 
@@ -1425,10 +1425,10 @@ BSFixedStringWCS::BSFixedStringWCS(const BSFixedStringWCS& aRhs)
 }   // namespace ns_BSFixedStringWCS_ctor_2
 
 // @f4 0x141b42be0  bssystem/BSFixedString.cpp:1487
-extern "C" void* BSFixedStringWCS_ctor_3(void* dest, void* src)
+extern "C" void* BSFixedStringWCS_ctor_3(void* dest, void* aRhs)
 {
-    *(uint64_t*)dest = *(uint64_t*)src;
-    *(uint64_t*)src = 0;
+    *(uint64_t*)dest = *(uint64_t*)aRhs;
+    *(uint64_t*)aRhs = 0;
 
     return dest;
 }
@@ -1651,9 +1651,9 @@ bool operator_ne_BSFixedStringWCS_wchar_t()
 // @f4 0x141b42e80  bssystem/BSFixedString.cpp:1600
 uint8_t operator_eq_BSFixedStringWCS(void*, void*);
 
-bool operator_ne_wchar_t_BSFixedStringWCS(void* object, void* object2)
+bool operator_ne_wchar_t_BSFixedStringWCS(void* apLhs, void* aRhs)
 {
-    return operator_eq_BSFixedStringWCS(object2, object) == 0;
+    return operator_eq_BSFixedStringWCS(aRhs, apLhs) == 0;
 }
 
 // @f4 0x141b42eb0  bssystem/BSFixedString.cpp:1555

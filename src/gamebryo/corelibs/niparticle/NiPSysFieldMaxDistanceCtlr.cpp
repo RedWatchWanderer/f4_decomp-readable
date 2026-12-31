@@ -188,16 +188,16 @@ struct Inner
 
 struct Object
 {
-    void NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* value) const;
+    void NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* fValue) const;
 
     uint8_t unk00[0x58];
     Inner* inner; // 0x58
 };
 
 // Copies the inner object's value out.
-void Object::NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* value) const
+void Object::NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *value = inner->value;
+    *fValue = inner->value;
 }
 
 // @f4 0x141c72690  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:53
@@ -229,14 +229,14 @@ public:
 class NiPSysFieldMaxDistanceCtlr : public NiPSysModifierCtlr
 {
 public:
-    void SetTargetFloatValue(float value);
+    void SetTargetFloatValue(float fValue);
 };
 
-void NiPSysFieldMaxDistanceCtlr::SetTargetFloatValue(float value)
+void NiPSysFieldMaxDistanceCtlr::SetTargetFloatValue(float fValue)
 {
     NiPSysFieldModifier* field = static_cast<NiPSysFieldModifier*>(modifier);
-    field->maxDistance = value;
-    field->maxDistanceSquared = value * value;
+    field->maxDistance = fValue;
+    field->maxDistanceSquared = fValue * fValue;
 }
 
 // @f4 0x141c726b0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:73
@@ -305,10 +305,10 @@ struct ValueCache {
 };
 
 // Stores the value and caches its square.  src: NiPSysFieldModifier_SetMaxDistance (address).
-void NiPSysFieldModifier_SetMaxDistance(ValueCache* self, float value)
+void NiPSysFieldModifier_SetMaxDistance(ValueCache* self, float fMaxDistance)
 {
-    self->value = value;
-    self->squared = value * value;
+    self->value = fMaxDistance;
+    self->squared = fMaxDistance * fMaxDistance;
 }
 
 // @f4 0x142af36a0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:20

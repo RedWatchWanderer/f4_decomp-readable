@@ -186,8 +186,8 @@ bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* arRetByte)
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read2BytesFromBoundStream(void* const* stream, void* destination) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 2, 2);
+bool Read2BytesFromBoundStream(void* const* stream, void* arRetShort) {
+    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetShort, 2, 2);
     return true;
 }
 
@@ -228,8 +228,8 @@ bool Read4BytesFromBoundStream(void* const* stream, void* arRetInt) {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read8BytesFromBoundStream(void* const* stream, void* destination) {
-    BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 8, 8);
+bool Read8BytesFromBoundStream(void* const* stream, void* arRetInt) {
+    BGSLoadGameBuffer_LoadDataEndian(stream[1], arRetInt, 8, 8);
     return true;
 }
 
@@ -1351,12 +1351,12 @@ struct Self {
 };
 
 // Calls the object's third virtual function when the object is not null; returns the object.
-Self* BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire(Self* object)
+Self* BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Acquire(Self* apPtr)
 {
-    if (object) {
-        object->Notify();
+    if (apPtr) {
+        apPtr->Notify();
     }
-    return object;
+    return apPtr;
 }
 
 // @f4 0x140f40ea0  bscore/BSTArray.inl:731

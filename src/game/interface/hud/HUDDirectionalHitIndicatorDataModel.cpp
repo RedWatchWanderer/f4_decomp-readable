@@ -2579,11 +2579,11 @@ struct EnabledChecker {
 bool CompareArrays_HUDDirectionalHitIndicatorData(void* subject, EnabledChecker* checker, CheckScratch* scratch);  // the check
 
 // src: reasoned name (one instance of a template). Whether the checker is enabled and the subject passes its check.
-bool BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue(EnabledChecker* checker, void* subject)
+bool BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue(EnabledChecker* checker, void* arValue)
 {
     if (checker->enabled) {
         CheckScratch scratch;
-        if (CompareArrays_HUDDirectionalHitIndicatorData(subject, checker, &scratch)) {
+        if (CompareArrays_HUDDirectionalHitIndicatorData(arValue, checker, &scratch)) {
             return true;
         }
     }

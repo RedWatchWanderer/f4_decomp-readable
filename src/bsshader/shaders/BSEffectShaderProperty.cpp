@@ -753,14 +753,14 @@ struct EffectShaderProperty {
     EffectShaderData* data;
 };
 
-int BSEffectShaderProperty_ForEachTexture(EffectShaderProperty* property, EffectValueSink* sink) {
+int BSEffectShaderProperty_ForEachTexture(EffectShaderProperty* property, EffectValueSink* arVisitor) {
     uint64_t firstValue = property->data->values[0];
-    int ires = sink->consume(firstValue);
+    int ires = arVisitor->consume(firstValue);
     if (ires == 1) {
-        sink->consume(property->data->values[1]);
-        sink->consume(property->data->values[2]);
-        sink->consume(property->data->values[3]);
-        sink->consume(property->data->values[4]);
+        arVisitor->consume(property->data->values[1]);
+        arVisitor->consume(property->data->values[2]);
+        arVisitor->consume(property->data->values[3]);
+        arVisitor->consume(property->data->values[4]);
     }
     return ires;
 }
@@ -790,20 +790,20 @@ void BSEffectShaderProperty::BSEffectShaderProperty_LoadTextures()
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphAVObjects_DoSetColor(void* owner, void* value);
 
-void BSEffectShaderProperty_SetBaseColorRecurse(void* owner, void* value)
+void BSEffectShaderProperty_SetBaseColorRecurse(void* apObject, void* aBaseColor)
 {
-    void* setColorFunctor = value;
-    BSVisit_TraverseScenegraphAVObjects_DoSetColor(owner, &setColorFunctor);
+    void* setColorFunctor = aBaseColor;
+    BSVisit_TraverseScenegraphAVObjects_DoSetColor(apObject, &setColorFunctor);
 }
 
 // @f4 0x1427cb7e0  bsshader/shaders/BSEffectShaderProperty.cpp:879
 extern "C" void BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(void* self, float* vec);
 
-extern "C" void BSEffectShaderProperty_SetBaseColorAlphaRecurse(void* self, float val)
+extern "C" void BSEffectShaderProperty_SetBaseColorAlphaRecurse(void* apObject, float afBaseColorAlpha)
 {
     float setColorAlphaFunctor[1];
-    setColorAlphaFunctor[0] = val;
-    BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(self, setColorAlphaFunctor);
+    setColorAlphaFunctor[0] = afBaseColorAlpha;
+    BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(apObject, setColorAlphaFunctor);
 }
 
 // @f4 0x1427cb800  bsshader/shaders/BSEffectShaderProperty.cpp:888
@@ -1045,9 +1045,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamLoad<NiColorA>(NiBinaryStream& stream, NiColorA* values, uint32_t count)
+void NiBinaryStreamLoad<NiColorA>(NiBinaryStream& is, NiColorA* apValue, uint32_t auiNumEls)
 {
-    stream.Read(values, count * sizeof(NiColorA));
+    is.Read(apValue, auiNumEls * sizeof(NiColorA));
 }
 }   // namespace ns_NiBinaryStreamLoad_NiColorA
 
@@ -1123,9 +1123,9 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Reads one value from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
-void NiStreamLoadBinary<NiColorA>(NiStream& stream, NiColorA& value)
+void NiStreamLoadBinary<NiColorA>(NiStream& kStream, NiColorA& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*kStream.input, &value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_NiColorA
 
@@ -1167,16 +1167,16 @@ struct TraversalVisitor;
 int DoSetColor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
-    if (node) {
-        result = DoSetColor_operator_call(visitor, node);
+    if (apAVObject) {
+        result = DoSetColor_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
@@ -1195,16 +1195,16 @@ struct TraversalVisitor;
 int DoSetColorAlpha_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
-    if (node) {
-        result = DoSetColorAlpha_operator_call(visitor, node);
+    if (apAVObject) {
+        result = DoSetColorAlpha_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
@@ -1460,9 +1460,9 @@ uint32_t NiParticles::GetSubTextureOffsetCount()
 
 // @f4 0x1427cc060  bsshader/BSShaderManager.h:641
 // True for the values 13 to 17.
-bool BSShaderManager_IsDepthRenderMode(uint32_t value)
+bool BSShaderManager_IsDepthRenderMode(uint32_t auiMode)
 {
-    return value - 13 <= 4;
+    return auiMode - 13 <= 4;
 }
 
 // @f4 0x1427cc070  gamebryo/corelibs/nimain/NiStream.h:152

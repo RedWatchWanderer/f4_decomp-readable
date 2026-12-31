@@ -270,11 +270,11 @@ struct Cls {
     uint8_t unk08[8];
 };
 
-extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* dest, uint32_t count, int terminator)
+extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* apDest, uint32_t auiBufferSize, int aiDelim)
 {
     uint32_t uiresult = 0;
-    if (count != 0 && dest != nullptr) {
-        uint32_t uirem = count - 1;
+    if (auiBufferSize != 0 && apDest != nullptr) {
+        uint32_t uirem = auiBufferSize - 1;
         char ch = 0;
         if (uirem != 0) {
             do {
@@ -285,15 +285,15 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* dest, uint
                 if (n == 0) {
                     break;
                 }
-                if (static_cast<int>(ch) == terminator) {
+                if (static_cast<int>(ch) == aiDelim) {
                     break;
                 }
-                *dest = ch;
-                ++dest;
+                *apDest = ch;
+                ++apDest;
                 ++uiresult;
             } while (uirem != 0);
         }
-        *dest = 0;
+        *apDest = 0;
     }
     return uiresult;
 }

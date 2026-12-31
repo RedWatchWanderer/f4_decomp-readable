@@ -217,10 +217,10 @@ public:
     void MovementMessageJump_Write(LocalV* p2);
 };
 
-void Cls::MovementMessageJump_Write(LocalV* self)
+void Cls::MovementMessageJump_Write(LocalV* arStream)
 {
-    self->Slot1(f18);
-    self->Slot10((uint32_t)f1c);
+    arStream->Slot1(f18);
+    arStream->Slot10((uint32_t)f1c);
 }
 
 // @f4 0x142538ba0  bspathfinding/MovementMessageJump.cpp:88
@@ -257,12 +257,12 @@ struct Owner {
 };
 
 // Registers the owner's state blocks with the target.  src: reasoned name
-void MovementMessageJump_Read(Owner* self, Target* target)
+void MovementMessageJump_Read(Owner* self, Target* arStream)
 {
-    target->s1((char*)self + 0x18);
+    arStream->s1((char*)self + 0x18);
 
-    if (target->s19() >= 0x13)
-        target->s10((char*)self + 0x1c);
+    if (arStream->s19() >= 0x13)
+        arStream->s10((char*)self + 0x1c);
 }
 
 // @f4 0x142538bf0  bspathfinding/MovementMessageJump.cpp:97
@@ -653,9 +653,9 @@ MovementMessage* BSTDerivedCreator<MovementMessageJump, MovementMessage>::Create
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 

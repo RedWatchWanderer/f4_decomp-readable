@@ -757,17 +757,17 @@ class BSPathingSolution
 {
 public:
     bool FindTangentOnPath(float afParameter, NiPoint3& arTangent) const;
-    float FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float afA, float afB, float afC) const;
+    float FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float aCurrentRotSpeedC, float aRotationAccelerationC, float aMaxRotationSpeedC) const;
 };
 
-float BSPathingSolution::FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float afA, float afB, float afC) const
+float BSPathingSolution::FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float aCurrentRotSpeedC, float aRotationAccelerationC, float aMaxRotationSpeedC) const
 {
     float outSpeed = 3.402823466e+38f;
     NiPoint3 tangentOnPath = NiPoint3_ZERO;
     if (FindTangentOnPath(aParameterC, tangentOnPath) && (tangentOnPath.x != 0.0f || tangentOnPath.y != 0.0f))
     {
         float difference = NormalizeAngle(tangentOnPath.GetZAngleFromVector() - aCurrentYawAngleC);
-        outSpeed = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(afA, afB, afC, aParameterDistanceC, difference);
+        outSpeed = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(aCurrentRotSpeedC, aRotationAccelerationC, aMaxRotationSpeedC, aParameterDistanceC, difference);
     }
     return outSpeed;
 }

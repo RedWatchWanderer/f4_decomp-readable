@@ -1842,15 +1842,15 @@ unsigned ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::GetObjectType() 
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectType
 
 // @f4 0x1404c1710  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSISoundOutputModel(void* rcx)
+void* BSTObjectArena_PageEnd_BSISoundOutputModel(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1404c1720  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSISoundOutputModel(void* rcx)
+void* BSTObjectArena_PageEndT_BSISoundOutputModel(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1404c1730  shared/tesforms/gameplay/BGSSoundOutput.h:128

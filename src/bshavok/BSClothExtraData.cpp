@@ -904,10 +904,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -2943,14 +2943,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_hkRefPtr(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_hkRefPtr(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &entries[table->freeOffset];
+            HashEntry* pentry = &apTable[table->freeOffset];
             if (pentry->next == 0) {
                 presult = pentry;
             }
@@ -3003,10 +3003,10 @@ const NiRTTI* BSClothExtraData::GetRTTI() const
 // @f4 0x141daa360  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 
@@ -3019,15 +3019,15 @@ void BSTScatterTableKernel_NoOpFunctor_hkRefPtr()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr
 
 // @f4 0x141daa3e0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
+void* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x141daa3f0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_hkRefPtr(void* rcx)
+void* BSTObjectArena_PageEndT_hkRefPtr(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x141daa400  bscore/BSTArray.inl:367

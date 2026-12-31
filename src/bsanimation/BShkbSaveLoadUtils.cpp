@@ -1288,24 +1288,24 @@ struct PackedState
 	uint32_t     m_valueF4;  // F4
 	uint32_t     m_valueF8;  // F8
 
-	void CopyToLookAtModifierBoneData(StateTarget* a_target);
+	void CopyToLookAtModifierBoneData(StateTarget* arBone);
 };
 
-void PackedState::CopyToLookAtModifierBoneData(StateTarget* a_target)
+void PackedState::CopyToLookAtModifierBoneData(StateTarget* arBone)
 {
-	memcpy_s(&a_target->m_block090, sizeof(FloatBlock16), &m_block00, sizeof(FloatBlock16));
-	memcpy_s(&a_target->m_block0A0, sizeof(FloatBlock16), &m_block10, sizeof(FloatBlock16));
-	a_target->m_value0B0 = m_value20;
-	a_target->m_value120 = m_value24;
-	a_target->m_value124 = m_value28;
-	memcpy_s(&a_target->m_block130, sizeof(FloatBlock48), &m_block2C, sizeof(FloatBlock48));
-	memcpy_s(&a_target->m_block160, sizeof(FloatBlock48), &m_block5C, sizeof(FloatBlock48));
-	a_target->m_value190 = m_value8C;
-	a_target->m_value194 = m_value90;
-	memcpy_s(&a_target->m_block1A0, sizeof(FloatBlock48), &m_block94, sizeof(FloatBlock48));
-	memcpy_s(&a_target->m_block1D0, sizeof(FloatBlock48), &m_blockC4, sizeof(FloatBlock48));
-	a_target->m_value200 = m_valueF4;
-	a_target->m_value204 = m_valueF8;
+	memcpy_s(&arBone->m_block090, sizeof(FloatBlock16), &m_block00, sizeof(FloatBlock16));
+	memcpy_s(&arBone->m_block0A0, sizeof(FloatBlock16), &m_block10, sizeof(FloatBlock16));
+	arBone->m_value0B0 = m_value20;
+	arBone->m_value120 = m_value24;
+	arBone->m_value124 = m_value28;
+	memcpy_s(&arBone->m_block130, sizeof(FloatBlock48), &m_block2C, sizeof(FloatBlock48));
+	memcpy_s(&arBone->m_block160, sizeof(FloatBlock48), &m_block5C, sizeof(FloatBlock48));
+	arBone->m_value190 = m_value8C;
+	arBone->m_value194 = m_value90;
+	memcpy_s(&arBone->m_block1A0, sizeof(FloatBlock48), &m_block94, sizeof(FloatBlock48));
+	memcpy_s(&arBone->m_block1D0, sizeof(FloatBlock48), &m_blockC4, sizeof(FloatBlock48));
+	arBone->m_value200 = m_valueF4;
+	arBone->m_value204 = m_valueF8;
 }
 
 // @f4 0x141730760  bsanimation/BShkbSaveLoadUtils.cpp:88
@@ -2563,26 +2563,26 @@ struct BShkbUtils_SavedDirectAtModifierData_ctor {
     char blockC[0x10];
     char tail;
 
-    BShkbUtils_SavedDirectAtModifierData_ctor(char aFlag, float aFirst, float aSecond,
-                  char aMode, float aThird,
-                  const void* aBlockA, const void* aBlockB,
-                  const void* aBlockC, char aTail);
+    BShkbUtils_SavedDirectAtModifierData_ctor(char abFirstModifyC, float afHeadingOffsetC, float afPitchOffsetC,
+                  char abUseSourceBonePoseCaptureC, float afSourceBonePoseGainC,
+                  const void* arSourceBonePoseCaptureC, const void* arSourceBonePoseC,
+                  const void* arSourceBoneDirWSC, char aSnapToTarget);
 };
 
-BShkbUtils_SavedDirectAtModifierData_ctor::BShkbUtils_SavedDirectAtModifierData_ctor(char aFlag, float aFirst, float aSecond,
-                             char aMode, float aThird,
-                             const void* aBlockA, const void* aBlockB,
-                             const void* aBlockC, char aTail)
+BShkbUtils_SavedDirectAtModifierData_ctor::BShkbUtils_SavedDirectAtModifierData_ctor(char abFirstModifyC, float afHeadingOffsetC, float afPitchOffsetC,
+                             char abUseSourceBonePoseCaptureC, float afSourceBonePoseGainC,
+                             const void* arSourceBonePoseCaptureC, const void* arSourceBonePoseC,
+                             const void* arSourceBoneDirWSC, char aSnapToTarget)
 {
-    flag = aFlag;
-    first = aFirst;
-    second = aSecond;
-    mode = aMode;
-    third = aThird;
-    memcpy_s(blockA, 0x30, aBlockA, 0x30);
-    memcpy_s(blockB, 0x30, aBlockB, 0x30);
-    memcpy_s(blockC, 0x10, aBlockC, 0x10);
-    tail = aTail;
+    flag = abFirstModifyC;
+    first = afHeadingOffsetC;
+    second = afPitchOffsetC;
+    mode = abUseSourceBonePoseCaptureC;
+    third = afSourceBonePoseGainC;
+    memcpy_s(blockA, 0x30, arSourceBonePoseCaptureC, 0x30);
+    memcpy_s(blockB, 0x30, arSourceBonePoseC, 0x30);
+    memcpy_s(blockC, 0x10, arSourceBoneDirWSC, 0x10);
+    tail = aSnapToTarget;
 }
 
 // @f4 0x141731b60  bsanimation/BShkbSaveLoadUtils.h:124
@@ -2628,12 +2628,12 @@ struct Block16
 	unsigned int m_word08;
 	unsigned int m_word0C;
 
-	Block16* BShkbUtils_SavedHavokVectorData_ctor(const Block16* a_source);
+	Block16* BShkbUtils_SavedHavokVectorData_ctor(const Block16* arVector);
 };
 
-Block16* Block16::BShkbUtils_SavedHavokVectorData_ctor(const Block16* a_source)
+Block16* Block16::BShkbUtils_SavedHavokVectorData_ctor(const Block16* arVector)
 {
-	memcpy_s(this, sizeof(Block16), a_source, sizeof(Block16));
+	memcpy_s(this, sizeof(Block16), arVector, sizeof(Block16));
 	return this;
 }
 

@@ -682,10 +682,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionRadio_lambda_cd7182c1_operator_call(void* self, Closable21e* target)
+int BGSSceneActionRadio_lambda_cd7182c1_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -703,10 +703,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSceneActionRadio_lambda_cd7182c1_helper_func_cdecl(Closable221* self)
+int BGSSceneActionRadio_lambda_cd7182c1_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -942,11 +942,11 @@ bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form id and resolves it to a BGSSoundDescriptorForm; returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSSoundDescriptorForm(Reader* reader, BGSSoundDescriptorForm** out)
+bool BGSLoadGameBuffer_LoadFormID_BGSSoundDescriptorForm(Reader* reader, BGSSoundDescriptorForm** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
-    *out = dynamic_cast<BGSSoundDescriptorForm*>(TESForm_GetFormByNumericID(iformID));
+    *arpForm = dynamic_cast<BGSSoundDescriptorForm*>(TESForm_GetFormByNumericID(iformID));
     return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSSoundDescriptorForm

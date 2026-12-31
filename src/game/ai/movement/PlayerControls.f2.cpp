@@ -68,9 +68,9 @@ struct Result {
     bool    flag;        // +0x20
 };
 
-void HeldStateHandler_UpdateHeldStateActive(Result* out, Record* record)
+void HeldStateHandler_UpdateHeldStateActive(Result* out, Record* apEvent)
 {
-    int valid = (record->value38 == 0.0f) && (record->value3c >= 0.0f);
+    int valid = (apEvent->value38 == 0.0f) && (apEvent->value3c >= 0.0f);
     out->flag = static_cast<char>(valid) == 0;
 }
 
@@ -2434,15 +2434,15 @@ struct Arg {
     float f3C;        // +0x3C
 };
 
-void RunHandler_HandleEvent(Self* self, Arg* arg) {
+void RunHandler_HandleEvent(Self* self, Arg* apEvent) {
     bool flag = self->flag28;
-    bool enter = (!flag && arg->f38 != 0.0f && arg->f3C == 0.0f);
-    bool exit = (flag && arg->f38 == 0.0f && arg->f3C >= 0.0f);
+    bool enter = (!flag && apEvent->f38 != 0.0f && apEvent->f3C == 0.0f);
+    bool exit = (flag && apEvent->f38 == 0.0f && apEvent->f3C >= 0.0f);
     if (enter || exit) {
-        self->flag28 = (arg->f38 != 0.0f && arg->f3C == 0.0f);
+        self->flag28 = (apEvent->f38 != 0.0f && apEvent->f3C == 0.0f);
         self->sub->flag45 = !self->sub->flag45;
     }
-    arg->state24 = 2;
+    apEvent->state24 = 2;
 }
 
 // @f4 0x140f4a200  game/ai/movement/PlayerControls.cpp:1006

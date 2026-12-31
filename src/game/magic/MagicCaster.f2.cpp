@@ -297,19 +297,19 @@ static inline float GetComponent(const __m128& vector, const __m128& mask)
     return _mm_cvtss_f32(_mm_or_ps(_mm_shuffle_ps(pair, pair, 0xb1), pair));
 }
 
-void MagicCaster_ExplodeHitBody(void* self, ContactPoint* contact, void* space, const ImpulsePoint* center,
-                   void* settings, float skill)
+void MagicCaster_ExplodeHitBody(void* self, ContactPoint* apHit, void* apWorld, const ImpulsePoint* aSourceLoc,
+                   void* apDominantEffect, float afSpellCost)
 {
-    const __m128 position = contact->position;
+    const __m128 position = apHit->position;
     ImpulsePoint direction;
-    direction.x = GetComponent(position, hkVector4fComparison_maskToComparison_4_MagicCaster) * fHk2BSScaleSC_MagicCaster - center->x;
-    direction.y = GetComponent(position, hkVector4fComparison_maskToComparison_8_MagicCaster) * fHk2BSScaleSC_MagicCaster - center->y;
-    direction.z = GetComponent(position, hkVector4fComparison_maskToComparison_16_MagicCaster) * fHk2BSScaleSC_MagicCaster - center->z;
+    direction.x = GetComponent(position, hkVector4fComparison_maskToComparison_4_MagicCaster) * fHk2BSScaleSC_MagicCaster - aSourceLoc->x;
+    direction.y = GetComponent(position, hkVector4fComparison_maskToComparison_8_MagicCaster) * fHk2BSScaleSC_MagicCaster - aSourceLoc->y;
+    direction.z = GetComponent(position, hkVector4fComparison_maskToComparison_16_MagicCaster) * fHk2BSScaleSC_MagicCaster - aSourceLoc->z;
     const float distance = direction.Unitize();
 
     const float magnitudeScale = fMagicUnitsPerFoot_uValue_str;
-    const int32_t magnitude = static_cast<int32_t>(EffectItem_GetArea(settings) * magnitudeScale);
-    float fmagnitude = MagicFormulas_CheckExplosionStrength(static_cast<int32_t>(skill), magnitude, distance, 0, 0);
+    const int32_t magnitude = static_cast<int32_t>(EffectItem_GetArea(apDominantEffect) * magnitudeScale);
+    float fmagnitude = MagicFormulas_CheckExplosionStrength(static_cast<int32_t>(afSpellCost), magnitude, distance, 0, 0);
     if (fmagnitude > 0.0f) {
         if (fmagnitude > fMagicExplosionPowerMax_uValue_str)
             fmagnitude = fMagicExplosionPowerMax_uValue_str;
@@ -326,8 +326,8 @@ void MagicCaster_ExplodeHitBody(void* self, ContactPoint* contact, void* space, 
         forceHK.y = direction.y;
         forceHK.z = direction.z;
         forceHK.w = 0.0f;
-        if (space) {
-            ImpulseBody* pcol = bhkNPCollisionObject_Getbhk_bhkWorld(space, &contact->bodyKey);
+        if (apWorld) {
+            ImpulseBody* pcol = bhkNPCollisionObject_Getbhk_bhkWorld(apWorld, &apHit->bodyKey);
             const float scale = bhkNPCollisionObject_GetMass(pcol);
             const bool activate = true;
             forceHK.quad = _mm_mul_ps(forceHK.quad, _mm_load1_ps(&scale));

@@ -92,11 +92,11 @@ extern "C" int32_t BSSystemFile_DoSetEndOfFile(void* pFile);
 // Keeping the result in a local makes cl reuse eax across the second call:
 // `test eax, eax; jne done; ... call BSSystemFile_DoSetEndOfFile; done: ret`.  The unused
 // out-parameter lives in the second parameter's home slot.
-int32_t BSSystemFile_DoTruncate(void* self, int64_t iDistance)
+int32_t BSSystemFile_DoTruncate(void* self, int64_t auiBytes)
 {
     int64_t uiPos;
 
-    int32_t eResult = BSSystemFile_DoSeek(self, -iDistance, 2, &uiPos);
+    int32_t eResult = BSSystemFile_DoSeek(self, -auiBytes, 2, &uiPos);
     if (eResult == 0)
         eResult = BSSystemFile_DoSetEndOfFile(self);
 
@@ -196,8 +196,8 @@ struct ReadOverlapped {
 
 uint32_t BSSystemFile_DoReadAsync(AsyncFileRead* request, void* buffer, uint32_t bytes, uint64_t offset, ReadOverlapped* overlapped);
 
-uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* buffer, uint32_t bytes, uint64_t offset, ReadOverlapped* overlapped) {
-    uint32_t result = BSSystemFile_DoReadAsync(request, buffer, bytes, offset, overlapped);
+uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* apvBuffer, uint32_t auiBytes, uint64_t auiPos, ReadOverlapped* arFunctor) {
+    uint32_t result = BSSystemFile_DoReadAsync(request, apvBuffer, auiBytes, auiPos, arFunctor);
     request->status = (request->status & 0x80000000u) | result;
     return result;
 }
@@ -208,14 +208,14 @@ struct BSSystemFile;
 struct BSSystemFile
 {
 	unsigned int uiFlags;
-    void WriteAsync(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
+    void WriteAsync(unsigned __int64 apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64 arFunctor);
 };
 
 unsigned __int64 BSSystemFile_DoWriteAsync(BSSystemFile*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSSystemFile::WriteAsync(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void BSSystemFile::WriteAsync(unsigned __int64 apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64 arFunctor)
 {
-	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(this, auiArg1, auiArg2, auiArg3, auiArg4);
+	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(this, apvBuffer, auiBytes, auiPos, arFunctor);
 	unsigned __int64 v0 = doWriteAsync;
 	uiFlags = uiFlags & 0x80000000;
 	uiFlags = uiFlags | (unsigned int)v0;

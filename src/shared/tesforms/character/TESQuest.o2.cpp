@@ -1661,17 +1661,17 @@ int32_t TESWorldSpace_ForEachMobilePersistentRef_CheckRefAgainstConditionsFunc(v
 int32_t TESWorldSpace_ForEachFixedPersistentRef_CheckRefAgainstConditionsFunc(void* item, void* source, int32_t index);
 
 // ForEachWorldSpaceFunctor_CheckRefAgainstConditionsFunc_operator_call: advances the step once the target item has been reached.
-int32_t ForEachWorldSpaceFunctor_CheckRefAgainstConditionsFunc_operator_call(StepState* self, void* item)
+int32_t ForEachWorldSpaceFunctor_CheckRefAgainstConditionsFunc_operator_call(StepState* self, void* apForm)
 {
     if (!self->started) {
-        if (!self->target || self->target == item)
+        if (!self->target || self->target == apForm)
             self->started = 1;
     }
     if (self->started) {
         if (self->current == self->next)
-            self->result = TESWorldSpace_ForEachMobilePersistentRef_CheckRefAgainstConditionsFunc(item, self->source);
+            self->result = TESWorldSpace_ForEachMobilePersistentRef_CheckRefAgainstConditionsFunc(apForm, self->source);
         if (self->result == 1) {
-            self->result = TESWorldSpace_ForEachFixedPersistentRef_CheckRefAgainstConditionsFunc(item, self->source, self->current);
+            self->result = TESWorldSpace_ForEachFixedPersistentRef_CheckRefAgainstConditionsFunc(apForm, self->source, self->current);
             self->current = self->next;
         }
         return self->result;
@@ -4259,7 +4259,7 @@ struct Obj {
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 4); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 4); }
 
 // @f4 0x1405f2220  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSDialogueBranch {
@@ -5583,12 +5583,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_TESQuest {
 extern void BSTBTreePolicy_ClearNode_TESQuest(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_TESQuest(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_TESQuest(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_TESQuest(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_TESQuest(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -9367,10 +9367,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSLocation(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BGSLocation(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSLocation
@@ -9387,10 +9387,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSDialogueBranch(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BGSDialogueBranch(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSDialogueBranch
@@ -10200,18 +10200,18 @@ void CheckRefAgainstConditionsFunc::SetEvalData(unsigned __int64 apConditions, u
 // Reasoned: sets or clears flag bits in the byte at 0x2.
 struct QUEST_STAGE_DATA_SetFlag_Object
 {
-    void QUEST_STAGE_DATA_SetFlag(uint8_t mask, bool on);
+    void QUEST_STAGE_DATA_SetFlag(uint8_t aeFlag, bool abVal);
 
     uint8_t unk00[0x2];
     uint8_t flags; // 0x2
 };
 
-void QUEST_STAGE_DATA_SetFlag_Object::QUEST_STAGE_DATA_SetFlag(uint8_t mask, bool on)
+void QUEST_STAGE_DATA_SetFlag_Object::QUEST_STAGE_DATA_SetFlag(uint8_t aeFlag, bool abVal)
 {
-    if (on)
-        flags |= mask;
+    if (abVal)
+        flags |= aeFlag;
     else
-        flags &= ~mask;
+        flags &= ~aeFlag;
 }
 
 // @f4 0x1405f7c70  bscore/bstbtree.h:188

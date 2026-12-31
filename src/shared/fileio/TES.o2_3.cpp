@@ -1317,8 +1317,8 @@ RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, NiRefObje
 
 // @f4 0x140106a20  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1371,8 +1371,8 @@ RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, NiRefObj
 
 // @f4 0x140106aa0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -1462,10 +1462,10 @@ FlaggedHolder* BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB(Flagg
 // @f4 0x140106b70  bsmain/Setting.h:207
 void SettingHandlerMap_SettingUpdated(void*, int);
 
-void* Setting_operator_assign_uint(void* apArg1, int aArg2)
+void* Setting_operator_assign_uint(void* apArg1, int aiValue)
 {
-    ((int*)((uint8_t*)apArg1 + 8))[0] = aArg2;
-    SettingHandlerMap_SettingUpdated(apArg1, aArg2);
+    ((int*)((uint8_t*)apArg1 + 8))[0] = aiValue;
+    SettingHandlerMap_SettingUpdated(apArg1, aiValue);
     return apArg1;
 }
 

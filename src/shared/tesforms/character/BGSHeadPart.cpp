@@ -571,11 +571,11 @@ bool BGSHeadPart_GetIsValidForRace_Object::BGSHeadPart_GetIsValidForRace() const
 // @f4 0x140566c20  shared/tesforms/character/BGSHeadPart.cpp:300
 // True for the values 1-4, 6, 8 and 9.  src: reasoned name
 // What the values stand for is not known yet.
-bool IsSelectedValue(int value)
+bool IsSelectedValue(int aeType)
 {
     bool result = false;
-    if (value > 0) {
-        if (value <= 4 || value == 6 || (unsigned int)(value - 8) <= 1) {
+    if (aeType > 0) {
+        if (aeType <= 4 || aeType == 6 || (unsigned int)(aeType - 8) <= 1) {
             result = true;
         }
     }
@@ -611,9 +611,9 @@ unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
 // @f4 0x140566ca0  shared/tesforms/character/BGSHeadPart.cpp:340
 extern void* ppHeadPartTypeNamesA[];
 
-void* BGSHeadPart_QHeadPartTypeName(int32_t index)
+void* BGSHeadPart_QHeadPartTypeName(int32_t aeType)
 {
-    return ppHeadPartTypeNamesA[index];
+    return ppHeadPartTypeNamesA[aeType];
 }
 
 // @f4 0x140566cc0  shared/tesforms/character/BGSHeadPart.cpp:262

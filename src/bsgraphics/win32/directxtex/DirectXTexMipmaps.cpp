@@ -638,9 +638,9 @@ long DirectX::GenerateMipMaps3D(const Image* baseImages, unsigned __int64 depth,
 #pragma pop_macro("HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED")
 
 // @f4 0x141d51ed0  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:55
-bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* out)
+bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* mipLevels)
 {
-    uint64_t n = *out;
+    uint64_t n = *mipLevels;
     uint64_t count = 1;
     if (n > 1) {
         while (height > 1 || width > 1) {
@@ -662,7 +662,7 @@ bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* out)
                 ++count;
             }
         }
-        *out = count;
+        *mipLevels = count;
     }
     return true;
 }

@@ -141,18 +141,18 @@ struct BytePair {
 };
 
 // Appends both bytes to the buffer.
-void TESPatrolPackageData_SaveGame(const BytePair* pair, ByteBuffer* buffer) {
-    WriteByte(buffer, pair->first);
-    WriteByte(buffer, pair->second);
+void TESPatrolPackageData_SaveGame(const BytePair* pair, ByteBuffer* apSaveGameBuffer) {
+    WriteByte(apSaveGameBuffer, pair->first);
+    WriteByte(apSaveGameBuffer, pair->second);
 }
 
 // @f4 0x140723a70  shared/ai/PackageDataPatrol.cpp:136
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* ptr, uint32_t size, uint32_t count);
 
-extern "C" void TESPatrolPackageData_LoadGame(void* self, void* arg)
+extern "C" void TESPatrolPackageData_LoadGame(void* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg, reinterpret_cast<uint8_t*>(self) + 8, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(arg, reinterpret_cast<uint8_t*>(self) + 9, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 8, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 9, 1, 1);
 }
 
 // @f4 0x140723ac0  shared/ai/PackageDataPatrol.cpp:146
@@ -214,9 +214,9 @@ struct Pair
     Inner inner;          // 0x08
 };
 
-Pair* PatrolRefData_ctor_REF_PATROL_DATA(Pair* self, const uint32_t* source) throw()
+Pair* PatrolRefData_ctor_REF_PATROL_DATA(Pair* self, const uint32_t* aData) throw()
 {
-    self->value = *source;
+    self->value = *aData;
     self->inner.PackageEventAction_ctor();
     return self;
 }

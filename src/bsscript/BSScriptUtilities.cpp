@@ -2726,7 +2726,7 @@ int BSStorage_PrepareStreamBuffer(Stream* s, uint64_t size);
 bool BSScript_Internal_WritableTypeTable_WriteObjMap(Owner* self, Stream* s, void* extra);
 bool BSScript_Internal_WritableTypeTable_WriteStructMap(Owner* self, Stream* s, void* extra);
 
-bool BSScript_Internal_WritableTypeTable_Write(Owner* self, Stream* stream, void* extra)
+bool BSScript_Internal_WritableTypeTable_Write(Owner* self, Stream* arOutput, void* aSaveLoadInterface)
 {
     uint32_t uiobjTypeCount;
     uint32_t uistructTypeCount = 0;
@@ -2743,31 +2743,31 @@ bool BSScript_Internal_WritableTypeTable_Write(Owner* self, Stream* stream, void
 
     uint32_t value = uiobjTypeCount;
     int rc;
-    if (stream->buffered && stream->buffer) {
-        rc = BSStorage_PrepareStreamBuffer(stream, 4);
+    if (arOutput->buffered && arOutput->buffer) {
+        rc = BSStorage_PrepareStreamBuffer(arOutput, 4);
         if (!rc) {
-            StreamBuffer* b = stream->buffer;
+            StreamBuffer* b = arOutput->buffer;
             *(uint32_t*)b->cursor = value;
             b->cursor += 4;
         }
     } else {
-        rc = stream->Write(4, &value);
+        rc = arOutput->Write(4, &value);
     }
     if (rc == 0) {
         value = uistructTypeCount;
-        if (stream->buffered && stream->buffer) {
-            rc = BSStorage_PrepareStreamBuffer(stream, 4);
+        if (arOutput->buffered && arOutput->buffer) {
+            rc = BSStorage_PrepareStreamBuffer(arOutput, 4);
             if (!rc) {
-                StreamBuffer* b = stream->buffer;
+                StreamBuffer* b = arOutput->buffer;
                 *(uint32_t*)b->cursor = value;
                 b->cursor += 4;
             }
         } else {
-            rc = stream->Write(4, &value);
+            rc = arOutput->Write(4, &value);
         }
         if (rc == 0) {
-            if (BSScript_Internal_WritableTypeTable_WriteObjMap(self, stream, extra)) {
-                if (BSScript_Internal_WritableTypeTable_WriteStructMap(self, stream, extra))
+            if (BSScript_Internal_WritableTypeTable_WriteObjMap(self, arOutput, aSaveLoadInterface)) {
+                if (BSScript_Internal_WritableTypeTable_WriteStructMap(self, arOutput, aSaveLoadInterface))
                     return true;
             }
         }
@@ -3551,9 +3551,9 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_NativeFunctionStub_Get
 
 // @f4 0x142710460  bsscript/BSScriptUtilities.cpp:1069
 // Clears the result and returns false.
-bool BSScript_Internal_NativeFunctionStub_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
+bool BSScript_Internal_NativeFunctionStub_TranslateIPToLineNumber(void* unk1, void* unk2, float* aruiLineNumber)
 {
-    *result = 0.0f;
+    *aruiLineNumber = 0.0f;
     return false;
 }
 
@@ -3585,9 +3585,9 @@ uint8_t BSScript_Internal_NativeFunctionStub_CanBeCalledFromTasklets(NativeFunct
 // Writes the byte field at offset 0x41.
 // src: reasoned name (field setter)
 
-void BSScript_Internal_NativeFunctionStub_SetCallableFromTasklets(void* self, char value)
+void BSScript_Internal_NativeFunctionStub_SetCallableFromTasklets(void* self, char abTaskletCallable)
 {
-    *(static_cast<char*>(self) + 0x41) = value;
+    *(static_cast<char*>(self) + 0x41) = abTaskletCallable;
 }
 
 // @f4 0x142710580  bsscript/BSScriptUtilities.cpp:1115

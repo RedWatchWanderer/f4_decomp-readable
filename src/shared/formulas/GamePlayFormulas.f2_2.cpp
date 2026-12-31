@@ -13,11 +13,11 @@ extern "C" void* ExtraHealth_HealthPrefixData_5_pHealthGS;
 extern "C" float real_3f800000;
 extern "C" float fSmithingWeaponMax_uValue_str;
 
-extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float xmm0)
+extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float afItemHealth)
 {
     void* rcx = ExtraHealth_HealthPrefixData;
     float xmm2 = real_3f800000;
-    float fbonus = xmm0;
+    float fbonus = afItemHealth;
     float xmm3 = 0.0f;
     float xmm4;
     float fhealthRange;

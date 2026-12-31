@@ -1264,8 +1264,8 @@ extern "C" {
     void BGSSaveLoadGame_ClearForm(void* param_rcx, void* param_rdx);
 }
 
-void BGSSaveLoadGame_ClearFormID(void* self, int32_t param_edx) {
-    void* result = TESForm_GetFormByNumericID(param_edx, param_edx);
+void BGSSaveLoadGame_ClearFormID(void* self, int32_t aiFormID) {
+    void* result = TESForm_GetFormByNumericID(aiFormID, aiFormID);
     BGSSaveLoadGame_ClearForm(self, result);
 }
 
@@ -3808,9 +3808,9 @@ struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_int64(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
+void BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValue, Arg* arPreviousValue)
 {
-    BSTBTreePolicy_InsertEntryAtRoot_int64(a, b, c, d, false);
+    BSTBTreePolicy_InsertEntryAtRoot_int64(a, arKey, arValue, arPreviousValue, false);
 }
 
 // @f4 0x140ce1c30  bscore/BSTScatterTable.h:1058
@@ -4973,13 +4973,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 
 // @f4 0x140ce2fd0  bscore/BSTArray.inl:1188
@@ -5060,12 +5060,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_int64 {
 extern void BSTBTreePolicy_ClearNode_int64(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_int64(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_int64(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_int64(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_int64(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x40);
@@ -5270,14 +5270,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &entries[table->freeOffset];
+            HashEntry* pentry = &apTable[table->freeOffset];
             if (pentry->next == 0) {
                 presult = pentry;
             }
@@ -5296,15 +5296,15 @@ struct Element {
 
 // Returns the first element in [begin, end) whose +0x18 pointer is null, or
 // end when none is.  src: reasoned name
-Element* FindEmptyElement(Element* begin, Element* end)
+Element* FindEmptyElement(Element* apStart, Element* apEnd)
 {
     for (;;) {
-        bool stop = begin >= end || begin->m_field18 != NULL;
+        bool stop = apStart >= apEnd || apStart->m_field18 != NULL;
         if (stop)
             break;
-        ++begin;
+        ++apStart;
     }
-    return begin;
+    return apStart;
 }
 
 // @f4 0x140ce3640  game/savegame/BGSSaveLoadFile.h:48
@@ -5405,22 +5405,22 @@ unsigned char DataEntry::BGSUnloadedFormBuffer_GetVersion() const
 }
 
 // @f4 0x140ce3690  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPointerHandle_Actor(void* rcx, uint64_t rdx, uint32_t r8)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPointerHandle_Actor(void* rcx, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= r8;
+    result &= auiHashValue;
     result <<= 4;
-    result += rdx;
+    result += apTable;
 
     return result;
 }
 
 // @f4 0x140ce36b0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSSaveLoadGame(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSSaveLoadGame(unsigned int* ring, unsigned int auiHashValue)
 {
-    return (ring[1] - 1) & index;
+    return (ring[1] - 1) & auiHashValue;
 }
 
 // @f4 0x140ce36c0  game/savegame/BGSSaveLoadGlobalData.h:97

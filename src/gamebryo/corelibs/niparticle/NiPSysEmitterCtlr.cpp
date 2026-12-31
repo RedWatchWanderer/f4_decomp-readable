@@ -46,10 +46,10 @@ struct NiStream;
 void NiPSysModifierCtlr_LoadBinary(NiPSysEmitterCtlr* self, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysEmitterCtlr_LoadBinary(NiPSysEmitterCtlr* self, NiStream* stream)
+void NiPSysEmitterCtlr_LoadBinary(NiPSysEmitterCtlr* self, NiStream* kStream)
 {
-	NiPSysModifierCtlr_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
+	NiPSysModifierCtlr_LoadBinary(self, kStream);
+	NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c5d300  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:971
@@ -433,12 +433,12 @@ extern const char* NiPSysEmitterCtlr_ms_pcBirthRate;
 extern const char* NiPSysEmitterCtlr_ms_pcEmitterActive;
 extern const uint16_t NiInterpController_INVALID_INDEX;
 
-uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const char* name)
+uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const char* pcID)
 {
-    const int comparison = _stricmp(name, NiPSysEmitterCtlr_ms_pcBirthRate);
+    const int comparison = _stricmp(pcID, NiPSysEmitterCtlr_ms_pcBirthRate);
     if (comparison == 0)
         return static_cast<uint16_t>(comparison);
-    if (_stricmp(name, NiPSysEmitterCtlr_ms_pcEmitterActive) == 0)
+    if (_stricmp(pcID, NiPSysEmitterCtlr_ms_pcEmitterActive) == 0)
         return 1;
     return NiInterpController_INVALID_INDEX;
 }
@@ -952,8 +952,8 @@ void CreateNS_NiPSysEmitterCtlr_Create(void)
 
 // @f4 0x141c5e7c0  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObj { void* vt; volatile long refCount; };
-struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* o); };
-RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p->refCount); }
+struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* apObject); };
+RefCountedPtr::RefCountedPtr(RefObj* apObject) : p(apObject) { if (p) _InterlockedIncrement(&p->refCount); }
 
 // @f4 0x141c5e7e0  gamebryo/corelibs/nimain/nismartpointer.h:119
 struct RefCounted
@@ -1553,13 +1553,13 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* a_object);
+    void NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* apObject);
 };
 
-void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* a_object)
+void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->DeleteThis();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->DeleteThis();
     }
 }
 

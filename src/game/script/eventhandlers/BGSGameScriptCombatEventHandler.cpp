@@ -106,10 +106,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, Closable21e* target)
+int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -127,10 +127,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameScriptCombatEventHandler_lambda_17cbab7f_helper_func_cdecl(Closable221* self)
+int BGSGameScriptCombatEventHandler_lambda_17cbab7f_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2330,16 +2330,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_HitFilterSet_SaveEmpty(BSStorage& object)
+bool GameScript_HitFilterSet_SaveEmpty(BSStorage& arStorage)
 {
     int value = 0;
-    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
-        return object.Write(4, &value) == 0;
+    if (arStorage.UseStreamBuffer == 0 || arStorage.upStreamBuffer == 0)
+        return arStorage.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(&object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&arStorage, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object.upStreamBuffer;
+        StreamBuffer* buffer = arStorage.upStreamBuffer;
         *buffer->pHead = value;
         ++buffer->pHead;
     }
@@ -2356,7 +2356,7 @@ bool GameScript_HitFilter_PassesFilter(Item* item, void* first, void* second, vo
 // Tests each visited item with the captured settings; stops at the first one that passes.
 struct ItemTest
 {
-    int BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call(Item* item, bool& passed);
+    int BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call(Item* aFilter, bool& arbRemove);
 
     bool& anyPassed;
     void*& first;           // 0x08
@@ -2370,11 +2370,11 @@ struct ItemTest
 };
 
 // Returns 1 to keep visiting, 0 once an item passes.
-int ItemTest::BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call(Item* item, bool& passed)
+int ItemTest::BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call(Item* aFilter, bool& arbRemove)
 {
-    bool result = GameScript_HitFilter_PassesFilter(item, first, second, third, flagA, flagB, flagC, flagD, context);
+    bool result = GameScript_HitFilter_PassesFilter(aFilter, first, second, third, flagA, flagB, flagC, flagD, context);
     anyPassed = result;
-    passed = result;
+    arbRemove = result;
     return !result;
 }
 
@@ -2700,19 +2700,19 @@ struct SavedBinding
     uint32_t formId;
     bool active;
 
-    bool GameScript_MagicEffectApplyFilter_Load(BindingFormat* format, BindingReader* reader);
+    bool GameScript_MagicEffectApplyFilter_Load(BindingFormat* aHandleReaderWriter, BindingReader* aStorage);
 };
 
 bool GameScript_ReadFormIDFromSave(BindingReader* reader, uint32_t* formId);
 
-bool SavedBinding::GameScript_MagicEffectApplyFilter_Load(BindingFormat* format, BindingReader* reader)
+bool SavedBinding::GameScript_MagicEffectApplyFilter_Load(BindingFormat* aHandleReaderWriter, BindingReader* aStorage)
 {
-    const bool headerRead = format->dispatch->readHeader(format, reader, this) &&
-                            GameScript_ReadFormIDFromSave(reader, &formId);
+    const bool headerRead = aHandleReaderWriter->dispatch->readHeader(aHandleReaderWriter, aStorage, this) &&
+                            GameScript_ReadFormIDFromSave(aStorage, &formId);
     uint8_t bmatch = 0;
     uint8_t storedByte;
     bool success;
-    if (headerRead && reader->dispatch->read(reader, sizeof(storedByte), &storedByte) == 0)
+    if (headerRead && aStorage->dispatch->read(aStorage, sizeof(storedByte), &storedByte) == 0)
     {
         bmatch = storedByte;
         success = true;
@@ -2949,16 +2949,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_MagicEffectApplyFilterSet_SaveEmpty(BSStorage& object)
+bool GameScript_MagicEffectApplyFilterSet_SaveEmpty(BSStorage& arStorage)
 {
     int value = 0;
-    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
-        return object.Write(4, &value) == 0;
+    if (arStorage.UseStreamBuffer == 0 || arStorage.upStreamBuffer == 0)
+        return arStorage.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(&object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&arStorage, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object.upStreamBuffer;
+        StreamBuffer* buffer = arStorage.upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }
@@ -5789,13 +5789,13 @@ struct StackObj20
 extern unsigned char str_empty[];
 void BSTScatterTableBase_ForEachImpl_lambda_469a9070(void*, void*, void*, void*);
 
-int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg1, void* aDamageTarget, Object* apArg3)
+int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg1, void* aDamageTarget, Object* aspList)
 {
     StackObj20 tmp;
     void* tmp2;
-    if (apArg3->m0 != 0)
+    if (aspList->m0 != 0)
     {
-        Object4* value = apArg3->m0;
+        Object4* value = aspList->m0;
         Object3* value2 = apArg1->m0;
         tmp.m8 = aDamageTarget;
         void* value3 = value2->m40;
@@ -7489,10 +7489,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSGameScriptCombatEventHandler: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSGameScriptCombatEventHandler(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_BGSGameScriptCombatEventHandler(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -9569,9 +9569,9 @@ void BSTSetBase_ForEach_lambda_469a9070(void* self, void* arFunctor)
 // @f4 0x1412f7050  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_60f920ac(void* self, void* value)
+void BSTSetBase_ForEach_lambda_60f920ac(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_60f920ac((uint8_t*)self + 8, &saved);
 }
 
@@ -19815,10 +19815,10 @@ struct ScatterTableState
     uint32_t freeCount;
     uint32_t freeHint;
 
-    ScatterSlot* BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(ScatterSlot* entries);
+    ScatterSlot* BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(ScatterSlot* apTable);
 };
 
-ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(ScatterSlot* entries)
+ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(ScatterSlot* apTable)
 {
     const uint32_t available = freeCount;
     ScatterSlot* presult = 0;
@@ -19828,7 +19828,7 @@ ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_MagicEffectApp
         do
         {
             freeHint = (freeHint - 1) & mask;
-            ScatterSlot* pentry = &entries[freeHint];
+            ScatterSlot* pentry = &apTable[freeHint];
             if (!pentry->next)
                 presult = pentry;
         }
@@ -19966,8 +19966,8 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash_BSScript(void* unused, const uint
 
 // @f4 0x141303340  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize28(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x28);
+void MoveHeapArrayItemsOfSize28(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x28);
 }
 
 // @f4 0x141303370  bscore/BSTArray.inl:1478

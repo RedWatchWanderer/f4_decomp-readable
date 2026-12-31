@@ -82,10 +82,10 @@ struct Cls {
     uint8_t unk60[0x10];
 };
 
-extern "C" void BSQueuedResourceCollectionBase_Cancel(Cls* self, uint32_t a, void* b)
+extern "C" void BSQueuedResourceCollectionBase_Cancel(Cls* self, uint32_t aePreviousState, void* apTaskOwner)
 {
     if (BSResource_IEntryDB_PostFlushNotify_TryAbort(&self->unk60)) {
-        QueuedFile_Cancel(self, a, b);
+        QueuedFile_Cancel(self, aePreviousState, apTaskOwner);
         void** vtbl = *reinterpret_cast<void***>(self);
         reinterpret_cast<void(*)(void*)>(vtbl[0x11])(self);
         void** vtbl2 = *reinterpret_cast<void***>(self);
@@ -109,9 +109,9 @@ extern int (__cdecl* imp_strncpy_s)(char* destination, unsigned long long size, 
 extern const char str_Queued_resource_collection[];  // "Queued resource collection"
 
 // src: string in the image (the fixed name "Queued resource collection"); copies it into the buffer and returns false. Name unknown.
-bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* buffer, unsigned int size)
+bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* apDescription, unsigned int size)
 {
-    imp_strncpy_s(buffer, (unsigned long long)size + 1, str_Queued_resource_collection, size);
+    imp_strncpy_s(apDescription, (unsigned long long)size + 1, str_Queued_resource_collection, size);
     return false;
 }
 

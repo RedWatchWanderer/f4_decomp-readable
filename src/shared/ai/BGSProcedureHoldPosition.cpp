@@ -804,14 +804,14 @@ struct State {
 };
 
 // Forwards the value to each reference that is present.  src: reasoned name
-void BGSProcedureHoldPositionExecState_InitLoadGame(State* self, void* value)
+void BGSProcedureHoldPositionExecState_InitLoadGame(State* self, void* apLoadGameBuffer)
 {
     if (self->field8 != NULL)
-        self->field8->SetValue(value);
+        self->field8->SetValue(apLoadGameBuffer);
     if (self->field10 != NULL)
-        self->field10->SetValue(value);
+        self->field10->SetValue(apLoadGameBuffer);
     if (self->field18 != NULL)
-        self->field18->SetValue(value);
+        self->field18->SetValue(apLoadGameBuffer);
 }
 
 // @f4 0x1406e4750  game/ai/AIProcess.h:1380
@@ -1435,9 +1435,9 @@ void* BGSProcedureHoldPosition::BGSProcedureHoldPosition_scalar_deleting_dtor(un
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureHoldPosition_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

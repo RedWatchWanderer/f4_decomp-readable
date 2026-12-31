@@ -4910,9 +4910,9 @@ class ResultValue;
 ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatObject_CombatProjectileAimController(ResultSource* source, ResultValue** out)
+void CombatObjectT_Load_CombatObject_CombatProjectileAimController(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
-    *out = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
+    *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
 
 // @f4 0x1408950e0
@@ -5405,8 +5405,8 @@ struct TargetObject {
     void* unk_field_2;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatAnimationEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2, void* unk_arg3) {
-    void* arg_r9 = unk_arg3;
+TargetObject* CombatDelegate_void_cdecl_CombatAnimationEvent_ctor(TargetObject* self, void* apThread, void* apObject, void* apFunction) {
+    void* arg_r9 = apFunction;
 
     CombatPtr_ctor_CombatBehaviorThread(self);
 

@@ -3635,28 +3635,28 @@ struct PlacedPointerItem {
 
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Copies the
 // value into the slot when there is one (placement new).
-void CombatBlackboardMember_CreateObject_CombatTacticalUtilities(void* owner, PlacedPointerItem* slot, const PlacedPointerItem* value)
+void CombatBlackboardMember_CreateObject_CombatTacticalUtilities(void* owner, PlacedPointerItem* apObject, const PlacedPointerItem* apCopyObject)
 {
-    new (slot) PlacedPointerItem(*value);
+    new (apObject) PlacedPointerItem(*apCopyObject);
 }
 
 // @f4 0x1409b9000  game/ai/combat/CombatBlackboard.h:57
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Puts a null
 // pointer in the slot when there is one (placement new).
-void CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2(void* owner, void** slot)
+void CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2(void* owner, void** apObject)
 {
-    new (slot) void*(0);
+    new (apObject) void*(0);
 }
 
 // @f4 0x1409b9010  bssystem/bstcreatefactory.h:111
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
-    void BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* object) const;
+    void BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
 {
-    delete object;
+    delete apCreatedObject;
 }
 
 // @f4 0x1409b9030  game/ai/combat/CombatBlackboard.h:59
@@ -3784,18 +3784,18 @@ void BSTArray_InsertUninitialized_Actor(ScrapArrayForResize* array, uint32_t aiI
 void* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* object);  // what the object gives
 
 // src: reasoned name (the first parameter is the unused owner). Stores what the object gives in the result.
-void CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior(void* owner, void* object, void** result)
+void CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior(void* owner, void* apLoadGameBuffer, void** apObject)
 {
-    *result = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(object);
+    *apObject = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(apLoadGameBuffer);
 }
 
 // @f4 0x1409b91b0  game/ai/combat/CombatBlackboard.inl:470
 void CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(void* first, void* second);  // the call
 
 // src: reasoned name. Calls 0x1409b91c0 with what both handles hold (the owner is unused).
-void CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior(void* owner, void* const* first, void* const* second)
+void CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior(void* owner, void* const* apObject1, void* const* apObject2)
 {
-    CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(*first, *second);
+    CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(*apObject1, *apObject2);
 }
 
 // @f4 0x1409b91c0  game/ai/combat/CombatBlackboard.inl:417
@@ -3845,9 +3845,9 @@ uint8_t BGSAttractionRule_QCombatTarget(const FieldHolder_u8_2d* holder)
 }
 
 // @f4 0x1409b9210  game/ai/combat/CombatTacticalUtilities.h:43
-bool CombatSuppressiveFireBehavior_QFlag(unsigned* flags, uint32_t mask)
+bool CombatSuppressiveFireBehavior_QFlag(unsigned* flags, uint32_t aFlags)
 {
-    return (flags[12] & mask) != 0;
+    return (flags[12] & aFlags) != 0;
 }
 
 // @f4 0x1409b9220  game/ai/combat/CombatTacticalUtilities.h:51
@@ -3955,9 +3955,9 @@ bool CombatSuppressiveFireBehavior_QUseDialogue(const Record* record)
 void CombatObjectT_Save_CombatSharedObject(void* first, void* second);  // the call
 
 // src: reasoned name. Calls 0x14108bd10 with the first argument and what the handle holds (the owner is unused).
-void CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior(void* owner, void* first, void* const* second)
+void CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior(void* owner, void* apSaveGameBuffer, void* const* apObject)
 {
-    CombatObjectT_Save_CombatSharedObject(first, *second);
+    CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, *apObject);
 }
 
 // @f4 0x1409b9290  bscore/BSTArray.inl:451

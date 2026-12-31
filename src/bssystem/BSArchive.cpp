@@ -3105,9 +3105,9 @@ struct Table {
 };
 
 // src: reasoned; true when the entry pointer lies inside the table. Name unknown.
-bool BSDirectoryEntry_IsFileEntryInDirectory(const Table* table, const Entry* entry)
+bool BSDirectoryEntry_IsFileEntryInDirectory(const Table* table, const Entry* apFileEntry)
 {
-    return entry >= table->entries && entry < table->entries + table->count;
+    return apFileEntry >= table->entries && apFileEntry < table->entries + table->count;
 }
 
 // @f4 0x141b69a90  bssystem/BSArchive.cpp:390
@@ -3121,12 +3121,12 @@ public:
     bool IsFileEntryInArchive(BSFileEntry*) const;
 };
 // src: PC_PDB_2019 0x141b69a90
-bool BSArchive::IsFileEntryInArchive(BSFileEntry* file) const {
+bool BSArchive::IsFileEntryInArchive(BSFileEntry* apFileEntry) const {
     for (unsigned i = 0; i < directoryCount; ++i) {
         const BSDirectoryEntry& dir = pDirectories[i];
         unsigned count = dir.fileCount;
         BSFileEntry* first = dir.files;
-        if (file >= first && file < first + count)
+        if (apFileEntry >= first && apFileEntry < first + count)
             return true;
     }
     return false;

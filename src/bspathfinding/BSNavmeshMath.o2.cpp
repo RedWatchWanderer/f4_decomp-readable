@@ -263,11 +263,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x1424c50a0
-bool BSNavmeshMath::IsPointLeft(const NiPoint2& start, const NiPoint2& aPointB, const NiPoint2& aCheckPoint)
+bool BSNavmeshMath::IsPointLeft(const NiPoint2& aPointA, const NiPoint2& aPointB, const NiPoint2& aCheckPoint)
 {
-    const NiPoint2 segAB = aPointB - start;
+    const NiPoint2 segAB = aPointB - aPointA;
     const NiPoint2 leftAB = {-segAB.y, segAB.x};
-    const NiPoint2 offset = aCheckPoint - start;
+    const NiPoint2 offset = aCheckPoint - aPointA;
     return offset.Dot(leftAB) > 0.0f;
 }
 }   // namespace ns_BSNavmeshMath_IsPointLeft_NiPoint2
@@ -398,15 +398,15 @@ void BSNavmeshMath::ProjectPointOntoLine(const NiPoint3& aPoint, const NiPoint3&
 
 
 bool BSNavmeshMath::Find2DIntersection(
-    const NiPoint2& arP0,
-    const NiPoint2& arP1,
-    const NiPoint2& arQ0,
-    const NiPoint2& arQ1)
+    const NiPoint2& aSegment1Start,
+    const NiPoint2& aSegment1End,
+    const NiPoint2& aSegment2Start,
+    const NiPoint2& aSegment2End)
 {
-    float fa1 = (arP0.x - arQ1.x) * (arP1.y - arQ1.y) - (arP1.x - arQ1.x) * (arP0.y - arQ1.y);
-    float fa2 = (arP0.x - arQ0.x) * (arP1.y - arQ0.y) - (arP1.x - arQ0.x) * (arP0.y - arQ0.y);
+    float fa1 = (aSegment1Start.x - aSegment2End.x) * (aSegment1End.y - aSegment2End.y) - (aSegment1End.x - aSegment2End.x) * (aSegment1Start.y - aSegment2End.y);
+    float fa2 = (aSegment1Start.x - aSegment2Start.x) * (aSegment1End.y - aSegment2Start.y) - (aSegment1End.x - aSegment2Start.x) * (aSegment1Start.y - aSegment2Start.y);
     if (!(fa2 * fa1 > 0.0f)) {
-        float fa3 = (arQ0.x - arP0.x) * (arQ1.y - arP0.y) - (arQ1.x - arP0.x) * (arQ0.y - arP0.y);
+        float fa3 = (aSegment2Start.x - aSegment1Start.x) * (aSegment2End.y - aSegment1Start.y) - (aSegment2End.x - aSegment1Start.x) * (aSegment2Start.y - aSegment1Start.y);
         if (!((fa3 + fa2 - fa1) * fa3 >= 0.0f)) {
             return true;
         }
@@ -501,24 +501,24 @@ static inline float twiceArea(const NavPoint2& a, const NavPoint2& b, const NavP
     return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 }
 
-void BSNavmeshMath_ClosestPointOnSegmentToLine(const NavPoint2& a, const NavPoint2& b, const NavPoint2& c, const NavPoint2& d, NavPoint2& result)
+void BSNavmeshMath_ClosestPointOnSegmentToLine(const NavPoint2& aSegmentStart, const NavPoint2& aSegmentEnd, const NavPoint2& aLineStart, const NavPoint2& aLineEnd, NavPoint2& arRetPoint)
 {
-    float fa1 = twiceArea(b, c, d);
-    float fa2 = twiceArea(a, c, d);
-    float fa3 = twiceArea(c, a, b);
+    float fa1 = twiceArea(aSegmentEnd, aLineStart, aLineEnd);
+    float fa2 = twiceArea(aSegmentStart, aLineStart, aLineEnd);
+    float fa3 = twiceArea(aLineStart, aSegmentStart, aSegmentEnd);
     float fa4 = fa3 + fa2 - fa1;
     float fraction = fa3 / (fa3 - fa4);
-    NavPoint2 lineLineIntersection(c);
-    NavPoint2 delta(d);
-    delta -= c;
+    NavPoint2 lineLineIntersection(aLineStart);
+    NavPoint2 delta(aLineEnd);
+    delta -= aLineStart;
     lineLineIntersection += delta * fraction;
     if (fa2 * fa1 > 0.0f) {
-        if (!((lineLineIntersection - a).lengthSquared() >= (lineLineIntersection - b).lengthSquared()))
-            result = a;
+        if (!((lineLineIntersection - aSegmentStart).lengthSquared() >= (lineLineIntersection - aSegmentEnd).lengthSquared()))
+            arRetPoint = aSegmentStart;
         else
-            result = b;
+            arRetPoint = aSegmentEnd;
     } else {
-        result = lineLineIntersection;
+        arRetPoint = lineLineIntersection;
     }
 }
 
@@ -749,11 +749,11 @@ float Float0To1();
 
 
 // src: PC_PDB_2019 0x1424c9220
-void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& first, const NiPoint3& second, const NiPoint3& third,
-                                         NiPoint3& result)
+void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& aVert0, const NiPoint3& aVert1, const NiPoint3& aVert2,
+                                         NiPoint3& arRetPoint)
 {
-    const NiPoint3 edge1 = second - first;
-    const NiPoint3 edge2 = third - first;
+    const NiPoint3 edge1 = aVert1 - aVert0;
+    const NiPoint3 edge2 = aVert2 - aVert0;
     float frandEdge1 = BSRandom::Float0To1();
     float secondWeight = BSRandom::Float0To1();
 
@@ -762,8 +762,8 @@ void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& first, const NiPoint3&
         secondWeight = 1.0f - secondWeight;
     }
 
-    result = first;
-    result += edge1 * frandEdge1 + edge2 * secondWeight;
+    arRetPoint = aVert0;
+    arRetPoint += edge1 * frandEdge1 + edge2 * secondWeight;
 }
 
 // @f4 0x1424c9680  bspathfinding/BSNavmeshMath.cpp:2464

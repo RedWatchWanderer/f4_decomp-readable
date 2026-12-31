@@ -429,11 +429,11 @@ class FixedStringBuffer260;
 int BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(FixedStringBuffer260* output, const char* format, va_list args);
 
 // src: the formatting helper assigns the formatted text to a 260-byte inline buffer.
-int FormatFixedString260(FixedStringBuffer260* output, const char* format, ...)
+int FormatFixedString260(FixedStringBuffer260* output, const char* apFormat, ...)
 {
     va_list args;
-    va_start(args, format);
-    int ires = BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(output, format, args);
+    va_start(args, apFormat);
+    int ires = BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(output, apFormat, args);
     va_end(args);
     return ires;
 }

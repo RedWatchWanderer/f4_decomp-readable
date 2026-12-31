@@ -872,8 +872,8 @@ void NiTransformInterpolator_dtor(NiTransformInterpolator* apThis)
 
 // @f4 0x141c20c80  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -903,18 +903,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1092,14 +1092,14 @@ struct HolderWithRef {
     uint8_t unk45;
 };
 
-void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedObject* newObject)
+void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedObject* pkData)
 {
     RefCountedObject* previous = holder->object;
-    if (previous != newObject)
+    if (previous != pkData)
     {
-        if (newObject != 0)
-            _InterlockedIncrement(&newObject->refCount);
-        holder->object = newObject;
+        if (pkData != 0)
+            _InterlockedIncrement(&pkData->refCount);
+        holder->object = pkData;
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
             previous->unk08();
     }

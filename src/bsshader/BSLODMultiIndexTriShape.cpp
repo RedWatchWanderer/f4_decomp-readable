@@ -110,21 +110,21 @@ void BSLODMultiIndexTriShape_GetRenderableTris(BSLODMultiIndexTriShape* apArg1, 
 // @f4 0x1428dd410  bsshader/BSLODMultiIndexTriShape.cpp:186
 struct ChannelSet {
     uint32_t BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(uint32_t channel, uint32_t mask);
-    bool BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t second, uint32_t mask, bool checkSecond);
+    bool BSLODMultiIndexTriShape_GetRenderable(uint32_t auiLODMode, uint32_t auiFadeLOD, uint32_t auiMaterial, bool abMeshLODFade);
 };
 
 // True when either channel matches the mask.
-bool ChannelSet::BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t second, uint32_t mask, bool checkSecond) {
-    bool bmeshlodtorender = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(first, mask) != 0;
-    bool secondMatch = checkSecond;
-    if (checkSecond) {
-        secondMatch = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(second, mask) != 0;
+bool ChannelSet::BSLODMultiIndexTriShape_GetRenderable(uint32_t auiLODMode, uint32_t auiFadeLOD, uint32_t auiMaterial, bool abMeshLODFade) {
+    bool bmeshlodtorender = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(auiLODMode, auiMaterial) != 0;
+    bool secondMatch = abMeshLODFade;
+    if (abMeshLODFade) {
+        secondMatch = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(auiFadeLOD, auiMaterial) != 0;
     }
     return bmeshlodtorender || secondMatch;
 }
 
 // @f4 0x1428dd5a0  bsshader/BSLODMultiIndexTriShape.cpp:150
-int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
+int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int aLodLevel, int auiMaterial)
 {
     unsigned int uiactiveindex;
     unsigned int value5;
@@ -138,15 +138,15 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
     __int64 value12;
     __int64 count;
     unsigned int value3 = 0;
-    if ((value & (unsigned int)128) > 0) {
-        uiactiveindex = (unsigned int)value & -129;
+    if ((aLodLevel & (unsigned int)128) > 0) {
+        uiactiveindex = (unsigned int)aLodLevel & -129;
         value5 = value3;
         value6 = value3;
         i = value3;
         value8 = value3;
         if ((int)uiactiveindex >= 2) {
             value9 = uiactiveindex + -2;
-            value10 = (__int64)(unsigned int)value2 + 126;
+            value10 = (__int64)(unsigned int)auiMaterial + 126;
             value11 = value9 >> 1;
             cursor = obj + (value10 << 2);
             value12 = value11 + 1;
@@ -161,7 +161,7 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
             } while (count != 0);
         }
         if (i < uiactiveindex) {
-            value3 = *(int*)(obj + ((unsigned int)value2 + (value8 << 1)) * 4 + 496);
+            value3 = *(int*)(obj + ((unsigned int)auiMaterial + (value8 << 1)) * 4 + 496);
         }
         value3 += value6 + value5;
     }

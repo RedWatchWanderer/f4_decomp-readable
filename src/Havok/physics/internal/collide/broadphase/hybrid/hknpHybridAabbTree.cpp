@@ -306,8 +306,8 @@ int32_t hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16(const hkAabb16& aabb, c
 
 // @f4 0x141916200  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x141916990  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:75
@@ -706,9 +706,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hknpHybridAabbTree_PtrPair_operator_delete(void* p, uint64_t __formal)
+void hknpHybridAabbTree_PtrPair_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hknpHybridAabbTree_PtrPair_operator_delete
 
@@ -2071,11 +2071,11 @@ struct SubTask
 
 extern "C" void hkAlgorithm_quickSortRecursive_hkAabb16_hkAlgorithm_less_hkAabb16(SubTask* arr, int low, int high, Less comp);
 
-void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabbs(SubTask* arr, int size)
+void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabbs(SubTask* aabbs, int size)
 {
     Less comp = {};
     if (size > 1)
-        hkAlgorithm_quickSortRecursive_hkAabb16_hkAlgorithm_less_hkAabb16(arr, 0, size - 1, comp);
+        hkAlgorithm_quickSortRecursive_hkAabb16_hkAlgorithm_less_hkAabb16(aabbs, 0, size - 1, comp);
 }
 
 // @f4 0x14191a7f0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:1099
@@ -2202,8 +2202,8 @@ void Manager::reserveFreeListBy(unsigned int incSize) {
 
 // @f4 0x14191a920  Havok/common/base/types/geometry/aabb16/hkAabb16.inl:53
 // hkAabb16_set: copy one aligned 16-byte SSE vector from src to dst.
-void hkAabb16_set(__m128* dst, const __m128* src) {
-    *dst = *src;
+void hkAabb16_set(__m128* dst, const __m128* other) {
+    *dst = *other;
 }
 
 // @f4 0x14191a930  Havok/common/base/container/array/hkarray.h:348

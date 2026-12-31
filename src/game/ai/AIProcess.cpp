@@ -292,9 +292,9 @@ extern "C" {
     extern void AIProcess_UpdateLow(void* rcx, void* rdx);
 }
 
-extern "C" void AIProcess_Update(void* self, void* other)
+extern "C" void AIProcess_Update(void* self, void* apActor)
 {
-    if (other != nullptr)
+    if (apActor != nullptr)
     {
         struct RCX_Struct {
             uint64_t field0;
@@ -306,19 +306,19 @@ extern "C" void AIProcess_Update(void* self, void* other)
 
         if (rcx_ptr->field10 != 0)
         {
-            AIProcess_UpdateHigh_AIProcess_High(self, other);
+            AIProcess_UpdateHigh_AIProcess_High(self, apActor);
         }
         else if (rcx_ptr->field8 != 0)
         {
-            AIProcess_UpdateMiddleHigh_AIProcess_MiddleHigh(self, other);
+            AIProcess_UpdateMiddleHigh_AIProcess_MiddleHigh(self, apActor);
         }
         else if (rcx_ptr->field0 != 0)
         {
-            AIProcess_UpdateMiddleLow(self, other);
+            AIProcess_UpdateMiddleLow(self, apActor);
         }
         else
         {
-            AIProcess_UpdateLow(self, other);
+            AIProcess_UpdateLow(self, apActor);
         }
     }
 }
@@ -594,17 +594,17 @@ struct FloatState
     float unknown04c;
 };
 
-void AIProcess_SetLastTimeProcessed(FloatState* object, float value, uint8_t flag)
+void AIProcess_SetLastTimeProcessed(FloatState* object, float afTime, uint8_t aAffectMovement)
 {
-    if (flag)
+    if (aAffectMovement)
     {
         object->unknown04c = 0.0f;
-        object->unknown048 = value;
+        object->unknown048 = afTime;
     }
     else
     {
-        float delta = value - object->unknown048;
-        object->unknown048 = value;
+        float delta = afTime - object->unknown048;
+        object->unknown048 = afTime;
         object->unknown04c = delta + object->unknown04c;
     }
 }
@@ -666,13 +666,13 @@ uint32_t AIProcess::AIProcess_GetProcessedYear() const
 struct AIProcess_SetPackageEvaluateHour_Slot
 {
     uint32_t* target;
-    void AIProcess_SetPackageEvaluateHour(uint32_t value);
+    void AIProcess_SetPackageEvaluateHour(uint32_t aiHour);
 };
 
-void AIProcess_SetPackageEvaluateHour_Slot::AIProcess_SetPackageEvaluateHour(uint32_t value)
+void AIProcess_SetPackageEvaluateHour_Slot::AIProcess_SetPackageEvaluateHour(uint32_t aiHour)
 {
     if (target)
-        *target = value;
+        *target = aiHour;
 }
 
 // @f4 0x140e29260  game/ai/AIProcess.cpp:1276
@@ -1376,9 +1376,9 @@ void AIProcess::SetIdleTarget(const int* ahRef)
 
 // @f4 0x140e2a2f0  game/ai/AIProcess.cpp:1341
 // src: reasoned - copy int from arg2 into 0xb8
-void AIProcess_SetFollowTarget(void* self, void* other)
+void AIProcess_SetFollowTarget(void* self, void* ahRef)
 {
-    *(int *)&((fields::AIProcess *)self)->hFollowTarget_iBits = *(int*)other;
+    *(int *)&((fields::AIProcess *)self)->hFollowTarget_iBits = *(int*)ahRef;
 }
 
 // @f4 0x140e2a300  game/ai/AIProcess.cpp:1353
@@ -1500,9 +1500,9 @@ struct HolderState
 };
 
 // Stores the value at 0x60.
-void AIProcess_SetNumberOfItemsActivated(HolderState* holder, uint32_t value)
+void AIProcess_SetNumberOfItemsActivated(HolderState* holder, uint32_t aiNumber)
 {
-    holder->value60 = value;
+    holder->value60 = aiNumber;
 }
 
 // @f4 0x140e2a390  game/ai/AIProcess.cpp:4645
@@ -1612,8 +1612,8 @@ uint32_t AIProcess::AIProcess_GetIsAggressor() const
 
 // @f4 0x140e2a4f0  game/ai/AIProcess.cpp:1470
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask4(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAtDEMask4(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         fields[222] |= 0x4;
     } else {
         fields[222] &= ~0x4;
@@ -1776,9 +1776,9 @@ struct HolderFields34
 };
 
 // Stores the value at 0x34.
-void AIProcess_SetCurrentProcedureIndex(HolderFields34* holder, uint32_t value)
+void AIProcess_SetCurrentProcedureIndex(HolderFields34* holder, uint32_t aiNewIndex)
 {
-    holder->value34 = value;
+    holder->value34 = aiNewIndex;
 }
 
 // @f4 0x140e2a690  game/ai/AIProcess.cpp:1530
@@ -2465,19 +2465,19 @@ void AIProcess_ProcessTravel_MiddleHigh(AIProcess_ProcessTravel_Object* object, 
 // Reasoned: dispatches to the handler for whichever part (0x10, else 0x08) exists.
 struct AIProcess_ProcessTravel_Object
 {
-    void AIProcess_ProcessTravel(void* a, void* b, void* c, void* e, bool d);
+    void AIProcess_ProcessTravel(void* apActor, void* abNewpackage, void* abIterateindex, void* aeMoveMode, bool abSecondLoc);
 
     uint64_t unk00;
     void*    second; // 0x08
     void*    first;  // 0x10
 };
 
-void AIProcess_ProcessTravel_Object::AIProcess_ProcessTravel(void* a, void* b, void* c, void* e, bool d)
+void AIProcess_ProcessTravel_Object::AIProcess_ProcessTravel(void* apActor, void* abNewpackage, void* abIterateindex, void* aeMoveMode, bool abSecondLoc)
 {
     if (first)
-        AIProcess_ProcessTravel_High(this, a, b, c, e, d);
+        AIProcess_ProcessTravel_High(this, apActor, abNewpackage, abIterateindex, aeMoveMode, abSecondLoc);
     else if (second)
-        AIProcess_ProcessTravel_MiddleHigh(this, a, b, c, e);
+        AIProcess_ProcessTravel_MiddleHigh(this, apActor, abNewpackage, abIterateindex, aeMoveMode);
 }
 
 // @f4 0x140e2adb0  game/ai/AIProcess.cpp:1867
@@ -2499,8 +2499,8 @@ uint32_t AIProcess::AIProcess_GetAlert() const
 
 // @f4 0x140e2add0  game/ai/AIProcess.cpp:1873
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask8(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAtDEMask8(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         fields[222] |= 0x8;
     } else {
         fields[222] &= ~0x8;
@@ -2628,8 +2628,8 @@ uint32_t AIProcess::AIProcess_IsAFollower() const
 
 // @f4 0x140e2aff0  game/ai/AIProcess.cpp:2081
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask10(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAtDEMask10(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         fields[222] |= 0x10;
     } else {
         fields[222] &= ~0x10;
@@ -2789,15 +2789,15 @@ struct SourceStruct
     uint32_t unk014;
 };
 
-extern "C" void AIProcess_SetSpeakingTopic(TargetStruct* self, SourceStruct* src)
+extern "C" void AIProcess_SetSpeakingTopic(TargetStruct* self, SourceStruct* apTopic)
 {
-    if (src == nullptr)
+    if (apTopic == nullptr)
     {
         self->unk0d0 = 0;
     }
     else
     {
-        self->unk0d0 = src->unk014;
+        self->unk0d0 = apTopic->unk014;
     }
 }
 
@@ -2902,8 +2902,8 @@ uint32_t MaskByteAtDEBy1(const uint8_t* fields) {
 
 // @f4 0x140e2b850  game/ai/AIProcess.cpp:2244
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAtDEMask1(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         fields[222] |= 0x1;
     } else {
         fields[222] &= ~0x1;
@@ -3250,8 +3250,8 @@ uint32_t AIProcess::AIProcess_IsPackageDoneOnce() const
 
 // @f4 0x140e2baa0  game/ai/AIProcess.cpp:2328
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask20(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAtDEMask20(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         fields[222] |= 0x20;
     } else {
         fields[222] &= ~0x20;
@@ -3969,8 +3969,8 @@ void AIProcess::ResetTarget(Actor* apActor)
 
 // @f4 0x140e2d170  game/ai/AIProcess.cpp:1541
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask40(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAtDEMask40(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         fields[222] |= 0x40;
     } else {
         fields[222] &= ~0x40;
@@ -4693,9 +4693,9 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
 // @f4 0x140e2f1a0  game/ai/AIProcess.cpp:2069
 void Actor_StartCombat(void*, void*, void*);
 
-void AIProcess_EnterCombat_Low(void*, void* object, void* object2, void* object3)
+void AIProcess_EnterCombat_Low(void*, void* apActor, void* apTarget, void* apAlly)
 {
-    Actor_StartCombat(object, object2, object3);
+    Actor_StartCombat(apActor, apTarget, apAlly);
 }
 
 // @f4 0x140e2fb20  game/ai/AIProcess.cpp:4050
@@ -5231,9 +5231,9 @@ struct Owner6 {
 };
 
 // AIProcess_lambda_2620f1c6_operator_call: notify the optional object, then report success.
-int AIProcess_lambda_2620f1c6_operator_call(void* self, Owner6* obj)
+int AIProcess_lambda_2620f1c6_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -5250,10 +5250,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int AIProcess_lambda_2620f1c6_helper_func_cdecl(Closable221* self)
+int AIProcess_lambda_2620f1c6_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -7272,18 +7272,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_EquippedItemData_operator_assign_AIProcess(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_EquippedItemData_operator_assign_AIProcess(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

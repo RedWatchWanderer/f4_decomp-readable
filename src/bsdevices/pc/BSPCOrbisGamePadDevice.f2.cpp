@@ -106,27 +106,27 @@ void scePadSetVibration(uint32_t handle, Rumble* rumble);
 class BSPCOrbisGamepadDevice
 {
 public:
-    void SetVibration(float low, float high);
+    void SetVibration(float afBigMotor, float afSmallMotor);
 
     uint8_t  unk00[0xC];
     uint32_t handle; // 0x0C
 };
 
 // Virtual slot 6: sets the rumble (each strength 0..1, scaled to a byte and clamped).
-void BSPCOrbisGamepadDevice::SetVibration(float low, float high)
+void BSPCOrbisGamepadDevice::SetVibration(float afBigMotor, float afSmallMotor)
 {
-    low *= real_437f0000;
-    high *= real_437f0000;
-    if (low > real_437f0000)
-        low = real_437f0000;
-    else if (low < 0.0f)
-        low = 0.0f;
-    if (high > real_437f0000)
-        high = real_437f0000;
-    else if (high < 0.0f)
-        high = 0.0f;
+    afBigMotor *= real_437f0000;
+    afSmallMotor *= real_437f0000;
+    if (afBigMotor > real_437f0000)
+        afBigMotor = real_437f0000;
+    else if (afBigMotor < 0.0f)
+        afBigMotor = 0.0f;
+    if (afSmallMotor > real_437f0000)
+        afSmallMotor = real_437f0000;
+    else if (afSmallMotor < 0.0f)
+        afSmallMotor = 0.0f;
     Rumble param;
-    param.low = (uint8_t)low;
-    param.high = (uint8_t)high;
+    param.low = (uint8_t)afBigMotor;
+    param.high = (uint8_t)afSmallMotor;
     scePadSetVibration(handle, &param);
 }

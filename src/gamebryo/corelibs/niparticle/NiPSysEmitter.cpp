@@ -714,17 +714,17 @@ void* NiParticleInfo_QVelocityRef(void* value)
 // @f4 0x141c637b0  gamebryo/corelibs/niparticle/NiParticleInfo.h:59
 
 // src: reasoned - float accessor at offset 0xc
-void NiParticleInfo::SetAge(float value)
+void NiParticleInfo::SetAge(float aAge)
 {
-    m_fAge = value;
+    m_fAge = aAge;
 }
 
 // @f4 0x141c637c0  gamebryo/corelibs/niparticle/NiParticleInfo.h:67
 
 // src: reasoned - float accessor at offset 0x10
-void NiParticleInfo::SetLifeSpan(float value)
+void NiParticleInfo::SetLifeSpan(float aLifeSpan)
 {
-    m_fLifeSpan = value;
+    m_fLifeSpan = aLifeSpan;
 }
 
 // @f4 0x142af2800  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:20

@@ -3159,13 +3159,13 @@ bool Actor::CalculateLOS(TESObjectREFR* apTarget, float afFOV)
 
 
 // src: PC_PDB_2019 0x140daab90
-bool Actor::CalculateLOS(TESObjectREFR* target, const NiPoint3& targetPosition, float range)
+bool Actor::CalculateLOS(TESObjectREFR* apTarget, const NiPoint3& arLOSLocation, float afFOV)
 {
     bool visible = false;
-    if (target) {
+    if (apTarget) {
         NiPoint3 hitLocation;
-        NiAVObject* phitObject = CalculateLOS(targetPosition, hitLocation, range);
-        if (!phitObject || TESObjectREFR::FindReferenceFor3D(phitObject) == target) visible = true;
+        NiAVObject* phitObject = CalculateLOS(arLOSLocation, hitLocation, afFOV);
+        if (!phitObject || TESObjectREFR::FindReferenceFor3D(phitObject) == apTarget) visible = true;
     }
     return visible;
 }
@@ -18725,10 +18725,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int Actor_lambda_0e9ff3fb_helper_func_cdecl(Closable221* self)
+int Actor_lambda_0e9ff3fb_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -21192,9 +21192,9 @@ int Actor_lambda_71c87d0d_helper_func_cdecl(void* apColObj)
 // @f4 0x140dc7bd0  game/ai/Actor.cpp:13864
 void BGSBodyPart_RemoveOnCrippleArtObject(void* target, void* value);
 
-bool Actor_lambda_af75cfe1_operator_call(void** source, void* target)
+bool Actor_lambda_af75cfe1_operator_call(void** source, void* arBodyPart)
 {
-    BGSBodyPart_RemoveOnCrippleArtObject(target, *source);
+    BGSBodyPart_RemoveOnCrippleArtObject(arBodyPart, *source);
     return true;
 }
 

@@ -2599,17 +2599,17 @@ struct GetDamageTypes_Result
 // Reasoned: reports the object at 0x30 as a kind-3 result.
 struct GetDamageTypes_Object
 {
-    bool GetDamageTypes(GetDamageTypes_Result* result) const;
+    bool GetDamageTypes(GetDamageTypes_Result* arDest) const;
 
     uint8_t unk00[0x30];
     void*   value; // 0x30
 };
 
-bool GetDamageTypes_Object::GetDamageTypes(GetDamageTypes_Result* result) const
+bool GetDamageTypes_Object::GetDamageTypes(GetDamageTypes_Result* arDest) const
 {
     void* v = value;
-    result->kind = 3;
-    result->value = v;
+    arDest->kind = 3;
+    arDest->value = v;
     return true;
 }
 
@@ -2745,17 +2745,17 @@ struct GetActorValues_Result
 // Reasoned: reports the object at 0x38 as a kind-3 result.
 struct GetActorValues_Object
 {
-    bool GetActorValues(GetActorValues_Result* result) const;
+    bool GetActorValues(GetActorValues_Result* arDest) const;
 
     uint8_t unk00[0x38];
     void*   value; // 0x38
 };
 
-bool GetActorValues_Object::GetActorValues(GetActorValues_Result* result) const
+bool GetActorValues_Object::GetActorValues(GetActorValues_Result* arDest) const
 {
     void* v = value;
-    result->kind = 3;
-    result->value = v;
+    arDest->kind = 3;
+    arDest->value = v;
     return true;
 }
 
@@ -2840,17 +2840,17 @@ struct GetfWeight_Result
 // Reasoned: reports the float at 0x40 as a kind-0 result.
 struct GetfWeight_Object
 {
-    bool GetfWeight(GetfWeight_Result* result) const;
+    bool GetfWeight(GetfWeight_Result* arDest) const;
 
     uint8_t unk00[0x40];
     float   value; // 0x40
 };
 
-bool GetfWeight_Object::GetfWeight(GetfWeight_Result* result) const
+bool GetfWeight_Object::GetfWeight(GetfWeight_Result* arDest) const
 {
     float v = value;
-    result->kind = 0;
-    result->value = v;
+    arDest->kind = 0;
+    arDest->value = v;
     return true;
 }
 
@@ -3039,17 +3039,17 @@ struct GetuiHealth_Result
 // Reasoned: reports the value at 0x4c as a kind-1 result.
 struct GetuiHealth_Object
 {
-    bool GetuiHealth(GetuiHealth_Result* result) const;
+    bool GetuiHealth(GetuiHealth_Result* arDest) const;
 
     uint8_t  unk00[0x4c];
     uint32_t value; // 0x4c
 };
 
-bool GetuiHealth_Object::GetuiHealth(GetuiHealth_Result* result) const
+bool GetuiHealth_Object::GetuiHealth(GetuiHealth_Result* arDest) const
 {
     uint32_t v = value;
-    result->kind = 1;
-    result->value = v;
+    arDest->kind = 1;
+    arDest->value = v;
     return true;
 }
 
@@ -3243,12 +3243,12 @@ struct SourceData
     uint16_t unk56;
 };
 
-extern "C" uint8_t GetusIndex(SourceData* self, TargetData* out)
+extern "C" uint8_t GetusIndex(SourceData* arData, TargetData* arDest)
 {
-    uint16_t val = self->unk56;
+    uint16_t val = arData->unk56;
 
-    out->unk00 = 1;
-    out->unk08 = val;
+    arDest->unk00 = 1;
+    arDest->unk08 = val;
 
     return 1;
 }
@@ -4188,11 +4188,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_60d6435b(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_60d6435b(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(object, &holderPtr);
 }
@@ -4208,11 +4208,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f59740d4(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f59740d4(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(object, &holderPtr);
 }
@@ -4223,9 +4223,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_42a667ec {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_42a667ec(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_42a667ec(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_42a667ec
@@ -4235,9 +4235,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_818ab99c {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_818ab99c(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_818ab99c(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_818ab99c
@@ -5702,8 +5702,8 @@ BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result*
 
 // @f4 0x1403357e0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
+void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 
 // @f4 0x140335920  bscore/BSTArray.inl:1146

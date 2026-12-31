@@ -1018,12 +1018,12 @@ namespace ns_BSTBTreePolicy_ClearImpl_BGSCharacterMorph {
 extern void BSTBTreePolicy_ClearNode_BGSCharacterMorph(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
-void BSTBTreePolicy_ClearImpl_BGSCharacterMorph(void* self, bool freeNodes)
+void BSTBTreePolicy_ClearImpl_BGSCharacterMorph(void* self, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t dummy;
-    BSTBTreePolicy_ClearNode_BGSCharacterMorph(self, base + 0x10, &dummy, freeNodes);
-    if (freeNodes) {
+    BSTBTreePolicy_ClearNode_BGSCharacterMorph(self, base + 0x10, &dummy, abFreeMemory);
+    if (abFreeMemory) {
         for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
             uint8_t* cur = node;
             node = *reinterpret_cast<uint8_t**>(node + 0x30);
@@ -1078,43 +1078,43 @@ struct BSTScatterTableKernel_ConstructEntry_TESNPC_float_Target
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_TESNPC_float(BSTScatterTableKernel_ConstructEntry_TESNPC_float_Target* self, uint64_t val_rdx, uint32_t* val_r8, uint32_t* val_r9)
+extern "C" void BSTScatterTableKernel_ConstructEntry_TESNPC_float(BSTScatterTableKernel_ConstructEntry_TESNPC_float_Target* apEntry, uint64_t apNext, uint32_t* aKey, uint32_t* aValue)
 {
-    if (self != nullptr)
+    if (apEntry != nullptr)
     {
-        uint64_t r8_val = *(uint64_t*)val_r8;
-        self->unk00 = r8_val;
-        uint32_t r9_val = *val_r9;
-        self->unk08 = r9_val;
-        self->unk10 = val_rdx;
+        uint64_t r8_val = *(uint64_t*)aKey;
+        apEntry->unk00 = r8_val;
+        uint32_t r9_val = *aValue;
+        apEntry->unk08 = r9_val;
+        apEntry->unk10 = apNext;
     }
 }
 
 // @f4 0x1405cefc0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_BGSHeadPart(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_BGSHeadPart(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        void* ptr = *(void**)apArg3;
-        *(void**)apArg1 = ptr;
+        void* ptr = *(void**)aKey;
+        *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
 // @f4 0x1405cefe0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_TESNPC_Actor(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void BSTScatterTableKernel_ConstructEntry_TESNPC_Actor(void* apEntry, void* apNext, void* aKey, void* aValue)
 {
-    if (apArg1 != nullptr)
+    if (apEntry != nullptr)
     {
-        void* ptr = *(void**)apArg3;
-        *(void**)apArg1 = ptr;
+        void* ptr = *(void**)aKey;
+        *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)apArg4;
-        *(void**)((uint8_t*)apArg1 + 8) = ptr1;
-        *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
+        void* ptr1 = *(void**)aValue;
+        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }
 
@@ -3180,9 +3180,9 @@ void* BSFlattenedBoneRef::BSFlattenedBoneRef_GetRotate() const
 }   // namespace ns_BSFlattenedBoneRef_GetRotate
 
 // @f4 0x1405d0430  shared/tesforms/character/TESRace.h:717
-float TESRace_GetSexFaceOffset(int apArg1)
+float TESRace_GetSexFaceOffset(int aeSex)
 {
-    if (apArg1 == 0)
+    if (aeSex == 0)
     {
         return -2.0f;
     }
@@ -4632,10 +4632,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_float_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_float_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_float_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_float_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_float_BSTScatterTableHeapAllocator
@@ -4652,10 +4652,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSHeadPart(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSHeadPart(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_BGSHeadPart(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSHeadPart(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSHeadPart
@@ -4672,10 +4672,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_Actor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_Actor(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_Actor(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_Actor(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Actor
@@ -5857,11 +5857,11 @@ void BSFlattenedBoneRef::SetRotate(const NiMatrix3& arRotate) const
 struct BSGeometrySegmentData {
     uint8_t unknown0[56];
     int uiSegToZeroMap;
-    void SetSegToZeroMap(unsigned int value);
+    void SetSegToZeroMap(unsigned int auiValue);
 };
 
 // Stores the incoming value into the object's field.
-void BSGeometrySegmentData::SetSegToZeroMap(unsigned int value) { uiSegToZeroMap = value; }
+void BSGeometrySegmentData::SetSegToZeroMap(unsigned int auiValue) { uiSegToZeroMap = auiValue; }
 
 // @f4 0x1405d3700  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetSize {

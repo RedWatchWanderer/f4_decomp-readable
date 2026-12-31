@@ -544,26 +544,26 @@ void        SequenceSaveGame(NiControllerSequence* entry, void* writer, float sc
 void        BGSSaveGameBuffer_SaveVariableSizedValue_2(void* writer, uint32_t count, uint32_t start);
 
 // Writes every used entry of the form (scaled; -1 means the default scale), then closes the list with the count.
-void TESObjectREFR::SaveControllerManager(NiControllerManager* form, BGSSaveGameBuffer* writer, float scale)
+void TESObjectREFR::SaveControllerManager(NiControllerManager* apManager, BGSSaveGameBuffer* apSaveGameBuffer, float afTime)
 {
-    if (scale == -1.0f)
-        scale = fCellAppTime;
+    if (afTime == -1.0f)
+        afTime = fCellAppTime;
     uint32_t icount = 0;
-    uint32_t icountPosition = BGSSaveGameBuffer_StartVariableSizedValue(writer);
-    if (form && form->HasEntries())
+    uint32_t icountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
+    if (apManager && apManager->HasEntries())
     {
-        for (uint32_t n = 0; n < form->m_kSequenceArray_m_usSize; ++n)
+        for (uint32_t n = 0; n < apManager->m_kSequenceArray_m_usSize; ++n)
         {
-            NiControllerSequence* pseq = form->m_kSequenceArray_m_pBase[n];
+            NiControllerSequence* pseq = apManager->m_kSequenceArray_m_pBase[n];
             if (pseq && pseq->m_eState)
             {
-                BGSSaveGameBuffer_SaveString(writer, BSFixedString_QString(pseq->name), NULL);
-                SequenceSaveGame(pseq, writer, scale);
+                BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pseq->name), NULL);
+                SequenceSaveGame(pseq, apSaveGameBuffer, afTime);
                 ++icount;
             }
         }
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, icount, icountPosition);
+    BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, icount, icountPosition);
 }
 
 
@@ -3818,11 +3818,11 @@ struct Lambda
     BSVisit::BSVisitControl operator()(NiAVObject* apObject) const;
 };
 
-BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
+BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObj) const
 {
-    if (apObject)
+    if (apObj)
     {
-        NiLight* plight = apObject->IsLight();
+        NiLight* plight = apObj->IsLight();
         if (plight && !rpNode->GetLight(plight))
         {
             for (const NiRTTI* rtti = plight->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
@@ -4055,9 +4055,9 @@ struct NiPoint3_CloseEnough_Vector {
 };
 
 // True when every component of the two vectors differs by less than the epsilon.
-bool NiPoint3_CloseEnough(const NiPoint3_CloseEnough_Vector* first, const NiPoint3_CloseEnough_Vector* second, float epsilon)
+bool NiPoint3_CloseEnough(const NiPoint3_CloseEnough_Vector* first, const NiPoint3_CloseEnough_Vector* aptOther, float afDelta)
 {
-    if (fabsf(first->x - second->x) < epsilon && fabsf(first->y - second->y) < epsilon && fabsf(first->z - second->z) < epsilon) {
+    if (fabsf(first->x - aptOther->x) < afDelta && fabsf(first->y - aptOther->y) < afDelta && fabsf(first->z - aptOther->z) < afDelta) {
         return true;
     }
     return false;

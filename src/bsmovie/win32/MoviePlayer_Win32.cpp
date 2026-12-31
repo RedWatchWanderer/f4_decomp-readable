@@ -402,9 +402,9 @@ extern "C" __declspec(dllimport) void* __stdcall BinkOpenDirectSound(uint64_t pa
 extern "C" __declspec(dllimport) int __stdcall BinkSetSoundSystem(void* open, uint64_t param);
 
 // Reasoned: selects DirectSound for Bink when asked.
-void MoviePlayer_Initialize(void* unused, bool enable)
+void MoviePlayer_Initialize(void* unused, bool abAudioEnabled)
 {
-    if (enable)
+    if (abAudioEnabled)
         BinkSetSoundSystem(BinkOpenDirectSound, 0);
 }
 
@@ -447,9 +447,9 @@ extern "C" bool MoviePlayer_GetPlayingSequence(MoviePlayer* self)
 extern void *pMoviePlayer;
 void MoviePlayer_PlaySequence(void *manager, void *object);
 
-int MoviePlayer_PlaySequenceThread(void *object)
+int MoviePlayer_PlaySequenceThread(void *apString)
 {
-    MoviePlayer_PlaySequence(pMoviePlayer, object);
+    MoviePlayer_PlaySequence(pMoviePlayer, apString);
     return 0;
 }
 
@@ -710,24 +710,24 @@ void CreateShaders()
 // @f4 0x142485a10  bsmovie/win32/MoviePlayer_Win32.cpp:136
 // Rounds a size up to the next bucket: values up to 2 are kept, then 4, 8, 16, 32, 64, 128, 256, 512, and 1024
 // for anything larger.  src: reasoned name
-unsigned int RoundUpToBucketSize(unsigned int size)
+unsigned int RoundUpToBucketSize(unsigned int value)
 {
-    if (size > 16) {
-        if (size > 64) {
-            if (size > 128) {
-                if (size > 256) {
-                    return size > 512 ? 1024 : 512;
+    if (value > 16) {
+        if (value > 64) {
+            if (value > 128) {
+                if (value > 256) {
+                    return value > 512 ? 1024 : 512;
                 }
                 return 256;
             }
             return 128;
         }
-        return size > 32 ? 64 : 32;
+        return value > 32 ? 64 : 32;
     }
-    if (size > 4) {
-        return size > 8 ? 16 : 8;
+    if (value > 4) {
+        return value > 8 ? 16 : 8;
     }
-    return size > 2 ? 4 : size;
+    return value > 2 ? 4 : value;
 }
 
 // @f4 0x1424862c0  bsmovie/win32/MoviePlayer_Win32.cpp:419

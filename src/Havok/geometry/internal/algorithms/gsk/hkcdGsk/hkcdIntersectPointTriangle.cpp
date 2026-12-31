@@ -46,13 +46,13 @@ __forceinline unsigned int hkcdIntersectPointTriangle(const hkVector4f& point, c
 }
 
 // src: PC_PDB_2019 0x14151baf0
-unsigned int hkcdIntersectPointTriangle(const hkVector4f& point, const hkVector4f& vertexA,
-                                        const hkVector4f& vertexB, const hkVector4f& vertexC,
-                                        const hkSimdFloat32& tolerance, hkVector4f* __restrict barycentric)
+unsigned int hkcdIntersectPointTriangle(const hkVector4f& vP, const hkVector4f& vA,
+                                        const hkVector4f& vB, const hkVector4f& vC,
+                                        const hkSimdFloat32& tolerance, hkVector4f* __restrict baryOut)
 {
     hkVector4f ab, ac, vN;
-    ab.setSub(vertexB, vertexA);
-    ac.setSub(vertexC, vertexA);
+    ab.setSub(vB, vA);
+    ac.setSub(vC, vA);
     vN.setCross(ab, ac);
-    return hkcdIntersectPointTriangle(point, vertexA, vertexB, vertexC, vN, tolerance, barycentric);
+    return hkcdIntersectPointTriangle(vP, vA, vB, vC, vN, tolerance, baryOut);
 }

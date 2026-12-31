@@ -2804,12 +2804,12 @@ struct StageContextVisitor
 {
     MovementContext* context;
 
-    uint32_t RegisterWithController_MovementAgent_operator_call(MovementStage* stage);
+    uint32_t RegisterWithController_MovementAgent_operator_call(MovementStage* apItem);
 };
 
-uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call(MovementStage* stage)
+uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call(MovementStage* apItem)
 {
-    stage->dispatch->setContext(stage, context);
+    apItem->dispatch->setContext(apItem, context);
     return 1;
 }
 
@@ -3692,7 +3692,7 @@ void BSTSmallArrayHeapAllocator_176_Allocate(void* apArg1, void* auiMinNewSize, 
 
 // @f4 0x1424f2190  bspathfinding/MovementControllerAI.cpp:613
 // Returns the argument unchanged.
-int ArrayIndexMapping(int value) { return value; }
+int ArrayIndexMapping(int auiIndex) { return auiIndex; }
 
 // @f4 0x1424f21a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Clear {
@@ -4529,10 +4529,10 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t 
 
 // @f4 0x1424f2ad0  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, dest, source, count, 0x8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x1424f2bd0  bscore/bstsingleton.h:412

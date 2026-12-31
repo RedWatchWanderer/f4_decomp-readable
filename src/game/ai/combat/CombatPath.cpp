@@ -1694,11 +1694,11 @@ struct KeyedOwner
     KeyedNode* head;
 };
 
-KeyedNode* CombatPath_GetPathController(KeyedOwner* owner, uint32_t key)
+KeyedNode* CombatPath_GetPathController(KeyedOwner* owner, uint32_t auiType)
 {
     KeyedNode* pcurrentPathController = owner->head;
     while (pcurrentPathController != 0) {
-        if (pcurrentPathController->unk10() == key)
+        if (pcurrentPathController->unk10() == auiType)
             break;
         pcurrentPathController = pcurrentPathController->next;
     }
@@ -2280,8 +2280,8 @@ extern "C" {
     extern void* pCombatPathSpeedValues[];
 }
 
-float CombatPath_GetNormalizedSpeed(int32_t index) {
-    void* ptr = pCombatPathSpeedValues[index];
+float CombatPath_GetNormalizedSpeed(int32_t aeSpeed) {
+    void* ptr = pCombatPathSpeedValues[aeSpeed];
     struct Target {
         uint64_t unk00;
         float val;
@@ -3095,9 +3095,9 @@ struct UnknownRecord
     int unk14;
     int unk18;
 };
-void CombatPath_SetLastState(UnknownRecord* record, int value)
+void CombatPath_SetLastState(UnknownRecord* record, int aeState)
 {
-    record->unk18 = value;
+    record->unk18 = aeState;
 }
 
 // @f4 0x1411dc640  game/ai/combat/CombatPath.cpp:1076
@@ -3850,10 +3850,10 @@ struct Slot {
 };
 
 // Clears the pointer and copies the value from the source.  src: reasoned name
-extern "C" Slot* CombatPathRequestFlyingAttack_ctor_BSPointerHandle(Slot* self, const uint32_t* source)
+extern "C" Slot* CombatPathRequestFlyingAttack_ctor_BSPointerHandle(Slot* self, const uint32_t* ahTarget)
 {
     self->object = NULL;
-    self->value = *source;
+    self->value = *ahTarget;
     return self;
 }
 
@@ -6675,9 +6675,9 @@ struct Caller
     virtual void unknown030(void* value);
 };
 
-int CombatPath_lambda_5bf1a0fa_operator_call(void* const& value, Caller* source)
+int CombatPath_lambda_5bf1a0fa_operator_call(void* const& value, Caller* apPathController)
 {
-    source->unknown030(value);
+    apPathController->unknown030(value);
     return 1;
 }
 
@@ -6931,10 +6931,10 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_CombatPath: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_CombatPath(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_CombatPath(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
@@ -7894,18 +7894,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8521,9 +8521,9 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatPath(void*, void* apBlock)
 #define CombatObjectBase_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
+void BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 

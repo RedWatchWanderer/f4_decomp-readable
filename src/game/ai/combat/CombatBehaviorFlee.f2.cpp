@@ -410,14 +410,14 @@ struct Pair {
     float unk08;
 };
 
-extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_BSTTuple(Pair* self, Pair* other)
+extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_BSTTuple(Pair* arObject1, Pair* arObject2)
 {
-    float* selfVal = &self->unk08;
-    float* otherVal = &other->unk08;
+    float* selfVal = &arObject1->unk08;
+    float* otherVal = &arObject2->unk08;
     bool less = *selfVal < *otherVal;
     float* chosen = less ? otherVal : selfVal;
-    self->unk08 = *chosen;
-    uint32_t result = CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(self->unk00, other->unk00);
+    arObject1->unk08 = *chosen;
+    uint32_t result = CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(arObject1->unk00, arObject2->unk00);
     return result | (uint32_t)less;
 }
 
@@ -1972,12 +1972,12 @@ struct CombatBlackboardMember_MergeObjects_BSTTuple_Value
 // Reasoned: raises a value to at least another one (the owner is not used).
 struct CombatBlackboardMember_MergeObjects_BSTTuple_Owner
 {
-    void CombatBlackboardMember_MergeObjects_BSTTuple(CombatBlackboardMember_MergeObjects_BSTTuple_Value* target, const CombatBlackboardMember_MergeObjects_BSTTuple_Value* other) const;
+    void CombatBlackboardMember_MergeObjects_BSTTuple(CombatBlackboardMember_MergeObjects_BSTTuple_Value* apObject1, const CombatBlackboardMember_MergeObjects_BSTTuple_Value* apObject2) const;
 };
 
-void CombatBlackboardMember_MergeObjects_BSTTuple_Owner::CombatBlackboardMember_MergeObjects_BSTTuple(CombatBlackboardMember_MergeObjects_BSTTuple_Value* target, const CombatBlackboardMember_MergeObjects_BSTTuple_Value* other) const
+void CombatBlackboardMember_MergeObjects_BSTTuple_Owner::CombatBlackboardMember_MergeObjects_BSTTuple(CombatBlackboardMember_MergeObjects_BSTTuple_Value* apObject1, const CombatBlackboardMember_MergeObjects_BSTTuple_Value* apObject2) const
 {
-    target->value = CombatBlackboardMember_MergeObjects_BSTTuple_Max(target->value, other->value);
+    apObject1->value = CombatBlackboardMember_MergeObjects_BSTTuple_Max(apObject1->value, apObject2->value);
 }
 
 // @f4 0x14114df00  game/ai/combat/CombatTunnelPath.inl:103

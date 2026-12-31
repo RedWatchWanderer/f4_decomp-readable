@@ -438,32 +438,32 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apSh
 // @f4 0x1427be450  bsshader/BSShaderData.cpp:526
 
 
-void BSShaderData::SetupWaterShaderFlags(BSWaterShaderProperty* target)
+void BSShaderData::SetupWaterShaderFlags(BSWaterShaderProperty* apShaderProp)
 {
     if (bReflectionsEnabled)
-        target->uiWaterFlags |= 0x40;
+        apShaderProp->uiWaterFlags |= 0x40;
     else
-        target->uiWaterFlags &= ~0x40u;
+        apShaderProp->uiWaterFlags &= ~0x40u;
 
     if (bRefractionsEnabled)
-        target->uiWaterFlags |= 0x80;
+        apShaderProp->uiWaterFlags |= 0x80;
     else
-        target->uiWaterFlags &= ~0x80u;
+        apShaderProp->uiWaterFlags &= ~0x80u;
 
     if (bDepthEnabled)
-        target->uiWaterFlags |= 4;
+        apShaderProp->uiWaterFlags |= 4;
     else
-        target->uiWaterFlags &= ~4u;
+        apShaderProp->uiWaterFlags &= ~4u;
 
     if (bVertexUVEnabled)
-        target->uiWaterFlags |= 0x100;
+        apShaderProp->uiWaterFlags |= 0x100;
     else
-        target->uiWaterFlags &= ~0x100u;
+        apShaderProp->uiWaterFlags &= ~0x100u;
 
     if (bVertexAlphaDepthEnabled)
-        target->uiWaterFlags |= 0x200;
+        apShaderProp->uiWaterFlags |= 0x200;
     else
-        target->uiWaterFlags &= ~0x200u;
+        apShaderProp->uiWaterFlags &= ~0x200u;
 }
 
 
@@ -5083,9 +5083,9 @@ void BSEffectShaderProperty::SetLightingInfluence(float afLightingInf)
 // @f4 0x1427ca120  gamebryo/corelibs/nimain/NiAVObject.h:260
 
 // Sets or clears bit 48 of the flags at +0x108.
-void NiAVObject::SetNoOcclusion(bool set)
+void NiAVObject::SetNoOcclusion(bool abTF)
 {
-    if (set) {
+    if (abTF) {
         m_uFlags |= 0x1000000000000ull;
     } else {
         m_uFlags &= ~0x1000000000000ull;

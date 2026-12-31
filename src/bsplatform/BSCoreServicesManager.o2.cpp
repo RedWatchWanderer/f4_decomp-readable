@@ -23,8 +23,8 @@
 
 // @f4 0x1425da080  bsplatform/BSCoreServicesManager.cpp:59
 // src: REASONED initializes selected object fields from the argument and defaults.
-uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
+uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t apParent) {
+    *reinterpret_cast<uint64_t*>(fields + 0) = apParent;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint32_t*>(fields + 24) = 0;
@@ -71,9 +71,9 @@ struct ValueHolder {
     uint32_t unk008;  // +0x08
 };
 
-void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t value)
+void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t aiMotdProductId)
 {
-    self->unk008 = value;
+    self->unk008 = aiMotdProductId;
 }
 
 // @f4 0x1425da120  bsplatform/BSCoreServicesManager.cpp:82
@@ -284,10 +284,10 @@ struct ReportSource {
 };
 
 // Reports the source name through the logger, or a dot when no name is given.  src: reasoned name.
-extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* source, void* logger)
+extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* source, void* arMessageOut)
 {
     const char* label = str_empty;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(logger, label, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arMessageOut, label, 0);
 
     ReportRecord* record = source->record;
     if (record == nullptr || record->enabled == 0)
@@ -295,7 +295,7 @@ extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* 
 
     if (source->name != nullptr)
         label = source->name;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(logger, label, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arMessageOut, label, 0);
     return 0;
 }
 
@@ -1522,9 +1522,9 @@ template UniquePtr<MessageCallback> UniquePtr<MessageCallbackBind>::StaticCast<M
 extern const char bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS_address[];
 void bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_BSCoreServicesManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_BSCoreServicesManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager(self, input, bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS_address, key, 0);
+    bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager(self, ptr, bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS_address, key, 0);
     return self;
 }
 
@@ -1620,9 +1620,9 @@ template UniquePtr<ExtServerStatusCallback> UniquePtr<ExtServerStatusCallbackBin
 extern const char bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult_address[];
 void bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
-void* bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(void* self, void* input, const void*, uintptr_t key)
+void* bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(void* self, void* ptr, const void*, uintptr_t key)
 {
-    bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(self, input, bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult_address, key, 0);
+    bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(self, ptr, bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult_address, key, 0);
     return self;
 }
 

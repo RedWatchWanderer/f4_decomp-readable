@@ -285,14 +285,14 @@ extern uint8_t FrameCapturedEventSource;
 void* BSPrecisionTimer_GetTimer();
 void BSTEventSource_BSSysMonFrameCaptured_Notify(void* target, float* value);
 
-void BSSystemMonitor_StopTimer(int index)
+void BSSystemMonitor_StopTimer(int aeTimerC)
 {
-    TimerSlot* slot = &TimerAS[index];
+    TimerSlot* slot = &TimerAS[aeTimerC];
     int64_t elapsed = (int64_t)BSPrecisionTimer_GetTimer() - (int64_t)slot->unk00;
     float delta = (float)elapsed * BSPrecisionTimer_fFrequencyMSRecip;
     float accumulated = delta + slot->unk10;
     slot->unk10 = accumulated;
-    if (index == 0) {
+    if (aeTimerC == 0) {
         float local = accumulated;
         BSTEventSource_BSSysMonFrameCaptured_Notify(&FrameCapturedEventSource, &local);
     }

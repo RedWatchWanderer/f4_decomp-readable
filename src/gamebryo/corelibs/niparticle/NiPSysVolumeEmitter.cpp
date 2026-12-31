@@ -30,10 +30,10 @@ struct NiStream;
 void NiPSysEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysVolumeEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* stream)
+void NiPSysVolumeEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* kStream)
 {
-	NiPSysEmitter_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
+	NiPSysEmitter_LoadBinary(self, kStream);
+	NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c7f640  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:112

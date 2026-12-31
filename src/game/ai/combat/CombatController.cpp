@@ -4606,10 +4606,10 @@ public:
 
 // src: reasoned name (one instance of a functor template; the first parameter is the unused functor). Calls the
 // object's virtual slot 5 unless flag bit 1 is set; asks to continue.
-uint32_t CombatController_lambda_4d0f87c4_operator_call(void* functor, VisitedUnlessBit1* object)
+uint32_t CombatController_lambda_4d0f87c4_operator_call(void* functor, VisitedUnlessBit1* apViewController)
 {
-    if ((uint8_t)~(object->flags >> 1) & 1) {
-        object->Call();
+    if ((uint8_t)~(apViewController->flags >> 1) & 1) {
+        apViewController->Call();
     }
     return 1;
 }
@@ -4636,10 +4636,10 @@ inline bool NeedsStart(FlaggedStarter* object)
 }
 
 // src: reasoned name. Starts the object unless flag bit 1 says it already has; returns 1.
-uint32_t CombatController_lambda_4d0f87c4_helper_func_cdecl(FlaggedStarter* object)
+uint32_t CombatController_lambda_4d0f87c4_helper_func_cdecl(FlaggedStarter* apViewController)
 {
-    if (NeedsStart(object)) {
-        object->Start();
+    if (NeedsStart(apViewController)) {
+        apViewController->Start();
     }
     return 1;
 }
@@ -4662,10 +4662,10 @@ struct KindMatcher {
 };
 
 // src: reasoned name (one instance of a matcher template). Whether the object has the key and the wanted kind.
-bool CombatController_lambda_97f61ca6_operator_call(KindMatcher* matcher, KeyedKindObject* const* object, void* key)
+bool CombatController_lambda_97f61ca6_operator_call(KindMatcher* matcher, KeyedKindObject* const* arspCombatArea, void* apOwner)
 {
-    KeyedKindObject* candidate = *object;
-    if (candidate->key == key && (*matcher->wanted == 0 || candidate->GetKind() == *matcher->wanted)) {
+    KeyedKindObject* candidate = *arspCombatArea;
+    if (candidate->key == apOwner && (*matcher->wanted == 0 || candidate->GetKind() == *matcher->wanted)) {
         return true;
     }
     return false;
@@ -5126,13 +5126,13 @@ int CombatController_lambda_8c019724_operator_call(TypeMatcher* matcher, Form** 
 struct BlockA0_60 {
     char bytes[0xa0];
 
-    BlockA0_60* CombatMathUtilities_GenericShape_ctor_Box(const void* source);
+    BlockA0_60* CombatMathUtilities_GenericShape_ctor_Box(const void* arShape);
 };
 
 // Copies 0x60 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_60* BlockA0_60::CombatMathUtilities_GenericShape_ctor_Box(const void* source)
+BlockA0_60* BlockA0_60::CombatMathUtilities_GenericShape_ctor_Box(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x60);
+    memcpy_s(this, 0xa0, arShape, 0x60);
     return this;
 }
 
@@ -5141,13 +5141,13 @@ BlockA0_60* BlockA0_60::CombatMathUtilities_GenericShape_ctor_Box(const void* so
 struct BlockA0_14 {
     char bytes[0xa0];
 
-    BlockA0_14* CombatMathUtilities_GenericShape_ctor_Sphere(const void* source);
+    BlockA0_14* CombatMathUtilities_GenericShape_ctor_Sphere(const void* arShape);
 };
 
 // Copies 0x14 bytes from the source into the record (one instance of a block-copy helper) and returns this.
-BlockA0_14* BlockA0_14::CombatMathUtilities_GenericShape_ctor_Sphere(const void* source)
+BlockA0_14* BlockA0_14::CombatMathUtilities_GenericShape_ctor_Sphere(const void* arShape)
 {
-    memcpy_s(this, 0xa0, source, 0x14);
+    memcpy_s(this, 0xa0, arShape, 0x14);
     return this;
 }
 
@@ -7180,17 +7180,17 @@ void CombatObjectT_Load_CombatViewController(ResultSource* apLoadGameBuffer, Res
 uint32_t ArrayPartitionRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_CombatTargetSelector(CountedList* list, void* key) {
-    uint32_t count = list->count;
+void QuickSort_CombatTargetSelector(CountedList* arArray, void* arFunctor) {
+    uint32_t count = arArray->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_CombatTargetSelector(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_CombatTargetSelector(arArray, arFunctor, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_CombatTargetSelector(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_CombatTargetSelector(arArray, arFunctor, 0, found - 1);
             }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_CombatTargetSelector(list, key, found + 1, last);
+            if (found < arArray->count - 1) {
+                ArrayQuickSortRecursive_CombatTargetSelector(arArray, arFunctor, found + 1, last);
             }
         }
     }
@@ -7770,13 +7770,13 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_CombatController(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_CombatController(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_CombatController(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_2(&name, s);
-    val = v;
-    unk10 = a;
+PairItem* PairItem::BSTScatterTableEntry_ctor_CombatController(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+    BSFixedString_ctor_2(&name, aKey);
+    val = aValue;
+    unk10 = apNext;
     return this;
 }
 
@@ -9571,7 +9571,7 @@ struct BSTArray_ConstructDefaultItems_CombatDelegateBase_Element {
     uint64_t unk10;
 };
 
-extern "C" void BSTArray_ConstructDefaultItems_CombatDelegateBase(BSTArray_ConstructDefaultItems_CombatDelegateBase_Array* self, uint32_t index, uint32_t count)
+extern "C" void BSTArray_ConstructDefaultItems_CombatDelegateBase(BSTArray_ConstructDefaultItems_CombatDelegateBase_Array* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
     BSTArray_ConstructDefaultItems_CombatDelegateBase_Element* base;
     if ((self->flags & 0x80000000U) != 0) {
@@ -9580,9 +9580,9 @@ extern "C" void BSTArray_ConstructDefaultItems_CombatDelegateBase(BSTArray_Const
         base = static_cast<BSTArray_ConstructDefaultItems_CombatDelegateBase_Element*>(self->data);
     }
     BSTArray_ConstructDefaultItems_CombatDelegateBase_Element* ploc = reinterpret_cast<BSTArray_ConstructDefaultItems_CombatDelegateBase_Element*>(
-        reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(index) * 0x18);
-    if (count != 0) {
-        uint64_t n = count;
+        reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(aiStartIndex) * 0x18);
+    if (aiCount != 0) {
+        uint64_t n = aiCount;
         do {
             if (ploc != nullptr) {
                 ploc->unk00 = 0;
@@ -9894,19 +9894,19 @@ struct BSFixedStringCombatBehaviorTreeEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCombatBehaviorTreeEntry* GetNewEntry(BSFixedStringCombatBehaviorTreeEntry* entries);
+    BSFixedStringCombatBehaviorTreeEntry* GetNewEntry(BSFixedStringCombatBehaviorTreeEntry* apTable);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringCombatBehaviorTreeEntry* BSFixedStringCombatBehaviorTreeEntryKernel::GetNewEntry(BSFixedStringCombatBehaviorTreeEntry* entries)
+BSFixedStringCombatBehaviorTreeEntry* BSFixedStringCombatBehaviorTreeEntryKernel::GetNewEntry(BSFixedStringCombatBehaviorTreeEntry* apTable)
 {
     BSFixedStringCombatBehaviorTreeEntry* presult = nullptr;
     if (freeCount) {
         uint32_t mask = capacity - 1;
         do {
             freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                presult = &entries[freeIndex];
+            if (!apTable[freeIndex].next) {
+                presult = &apTable[freeIndex];
             }
         } while (!presult);
         --freeCount;
@@ -10449,9 +10449,9 @@ uint32_t CombatEventT_CombatProjectileFiredEvent_QEventID()
 }   // namespace ns_CombatEventT_CombatProjectileFiredEvent_QEventID
 
 // @f4 0x1408a9580  game/ai/combat/CombatViewController.h:44
-bool CombatViewController_QFlag(unsigned* flags, uint32_t mask)
+bool CombatViewController_QFlag(unsigned* flags, uint32_t aFlags)
 {
-    return (flags[11] & mask) != 0;
+    return (flags[11] & aFlags) != 0;
 }
 
 // @f4 0x1408a9590  game/ai/combat/CombatState.h:157
@@ -10875,10 +10875,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_CombatBehaviorTree(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_CombatBehaviorTree(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatBehaviorTree

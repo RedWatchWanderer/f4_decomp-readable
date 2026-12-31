@@ -282,16 +282,16 @@ uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float a
 void MenuCursor_SetCursorPos(MenuCursor*, int, int);  // MenuCursor::SetCursorPos (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void MenuCursor::SetCursorConstraintsRaw(uint32_t tLX, uint32_t tLY, uint32_t width, uint32_t height)
+void MenuCursor::SetCursorConstraintsRaw(uint32_t auiTLX, uint32_t auiTLY, uint32_t auiWidth, uint32_t auiHeight)
 {
     float amount;
 
     amount = 1.0f / (float)(this->iMaxCursorX - this->iMinCursorX);
-    this->fLeftConstraintPct = (float)(tLX - this->iMinCursorX) * amount;
-    this->fRightConstraintPct = (float)(this->iMaxCursorX - tLX - width) * amount;
+    this->fLeftConstraintPct = (float)(auiTLX - this->iMinCursorX) * amount;
+    this->fRightConstraintPct = (float)(this->iMaxCursorX - auiTLX - auiWidth) * amount;
     amount = 1.0f / (float)(this->iMaxCursorY - this->iMinCursorY);
-    this->fTopConstraintPct = (float)(tLY - this->iMinCursorY) * amount;
-    this->fBottomConstraintPct = (float)(this->iMaxCursorY - tLY - height) * amount;
+    this->fTopConstraintPct = (float)(auiTLY - this->iMinCursorY) * amount;
+    this->fBottomConstraintPct = (float)(this->iMaxCursorY - auiTLY - auiHeight) * amount;
     MenuCursor_SetCursorPos(this, this->iCursorPosX, this->iCursorPosY);
 }
 

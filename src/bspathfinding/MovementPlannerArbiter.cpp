@@ -842,9 +842,9 @@ struct TargetObject
     uint8_t unk00[0x18];
 };
 
-extern "C" void* MovementPlannerAgent_GetPipelineStageInterface(TargetObject* self, void* ptr)
+extern "C" void* MovementPlannerAgent_GetPipelineStageInterface(TargetObject* self, void* arStage)
 {
-    if (*(void**)ptr == IMovementPlannerAgent_StageString)
+    if (*(void**)arStage == IMovementPlannerAgent_StageString)
     {
         if (self != nullptr)
         {
@@ -2784,9 +2784,9 @@ MovementArbiter* Create(BSTDerivedCreator<MovementPlannerArbiter, MovementArbite
 #define MovementArbiter_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
+void BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 

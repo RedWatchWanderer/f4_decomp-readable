@@ -12541,7 +12541,7 @@ struct ThumbstickInputHandler
     uint64_t Input;
     float fHeldTimeSec;
     bool bInputAllowed;
-    void Process(float x, float y);
+    void Process(float afXInput, float afYInput);
 };
 
 struct Components
@@ -12550,12 +12550,12 @@ struct Components
     float y;
 };
 
-void ThumbstickInputHandler::Process(float x, float y)
+void ThumbstickInputHandler::Process(float afXInput, float afYInput)
 {
     Components components;
-    components.x = x;
-    components.y = y;
-    float lengthSquared = x * x + y * y;
+    components.x = afXInput;
+    components.y = afYInput;
+    float lengthSquared = afXInput * afXInput + afYInput * afYInput;
     float limit = fDirectionalDeadzone_uValue_str * fDirectionalDeadzone_uValue_str;
     if (lengthSquared >= limit)
     {

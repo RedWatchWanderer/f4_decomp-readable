@@ -89,7 +89,7 @@ void RegisterHandlerSlot(int eContent, int eType) {
 
 // @f4 0x141c50ec0  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:144
 void NiFloatKey_SaveBinary(void* self, void** e);
-void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiFloatKey_SaveBinary(self, p + i); }
+void ProcessElements(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiFloatKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c50f20  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:63
 namespace ns_NiStepFloatKey_Copy {

@@ -643,8 +643,8 @@ bool TESLeveledList_GetCalcAllBelow(Self* self)
 
 // @f4 0x14015b7b0  shared/formcomponents/TESLeveledList.cpp:147
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask1(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAt2BMask1(uint8_t* fields, bool abAllBelow) {
+    if (abAllBelow) {
         fields[43] |= 0x1;
     } else {
         fields[43] &= ~0x1;
@@ -687,8 +687,8 @@ bool TESLeveledList::GetMultCalc() const
 
 // @f4 0x14015b7e0  shared/formcomponents/TESLeveledList.cpp:169
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask2(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAt2BMask2(uint8_t* fields, bool abVal) {
+    if (abVal) {
         fields[43] |= 0x2;
     } else {
         fields[43] &= ~0x2;
@@ -710,8 +710,8 @@ bool TESLeveledList_GetUseAll(const Flags* apThis)
 
 // @f4 0x14015b810  shared/formcomponents/TESLeveledList.cpp:190
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2BMask4(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void SetByteBitAt2BMask4(uint8_t* fields, bool abVal) {
+    if (abVal) {
         fields[43] |= 0x4;
     } else {
         fields[43] &= ~0x4;
@@ -1246,7 +1246,7 @@ struct TESLeveledList
     LEVELED_OBJECT* pLeveledListA;
     void* pScriptAddedListA;
     uint8_t ucScriptListCount;
-    void LoadGame(BGSLoadFormBuffer* stream);
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 void TESLeveledList_RemoveAllScriptAddedLeveledObjects(TESLeveledList* table);
@@ -1257,28 +1257,28 @@ SavedForm* BGSLoadFormData_GetForm(BGSLoadFormData* reference);
 void TESLeveledList_AddScriptAddedLeveledObject(TESLeveledList* table, SavedForm* owner, uint16_t firstIndex,
                   uint16_t secondIndex, SavedForm* form);
 
-void TESLeveledList::LoadGame(BGSLoadFormBuffer* stream)
+void TESLeveledList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    if (stream->owner.iChangeFlags & 0x80000000u)
+    if (apLoadGameBuffer->owner.iChangeFlags & 0x80000000u)
     {
         if (ucScriptListCount > 0)
             TESLeveledList_RemoveAllScriptAddedLeveledObjects(this);
 
         uint8_t remaining = 0;
-        BGSLoadGameBuffer_LoadDataEndian(stream, &remaining, sizeof(remaining), sizeof(remaining));
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &remaining, sizeof(remaining), sizeof(remaining));
         while (remaining != 0)
         {
             --remaining;
             uint16_t uscount = 0;
             uint16_t uslevel = 0;
             uint32_t formId = 0;
-            BGSLoadGameBuffer_LoadFormID(stream, &formId);
+            BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formId);
 
             SavedForm* pform = TESForm_GetFormByNumericID(formId);
-            BGSLoadGameBuffer_LoadDataEndian(stream, &uslevel, sizeof(uslevel), sizeof(uslevel));
-            BGSLoadGameBuffer_LoadDataEndian(stream, &uscount, sizeof(uscount), sizeof(uscount));
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uslevel, sizeof(uslevel), sizeof(uslevel));
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uscount, sizeof(uscount), sizeof(uscount));
             if (pform)
-                TESLeveledList_AddScriptAddedLeveledObject(this, BGSLoadFormData_GetForm(&stream->owner), uslevel, uscount, pform);
+                TESLeveledList_AddScriptAddedLeveledObject(this, BGSLoadFormData_GetForm(&apLoadGameBuffer->owner), uslevel, uscount, pform);
         }
     }
 }
@@ -1295,13 +1295,13 @@ struct TESLeveledList_Revert_Item
 struct TESLeveledList_Revert_Owner
 {
     void TESLeveledList_RemoveAllScriptAddedLeveledObjects(TESLeveledList_Revert_Item* item);
-    void TESLeveledList_Revert(TESLeveledList_Revert_Item* item);
+    void TESLeveledList_Revert(TESLeveledList_Revert_Item* apLoadGameBuffer);
 };
 
-void TESLeveledList_Revert_Owner::TESLeveledList_Revert(TESLeveledList_Revert_Item* item)
+void TESLeveledList_Revert_Owner::TESLeveledList_Revert(TESLeveledList_Revert_Item* apLoadGameBuffer)
 {
-    if (item->flags & 0x80000000)
-        TESLeveledList_RemoveAllScriptAddedLeveledObjects(item);
+    if (apLoadGameBuffer->flags & 0x80000000)
+        TESLeveledList_RemoveAllScriptAddedLeveledObjects(apLoadGameBuffer);
 }
 
 // @f4 0x14015da90  shared/formcomponents/TESLeveledList.cpp:430
@@ -1566,20 +1566,20 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_TESLeveledList: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESLeveledList(uint64_t* value, uint32_t seed)
+uint32_t BSCRC32_CRC_TESLeveledList(uint64_t* aData, uint32_t aInitialValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *aData, aInitialValue);
     return hash;
 }
 
 // @f4 0x14015df50  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
     return value;
 }
 
@@ -2994,10 +2994,10 @@ int TESLeveledList_GetOverrideName()
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash(void* unused, const uint64_t* aKey)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     return hash;
 }
 

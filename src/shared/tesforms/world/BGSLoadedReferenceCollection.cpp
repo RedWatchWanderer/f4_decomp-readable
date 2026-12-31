@@ -2642,12 +2642,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_TESObjectREFR(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_TESObjectREFR(void*, void* apBlock)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 // @f4 0x14037cbf0  bscore/BSTArray.inl:1452
@@ -2719,14 +2719,14 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = 0;
     if (table->freeCount != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &entries[table->freeOffset];
+            HashEntry* pentry = &apTable[table->freeOffset];
             if (pentry->next == 0) {
                 presult = pentry;
             }
@@ -2793,15 +2793,15 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSLoadedReferenceCollecti
 // @f4 0x14037cd50  bscore/BSTScatterTable.h:213
 class DecrementAndMask {
 public:
-    uint32_t BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceCollection(uint32_t mask) const;
+    uint32_t BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceCollection(uint32_t auiHashValue) const;
 
     uint32_t value;
     uint32_t count;
 };
 
-uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceCollection(uint32_t mask) const
+uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceCollection(uint32_t auiHashValue) const
 {
-    return (count - 1) & mask;
+    return (count - 1) & auiHashValue;
 }
 
 // @f4 0x14037cd60  bscore/BSTArray.inl:1486
@@ -3130,10 +3130,10 @@ struct Object;
 void BSTArrayInternal_SwapElements(Object* object, void* argument, void* buffer, uint32_t bufferSize);
 
 // Calls the worker with a 32-byte scratch buffer.
-void BSTArrayInternal_SwapItems_FindObjectIterator_ObjectData_32_Swap(Object* object, void* argument)
+void BSTArrayInternal_SwapItems_FindObjectIterator_ObjectData_32_Swap(Object* apItem1, void* apItem2)
 {
     uint8_t tempBuffer[0x20];
-    BSTArrayInternal_SwapElements(object, argument, tempBuffer, sizeof(tempBuffer));
+    BSTArrayInternal_SwapElements(apItem1, apItem2, tempBuffer, sizeof(tempBuffer));
 }
 
 // @f4 0x1429cad50  bsanimation/BSSubGraphDataTypes.h:71

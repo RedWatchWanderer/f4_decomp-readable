@@ -1481,19 +1481,19 @@ void std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call(void*, void* bloc
 }
 
 // @f4 0x141d489a0  bsgraphics/win32/directxtex/directxtex.inl:164
-uint64_t DirectX_ComputeScanlines(int32_t value, uint64_t fallback)
+uint64_t DirectX_ComputeScanlines(int32_t fmt, uint64_t height)
 {
-    if (value >= 0x46)
+    if (fmt >= 0x46)
     {
-        if (value <= 0x54 || static_cast<uint32_t>(value - 0x5e) <= 5)
+        if (fmt <= 0x54 || static_cast<uint32_t>(fmt - 0x5e) <= 5)
         {
-            uint64_t count = (fallback + 3) >> 2;
+            uint64_t count = (height + 3) >> 2;
             uint64_t one = 1;
             uint64_t* selected = count > 1 ? &count : &one;
             return *selected;
         }
     }
-    return fallback;
+    return height;
 }
 
 // @f4 0x141d489f0  bsgraphics/win32/directxtex/scoped.h:64

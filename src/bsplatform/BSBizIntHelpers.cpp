@@ -571,10 +571,10 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEve
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained
 
 // @f4 0x1425b11f0  bsplatform/BSBizIntHelpers.cpp:99
-const char* ToBiEventTypeString(uint32_t index)
+const char* ToBiEventTypeString(uint32_t aeIndex)
 {
     const char* array[4] = { "legacy_login", "legacy_login", "legacy_login", "legacy_login" };
-    return array[index];
+    return array[aeIndex];
 }
 
 // @f4 0x1425b1220  bsplatform/BSBizIntHelpers.cpp:114
@@ -582,47 +582,47 @@ extern const char str_null_2[];
 extern const char str_creators_club[];
 extern const char str_mods_menu[];
 
-const char* ToBiEcosystemString(uint32_t index)
+const char* ToBiEcosystemString(uint32_t aeIndex)
 {
     const char* array[3];
     array[0] = str_null_2;
     array[1] = str_creators_club;
     array[2] = str_mods_menu;
-    return array[index];
+    return array[aeIndex];
 }
 
 // @f4 0x1425b1260  bsplatform/BSBizIntHelpers.cpp:127
-uint32_t ToBiActionType(uint32_t index)
+uint32_t ToBiActionType(uint32_t aeIndex)
 {
     uint32_t array[4] = { 2, 3, 1, 1 };
-    return array[index];
+    return array[aeIndex];
 }
 
 // @f4 0x1425b12a0  bsplatform/BSBizIntHelpers.cpp:141
-uint32_t ToBiReasonType(uint32_t index)
+uint32_t ToBiReasonType(uint32_t aeIndex)
 {
     uint32_t array[4];
     array[0] = 3;
     array[1] = 3;
     array[2] = 1;
     array[3] = 2;
-    return array[index];
+    return array[aeIndex];
 }
 
 // @f4 0x1425b12e0  bsplatform/BSBizIntHelpers.cpp:155
 // Reasoned: maps an index 0-2 to the values 1-3.
-int32_t ToTrackedMenuType(uint32_t index)
+int32_t ToTrackedMenuType(uint32_t aeIndex)
 {
     int32_t array[3] = { 1, 2, 3 };
-    return array[index];
+    return array[aeIndex];
 }
 
 // @f4 0x1425b1310  bsplatform/BSBizIntHelpers.cpp:168
 // Maps a kind (0-3) to its group.
-int32_t ToInternalEcossystemType(uint32_t kind)
+int32_t ToInternalEcossystemType(uint32_t aeIndex)
 {
     int32_t array[4] = { 0, 0, 1, 2 };
-    return array[kind];
+    return array[aeIndex];
 }
 
 // @f4 0x1425b1340  bsplatform/BSBizIntHelpers.cpp:187
@@ -988,12 +988,12 @@ struct BSStringT
         return data != 0;
     }
 
-    bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers(const char* other) const;
+    bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers(const char* apString) const;
 };
 
-bool BSStringT::BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers(const char* other) const
+bool BSStringT::BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizIntHelpers(const char* apString) const
 {
-    return Compare(other) != 0;
+    return Compare(apString) != 0;
 }
 
 // @f4 0x1425b1aa0  bscore/bsstring.h:813

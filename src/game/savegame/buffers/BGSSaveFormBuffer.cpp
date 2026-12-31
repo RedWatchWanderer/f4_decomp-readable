@@ -330,9 +330,9 @@ struct Flags
 };
 
 // src: reasoned - assigns the upper two bits while preserving the lower six.
-void SetUpperTwoBits(Flags* flags, unsigned char value)
+void SetUpperTwoBits(Flags* flags, unsigned char aeSizeType)
 {
-    flags->upper = value;
+    flags->upper = aeSizeType;
 }
 
 // @f4 0x142a9dc80  bsresource/bsresourcestreamer.h:162

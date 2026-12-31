@@ -37,14 +37,14 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiColorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	apArg1->u18 = apThis->u18;
-	apArg1->u1c = apThis->u1c;
-	apArg1->u20 = apThis->u20;
+	pDest->u18 = apThis->u18;
+	pDest->u1c = apThis->u1c;
+	pDest->u20 = apThis->u20;
 	unsigned int u242 = apThis->u24;
-	apArg1->u24 = u242;
+	pDest->u24 = u242;
 }
 
 // @f4 0x141bd0ec0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:67
@@ -90,17 +90,17 @@ struct Owner {
     char unknown000[0x18];
     Member member;
 
-    void NiColorExtraData_SaveBinary(Arg* arg);
+    void NiColorExtraData_SaveBinary(Arg* kStream);
 };
 
 void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
 void NiColorA_SaveBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiColorExtraData_SaveBinary(Arg* arg)
+void Owner::NiColorExtraData_SaveBinary(Arg* kStream)
 {
-    NiExtraData_SaveBinary(this, arg);
-    NiColorA_SaveBinary(&member, arg);
+    NiExtraData_SaveBinary(this, kStream);
+    NiColorA_SaveBinary(&member, kStream);
 }
 
 // @f4 0x141bd1080  gamebryo/corelibs/nimain/NiColorExtraData.cpp:24
@@ -200,11 +200,11 @@ NiColorExtraData::NiColorExtraData(NiColor kColor)
 
 // @f4 0x141bd1150  gamebryo/corelibs/nimain/NiColorExtraData.cpp:35
 // src: REASONED copies the observed fields in order.
-void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* src) {
-    dest[6] = src[0];
-    dest[7] = src[1];
-    dest[8] = src[2];
-    dest[9] = src[3];
+void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* kColorA) {
+    dest[6] = kColorA[0];
+    dest[7] = kColorA[1];
+    dest[8] = kColorA[2];
+    dest[9] = kColorA[3];
 }
 
 // @f4 0x141bd1170  gamebryo/corelibs/nimain/NiColorExtraData.cpp:40
@@ -228,11 +228,11 @@ struct SourceStruct
     uint32_t unk08;
 };
 
-extern "C" void NiColorExtraData_SetValue_NiColor(TargetStruct* dest, SourceStruct* src)
+extern "C" void NiColorExtraData_SetValue_NiColor(TargetStruct* dest, SourceStruct* kColor)
 {
-    dest->unk18 = src->unk00;
-    dest->unk1c = src->unk04;
-    dest->unk20 = src->unk08;
+    dest->unk18 = kColor->unk00;
+    dest->unk1c = kColor->unk04;
+    dest->unk20 = kColor->unk08;
 }
 
 // @f4 0x141bd1190  gamebryo/corelibs/nimain/NiColorExtraData.cpp:64

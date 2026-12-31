@@ -1689,9 +1689,9 @@ MovementMessagePathFailed* BSTDerivedCreator_MovementMessagePathFailed_MovementM
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
@@ -1703,9 +1703,9 @@ void BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy(void*, Mov
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
@@ -1717,9 +1717,9 @@ void BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy(void*
 #define MovementMessage_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy(void*, MovementMessage* product)
+void BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 

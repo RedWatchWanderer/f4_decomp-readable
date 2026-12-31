@@ -936,13 +936,13 @@ struct Descriptor {
 struct Describer;
 
 // Describes the "VISIBILITY" entry.  src: STRING "VISIBILITY"
-Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
+Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
 {
-    out->name = "VISIBILITY";
-    out->table = &str_empty;
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->name = "VISIBILITY";
+    apMacros->table = &str_empty;
+    apMacros->first = 0;
+    apMacros->second = 0;
+    return apMacros;
 }
 
 // @f4 0x14281a770  bsshader/shaders/BSImagespaceShaderLensFlare.h:83

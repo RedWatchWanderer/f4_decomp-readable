@@ -133,19 +133,19 @@ struct ObjectWithDataA {
     uint8_t unk00[0x30];
 };
 
-void* MovementAgentPathFollowerFlight_GetPipelineStageInterface(void* object, const TypedObject* type)
+void* MovementAgentPathFollowerFlight_GetPipelineStageInterface(void* object, const TypedObject* arStage)
 {
-    if (type->typeId == IMovementPathManagerAgent_StageString) {
+    if (arStage->typeId == IMovementPathManagerAgent_StageString) {
         if (object == 0)
             return 0;
         return (uint8_t*)object + 0x30;
     }
-    if (type->typeId == IMovementPlannerAgent_StageString) {
+    if (arStage->typeId == IMovementPlannerAgent_StageString) {
         if (object == 0)
             return 0;
         return (uint8_t*)object + 0x28;
     }
-    if (type->typeId == IMovementHandlerAgent_StageString) {
+    if (arStage->typeId == IMovementHandlerAgent_StageString) {
         if (object == 0)
             return 0;
         return (uint8_t*)object + 0x38;
@@ -339,9 +339,9 @@ struct Self {
 
 // src: RTTI (slot 2 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Calls the object's
 // second virtual function with the context it is given and the constant real_3f800000 for both float arguments.
-void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* context)
+void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* arNewFaceTargetC)
 {
-    object->Update(context, real_3f800000, real_3f800000);
+    object->Update(arNewFaceTargetC, real_3f800000, real_3f800000);
 }
 
 // @f4 0x1425400d0  bspathfinding/MovementAgentPathFollowerFlight.cpp:758
@@ -510,9 +510,9 @@ void MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementPlannerUpdateDataL
 
 // @f4 0x142540440  bspathfinding/MovementAgentPathFollowerFlight.cpp:334
 // MovementAgentPathFollowerFlight virtual slot 3 (src: RTTI): clears the output value.
-void MovementAgentPathFollowerFlight_PathManagerUpdate(void*, void*, uint32_t* result)
+void MovementAgentPathFollowerFlight_PathManagerUpdate(void*, void*, uint32_t* arReturnData)
 {
-    *result = 0;
+    *arReturnData = 0;
 }
 
 // @f4 0x142540530  bspathfinding/MovementAgentPathFollowerFlight.cpp:784
@@ -961,15 +961,15 @@ struct BSPathingStreamRead {
     virtual void Slot2();
     virtual void Slot3();
     virtual void* GetValue(uint32_t* value);
-    void* ReadEnum(uint32_t* value);
+    void* ReadEnum(uint32_t* areRetValue);
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead::ReadEnum(uint32_t* value)
+void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 {
     uint32_t ivalue;
     void* status = GetValue(&ivalue);
-    *value = ivalue;
+    *areRetValue = ivalue;
     return status;
 }
 
@@ -1537,9 +1537,9 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerFlight, Movemen
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy(void*, MovementAgent* product)
+void BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 

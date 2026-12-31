@@ -2583,7 +2583,7 @@ struct PooledSearchTree {
     PooledTreeNode* root;
     PooledTreeNode* freeNodes;
 
-    void Clear(bool releaseCachedNodes);
+    void Clear(bool abFreeMemory);
 };
 
 extern void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(PooledSearchTree* tree, PooledTreeNode** root,
@@ -2591,10 +2591,10 @@ extern void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(PooledSearchTree* tree, 
 extern void BSTObjectArenaScrapAlloc_Deallocate(PooledSearchTree* tree, PooledTreeNode* node);
 
 // src: reasoned name from recursive tree clearing and cached-node release.
-void PooledSearchTree::Clear(bool releaseCachedNodes) {
+void PooledSearchTree::Clear(bool abFreeMemory) {
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(this, &root, &scratch, releaseCachedNodes);
-    if (releaseCachedNodes) {
+    BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(this, &root, &scratch, abFreeMemory);
+    if (abFreeMemory) {
         PooledTreeNode* node = freeNodes;
         while (node) {
             PooledTreeNode* removed = node;
@@ -2609,10 +2609,10 @@ void PooledSearchTree::Clear(bool releaseCachedNodes) {
 // @f4 0x1426f2890  bscore/bstbtree.h:1122
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apNode, uint8_t abFreeMemory)
 {
     void* obj = apArg1;
-    if (apArg3 != 0)
+    if (abFreeMemory != 0)
     {
         BSTObjectArenaScrapAlloc_Deallocate();
         *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
@@ -2620,9 +2620,9 @@ void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apArg2, ui
     else
     {
         void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apArg2 + 0x68)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apArg2;
+        *((int32_t*)((uintptr_t)apNode + 0x68)) = 0;
+        *((void**)((uintptr_t)apNode + 0x30)) = value;
+        *((void**)((uintptr_t)obj + 0x18)) = apNode;
     }
 }
 

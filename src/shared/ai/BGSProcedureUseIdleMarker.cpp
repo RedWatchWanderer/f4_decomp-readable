@@ -1661,11 +1661,11 @@ public:
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
-bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker(void* a_stream, TESIdleForm** a_spell)
+bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker(void* a_stream, TESIdleForm** arpForm)
 {
 	uint32_t iformID = 0;
 	bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
-	*a_spell = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(iformID));
+	*arpForm = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(iformID));
 	return bresult;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker
@@ -2223,14 +2223,14 @@ void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(BGSProcedureUseIdl
 
 // @f4 0x14070b4d0  bspathfinding/MovementDefines.h:279
 // src: PC_PDB_2019 0x14070b4d0
-float BSAngleWrap(float angle)
+float BSAngleWrap(float aAngle)
 {
-    if (angle > 3.1415927f) {
-        return fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
-    } else if (!(angle >= -3.1415927f)) {
-        return fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
+    if (aAngle > 3.1415927f) {
+        return fmodf(aAngle - -3.1415927f, 6.2831855f) - 3.1415927f;
+    } else if (!(aAngle >= -3.1415927f)) {
+        return fmodf(aAngle - -3.1415927f, 6.2831855f) + 3.1415927f;
     }
-    return angle;
+    return aAngle;
 }
 
 // @f4 0x14070b5a0  bscore/BSTArray.inl:1188
@@ -2267,9 +2267,9 @@ void NiCamera::BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseI
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

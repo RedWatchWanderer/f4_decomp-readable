@@ -390,9 +390,9 @@ Owner* Activation_QEventSource(Object* object);
 void BSTEventSource_Activation_Event_UnregisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Activation_UnregisterSink(Object* object)
+void Activation_UnregisterSink(Object* apSink)
 {
-    BSTEventSource_Activation_Event_UnregisterSink(Activation_QEventSource(object), object);
+    BSTEventSource_Activation_Event_UnregisterSink(Activation_QEventSource(apSink), apSink);
 }
 
 // @f4 0x1403eb410  shared/tesforms/world/TESObjectREFR.cpp:612
@@ -2685,9 +2685,9 @@ struct SpeakData {
 
 void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* object, const SpeakData& data, TESTopic* topic, uint32_t flags, BGSSoundOutput* soundOutput, void* context);
 
-void TESObjectREFR::Speak(TESTopic* topic, BGSSoundOutput* soundOutput)
+void TESObjectREFR::Speak(TESTopic* apTopic, BGSSoundOutput* apOutputModel)
 {
-    TESObjectREFR_VoiceSoundFunction(this, SpeakData(), topic, 0, soundOutput, 0);
+    TESObjectREFR_VoiceSoundFunction(this, SpeakData(), apTopic, 0, apOutputModel, 0);
 }
 
 
@@ -5341,8 +5341,8 @@ uint32_t TESObjectREFR::TESObjectREFR_GetBypassHavokSettleOnLoad() const
 
 // @f4 0x1403f4c40  shared/tesforms/world/TESObjectREFR.cpp:5013
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask20000000(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask20000000(uint32_t* fields, bool abVal) {
+    if (abVal) {
         fields[4] |= 0x20000000;
     } else {
         fields[4] &= ~0x20000000;
@@ -5422,8 +5422,8 @@ unsigned char TESObjectREFR::GetVisibleDistant()
 
 // @f4 0x1403f4cc0  shared/tesforms/world/TESObjectREFR.cpp:5049
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask8000(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt10Mask8000(uint32_t* fields, bool abVal) {
+    if (abVal) {
         fields[4] |= 0x8000;
     } else {
         fields[4] &= ~0x8000;
@@ -5486,11 +5486,11 @@ bool TESObjectREFR::HasTemp3D()
 }   // namespace ns_TESObjectREFR_HasTemp3D
 
 // @f4 0x1403f4d20  shared/tesforms/world/TESObjectREFR.cpp:5076
-extern "C" void TESObjectREFR_SetHasTemp3D(void* rcx, uint8_t r8)
+extern "C" void TESObjectREFR_SetHasTemp3D(void* rcx, uint8_t abVal)
 {
     uint32_t* target = (uint32_t*)((uint8_t*)rcx + 0x10);
 
-    if (r8 != 0)
+    if (abVal != 0)
     {
         *target |= 0x80000;
     }
@@ -8456,10 +8456,10 @@ void TESObjectREFR::RandomizeAddons(NiAVObject* apObj, float afPhase)
 // @f4 0x1403f6940  shared/tesforms/world/TESObjectREFR.cpp:13884
 void BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(void* a, const bool* flag);
 
-void TESObjectREFR_CullAddonNodes(void* a, bool flag)
+void TESObjectREFR_CullAddonNodes(void* apNode, bool abCull)
 {
-    bool cullAddons = flag;
-    BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(a, &cullAddons);
+    bool cullAddons = abCull;
+    BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(apNode, &cullAddons);
 }
 
 // @f4 0x1403f6960  shared/tesforms/world/TESObjectREFR.cpp:13894
@@ -15947,13 +15947,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x140400fe0
-BSContainer::ForEachResult TESObjectREFR::HandleOutfitItemsFunctor::operator()(const ExtraDataList& list)
+BSContainer::ForEachResult TESObjectREFR::HandleOutfitItemsFunctor::operator()(const ExtraDataList& arExtra)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    ExtraOutfitItem* poutfitExtra = list.GetOutfitItem();
+    ExtraOutfitItem* poutfitExtra = arExtra.GetOutfitItem();
     if (poutfitExtra && poutfitExtra->iID == outfitID) {
         SecondData second;
-        setSecondData(const_cast<ExtraDataList&>(list), index, second);
+        setSecondData(const_cast<ExtraDataList&>(arExtra), index, second);
         BSTArray_Add_HandleOutfitItemsFunctor(&items, object, second);
         result = BSContainer::kStop;
     } else {
@@ -15997,19 +15997,19 @@ struct RepeatCounter
     uint32_t remaining;
     bool stopped;
 
-    int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stack(const RepeatSource* source);
+    int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stack(const RepeatSource* arStack);
 };
 
 // Uses up one repeat; with none left (or unlimited), records whether the source is finished and keeps going only
 // while an unlimited counter's source is not finished.
-int RepeatCounter::TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stack(const RepeatSource* source)
+int RepeatCounter::TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_Stack(const RepeatSource* arStack)
 {
     int result = 1;
     bool banyStack = remaining == 0xFFFFFFFF;
     if (!banyStack && remaining != 0) {
         --remaining;
     } else {
-        stopped = (source->flags & 7) != 0;
+        stopped = (arStack->flags & 7) != 0;
         if (stopped || !banyStack)
             result = 0;
     }
@@ -16192,11 +16192,11 @@ void AddAliasContainerListFunctor_AddAliasContainerObject(AddAliasContainerListF
                    void* extra);
 
 // src: reasoned name (visits every record of a list with the same context)
-void EntryRecordList_VisitAll(void* owner, EntryRecordList* list, void* userData, uint32_t flags) {
-    if (list) {
-        AddAliasContainerListFunctor context = {owner, userData, flags};
-        for (uint32_t i = 0; i < list->size; ++i) {
-            EntryRecord* record = list->data[i];
+void EntryRecordList_VisitAll(void* owner, EntryRecordList* apCont, void* apQuest, uint32_t auiAliasID) {
+    if (apCont) {
+        AddAliasContainerListFunctor context = {owner, apQuest, auiAliasID};
+        for (uint32_t i = 0; i < apCont->size; ++i) {
+            EntryRecord* record = apCont->data[i];
             AddAliasContainerListFunctor_AddAliasContainerObject(&context, record->key, record->type, record->value, context.pQuest, context.uiAliasID, 0);
         }
     }
@@ -16481,7 +16481,7 @@ void TESObjectREFR_QuickRelease_MagicUtilities(TESObjectREFR* apArg1, void* arPa
 extern "C" void* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueQuickRelease(void* self, void* a, void* b);
 
-extern "C" void TESObjectREFR_QuickRelease_MagicItem(void* a, void* b, void* c, void* d)
+extern "C" void TESObjectREFR_QuickRelease_MagicItem(void* a, void* apSpell, void* apTarget, void* apSource)
 {
     struct Local {
         void* p20;
@@ -16491,12 +16491,12 @@ extern "C" void TESObjectREFR_QuickRelease_MagicItem(void* a, void* b, void* c, 
         uint32_t d40;
         uint8_t b44;
     } params;
-    params.p20 = b;
-    params.p28 = c;
+    params.p20 = apSpell;
+    params.p28 = apTarget;
     params.q38 = 0;
     params.d40 = 0;
     params.b44 = 0;
-    params.p30 = d;
+    params.p30 = apSource;
     TaskQueueInterface_QueueQuickRelease(TaskQueueInterface_pInstance, a, &params);
 }
 
@@ -26129,10 +26129,10 @@ bool TESForm_IsCreated(TESObjectREFR* reference);
 void BGSLocation_ClearCreatedRef(TESObjectREFR* reference);
 
 // src: TESObjectREFR::SetWantsDelete in CommonLibF4 and reference-handle cleanup callers.
-void SetReferenceWantsDelete(TESObjectREFR* reference, bool wantsDelete)
+void SetReferenceWantsDelete(TESObjectREFR* reference, bool abVal)
 {
-    TESForm_SetInGameFormFlags(reference, 1, wantsDelete);
-    if (wantsDelete && TESForm_IsCreated(reference))
+    TESForm_SetInGameFormFlags(reference, 1, abVal);
+    if (abVal && TESForm_IsCreated(reference))
         BGSLocation_ClearCreatedRef(reference);
 }
 
@@ -27256,10 +27256,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESObjectREFR_lambda_12ff0d54_operator_call(void* self, Closable21e* target)
+int TESObjectREFR_lambda_12ff0d54_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -27298,12 +27298,12 @@ public:
 struct TESObjectREFR_lambda_0f865b12_operator_call_Ref
 {
     void* object;
-    bool TESObjectREFR_lambda_0f865b12_operator_call(TESObjectREFR_lambda_0f865b12_operator_call_Visitor* visitor);
+    bool TESObjectREFR_lambda_0f865b12_operator_call(TESObjectREFR_lambda_0f865b12_operator_call_Visitor* arAction);
 };
 
-bool TESObjectREFR_lambda_0f865b12_operator_call_Ref::TESObjectREFR_lambda_0f865b12_operator_call(TESObjectREFR_lambda_0f865b12_operator_call_Visitor* visitor)
+bool TESObjectREFR_lambda_0f865b12_operator_call_Ref::TESObjectREFR_lambda_0f865b12_operator_call(TESObjectREFR_lambda_0f865b12_operator_call_Visitor* arAction)
 {
-    visitor->Visit(object);
+    arAction->Visit(object);
     return true;
 }
 
@@ -27344,12 +27344,12 @@ public:
 struct TESObjectREFR_lambda_3d87b4a0_operator_call_Ref
 {
     void* object;
-    bool TESObjectREFR_lambda_3d87b4a0_operator_call(TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor* visitor);
+    bool TESObjectREFR_lambda_3d87b4a0_operator_call(TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor* arAction);
 };
 
-bool TESObjectREFR_lambda_3d87b4a0_operator_call_Ref::TESObjectREFR_lambda_3d87b4a0_operator_call(TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor* visitor)
+bool TESObjectREFR_lambda_3d87b4a0_operator_call_Ref::TESObjectREFR_lambda_3d87b4a0_operator_call(TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor* arAction)
 {
-    visitor->Visit(object);
+    arAction->Visit(object);
     return true;
 }
 

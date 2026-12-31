@@ -972,13 +972,13 @@ struct Context {
 
 void hkcdConvexPenetrationUtil_findBestProjection(Context* context, __m128* distance, void* tag, Node* node, __m128* results);
 
-int* hkcdConvexPenetrationUtil_case3To4(Context* context, int* result, void* tag)
+int* hkcdConvexPenetrationUtil_case3To4(Context* context, int* result, void* normal)
 {
     Node* node = context->unk98;
     __m128 distance;
     __m128 results[4];
 
-    hkcdConvexPenetrationUtil_findBestProjection(context, &distance, tag, node, results);
+    hkcdConvexPenetrationUtil_findBestProjection(context, &distance, normal, node, results);
 
     if (_mm_ucomilt_ss(distance, _mm_shuffle_ps(context->unk40, context->unk40, 0)))
     {

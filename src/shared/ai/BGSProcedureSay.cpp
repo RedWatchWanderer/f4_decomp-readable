@@ -231,14 +231,14 @@ struct ByteBufferWriter {
 
 void BGSSaveGameBuffer_ExpandBuffer(ByteBufferWriter* buffer, uint32_t newSize);
 
-void BGSProcedureSayExecState_SaveGame(BoolSource* source, ByteBufferWriter* buffer)
+void BGSProcedureSayExecState_SaveGame(BoolSource* source, ByteBufferWriter* apSaveGameBuffer)
 {
-    uint32_t newPosition = buffer->position + 1;
+    uint32_t newPosition = apSaveGameBuffer->position + 1;
     uint8_t value = source->value;
-    if (newPosition > buffer->size)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    buffer->data[buffer->position] = value;
-    buffer->position = newPosition;
+    if (newPosition > apSaveGameBuffer->size)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newPosition);
+    apSaveGameBuffer->data[apSaveGameBuffer->position] = value;
+    apSaveGameBuffer->position = newPosition;
 }
 
 // @f4 0x1406fe2b0  shared/ai/BGSProcedureSay.cpp:200
@@ -919,9 +919,9 @@ void* BGSProcedureSay::BGSProcedureSay_scalar_deleting_dtor(unsigned int flags)
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

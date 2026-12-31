@@ -87,7 +87,7 @@ void RegisterHandlerSlot(int a, int b) {
 // @f4 0x141c4f9c0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:133
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
-void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiRotKey_SaveBinary(self, p + i); }
+void ProcessElements(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c4fa20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:43
 namespace ns_NiLinRotKey_Copy {

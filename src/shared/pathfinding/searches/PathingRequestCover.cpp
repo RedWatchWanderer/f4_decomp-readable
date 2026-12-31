@@ -493,16 +493,16 @@ struct FilterParams
     uint8_t flag62;
 };
 
-void PathingCoverLocation_SetCoverData(FilterParams* params, uint16_t value, uint16_t minValue, uint16_t maxValue,
-                   uint8_t flag5f, uint8_t flag60, uint8_t flag61)
+void PathingCoverLocation_SetCoverData(FilterParams* params, uint16_t aiCoverVal, uint16_t aiStandVal, uint16_t aiCrouchVal,
+                   uint8_t abLeftOpen, uint8_t abRightOpen, uint8_t acEdge)
 {
-    params->value = (uint8_t)value;
+    params->value = (uint8_t)aiCoverVal;
     params->flag62 = 0;
-    params->atLeastMin = value >= minValue;
-    params->aboveMax = value > maxValue;
-    params->flag5f = flag5f;
-    params->flag60 = flag60;
-    params->flag61 = flag61;
+    params->atLeastMin = aiCoverVal >= aiStandVal;
+    params->aboveMax = aiCoverVal > aiCrouchVal;
+    params->flag5f = abLeftOpen;
+    params->flag60 = abRightOpen;
+    params->flag61 = acEdge;
 }
 
 // @f4 0x140791440  shared/pathfinding/searches/PathingRequestCover.cpp:158
@@ -510,7 +510,7 @@ void PathingCoverLocation_SetCoverData(FilterParams* params, uint16_t value, uin
 struct Header {void* field0;};struct PathingBase{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void BSPathingLocation_operator_assign(const PathingBase*);};
 struct Point{float x,y,z;};
 struct PathingValue:Header,PathingBase{Point a,b,c;unsigned char f5c,f5d,f5e,f5f,f60,f61,f62;PathingValue& PathingCoverLocation_operator_assign(const PathingValue*);};
-PathingValue& PathingValue::PathingCoverLocation_operator_assign(const PathingValue* source){PathingBase::BSPathingLocation_operator_assign(source);a=source->a;b=source->b;c=source->c;f5c=source->f5c;f5d=source->f5d;f5e=source->f5e;f5f=source->f5f;f60=source->f60;f61=source->f61;f62=source->f62;return *this;}
+PathingValue& PathingValue::PathingCoverLocation_operator_assign(const PathingValue* aLoc){PathingBase::BSPathingLocation_operator_assign(aLoc);a=aLoc->a;b=aLoc->b;c=aLoc->c;f5c=aLoc->f5c;f5d=aLoc->f5d;f5e=aLoc->f5e;f5f=aLoc->f5f;f60=aLoc->f60;f61=aLoc->f61;f62=aLoc->f62;return *this;}
 
 // @f4 0x1407914e0  shared/pathfinding/searches/PathingRequestCover.cpp:264
 
@@ -525,11 +525,11 @@ struct Pair {
   char pad[0x38];
   Point3 first;
   Point3 second;
-  bool PathingCoverLocation_IsLeftSideClosest(const Point3 *point) const;
+  bool PathingCoverLocation_IsLeftSideClosest(const Point3 *arPoint) const;
 };
 
-bool Pair::PathingCoverLocation_IsLeftSideClosest(const Point3 *point) const {
-  return DistanceSquared(first, *point) < DistanceSquared(second, *point);
+bool Pair::PathingCoverLocation_IsLeftSideClosest(const Point3 *arPoint) const {
+  return DistanceSquared(first, *arPoint) < DistanceSquared(second, *arPoint);
 }
 
 // @f4 0x140791570  shared/pathfinding/searches/PathingRequestCover.cpp:198
@@ -960,9 +960,9 @@ PathingRequestCover* BSTDerivedCreator<PathingRequestCover, BSPathingRequest>::C
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

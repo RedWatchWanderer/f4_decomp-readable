@@ -61,9 +61,9 @@ bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** objectHan
 // @f4 0x1409b3be0  game/ai/combat/CombatPtr.cpp:20
 
 // src: reasoned name. Takes the pointer with no index (-1) and returns the record (a constructor, written out).
-CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
+CombatPtr* CombatPtr_ctor(CombatPtr* record, void* apObject)
 {
-    record->pPointer = pointer;
+    record->pPointer = apObject;
     record->uiOffset = 0xFFFFFFFF;
     return record;
 }
@@ -71,10 +71,10 @@ CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
 // @f4 0x1409b3c00  game/ai/combat/CombatPtr.cpp:27
 
 // src: reasoned name. Keeps the base and the value relative to it; returns the record (a constructor, written out).
-CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t* base, uint32_t value)
+CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t* apThread, uint32_t apObject)
 {
-    record->pPointer = base;
-    record->uiOffset = value - *base;
+    record->pPointer = apThread;
+    record->uiOffset = apObject - *apThread;
     return record;
 }
 

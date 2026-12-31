@@ -324,35 +324,35 @@ struct FloatTable
     void* unk20;
     bool extendedRows;
 
-    bool LipSynchAnim_Gather(uint8_t* buffer, uint32_t bufferSize, bool tagged);
+    bool LipSynchAnim_Gather(uint8_t* pBuffer, uint32_t nBufferSize, bool abCompress);
 };
 
 // Writes the table into the buffer, optionally preceded by a one-byte tag; fails when the buffer is too small.
-bool FloatTable::LipSynchAnim_Gather(uint8_t* buffer, uint32_t bufferSize, bool tagged)
+bool FloatTable::LipSynchAnim_Gather(uint8_t* pBuffer, uint32_t nBufferSize, bool abCompress)
 {
     int uitotalTargets = columnCount;
-    uint8_t* pEnd = buffer + bufferSize;
+    uint8_t* pEnd = pBuffer + nBufferSize;
     if (extendedRows)
         uitotalTargets += 0x11;
 
-    if (buffer + (tagged ? 1 : 0) + 3 * sizeof(uint32_t) + rowCount * uitotalTargets * sizeof(float) <= pEnd)
+    if (pBuffer + (abCompress ? 1 : 0) + 3 * sizeof(uint32_t) + rowCount * uitotalTargets * sizeof(float) <= pEnd)
     {
-        if (tagged)
+        if (abCompress)
         {
-            *buffer = 2;
-            ++buffer;
+            *pBuffer = 2;
+            ++pBuffer;
         }
-        memcpy_s(buffer, pEnd - buffer, &rowCount, sizeof(uint32_t));
-        buffer += sizeof(uint32_t);
-        memcpy_s(buffer, pEnd - buffer, &version, sizeof(uint32_t));
-        buffer += sizeof(uint32_t);
-        memcpy_s(buffer, pEnd - buffer, &columnCount, sizeof(uint32_t));
-        buffer += sizeof(uint32_t);
+        memcpy_s(pBuffer, pEnd - pBuffer, &rowCount, sizeof(uint32_t));
+        pBuffer += sizeof(uint32_t);
+        memcpy_s(pBuffer, pEnd - pBuffer, &version, sizeof(uint32_t));
+        pBuffer += sizeof(uint32_t);
+        memcpy_s(pBuffer, pEnd - pBuffer, &columnCount, sizeof(uint32_t));
+        pBuffer += sizeof(uint32_t);
 
         for (uint32_t nFrame = 0; nFrame < rowCount; ++nFrame)
         {
-            memcpy_s(buffer, pEnd - buffer, rows[nFrame], uitotalTargets * 4);
-            buffer += uitotalTargets * 4;
+            memcpy_s(pBuffer, pEnd - pBuffer, rows[nFrame], uitotalTargets * 4);
+            pBuffer += uitotalTargets * 4;
         }
         return true;
     }
@@ -799,11 +799,11 @@ void* LipSynchAnimDB_QLipAudioInterface()
 extern const char* const LIP_SYNC_pFXPhonemeNames[2][43];
 
 // src: rows contain IY through FLAP and FemaleIY through FemaleFLAP.
-const char* GetLipSyncPhonemeName(int voiceSet, int phoneme)
+const char* GetLipSyncPhonemeName(int aeSex, int aeWhich)
 {
     const char* name = 0;
-    if (phoneme >= 0 && phoneme <= 42)
-        name = LIP_SYNC_pFXPhonemeNames[voiceSet][phoneme];
+    if (aeWhich >= 0 && aeWhich <= 42)
+        name = LIP_SYNC_pFXPhonemeNames[aeSex][aeWhich];
     return name;
 }
 
@@ -1866,9 +1866,9 @@ void* std_move_LipSynchAnim(void* self) { return self; }
 // @f4 0x1401d85f0  bscore/bscoremath.h:143
 struct S { volatile unsigned int value; };
 
-S* BSTAtomicValue_unsigned_int_ctor_LipSynchAnim(S* self, S value, unsigned int a3, unsigned int a4, unsigned int a5)
+S* BSTAtomicValue_unsigned_int_ctor_LipSynchAnim(S* self, S aValue, unsigned int a3, unsigned int a4, unsigned int a5)
 {
-    self->value = value.value;
+    self->value = aValue.value;
     return self;
 }
 
@@ -1879,9 +1879,9 @@ struct IntRecord {
 };
 
 // Stores value in the record's first field and returns the record.
-IntRecord* BSTAtomicValue_unsigned_int_ctor_LipSynchAnim_2(IntRecord* record, int value)
+IntRecord* BSTAtomicValue_unsigned_int_ctor_LipSynchAnim_2(IntRecord* record, int aValue)
 {
-    record->unk00 = value;
+    record->unk00 = aValue;
     return record;
 }
 
@@ -2706,10 +2706,10 @@ RHandleType<
 // @f4 0x1401d91a0  bsresource/BSResourceEntryDB.h:444
 void BSFixedString_operator_assign(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB(void* apArg1, void* apArg2)
+void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB(void* apArg1, void* arRhs)
 {
     void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(apArg2) + 8;
+    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
     BSFixedString_operator_assign(ptr1, ptr2);
     return apArg1;
 }
@@ -3564,9 +3564,9 @@ found:
 // @f4 0x1401da060  bsresource/BSResourceEntryDB.h:1078
 void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
+void BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
 }
 
 // @f4 0x1401da090  bsresource/BSResourceEntryDB.h:723
@@ -4072,9 +4072,9 @@ void BSResource_REntryCache_NoOpFunctor_LipSynchAnim()
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_LipSynchAnim
 
 // @f4 0x1401da9e0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_LipSynchAnim(void* rcx)
+void* BSTObjectArena_PageEnd_LipSynchAnim(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x400);
+    return (void*)((uintptr_t)apPage + 0x400);
 }
 
 // @f4 0x1401da9f0  bscore/BSTObjectArena.h:68
@@ -4086,9 +4086,9 @@ struct LargeObject
 };
 
 // Address of the member at 0x400.
-void* BSTObjectArena_PageEndT_LipSynchAnim(LargeObject* object)
+void* BSTObjectArena_PageEndT_LipSynchAnim(LargeObject* apPage)
 {
-    return object->member;
+    return apPage->member;
 }
 
 // @f4 0x1401daa00  bsresource/bsresourceentryqueue.h:71

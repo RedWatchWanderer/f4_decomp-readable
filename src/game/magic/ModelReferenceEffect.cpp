@@ -2333,8 +2333,8 @@ unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
 
 // @f4 0x140c76d10  game/magic/ModelReferenceEffect.h:97
 // src: REASONED tests whether any selected bits of the field are set.
-bool DwordAtD0HasMaskBits(const uint32_t* fields, uint32_t mask) {
-    return (fields[52] & mask) != 0;
+bool DwordAtD0HasMaskBits(const uint32_t* fields, uint32_t aeFlag) {
+    return (fields[52] & aeFlag) != 0;
 }
 
 // @f4 0x140c76d20  shared/misc/GlobalFunc.h:620

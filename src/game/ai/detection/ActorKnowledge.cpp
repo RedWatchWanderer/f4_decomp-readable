@@ -412,9 +412,9 @@ extern void* pDetectionManager;
 
 bool DetectionManager_QueueDetectionRequest(void*, Arg, uint32_t);
 
-bool ActorKnowledge_QueueDetectionRequest(Arg a, uint32_t b)
+bool ActorKnowledge_QueueDetectionRequest(Arg a, uint32_t afTimeStamp)
 {
-    return DetectionManager_QueueDetectionRequest(pDetectionManager, a, b);
+    return DetectionManager_QueueDetectionRequest(pDetectionManager, a, afTimeStamp);
 }
 
 // @f4 0x140f5e030  game/ai/detection/ActorKnowledge.cpp:285
@@ -1058,18 +1058,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

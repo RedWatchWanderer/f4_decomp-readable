@@ -644,7 +644,7 @@ extern bool NiBoundingVolume_FindTriIntersect(float, CollisionVolume *, const Ni
                           NiPoint3 &);
 extern int NiCollisionData_FindCollisionProcessing(CollisionData *, Intersect &, int, int);
 
-int NiCollisionUtils_TriToBndVolFindIntersect(float step, NiAVObject *pkTBG, NiAVObject *pkOther,
+int NiCollisionUtils_TriToBndVolFindIntersect(float fTime, NiAVObject *pkTBG, NiAVObject *pkOther,
                   bool bCalcNormals, Intersect &kIntr, bool &bCollision) {
   CollisionData *pkData1 = pkTBG->m_spCollisionObject;
   CollisionData *secondData = pkOther->m_spCollisionObject;
@@ -671,7 +671,7 @@ int NiCollisionUtils_TriToBndVolFindIntersect(float step, NiAVObject *pkTBG, NiA
   for (unsigned short i = 0; i < count; ++i) {
     TriangleView apkVerts;
     if (NiCollisionData_GetWorldTriangle(pkTriData, i, apkVerts.a, apkVerts.b, apkVerts.c) &&
-        NiBoundingVolume_FindTriIntersect(step, pkB2, pkABVData->velocity, apkVerts.a, apkVerts.b,
+        NiBoundingVolume_FindTriIntersect(fTime, pkB2, pkABVData->velocity, apkVerts.a, apkVerts.b,
                       apkVerts.c, pkTriData->velocity, kIntr.fTime, kIntr.point,
                       bCalcNormals, kIntr.normalA, kIntr.normalB)) {
       if (pkTriData == pkData1)

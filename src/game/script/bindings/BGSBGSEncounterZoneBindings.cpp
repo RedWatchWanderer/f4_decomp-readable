@@ -108,10 +108,10 @@ bool BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call(void* context, En
 void BGSEncounterZone_SetDetachTime(void*, uint32_t);
 void BGSEncounterZone_SetZoneLevel(void*, int);
 
-void GameScript_mem_EncounterZone_Reset(void*, uint32_t value2, void* object)
+void GameScript_mem_EncounterZone_Reset(void*, uint32_t auiStackID, void* apSelf)
 {
-    BGSEncounterZone_SetDetachTime(object, value2 | 0xffffffff);
-    BGSEncounterZone_SetZoneLevel(object, 0);
+    BGSEncounterZone_SetDetachTime(apSelf, auiStackID | 0xffffffff);
+    BGSEncounterZone_SetZoneLevel(apSelf, 0);
 }
 
 // @f4 0x1413a6880  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:83

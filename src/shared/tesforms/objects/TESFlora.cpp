@@ -896,8 +896,8 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectType(
 
 // @f4 0x140314130  shared/formcomponents/TESProduceForm.h:85
 
-void TESProduceForm::SetHarvestSound(BGSSoundDescriptorForm* value) {
-    pHarvestSound = value;
+void TESProduceForm::SetHarvestSound(BGSSoundDescriptorForm* apSound) {
+    pHarvestSound = apSound;
 }
 
 // @f4 0x1429c34b0  bscore/bscoremath.h:47

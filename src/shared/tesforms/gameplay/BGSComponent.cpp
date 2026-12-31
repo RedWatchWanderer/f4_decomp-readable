@@ -947,8 +947,8 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectT
 
 // @f4 0x1402cdfe0  shared/formcomponents/BGSCraftingUseSound.h:52
 
-void BGSCraftingUseSound::SetCraftingUseSound(BGSSoundDescriptorForm* value) {
-    pCraftingUseSound = value;
+void BGSCraftingUseSound::SetCraftingUseSound(BGSSoundDescriptorForm* apSound) {
+    pCraftingUseSound = apSound;
 }
 
 // @f4 0x1429c0970  shared/tesforms/gameplay/BGSComponent.cpp:42

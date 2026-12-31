@@ -14,9 +14,9 @@ extern const float real_43340000;  // the height tolerance
 
 // src: RTTI (slot 2 of GroundPathRayValidator's vtable); the function's name is not known. Accepts the step when the
 // height of the end point (+0x20) differs from the start point's (+0xC) by less than the tolerance real_43340000.
-bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, const char* start, const char* end)
+bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, const char* arDestinationPOV, const char* arCastEndLocation)
 {
-    return !(fabsf(*reinterpret_cast<const float*>(end + 0x20) - *reinterpret_cast<const float*>(start + 0xC)) >= real_43340000);
+    return !(fabsf(*reinterpret_cast<const float*>(arCastEndLocation + 0x20) - *reinterpret_cast<const float*>(arDestinationPOV + 0xC)) >= real_43340000);
 }
 
 // @f4 0x142557f50  bspathfinding/BSPathingNodeGenerator.cpp:333
@@ -52,16 +52,16 @@ public:
     char pad[0x40];
     void* first;    // 0x40
     void* second;   // 0x48
-    bool PathSmootherAddNodeForWaterPath_operator_call(const Element* request);
+    bool PathSmootherAddNodeForWaterPath_operator_call(const Element* arSource);
 };
 
-bool Owner::PathSmootherAddNodeForWaterPath_operator_call(const Element* request)
+bool Owner::PathSmootherAddNodeForWaterPath_operator_call(const Element* arSource)
 {
-    Element intersectionLoc(*request);
+    Element intersectionLoc(*arSource);
     float fplaneZ = intersectionLoc.pos.z;
     float fnavmeshZ = intersectionLoc.pos.z;
     if (BSNavmeshMath_SnapPointToPlane(&intersectionLoc.pos, first, second, &fplaneZ)
-        && BSNavmesh_ComputeTriangleZForLocation(request->target, request->id, &request->pos, &fnavmeshZ)
+        && BSNavmesh_ComputeTriangleZForLocation(arSource->target, arSource->id, &arSource->pos, &fnavmeshZ)
         && fplaneZ < fnavmeshZ)
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(this, &intersectionLoc);
     return true;

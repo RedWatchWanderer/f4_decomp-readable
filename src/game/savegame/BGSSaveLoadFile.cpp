@@ -349,10 +349,10 @@ BGSSaveLoadFile* BGSSaveLoadFile::CreateFileA(const char* apFileName, bool abWri
 }   // namespace ns_BGSSaveLoadFile_CreateFileA
 
 // @f4 0x140cda690  game/savegame/BGSSaveLoadFile.cpp:119
-// Copies a_source into a 260-character buffer (MAX_PATH) with the bounds-checked C runtime copy.
-void BGSSaveLoadFile_SetSaveFileName(char* a_buffer, const char* a_source)
+// Copies apFileName into a 260-character buffer (MAX_PATH) with the bounds-checked C runtime copy.
+void BGSSaveLoadFile_SetSaveFileName(char* a_buffer, const char* apFileName)
 {
-	strcpy_s(a_buffer, 260, a_source);
+	strcpy_s(a_buffer, 260, apFileName);
 }
 
 // @f4 0x140cda6b0  game/savegame/BGSSaveLoadFile.cpp:137
@@ -787,14 +787,14 @@ struct ValuePairHolder
 	int m_first;   // 58
 	int m_second;  // 5C
 
-	void BGSSaveLoadFileEntry_SetSaveTime(int a_first, int a_second);
+	void BGSSaveLoadFileEntry_SetSaveTime(int auiLow, int auiHigh);
 };
 
 // Sets both values of the pair.
-void ValuePairHolder::BGSSaveLoadFileEntry_SetSaveTime(int a_first, int a_second)
+void ValuePairHolder::BGSSaveLoadFileEntry_SetSaveTime(int auiLow, int auiHigh)
 {
-	m_first = a_first;
-	m_second = a_second;
+	m_first = auiLow;
+	m_second = auiHigh;
 }
 
 // @f4 0x140cdacc0  game/savegame/BGSSaveLoadFile.cpp:347

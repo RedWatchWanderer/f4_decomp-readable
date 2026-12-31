@@ -1027,9 +1027,9 @@ struct Owner6 {
 };
 
 // BGSStoryTeller_lambda_fbd88443_operator_call: notify the optional object, then report success.
-int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, Owner6* obj)
+int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -1046,10 +1046,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSStoryTeller_lambda_fbd88443_helper_func_cdecl(Closable221* self)
+int BGSStoryTeller_lambda_fbd88443_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -2940,12 +2940,12 @@ struct SizedHandle
     bool    field14; // 0x14
 };
 
-void BuildSizedHandle(SizedHandle* self, float b)
+void BuildSizedHandle(SizedHandle* self, float afTime)
 {
     self->field10 = 0;
     self->field14 = false;
-    self->handle = BSPrecisionTimer_GetTimer(self, b);
-    self->size = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * b);
+    self->handle = BSPrecisionTimer_GetTimer(self, afTime);
+    self->size = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * afTime);
 }
 
 // @f4 0x1407fd4b0  bscore/BSTArray.inl:451

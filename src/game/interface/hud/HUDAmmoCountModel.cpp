@@ -648,13 +648,13 @@ void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(void* first, void* second
 bool BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(void* first, void* second, uint32_t mode);  // every other mode
 
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140a1b430 and succeeds; other modes go to 0x140a1b500.
-bool ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent(void* first, void* second, uint32_t mode)
+bool ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (mode == 0) {
-        BSTValueEventSource_PlayerAmmoCountEvent_SetValue(first, second, mode);
+    if (aeCondition == 0) {
+        BSTValueEventSource_PlayerAmmoCountEvent_SetValue(arContainer, arValue, aeCondition);
         return true;
     }
-    return BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(first, second, mode);
+    return BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(arContainer, arValue, aeCondition);
 }
 
 // @f4 0x140a1a630  bscore/BSTArray.h:712

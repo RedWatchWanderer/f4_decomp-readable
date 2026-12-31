@@ -205,12 +205,12 @@ struct Outer
 void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(BlockPool* pool, PoolRoot* root, uint32_t* scratch, bool release);
 void BSTObjectArenaHeapAlloc_Deallocate(BlockPool* pool, PoolBlock* block);
 
-void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool release)
+void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool abFreeMemory)
 {
     BlockPool* pool = &object->pool;
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pool, &pool->root, &scratch, release);
-    if (release)
+    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pool, &pool->root, &scratch, abFreeMemory);
+    if (abFreeMemory)
     {
         PoolBlock* block = pool->blocks;
         if (block)

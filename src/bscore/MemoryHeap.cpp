@@ -78,9 +78,9 @@ void MemoryHeap_dtor(void* param) {
 void* AbstractHeap_BaseAllocate(void* heap, void* memory, unsigned long long size, bool flag);
 
 // src: reasoned; AbstractHeap_BaseAllocate with the 32-bit size widened and the flag set. Name unknown.
-void* MemoryHeap_Allocate(void* heap, void* memory, unsigned int size)
+void* MemoryHeap_Allocate(void* heap, void* auiSize, unsigned int auiAlignment)
 {
-    return AbstractHeap_BaseAllocate(heap, memory, size, true);
+    return AbstractHeap_BaseAllocate(heap, auiSize, auiAlignment, true);
 }
 
 // @f4 0x141b1a2c0  bscore/MemoryHeap.cpp:171
@@ -618,7 +618,7 @@ void HeapBlock_SetAsDecommitted(unsigned long long* word)
 
 // @f4 0x141b1aa00  bscore/HeapBlocks.h:155
 // src: reasoned; the size rounded up to 16 bytes plus a 32-byte header. Name unknown.
-unsigned long long HeapBlock_TotalSize(unsigned long long size)
+unsigned long long HeapBlock_TotalSize(unsigned long long aSize)
 {
-    return ((size + 15) & ~15ull) + 0x20;
+    return ((aSize + 15) & ~15ull) + 0x20;
 }

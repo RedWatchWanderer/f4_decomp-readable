@@ -361,15 +361,15 @@ unsigned __int64 BSFixedString_QString(unsigned __int64);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, unsigned __int64, unsigned int, unsigned int);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-unsigned int MiscStatManager_FindStatByCRC_Visit(FindStatByCRC* apThis, unsigned __int64 auiArg1)
+unsigned int MiscStatManager_FindStatByCRC_Visit(FindStatByCRC* apThis, unsigned __int64 arStatID)
 {
 	Local8 kLocal8;
 	kLocal8.u0 = 0;
-	unsigned __int64 string = BSFixedString_QString(auiArg1);
+	unsigned __int64 string = BSFixedString_QString(arStatID);
 	BSCRC32_GenerateCRC_char_ForceCaseMode(&kLocal8, string, BSCRC32::FORCE_CASE_NONE, 0);
 	if (kLocal8.u0 == apThis->uiTargetCRC)
 	{
-	BSFixedString_operator_assign(&apThis->k8, auiArg1);
+	BSFixedString_operator_assign(&apThis->k8, arStatID);
 	return 0;
 	}
 	return 1;

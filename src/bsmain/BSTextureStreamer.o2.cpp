@@ -201,8 +201,8 @@ void BSFixedString_operator_assign(void* dst, const void* src);
 void BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(Item* item, Request* request);
 void BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* queue, Item* item);
 
-bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, RefObject* object, Request* request,
-                   uint32_t type, uint32_t priority, uint64_t userData)
+bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, RefObject* apTexture, Request* arDesc,
+                   uint32_t auiSlice, uint32_t auiPriority, uint64_t apTag)
 {
     Spin sleeper;
     Item* prequest = BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(self->pool);
@@ -211,16 +211,16 @@ bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, RefObject
         sleeper.Yield();
         prequest = BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(self->pool);
     }
-    BSFixedString_operator_assign(prequest->name, request->name);
-    BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(prequest, request);
+    BSFixedString_operator_assign(prequest->name, arDesc->name);
+    BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(prequest, arDesc);
     prequest->result = 0;
-    prequest->object = object;
-    prequest->type = type;
-    prequest->priority = priority;
+    prequest->object = apTexture;
+    prequest->type = auiSlice;
+    prequest->priority = auiPriority;
     prequest->state = 0;
     prequest->count = 1;
     prequest->cancelled = false;
-    prequest->userData = userData;
+    prequest->userData = apTag;
     prequest->active = true;
     prequest->finished = false;
     BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(self->queue, prequest);

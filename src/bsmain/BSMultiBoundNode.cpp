@@ -175,16 +175,16 @@ struct Cls_141cd8620 {
     void* ptr140;
 };
 
-extern "C" bool BSMultiBoundNode_RegisterStreamables(Cls_141cd8620* self, void* arg)
+extern "C" bool BSMultiBoundNode_RegisterStreamables(Cls_141cd8620* self, void* arStream)
 {
-    if (!NiNode_RegisterStreamables(self, arg)) {
+    if (!NiNode_RegisterStreamables(self, arStream)) {
         return false;
     }
     void* obj = self->ptr140;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Fn)(void*, void*);
     Fn fn = reinterpret_cast<Fn>(vtable[0xe8 / 8]);
-    fn(obj, arg);
+    fn(obj, arStream);
     return true;
 }
 
@@ -903,14 +903,14 @@ public:
 	virtual void Unk04();
 	virtual uint64_t Write(const void* a_data, uint32_t a_size);  // 28
 
-	void NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(const void* a_data);
+	void NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(const void* pValue);
 
 	uint64_t position;  // 08
 };
 
-void Stream141cd8e30::NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(const void* a_data)
+void Stream141cd8e30::NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(const void* pValue)
 {
-	position += Write(a_data, 4);
+	position += Write(pValue, 4);
 }
 
 // @f4 0x141cd8e50  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
@@ -922,10 +922,10 @@ struct PositionTrackingStream {
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
+void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = stream->dispatch[6](stream, buffer, 4);
-    stream->position += transferred;
+    const size_t transferred = os->dispatch[6](os, value, 4);
+    os->position += transferred;
 }
 
 // @f4 0x141cd8e70  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -945,14 +945,14 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* buffer);
+    void NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* value);
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* buffer)
+void Reader::NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* value)
 {
     Stream* s = stream;
-    s->position += s->Read(buffer, 4);
+    s->position += s->Read(value, 4);
 }
 
 // @f4 0x141cd8ea0  gamebryo/corelibs/nimain/NiStream.inl:69

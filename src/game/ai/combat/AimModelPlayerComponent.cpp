@@ -170,10 +170,10 @@ struct Record {
 };
 
 // src: reasoned name. Compares the two records by their float at +0x10 (1, -1 or 0).
-int32_t AimModelPlayerComponent_ActorTargetDistComparator(const Record* first, const Record* second)
+int32_t AimModelPlayerComponent_ActorTargetDistComparator(const Record* arTarget1, const Record* arTarget2)
 {
-    float a = first->value;
-    float b = second->value;
+    float a = arTarget1->value;
+    float b = arTarget2->value;
     int32_t idistComparator = 0;
     if (b > a) {
         idistComparator = -1;

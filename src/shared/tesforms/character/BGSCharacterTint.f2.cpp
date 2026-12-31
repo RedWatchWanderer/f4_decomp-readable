@@ -208,10 +208,10 @@ struct TintEntry
     uint8_t opacityPercent;
 };
 
-bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, const TintValue* value)
+bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, const TintValue* arTemplate)
 {
     const float opacity = static_cast<float>(entry->opacityPercent);
-    if (opacity == value->GetOpacity() * 100.0f)
+    if (opacity == arTemplate->GetOpacity() * 100.0f)
         return true;
     return false;
 }

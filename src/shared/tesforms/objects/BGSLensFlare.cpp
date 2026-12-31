@@ -630,10 +630,10 @@ struct ArrayHolder {
 
 // Release a range of intrusive-refcounted pointers held in an array.
 // src: reasoned name - BSTArray-style release of a half-open index range
-void BSTArray_DestructItems_BSLensFlareSpriteRenderData(ArrayHolder* holder, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BSLensFlareSpriteRenderData(ArrayHolder* holder, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefObject** items = holder->data + index;
-    for (uint32_t i = 0; i < count; ++i) {
+    RefObject** items = holder->data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         RefObject* obj = items[i];
         if (obj && _InterlockedDecrement(&obj->refCount) == 0)
             obj->Destroy();
@@ -713,13 +713,13 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSLensFlareSpriteRenderData_Release(Inner* a_object);
+    void NiPointer_BSLensFlareSpriteRenderData_Release(Inner* apObject);
 };
 
-void Object::NiPointer_BSLensFlareSpriteRenderData_Release(Inner* a_object)
+void Object::NiPointer_BSLensFlareSpriteRenderData_Release(Inner* apObject)
 {
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+        apObject->Unk01();
     }
 }
 

@@ -53,24 +53,24 @@ struct BGSSoundDescriptor
     uint64_t pCategory;
     uint32_t state;
 
-    void BGSSoundDescriptor_Load(RecordReader* reader);
+    void BGSSoundDescriptor_Load(RecordReader* apFile);
 };
 
-void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* reader)
+void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* apFile)
 {
-    if (reader)
+    if (apFile)
     {
-        const uint32_t cid = TESFile_GetTESChunk(reader);
+        const uint32_t cid = TESFile_GetTESChunk(apFile);
         uint32_t savedManagerId;
         if (cid == 'MANG')
         {
             savedManagerId = 0;
-            TESFile_GetChunkData_uint(reader, &savedManagerId, sizeof(savedManagerId));
+            TESFile_GetChunkData_uint(apFile, &savedManagerId, sizeof(savedManagerId));
             pCategory = savedManagerId;
         }
         else if (cid == 'MANS')
         {
-            TESFile_GetChunkData_uint(reader, &state, sizeof(state));
+            TESFile_GetChunkData_uint(apFile, &state, sizeof(state));
         }
     }
 }

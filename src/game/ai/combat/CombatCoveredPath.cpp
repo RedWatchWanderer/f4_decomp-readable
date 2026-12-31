@@ -5820,9 +5820,9 @@ struct TargetObject {
     uint64_t unk_field_3;
 };
 
-TargetObject* CombatDelegate_void_cdecl_CombatSuppressiveFireRequest_ctor_CombatCoveredPath(TargetObject* self, void* unk_arg1, void* unk_arg2) {
+TargetObject* CombatDelegate_void_cdecl_CombatSuppressiveFireRequest_ctor_CombatCoveredPath(TargetObject* self, void* apObject, void* apFunction) {
     CombatPtr_ctor(self);
-    (self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = apFunction;
     return self;
 }
 
@@ -6464,8 +6464,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -6685,8 +6685,8 @@ class CombatPathT : public Path, public Request, public Destination {
 public:
     virtual ~CombatPathT();
     CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
+    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
+        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
 };
 
 // src: RTTI (constructor of the CombatPathT whose vtables it stores)
@@ -7660,8 +7660,8 @@ NiPointer* NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath(NiPoi
 
 // @f4 0x1408b3c70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -7813,8 +7813,8 @@ NiPointer* NiPointer_CombatPathingSearchArea_operator_assign(NiPointer* self, Ni
 
 // @f4 0x1408b3db0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
+OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* arPtr) {
+    auto next = *arPtr;
     auto ptmp = *destination;
     if (ptmp != next) {
         if (next) {
@@ -10651,11 +10651,11 @@ struct ClearedItemArray10 {
 };
 
 // src: reasoned name (one instance of a construct-range template). Constructs count items in place from the index.
-void BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData(ClearedItemArray10* array, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_NiPointer_CombatCoverSearchDebugData(ClearedItemArray10* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    ClearedItem10* ploc = &array->items[index];
-    if (count) {
-        uint64_t left = count;
+    ClearedItem10* ploc = &array->items[aiStartIndex];
+    if (aiCount) {
+        uint64_t left = aiCount;
         do {
             new (ploc) ClearedItem10;
             ++ploc;

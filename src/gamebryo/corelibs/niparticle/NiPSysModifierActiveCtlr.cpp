@@ -312,12 +312,12 @@ public:
 class NiPSysModifierActiveCtlr : public NiPSysModifierCtlr
 {
 public:
-    void GetTargetBoolValue(bool& value) const;
+    void GetTargetBoolValue(bool& bValue) const;
 };
 
-void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool& value) const
+void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool& bValue) const
 {
-    value = modifier->active;
+    bValue = modifier->active;
 }
 
 // @f4 0x141c750d0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:55

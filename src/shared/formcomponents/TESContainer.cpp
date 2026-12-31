@@ -876,9 +876,9 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* apForm)
 // @f4 0x14014f320  shared/formcomponents/TESContainer.cpp:1153
 
 // True for an object of kind 15.
-bool TESContainer_IsGold(const TESObject* object)
+bool TESContainer_IsGold(const TESObject* pObj)
 {
-    return object && object->iFormID == 15;
+    return pObj && pObj->iFormID == 15;
 }
 
 // @f4 0x14014f340  shared/formcomponents/TESContainer.cpp:2925

@@ -489,10 +489,10 @@ void* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(void* found, void* lin
 
 // Bounds-checks the index, locates the entry through the lookup side, then
 // hands it to the shared completion step along with the caller's link.
-void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* self, unsigned int index, unsigned int extra, void* link)
+void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* akFrame, unsigned int auiIndex, unsigned int auiPageHint, void* arVM)
 {
-    if (index < self->count) {
-        return BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(self->lookup, self, index, extra), link);
+    if (auiIndex < akFrame->count) {
+        return BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->lookup, akFrame, auiIndex, auiPageHint), arVM);
     }
 
     return NULL;

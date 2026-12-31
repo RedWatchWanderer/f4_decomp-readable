@@ -1982,20 +1982,20 @@ struct ItemVisitContext
 class VisitingActor
 {
 public:
-    bool Actor_DrinkPotion(void* a_target, unsigned int a_value);
+    bool Actor_DrinkPotion(void* apPotion, unsigned int auiStackID);
     void TESObjectREFR_QuickRelease_MagicUtilities(ItemVisitContext* a_context);
 };
 
-bool VisitingActor::Actor_DrinkPotion(void* a_target, unsigned int a_value)
+bool VisitingActor::Actor_DrinkPotion(void* apPotion, unsigned int auiStackID)
 {
-    if (a_target) {
+    if (apPotion) {
         ItemVisitContext params;
-        params.target = a_target;
+        params.target = apPotion;
         params.actor = this;
         params.found = 0;
         params.done = false;
         params.callback = DrinkPotionSuccessCallback;
-        params.value = a_value;
+        params.value = auiStackID;
         TESObjectREFR_QuickRelease_MagicUtilities(&params);
         return true;
     }
@@ -6254,9 +6254,9 @@ struct Owner6 {
 };
 
 // Actor_Magic_lambda_b6bbf88c_operator_call: notify the optional object, then report success.
-int Actor_Magic_lambda_b6bbf88c_operator_call(void* self, Owner6* obj)
+int Actor_Magic_lambda_b6bbf88c_operator_call(void* self, Owner6* apAlias)
 {
-    if (obj) obj->Notify();
+    if (apAlias) apAlias->Notify();
     return 1;
 }
 
@@ -6273,10 +6273,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int Actor_Magic_lambda_b6bbf88c_helper_func_cdecl(Closable221* self)
+int Actor_Magic_lambda_b6bbf88c_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -11579,14 +11579,14 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t, uint32_t, uint64_t, uint8_t) = 0;
 };
 
-bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
 {
-    if (!(arg2 == 0)) {
+    if (!(apCaster == 0)) {
         const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apCaster);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(arg1 + 0x9);
         const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(arg2)->Invoke(value291, static_cast<uint32_t>(value241), 0, value171, 0);
+        const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(apCaster)->Invoke(value291, static_cast<uint32_t>(value241), 0, value171, 0);
         *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(callResult481);
     }
     const uint8_t value571 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
@@ -11914,11 +11914,11 @@ void BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor(HashLookupResult* en
 
 // Compares the keys of two lookup results. When they agree, the query result
 // is completed from the other entry; a mismatch leaves the query untouched.
-int FindEquippedExtraFunctor_operator_call_Actor_Magic(HashLookupResult* query, HashLookupResult* entry)
+int FindEquippedExtraFunctor_operator_call_Actor_Magic(HashLookupResult* query, HashLookupResult* arEquippedItem)
 {
-    if (entry->key == query->key)
+    if (arEquippedItem->key == query->key)
     {
-        BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor(entry, query);
+        BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor(arEquippedItem, query);
         return 0;
     }
     return 1;
@@ -12025,9 +12025,9 @@ struct HasSpellVisitor_operator_call_Visitor {
 };
 
 // Visitor callback: records whether the item is the target and asks to continue while it has not been found.
-int HasSpellVisitor_operator_call(HasSpellVisitor_operator_call_Visitor* visitor, HasSpellVisitor_operator_call_Item* item)
+int HasSpellVisitor_operator_call(HasSpellVisitor_operator_call_Visitor* visitor, HasSpellVisitor_operator_call_Item* arSpell)
 {
-    bool found = item == visitor->target;
+    bool found = arSpell == visitor->target;
     visitor->found = found;
     return !found;
 }
@@ -12440,13 +12440,13 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
 {
-    if (arg2 == 0) {
+    if (apCaster == 0) {
         return 1;
     }
     const float value1 = *reinterpret_cast<const float*>(arg1);
-    reinterpret_cast<DispatchInterface_13*>(arg2)->Invoke(value1);
+    reinterpret_cast<DispatchInterface_13*>(apCaster)->Invoke(value1);
     return 1;
 }
 
@@ -13028,10 +13028,10 @@ void BSTEventSinkSpellsLearned_EventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 
 // @f4 0x140e1a470  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, dest, source, count, 0x8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
 }
 
 // @f4 0x140e1a4b0  bscore/bstevent.h:207

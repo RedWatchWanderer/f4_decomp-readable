@@ -451,17 +451,17 @@ struct Obj {
     hkArray<int> m_arr238;
     hkArray<int> m_arr248;
 
-    void hkcdDynamicSimdTree_reserveLeaves(int n, bool resizeFlag);
+    void hkcdDynamicSimdTree_reserveLeaves(int count, bool preAllocateLeaves);
 };
 
-void Obj::hkcdDynamicSimdTree_reserveLeaves(int n, bool resizeFlag) {
-    m_arr8.reserve(n + 2);
+void Obj::hkcdDynamicSimdTree_reserveLeaves(int count, bool preAllocateLeaves) {
+    m_arr8.reserve(count + 2);
     m_arr238.reserve(m_arr8.getCapacity());
     int oldSize = m_arr248.getSize();
-    if (resizeFlag) {
-        m_arr248.setSize(n);
+    if (preAllocateLeaves) {
+        m_arr248.setSize(count);
     } else {
-        m_arr248.reserve(n);
+        m_arr248.reserve(count);
     }
     for (int i = oldSize; i < m_arr248.getSize(); ++i) {
         m_arr248[i] = 0;

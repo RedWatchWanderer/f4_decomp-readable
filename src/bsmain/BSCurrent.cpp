@@ -15,9 +15,9 @@
 extern const __m128 x0y0z0w1C_BSCurrent;
 
 // src: reasoned; keeps the masked lanes of *target and takes the others from *source (a lane select). Name unknown.
-void BSCurrent_Velocities_SetVel(const __m128* source, __m128* target)
+void BSCurrent_Velocities_SetVel(const __m128* arVel, __m128* arDest)
 {
-    *target = _mm_or_ps(_mm_andnot_ps(x0y0z0w1C_BSCurrent, *source), _mm_and_ps(*target, x0y0z0w1C_BSCurrent));
+    *arDest = _mm_or_ps(_mm_andnot_ps(x0y0z0w1C_BSCurrent, *arVel), _mm_and_ps(*arDest, x0y0z0w1C_BSCurrent));
 }
 
 // @f4 0x141ca8e10  bsmain/win32/bscurrent_win32.cpp:71

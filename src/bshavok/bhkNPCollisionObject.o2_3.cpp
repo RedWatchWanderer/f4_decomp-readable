@@ -103,14 +103,14 @@ struct bhkNPCollisionObject {
     void* unused3;
     bhkPhysicsSystem* spSystem;
     uint32_t uiSystemBodyIdx;
-    bool RemoveProperty(uint16_t flags);
+    bool RemoveProperty(uint16_t key);
 };
 
 uint32_t* bhkPhysicsSystem_GetBodyId(void* table, uint32_t* out, uint32_t key);
 void* bhkPhysicsSystem_accessWorld(void* table);
 void hknpBSWorld_clearBodyProperty(void* target, uint32_t value, uint32_t flags);
 
-bool bhkNPCollisionObject::RemoveProperty(uint16_t flags)
+bool bhkNPCollisionObject::RemoveProperty(uint16_t key)
 {
     uint32_t tmp;
     uint32_t* result;
@@ -123,7 +123,7 @@ bool bhkNPCollisionObject::RemoveProperty(uint16_t flags)
     uint32_t bodyId = *result;
     if (bodyId != 0x7fffffff) {
         void* target = bhkPhysicsSystem_accessWorld(spSystem);
-        hknpBSWorld_clearBodyProperty(target, bodyId, flags);
+        hknpBSWorld_clearBodyProperty(target, bodyId, key);
         return true;
     }
     return false;

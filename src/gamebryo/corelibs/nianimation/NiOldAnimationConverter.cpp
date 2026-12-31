@@ -22,10 +22,10 @@ struct Root { virtual void v0(); virtual void v1(); virtual Type* GetType(); vir
 struct Controller:Root { void* fields[7]; Controller* next; void NiOldAnimationConverter_ConvertRollController(); void NiOldAnimationConverter_ConvertLookAtController(); void NiOldAnimationConverter_ConvertPathController(); };
 struct Object:Root { void* p8; void* p10; Controller* controller; void* fields[33]; Object** children; unsigned short capacity,end,count,grow; };
 inline bool IsKind(Root* object,Type* wanted) { Type* type=object->GetType(); while(type) { if(type==wanted)return true; type=type->parent; } return false; }
-struct NiStream { void NiOldAnimationConverter_RecurseScene(Object* object); };
-void NiStream::NiOldAnimationConverter_RecurseScene(Object* object) {
- if(object && IsKind(object,&NiAVObject_ms_RTTI)) {
-  Controller* pkController=object->controller;
+struct NiStream { void NiOldAnimationConverter_RecurseScene(Object* pkObject); };
+void NiStream::NiOldAnimationConverter_RecurseScene(Object* pkObject) {
+ if(pkObject && IsKind(pkObject,&NiAVObject_ms_RTTI)) {
+  Controller* pkController=pkObject->controller;
   while(pkController) {
    Controller* pkNextController=pkController->next;
    if(IsKind(pkController,&NiRollController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertRollController();
@@ -33,7 +33,7 @@ void NiStream::NiOldAnimationConverter_RecurseScene(Object* object) {
    else if(IsKind(pkController,&NiPathController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertPathController();
    pkController=pkNextController;
   }
-  if(object->GetNode())for(unsigned ui=0;ui<object->end;++ui)NiOldAnimationConverter_RecurseScene(object->children[ui]);
+  if(pkObject->GetNode())for(unsigned ui=0;ui<pkObject->end;++ui)NiOldAnimationConverter_RecurseScene(pkObject->children[ui]);
  }
 }
 
@@ -136,11 +136,11 @@ struct RefObject
     long m_refCount;
 };
 
-RefObject** NiPointer_NiTransformController_ctor(RefObject** slot, RefObject* object)
+RefObject** NiPointer_NiTransformController_ctor(RefObject** slot, RefObject* apObject)
 {
-    *slot = object;
-    if (object)
-        _InterlockedIncrement(&object->m_refCount);
+    *slot = apObject;
+    if (apObject)
+        _InterlockedIncrement(&apObject->m_refCount);
     return slot;
 }
 
@@ -175,18 +175,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

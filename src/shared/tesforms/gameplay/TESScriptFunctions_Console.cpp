@@ -401,10 +401,10 @@ ActorMode* Actor_GetCharController(Actor* actor);
 void bhkCharacterController_SetShapeType(ActorMode* target, uint32_t mode);
 
 // src: reasoned name (toggles the reference actor's mode between 0 and 1, leaving other modes as they are)
-bool ToggleActorMode(void* context, void* arguments, TESObjectREFR* ref)
+bool ToggleActorMode(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject)
 {
-    if (ref) {
-        Actor* pactor = dynamic_cast<Actor*>(ref);
+    if (apRefObject) {
+        Actor* pactor = dynamic_cast<Actor*>(apRefObject);
         if (pactor) {
             ActorMode* target = Actor_GetCharController(pactor);
             if (target) {

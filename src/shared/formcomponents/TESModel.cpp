@@ -321,13 +321,13 @@ void TESModel::GetDistantModelName(char* apModelName)
 // @f4 0x1401601e0  shared/formcomponents/TESModel.cpp:409
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);
 
-extern "C" void TESModel_LoadModelChildDataChunk(void* self, void* arg)
+extern "C" void TESModel_LoadModelChildDataChunk(void* apModel, void* apFile)
 {
-    if (self == nullptr) {
+    if (apModel == nullptr) {
         return;
     }
-    uint8_t* p = static_cast<uint8_t*>(self);
-    TESModel_LoadModelChildDataChunkIntoArrays(p + 0x10, p + 0x28, p + 0x29, p + 0x20, p + 0x2A, p + 0x18, p + 0x2B, arg);
+    uint8_t* p = static_cast<uint8_t*>(apModel);
+    TESModel_LoadModelChildDataChunkIntoArrays(p + 0x10, p + 0x28, p + 0x29, p + 0x20, p + 0x2A, p + 0x18, p + 0x2B, apFile);
 }
 
 // @f4 0x140160230  shared/formcomponents/TESModel.cpp:498

@@ -1143,10 +1143,10 @@ struct Object_141ba7180 {
 };
 
 // src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
-void NiTimeController_SetCycleType(Object_141ba7180* object, unsigned short value)
+void NiTimeController_SetCycleType(Object_141ba7180* object, unsigned short eType)
 {
     object->flags &= 0xfff9;
-    object->flags |= value << 1;
+    object->flags |= eType << 1;
 }
 
 // @f4 0x141ba71a0  gamebryo/corelibs/nimain/NiTimeController.inl:196
@@ -1157,12 +1157,12 @@ struct Object_141ba71a0 {
     uint64_t unk08;  // 08
     uint16_t flags;  // 10
 
-    void NiTimeController_SetForceUpdate(bool a_set);
+    void NiTimeController_SetForceUpdate(bool bForceUpdate);
 };
 
-void Object_141ba71a0::NiTimeController_SetForceUpdate(bool a_set)
+void Object_141ba71a0::NiTimeController_SetForceUpdate(bool bForceUpdate)
 {
-    if (a_set) {
+    if (bForceUpdate) {
         flags |= 0x80;
     } else {
         flags &= ~0x80;
@@ -1175,13 +1175,13 @@ struct Flags {
     char unknown000[0x10];
     uint16_t bits;
 
-    void NiTimeController_SetPlayBackwards(bool on);
+    void NiTimeController_SetPlayBackwards(bool bPlayBackwards);
 };
 
 // Turns flag 0x10 on or off.
-void Flags::NiTimeController_SetPlayBackwards(bool on)
+void Flags::NiTimeController_SetPlayBackwards(bool bPlayBackwards)
 {
-    if (on)
+    if (bPlayBackwards)
         bits |= 0x10;
     else
         bits &= ~0x10;

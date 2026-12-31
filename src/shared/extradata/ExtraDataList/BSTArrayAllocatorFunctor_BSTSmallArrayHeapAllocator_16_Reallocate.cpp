@@ -23,7 +23,7 @@ inline bool BSTSmallArrayHeapAllocator<16>::Reallocate(uint32_t minCount, uint32
 
 // Forwards to the allocator.  src: modding community (Buffout 4 PDB)
 template <>
-bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> >::Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
+bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> >::Reallocate(uint32_t auiMinNewSizeInItems, uint32_t auiFrontCopyCount, uint32_t auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-    return allocator->Reallocate(minCount, frontCount, shiftCount, backCount, itemSize);
+    return allocator->Reallocate(auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize);
 }

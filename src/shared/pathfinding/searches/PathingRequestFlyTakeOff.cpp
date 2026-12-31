@@ -49,9 +49,9 @@ struct Virtual3
 	virtual void F2(void* apOut);
 };
 
-void* PathingRequestFlyTakeOff_operator_assign(void* apOut, Virtual3* apObject)
+void* PathingRequestFlyTakeOff_operator_assign(void* apOut, Virtual3* arRequest)
 {
-	apObject->F2(apOut);
+	arRequest->F2(apOut);
 	return apOut;
 }
 
@@ -474,9 +474,9 @@ BSPathingRequest* BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Cr
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 

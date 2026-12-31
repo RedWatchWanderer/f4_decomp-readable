@@ -436,10 +436,10 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
 }   // namespace ns_BGSProcedureBase_Validate
 
 // @f4 0x1406c06f0  shared/ai/BGSProcedure.cpp:244
-extern "C" bool BGSProcedureBase_ValidateExecState(void* self, void* obj)
+extern "C" bool BGSProcedureBase_ValidateExecState(void* self, void* arState)
 {
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    void* a = reinterpret_cast<void*(*)(void*)>(vtbl[5])(obj);
+    void** vtbl = *reinterpret_cast<void***>(arState);
+    void* a = reinterpret_cast<void*(*)(void*)>(vtbl[5])(arState);
     void** selfVtbl = *reinterpret_cast<void***>(self);
     void* b = reinterpret_cast<void*(*)(void*)>(selfVtbl[31])(self);
     return *reinterpret_cast<void**>(b) == *reinterpret_cast<void**>(a);
@@ -930,10 +930,10 @@ extern "C" bool Actor_CanUseMount(void* self);
 extern "C" bool Actor_InitiateMountPackage(void* self, bool flag);
 extern "C" bool Actor_InitiateDismountPackage(void* self);
 
-extern "C" bool BGSProcedureBase_MountOrDismountHorse(void** self, bool flag)
+extern "C" bool BGSProcedureBase_MountOrDismountHorse(void** arContext, bool abMount)
 {
-    void* ractor = *static_cast<void**>(*self);
-    if (flag) {
+    void* ractor = *static_cast<void**>(*arContext);
+    if (abMount) {
         if (Actor_CanUseMount(ractor)) {
             return Actor_InitiateMountPackage(ractor, false);
         }
@@ -969,11 +969,11 @@ struct Type1_0
 
 void BGSProcessContext_SetNodeSucceeded(Arg1*);
 
-void BGSProcedureDone_Process(void*, Arg1* apArg1)
+void BGSProcedureDone_Process(void*, Arg1* arContext)
 {
-	BGSProcessContext_SetNodeSucceeded(apArg1);
-	Type1_0* v0 = apArg1->p0;
-	apArg1->p0->u30 = 1;
+	BGSProcessContext_SetNodeSucceeded(arContext);
+	Type1_0* v0 = arContext->p0;
+	arContext->p0->u30 = 1;
 }
 
 // @f4 0x1406c0d90  shared/ai/BGSProcedure.cpp:38
@@ -1698,9 +1698,9 @@ void* CreateByName(const BSFixedString& arIdentifier)
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureDone_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureDone_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
@@ -1878,9 +1878,9 @@ void BGSProcessContext::SetPackageDone(bool abDone)
 
 // @f4 0x1406c18f0  shared/ai/BGSProcessContext.h:194
 
-void BGSProcessParams::SetPackageDone(bool value)
+void BGSProcessParams::SetPackageDone(bool abDone)
 {
-    bPackageDone = value;
+    bPackageDone = abDone;
 }
 
 // @f4 0x1406c1900  bscore/BSTArray.inl:380

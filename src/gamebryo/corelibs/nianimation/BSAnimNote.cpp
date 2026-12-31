@@ -718,10 +718,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 }
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
-void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& stream, uint32_t* values, uint32_t count)
+void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& os, uint32_t* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(uint32_t);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 
 // @f4 0x141c48320  gamebryo/corelibs/nimain/NiStream.inl:22

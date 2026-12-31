@@ -20,12 +20,12 @@
 // @f4 0x140a64330  game/interface/hud/HUDNotificationEvents.cpp:34
 
 // src: reasoned name. Stores the four values and returns the record (a constructor, written out).
-ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t id, float weight, bool first, bool second)
+ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t aXPAmount, float aProgressPecent, bool aShowLevelUp, bool aSyncedXP)
 {
-    record->ProgressPercent = weight;
-    record->XPAmount = id;
-    record->SyncedXP = second;
-    record->ShowLevelUp = first;
+    record->ProgressPercent = aProgressPecent;
+    record->XPAmount = aXPAmount;
+    record->SyncedXP = aSyncedXP;
+    record->ShowLevelUp = aShowLevelUp;
     return record;
 }
 
@@ -443,13 +443,13 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t HUDNotificationEvents_lambda_9382cc72_operator_call(SlotSixObject* object) const;
+    uint32_t HUDNotificationEvents_lambda_9382cc72_operator_call(SlotSixObject* apAlias) const;
 };
 
-uint32_t SlotSixVisitor::HUDNotificationEvents_lambda_9382cc72_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::HUDNotificationEvents_lambda_9382cc72_operator_call(SlotSixObject* apAlias) const
 {
-    if (object) {
-        object->Slot06();
+    if (apAlias) {
+        apAlias->Slot06();
     }
     return 1;
 }
@@ -458,10 +458,10 @@ uint32_t SlotSixVisitor::HUDNotificationEvents_lambda_9382cc72_operator_call(Slo
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl(BGSBaseAlias* object)
+uint32_t HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
-    if (object) {
-        object->UpdateFromExternalAlias();
+    if (apAlias) {
+        apAlias->UpdateFromExternalAlias();
     }
     return 1;
 }

@@ -411,11 +411,11 @@ struct TESEnchantableForm {
     uint64_t unk00;
     uint64_t pFormEnchanting;
     uint16_t eCastingType;
-    void SetCastingType(uint16_t value);
+    void SetCastingType(uint16_t aeCastingType);
 };
 
-void TESEnchantableForm::SetCastingType(uint16_t value) {
-    eCastingType = value;
+void TESEnchantableForm::SetCastingType(uint16_t aeCastingType) {
+    eCastingType = aeCastingType;
 }
 
 // @f4 0x1429abdb0  bsresource/bsresourcestreamer.h:162

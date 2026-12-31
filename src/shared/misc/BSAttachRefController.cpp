@@ -286,16 +286,16 @@ struct LocalD {
     char pad[0x50];
     LocalG g[3];
     int m,n,o,p;
-    void BSAttachRefController_SetOffset(const LocalS* src);
+    void BSAttachRefController_SetOffset(const LocalS* arOffset);
 };
 
 static inline void SetG(LocalG* dst, int a, float b, float c, float dd) { dst->a=a; dst->b=b; dst->c=c; dst->d=dd; }
 
-void LocalD::BSAttachRefController_SetOffset(const LocalS* src)
+void LocalD::BSAttachRefController_SetOffset(const LocalS* arOffset)
 {
-    for(int i=0;i<3;++i){ const LocalG& s=src->g[i]; LocalG& d=g[i]; SetG(&d,s.a,s.b,s.c,s.d); }
+    for(int i=0;i<3;++i){ const LocalG& s=arOffset->g[i]; LocalG& d=g[i]; SetG(&d,s.a,s.b,s.c,s.d); }
 
-    m = src->m; n = src->n; o = src->o; p = src->p;
+    m = arOffset->m; n = arOffset->n; o = arOffset->o; p = arOffset->p;
 }
 
 // @f4 0x1401c9240  shared/misc/BSAttachRefController.cpp:112

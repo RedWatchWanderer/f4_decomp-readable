@@ -1183,36 +1183,36 @@ uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t self, uint8_t* 
 // @f4 0x14004b930  shared/formcomponents/BGSMod_Container.cpp:352
 extern void BGSMod_Attachment_Instance_Save(void*, void*);
 
-int BGSMod_Container_lambda_06da87d9_operator_call(void** pp, void* b)
+int BGSMod_Container_lambda_06da87d9_operator_call(void** pp, void* arMod)
 {
-    BGSMod_Attachment_Instance_Save(b, *pp);
+    BGSMod_Attachment_Instance_Save(arMod, *pp);
     return 1;
 }
 
 // @f4 0x14004b970  shared/formcomponents/BGSMod_Container.cpp:359
 extern void BGSMod_Property_Mod_Save(void*, void*);
 
-int BGSMod_Container_lambda_a328e4c7_operator_call(void** pp, void* b)
+int BGSMod_Container_lambda_a328e4c7_operator_call(void** pp, void* arMod)
 {
-    BGSMod_Property_Mod_Save(b, *pp);
+    BGSMod_Property_Mod_Save(arMod, *pp);
     return 1;
 }
 
 // @f4 0x14004b9b0  shared/formcomponents/BGSMod_Container.cpp:387
 void BGSMod_Attachment_Instance_Load(void*, void*);
 
-int BGSMod_Container_lambda_81a3423c_operator_call(void* apArg1, void* apArg2)
+int BGSMod_Container_lambda_81a3423c_operator_call(void* apArg1, void* arMod)
 {
-    BGSMod_Attachment_Instance_Load(apArg2, *(void**)apArg1);
+    BGSMod_Attachment_Instance_Load(arMod, *(void**)apArg1);
     return 1;
 }
 
 // @f4 0x14004b9f0  shared/formcomponents/BGSMod_Container.cpp:393
 void BGSMod_Property_Mod_Load(void*, void*);
 
-int BGSMod_Container_lambda_95fc2f7a_operator_call(void* apArg1, void* apArg2)
+int BGSMod_Container_lambda_95fc2f7a_operator_call(void* apArg1, void* arMod)
 {
-    BGSMod_Property_Mod_Load(apArg2, *(void**)apArg1);
+    BGSMod_Property_Mod_Load(arMod, *(void**)apArg1);
     return 1;
 }
 
@@ -1250,9 +1250,9 @@ __int64 BGSMod_Container_lambda_4ee126a6_operator_call(BGSMod::Attachment::Insta
 // @f4 0x14004ba70  shared/formcomponents/BGSMod_Container.cpp:445
 extern void BGSMod_Property_Mod_Init(void*, void*);
 
-int BGSMod_Container_lambda_37a9abd6_operator_call(void*** pp, void* b)
+int BGSMod_Container_lambda_37a9abd6_operator_call(void*** pp, void* arMod)
 {
-    BGSMod_Property_Mod_Init(b, **pp);
+    BGSMod_Property_Mod_Init(arMod, **pp);
     return 1;
 }
 
@@ -2843,14 +2843,14 @@ union TESForm_InitItemTT_BGSMod_Slot {
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
 // Resolves a stored form id into a mod form, remapping the id through the owning file's compile index first.
-bool TESForm_InitItemTT_BGSMod(TESForm_InitItemTT_BGSMod_Slot* slot, uint32_t* resolvedId, TESForm* owner)
+bool TESForm_InitItemTT_BGSMod(TESForm_InitItemTT_BGSMod_Slot* apData, uint32_t* auiID, TESForm* apOwner)
 {
-    uint32_t formId = slot->formId;
-    *resolvedId = formId;
-    if (formId && owner) {
-        TESForm::AddCompileIndex(*resolvedId, owner->GetFile(-1));
-        BGSMod::Attachment::Mod* mod = dynamic_cast<BGSMod::Attachment::Mod*>(TESForm_GetFormByNumericID(*resolvedId));
-        slot->mod = mod;
+    uint32_t formId = apData->formId;
+    *auiID = formId;
+    if (formId && apOwner) {
+        TESForm::AddCompileIndex(*auiID, apOwner->GetFile(-1));
+        BGSMod::Attachment::Mod* mod = dynamic_cast<BGSMod::Attachment::Mod*>(TESForm_GetFormByNumericID(*auiID));
+        apData->mod = mod;
         return mod ? true : false;
     }
     return true;
@@ -3489,10 +3489,10 @@ uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const Instance& aValue)
 // @f4 0x14004e1b0  bscore/BSTObjectArena.h:176
 extern "C" void* BSTObjectArena_Reserve_Instance(void*);
 struct S { char pad[0x38]; uint32_t field38; };
-uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* value)
+uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* arElem)
 {
     uint64_t* p = (uint64_t*)BSTObjectArena_Reserve_Instance(self);
-    if (p) { p[0] = value[0]; p[1] = value[1]; }
+    if (p) { p[0] = arElem[0]; p[1] = arElem[1]; }
     return self->field38 - 1;
 }
 

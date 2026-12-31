@@ -567,11 +567,11 @@ public:
     uint64_t flags; // +0x108
 };
 
-void BSFadeNode_AddMovingSoundCallback(BSFlagObject* obj) {
-    if (!obj)
+void BSFadeNode_AddMovingSoundCallback(BSFlagObject* apObj) {
+    if (!apObj)
         return;
-    if (((uint32_t)(obj->flags >> 14) & 1) == 0) return;
-    BSFlagObject* pfadenode = obj->getRelated();
+    if (((uint32_t)(apObj->flags >> 14) & 1) == 0) return;
+    BSFlagObject* pfadenode = apObj->getRelated();
     if (pfadenode)
         pfadenode->flags |= (1ULL << 49);
 }
@@ -1122,16 +1122,16 @@ void UnregisterBSFadeNode()
 }   // namespace ns_UnregisterBSFadeNode
 
 // @f4 0x1427d2a90  bsshader/BSFadeNode.cpp:1385
-bool CheckFlag(unsigned int a, unsigned int b) { return (a & b) != 0; }
+bool CheckFlag(unsigned int aFlag, unsigned int aCheck) { return (aFlag & aCheck) != 0; }
 
 // @f4 0x1427d2aa0  bsshader/BSFadeNode.cpp:1386
 // Sets or clears the mask bits in flags.
-uint32_t SetFlag(uint32_t flags, uint32_t mask, bool set)
+uint32_t SetFlag(uint32_t aFlag, uint32_t aSet, bool abTF)
 {
-    if (set) {
-        return flags | mask;
+    if (abTF) {
+        return aFlag | aSet;
     }
-    return ~mask & flags;
+    return ~aSet & aFlag;
 }
 
 // @f4 0x1427d2ac0  bsmain/BSQueuedResourceCollection.h:216
@@ -1730,9 +1730,9 @@ int NiUpdateData::QFadeNodeDepth() {
 // @f4 0x1427d32c0  bsshader/BSFadeNode.h:191
 extern "C" float BSFadeNode_pfFadeOutMultiplierA[];
 
-float BSFadeNode_QFadeOutMultiplier(int32_t index)
+float BSFadeNode_QFadeOutMultiplier(int32_t aeType)
 {
-    float val = BSFadeNode_pfFadeOutMultiplierA[index];
+    float val = BSFadeNode_pfFadeOutMultiplierA[aeType];
     return val;
 }
 

@@ -908,9 +908,9 @@ void BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_Adopt_4(ResourceDescriptor
 void BSTSmallArrayHeapAllocatorCore_Adopt(void* target, void* source, uint32_t first, uint32_t second, uint32_t itemSize);
 
 // Calls the shared small-array copy BSTSmallArrayHeapAllocatorCore_Adopt for 0x2A0-byte items, with every other argument passed through.
-void BSTSmallArrayHeapAllocator_672_Adopt_672(void* target, void* source, uint32_t first, uint32_t second)
+void BSTSmallArrayHeapAllocator_672_Adopt_672(void* target, void* arOther, uint32_t auiOtherItemCount, uint32_t auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Adopt(target, source, first, second, 0x2A0);
+    BSTSmallArrayHeapAllocatorCore_Adopt(target, arOther, auiOtherItemCount, auiElemSize, 0x2A0);
 }
 
 // @f4 0x142549ee0  bscore/BSTArray.inl:238
@@ -1955,9 +1955,9 @@ void* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create()
 #define MovementAgent_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds(void*, MovementAgent* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
@@ -2233,9 +2233,9 @@ bool BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite& arStream
 
 void VelocityObstacle_ObstaclePolygon_Write(void*, void*);
 
-bool BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Write(char* rcx, char* rdx)
+bool BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Write(char* arStream, char* arVal)
 {
-    VelocityObstacle_ObstaclePolygon_Write(rdx, rcx);
+    VelocityObstacle_ObstaclePolygon_Write(arVal, arStream);
     return 1;
 }
 

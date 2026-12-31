@@ -341,13 +341,13 @@ struct WaitExecState
     void* vtable;
     float remainingTime;  // 0x08
 
-    void BGSProcedureWaitExecState_SaveGame(SaveBuffer* buffer);
+    void BGSProcedureWaitExecState_SaveGame(SaveBuffer* apSaveGameBuffer);
 };
 
 // Saves the remaining wait time.
-void WaitExecState::BGSProcedureWaitExecState_SaveGame(SaveBuffer* buffer)
+void WaitExecState::BGSProcedureWaitExecState_SaveGame(SaveBuffer* apSaveGameBuffer)
 {
-    buffer->Write(remainingTime);
+    apSaveGameBuffer->Write(remainingTime);
 }
 
 // @f4 0x1407142e0  shared/ai/BGSProcedureWait.cpp:155
@@ -1024,9 +1024,9 @@ void* BGSProcedureWait::BGSProcedureWait_scalar_deleting_dtor(unsigned int flags
 #define IProcedure_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_BGSProcedureWait_IProcedure_Destroy(void*, IProcedure* product)
+void BSTDerivedCreator_BGSProcedureWait_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 

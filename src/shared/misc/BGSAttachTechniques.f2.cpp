@@ -52,11 +52,11 @@ struct Lambda
     BSVisit::BSVisitControl operator()(NiAVObject* apObject) const;
 };
 
-BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
+BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObj) const
 {
-    if (apObject)
+    if (apObj)
     {
-        NiLight* plight = apObject->IsLight();
+        NiLight* plight = apObj->IsLight();
         if (plight && !rpNode->GetLight(plight))
         {
             for (const NiRTTI* rtti = plight->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)

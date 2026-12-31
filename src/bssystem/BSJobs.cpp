@@ -396,9 +396,9 @@ void BSJobs_SetCallback(void* aFunc)
 // @f4 0x141b50730  bssystem/BSJobs.cpp:1260
 extern void* BSJobs_pThreadEntryCallback;
 
-void BSJobs_SetThreadEntryCallback(void* rcx)
+void BSJobs_SetThreadEntryCallback(void* aFunc)
 {
-    BSJobs_pThreadEntryCallback = rcx;
+    BSJobs_pThreadEntryCallback = aFunc;
 }
 
 // @f4 0x141b50740  bssystem/BSJobs.cpp:2161
@@ -436,9 +436,9 @@ BSThread* BSJobs_GetJobThread(unsigned int auiIndex)
 
 extern "C" { extern unsigned char bPrioritize; }
 
-void BSJobs_SetPrioritize(char v)
+void BSJobs_SetPrioritize(char abTF)
 {
-    bPrioritize = v;
+    bPrioritize = abTF;
 }
 
 // @f4 0x141b50790  bssystem/BSJobs.cpp:175
@@ -2145,30 +2145,30 @@ namespace BSJobs
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor
 
 // @f4 0x141b52c70  bscore/win32/bscoremath_win32.inl:282
-int64_t BSAtomicAdd(int64_t* target, int64_t addend)
+int64_t BSAtomicAdd(int64_t* apDest, int64_t aiVal)
 {
-    return _InterlockedExchangeAdd64(target, addend);
+    return _InterlockedExchangeAdd64(apDest, aiVal);
 }
 
 // @f4 0x141b52c80  bscore/win32/bscoremath_win32.inl:269
 // Atomically replaces the value when it equals the expected one; returns the previous value.
-int64_t BSAtomicCompareExchange(volatile int64_t* value, int64_t expected, int64_t replacement)
+int64_t BSAtomicCompareExchange(volatile int64_t* apAddress, int64_t aiCompare, int64_t aiValue)
 {
-    return _InterlockedCompareExchange64(value, replacement, expected);
+    return _InterlockedCompareExchange64(apAddress, aiValue, aiCompare);
 }
 
 // @f4 0x141b52c90  bscore/win32/bscoremath_win32.inl:251
 // src: reasoned; atomically decrements the 64-bit counter and returns the new value. Name unknown.
-long long BSAtomicDecrement(volatile long long* counter)
+long long BSAtomicDecrement(volatile long long* arValue)
 {
-    return _InterlockedDecrement64(counter);
+    return _InterlockedDecrement64(arValue);
 }
 
 // @f4 0x141b52ca0  bscore/win32/bscoremath_win32.inl:247
 // src: reasoned; atomically increments the 64-bit counter and returns the new value (a second copy). Name unknown.
-long long BSAtomicIncrement(volatile long long* counter)
+long long BSAtomicIncrement(volatile long long* arValue)
 {
-    return _InterlockedIncrement64(counter);
+    return _InterlockedIncrement64(arValue);
 }
 
 // @f4 0x141b52cb0  bscore/win32/bscoreutils_win32.inl:48
@@ -2196,13 +2196,13 @@ SubmitRingBuffer* SubmitRingBuffer::BufferAt(unsigned char aValue)
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_BufferAt
 
 // @f4 0x141b52cd0  bscore/bscoremath.h:166
-__int64 BSTAtomicValue_unsigned_int64_CAS(volatile __int64* d, volatile __int64 cmp, volatile __int64 x) { return _InterlockedCompareExchange64(d, x, cmp); }
+__int64 BSTAtomicValue_unsigned_int64_CAS(volatile __int64* d, volatile __int64 auiExpect, volatile __int64 auiNew) { return _InterlockedCompareExchange64(d, auiNew, auiExpect); }
 
 // @f4 0x141b52cf0  bscore/bscoremath.h:166
 // Atomically replaces the value when it equals the expected one; returns the previous value.
-int64_t BSTAtomicValue_int64_CAS(volatile int64_t* value, int64_t expected, int64_t replacement)
+int64_t BSTAtomicValue_int64_CAS(volatile int64_t* value, int64_t auiExpect, int64_t auiNew)
 {
-    return _InterlockedCompareExchange64(value, replacement, expected);
+    return _InterlockedCompareExchange64(value, auiNew, auiExpect);
 }
 
 // @f4 0x141b52d00  bscore/BSTArray.inl:1188

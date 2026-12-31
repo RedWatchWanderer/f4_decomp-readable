@@ -472,9 +472,9 @@ struct Record {
 };
 
 // src: reasoned name. Whether both records have the same id and kind.
-bool HUDMarkerData_IsMatchFor(const Record* record, const Record* other)
+bool HUDMarkerData_IsMatchFor(const Record* record, const Record* arRHS)
 {
-    if (record->id == other->id && record->kind == other->kind) {
+    if (record->id == arRHS->id && record->kind == arRHS->kind) {
         return true;
     }
     return false;

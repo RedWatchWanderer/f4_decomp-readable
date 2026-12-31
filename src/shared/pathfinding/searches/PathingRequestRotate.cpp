@@ -436,16 +436,16 @@ uint8_t* BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create(uint8_t*
 #define BSPathingRequest_DESTRUCTOR_DECLARED
 #endif
 
-void BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+void BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
 {
-    delete product;
+    delete apCreatedObject;
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407985b0  bspathfinding/BSPathingActorAttributes.h:186
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAt18Mask200(uint32_t* fields, bool abSkip) {
+    if (abSkip) {
         fields[6] |= 0x200;
     } else {
         fields[6] &= ~0x200;
@@ -454,8 +454,8 @@ void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
 
 // @f4 0x1407985d0  bspathfinding/BSPathingRequest.h:319
 // src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAtD8Mask200(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void SetDwordBitAtD8Mask200(uint32_t* fields, bool abSkip) {
+    if (abSkip) {
         fields[54] |= 0x200;
     } else {
         fields[54] &= ~0x200;

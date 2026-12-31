@@ -87,9 +87,9 @@ struct TargetObject {
     void* member_8;
 };
 
-TargetObject* CompactingStore_Accessor_ctor_StoreBlock(TargetObject* self, void* value) {
-    self->member_0 = value;
-    self->member_8 = CompactingStore_Accessor_BeginStoreBlockAccess(value);
+TargetObject* CompactingStore_Accessor_ctor_StoreBlock(TargetObject* self, void* apStoreBlock) {
+    self->member_0 = apStoreBlock;
+    self->member_8 = CompactingStore_Accessor_BeginStoreBlockAccess(apStoreBlock);
     return self;
 }
 
@@ -1303,11 +1303,11 @@ struct Pool {
 };
 
 // src: reasoned; true when the address is a 16-byte-aligned block inside the pool. Name unknown.
-bool CompactingStore_Store_ContainsBlockImpl(const Pool* pool, const char* address)
+bool CompactingStore_Store_ContainsBlockImpl(const Pool* pool, const char* apBlock)
 {
     const char* base = pool->base;
-    return ((unsigned char)((unsigned char)(unsigned long long)address - (unsigned char)(unsigned long long)base) & 0xf) == 0
-        && address >= base && address < pool->end;
+    return ((unsigned char)((unsigned char)(unsigned long long)apBlock - (unsigned char)(unsigned long long)base) & 0xf) == 0
+        && apBlock >= base && apBlock < pool->end;
 }
 
 // @f4 0x141b17ed0  bscore/CompactingStore.cpp:875

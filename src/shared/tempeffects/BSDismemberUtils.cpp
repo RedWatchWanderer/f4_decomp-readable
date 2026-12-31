@@ -4852,11 +4852,11 @@ LocalV4* operator_mul_NiColorA(LocalV4* self, float fScalar, LocalV4* c)
 
 // @f4 0x1402a0620  gamebryo/corelibs/nimain/NiPoint2.inl:97
 struct LocalV2 { float x, y; };
-LocalV2* operator_mul_NiPoint2(LocalV2* self, float s, LocalV2* src)
+LocalV2* operator_mul_NiPoint2(LocalV2* self, float fScalar, LocalV2* pt)
 {
-    *self = *src;
-    self->x *= s;
-    self->y *= s;
+    *self = *pt;
+    self->x *= fScalar;
+    self->y *= fScalar;
     return self;
 }
 
@@ -6055,9 +6055,9 @@ Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
 
 // @f4 0x1402a1860  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* rcx)
+void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* apPage)
 {
-    return (void*)((uintptr_t)rcx + 0x100);
+    return (void*)((uintptr_t)apPage + 0x100);
 }
 
 // @f4 0x1402a1870  bscore/BSTObjectArena.h:66

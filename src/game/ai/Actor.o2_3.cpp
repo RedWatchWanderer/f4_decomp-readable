@@ -4432,8 +4432,8 @@ struct PointerAtStart {
   void *pointer;
 };
 
-void *BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_BSTFreeListElem(PointerAtStart *object, void *value) {
-  object->pointer = value;
+void *BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_BSTFreeListElem(PointerAtStart *object, void *apValueStore) {
+  object->pointer = apValueStore;
   return object;
 }
 
@@ -7447,18 +7447,18 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, RefCounted42a* apObject)
 {
     RefCounted42a* ptmp = self->held;
 
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
+    if (ptmp != apObject) {
+        if (apObject != NULL) {
+            _InterlockedIncrement(&apObject->count);
         }
-        self->held = next;
+        self->held = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->count) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(next));
+                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8974,10 +8974,10 @@ struct VirtualObject {
   virtual void SlotD8(void *value);
 };
 
-bool FinishLoadGameMagicCasterVisitor_operator_call(void *holder, VirtualObject *object) {
-  if (object) {
+bool FinishLoadGameMagicCasterVisitor_operator_call(void *holder, VirtualObject *apCaster) {
+  if (apCaster) {
     void *value = *reinterpret_cast<void **>(holder);
-    object->SlotD8(value);
+    apCaster->SlotD8(value);
   }
   return true;
 }
@@ -9252,9 +9252,9 @@ extern "C" uint8_t SaveGameMagicCasterVisitor_operator_call(Cls* self, int aeCas
 // @f4 0x140de6b70  game/ai/Actor.cpp:37589
 void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 
-int SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
+int SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* arManager)
 {
-    BSAnimationGraphManager_ForEachAnimationGraph_float(apArg2, apArg1);
+    BSAnimationGraphManager_ForEachAnimationGraph_float(arManager, apArg1);
     return 1;
 }
 
@@ -13735,19 +13735,19 @@ struct NiQuaternion
     float m_fX;
     float m_fY;
     float m_fZ;
-    void FromAngleAxisZ(float amount);
+    void FromAngleAxisZ(float fAngle);
 };
 
 float cosf_2(float);
 float sinf_2(float);
 
-void NiQuaternion::FromAngleAxisZ(float amount)
+void NiQuaternion::FromAngleAxisZ(float fAngle)
 {
     float scale;
 
-    scale = sinf_2(amount * 0.5f);
+    scale = sinf_2(fAngle * 0.5f);
     m_fZ = scale;
-    scale = cosf_2(amount * 0.5f);
+    scale = cosf_2(fAngle * 0.5f);
     m_fX = 0.0f;
     m_fY = 0.0f;
     m_fW = scale;

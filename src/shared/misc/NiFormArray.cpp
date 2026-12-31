@@ -171,10 +171,10 @@ struct Array
     uint32_t count;
 };
 
-uint64_t NiFormArray_GetFormAt(Array* array, uint32_t index)
+uint64_t NiFormArray_GetFormAt(Array* array, uint32_t aiIndex)
 {
-    if (index < array->count)
-        return array->items[index];
+    if (aiIndex < array->count)
+        return array->items[aiIndex];
     return 0;
 }
 
@@ -182,9 +182,9 @@ uint64_t NiFormArray_GetFormAt(Array* array, uint32_t index)
 extern void* NiMalloc_uint64(unsigned __int64 size);
 
 // src: reasoned - allocates storage for a count of eight-byte elements.
-void* AllocateEightByteElements(unsigned int count)
+void* AllocateEightByteElements(unsigned int uiNumElements)
 {
-    return NiMalloc_uint64(static_cast<unsigned __int64>(count) * 8);
+    return NiMalloc_uint64(static_cast<unsigned __int64>(uiNumElements) * 8);
 }
 
 // @f4 0x1401e2210  gamebryo/corelibs/nimain/NiTLargeArray.inl:328
@@ -248,7 +248,7 @@ class PointerNiTArray
 public:
     virtual void Unk_00();
 
-    unsigned int NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow(unsigned int a_index, void* const& a_element);
+    unsigned int NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow(unsigned int uiIndex, void* const& element);
     void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(unsigned int a_maxSize);
 
     void SetAt(unsigned int a_index, void* const& a_element)
@@ -279,13 +279,13 @@ public:
     unsigned int growBy;
 };
 
-unsigned int PointerNiTArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow(unsigned int a_index, void* const& a_element)
+unsigned int PointerNiTArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow(unsigned int uiIndex, void* const& element)
 {
-    if (a_index >= maxSize) {
-        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(a_index + growBy);
+    if (uiIndex >= maxSize) {
+        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(uiIndex + growBy);
     }
-    SetAt(a_index, a_element);
-    return a_index;
+    SetAt(uiIndex, element);
+    return uiIndex;
 }
 
 // @f4 0x1401e2400  gamebryo/corelibs/nimain/NiTLargeArray.inl:75

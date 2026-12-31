@@ -753,16 +753,16 @@ public:
     virtual void Unk_1E();
     virtual bool GetMode();
 
-    float IMovementState_DenormalizeSpeed(float a_time);
+    float IMovementState_DenormalizeSpeed(float afSpeed);
 };
 
-float CurveSource::IMovementState_DenormalizeSpeed(float a_time)
+float CurveSource::IMovementState_DenormalizeSpeed(float afSpeed)
 {
     CurveInfo info;
     __stosd(reinterpret_cast<unsigned long*>(info.data), 0, 0x1c);
     float fretSpeed;
     if (GetCurveInfo(&info)) {
-        fretSpeed = MovementUtils_DenormalizeSpeed(a_time, &info, GetMode());
+        fretSpeed = MovementUtils_DenormalizeSpeed(afSpeed, &info, GetMode());
     } else {
         fretSpeed = 0.0f;
     }
@@ -2252,13 +2252,13 @@ struct SpatialObject {
 
 void BSPathingLocation_SetLocation(Location*, const Position*);
 
-void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, Location* location)
+void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, Location* arRetLocation)
 {
     LocationProvider* provider = object->dispatch->getLocationProvider(object);
-    provider->Describe(location);
+    provider->Describe(arRetLocation);
     Position unrotatedLocation;
     object->dispatch->readPosition(object, &unrotatedLocation);
-    BSPathingLocation_SetLocation(location, &unrotatedLocation);
+    BSPathingLocation_SetLocation(arRetLocation, &unrotatedLocation);
 }
 
 // @f4 0x1424cc4b0  bspathfinding/IMovementState.cpp:755

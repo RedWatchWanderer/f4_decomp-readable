@@ -1469,10 +1469,10 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_bhkCharProxyController(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* data)
+void BSTScatterTableKernel_RemoveAt_bhkCharProxyController(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
     Value functor;
-    functor.data = data;
+    functor.data = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharProxyController
@@ -1706,9 +1706,9 @@ done:
 // @f4 0x141dd3ec0  bshavok/bhkCharProxyManager.cpp:63
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void CharProxyBeforeWholePhysicsUpdateTask_getName(void* apArg1, void* apArg2)
+void CharProxyBeforeWholePhysicsUpdateTask_getName(void* apArg1, void* arNameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Character Proxy BetweenCollideAndSolve");
+    hkStringBuf_operator_assign_char(arNameOut, "Character Proxy BetweenCollideAndSolve");
 }
 
 // @f4 0x141dd3ed0  bshavok/bhkCharProxyManager.cpp:104

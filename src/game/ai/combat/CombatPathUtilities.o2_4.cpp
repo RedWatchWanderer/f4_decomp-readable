@@ -4905,9 +4905,9 @@ __int64 GetPtr_PathingRequestFly(const __int64* aPtr)
 }   // namespace ns_GetPtr_PathingRequestFly
 
 // @f4 0x14122aea0  bssystem/BSTSmartPointer.h:74
-__int64 GetPtr_PathingRequestFlyAction(const __int64* value)
+__int64 GetPtr_PathingRequestFlyAction(const __int64* aPtr)
 {
-    return *value;
+    return *aPtr;
 }
 
 // @f4 0x14122aeb0  bssystem/BSTSmartPointer.h:74
@@ -4919,9 +4919,9 @@ __int64 GetPtr_PathingRequestFlyHover(const __int64* aPtr)
 }   // namespace ns_GetPtr_PathingRequestFlyHover
 
 // @f4 0x14122aec0  bssystem/BSTSmartPointer.h:74
-__int64 GetPtr_PathingRequestFlyLand(const __int64* value)
+__int64 GetPtr_PathingRequestFlyLand(const __int64* aPtr)
 {
-    return *value;
+    return *aPtr;
 }
 
 // @f4 0x14122aed0  bssystem/BSTSmartPointer.h:74

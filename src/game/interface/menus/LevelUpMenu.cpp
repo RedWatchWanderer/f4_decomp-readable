@@ -452,7 +452,7 @@ struct InputEvent {
 };
 
 struct InputReceiver {
-    void LevelUpMenu_HandleEvent(InputEvent* event);
+    void LevelUpMenu_HandleEvent(InputEvent* apEvent);
 };
 
 struct InputController {
@@ -469,13 +469,13 @@ inline InputController* GetController(InputReceiver* receiver)
         receiver - offsetof(InputController, receiver));
 }
 
-void InputReceiver::LevelUpMenu_HandleEvent(InputEvent* event)
+void InputReceiver::LevelUpMenu_HandleEvent(InputEvent* apEvent)
 {
-    if (event->type == 12)
-        LevelUpMenu_ZoomGrid(GetController(this), event->y);
-    if (event->type == 11)
-        LevelUpMenu_OnLeftStickInput(GetController(this), event->x, event->y);
-    event->response = 2;
+    if (apEvent->type == 12)
+        LevelUpMenu_ZoomGrid(GetController(this), apEvent->y);
+    if (apEvent->type == 11)
+        LevelUpMenu_OnLeftStickInput(GetController(this), apEvent->x, apEvent->y);
+    apEvent->response = 2;
 }
 
 // @f4 0x140b38f50  game/interface/menus/LevelUpMenu.cpp:553

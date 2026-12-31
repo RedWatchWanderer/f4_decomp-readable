@@ -435,18 +435,18 @@ struct SourceStruct
     uint32_t unk08;
 };
 
-extern "C" void BSMultiBoundCapsule_SetPointA(TargetStruct* dest, SourceStruct* src)
+extern "C" void BSMultiBoundCapsule_SetPointA(TargetStruct* dest, SourceStruct* arPointA)
 {
-    dest->unk18 = src->unk00;
-    dest->unk1c = src->unk04;
-    dest->unk20 = src->unk08;
+    dest->unk18 = arPointA->unk00;
+    dest->unk1c = arPointA->unk04;
+    dest->unk20 = arPointA->unk08;
 }
 
 // @f4 0x141cfd560  bsmain/BSMultiBoundCapsule.h:66
 // Copies three 32-bit words from the source record into the object at offset 0x24.
-void BSMultiBoundCapsule_SetPointB(void* self, const void* src)
+void BSMultiBoundCapsule_SetPointB(void* self, const void* arPointB)
 {
-    const uint32_t* s = static_cast<const uint32_t*>(src);
+    const uint32_t* s = static_cast<const uint32_t*>(arPointB);
     uint32_t* d = reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x24);
     d[0] = s[0];
     d[1] = s[1];

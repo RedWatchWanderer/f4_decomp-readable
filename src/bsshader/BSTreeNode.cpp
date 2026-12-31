@@ -771,11 +771,11 @@ void CreateNS_BSTreeNode_Create()
 void BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(void* object, void*** slot);
 
 // Asks BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision for a pointer through a pointer to it, starting from null.
-void* FindFirstBoneWithCollision(void* object)
+void* FindFirstBoneWithCollision(void* apAVObj)
 {
     void* value = 0;
     void** findBoneCollisionFunctor = &value;
-    BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(object, &findBoneCollisionFunctor);
+    BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(apAVObj, &findBoneCollisionFunctor);
     return value;
 }
 
@@ -1139,9 +1139,9 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt(Object* object, uint32_t in
 // @f4 0x1427d4d50  bsshader/BSFadeNode.h:279
 
 // Sets or clears bit 32 of the flags at +0x108.
-void BSFadeNode::SetMeshLODUseBoundScale(bool set)
+void BSFadeNode::SetMeshLODUseBoundScale(bool abTF)
 {
-    if (set) {
+    if (abTF) {
         m_uFlags |= 0x100000000ull;
     } else {
         m_uFlags &= ~0x100000000ull;

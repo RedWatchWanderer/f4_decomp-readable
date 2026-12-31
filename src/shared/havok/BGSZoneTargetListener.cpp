@@ -694,9 +694,9 @@ struct BGSZoneTargetListener {
 
 void ZoneEntry_RemoveTarget(ZoneEntry* node, uint32_t* value);
 
-void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, uint32_t* value)
+void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, uint32_t* ahTarget)
 {
-    uint32_t v = *value;
+    uint32_t v = *ahTarget;
     if (v == 0)
         return;
 
@@ -1336,8 +1336,8 @@ struct BSTreeNode {
     uint32_t unk1c;
 };
 
-BSTreeNode* bhkTTNode_GetEntry(BSTreeNode* node, int key) {
-    while (node != 0 && node->key != key)
+BSTreeNode* bhkTTNode_GetEntry(BSTreeNode* node, int aBodyId) {
+    while (node != 0 && node->key != aBodyId)
         node = node->left;
     return node;
 }
@@ -1388,9 +1388,9 @@ struct EntryList
     Entry* first;
 };
 
-extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& key)
+extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& ahTarget)
 {
-    const Key target = key;
+    const Key target = ahTarget;
     Entry* entry = list->first;
     while (entry && entry->key.value != target.value)
         entry = entry->next;
@@ -1406,11 +1406,11 @@ struct ZoneEntry_GetZoneEntry_hknpBodyId_Node
     int32_t             id;   // 0x18
 };
 
-ZoneEntry_GetZoneEntry_hknpBodyId_Node* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEntry_GetZoneEntry_hknpBodyId_Node* node, int32_t id)
+ZoneEntry_GetZoneEntry_hknpBodyId_Node* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEntry_GetZoneEntry_hknpBodyId_Node* node, int32_t aZoneBodyId)
 {
     for (; node; node = node->next)
     {
-        if (node->id == id)
+        if (node->id == aZoneBodyId)
             break;
     }
     return node;
@@ -1651,7 +1651,7 @@ struct Owner {
 };
 
 // Stores the incoming value into the object's field.
-void TargetEntry_SetMaterialAtHit(Owner* p, int value) { p->value = value; }
+void TargetEntry_SetMaterialAtHit(Owner* p, int aeMat) { p->value = aeMat; }
 
 // @f4 0x140630a50  bshavok/bhkttnode.h:45
 namespace ns_bhkTTNode_SetNext {

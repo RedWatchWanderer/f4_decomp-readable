@@ -893,9 +893,9 @@ int BSFaceGenAnimationData_lambda_7e4e145a_operator_call(Target** slot)
 extern float fBlendInTimeRecip;   // the blend speed that goes with fBlendInTimeAtStartOfLine
 
 // src: reasoned name (the handler BSFaceGenAnimationData::InitSDM installs for fBlendInTimeAtStartOfLine)
-void OnBlendInTimeChanged(const Setting& setting)
+void OnBlendInTimeChanged(const Setting& arSetting)
 {
-    const float time = setting.Float();
+    const float time = arSetting.Float();
     if (time > 0.001f)
         fBlendInTimeRecip = 1.0f / time;
     else

@@ -227,7 +227,7 @@ void SkyObject::Update()
 }
 
 // @f4 0x140658ce0  shared/sky/SkyObject.cpp:73
-extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)
+extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t bDisplay)
 {
     struct InnerStruct {
         uint8_t unk00[0x108];
@@ -242,7 +242,7 @@ extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)
     OuterStruct* outer = (OuterStruct*)rcx;
     InnerStruct* inner = outer->inner;
 
-    if (r8 != 0)
+    if (bDisplay != 0)
     {
         inner->value |= 0x20;
     }

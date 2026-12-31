@@ -230,30 +230,30 @@ struct ObjectList {
     uint32_t count;
     void** objects;
 
-    void Save(SaveContext* context);
+    void Save(SaveContext* kStream);
 };
 
 // src: reasoned name (writes the base data, the object count, then each object)
-void ObjectList::Save(SaveContext* context)
+void ObjectList::Save(SaveContext* kStream)
 {
-    NiExtraData_SaveBinary(this, context);
-    SaveStream* stream = context->stream;
+    NiExtraData_SaveBinary(this, kStream);
+    SaveStream* stream = kStream->stream;
     stream->bytesWritten += stream->Write(&count, 4);
     for (uint32_t i = 0; i < count; ++i)
-        NiStream_SaveCString(context, objects[i]);
+        NiStream_SaveCString(kStream, objects[i]);
 }
 
 // @f4 0x141bd4e60  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:200
 struct Data { unsigned long long unk00,unk08,unk10;unsigned m_uiSize;unsigned unk1c;char** m_ppcValue;bool NiStringsExtraData_IsEqual(Data*);};
-bool Data::NiStringsExtraData_IsEqual(Data* pkObject)
+bool Data::NiStringsExtraData_IsEqual(Data* pObject)
 
 {
 
-    if (!pkObject)
+    if (!pObject)
 
         return false;
 
-    Data* pkExtra = pkObject;
+    Data* pkExtra = pObject;
 
     if (m_uiSize != pkExtra->m_uiSize)
 

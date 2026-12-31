@@ -310,16 +310,16 @@ void SimpleValue::AsInt(uint32_t* ariValue) const
 // Reasoned: a typed value (16-bit type at 0x00); reads its float payload (0 unless the type is 4).
 struct BSScript_BoundScript_SimpleValue_AsFloat_Value
 {
-    void BSScript_BoundScript_SimpleValue_AsFloat(float* out) const;
+    void BSScript_BoundScript_SimpleValue_AsFloat(float* arfValue) const;
 
     uint16_t type;   // 0x00
     uint8_t  unk02[6];
     float    value;  // 0x08
 };
 
-void BSScript_BoundScript_SimpleValue_AsFloat_Value::BSScript_BoundScript_SimpleValue_AsFloat(float* out) const
+void BSScript_BoundScript_SimpleValue_AsFloat_Value::BSScript_BoundScript_SimpleValue_AsFloat(float* arfValue) const
 {
-    *out = type == 4 ? value : 0.0f;
+    *arfValue = type == 4 ? value : 0.0f;
 }
 
 // @f4 0x1426fdc90  bsscript/BSScriptBoundScript.cpp:463

@@ -2375,13 +2375,13 @@ public:
 
 template <>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCastConcentrationSpell, bool>(
-    const bool& data1)
+    const bool& arData1)
 {
     uint32_t newSize = uiSize + sizeof(CombatBehaviorCastConcentrationSpell);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object(this, uiSize);
     uiSize = newSize;
-    new (pBuffer + object.QPosition()) CombatBehaviorCastConcentrationSpell(data1);
+    new (pBuffer + object.QPosition()) CombatBehaviorCastConcentrationSpell(arData1);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCastConcentrationSpell_bool
@@ -3100,15 +3100,15 @@ struct CombatFormObject
 
 CombatFormObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void* apThis);
 
-void CombatObjectT_Load_CombatMagicCaster(void* apThis, CombatFormObject** apOut)
+void CombatObjectT_Load_CombatMagicCaster(void* apLoadGameBuffer, CombatFormObject** arspCombatObject)
 {
-	CombatFormObject* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apThis);
-	CombatFormObject* pOld = *apOut;
+	CombatFormObject* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
+	CombatFormObject* pOld = *arspCombatObject;
 	if (pOld != pNew)
 	{
 		if (pNew)
 			_InterlockedIncrement(&pNew->m_uiRefCount);
-		*apOut = pNew;
+		*arspCombatObject = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->m_uiRefCount))
 			pOld->DeleteThis();
 	}
@@ -3653,17 +3653,17 @@ struct ObjectPointer
 {
     RefCountedObject* object;
 
-    ObjectPointer& NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* replacement);
+    ObjectPointer& NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* apObject);
 };
 
-ObjectPointer& ObjectPointer::NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* replacement)
+ObjectPointer& ObjectPointer::NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* apObject)
 {
     RefCountedObject* ptmp = object;
-    if (ptmp != replacement)
+    if (ptmp != apObject)
     {
-        if (replacement)
-            _InterlockedIncrement(&replacement->references);
-        object = replacement;
+        if (apObject)
+            _InterlockedIncrement(&apObject->references);
+        object = apObject;
         if (ptmp && !_InterlockedDecrement(&ptmp->references))
             ptmp->DeleteThis();
     }
@@ -4215,7 +4215,7 @@ struct Obj {
 };
 
 extern "C" void memset_2(void*, int, int);
-void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMagic(Obj* self, int a) { memset_2(self->m_arr, 0, a); }
+void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMagic(Obj* self, int auiSize) { memset_2(self->m_arr, 0, auiSize); }
 
 // @f4 0x141163470  game/ai/combat/CombatBlackboard.inl:706
 // Does nothing (an empty override or callback).

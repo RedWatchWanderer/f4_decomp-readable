@@ -546,11 +546,11 @@ struct nsMessageBoxMenu_MessageDataCompare_Item
 };
 
 // Reasoned: three-way comparison by order (0x60).
-int32_t nsMessageBoxMenu_MessageDataCompare(const nsMessageBoxMenu_MessageDataCompare_Item* a, const nsMessageBoxMenu_MessageDataCompare_Item* b)
+int32_t nsMessageBoxMenu_MessageDataCompare(const nsMessageBoxMenu_MessageDataCompare_Item* apMenu1, const nsMessageBoxMenu_MessageDataCompare_Item* apMenu2)
 {
-    if (a->order > b->order)
+    if (apMenu1->order > apMenu2->order)
         return 1;
-    return b->order > a->order ? -1 : 0;
+    return apMenu2->order > apMenu1->order ? -1 : 0;
 }
 
 // @f4 0x1412ae750  game/interface/menus/MessageBoxMenu.cpp:393
@@ -1304,11 +1304,11 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(
 }
 
 // @f4 0x1412af650  bscore/bstarrayalg.h:114
-int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, Interface* object)
+int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, Interface* apThing)
 {
-    if (object != NULL)
+    if (apThing != NULL)
     {
-        object->unknown000(1);
+        apThing->unknown000(1);
     }
     return 1;
 }

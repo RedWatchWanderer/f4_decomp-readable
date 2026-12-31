@@ -610,9 +610,9 @@ float BGSAudio_QPipboyRadioMinFrequency(); // minimum
 float BGSAudio_QPipboyRadioMaxFrequency(); // maximum
 
 // True when the value lies within [minimum, maximum].
-bool CanPipboyDetect(float value)
+bool CanPipboyDetect(float afFreq)
 {
-    return value >= BGSAudio_QPipboyRadioMinFrequency() && value <= BGSAudio_QPipboyRadioMaxFrequency();
+    return afFreq >= BGSAudio_QPipboyRadioMinFrequency() && afFreq <= BGSAudio_QPipboyRadioMaxFrequency();
 }
 
 // @f4 0x140cc5dd0  game/misc/RadioManager.cpp:755

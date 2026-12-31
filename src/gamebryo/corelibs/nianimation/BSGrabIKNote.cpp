@@ -61,12 +61,12 @@ void BSAnimNote_LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream); 
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSGrabIKNote) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
+void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& arStream)
 {
-    BSAnimNote_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->value18);
-    PairLoadBinary(stream, object->value1C);
-    PairLoadBinary(stream, object->value20);
+    BSAnimNote_LoadBinary(object, arStream);
+    PairLoadBinary(arStream, object->value18);
+    PairLoadBinary(arStream, object->value1C);
+    PairLoadBinary(arStream, object->value20);
 }
 
 // @f4 0x141c48480  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:101
@@ -514,10 +514,10 @@ void NiStreamLoadBinary(NiStream& stream, T& value)
 
 // Writes count values as raw bytes.  src: modding community (Buffout 4 PDB)
 template <>
-void NiBinaryStreamSave<BSGrabIKNote::GRABIK_STATE>(NiBinaryStream& stream, BSGrabIKNote::GRABIK_STATE* values, uint32_t count)
+void NiBinaryStreamSave<BSGrabIKNote::GRABIK_STATE>(NiBinaryStream& os, BSGrabIKNote::GRABIK_STATE* pValue, uint32_t uiNumEls)
 {
     uint32_t elementSize = sizeof(BSGrabIKNote::GRABIK_STATE);
-    stream.Write(values, count * elementSize);
+    os.Write(pValue, uiNumEls * elementSize);
 }
 }   // namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_STATE
 

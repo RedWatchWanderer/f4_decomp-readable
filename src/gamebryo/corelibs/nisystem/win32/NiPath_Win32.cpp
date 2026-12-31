@@ -27,9 +27,9 @@ bool IsRelativeFilePath(const char *pcPath) {
 extern "C" __declspec(dllimport) char* __cdecl _getcwd(char* buffer, int size);
 
 // src: CRT import (_getcwd); true when the working directory fits the buffer. Name unknown.
-bool NiPath_GetCurrentWorkingDirectory(char* buffer, int size)
+bool NiPath_GetCurrentWorkingDirectory(char* pcPath, int stDestSize)
 {
-    return _getcwd(buffer, size) != 0;
+    return _getcwd(pcPath, stDestSize) != 0;
 }
 
 // @f4 0x141b3e6a0  gamebryo/corelibs/nisystem/win32/NiPath_Win32.cpp:99

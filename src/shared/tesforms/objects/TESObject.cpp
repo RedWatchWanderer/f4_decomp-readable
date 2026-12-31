@@ -584,15 +584,15 @@ extern "C" size_t strlen(const char*);
 
 const char* TESObject_GetModelFileName(void*, void*);
 
-void TESObject::GetDirectionalMaterialFilename(TESObjectREFR* b, char* buf, bool flag)
+void TESObject::GetDirectionalMaterialFilename(TESObjectREFR* apRef, char* apDirMaterialFilename, bool abSinglePass)
 {
-    const char* pworldFilename = TESObject_GetModelFileName(this, b);
-    strcpy_s(buf, 0x104, "Data\\Meshes\\");
-    strcat_s(buf, 0x104, pworldFilename);
-    if (!flag)
-        strcpy_s(&buf[strlen(buf)], 0x104 - strlen(buf), ".Dm");
+    const char* pworldFilename = TESObject_GetModelFileName(this, apRef);
+    strcpy_s(apDirMaterialFilename, 0x104, "Data\\Meshes\\");
+    strcat_s(apDirMaterialFilename, 0x104, pworldFilename);
+    if (!abSinglePass)
+        strcpy_s(&apDirMaterialFilename[strlen(apDirMaterialFilename)], 0x104 - strlen(apDirMaterialFilename), ".Dm");
     else
-        strcpy_s(&buf[strlen(buf)], 0x104 - strlen(buf), ".Ds");
+        strcpy_s(&apDirMaterialFilename[strlen(apDirMaterialFilename)], 0x104 - strlen(apDirMaterialFilename), ".Ds");
 }
 
 

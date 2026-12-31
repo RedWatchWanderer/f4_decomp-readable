@@ -433,10 +433,10 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* target)
+int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* apAlias)
 {
-    if (target != NULL) {
-        target->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -454,10 +454,10 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl(Closable221* self)
+int BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl(Closable221* apAlias)
 {
-    if (self != NULL) {
-        self->close();
+    if (apAlias != NULL) {
+        apAlias->close();
     }
     return 1;
 }
@@ -1067,7 +1067,7 @@ struct Owner {
 };
 
 // Stores the incoming value into the object's field.
-void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool value) { p->value = value; }
+void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool abReady) { p->value = abReady; }
 
 // @f4 0x140306cc0  game/ai/PlayerCharacter.h:1315
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
