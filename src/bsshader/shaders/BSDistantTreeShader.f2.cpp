@@ -271,13 +271,13 @@ bool BSDistantTreeShader::SetupTechnique(unsigned int auiCurrentPass)
 
     NiDirectionalLight* pLight = BSShaderManager_St->pSun->pLight;
     float* pDiffuse = BSGraphics::PSConstant(ppertechniquePS, 1);
-    float* pdiffuseColor = BSGraphics::PSConstant(ppertechniquePS, 0);
+    float* pAmbient = BSGraphics::PSConstant(ppertechniquePS, 0);
     float* pdiffuseDir = BSGraphics::VSConstant(ppertechniqueVS, 0x15);
     if (pLight) {
         NiPoint3 kDir = pLight->kWorldDir;
         kDir.Unitize();
         { NiColor kD = pLight->kDiffuse; BSGraphics::Utility::CopyNiColorToFloat(pDiffuse, NiColor(kD.r, kD.g, kD.b)); }
-        { NiColor kA = pLight->kAmbient; BSGraphics::Utility::CopyNiColorAToFloat(pdiffuseColor, NiColorA(kA.r, kA.g, kA.b, 1.0f)); }
+        { NiColor kA = pLight->kAmbient; BSGraphics::Utility::CopyNiColorAToFloat(pAmbient, NiColorA(kA.r, kA.g, kA.b, 1.0f)); }
         BSGraphics::Utility::CopyNiColorAToFloat(pdiffuseDir, NiColorA(-kDir.x, -kDir.y, -kDir.z, 1.0f));
     }
 

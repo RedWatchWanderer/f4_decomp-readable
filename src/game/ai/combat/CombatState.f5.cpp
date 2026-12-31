@@ -216,10 +216,10 @@ void CombatState::UpdateThreatRatio()
         if (spattacker->avOwner.GetActorValue(*av.pAggression) != 3.0f)
         {
             CombatGroup* pGroup = pCombatController->GetCombatGroup();
-            float fmemberCombatStrength = pGroup->GetTargetStrength();
+            float fTargetStrength = pGroup->GetTargetStrength();
             float fGroupStrength = pGroup->GetGroupStrength();
-            if (fmemberCombatStrength >= 0.0f && fGroupStrength > 0.0f)
-                fThreatRatio = fmemberCombatStrength / fGroupStrength;
+            if (fTargetStrength >= 0.0f && fGroupStrength > 0.0f)
+                fThreatRatio = fTargetStrength / fGroupStrength;
         }
     }
 }

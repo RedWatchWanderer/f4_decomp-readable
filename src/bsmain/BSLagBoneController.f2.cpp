@@ -268,15 +268,15 @@ inline NiTransform NiTransform::operator*(const NiTransform& arxform) const
 // src: PC_PDB_2019 0x141cfed40
 void BSLagBoneController::Update(NiUpdateData& arUpdateData)
 {
-    float fdelta = m_fLastTime;
+    float fLastTime = m_fLastTime;
     float fTime = arUpdateData.fTime;
     m_fLastTime = fTime;
-    if (fdelta == -FLT_MAX)
+    if (fLastTime == -FLT_MAX)
     {
         SetTargetLocalData();
         return;
     }
-    float fDelta = fTime - fdelta;
+    float fDelta = fTime - fLastTime;
     if (fDelta > 0.0f)
     {
         NiAVObject* pTarget = m_pTarget;
