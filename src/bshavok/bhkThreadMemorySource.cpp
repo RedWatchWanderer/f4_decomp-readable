@@ -568,7 +568,7 @@ void bhkThreadMemorySource::GetHeapStats(HeapStats* apStats, bool abFullBlockInf
 	apStats->iHeapOverhead = 0xd8;
 	apStats->iFreeListOverhead = (unsigned __int64)(pBlockStart - pAllocBase);
 	apStats->iBlockOverhead = iTotalBlocks * 32;
-	HeapBlock* pcur = pFirstBlock;
+	HeapBlock* pBlock = pFirstBlock;
 	apStats->iMemFreeInBlocks = (unsigned __int64)pCommitEnd - ((long long)(iTotalBlocks - iTotalFreeBlocks) << 5) - iTotalAllocated - (unsigned __int64)pBlockStart;
 	apStats->iMemUsedInBlocks = ((long long)(iTotalBlocks - iTotalFreeBlocks) << 5) + iTotalAllocated;
 	apStats->iSmallestFreeBlock = 0xfffffff;
@@ -577,24 +577,24 @@ void bhkThreadMemorySource::GetHeapStats(HeapStats* apStats, bool abFullBlockInf
 	if (abFullBlockInfo) {
 		apStats->iMemFreeInBlocks = 0;
 		apStats->iMemUsedInBlocks = 0;
-		if (pcur) {
+		if (pBlock) {
 			do {
-				unsigned __int64 size = pcur->GetSize();
-				if (pcur->IsFree()) {
+				unsigned __int64 size = pBlock->GetSize();
+				if (pBlock->IsFree()) {
 					apStats->iMemFreeInBlocks += size + 32;
 					if (size < apStats->iSmallestFreeBlock)
 						apStats->iSmallestFreeBlock = size;
 					if (size > apStats->iLargestFreeBlock)
 						apStats->iLargestFreeBlock = size;
-					if (pcur->IsMega())
-						apStats->MemHeapCommitted -= (((unsigned int)size + 32 + (unsigned int)(size_t)pcur) & 0xfffc0000) - (((unsigned int)(size_t)pcur + 0x3ffff) & 0xfffc0000);
+					if (pBlock->IsMega())
+						apStats->MemHeapCommitted -= (((unsigned int)size + 32 + (unsigned int)(size_t)pBlock) & 0xfffc0000) - (((unsigned int)(size_t)pBlock + 0x3ffff) & 0xfffc0000);
 				} else {
 					apStats->iMemUsedInBlocks += size + 32;
 				}
-				if (pcur == pLastBlock)
+				if (pBlock == pLastBlock)
 					break;
-				pcur = pcur->GetNext();
-			} while (pcur);
+				pBlock = pBlock->GetNext();
+			} while (pBlock);
 		}
 		if (apStats->iNumFreeBlocks == 0)
 			apStats->iSmallestFreeBlock = 0;

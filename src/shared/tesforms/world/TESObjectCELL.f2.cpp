@@ -705,24 +705,24 @@ struct TESObjectCELL {
 bool TESObjectCELL::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& aStartPt, const NiPoint3& aEndPt)
 {
     int cellX;
-    int icelly;
+    int cellY;
     if (!(sCellFlags & 1) && pCellData) {
         cellX = pCellData->cellX;
-        icelly = pCellData->cellY;
+        cellY = pCellData->cellY;
     } else {
         cellX = 0;
-        icelly = 0;
+        cellY = 0;
     }
-    if (ToCellIndex(aStartPt.x) == cellX && ToCellIndex(aStartPt.y) == icelly) {
+    if (ToCellIndex(aStartPt.x) == cellX && ToCellIndex(aStartPt.y) == cellY) {
         return true;
     }
-    if (ToCellIndex(aEndPt.x) == cellX && ToCellIndex(aEndPt.y) == icelly) {
+    if (ToCellIndex(aEndPt.x) == cellX && ToCellIndex(aEndPt.y) == cellY) {
         return true;
     }
     NiPoint3 intersectpt;
     tagRECT cellrect;
     cellrect.left = cellX << 12;
-    cellrect.bottom = icelly << 12;
+    cellrect.bottom = cellY << 12;
     cellrect.right = cellrect.left + 0x1000;
     cellrect.top = cellrect.bottom + 0x1000;
     if (!TES_LineVsRect(cellrect, aStartPt, aEndPt, intersectpt)) {

@@ -3477,14 +3477,14 @@ TESModel* GetModelForBoundObject(TESBoundObject* apBoundObject, TESObjectREFR* a
                 TESBipedModelForm* pbipedModel = dynamic_cast<TESBipedModelForm*>(apBoundObject);
                 if (pbipedModel)
                 {
-                    SEX esex = SEX_MALE;
+                    SEX sex = SEX_MALE;
                     if (apQueuedForRef)
                     {
                         TESForm* powner = apQueuedForRef->GetOwner();
                         if (powner && powner->formType == 0x2d)
-                            esex = ((TESNPC*)powner)->GetSex();
+                            sex = ((TESNPC*)powner)->GetSex();
                     }
-                    pmodel = pbipedModel->GetWorldTESModel(esex);
+                    pmodel = pbipedModel->GetWorldTESModel(sex);
                 }
             }
         }

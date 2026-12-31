@@ -163,7 +163,7 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
     apStats->iHeapStructSize = sizeof(*this);
     apStats->iFreeListBytes = sizeof(SmallFreeListsA) + sizeof(LargeFreeTreeA);
     apStats->iBlockTableBytes = iNumBlocks * static_cast<int>(sizeof(HeapBlock));
-    HeapBlock* pcur = pBlockHead;
+    HeapBlock* block = pBlockHead;
     apStats->iFreeSize = static_cast<int>(iMemAllocated - iBlockMemAllocated);
     apStats->iUsedSize = static_cast<int>(iBlockMemAllocated);
     apStats->iMinFreeBlock = 0xfffffff;
@@ -171,18 +171,18 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
     if (abFullBlockInfo) {
         apStats->iFreeSize = 0;
         apStats->iUsedSize = 0;
-        while (pcur) {
-            if (pcur->IsFree()) {
-                size_t isize = pcur->GetSize();
+        while (block) {
+            if (block->IsFree()) {
+                size_t isize = block->GetSize();
                 apStats->iFreeSize += static_cast<int>(isize + sizeof(HeapBlock));
                 if (isize < apStats->iMinFreeBlock)
                     apStats->iMinFreeBlock = static_cast<int>(isize);
                 if (isize > apStats->iMaxFreeBlock)
                     apStats->iMaxFreeBlock = static_cast<int>(isize);
             } else {
-                apStats->iUsedSize += static_cast<int>(pcur->GetSize() + sizeof(HeapBlock));
+                apStats->iUsedSize += static_cast<int>(block->GetSize() + sizeof(HeapBlock));
             }
-            pcur = pcur == pBlockTail ? 0 : pcur->GetNext();
+            block = block == pBlockTail ? 0 : block->GetNext();
         }
         if (!apStats->iNumFreeBlocks)
             apStats->iMinFreeBlock = 0;

@@ -932,9 +932,9 @@ void AnimEventRegistrationPrinter::operator()(BSFixedString& arMessage) const
 {
     char buffer[1024];
     pRegistration->pObject->CastToString(buffer, 1024, false);
-    TESForm* psource = TESForm::GetFormByNumericID(pRegistration->uiFormID);
+    TESForm* pForm = TESForm::GetFormByNumericID(pRegistration->uiFormID);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> message;
-    const char* pobjName = psource ? psource->GetFormEditorID() : "<null form>";
+    const char* pobjName = pForm ? pForm->GetFormEditorID() : "<null form>";
     const char* pEventName = pRegistration->strEventName.QString();
     message.SPrintF(str_s_s_is_registered_for_animation_event_s, pPrefix, buffer, pEventName,
                     pobjName, pRegistration->uiFormID);

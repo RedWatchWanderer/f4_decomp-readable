@@ -2846,8 +2846,8 @@ public:
 
 void MagicCaster::PrepareSound(MagicSystem::SoundID aeID, MagicItem* apSpell)
 {
-	MagicItem* pspell = apSpell ? apSpell : pCurrentSpell;
-	EffectSetting* pavEffect = pspell ? pspell->GetAVEffect() : NULL;
+	MagicItem* pSpell = apSpell ? apSpell : pCurrentSpell;
+	EffectSetting* pavEffect = pSpell ? pSpell->GetAVEffect() : NULL;
 	BGSSoundDescriptorForm* pSound = pavEffect ? pavEffect->GetSound(aeID) : NULL;
 
 	BSSoundHandle& handle = hSounds[aeID];

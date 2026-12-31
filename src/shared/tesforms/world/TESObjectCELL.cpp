@@ -7428,7 +7428,7 @@ void* TESObjectCELL::GetImageSpaceLUTData(ImageSpaceLUTData* apInteriorOut)
     void* result;
     void* value4;
     void* result2;
-    void* pimagespace;
+    void* result3;
     void* result4;
     if ((m40 & 1) == 0 || (m41 & 1) != 0)
     {
@@ -7442,8 +7442,8 @@ void* TESObjectCELL::GetImageSpaceLUTData(ImageSpaceLUTData* apInteriorOut)
     if (result == 0)
     {
         result2 = TESForm_GetFormByNumericID(0x167);
-        pimagespace = RTDynamicCast(result2, 0, TESForm_RTTI_Type_Descriptor, TESImageSpace_RTTI_Type_Descriptor, 0);
-        value4 = pimagespace;
+        result3 = RTDynamicCast(result2, 0, TESForm_RTTI_Type_Descriptor, TESImageSpace_RTTI_Type_Descriptor, 0);
+        value4 = result3;
     }
     result4 = TESImageSpace_GetImageSpaceLUTData(value4, apInteriorOut);
     return apInteriorOut;
@@ -7512,20 +7512,20 @@ struct TESObjectCELL {
 
 extern "C" void* TESObjectCELL_GetWaterType(const TESObjectCELL* self)
 {
-    void* pretwater = ExtraDataList_GetWaterType(self->spExtraList);
-    if (pretwater == nullptr) {
+    void* result = ExtraDataList_GetWaterType(self->spExtraList);
+    if (result == nullptr) {
         if ((self->flags40 & 1) == 0) {
             void* pworld = self->pWorldSpace;
             if (pworld != nullptr) {
-                pretwater = TESWorldSpace_GetWaterType(pworld);
-                if (pretwater != nullptr) {
-                    return pretwater;
+                result = TESWorldSpace_GetWaterType(pworld);
+                if (result != nullptr) {
+                    return result;
                 }
             }
         }
-        pretwater = pDefaultWater;
+        result = pDefaultWater;
     }
-    return pretwater;
+    return result;
 }
 }   // namespace ns_TESObjectCELL_GetWaterType
 
@@ -13922,21 +13922,21 @@ extern uint64_t appTimer_uiLastTime;
 // Walks up through active nodes to the first one that stops being active, then counts one activity off its owner.
 void TESObjectCELL::TESObjectCELL_DecQueuedDistantRefCount(TESObjectCELL* apRef) throw()
 {
-    TESObjectCELL* pcell = this;
-    while (pcell->pLoadedData) {
-        if (pcell->IsActive()) {
-            TESObjectCELL* parent = (pcell->detached & 1) ? 0 : pcell->pWorldSpace;
-            pcell = TESWorldSpace_GetCellFromWorldCoord(parent, &apRef->pLoadedData);
-            if (!pcell || pcell->cCellState != 8) {
+    TESObjectCELL* node = this;
+    while (node->pLoadedData) {
+        if (node->IsActive()) {
+            TESObjectCELL* parent = (node->detached & 1) ? 0 : node->pWorldSpace;
+            node = TESWorldSpace_GetCellFromWorldCoord(parent, &apRef->pLoadedData);
+            if (!node || node->cCellState != 8) {
                 return;
             }
         } else {
-            _InterlockedDecrement(&pcell->pLoadedData->iQueuedDistantRefCount);
-            if (pcell->pLoadedData->iQueuedDistantRefCount < 0) {
-                pcell->pLoadedData->iQueuedDistantRefCount = 0;
+            _InterlockedDecrement(&node->pLoadedData->iQueuedDistantRefCount);
+            if (node->pLoadedData->iQueuedDistantRefCount < 0) {
+                node->pLoadedData->iQueuedDistantRefCount = 0;
             }
-            if (pcell->pLoadedData->iQueuedDistantRefCount == 0) {
-                pcell->pLoadedData->uiVisibleDistantFadeInTime = static_cast<uint32_t>(real_447a0000 * BSFadeNode_fFadeInTime) + appTimer_uiLastTime;
+            if (node->pLoadedData->iQueuedDistantRefCount == 0) {
+                node->pLoadedData->uiVisibleDistantFadeInTime = static_cast<uint32_t>(real_447a0000 * BSFadeNode_fFadeInTime) + appTimer_uiLastTime;
             }
             return;
         }

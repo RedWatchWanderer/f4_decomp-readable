@@ -12250,17 +12250,17 @@ bool AIProcess_SetupSpecialIdle(IdleManager* manager, Actor* actor, uint32_t typ
 bool Script_PlayIdleFunction(void* apParameters, void* apCompiledParams, Actor* target, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
                    void* auiOffset)
 {
-    Actor* pactor = nullptr;
+    Actor* actor = nullptr;
     if (target && target->formType == 0x41)
-        pactor = target;
+        actor = target;
     void* pOptRef = nullptr;
-    if (pactor && pactor->idleManager) {
+    if (actor && actor->idleManager) {
         char pidleFormName[0x200];
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, pidleFormName, &pOptRef)) {
             TESIdleForm* pidle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByEditorID_char(pidleFormName));
             if (pidle) {
-                IdleManager* manager = pactor->idleManager;
-                return AIProcess_SetupSpecialIdle(manager, pactor, DO_ACTION_IDLE, pidle, true, pOptRef);
+                IdleManager* manager = actor->idleManager;
+                return AIProcess_SetupSpecialIdle(manager, actor, DO_ACTION_IDLE, pidle, true, pOptRef);
             }
         }
     }

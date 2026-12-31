@@ -657,16 +657,16 @@ void Actor_SetAlpha(Actor* self, float afNewAlpha) {
     AIProcess_SetMaxAlpha(self->pCurrentProcess, afNewAlpha);
 
     if (self == TESObjectREFR_pPlayerRefr) {
-        Float118* pav = self->vtable->slot458(self, false);
-        if (pav)
-            pav->value = afNewAlpha;
-        pav = self->vtable->slot458(self, true);
-        if (pav)
-            pav->value = afNewAlpha;
+        Float118* result = self->vtable->slot458(self, false);
+        if (result)
+            result->value = afNewAlpha;
+        result = self->vtable->slot458(self, true);
+        if (result)
+            result->value = afNewAlpha;
     } else {
-        Float118* pav = self->vtable->slot460(self);
-        if (pav)
-            pav->value = afNewAlpha;
+        Float118* result = self->vtable->slot460(self);
+        if (result)
+            result->value = afNewAlpha;
     }
 }
 }   // namespace ns_Actor_SetAlpha
@@ -946,14 +946,14 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
             }
             else
                 a = one;
-            float feffectResistance = one;
+            float b = one;
             const ActorValueInfo* av2 = apEffect->pEffectSetting->GetResistanceVariable();
             if (av2)
             {
                 float cur = ((const ActorValueOwner*)(this - 0xb8))->GetValue(av2);
-                feffectResistance = CombatFormulas::CalcResistedPercentage(*av2, apEffect->GetMagnitude(), cur);
+                b = CombatFormulas::CalcResistedPercentage(*av2, apEffect->GetMagnitude(), cur);
             }
-            return feffectResistance * a;
+            return b * a;
         }
     }
     return real_3f800000;

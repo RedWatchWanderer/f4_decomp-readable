@@ -596,14 +596,14 @@ bool LOSDetectionEventData::Process(void* arPerformedLOSCheck, BSScript::IObject
 {
     TESForm* viewerForm = aHandlePolicy->GetObjectForHandle(0x40, viewerHandle);
     TESForm* target = aHandlePolicy->GetObjectForHandle(0x40, targetHandle);
-    Actor* pactorViewer = 0;
+    Actor* viewer = 0;
     if (viewerForm && viewerForm->formType == 0x41)
-        pactorViewer = (Actor*)viewerForm;
+        viewer = (Actor*)viewerForm;
     bool retVal = false;
-    if (pactorViewer && target) {
-        bool hasLos = GameScript_DetectionLOSToTarget(pactorViewer, target, arPerformedLOSCheck);
+    if (viewer && target) {
+        bool hasLos = GameScript_DetectionLOSToTarget(viewer, target, arPerformedLOSCheck);
         if ((hasLos && losType == 0) || (!hasLos && losType == 1)) {
-            aSendEventFunctor(key, hasLos, pactorViewer, target);
+            aSendEventFunctor(key, hasLos, viewer, target);
             retVal = true;
         }
     }

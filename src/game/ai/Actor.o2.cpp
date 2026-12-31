@@ -12312,12 +12312,12 @@ extern "C" void Actor_ClearTweenerData(Actor* self)
     }
     VTable* vt = *reinterpret_cast<VTable**>(obj);
     typedef void* (*GetFunc)(void*, void*);
-    void* psetTweener = reinterpret_cast<GetFunc>(vt->unk18)(obj, &IMovementSetTweener_TypeString);
-    if (psetTweener == nullptr) {
+    void* result = reinterpret_cast<GetFunc>(vt->unk18)(obj, &IMovementSetTweener_TypeString);
+    if (result == nullptr) {
         return;
     }
-    VTable* rvt = *reinterpret_cast<VTable**>(psetTweener);
-    reinterpret_cast<void (*)(void*)>(rvt->unk10)(psetTweener);
+    VTable* rvt = *reinterpret_cast<VTable**>(result);
+    reinterpret_cast<void (*)(void*)>(rvt->unk10)(result);
 }
 }   // namespace ns_Actor_ClearTweenerData
 
@@ -12821,14 +12821,14 @@ private:
 // src: PC_PDB_2019 0x140db9840
 void Actor::ResetHavokPhysics()
 {
-    bhkCharacterController* pcon = GetCurrentCharController();
+    bhkCharacterController* controller = GetCurrentCharController();
     float fpitch = 0.0f;
     float froll = 0.0f;
     float ffallStartHeight = 0.0f;
-    if (pcon) {
-        ffallStartHeight = pcon->fFallStartHeight;
-        fpitch = pcon->fPitchAngle;
-        froll = pcon->fRollAngle;
+    if (controller) {
+        ffallStartHeight = controller->fFallStartHeight;
+        fpitch = controller->fPitchAngle;
+        froll = controller->fRollAngle;
     }
 
     GetVTable().detachHavok(this, 0);
@@ -12838,11 +12838,11 @@ void Actor::ResetHavokPhysics()
     if (havokInitialized)
         spExtraList->RestoreSavedHavokData(this);
 
-    pcon = GetCurrentCharController();
-    if (pcon) {
-        pcon->fFallStartHeight = ffallStartHeight;
-        pcon->fPitchAngle = fpitch;
-        pcon->fRollAngle = froll;
+    controller = GetCurrentCharController();
+    if (controller) {
+        controller->fFallStartHeight = ffallStartHeight;
+        controller->fPitchAngle = fpitch;
+        controller->fRollAngle = froll;
     }
 }
 }   // namespace ns_Actor_ResetHavokPhysics
@@ -18822,15 +18822,15 @@ public:
 bool Actor::IsNPC()
 {
     const AIProcess* process = FieldAt<AIProcess*>(this, 0x300);
-    const CachedValues* pcachedValues = process ? process->Cache() : 0;
+    const CachedValues* cache = process ? process->Cache() : 0;
     bool result = false;
-    if (!pcachedValues || pcachedValues->IsDirty(25)) {
+    if (!cache || cache->IsDirty(25)) {
         typedef bool (*ConditionQuery)(const Actor*);
         const ConditionQuery* vtable = FieldAt<const ConditionQuery*>(this, 0);
         const unsigned calculateOwnerIsNPC = 0x8f8 / sizeof(ConditionQuery);
         result = vtable[calculateOwnerIsNPC](this);
     } else {
-        result = pcachedValues->Value(1);
+        result = cache->Value(1);
     }
     return result;
 }
@@ -18869,15 +18869,15 @@ public:
 bool Actor::IsUndead()
 {
     const AIProcess* process = FieldAt<AIProcess*>(this, 0x300);
-    const CachedValues* pcachedValues = process ? process->Cache() : 0;
+    const CachedValues* cache = process ? process->Cache() : 0;
     bool result = false;
-    if (!pcachedValues || pcachedValues->IsDirty(26)) {
+    if (!cache || cache->IsDirty(26)) {
         typedef bool (*ConditionQuery)(const Actor*);
         const ConditionQuery* vtable = FieldAt<const ConditionQuery*>(this, 0);
         const unsigned calculateCachedOwnerIsUndead = 0x8f0 / sizeof(ConditionQuery);
         result = vtable[calculateCachedOwnerIsUndead](this);
     } else {
-        result = pcachedValues->Value(2);
+        result = cache->Value(2);
     }
     return result;
 }
@@ -18912,11 +18912,11 @@ struct Type2_58
 void CachedUtils_SetCachedRadius(const Actor& arOwner, float afRadius)
 {
 	AIProcess* p3002 = arOwner.pCurrentProcess;
-	Type2_58* pcachedValues = p3002 ? (Type2_58*)p3002->p58 : 0;
-	if (pcachedValues)
+	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	if (v1)
 	{
-	pcachedValues->u2c = pcachedValues->u2c | 1;
-	pcachedValues->f0 = afRadius;
+	v1->u2c = v1->u2c | 1;
+	v1->f0 = afRadius;
 	}
 }
 }   // namespace ns_CachedUtils_SetCachedRadius
@@ -18951,11 +18951,11 @@ struct Type2_58
 void CachedUtils_SetCachedWidth(const Actor& arOwner, float afWidth)
 {
 	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* pcachedValues = p3002 ? (Type2_58*)p3002->p58 : 0;
-	if (pcachedValues)
+	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	if (v1)
 	{
-	pcachedValues->u2c = pcachedValues->u2c | 2;
-	pcachedValues->f4 = afWidth;
+	v1->u2c = v1->u2c | 2;
+	v1->f4 = afWidth;
 	}
 }
 }   // namespace ns_CachedUtils_SetCachedWidth
@@ -18990,11 +18990,11 @@ struct Type2_58
 void CachedUtils_SetCachedLength(const Actor& arOwner, float afLength)
 {
 	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* pcachedValues = p3002 ? (Type2_58*)p3002->p58 : 0;
-	if (pcachedValues)
+	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	if (v1)
 	{
-	pcachedValues->u2c = pcachedValues->u2c | 4;
-	pcachedValues->f8 = afLength;
+	v1->u2c = v1->u2c | 4;
+	v1->f8 = afLength;
 	}
 }
 }   // namespace ns_CachedUtils_SetCachedLength
@@ -19029,11 +19029,11 @@ struct Type2_58
 void CachedUtils_SetCachedForwardLength(const Actor& arOwner, float afLength)
 {
 	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* pcachedValues = p3002 ? (Type2_58*)p3002->p58 : 0;
-	if (pcachedValues)
+	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	if (v1)
 	{
-	pcachedValues->u2c = pcachedValues->u2c | 0x8000;
-	pcachedValues->fc = afLength;
+	v1->u2c = v1->u2c | 0x8000;
+	v1->fc = afLength;
 	}
 }
 }   // namespace ns_CachedUtils_SetCachedForwardLength
@@ -19068,11 +19068,11 @@ struct Type2_58
 void CachedUtils_SetCachedEyeLevel(const Actor& arOwner, float afEyeLevel)
 {
 	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* pcachedValues = p3002 ? (Type2_58*)p3002->p58 : 0;
-	if (pcachedValues)
+	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	if (v1)
 	{
-	pcachedValues->u2c = pcachedValues->u2c | 0x200;
-	pcachedValues->f14 = afEyeLevel;
+	v1->u2c = v1->u2c | 0x200;
+	v1->f14 = afEyeLevel;
 	}
 }
 }   // namespace ns_CachedUtils_SetCachedEyeLevel
@@ -19094,18 +19094,18 @@ inline CachedValues* AIProcess::QCachedValues() const
 
 void CachedUtils_SetCachedOwnerIsNPC(const Actor* apThis, bool abVal)
 {
-    CachedValues* pcachedValues = apThis->pCurrentProcess ? apThis->pCurrentProcess->QCachedValues() : NULL;
-    if (pcachedValues != 0)
+    CachedValues* values = apThis->pCurrentProcess ? apThis->pCurrentProcess->QCachedValues() : NULL;
+    if (values != 0)
     {
         if (abVal)
         {
-            pcachedValues->flags1 |= 2;
-            pcachedValues->flags2 |= 0x2000000;
+            values->flags1 |= 2;
+            values->flags2 |= 0x2000000;
         }
         else
         {
-            pcachedValues->flags1 &= 0xfffffffd;
-            pcachedValues->flags2 |= 0x2000000;
+            values->flags1 &= 0xfffffffd;
+            values->flags2 |= 0x2000000;
         }
     }
 }

@@ -472,9 +472,9 @@ private:
 // src: PC_PDB_2019 0x141afbb60
 bool BSXAudio2GameSound::Update()
 {
-    const uint64_t uicurrentTime = GetTickCount64();
-    if (uicurrentTime - lastVoiceUpdate >= 66) {
-        lastVoiceUpdate = uicurrentTime;
+    const uint64_t now = GetTickCount64();
+    if (now - lastVoiceUpdate >= 66) {
+        lastVoiceUpdate = now;
         UpdateEmitterPosition();
         XAUDIO2_VOICE_STATE state;
         voice->GetState(&state);

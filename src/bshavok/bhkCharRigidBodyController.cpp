@@ -328,11 +328,11 @@ void bhkCharRigidBodyController::OnContactImpulseEvent(const hknpEventHandlerInp
             const __m128 sum = _mm_add_ps(
                 _mm_add_ps(_mm_shuffle_ps(product, product, 0x55), _mm_shuffle_ps(product, product, 0)),
                 _mm_shuffle_ps(product, product, 0xaa));
-            float fVerticalComponent = _mm_cvtss_f32(sum);
+            float dot = _mm_cvtss_f32(sum);
             if (arInput.m_bodiesAreReversed) {
-                fVerticalComponent *= -1.0f;
+                dot *= -1.0f;
             }
-            if (!(fVerticalComponent > pData->maxDot)) {
+            if (!(dot > pData->maxDot)) {
                 bhkNonSupportContactEvent event;
                 event.m_obstacleId = otherId;
                 event.m_contactPoint = manifold.m_positions[0];

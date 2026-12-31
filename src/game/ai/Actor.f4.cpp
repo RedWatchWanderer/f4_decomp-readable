@@ -3768,8 +3768,8 @@ bool Actor::DetachHavok(NiAVObject* ap3d)
         WorldMark mark;
         ReleaseCollisionFunctor kRelease = { &mark };
         BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d(pdetach3d, kRelease);
-        if (NiAVObject* pseveredLimbsObject = BSUtilities::GetObjectByName(pdetach3d, FixedStrings_strLimbNodeName, true, true))
-            BSVisit_TraverseScenegraphAVObjects_lambda_7144bcd0(pseveredLimbsObject, ResetCollisionFunctor());
+        if (NiAVObject* pNode = BSUtilities::GetObjectByName(pdetach3d, FixedStrings_strLimbNodeName, true, true))
+            BSVisit_TraverseScenegraphAVObjects_lambda_7144bcd0(pNode, ResetCollisionFunctor());
         bResult = true;
     }
     return bResult;
@@ -32879,9 +32879,9 @@ void Actor::RemoveTorch(BGSEquipIndex aEquipIndex)
     if (pprocess) {
         pprocess->StopSoundHandle(TorchLoop);
         InitLightingPropertyPtr(Get3D());
-        TESObjectLIGH* ptorch = GetCurrentTorch(aEquipIndex);
-        if (ptorch)
-            pprocess->PlayTorchUnequip(*this, ptorch);
+        TESObjectLIGH* torch = GetCurrentTorch(aEquipIndex);
+        if (torch)
+            pprocess->PlayTorchUnequip(*this, torch);
     }
 }
 }   // namespace ns_Actor_RemoveTorch

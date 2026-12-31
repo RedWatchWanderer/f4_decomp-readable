@@ -1138,9 +1138,9 @@ float GetReferencedFormFloat(TESFormRef* ref)
 {
     uint8_t typeCode = ref->typeCode;
     if (typeCode == 0xf || typeCode == 0x1c) {
-        void* pdata = ref->form;
-        if (pdata) {
-            return *(float*)((char*)pdata + 0x24);
+        void* form = ref->form;
+        if (form) {
+            return *(float*)((char*)form + 0x24);
         }
     }
     return 0.0f;

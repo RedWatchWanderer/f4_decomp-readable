@@ -869,9 +869,9 @@ void TESTopicInfo::InitItemImpl() {
     if (pDataInfo) {
         uint32_t dataInfoID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pDataInfo));
         AddCompileIndex(dataInfoID, file);
-        TESForm* pform = GetFormByNumericID(dataInfoID);
-        if (pform && pform->formType == 0x4f) {
-            pDataInfo = static_cast<TESTopicInfo*>(pform);
+        TESForm* dataInfo = GetFormByNumericID(dataInfoID);
+        if (dataInfo && dataInfo->formType == 0x4f) {
+            pDataInfo = static_cast<TESTopicInfo*>(dataInfo);
         } else {
             pDataInfo = nullptr;
             char pinfotext[260];

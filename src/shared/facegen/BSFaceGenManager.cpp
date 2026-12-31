@@ -762,10 +762,10 @@ bool BSFaceGenManager::CheckNPCUsesPreCalcFace(TESNPC* apNPC)
         apNPC != PlayerSpouseMale_pForm && !apNPC->HasKeyword(PlayerChildKeyword_pForm, 0) &&
         !pSaveLoadGame->GetChange(apNPC, appearanceChange);
 
-    TESFile* pfile = apNPC ? apNPC->GetFile(-1) : 0;
-    if (usesPrecalc && pfile)
-        usesPrecalc = pfile->GetMaster() && (!pfile->GetCompileIndex() ||
-            BSGameDataSystemUtility::IsDLCMasterOrCCFile(pfile->cFilename));
+    TESFile* file = apNPC ? apNPC->GetFile(-1) : 0;
+    if (usesPrecalc && file)
+        usesPrecalc = file->GetMaster() && (!file->GetCompileIndex() ||
+            BSGameDataSystemUtility::IsDLCMasterOrCCFile(file->cFilename));
     return usesPrecalc;
 }
 }   // namespace ns_BSFaceGenManager_CheckNPCUsesPreCalcFace

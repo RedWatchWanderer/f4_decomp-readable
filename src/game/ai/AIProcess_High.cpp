@@ -15025,22 +15025,22 @@ void AIProcess::UpdateDetection(Actor* apOwner, Actor* apTarget)
 {
     if (pHigh && apTarget->pCurrentProcess && apTarget->pCurrentProcess->pHigh && BSTSingletonSDMBase_pinstanceS_ProcessLists->bDetectionEnabled)
     {
-        ActorKnowledge* pknowledge = GetActorKnowledge_Util(pHigh, apTarget);
+        ActorKnowledge* pKnowledge = GetActorKnowledge_Util(pHigh, apTarget);
         if (CheckShouldListen(apOwner, apTarget))
         {
-            if (!pknowledge)
+            if (!pKnowledge)
             {
-                pknowledge = CreateActorKnowledge(apOwner, apTarget);
-                pknowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
+                pKnowledge = CreateActorKnowledge(apOwner, apTarget);
+                pKnowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
             }
-            else if (!pknowledge->IsListening())
+            else if (!pKnowledge->IsListening())
             {
-                pknowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
+                pKnowledge->AddDetectionListener(pHigh->pDetectionListener, DETECTION_PRIORITY_3);
             }
         }
-        else if (pknowledge)
+        else if (pKnowledge)
         {
-            pknowledge->RemoveDetectionListener(pHigh->pDetectionListener);
+            pKnowledge->RemoveDetectionListener(pHigh->pDetectionListener);
         }
         BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogUpdateDetection();
     }
@@ -18689,20 +18689,20 @@ public:
 void AIProcess::SetDesiredPathingDataFromMovementController(const Actor& arActor)
 {
     if (pHigh && arActor.QMovementControllerNPC()) {
-        IMovementQueryDesiredDeltas* pqueryDeltas = static_cast<IMovementQueryDesiredDeltas*>(
+        IMovementQueryDesiredDeltas* pPathing = static_cast<IMovementQueryDesiredDeltas*>(
             arActor.QMovementControllerNPC()->QueryInterface(&IMovementQueryDesiredDeltas_TypeString));
-        if (pqueryDeltas) {
+        if (pPathing) {
             NiPoint3 movementEuler;
             arActor.GetEulerAngles(movementEuler);
             MovementUtils::ComputeDirectionFromEulerAngles(movementEuler, pHigh->DesiredMovementDirection);
             pHigh->DesiredMovementDirection *= arActor.GetMovementSpeed();
             arActor.GetDesiredLocation(pHigh->DesiredLocation);
             pHigh->PathingVelocity = NiPoint3_ZERO;
-            pqueryDeltas->GetLocation(pHigh->PathingLocation);
+            pPathing->GetLocation(pHigh->PathingLocation);
             NiPoint3 desiredMovementAngle;
-            pqueryDeltas->GetDesiredAngles(desiredMovementAngle);
+            pPathing->GetDesiredAngles(desiredMovementAngle);
             MovementUtils::ComputeDirectionFromEulerAngles(desiredMovementAngle - pHigh->PathingLocation, pHigh->PathingDirection);
-            pHigh->PathingDirection *= pqueryDeltas->GetSpeed();
+            pHigh->PathingDirection *= pPathing->GetSpeed();
             arActor.GetDesiredLocation(pHigh->PathingDesiredLocation);
             pHigh->bPathingDataDirty = false;
         }

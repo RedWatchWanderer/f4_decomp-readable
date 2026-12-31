@@ -275,9 +275,9 @@ void PassengerInteraction::InitHavok()
             if (uiGroup)
                 TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, COL_LAYER_PASSENGER, uiGroup);
         }
-        bhkCharacterController* pcon = spactor->GetCharController();
-        if (pcon)
-            pcon->SetNoSim(true);
+        bhkCharacterController* pController = spactor->GetCharController();
+        if (pController)
+            pController->SetNoSim(true);
     }
 }
 }   // namespace ns_PassengerInteraction_InitHavok

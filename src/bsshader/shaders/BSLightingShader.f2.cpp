@@ -799,11 +799,11 @@ void BSLightingShader::GeometrySetupConstantTreeParams(BSGraphics::ConstantGroup
     float ftreedist = pleafanimnode ? FastInvSqrt(pleafanimnode->fDistanceSquared) * pleafanimnode->fDistanceSquared : 0.0f;
     float fstart = BSShaderManager_St_fLeafAnimDampenDistStartSPU;
     float fend = BSShaderManager_St_fLeafAnimDampenDistEndSPU;
-    float fcurrAmplitude = pleafanimnode ? pleafanimnode->GetAdjustedAmplitude() : 1.0f;
-    float fScaled = (0.0f - fcurrAmplitude) * ((ftreedist - fstart) / (fend - fstart)) + fcurrAmplitude;
+    float fAmplitude = pleafanimnode ? pleafanimnode->GetAdjustedAmplitude() : 1.0f;
+    float fScaled = (0.0f - fAmplitude) * ((ftreedist - fstart) / (fend - fstart)) + fAmplitude;
     float fClamped = 0.0f;
     if (fScaled >= fClamped) fClamped = fScaled;
-    if (fcurrAmplitude >= fClamped) fcurrAmplitude = fClamped;
-    pParams[2] = fcurrAmplitude;
+    if (fAmplitude >= fClamped) fAmplitude = fClamped;
+    pParams[2] = fAmplitude;
     pParams[3] = pleafanimnode ? pleafanimnode->fFrequency : 1.0f;
 }

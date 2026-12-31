@@ -4289,8 +4289,8 @@ bool TESObjectREFR::HasLocationRefType(BGSLocationRefType* apType) const
 {
     TESBoundObject* object = BaseObject();
     if (object) {
-        BGSForcedLocRefType* pforce = static_cast<BGSForcedLocRefType*>(TESForm_GetFormComponent_2(object, 'RLFC'));
-        if (pforce && ((!apType && pforce->forcedType) || (apType && apType == pforce->forcedType)))
+        BGSForcedLocRefType* forced = static_cast<BGSForcedLocRefType*>(TESForm_GetFormComponent_2(object, 'RLFC'));
+        if (forced && ((!apType && forced->forcedType) || (apType && apType == forced->forcedType)))
             return true;
     }
     return ExtraData()->HasLocationRefType(apType);

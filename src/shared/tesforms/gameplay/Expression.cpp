@@ -364,10 +364,10 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
         {
             bool bPartial = false;
             bool bMatch = true;
-            unsigned int n = 0;
-            for (; n < EO_COUNT; ++n)
+            unsigned int uiOperator = 0;
+            for (; uiOperator < EO_COUNT; ++uiOperator)
             {
-                const char* pSpelling = scriptOperators[n].pSpelling;
+                const char* pSpelling = scriptOperators[uiOperator].pSpelling;
                 bMatch = true;
                 for (unsigned int j = 0; *pSpelling; ++j)
                 {
@@ -382,7 +382,7 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
                 if (bMatch)
                     break;
             }
-            aeOperator = (EXPRESSION_OPERATORS)n;
+            aeOperator = (EXPRESSION_OPERATORS)uiOperator;
             if (bMatch)
             {
                 if (bOperatorAllowed)

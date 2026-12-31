@@ -340,15 +340,15 @@ void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
   BSSafeSleep sleeper;
   while (Ctrl.compareExchange(0, 0x80000000u) != 0)
     sleeper.wait();
-  unsigned count = TableSize;
-  unsigned mask = count - 1;
-  unsigned index = apMaterial->uiHashKey & mask;
+  unsigned remaining = TableSize;
+  unsigned mask = remaining - 1;
+  unsigned i = apMaterial->uiHashKey & mask;
   unsigned entryIndex = ~0u;
-  while (count && entryIndex == ~0u) {
-    if (ppTable[index] == apMaterial)
-      entryIndex = index;
-    index = (5 * index + 1) & mask;
-    --count;
+  while (remaining && entryIndex == ~0u) {
+    if (ppTable[i] == apMaterial)
+      entryIndex = i;
+    i = (5 * i + 1) & mask;
+    --remaining;
   }
   if (apMaterial->refs == 0) {
     if (entryIndex != ~0u) {

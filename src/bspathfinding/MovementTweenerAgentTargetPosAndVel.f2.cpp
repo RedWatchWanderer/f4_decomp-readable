@@ -206,9 +206,9 @@ void MovementTweenerAgentTargetPosAndVel::Update(
     State.Location = currentLocation;
     State.EulerAngles = currentEuler;
 
-    float foutVelMag = worldOutVel.UnitizeGetLength();
-    foutVelMag = Clamp(foutVelMag, 0.0f, real_43fa0000);
-    worldOutVel *= foutVelMag;
+    float speed = worldOutVel.UnitizeGetLength();
+    speed = Clamp(speed, 0.0f, real_43fa0000);
+    worldOutVel *= speed;
     worldOutRotVel.x = Clamp(worldOutRotVel.x, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.y = Clamp(worldOutRotVel.y, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);
     worldOutRotVel.z = Clamp(worldOutRotVel.z, -fMaxTweeningRotSpeedSC, fMaxTweeningRotSpeedSC);

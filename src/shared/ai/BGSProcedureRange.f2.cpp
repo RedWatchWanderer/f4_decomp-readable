@@ -799,14 +799,14 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
         target > 0.0f
             ? (target > profile.nearMinimum ? target : profile.nearMinimum)
             : 1.0f;
-    float end =
+    float fmedSpeed =
         (pfollowerInfo && (pfollowerInfo->offset != 0.0f || pfollowerInfo->scale != 1.0f) ? 3.0f
                                                                      : 1.0f) *
         target;
-    end = larger(end, fminSpeed);
+    fmedSpeed = larger(fmedSpeed, fminSpeed);
     float t = clampFraction((afDistanceToRangeTarget - profile.nearDistance) /
                             (profile.farDistance - profile.nearDistance));
-    ftargetSpeed = interpolate(fminSpeed, end, t);
+    ftargetSpeed = interpolate(fminSpeed, fmedSpeed, t);
   }
   float result = fcurrentActorSpeed + ((ftargetSpeed - fcurrentActorSpeed) * profile.response -
                             profile.damping * fcurrentActorSpeed) *

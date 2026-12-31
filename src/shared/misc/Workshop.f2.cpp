@@ -1179,19 +1179,19 @@ struct lambda_0c7c8bb89cd00506b9e868a4b338ae87
 // src: PC_PDB_2019 0x1401ffdb0
 unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm, unsigned int auiCount) const
 {
-    unsigned int uiadjustedCount;
+    unsigned int requiredCount;
     if (useScaledCount) {
         float minimum = real_3f800000;
         float scaledCount = static_cast<float>(auiCount) * Workshop_fWorkshopRepairComponentMult_uValue_str;
         if (scaledCount >= minimum)
             minimum = scaledCount;
-        uiadjustedCount = static_cast<unsigned int>(minimum);
+        requiredCount = static_cast<unsigned int>(minimum);
     } else {
-        uiadjustedCount = auiCount;
+        requiredCount = auiCount;
     }
 
     const unsigned int unavailable = 0;
-    if (apForm && uiadjustedCount) {
+    if (apForm && requiredCount) {
         unsigned int uihas = unavailable;
         if (apForm->IsBoundObject()) {
             TESObjectREFR* container = inventory;
@@ -1201,10 +1201,10 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
         if (apForm->cFormType == componentFormType)
             uihas += inventory->GetComponentItemCount(static_cast<BGSComponent*>(apForm), true);
 
-        if (uihas < uiadjustedCount) {
+        if (uihas < requiredCount) {
             hasMaterials = static_cast<unsigned char>(unavailable);
         } else {
-            const float ratio = static_cast<float>(uihas) / static_cast<float>(uiadjustedCount);
+            const float ratio = static_cast<float>(uihas) / static_cast<float>(requiredCount);
             unsigned int affordable = static_cast<unsigned int>(floorf(ratio));
             if (buildLimit < affordable)
                 affordable = buildLimit;

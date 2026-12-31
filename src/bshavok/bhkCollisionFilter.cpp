@@ -310,21 +310,21 @@ extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;  /
 // src: PC_PDB_2019 0x141d890b0
 int bhkCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBodyIdPair* pairs, int numPairs) const
 {
-    hknpBodyIdPair* dst = pairs;
-    const hknpBodyIdPair* src = pairs;
-    for (int index = 0; index < numPairs; ++index, ++src)
+    hknpBodyIdPair* output = pairs;
+    const hknpBodyIdPair* input = pairs;
+    for (int index = 0; index < numPairs; ++index, ++input)
     {
-        const CFilter& filterA = world.getBody(src->m_bodyA).m_collisionFilterInfo;
-        const CFilter& filterB = world.getBody(src->m_bodyB).m_collisionFilterInfo;
+        const CFilter& filterA = world.getBody(input->m_bodyA).m_collisionFilterInfo;
+        const CFilter& filterB = world.getBody(input->m_bodyB).m_collisionFilterInfo;
 
         if (BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->IsCollisionEnabled(filterA, filterB))
         {
-            dst->m_bodyA = src->m_bodyA;
-            dst->m_bodyB = src->m_bodyB;
-            ++dst;
+            output->m_bodyA = input->m_bodyA;
+            output->m_bodyB = input->m_bodyB;
+            ++output;
         }
     }
-    return static_cast<int>(dst - pairs);
+    return static_cast<int>(output - pairs);
 }
 }   // namespace ns_bhkCollisionFilter_filterBodyPairs
 

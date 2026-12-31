@@ -5646,7 +5646,7 @@ void Streamer::RunPhysicalRead() {
          entry = queues->pending.pop()) {
       Entry *chunk = entry->pEntry;
       void *stream = entry->uiOffset;
-      ControlRequest *preadReq = entry->pReq;
+      ControlRequest *read = entry->pReq;
       BSSystemFile *result = entry->pFile;
       entry->pEntry = 0;
       queues->recycled.push(entry);
@@ -5659,15 +5659,15 @@ void Streamer::RunPhysicalRead() {
         BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(chunks, chunk);
       } else {
         unsigned __int64 uiread = 0;
-        unsigned status = BSSystemFile_DoReadAt(result, preadReq->buffer, preadReq->size,
+        unsigned status = BSSystemFile_DoReadAt(result, read->buffer, read->size,
                                         stream, &uiread);
         result->uiFlags &= 0x80000000;
         result->uiFlags |= status;
-        if (preadReq->totalBytes)
-          _InterlockedExchangeAdd64(preadReq->totalBytes, uiread);
-        CompletionTag *count = preadReq->completionCount;
-        void **event = preadReq->event;
-        BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&storage->completed, preadReq);
+        if (read->totalBytes)
+          _InterlockedExchangeAdd64(read->totalBytes, uiread);
+        CompletionTag *count = read->completionCount;
+        void **event = read->event;
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&storage->completed, read);
         if (count) {
           const unsigned nextTag = *count + 1;
           *count = nextTag;

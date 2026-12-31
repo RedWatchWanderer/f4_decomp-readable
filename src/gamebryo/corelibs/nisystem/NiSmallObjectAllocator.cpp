@@ -168,11 +168,11 @@ NiFixedAllocator::Chunk* NiFixedAllocator::VicinityFind(void* p)
 {
     Chunk* pkLower = m_pkDeallocChunk;
     Chunk* pkUpper = m_pkDeallocChunk + 1;
-    Chunk* loBound = m_pkChunks;
-    Chunk* hiBound = m_pkChunks + m_stNumChunks;
+    Chunk* pkLowerBound = m_pkChunks;
+    Chunk* pkUpperBound = m_pkChunks + m_stNumChunks;
     size_t stLength = m_ucNumBlocks * m_stBlockSize;
 
-    if (pkUpper == hiBound)
+    if (pkUpper == pkUpperBound)
         pkUpper = 0;
 
     for (;;)
@@ -181,7 +181,7 @@ NiFixedAllocator::Chunk* NiFixedAllocator::VicinityFind(void* p)
         {
             if (pkLower->HasBlock(p, stLength))
                 return pkLower;
-            if (pkLower == loBound)
+            if (pkLower == pkLowerBound)
             {
                 pkLower = 0;
                 if (0 == pkUpper)
@@ -197,7 +197,7 @@ NiFixedAllocator::Chunk* NiFixedAllocator::VicinityFind(void* p)
         {
             if (pkUpper->HasBlock(p, stLength))
                 return pkUpper;
-            if (++pkUpper == hiBound)
+            if (++pkUpper == pkUpperBound)
             {
                 pkUpper = 0;
                 if (0 == pkLower)

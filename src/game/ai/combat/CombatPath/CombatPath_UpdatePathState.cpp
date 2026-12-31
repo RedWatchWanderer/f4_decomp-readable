@@ -201,11 +201,11 @@ void CombatPath::UpdatePathState()
 {
     CombatHandlePtr<Actor> spactor(hActor);
     typedef IMovementQueryPathingState Query;
-    const Query* ppathingStateQuery;
+    const Query* pQuery;
     // Q14: one conditional expression (the nested if form with a result local is 140 rows)
     const int eResult = spactor &&
-        (ppathingStateQuery = static_cast<const Query*>(Actor_QMovementControllerNPC(spactor).pPtr->GetInterface(IMovementQueryPathingState_TypeString)))
-        ? ppathingStateQuery->UnknownVirtual40(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(UnknownVirtual90()))
+        (pQuery = static_cast<const Query*>(Actor_QMovementControllerNPC(spactor).pPtr->GetInterface(IMovementQueryPathingState_TypeString)))
+        ? pQuery->UnknownVirtual40(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>(UnknownVirtual90()))
         : Query::RESULT_0;
     if (eResult == Query::RESULT_0)
         RetryPath();

@@ -298,13 +298,13 @@ namespace GameScript
         Value spValue;
         if (arMap.GetAt(arKeyToFind, spValue))
         {
-            bool bcleanup = spValue.empty();
-            if (!bcleanup)
+            bool bEmpty = spValue.empty();
+            if (!bEmpty)
             {
                 aFunctor(spValue);
-                bcleanup = spValue->empty();
+                bEmpty = spValue->empty();
             }
-            if (bcleanup)
+            if (bEmpty)
                 arMap.Remove(arKeyToFind);
         }
     }

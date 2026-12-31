@@ -1152,9 +1152,9 @@ void MountInteraction::FinishLoadGameImpl()
         spmount->spExtraList->SetInteraction(BSTSmartPointer<RefrInteraction>(this));
     }
 
-    NiAVObject* pav = spactor->Get3D(false);
-    if (pav && uiGroup)
-        bhkUtilFunctions::SetLayerAndGroup(pav, COL_LAYER_33, uiGroup);
+    NiAVObject* p3D = spactor->Get3D(false);
+    if (p3D && uiGroup)
+        bhkUtilFunctions::SetLayerAndGroup(p3D, COL_LAYER_33, uiGroup);
 }
 }   // namespace ns_MountInteraction_FinishLoadGameImpl
 

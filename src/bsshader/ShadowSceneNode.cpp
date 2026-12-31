@@ -2160,14 +2160,14 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
         BSPortalGraphEntry_AddVisibilityToMap(entry, apPortal->spSharedGeometry, shared);
     }
 
-    BSMultiBoundRoom* pleft = apPortal->pMultiBoundRoom[0];
+    BSMultiBoundRoom* room0 = apPortal->pMultiBoundRoom[0];
     BSMultiBoundRoom* room1 = apPortal->pMultiBoundRoom[1];
-    BSCompoundFrustum* frustum0 = pleft ? BSPortalGraphEntry_GetVisibilityFromMap(entry, pleft) : &entry->defaultFrustum;
+    BSCompoundFrustum* frustum0 = room0 ? BSPortalGraphEntry_GetVisibilityFromMap(entry, room0) : &entry->defaultFrustum;
     BSCompoundFrustum* frustum1 = room1 ? BSPortalGraphEntry_GetVisibilityFromMap(entry, room1) : &entry->defaultFrustum;
 
-    bool b0 = pleft ? (frustum0 != nullptr) : entry->bDefaultFlag;
+    bool b0 = room0 ? (frustum0 != nullptr) : entry->bDefaultFlag;
     bool b1 = room1 ? (frustum1 != nullptr) : entry->bDefaultFlag;
-    bool bValid0 = pleft ? (b0 && frustum0->iFreeOp != 0) : (entry->defaultFrustum.iFreeOp == 0);
+    bool bValid0 = room0 ? (b0 && frustum0->iFreeOp != 0) : (entry->defaultFrustum.iFreeOp == 0);
     bool brightcf = room1 ? (b1 && frustum1->iFreeOp != 0) : (entry->defaultFrustum.iFreeOp == 0);
 
     BSCompoundFrustum_SetCamera(shared, camera);

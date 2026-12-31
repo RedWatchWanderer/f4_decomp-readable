@@ -367,13 +367,13 @@ bool Add(TESObjectREFR* apTarget, TESObjectREFR* apSource, NiAVObject* apSourceO
     if (!apSource || !apTarget)
         return false;
 
-    NiAVObject* ptargetAV = apTarget->Get3D(false);
-    if (ptargetAV) {
-        bool bsuccess = REFRSyncController::Add(apTarget->GetHandle(), ptargetAV, apSource->GetHandle(), apSourceObject,
+    NiAVObject* pTarget3D = apTarget->Get3D(false);
+    if (pTarget3D) {
+        bool bsuccess = REFRSyncController::Add(apTarget->GetHandle(), pTarget3D, apSource->GetHandle(), apSourceObject,
                                               arOffsetC, abSyncWithRigidBody, true) != 0;
 
         NiAVObject* pFirstPerson3D = apTarget->Get3D(true);
-        if (pFirstPerson3D && pFirstPerson3D != ptargetAV) {
+        if (pFirstPerson3D && pFirstPerson3D != pTarget3D) {
             if (bsuccess && REFRSyncController::Add(apTarget->GetHandle(), pFirstPerson3D, apSource->GetHandle(),
                                                   apSourceObject, arOffsetC, abSyncWithRigidBody, false))
                 return true;

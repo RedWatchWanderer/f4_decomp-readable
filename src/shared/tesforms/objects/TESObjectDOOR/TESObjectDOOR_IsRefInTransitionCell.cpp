@@ -118,10 +118,10 @@ bool TESObjectDOOR::IsRefInTransitionCell(const TESObjectREFR& arRef, const TESO
     if (pcell)
     {
         TESObjectREFR* pboundref = pcell->GetFirstRefr(TransitionCellBoundObject_pForm, true);
-        BGSPrimitive* pprim;
-        if (!pboundref || !(pprim = pboundref->spExtraList.pPtr->GetPrimitive()) || pprim->primitiveType != 1)
-            pprim = 0;
-        if (!pboundref || !pprim)
+        BGSPrimitive* primitive;
+        if (!pboundref || !(primitive = pboundref->spExtraList.pPtr->GetPrimitive()) || primitive->primitiveType != 1)
+            primitive = 0;
+        if (!pboundref || !primitive)
             return false;
 
         NiTransform deltatrans;
@@ -138,7 +138,7 @@ bool TESObjectDOOR::IsRefInTransitionCell(const TESObjectREFR& arRef, const TESO
             const XMVECTOR mapped = XMVectorAdd(LoadPoint(ptransdoor->data.Location), LoadPoint(relative));
             NiPoint3 refloc;
             XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(&refloc), mapped);
-            return pprim->IsInside(refloc);
+            return primitive->IsInside(refloc);
         }
         return false;
     }

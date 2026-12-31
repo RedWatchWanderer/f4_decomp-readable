@@ -1310,13 +1310,13 @@ struct BSParticleSystemManager
 
 unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
 {
-    unsigned int uichildIndex;
+    unsigned int index;
     unsigned int uichildCount;
     void** child;
 
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
-    uichildIndex = 0;
+    index = 0;
     uichildCount = m_kChildren_m_usSize;
     if (uichildCount != 0)
     {
@@ -1327,15 +1327,15 @@ unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
             {
                 goto found;
             }
-            ++uichildIndex;
+            ++index;
             child = (void**)((uint8_t*)child + 8);
-        } while (uichildIndex < uichildCount);
+        } while (index < uichildCount);
     }
-    uichildIndex = 0xffffffff;
+    index = 0xffffffff;
 
 found:
     BSReadWriteLock_UnlockRead(ParticleSystemManagerLock);
-    return uichildIndex;
+    return index;
 }
 }   // namespace ns_BSParticleSystemManager_FindChildIndex
 

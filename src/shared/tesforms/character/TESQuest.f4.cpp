@@ -2416,9 +2416,9 @@ void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
     GlobalLock globalLock;
     {
         BSAutoWriteLock guard(&lock);
-        uint32_t uiindex = TESQuest_GetAliasIndex_BGSBaseAlias(object);
-        if (uiindex != 0xffffffff) {
-            TESQuest_ClearAliasAtIndex(uiindex);
+        uint32_t index = TESQuest_GetAliasIndex_BGSBaseAlias(object);
+        if (index != 0xffffffff) {
+            TESQuest_ClearAliasAtIndex(index);
         }
     }
     BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&globalLock);

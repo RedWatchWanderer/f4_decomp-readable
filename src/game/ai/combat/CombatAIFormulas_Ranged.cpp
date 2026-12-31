@@ -1479,10 +1479,10 @@ float CombatAIFormulas::CalcRangedGunRecoil(Actor* apActor, const BGSObjectInsta
 
     float crippledMult;
     if ((uint8_t)(apActor->pRace->uiFlags >> 19) & 1) {
-        const uint32_t uicrippledAttackCount = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
-        if (uicrippledAttackCount > 1)
+        const uint32_t crippled = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
+        if (crippled > 1)
             crippledMult = fAimModelRecoilMaxDegMultipleCrippledLimbMult.uValue.f;
-        else if (uicrippledAttackCount != 0)
+        else if (crippled != 0)
             crippledMult = fAimModelRecoilMaxDegSingleCrippledLimbMult.uValue.f;
         else
             crippledMult = 1.0f;

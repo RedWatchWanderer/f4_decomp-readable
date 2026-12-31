@@ -93,9 +93,9 @@ CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(Cust
     pProcedureExecState = NULL;
     if (apPackage)
     {
-        CustomActorPackageData_Source* pcustomData = TESPackage_GetCustomPackageData(apPackage);
-        if (pcustomData)
-            data.BGSPackageDataList_Copy(&pcustomData->data);
+        CustomActorPackageData_Source* source = TESPackage_GetCustomPackageData(apPackage);
+        if (source)
+            data.BGSPackageDataList_Copy(&source->data);
     }
     return this;
 }

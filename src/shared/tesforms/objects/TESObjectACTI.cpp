@@ -1285,22 +1285,22 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // ProcessLis
 // src: PC_PDB_2019 0x140328d50
 bool TESObjectACTI::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, TESBoundObject* apObjecttoGet, int aicount)
 {
-    Actor* pactionActor = 0;
+    Actor* pActor = 0;
     if (apActionRef)
     {
-        pactionActor = apActionRef->cFormType == FORM_TYPE_ACTOR ? static_cast<Actor*>(apActionRef) : 0;
+        pActor = apActionRef->cFormType == FORM_TYPE_ACTOR ? static_cast<Actor*>(apActionRef) : 0;
     }
-    if (pactionActor && pactionActor == TESObjectREFR_pPlayerRefr)
+    if (pActor && pActor == TESObjectREFR_pPlayerRefr)
     {
-        pactionActor->pCurrentProcess->ProcessGreet(pactionActor, DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_ACTIVATE, apItemActivated, 0,
+        pActor->pCurrentProcess->ProcessGreet(pActor, DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_ACTIVATE, apItemActivated, 0,
                                              false, false, false, false);
     }
 
     unsigned int uiLOSCount = 1;
-    if (pactionActor && apItemActivated->IsCrimeToActivate()
-        && BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pactionActor, uiLOSCount) > 0)
+    if (pActor && apItemActivated->IsCrimeToActivate()
+        && BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pActor, uiLOSCount) > 0)
     {
-        pactionActor->TrespassAlarm(apItemActivated, apItemActivated->GetOwner(), -1);
+        pActor->TrespassAlarm(apItemActivated, apItemActivated->GetOwner(), -1);
     }
 
     if (pSoundActivate)

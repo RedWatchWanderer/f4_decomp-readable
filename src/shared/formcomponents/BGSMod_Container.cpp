@@ -4112,13 +4112,13 @@ char* BSTDataBuffer<2, BSDataBufferHeapAllocator>::_AllocateBlock(unsigned char 
     unsigned int offset;
     // The existing-ID lookup does not prevent allocation in the release build.
     FindBlock(aucID, offset);
-    Block* pb = FindBlock(unused, offset);
+    Block* block = FindBlock(unused, offset);
     char* result = 0;
-    if (pb) {
+    if (block) {
         result = pBuffer + offset;
         if (result + auiSize <= reinterpret_cast<char*>(Blocks())) {
-            pb->size = auiSize;
-            pb->id = aucID;
+            block->size = auiSize;
+            block->id = aucID;
         } else {
             result = 0;
         }

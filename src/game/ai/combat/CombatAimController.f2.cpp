@@ -887,22 +887,22 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
     if (!CombatUtilities_CalculateProjectileLOS(apAttacker, pProjectile, fProjectileSpeed, arFireLocation, arAimLocation, &hitLocation,
                        &phitRef, &fhitFraction)) {
         bresult = false;
-        Actor *phitActor = 0;
+        Actor *hitActor = 0;
         if (phitRef)
-            phitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
+            hitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
         Actor *ptargetActor = 0;
         if (apTarget)
             ptargetActor = apTarget->cFormType == kActorReference ? static_cast<Actor *>(apTarget) : 0;
         if (phitRef && (phitRef == apTarget ||
-                        (HasFlag(2) && ptargetActor && phitActor && Actor_IsInCombatWithActor(apAttacker, phitActor)))) {
+                        (HasFlag(2) && ptargetActor && hitActor && Actor_IsInCombatWithActor(apAttacker, hitActor)))) {
             bresult = true;
-        } else if (ptargetActor && !phitActor && fProjectileRadius > 0.0f &&
+        } else if (ptargetActor && !hitActor && fProjectileRadius > 0.0f &&
                    SqrLength(hitLocation - arTargetLocation) < fProjectileRadius * fProjectileRadius) {
             NiPoint3 modifiedHitLocation = hitLocation - (hitLocation - arFireLocation) * 0.0001f;
             if (MagicCaster_RunExplosionLOSPick(modifiedHitLocation, ptargetActor))
                 bresult = true;
         }
-        if (!bresult && !phitActor) {
+        if (!bresult && !hitActor) {
             if ((Flags & 0x3000) && fhitFraction > fCombatAimProjectileSuppressiveFireHitFraction.Float() &&
                 !CombatAimController_IsTargetSeen(this)) {
                 bresult = true;

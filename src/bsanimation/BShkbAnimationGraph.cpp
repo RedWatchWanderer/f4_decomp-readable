@@ -7854,13 +7854,13 @@ struct ScatterTable {
 bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSFixedString& aKey, const ClipGeneratorSaveData& aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* phead = &entries[(capacity - 1) & auiHashValue];
-        if (!phead->next) {
-            new (phead) ScatterEntry(aKey, aValue, sentinel);
+        ScatterEntry* slot = &entries[(capacity - 1) & auiHashValue];
+        if (!slot->next) {
+            new (slot) ScatterEntry(aKey, aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = phead;
+            ScatterEntry* cur = slot;
             const char* k = aKey.pData;
             bool found = false;
             do {
@@ -7877,19 +7877,19 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSF
                 ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_ClipGeneratorSaveData(this, entries));
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(phead->key.pData), 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.pData), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
-                    if (phead == home) {
-                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(spare, phead->next, &aKey, &aValue);
-                        phead->next = spare;
+                    if (slot == home) {
+                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(spare, slot->next, &aKey, &aValue);
+                        slot->next = spare;
                     } else {
                         ScatterEntry* prev = home;
-                        while (prev->next != phead) {
+                        while (prev->next != slot) {
                             prev = prev->next;
                         }
-                        memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
+                        memcpy_s(spare, sizeof(ScatterEntry), slot, sizeof(ScatterEntry));
                         prev->next = spare;
-                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(phead, sentinel, &aKey, &aValue);
+                        BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(slot, sentinel, &aKey, &aValue);
                     }
                     result = true;
                 }

@@ -5590,9 +5590,9 @@ inline unsigned char GetWeaponProjectileCount(const TESObjectWEAP::InstanceData*
 // src: PC_PDB_2019 0x140fd33f0
 void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
 {
-    Actor* pactor = 0;
+    Actor* actor = 0;
     if (arData.pShooter && arData.pShooter->cFormType == TESForm::kActorReference) {
-        pactor = static_cast<Actor*>(arData.pShooter);
+        actor = static_cast<Actor*>(arData.pShooter);
     }
     SetLocationOnReference(arData.Origin);
     SetAngleOnReferenceZ(arData.fZAngle);
@@ -5609,10 +5609,10 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
         WeaponSource = arData.FromWeapon;
         pAmmoSource = arData.pFromAmmo;
         EquipIndex = arData.EquipIndex;
-        float condition = pactor ? pactor->GetCurrentWeaponHealthPct(arData.EquipIndex) : 1.0f;
+        float condition = actor ? actor->GetCurrentWeaponHealthPct(arData.EquipIndex) : 1.0f;
         TESObjectWEAP::InstanceData* instance = WeaponSource.pInstanceData ? WeaponSource.pInstanceData
             : WeaponSource.pObject ? WeaponSource.pObject->GetBaseInstanceData() : 0;
-        float damage = CombatFormulas::CalcWeaponDamage(pactor, instance, arData.pFromAmmo, condition, 1.0f);
+        float damage = CombatFormulas::CalcWeaponDamage(actor, instance, arData.pFromAmmo, condition, 1.0f);
         // Q14: Take the ranged-data view before storing the damage.
         WeaponDataView weapon(WeaponSource);
         fDamage = damage;
@@ -5622,7 +5622,7 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
         }
     }
     kFollowOffset.MakeIdentity();
-    if (pactor && pactor->IsInCombat() && pactor != TESObjectREFR_pPlayerRefr) {
+    if (actor && actor->IsInCombat() && actor != TESObjectREFR_pPlayerRefr) {
         uiFlags |= kNonPlayerCombatShooter;
     }
     if (arData.bUseOrigin) {

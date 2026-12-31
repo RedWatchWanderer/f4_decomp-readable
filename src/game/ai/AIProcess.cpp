@@ -4488,10 +4488,10 @@ private:
 // src: PC_PDB_2019 0x140e2d660
 bool AIProcess::SetCurrentPackageFromSchedule(Actor* apActor)
 {
-    TESPackage* pnewPackage = apActor->GetPackage();
+    TESPackage* package = apActor->GetPackage();
     if (pPlayer_2->scheduleFlags & 4) {
         if (TESPackage* scheduled = TESNPC_ComputePlayerOnElevatorOverridePackage(apActor->GetNPC(), apActor))
-            pnewPackage = scheduled;
+            package = scheduled;
     } else if (processLevel <= 1 && !apActor->IsInSittingSleepingState(false)) {
         if (!apActor->IsFollowing(pPlayer_2)) {
             if (!(static_cast<uint8_t>(apActor->followerFlags) & 1))
@@ -4505,13 +4505,13 @@ bool AIProcess::SetCurrentPackageFromSchedule(Actor* apActor)
         if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12)) {
             PlayerCharacter* player = pPlayer_2;
             TESPackage* editorPackage = apActor->GetCurrentEditorPackage();
-            pnewPackage = apActor->InitiateEscortFollowerPackage(*player, nullptr, editorPackage, fFollowWalkMinPlayerinDialogueDistance_uValue_str,
+            package = apActor->InitiateEscortFollowerPackage(*player, nullptr, editorPackage, fFollowWalkMinPlayerinDialogueDistance_uValue_str,
                                                           fFollowWalkMaxPlayerinDialogueDistance_uValue_str, false, false);
         }
     }
 applyPackage:
-    if (pnewPackage != currentPackage) {
-        SetCurrentPackage(pnewPackage, apActor);
+    if (package != currentPackage) {
+        SetCurrentPackage(package, apActor);
         SetupNewPackage();
         if (!apActor->IsInActiveCombat())
             apActor->ClearLookAtTarget();

@@ -374,18 +374,18 @@ bool CombatBehaviorContextGrenade::CheckShouldThrow() const
     const CombatState* combatState = controller->state;
     const auto getUnreachableTargetDistance = &CombatState::GetUnreachableTargetDistance;
     float unreachableDistance = (combatState->*getUnreachableTargetDistance)(nullptr);
-    float fthrowDelay = unreachableDistance > 0.0f ? fCombatRangedGrenadeThrowUnreachableDelay.uValue.f
+    float throwDelay = unreachableDistance > 0.0f ? fCombatRangedGrenadeThrowUnreachableDelay.uValue.f
                                                   : fCombatRangedGrenadeThrowDelay.uValue.f;
 
     AITimeStamp lastThrowTime = fLastThrowTimeStamp;
-    if (lastThrowTime.GetElapsedTime() >= fthrowDelay)
+    if (lastThrowTime.GetElapsedTime() >= throwDelay)
     {
         float groupDelay = fCombatRangedGrenadeThrowGroupDelay.uValue.f;
-        if (fthrowDelay >= groupDelay)
-            fthrowDelay = groupDelay;
+        if (throwDelay >= groupDelay)
+            throwDelay = groupDelay;
 
         const CombatBlackboard* blackboard = CombatBehaviorController_pCurrentThread->behaviorController->combatController->group->blackboard;
-        if (blackboard->GetValue(LastGrenadeThrowTimeStampKey).GetElapsedTime() >= fthrowDelay)
+        if (blackboard->GetValue(LastGrenadeThrowTimeStampKey).GetElapsedTime() >= throwDelay)
             bresult = true;
     }
     return bresult;

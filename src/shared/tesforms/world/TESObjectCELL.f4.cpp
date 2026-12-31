@@ -10031,10 +10031,10 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
     MemoryContextScope kScope(0x67);
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aHandle, spref);
-    BSFadeNode* pfn = spref ? static_cast<BSFadeNode*>(spref->Get3D()) : 0;
+    BSFadeNode* pFadeNode = spref ? static_cast<BSFadeNode*>(spref->Get3D()) : 0;
     int iDelay = 1;
-    if (pfn && pfn->GetBit3()) {
-        if (BSFadeNode_iFadeCounter - pfn->iFadeFrame > 5) {
+    if (pFadeNode && pFadeNode->GetBit3()) {
+        if (BSFadeNode_iFadeCounter - pFadeNode->iFadeFrame > 5) {
             NiPoint3A kCamera;
             kCamera = Main_WorldRootCamera()->kWorldTranslate;
             NiPoint3A kDiff = spref->kLocation - kCamera;
@@ -10043,7 +10043,7 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
                 iDelay = iDelay > iMaxAnimatedRefDelayFrames.uValue.i ? iMaxAnimatedRefDelayFrames.uValue.i : iMinAnimatedRefDelayFrames.uValue.i;
         }
         bool bAnimated = spref->pLoadedData ? ((spref->pLoadedData->ucFlags >> 7) & 1) != 0 : false;
-        if (bAnimated || ShouldUpdateAnimatedRef(*spref, *pfn)) {
+        if (bAnimated || ShouldUpdateAnimatedRef(*spref, *pFadeNode)) {
             NiAVObject* p3d = spref->Get3D();
             if (iDelay > iMaxAnimatedRefPhysicsDelayFrames.uValue.i && p3d) {
                 BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)p3d);
@@ -10051,12 +10051,12 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
                 if (iFlags || spref->pExtraList->GetAttachRefChildren())
                     iDelay = iMaxAnimatedRefPhysicsDelayFrames.uValue.i;
             }
-            if (!bAnimated && !ShouldUpdateFadeNode_TESObjectREFR_BSFadeNode(*spref, *pfn))
-                pfn = 0;
-            unsigned int uiJob = AddJobData(arParams.fElapsedTime, aHandle, pfn, false);
+            if (!bAnimated && !ShouldUpdateFadeNode_TESObjectREFR_BSFadeNode(*spref, *pFadeNode))
+                pFadeNode = 0;
+            unsigned int uiJob = AddJobData(arParams.fElapsedTime, aHandle, pFadeNode, false);
             arParams.pAnimJobList->AddJob(UpdateAnimationJob, (void*)(uintptr_t)uiJob, 0);
-            if (pfn) {
-                pfn->uiFlags &= ~0x2000000ull;
+            if (pFadeNode) {
+                pFadeNode->uiFlags &= ~0x2000000ull;
                 arParams.pPostRenderJobList->AddJob(PostRenderUpdateJob, (void*)(uintptr_t)uiJob, 0);
             }
         }

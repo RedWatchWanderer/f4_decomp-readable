@@ -256,7 +256,7 @@ struct BlockChanceCombatStyle
 float CombatAIFormulas::CalcBlockChance(Actor* apActor)
 {
     float defensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor);
-    float fchance = CombatAIFormulas_Interpolate(defensiveMult, fCombatBlockChanceMin_uValue_str, fCombatBlockChanceMax_uValue_str);
+    float blockChance = CombatAIFormulas_Interpolate(defensiveMult, fCombatBlockChanceMin_uValue_str, fCombatBlockChanceMax_uValue_str);
     BlockChanceShield currentShield;
     BlockChanceShield* shield = Actor_GetCurrentShield(apActor, &currentShield);
     ShieldInstanceData* instanceData = currentShield.spInstanceData.pPtr;
@@ -269,7 +269,7 @@ float CombatAIFormulas::CalcBlockChance(Actor* apActor)
 
     if (noShield)
     {
-        fchance *= fCombatBlockChanceWeaponMult_uValue_str;
+        blockChance *= fCombatBlockChanceWeaponMult_uValue_str;
     }
 
     CombatController* combatController = apActor->pCombatController;
@@ -279,11 +279,11 @@ float CombatAIFormulas::CalcBlockChance(Actor* apActor)
         float timeSinceIncapacitated = AITimer_fTimer - lastIncapacitatedTimeStamp.fTimeStamp;
         if (timeSinceIncapacitated < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
         {
-            return fchance * Actor_GetCombatStyle(apActor)->MeleeData.fBlockWhenIncapacitatedMult;
+            return blockChance * Actor_GetCombatStyle(apActor)->MeleeData.fBlockWhenIncapacitatedMult;
         }
     }
 
-    return fchance;
+    return blockChance;
 }
 
 // @f4 0x14123e780  game/ai/combat/CombatAIFormulas_Melee.cpp:327

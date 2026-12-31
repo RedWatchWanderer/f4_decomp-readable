@@ -2466,12 +2466,12 @@ void LoadCharacterData(const char* apRootPath, hkbProjectData& arhkbProjectData,
     if (pStringData->m_characterFilenames.getSize() >= 1) {
         hkbCharacterData* pData = static_cast<hkbCharacterData*>(arResourceAssetLoader.loadAsset(scharacterPath.c_str(), pStringData->m_characterFilenames[0].cString(), hkbCharacterDataClass));
         if (pData) {
-            hkbCharacterSetup* pcharacterSetup = new hkbCharacterSetup();
-            pcharacterSetup->setData(pData);
+            hkbCharacterSetup* pSetup = new hkbCharacterSetup();
+            pSetup->setData(pData);
             reinterpret_cast<hkReferencedObject*>(pData)->removeReference();
-            arhkbCharacter.m_setup = pcharacterSetup;
+            arhkbCharacter.m_setup = pSetup;
             arhkbCharacter.refreshOutput();
-            pcharacterSetup->removeReference();
+            pSetup->removeReference();
 
             hkArray<hkStringPtr> loadedFilesA;
             hkbBehaviorLoadingUtils::loadRetargetingSkeletonMappers(arhkbCharacter.m_setup, arResourceAssetLoader, pStringData->m_animationPath.cString(), loadedFilesA);

@@ -1471,17 +1471,17 @@ void TESIdleForm::InsertChildAfterIdle(TESIdleForm* apPrevIdle, TESIdleForm* apN
 {
     if (apNewChild)
     {
-        uint32_t iindex = 0;
+        uint32_t index = 0;
         if (apPrevIdle)
         {
             int found = -1;
             if (pChildIdles)
                 found = pChildIdles->GetIndexForForm(apPrevIdle);
-            iindex = found;
+            index = found;
             if (found != -1)
-                iindex = found + 1;
+                index = found + 1;
         }
-        InsertChildAtIndex(iindex, apNewChild);
+        InsertChildAtIndex(index, apNewChild);
     }
 }
 }   // namespace ns_TESIdleForm_InsertChildAfterIdle

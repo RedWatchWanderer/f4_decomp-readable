@@ -1061,11 +1061,11 @@ struct ElementArray
 void BSTArray_ConstructItems_BSPathingSolution(ElementArray* self, uint32_t aiStartIndex, uint32_t aiCount,
                    void* aP0, SmartPointer aP1)
 {
-    Element* ploc = &self->m_pData[aiStartIndex];
+    Element* element = &self->m_pData[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (ploc) Element(aP0, aP1);
-        ++ploc;
+        new (element) Element(aP0, aP1);
+        ++element;
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingSolution

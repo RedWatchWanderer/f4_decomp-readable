@@ -839,16 +839,16 @@ float BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter(float parame
                                                                    float aCurrentRotSpeedC, float aRotationAccelerationC,
                                                                    float aMaxRotationSpeedC)
 {
-    float outSpeed = FLT_MAX;
+    float speed = FLT_MAX;
     float fforwardParameter = parameter;
     NiPoint3 currentTangent;
     NiPoint3A pointUnused;
     if (FindPointOnPath(parameter, aParameterDistanceC, true, fforwardParameter, pointUnused, 1.0f) &&
         FindTangentOnPath(parameter, currentTangent) && !currentTangent.IsZeroXY()) {
-        outSpeed = FindMaximumSpeedAtParameter(currentTangent.GetZAngleFromVector(), fforwardParameter, aParameterDistanceC, aCurrentRotSpeedC,
+        speed = FindMaximumSpeedAtParameter(currentTangent.GetZAngleFromVector(), fforwardParameter, aParameterDistanceC, aCurrentRotSpeedC,
                                             aRotationAccelerationC, aMaxRotationSpeedC);
     }
-    return outSpeed;
+    return speed;
 }
 }   // namespace ns_BSPathingSolution_FindMaximumSpeedAtDistanceAheadOfParameter
 

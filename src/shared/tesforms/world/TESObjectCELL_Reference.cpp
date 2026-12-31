@@ -3571,33 +3571,33 @@ int TESObjectCELL_Reference_lambda_929c5b2e_operator_call(void* unused, Block* b
     spref.p0 = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(block, &spref);
     Secondary* cell = TESForm_GetFormByNumericID(block->code);
-        Secondary* pcell = cell;
+        Secondary* valid = cell;
     if (cell == 0 || cell->kind != 0x3f)
-        pcell = 0;
+        valid = 0;
 
     RefrRef target = spref;
     if (target.p0 != 0)
     {
-        if (TES_IsCellLoaded(tes_2, pcell, 0))
+        if (TES_IsCellLoaded(tes_2, valid, 0))
         {
             if (((void* (*)(TESObjectREFR*))target.p0->vtable[140])(target.p0) != 0)
             {
                 if (aOpFlags & 1)
-                    TESObjectCELL_AddAnimatedRef(pcell, target.p0);
+                    TESObjectCELL_AddAnimatedRef(valid, target.p0);
                 if (aOpFlags & 2)
                 {
                     uint32_t value = block->value;
-                    TESObjectCELL_RemoveAnimatedRef(pcell, &value, target.p0, 0);
+                    TESObjectCELL_RemoveAnimatedRef(valid, &value, target.p0, 0);
                 }
                 if (aOpFlags & 4)
                 {
                     uint32_t value = block->value;
-                    TESObjectCELL_AddMovingRef(pcell, &value);
+                    TESObjectCELL_AddMovingRef(valid, &value);
                 }
                 if (aOpFlags & 8)
                 {
                     uint32_t value = block->value;
-                    TESObjectCELL_RemoveMovingRef(pcell, &value);
+                    TESObjectCELL_RemoveMovingRef(valid, &value);
                 }
             }
         }

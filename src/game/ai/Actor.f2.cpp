@@ -2191,7 +2191,7 @@ public:
 float Actor::GetCurrentHeight() const
 {
     NiNode* pTorso = pCurrentProcess ? AIProcess_GetHeadNode(pCurrentProcess) : NULL;
-    float fresult = pTorso ? ReadOptionalFloatAt8Offset3A0((const float* const*)pCurrentProcess) + (pTorso->m_unkA8 - m_unkD8) : 0.0f;
+    float height = pTorso ? ReadOptionalFloatAt8Offset3A0((const float* const*)pCurrentProcess) + (pTorso->m_unkA8 - m_unkD8) : 0.0f;
 
     int stance = GetKnockState();
     int bState = IsSitSleep();
@@ -2205,9 +2205,9 @@ float Actor::GetCurrentHeight() const
     if (value == 0.0f)
         value = GetHeight();
 
-    if (value > fresult)
+    if (value > height)
         return value;
-    return fresult;
+    return height;
 }
 }   // namespace ns_Actor_GetCurrentHeight
 

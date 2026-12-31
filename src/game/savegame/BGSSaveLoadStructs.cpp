@@ -4825,15 +4825,15 @@ BSContainer::ForEachResult BGSSaveLoadGameUtil::BuildStatsFunctor::operator()(ui
 		uint32_t uiUncompressed = arChanges.UnloadedFormBuffer.GetUncompressedSize();
 		pMap->AddForm(aiFormID, 0, eFormType, arChanges.iChangeFlags, uiUncompressed, uiDataSize, uiOverhead, 0, ucVersion, false);
 	} else if (!arChanges.UnloadedFormBuffer.pData) {
-		TESForm* pform = TESForm::GetFormByNumericID(aiFormID);
-		if (pform) {
-			pMap->SaveForm(pform, arChanges.iChangeFlags, pBuffer);
+		TESForm* pForm = TESForm::GetFormByNumericID(aiFormID);
+		if (pForm) {
+			pMap->SaveForm(pForm, arChanges.iChangeFlags, pBuffer);
 			uint32_t uiCompressed = pMap->GetCompressedSize(*pBuffer);
-			ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pform->cFormType;
+			ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pForm->cFormType;
 			uint8_t ucVersion = pBuffer->ucVersion;
 			uint32_t uiUncompressed = pBuffer->uiUncompressedSize;
 			uint32_t uiOverhead = pBuffer->GetOverhead();
-			pMap->AddForm(aiFormID, pform, eFormType, arChanges.iChangeFlags, uiUncompressed, uiCompressed, uiOverhead, 0, ucVersion, false);
+			pMap->AddForm(aiFormID, pForm, eFormType, arChanges.iChangeFlags, uiUncompressed, uiCompressed, uiOverhead, 0, ucVersion, false);
 		}
 	}
 	return BSContainer::kContinue;

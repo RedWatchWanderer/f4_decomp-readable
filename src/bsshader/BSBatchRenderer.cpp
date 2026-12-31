@@ -1104,15 +1104,15 @@ void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* apRenderpass, uint32_
             return;
     }
 
-    BSShaderProperty* pprop = apRenderpass->pShaderProperty;
-    if (pprop != NULL)
-        pprop = pprop->pMaterial;
+    BSShaderProperty* node = apRenderpass->pShaderProperty;
+    if (node != NULL)
+        node = node->pMaterial;
 
-    if (pprop != BSBatchRenderer_pLastMaterial)
+    if (node != BSBatchRenderer_pLastMaterial)
     {
-        if (pprop != NULL)
-            pshader->SetupMaterial(pprop);
-        BSBatchRenderer_pLastMaterial = pprop;
+        if (node != NULL)
+            pshader->SetupMaterial(node);
+        BSBatchRenderer_pLastMaterial = node;
     }
 
     pshader->SetupGeometry(apRenderpass);

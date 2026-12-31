@@ -2497,8 +2497,8 @@ void VATS::CreateVATSLight()
         void* value5;
         if (result2 != 0)
         {
-            void* pnewlight = NiPointLight_ctor(result2);
-            value5 = pnewlight;
+            void* result3 = NiPointLight_ctor(result2);
+            value5 = result3;
         }
         else
         {

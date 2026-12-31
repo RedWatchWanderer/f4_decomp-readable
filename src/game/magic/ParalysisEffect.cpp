@@ -639,17 +639,17 @@ public:
 namespace {
 // src: PC_PDB_2019 0x140c79240
 bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs) {
- bool bresult=ValueModifierEffect::CheckTarget(arArgs);
- if(bresult) {
+ bool baseValid=ValueModifierEffect::CheckTarget(arArgs);
+ if(baseValid) {
  if(arArgs.pTarget) {
   Actor* ptargetActor=arArgs.pTarget->GetTargetAsActor();
   if(ptargetActor && !ptargetActor->IsDeferredKill() && ptargetActor->state.nLifeState!=1 && ptargetActor->CanKnockDown(false)) {
    if(!ptargetActor->ShouldBeRagdolled() || ptargetActor->m_uFlags.IsSet(31))return true;
   }
  }
- bresult=false;
+ baseValid=false;
  }
- return bresult;
+ return baseValid;
 }
 }
 }   // namespace ns_CheckTarget

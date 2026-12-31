@@ -606,7 +606,7 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     void* spcaster;
     int tmp2;
     Object4* value10;
-    Actor* ptarget;
+    Actor* result;
     int value3;
     void* result2;
     void* value8;
@@ -620,8 +620,8 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     Actor* value2;
     if (apArg1->pTarget != 0)
     {
-        ptarget = MagicTarget_GetTargetAsActor(apArg1->pTarget);
-        value2 = ptarget;
+        result = MagicTarget_GetTargetAsActor(apArg1->pTarget);
+        value2 = result;
     }
     else
     {
@@ -702,8 +702,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
     void* value2;
     if (apArg1->pTarget != 0)
     {
-        void* ptarget = MagicTarget_GetTargetAsActor(apArg1->pTarget);
-        value2 = ptarget;
+        void* result = MagicTarget_GetTargetAsActor(apArg1->pTarget);
+        value2 = result;
     }
     else
     {

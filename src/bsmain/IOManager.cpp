@@ -199,22 +199,22 @@ bool BSTaskThread::Resume() {
     unsigned __int64 val = (unsigned __int64)m_request;
     RetryCount retries = { 0 };
     unsigned int high = (unsigned int)(val >> 32);
-    unsigned int paused = (unsigned int)val;
+    unsigned int low = (unsigned int)val;
     unsigned int resumed = high + 1;
-    unsigned __int64 newval = ((unsigned __int64)resumed << 32) | paused;
+    unsigned __int64 newval = ((unsigned __int64)resumed << 32) | low;
     unsigned __int64 witness = (unsigned __int64)_InterlockedCompareExchange64(&m_request, newval, val);
     if (witness != val) {
         do {
             val = witness;
             high = (unsigned int)(val >> 32);
-            paused = (unsigned int)val;
+            low = (unsigned int)val;
             resumed = high + 1;
             if (retries.n < 10000) { ++retries.n; Sleep(0); } else { Sleep(1); }
-            newval = ((unsigned __int64)resumed << 32) | paused;
+            newval = ((unsigned __int64)resumed << 32) | low;
             witness = (unsigned __int64)_InterlockedCompareExchange64(&m_request, newval, val);
         } while (witness != val);
     }
-    bool bresult = (resumed == paused);
+    bool bresult = (resumed == low);
     if (bresult) {
         if (GetCurrentThreadId() != m_ownerThread)
             SetEvent(m_taskEvent);

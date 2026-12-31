@@ -5563,20 +5563,20 @@ void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
     }
   }
   Actor *pactor = apRef->formType == 0x41 ? static_cast<Actor *>(apRef) : 0;
-  AIProcess *pproc = pactor ? pactor->GetCurrentProcess() : 0;
-  if (pproc) {
-    pproc->Set3DUpdateFlag(RESET_3D_MODEL);
+  AIProcess *pprocess = pactor ? pactor->GetCurrentProcess() : 0;
+  if (pprocess) {
+    pprocess->Set3DUpdateFlag(RESET_3D_MODEL);
     if (pactor) {
       ExtraDismemberedLimbs *plimbs = pactor->extraList->GetDismembermentExtra();
       if (plimbs && plimbs->uiLimbCount > 0)
-        pproc->Set3DUpdateFlag(RESET_3D_HEAD);
+        pprocess->Set3DUpdateFlag(RESET_3D_HEAD);
     }
   }
   if ((!apRef->TESObjectREFR::Get3D() || abForceInitDefaultWorn) &&
       (ShouldRunInitDefaultWorn(apRef) || abForceInitDefaultWorn)) {
     bool bwearweapon = true;
-    if (pproc) {
-      ProcessCachedValues *pactorPack = pproc->GetCachedValues();
+    if (pprocess) {
+      ProcessCachedValues *pactorPack = pprocess->GetCachedValues();
       if (pactorPack && pactorPack->IsNoWeapon())
         bwearweapon = false;
     }
@@ -5587,7 +5587,7 @@ void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
   apRef->InitWorn(aspBipedAnim);
   if (apRef == TESObjectREFR_pPlayerRefr && !bDisableGearedUp_uValue_str)
     apRef->InitFavorites(aspBipedAnim, kALCH);
-  if (pproc && pproc->Get3DUpdateFlag(RESET_3D_HEAD)) {
+  if (pprocess && pprocess->Get3DUpdateFlag(RESET_3D_HEAD)) {
     ExtraDismemberedLimbs *plimbs = pactor->extraList->GetDismembermentExtra();
     if (plimbs && plimbs->GetDismemberedLimb(BGSBodyPartDefs::LIMB_HEAD1))
       return;

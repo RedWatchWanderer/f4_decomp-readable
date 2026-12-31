@@ -796,11 +796,11 @@ bool BSPathingSolution::FindTangentOnPath(float afCurrentParameter, NiPoint3 &ar
     return true;
   }
 
-  const BSPathingNode *plastNodeC = CurrentPathingNodes.size ? &Begin()[--count] : 0;
-  if (plastNodeC) {
-    arReturnTangent.x = plastNodeC->Tangent.x;
-    arReturnTangent.y = plastNodeC->Tangent.y;
-    arReturnTangent.z = plastNodeC->Tangent.z;
+  const BSPathingNode *tail = CurrentPathingNodes.size ? &Begin()[--count] : 0;
+  if (tail) {
+    arReturnTangent.x = tail->Tangent.x;
+    arReturnTangent.y = tail->Tangent.y;
+    arReturnTangent.z = tail->Tangent.z;
     if (index == last && !(afCurrentParameter - static_cast<float>(last) >= 0.0001f))
       return true;
   }

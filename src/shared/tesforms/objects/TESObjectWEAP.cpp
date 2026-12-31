@@ -5597,14 +5597,14 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
         return;
     }
     Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
-    Cls* porigranged = res->ptr98;
-    if (porigranged != nullptr) {
-        arData->unk00 = porigranged->unk00;
-        arData->unk08 = porigranged->unk08;
-        arData->unk10 = porigranged->unk10;
-        arData->unk18 = porigranged->unk18;
-        arData->unk20 = porigranged->unk20;
-        arData->unk28 = porigranged->unk28;
+    Cls* src = res->ptr98;
+    if (src != nullptr) {
+        arData->unk00 = src->unk00;
+        arData->unk08 = src->unk08;
+        arData->unk10 = src->unk10;
+        arData->unk18 = src->unk18;
+        arData->unk20 = src->unk20;
+        arData->unk28 = src->unk28;
     }
 }
 }   // namespace ns_WeaponProperties_GetOriginalRangedData
@@ -6290,8 +6290,8 @@ void SetWeaponZoomDataImageSpaceProperty(TBO_InstanceData* arData, const BGSModP
     BGSZoomData* zoomData = WeaponProperties_GetOrCreateZoomData(arData);
     if (zoomData && !(arMod->operationFlags & 0x1800))
     {
-        TESForm* pform = arMod->value.form;
-        zoomData->imageSpaceModifier = (pform && pform->formType == TESImageSpaceModifier::kTypeID) ? static_cast<TESImageSpaceModifier*>(pform) : 0;
+        TESForm* form = arMod->value.form;
+        zoomData->imageSpaceModifier = (form && form->formType == TESImageSpaceModifier::kTypeID) ? static_cast<TESImageSpaceModifier*>(form) : 0;
     }
 }
 }   // namespace ns_WeaponProperties_ModZoomIS
@@ -6524,8 +6524,8 @@ void SetWeaponOverrideProjectileProperty(TBO_InstanceData* arData, const BGSModP
     WeaponFiringData* firingData = WeaponProperties_GetOrCreateRangedData(arData);
     if (firingData && !(arMod->operationFlags & 0x1800))
     {
-        TESForm* pform = arMod->value.form;
-        firingData->overrideProjectile = (pform && pform->formType == BGSProjectile::kTypeID) ? static_cast<BGSProjectile*>(pform) : 0;
+        TESForm* form = arMod->value.form;
+        firingData->overrideProjectile = (form && form->formType == BGSProjectile::kTypeID) ? static_cast<BGSProjectile*>(form) : 0;
     }
 }
 }   // namespace ns_WeaponProperties_ModRangedOverrideProj

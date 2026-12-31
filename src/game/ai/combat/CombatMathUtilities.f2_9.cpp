@@ -176,8 +176,8 @@ void CreateBoundingBox(const BSScrapArray<NiPoint3> &arLocationArray, Box &arBox
     }
   }
 
-  const NiPoint3 vec = arLocationArray[second] - arLocationArray[first];
-  NiPoint3 axis = vec.Cross(NiPoint3::UNIT_Z);
+  const NiPoint3 diff = arLocationArray[second] - arLocationArray[first];
+  NiPoint3 axis = diff.Cross(NiPoint3::UNIT_Z);
   axis.Unitize();
 
   float lo = 0.0f, hi = 0.0f, zlo = 0.0f, zhi = 0.0f;

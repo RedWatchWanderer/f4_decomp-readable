@@ -3337,8 +3337,8 @@ bool Actor::IsPowerAttacking()
         if (pCurrentProcess != 0)
         {
             auto t1 = pCurrentProcess;
-            Object2* spattackData = AIProcess_GetAttackData(t1);
-            value2 = spattackData;
+            Object2* result = AIProcess_GetAttackData(t1);
+            value2 = result;
         }
         else
         {

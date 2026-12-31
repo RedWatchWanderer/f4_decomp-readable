@@ -427,10 +427,10 @@ bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
         }
         else if (usType == 1)
         {
-            TESObjectREFR* prefr = GetInventoryObjectRefr(
+            TESObjectREFR* pRefr = GetInventoryObjectRefr(
                 static_cast<unsigned short>(auiHandle >> 32),
                 static_cast<unsigned int>(auiHandle));
-            bLoaded = prefr && !IsFormStillLoading(prefr);
+            bLoaded = pRefr && !IsFormStillLoading(pRefr);
         }
         else if (usType == 2)
         {

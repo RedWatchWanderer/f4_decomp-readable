@@ -807,9 +807,9 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         if (eLocType == 0)
             hRef = iRefHandle;
         SmartPtr spref(&hRef);
-        TESObjectCELL* pparentCell = spref.p ? spref.p->parentCell : 0;
+        TESObjectCELL* cell = spref.p ? spref.p->parentCell : 0;
         const char* refName = "(none)";
-        const char* cellName = pparentCell ? pparentCell->GetEditorID() : refName;
+        const char* cellName = cell ? cell->GetEditorID() : refName;
         if (spref.p)
             refName = spref.p->GetEditorID();
         FormatBSString(&aString, "'%s' in '%s' radius %u", refName, cellName, GetRadius());

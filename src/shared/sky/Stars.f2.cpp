@@ -236,14 +236,14 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
     float fEndSunsetColors = apSky->GetEndSunsetColors();
     float fSunriseEnd = apSky->GetSunriseEnd();
     float fBeginSunriseColors = apSky->GetBeginSunriseColors();
-    float fBeginFadeIn = fEndSunsetColors - (fEndSunsetColors - fSunsetBegin) * 0.5f;
+    float fSunsetStart = fEndSunsetColors - (fEndSunsetColors - fSunsetBegin) * 0.5f;
     float fSunriseStop = fSunriseEnd - (fSunriseEnd - fBeginSunriseColors) * 0.5f;
     if (fBeginSunriseColors < fhour && fhour < fSunriseStop)
         fAlpha = (fSunriseStop - fhour) / (fSunriseStop - fBeginSunriseColors);
-    else if (fSunriseStop <= fhour && fhour <= fBeginFadeIn)
+    else if (fSunriseStop <= fhour && fhour <= fSunsetStart)
         fAlpha = 0.0f;
-    else if (fBeginFadeIn < fhour && fhour < fEndSunsetColors)
-        fAlpha = (fhour - fBeginFadeIn) / (fEndSunsetColors - fBeginFadeIn);
+    else if (fSunsetStart < fhour && fhour < fEndSunsetColors)
+        fAlpha = (fhour - fSunsetStart) / (fEndSunsetColors - fSunsetStart);
     else
         fAlpha = 1.0f;
     if (fAlpha > 0.0f && !(NiColor_BLACK.r == apSky->kColor.r && NiColor_BLACK.g == apSky->kColor.g && NiColor_BLACK.b == apSky->kColor.b)) {

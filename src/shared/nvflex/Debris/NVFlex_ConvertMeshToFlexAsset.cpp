@@ -159,10 +159,10 @@ namespace NVFlex {
                 positions.Add(NiPoint3A(position) * scale);
             }
 
-            const uint16_t* pidata = pda->GetIndices();
+            const uint16_t* source = pda->GetIndices();
             const uint32_t count = 3 * mesh->triangleCount;
             for (uint32_t j = 0; j < count; ++j)
-                indices.Add(baseVertex + pidata[j]);
+                indices.Add(baseVertex + source[j]);
             BSGraphics::gRenderer.ReleaseTriShapeDataAccess(pda);
         }
 

@@ -2834,14 +2834,14 @@ unsigned __int64 CompressedArchiveFile::StandardReadF(void* apReadBuffer, unsign
                 pzstream->next_in = reinterpret_cast<unsigned char*>(m_pBuffer + m_uiPos);
                 if (uiAvailable)
                 {
-                    int ret = inflate(pzstream, Z_SYNC_FLUSH);
-                    if (ret == Z_DATA_ERROR || ret == Z_STREAM_ERROR || ret == Z_NEED_DICT || ret == Z_MEM_ERROR)
+                    int iStatus = inflate(pzstream, Z_SYNC_FLUSH);
+                    if (iStatus == Z_DATA_ERROR || iStatus == Z_STREAM_ERROR || iStatus == Z_NEED_DICT || iStatus == Z_MEM_ERROR)
                     {
                         inflateEnd(pzstream);
                         uiRemaining = 0;
                         break;
                     }
-                    if (ret == Z_STREAM_END)
+                    if (iStatus == Z_STREAM_END)
                         break;
                 }
                 m_uiPos += uiAvailable - pzstream->avail_in;

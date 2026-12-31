@@ -4091,8 +4091,8 @@ fallback:
         return;
 
     list = apObj->GetSubObjectList();
-    for (uint32_t i = 0; i < list->count; ++i)
-        SetEnv((NiAVObject *)(list->entries[i]), apSubObjectName, apMap, apNormals, afScale);
+    for (uint32_t index = 0; index < list->count; ++index)
+        SetEnv((NiAVObject *)(list->entries[index]), apSubObjectName, apMap, apNormals, afScale);
 }
 }   // namespace ns_SetEnv
 
@@ -13540,10 +13540,10 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13551,20 +13551,20 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* end = variable + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && econtinue == BSContainer::kContinue; ++variable) {
+        for (; variable != end && result == BSContainer::kContinue; ++variable) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            econtinue = arFunctor(*variable, flags);
+            result = arFunctor(*variable, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return econtinue;
+    return result;
 }
 
 }
@@ -13666,10 +13666,10 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13677,20 +13677,20 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* end = variable + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && econtinue == BSContainer::kContinue; ++variable) {
+        for (; variable != end && result == BSContainer::kContinue; ++variable) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            econtinue = arFunctor(*variable, flags);
+            result = arFunctor(*variable, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return econtinue;
+    return result;
 }
 
 }
@@ -13792,10 +13792,10 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13803,20 +13803,20 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* end = variable + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && econtinue == BSContainer::kContinue; ++variable) {
+        for (; variable != end && result == BSContainer::kContinue; ++variable) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            econtinue = arFunctor(*variable, flags);
+            result = arFunctor(*variable, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return econtinue;
+    return result;
 }
 
 }
@@ -14044,10 +14044,10 @@ private:
 BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector& arFunctor,
                                                           ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult econtinue = BSContainer::kContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (eLinkedValid == 3) {
         if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -14055,20 +14055,20 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
         const VariableInfo* variable = reinterpret_cast<const VariableInfo*>(userFlags + uiUserFlagCount);
         const VariableInfo* end = variable + variableCount;
         BSBitReader flagReader = {reinterpret_cast<const uint64_t*>(end), 0, 0};
-        for (; variable != end && econtinue == BSContainer::kContinue; ++variable) {
+        for (; variable != end && result == BSContainer::kContinue; ++variable) {
             const unsigned int flagCount = uiVariableUserFlagCount;
             size_t flags = 0;
             if (flagCount > 0) {
                 flags = ReadVariableUserFlags(flagReader, flagCount);
             }
-            econtinue = arFunctor(*variable, flags);
+            result = arFunctor(*variable, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::kContinue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::kContinue) {
+            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
         }
     }
-    return econtinue;
+    return result;
 }
 
 }

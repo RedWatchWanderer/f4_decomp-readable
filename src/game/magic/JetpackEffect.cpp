@@ -429,8 +429,8 @@ extern "C" void JetpackEffect_RegisterHandlers(JetpackEffect* self)
 {
     void* p = self->pTarget;
     if (p != nullptr) {
-        void* ptargetActor = MagicTarget_GetTargetAsActor(p);
-        if (ptargetActor != nullptr && ptargetActor == TESObjectREFR_pPlayerRefr) {
+        void* r = MagicTarget_GetTargetAsActor(p);
+        if (r != nullptr && r == TESObjectREFR_pPlayerRefr) {
             void* base = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             BSTEventSource_MenuModeChangeEvent_RegisterSink(reinterpret_cast<uint8_t*>(base) + 0x70, reinterpret_cast<uint8_t*>(self) + 0xC8);
         }

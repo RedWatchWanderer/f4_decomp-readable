@@ -754,8 +754,8 @@ void CalmEffect_Start(CalmEffect* effect)
                 ptargetActor->StopCombat();
                 CombatManager_StopCombatWithActor(BSTSingletonSDMBase_pinstanceS_CombatManager, ptargetActor);
             } else if (ptargetActor->pCurrentProcess && Actor_IsFleeing(ptargetActor)) {
-                TESPackage* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(ptargetActor->pCurrentProcess);
-                if (ppack && ppack->PackData_cPackType == 0x16) {
+                TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(ptargetActor->pCurrentProcess);
+                if (package && package->PackData_cPackType == 0x16) {
                     Actor_EndInterruptPackage(ptargetActor, 0);
                 }
             }

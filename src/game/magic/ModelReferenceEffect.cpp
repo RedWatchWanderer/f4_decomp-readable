@@ -1861,9 +1861,9 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
         loadStream.stream.vtbl = AnimationStreamLoadGame_vftable;
         loadStream.stream.buffer = &loadStream.buffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &loadStream.stream)) {
-            void* pmanager = NiControllerManager_GetNiControllerManager(spArtObject3D);
-            if (pmanager != 0)
-                TESObjectREFR_LoadControllerManager(pmanager, &loadStream.buffer, real_bf800000);
+            void* obj = NiControllerManager_GetNiControllerManager(spArtObject3D);
+            if (obj != 0)
+                TESObjectREFR_LoadControllerManager(obj, &loadStream.buffer, real_bf800000);
         }
 
         AnimationStreamLoadGame_dtor(&loadStream.stream);

@@ -1257,9 +1257,9 @@ uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
         *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult941);
         return callResult941;
     } else {
-        const uint64_t ibytesRead = NiFile_DoRead(self, apBuffer, auiBytes);
-        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + ibytesRead);
-        return ibytesRead;
+        const uint64_t callResult781 = NiFile_DoRead(self, apBuffer, auiBytes);
+        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult781);
+        return callResult781;
     }
 }
 

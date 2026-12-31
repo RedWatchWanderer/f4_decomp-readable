@@ -4563,14 +4563,14 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetShouldAttack_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     int shouldAttack = 0;
-    Actor* pactor = apParam1 ? ((TESObjectREFR*)apParam1)->AsActor() : 0;
+    Actor* target = apParam1 ? ((TESObjectREFR*)apParam1)->AsActor() : 0;
     if (arData.m_actionRef) {
-        Actor* pact = arData.m_actionRef->AsActor();
-        if (pact && pactor) {
-            if (pactor->FUN_7f0() && pactor->m_combatGroup) {
-                if (BSTSingletonSDMBase_pinstanceS_CombatManager->GetWantToHelpTarget(pact, pactor))
+        Actor* actor = arData.m_actionRef->AsActor();
+        if (actor && target) {
+            if (target->FUN_7f0() && target->m_combatGroup) {
+                if (BSTSingletonSDMBase_pinstanceS_CombatManager->GetWantToHelpTarget(actor, target))
                     shouldAttack = 100;
-            } else if (pact->GetShouldAttackActor(pactor, 0xff)) {
+            } else if (actor->GetShouldAttackActor(target, 0xff)) {
                 shouldAttack = 100;
             }
             afReturnValue = (float)shouldAttack;
@@ -5309,8 +5309,8 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetInFaction_Eval(ConditionCheckParams& arData, TESForm* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    TESFaction* pfac = apParam1 ? apParam1->AsFaction() : 0;
-    if (arData.m_actionRef == pInFactionRef && pfac == pFaction) {
+    TESFaction* faction = apParam1 ? apParam1->AsFaction() : 0;
+    if (arData.m_actionRef == pInFactionRef && faction == pFaction) {
         afReturnValue = fInFaction;
     } else {
         if (!arData.m_actionRef)
@@ -5318,11 +5318,11 @@ bool Cmd_GetInFaction_Eval(ConditionCheckParams& arData, TESForm* apParam1, void
         Actor* pact = arData.m_actionRef->AsActor();
         if (!pact)
             return true;
-        if (pact->IsInFaction(pfac))
+        if (pact->IsInFaction(faction))
             afReturnValue = 1.0f;
         TESObjectREFR* ref = arData.m_actionRef;
         float value = afReturnValue;
-        pFaction = pfac;
+        pFaction = faction;
         pInFactionRef = ref;
         fInFaction = value;
     }
@@ -8242,15 +8242,15 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetIsCurrentPackage_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    Actor* pactor = 0;
+    Actor* actor = 0;
     if (arData.m_actionRef)
-        pactor = arData.m_actionRef->AsActor();
+        actor = arData.m_actionRef->AsActor();
     TESPackage* ppackage = apParam1 ? ((TESForm*)apParam1)->AsPackage() : 0;
-    if (pactor && ppackage) {
-        TESPackage* pactorpack = pactor->GetPackageSetAsPcurrent();
+    if (actor && ppackage) {
+        TESPackage* pactorpack = actor->GetPackageSetAsPcurrent();
         if (pactorpack) {
             if (pactorpack->GetIsCreated()) {
-                TESPackage* ppackageExtra = ExtraDataList_GetPackageExtra(pactor->m_extraList);
+                TESPackage* ppackageExtra = ExtraDataList_GetPackageExtra(actor->m_extraList);
                 if (ppackageExtra)
                     pactorpack = ppackageExtra;
             }

@@ -1778,20 +1778,20 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateHazardAtLocation(TESBoundOb
                                                                       TESWorldSpace *apWorld, bool abForcePersist) {
     Hazard *pHazard = 0;
     if (apObject && apObject->formType == 0x34) {
-        TESObjectCELL *pnewparent;
+        TESObjectCELL *pCell;
         if (apWorld) {
             short x = static_cast<short>(static_cast<int>(FloorToFloat(aLocation.x)) >> 12);
             short y = static_cast<short>(static_cast<int>(FloorToFloat(aLocation.y)) >> 12);
-            pnewparent = TESWorldSpace_GetCellFromKey(apWorld, (static_cast<unsigned>(x) << 16) | static_cast<unsigned short>(y));
-            if (!pnewparent)
+            pCell = TESWorldSpace_GetCellFromKey(apWorld, (static_cast<unsigned>(x) << 16) | static_cast<unsigned short>(y));
+            if (!pCell)
                 TESObjectREFR_GetWorldSpace(pPlayer_2);
         } else {
-            pnewparent = apInterior;
+            pCell = apInterior;
         }
-        if (pnewparent) {
+        if (pCell) {
             SpawnData spawnData;
             spawnData.pHazard = reinterpret_cast<BGSHazard *>(apObject);
-            spawnData.pCell = pnewparent;
+            spawnData.pCell = pCell;
             spawnData.Location = aLocation;
             spawnData.bMustSpawn = true;
             spawnData.bPersistent = abForcePersist;

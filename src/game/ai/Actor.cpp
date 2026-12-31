@@ -30552,7 +30552,7 @@ bool Actor::IsRagdollAtRest()
     if (p3d != nullptr)
     {
         float fRootVelocitySqr = 0.0f;
-        float fheadVelSqr = 0.0f;
+        float fHeadVelocitySqr = 0.0f;
         BGSBodyPartData* pBodyPartData = nullptr;
         if (BGSBodyPartData_pPlayerBodyPartData != nullptr && this == TESObjectREFR::pPlayerRefr)
             pBodyPartData = BGSBodyPartData_pPlayerBodyPartData;
@@ -30573,7 +30573,7 @@ bool Actor::IsRagdollAtRest()
                 if (pheadAV != nullptr)
                 {
                     bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::GetbhkNPCollisionObject(pheadAV);
-                    fheadVelSqr = GetVelocitySqr(pcolObj);
+                    fHeadVelocitySqr = GetVelocitySqr(pcolObj);
                 }
             }
         }
@@ -30586,14 +30586,14 @@ bool Actor::IsRagdollAtRest()
             else
                 fRootVelocitySqr = 0.0f;   // Q14: mirrors inlined GetVelocitySqr and weights fRootVelocitySqr into xmm6
         }
-        if (!(fheadVelSqr > fRootVelocitySqr))
-            fheadVelSqr = fRootVelocitySqr;
+        if (!(fHeadVelocitySqr > fRootVelocitySqr))
+            fHeadVelocitySqr = fRootVelocitySqr;
         bool bAtRest;
         bool bInWater = (((m_uFlags & 0x40000) >> 18) != 0);   // Q14: bool temp keeps shr/test al,1 and separate epilogues
         if (bInWater)
-            bAtRest = fheadVelSqr < 0.15f;
+            bAtRest = fHeadVelocitySqr < 0.15f;
         else
-            bAtRest = fheadVelSqr < 0.025f;
+            bAtRest = fHeadVelocitySqr < 0.025f;
         return bAtRest;
     }
     return true;

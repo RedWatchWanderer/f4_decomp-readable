@@ -1878,9 +1878,9 @@ void TES::RunAnimations(RunAnimationsParams& arParams)
     else
         GridCellArray_RunAnimations(pGridCellA);
     if (pWorldSpace) {
-        Target* pskycell = (Target*)TESWorldSpace_GetSkyCell(pWorldSpace);
-        if (pskycell)
-            TESObjectCELL_RunAnimations(pskycell, &arParams);
+        Target* t2 = (Target*)TESWorldSpace_GetSkyCell(pWorldSpace);
+        if (t2)
+            TESObjectCELL_RunAnimations(t2, &arParams);
     }
 }
 }   // namespace ns_TES_RunAnimations
@@ -3613,9 +3613,9 @@ public:
 
 const void* TES::TES_GetMapNameForLocation(const NiPoint3& arWorldLoc, TESWorldSpace* apWorldSpace) const
 {
-    TESWorldSpace* pworldspace = apWorldSpace ? apWorldSpace : pWorldSpace;
-    if (pworldspace != nullptr)
-        return TESWorldSpace_GetMapNameForLocation(pworldspace, arWorldLoc);
+    TESWorldSpace* space = apWorldSpace ? apWorldSpace : pWorldSpace;
+    if (space != nullptr)
+        return TESWorldSpace_GetMapNameForLocation(space, arWorldLoc);
     if (!(BGSLocalizedString_QEmptyString_local_static_guard & 1)) {
         BGSLocalizedString_QEmptyString_local_static_guard |= 1;
         BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, str_empty);

@@ -3263,20 +3263,20 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(NiStream& kStream, un
     unsigned int uidatasize = vertexBytes;
     const unsigned int indexBytes = auiIndexCount * 2;
     ScrapHeap* heap = MemoryManager::Get()->GetThreadScrapHeap();
-    void* pbuffer = heap->Allocate(vertexBytes * 2, 8);
+    void* vertexData = heap->Allocate(vertexBytes * 2, 8);
     MemoryManager::AutoScrapBuffer ibbuf(indexBytes * 2, 8);
-    kStream.m_pkIstr->Read(pbuffer, vertexBytes);
+    kStream.m_pkIstr->Read(vertexData, vertexBytes);
     kStream.m_pkIstr->Read(ibbuf.data, indexBytes);
     TriShape* ptrishape = new (BSGraphics_TriShapeCache_pAlloc->Allocate()) TriShape;
-    ptrishape->pVB = CreateVertexBuffer(uidatasize, pbuffer, stride, auiVertexDesc);
+    ptrishape->pVB = CreateVertexBuffer(uidatasize, vertexData, stride, auiVertexDesc);
 
     if (uidatasize && !apDynData) {
         const size_t bytes = uidatasize;
         char* copy = static_cast<char*>(MemoryManager::Get()->Allocate(bytes, 0, false));
-        memcpy_s(copy, bytes, pbuffer, bytes);
+        memcpy_s(copy, bytes, vertexData, bytes);
         apDynData = copy;
     }
-    MemoryManager::Get()->GetThreadScrapHeap()->Deallocate(pbuffer);
+    MemoryManager::Get()->GetThreadScrapHeap()->Deallocate(vertexData);
 
     BSD3DResourceCreator::BufferCreationRequest request;
     request.bufferType = 1;
@@ -23893,8 +23893,8 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* pbase = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x2000, false, false);
-        pallocPage = static_cast<uint8_t*>(pbase) + 0x1fe0;
+        void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x2000, false, false);
+        pallocPage = static_cast<uint8_t*>(mem) + 0x1fe0;
         BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, pallocPage);
     }
 done:

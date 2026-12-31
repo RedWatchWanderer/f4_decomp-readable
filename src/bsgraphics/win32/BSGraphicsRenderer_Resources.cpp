@@ -313,16 +313,16 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* pbuffer = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiTotalSize, 0, false);
-        arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(pbuffer, uiTotalSize);
+        void* data = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiTotalSize, 0, false);
+        arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(data, uiTotalSize);
 
-        unsigned int flags = *(unsigned int*)((char*)pbuffer + 0x50);
-        bool dxt = (flags & 4) != 0 && *(unsigned int*)((char*)pbuffer + 0x54) == 0x30315844;
+        unsigned int flags = *(unsigned int*)((char*)data + 0x50);
+        bool dxt = (flags & 4) != 0 && *(unsigned int*)((char*)data + 0x54) == 0x30315844;
 
         if ((flags & 0x40) != 0 &&
-            *(unsigned int*)((char*)pbuffer + 0x58) == 24 &&
-            *(unsigned int*)((char*)pbuffer + 0x10) == 256 &&
-            *(unsigned int*)((char*)pbuffer + 0xc) == 16)
+            *(unsigned int*)((char*)data + 0x58) == 24 &&
+            *(unsigned int*)((char*)data + 0x10) == 256 &&
+            *(unsigned int*)((char*)data + 0xc) == 16)
         {
             desc.Depth = 16;
             desc.Width = 16;
@@ -336,11 +336,11 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
 
             void* instance = MemoryManager_Instance();
             void* heap = MemoryManager_GetThreadScrapHeap(instance);
-            void* pmem = ScrapHeap_Allocate(heap, 0x4000, 8);
+            void* scratch = ScrapHeap_Allocate(heap, 0x4000, 8);
 
             unsigned int offset = 0x80 + (dxt ? 0x14 : 0);
-            unsigned char* psrc = (unsigned char*)pbuffer + offset;
-            unsigned char* dstBase = (unsigned char*)pmem;
+            unsigned char* src = (unsigned char*)data + offset;
+            unsigned char* dstBase = (unsigned char*)scratch;
             for (__int64 layer = 16; layer != 0; --layer)
             {
                 unsigned char* pdst = dstBase;
@@ -348,35 +348,35 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
                 {
                     for (__int64 pixel = 4; pixel != 0; --pixel)
                     {
-                        pdst[2] = psrc[0];
-                        pdst[1] = psrc[1];
-                        unsigned char red0 = psrc[2];
+                        pdst[2] = src[0];
+                        pdst[1] = src[1];
+                        unsigned char red0 = src[2];
                         pdst[3] = 0;
                         pdst[0] = red0;
-                        pdst[6] = psrc[3];
-                        pdst[5] = psrc[4];
-                        unsigned char red1 = psrc[5];
+                        pdst[6] = src[3];
+                        pdst[5] = src[4];
+                        unsigned char red1 = src[5];
                         pdst[7] = 0;
                         pdst[4] = red1;
-                        pdst[10] = psrc[6];
-                        pdst[9] = psrc[7];
-                        unsigned char red2 = psrc[8];
+                        pdst[10] = src[6];
+                        pdst[9] = src[7];
+                        unsigned char red2 = src[8];
                         pdst[11] = 0;
                         pdst[8] = red2;
-                        pdst[14] = psrc[9];
-                        pdst[13] = psrc[10];
-                        unsigned char red3 = psrc[11];
+                        pdst[14] = src[9];
+                        pdst[13] = src[10];
+                        unsigned char red3 = src[11];
                         pdst[15] = 0;
                         pdst[12] = red3;
                         pdst += 16;
-                        psrc += 12;
+                        src += 12;
                     }
                     pdst += 960;
                 }
                 dstBase += 64;
             }
 
-            srd.pSysMem = pmem;
+            srd.pSysMem = scratch;
             srd.SysMemPitch = (unsigned int)nil;
             srd.SysMemSlicePitch = (unsigned int)nil;
             BSGraphics_GetSurfaceInfo(desc.Width, desc.Height, desc.Format, &srd.SysMemSlicePitch, &srd.SysMemPitch);
@@ -401,12 +401,12 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* heap2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-            ScrapHeap_Deallocate(heap2, pmem);
+            ScrapHeap_Deallocate(heap2, scratch);
         }
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pbuffer, false);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, false);
     }
     return pbsgtex;
 }
@@ -711,11 +711,11 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
 {
     StreamInfo kfileinfo;
     stream->GetInfo(&kfileinfo);
-    const uint32_t uifilesize = (uint32_t)kfileinfo.size;
+    const uint32_t size = (uint32_t)kfileinfo.size;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uifilesize, 0, false);
-    stream->m_uiAbsoluteCurrentPos += stream->ReadBytes(pbuffer, uifilesize);
+    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    stream->m_uiAbsoluteCurrentPos += stream->ReadBytes(pbuffer, size);
 
     const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;
@@ -746,7 +746,7 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
         apOutSourceHeader->unk07 = 0;
     }
     if (bresult)
-        bresult = BSGraphics_LoadTextureDataToArraySlice(apTexture, data, uifilesize - dataOffset, auiSlice);
+        bresult = BSGraphics_LoadTextureDataToArraySlice(apTexture, data, size - dataOffset, auiSlice);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1304,7 +1304,7 @@ unsigned int BitsPerPixel(DXGI_FORMAT aeFormat);
 void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT aeFormat, unsigned int* apNumBytesOut, unsigned int* apRowBytesOut)
 {
     unsigned int numBytes = 0;
-    unsigned int uirowbytes = 0;
+    unsigned int rowBytes = 0;
     unsigned int numRows = 0;
 
     bool bc = false;
@@ -1361,24 +1361,24 @@ void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT a
             if (numBlocksHigh < 1)
                 numBlocksHigh = 1;
         }
-        uirowbytes = numBlocksWide * bcnumBytesPerBlock;
+        rowBytes = numBlocksWide * bcnumBytesPerBlock;
         numRows = numBlocksHigh;
     }
     else if (packed)
     {
-        uirowbytes = ((auiWidth + 1) >> 1) * 4;
+        rowBytes = ((auiWidth + 1) >> 1) * 4;
         numRows = auiHeight;
     }
     else
     {
         unsigned int bpp = BitsPerPixel(aeFormat);
-        uirowbytes = (auiWidth * bpp + 7) / 8;
+        rowBytes = (auiWidth * bpp + 7) / 8;
         numRows = auiHeight;
     }
 
-    numBytes = uirowbytes * numRows;
+    numBytes = rowBytes * numRows;
     *apNumBytesOut = numBytes;
-    *apRowBytesOut = uirowbytes;
+    *apRowBytesOut = rowBytes;
 }
 }
 }   // namespace ns_BSGraphics_GetSurfaceInfo

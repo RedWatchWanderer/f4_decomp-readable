@@ -7852,9 +7852,9 @@ extern "C" int32_t TESObjectREFR_GetBodyObject(TESObjectREFR* self)
     if (sub != nullptr && sub->unk1a == 0x2D) {
         void** vtable = self->vtable;
         typedef TESObjectREFR_GetBodyObject_Result* (*GetFunc)(TESObjectREFR*);
-        TESObjectREFR_GetBodyObject_Result* prace = reinterpret_cast<GetFunc>(vtable[0x488 / 8])(self);
-        if (prace != nullptr) {
-            return static_cast<int32_t>(prace->unk1c4);
+        TESObjectREFR_GetBodyObject_Result* result = reinterpret_cast<GetFunc>(vtable[0x488 / 8])(self);
+        if (result != nullptr) {
+            return static_cast<int32_t>(result->unk1c4);
         }
     }
     return BO_NONE;
@@ -8579,13 +8579,13 @@ void TESObjectREFR::ShowDefaultOffAddonLights(NiNode *apNode, bool abShow, bool 
   if (apNode->IsKindOf(&BSValueNode_ms_RTTI)) {
     BGSAddonNode *paddonNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(static_cast<BSValueNode *>(apNode)->iValue);
     if (paddonNode) {
-      TESObjectLIGH *plightForm = paddonNode->pLight;
-      if (plightForm && plightForm->IsOffByDefault() && !plightForm->texture.QLength()) {
+      TESObjectLIGH *pLight = paddonNode->pLight;
+      if (pLight && pLight->IsOffByDefault() && !pLight->texture.QLength()) {
         NiLight *ptestLight = 0;
         if (abShow) {
           BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(apNode, FindLightFunctor(&ptestLight));
           if (!ptestLight) {
-            plightForm->GenDynamic(0, apNode, true, true, false, 0, 0.0f, abForceShadowsOff);
+            pLight->GenDynamic(0, apNode, true, true, false, 0, 0.0f, abForceShadowsOff);
             BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(apNode, EnableLightFunctor());
           }
         } else {
@@ -17515,22 +17515,22 @@ void TESObjectREFR::AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
                 void* value14 = apWeapon;
                 if (0 != pfn)
                 {
-                    void* psuffix = 0;
+                    void* value9 = 0;
                     void* rmod = apWeapon->pEmbeddedWeaponMod;
                     if (0 != result3)
                     {
                         void* __restrict value6 = apWeapon->pEmbeddedWeaponMod;
                         void* result5 = BSFixedString_QString(result3);
                         void* result6 = GetNodeSuffix(result5);
-                        psuffix = result6;
+                        value9 = result6;
                         rmod = value6;
                     }
-                    unsigned char result7 = BGSObjectInstanceExtra_AlreadyAttached(pfn, rmod, psuffix);
+                    unsigned char result7 = BGSObjectInstanceExtra_AlreadyAttached(pfn, rmod, value9);
                     if (result7 == 0)
                     {
-                        BGSMod_Attachment_Mod_TryAttach3DRecurse(rmod, pfn, psuffix, 0);
+                        BGSMod_Attachment_Mod_TryAttach3DRecurse(rmod, pfn, value9, 0);
                     }
-                    value13 = psuffix;
+                    value13 = value9;
                     value14 = rmod;
                     value15 = value13;
                 }
@@ -23628,15 +23628,15 @@ public:
 // src: PC_PDB_2019 0x14040c6d0
 bool TESObjectREFR::IsActivationBlocked() const
 {
-    const BGSKeyword* pkeyword = ActivationBlockedKeywordObject_pForm;
-    bool keywordCheck;
-    if (pkeyword) {
+    const BGSKeyword* keyword = ActivationBlockedKeywordObject_pForm;
+    bool blockedByKeyword;
+    if (keyword) {
         const TBO_InstanceData* instance = ExtraData()->GetInstanceData();
-        keywordCheck = KeywordForm().HasKeyword(pkeyword, instance);
+        blockedByKeyword = KeywordForm().HasKeyword(keyword, instance);
     } else {
-        keywordCheck = false;
+        blockedByKeyword = false;
     }
-    return ExtraData()->GetExtraFlag(kBlockActivation) || keywordCheck;
+    return ExtraData()->GetExtraFlag(kBlockActivation) || blockedByKeyword;
 }
 }   // namespace ns_TESObjectREFR_IsActivationBlocked
 

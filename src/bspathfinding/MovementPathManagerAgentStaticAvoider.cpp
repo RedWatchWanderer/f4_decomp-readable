@@ -432,7 +432,7 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
     const BSTSmartPointer<BSPathingSolution> &) {
   spRequest = aspRequest;
   float fScale = pMovementController->GetScale();
-  float fminDistanceThreshold = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
+  float fMinDistance = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
   IMovementParameters *pparams =
       spRequest.pObject ? spRequest.pObject->pMovementParameters : 0;
   Movement::MaxSpeeds maxSpeeds;
@@ -445,15 +445,15 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
       MovementUtils::EstimateTransitionDistance(pMovementController->GetCurrentSpeed(), ftargetSpeed,
                                                 facceleration, fdeceleration,
                                                 fErrorDistanceThreshold, fErrorTimeThreshold);
-      if (fminDistanceThreshold > fErrorDistanceThreshold)
-        fErrorDistanceThreshold = fminDistanceThreshold;
+      if (fMinDistance > fErrorDistanceThreshold)
+        fErrorDistanceThreshold = fMinDistance;
       if (fTotalTimeThresholdC_uValue_str > fErrorTimeThreshold)
         fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
       UpdateAvoidance();
       return;
     }
   }
-  fErrorDistanceThreshold = fminDistanceThreshold;
+  fErrorDistanceThreshold = fMinDistance;
   fErrorTimeThreshold = fTotalTimeThresholdC_uValue_str;
   UpdateAvoidance();
 }

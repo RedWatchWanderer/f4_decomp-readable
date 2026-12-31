@@ -802,9 +802,9 @@ void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCance
                       params.uiMinSlope = slope->GetMinSlope(pgrass);
                       params.uiMaxSlope = pgrass->vtable->GetMaxSlope(pgrass);
                     }
-                    unsigned uicount = CreateGrass(params);
-                    if (uicount)
-                      pshape->UpdateInstance(uicount, pInstanceData);
+                    unsigned uihandle = CreateGrass(params);
+                    if (uihandle)
+                      pshape->UpdateInstance(uihandle, pInstanceData);
                   }
                 }
               }

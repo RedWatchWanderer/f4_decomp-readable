@@ -1730,10 +1730,10 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
                 artObject3D->m_kLocal_m_Translate_x = apThis->FixedLocation_x;
                 artObject3D->m_kLocal_m_Translate_y = apThis->FixedLocation_y;
                 artObject3D->m_kLocal_m_Translate_z = apThis->FixedLocation_z;
-                void* pmanager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
-                if (pmanager != 0)
+                void* controllerManager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
+                if (controllerManager != 0)
                 {
-                    TESObjectREFR_LoadControllerManager(pmanager, &lfb, real_bf800000);
+                    TESObjectREFR_LoadControllerManager(controllerManager, &lfb, real_bf800000);
                 }
             }
         }

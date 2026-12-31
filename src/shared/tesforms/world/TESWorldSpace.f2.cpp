@@ -237,26 +237,26 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 
 	float fScale = WorldMapOffsetData.fMapScale;
 	if (fScale != real_3f800000 && fScale != 0.0f) {
-		NiPoint3 center;
-		center.x = MinimumCoords.x + MaximumCoords.x;
-		center.y = MinimumCoords.y + MaximumCoords.y;
-		center.z = 0.0f;
-		center.x *= real_3f000000;
-		center.y *= real_3f000000;
+		NiPoint3 kCenter;
+		kCenter.x = MinimumCoords.x + MaximumCoords.x;
+		kCenter.y = MinimumCoords.y + MaximumCoords.y;
+		kCenter.z = 0.0f;
+		kCenter.x *= real_3f000000;
+		kCenter.y *= real_3f000000;
 
 		NiPoint3 diff;
-		diff.x = aMapCoord.x - center.x;
-		diff.y = aMapCoord.y - center.y;
-		diff.z = aMapCoord.z - center.z;
+		diff.x = aMapCoord.x - kCenter.x;
+		diff.y = aMapCoord.y - kCenter.y;
+		diff.z = aMapCoord.z - kCenter.z;
 
 		float fFactor = abInverse ? (real_3f800000 / fScale) : fScale;
 		diff.x *= fFactor;
 		diff.y *= fFactor;
 		diff.z *= fFactor;
 
-		aMapCoord.x = center.x + diff.x;
-		aMapCoord.y = center.y + diff.y;
-		aMapCoord.z = center.z + diff.z;
+		aMapCoord.x = kCenter.x + diff.x;
+		aMapCoord.y = kCenter.y + diff.y;
+		aMapCoord.z = kCenter.z + diff.z;
 	}
 
 	if (!abInverse) {

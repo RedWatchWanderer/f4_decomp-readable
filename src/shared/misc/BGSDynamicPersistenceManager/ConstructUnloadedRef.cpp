@@ -302,12 +302,12 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
             {
                 ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
                 pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
-                AIProcess* pprocess = pActor->pCurrentProcess;
+                AIProcess* pProcess = pActor->pCurrentProcess;
                 pActor->pCurrentProcess = 0;
-                if (pprocess)
+                if (pProcess)
                 {
-                    pprocess->~AIProcess();
-                    MemoryManager::Instance().Deallocate(pprocess, false);
+                    pProcess->~AIProcess();
+                    MemoryManager::Instance().Deallocate(pProcess, false);
                 }
             }
         }

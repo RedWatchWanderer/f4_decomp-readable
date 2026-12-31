@@ -2422,23 +2422,23 @@ extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, v
 {
     void* local = nullptr;
     CombatUtilities_CalculateItemRanges(arAttacker, b, &local);
-    float faccurateRange;
+    float result;
     void* rax = *b;
     if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x2b) {
         uint8_t v = *(reinterpret_cast<uint8_t*>(rax) + 0x2cf);
         uint8_t d = static_cast<uint8_t>(v - 7);
         if ((d & 0xfd) == 0) {
-            faccurateRange = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
+            result = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
             goto done;
         }
     }
-    faccurateRange = real_7f7fffff;
+    result = real_7f7fffff;
 done:
     float xmm1 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(&local) + 4);
-    if (xmm1 < faccurateRange) {
-        faccurateRange = xmm1;
+    if (xmm1 < result) {
+        result = xmm1;
     }
-    return faccurateRange;
+    return result;
 }
 }   // namespace ns_CombatUtilities_CalculateItemAccurateRange
 
