@@ -33,12 +33,12 @@ struct hkxSparselyAnimatedBool;
 
 struct hkxSparselyAnimatedBool
 {
-    virtual void vf0(int);
+    virtual ~hkxSparselyAnimatedBool();
 };
 
 void cleanupLoadedObjecthkxSparselyAnimatedBool(hkxSparselyAnimatedBool* p)
 {
-    p->vf0(0);
+    p->~hkxSparselyAnimatedBool();
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedBool
 

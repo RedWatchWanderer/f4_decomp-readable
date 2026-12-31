@@ -46,12 +46,12 @@ struct hclScratchBufferDefinition;
 
 struct hclScratchBufferDefinition
 {
-    virtual void vf0(int);
+    virtual ~hclScratchBufferDefinition();
 };
 
 void cleanupLoadedObjecthclScratchBufferDefinition(hclScratchBufferDefinition* p)
 {
-    p->vf0(0);
+    p->~hclScratchBufferDefinition();
 }
 }   // namespace ns_cleanupLoadedObjecthclScratchBufferDefinition
 

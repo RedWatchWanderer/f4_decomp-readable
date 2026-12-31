@@ -28,12 +28,12 @@ struct hkbClipGeneratorInternalState;
 
 struct hkbClipGeneratorInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbClipGeneratorInternalState();
 };
 
 void cleanupLoadedObjecthkbClipGeneratorInternalState(hkbClipGeneratorInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbClipGeneratorInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbClipGeneratorInternalState
 

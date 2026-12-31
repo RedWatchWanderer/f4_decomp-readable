@@ -45,12 +45,12 @@ struct hkaDefaultAnimatedReferenceFrame;
 
 struct hkaDefaultAnimatedReferenceFrame
 {
-    virtual void vf0(int);
+    virtual ~hkaDefaultAnimatedReferenceFrame();
 };
 
 void cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame(hkaDefaultAnimatedReferenceFrame* p)
 {
-    p->vf0(0);
+    p->~hkaDefaultAnimatedReferenceFrame();
 }
 }   // namespace ns_cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame
 

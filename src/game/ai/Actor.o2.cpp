@@ -6176,7 +6176,7 @@ void Actor_ClearLookAtTarget(Arg* arg)
 namespace ns_Actor_GetAnimationMovementState {
 struct BSAnimationGraphManager
 {
-    virtual void Destroy(uint32_t deleteFlags);
+    virtual ~BSAnimationGraphManager();
     long uiRefCount;
 };
 struct IAnimationGraphManagerHolder
@@ -6214,7 +6214,7 @@ bool Actor::GetAnimationMovementState(const void* arState)
     }
     BSAnimationGraphManager* shared = spgraphManager;
     if (shared && !_InterlockedDecrement(&shared->uiRefCount))
-        shared->Destroy(1);
+        delete shared;
     return found;
 }
 }   // namespace ns_Actor_GetAnimationMovementState

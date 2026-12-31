@@ -23,12 +23,12 @@ struct hkbReferencePoseGenerator;
 
 struct hkbReferencePoseGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbReferencePoseGenerator();
 };
 
 void cleanupLoadedObjecthkbReferencePoseGenerator(hkbReferencePoseGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbReferencePoseGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbReferencePoseGenerator
 

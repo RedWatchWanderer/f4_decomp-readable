@@ -30,12 +30,12 @@ struct hknpPhysicsSceneData;
 
 struct hknpPhysicsSceneData
 {
-    virtual void vf0(int);
+    virtual ~hknpPhysicsSceneData();
 };
 
 void cleanupLoadedObjecthknpPhysicsSceneData(hknpPhysicsSceneData* p)
 {
-    p->vf0(0);
+    p->~hknpPhysicsSceneData();
 }
 }   // namespace ns_cleanupLoadedObjecthknpPhysicsSceneData
 
@@ -81,12 +81,12 @@ struct hknpRefWorldCinfo;
 
 struct hknpRefWorldCinfo
 {
-    virtual void vf0(int);
+    virtual ~hknpRefWorldCinfo();
 };
 
 void cleanupLoadedObjecthknpRefWorldCinfo(hknpRefWorldCinfo* p)
 {
-    p->vf0(0);
+    p->~hknpRefWorldCinfo();
 }
 }   // namespace ns_cleanupLoadedObjecthknpRefWorldCinfo
 

@@ -32,13 +32,13 @@ struct hkbBehaviorGraphStringData;
 
 struct hkbBehaviorGraphStringData
 {
-    virtual void vf0(int);
+    virtual ~hkbBehaviorGraphStringData();
 };
 
 
 void cleanupLoadedObjecthkbBehaviorGraphStringData(hkbBehaviorGraphStringData* p)
 {
-    p->vf0(0);
+    p->~hkbBehaviorGraphStringData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphStringData
 

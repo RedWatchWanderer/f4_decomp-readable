@@ -29,13 +29,13 @@ struct hknpCapsuleShape;
 
 struct hknpCapsuleShape
 {
-    virtual void vf0(int);
+    virtual ~hknpCapsuleShape();
 };
 
 
 void cleanupLoadedObjecthknpCapsuleShape(hknpCapsuleShape* p)
 {
-    p->vf0(0);
+    p->~hknpCapsuleShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCapsuleShape
 

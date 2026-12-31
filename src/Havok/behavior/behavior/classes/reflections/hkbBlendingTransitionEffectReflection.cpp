@@ -29,13 +29,13 @@ struct hkbBlendingTransitionEffect;
 
 struct hkbBlendingTransitionEffect
 {
-    virtual void vf0(int);
+    virtual ~hkbBlendingTransitionEffect();
 };
 
 
 void cleanupLoadedObjecthkbBlendingTransitionEffect(hkbBlendingTransitionEffect* p)
 {
-    p->vf0(0);
+    p->~hkbBlendingTransitionEffect();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffect
 

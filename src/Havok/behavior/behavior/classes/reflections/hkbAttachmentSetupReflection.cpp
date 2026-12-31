@@ -33,12 +33,12 @@ struct hkbAttachmentSetup;
 
 struct hkbAttachmentSetup
 {
-    virtual void vf0(int);
+    virtual ~hkbAttachmentSetup();
 };
 
 void cleanupLoadedObjecthkbAttachmentSetup(hkbAttachmentSetup* p)
 {
-    p->vf0(0);
+    p->~hkbAttachmentSetup();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttachmentSetup
 

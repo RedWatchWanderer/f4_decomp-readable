@@ -40,13 +40,13 @@ struct hkbJigglerGroup;
 
 struct hkbJigglerGroup
 {
-    virtual void vf0(int);
+    virtual ~hkbJigglerGroup();
 };
 
 
 void cleanupLoadedObjecthkbJigglerGroup(hkbJigglerGroup* p)
 {
-    p->vf0(0);
+    p->~hkbJigglerGroup();
 }
 }   // namespace ns_cleanupLoadedObjecthkbJigglerGroup
 

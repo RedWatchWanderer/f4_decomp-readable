@@ -38,12 +38,12 @@ struct hknpDefaultExternMeshShapeGeometry;
 
 struct hknpDefaultExternMeshShapeGeometry
 {
-    virtual void vf0(int);
+    virtual ~hknpDefaultExternMeshShapeGeometry();
 };
 
 void cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry(hknpDefaultExternMeshShapeGeometry* p)
 {
-    p->vf0(0);
+    p->~hknpDefaultExternMeshShapeGeometry();
 }
 }   // namespace ns_cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry
 

@@ -1580,7 +1580,7 @@ struct InterlockedWord4At8 {
 class PathingRequest {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~PathingRequest();
 };
 
 void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContext)
@@ -1600,7 +1600,7 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value));
                     if (!(atomicValue851 != 0)) {
                         const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value681);
-                        reinterpret_cast<PathingRequest*>(value681)->Invoke(1);
+                        delete reinterpret_cast<PathingRequest*>(value681);
                     }
                 }
             }

@@ -974,7 +974,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_f3f42e8e(ScrapAllocator*, void
 // @f4 0x1413846a0  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_reset_BaseCallbackAdapter(Deletable** apThis, Deletable* apObject)
@@ -982,7 +982,7 @@ void std_unique_ptr_reset_BaseCallbackAdapter(Deletable** apThis, Deletable* apO
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

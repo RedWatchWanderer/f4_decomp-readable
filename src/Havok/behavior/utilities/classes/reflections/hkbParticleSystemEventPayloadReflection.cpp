@@ -32,12 +32,12 @@ struct hkbParticleSystemEventPayload;
 
 struct hkbParticleSystemEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbParticleSystemEventPayload();
 };
 
 void cleanupLoadedObjecthkbParticleSystemEventPayload(hkbParticleSystemEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbParticleSystemEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbParticleSystemEventPayload
 

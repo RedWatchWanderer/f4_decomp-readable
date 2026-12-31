@@ -25,12 +25,12 @@ struct hkbAlignBoneModifier;
 
 struct hkbAlignBoneModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbAlignBoneModifier();
 };
 
 void cleanupLoadedObjecthkbAlignBoneModifier(hkbAlignBoneModifier* p)
 {
-    p->vf0(0);
+    p->~hkbAlignBoneModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAlignBoneModifier
 

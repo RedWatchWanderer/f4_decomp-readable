@@ -29,13 +29,13 @@ struct hkbEvaluateExpressionModifier;
 
 struct hkbEvaluateExpressionModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbEvaluateExpressionModifier();
 };
 
 
 void cleanupLoadedObjecthkbEvaluateExpressionModifier(hkbEvaluateExpressionModifier* p)
 {
-    p->vf0(0);
+    p->~hkbEvaluateExpressionModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifier
 
@@ -95,13 +95,13 @@ struct hkbExpressionDataArray;
 
 struct hkbExpressionDataArray
 {
-    virtual void vf0(int);
+    virtual ~hkbExpressionDataArray();
 };
 
 
 void cleanupLoadedObjecthkbExpressionDataArray(hkbExpressionDataArray* p)
 {
-    p->vf0(0);
+    p->~hkbExpressionDataArray();
 }
 }   // namespace ns_cleanupLoadedObjecthkbExpressionDataArray
 

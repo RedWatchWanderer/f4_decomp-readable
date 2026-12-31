@@ -29,12 +29,12 @@ struct hkbDetectCloseToGroundModifierInternalState;
 
 struct hkbDetectCloseToGroundModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbDetectCloseToGroundModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState(hkbDetectCloseToGroundModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbDetectCloseToGroundModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState
 

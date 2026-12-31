@@ -38,12 +38,12 @@ struct hknpCompositeShape;
 
 struct hknpCompositeShape
 {
-    virtual void vf0(int);
+    virtual ~hknpCompositeShape();
 };
 
 void cleanupLoadedObjecthknpCompositeShape(hknpCompositeShape* p)
 {
-    p->vf0(0);
+    p->~hknpCompositeShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompositeShape
 

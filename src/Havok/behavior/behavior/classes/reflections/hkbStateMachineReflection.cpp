@@ -312,13 +312,13 @@ struct hkbStateMachine;
 
 struct hkbStateMachine
 {
-    virtual void vf0(int);
+    virtual ~hkbStateMachine();
 };
 
 
 void cleanupLoadedObjecthkbStateMachine(hkbStateMachine* p)
 {
-    p->vf0(0);
+    p->~hkbStateMachine();
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachine
 

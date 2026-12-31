@@ -10187,7 +10187,7 @@ uint64_t CombatSharedPathT_CombatPath_dtor_CombatPath(uint64_t);
 class CombatPathingRequest {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~CombatPathingRequest();
 };
 uint64_t CombatPath_Fail();
 
@@ -10205,7 +10205,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
-            reinterpret_cast<CombatPathingRequest*>(value341)->Invoke(1);
+            delete reinterpret_cast<CombatPathingRequest*>(value341);
         }
     }
     return CombatSharedPathT_CombatPath_dtor_CombatPath(self);

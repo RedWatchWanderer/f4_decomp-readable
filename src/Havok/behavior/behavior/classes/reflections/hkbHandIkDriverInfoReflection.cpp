@@ -60,13 +60,13 @@ struct hkbHandIkDriverInfo;
 
 struct hkbHandIkDriverInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbHandIkDriverInfo();
 };
 
 
 void cleanupLoadedObjecthkbHandIkDriverInfo(hkbHandIkDriverInfo* p)
 {
-    p->vf0(0);
+    p->~hkbHandIkDriverInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkDriverInfo
 

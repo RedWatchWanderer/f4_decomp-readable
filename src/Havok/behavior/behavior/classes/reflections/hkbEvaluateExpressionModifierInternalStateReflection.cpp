@@ -32,12 +32,12 @@ struct hkbEvaluateExpressionModifierInternalState;
 
 struct hkbEvaluateExpressionModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbEvaluateExpressionModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbEvaluateExpressionModifierInternalState(hkbEvaluateExpressionModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbEvaluateExpressionModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifierInternalState
 

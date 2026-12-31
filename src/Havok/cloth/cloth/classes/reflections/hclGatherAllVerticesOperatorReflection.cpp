@@ -14,12 +14,12 @@ struct hclGatherAllVerticesOperator;
 
 struct hclGatherAllVerticesOperator
 {
-    virtual void vf0(int);
+    virtual ~hclGatherAllVerticesOperator();
 };
 
 void cleanupLoadedObjecthclGatherAllVerticesOperator(hclGatherAllVerticesOperator* p)
 {
-    p->vf0(0);
+    p->~hclGatherAllVerticesOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclGatherAllVerticesOperator
 

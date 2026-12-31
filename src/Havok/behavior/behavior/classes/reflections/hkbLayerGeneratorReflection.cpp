@@ -31,13 +31,13 @@ struct hkbLayerGenerator;
 
 struct hkbLayerGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbLayerGenerator();
 };
 
 
 void cleanupLoadedObjecthkbLayerGenerator(hkbLayerGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbLayerGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayerGenerator
 

@@ -21,12 +21,12 @@ struct BSLookAtCapturePoseModifier;
 
 struct BSLookAtCapturePoseModifier
 {
-    virtual void vf0(int);
+    virtual ~BSLookAtCapturePoseModifier();
 };
 
 void cleanupLoadedObjectBSLookAtCapturePoseModifier(BSLookAtCapturePoseModifier* p)
 {
-    p->vf0(0);
+    p->~BSLookAtCapturePoseModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSLookAtCapturePoseModifier
 

@@ -1544,7 +1544,7 @@ int BGSProcedureOrbit_lambda_627ec0b8_operator_call(TypeMatcher* matcher, Form**
 // @f4 0x1406eb800  bssystem/BSTSmartPointer.h:224
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -1556,7 +1556,7 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyOrbit(RefCounted**
 		_InterlockedIncrement(&pNew->iRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 

@@ -22,12 +22,12 @@ struct BSComputeAddBoneAnimModifier;
 
 struct BSComputeAddBoneAnimModifier
 {
-    virtual void vf0(int);
+    virtual ~BSComputeAddBoneAnimModifier();
 };
 
 void cleanupLoadedObjectBSComputeAddBoneAnimModifier(BSComputeAddBoneAnimModifier* p)
 {
-    p->vf0(0);
+    p->~BSComputeAddBoneAnimModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSComputeAddBoneAnimModifier
 

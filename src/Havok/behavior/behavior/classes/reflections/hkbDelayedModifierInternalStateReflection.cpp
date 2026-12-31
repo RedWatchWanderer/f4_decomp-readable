@@ -29,12 +29,12 @@ struct hkbDelayedModifierInternalState;
 
 struct hkbDelayedModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbDelayedModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbDelayedModifierInternalState(hkbDelayedModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbDelayedModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDelayedModifierInternalState
 

@@ -21,12 +21,12 @@ struct BSDistTriggerModifier;
 
 struct BSDistTriggerModifier
 {
-    virtual void vf0(int);
+    virtual ~BSDistTriggerModifier();
 };
 
 void cleanupLoadedObjectBSDistTriggerModifier(BSDistTriggerModifier* p)
 {
-    p->vf0(0);
+    p->~BSDistTriggerModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSDistTriggerModifier
 

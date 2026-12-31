@@ -84,12 +84,12 @@ struct hknpMaskedShape;
 
 struct hknpMaskedShape
 {
-    virtual void vf0(int);
+    virtual ~hknpMaskedShape();
 };
 
 void cleanupLoadedObjecthknpMaskedShape(hknpMaskedShape* p)
 {
-    p->vf0(0);
+    p->~hknpMaskedShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaskedShape
 

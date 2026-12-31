@@ -21,12 +21,12 @@ struct BSRagdollContactListenerModifier;
 
 struct BSRagdollContactListenerModifier
 {
-    virtual void vf0(int);
+    virtual ~BSRagdollContactListenerModifier();
 };
 
 void cleanupLoadedObjectBSRagdollContactListenerModifier(BSRagdollContactListenerModifier* p)
 {
-    p->vf0(0);
+    p->~BSRagdollContactListenerModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier
 

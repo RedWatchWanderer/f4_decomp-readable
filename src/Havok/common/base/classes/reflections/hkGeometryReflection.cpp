@@ -26,13 +26,13 @@ struct hkGeometry;
 
 struct hkGeometry
 {
-    virtual void vf0(int);
+    virtual ~hkGeometry();
 };
 
 
 void cleanupLoadedObjecthkGeometry(hkGeometry* p)
 {
-    p->vf0(0);
+    p->~hkGeometry();
 }
 }   // namespace ns_cleanupLoadedObjecthkGeometry
 

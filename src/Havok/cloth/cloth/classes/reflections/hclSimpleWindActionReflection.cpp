@@ -28,12 +28,12 @@ struct hclSimpleWindAction;
 
 struct hclSimpleWindAction
 {
-    virtual void vf0(int);
+    virtual ~hclSimpleWindAction();
 };
 
 void cleanupLoadedObjecthclSimpleWindAction(hclSimpleWindAction* p)
 {
-    p->vf0(0);
+    p->~hclSimpleWindAction();
 }
 }   // namespace ns_cleanupLoadedObjecthclSimpleWindAction
 

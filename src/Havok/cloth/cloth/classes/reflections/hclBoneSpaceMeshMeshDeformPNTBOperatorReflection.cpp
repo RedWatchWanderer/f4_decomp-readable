@@ -45,12 +45,12 @@ struct hclBoneSpaceMeshMeshDeformPNTBOperator;
 
 struct hclBoneSpaceMeshMeshDeformPNTBOperator
 {
-    virtual void vf0(int);
+    virtual ~hclBoneSpaceMeshMeshDeformPNTBOperator();
 };
 
 void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(hclBoneSpaceMeshMeshDeformPNTBOperator* p)
 {
-    p->vf0(0);
+    p->~hclBoneSpaceMeshMeshDeformPNTBOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator
 

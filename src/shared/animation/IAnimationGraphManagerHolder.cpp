@@ -115,7 +115,7 @@ bool IAnimationGraphManagerHolder::HasAnimationGraphManager()
 namespace ns_IAnimationGraphManagerHolder_SaveAnimationGraphManager {
 struct BSAnimationGraphManager
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~BSAnimationGraphManager();
 
     long uiRefCount;
 };
@@ -164,7 +164,7 @@ bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(IAnimationGraphManag
 
     BSAnimationGraphManager* ref = spmanager;
     if (ref != 0 && _InterlockedDecrement(&ref->uiRefCount) == 0)
-        ref->unk00(1);
+        delete ref;
 
     return result;
 }
@@ -230,7 +230,7 @@ bool IAnimationGraphManagerHolder::SaveAnimationGraphManager(IAnimationStreamWri
 // @f4 0x14081d120  shared/animation/IAnimationGraphManagerHolder.cpp:430
 namespace ns_IAnimationGraphManagerHolder_LoadAnimationGraphManager {
 struct BSAnimationGraphManager {
-    virtual void Release(int flags) = 0;
+    virtual ~BSAnimationGraphManager();
     long uiRefCount;
 };
 
@@ -378,7 +378,7 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
     {
         if (_InterlockedDecrement(&sp->uiRefCount) != 0)
             return flagOut;
-        sp->Release(1);
+        delete sp;
         return flagOut;
     }
     return flag;
@@ -1110,7 +1110,7 @@ namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphManager {
 
 struct BSAnimationGraphManager
 {
-    virtual void DeleteThis(int flags);
+    virtual ~BSAnimationGraphManager();
 
     volatile long refCount;
 };
@@ -1146,7 +1146,7 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGrap
     if (BSAnimationGraphManager* p = spoldManager)
     {
         if (_InterlockedDecrement(&p->refCount) == 0)
-            p->DeleteThis(1);
+            delete p;
     }
     return result;
 }

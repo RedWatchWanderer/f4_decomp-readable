@@ -4076,7 +4076,7 @@ Unknown* Unknown::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_C
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest {
 struct BSPathingRequest
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~BSPathingRequest();
 	long uiRefCount;
 };
 
@@ -4088,7 +4088,7 @@ BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathin
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest
@@ -6816,7 +6816,7 @@ void BSRayCastPathRequest::BSRayCastPathRequest_dtor()
 namespace ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch {
 struct CombatNavmeshSearch
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~CombatNavmeshSearch();
 	long uiRefCount;
 };
 
@@ -6829,7 +6829,7 @@ CombatNavmeshSearch** BSTSmartPointer_operator_assign_CombatNavmeshSearch(Combat
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

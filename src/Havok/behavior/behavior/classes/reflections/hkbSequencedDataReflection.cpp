@@ -37,13 +37,13 @@ struct hkbBoolVariableSequencedData;
 
 struct hkbBoolVariableSequencedData
 {
-    virtual void vf0(int);
+    virtual ~hkbBoolVariableSequencedData();
 };
 
 
 void cleanupLoadedObjecthkbBoolVariableSequencedData(hkbBoolVariableSequencedData* p)
 {
-    p->vf0(0);
+    p->~hkbBoolVariableSequencedData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBoolVariableSequencedData
 
@@ -88,13 +88,13 @@ struct hkbEventSequencedData;
 
 struct hkbEventSequencedData
 {
-    virtual void vf0(int);
+    virtual ~hkbEventSequencedData();
 };
 
 
 void cleanupLoadedObjecthkbEventSequencedData(hkbEventSequencedData* p)
 {
-    p->vf0(0);
+    p->~hkbEventSequencedData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventSequencedData
 
@@ -132,13 +132,13 @@ struct hkbIntVariableSequencedData;
 
 struct hkbIntVariableSequencedData
 {
-    virtual void vf0(int);
+    virtual ~hkbIntVariableSequencedData();
 };
 
 
 void cleanupLoadedObjecthkbIntVariableSequencedData(hkbIntVariableSequencedData* p)
 {
-    p->vf0(0);
+    p->~hkbIntVariableSequencedData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbIntVariableSequencedData
 
@@ -181,13 +181,13 @@ struct hkbRealVariableSequencedData;
 
 struct hkbRealVariableSequencedData
 {
-    virtual void vf0(int);
+    virtual ~hkbRealVariableSequencedData();
 };
 
 
 void cleanupLoadedObjecthkbRealVariableSequencedData(hkbRealVariableSequencedData* p)
 {
-    p->vf0(0);
+    p->~hkbRealVariableSequencedData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRealVariableSequencedData
 

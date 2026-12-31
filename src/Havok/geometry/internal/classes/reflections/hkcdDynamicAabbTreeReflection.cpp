@@ -23,12 +23,12 @@ struct hkcdDynamicAabbTree;
 
 struct hkcdDynamicAabbTree
 {
-    virtual void vf0(int);
+    virtual ~hkcdDynamicAabbTree();
 };
 
 void cleanupLoadedObjecthkcdDynamicAabbTree(hkcdDynamicAabbTree* p)
 {
-    p->vf0(0);
+    p->~hkcdDynamicAabbTree();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicAabbTree
 

@@ -42,12 +42,12 @@ struct hclCapsuleShape;
 
 struct hclCapsuleShape
 {
-    virtual void vf0(int);
+    virtual ~hclCapsuleShape();
 };
 
 void cleanupLoadedObjecthclCapsuleShape(hclCapsuleShape* p)
 {
-    p->vf0(0);
+    p->~hclCapsuleShape();
 }
 }   // namespace ns_cleanupLoadedObjecthclCapsuleShape
 

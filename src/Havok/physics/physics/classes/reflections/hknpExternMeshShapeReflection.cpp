@@ -25,12 +25,12 @@ struct hknpExternMeshShape;
 
 struct hknpExternMeshShape
 {
-    virtual void vf0(int);
+    virtual ~hknpExternMeshShape();
 };
 
 void cleanupLoadedObjecthknpExternMeshShape(hknpExternMeshShape* p)
 {
-    p->vf0(0);
+    p->~hknpExternMeshShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpExternMeshShape
 

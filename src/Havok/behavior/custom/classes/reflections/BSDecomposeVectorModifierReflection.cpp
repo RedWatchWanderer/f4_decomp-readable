@@ -22,12 +22,12 @@ struct BSDecomposeVectorModifier;
 
 struct BSDecomposeVectorModifier
 {
-    virtual void vf0(int);
+    virtual ~BSDecomposeVectorModifier();
 };
 
 void cleanupLoadedObjectBSDecomposeVectorModifier(BSDecomposeVectorModifier* p)
 {
-    p->vf0(0);
+    p->~BSDecomposeVectorModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSDecomposeVectorModifier
 

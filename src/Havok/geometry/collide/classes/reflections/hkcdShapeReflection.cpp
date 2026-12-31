@@ -26,12 +26,12 @@ struct hkcdShape;
 
 struct hkcdShape
 {
-    virtual void vf0(int);
+    virtual ~hkcdShape();
 };
 
 void cleanupLoadedObjecthkcdShape(hkcdShape* p)
 {
-    p->vf0(0);
+    p->~hkcdShape();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdShape
 

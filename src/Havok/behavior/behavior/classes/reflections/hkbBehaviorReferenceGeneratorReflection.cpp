@@ -26,12 +26,12 @@ struct hkbBehaviorReferenceGenerator;
 
 struct hkbBehaviorReferenceGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbBehaviorReferenceGenerator();
 };
 
 void cleanupLoadedObjecthkbBehaviorReferenceGenerator(hkbBehaviorReferenceGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbBehaviorReferenceGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorReferenceGenerator
 

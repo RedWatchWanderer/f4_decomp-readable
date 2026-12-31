@@ -24,12 +24,12 @@ struct hkbCharacterControllerModifier;
 
 struct hkbCharacterControllerModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterControllerModifier();
 };
 
 void cleanupLoadedObjecthkbCharacterControllerModifier(hkbCharacterControllerModifier* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterControllerModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControllerModifier
 

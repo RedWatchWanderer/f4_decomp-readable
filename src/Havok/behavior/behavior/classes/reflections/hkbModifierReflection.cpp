@@ -29,12 +29,12 @@ struct hkbModifier;
 
 struct hkbModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbModifier();
 };
 
 void cleanupLoadedObjecthkbModifier(hkbModifier* p)
 {
-    p->vf0(0);
+    p->~hkbModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbModifier
 

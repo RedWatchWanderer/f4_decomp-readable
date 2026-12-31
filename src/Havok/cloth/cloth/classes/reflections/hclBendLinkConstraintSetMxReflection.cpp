@@ -27,12 +27,12 @@ struct hclBendLinkConstraintSetMx;
 
 struct hclBendLinkConstraintSetMx
 {
-    virtual void vf0(int);
+    virtual ~hclBendLinkConstraintSetMx();
 };
 
 void cleanupLoadedObjecthclBendLinkConstraintSetMx(hclBendLinkConstraintSetMx* p)
 {
-    p->vf0(0);
+    p->~hclBendLinkConstraintSetMx();
 }
 }   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMx
 

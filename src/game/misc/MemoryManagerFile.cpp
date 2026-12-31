@@ -206,7 +206,7 @@ MemoryManagerFileFactory* MemoryManagerFileFactory_scalar_deleting_dtor(MemoryMa
 // src: PC_PDB_2019 0x140d55570 = `anonymous namespace'::MemoryManagerFileFactory::CloseSingletonFile (facts: Mathisto). Kept as FUN_: the anonymous-namespace decorated name carries a per-file hash (?A0x89b154ec) that cannot be reproduced here.
 
 struct Task {
-    virtual void Execute(uint32_t flags);
+    virtual ~Task();
 };
 
 struct TaskObject {
@@ -221,7 +221,7 @@ bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** out)
     bool closed = (*out == &self->task) && (_InterlockedCompareExchange(&self->refCount, 0, 1) == 1);
     if (closed) {
         _mm_mfence();
-        (*out)->Execute(0);
+        (*out)->~Task();
         *out = 0;
     }
     return closed;

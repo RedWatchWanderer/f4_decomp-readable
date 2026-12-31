@@ -1062,7 +1062,7 @@ void HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1()
 // @f4 0x1402e63d0  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -1076,7 +1076,7 @@ RefCounted** NiPointer_BGSArtObjectCloneTask_operator_assign(RefCounted** apThis
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

@@ -30,12 +30,12 @@ struct hknpVehicleDefaultEngine;
 
 struct hknpVehicleDefaultEngine
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultEngine();
 };
 
 void cleanupLoadedObjecthknpVehicleDefaultEngine(hknpVehicleDefaultEngine* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultEngine();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultEngine
 

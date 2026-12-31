@@ -29,12 +29,12 @@ struct hknpVehicleDefaultVelocityDamper;
 
 struct hknpVehicleDefaultVelocityDamper
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultVelocityDamper();
 };
 
 void cleanupLoadedObjecthknpVehicleDefaultVelocityDamper(hknpVehicleDefaultVelocityDamper* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultVelocityDamper();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultVelocityDamper
 

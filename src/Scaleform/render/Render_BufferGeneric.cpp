@@ -510,7 +510,7 @@ public:
 class RenderTargetData {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~RenderTargetData();
 };
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -527,7 +527,7 @@ uint64_t Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor(uint64
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_RenderBuffer_vftable);
     if (!(value291 == 0)) {
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value291);
-        reinterpret_cast<RenderTargetData*>(value291)->Invoke(1);
+        delete reinterpret_cast<RenderTargetData*>(value291);
         *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
     }
     Scaleform_RefCountImplCore_dtor(arg1);

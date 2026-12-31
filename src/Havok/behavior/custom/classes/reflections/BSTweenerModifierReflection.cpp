@@ -21,12 +21,12 @@ struct BSTweenerModifier;
 
 struct BSTweenerModifier
 {
-    virtual void vf0(int);
+    virtual ~BSTweenerModifier();
 };
 
 void cleanupLoadedObjectBSTweenerModifier(BSTweenerModifier* p)
 {
-    p->vf0(0);
+    p->~BSTweenerModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSTweenerModifier
 

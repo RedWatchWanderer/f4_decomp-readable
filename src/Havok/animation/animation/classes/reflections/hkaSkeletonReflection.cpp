@@ -119,13 +119,13 @@ struct hkaSkeleton;
 
 struct hkaSkeleton
 {
-    virtual void vf0(int);
+    virtual ~hkaSkeleton();
 };
 
 
 void cleanupLoadedObjecthkaSkeleton(hkaSkeleton* p)
 {
-    p->vf0(0);
+    p->~hkaSkeleton();
 }
 }   // namespace ns_cleanupLoadedObjecthkaSkeleton
 

@@ -27,12 +27,12 @@ struct hkbGravityModifier;
 
 struct hkbGravityModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbGravityModifier();
 };
 
 void cleanupLoadedObjecthkbGravityModifier(hkbGravityModifier* p)
 {
-    p->vf0(0);
+    p->~hkbGravityModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbGravityModifier
 

@@ -29,12 +29,12 @@ struct hkaSkeletonMapper;
 
 struct hkaSkeletonMapper
 {
-    virtual void vf0(int);
+    virtual ~hkaSkeletonMapper();
 };
 
 void cleanupLoadedObjecthkaSkeletonMapper(hkaSkeletonMapper* p)
 {
-    p->vf0(0);
+    p->~hkaSkeletonMapper();
 }
 }   // namespace ns_cleanupLoadedObjecthkaSkeletonMapper
 

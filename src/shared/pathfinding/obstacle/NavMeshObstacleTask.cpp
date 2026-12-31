@@ -265,7 +265,7 @@ void ObstacleTaskData::SortOperations()
 
 // @f4 0x1407671b0  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:98
 struct RefCountedObject {
-    virtual void unk00(int flags) = 0;
+    virtual ~RefCountedObject();
 
     long refCount;
 };
@@ -287,7 +287,7 @@ bool ObstacleTaskData_GetSrcNavMesh(RefHolderSource* source, RefCountedObject** 
             _InterlockedIncrement(&incoming->refCount);
             *target = incoming;
             if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-                previous->unk00(1);
+                delete previous;
         }
         return true;
     }

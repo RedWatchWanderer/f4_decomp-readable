@@ -35,13 +35,13 @@ struct hkaQuantizedAnimation;
 
 struct hkaQuantizedAnimation
 {
-    virtual void vf0(int);
+    virtual ~hkaQuantizedAnimation();
 };
 
 
 void cleanupLoadedObjecthkaQuantizedAnimation(hkaQuantizedAnimation* p)
 {
-    p->vf0(0);
+    p->~hkaQuantizedAnimation();
 }
 }   // namespace ns_cleanupLoadedObjecthkaQuantizedAnimation
 

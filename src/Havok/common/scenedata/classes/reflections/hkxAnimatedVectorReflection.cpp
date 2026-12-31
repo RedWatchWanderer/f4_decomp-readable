@@ -35,13 +35,13 @@ struct hkxAnimatedVector;
 
 struct hkxAnimatedVector
 {
-    virtual void vf0(int);
+    virtual ~hkxAnimatedVector();
 };
 
 
 void cleanupLoadedObjecthkxAnimatedVector(hkxAnimatedVector* p)
 {
-    p->vf0(0);
+    p->~hkxAnimatedVector();
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedVector
 

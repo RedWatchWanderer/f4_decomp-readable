@@ -27,13 +27,13 @@ struct hknpRagdollData;
 
 struct hknpRagdollData
 {
-    virtual void vf0(int);
+    virtual ~hknpRagdollData();
 };
 
 
 void cleanupLoadedObjecthknpRagdollData(hknpRagdollData* p)
 {
-    p->vf0(0);
+    p->~hknpRagdollData();
 }
 }   // namespace ns_cleanupLoadedObjecthknpRagdollData
 

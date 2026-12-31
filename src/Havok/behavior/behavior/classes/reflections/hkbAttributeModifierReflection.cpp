@@ -27,13 +27,13 @@ struct hkbAttributeModifier;
 
 struct hkbAttributeModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbAttributeModifier();
 };
 
 
 void cleanupLoadedObjecthkbAttributeModifier(hkbAttributeModifier* p)
 {
-    p->vf0(0);
+    p->~hkbAttributeModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttributeModifier
 

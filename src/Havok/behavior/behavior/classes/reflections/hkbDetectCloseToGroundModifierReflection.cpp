@@ -21,12 +21,12 @@ struct hkbDetectCloseToGroundModifier;
 
 struct hkbDetectCloseToGroundModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbDetectCloseToGroundModifier();
 };
 
 void cleanupLoadedObjecthkbDetectCloseToGroundModifier(hkbDetectCloseToGroundModifier* p)
 {
-    p->vf0(0);
+    p->~hkbDetectCloseToGroundModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifier
 

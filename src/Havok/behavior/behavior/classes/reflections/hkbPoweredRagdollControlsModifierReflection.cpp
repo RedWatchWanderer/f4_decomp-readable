@@ -28,13 +28,13 @@ struct hkbPoweredRagdollControlsModifier;
 
 struct hkbPoweredRagdollControlsModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbPoweredRagdollControlsModifier();
 };
 
 
 void cleanupLoadedObjecthkbPoweredRagdollControlsModifier(hkbPoweredRagdollControlsModifier* p)
 {
-    p->vf0(0);
+    p->~hkbPoweredRagdollControlsModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoweredRagdollControlsModifier
 

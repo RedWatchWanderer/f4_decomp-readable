@@ -25,12 +25,12 @@ struct hkbCharacterData;
 
 struct hkbCharacterData
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterData();
 };
 
 void cleanupLoadedObjecthkbCharacterData(hkbCharacterData* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterData
 

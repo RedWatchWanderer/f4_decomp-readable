@@ -116,7 +116,7 @@ void TransitionState::Begin()
 
 // @f4 0x14082eff0  bssystem/BSTSmartPointer.h:194
 struct RefCounted {
-    virtual void Release(int flag);
+    virtual ~RefCounted();
     uint8_t unk08[8];
     volatile long refCount;
 };
@@ -132,7 +132,7 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounte
         *self = incoming;
         if (current != nullptr) {
             if (_InterlockedDecrement(&current->refCount) == 0) {
-                current->Release(1);
+                delete current;
             }
         }
     }

@@ -1103,7 +1103,7 @@ int BSString::Format(char* apFormat, va_list aList) {
 // @f4 0x140a22920  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* apObject)
@@ -1111,7 +1111,7 @@ void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* apOb
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

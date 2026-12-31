@@ -29,12 +29,12 @@ struct hkbComputeRotationFromAxisAngleModifierInternalState;
 
 struct hkbComputeRotationFromAxisAngleModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbComputeRotationFromAxisAngleModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState(hkbComputeRotationFromAxisAngleModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbComputeRotationFromAxisAngleModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState
 

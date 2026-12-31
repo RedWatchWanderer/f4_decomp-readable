@@ -2431,7 +2431,7 @@ namespace ns_TextureUpdateStage_DestroyTextureModifyBatchForce {
 class TextureModifyBatch
 {
 public:
-	virtual void* DeleteThis(uint32_t a_flags);
+	virtual ~TextureModifyBatch();
 };
 
 extern TextureModifyBatch* TextureUpdateStage_pTextureBatchForce;
@@ -2439,7 +2439,7 @@ extern TextureModifyBatch* TextureUpdateStage_pTextureBatchForce;
 void TextureUpdateStage_DestroyTextureModifyBatchForce()
 {
 	if (TextureUpdateStage_pTextureBatchForce)
-		TextureUpdateStage_pTextureBatchForce->DeleteThis(1);
+		delete TextureUpdateStage_pTextureBatchForce;
 	TextureUpdateStage_pTextureBatchForce = 0;
 }
 }   // namespace ns_TextureUpdateStage_DestroyTextureModifyBatchForce

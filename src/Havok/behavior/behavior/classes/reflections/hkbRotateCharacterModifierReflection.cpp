@@ -23,12 +23,12 @@ struct hkbRotateCharacterModifier;
 
 struct hkbRotateCharacterModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbRotateCharacterModifier();
 };
 
 void cleanupLoadedObjecthkbRotateCharacterModifier(hkbRotateCharacterModifier* p)
 {
-    p->vf0(0);
+    p->~hkbRotateCharacterModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRotateCharacterModifier
 

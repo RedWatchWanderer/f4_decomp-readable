@@ -48,12 +48,12 @@ struct hkaBoneAttachment;
 
 struct hkaBoneAttachment
 {
-    virtual void vf0(int);
+    virtual ~hkaBoneAttachment();
 };
 
 void cleanupLoadedObjecthkaBoneAttachment(hkaBoneAttachment* p)
 {
-    p->vf0(0);
+    p->~hkaBoneAttachment();
 }
 }   // namespace ns_cleanupLoadedObjecthkaBoneAttachment
 

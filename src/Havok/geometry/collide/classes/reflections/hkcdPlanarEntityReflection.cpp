@@ -46,12 +46,12 @@ struct hkcdPlanarEntity;
 
 struct hkcdPlanarEntity
 {
-    virtual void vf0(int);
+    virtual ~hkcdPlanarEntity();
 };
 
 void cleanupLoadedObjecthkcdPlanarEntity(hkcdPlanarEntity* p)
 {
-    p->vf0(0);
+    p->~hkcdPlanarEntity();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarEntity
 

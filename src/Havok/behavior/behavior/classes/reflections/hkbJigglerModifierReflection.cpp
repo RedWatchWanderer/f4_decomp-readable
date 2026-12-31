@@ -26,12 +26,12 @@ struct hkbJigglerModifier;
 
 struct hkbJigglerModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbJigglerModifier();
 };
 
 void cleanupLoadedObjecthkbJigglerModifier(hkbJigglerModifier* p)
 {
-    p->vf0(0);
+    p->~hkbJigglerModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbJigglerModifier
 

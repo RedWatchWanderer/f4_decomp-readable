@@ -24,12 +24,12 @@ struct hkbStateDependentModifier;
 
 struct hkbStateDependentModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbStateDependentModifier();
 };
 
 void cleanupLoadedObjecthkbStateDependentModifier(hkbStateDependentModifier* p)
 {
-    p->vf0(0);
+    p->~hkbStateDependentModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateDependentModifier
 

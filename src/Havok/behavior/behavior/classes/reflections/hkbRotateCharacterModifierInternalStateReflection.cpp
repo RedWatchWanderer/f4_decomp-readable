@@ -31,12 +31,12 @@ struct hkbRotateCharacterModifierInternalState;
 
 struct hkbRotateCharacterModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbRotateCharacterModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbRotateCharacterModifierInternalState(hkbRotateCharacterModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbRotateCharacterModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRotateCharacterModifierInternalState
 

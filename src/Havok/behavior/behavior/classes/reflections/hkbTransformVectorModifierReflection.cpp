@@ -21,12 +21,12 @@ struct hkbTransformVectorModifier;
 
 struct hkbTransformVectorModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbTransformVectorModifier();
 };
 
 void cleanupLoadedObjecthkbTransformVectorModifier(hkbTransformVectorModifier* p)
 {
-    p->vf0(0);
+    p->~hkbTransformVectorModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbTransformVectorModifier
 

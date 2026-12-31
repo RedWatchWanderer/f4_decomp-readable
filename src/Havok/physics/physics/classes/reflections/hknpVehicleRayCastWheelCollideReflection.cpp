@@ -44,13 +44,13 @@ struct hknpVehicleRayCastWheelCollide;
 
 struct hknpVehicleRayCastWheelCollide
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleRayCastWheelCollide();
 };
 
 
 void cleanupLoadedObjecthknpVehicleRayCastWheelCollide(hknpVehicleRayCastWheelCollide* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleRayCastWheelCollide();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleRayCastWheelCollide
 

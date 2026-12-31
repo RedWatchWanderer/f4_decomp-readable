@@ -34,12 +34,12 @@ struct hkaAnimationContainer;
 
 struct hkaAnimationContainer
 {
-    virtual void vf0(int);
+    virtual ~hkaAnimationContainer();
 };
 
 void cleanupLoadedObjecthkaAnimationContainer(hkaAnimationContainer* p)
 {
-    p->vf0(0);
+    p->~hkaAnimationContainer();
 }
 }   // namespace ns_cleanupLoadedObjecthkaAnimationContainer
 

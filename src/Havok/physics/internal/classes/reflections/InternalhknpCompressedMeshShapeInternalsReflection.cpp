@@ -1308,12 +1308,12 @@ struct hknpCompressedMeshShapeData;
 
 struct hknpCompressedMeshShapeData
 {
-    virtual void vf0(int);
+    virtual ~hknpCompressedMeshShapeData();
 };
 
 void cleanupLoadedObjecthknpCompressedMeshShapeData(hknpCompressedMeshShapeData* p)
 {
-    p->vf0(0);
+    p->~hknpCompressedMeshShapeData();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeData
 

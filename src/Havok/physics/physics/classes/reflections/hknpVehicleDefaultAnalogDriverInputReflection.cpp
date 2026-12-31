@@ -32,12 +32,12 @@ struct hknpVehicleDefaultAnalogDriverInput;
 
 struct hknpVehicleDefaultAnalogDriverInput
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultAnalogDriverInput();
 };
 
 void cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput(hknpVehicleDefaultAnalogDriverInput* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultAnalogDriverInput();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput
 
@@ -68,13 +68,13 @@ struct hknpVehicleDriverInputAnalogStatus;
 
 struct hknpVehicleDriverInputAnalogStatus
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDriverInputAnalogStatus();
 };
 
 
 void cleanupLoadedObjecthknpVehicleDriverInputAnalogStatus(hknpVehicleDriverInputAnalogStatus* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDriverInputAnalogStatus();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDriverInputAnalogStatus
 

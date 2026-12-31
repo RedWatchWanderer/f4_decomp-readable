@@ -23,12 +23,12 @@ struct hkbModifierGenerator;
 
 struct hkbModifierGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbModifierGenerator();
 };
 
 void cleanupLoadedObjecthkbModifierGenerator(hkbModifierGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbModifierGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbModifierGenerator
 

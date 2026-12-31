@@ -26,12 +26,12 @@ struct hclCompressibleLinkConstraintSetMx;
 
 struct hclCompressibleLinkConstraintSetMx
 {
-    virtual void vf0(int);
+    virtual ~hclCompressibleLinkConstraintSetMx();
 };
 
 void cleanupLoadedObjecthclCompressibleLinkConstraintSetMx(hclCompressibleLinkConstraintSetMx* p)
 {
-    p->vf0(0);
+    p->~hclCompressibleLinkConstraintSetMx();
 }
 }   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetMx
 

@@ -25,12 +25,12 @@ struct hkbExtractRagdollPoseModifier;
 
 struct hkbExtractRagdollPoseModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbExtractRagdollPoseModifier();
 };
 
 void cleanupLoadedObjecthkbExtractRagdollPoseModifier(hkbExtractRagdollPoseModifier* p)
 {
-    p->vf0(0);
+    p->~hkbExtractRagdollPoseModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtractRagdollPoseModifier
 

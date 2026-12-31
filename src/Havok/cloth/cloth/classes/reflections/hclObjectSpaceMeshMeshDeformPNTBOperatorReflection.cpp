@@ -14,12 +14,12 @@ struct hclObjectSpaceMeshMeshDeformPNTBOperator;
 
 struct hclObjectSpaceMeshMeshDeformPNTBOperator
 {
-    virtual void vf0(int);
+    virtual ~hclObjectSpaceMeshMeshDeformPNTBOperator();
 };
 
 void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(hclObjectSpaceMeshMeshDeformPNTBOperator* p)
 {
-    p->vf0(0);
+    p->~hclObjectSpaceMeshMeshDeformPNTBOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator
 

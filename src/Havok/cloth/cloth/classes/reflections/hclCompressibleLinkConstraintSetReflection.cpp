@@ -20,12 +20,12 @@ struct hclCompressibleLinkConstraintSet;
 
 struct hclCompressibleLinkConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclCompressibleLinkConstraintSet();
 };
 
 void cleanupLoadedObjecthclCompressibleLinkConstraintSet(hclCompressibleLinkConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclCompressibleLinkConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet
 

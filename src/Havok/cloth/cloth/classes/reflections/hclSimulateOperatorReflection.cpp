@@ -12,12 +12,12 @@ struct hclSimulateOperator;
 
 struct hclSimulateOperator
 {
-    virtual void vf0(int);
+    virtual ~hclSimulateOperator();
 };
 
 void cleanupLoadedObjecthclSimulateOperator(hclSimulateOperator* p)
 {
-    p->vf0(0);
+    p->~hclSimulateOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclSimulateOperator
 

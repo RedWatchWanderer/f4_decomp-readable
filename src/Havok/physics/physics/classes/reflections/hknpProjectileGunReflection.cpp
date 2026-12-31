@@ -26,12 +26,12 @@ struct hknpProjectileGun;
 
 struct hknpProjectileGun
 {
-    virtual void vf0(int);
+    virtual ~hknpProjectileGun();
 };
 
 void cleanupLoadedObjecthknpProjectileGun(hknpProjectileGun* p)
 {
-    p->vf0(0);
+    p->~hknpProjectileGun();
 }
 }   // namespace ns_cleanupLoadedObjecthknpProjectileGun
 

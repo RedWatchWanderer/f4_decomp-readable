@@ -10,12 +10,12 @@ struct hclBoneSpaceSkinPOperator;
 
 struct hclBoneSpaceSkinPOperator
 {
-    virtual void vf0(int);
+    virtual ~hclBoneSpaceSkinPOperator();
 };
 
 void cleanupLoadedObjecthclBoneSpaceSkinPOperator(hclBoneSpaceSkinPOperator* p)
 {
-    p->vf0(0);
+    p->~hclBoneSpaceSkinPOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPOperator
 

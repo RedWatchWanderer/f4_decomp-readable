@@ -25,12 +25,12 @@ struct hkbComputeWorldFromModelModifier;
 
 struct hkbComputeWorldFromModelModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbComputeWorldFromModelModifier();
 };
 
 void cleanupLoadedObjecthkbComputeWorldFromModelModifier(hkbComputeWorldFromModelModifier* p)
 {
-    p->vf0(0);
+    p->~hkbComputeWorldFromModelModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeWorldFromModelModifier
 

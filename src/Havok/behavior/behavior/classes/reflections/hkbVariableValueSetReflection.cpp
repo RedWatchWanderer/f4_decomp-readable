@@ -26,12 +26,12 @@ struct Object;
 
 struct Object
 {
-    virtual void vf0(int);
+    virtual ~Object();
 };
 
 void cleanupLoadedObjecthkbVariableValueSet(Object* apArg1)
 {
-    apArg1->vf0(0);
+    apArg1->~Object();
 }
 
 // @f4 0x1419b4430  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:82

@@ -22,12 +22,12 @@ struct hkSkinnedRefMeshShape;
 
 struct hkSkinnedRefMeshShape
 {
-    virtual void vf0(int);
+    virtual ~hkSkinnedRefMeshShape();
 };
 
 void cleanupLoadedObjecthkSkinnedRefMeshShape(hkSkinnedRefMeshShape* p)
 {
-    p->vf0(0);
+    p->~hkSkinnedRefMeshShape();
 }
 }   // namespace ns_cleanupLoadedObjecthkSkinnedRefMeshShape
 

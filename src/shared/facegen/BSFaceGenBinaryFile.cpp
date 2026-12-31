@@ -259,7 +259,7 @@ uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBegin
 class DispatchInterface_1a {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_1a();
 };
 
 void BSResourceFaceGenBinaryFile_close(uint64_t self)
@@ -269,7 +269,7 @@ void BSResourceFaceGenBinaryFile_close(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_1a*>(value1);
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
     return;
 }

@@ -36,13 +36,13 @@ struct hknpMaterialPalette;
 
 struct hknpMaterialPalette
 {
-    virtual void vf0(int);
+    virtual ~hknpMaterialPalette();
 };
 
 
 void cleanupLoadedObjecthknpMaterialPalette(hknpMaterialPalette* p)
 {
-    p->vf0(0);
+    p->~hknpMaterialPalette();
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaterialPalette
 

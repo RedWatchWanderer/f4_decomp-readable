@@ -81,12 +81,12 @@ struct hkpWheelFrictionConstraintData;
 
 struct hkpWheelFrictionConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpWheelFrictionConstraintData();
 };
 
 void cleanupLoadedObjecthkpWheelFrictionConstraintData(hkpWheelFrictionConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpWheelFrictionConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintData
 

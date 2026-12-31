@@ -29,12 +29,12 @@ struct hkpCallbackConstraintMotor;
 
 struct hkpCallbackConstraintMotor
 {
-    virtual void vf0(int);
+    virtual ~hkpCallbackConstraintMotor();
 };
 
 void cleanupLoadedObjecthkpCallbackConstraintMotor(hkpCallbackConstraintMotor* p)
 {
-    p->vf0(0);
+    p->~hkpCallbackConstraintMotor();
 }
 }   // namespace ns_cleanupLoadedObjecthkpCallbackConstraintMotor
 

@@ -1997,7 +1997,7 @@ uint32_t ActorMover_lambda_d5ae8381_operator_call(Functor* self, Form** arEquipp
 // @f4 0x140f23070  bssystem/BSTSmartPointer.h:224
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -2009,7 +2009,7 @@ RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(
 		_InterlockedIncrement(&pNew->iRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 

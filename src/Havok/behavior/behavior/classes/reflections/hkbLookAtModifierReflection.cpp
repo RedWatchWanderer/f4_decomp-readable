@@ -23,12 +23,12 @@ struct hkbLookAtModifier;
 
 struct hkbLookAtModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbLookAtModifier();
 };
 
 void cleanupLoadedObjecthkbLookAtModifier(hkbLookAtModifier* p)
 {
-    p->vf0(0);
+    p->~hkbLookAtModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbLookAtModifier
 

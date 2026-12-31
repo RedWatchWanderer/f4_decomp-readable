@@ -21,12 +21,12 @@ struct hclMeshMeshDeformOperator;
 
 struct hclMeshMeshDeformOperator
 {
-    virtual void vf0(int);
+    virtual ~hclMeshMeshDeformOperator();
 };
 
 void cleanupLoadedObjecthclMeshMeshDeformOperator(hclMeshMeshDeformOperator* p)
 {
-    p->vf0(0);
+    p->~hclMeshMeshDeformOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperator
 

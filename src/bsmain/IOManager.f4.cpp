@@ -1135,7 +1135,7 @@ struct IOManager
 
 struct IOSystemTask
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~IOSystemTask();
     long uiRefCount;
     char unk0c[4];
     uint64_t pLeft;
@@ -1156,7 +1156,7 @@ void IOManager_RemoveSystemTask(IOManager* self, IOSystemTask* apTask)
     apTask->pRight = 0;
     apTask->pLeft = 0;
     if (_InterlockedDecrement(&apTask->uiRefCount) == 0)
-        apTask->unk00(1);
+        delete apTask;
 }
 }   // namespace ns_IOManager_RemoveSystemTask
 

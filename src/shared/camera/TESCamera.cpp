@@ -62,7 +62,7 @@ struct InterlockedWord4At10 {
 class TESCameraState {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~TESCameraState();
 };
 
 extern unsigned char TESCamera_vftable[];
@@ -75,7 +75,7 @@ void TESCamera_dtor(uint64_t self)
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(value231)->value));
         if (!(atomicValue321 != 0)) {
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<TESCameraState*>(value231)->Invoke(1);
+            delete reinterpret_cast<TESCameraState*>(value231);
         }
     }
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x20);

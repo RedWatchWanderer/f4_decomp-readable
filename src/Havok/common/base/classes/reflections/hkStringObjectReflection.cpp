@@ -31,12 +31,12 @@ struct hkStringObject;
 
 struct hkStringObject
 {
-    virtual void vf0(int);
+    virtual ~hkStringObject();
 };
 
 void cleanupLoadedObjecthkStringObject(hkStringObject* p)
 {
-    p->vf0(0);
+    p->~hkStringObject();
 }
 }   // namespace ns_cleanupLoadedObjecthkStringObject
 

@@ -5343,7 +5343,7 @@ int Closure::AIProcess_High_lambda_898fbaca_operator_call(Item* arEquippedItem)
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee {
 struct PathingRequest
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~PathingRequest();
 	long uiRefCount;
 };
 
@@ -5355,7 +5355,7 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFl
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee
@@ -10292,7 +10292,7 @@ void BSTArray_DestructItems_AnimationSpeedInformationTypes(Owner* owner, uint32_
 
 // @f4 0x140e6c4b0  bscore/BSTArray.inl:1452
 struct Item_140e6c4b0 {
-    virtual void unk00(int flags);
+    virtual ~Item_140e6c4b0();
     uint8_t unk08[0x68 - 8];
 };
 
@@ -10306,7 +10306,7 @@ void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems(Owner_140
     Item_140e6c4b0* ploc = owner->items + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->unk00(0);
+        ploc->~Item_140e6c4b0();
         ++ploc;
     }
 }

@@ -529,7 +529,7 @@ uint64_t TESObjectREFR_Events_UnregisterForPickNewIdleEvent(uint64_t);
 class PathingRequest {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~PathingRequest();
 };
 
 extern unsigned char BGSProcedureUseIdleMarkerExecState_vftable_BGSTypedItem[];
@@ -554,7 +554,7 @@ uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    reinterpret_cast<PathingRequest*>(value4)->Invoke(1);
+    delete reinterpret_cast<PathingRequest*>(value4);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);

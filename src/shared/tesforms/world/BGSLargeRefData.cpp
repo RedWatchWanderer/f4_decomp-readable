@@ -1516,7 +1516,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSLargeRefData {
 // Reference-counted object whose release goes through the vtable's first slot.
 struct QueuedPromoteLargeReferencesTask
 {
-    virtual void Delete(uint32_t flags);
+    virtual ~QueuedPromoteLargeReferencesTask();
 
     uint8_t reserved08[0x28];   // 0x08 - 0x2F
     long iRefCount;              // +0x30
@@ -1577,7 +1577,7 @@ bool BSTScatterTableKernel_GetAt_BGSLargeRefData(HashTable* table, HashEntry* ap
                 _InterlockedIncrement(&value->iRefCount);
             *aValue = value;
             if (old && _InterlockedDecrement(&old->iRefCount) == 0)
-                old->Delete(1);
+                delete old;
         }
     }
     return result;
@@ -2393,7 +2393,7 @@ void ResourceTable::BSTScatterTableBase_dtor_QueuedPromoteLargeReferencesTask()
 // @f4 0x140377410  gamebryo/corelibs/nimain/nismartpointer.h:143
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -2408,7 +2408,7 @@ RefCounted** NiPointer_QueuedPromoteLargeReferencesTask_operator_assign(RefCount
 			_InterlockedIncrement(&pNew->iRefCount);
 		*apThis = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

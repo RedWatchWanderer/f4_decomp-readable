@@ -25,12 +25,12 @@ struct hkbGetUpModifier;
 
 struct hkbGetUpModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbGetUpModifier();
 };
 
 void cleanupLoadedObjecthkbGetUpModifier(hkbGetUpModifier* p)
 {
-    p->vf0(0);
+    p->~hkbGetUpModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetUpModifier
 

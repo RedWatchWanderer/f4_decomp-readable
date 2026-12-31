@@ -2044,7 +2044,7 @@ int BGSProcedureSleep_lambda_42c335c2_operator_call(TypeMatcher* matcher, Form**
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand {
 struct BSPathingRequest
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~BSPathingRequest();
 	long uiRefCount;
 };
 
@@ -2056,7 +2056,7 @@ BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingReque
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand

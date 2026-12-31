@@ -29,12 +29,12 @@ struct hclCollidable;
 
 struct hclCollidable
 {
-    virtual void vf0(int);
+    virtual ~hclCollidable();
 };
 
 void cleanupLoadedObjecthclCollidable(hclCollidable* p)
 {
-    p->vf0(0);
+    p->~hclCollidable();
 }
 }   // namespace ns_cleanupLoadedObjecthclCollidable
 

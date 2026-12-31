@@ -35,13 +35,13 @@ struct hkbCharacterControllerModifierInternalState;
 
 struct hkbCharacterControllerModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterControllerModifierInternalState();
 };
 
 
 void cleanupLoadedObjecthkbCharacterControllerModifierInternalState(hkbCharacterControllerModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterControllerModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControllerModifierInternalState
 

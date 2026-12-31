@@ -32,12 +32,12 @@ struct hkbBoneWeightArray;
 
 struct hkbBoneWeightArray
 {
-    virtual void vf0(int);
+    virtual ~hkbBoneWeightArray();
 };
 
 void cleanupLoadedObjecthkbBoneWeightArray(hkbBoneWeightArray* p)
 {
-    p->vf0(0);
+    p->~hkbBoneWeightArray();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBoneWeightArray
 

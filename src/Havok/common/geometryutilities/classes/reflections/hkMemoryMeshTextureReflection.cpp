@@ -32,12 +32,12 @@ struct hkMemoryMeshTexture;
 
 struct hkMemoryMeshTexture
 {
-    virtual void vf0(int);
+    virtual ~hkMemoryMeshTexture();
 };
 
 void cleanupLoadedObjecthkMemoryMeshTexture(hkMemoryMeshTexture* p)
 {
-    p->vf0(0);
+    p->~hkMemoryMeshTexture();
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshTexture
 

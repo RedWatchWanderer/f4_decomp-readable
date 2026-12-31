@@ -27,12 +27,12 @@ struct hkaAnimationBinding;
 
 struct hkaAnimationBinding
 {
-    virtual void vf0(int);
+    virtual ~hkaAnimationBinding();
 };
 
 void cleanupLoadedObjecthkaAnimationBinding(hkaAnimationBinding* p)
 {
-    p->vf0(0);
+    p->~hkaAnimationBinding();
 }
 }   // namespace ns_cleanupLoadedObjecthkaAnimationBinding
 

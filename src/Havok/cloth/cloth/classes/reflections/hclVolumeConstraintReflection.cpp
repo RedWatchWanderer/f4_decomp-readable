@@ -23,12 +23,12 @@ struct hclVolumeConstraint;
 
 struct hclVolumeConstraint
 {
-    virtual void vf0(int);
+    virtual ~hclVolumeConstraint();
 };
 
 void cleanupLoadedObjecthclVolumeConstraint(hclVolumeConstraint* p)
 {
-    p->vf0(0);
+    p->~hclVolumeConstraint();
 }
 }   // namespace ns_cleanupLoadedObjecthclVolumeConstraint
 

@@ -33,12 +33,12 @@ struct hclBufferDefinition;
 
 struct hclBufferDefinition
 {
-    virtual void vf0(int);
+    virtual ~hclBufferDefinition();
 };
 
 void cleanupLoadedObjecthclBufferDefinition(hclBufferDefinition* p)
 {
-    p->vf0(0);
+    p->~hclBufferDefinition();
 }
 }   // namespace ns_cleanupLoadedObjecthclBufferDefinition
 

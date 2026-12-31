@@ -37,12 +37,12 @@ struct hkpHingeConstraintData;
 
 struct hkpHingeConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpHingeConstraintData();
 };
 
 void cleanupLoadedObjecthkpHingeConstraintData(hkpHingeConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpHingeConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpHingeConstraintData
 

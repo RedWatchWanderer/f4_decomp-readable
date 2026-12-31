@@ -1581,7 +1581,7 @@ uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** 
 // @f4 0x140716590  bssystem/BSTSmartPointer.h:224
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	long iRefCount;
 };
 
@@ -1593,7 +1593,7 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestCloseP
 		_InterlockedIncrement(&pNew->iRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 

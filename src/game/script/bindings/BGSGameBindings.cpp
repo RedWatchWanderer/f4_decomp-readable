@@ -13605,7 +13605,7 @@ namespace ns_BSScript_TypeTraits_ActorValueInfo_QTypeInfo_BGSGameBindings {
 class ObjectTypeInfo
 {
 public:
-    virtual void* Destroy(uint32_t flags);
+    virtual ~ObjectTypeInfo();
     volatile long refCount;      // 0x08
 };
 
@@ -13637,7 +13637,7 @@ Variant BSScript_TypeTraits_ActorValueInfo_QTypeInfo(IVirtualMachine* arVM)
     Variant result = ok ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : Variant(1);
     ObjectTypeInfo* p = pobjType;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        p->Destroy(1);
+        delete p;
     return result;
 }
 }   // namespace ns_BSScript_TypeTraits_ActorValueInfo_QTypeInfo_BGSGameBindings

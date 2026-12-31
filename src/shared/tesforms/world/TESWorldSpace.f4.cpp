@@ -556,7 +556,7 @@ struct TESWorldSpace
 
 struct TESObjectCELL
 {
-    virtual void Destroy(unsigned int auiFlags);
+    virtual ~TESObjectCELL();
     char pad8[0x14 - 8];
     unsigned int iFormID;
     char pad18[0x40 - 0x18];
@@ -590,7 +590,7 @@ void TESWorldSpace::TESWorldSpace_UnLoadCell(TESObjectCELL* apCell)
                 if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apCell->iFormID))
                     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apCell, false);
                 TESWorldSpace_ReleaseCell(this, apCell);
-                apCell->Destroy(1);
+                delete apCell;
             }
         }
     }

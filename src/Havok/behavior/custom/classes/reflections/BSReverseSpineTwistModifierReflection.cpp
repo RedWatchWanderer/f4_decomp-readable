@@ -21,12 +21,12 @@ struct BSReverseSpineTwistModifier;
 
 struct BSReverseSpineTwistModifier
 {
-    virtual void vf0(int);
+    virtual ~BSReverseSpineTwistModifier();
 };
 
 void cleanupLoadedObjectBSReverseSpineTwistModifier(BSReverseSpineTwistModifier* p)
 {
-    p->vf0(0);
+    p->~BSReverseSpineTwistModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSReverseSpineTwistModifier
 

@@ -26,12 +26,12 @@ struct hkaDirectionalReferenceFrame;
 
 struct hkaDirectionalReferenceFrame
 {
-    virtual void vf0(int);
+    virtual ~hkaDirectionalReferenceFrame();
 };
 
 void cleanupLoadedObjecthkaDirectionalReferenceFrame(hkaDirectionalReferenceFrame* p)
 {
-    p->vf0(0);
+    p->~hkaDirectionalReferenceFrame();
 }
 }   // namespace ns_cleanupLoadedObjecthkaDirectionalReferenceFrame
 

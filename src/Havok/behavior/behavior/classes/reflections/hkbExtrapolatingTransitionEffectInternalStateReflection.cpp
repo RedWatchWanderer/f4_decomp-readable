@@ -35,12 +35,12 @@ struct hkbExtrapolatingTransitionEffectInternalState;
 
 struct hkbExtrapolatingTransitionEffectInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbExtrapolatingTransitionEffectInternalState();
 };
 
 void cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState(hkbExtrapolatingTransitionEffectInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbExtrapolatingTransitionEffectInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState
 

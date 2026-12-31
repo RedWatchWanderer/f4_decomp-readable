@@ -23,12 +23,12 @@ struct BSAssignVariablesModifier;
 
 struct BSAssignVariablesModifier
 {
-    virtual void vf0(int);
+    virtual ~BSAssignVariablesModifier();
 };
 
 void cleanupLoadedObjectBSAssignVariablesModifier(BSAssignVariablesModifier* p)
 {
-    p->vf0(0);
+    p->~BSAssignVariablesModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSAssignVariablesModifier
 

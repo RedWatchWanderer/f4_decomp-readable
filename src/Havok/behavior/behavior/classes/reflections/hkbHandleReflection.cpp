@@ -29,12 +29,12 @@ struct hkbHandle;
 
 struct hkbHandle
 {
-    virtual void vf0(int);
+    virtual ~hkbHandle();
 };
 
 void cleanupLoadedObjecthkbHandle(hkbHandle* p)
 {
-    p->vf0(0);
+    p->~hkbHandle();
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandle
 

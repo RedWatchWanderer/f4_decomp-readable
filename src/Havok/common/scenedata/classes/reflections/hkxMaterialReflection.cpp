@@ -88,13 +88,13 @@ struct hkxMaterial;
 
 struct hkxMaterial
 {
-    virtual void vf0(int);
+    virtual ~hkxMaterial();
 };
 
 
 void cleanupLoadedObjecthkxMaterial(hkxMaterial* p)
 {
-    p->vf0(0);
+    p->~hkxMaterial();
 }
 }   // namespace ns_cleanupLoadedObjecthkxMaterial
 

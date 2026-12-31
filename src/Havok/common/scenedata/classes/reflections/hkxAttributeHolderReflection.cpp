@@ -29,12 +29,12 @@ struct hkxAttributeHolder;
 
 struct hkxAttributeHolder
 {
-    virtual void vf0(int);
+    virtual ~hkxAttributeHolder();
 };
 
 void cleanupLoadedObjecthkxAttributeHolder(hkxAttributeHolder* p)
 {
-    p->vf0(0);
+    p->~hkxAttributeHolder();
 }
 }   // namespace ns_cleanupLoadedObjecthkxAttributeHolder
 

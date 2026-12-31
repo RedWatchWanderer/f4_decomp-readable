@@ -15,13 +15,13 @@ struct hkaPredictiveCompressedAnimation;
 
 struct hkaPredictiveCompressedAnimation
 {
-    virtual void vf0(int);
+    virtual ~hkaPredictiveCompressedAnimation();
 };
 
 
 void cleanupLoadedObjecthkaPredictiveCompressedAnimation(hkaPredictiveCompressedAnimation* p)
 {
-    p->vf0(0);
+    p->~hkaPredictiveCompressedAnimation();
 }
 }   // namespace ns_cleanupLoadedObjecthkaPredictiveCompressedAnimation
 

@@ -31,12 +31,12 @@ struct hkxAnimatedQuaternion;
 
 struct hkxAnimatedQuaternion
 {
-    virtual void vf0(int);
+    virtual ~hkxAnimatedQuaternion();
 };
 
 void cleanupLoadedObjecthkxAnimatedQuaternion(hkxAnimatedQuaternion* p)
 {
-    p->vf0(0);
+    p->~hkxAnimatedQuaternion();
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedQuaternion
 

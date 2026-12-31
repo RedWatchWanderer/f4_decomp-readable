@@ -24,12 +24,12 @@ struct hkbEvaluateHandleModifier;
 
 struct hkbEvaluateHandleModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbEvaluateHandleModifier();
 };
 
 void cleanupLoadedObjecthkbEvaluateHandleModifier(hkbEvaluateHandleModifier* p)
 {
-    p->vf0(0);
+    p->~hkbEvaluateHandleModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEvaluateHandleModifier
 

@@ -23,13 +23,13 @@ struct hkxVertexAnimation;
 
 struct hkxVertexAnimation
 {
-    virtual void vf0(int);
+    virtual ~hkxVertexAnimation();
 };
 
 
 void cleanupLoadedObjecthkxVertexAnimation(hkxVertexAnimation* p)
 {
-    p->vf0(0);
+    p->~hkxVertexAnimation();
 }
 }   // namespace ns_cleanupLoadedObjecthkxVertexAnimation
 

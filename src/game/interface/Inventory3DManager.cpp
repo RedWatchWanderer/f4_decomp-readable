@@ -6973,7 +6973,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
 namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -6987,7 +6987,7 @@ IOTask** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadT
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -6997,7 +6997,7 @@ IOTask** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadT
 namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -7011,7 +7011,7 @@ IOTask** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTa
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

@@ -40,13 +40,13 @@ struct hknpVehicleLinearCastWheelCollide;
 
 struct hknpVehicleLinearCastWheelCollide
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleLinearCastWheelCollide();
 };
 
 
 void cleanupLoadedObjecthknpVehicleLinearCastWheelCollide(hknpVehicleLinearCastWheelCollide* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleLinearCastWheelCollide();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleLinearCastWheelCollide
 

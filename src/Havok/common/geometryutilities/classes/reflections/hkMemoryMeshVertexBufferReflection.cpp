@@ -22,12 +22,12 @@ struct hkMemoryMeshVertexBuffer;
 
 struct hkMemoryMeshVertexBuffer
 {
-    virtual void vf0(int);
+    virtual ~hkMemoryMeshVertexBuffer();
 };
 
 void cleanupLoadedObjecthkMemoryMeshVertexBuffer(hkMemoryMeshVertexBuffer* p)
 {
-    p->vf0(0);
+    p->~hkMemoryMeshVertexBuffer();
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshVertexBuffer
 

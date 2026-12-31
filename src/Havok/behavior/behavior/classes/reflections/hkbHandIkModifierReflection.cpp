@@ -51,13 +51,13 @@ struct hkbHandIkModifier;
 
 struct hkbHandIkModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbHandIkModifier();
 };
 
 
 void cleanupLoadedObjecthkbHandIkModifier(hkbHandIkModifier* p)
 {
-    p->vf0(0);
+    p->~hkbHandIkModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkModifier
 

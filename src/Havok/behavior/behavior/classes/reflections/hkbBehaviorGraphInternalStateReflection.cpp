@@ -34,12 +34,12 @@ struct hkbBehaviorGraphInternalState;
 
 struct hkbBehaviorGraphInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbBehaviorGraphInternalState();
 };
 
 void cleanupLoadedObjecthkbBehaviorGraphInternalState(hkbBehaviorGraphInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbBehaviorGraphInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState
 
@@ -57,13 +57,13 @@ struct hkbNodeInternalStateInfo;
 
 struct hkbNodeInternalStateInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbNodeInternalStateInfo();
 };
 
 
 void cleanupLoadedObjecthkbNodeInternalStateInfo(hkbNodeInternalStateInfo* p)
 {
-    p->vf0(0);
+    p->~hkbNodeInternalStateInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbNodeInternalStateInfo
 

@@ -33,13 +33,13 @@ struct hkMemoryMeshShape;
 
 struct hkMemoryMeshShape
 {
-    virtual void vf0(int);
+    virtual ~hkMemoryMeshShape();
 };
 
 
 void cleanupLoadedObjecthkMemoryMeshShape(hkMemoryMeshShape* p)
 {
-    p->vf0(0);
+    p->~hkMemoryMeshShape();
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshShape
 

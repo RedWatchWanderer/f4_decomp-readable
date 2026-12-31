@@ -22,12 +22,12 @@ struct hkbDelayedModifier;
 
 struct hkbDelayedModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbDelayedModifier();
 };
 
 void cleanupLoadedObjecthkbDelayedModifier(hkbDelayedModifier* p)
 {
-    p->vf0(0);
+    p->~hkbDelayedModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDelayedModifier
 

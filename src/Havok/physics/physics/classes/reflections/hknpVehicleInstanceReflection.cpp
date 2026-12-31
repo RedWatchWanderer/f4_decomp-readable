@@ -31,13 +31,13 @@ struct hknpVehicleInstance;
 
 struct hknpVehicleInstance
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleInstance();
 };
 
 
 void cleanupLoadedObjecthknpVehicleInstance(hknpVehicleInstance* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleInstance();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleInstance
 

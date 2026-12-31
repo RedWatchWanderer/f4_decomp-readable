@@ -51,12 +51,12 @@ struct hkpPointToPathConstraintData;
 
 struct hkpPointToPathConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpPointToPathConstraintData();
 };
 
 void cleanupLoadedObjecthkpPointToPathConstraintData(hkpPointToPathConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpPointToPathConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpPointToPathConstraintData
 

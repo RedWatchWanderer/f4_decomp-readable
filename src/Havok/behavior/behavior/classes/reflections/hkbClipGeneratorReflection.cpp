@@ -33,13 +33,13 @@ struct hkbClipGenerator;
 
 struct hkbClipGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbClipGenerator();
 };
 
 
 void cleanupLoadedObjecthkbClipGenerator(hkbClipGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbClipGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbClipGenerator
 
@@ -100,12 +100,12 @@ struct hkbClipTriggerArray;
 
 struct hkbClipTriggerArray
 {
-    virtual void vf0(int);
+    virtual ~hkbClipTriggerArray();
 };
 
 void cleanupLoadedObjecthkbClipTriggerArray(hkbClipTriggerArray* p)
 {
-    p->vf0(0);
+    p->~hkbClipTriggerArray();
 }
 }   // namespace ns_cleanupLoadedObjecthkbClipTriggerArray
 

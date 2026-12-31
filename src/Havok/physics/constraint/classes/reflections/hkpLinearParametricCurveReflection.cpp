@@ -33,13 +33,13 @@ struct hkpLinearParametricCurve;
 
 struct hkpLinearParametricCurve
 {
-    virtual void vf0(int);
+    virtual ~hkpLinearParametricCurve();
 };
 
 
 void cleanupLoadedObjecthkpLinearParametricCurve(hkpLinearParametricCurve* p)
 {
-    p->vf0(0);
+    p->~hkpLinearParametricCurve();
 }
 }   // namespace ns_cleanupLoadedObjecthkpLinearParametricCurve
 

@@ -33,13 +33,13 @@ struct hkpVelocityConstraintMotor;
 
 struct hkpVelocityConstraintMotor
 {
-    virtual void vf0(int);
+    virtual ~hkpVelocityConstraintMotor();
 };
 
 
 void cleanupLoadedObjecthkpVelocityConstraintMotor(hkpVelocityConstraintMotor* p)
 {
-    p->vf0(0);
+    p->~hkpVelocityConstraintMotor();
 }
 }   // namespace ns_cleanupLoadedObjecthkpVelocityConstraintMotor
 

@@ -17,12 +17,12 @@ struct hclBonePlanesConstraintSet;
 
 struct hclBonePlanesConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclBonePlanesConstraintSet();
 };
 
 void cleanupLoadedObjecthclBonePlanesConstraintSet(hclBonePlanesConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclBonePlanesConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSet
 

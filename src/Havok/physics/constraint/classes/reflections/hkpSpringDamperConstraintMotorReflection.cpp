@@ -32,12 +32,12 @@ struct hkpSpringDamperConstraintMotor;
 
 struct hkpSpringDamperConstraintMotor
 {
-    virtual void vf0(int);
+    virtual ~hkpSpringDamperConstraintMotor();
 };
 
 void cleanupLoadedObjecthkpSpringDamperConstraintMotor(hkpSpringDamperConstraintMotor* p)
 {
-    p->vf0(0);
+    p->~hkpSpringDamperConstraintMotor();
 }
 }   // namespace ns_cleanupLoadedObjecthkpSpringDamperConstraintMotor
 

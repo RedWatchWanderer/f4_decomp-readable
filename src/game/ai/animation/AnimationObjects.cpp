@@ -1796,7 +1796,7 @@ template BSTArray<BSTSmartPointer<AnimationObject, BSTSmartPointerIntrusiveRefCo
 namespace ns_NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -1811,7 +1811,7 @@ IOTask** NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects(IOTask
 			_InterlockedIncrement(&pNew->iRefCount);
 		*apThis = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -1821,7 +1821,7 @@ IOTask** NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects(IOTask
 namespace ns_NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects_2 {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -1835,7 +1835,7 @@ IOTask** NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects_2(IOTa
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

@@ -21,12 +21,12 @@ struct hclStretchLinkConstraintSet;
 
 struct hclStretchLinkConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclStretchLinkConstraintSet();
 };
 
 void cleanupLoadedObjecthclStretchLinkConstraintSet(hclStretchLinkConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclStretchLinkConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSet
 

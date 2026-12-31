@@ -1304,12 +1304,12 @@ struct hknpExternMeshShapeData;
 
 struct hknpExternMeshShapeData
 {
-    virtual void vf0(int);
+    virtual ~hknpExternMeshShapeData();
 };
 
 void cleanupLoadedObjecthknpExternMeshShapeData(hknpExternMeshShapeData* p)
 {
-    p->vf0(0);
+    p->~hknpExternMeshShapeData();
 }
 }   // namespace ns_cleanupLoadedObjecthknpExternMeshShapeData
 

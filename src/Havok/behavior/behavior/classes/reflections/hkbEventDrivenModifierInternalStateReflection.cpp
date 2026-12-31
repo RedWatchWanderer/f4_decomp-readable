@@ -32,12 +32,12 @@ struct hkbEventDrivenModifierInternalState;
 
 struct hkbEventDrivenModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbEventDrivenModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbEventDrivenModifierInternalState(hkbEventDrivenModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbEventDrivenModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventDrivenModifierInternalState
 

@@ -295,13 +295,13 @@ struct hkbAiControlCancelPathCommand;
 
 struct hkbAiControlCancelPathCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbAiControlCancelPathCommand();
 };
 
 
 void cleanupLoadedObjecthkbAiControlCancelPathCommand(hkbAiControlCancelPathCommand* p)
 {
-    p->vf0(0);
+    p->~hkbAiControlCancelPathCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAiControlCancelPathCommand
 
@@ -334,13 +334,13 @@ struct hkbAiControlPathToCommand;
 
 struct hkbAiControlPathToCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbAiControlPathToCommand();
 };
 
 
 void cleanupLoadedObjecthkbAiControlPathToCommand(hkbAiControlPathToCommand* p)
 {
-    p->vf0(0);
+    p->~hkbAiControlPathToCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAiControlPathToCommand
 
@@ -360,13 +360,13 @@ struct hkbAuxiliaryNodeInfo;
 
 struct hkbAuxiliaryNodeInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbAuxiliaryNodeInfo();
 };
 
 
 void cleanupLoadedObjecthkbAuxiliaryNodeInfo(hkbAuxiliaryNodeInfo* p)
 {
-    p->vf0(0);
+    p->~hkbAuxiliaryNodeInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAuxiliaryNodeInfo
 
@@ -427,12 +427,12 @@ struct hkbBehaviorEventsInfo;
 
 struct hkbBehaviorEventsInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbBehaviorEventsInfo();
 };
 
 void cleanupLoadedObjecthkbBehaviorEventsInfo(hkbBehaviorEventsInfo* p)
 {
-    p->vf0(0);
+    p->~hkbBehaviorEventsInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo
 
@@ -465,13 +465,13 @@ struct hkbBehaviorGraphInternalStateInfo;
 
 struct hkbBehaviorGraphInternalStateInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbBehaviorGraphInternalStateInfo();
 };
 
 
 void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(hkbBehaviorGraphInternalStateInfo* p)
 {
-    p->vf0(0);
+    p->~hkbBehaviorGraphInternalStateInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo
 
@@ -550,12 +550,12 @@ struct hkbBehaviorInfo;
 
 struct hkbBehaviorInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbBehaviorInfo();
 };
 
 void cleanupLoadedObjecthkbBehaviorInfo(hkbBehaviorInfo* p)
 {
-    p->vf0(0);
+    p->~hkbBehaviorInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorInfo
 
@@ -588,13 +588,13 @@ struct hkbCameraVariablesChangedCommand;
 
 struct hkbCameraVariablesChangedCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbCameraVariablesChangedCommand();
 };
 
 
 void cleanupLoadedObjecthkbCameraVariablesChangedCommand(hkbCameraVariablesChangedCommand* p)
 {
-    p->vf0(0);
+    p->~hkbCameraVariablesChangedCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCameraVariablesChangedCommand
 
@@ -652,12 +652,12 @@ struct hkbCharacterAddedInfo;
 
 struct hkbCharacterAddedInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterAddedInfo();
 };
 
 void cleanupLoadedObjecthkbCharacterAddedInfo(hkbCharacterAddedInfo* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterAddedInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo
 
@@ -720,12 +720,12 @@ struct hkbCharacterControlCommand;
 
 struct hkbCharacterControlCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterControlCommand();
 };
 
 void cleanupLoadedObjecthkbCharacterControlCommand(hkbCharacterControlCommand* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterControlCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControlCommand
 
@@ -758,13 +758,13 @@ struct hkbCharacterInfo;
 
 struct hkbCharacterInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterInfo();
 };
 
 
 void cleanupLoadedObjecthkbCharacterInfo(hkbCharacterInfo* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterInfo
 
@@ -797,13 +797,13 @@ struct hkbCharacterSelectedInfo;
 
 struct hkbCharacterSelectedInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterSelectedInfo();
 };
 
 
 void cleanupLoadedObjecthkbCharacterSelectedInfo(hkbCharacterSelectedInfo* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterSelectedInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSelectedInfo
 
@@ -836,13 +836,13 @@ struct hkbCharacterSkinInfo;
 
 struct hkbCharacterSkinInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterSkinInfo();
 };
 
 
 void cleanupLoadedObjecthkbCharacterSkinInfo(hkbCharacterSkinInfo* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterSkinInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSkinInfo
 
@@ -875,13 +875,13 @@ struct hkbCharacterSteppedInfo;
 
 struct hkbCharacterSteppedInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterSteppedInfo();
 };
 
 
 void cleanupLoadedObjecthkbCharacterSteppedInfo(hkbCharacterSteppedInfo* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterSteppedInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSteppedInfo
 
@@ -901,13 +901,13 @@ struct hkbEventRaisedInfo;
 
 struct hkbEventRaisedInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbEventRaisedInfo();
 };
 
 
 void cleanupLoadedObjecthkbEventRaisedInfo(hkbEventRaisedInfo* p)
 {
-    p->vf0(0);
+    p->~hkbEventRaisedInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRaisedInfo
 
@@ -968,12 +968,12 @@ struct hkbLinkedSymbolInfo;
 
 struct hkbLinkedSymbolInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbLinkedSymbolInfo();
 };
 
 void cleanupLoadedObjecthkbLinkedSymbolInfo(hkbLinkedSymbolInfo* p)
 {
-    p->vf0(0);
+    p->~hkbLinkedSymbolInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo
 
@@ -1006,13 +1006,13 @@ struct hkbRaiseEventCommand;
 
 struct hkbRaiseEventCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbRaiseEventCommand();
 };
 
 
 void cleanupLoadedObjecthkbRaiseEventCommand(hkbRaiseEventCommand* p)
 {
-    p->vf0(0);
+    p->~hkbRaiseEventCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRaiseEventCommand
 
@@ -1045,13 +1045,13 @@ struct hkbRebuildScriptsCommand;
 
 struct hkbRebuildScriptsCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbRebuildScriptsCommand();
 };
 
 
 void cleanupLoadedObjecthkbRebuildScriptsCommand(hkbRebuildScriptsCommand* p)
 {
-    p->vf0(0);
+    p->~hkbRebuildScriptsCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRebuildScriptsCommand
 
@@ -1106,13 +1106,13 @@ struct hkbSetBehaviorCommand;
 
 struct hkbSetBehaviorCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbSetBehaviorCommand();
 };
 
 
 void cleanupLoadedObjecthkbSetBehaviorCommand(hkbSetBehaviorCommand* p)
 {
-    p->vf0(0);
+    p->~hkbSetBehaviorCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetBehaviorCommand
 
@@ -1145,13 +1145,13 @@ struct hkbSetLocalTimeOfClipGeneratorCommand;
 
 struct hkbSetLocalTimeOfClipGeneratorCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbSetLocalTimeOfClipGeneratorCommand();
 };
 
 
 void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(hkbSetLocalTimeOfClipGeneratorCommand* p)
 {
-    p->vf0(0);
+    p->~hkbSetLocalTimeOfClipGeneratorCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand
 
@@ -1202,12 +1202,12 @@ struct hkbSetNodePropertyCommand;
 
 struct hkbSetNodePropertyCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbSetNodePropertyCommand();
 };
 
 void cleanupLoadedObjecthkbSetNodePropertyCommand(hkbSetNodePropertyCommand* p)
 {
-    p->vf0(0);
+    p->~hkbSetNodePropertyCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand
 
@@ -1260,12 +1260,12 @@ struct hkbSetSelectedCharacterCommand;
 
 struct hkbSetSelectedCharacterCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbSetSelectedCharacterCommand();
 };
 
 void cleanupLoadedObjecthkbSetSelectedCharacterCommand(hkbSetSelectedCharacterCommand* p)
 {
-    p->vf0(0);
+    p->~hkbSetSelectedCharacterCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand
 
@@ -1319,13 +1319,13 @@ struct hkbSetWordVariableCommand;
 
 struct hkbSetWordVariableCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbSetWordVariableCommand();
 };
 
 
 void cleanupLoadedObjecthkbSetWordVariableCommand(hkbSetWordVariableCommand* p)
 {
-    p->vf0(0);
+    p->~hkbSetWordVariableCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetWordVariableCommand
 
@@ -1390,12 +1390,12 @@ struct hkbSimulationControlCommand;
 
 struct hkbSimulationControlCommand
 {
-    virtual void vf0(int);
+    virtual ~hkbSimulationControlCommand();
 };
 
 void cleanupLoadedObjecthkbSimulationControlCommand(hkbSimulationControlCommand* p)
 {
-    p->vf0(0);
+    p->~hkbSimulationControlCommand();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSimulationControlCommand
 
@@ -1428,13 +1428,13 @@ struct hkbSimulationStateInfo;
 
 struct hkbSimulationStateInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbSimulationStateInfo();
 };
 
 
 void cleanupLoadedObjecthkbSimulationStateInfo(hkbSimulationStateInfo* p)
 {
-    p->vf0(0);
+    p->~hkbSimulationStateInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSimulationStateInfo
 

@@ -21,12 +21,12 @@ struct hknpConvexShape;
 
 struct hknpConvexShape
 {
-    virtual void vf0(int);
+    virtual ~hknpConvexShape();
 };
 
 void cleanupLoadedObjecthknpConvexShape(hknpConvexShape* p)
 {
-    p->vf0(0);
+    p->~hknpConvexShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpConvexShape
 

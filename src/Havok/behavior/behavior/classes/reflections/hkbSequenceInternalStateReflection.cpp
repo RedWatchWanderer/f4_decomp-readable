@@ -26,12 +26,12 @@ struct hkbSequenceInternalState;
 
 struct hkbSequenceInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbSequenceInternalState();
 };
 
 void cleanupLoadedObjecthkbSequenceInternalState(hkbSequenceInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbSequenceInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSequenceInternalState
 

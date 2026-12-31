@@ -39,12 +39,12 @@ struct hkpBallAndSocketConstraintData;
 
 struct hkpBallAndSocketConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpBallAndSocketConstraintData();
 };
 
 void cleanupLoadedObjecthkpBallAndSocketConstraintData(hkpBallAndSocketConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpBallAndSocketConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintData
 

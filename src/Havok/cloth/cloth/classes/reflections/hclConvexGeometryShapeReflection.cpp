@@ -40,12 +40,12 @@ struct hclConvexGeometryShape;
 
 struct hclConvexGeometryShape
 {
-    virtual void vf0(int);
+    virtual ~hclConvexGeometryShape();
 };
 
 void cleanupLoadedObjecthclConvexGeometryShape(hclConvexGeometryShape* p)
 {
-    p->vf0(0);
+    p->~hclConvexGeometryShape();
 }
 }   // namespace ns_cleanupLoadedObjecthclConvexGeometryShape
 

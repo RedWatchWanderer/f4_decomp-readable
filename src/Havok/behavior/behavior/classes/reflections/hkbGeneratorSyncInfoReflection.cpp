@@ -48,13 +48,13 @@ struct hkbReferencedGeneratorSyncInfo;
 
 struct hkbReferencedGeneratorSyncInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbReferencedGeneratorSyncInfo();
 };
 
 
 void cleanupLoadedObjecthkbReferencedGeneratorSyncInfo(hkbReferencedGeneratorSyncInfo* p)
 {
-    p->vf0(0);
+    p->~hkbReferencedGeneratorSyncInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbReferencedGeneratorSyncInfo
 

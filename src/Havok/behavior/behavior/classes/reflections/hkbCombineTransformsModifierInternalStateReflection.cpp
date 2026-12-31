@@ -31,12 +31,12 @@ struct hkbCombineTransformsModifierInternalState;
 
 struct hkbCombineTransformsModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbCombineTransformsModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbCombineTransformsModifierInternalState(hkbCombineTransformsModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbCombineTransformsModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCombineTransformsModifierInternalState
 

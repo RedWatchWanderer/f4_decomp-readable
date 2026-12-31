@@ -29,12 +29,12 @@ struct hkbGeneratorTransitionEffectInternalState;
 
 struct hkbGeneratorTransitionEffectInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbGeneratorTransitionEffectInternalState();
 };
 
 void cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState(hkbGeneratorTransitionEffectInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbGeneratorTransitionEffectInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState
 

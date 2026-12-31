@@ -30,13 +30,13 @@ struct hknpMalleableConstraintData;
 
 struct hknpMalleableConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hknpMalleableConstraintData();
 };
 
 
 void cleanupLoadedObjecthknpMalleableConstraintData(hknpMalleableConstraintData* p)
 {
-    p->vf0(0);
+    p->~hknpMalleableConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthknpMalleableConstraintData
 

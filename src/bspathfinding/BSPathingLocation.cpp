@@ -564,7 +564,7 @@ BSPathingLocation_ctor_FindTriangleForLocationFilter(uint32_t *self,uint32_t *ar
 // @f4 0x1424891c0  bspathfinding/BSPathingLocation.cpp:52
 namespace ns_BSPathingLocation_dtor {
 struct BSPathingCell {
-    virtual void DeletingDestructor(uint32_t flags);
+    virtual ~BSPathingCell();
     volatile long refCount;
 };
 
@@ -573,7 +573,7 @@ void BSPathingLocation_dtor(char* object)
 {
     BSPathingCell* released = *reinterpret_cast<BSPathingCell**>(object + 0x20);
     if (released && _InterlockedDecrement(&released->refCount) == 0) {
-        released->DeletingDestructor(1);
+        delete released;
     }
 }
 }   // namespace ns_BSPathingLocation_dtor

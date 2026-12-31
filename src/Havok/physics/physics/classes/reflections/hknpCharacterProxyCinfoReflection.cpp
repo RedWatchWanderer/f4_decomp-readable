@@ -27,12 +27,12 @@ struct hknpCharacterProxyCinfo;
 
 struct hknpCharacterProxyCinfo
 {
-    virtual void vf0(int);
+    virtual ~hknpCharacterProxyCinfo();
 };
 
 void cleanupLoadedObjecthknpCharacterProxyCinfo(hknpCharacterProxyCinfo* p)
 {
-    p->vf0(0);
+    p->~hknpCharacterProxyCinfo();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCharacterProxyCinfo
 

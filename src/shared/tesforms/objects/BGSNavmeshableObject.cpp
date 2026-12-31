@@ -67,7 +67,7 @@ void ObjectRef::BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& arspNav
 // @f4 0x1402f78f0  shared/tesforms/objects/BGSNavmeshableObject.cpp:52
 struct RefCounted
 {
-    virtual void unknown000(int value);
+    virtual ~RefCounted();
     uint8_t unknown008[0x28];
     long refCount;
 };
@@ -84,7 +84,7 @@ void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** s
     if (other != NULL)
     {
         if (_InterlockedDecrement(&other->refCount) == 0)
-            other->unknown000(1);
+            delete other;
     }
 }
 

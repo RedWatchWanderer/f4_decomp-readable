@@ -468,7 +468,7 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
 // @f4 0x1424fba40  bspathfinding/BSVirtualPathingNode.cpp:213
 namespace ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer {
 struct MovementMessage {
-    virtual void DeletingDestructor(uint32_t flags);
+    virtual ~MovementMessage();
     volatile long refCount;
 };
 
@@ -483,7 +483,7 @@ bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(char* object, Movement
             _InterlockedIncrement(&held->refCount);
             *aspRetAction = held;
             if (old && _InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0) {
-                old->DeletingDestructor(1);
+                delete old;
             }
         }
         return true;

@@ -174,7 +174,7 @@ uint64_t BSTScatterTableBase_dtor_InventoryFilter(uint64_t);
 class IVirtualMachine {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~IVirtualMachine();
 };
 
 extern unsigned char GameScript_InventoryEventHandler_vftable_HolotapeChatterEvent[];
@@ -212,7 +212,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
-    reinterpret_cast<IVirtualMachine*>(value6)->Invoke(1);
+    delete reinterpret_cast<IVirtualMachine*>(value6);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);

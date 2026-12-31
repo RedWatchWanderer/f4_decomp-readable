@@ -17,12 +17,12 @@ struct hclBlendSomeVerticesOperator;
 
 struct hclBlendSomeVerticesOperator
 {
-    virtual void vf0(int);
+    virtual ~hclBlendSomeVerticesOperator();
 };
 
 void cleanupLoadedObjecthclBlendSomeVerticesOperator(hclBlendSomeVerticesOperator* p)
 {
-    p->vf0(0);
+    p->~hclBlendSomeVerticesOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperator
 

@@ -32,12 +32,12 @@ struct hkbMirroredSkeletonInfo;
 
 struct hkbMirroredSkeletonInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbMirroredSkeletonInfo();
 };
 
 void cleanupLoadedObjecthkbMirroredSkeletonInfo(hkbMirroredSkeletonInfo* p)
 {
-    p->vf0(0);
+    p->~hkbMirroredSkeletonInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbMirroredSkeletonInfo
 

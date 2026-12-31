@@ -411,7 +411,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
 class DispatchInterface_26 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_26();
 };
 
 void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t self, uint64_t apHandler)
@@ -420,7 +420,7 @@ void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t self, uint64_t
     if (!(value131 == apHandler)) {
         if (!(value131 == 0)) {
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface_26*>(value131)->Invoke(1);
+            delete reinterpret_cast<DispatchInterface_26*>(value131);
         }
         *reinterpret_cast<uint64_t*>(self + 0x48) = apHandler;
     }

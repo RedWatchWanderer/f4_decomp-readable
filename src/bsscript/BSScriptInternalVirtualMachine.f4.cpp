@@ -9097,9 +9097,9 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 
-struct CodeTasklet {virtual void Destroy(unsigned);long count;char rest[0x44];CodeTasklet(void*,void*,void*);static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}};
+struct CodeTasklet {virtual ~CodeTasklet();long count;char rest[0x44];CodeTasklet(void*,void*,void*);static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}};
 struct VirtualMachine {char first[0x68];void* context;bool BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void*,CodeTasklet**);};
-bool VirtualMachine::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* apStack,CodeTasklet** arpNewTasklet){Context scope(0x13);CodeTasklet* result=new CodeTasklet(apStack,reinterpret_cast<char*>(this)-0x18,context);CodeTasklet* old=*arpNewTasklet;if(result!=old){if(result)_InterlockedIncrement(&result->count);*arpNewTasklet=result;if(old && !_InterlockedDecrement(&old->count))old->Destroy(1);}return true;}
+bool VirtualMachine::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* apStack,CodeTasklet** arpNewTasklet){Context scope(0x13);CodeTasklet* result=new CodeTasklet(apStack,reinterpret_cast<char*>(this)-0x18,context);CodeTasklet* old=*arpNewTasklet;if(result!=old){if(result)_InterlockedIncrement(&result->count);*arpNewTasklet=result;if(old && !_InterlockedDecrement(&old->count))delete old;}return true;}
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateEmptyTasklet
 
 // @f4 0x14273d730  bsscript/BSScriptInternalVirtualMachine.cpp:4419

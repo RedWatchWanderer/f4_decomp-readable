@@ -818,13 +818,13 @@ extern uint32_t Scaleform_Render_ContextImpl_DestroyCalls;
 class ContextData_ImplMixin
 {
 public:
-    virtual void unknown000(uint32_t);
+    virtual ~ContextData_ImplMixin();
 };
 
 void Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeShape(ContextData_ImplMixin* object)
 {
     ++Scaleform_Render_ContextImpl_DestroyCalls;
-    object->unknown000(0);
+    object->~ContextData_ImplMixin();
 }
 
 // @f4 0x14208e830  Scaleform/gfx/as3/as3_slot.cpp:706

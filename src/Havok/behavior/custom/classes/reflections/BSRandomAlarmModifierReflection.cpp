@@ -20,12 +20,12 @@ struct BSRandomAlarmModifier;
 
 struct BSRandomAlarmModifier
 {
-    virtual void vf0(int);
+    virtual ~BSRandomAlarmModifier();
 };
 
 void cleanupLoadedObjectBSRandomAlarmModifier(BSRandomAlarmModifier* p)
 {
-    p->vf0(0);
+    p->~BSRandomAlarmModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSRandomAlarmModifier
 

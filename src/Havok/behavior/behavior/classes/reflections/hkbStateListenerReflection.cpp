@@ -29,12 +29,12 @@ struct hkbStateListener;
 
 struct hkbStateListener
 {
-    virtual void vf0(int);
+    virtual ~hkbStateListener();
 };
 
 void cleanupLoadedObjecthkbStateListener(hkbStateListener* p)
 {
-    p->vf0(0);
+    p->~hkbStateListener();
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateListener
 

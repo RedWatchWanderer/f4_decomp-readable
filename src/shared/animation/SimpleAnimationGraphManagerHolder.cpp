@@ -244,7 +244,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 class BShkbAnimationGraph
 {
 public:
-    virtual void* Delete(uint32_t flags);
+    virtual ~BShkbAnimationGraph();
 
     uint32_t uiRefCount;
     char body[0x3c4];
@@ -278,7 +278,7 @@ bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_Constr
             _InterlockedIncrement((long*)&created->uiRefCount);
         *aspAnimGraph = created;
         if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0)
-            old->Delete(1);
+            delete old;
     }
     return *aspAnimGraph != 0;
 }
@@ -595,7 +595,7 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(void* self)
 // @f4 0x140822190  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -609,7 +609,7 @@ RefCounted** NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign(Re
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

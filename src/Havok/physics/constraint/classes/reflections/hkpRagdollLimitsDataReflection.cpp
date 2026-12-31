@@ -37,12 +37,12 @@ struct hkpRagdollLimitsData;
 
 struct hkpRagdollLimitsData
 {
-    virtual void vf0(int);
+    virtual ~hkpRagdollLimitsData();
 };
 
 void cleanupLoadedObjecthkpRagdollLimitsData(hkpRagdollLimitsData* p)
 {
-    p->vf0(0);
+    p->~hkpRagdollLimitsData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpRagdollLimitsData
 

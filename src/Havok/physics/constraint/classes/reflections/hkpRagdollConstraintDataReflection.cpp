@@ -48,12 +48,12 @@ struct hkpRagdollConstraintData;
 
 struct hkpRagdollConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpRagdollConstraintData();
 };
 
 void cleanupLoadedObjecthkpRagdollConstraintData(hkpRagdollConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpRagdollConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpRagdollConstraintData
 

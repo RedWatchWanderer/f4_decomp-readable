@@ -28,12 +28,12 @@ struct hknpConstraintCollisionFilter;
 
 struct hknpConstraintCollisionFilter
 {
-    virtual void vf0(int);
+    virtual ~hknpConstraintCollisionFilter();
 };
 
 void cleanupLoadedObjecthknpConstraintCollisionFilter(hknpConstraintCollisionFilter* p)
 {
-    p->vf0(0);
+    p->~hknpConstraintCollisionFilter();
 }
 }   // namespace ns_cleanupLoadedObjecthknpConstraintCollisionFilter
 

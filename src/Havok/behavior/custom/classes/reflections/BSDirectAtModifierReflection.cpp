@@ -21,12 +21,12 @@ struct BSDirectAtModifier;
 
 struct BSDirectAtModifier
 {
-    virtual void vf0(int);
+    virtual ~BSDirectAtModifier();
 };
 
 void cleanupLoadedObjectBSDirectAtModifier(BSDirectAtModifier* p)
 {
-    p->vf0(0);
+    p->~BSDirectAtModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSDirectAtModifier
 

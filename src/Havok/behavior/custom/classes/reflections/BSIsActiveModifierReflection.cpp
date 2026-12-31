@@ -21,12 +21,12 @@ struct BSIsActiveModifier;
 
 struct BSIsActiveModifier
 {
-    virtual void vf0(int);
+    virtual ~BSIsActiveModifier();
 };
 
 void cleanupLoadedObjectBSIsActiveModifier(BSIsActiveModifier* p)
 {
-    p->vf0(0);
+    p->~BSIsActiveModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSIsActiveModifier
 

@@ -29,12 +29,12 @@ struct hkbComputeRotationToTargetModifierInternalState;
 
 struct hkbComputeRotationToTargetModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbComputeRotationToTargetModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbComputeRotationToTargetModifierInternalState(hkbComputeRotationToTargetModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbComputeRotationToTargetModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifierInternalState
 

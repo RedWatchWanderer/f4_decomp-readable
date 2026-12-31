@@ -53,12 +53,12 @@ struct hkbFootIkControlsModifier;
 
 struct hkbFootIkControlsModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbFootIkControlsModifier();
 };
 
 void cleanupLoadedObjecthkbFootIkControlsModifier(hkbFootIkControlsModifier* p)
 {
-    p->vf0(0);
+    p->~hkbFootIkControlsModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkControlsModifier
 

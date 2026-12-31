@@ -33,13 +33,13 @@ struct hkReferencedObject;
 
 struct hkReferencedObject
 {
-    virtual void vf0(int);
+    virtual ~hkReferencedObject();
 };
 
 
 void cleanupLoadedObjecthkReferencedObject(hkReferencedObject* p)
 {
-    p->vf0(0);
+    p->~hkReferencedObject();
 }
 }   // namespace ns_cleanupLoadedObjecthkReferencedObject
 

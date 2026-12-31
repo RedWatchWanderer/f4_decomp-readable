@@ -25,12 +25,12 @@ struct hkcdPlanarGeometryPlanesCollection;
 
 struct hkcdPlanarGeometryPlanesCollection
 {
-    virtual void vf0(int);
+    virtual ~hkcdPlanarGeometryPlanesCollection();
 };
 
 void cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection(hkcdPlanarGeometryPlanesCollection* p)
 {
-    p->vf0(0);
+    p->~hkcdPlanarGeometryPlanesCollection();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection
 

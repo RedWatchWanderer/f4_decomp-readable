@@ -21,12 +21,12 @@ struct hclTransitionConstraintSet;
 
 struct hclTransitionConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclTransitionConstraintSet();
 };
 
 void cleanupLoadedObjecthclTransitionConstraintSet(hclTransitionConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclTransitionConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclTransitionConstraintSet
 

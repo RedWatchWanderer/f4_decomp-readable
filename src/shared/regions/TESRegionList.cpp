@@ -26,7 +26,7 @@ class BSSimpleListBase { public: void* pItem; void* pNext; BSSimpleListBase() : 
 
 class Deletable {
 public:
-    virtual void* Destroy(unsigned int flags);
+    virtual ~Deletable();
 };
 
 struct RegionSlot { Deletable* a; Deletable* b; };
@@ -48,9 +48,9 @@ TESRegionList::TESRegionList(bool abOwnsRegionMemory)
             Deletable** s = &TESRegionList_pCachedData[0].b;
             for (long long n = 8; n != 0; --n, s += 2) {
                 Deletable* pdataDelete = s[-1];
-                if (pdataDelete) { s[-1] = 0; pdataDelete->Destroy(1); }
+                if (pdataDelete) { s[-1] = 0; delete pdataDelete; }
                 Deletable* plistDelete = s[0];
-                if (plistDelete) { s[0] = 0; plistDelete->Destroy(1); }
+                if (plistDelete) { s[0] = 0; delete plistDelete; }
             }
         }
         ++TESRegionList_iOwnLists;

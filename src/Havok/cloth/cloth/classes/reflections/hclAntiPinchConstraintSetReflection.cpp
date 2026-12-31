@@ -21,12 +21,12 @@ struct hclAntiPinchConstraintSet;
 
 struct hclAntiPinchConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclAntiPinchConstraintSet();
 };
 
 void cleanupLoadedObjecthclAntiPinchConstraintSet(hclAntiPinchConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclAntiPinchConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSet
 

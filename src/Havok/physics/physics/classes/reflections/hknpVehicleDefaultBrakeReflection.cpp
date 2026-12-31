@@ -29,13 +29,13 @@ struct hknpVehicleDefaultBrake;
 
 struct hknpVehicleDefaultBrake
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultBrake();
 };
 
 
 void cleanupLoadedObjecthknpVehicleDefaultBrake(hknpVehicleDefaultBrake* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultBrake();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrake
 

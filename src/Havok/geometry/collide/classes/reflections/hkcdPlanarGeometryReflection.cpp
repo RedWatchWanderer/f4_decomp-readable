@@ -30,13 +30,13 @@ struct hkcdPlanarGeometry;
 
 struct hkcdPlanarGeometry
 {
-    virtual void vf0(int);
+    virtual ~hkcdPlanarGeometry();
 };
 
 
 void cleanupLoadedObjecthkcdPlanarGeometry(hkcdPlanarGeometry* p)
 {
-    p->vf0(0);
+    p->~hkcdPlanarGeometry();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometry
 

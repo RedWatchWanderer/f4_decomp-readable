@@ -29,13 +29,13 @@ struct hkbRadialSelectorGenerator;
 
 struct hkbRadialSelectorGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbRadialSelectorGenerator();
 };
 
 
 void cleanupLoadedObjecthkbRadialSelectorGenerator(hkbRadialSelectorGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbRadialSelectorGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRadialSelectorGenerator
 

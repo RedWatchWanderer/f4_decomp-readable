@@ -44,12 +44,12 @@ struct hkbTestIdSelector;
 
 struct hkbTestIdSelector
 {
-    virtual void vf0(int);
+    virtual ~hkbTestIdSelector();
 };
 
 void cleanupLoadedObjecthkbTestIdSelector(hkbTestIdSelector* p)
 {
-    p->vf0(0);
+    p->~hkbTestIdSelector();
 }
 }   // namespace ns_cleanupLoadedObjecthkbTestIdSelector
 

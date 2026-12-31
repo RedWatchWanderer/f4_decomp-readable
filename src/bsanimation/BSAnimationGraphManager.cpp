@@ -822,7 +822,7 @@ namespace ns_ChannelFindFunctor {
 // identity value.  src: reasoned name
 struct BSAnimationGraphChannel
 {
-    virtual void DeleteThis(uint32_t uiFlags);  // slot 0
+    virtual ~BSAnimationGraphChannel();  // slot 0
     volatile long m_iRefCount;                  // +0x08
     uint32_t m_uiPad0c;
     uint64_t ChannelName;                      // +0x10
@@ -838,7 +838,7 @@ bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const uin
     if (pObject != 0)
     {
         if (_InterlockedDecrement(&pObject->m_iRefCount) == 0)
-            pObject->DeleteThis(1);
+            delete pObject;
     }
 
     return bMatch;

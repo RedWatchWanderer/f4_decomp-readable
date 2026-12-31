@@ -1457,7 +1457,7 @@ extern "C" void BSReference_dtor(void* self)
 class DispatchInterface_21 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_21();
 };
 
 uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(uint64_t self, uint64_t apRhs)
@@ -1470,7 +1470,7 @@ uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(u
     if (ptmp == 0) {
         return self;
     }
-    reinterpret_cast<DispatchInterface_21*>(ptmp)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_21*>(ptmp);
     return self;
 }
 

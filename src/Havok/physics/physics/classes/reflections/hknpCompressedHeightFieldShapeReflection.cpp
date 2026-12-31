@@ -28,12 +28,12 @@ struct hknpCompressedHeightFieldShape;
 
 struct hknpCompressedHeightFieldShape
 {
-    virtual void vf0(int);
+    virtual ~hknpCompressedHeightFieldShape();
 };
 
 void cleanupLoadedObjecthknpCompressedHeightFieldShape(hknpCompressedHeightFieldShape* p)
 {
-    p->vf0(0);
+    p->~hknpCompressedHeightFieldShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedHeightFieldShape
 

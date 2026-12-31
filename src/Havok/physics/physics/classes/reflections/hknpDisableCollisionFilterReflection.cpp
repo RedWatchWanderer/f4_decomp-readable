@@ -36,12 +36,12 @@ struct hknpDisableCollisionFilter;
 
 struct hknpDisableCollisionFilter
 {
-    virtual void vf0(int);
+    virtual ~hknpDisableCollisionFilter();
 };
 
 void cleanupLoadedObjecthknpDisableCollisionFilter(hknpDisableCollisionFilter* p)
 {
-    p->vf0(0);
+    p->~hknpDisableCollisionFilter();
 }
 }   // namespace ns_cleanupLoadedObjecthknpDisableCollisionFilter
 

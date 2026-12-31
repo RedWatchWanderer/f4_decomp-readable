@@ -23,12 +23,12 @@ struct hclBendStiffnessConstraintSetMx;
 
 struct hclBendStiffnessConstraintSetMx
 {
-    virtual void vf0(int);
+    virtual ~hclBendStiffnessConstraintSetMx();
 };
 
 void cleanupLoadedObjecthclBendStiffnessConstraintSetMx(hclBendStiffnessConstraintSetMx* p)
 {
-    p->vf0(0);
+    p->~hclBendStiffnessConstraintSetMx();
 }
 }   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMx
 

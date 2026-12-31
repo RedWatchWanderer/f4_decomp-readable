@@ -8690,7 +8690,7 @@ uint64_t OverrideData_dtor(uint64_t self)
 namespace ns_NiPointer_QueuedPromoteLocationReferencesTask_operator_assign {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -8704,7 +8704,7 @@ IOTask** NiPointer_QueuedPromoteLocationReferencesTask_operator_assign(IOTask** 
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

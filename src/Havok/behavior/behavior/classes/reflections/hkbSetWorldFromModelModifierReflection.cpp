@@ -17,13 +17,13 @@ struct hkbSetWorldFromModelModifier;
 
 struct hkbSetWorldFromModelModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbSetWorldFromModelModifier();
 };
 
 
 void cleanupLoadedObjecthkbSetWorldFromModelModifier(hkbSetWorldFromModelModifier* p)
 {
-    p->vf0(0);
+    p->~hkbSetWorldFromModelModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetWorldFromModelModifier
 

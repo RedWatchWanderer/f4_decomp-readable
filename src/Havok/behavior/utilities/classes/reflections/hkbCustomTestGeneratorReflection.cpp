@@ -29,12 +29,12 @@ struct hkbCustomTestGenerator;
 
 struct hkbCustomTestGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGenerator();
 };
 
 void cleanupLoadedObjecthkbCustomTestGenerator(hkbCustomTestGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGenerator
 
@@ -71,12 +71,12 @@ struct hkbCustomTestGeneratorAnnotatedTypes;
 
 struct hkbCustomTestGeneratorAnnotatedTypes
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGeneratorAnnotatedTypes();
 };
 
 void cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(hkbCustomTestGeneratorAnnotatedTypes* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGeneratorAnnotatedTypes();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes
 
@@ -340,12 +340,12 @@ struct hkbCustomTestGeneratorBoneTypes;
 
 struct hkbCustomTestGeneratorBoneTypes
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGeneratorBoneTypes();
 };
 
 void cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes(hkbCustomTestGeneratorBoneTypes* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGeneratorBoneTypes();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes
 
@@ -382,12 +382,12 @@ struct hkbCustomTestGeneratorComplexTypes;
 
 struct hkbCustomTestGeneratorComplexTypes
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGeneratorComplexTypes();
 };
 
 void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes(hkbCustomTestGeneratorComplexTypes* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGeneratorComplexTypes();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes
 
@@ -422,12 +422,12 @@ struct hkbCustomTestGeneratorHiddenTypes;
 
 struct hkbCustomTestGeneratorHiddenTypes
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGeneratorHiddenTypes();
 };
 
 void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes(hkbCustomTestGeneratorHiddenTypes* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGeneratorHiddenTypes();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes
 
@@ -481,12 +481,12 @@ struct hkbCustomTestGeneratorNestedTypes;
 
 struct hkbCustomTestGeneratorNestedTypes
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGeneratorNestedTypes();
 };
 
 void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes(hkbCustomTestGeneratorNestedTypes* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGeneratorNestedTypes();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes
 
@@ -523,12 +523,12 @@ struct hkbCustomTestGeneratorNestedTypesBase;
 
 struct hkbCustomTestGeneratorNestedTypesBase
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGeneratorNestedTypesBase();
 };
 
 void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase(hkbCustomTestGeneratorNestedTypesBase* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGeneratorNestedTypesBase();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase
 
@@ -563,12 +563,12 @@ struct hkbCustomTestGeneratorSimpleTypes;
 
 struct hkbCustomTestGeneratorSimpleTypes
 {
-    virtual void vf0(int);
+    virtual ~hkbCustomTestGeneratorSimpleTypes();
 };
 
 void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes(hkbCustomTestGeneratorSimpleTypes* p)
 {
-    p->vf0(0);
+    p->~hkbCustomTestGeneratorSimpleTypes();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes
 

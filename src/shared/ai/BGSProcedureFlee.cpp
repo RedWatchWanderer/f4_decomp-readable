@@ -1285,7 +1285,7 @@ uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 class BSPathingRequest {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingRequest();
 };
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 
@@ -1308,7 +1308,7 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
         const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue781 != 0)) {
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value691);
-            reinterpret_cast<BSPathingRequest*>(value691)->Invoke(1);
+            delete reinterpret_cast<BSPathingRequest*>(value691);
         }
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -3052,7 +3052,7 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee {
 struct BSPathingRequest
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~BSPathingRequest();
 	long uiRefCount;
 };
 
@@ -3064,7 +3064,7 @@ BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingReque
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee

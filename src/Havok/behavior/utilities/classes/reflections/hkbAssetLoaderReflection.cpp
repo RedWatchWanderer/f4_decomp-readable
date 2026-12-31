@@ -35,12 +35,12 @@ struct hkbAssetBundle;
 
 struct hkbAssetBundle
 {
-    virtual void vf0(int);
+    virtual ~hkbAssetBundle();
 };
 
 void cleanupLoadedObjecthkbAssetBundle(hkbAssetBundle* p)
 {
-    p->vf0(0);
+    p->~hkbAssetBundle();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAssetBundle
 

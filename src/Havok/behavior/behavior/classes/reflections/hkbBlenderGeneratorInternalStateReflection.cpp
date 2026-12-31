@@ -29,12 +29,12 @@ struct hkbBlenderGeneratorInternalState;
 
 struct hkbBlenderGeneratorInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbBlenderGeneratorInternalState();
 };
 
 void cleanupLoadedObjecthkbBlenderGeneratorInternalState(hkbBlenderGeneratorInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbBlenderGeneratorInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlenderGeneratorInternalState
 

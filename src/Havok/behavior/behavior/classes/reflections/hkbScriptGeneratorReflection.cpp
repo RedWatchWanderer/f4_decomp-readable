@@ -23,12 +23,12 @@ struct hkbScriptGenerator;
 
 struct hkbScriptGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbScriptGenerator();
 };
 
 void cleanupLoadedObjecthkbScriptGenerator(hkbScriptGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbScriptGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbScriptGenerator
 

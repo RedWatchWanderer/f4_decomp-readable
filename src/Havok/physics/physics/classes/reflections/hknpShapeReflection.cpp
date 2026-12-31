@@ -95,12 +95,12 @@ struct hknpShapeMassProperties;
 
 struct hknpShapeMassProperties
 {
-    virtual void vf0(int);
+    virtual ~hknpShapeMassProperties();
 };
 
 void cleanupLoadedObjecthknpShapeMassProperties(hknpShapeMassProperties* p)
 {
-    p->vf0(0);
+    p->~hknpShapeMassProperties();
 }
 }   // namespace ns_cleanupLoadedObjecthknpShapeMassProperties
 

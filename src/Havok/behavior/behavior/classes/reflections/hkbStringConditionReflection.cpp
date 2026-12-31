@@ -62,13 +62,13 @@ struct hkbStringCondition;
 
 struct hkbStringCondition
 {
-    virtual void vf0(int);
+    virtual ~hkbStringCondition();
 };
 
 
 void cleanupLoadedObjecthkbStringCondition(hkbStringCondition* p)
 {
-    p->vf0(0);
+    p->~hkbStringCondition();
 }
 }   // namespace ns_cleanupLoadedObjecthkbStringCondition
 

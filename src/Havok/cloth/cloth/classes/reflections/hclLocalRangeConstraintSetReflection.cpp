@@ -50,12 +50,12 @@ struct hclLocalRangeConstraintSet;
 
 struct hclLocalRangeConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclLocalRangeConstraintSet();
 };
 
 void cleanupLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclLocalRangeConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSet
 

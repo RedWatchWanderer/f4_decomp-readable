@@ -33,12 +33,12 @@ struct hkbGetWorldFromModelModifierInternalState;
 
 struct hkbGetWorldFromModelModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbGetWorldFromModelModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState(hkbGetWorldFromModelModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbGetWorldFromModelModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState
 

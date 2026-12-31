@@ -4685,7 +4685,7 @@ namespace BSScript
 {
     struct IVirtualMachine
     {
-        virtual void Release(int flags) = 0;
+        virtual ~IVirtualMachine();
         long refCount;
     };
 }
@@ -4756,7 +4756,7 @@ namespace GameScript
             }
 
             if (apVM && _InterlockedDecrement(&apVM->refCount) == 0)
-                apVM->Release(1);
+                delete apVM;
         }
     }
 }

@@ -67,13 +67,13 @@ struct hknpBSMaterial;
 
 struct hknpBSMaterial
 {
-    virtual void vf0(int);
+    virtual ~hknpBSMaterial();
 };
 
 
 void cleanupLoadedObjecthknpBSMaterial(hknpBSMaterial* p)
 {
-    p->vf0(0);
+    p->~hknpBSMaterial();
 }
 }   // namespace ns_cleanupLoadedObjecthknpBSMaterial
 
@@ -104,13 +104,13 @@ struct hknpBSMaterialProperties;
 
 struct hknpBSMaterialProperties
 {
-    virtual void vf0(int);
+    virtual ~hknpBSMaterialProperties();
 };
 
 
 void cleanupLoadedObjecthknpBSMaterialProperties(hknpBSMaterialProperties* p)
 {
-    p->vf0(0);
+    p->~hknpBSMaterialProperties();
 }
 }   // namespace ns_cleanupLoadedObjecthknpBSMaterialProperties
 

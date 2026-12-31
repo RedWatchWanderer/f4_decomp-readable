@@ -40,13 +40,13 @@ struct BSiStateTaggingGenerator;
 
 struct BSiStateTaggingGenerator
 {
-    virtual void vf0(int);
+    virtual ~BSiStateTaggingGenerator();
 };
 
 
 void cleanupLoadedObjectBSiStateTaggingGenerator(BSiStateTaggingGenerator* p)
 {
-    p->vf0(0);
+    p->~BSiStateTaggingGenerator();
 }
 }   // namespace ns_cleanupLoadedObjectBSiStateTaggingGenerator
 
@@ -86,12 +86,12 @@ struct BSiStateTaggingStateListener;
 
 struct BSiStateTaggingStateListener
 {
-    virtual void vf0(int);
+    virtual ~BSiStateTaggingStateListener();
 };
 
 void cleanupLoadedObjectBSiStateTaggingStateListener(BSiStateTaggingStateListener* p)
 {
-    p->vf0(0);
+    p->~BSiStateTaggingStateListener();
 }
 }   // namespace ns_cleanupLoadedObjectBSiStateTaggingStateListener
 

@@ -325,7 +325,7 @@ class MemoryHeapMH
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~MemoryHeapMH();
 	char pad08[0x10];
 	unsigned __int64 SelfSize;
 	char pad20[0xa8];
@@ -355,7 +355,7 @@ void RootMH::DestroyHeap(MemoryHeapMH* heap)
 {
 	unsigned __int64 u182 = heap->SelfSize;
 	Scaleform_HeapMH_AllocEngineMH_FreeAll(heap->pEngine);
-	heap->V0(0);
+	heap->~MemoryHeapMH();
 	p0->V4(heap, u182, 8);
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap

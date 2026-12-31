@@ -4335,7 +4335,7 @@ void IOManagerThread_dtor(BSTaskThread* object)
 // @f4 0x141ca6140  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -4349,7 +4349,7 @@ RefCounted** NiPointer_IOTask_operator_assign(RefCounted** apThis, RefCounted* a
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

@@ -37,12 +37,12 @@ struct hkbPoseMatchingGenerator;
 
 struct hkbPoseMatchingGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbPoseMatchingGenerator();
 };
 
 void cleanupLoadedObjecthkbPoseMatchingGenerator(hkbPoseMatchingGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbPoseMatchingGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator
 

@@ -29,13 +29,13 @@ struct hknpSphereShape;
 
 struct hknpSphereShape
 {
-    virtual void vf0(int);
+    virtual ~hknpSphereShape();
 };
 
 
 void cleanupLoadedObjecthknpSphereShape(hknpSphereShape* p)
 {
-    p->vf0(0);
+    p->~hknpSphereShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpSphereShape
 

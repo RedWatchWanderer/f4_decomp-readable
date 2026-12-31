@@ -30,12 +30,12 @@ struct hkbTimerModifierInternalState;
 
 struct hkbTimerModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbTimerModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbTimerModifierInternalState(hkbTimerModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbTimerModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbTimerModifierInternalState
 

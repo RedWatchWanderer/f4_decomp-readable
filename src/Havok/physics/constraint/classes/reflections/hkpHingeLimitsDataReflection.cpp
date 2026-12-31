@@ -20,12 +20,12 @@ struct hkpHingeLimitsData;
 
 struct hkpHingeLimitsData
 {
-    virtual void vf0(int);
+    virtual ~hkpHingeLimitsData();
 };
 
 void cleanupLoadedObjecthkpHingeLimitsData(hkpHingeLimitsData* p)
 {
-    p->vf0(0);
+    p->~hkpHingeLimitsData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpHingeLimitsData
 

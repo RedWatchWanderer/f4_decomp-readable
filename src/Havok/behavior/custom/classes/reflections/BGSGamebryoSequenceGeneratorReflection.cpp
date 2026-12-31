@@ -22,12 +22,12 @@ struct BGSGamebryoSequenceGenerator;
 
 struct BGSGamebryoSequenceGenerator
 {
-    virtual void vf0(int);
+    virtual ~BGSGamebryoSequenceGenerator();
 };
 
 void cleanupLoadedObjectBGSGamebryoSequenceGenerator(BGSGamebryoSequenceGenerator* p)
 {
-    p->vf0(0);
+    p->~BGSGamebryoSequenceGenerator();
 }
 }   // namespace ns_cleanupLoadedObjectBGSGamebryoSequenceGenerator
 

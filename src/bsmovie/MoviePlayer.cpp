@@ -665,7 +665,7 @@ void MoviePlayer::Stop()
 class DispatchInterface_1a {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_1a();
 };
 
 void MoviePlayer_ClearPreloaded(uint64_t self)
@@ -674,7 +674,7 @@ void MoviePlayer_ClearPreloaded(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_1a*>(value1);
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
     return;

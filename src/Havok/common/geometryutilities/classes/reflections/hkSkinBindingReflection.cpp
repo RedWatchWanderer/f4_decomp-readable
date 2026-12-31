@@ -22,12 +22,12 @@ struct hkSkinBinding;
 
 struct hkSkinBinding
 {
-    virtual void vf0(int);
+    virtual ~hkSkinBinding();
 };
 
 void cleanupLoadedObjecthkSkinBinding(hkSkinBinding* p)
 {
-    p->vf0(0);
+    p->~hkSkinBinding();
 }
 }   // namespace ns_cleanupLoadedObjecthkSkinBinding
 

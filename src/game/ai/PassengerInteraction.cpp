@@ -1792,7 +1792,7 @@ namespace ns_PassengerInteraction_lambda_6b1d99af_operator_call {
 // src: reasoned (a reference-counted object: deleting destructor in slot 0, kind in slot 3, owner at 0x20)
 struct Object
 {
-    virtual void    DeleteThis(uint32_t free); // slot 0
+    virtual ~Object(); // slot 0
     virtual void    QueuedSync();
     virtual void    GetTargetActorHandle();
     virtual int32_t QInteractMethod();                  // slot 3
@@ -1825,7 +1825,7 @@ int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** asp
     }
     Object* held = *aspInteraction;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
-        held->DeleteThis(1);
+        delete held;
     return result;
 }
 }   // namespace ns_PassengerInteraction_lambda_6b1d99af_operator_call

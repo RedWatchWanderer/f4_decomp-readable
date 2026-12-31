@@ -11877,13 +11877,13 @@ namespace
 namespace ns_UserLogDeleteFunctor_operator_call {
 struct ErrorLogger
 {
-    virtual void* Destroy(uint32_t flags);
+    virtual ~ErrorLogger();
 };
 
 int UserLogDeleteFunctor_operator_call(void* a, void* b, ErrorLogger* apLogger)
 {
     if (apLogger)
-        apLogger->Destroy(1);
+        delete apLogger;
     return BSContainer::Continue;
 }
 }   // namespace ns_UserLogDeleteFunctor_operator_call

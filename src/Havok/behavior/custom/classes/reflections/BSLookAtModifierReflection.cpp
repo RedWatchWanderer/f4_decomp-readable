@@ -21,12 +21,12 @@ struct BSLookAtModifier;
 
 struct BSLookAtModifier
 {
-    virtual void vf0(int);
+    virtual ~BSLookAtModifier();
 };
 
 void cleanupLoadedObjectBSLookAtModifier(BSLookAtModifier* p)
 {
-    p->vf0(0);
+    p->~BSLookAtModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSLookAtModifier
 

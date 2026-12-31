@@ -700,7 +700,7 @@ void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(voi
 namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation {
 struct MovementMessageWarpToLocation
 {
-    virtual void unk00(int flags);
+    virtual ~MovementMessageWarpToLocation();
 
     uint8_t unk08[0x48];
 };
@@ -715,7 +715,7 @@ void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, u
     MovementMessageWarpToLocation* ploc = &array->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->unk00(0);
+        ploc->~MovementMessageWarpToLocation();
         ++ploc;
     }
 }

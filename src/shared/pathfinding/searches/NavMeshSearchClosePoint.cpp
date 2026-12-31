@@ -46,7 +46,7 @@ uint64_t AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(uin
 class PathingRequestClosePoint {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~PathingRequestClosePoint();
 };
 
 extern unsigned char NavMeshSearchClosePoint_vftable[];
@@ -62,7 +62,7 @@ uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
     if (atomicValue3 != 0) {
         return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     }
-    reinterpret_cast<PathingRequestClosePoint*>(value2)->Invoke(1);
+    delete reinterpret_cast<PathingRequestClosePoint*>(value2);
     return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
 }
 }   // namespace ns_NavMeshSearchClosePoint_dtor

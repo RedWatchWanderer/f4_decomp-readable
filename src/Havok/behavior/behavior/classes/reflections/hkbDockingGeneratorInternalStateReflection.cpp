@@ -29,12 +29,12 @@ struct hkbDockingGeneratorInternalState;
 
 struct hkbDockingGeneratorInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbDockingGeneratorInternalState();
 };
 
 void cleanupLoadedObjecthkbDockingGeneratorInternalState(hkbDockingGeneratorInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbDockingGeneratorInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDockingGeneratorInternalState
 

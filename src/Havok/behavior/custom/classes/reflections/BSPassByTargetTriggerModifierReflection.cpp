@@ -22,12 +22,12 @@ struct BSPassByTargetTriggerModifier;
 
 struct BSPassByTargetTriggerModifier
 {
-    virtual void vf0(int);
+    virtual ~BSPassByTargetTriggerModifier();
 };
 
 void cleanupLoadedObjectBSPassByTargetTriggerModifier(BSPassByTargetTriggerModifier* p)
 {
-    p->vf0(0);
+    p->~BSPassByTargetTriggerModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSPassByTargetTriggerModifier
 

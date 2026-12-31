@@ -30,12 +30,12 @@ struct hkbExtrapolatingTransitionEffect;
 
 struct hkbExtrapolatingTransitionEffect
 {
-    virtual void vf0(int);
+    virtual ~hkbExtrapolatingTransitionEffect();
 };
 
 void cleanupLoadedObjecthkbExtrapolatingTransitionEffect(hkbExtrapolatingTransitionEffect* p)
 {
-    p->vf0(0);
+    p->~hkbExtrapolatingTransitionEffect();
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffect
 

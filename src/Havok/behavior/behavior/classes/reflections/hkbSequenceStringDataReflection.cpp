@@ -32,12 +32,12 @@ struct hkbSequenceStringData;
 
 struct hkbSequenceStringData
 {
-    virtual void vf0(int);
+    virtual ~hkbSequenceStringData();
 };
 
 void cleanupLoadedObjecthkbSequenceStringData(hkbSequenceStringData* p)
 {
-    p->vf0(0);
+    p->~hkbSequenceStringData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSequenceStringData
 

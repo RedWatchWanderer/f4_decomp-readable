@@ -94,12 +94,12 @@ struct hkbCharacterStringData;
 
 struct hkbCharacterStringData
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterStringData();
 };
 
 void cleanupLoadedObjecthkbCharacterStringData(hkbCharacterStringData* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterStringData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterStringData
 

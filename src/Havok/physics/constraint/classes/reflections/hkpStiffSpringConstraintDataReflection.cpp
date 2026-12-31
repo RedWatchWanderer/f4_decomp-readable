@@ -37,12 +37,12 @@ struct hkpStiffSpringConstraintData;
 
 struct hkpStiffSpringConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpStiffSpringConstraintData();
 };
 
 void cleanupLoadedObjecthkpStiffSpringConstraintData(hkpStiffSpringConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpStiffSpringConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintData
 

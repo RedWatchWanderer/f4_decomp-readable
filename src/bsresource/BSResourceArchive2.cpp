@@ -5244,7 +5244,7 @@ void BSResource_SDirectory2_ThreadCursor_dtor(ThreadCursor* self)
 // @f4 0x141b759c0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSResourceArchive2 {
 struct AsyncStream {
-    virtual void Release(int flag);
+    virtual ~AsyncStream();
     uint8_t unk08[4];
     volatile long refCount;
 };
@@ -5274,7 +5274,7 @@ extern "C" AsyncStream** BSTSmartPointer_operator_assign_BSResourceArchive2(Asyn
                 eax = _InterlockedCompareExchange(&r8->refCount, ecx, eax);
             } while (eax != edx);
             if ((ecx & 0xfffff000) == 0) {
-                r8->Release(1);
+                delete r8;
             }
         }
     }

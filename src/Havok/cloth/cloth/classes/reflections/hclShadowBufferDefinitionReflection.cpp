@@ -39,12 +39,12 @@ struct hclShadowBufferDefinition;
 
 struct hclShadowBufferDefinition
 {
-    virtual void vf0(int);
+    virtual ~hclShadowBufferDefinition();
 };
 
 void cleanupLoadedObjecthclShadowBufferDefinition(hclShadowBufferDefinition* p)
 {
-    p->vf0(0);
+    p->~hclShadowBufferDefinition();
 }
 }   // namespace ns_cleanupLoadedObjecthclShadowBufferDefinition
 

@@ -21,12 +21,12 @@ struct hknpStaticCompoundShape;
 
 struct hknpStaticCompoundShape
 {
-    virtual void vf0(int);
+    virtual ~hknpStaticCompoundShape();
 };
 
 void cleanupLoadedObjecthknpStaticCompoundShape(hknpStaticCompoundShape* p)
 {
-    p->vf0(0);
+    p->~hknpStaticCompoundShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpStaticCompoundShape
 

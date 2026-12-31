@@ -26,12 +26,12 @@ struct hkbEventDrivenModifier;
 
 struct hkbEventDrivenModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbEventDrivenModifier();
 };
 
 void cleanupLoadedObjecthkbEventDrivenModifier(hkbEventDrivenModifier* p)
 {
-    p->vf0(0);
+    p->~hkbEventDrivenModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventDrivenModifier
 

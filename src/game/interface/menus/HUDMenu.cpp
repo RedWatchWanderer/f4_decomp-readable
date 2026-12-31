@@ -14649,7 +14649,7 @@ void BSTEventSource_PipboyLightEvent_UnregisterSink(EventSinkLists* source, void
 // @f4 0x141289aa0  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_reset_HUDComponentBase(Deletable** apThis, Deletable* apObject)
@@ -14657,7 +14657,7 @@ void std_unique_ptr_reset_HUDComponentBase(Deletable** apThis, Deletable* apObje
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

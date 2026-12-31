@@ -37,12 +37,12 @@ struct hkpRackAndPinionConstraintData;
 
 struct hkpRackAndPinionConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpRackAndPinionConstraintData();
 };
 
 void cleanupLoadedObjecthkpRackAndPinionConstraintData(hkpRackAndPinionConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpRackAndPinionConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpRackAndPinionConstraintData
 

@@ -52,12 +52,12 @@ struct hclBendLinkConstraintSet;
 
 struct hclBendLinkConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclBendLinkConstraintSet();
 };
 
 void cleanupLoadedObjecthclBendLinkConstraintSet(hclBendLinkConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclBendLinkConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSet
 

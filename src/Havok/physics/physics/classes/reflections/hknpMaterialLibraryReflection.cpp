@@ -41,12 +41,12 @@ struct hknpMaterialLibrary;
 
 struct hknpMaterialLibrary
 {
-    virtual void vf0(int);
+    virtual ~hknpMaterialLibrary();
 };
 
 void cleanupLoadedObjecthknpMaterialLibrary(hknpMaterialLibrary* p)
 {
-    p->vf0(0);
+    p->~hknpMaterialLibrary();
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaterialLibrary
 

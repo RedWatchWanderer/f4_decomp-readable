@@ -113,12 +113,12 @@ struct hkxMesh;
 
 struct hkxMesh
 {
-    virtual void vf0(int);
+    virtual ~hkxMesh();
 };
 
 void cleanupLoadedObjecthkxMesh(hkxMesh* p)
 {
-    p->vf0(0);
+    p->~hkxMesh();
 }
 }   // namespace ns_cleanupLoadedObjecthkxMesh
 

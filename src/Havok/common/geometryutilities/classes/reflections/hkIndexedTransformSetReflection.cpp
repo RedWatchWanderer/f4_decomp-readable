@@ -24,12 +24,12 @@ struct hkIndexedTransformSet;
 
 struct hkIndexedTransformSet
 {
-    virtual void vf0(int);
+    virtual ~hkIndexedTransformSet();
 };
 
 void cleanupLoadedObjecthkIndexedTransformSet(hkIndexedTransformSet* p)
 {
-    p->vf0(0);
+    p->~hkIndexedTransformSet();
 }
 }   // namespace ns_cleanupLoadedObjecthkIndexedTransformSet
 

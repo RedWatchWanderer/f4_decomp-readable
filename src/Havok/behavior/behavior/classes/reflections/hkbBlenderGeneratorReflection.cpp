@@ -31,13 +31,13 @@ struct hkbBlenderGenerator;
 
 struct hkbBlenderGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbBlenderGenerator();
 };
 
 
 void cleanupLoadedObjecthkbBlenderGenerator(hkbBlenderGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbBlenderGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlenderGenerator
 

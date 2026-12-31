@@ -65,7 +65,7 @@ unsigned __int64 DebugText_Instance(bool abCreate)
 class DispatchInterface_18 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_18();
 };
 
 extern uint64_t DebugText_pInstance;
@@ -76,7 +76,7 @@ void DebugText::Free()
     if (value1 == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_18*>(value1)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_18*>(value1);
     DebugText_pInstance = 0;
     return;
 }

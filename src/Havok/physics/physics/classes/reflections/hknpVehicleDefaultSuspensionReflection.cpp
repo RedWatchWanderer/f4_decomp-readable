@@ -30,13 +30,13 @@ struct hknpVehicleDefaultSuspension;
 
 struct hknpVehicleDefaultSuspension
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultSuspension();
 };
 
 
 void cleanupLoadedObjecthknpVehicleDefaultSuspension(hknpVehicleDefaultSuspension* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultSuspension();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspension
 

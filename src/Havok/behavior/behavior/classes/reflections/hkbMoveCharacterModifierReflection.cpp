@@ -25,12 +25,12 @@ struct hkbMoveCharacterModifier;
 
 struct hkbMoveCharacterModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbMoveCharacterModifier();
 };
 
 void cleanupLoadedObjecthkbMoveCharacterModifier(hkbMoveCharacterModifier* p)
 {
-    p->vf0(0);
+    p->~hkbMoveCharacterModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbMoveCharacterModifier
 

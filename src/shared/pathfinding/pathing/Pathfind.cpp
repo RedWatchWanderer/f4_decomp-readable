@@ -2870,7 +2870,7 @@ bool Pathfind_lambda_e637cd72_helper_func_cdecl(void* const& aHandle)
 namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_PathingCell {
 struct BSPathingCell
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~BSPathingCell();
 	long uiRefCount;
 };
 
@@ -2882,7 +2882,7 @@ BSPathingCell** BSTSmartPointer_operator_assign_BSPathingCell_PathingCell(BSPath
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_PathingCell

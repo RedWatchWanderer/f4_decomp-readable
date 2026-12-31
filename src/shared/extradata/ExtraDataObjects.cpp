@@ -231,7 +231,7 @@ struct InterlockedWord4At8 {
 class BSAnimationGraphManager {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSAnimationGraphManager();
 };
 
 bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arReturnedAnimGraphMgr)
@@ -247,7 +247,7 @@ bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arRetu
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value));
             if (!(atomicValue381 != 0)) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value101);
-                reinterpret_cast<BSAnimationGraphManager*>(value101)->Invoke(1);
+                delete reinterpret_cast<BSAnimationGraphManager*>(value101);
             }
         }
     }
@@ -13406,12 +13406,12 @@ struct InterlockedWord4At30 {
 class DispatchInterface_4f {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_4f();
 };
 class IOTask {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~IOTask();
 };
 
 extern unsigned char ExtraRaceData_vftable[];
@@ -13426,7 +13426,7 @@ void ExtraRaceData_dtor(uint64_t self)
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<IOTask*>(value231)->Invoke(1);
+            delete reinterpret_cast<IOTask*>(value231);
         }
     }
     const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -13434,7 +13434,7 @@ void ExtraRaceData_dtor(uint64_t self)
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
         if (!(atomicValue651 != 0)) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value561);
-            reinterpret_cast<DispatchInterface_4f*>(value561)->Invoke(1);
+            delete reinterpret_cast<DispatchInterface_4f*>(value561);
         }
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSExtraData_vftable);
@@ -14309,12 +14309,12 @@ struct InterlockedWord4At30 {
 class DispatchInterface_4f {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_4f();
 };
 class IOTask {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~IOTask();
 };
 
 extern unsigned char ExtraPowerArmorPreload_vftable[];
@@ -14329,7 +14329,7 @@ void ExtraPowerArmorPreload_dtor(uint64_t self)
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<IOTask*>(value231)->Invoke(1);
+            delete reinterpret_cast<IOTask*>(value231);
         }
     }
     const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -14337,7 +14337,7 @@ void ExtraPowerArmorPreload_dtor(uint64_t self)
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
         if (!(atomicValue651 != 0)) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value561);
-            reinterpret_cast<DispatchInterface_4f*>(value561)->Invoke(1);
+            delete reinterpret_cast<DispatchInterface_4f*>(value561);
         }
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSExtraData_vftable);

@@ -25,13 +25,13 @@ struct hkbComputeDirectionModifier;
 
 struct hkbComputeDirectionModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbComputeDirectionModifier();
 };
 
 
 void cleanupLoadedObjecthkbComputeDirectionModifier(hkbComputeDirectionModifier* p)
 {
-    p->vf0(0);
+    p->~hkbComputeDirectionModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeDirectionModifier
 

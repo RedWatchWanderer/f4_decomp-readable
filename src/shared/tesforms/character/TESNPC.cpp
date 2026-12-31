@@ -8806,7 +8806,7 @@ extern "C" float TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph(const TESNPC* 
 // @f4 0x1405c00e0  shared/tesforms/character/TESNPC.cpp:2713
 namespace ns_TESNPC_FreeDefaultNPC {
 struct TESNPC {
-    virtual void unk00(int flags) = 0;
+    virtual ~TESNPC();
 };
 
 extern TESNPC* TESNPC_pDefaultNPC;
@@ -8814,7 +8814,7 @@ extern TESNPC* TESNPC_pDefaultNPC;
 void TESNPC_FreeDefaultNPC()
 {
     if (TESNPC_pDefaultNPC != 0) {
-        TESNPC_pDefaultNPC->unk00(1);
+        delete TESNPC_pDefaultNPC;
         TESNPC_pDefaultNPC = 0;
     }
 }

@@ -14,12 +14,12 @@ struct hclInputConvertOperator;
 
 struct hclInputConvertOperator
 {
-    virtual void vf0(int);
+    virtual ~hclInputConvertOperator();
 };
 
 void cleanupLoadedObjecthclInputConvertOperator(hclInputConvertOperator* p)
 {
-    p->vf0(0);
+    p->~hclInputConvertOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclInputConvertOperator
 

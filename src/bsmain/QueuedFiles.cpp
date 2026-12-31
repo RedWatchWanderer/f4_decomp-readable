@@ -406,7 +406,7 @@ struct Object2
 
 struct Object3
 {
-    virtual void vf0(int);
+    virtual ~Object3();
     uint8_t pad8[0x28];
     int iRefCount;
 };
@@ -455,7 +455,7 @@ void QueuedFile::AddChild(Object3* apChild)
         BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(&pChildren->m8, &tmp);
         if (_InterlockedDecrement((long*)&apChild->iRefCount) == 0)
         {
-            apChild->vf0(1);
+            delete apChild;
         }
     }
 }
@@ -868,7 +868,7 @@ class QueuedChildren;
 extern "C" void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* self);
 
 struct IOTask {
-    virtual void Release(uint32_t flags);
+    virtual ~IOTask();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
@@ -881,7 +881,7 @@ extern "C" void QueuedChildren_Add(QueuedChildren* self, IOTask** pthing)
     IOTask* obj = *pthing;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
-            obj->Release(1);
+            delete obj;
         }
     }
 }

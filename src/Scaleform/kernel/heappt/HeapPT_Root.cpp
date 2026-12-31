@@ -300,7 +300,7 @@ struct HeapRoot;
 
 struct MemoryHeapPT
 {
-    virtual void vf0(int);
+    virtual ~MemoryHeapPT();
     uint8_t pad8[0x10];
     void* SelfSize; // +0x18
     uint8_t pad20[0xa8];
@@ -320,7 +320,7 @@ void Scaleform_HeapPT_Bookkeeper_Free(void*, MemoryHeapPT*, void*);
 void HeapRoot::DestroyHeap(MemoryHeapPT* heap)
 {
     Scaleform_HeapPT_AllocEngine_FreeAll(heap->pEngine, heap);
-    heap->vf0(0);
+    heap->~MemoryHeapPT();
     Scaleform_HeapPT_Bookkeeper_Free(&m230, heap, heap->SelfSize);
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap

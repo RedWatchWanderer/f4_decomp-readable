@@ -2334,7 +2334,7 @@ class Payload;
 class CombatPathingRequestAdapter
 {
 public:
-    virtual void* Delete(uint32_t flags);   // 0x00
+    virtual ~CombatPathingRequestAdapter();   // 0x00
     volatile long refCount;                 // 0x08
 };
 
@@ -2361,7 +2361,7 @@ CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyOrbit_Cre
         if (!old)
             return node;
         if (_InterlockedDecrement(&old->refCount) == 0)
-            old->Delete(1);
+            delete old;
         return *slot;
     }
     return old;

@@ -25,12 +25,12 @@ struct hkbCharacter;
 
 struct hkbCharacter
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacter();
 };
 
 void cleanupLoadedObjecthkbCharacter(hkbCharacter* p)
 {
-    p->vf0(0);
+    p->~hkbCharacter();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacter
 

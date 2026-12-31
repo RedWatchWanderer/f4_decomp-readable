@@ -31,12 +31,12 @@ struct hkxAnimatedFloat;
 
 struct hkxAnimatedFloat
 {
-    virtual void vf0(int);
+    virtual ~hkxAnimatedFloat();
 };
 
 void cleanupLoadedObjecthkxAnimatedFloat(hkxAnimatedFloat* p)
 {
-    p->vf0(0);
+    p->~hkxAnimatedFloat();
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedFloat
 

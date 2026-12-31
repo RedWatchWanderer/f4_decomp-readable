@@ -27,12 +27,12 @@ struct hkbPinBonesGenerator;
 
 struct hkbPinBonesGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbPinBonesGenerator();
 };
 
 void cleanupLoadedObjecthkbPinBonesGenerator(hkbPinBonesGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbPinBonesGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbPinBonesGenerator
 

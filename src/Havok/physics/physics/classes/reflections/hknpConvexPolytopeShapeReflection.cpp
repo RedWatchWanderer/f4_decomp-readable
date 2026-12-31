@@ -26,13 +26,13 @@ struct hknpConvexPolytopeShape;
 
 struct hknpConvexPolytopeShape
 {
-    virtual void vf0(int);
+    virtual ~hknpConvexPolytopeShape();
 };
 
 
 void cleanupLoadedObjecthknpConvexPolytopeShape(hknpConvexPolytopeShape* p)
 {
-    p->vf0(0);
+    p->~hknpConvexPolytopeShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpConvexPolytopeShape
 

@@ -47,12 +47,12 @@ struct hkbSenseHandleModifier;
 
 struct hkbSenseHandleModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbSenseHandleModifier();
 };
 
 void cleanupLoadedObjecthkbSenseHandleModifier(hkbSenseHandleModifier* p)
 {
-    p->vf0(0);
+    p->~hkbSenseHandleModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSenseHandleModifier
 

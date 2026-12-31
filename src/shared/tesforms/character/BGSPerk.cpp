@@ -5049,7 +5049,7 @@ void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems()
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems {
 struct ExtraInstanceData
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~ExtraInstanceData();
 
     uint64_t pNext;
     uint64_t unk10;
@@ -5068,7 +5068,7 @@ void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems(Owner* owner
     ExtraInstanceData* ploc = (ExtraInstanceData*)((char*)owner->elements + (uint64_t)aiStartIndex * 40);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->unk00(0);
+        ploc->~ExtraInstanceData();
         ++ploc;
     }
 }

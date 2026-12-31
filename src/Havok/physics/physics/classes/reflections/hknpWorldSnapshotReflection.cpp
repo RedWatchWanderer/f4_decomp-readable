@@ -30,12 +30,12 @@ struct hknpWorldSnapshot;
 
 struct hknpWorldSnapshot
 {
-    virtual void vf0(int);
+    virtual ~hknpWorldSnapshot();
 };
 
 void cleanupLoadedObjecthknpWorldSnapshot(hknpWorldSnapshot* p)
 {
-    p->vf0(0);
+    p->~hknpWorldSnapshot();
 }
 }   // namespace ns_cleanupLoadedObjecthknpWorldSnapshot
 

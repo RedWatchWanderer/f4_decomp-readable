@@ -5202,7 +5202,7 @@ void DestroyNiTPointerMap_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_Wadi
 namespace ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial {
 struct BSWaterShaderMaterial
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~BSWaterShaderMaterial();
 	long uiRefCount;
 };
 
@@ -5215,7 +5215,7 @@ BSWaterShaderMaterial** BSTSmartPointer_operator_assign_BSWaterShaderMaterial(BS
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

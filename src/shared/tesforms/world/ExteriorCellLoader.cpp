@@ -2311,7 +2311,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoa
 // Reference-counted object whose release goes through the vtable's first slot.
 struct CellLoaderTask
 {
-    virtual void Delete(uint32_t flags);
+    virtual ~CellLoaderTask();
 
     uint8_t reserved08[0x28];   // 0x08 - 0x2F
     long iRefCount;              // +0x30
@@ -2372,7 +2372,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_
                 _InterlockedIncrement(&value->iRefCount);
             *aValue = value;
             if (old && _InterlockedDecrement(&old->iRefCount) == 0)
-                old->Delete(1);
+                delete old;
         }
     }
     return result;
@@ -3060,7 +3060,7 @@ PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_Cel
 namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3075,7 +3075,7 @@ IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(IOTask** ap
 			_InterlockedIncrement(&pNew->iRefCount);
 		*apThis = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -3085,7 +3085,7 @@ IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(IOTask** ap
 namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2 {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3099,7 +3099,7 @@ IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2(IOTask** 
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -3109,7 +3109,7 @@ IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2(IOTask** 
 // Reference-counted object: vtable pointer, payload, then the count.
 struct RefObject
 {
-    virtual void Release(int flags) = 0;
+    virtual ~RefObject();
 
     char pad08[0x28];
     long refCount;              // 0x30
@@ -3130,7 +3130,7 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoad
         *slot = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->Release(1);
+            delete previous;
     }
 
     return true;

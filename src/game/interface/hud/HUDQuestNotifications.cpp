@@ -2761,7 +2761,7 @@ namespace ns_BSTArray_DestructItems_BSGFxShaderFXTarget_64 {
 class BSGFxShaderFXTarget
 {
 public:
-    virtual void Destroy(uint32_t flags);
+    virtual ~BSGFxShaderFXTarget();
 };
 
 class Array
@@ -2785,7 +2785,7 @@ void Array::BSTArray_DestructItems_BSGFxShaderFXTarget_64(uint32_t aiStartIndex,
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (*ploc)
-            (*ploc)->Destroy(1);
+            delete (*ploc);
         ++ploc;
     }
 }

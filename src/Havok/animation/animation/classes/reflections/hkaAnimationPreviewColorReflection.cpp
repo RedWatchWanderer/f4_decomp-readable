@@ -34,12 +34,12 @@ struct hkaAnimationPreviewColorContainer;
 
 struct hkaAnimationPreviewColorContainer
 {
-    virtual void vf0(int);
+    virtual ~hkaAnimationPreviewColorContainer();
 };
 
 void cleanupLoadedObjecthkaAnimationPreviewColorContainer(hkaAnimationPreviewColorContainer* p)
 {
-    p->vf0(0);
+    p->~hkaAnimationPreviewColorContainer();
 }
 }   // namespace ns_cleanupLoadedObjecthkaAnimationPreviewColorContainer
 

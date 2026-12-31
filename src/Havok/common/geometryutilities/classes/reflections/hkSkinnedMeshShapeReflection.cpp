@@ -119,13 +119,13 @@ struct hkStorageSkinnedMeshShape;
 
 struct hkStorageSkinnedMeshShape
 {
-    virtual void vf0(int);
+    virtual ~hkStorageSkinnedMeshShape();
 };
 
 
 void cleanupLoadedObjecthkStorageSkinnedMeshShape(hkStorageSkinnedMeshShape* p)
 {
-    p->vf0(0);
+    p->~hkStorageSkinnedMeshShape();
 }
 }   // namespace ns_cleanupLoadedObjecthkStorageSkinnedMeshShape
 

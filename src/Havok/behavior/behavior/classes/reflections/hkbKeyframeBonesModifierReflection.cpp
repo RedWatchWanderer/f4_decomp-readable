@@ -33,13 +33,13 @@ struct hkbKeyframeBonesModifier;
 
 struct hkbKeyframeBonesModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbKeyframeBonesModifier();
 };
 
 
 void cleanupLoadedObjecthkbKeyframeBonesModifier(hkbKeyframeBonesModifier* p)
 {
-    p->vf0(0);
+    p->~hkbKeyframeBonesModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifier
 

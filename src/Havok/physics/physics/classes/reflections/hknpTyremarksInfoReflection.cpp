@@ -65,13 +65,13 @@ struct hknpTyremarksInfo;
 
 struct hknpTyremarksInfo
 {
-    virtual void vf0(int);
+    virtual ~hknpTyremarksInfo();
 };
 
 
 void cleanupLoadedObjecthknpTyremarksInfo(hknpTyremarksInfo* p)
 {
-    p->vf0(0);
+    p->~hknpTyremarksInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthknpTyremarksInfo
 
@@ -102,13 +102,13 @@ struct hknpTyremarksWheel;
 
 struct hknpTyremarksWheel
 {
-    virtual void vf0(int);
+    virtual ~hknpTyremarksWheel();
 };
 
 
 void cleanupLoadedObjecthknpTyremarksWheel(hknpTyremarksWheel* p)
 {
-    p->vf0(0);
+    p->~hknpTyremarksWheel();
 }
 }   // namespace ns_cleanupLoadedObjecthknpTyremarksWheel
 

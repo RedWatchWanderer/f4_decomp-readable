@@ -39,12 +39,12 @@ struct hclPlaneShape;
 
 struct hclPlaneShape
 {
-    virtual void vf0(int);
+    virtual ~hclPlaneShape();
 };
 
 void cleanupLoadedObjecthclPlaneShape(hclPlaneShape* p)
 {
-    p->vf0(0);
+    p->~hclPlaneShape();
 }
 }   // namespace ns_cleanupLoadedObjecthclPlaneShape
 

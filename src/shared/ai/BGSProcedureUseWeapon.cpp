@@ -2877,7 +2877,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_39 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_39();
 };
 class DispatchInterface_1f {
 public:
@@ -2900,7 +2900,7 @@ void EquippedWeapon_dtor(uint64_t self)
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
         if (!(atomicValue431 != 0)) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
-            reinterpret_cast<DispatchInterface_39*>(value341)->Invoke(1);
+            delete reinterpret_cast<DispatchInterface_39*>(value341);
         }
     }
 }

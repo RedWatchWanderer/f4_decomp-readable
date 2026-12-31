@@ -28,13 +28,13 @@ struct hknpPhysicsSystemData;
 
 struct hknpPhysicsSystemData
 {
-    virtual void vf0(int);
+    virtual ~hknpPhysicsSystemData();
 };
 
 
 void cleanupLoadedObjecthknpPhysicsSystemData(hknpPhysicsSystemData* p)
 {
-    p->vf0(0);
+    p->~hknpPhysicsSystemData();
 }
 }   // namespace ns_cleanupLoadedObjecthknpPhysicsSystemData
 

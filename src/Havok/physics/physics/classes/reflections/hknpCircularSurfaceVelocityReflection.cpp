@@ -28,12 +28,12 @@ struct hknpCircularSurfaceVelocity;
 
 struct hknpCircularSurfaceVelocity
 {
-    virtual void vf0(int);
+    virtual ~hknpCircularSurfaceVelocity();
 };
 
 void cleanupLoadedObjecthknpCircularSurfaceVelocity(hknpCircularSurfaceVelocity* p)
 {
-    p->vf0(0);
+    p->~hknpCircularSurfaceVelocity();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCircularSurfaceVelocity
 

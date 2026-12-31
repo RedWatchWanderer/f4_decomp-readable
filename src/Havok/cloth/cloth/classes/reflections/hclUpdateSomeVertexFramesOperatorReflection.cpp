@@ -17,12 +17,12 @@ struct hclUpdateSomeVertexFramesOperator;
 
 struct hclUpdateSomeVertexFramesOperator
 {
-    virtual void vf0(int);
+    virtual ~hclUpdateSomeVertexFramesOperator();
 };
 
 void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator(hclUpdateSomeVertexFramesOperator* p)
 {
-    p->vf0(0);
+    p->~hclUpdateSomeVertexFramesOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperator
 

@@ -25,12 +25,12 @@ struct hkbMoveBoneAttachmentModifier;
 
 struct hkbMoveBoneAttachmentModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbMoveBoneAttachmentModifier();
 };
 
 void cleanupLoadedObjecthkbMoveBoneAttachmentModifier(hkbMoveBoneAttachmentModifier* p)
 {
-    p->vf0(0);
+    p->~hkbMoveBoneAttachmentModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbMoveBoneAttachmentModifier
 

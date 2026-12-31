@@ -24,12 +24,12 @@ struct hkbRigidBodyRagdollControlsModifier;
 
 struct hkbRigidBodyRagdollControlsModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbRigidBodyRagdollControlsModifier();
 };
 
 void cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier(hkbRigidBodyRagdollControlsModifier* p)
 {
-    p->vf0(0);
+    p->~hkbRigidBodyRagdollControlsModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier
 

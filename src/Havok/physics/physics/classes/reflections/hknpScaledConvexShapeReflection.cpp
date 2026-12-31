@@ -27,12 +27,12 @@ struct hknpScaledConvexShape;
 
 struct hknpScaledConvexShape
 {
-    virtual void vf0(int);
+    virtual ~hknpScaledConvexShape();
 };
 
 void cleanupLoadedObjecthknpScaledConvexShape(hknpScaledConvexShape* p)
 {
-    p->vf0(0);
+    p->~hknpScaledConvexShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpScaledConvexShape
 
@@ -86,12 +86,12 @@ struct hknpScaledConvexShapeBase;
 
 struct hknpScaledConvexShapeBase
 {
-    virtual void vf0(int);
+    virtual ~hknpScaledConvexShapeBase();
 };
 
 void cleanupLoadedObjecthknpScaledConvexShapeBase(hknpScaledConvexShapeBase* p)
 {
-    p->vf0(0);
+    p->~hknpScaledConvexShapeBase();
 }
 }   // namespace ns_cleanupLoadedObjecthknpScaledConvexShapeBase
 

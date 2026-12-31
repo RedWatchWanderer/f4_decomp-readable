@@ -31,12 +31,12 @@ struct hclCopyVerticesOperator;
 
 struct hclCopyVerticesOperator
 {
-    virtual void vf0(int);
+    virtual ~hclCopyVerticesOperator();
 };
 
 void cleanupLoadedObjecthclCopyVerticesOperator(hclCopyVerticesOperator* p)
 {
-    p->vf0(0);
+    p->~hclCopyVerticesOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclCopyVerticesOperator
 

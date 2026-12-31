@@ -33,12 +33,12 @@ struct hkpFixedConstraintData;
 
 struct hkpFixedConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpFixedConstraintData();
 };
 
 void cleanupLoadedObjecthkpFixedConstraintData(hkpFixedConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpFixedConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpFixedConstraintData
 

@@ -31,12 +31,12 @@ struct hkaLosslessCompressedAnimation;
 
 struct hkaLosslessCompressedAnimation
 {
-    virtual void vf0(int);
+    virtual ~hkaLosslessCompressedAnimation();
 };
 
 void cleanupLoadedObjecthkaLosslessCompressedAnimation(hkaLosslessCompressedAnimation* p)
 {
-    p->vf0(0);
+    p->~hkaLosslessCompressedAnimation();
 }
 }   // namespace ns_cleanupLoadedObjecthkaLosslessCompressedAnimation
 

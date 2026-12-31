@@ -21,12 +21,12 @@ struct BSEventEveryNEventsModifier;
 
 struct BSEventEveryNEventsModifier
 {
-    virtual void vf0(int);
+    virtual ~BSEventEveryNEventsModifier();
 };
 
 void cleanupLoadedObjectBSEventEveryNEventsModifier(BSEventEveryNEventsModifier* p)
 {
-    p->vf0(0);
+    p->~BSEventEveryNEventsModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSEventEveryNEventsModifier
 

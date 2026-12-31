@@ -22,12 +22,12 @@ struct BSBoneSwitchGenerator;
 
 struct BSBoneSwitchGenerator
 {
-    virtual void vf0(int);
+    virtual ~BSBoneSwitchGenerator();
 };
 
 void cleanupLoadedObjectBSBoneSwitchGenerator(BSBoneSwitchGenerator* p)
 {
-    p->vf0(0);
+    p->~BSBoneSwitchGenerator();
 }
 }   // namespace ns_cleanupLoadedObjectBSBoneSwitchGenerator
 

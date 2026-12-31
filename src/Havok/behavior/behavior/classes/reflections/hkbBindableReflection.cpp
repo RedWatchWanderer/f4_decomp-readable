@@ -40,12 +40,12 @@ struct Object;
 
 struct Object
 {
-    virtual void vf0(int);
+    virtual ~Object();
 };
 
 void cleanupLoadedObjecthkbBindable(Object* p)
 {
-    p->vf0(0);
+    p->~Object();
 }
 
 // @f4 0x141a789c0  Havok/behavior/behavior/classes/reflections/hkbBindableReflection.cpp:82

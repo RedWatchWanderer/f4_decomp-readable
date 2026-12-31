@@ -24,12 +24,12 @@ struct hkbClientCharacterState;
 
 struct hkbClientCharacterState
 {
-    virtual void vf0(int);
+    virtual ~hkbClientCharacterState();
 };
 
 void cleanupLoadedObjecthkbClientCharacterState(hkbClientCharacterState* p)
 {
-    p->vf0(0);
+    p->~hkbClientCharacterState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbClientCharacterState
 

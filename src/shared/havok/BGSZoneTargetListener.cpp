@@ -380,7 +380,7 @@ TargetEntry* ZoneEntry::AddTrapTarget(ObjectRefHandle ahTarget, hknpBodyId aBody
 // @f4 0x14062f9a0  shared/havok/BGSZoneTargetListener.cpp:110
 namespace ns_ZoneEntry_EmptyList {
 struct TargetEntry {
-    virtual void Destroy(int arg) = 0;
+    virtual ~TargetEntry();
     void* unk08;
     TargetEntry* pNext;
 };
@@ -399,7 +399,7 @@ void ZoneEntry::ZoneEntry_EmptyList() {
     TargetEntry* pa = pTargets;
     while (pa) {
         TargetEntry* next = pa->pNext;
-        pa->Destroy(1);
+        delete pa;
         pa = next;
     }
     pTargets = 0;
@@ -678,7 +678,7 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneEntry* apZone)
 namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry {
 class TargetEntry;
 struct ZoneEntry {
-    virtual void unk00(int flags) = 0;
+    virtual ~ZoneEntry();
 
     uint64_t unk08;
     ZoneEntry* pNext;
@@ -733,7 +733,7 @@ void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, uint32_t* ah
     }
 
     pZones = replacement;
-    apZone->unk00(1);
+    delete apZone;
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry
 

@@ -26,12 +26,12 @@ struct hknpBodyQualityLibrary;
 
 struct hknpBodyQualityLibrary
 {
-    virtual void vf0(int);
+    virtual ~hknpBodyQualityLibrary();
 };
 
 void cleanupLoadedObjecthknpBodyQualityLibrary(hknpBodyQualityLibrary* p)
 {
-    p->vf0(0);
+    p->~hknpBodyQualityLibrary();
 }
 }   // namespace ns_cleanupLoadedObjecthknpBodyQualityLibrary
 

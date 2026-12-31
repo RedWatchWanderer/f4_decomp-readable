@@ -31,12 +31,12 @@ struct hknpVehicleDefaultSteering;
 
 struct hknpVehicleDefaultSteering
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultSteering();
 };
 
 void cleanupLoadedObjecthknpVehicleDefaultSteering(hknpVehicleDefaultSteering* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultSteering();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultSteering
 

@@ -31,13 +31,13 @@ struct hknpCharacterRigidBodyCinfo;
 
 struct hknpCharacterRigidBodyCinfo
 {
-    virtual void vf0(int);
+    virtual ~hknpCharacterRigidBodyCinfo();
 };
 
 
 void cleanupLoadedObjecthknpCharacterRigidBodyCinfo(hknpCharacterRigidBodyCinfo* p)
 {
-    p->vf0(0);
+    p->~hknpCharacterRigidBodyCinfo();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCharacterRigidBodyCinfo
 

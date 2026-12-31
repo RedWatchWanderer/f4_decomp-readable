@@ -24,12 +24,12 @@ struct hknpMotionPropertiesLibrary;
 
 struct hknpMotionPropertiesLibrary
 {
-    virtual void vf0(int);
+    virtual ~hknpMotionPropertiesLibrary();
 };
 
 void cleanupLoadedObjecthknpMotionPropertiesLibrary(hknpMotionPropertiesLibrary* p)
 {
-    p->vf0(0);
+    p->~hknpMotionPropertiesLibrary();
 }
 }   // namespace ns_cleanupLoadedObjecthknpMotionPropertiesLibrary
 

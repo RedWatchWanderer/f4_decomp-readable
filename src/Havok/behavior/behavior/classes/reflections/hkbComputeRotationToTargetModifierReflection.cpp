@@ -21,12 +21,12 @@ struct hkbComputeRotationToTargetModifier;
 
 struct hkbComputeRotationToTargetModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbComputeRotationToTargetModifier();
 };
 
 void cleanupLoadedObjecthkbComputeRotationToTargetModifier(hkbComputeRotationToTargetModifier* p)
 {
-    p->vf0(0);
+    p->~hkbComputeRotationToTargetModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifier
 

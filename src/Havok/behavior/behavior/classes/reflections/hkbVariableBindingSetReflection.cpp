@@ -42,13 +42,13 @@ struct hkbVariableBindingSet;
 
 struct hkbVariableBindingSet
 {
-    virtual void vf0(int);
+    virtual ~hkbVariableBindingSet();
 };
 
 
 void cleanupLoadedObjecthkbVariableBindingSet(hkbVariableBindingSet* p)
 {
-    p->vf0(0);
+    p->~hkbVariableBindingSet();
 }
 }   // namespace ns_cleanupLoadedObjecthkbVariableBindingSet
 

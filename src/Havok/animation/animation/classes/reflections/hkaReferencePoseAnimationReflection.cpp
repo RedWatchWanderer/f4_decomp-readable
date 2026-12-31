@@ -27,12 +27,12 @@ struct hkaReferencePoseAnimation;
 
 struct hkaReferencePoseAnimation
 {
-    virtual void vf0(int);
+    virtual ~hkaReferencePoseAnimation();
 };
 
 void cleanupLoadedObjecthkaReferencePoseAnimation(hkaReferencePoseAnimation* p)
 {
-    p->vf0(0);
+    p->~hkaReferencePoseAnimation();
 }
 }   // namespace ns_cleanupLoadedObjecthkaReferencePoseAnimation
 

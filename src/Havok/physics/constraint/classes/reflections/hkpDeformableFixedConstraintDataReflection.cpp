@@ -36,12 +36,12 @@ struct hkpDeformableFixedConstraintData;
 
 struct hkpDeformableFixedConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpDeformableFixedConstraintData();
 };
 
 void cleanupLoadedObjecthkpDeformableFixedConstraintData(hkpDeformableFixedConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpDeformableFixedConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpDeformableFixedConstraintData
 

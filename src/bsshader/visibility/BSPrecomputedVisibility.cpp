@@ -3371,7 +3371,7 @@ void** BSTSmartPointer_operator_assign_BSPrecomputedVisibility_2(void** self, lo
 namespace ns_NiPointer_operator_assign_BSPrecomputedVisibility {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3385,7 +3385,7 @@ IOTask** NiPointer_operator_assign_BSPrecomputedVisibility(IOTask** apThis, IOTa
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

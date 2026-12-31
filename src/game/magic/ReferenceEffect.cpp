@@ -128,7 +128,7 @@ public:
 class DispatchInterface_4e {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_4e();
 };
 
 extern unsigned char ReferenceEffect_vftable[];
@@ -157,7 +157,7 @@ uint64_t ReferenceEffect_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
         return BSTempEffect_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_4e*>(value10)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_4e*>(value10);
     *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
     return BSTempEffect_dtor(self);
 }

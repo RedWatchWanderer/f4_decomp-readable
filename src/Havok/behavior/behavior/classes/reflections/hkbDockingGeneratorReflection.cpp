@@ -22,12 +22,12 @@ struct hkbDockingGenerator;
 
 struct hkbDockingGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbDockingGenerator();
 };
 
 void cleanupLoadedObjecthkbDockingGenerator(hkbDockingGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbDockingGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDockingGenerator
 

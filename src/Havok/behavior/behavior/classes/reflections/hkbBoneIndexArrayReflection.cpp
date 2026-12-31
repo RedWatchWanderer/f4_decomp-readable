@@ -33,12 +33,12 @@ struct hkbBoneIndexArray;
 
 struct hkbBoneIndexArray
 {
-    virtual void vf0(int);
+    virtual ~hkbBoneIndexArray();
 };
 
 void cleanupLoadedObjecthkbBoneIndexArray(hkbBoneIndexArray* p)
 {
-    p->vf0(0);
+    p->~hkbBoneIndexArray();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBoneIndexArray
 

@@ -21,12 +21,12 @@ struct hknpFirstPersonGun;
 
 struct hknpFirstPersonGun
 {
-    virtual void vf0(int);
+    virtual ~hknpFirstPersonGun();
 };
 
 void cleanupLoadedObjecthknpFirstPersonGun(hknpFirstPersonGun* p)
 {
-    p->vf0(0);
+    p->~hknpFirstPersonGun();
 }
 }   // namespace ns_cleanupLoadedObjecthknpFirstPersonGun
 

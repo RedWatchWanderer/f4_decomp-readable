@@ -24,12 +24,12 @@ struct hkcdStaticAabbTree;
 
 struct hkcdStaticAabbTree
 {
-    virtual void vf0(int);
+    virtual ~hkcdStaticAabbTree();
 };
 
 void cleanupLoadedObjecthkcdStaticAabbTree(hkcdStaticAabbTree* p)
 {
-    p->vf0(0);
+    p->~hkcdStaticAabbTree();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdStaticAabbTree
 

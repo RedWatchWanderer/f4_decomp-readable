@@ -34,12 +34,12 @@ struct hkxSparselyAnimatedInt;
 
 struct hkxSparselyAnimatedInt
 {
-    virtual void vf0(int);
+    virtual ~hkxSparselyAnimatedInt();
 };
 
 void cleanupLoadedObjecthkxSparselyAnimatedInt(hkxSparselyAnimatedInt* p)
 {
-    p->vf0(0);
+    p->~hkxSparselyAnimatedInt();
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedInt
 

@@ -1727,7 +1727,7 @@ int BGSProcedureTravel_lambda_3b1bb199_operator_call(TypeMatcher* matcher, Form*
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlyLand {
 struct PathingRequest
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~PathingRequest();
 	long uiRefCount;
 };
 
@@ -1739,7 +1739,7 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFl
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlyLand

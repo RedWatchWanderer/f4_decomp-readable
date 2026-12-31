@@ -14,12 +14,12 @@ struct hclOutputConvertOperator;
 
 struct hclOutputConvertOperator
 {
-    virtual void vf0(int);
+    virtual ~hclOutputConvertOperator();
 };
 
 void cleanupLoadedObjecthclOutputConvertOperator(hclOutputConvertOperator* p)
 {
-    p->vf0(0);
+    p->~hclOutputConvertOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclOutputConvertOperator
 

@@ -29,12 +29,12 @@ struct hkaInterleavedUncompressedAnimation;
 
 struct hkaInterleavedUncompressedAnimation
 {
-    virtual void vf0(int);
+    virtual ~hkaInterleavedUncompressedAnimation();
 };
 
 void cleanupLoadedObjecthkaInterleavedUncompressedAnimation(hkaInterleavedUncompressedAnimation* p)
 {
-    p->vf0(0);
+    p->~hkaInterleavedUncompressedAnimation();
 }
 }   // namespace ns_cleanupLoadedObjecthkaInterleavedUncompressedAnimation
 

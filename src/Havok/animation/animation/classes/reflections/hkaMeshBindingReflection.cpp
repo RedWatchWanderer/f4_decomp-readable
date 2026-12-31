@@ -91,12 +91,12 @@ struct hkaMeshBinding;
 
 struct hkaMeshBinding
 {
-    virtual void vf0(int);
+    virtual ~hkaMeshBinding();
 };
 
 void cleanupLoadedObjecthkaMeshBinding(hkaMeshBinding* p)
 {
-    p->vf0(0);
+    p->~hkaMeshBinding();
 }
 }   // namespace ns_cleanupLoadedObjecthkaMeshBinding
 

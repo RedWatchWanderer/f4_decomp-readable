@@ -22,12 +22,12 @@ struct BSRetargetBodyBlend;
 
 struct BSRetargetBodyBlend
 {
-    virtual void vf0(int);
+    virtual ~BSRetargetBodyBlend();
 };
 
 void cleanupLoadedObjectBSRetargetBodyBlend(BSRetargetBodyBlend* p)
 {
-    p->vf0(0);
+    p->~BSRetargetBodyBlend();
 }
 }   // namespace ns_cleanupLoadedObjectBSRetargetBodyBlend
 

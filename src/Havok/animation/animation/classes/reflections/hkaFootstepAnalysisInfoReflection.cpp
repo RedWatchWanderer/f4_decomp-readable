@@ -35,12 +35,12 @@ struct hkaFootstepAnalysisInfo;
 
 struct hkaFootstepAnalysisInfo
 {
-    virtual void vf0(int);
+    virtual ~hkaFootstepAnalysisInfo();
 };
 
 void cleanupLoadedObjecthkaFootstepAnalysisInfo(hkaFootstepAnalysisInfo* p)
 {
-    p->vf0(0);
+    p->~hkaFootstepAnalysisInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfo
 
@@ -86,12 +86,12 @@ struct hkaFootstepAnalysisInfoContainer;
 
 struct hkaFootstepAnalysisInfoContainer
 {
-    virtual void vf0(int);
+    virtual ~hkaFootstepAnalysisInfoContainer();
 };
 
 void cleanupLoadedObjecthkaFootstepAnalysisInfoContainer(hkaFootstepAnalysisInfoContainer* p)
 {
-    p->vf0(0);
+    p->~hkaFootstepAnalysisInfoContainer();
 }
 }   // namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfoContainer
 

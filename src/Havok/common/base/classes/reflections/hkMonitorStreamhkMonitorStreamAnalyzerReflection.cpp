@@ -49,13 +49,13 @@ struct hkMonitorStreamColorTable;
 
 struct hkMonitorStreamColorTable
 {
-    virtual void vf0(int);
+    virtual ~hkMonitorStreamColorTable();
 };
 
 
 void cleanupLoadedObjecthkMonitorStreamColorTable(hkMonitorStreamColorTable* p)
 {
-    p->vf0(0);
+    p->~hkMonitorStreamColorTable();
 }
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamColorTable
 

@@ -49,12 +49,12 @@ struct hclStandardLinkConstraintSet;
 
 struct hclStandardLinkConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclStandardLinkConstraintSet();
 };
 
 void cleanupLoadedObjecthclStandardLinkConstraintSet(hclStandardLinkConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclStandardLinkConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSet
 

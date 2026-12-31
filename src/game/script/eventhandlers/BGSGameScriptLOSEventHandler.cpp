@@ -3165,7 +3165,7 @@ void GameScript_Internal_LOSEventData_dtor(uint64_t *self)
 namespace ns_BSTSmartPointer_operator_assign_LOSEventData {
 struct LOSEventData
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~LOSEventData();
 	long uiRefCount;
 };
 
@@ -3178,7 +3178,7 @@ LOSEventData** BSTSmartPointer_operator_assign_LOSEventData(LOSEventData** apThi
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

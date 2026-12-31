@@ -69,13 +69,13 @@ struct hkbPoseStoringGeneratorOutputListener;
 
 struct hkbPoseStoringGeneratorOutputListener
 {
-    virtual void vf0(int);
+    virtual ~hkbPoseStoringGeneratorOutputListener();
 };
 
 
 void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(hkbPoseStoringGeneratorOutputListener* p)
 {
-    p->vf0(0);
+    p->~hkbPoseStoringGeneratorOutputListener();
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener
 

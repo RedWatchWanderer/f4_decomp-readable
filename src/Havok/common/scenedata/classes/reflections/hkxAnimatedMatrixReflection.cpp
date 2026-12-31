@@ -32,12 +32,12 @@ struct hkxAnimatedMatrix;
 
 struct hkxAnimatedMatrix
 {
-    virtual void vf0(int);
+    virtual ~hkxAnimatedMatrix();
 };
 
 void cleanupLoadedObjecthkxAnimatedMatrix(hkxAnimatedMatrix* p)
 {
-    p->vf0(0);
+    p->~hkxAnimatedMatrix();
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedMatrix
 

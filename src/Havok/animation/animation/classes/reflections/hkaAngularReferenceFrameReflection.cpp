@@ -33,13 +33,13 @@ struct hkaAngularReferenceFrame;
 
 struct hkaAngularReferenceFrame
 {
-    virtual void vf0(int);
+    virtual ~hkaAngularReferenceFrame();
 };
 
 
 void cleanupLoadedObjecthkaAngularReferenceFrame(hkaAngularReferenceFrame* p)
 {
-    p->vf0(0);
+    p->~hkaAngularReferenceFrame();
 }
 }   // namespace ns_cleanupLoadedObjecthkaAngularReferenceFrame
 

@@ -28,12 +28,12 @@ struct hkbProjectStringData;
 
 struct hkbProjectStringData
 {
-    virtual void vf0(int);
+    virtual ~hkbProjectStringData();
 };
 
 void cleanupLoadedObjecthkbProjectStringData(hkbProjectStringData* p)
 {
-    p->vf0(0);
+    p->~hkbProjectStringData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbProjectStringData
 

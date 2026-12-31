@@ -19161,7 +19161,7 @@ TESIdleForm* AIProcess::AIProcess_GetTalkIdle() const
 class DispatchInterface_2d {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_2d();
 };
 
 void AIProcess_SetTalkIdle(uint64_t self, uint64_t apIdle)
@@ -19171,7 +19171,7 @@ void AIProcess_SetTalkIdle(uint64_t self, uint64_t apIdle)
         const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value131 + 0x418);
         if (!(value251 == 0)) {
             const uint64_t value371 = *reinterpret_cast<const uint64_t*>(value251);
-            reinterpret_cast<DispatchInterface_2d*>(value251)->Invoke(1);
+            delete reinterpret_cast<DispatchInterface_2d*>(value251);
         }
         const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint64_t*>(value471 + 0x418) = apIdle;

@@ -33,12 +33,12 @@ struct hkbBlendingTransitionEffectInternalState;
 
 struct hkbBlendingTransitionEffectInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbBlendingTransitionEffectInternalState();
 };
 
 void cleanupLoadedObjecthkbBlendingTransitionEffectInternalState(hkbBlendingTransitionEffectInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbBlendingTransitionEffectInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffectInternalState
 

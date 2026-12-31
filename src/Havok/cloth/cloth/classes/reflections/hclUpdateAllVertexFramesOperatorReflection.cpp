@@ -11,12 +11,12 @@ struct hclUpdateAllVertexFramesOperator;
 
 struct hclUpdateAllVertexFramesOperator
 {
-    virtual void vf0(int);
+    virtual ~hclUpdateAllVertexFramesOperator();
 };
 
 void cleanupLoadedObjecthclUpdateAllVertexFramesOperator(hclUpdateAllVertexFramesOperator* p)
 {
-    p->vf0(0);
+    p->~hclUpdateAllVertexFramesOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclUpdateAllVertexFramesOperator
 

@@ -42,12 +42,12 @@ struct hkbNullPhysicsInterface;
 
 struct hkbNullPhysicsInterface
 {
-    virtual void vf0(int);
+    virtual ~hkbNullPhysicsInterface();
 };
 
 void cleanupLoadedObjecthkbNullPhysicsInterface(hkbNullPhysicsInterface* p)
 {
-    p->vf0(0);
+    p->~hkbNullPhysicsInterface();
 }
 }   // namespace ns_cleanupLoadedObjecthkbNullPhysicsInterface
 

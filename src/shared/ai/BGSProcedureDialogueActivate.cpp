@@ -541,7 +541,7 @@ uint64_t BGSTopicSubtypeUnion_dtor(uint64_t);
 class BSPathingRequest {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSPathingRequest();
 };
 
 extern unsigned char BGSProcedureDialogueActivateExecState_vftable[];
@@ -562,7 +562,7 @@ uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    reinterpret_cast<BSPathingRequest*>(value4)->Invoke(1);
+    delete reinterpret_cast<BSPathingRequest*>(value4);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
 }

@@ -36,13 +36,13 @@ struct hkxIndexBuffer;
 
 struct hkxIndexBuffer
 {
-    virtual void vf0(int);
+    virtual ~hkxIndexBuffer();
 };
 
 
 void cleanupLoadedObjecthkxIndexBuffer(hkxIndexBuffer* p)
 {
-    p->vf0(0);
+    p->~hkxIndexBuffer();
 }
 }   // namespace ns_cleanupLoadedObjecthkxIndexBuffer
 

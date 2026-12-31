@@ -7052,10 +7052,10 @@ FXWorkshopMenu::~FXWorkshopMenu()
 // @f4 0x140bff060
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor {
 struct IOTask {
-    virtual void Unk_00(int);
+    virtual ~IOTask();
 };
 struct VObject2 {
-    virtual void Unk_00(int);
+    virtual ~VObject2();
 };
 
 void BSTArray_Clear_BSModelDB_1(__int64, unsigned char);
@@ -7070,13 +7070,13 @@ __int64 nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(__int64 obj, unsi
     if (ptr != 0) {
         value = _InterlockedDecrement((long*)(ptr + 0x30));
         if (value == 0) {
-            ((IOTask*)ptr)->Unk_00(1);
+            delete ((IOTask*)ptr);
         }
     }
     __int64 ptr2 = *(__int64*)(obj + 0xc0);
     if (ptr2 != 0) {
         if (_InterlockedDecrement((long*)(ptr2 + 0x30)) == 0) {
-            ((VObject2*)ptr2)->Unk_00(1);
+            delete ((VObject2*)ptr2);
         }
     }
     BSTArray_Clear_BSModelDB_1(obj + 136, 1);
@@ -7138,7 +7138,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_WorkshopMenuGeometry(RefObject* 
 namespace ns_NiPointer_operator_assign_NewInventoryMenuItemLoadTask {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -7152,7 +7152,7 @@ IOTask** NiPointer_operator_assign_NewInventoryMenuItemLoadTask(IOTask** apThis,
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

@@ -42,7 +42,7 @@ uint64_t BSFixedString_dtor(uint64_t);
 class BGSModelMaterialSwap {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BGSModelMaterialSwap();
 };
 
 uint64_t DestructibleObjectStage_dtor(uint64_t self)
@@ -51,7 +51,7 @@ uint64_t DestructibleObjectStage_dtor(uint64_t self)
     if (value1 == 0) {
         return BSFixedString_dtor(self + 0x28);
     }
-    reinterpret_cast<BGSModelMaterialSwap*>(value1)->Invoke(1);
+    delete reinterpret_cast<BGSModelMaterialSwap*>(value1);
     return BSFixedString_dtor(self + 0x28);
 }
 }   // namespace ns_DestructibleObjectStage_dtor

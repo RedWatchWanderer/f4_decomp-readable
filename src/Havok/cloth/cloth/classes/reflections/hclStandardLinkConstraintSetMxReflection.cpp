@@ -23,12 +23,12 @@ struct hclStandardLinkConstraintSetMx;
 
 struct hclStandardLinkConstraintSetMx
 {
-    virtual void vf0(int);
+    virtual ~hclStandardLinkConstraintSetMx();
 };
 
 void cleanupLoadedObjecthclStandardLinkConstraintSetMx(hclStandardLinkConstraintSetMx* p)
 {
-    p->vf0(0);
+    p->~hclStandardLinkConstraintSetMx();
 }
 }   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMx
 

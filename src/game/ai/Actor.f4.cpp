@@ -32893,9 +32893,9 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Config{char fields[0x1a0];unsigned flags;bool HasFlag()const{return(flags>>7)&1;}};struct Provider{char fields[0x1b8];Config* config;};
-struct BShkbAnimationGraph {virtual void Destroy(unsigned);long count;char fields[0x3c4];BShkbAnimationGraph(void*,bool);static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}};
+struct BShkbAnimationGraph {virtual ~BShkbAnimationGraph();long count;char fields[0x3c4];BShkbAnimationGraph(void*,bool);static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}};
 struct Actor{char fields[0x98];Provider* provider;char rest[0x330];Config* config;bool Actor_ConstructAnimationGraph(BShkbAnimationGraph**);};
-bool Actor::Actor_ConstructAnimationGraph(BShkbAnimationGraph** aspAnimGraph){if(provider)config=provider->config;BShkbAnimationGraph* result=new BShkbAnimationGraph((char*)this-0x48,!config->HasFlag());BShkbAnimationGraph* old=*aspAnimGraph;if(result!=old){if(result)_InterlockedIncrement(&result->count);*aspAnimGraph=result;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}return *aspAnimGraph!=0;}
+bool Actor::Actor_ConstructAnimationGraph(BShkbAnimationGraph** aspAnimGraph){if(provider)config=provider->config;BShkbAnimationGraph* result=new BShkbAnimationGraph((char*)this-0x48,!config->HasFlag());BShkbAnimationGraph* old=*aspAnimGraph;if(result!=old){if(result)_InterlockedIncrement(&result->count);*aspAnimGraph=result;if(old&&!_InterlockedDecrement(&old->count))delete old;}return *aspAnimGraph!=0;}
 }   // namespace ns_Actor_ConstructAnimationGraph
 
 // @f4 0x140dbb9d0  game/ai/Actor.cpp:7679

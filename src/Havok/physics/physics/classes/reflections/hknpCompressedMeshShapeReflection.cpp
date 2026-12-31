@@ -20,12 +20,12 @@ struct hknpCompressedMeshShape;
 
 struct hknpCompressedMeshShape
 {
-    virtual void vf0(int);
+    virtual ~hknpCompressedMeshShape();
 };
 
 void cleanupLoadedObjecthknpCompressedMeshShape(hknpCompressedMeshShape* p)
 {
-    p->vf0(0);
+    p->~hknpCompressedMeshShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShape
 

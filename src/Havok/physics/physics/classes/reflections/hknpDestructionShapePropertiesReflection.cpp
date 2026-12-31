@@ -32,13 +32,13 @@ struct hknpDestructionShapeProperties;
 
 struct hknpDestructionShapeProperties
 {
-    virtual void vf0(int);
+    virtual ~hknpDestructionShapeProperties();
 };
 
 
 void cleanupLoadedObjecthknpDestructionShapeProperties(hknpDestructionShapeProperties* p)
 {
-    p->vf0(0);
+    p->~hknpDestructionShapeProperties();
 }
 }   // namespace ns_cleanupLoadedObjecthknpDestructionShapeProperties
 

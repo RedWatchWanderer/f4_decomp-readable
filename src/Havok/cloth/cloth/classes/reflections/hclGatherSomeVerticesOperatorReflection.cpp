@@ -20,12 +20,12 @@ struct hclGatherSomeVerticesOperator;
 
 struct hclGatherSomeVerticesOperator
 {
-    virtual void vf0(int);
+    virtual ~hclGatherSomeVerticesOperator();
 };
 
 void cleanupLoadedObjecthclGatherSomeVerticesOperator(hclGatherSomeVerticesOperator* p)
 {
-    p->vf0(0);
+    p->~hclGatherSomeVerticesOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperator
 

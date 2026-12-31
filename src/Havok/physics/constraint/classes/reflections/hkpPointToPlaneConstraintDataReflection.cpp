@@ -33,12 +33,12 @@ struct hkpPointToPlaneConstraintData;
 
 struct hkpPointToPlaneConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpPointToPlaneConstraintData();
 };
 
 void cleanupLoadedObjecthkpPointToPlaneConstraintData(hkpPointToPlaneConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpPointToPlaneConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintData
 

@@ -22,12 +22,12 @@ struct BSAlignBoneModifier;
 
 struct BSAlignBoneModifier
 {
-    virtual void vf0(int);
+    virtual ~BSAlignBoneModifier();
 };
 
 void cleanupLoadedObjectBSAlignBoneModifier(BSAlignBoneModifier* p)
 {
-    p->vf0(0);
+    p->~BSAlignBoneModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSAlignBoneModifier
 

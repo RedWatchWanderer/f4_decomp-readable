@@ -25,12 +25,12 @@ struct hkbAnimatedSkeletonGenerator;
 
 struct hkbAnimatedSkeletonGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbAnimatedSkeletonGenerator();
 };
 
 void cleanupLoadedObjecthkbAnimatedSkeletonGenerator(hkbAnimatedSkeletonGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbAnimatedSkeletonGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAnimatedSkeletonGenerator
 

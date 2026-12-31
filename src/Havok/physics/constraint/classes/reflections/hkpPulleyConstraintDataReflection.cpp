@@ -33,12 +33,12 @@ struct hkpPulleyConstraintData;
 
 struct hkpPulleyConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpPulleyConstraintData();
 };
 
 void cleanupLoadedObjecthkpPulleyConstraintData(hkpPulleyConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpPulleyConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpPulleyConstraintData
 

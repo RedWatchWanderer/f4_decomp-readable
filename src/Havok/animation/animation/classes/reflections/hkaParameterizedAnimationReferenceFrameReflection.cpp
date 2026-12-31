@@ -41,12 +41,12 @@ struct hkaParameterizedAnimationReferenceFrame;
 
 struct hkaParameterizedAnimationReferenceFrame
 {
-    virtual void vf0(int);
+    virtual ~hkaParameterizedAnimationReferenceFrame();
 };
 
 void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame(hkaParameterizedAnimationReferenceFrame* p)
 {
-    p->vf0(0);
+    p->~hkaParameterizedAnimationReferenceFrame();
 }
 }   // namespace ns_cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame
 

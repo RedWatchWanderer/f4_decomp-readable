@@ -59,13 +59,13 @@ struct hknpLodShape;
 
 struct hknpLodShape
 {
-    virtual void vf0(int);
+    virtual ~hknpLodShape();
 };
 
 
 void cleanupLoadedObjecthknpLodShape(hknpLodShape* p)
 {
-    p->vf0(0);
+    p->~hknpLodShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpLodShape
 

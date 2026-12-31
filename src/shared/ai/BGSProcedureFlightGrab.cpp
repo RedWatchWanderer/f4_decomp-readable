@@ -1167,7 +1167,7 @@ int BGSProcedureFlightGrab_lambda_1a938e01_operator_call(TypeMatcher* matcher, F
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly {
 struct PathingRequest
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~PathingRequest();
 	long uiRefCount;
 };
 
@@ -1179,7 +1179,7 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFl
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly
@@ -1188,7 +1188,7 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFl
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyAction {
 struct PathingRequest
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~PathingRequest();
 	long uiRefCount;
 };
 
@@ -1200,7 +1200,7 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyAction(Pathing
 		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
 	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-		pOld->Dtor(1);
+		delete pOld;
 	return apThis;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyAction

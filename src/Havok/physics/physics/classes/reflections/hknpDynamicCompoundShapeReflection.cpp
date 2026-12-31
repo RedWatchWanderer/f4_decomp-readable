@@ -25,12 +25,12 @@ struct hknpDynamicCompoundShape;
 
 struct hknpDynamicCompoundShape
 {
-    virtual void vf0(int);
+    virtual ~hknpDynamicCompoundShape();
 };
 
 void cleanupLoadedObjecthknpDynamicCompoundShape(hknpDynamicCompoundShape* p)
 {
-    p->vf0(0);
+    p->~hknpDynamicCompoundShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape
 

@@ -11,12 +11,12 @@ struct hclObjectSpaceSkinPNTBOperator;
 
 struct hclObjectSpaceSkinPNTBOperator
 {
-    virtual void vf0(int);
+    virtual ~hclObjectSpaceSkinPNTBOperator();
 };
 
 void cleanupLoadedObjecthclObjectSpaceSkinPNTBOperator(hclObjectSpaceSkinPNTBOperator* p)
 {
-    p->vf0(0);
+    p->~hclObjectSpaceSkinPNTBOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPNTBOperator
 

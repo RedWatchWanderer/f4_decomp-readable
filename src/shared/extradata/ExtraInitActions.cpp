@@ -1548,7 +1548,7 @@ void ExtraDataList::RemoveExtra(BSExtraData* apExtra, bool abDelete)
 namespace ns_std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset {
 struct InitActionI
 {
-    virtual void unknown000(int value);
+    virtual ~InitActionI();
 };
 
 void std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset(InitActionI** target, InitActionI* _Ptr)
@@ -1557,7 +1557,7 @@ void std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset(InitActionI
     if (_Ptr != previous)
     {
         if (previous != NULL)
-            previous->unknown000(1);
+            delete previous;
         *target = _Ptr;
     }
 }

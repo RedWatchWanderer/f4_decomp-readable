@@ -22,12 +22,12 @@ struct hkbTwistModifier;
 
 struct hkbTwistModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbTwistModifier();
 };
 
 void cleanupLoadedObjecthkbTwistModifier(hkbTwistModifier* p)
 {
-    p->vf0(0);
+    p->~hkbTwistModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbTwistModifier
 

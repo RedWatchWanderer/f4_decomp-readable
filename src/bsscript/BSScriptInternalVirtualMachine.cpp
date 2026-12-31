@@ -3110,7 +3110,7 @@ RefCountedPtr* BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerInt
 namespace ns_BSTSmartPointer_operator_assign_CodeTasklet {
 struct CodeTasklet
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~CodeTasklet();
 	long uiRefCount;
 };
 
@@ -3123,7 +3123,7 @@ CodeTasklet** BSTSmartPointer_operator_assign_CodeTasklet(CodeTasklet** apThis, 
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -3208,7 +3208,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSScript_Internal_IF
 namespace ns_BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuery_BSScriptInternalVirtualMachine_2 {
 struct IFuncCallQuery
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IFuncCallQuery();
 	long iRefCount;
 };
 
@@ -3221,7 +3221,7 @@ IFuncCallQuery** BSTSmartPointer_operator_assign_BSScript_Internal_IFuncCallQuer
 			_InterlockedIncrement(&apRhs->iRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -3425,7 +3425,7 @@ Holder* BSTSmartPointer_operator_assign_BSScript_Struct_BSTSmartPointerIntrusive
 namespace ns_BSTSmartPointer_operator_assign_BSScript_StructTypeInfo_BSScriptInternalVirtualMachine {
 struct StructTypeInfo
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~StructTypeInfo();
 	long uiRefCount;
 };
 
@@ -3438,7 +3438,7 @@ StructTypeInfo** BSTSmartPointer_operator_assign_BSScript_StructTypeInfo_BSScrip
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

@@ -384,7 +384,7 @@ void BSXAudio2Audio_GetDeviceInfo()
 // @f4 0x141af1f90  bsaudio/xaudio2/BSXAudio2Audio.cpp:787
 class Object {
 public:
-    virtual void DeletingDestructor(unsigned int flags);
+    virtual ~Object();
 };
 
 extern Object* registerBSXAudio2Audio;
@@ -396,7 +396,7 @@ void BSXAudio2Audio_KillSDM()
 {
     BSXAudio2DataSrc_KillSDM();
     if (registerBSXAudio2Audio) {
-        registerBSXAudio2Audio->DeletingDestructor(1);
+        delete registerBSXAudio2Audio;
     }
     registerBSXAudio2Audio = 0;
 }

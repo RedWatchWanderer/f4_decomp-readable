@@ -24,12 +24,12 @@ struct hkbMirrorModifier;
 
 struct hkbMirrorModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbMirrorModifier();
 };
 
 void cleanupLoadedObjecthkbMirrorModifier(hkbMirrorModifier* p)
 {
-    p->vf0(0);
+    p->~hkbMirrorModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbMirrorModifier
 

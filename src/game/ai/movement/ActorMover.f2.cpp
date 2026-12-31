@@ -33,7 +33,7 @@ struct Object4
 
 struct BSPathingRequest
 {
-    virtual void Release(int flag);
+    virtual ~BSPathingRequest();
     int32_t refCount;
     uint8_t padc[0x3c];
     float Goal_TargetPoint_x;
@@ -117,7 +117,7 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     {
         if (_InterlockedDecrement((long*)&release->refCount) == 0)
         {
-            release->Release(1);
+            delete release;
         }
     }
     return result;

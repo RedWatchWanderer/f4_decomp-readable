@@ -39,12 +39,12 @@ struct hkpWheelConstraintData;
 
 struct hkpWheelConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpWheelConstraintData();
 };
 
 void cleanupLoadedObjecthkpWheelConstraintData(hkpWheelConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpWheelConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpWheelConstraintData
 

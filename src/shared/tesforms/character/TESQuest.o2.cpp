@@ -1453,7 +1453,7 @@ void QueuedPromoteQuestTask_dtor(QueuedPromoteQuestTask* object)
 namespace ns_NiPointer_QueuedPromoteQuestTask_operator_assign {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -1467,7 +1467,7 @@ IOTask** NiPointer_QueuedPromoteQuestTask_operator_assign(IOTask** apThis, IOTas
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

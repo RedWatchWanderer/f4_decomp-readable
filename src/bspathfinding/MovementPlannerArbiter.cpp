@@ -693,7 +693,7 @@ namespace ns_MovementPlannerArbiter_SetMovementParametersArbitration {
 class MovementPlannerArbiter;
 
 struct Counted {
-    virtual void DeletingDestructor(uint32_t flags);
+    virtual ~Counted();
     volatile long refCount;
 };
 
@@ -710,7 +710,7 @@ void MovementPlannerArbiter_SetMovementParametersArbitration(MovementPlannerArbi
         }
         slot = incoming;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeletingDestructor(1);
+            delete old;
         }
     }
 }
@@ -921,7 +921,7 @@ MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDel
 // @f4 0x14253cdf0  bspathfinding/MovementPlannerArbiter.cpp:99
 namespace ns_MovementPlannerAgentReturnDataSmallDelta_dtor {
 struct IMovementParameters {
-    virtual void DeletingDestructor(uint32_t flags);
+    virtual ~IMovementParameters();
     volatile long refCount;
 };
 
@@ -930,7 +930,7 @@ void MovementPlannerAgentReturnDataSmallDelta_dtor(char* object)
 {
     IMovementParameters* released = *reinterpret_cast<IMovementParameters**>(object + 0x48);
     if (released && _InterlockedDecrement(&released->refCount) == 0) {
-        released->DeletingDestructor(1);
+        delete released;
     }
 }
 }   // namespace ns_MovementPlannerAgentReturnDataSmallDelta_dtor

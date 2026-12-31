@@ -40,12 +40,12 @@ struct hclTaperedCapsuleShape;
 
 struct hclTaperedCapsuleShape
 {
-    virtual void vf0(int);
+    virtual ~hclTaperedCapsuleShape();
 };
 
 void cleanupLoadedObjecthclTaperedCapsuleShape(hclTaperedCapsuleShape* p)
 {
-    p->vf0(0);
+    p->~hclTaperedCapsuleShape();
 }
 }   // namespace ns_cleanupLoadedObjecthclTaperedCapsuleShape
 

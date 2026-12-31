@@ -20,12 +20,12 @@ struct hclMoveParticlesOperator;
 
 struct hclMoveParticlesOperator
 {
-    virtual void vf0(int);
+    virtual ~hclMoveParticlesOperator();
 };
 
 void cleanupLoadedObjecthclMoveParticlesOperator(hclMoveParticlesOperator* p)
 {
-    p->vf0(0);
+    p->~hclMoveParticlesOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclMoveParticlesOperator
 

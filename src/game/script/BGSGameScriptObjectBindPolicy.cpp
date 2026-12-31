@@ -8215,7 +8215,7 @@ void* BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameS
 namespace ns_BSScript_Struct_QStructType {
 struct StructTypeInfo
 {
-    virtual void Release(int flags) = 0;
+    virtual ~StructTypeInfo();
 
     long uiRefCount;
 };
@@ -8240,7 +8240,7 @@ void Struct::QStructType(StructTypeInfo** arType)
         *arType = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
-            previous->Release(1);
+            delete previous;
     }
 }
 }   // namespace ns_BSScript_Struct_QStructType

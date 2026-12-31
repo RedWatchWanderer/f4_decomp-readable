@@ -20,12 +20,12 @@ struct BSSpeedSamplerModifier;
 
 struct BSSpeedSamplerModifier
 {
-    virtual void vf0(int);
+    virtual ~BSSpeedSamplerModifier();
 };
 
 void cleanupLoadedObjectBSSpeedSamplerModifier(BSSpeedSamplerModifier* p)
 {
-    p->vf0(0);
+    p->~BSSpeedSamplerModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSSpeedSamplerModifier
 

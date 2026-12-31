@@ -43,12 +43,12 @@ struct hkpLinearClearanceConstraintData;
 
 struct hkpLinearClearanceConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpLinearClearanceConstraintData();
 };
 
 void cleanupLoadedObjecthkpLinearClearanceConstraintData(hkpLinearClearanceConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpLinearClearanceConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData
 

@@ -21,12 +21,12 @@ struct BSOffsetAnimationGenerator;
 
 struct BSOffsetAnimationGenerator
 {
-    virtual void vf0(int);
+    virtual ~BSOffsetAnimationGenerator();
 };
 
 void cleanupLoadedObjectBSOffsetAnimationGenerator(BSOffsetAnimationGenerator* p)
 {
-    p->vf0(0);
+    p->~BSOffsetAnimationGenerator();
 }
 }   // namespace ns_cleanupLoadedObjectBSOffsetAnimationGenerator
 

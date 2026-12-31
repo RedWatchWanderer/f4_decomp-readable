@@ -33,12 +33,12 @@ struct hkbScriptCondition;
 
 struct hkbScriptCondition
 {
-    virtual void vf0(int);
+    virtual ~hkbScriptCondition();
 };
 
 void cleanupLoadedObjecthkbScriptCondition(hkbScriptCondition* p)
 {
-    p->vf0(0);
+    p->~hkbScriptCondition();
 }
 }   // namespace ns_cleanupLoadedObjecthkbScriptCondition
 

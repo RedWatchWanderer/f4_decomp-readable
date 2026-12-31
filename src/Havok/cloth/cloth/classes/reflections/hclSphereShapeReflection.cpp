@@ -37,12 +37,12 @@ struct hclSphereShape;
 
 struct hclSphereShape
 {
-    virtual void vf0(int);
+    virtual ~hclSphereShape();
 };
 
 void cleanupLoadedObjecthclSphereShape(hclSphereShape* p)
 {
-    p->vf0(0);
+    p->~hclSphereShape();
 }
 }   // namespace ns_cleanupLoadedObjecthclSphereShape
 

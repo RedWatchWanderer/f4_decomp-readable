@@ -27,12 +27,12 @@ struct hkbExpressionCondition;
 
 struct hkbExpressionCondition
 {
-    virtual void vf0(int);
+    virtual ~hkbExpressionCondition();
 };
 
 void cleanupLoadedObjecthkbExpressionCondition(hkbExpressionCondition* p)
 {
-    p->vf0(0);
+    p->~hkbExpressionCondition();
 }
 }   // namespace ns_cleanupLoadedObjecthkbExpressionCondition
 

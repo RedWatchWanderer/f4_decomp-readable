@@ -22,12 +22,12 @@ struct hkbnpPhysicsInterface;
 
 struct hkbnpPhysicsInterface
 {
-    virtual void vf0(int);
+    virtual ~hkbnpPhysicsInterface();
 };
 
 void cleanupLoadedObjecthkbnpPhysicsInterface(hkbnpPhysicsInterface* p)
 {
-    p->vf0(0);
+    p->~hkbnpPhysicsInterface();
 }
 }   // namespace ns_cleanupLoadedObjecthkbnpPhysicsInterface
 

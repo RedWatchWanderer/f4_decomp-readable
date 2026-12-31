@@ -26,13 +26,13 @@ struct hkbTimerModifier;
 
 struct hkbTimerModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbTimerModifier();
 };
 
 
 void cleanupLoadedObjecthkbTimerModifier(hkbTimerModifier* p)
 {
-    p->vf0(0);
+    p->~hkbTimerModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbTimerModifier
 

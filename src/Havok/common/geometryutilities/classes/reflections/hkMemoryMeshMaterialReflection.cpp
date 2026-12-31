@@ -22,12 +22,12 @@ struct hkMemoryMeshMaterial;
 
 struct hkMemoryMeshMaterial
 {
-    virtual void vf0(int);
+    virtual ~hkMemoryMeshMaterial();
 };
 
 void cleanupLoadedObjecthkMemoryMeshMaterial(hkMemoryMeshMaterial* p)
 {
-    p->vf0(0);
+    p->~hkMemoryMeshMaterial();
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshMaterial
 

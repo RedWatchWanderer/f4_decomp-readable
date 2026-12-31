@@ -21,12 +21,12 @@ struct hkbComputeRotationFromAxisAngleModifier;
 
 struct hkbComputeRotationFromAxisAngleModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbComputeRotationFromAxisAngleModifier();
 };
 
 void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier(hkbComputeRotationFromAxisAngleModifier* p)
 {
-    p->vf0(0);
+    p->~hkbComputeRotationFromAxisAngleModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier
 

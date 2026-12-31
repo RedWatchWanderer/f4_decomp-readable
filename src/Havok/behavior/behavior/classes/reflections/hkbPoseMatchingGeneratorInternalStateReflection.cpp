@@ -27,12 +27,12 @@ struct hkbPoseMatchingGeneratorInternalState;
 
 struct hkbPoseMatchingGeneratorInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbPoseMatchingGeneratorInternalState();
 };
 
 void cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState(hkbPoseMatchingGeneratorInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbPoseMatchingGeneratorInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState
 

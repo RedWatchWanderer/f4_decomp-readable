@@ -25,13 +25,13 @@ struct hknpPairCollisionFilter;
 
 struct hknpPairCollisionFilter
 {
-    virtual void vf0(int);
+    virtual ~hknpPairCollisionFilter();
 };
 
 
 void cleanupLoadedObjecthknpPairCollisionFilter(hknpPairCollisionFilter* p)
 {
-    p->vf0(0);
+    p->~hknpPairCollisionFilter();
 }
 }   // namespace ns_cleanupLoadedObjecthknpPairCollisionFilter
 

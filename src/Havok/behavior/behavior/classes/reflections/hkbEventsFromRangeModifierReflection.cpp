@@ -57,12 +57,12 @@ struct hkbEventRangeDataArray;
 
 struct hkbEventRangeDataArray
 {
-    virtual void vf0(int);
+    virtual ~hkbEventRangeDataArray();
 };
 
 void cleanupLoadedObjecthkbEventRangeDataArray(hkbEventRangeDataArray* p)
 {
-    p->vf0(0);
+    p->~hkbEventRangeDataArray();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRangeDataArray
 
@@ -91,13 +91,13 @@ struct hkbEventsFromRangeModifier;
 
 struct hkbEventsFromRangeModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbEventsFromRangeModifier();
 };
 
 
 void cleanupLoadedObjecthkbEventsFromRangeModifier(hkbEventsFromRangeModifier* p)
 {
-    p->vf0(0);
+    p->~hkbEventsFromRangeModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifier
 

@@ -29,12 +29,12 @@ struct hkbDampingModifierInternalState;
 
 struct hkbDampingModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbDampingModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbDampingModifierInternalState(hkbDampingModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbDampingModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDampingModifierInternalState
 

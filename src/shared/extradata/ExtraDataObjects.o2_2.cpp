@@ -930,7 +930,7 @@ namespace ns_ExtraAnimGraphPreload_ReleaseInitialSubgraphs {
 class BSAnimationGraphManager
 {
 public:
-    virtual void* DeletingDtor(uint32_t flags);
+    virtual ~BSAnimationGraphManager();
     volatile long refCount;
 };
 
@@ -969,7 +969,7 @@ void ExtraAnimGraphPreload::ReleaseInitialSubgraphs()
         }
         BSAnimationGraphManager* r = spanimGraphMgr;
         if (r && _InterlockedDecrement(&r->refCount) == 0)
-            r->DeletingDtor(1);
+            delete r;
     }
 }
 }   // namespace ns_ExtraAnimGraphPreload_ReleaseInitialSubgraphs
@@ -10363,7 +10363,7 @@ void** AssignIntrusiveReference(void** reference, void* apRhs)
 namespace ns_BSTSmartPointer_operator_assign_BShkbAnimationGraph_ExtraDataObjects {
 struct BShkbAnimationGraph
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~BShkbAnimationGraph();
 	long uiRefCount;
 };
 
@@ -10376,7 +10376,7 @@ BShkbAnimationGraph** BSTSmartPointer_operator_assign_BShkbAnimationGraph_ExtraD
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

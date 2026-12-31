@@ -3228,7 +3228,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hkbCharacter(void* apArg1, void* ap
 // @f4 0x14080a3d0  bscore/BSTArray.inl:1452
 struct Element
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~Element();
 
     uint64_t unk08;
     uint64_t unk10;
@@ -3246,7 +3246,7 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner
     Element* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->unk00(0);
+        ploc->~Element();
         ++ploc;
     }
 }

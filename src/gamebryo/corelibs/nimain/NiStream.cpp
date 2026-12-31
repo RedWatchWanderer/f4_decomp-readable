@@ -1094,12 +1094,12 @@ namespace ns_NiStream_SDMShutdown {
 class DispatchInterface_32 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_32();
 };
 class DispatchInterface_18 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_18();
 };
 
 extern uint64_t NiStream_ms_pkLoaders;
@@ -1114,16 +1114,16 @@ void NiStream_SDMShutdown()
             return;
         }
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        reinterpret_cast<DispatchInterface_32*>(value2)->Invoke(1);
+        delete reinterpret_cast<DispatchInterface_32*>(value2);
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    reinterpret_cast<DispatchInterface_18*>(value1)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_18*>(value1);
     const uint64_t value4 = NiStream_ms_pkPostProcessFunctions;
     if (value4 == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_32*>(value4)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_32*>(value4);
     return;
 }
 }   // namespace ns_NiStream_SDMShutdown

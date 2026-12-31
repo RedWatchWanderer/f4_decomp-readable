@@ -1086,7 +1086,7 @@ struct PackageHandle {
 
 class ActorPackageData {
 public:
-    virtual void SaveData(int) = 0;
+    virtual ~ActorPackageData();
 };
 
 
@@ -1153,7 +1153,7 @@ void AIProcess::SavePackageToExtraData(Actor* apMob)
         ActorPackage_StealInstanceData(&CurrentPackage);
         ActorPackageData* pExtraActorPD = ExtraDataList_GetActorPackageData(apMob->extraDataList);
         if (pExtraActorPD)
-            pExtraActorPD->SaveData(1);
+            delete pExtraActorPD;
         ExtraDataList_SetActorPackageData(apMob->extraDataList, pinstanceData);
     }
 }

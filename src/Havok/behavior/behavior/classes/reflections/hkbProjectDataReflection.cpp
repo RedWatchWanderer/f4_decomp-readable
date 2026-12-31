@@ -34,13 +34,13 @@ struct hkbProjectData;
 
 struct hkbProjectData
 {
-    virtual void vf0(int);
+    virtual ~hkbProjectData();
 };
 
 
 void cleanupLoadedObjecthkbProjectData(hkbProjectData* p)
 {
-    p->vf0(0);
+    p->~hkbProjectData();
 }
 }   // namespace ns_cleanupLoadedObjecthkbProjectData
 

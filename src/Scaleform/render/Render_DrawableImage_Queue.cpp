@@ -2017,7 +2017,7 @@ void* DICommandQueue::allocPage()
 
 // @f4 0x1423f6020  Scaleform/render/Render_DrawableImage_Queue.h:217
 struct Source {
-    virtual void unk00(uint32_t flags);
+    virtual ~Source();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
@@ -2039,7 +2039,7 @@ Source* Scaleform_Render_DIQueuePage_destroyAndGetNext(Owner* owner, Source* sou
     uint8_t* end = (uint8_t*)source + size;
     uint8_t* limit = owner->buffer + owner->bufferSize;
     uint8_t* result = end >= limit ? 0 : end;
-    source->unk00(0);
+    source->~Source();
     return (Source*)result;
 }
 

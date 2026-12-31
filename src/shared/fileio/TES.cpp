@@ -4371,7 +4371,7 @@ namespace ns_TES_UnloadAddonNodes {
 class IOTask {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~IOTask();
 };
 
 void TES_UnloadAddonNodes(uint64_t self)
@@ -4385,7 +4385,7 @@ void TES_UnloadAddonNodes(uint64_t self)
     if (atomicValue3 != 0) {
         return;
     }
-    reinterpret_cast<IOTask*>(value1)->Invoke(1);
+    delete reinterpret_cast<IOTask*>(value1);
     return;
 }
 }   // namespace ns_TES_UnloadAddonNodes
@@ -4439,7 +4439,7 @@ namespace ns_TES_UnPreloadForms {
 class IOTask {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~IOTask();
 };
 
 void TES_UnPreloadForms(uint64_t self)
@@ -4453,7 +4453,7 @@ void TES_UnPreloadForms(uint64_t self)
     if (atomicValue3 != 0) {
         return;
     }
-    reinterpret_cast<IOTask*>(value1)->Invoke(1);
+    delete reinterpret_cast<IOTask*>(value1);
     return;
 }
 }   // namespace ns_TES_UnPreloadForms

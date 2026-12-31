@@ -31,12 +31,12 @@ struct hkbManualSelectorGeneratorInternalState;
 
 struct hkbManualSelectorGeneratorInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbManualSelectorGeneratorInternalState();
 };
 
 void cleanupLoadedObjecthkbManualSelectorGeneratorInternalState(hkbManualSelectorGeneratorInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbManualSelectorGeneratorInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorGeneratorInternalState
 

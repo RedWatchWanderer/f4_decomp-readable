@@ -61,13 +61,13 @@ struct hkbFootIkDriverInfo;
 
 struct hkbFootIkDriverInfo
 {
-    virtual void vf0(int);
+    virtual ~hkbFootIkDriverInfo();
 };
 
 
 void cleanupLoadedObjecthkbFootIkDriverInfo(hkbFootIkDriverInfo* p)
 {
-    p->vf0(0);
+    p->~hkbFootIkDriverInfo();
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkDriverInfo
 

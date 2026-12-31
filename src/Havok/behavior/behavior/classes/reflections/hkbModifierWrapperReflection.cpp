@@ -31,12 +31,12 @@ struct hkbModifierWrapper;
 
 struct hkbModifierWrapper
 {
-    virtual void vf0(int);
+    virtual ~hkbModifierWrapper();
 };
 
 void cleanupLoadedObjecthkbModifierWrapper(hkbModifierWrapper* p)
 {
-    p->vf0(0);
+    p->~hkbModifierWrapper();
 }
 }   // namespace ns_cleanupLoadedObjecthkbModifierWrapper
 

@@ -34,12 +34,12 @@ struct hkbJigglerModifierInternalState;
 
 struct hkbJigglerModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbJigglerModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbJigglerModifierInternalState(hkbJigglerModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbJigglerModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbJigglerModifierInternalState
 

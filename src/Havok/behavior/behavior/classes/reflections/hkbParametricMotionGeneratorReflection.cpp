@@ -23,12 +23,12 @@ struct hkbParametricMotionGenerator;
 
 struct hkbParametricMotionGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbParametricMotionGenerator();
 };
 
 void cleanupLoadedObjecthkbParametricMotionGenerator(hkbParametricMotionGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbParametricMotionGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbParametricMotionGenerator
 

@@ -22,12 +22,12 @@ struct BSCyclicBlendTransitionGenerator;
 
 struct BSCyclicBlendTransitionGenerator
 {
-    virtual void vf0(int);
+    virtual ~BSCyclicBlendTransitionGenerator();
 };
 
 void cleanupLoadedObjectBSCyclicBlendTransitionGenerator(BSCyclicBlendTransitionGenerator* p)
 {
-    p->vf0(0);
+    p->~BSCyclicBlendTransitionGenerator();
 }
 }   // namespace ns_cleanupLoadedObjectBSCyclicBlendTransitionGenerator
 

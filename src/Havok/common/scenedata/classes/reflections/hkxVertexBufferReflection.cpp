@@ -34,13 +34,13 @@ struct hkxVertexBuffer;
 
 struct hkxVertexBuffer
 {
-    virtual void vf0(int);
+    virtual ~hkxVertexBuffer();
 };
 
 
 void cleanupLoadedObjecthkxVertexBuffer(hkxVertexBuffer* p)
 {
-    p->vf0(0);
+    p->~hkxVertexBuffer();
 }
 }   // namespace ns_cleanupLoadedObjecthkxVertexBuffer
 

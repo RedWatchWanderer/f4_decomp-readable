@@ -26,12 +26,12 @@ struct hkbLayer;
 
 struct hkbLayer
 {
-    virtual void vf0(int);
+    virtual ~hkbLayer();
 };
 
 void cleanupLoadedObjecthkbLayer(hkbLayer* p)
 {
-    p->vf0(0);
+    p->~hkbLayer();
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayer
 

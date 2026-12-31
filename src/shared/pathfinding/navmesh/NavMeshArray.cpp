@@ -434,7 +434,7 @@ struct BSNavmesh { char pad[8]; };
 class NavMesh
 {
 public:
-    virtual void* Delete(uint32_t flags);
+    virtual ~NavMesh();
     char pad[0x28 - 8];
     BSNavmesh sub;          // 0x28
     long refCount;              // 0x30
@@ -469,7 +469,7 @@ bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, NavMesh** aRetur
                     _InterlockedIncrement(&e->refCount);
                 *aReturnNavMeshPtr = e;
                 if (old && _InterlockedDecrement(&old->refCount) == 0)
-                    old->Delete(1);
+                    delete old;
             }
             found = true;
         }

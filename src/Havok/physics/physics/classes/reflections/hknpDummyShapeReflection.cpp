@@ -24,12 +24,12 @@ struct hknpDummyShape;
 
 struct hknpDummyShape
 {
-    virtual void vf0(int);
+    virtual ~hknpDummyShape();
 };
 
 void cleanupLoadedObjecthknpDummyShape(hknpDummyShape* p)
 {
-    p->vf0(0);
+    p->~hknpDummyShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpDummyShape
 

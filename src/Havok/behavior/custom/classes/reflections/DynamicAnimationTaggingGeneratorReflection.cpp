@@ -21,12 +21,12 @@ struct DynamicAnimationTaggingGenerator;
 
 struct DynamicAnimationTaggingGenerator
 {
-    virtual void vf0(int);
+    virtual ~DynamicAnimationTaggingGenerator();
 };
 
 void cleanupLoadedObjectDynamicAnimationTaggingGenerator(DynamicAnimationTaggingGenerator* p)
 {
-    p->vf0(0);
+    p->~DynamicAnimationTaggingGenerator();
 }
 }   // namespace ns_cleanupLoadedObjectDynamicAnimationTaggingGenerator
 

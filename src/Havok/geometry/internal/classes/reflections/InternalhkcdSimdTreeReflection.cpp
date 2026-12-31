@@ -29,13 +29,13 @@ struct hkcdSimdTree;
 
 struct hkcdSimdTree
 {
-    virtual void vf0(int);
+    virtual ~hkcdSimdTree();
 };
 
 
 void cleanupLoadedObjecthkcdSimdTree(hkcdSimdTree* p)
 {
-    p->vf0(0);
+    p->~hkcdSimdTree();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdSimdTree
 

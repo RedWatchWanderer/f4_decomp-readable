@@ -27,13 +27,13 @@ struct hkbCombineTransformsModifier;
 
 struct hkbCombineTransformsModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbCombineTransformsModifier();
 };
 
 
 void cleanupLoadedObjecthkbCombineTransformsModifier(hkbCombineTransformsModifier* p)
 {
-    p->vf0(0);
+    p->~hkbCombineTransformsModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCombineTransformsModifier
 

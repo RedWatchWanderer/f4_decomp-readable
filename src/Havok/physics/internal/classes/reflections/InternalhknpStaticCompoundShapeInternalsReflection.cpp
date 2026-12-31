@@ -1296,12 +1296,12 @@ struct hknpStaticCompoundShapeInternals;
 
 struct hknpStaticCompoundShapeInternals
 {
-    virtual void vf0(int);
+    virtual ~hknpStaticCompoundShapeInternals();
 };
 
 void cleanupLoadedObjecthknpStaticCompoundShapeInternals(hknpStaticCompoundShapeInternals* p)
 {
-    p->vf0(0);
+    p->~hknpStaticCompoundShapeInternals();
 }
 }   // namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeInternals
 
@@ -1353,12 +1353,12 @@ struct hknpStaticCompoundShapeKeyMask;
 
 struct hknpStaticCompoundShapeKeyMask
 {
-    virtual void vf0(int);
+    virtual ~hknpStaticCompoundShapeKeyMask();
 };
 
 void cleanupLoadedObjecthknpStaticCompoundShapeKeyMask(hknpStaticCompoundShapeKeyMask* p)
 {
-    p->vf0(0);
+    p->~hknpStaticCompoundShapeKeyMask();
 }
 }   // namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeKeyMask
 

@@ -31,12 +31,12 @@ struct hkbHoldFromBlendingTransitionEffect;
 
 struct hkbHoldFromBlendingTransitionEffect
 {
-    virtual void vf0(int);
+    virtual ~hkbHoldFromBlendingTransitionEffect();
 };
 
 void cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect(hkbHoldFromBlendingTransitionEffect* p)
 {
-    p->vf0(0);
+    p->~hkbHoldFromBlendingTransitionEffect();
 }
 }   // namespace ns_cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect
 

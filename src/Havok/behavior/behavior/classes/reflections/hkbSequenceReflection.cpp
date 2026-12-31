@@ -28,13 +28,13 @@ struct hkbSequence;
 
 struct hkbSequence
 {
-    virtual void vf0(int);
+    virtual ~hkbSequence();
 };
 
 
 void cleanupLoadedObjecthkbSequence(hkbSequence* p)
 {
-    p->vf0(0);
+    p->~hkbSequence();
 }
 }   // namespace ns_cleanupLoadedObjecthkbSequence
 

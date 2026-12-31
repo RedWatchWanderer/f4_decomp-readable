@@ -60,13 +60,13 @@ struct hkLocalFrameGroup;
 
 struct hkLocalFrameGroup
 {
-    virtual void vf0(int);
+    virtual ~hkLocalFrameGroup();
 };
 
 
 void cleanupLoadedObjecthkLocalFrameGroup(hkLocalFrameGroup* p)
 {
-    p->vf0(0);
+    p->~hkLocalFrameGroup();
 }
 }   // namespace ns_cleanupLoadedObjecthkLocalFrameGroup
 
@@ -147,12 +147,12 @@ struct hkSimpleLocalFrame;
 
 struct hkSimpleLocalFrame
 {
-    virtual void vf0(int);
+    virtual ~hkSimpleLocalFrame();
 };
 
 void cleanupLoadedObjecthkSimpleLocalFrame(hkSimpleLocalFrame* p)
 {
-    p->vf0(0);
+    p->~hkSimpleLocalFrame();
 }
 }   // namespace ns_cleanupLoadedObjecthkSimpleLocalFrame
 

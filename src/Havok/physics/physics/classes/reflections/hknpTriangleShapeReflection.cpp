@@ -25,12 +25,12 @@ struct hknpTriangleShape;
 
 struct hknpTriangleShape
 {
-    virtual void vf0(int);
+    virtual ~hknpTriangleShape();
 };
 
 void cleanupLoadedObjecthknpTriangleShape(hknpTriangleShape* p)
 {
-    p->vf0(0);
+    p->~hknpTriangleShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpTriangleShape
 

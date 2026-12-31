@@ -30,12 +30,12 @@ struct hkbTransformVectorModifierInternalState;
 
 struct hkbTransformVectorModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbTransformVectorModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbTransformVectorModifierInternalState(hkbTransformVectorModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbTransformVectorModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbTransformVectorModifierInternalState
 

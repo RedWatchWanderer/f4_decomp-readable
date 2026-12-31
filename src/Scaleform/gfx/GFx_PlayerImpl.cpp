@@ -7821,7 +7821,7 @@ class Object
 {
 
 public:
-	virtual void V0(unsigned int);
+	virtual ~Object();
 };
 
 extern unsigned int Scaleform_Render_ContextImpl_DestroyCalls;
@@ -7829,7 +7829,7 @@ extern unsigned int Scaleform_Render_ContextImpl_DestroyCalls;
 void Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeRoot(Object* apThis)
 {
 	++Scaleform_Render_ContextImpl_DestroyCalls;
-	apThis->V0(0);
+	apThis->~Object();
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeRoot
 

@@ -30,13 +30,13 @@ struct hkbAttachmentModifier;
 
 struct hkbAttachmentModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbAttachmentModifier();
 };
 
 
 void cleanupLoadedObjecthkbAttachmentModifier(hkbAttachmentModifier* p)
 {
-    p->vf0(0);
+    p->~hkbAttachmentModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttachmentModifier
 

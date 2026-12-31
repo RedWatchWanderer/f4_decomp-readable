@@ -18,12 +18,12 @@ struct hclSkinOperator;
 
 struct hclSkinOperator
 {
-    virtual void vf0(int);
+    virtual ~hclSkinOperator();
 };
 
 void cleanupLoadedObjecthclSkinOperator(hclSkinOperator* p)
 {
-    p->vf0(0);
+    p->~hclSkinOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclSkinOperator
 

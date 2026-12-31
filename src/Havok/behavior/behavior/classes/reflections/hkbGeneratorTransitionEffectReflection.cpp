@@ -26,12 +26,12 @@ struct hkbGeneratorTransitionEffect;
 
 struct hkbGeneratorTransitionEffect
 {
-    virtual void vf0(int);
+    virtual ~hkbGeneratorTransitionEffect();
 };
 
 void cleanupLoadedObjecthkbGeneratorTransitionEffect(hkbGeneratorTransitionEffect* p)
 {
-    p->vf0(0);
+    p->~hkbGeneratorTransitionEffect();
 }
 }   // namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffect
 

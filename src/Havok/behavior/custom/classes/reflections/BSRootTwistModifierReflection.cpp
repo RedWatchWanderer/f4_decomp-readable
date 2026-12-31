@@ -21,12 +21,12 @@ struct BSRootTwistModifier;
 
 struct BSRootTwistModifier
 {
-    virtual void vf0(int);
+    virtual ~BSRootTwistModifier();
 };
 
 void cleanupLoadedObjectBSRootTwistModifier(BSRootTwistModifier* p)
 {
-    p->vf0(0);
+    p->~BSRootTwistModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSRootTwistModifier
 

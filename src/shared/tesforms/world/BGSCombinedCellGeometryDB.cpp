@@ -1137,7 +1137,7 @@ struct InterlockedWord4At8 {
 class PreloadTask {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~PreloadTask();
 };
 class DispatchInterface_4b {
 public:
@@ -1181,7 +1181,7 @@ void BGSCombinedCellGeometryDB_KillSDM()
         const uint32_t atomicValue1031 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value841)->value));
         if (!(atomicValue1031 != 0)) {
             const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(value841);
-            reinterpret_cast<PreloadTask*>(value841)->Invoke(1);
+            delete reinterpret_cast<PreloadTask*>(value841);
         }
     }
 }
@@ -7749,7 +7749,7 @@ OwnedRef** NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB(OwnedR
 namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -7764,7 +7764,7 @@ IOTask** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign(IOTask** a
 			_InterlockedIncrement(&pNew->iRefCount);
 		*apThis = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -7774,7 +7774,7 @@ IOTask** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign(IOTask** a
 namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign_2 {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -7788,7 +7788,7 @@ IOTask** NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign_2(IOTask**
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

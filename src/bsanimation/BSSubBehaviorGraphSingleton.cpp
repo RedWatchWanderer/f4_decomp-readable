@@ -2996,7 +2996,7 @@ Reference* Reference::BSTSmartPointer_operator_assign_BSSubBehaviorGraphSingleto
 namespace ns_NiPointer_BSSubBehaviorGraphSingletonData_operator_assign {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3011,7 +3011,7 @@ IOTask** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign(IOTask** apTh
 			_InterlockedIncrement(&pNew->iRefCount);
 		*apThis = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -3021,7 +3021,7 @@ IOTask** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign(IOTask** apTh
 namespace ns_NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2 {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3035,7 +3035,7 @@ IOTask** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2(IOTask** ap
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }
@@ -3045,7 +3045,7 @@ IOTask** NiPointer_BSSubBehaviorGraphSingletonData_operator_assign_2(IOTask** ap
 namespace ns_NiPointer_QueuedSubBehaviorHandles_operator_assign {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3059,7 +3059,7 @@ IOTask** NiPointer_QueuedSubBehaviorHandles_operator_assign(IOTask** apThis, IOT
 			_InterlockedIncrement(&apObject->iRefCount);
 		*apThis = apObject;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

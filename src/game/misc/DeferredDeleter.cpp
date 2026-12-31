@@ -6894,7 +6894,7 @@ OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** 
 namespace ns_NiPointer_QueuedFile_operator_assign_DeferredDeleter {
 struct IOTask
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IOTask();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -6909,7 +6909,7 @@ IOTask** NiPointer_QueuedFile_operator_assign_DeferredDeleter(IOTask** apThis, I
 			_InterlockedIncrement(&pNew->iRefCount);
 		*apThis = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

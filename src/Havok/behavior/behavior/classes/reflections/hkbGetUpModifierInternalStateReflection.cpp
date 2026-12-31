@@ -33,12 +33,12 @@ struct hkbGetUpModifierInternalState;
 
 struct hkbGetUpModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbGetUpModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbGetUpModifierInternalState(hkbGetUpModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbGetUpModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetUpModifierInternalState
 

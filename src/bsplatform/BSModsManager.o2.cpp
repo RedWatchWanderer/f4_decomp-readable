@@ -10143,7 +10143,7 @@ extern "C" void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_
 // @f4 0x14259b0a0  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_BSStorage_std_default_delete_BSStorage_reset(Deletable** apThis, Deletable* apObject)
@@ -10151,7 +10151,7 @@ void std_unique_ptr_BSStorage_std_default_delete_BSStorage_reset(Deletable** apT
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

@@ -23,12 +23,12 @@ struct hkbBehaviorGraph;
 
 struct hkbBehaviorGraph
 {
-    virtual void vf0(int);
+    virtual ~hkbBehaviorGraph();
 };
 
 void cleanupLoadedObjecthkbBehaviorGraph(hkbBehaviorGraph* p)
 {
-    p->vf0(0);
+    p->~hkbBehaviorGraph();
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraph
 

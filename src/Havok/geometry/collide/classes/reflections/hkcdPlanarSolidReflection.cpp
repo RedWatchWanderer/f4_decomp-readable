@@ -101,13 +101,13 @@ struct hkcdPlanarSolid;
 
 struct hkcdPlanarSolid
 {
-    virtual void vf0(int);
+    virtual ~hkcdPlanarSolid();
 };
 
 
 void cleanupLoadedObjecthkcdPlanarSolid(hkcdPlanarSolid* p)
 {
-    p->vf0(0);
+    p->~hkcdPlanarSolid();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarSolid
 

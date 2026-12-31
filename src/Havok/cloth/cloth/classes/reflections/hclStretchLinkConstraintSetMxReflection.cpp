@@ -66,12 +66,12 @@ struct hclStretchLinkConstraintSetMx;
 
 struct hclStretchLinkConstraintSetMx
 {
-    virtual void vf0(int);
+    virtual ~hclStretchLinkConstraintSetMx();
 };
 
 void cleanupLoadedObjecthclStretchLinkConstraintSetMx(hclStretchLinkConstraintSetMx* p)
 {
-    p->vf0(0);
+    p->~hclStretchLinkConstraintSetMx();
 }
 }   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMx
 

@@ -32,12 +32,12 @@ struct hclSimClothPose;
 
 struct hclSimClothPose
 {
-    virtual void vf0(int);
+    virtual ~hclSimClothPose();
 };
 
 void cleanupLoadedObjecthclSimClothPose(hclSimClothPose* p)
 {
-    p->vf0(0);
+    p->~hclSimClothPose();
 }
 }   // namespace ns_cleanupLoadedObjecthclSimClothPose
 

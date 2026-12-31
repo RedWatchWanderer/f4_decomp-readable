@@ -32,12 +32,12 @@ struct hkbCameraShakeEventPayload;
 
 struct hkbCameraShakeEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbCameraShakeEventPayload();
 };
 
 void cleanupLoadedObjecthkbCameraShakeEventPayload(hkbCameraShakeEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbCameraShakeEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCameraShakeEventPayload
 

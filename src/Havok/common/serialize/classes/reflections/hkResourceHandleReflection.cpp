@@ -88,13 +88,13 @@ struct hkMemoryResourceContainer;
 
 struct hkMemoryResourceContainer
 {
-    virtual void vf0(int);
+    virtual ~hkMemoryResourceContainer();
 };
 
 
 void cleanupLoadedObjecthkMemoryResourceContainer(hkMemoryResourceContainer* p)
 {
-    p->vf0(0);
+    p->~hkMemoryResourceContainer();
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceContainer
 
@@ -193,12 +193,12 @@ struct hkMemoryResourceHandle;
 
 struct hkMemoryResourceHandle
 {
-    virtual void vf0(int);
+    virtual ~hkMemoryResourceHandle();
 };
 
 void cleanupLoadedObjecthkMemoryResourceHandle(hkMemoryResourceHandle* p)
 {
-    p->vf0(0);
+    p->~hkMemoryResourceHandle();
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceHandle
 

@@ -2636,7 +2636,7 @@ void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPac
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems {
 struct ObjectListItem
 {
-    virtual void unk00(int flags) = 0;
+    virtual ~ObjectListItem();
 
     uint64_t unk08;
     uint64_t unk10;
@@ -2655,7 +2655,7 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* o
     ObjectListItem* ploc = &owner->elements[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        ploc->unk00(0);
+        ploc->~ObjectListItem();
         ++ploc;
     }
 }

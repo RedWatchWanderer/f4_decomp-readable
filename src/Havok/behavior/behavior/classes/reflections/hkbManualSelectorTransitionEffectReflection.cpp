@@ -23,12 +23,12 @@ struct hkbManualSelectorTransitionEffect;
 
 struct hkbManualSelectorTransitionEffect
 {
-    virtual void vf0(int);
+    virtual ~hkbManualSelectorTransitionEffect();
 };
 
 void cleanupLoadedObjecthkbManualSelectorTransitionEffect(hkbManualSelectorTransitionEffect* p)
 {
-    p->vf0(0);
+    p->~hkbManualSelectorTransitionEffect();
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffect
 

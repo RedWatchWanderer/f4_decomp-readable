@@ -38,13 +38,13 @@ struct hkpPositionConstraintMotor;
 
 struct hkpPositionConstraintMotor
 {
-    virtual void vf0(int);
+    virtual ~hkpPositionConstraintMotor();
 };
 
 
 void cleanupLoadedObjecthkpPositionConstraintMotor(hkpPositionConstraintMotor* p)
 {
-    p->vf0(0);
+    p->~hkpPositionConstraintMotor();
 }
 }   // namespace ns_cleanupLoadedObjecthkpPositionConstraintMotor
 

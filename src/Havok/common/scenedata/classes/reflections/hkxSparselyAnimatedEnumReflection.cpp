@@ -60,13 +60,13 @@ struct hkxEnum;
 
 struct hkxEnum
 {
-    virtual void vf0(int);
+    virtual ~hkxEnum();
 };
 
 
 void cleanupLoadedObjecthkxEnum(hkxEnum* p)
 {
-    p->vf0(0);
+    p->~hkxEnum();
 }
 }   // namespace ns_cleanupLoadedObjecthkxEnum
 
@@ -97,13 +97,13 @@ struct hkxSparselyAnimatedEnum;
 
 struct hkxSparselyAnimatedEnum
 {
-    virtual void vf0(int);
+    virtual ~hkxSparselyAnimatedEnum();
 };
 
 
 void cleanupLoadedObjecthkxSparselyAnimatedEnum(hkxSparselyAnimatedEnum* p)
 {
-    p->vf0(0);
+    p->~hkxSparselyAnimatedEnum();
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedEnum
 

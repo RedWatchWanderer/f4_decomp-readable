@@ -733,7 +733,7 @@ void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
 // @f4 0x140b33130  VC/Memory:1432
 struct Deletable
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~Deletable();
 };
 
 void std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset(Deletable** apThis, Deletable* apObject)
@@ -741,7 +741,7 @@ void std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset(Deletab
 	if (apObject != *apThis)
 	{
 		if (*apThis)
-			(*apThis)->Dtor(1);
+			delete (*apThis);
 		*apThis = apObject;
 	}
 }

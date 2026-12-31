@@ -10318,7 +10318,7 @@ struct CrimeNode {
 };
 
 struct ExtraPlayerCrimeList {
-    virtual void unk00(uint32_t flags);
+    virtual ~ExtraPlayerCrimeList();
     uint8_t unk08[0x10];
     CrimeNode* pCrime;
 };
@@ -10396,7 +10396,7 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
 
             scope.Leave();
         }
-        pextra->unk00(1);
+        delete pextra;
     }
 }
 }   // namespace ns_ExtraDataList_RemovePlayerCrimeListExtra

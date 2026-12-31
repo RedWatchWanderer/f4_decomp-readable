@@ -32,12 +32,12 @@ struct hkbEventsFromRangeModifierInternalState;
 
 struct hkbEventsFromRangeModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbEventsFromRangeModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbEventsFromRangeModifierInternalState(hkbEventsFromRangeModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbEventsFromRangeModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifierInternalState
 

@@ -91,13 +91,13 @@ struct hkbEventPayload;
 
 struct hkbEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbEventPayload();
 };
 
 
 void cleanupLoadedObjecthkbEventPayload(hkbEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventPayload
 
@@ -128,13 +128,13 @@ struct hkbEventPayloadList;
 
 struct hkbEventPayloadList
 {
-    virtual void vf0(int);
+    virtual ~hkbEventPayloadList();
 };
 
 
 void cleanupLoadedObjecthkbEventPayloadList(hkbEventPayloadList* p)
 {
-    p->vf0(0);
+    p->~hkbEventPayloadList();
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventPayloadList
 
@@ -167,13 +167,13 @@ struct hkbIntEventPayload;
 
 struct hkbIntEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbIntEventPayload();
 };
 
 
 void cleanupLoadedObjecthkbIntEventPayload(hkbIntEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbIntEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbIntEventPayload
 
@@ -209,13 +209,13 @@ struct hkbNamedEventPayload;
 
 struct hkbNamedEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbNamedEventPayload();
 };
 
 
 void cleanupLoadedObjecthkbNamedEventPayload(hkbNamedEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbNamedEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedEventPayload
 
@@ -283,12 +283,12 @@ struct hkbNamedIntEventPayload;
 
 struct hkbNamedIntEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbNamedIntEventPayload();
 };
 
 void cleanupLoadedObjecthkbNamedIntEventPayload(hkbNamedIntEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbNamedIntEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedIntEventPayload
 
@@ -349,12 +349,12 @@ struct hkbNamedRealEventPayload;
 
 struct hkbNamedRealEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbNamedRealEventPayload();
 };
 
 void cleanupLoadedObjecthkbNamedRealEventPayload(hkbNamedRealEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbNamedRealEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedRealEventPayload
 
@@ -433,12 +433,12 @@ struct hkbNamedStringEventPayload;
 
 struct hkbNamedStringEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbNamedStringEventPayload();
 };
 
 void cleanupLoadedObjecthkbNamedStringEventPayload(hkbNamedStringEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbNamedStringEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedStringEventPayload
 
@@ -499,12 +499,12 @@ struct hkbRealEventPayload;
 
 struct hkbRealEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbRealEventPayload();
 };
 
 void cleanupLoadedObjecthkbRealEventPayload(hkbRealEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbRealEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbRealEventPayload
 
@@ -538,13 +538,13 @@ struct hkbStringEventPayload;
 
 struct hkbStringEventPayload
 {
-    virtual void vf0(int);
+    virtual ~hkbStringEventPayload();
 };
 
 
 void cleanupLoadedObjecthkbStringEventPayload(hkbStringEventPayload* p)
 {
-    p->vf0(0);
+    p->~hkbStringEventPayload();
 }
 }   // namespace ns_cleanupLoadedObjecthkbStringEventPayload
 

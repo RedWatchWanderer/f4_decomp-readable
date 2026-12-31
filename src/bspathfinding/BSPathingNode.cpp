@@ -380,7 +380,7 @@ BSPathingNode* BSPathingNode::Copy() const
 
 // @f4 0x1424cb020  bspathfinding/BSPathingNode.cpp:211
 struct Counted {
-    virtual void DeletingDestructor(uint32_t flags);
+    virtual ~Counted();
     volatile long refCount;
 };
 
@@ -396,7 +396,7 @@ void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
         }
         *reinterpret_cast<Counted**>(object + 0x30) = incoming;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
-            old->DeletingDestructor(1);
+            delete old;
         }
     }
 }
@@ -529,7 +529,7 @@ void BSPathingNode::SetTeleportDoor(Object* aspDoor)
 namespace ns_BSPathingNode_GetActionAtNode {
 struct MovementMessage
 {
-    virtual void DeleteThis(uint32_t flags);
+    virtual ~MovementMessage();
     volatile long refCount;         // 0x08
 };
 
@@ -552,7 +552,7 @@ bool BSPathingNode::BSPathingNode_GetActionAtNode(MovementMessage** aspRetAction
             _InterlockedIncrement(&newObj->refCount);
             *aspRetAction = newObj;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis(1);
+                delete old;
         }
         return true;
     }

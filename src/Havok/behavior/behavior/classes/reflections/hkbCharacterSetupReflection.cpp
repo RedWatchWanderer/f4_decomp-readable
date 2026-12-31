@@ -23,12 +23,12 @@ struct hkbCharacterSetup;
 
 struct hkbCharacterSetup
 {
-    virtual void vf0(int);
+    virtual ~hkbCharacterSetup();
 };
 
 void cleanupLoadedObjecthkbCharacterSetup(hkbCharacterSetup* p)
 {
-    p->vf0(0);
+    p->~hkbCharacterSetup();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSetup
 

@@ -44,13 +44,13 @@ struct hkcdPlanarCsgOperand;
 
 struct hkcdPlanarCsgOperand
 {
-    virtual void vf0(int);
+    virtual ~hkcdPlanarCsgOperand();
 };
 
 
 void cleanupLoadedObjecthkcdPlanarCsgOperand(hkcdPlanarCsgOperand* p)
 {
-    p->vf0(0);
+    p->~hkcdPlanarCsgOperand();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperand
 

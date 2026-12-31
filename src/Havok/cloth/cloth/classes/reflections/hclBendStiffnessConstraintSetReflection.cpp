@@ -20,12 +20,12 @@ struct hclBendStiffnessConstraintSet;
 
 struct hclBendStiffnessConstraintSet
 {
-    virtual void vf0(int);
+    virtual ~hclBendStiffnessConstraintSet();
 };
 
 void cleanupLoadedObjecthclBendStiffnessConstraintSet(hclBendStiffnessConstraintSet* p)
 {
-    p->vf0(0);
+    p->~hclBendStiffnessConstraintSet();
 }
 }   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet
 

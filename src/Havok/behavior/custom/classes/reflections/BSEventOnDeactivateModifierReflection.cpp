@@ -21,12 +21,12 @@ struct BSEventOnDeactivateModifier;
 
 struct BSEventOnDeactivateModifier
 {
-    virtual void vf0(int);
+    virtual ~BSEventOnDeactivateModifier();
 };
 
 void cleanupLoadedObjectBSEventOnDeactivateModifier(BSEventOnDeactivateModifier* p)
 {
-    p->vf0(0);
+    p->~BSEventOnDeactivateModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSEventOnDeactivateModifier
 

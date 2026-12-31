@@ -21,12 +21,12 @@ struct BSEventOnFalseToTrueModifier;
 
 struct BSEventOnFalseToTrueModifier
 {
-    virtual void vf0(int);
+    virtual ~BSEventOnFalseToTrueModifier();
 };
 
 void cleanupLoadedObjectBSEventOnFalseToTrueModifier(BSEventOnFalseToTrueModifier* p)
 {
-    p->vf0(0);
+    p->~BSEventOnFalseToTrueModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSEventOnFalseToTrueModifier
 

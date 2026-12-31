@@ -11,12 +11,12 @@ struct hclObjectSpaceMeshMeshDeformPOperator;
 
 struct hclObjectSpaceMeshMeshDeformPOperator
 {
-    virtual void vf0(int);
+    virtual ~hclObjectSpaceMeshMeshDeformPOperator();
 };
 
 void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator(hclObjectSpaceMeshMeshDeformPOperator* p)
 {
-    p->vf0(0);
+    p->~hclObjectSpaceMeshMeshDeformPOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator
 

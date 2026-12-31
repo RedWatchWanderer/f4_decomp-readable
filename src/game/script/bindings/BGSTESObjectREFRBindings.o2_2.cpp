@@ -18438,7 +18438,7 @@ uint64_t* BSScript_TypeTraits_BGSVoiceType_QTypeInfo_BGSTESObjectREFRBindings(ui
 // @f4 0x1414447f0  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_TESKey_QTypeInfo_BGSTESObjectREFRBindings_2 {
 struct ObjectTypeInfo {
-	virtual void DeleteThis(uint32_t flags);
+	virtual ~ObjectTypeInfo();
 	long uiRefCount;
 };
 
@@ -18475,7 +18475,7 @@ EntryResult BSScript_TypeTraits_TESKey_QTypeInfo_BGSTESObjectREFRBindings_2(IVir
 	EntryResult result = arVM->GetEntry(0x2f, &pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&pobjType, 0) : EntryResult(1);
 	ObjectTypeInfo* held = pobjType;
 	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
-		held->DeleteThis(1);
+		delete held;
 	return result;
 }
 }   // namespace ns_BSScript_TypeTraits_TESKey_QTypeInfo_BGSTESObjectREFRBindings_2

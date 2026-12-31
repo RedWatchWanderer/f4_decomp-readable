@@ -397,7 +397,7 @@ namespace ns_HavokFileStreambufReader_dtor {
 class BSFile {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSFile();
 };
 
 extern unsigned char HavokFileStreambufReader_vftable[];
@@ -416,7 +416,7 @@ uint64_t HavokFileStreambufReader_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    reinterpret_cast<BSFile*>(value2)->Invoke(1);
+    delete reinterpret_cast<BSFile*>(value2);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
 }
@@ -597,7 +597,7 @@ namespace ns_HavokFileStreambufWriter_dtor {
 class BSFile {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BSFile();
 };
 
 extern unsigned char HavokFileStreambufWriter_vftable[];
@@ -611,7 +611,7 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<BSFile*>(value3)->Invoke(1);
+            delete reinterpret_cast<BSFile*>(value3);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         }

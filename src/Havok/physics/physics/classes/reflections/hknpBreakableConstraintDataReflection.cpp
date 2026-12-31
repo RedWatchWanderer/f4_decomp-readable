@@ -24,12 +24,12 @@ struct hknpBreakableConstraintData;
 
 struct hknpBreakableConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hknpBreakableConstraintData();
 };
 
 void cleanupLoadedObjecthknpBreakableConstraintData(hknpBreakableConstraintData* p)
 {
-    p->vf0(0);
+    p->~hknpBreakableConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthknpBreakableConstraintData
 

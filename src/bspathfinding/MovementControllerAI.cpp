@@ -241,7 +241,7 @@ MovementState* MovementControllerNPC::MovementControllerAI_GetInterface_2(Moveme
 namespace ns_MovementControllerAI_GetMovementArbiterForStage {
 class MovementArbiter {
 public:
-    virtual void Destroy(uint32_t flags) throw();
+    virtual ~MovementArbiter();
     long uiRefCount;
 };
 
@@ -285,7 +285,7 @@ bool MovementControllerAI::MovementControllerAI_GetMovementArbiterForStage(void*
                 _InterlockedIncrement(&newVal->uiRefCount);
             *arRetManager = newVal;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-                old->Destroy(1);
+                delete old;
         }
     }
     return ok;

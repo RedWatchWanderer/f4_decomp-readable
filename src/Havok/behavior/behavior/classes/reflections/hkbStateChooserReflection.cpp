@@ -35,12 +35,12 @@ struct hkbStateChooserWrapper;
 
 struct hkbStateChooserWrapper
 {
-    virtual void vf0(int);
+    virtual ~hkbStateChooserWrapper();
 };
 
 void cleanupLoadedObjecthkbStateChooserWrapper(hkbStateChooserWrapper* p)
 {
-    p->vf0(0);
+    p->~hkbStateChooserWrapper();
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateChooserWrapper
 

@@ -31,13 +31,13 @@ struct hkbHandIkControlsModifier;
 
 struct hkbHandIkControlsModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbHandIkControlsModifier();
 };
 
 
 void cleanupLoadedObjecthkbHandIkControlsModifier(hkbHandIkControlsModifier* p)
 {
-    p->vf0(0);
+    p->~hkbHandIkControlsModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkControlsModifier
 

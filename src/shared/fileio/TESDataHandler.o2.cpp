@@ -3021,7 +3021,7 @@ int StreamBase::QTotalSize() { return uiTotalSize; }
 // @f4 0x14012b190  game/script/BGSGameVM.h:178
 struct RefObject
 {
-    virtual void Release(int flags) = 0;
+    virtual ~RefObject();
 
     long refCount;
 };
@@ -3045,7 +3045,7 @@ void GameVM_QVM(SourceObject* source, RefObject** slot)
         *slot = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
-            previous->Release(1);
+            delete previous;
     }
 }
 

@@ -31,12 +31,12 @@ struct hkbLookAtModifierInternalState;
 
 struct hkbLookAtModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbLookAtModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbLookAtModifierInternalState(hkbLookAtModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbLookAtModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbLookAtModifierInternalState
 

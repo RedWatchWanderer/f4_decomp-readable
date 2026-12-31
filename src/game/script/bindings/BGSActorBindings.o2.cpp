@@ -7013,7 +7013,7 @@ namespace ns_BSScript_TypeTraits_BGSTextureSet_QTypeInfo {
 class ObjectTypeInfo
 {
 public:
-    virtual void* DeletingDtor(uint32_t flags);
+    virtual ~ObjectTypeInfo();
     volatile long refCount;     // 0x08
 };
 
@@ -7065,7 +7065,7 @@ Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
     Result result(*p);
     ObjectTypeInfo* r = pobjType;
     if (r && _InterlockedDecrement(&r->refCount) == 0)
-        r->DeletingDtor(1);
+        delete r;
     return result;
 }
 }   // namespace ns_BSScript_TypeTraits_BGSTextureSet_QTypeInfo

@@ -31,12 +31,12 @@ struct hknpVehicleDefaultAerodynamics;
 
 struct hknpVehicleDefaultAerodynamics
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultAerodynamics();
 };
 
 void cleanupLoadedObjecthknpVehicleDefaultAerodynamics(hknpVehicleDefaultAerodynamics* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultAerodynamics();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultAerodynamics
 

@@ -21,12 +21,12 @@ struct BSLimbIKModifier;
 
 struct BSLimbIKModifier
 {
-    virtual void vf0(int);
+    virtual ~BSLimbIKModifier();
 };
 
 void cleanupLoadedObjectBSLimbIKModifier(BSLimbIKModifier* p)
 {
-    p->vf0(0);
+    p->~BSLimbIKModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSLimbIKModifier
 

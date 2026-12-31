@@ -29,12 +29,12 @@ struct hkbComputeDirectionModifierInternalState;
 
 struct hkbComputeDirectionModifierInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbComputeDirectionModifierInternalState();
 };
 
 void cleanupLoadedObjecthkbComputeDirectionModifierInternalState(hkbComputeDirectionModifierInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbComputeDirectionModifierInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeDirectionModifierInternalState
 

@@ -7637,7 +7637,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_51 {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_51();
 };
 
 uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
@@ -7662,7 +7662,7 @@ uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
                 const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(value341)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
                 if (!((atomicValue641 - 1) != 0)) {
                     const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value341);
-                    reinterpret_cast<DispatchInterface_51*>(value341)->Invoke(1);
+                    delete reinterpret_cast<DispatchInterface_51*>(value341);
                 }
             }
         }

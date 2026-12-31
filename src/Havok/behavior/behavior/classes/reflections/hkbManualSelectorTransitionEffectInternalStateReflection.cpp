@@ -31,12 +31,12 @@ struct hkbManualSelectorTransitionEffectInternalState;
 
 struct hkbManualSelectorTransitionEffectInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbManualSelectorTransitionEffectInternalState();
 };
 
 void cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState(hkbManualSelectorTransitionEffectInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbManualSelectorTransitionEffectInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState
 

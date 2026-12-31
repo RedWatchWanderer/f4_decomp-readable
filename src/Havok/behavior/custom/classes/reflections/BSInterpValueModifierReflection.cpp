@@ -22,12 +22,12 @@ struct BSInterpValueModifier;
 
 struct BSInterpValueModifier
 {
-    virtual void vf0(int);
+    virtual ~BSInterpValueModifier();
 };
 
 void cleanupLoadedObjectBSInterpValueModifier(BSInterpValueModifier* p)
 {
-    p->vf0(0);
+    p->~BSInterpValueModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSInterpValueModifier
 

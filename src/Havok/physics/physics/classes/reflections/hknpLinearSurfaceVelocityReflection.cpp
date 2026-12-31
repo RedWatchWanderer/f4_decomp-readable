@@ -32,13 +32,13 @@ struct hknpLinearSurfaceVelocity;
 
 struct hknpLinearSurfaceVelocity
 {
-    virtual void vf0(int);
+    virtual ~hknpLinearSurfaceVelocity();
 };
 
 
 void cleanupLoadedObjecthknpLinearSurfaceVelocity(hknpLinearSurfaceVelocity* p)
 {
-    p->vf0(0);
+    p->~hknpLinearSurfaceVelocity();
 }
 }   // namespace ns_cleanupLoadedObjecthknpLinearSurfaceVelocity
 

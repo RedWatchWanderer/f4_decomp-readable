@@ -20,12 +20,12 @@ struct hclMeshBoneDeformOperator;
 
 struct hclMeshBoneDeformOperator
 {
-    virtual void vf0(int);
+    virtual ~hclMeshBoneDeformOperator();
 };
 
 void cleanupLoadedObjecthclMeshBoneDeformOperator(hclMeshBoneDeformOperator* p)
 {
-    p->vf0(0);
+    p->~hclMeshBoneDeformOperator();
 }
 }   // namespace ns_cleanupLoadedObjecthclMeshBoneDeformOperator
 

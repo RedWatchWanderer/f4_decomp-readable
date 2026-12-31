@@ -383,7 +383,7 @@ void FaderMenu_FadeCallbackAccessor_dtor(FadeCallbackAccessor* handle)
 // @f4 0x14126db00  game/interface/menus/FaderMenu.cpp:42
 namespace ns_FaderMenu_FadeCallbackAccessor_Set {
 struct IFadeDoneCallback {
-    virtual void FUN_0000(int flag);
+    virtual ~IFadeDoneCallback();
     virtual void OnFadeComplete();
     volatile long refCount;
 };
@@ -403,7 +403,7 @@ extern "C" void FaderMenu_FadeCallbackAccessor_Set(IFadeDoneCallback** self, IFa
         *self = src;
         if (cur != nullptr) {
             if (_InterlockedDecrement(&cur->refCount) == 0) {
-                cur->FUN_0000(1);
+                delete cur;
             }
         }
     }
@@ -708,7 +708,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const Smar
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu_2 {
 struct IFadeDoneCallback
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~IFadeDoneCallback();
 	long uiRefCount;
 };
 
@@ -721,7 +721,7 @@ IFadeDoneCallback** BSTSmartPointer_operator_assign_FaderMenu_2(IFadeDoneCallbac
 			_InterlockedIncrement(&apRhs->uiRefCount);
 		*apThis = apRhs;
 		if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

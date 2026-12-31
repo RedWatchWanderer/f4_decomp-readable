@@ -1477,7 +1477,7 @@ void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_EndFrame()
 class DispatchInterface_1a {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~DispatchInterface_1a();
 };
 
 void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
@@ -1486,7 +1486,7 @@ void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
     if (value1 == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(1);
+    delete reinterpret_cast<DispatchInterface_1a*>(value1);
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
     return;
 }

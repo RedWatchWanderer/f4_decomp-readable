@@ -32,12 +32,12 @@ struct hkbLayerGeneratorInternalState;
 
 struct hkbLayerGeneratorInternalState
 {
-    virtual void vf0(int);
+    virtual ~hkbLayerGeneratorInternalState();
 };
 
 void cleanupLoadedObjecthkbLayerGeneratorInternalState(hkbLayerGeneratorInternalState* p)
 {
-    p->vf0(0);
+    p->~hkbLayerGeneratorInternalState();
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayerGeneratorInternalState
 

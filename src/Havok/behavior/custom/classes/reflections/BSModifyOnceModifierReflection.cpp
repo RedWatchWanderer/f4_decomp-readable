@@ -21,12 +21,12 @@ struct BSModifyOnceModifier;
 
 struct BSModifyOnceModifier
 {
-    virtual void vf0(int);
+    virtual ~BSModifyOnceModifier();
 };
 
 void cleanupLoadedObjectBSModifyOnceModifier(BSModifyOnceModifier* p)
 {
-    p->vf0(0);
+    p->~BSModifyOnceModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSModifyOnceModifier
 

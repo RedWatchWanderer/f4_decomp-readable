@@ -46,7 +46,7 @@ uint64_t TESModel_dtor(uint64_t);
 class BGSMaterialSwap {
 public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual ~BGSMaterialSwap();
 };
 
 extern unsigned char BGSModelMaterialSwap_vftable[];
@@ -63,7 +63,7 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
             const uint32_t value631 = *reinterpret_cast<const uint32_t*>(value541 + 0x10);
             if (!((static_cast<uint8_t>((value631 >> 14)) & 1) == 0)) {
                 const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value541);
-                reinterpret_cast<BGSMaterialSwap*>(value541)->Invoke(1);
+                delete reinterpret_cast<BGSMaterialSwap*>(value541);
             }
         }
     }

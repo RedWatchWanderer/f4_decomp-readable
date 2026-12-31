@@ -28,12 +28,12 @@ struct hknpDecoratorShape;
 
 struct hknpDecoratorShape
 {
-    virtual void vf0(int);
+    virtual ~hknpDecoratorShape();
 };
 
 void cleanupLoadedObjecthknpDecoratorShape(hknpDecoratorShape* p)
 {
-    p->vf0(0);
+    p->~hknpDecoratorShape();
 }
 }   // namespace ns_cleanupLoadedObjecthknpDecoratorShape
 

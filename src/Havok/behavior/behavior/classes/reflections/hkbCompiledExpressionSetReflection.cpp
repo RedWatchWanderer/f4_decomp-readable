@@ -33,13 +33,13 @@ struct hkbCompiledExpressionSet;
 
 struct hkbCompiledExpressionSet
 {
-    virtual void vf0(int);
+    virtual ~hkbCompiledExpressionSet();
 };
 
 
 void cleanupLoadedObjecthkbCompiledExpressionSet(hkbCompiledExpressionSet* p)
 {
-    p->vf0(0);
+    p->~hkbCompiledExpressionSet();
 }
 }   // namespace ns_cleanupLoadedObjecthkbCompiledExpressionSet
 

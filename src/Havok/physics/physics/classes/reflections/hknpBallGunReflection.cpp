@@ -21,12 +21,12 @@ struct hknpBallGun;
 
 struct hknpBallGun
 {
-    virtual void vf0(int);
+    virtual ~hknpBallGun();
 };
 
 void cleanupLoadedObjecthknpBallGun(hknpBallGun* p)
 {
-    p->vf0(0);
+    p->~hknpBallGun();
 }
 }   // namespace ns_cleanupLoadedObjecthknpBallGun
 

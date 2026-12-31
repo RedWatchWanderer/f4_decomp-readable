@@ -21,12 +21,12 @@ struct BSLimbCycleModifier;
 
 struct BSLimbCycleModifier
 {
-    virtual void vf0(int);
+    virtual ~BSLimbCycleModifier();
 };
 
 void cleanupLoadedObjectBSLimbCycleModifier(BSLimbCycleModifier* p)
 {
-    p->vf0(0);
+    p->~BSLimbCycleModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSLimbCycleModifier
 

@@ -37,12 +37,12 @@ struct hkpRotationalConstraintData;
 
 struct hkpRotationalConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpRotationalConstraintData();
 };
 
 void cleanupLoadedObjecthkpRotationalConstraintData(hkpRotationalConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpRotationalConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpRotationalConstraintData
 

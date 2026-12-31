@@ -102,7 +102,7 @@ bool TESRegionDataList::Add(TESRegionData* apData)
 namespace ns_TESRegionDataList_RemoveRDL_TESRegionData {
 struct TESRegionData
 {
-    virtual void unk00(uint32_t flags) = 0;
+    virtual ~TESRegionData();
     virtual void LoadRegionData() = 0;
     virtual void Initialize() = 0;
     virtual uint32_t GetID() = 0;
@@ -194,7 +194,7 @@ found:
     }
 
     if (bOwnsDataMemory != 0)
-        pdelete->unk00(1);
+        delete pdelete;
     return true;
 }
 }   // namespace ns_TESRegionDataList_RemoveRDL_TESRegionData

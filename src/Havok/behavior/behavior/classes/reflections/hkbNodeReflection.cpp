@@ -27,12 +27,12 @@ struct hkbNode;
 
 struct hkbNode
 {
-    virtual void vf0(int);
+    virtual ~hkbNode();
 };
 
 void cleanupLoadedObjecthkbNode(hkbNode* p)
 {
-    p->vf0(0);
+    p->~hkbNode();
 }
 }   // namespace ns_cleanupLoadedObjecthkbNode
 

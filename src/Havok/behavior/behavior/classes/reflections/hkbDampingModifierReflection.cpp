@@ -21,12 +21,12 @@ struct hkbDampingModifier;
 
 struct hkbDampingModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbDampingModifier();
 };
 
 void cleanupLoadedObjecthkbDampingModifier(hkbDampingModifier* p)
 {
-    p->vf0(0);
+    p->~hkbDampingModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbDampingModifier
 

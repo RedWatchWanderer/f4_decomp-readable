@@ -3150,7 +3150,7 @@ RefCell42a* NiPointer_BSFaceGenNiNode_operator_assign(RefCell42a* self, NiRefObj
 // @f4 0x14067d410  gamebryo/corelibs/nimain/nismartpointer.h:143
 struct RefCounted
 {
-	virtual void* Dtor(unsigned int auiFlags);
+	virtual ~RefCounted();
 	char pad08[0x28];
 	long iRefCount;
 };
@@ -3165,7 +3165,7 @@ RefCounted** NiPointer_BSFaceGenPendingHeadData_operator_assign(RefCounted** apT
 			_InterlockedIncrement(&pNew->iRefCount);
 		*apThis = pNew;
 		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
+			delete pOld;
 	}
 	return apThis;
 }

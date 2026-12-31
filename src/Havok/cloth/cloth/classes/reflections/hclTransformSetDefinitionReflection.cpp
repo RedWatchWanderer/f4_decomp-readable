@@ -31,12 +31,12 @@ struct hclTransformSetDefinition;
 
 struct hclTransformSetDefinition
 {
-    virtual void vf0(int);
+    virtual ~hclTransformSetDefinition();
 };
 
 void cleanupLoadedObjecthclTransformSetDefinition(hclTransformSetDefinition* p)
 {
-    p->vf0(0);
+    p->~hclTransformSetDefinition();
 }
 }   // namespace ns_cleanupLoadedObjecthclTransformSetDefinition
 

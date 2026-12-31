@@ -27,12 +27,12 @@ struct hclClothContainer;
 
 struct hclClothContainer
 {
-    virtual void vf0(int);
+    virtual ~hclClothContainer();
 };
 
 void cleanupLoadedObjecthclClothContainer(hclClothContainer* p)
 {
-    p->vf0(0);
+    p->~hclClothContainer();
 }
 }   // namespace ns_cleanupLoadedObjecthclClothContainer
 

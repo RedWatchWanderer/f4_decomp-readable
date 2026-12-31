@@ -21,12 +21,12 @@ struct BSTimerModifier;
 
 struct BSTimerModifier
 {
-    virtual void vf0(int);
+    virtual ~BSTimerModifier();
 };
 
 void cleanupLoadedObjectBSTimerModifier(BSTimerModifier* p)
 {
-    p->vf0(0);
+    p->~BSTimerModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSTimerModifier
 

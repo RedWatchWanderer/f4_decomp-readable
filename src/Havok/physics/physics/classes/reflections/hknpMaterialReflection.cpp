@@ -95,12 +95,12 @@ struct hknpRefMaterial;
 
 struct hknpRefMaterial
 {
-    virtual void vf0(int);
+    virtual ~hknpRefMaterial();
 };
 
 void cleanupLoadedObjecthknpRefMaterial(hknpRefMaterial* p)
 {
-    p->vf0(0);
+    p->~hknpRefMaterial();
 }
 }   // namespace ns_cleanupLoadedObjecthknpRefMaterial
 

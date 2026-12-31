@@ -30,13 +30,13 @@ struct hkbGetHandleOnBoneModifier;
 
 struct hkbGetHandleOnBoneModifier
 {
-    virtual void vf0(int);
+    virtual ~hkbGetHandleOnBoneModifier();
 };
 
 
 void cleanupLoadedObjecthkbGetHandleOnBoneModifier(hkbGetHandleOnBoneModifier* p)
 {
-    p->vf0(0);
+    p->~hkbGetHandleOnBoneModifier();
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetHandleOnBoneModifier
 

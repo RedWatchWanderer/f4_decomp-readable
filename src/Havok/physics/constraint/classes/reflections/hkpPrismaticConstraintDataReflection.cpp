@@ -40,12 +40,12 @@ struct hkpPrismaticConstraintData;
 
 struct hkpPrismaticConstraintData
 {
-    virtual void vf0(int);
+    virtual ~hkpPrismaticConstraintData();
 };
 
 void cleanupLoadedObjecthkpPrismaticConstraintData(hkpPrismaticConstraintData* p)
 {
-    p->vf0(0);
+    p->~hkpPrismaticConstraintData();
 }
 }   // namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData
 

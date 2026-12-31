@@ -30,12 +30,12 @@ struct hknpVehicleDefaultTransmission;
 
 struct hknpVehicleDefaultTransmission
 {
-    virtual void vf0(int);
+    virtual ~hknpVehicleDefaultTransmission();
 };
 
 void cleanupLoadedObjecthknpVehicleDefaultTransmission(hknpVehicleDefaultTransmission* p)
 {
-    p->vf0(0);
+    p->~hknpVehicleDefaultTransmission();
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultTransmission
 

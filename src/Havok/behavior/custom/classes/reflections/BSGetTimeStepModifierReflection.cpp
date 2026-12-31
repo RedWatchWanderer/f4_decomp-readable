@@ -21,12 +21,12 @@ struct BSGetTimeStepModifier;
 
 struct BSGetTimeStepModifier
 {
-    virtual void vf0(int);
+    virtual ~BSGetTimeStepModifier();
 };
 
 void cleanupLoadedObjectBSGetTimeStepModifier(BSGetTimeStepModifier* p)
 {
-    p->vf0(0);
+    p->~BSGetTimeStepModifier();
 }
 }   // namespace ns_cleanupLoadedObjectBSGetTimeStepModifier
 

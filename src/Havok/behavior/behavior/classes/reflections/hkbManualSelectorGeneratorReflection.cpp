@@ -23,12 +23,12 @@ struct hkbManualSelectorGenerator;
 
 struct hkbManualSelectorGenerator
 {
-    virtual void vf0(int);
+    virtual ~hkbManualSelectorGenerator();
 };
 
 void cleanupLoadedObjecthkbManualSelectorGenerator(hkbManualSelectorGenerator* p)
 {
-    p->vf0(0);
+    p->~hkbManualSelectorGenerator();
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorGenerator
 

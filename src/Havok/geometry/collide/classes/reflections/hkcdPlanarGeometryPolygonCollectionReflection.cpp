@@ -25,12 +25,12 @@ struct hkcdPlanarGeometryPolygonCollection;
 
 struct hkcdPlanarGeometryPolygonCollection
 {
-    virtual void vf0(int);
+    virtual ~hkcdPlanarGeometryPolygonCollection();
 };
 
 void cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection(hkcdPlanarGeometryPolygonCollection* p)
 {
-    p->vf0(0);
+    p->~hkcdPlanarGeometryPolygonCollection();
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection
 
