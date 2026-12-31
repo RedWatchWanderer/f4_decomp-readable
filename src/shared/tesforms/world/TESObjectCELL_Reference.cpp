@@ -2151,23 +2151,23 @@ BSMultiBoundNode *TESObjectCELL::AddMultiBoundRef(Handle ahRef,
     }
   } else
     pmb = pmbnode->multiBound;
-  BSMultiBoundShape *pshape = pmb->shape;
-  if (!pshape) {
+  BSMultiBoundShape *shape = pmb->shape;
+  if (!shape) {
     BGSPrimitive *pprimitive = ExtraDataList_GetPrimitive(spref.ptr->extraList);
     if (pprimitive) {
       NiPoint3 akangle;
       akangle.x = spref.ptr->angle.x;
       akangle.y = spref.ptr->angle.y;
       akangle.z = spref.ptr->angle.z;
-      pshape = pprimitive->methods->GetShape(pprimitive, akangle);
-      pmb->SetShape(pshape);
+      shape = pprimitive->methods->GetShape(pprimitive, akangle);
+      pmb->SetShape(shape);
     }
   }
-  if (pshape) {
-    pshape->methods->SetPosition(pshape, spref.ptr->position);
-    if (pshape->methods->GetType(pshape) == 2) {
+  if (shape) {
+    shape->methods->SetPosition(shape, spref.ptr->position);
+    if (shape->methods->GetType(shape) == 2) {
       NiMatrix3 rot;
-      pshape->rotation = TESObjectREFR_GetOrientation(spref.ptr, rot);
+      shape->rotation = TESObjectREFR_GetOrientation(spref.ptr, rot);
     }
     BSMultiBoundNode_SetMultiBound(pmbnode, pmb);
     static_cast<ForwardMap *>(TESObjectCELL_GetMultiboundRefMap(this))->table.set(ahRef, pmbnode);
@@ -8716,19 +8716,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_BSPointerHandle_
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTTuple_BSPointerHandle(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTTuple_BSPointerHandle(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
             HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), entry, sizeof(*entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                freeEntry->next = phead->next;
+                phead->next = freeEntry;
             } else {
                 while (pcoll->next != phead)
                     pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
+                memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+                pcoll->next = freeEntry;
                 memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
                 phead->next = table->chainEnd;
             }

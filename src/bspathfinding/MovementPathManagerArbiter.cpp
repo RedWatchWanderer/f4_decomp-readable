@@ -2214,7 +2214,7 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
 }
 
 // @f4 0x142501150  bscore/BSTArray.inl:1352
-// Copies the value into `count` consecutive pointer slots of the storage, beginning at slot `start`.
+// Copies the value into `aiCount` consecutive pointer slots of the storage, beginning at slot `aiStartIndex`.
 void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t aiStartIndex, uint32_t aiCount, void* const* value)
 {
     void** slot = *storage + aiStartIndex;

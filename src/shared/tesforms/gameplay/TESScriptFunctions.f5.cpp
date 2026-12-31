@@ -1355,17 +1355,17 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
             }
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Travel %f units", fSegmentLength);
 
-            TESObjectREFR* pdoor = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
-            DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(pdoor);
+            TESObjectREFR* pDoorRef = teleportPath.doorPositions[uiDoorIndex].pDoorRef;
+            DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(pDoorRef);
             BSStringT<char, -1, DynamicMemoryManagementPol> flagtext;
-            if (TESObjectREFR_GetLock(pdoor) != NULL && (TESObjectREFR_GetLock(pdoor)->uiFlags & 1) != 0)
+            if (TESObjectREFR_GetLock(pDoorRef) != NULL && (TESObjectREFR_GetLock(pDoorRef)->uiFlags & 1) != 0)
                 flagtext += "-Locked";
             NiPointer<TESObjectREFR> splinkedDoor;
             // Q14: the linked-door handle is passed as a temporary copy, as the listing shows.
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(pTeleport->linkedDoor), splinkedDoor);
-            if (((unsigned char)(pdoor->iFormFlags >> 11) & 1) != 0 || (splinkedDoor != NULL && ((unsigned char)(splinkedDoor->iFormFlags >> 11) & 1) != 0))
+            if (((unsigned char)(pDoorRef->iFormFlags >> 11) & 1) != 0 || (splinkedDoor != NULL && ((unsigned char)(splinkedDoor->iFormFlags >> 11) & 1) != 0))
                 flagtext += "-Disabled";
-            if (TESObjectREFR_GetMinUseDoor(pdoor) || TESObjectREFR_GetMinUseDoor(splinkedDoor))
+            if (TESObjectREFR_GetMinUseDoor(pDoorRef) || TESObjectREFR_GetMinUseDoor(splinkedDoor))
                 flagtext += "-MinUse";
             {
                 TESObjectREFR* pActivateDoor = teleportPath.doorPositions[uiDoorIndex].pDoorRef;

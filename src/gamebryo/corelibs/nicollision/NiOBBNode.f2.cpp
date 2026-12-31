@@ -132,9 +132,9 @@ void NiOBBNode::ComputeOBB(NiOBBRoot* pRoot, const unsigned short* pTriList, con
     // the lowest and highest projections on the three axes
     NiPoint3 lower(0.0f, 0.0f, 0.0f);
     NiPoint3 upper(0.0f, 0.0f, 0.0f);
-    for (unsigned short i = (unsigned short)i0; i <= i1; i++)
+    for (unsigned short index = (unsigned short)i0; index <= i1; index++)
     {
-        int triangle = pISplit[i];
+        int triangle = pISplit[index];
         int j = 3 * triangle;
         const NiPoint3& first = pVertex[pTriList[j++]];
         const NiPoint3& second = pVertex[pTriList[j++]];

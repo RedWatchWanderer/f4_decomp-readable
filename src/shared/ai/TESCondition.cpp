@@ -740,13 +740,13 @@ bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
         if (abDown) {
             TESConditionItem* pNext = pitem->pNext;
             if (pNext) {
-                TESConditionItem* pnext = pNext->pNext;
+                TESConditionItem* pAfter = pNext->pNext;
                 if (!pPrev)
                     pHead = pNext;
                 else
                     pPrev->pNext = pNext;
                 pitem->pNext->pNext = pitem;
-                pitem->pNext = pnext;
+                pitem->pNext = pAfter;
                 bResult = true;
             }
         } else if (pPrev) {

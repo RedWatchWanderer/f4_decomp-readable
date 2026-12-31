@@ -574,19 +574,19 @@ public:
 // src: PC_PDB_2019 0x140fb92b0
 void GrenadeProjectile::ReportCollision(const hknpContactImpulseEvent& arEvent, const NiPoint3A& arContactPoint, const NiPoint3A& arContactNormal)
 {
-    bhkWorld* pworld = pParentCell ? pParentCell->GetHavokWorld() : 0;
-    if (kImpacts.size == 0 && pworld && arEvent.m_status == hknpContactImpulseEvent::STATUS_STARTED)
+    bhkWorld* pWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
+    if (kImpacts.size == 0 && pWorld && arEvent.m_status == hknpContactImpulseEvent::STATUS_STARTED)
     {
         unsigned int uibodyIndex = 1;
-        TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pworld->pWorld, arEvent.m_bodyIds[1]);
+        TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, arEvent.m_bodyIds[1]);
         if (pref == this)
         {
             uibodyIndex = 0;
-            pref = TESHavokUtilities::FindBodyIdRef(*pworld->pWorld, arEvent.m_bodyIds[0]);
+            pref = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, arEvent.m_bodyIds[0]);
         }
-        const hknpBody& kBody = pworld->pWorld->getBody(arEvent.m_bodyIds[uibodyIndex]);
-        hknpShapeKey shapeKey = uibodyIndex == 1 ? arEvent.getShapeKeyB() : arEvent.getShapeKeyA();
-        ImpactCreation impactCData(arContactPoint, uibodyIndex == 1 ? arContactNormal : -arContactNormal, pref, kBody.m_44, arEvent.m_bodyIds[uibodyIndex], shapeKey);
+        const hknpBody& kBody = pWorld->pWorld->getBody(arEvent.m_bodyIds[uibodyIndex]);
+        hknpShapeKey uiShapeKey = uibodyIndex == 1 ? arEvent.getShapeKeyB() : arEvent.getShapeKeyA();
+        ImpactCreation impactCData(arContactPoint, uibodyIndex == 1 ? arContactNormal : -arContactNormal, pref, kBody.m_44, arEvent.m_bodyIds[uibodyIndex], uiShapeKey);
         AddImpact(impactCData);
     }
 }

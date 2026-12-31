@@ -323,7 +323,7 @@ struct BSBNetAccountManager {
 // src: PC_PDB_2019 0x1425b3760
 // Drops the current user and requests a quick account creation, registering its completion callback.
 uint64_t BSBNetAccountManager::CreateQuickAccountAsync(const BSBNetAccountInfo& arAccountInfo, LocalFn aCallback) {
-    uint64_t uirequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     upUser.reset();
     if (pParent && pParent->bInitialized && arAccountInfo.ValidForQuickCreate()) {
         bool bCoppaCompliant = arAccountInfo.bCoppaCompliant;
@@ -350,14 +350,14 @@ uint64_t BSBNetAccountManager::CreateQuickAccountAsync(const BSBNetAccountInfo& 
         AsyncOp asyncProxy = bnet_Account_QuickCreate(
             accountInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSBNetAccountManager_OnQuickCreate));
-        uirequestId = asyncProxy.uiRequestId;
-        if (uirequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Account_QuickCreate);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Account_QuickCreate);
         }
     }
-    return uirequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform
@@ -576,7 +576,7 @@ struct BSBNetAccountManager {
 // src: PC_PDB_2019 0x1425b5bc0
 // Requests the legal documents the user has not accepted yet and registers its completion callback.
 uint64_t BSBNetAccountManager::GetUnacceptedLegalDocumentsListAsync(LocalFn aCallback) {
-    uint64_t uirequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     if (IsLoggedIn(false)) {
         AsyncOp asyncProxy = bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat(
             upUser.get(),
@@ -585,14 +585,14 @@ uint64_t BSBNetAccountManager::GetUnacceptedLegalDocumentsListAsync(LocalFn aCal
             bnet_CountryStringToEnum(pParent->sLanguage.c_str()),
             true,
             CallbackBind(this, (void(*)())BSPlatform_BSBNetAccountManager_OnListLegalDocuments));
-        uirequestId = asyncProxy.uiRequestId;
-        if (uirequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Legal_ListUnacceptedLegalDocuments);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Legal_ListUnacceptedLegalDocuments);
         }
     }
-    return uirequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform

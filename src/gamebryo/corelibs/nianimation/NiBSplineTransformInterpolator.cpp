@@ -50,22 +50,22 @@ struct Target {
     uint32_t unk58;
 };
 
-extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* kStream)
+extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* reader)
 {
     NiBSplineInterpolator_LoadBinary(self);
-    NiQuatTransform_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x30, kStream);
+    NiQuatTransform_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x30, reader);
 
-    Stream* stream = kStream->stream;
+    Stream* stream = reader->stream;
     VTable* vtbl = reinterpret_cast<VTable*>(stream->vtable);
     void* result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x50, 4);
     stream->unk08 += reinterpret_cast<uint64_t>(result);
 
-    stream = kStream->stream;
+    stream = reader->stream;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x54, 4);
     stream->unk08 += reinterpret_cast<uint64_t>(result);
 
-    stream = kStream->stream;
+    stream = reader->stream;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x58, 4);
     stream->unk08 += reinterpret_cast<uint64_t>(result);

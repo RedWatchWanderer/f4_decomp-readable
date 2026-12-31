@@ -2047,10 +2047,10 @@ void DynamicNavmesh::BuildThread::CreateRecordsForOverlappedNavmeshes() {
     NavArray<unsigned int>& ids = spBuildTask->BuildNewNavmeshesToPrecutA;
     BSTArrayIterator<unsigned int> idIt = ids.begin();
     for (auto idEnd = ids.end(); idIt != idEnd; ++idIt) {
-        BSNavmeshInfo* pnavmeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfoFixID(*idIt);
-        if (pnavmeshInfo) {
+        BSNavmeshInfo* pInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfoFixID(*idIt);
+        if (pInfo) {
             NavmeshPointer<BSNavmesh> spnavmesh;
-            BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pnavmeshInfo, spnavmesh);
+            BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pInfo, spnavmesh);
             if (spnavmesh.get()) {
                 NavMesh* pNavmesh = static_cast<NavMesh*>(spnavmesh.get());
                 NavMeshRef navmeshRef;

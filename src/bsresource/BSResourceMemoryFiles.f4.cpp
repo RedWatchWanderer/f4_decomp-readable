@@ -210,16 +210,16 @@ bool MemoryFileLocation::Install(
     const BSFixedString& arName,
     const BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arspSource) {
     bool bRet = false;
-    uint64_t uisize = arspSource->uiTotalSize;
-    if (uisize) {
-        MemoryFileBuffer* pBuffer = MkBuffer(uisize, arName);
+    uint64_t uiTotalSize = arspSource->uiTotalSize;
+    if (uiTotalSize) {
+        MemoryFileBuffer* pBuffer = MkBuffer(uiTotalSize, arName);
         BSTSmartPointer<MemoryFileBuffer> spbuffer(pBuffer);
         if (pBuffer) {
             pBuffer->IncRef();
         }
         uint64_t uiread = 0;
         if (arspSource->DoSeek(0, 0, uiread) == 0 && (arspSource->uiFlags & 1) == 0 &&
-            arspSource->DoRead(pBuffer->GetData(), uisize, uiread) == 0) {
+            arspSource->DoRead(pBuffer->GetData(), uiTotalSize, uiread) == 0) {
             BSAutoWriteLock kLockGuard(kLock);
             bRet = kTable.SetAt(arID, spbuffer);
         }

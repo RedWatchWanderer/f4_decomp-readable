@@ -419,17 +419,17 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
                     unsigned int frequencyX, unsigned int frequencyY,
                     bool tileX, bool tileY) const
 {
-    int X = static_cast<int>(x - 0.5f);
-    int Y = static_cast<int>(y - 0.5f);
-    x -= X;
-    y -= Y;
-    X &= 255;
-    Y &= 255;
+    int ix = static_cast<int>(x - 0.5f);
+    int iy = static_cast<int>(y - 0.5f);
+    x -= ix;
+    y -= iy;
+    ix &= 255;
+    iy &= 255;
     float a = fade(x), v = fade(y);
-    int nx = nextCell(X, frequencyX, tileX);
-    int ny = nextCell(Y, frequencyY, tileY);
-    int xy00 = permutation[X] + Y, xy10 = permutation[nx] + Y;
-    int xy01 = permutation[X] + ny, xy11 = permutation[nx] + ny;
+    int nx = nextCell(ix, frequencyX, tileX);
+    int ny = nextCell(iy, frequencyY, tileY);
+    int xy00 = permutation[ix] + iy, xy10 = permutation[nx] + iy;
+    int xy01 = permutation[ix] + ny, xy11 = permutation[nx] + ny;
     const float farX = x - 1.0f, farY = y - 1.0f;
     float upperRight;
     switch (permutation[xy11] & 7) {
@@ -546,23 +546,23 @@ float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
                     unsigned int frequencyX, unsigned int frequencyY, unsigned int frequencyZ,
                     bool tileX, bool tileY, bool tileZ) const
 {
-    int X = static_cast<int>(x - 0.5f);
-    int Y = static_cast<int>(y - 0.5f);
-    int Z = static_cast<int>(z - 0.5f);
-    x -= X;
-    y -= Y;
-    z -= Z;
-    X &= 255;
-    Y &= 255;
-    Z &= 255;
+    int ix = static_cast<int>(x - 0.5f);
+    int iy = static_cast<int>(y - 0.5f);
+    int iz = static_cast<int>(z - 0.5f);
+    x -= ix;
+    y -= iy;
+    z -= iz;
+    ix &= 255;
+    iy &= 255;
+    iz &= 255;
     float a = fade(x), b = fade(y), c = fade(z);
-    int nx = nextCell(X, frequencyX, tileX);
-    int ny = nextCell(Y, frequencyY, tileY);
-    int nz = nextCell(Z, frequencyZ, tileZ);
-    int AA = permutation[X] + Y, BA = permutation[nx] + Y;
-    int AB = permutation[X] + ny, BB = permutation[nx] + ny;
-    int AAA = permutation[AA] + Z, BAA = permutation[BA] + Z;
-    int ABA = permutation[AB] + Z, BBA = permutation[BB] + Z;
+    int nx = nextCell(ix, frequencyX, tileX);
+    int ny = nextCell(iy, frequencyY, tileY);
+    int nz = nextCell(iz, frequencyZ, tileZ);
+    int AA = permutation[ix] + iy, BA = permutation[nx] + iy;
+    int AB = permutation[ix] + ny, BB = permutation[nx] + ny;
+    int AAA = permutation[AA] + iz, BAA = permutation[BA] + iz;
+    int ABA = permutation[AB] + iz, BBA = permutation[BB] + iz;
     int AAB = permutation[AA] + nz, BAB = permutation[BA] + nz;
     int ABB = permutation[AB] + nz, corner111 = permutation[BB] + nz;
     const float x_1 = x - 1.0f, y_1 = y - 1.0f, z_1 = z - 1.0f;

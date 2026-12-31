@@ -3113,10 +3113,10 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
     }
     InventoryHandle hitem(reference->GetHandle(),
                           reference->GetEquippedObject(i, NO_FORM).object);
-    const BGSInventoryItem *pitem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id);
-    if (pitem) {
+    const BGSInventoryItem *item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id);
+    if (item) {
       FindEquippedExtraDataFunctor findExtra = {0, 0, 0x35};
-      BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor(pitem, findExtra);
+      BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor(item, findExtra);
       if (findExtra.found) {
         QueueData qd = {reference, apParent, &args, 0};
         BGSObjectInstanceExtra_Queue_QueueData(findExtra.found, qd);
@@ -6688,10 +6688,10 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
         LoadFaceBonesModel(aeBipedObject, spfaceBones);
         if (spfaceBones)
         {
-            TESNPC* pnpc = pActor->GetNPC();
+            TESNPC* pNPC = pActor->GetNPC();
             BSVisit_TraverseScenegraphGeometries_lambda_46f8217d(spfaceBones, FaceBoneFlagVisitor());
-            pnpc->ScaleFaceBones(spfaceBones, true);
-            pnpc->BakeChargenMorphs(apNode, spfaceBones, 0);
+            pNPC->ScaleFaceBones(spfaceBones, true);
+            pNPC->BakeChargenMorphs(apNode, spfaceBones, 0);
             AIProcess* pprocess = pActor->pCurrentProcess;
             if (pprocess)
             {
@@ -6700,7 +6700,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
                     pBoneScaleMap = pprocess->GetBoneScaleMap(*pActor, true, 0);
                 if (pBoneScaleMap)
                 {
-                    BoneScaleVisitor kScaleVisitor = { pnpc, pBoneScaleMap };
+                    BoneScaleVisitor kScaleVisitor = { pNPC, pBoneScaleMap };
                     BSVisit_TraverseScenegraphGeometries_lambda_08be9c43(apNode, kScaleVisitor);
                 }
             }

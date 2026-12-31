@@ -146,13 +146,13 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
   *output = 0;
   bool bPrevWasValue = false;
 
-  unsigned uiSize;
+  unsigned count;
   do {
     char token[64];
     EXPRESSION_OPERATORS eNewOperator = Operand;
-    uiSize = CExpression_GetNextToken(this, &ifptr, token, eNewOperator, false, 0);
+    count = CExpression_GetNextToken(this, &ifptr, token, eNewOperator, false, 0);
     EXPRESSION_OPERATORS current;
-    if (uiSize) {
+    if (count) {
       current = eNewOperator;
       if (current < Operand) {
         switch (current) {
@@ -209,8 +209,8 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
         }
       } else {
         *output++ = ' ';
-        memcpy(output, token, uiSize);
-        output += uiSize;
+        memcpy(output, token, count);
+        output += count;
       }
     } else {
       current = eNewOperator;
@@ -219,7 +219,7 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
       bPrevWasValue = true;
     else if (current >= LogicalAnd && current <= Negate)
       bPrevWasValue = false;
-  } while (uiSize);
+  } while (count);
   *output = 0;
   if (!m_charStack.empty()) {
     m_ExpressionError = MismatchedGroups;

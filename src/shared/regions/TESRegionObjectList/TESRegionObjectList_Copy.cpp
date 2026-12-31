@@ -65,22 +65,22 @@ public:
 TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto)
 {
     LocalBSSimpleList* pcurrent = this ? this : 0;
-    TESRegionObjectList* pcopy = apCopyInto;
-    if (!pcopy)
-        pcopy = new TESRegionObjectList(bOwnsTESRegionObjectMemory);
+    TESRegionObjectList* pList = apCopyInto;
+    if (!pList)
+        pList = new TESRegionObjectList(bOwnsTESRegionObjectMemory);
     for (; pcurrent && pcurrent->m_item; pcurrent = pcurrent->m_pkNext)
     {
         TESRegionObject* pObject = pcurrent->m_item;
-        if (pcopy->bOwnsTESRegionObjectMemory)
+        if (pList->bOwnsTESRegionObjectMemory)
         {
             TESRegionObject* pCopy = pObject->TESRegionObject_Copy(true, 0);
-            if (!pcopy->Add(pCopy) && pCopy)
+            if (!pList->Add(pCopy) && pCopy)
                 delete pCopy;
         }
         else
         {
-            pcopy->Add(pObject);
+            pList->Add(pObject);
         }
     }
-    return pcopy;
+    return pList;
 }

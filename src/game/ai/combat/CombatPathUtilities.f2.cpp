@@ -139,11 +139,11 @@ NiPoint3 CombatPathingSolution::CombatPathingSolution_FindClosestPoint(const Seg
         index = 1;
     const float step = 1.0f / iCombatPathingSplineSubSegmentCount_uValue_str;
     for (; index <= iCombatPathingSplineSubSegmentCount_uValue_str; ++index) {
-        float fposition = index * step;
-        if (fposition >= 1.0f)
-            fposition = 1.0f;
+        float t = index * step;
+        if (t >= 1.0f)
+            t = 1.0f;
         NiPoint3 current;
-        spline.Evaluate(fposition, current);
+        spline.Evaluate(t, current);
         CombatMathUtilities::LineSegment splineSegment(previous, current);
         NiPoint3 currentClosestPoint;
         CombatMathUtilities::CalculateClosestPoint(splineSegment, arLocation, currentClosestPoint);

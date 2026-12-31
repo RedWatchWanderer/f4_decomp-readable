@@ -1057,7 +1057,7 @@ AStarNode* CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPo
         cost = 0.0f;
     cost = cost * afCostMult + apParentNode->fCost;
 
-    const uint32_t uikey = arNode.GetKey();
+    const uint32_t key = arNode.GetKey();
     const CombatCoverSearchArea* area = pCoverArea;
     const NiPoint3 offset = arNode.kPosition - area->kCenter;
     const float distanceSquared = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
@@ -1074,7 +1074,7 @@ AStarNode* CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPo
             heuristic = 0.0f;
     }
 
-    AStarNode* pnode = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(uikey, arNode, cost, heuristic);
+    AStarNode* pnode = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(key, arNode, cost, heuristic);
     if (pnode)
     {
         pnode->pParentAStarNode = apParentNode;

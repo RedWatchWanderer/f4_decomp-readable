@@ -5965,10 +5965,10 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
     }
     TESObjectREFR* pTarget = aspVATSTarget.m_pObject;
     if (pTarget) {
-        Actor* pactor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
+        Actor* pTargetActor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
         pTarget3D = Slots(pTarget)->Get3D(pTarget);
-        if (pactor && pactor->pCurrentProcess) {
-            AIProcess* pProc = pactor->pCurrentProcess;
+        if (pTargetActor && pTargetActor->pCurrentProcess) {
+            AIProcess* pProc = pTargetActor->pCurrentProcess;
             if (ActionPoints_IsMeleeAttackAction(arCommand.eAction) || !(pAim = arCommand.spAimAtObj.m_pObject))
                 pAim = AIProcess_GetTorsoNode(pProc);
         }

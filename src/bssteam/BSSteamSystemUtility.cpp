@@ -684,7 +684,7 @@ bool BSSystemUtility_DoGetUserIcon(const BSSteamSystemUtility*)
 }
 
 // @f4 0x141481ef0  bssystemutilities/BSSystemUtility.h:287
-// src: reasoned; clears *result when both pointers are given. Name unknown.
+// src: reasoned; clears *apBuffer when both pointers are given. Name unknown.
 void BSSystemUtility_DoGetUserName(void* unused, bool* apBuffer, void* auiBufferSize)
 {
     if (apBuffer && auiBufferSize) {

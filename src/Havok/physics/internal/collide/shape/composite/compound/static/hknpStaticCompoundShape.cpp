@@ -3506,19 +3506,19 @@ typedef Queries::IfProcessChildren<Wrapper, hknpStaticCompoundShapeTree> Childre
 
 // src: PC_PDB_2019 0x141548f40
 template<> template<> template<>
-int Children::Default::call<NodeContext>(Wrapper& q, const NodeContext* children)
+int Children::Default::call<NodeContext>(Wrapper& q, const NodeContext* c)
 {
     hkBool32 left;
-    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(children[0].m_index))) {
+    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(c[0].m_index))) {
         hkSimdFloat32 fraction = q.m_query.m_collector->m_earlyOutThreshold;
-        left = hkcdIntersectRayAabb(q.m_ray, children[0].m_aabb, &fraction);
+        left = hkcdIntersectRayAabb(q.m_ray, c[0].m_aabb, &fraction);
     } else {
         left = 0;
     }
     hkBool32 right;
-    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(children[1].m_index))) {
+    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(c[1].m_index))) {
         hkSimdFloat32 fraction = q.m_query.m_collector->m_earlyOutThreshold;
-        right = hkcdIntersectRayAabb(q.m_ray, children[1].m_aabb, &fraction);
+        right = hkcdIntersectRayAabb(q.m_ray, c[1].m_aabb, &fraction);
     } else {
         right = 0;
     }

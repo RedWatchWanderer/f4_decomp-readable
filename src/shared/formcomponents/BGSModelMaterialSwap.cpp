@@ -642,8 +642,8 @@ int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(NiAVObject* apAVObject,
         if (Leaf* pgeom = apAVObject->AsLeaf()) {
             result = BGSModelMaterialSwap_lambda_1124bcae_operator_call(visitor, pgeom);
         } else if (Node* node = apAVObject->AsNode()) {
-            uint32_t icount = node->count;
-            for (uint32_t i = 0; i < icount; ++i) {
+            uint32_t count = node->count;
+            for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
                 NiAVObject* child = node->children[i];

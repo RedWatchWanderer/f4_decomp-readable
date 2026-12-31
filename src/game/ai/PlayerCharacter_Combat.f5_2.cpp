@@ -1254,9 +1254,9 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
       BGSInventoryListEvent::Event event(5, TESObjectREFR_GetHandle(this, owner));
       BSTEventSource_BGSInventoryListEvent_Event_Notify(pInventoryList, event);
     }
-    TESAmmo *pammo = Actor_GetCurrentAmmo(this, BGSEquipIndex());
+    TESAmmo *ammo = Actor_GetCurrentAmmo(this, BGSEquipIndex());
     if (aEquipIndex.uiIndex == BGSEquipIndex().uiIndex && uiloadedAmmo == 0 &&
-        !reloadsWithAmmoRef && pammo && pammo->uiHealth == 0) {
+        !reloadsWithAmmoRef && ammo && ammo->uiHealth == 0) {
       float ffillAmmoChance = 0;
       BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::FillAmmo, pPlayer_2, &arWeapon, &ffillAmmoChance);
       float chance = ffillAmmoChance;
@@ -1265,7 +1265,7 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
             ? static_cast<TESObjectWEAP::InstanceData *>(arWeapon.instanceData)->usAmmoCapacity
             : arWeapon.object->WeaponData.usAmmoCapacity;
         ExtraDataListPtr extra = { 0 };
-        TESObjectREFR_AddInventoryItem(this, pammo, extra, count, 0, 0, 0);
+        TESObjectREFR_AddInventoryItem(this, ammo, extra, count, 0, 0, 0);
       }
     }
     const unsigned char controls = controlFlags;

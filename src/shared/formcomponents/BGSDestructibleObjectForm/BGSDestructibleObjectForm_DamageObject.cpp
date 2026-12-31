@@ -982,12 +982,12 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                 NiAVObject* pNode = apRef->Get3D();
                 if (pNode)
                 {
-                    NiNode* pnode = pNode->IsNode();
-                    if (pnode)
+                    NiNode* pNiNode = pNode->IsNode();
+                    if (pNiNode)
                     {
-                        if (pnode->GetFlag(14))
+                        if (pNiNode->GetFlag(14))
                         {
-                            BSFadeNode* pFadeNode = pnode->IsFadeNode();
+                            BSFadeNode* pFadeNode = pNiNode->IsFadeNode();
                             if (pFadeNode)
                             {
                                 pFadeNode->ResetFade();

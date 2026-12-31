@@ -402,9 +402,9 @@ void BGSAttachParentArray::Load(TESFile* apFile, TESForm* apOwner)
             uint32_t group = data[i++];
             if (group) {
                 TESForm::AddCompileIndex(uiid, apOwner->GetFile(-1));
-                TESForm* pform = TESForm::GetFormByNumericID(uiid);
-                if (pform && pform->formType == kKeywordForm) {
-                    SetParentGroupNumber(static_cast<BGSKeyword*>(pform), group);
+                TESForm* keyword = TESForm::GetFormByNumericID(uiid);
+                if (keyword && keyword->formType == kKeywordForm) {
+                    SetParentGroupNumber(static_cast<BGSKeyword*>(keyword), group);
                 }
             }
         }

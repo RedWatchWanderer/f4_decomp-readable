@@ -2131,7 +2131,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             cell = worldSpace->GetCellFromKey(CellKey(static_cast<int16_t>(x), static_cast<int16_t>(y)));
         }
 
-        bool bpersistent;
+        bool persistent;
         if (TESObjectREFR* existingReference = arData.existingReference) {
             if (!BGSSaveLoadGame_iThreadSpecificFlags.IsRestoringReferences()) {
                 TESForm* oldSpace = existingReference->GetSpace();
@@ -2145,7 +2145,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                     arData.existingReference->AddChange(8);
             }
 
-            bpersistent = TESObjectREFR_GetRefPersists(arData.existingReference);
+            persistent = TESObjectREFR_GetRefPersists(arData.existingReference);
             arData.existingReference->SetRefPersists(false);
             if (TESObjectCELL* previousCell = arData.existingReference->GetParentCell())
                 previousCell->RemoveReference(arData.existingReference);
@@ -2153,7 +2153,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             if (!reference->GetObjectReference())
                 reference->SetObjectReference(arData.baseObject);
             if (arData.forcePersistent || reference->MustRefPersist(true))
-                bpersistent = true;
+                persistent = true;
         } else {
             switch (arData.baseObject->GetFormType()) {
             case kNPC: {
@@ -2193,7 +2193,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                 reference->GetExtraDataList()->AddExtra(new ExtraPrimitive(arData.primitive));
             if (reference->MustBeVisibleDistant())
                 reference->SetVisibleDistant(true);
-            bpersistent = arData.forcePersistent || reference->MustRefPersist(true);
+            persistent = arData.forcePersistent || reference->MustRefPersist(true);
             if (arData.baseObject->GetFormType() == kLight) {
                 reference->SetFireOff(static_cast<TESObjectLIGH*>(arData.baseObject)->IsInitiallyOff());
                 reference->SetFormFlags(0x100);
@@ -2261,8 +2261,8 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
                 if (!arData.existingReference)
                     reference->SetInGameFormFlags(0x40, true);
             } else {
-                reference->SetRefPersists(bpersistent);
-                if (bpersistent && !arData.existingReference)
+                reference->SetRefPersists(persistent);
+                if (persistent && !arData.existingReference)
                     reference->SetInGameFormFlags(0x40, true);
             }
 

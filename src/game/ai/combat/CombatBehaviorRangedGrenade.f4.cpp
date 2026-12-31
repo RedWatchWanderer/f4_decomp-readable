@@ -1665,11 +1665,11 @@ void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 // Creates a named node, labels it and registers it.
 void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1(void* result, void* apName, void* arCondition, void* apNode)
 {
-    Node* pnode = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, true);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
-    CombatBehaviorTreeNode_AddChild(pnode, apNode);
+    BSFixedString_operator_assign_2(node->name, BSFixedString(pname));
+    CombatBehaviorTreeNode_AddChild(node, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
 }

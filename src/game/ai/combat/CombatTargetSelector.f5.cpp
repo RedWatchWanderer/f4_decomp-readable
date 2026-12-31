@@ -675,22 +675,22 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
                 ? (float)(unsigned int)(apCombatTarget->usAttackerCount - iCombatTargetSelectorTargetSharedPenaltyThreshold.uValue.u) * fCombatTargetSelectorScoreTargetSharedPenalty.uValue.f
                 : 0.0f;
 
-            CombatGroup* pcombatGroup = pCombatController->pCombatGroup;
+            CombatGroup* pCombatGroup = pCombatController->pCombatGroup;
             if (!bTargetUsingMelee
                 && b360LOS
                 && apCombatTarget->usAttackerCount == 0
                 && arData.uiCurrentTargetAttackerCount > 1u
                 && apCombatTarget->GetLastAttackTimeStamp().GetElapsedTime() < fCombatTargetSelectorTargetBehindLastAttackTime.uValue.f
                 && pTarget->IsPointInAimCone(arData.AttackerWorldLocation.Point, DEG_45_CombatTargetSelector)
-                && !pcombatGroup->IsPointInMemberAimCone(targetWorldLoc.Point, DEG_90_CombatTargetSelector))
+                && !pCombatGroup->IsPointInMemberAimCone(targetWorldLoc.Point, DEG_90_CombatTargetSelector))
             {
                 fScore += fCombatTargetSelectorScoreTargetBehind.uValue.f;
             }
 
-            float fMemberHealth = pcombatGroup->GetMemberTotalHealth();
+            float fMemberHealth = pCombatGroup->GetMemberTotalHealth();
             float fMultMax = fCombatTargetSelectorThreatPercentMemberHealthMultMax.uValue.f;
             float fMultMin = fCombatTargetSelectorThreatPercentMemberHealthMultMin.uValue.f;
-            float fTargetDPS = pcombatGroup->GetTargetWeightedDPS();
+            float fTargetDPS = pCombatGroup->GetTargetWeightedDPS();
             float fMax = fMultMax * fMemberHealth;
             float fMin = fMultMin * fMemberHealth;
             float fThreatBase = (fTargetDPS > fMax) ? fMax : ((fTargetDPS < fMin) ? fMin : fTargetDPS);

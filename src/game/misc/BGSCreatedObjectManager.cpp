@@ -1279,10 +1279,10 @@ void BGSCreatedObjectManager::LoadEnchantment(
       --count;
     }
   }
-  TESForm *pform = TESForm_GetFormByNumericID(iid);
-  if (pform) {
-    if (pform->cFormType == 0x18) {
-      EnchantmentItem *enchantment = static_cast<EnchantmentItem *>(pform);
+  TESForm *form = TESForm_GetFormByNumericID(iid);
+  if (form) {
+    if (form->cFormType == 0x18) {
+      EnchantmentItem *enchantment = static_cast<EnchantmentItem *>(form);
       if (effectdataA.size == enchantment->effectCount) {
         bool equal = true;
         for (unsigned i = 0; i < effectdataA.size && equal; ++i)
@@ -1298,7 +1298,7 @@ void BGSCreatedObjectManager::LoadEnchantment(
         }
       }
     }
-    BGSSaveLoadGame_ClearForm(pSaveLoadGame, pform);
+    BGSSaveLoadGame_ClearForm(pSaveLoadGame, form);
   }
   BGSSaveLoadGame_ClearChanges(pSaveLoadGame, iid);
   EnchantmentItem *enchantment = new EnchantmentItem;

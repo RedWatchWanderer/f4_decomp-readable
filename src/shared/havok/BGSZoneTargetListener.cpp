@@ -397,9 +397,9 @@ public:
 void ZoneEntry::ZoneEntry_EmptyList() {
     TargetEntry* pa = pTargets;
     while (pa) {
-        TargetEntry* pnext = pa->pNext;
+        TargetEntry* next = pa->pNext;
         pa->Destroy(1);
-        pa = pnext;
+        pa = next;
     }
     pTargets = 0;
 }

@@ -6771,9 +6771,9 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
                       hit->m_hitBodyInfo.m_shapeKey, bone, -1);
     unsigned materialID = material ? material->materialID : 0;
     unsigned layer = impactFilter.value & 127;
-    bool bspellCast = Projectile_HandleSpellCollision(this, pimpactCollideeRef, impactHitLocation, impactHitNormal, layer, materialID);
+    bool spell = Projectile_HandleSpellCollision(this, pimpactCollideeRef, impactHitLocation, impactHitNormal, layer, materialID);
     ImpactCreation impactCData;
-    Projectile_ImpactCreation_ctor(&impactCData, pimpactCollideeRef, *hit, bspellCast);
+    Projectile_ImpactCreation_ctor(&impactCData, pimpactCollideeRef, *hit, spell);
     bool added = dispatch()->addImpact(this, impactCData) != ~0u;
     if (!added && layer == 11 && !(static_cast<unsigned char>(uiFlags >> 40) & 1)) {
       uiFlags |= 1ull << 40;

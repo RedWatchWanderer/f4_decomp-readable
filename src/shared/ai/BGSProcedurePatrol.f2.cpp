@@ -955,7 +955,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
     StartTravelToRefLow(arContext, abRideHorse);
     return 0;
   }
-  int emoveMode = 65;
+  int mode = 65;
   ActorPackage *package = AIProcess_GetActorPackageThatIsRunning(pproc);
   bool alwaysRun = false;
   if (package->HasFlag(13)) {
@@ -964,11 +964,11 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
     if (alwaysRun) {
       float radius = state->GetPatrolPointRadius();
       float shortDist = radius * radius;
-      emoveMode = AIProcess_CalculateMoveMode(pproc, ractor, fcurrentDistanceSq, shortDist, shortDist * 4,
+      mode = AIProcess_CalculateMoveMode(pproc, ractor, fcurrentDistanceSq, shortDist, shortDist * 4,
                            false, false);
     }
   }
-  AIProcess_SetActorsAnimation(pproc, ractor, emoveMode, alwaysRun);
+  AIProcess_SetActorsAnimation(pproc, ractor, mode, alwaysRun);
   if (teleport) {
     bool sameSpace = TESObjectREFR_Util_ExistInSameSpace(ractor, spref, true);
     float fspeed = Actor_GetMoveModeSpeed(ractor);

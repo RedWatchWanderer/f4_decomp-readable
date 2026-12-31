@@ -368,25 +368,25 @@ void GrenadeProjectile::InitHavok()
 {
     if (IsHavokInitialized() || !pParentCell)
         return;
-    bhkWorld* pworld = pParentCell->GetHavokWorld();
-    if (!pworld)
+    bhkWorld* pWorld = pParentCell->GetHavokWorld();
+    if (!pWorld)
         return;
     NiAVObject* p3D = Get3D();
     if (!p3D)
         return;
-    bhkWorldLock lock(pworld, bhkWorldLock::kWrite);
+    bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
     bhkUtilFunctions::MoveFirstCollisionObjectToRoot(*p3D, 0);
     unsigned int uiGroup = bCollisionGroupReset ? GetCollisionGroup() : Projectile::GetCollisionGroup();
     bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::DYNAMIC, true, false, true);
-    pworld->AddObjects(p3D, true, true, uiGroup, true, 0);
+    pWorld->AddObjects(p3D, true, true, uiGroup, true, 0);
     bhkUtilFunctions::SetLayerAndGroup(p3D, GetCollisionLayer(), uiGroup);
     bhkWorld::EnableCollision(p3D, true, true, false);
     bhkNPCollisionObject* pcollision = bhkUtilFunctions::FindFirstCollisionObject(p3D);
     if (pcollision)
     {
         hknpBodyId bodyId = pcollision->GetBodyId();
-        pworld->pWorld->enableBodyFlags(bodyId, hknpCollisionFlags(0x80), hknpWorld::REBUILD_COLLISION_CACHES);
-        pworld->pWorld->setBodyQuality(bodyId, hknpBodyQualityId(0xa), hknpWorld::REBUILD_COLLISION_CACHES);
+        pWorld->pWorld->enableBodyFlags(bodyId, hknpCollisionFlags(0x80), hknpWorld::REBUILD_COLLISION_CACHES);
+        pWorld->pWorld->setBodyQuality(bodyId, hknpBodyQualityId(0xa), hknpWorld::REBUILD_COLLISION_CACHES);
         SetVelocityDamping(IsMine() ? fMineLinearDamping.uValue.f : fGrenadeInitialLinearDamping.uValue.f,
                            IsMine() ? fMineAngularDamping.uValue.f : fGrenadeInitialAngularDamping.uValue.f);
     }
@@ -1524,22 +1524,22 @@ protected:
 // src: PC_PDB_2019 0x140fba2f0
 void GrenadeProjectile::SetVelocityDamping(float afLinearDamping, float afAngularDamping)
 {
-    bhkWorld* pworld = pParentCell ? pParentCell->GetHavokWorld() : 0;
+    bhkWorld* pWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
     bhkNPCollisionObject* pcollision = bhkUtilFunctions::FindFirstCollisionObject(Get3D());
-    if (pworld && pcollision)
+    if (pWorld && pcollision)
     {
-        bhkWorldLock lock(pworld, bhkWorldLock::kWrite);
+        bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
         hknpBodyId bodyId = pcollision->GetBodyId();
         if (bodyId.isValid())
         {
-            const hknpBody& body = pworld->pWorld->getBody(bodyId);
-            hknpMotion& motion = pworld->pWorld->accessMotion(body.m_motionId);
-            hknpMotionProperties motionProperties = pworld->pWorld->getMotionPropertiesLibrary()->getEntry(motion.m_motionPropertiesId);
+            const hknpBody& body = pWorld->pWorld->getBody(bodyId);
+            hknpMotion& motion = pWorld->pWorld->accessMotion(body.m_motionId);
+            hknpMotionProperties motionProperties = pWorld->pWorld->getMotionPropertiesLibrary()->getEntry(motion.m_motionPropertiesId);
             if (afLinearDamping >= 0.0f)
                 motionProperties.m_linearDamping = afLinearDamping;
             if (afAngularDamping >= 0.0f)
                 motionProperties.m_angularDamping = afAngularDamping;
-            motion.m_motionPropertiesId = pworld->pWorld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
+            motion.m_motionPropertiesId = pWorld->pWorld->accessMotionPropertiesLibrary()->addEntry(motionProperties);
         }
     }
 }

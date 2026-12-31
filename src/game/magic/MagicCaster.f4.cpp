@@ -927,13 +927,13 @@ public:
 // src: PC_PDB_2019 0x140c66750
 void MagicCaster::FinishCast()
 {
-    MagicItem* pcurrentSpell = pCurrentSpell;
-    if (BSTSingletonSDMBase_pinstanceS_Projectile && pcurrentSpell && pcurrentSpell->GetCastingType() == 2 && pcurrentSpell->GetDelivery() == 2)
+    MagicItem* pSpell = pCurrentSpell;
+    if (BSTSingletonSDMBase_pinstanceS_Projectile && pSpell && pSpell->GetCastingType() == 2 && pSpell->GetDelivery() == 2)
     {
         ProjectileLaunchData data;
         data.pShooter = GetCasterStatsObject(false);
         const bool bDualCasting = GetIsDualCasting();
-        data.pProjectileBase = pcurrentSpell->GetAVEffect()->GetProjectile(bDualCasting);
+        data.pProjectileBase = pSpell->GetAVEffect()->GetProjectile(bDualCasting);
         data.eCastingSource = GetCastingSource();
         Projectile::FindMatchingProjectileFunctor functor;
         NiPointer<Projectile> spprojectile = BSTSingletonSDMBase_pinstanceS_Projectile->Find(data, functor);

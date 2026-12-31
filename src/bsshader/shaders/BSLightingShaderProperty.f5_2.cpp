@@ -649,21 +649,21 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
             }
         }
 
-        BSEffectShaderData* peffectData = pEffectData;
-        if (peffectData && !(flags & FlagMask(BSSP_EYE_ENVIRONMENT_MAPPING))) {
+        BSEffectShaderData* effect = pEffectData;
+        if (effect && !(flags & FlagMask(BSSP_EYE_ENVIRONMENT_MAPPING))) {
             unsigned int technique = 0x204;
             if (flags & FlagMask(BSSP_VERTEX_COLORS)) technique = 0x205;
             if (flags & FlagMask(BSSP_SKINNED)) technique |= 2;
             if (!(flags & FlagMask(BSSP_MODEL_SPACE_NORMALS))) technique |= 0x800000;
-            if (peffectData->bFalloff) technique |= 0x2000;
-            if (peffectData->bFalloffColor) technique |= 0x4000;
-            if (peffectData->bGrayscaleToPaletteAlpha) technique |= 0x8000;
-            if (peffectData->bSoft) technique |= 0x800;
-            if (!peffectData->bNoAlphaTest && alpha && alpha->GetAlphaTesting()) technique |= 0x20000;
-            if (peffectData->bGrayscaleToPaletteColor) technique |= 0x400;
-            if (!peffectData->uiBlendMode) technique |= 0x20;
+            if (effect->bFalloff) technique |= 0x2000;
+            if (effect->bFalloffColor) technique |= 0x4000;
+            if (effect->bGrayscaleToPaletteAlpha) technique |= 0x8000;
+            if (effect->bSoft) technique |= 0x800;
+            if (!effect->bNoAlphaTest && alpha && alpha->GetAlphaTesting()) technique |= 0x20000;
+            if (effect->bGrayscaleToPaletteColor) technique |= 0x400;
+            if (!effect->uiBlendMode) technique |= 0x20;
             pass = passes->Replace(next, BSEffectShader_pInstance, this, apGeom, technique);
-            pass->eAccumulationHint = fade < 1.0f || peffectData->bAlphaBlend ? 1 : 0;
+            pass->eAccumulationHint = fade < 1.0f || effect->bAlphaBlend ? 1 : 0;
             pass->ucLODMode = lod;
             pass->SetLights(0, 0);
             next = pass->pNext;
@@ -1193,11 +1193,11 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
             pNext = pPass->pNext;
         }
 
-        BSEffectShaderData* peffectData = pEffectData;
+        BSEffectShaderData* pEffect = pEffectData;
         // Q14: the trim of the list is written in both arms of the effect-data test. The two calls merge after
         // register allocation, but the extra use of the pass list gives it the original's register (r15) with its
         // address formed before the draw test; with one shared call the registers rotate or the lea sinks.
-        if (peffectData) {
+        if (pEffect) {
             if (!(ulLocalFlags & FlagMask(BSSP_EYE_ENVIRONMENT_MAPPING))) {
                 unsigned int uimembraneTechnique = 0x204;
                 if (ulLocalFlags & FlagMask(BSSP_VERTEX_COLORS))
@@ -1206,25 +1206,25 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
                     uimembraneTechnique |= 2;
                 if (!(ulLocalFlags & FlagMask(BSSP_MODEL_SPACE_NORMALS)))
                     uimembraneTechnique |= 0x800000;
-                if (peffectData->bFalloff)
+                if (pEffect->bFalloff)
                     uimembraneTechnique |= 0x2000;
-                if (peffectData->bFalloffColor)
+                if (pEffect->bFalloffColor)
                     uimembraneTechnique |= 0x4000;
-                if (peffectData->bGrayscaleToPaletteAlpha)
+                if (pEffect->bGrayscaleToPaletteAlpha)
                     uimembraneTechnique |= 0x8000;
-                if (peffectData->bSoft)
+                if (pEffect->bSoft)
                     uimembraneTechnique |= 0x800;
-                if (!peffectData->bNoAlphaTest && pAlpha && pAlpha->GetAlphaTesting())
+                if (!pEffect->bNoAlphaTest && pAlpha && pAlpha->GetAlphaTesting())
                     uimembraneTechnique |= 0x20000;
-                if (peffectData->bGrayscaleToPaletteColor)
+                if (pEffect->bGrayscaleToPaletteColor)
                     uimembraneTechnique |= 0x400;
-                if (peffectData->uiBlendMode == 0)
+                if (pEffect->uiBlendMode == 0)
                     uimembraneTechnique |= 0x20;
                 pPass = pForwardPasses->Replace(pNext, BSEffectShader_pInstance, this, apGeom, uimembraneTechnique);
                 pNext = pPass->pNext;
                 pPass->eAccumulationHint = fFade < 1.0f ? 1 : 3;
                 pPass->SetLights(0, 0);
-                if (peffectData->spEnvironmentTexture) {
+                if (pEffect->spEnvironmentTexture) {
                     for (BSRenderPass* pCurrent = pForwardPasses->pPassList; pCurrent; pCurrent = pCurrent->pNext) {
                         switch (pCurrent->eAccumulationHint) {
                         case 0:

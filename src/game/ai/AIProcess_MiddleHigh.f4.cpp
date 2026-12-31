@@ -8243,7 +8243,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
     if (!pAlarmPackage || !pTargetActor)
         return;
 
-    BGSLocation* plocation = pTargetActor->GetCurrentLocation();
+    BGSLocation* pLocation = pTargetActor->GetCurrentLocation();
     BSSimpleList<Crime*>* pcrimelist = pAlarmPackage->GetCrimeList();
     Crime* pCrime = 0;
     if (pcrimelist)
@@ -8251,7 +8251,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
     unsigned int uiCrimeType = 0;
     if (pCrime)
         uiCrimeType = (unsigned int)pCrime->ecrime;
-    BGSArrestEvent arrestevent(apActor, pTargetActor, plocation, uiCrimeType);
+    BGSArrestEvent arrestevent(apActor, pTargetActor, pLocation, uiCrimeType);
     BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(BGSArrestEvent_uiIndex, &arrestevent);
 
     if (pTargetActor == pPlayer_2)
@@ -8925,11 +8925,11 @@ MiddleHighProcessData::MiddleHighProcessData()
     system->m_referencedObjects.pushBack(shape);
     shape->removeReference();
 
-    bhkPhysicsSystem* psystem = new bhkPhysicsSystem(*system);
+    bhkPhysicsSystem* physics = new bhkPhysicsSystem(*system);
     system->removeReference();
 
     MemoryContextScope context(0x41);
-    spPoseBound = new bhkNPCollisionObjectUnlinked(0, *psystem);
+    spPoseBound = new bhkNPCollisionObjectUnlinked(0, *physics);
 }
 }   // namespace ns_MiddleHighProcessData_ctor
 #pragma pop_macro("BSSIMPLELIST_SPECIAL_MEMBERS")

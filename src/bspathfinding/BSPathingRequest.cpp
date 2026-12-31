@@ -1153,7 +1153,7 @@ bool BSPathingRequest_UpdateRequest(QuestPathingRequest* object)
 void* BSPathingRequest_lambda_6dea40eb_ctor(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x1424c2c00  bspathfinding/BSPathingRequest.cpp:433
-// Stores into *result whether the 32-bit id at +0x20 of the entry equals the id the key points to; always returns 1.
+// Stores into *abRemove whether the 32-bit id at +0x20 of the entry equals the id the key points to; always returns 1.
 unsigned int BSPathingRequest_lambda_6dea40eb_operator_call(const unsigned int** key, const char* arNode, bool* abRemove)
 {
     *abRemove = *reinterpret_cast<const unsigned int*>(arNode + 0x20) == **key;

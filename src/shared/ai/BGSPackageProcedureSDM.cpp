@@ -1312,10 +1312,10 @@ void __fastcall BSTScatterTableBase_KillTable_IProcedureTreeExecState(KillTableS
     KillTableEntry *pentry = table->pTable;
     if (pentry != nullptr)
     {
-        unsigned int uisize = table->uiSize;
-        for (; uisize != 0; ++pentry)
+        unsigned int i = table->uiSize;
+        for (; i != 0; ++pentry)
         {
-            --uisize;
+            --i;
             if (pentry->pNext != nullptr)
             {
                 aFunctor(&pentry->Key, &pentry->Value);

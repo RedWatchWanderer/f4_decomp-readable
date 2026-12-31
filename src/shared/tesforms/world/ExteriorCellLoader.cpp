@@ -2558,9 +2558,9 @@ void CellLoaderTaskMap::BSTScatterTableBase_KillTable_lambda_390961f0(CancelFunc
     if (pTable)
     {
         BSTScatterTableEntry* pEntry = pTable;
-        for (unsigned int uisize = uiSize; uisize; )
+        for (unsigned int i = uiSize; i; )
         {
-            --uisize;
+            --i;
             if (pEntry->pNext)
             {
                 aFunctor(pEntry->uiKey, pEntry->spTask);

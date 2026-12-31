@@ -778,12 +778,12 @@ namespace
         unsigned char* pCursor = arData.pTransitionData;
         const unsigned int uiTargetState = *reinterpret_cast<unsigned int*>(pCursor);
         pCursor += sizeof(unsigned int);
-        float& pstoreBackCurrent = *reinterpret_cast<float*>(pCursor);
+        float& rfCurrentTime = *reinterpret_cast<float*>(pCursor);
         pCursor += sizeof(float);
         const float ftimeToMaintain = *reinterpret_cast<float*>(pCursor);
         pCursor += sizeof(float);
 
-        const float fCurrentTime = pstoreBackCurrent;
+        const float fCurrentTime = rfCurrentTime;
         const float fnewtime = fCurrentTime + afUpdateTime;
         if (fCurrentTime > ftimeToMaintain)
         {
@@ -795,11 +795,11 @@ namespace
                 fTotalTimeInv,
                 uiTargetState,
                 afUpdateTime);
-            pstoreBackCurrent = fnewtime;
+            rfCurrentTime = fnewtime;
             return result;
         }
 
-        pstoreBackCurrent = fnewtime;
+        rfCurrentTime = fnewtime;
         return STATE_TRANSITION_NOT_DONE;
     }
 }

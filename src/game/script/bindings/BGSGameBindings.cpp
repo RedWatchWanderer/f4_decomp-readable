@@ -5437,11 +5437,11 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BSStorage_Read_bool(char* self, char* arkValue)
 {
-    uint8_t ucbytes;
+    uint8_t out1;
     char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &ucbytes);
+    uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (eresult == 0) {
-        uint8_t value3 = ucbytes;
+        uint8_t value3 = out1;
         *arkValue = value3;
     }
     return eresult;

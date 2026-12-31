@@ -577,7 +577,7 @@ struct Geometry141bb0d20 {
 void NiAVObject_SetSelectiveUpdateFlags(Geometry141bb0d20* object, bool* first, bool* second, bool* third);
 
 // src: RTTI - BSGeometry, virtual function slot 47: the base behaviour, then for skinned geometry set flag bits
-// 4 and 2, *first = true and *third = false.
+// 4 and 2, *bSelectiveUpdate = true and *bRigid = false.
 void Geometry141bb0d20::BSGeometry_SetSelectiveUpdateFlags(bool* bSelectiveUpdate, bool* bSelectiveUpdateTransforms, bool* bRigid)
 {
     NiAVObject_SetSelectiveUpdateFlags(this, bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid);

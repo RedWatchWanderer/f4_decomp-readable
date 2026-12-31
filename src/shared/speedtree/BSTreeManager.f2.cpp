@@ -232,11 +232,11 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
     }
     const float speed = dota > 0 ? arData.fFrontFrequency : arData.fBackFrequency;
     const float fSideAmplitude = arData.fSideAmplitude;
-    const float fphase =
+    const float time =
         (apTreeNode->fRunningTime + s_fCosTableA[static_cast<int>((512.0f / NI_TWO_PI_BSTreeManager) * phase) & 511]) *
         afWindStrength;
-    const float side = GetWindNoise(fphase * arData.fSideFrequency, BranchNoise);
-    const float bend = GetWindNoise(fphase * speed, BranchNoise);
+    const float side = GetWindNoise(time * arData.fSideFrequency, BranchNoise);
+    const float bend = GetWindNoise(time * speed, BranchNoise);
     NiQuaternion quatFrontAndBack(bend * amplitude, branchWindTangent);
     NiQuaternion quatSide(side * fSideAmplitude, trunkAxis);
     NiQuaternion finalQuat;

@@ -377,7 +377,7 @@ struct Source142537e00 {
     virtual void* GetValue(uint32_t* value);
 };
 
-// Read the source's value into `*value` (through a local) and pass its status back.
+// Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE(Source142537e00* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;

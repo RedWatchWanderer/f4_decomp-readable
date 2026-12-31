@@ -22132,16 +22132,16 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
         }
         multibound = value30;
     }
-    Object8* pshape = ExtraDataList_GetOcclusionShape(spExtraList_pPtr);
-    if (pshape != 0)
+    Object8* occlusion = ExtraDataList_GetOcclusionShape(spExtraList_pPtr);
+    if (occlusion != 0)
     {
-        pshape->m10 = data_Location_x;
-        pshape->m14 = data_Location_y;
-        pshape->m18 = data_Location_z;
-        (&pshape->m54)[0] = 1;
+        occlusion->m10 = data_Location_x;
+        occlusion->m14 = data_Location_y;
+        occlusion->m18 = data_Location_z;
+        (&occlusion->m54)[0] = 1;
         NiMatrix3& orientation2 = *TESObjectREFR_GetOrientation(this, &rot2);
-        *(NiMatrix3*)&pshape->m20 = orientation2;
-        (&pshape->m54)[0] = 1;
+        *(NiMatrix3*)&occlusion->m20 = orientation2;
+        (&occlusion->m54)[0] = 1;
     }
 }
 }   // namespace ns_TESObjectREFR_UpdateMultiBoundPrimitive

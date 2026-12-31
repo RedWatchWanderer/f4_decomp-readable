@@ -782,16 +782,16 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
     for (unsigned row = 0; row < 2; ++row) {
         float x = -arData.fSizeX;
         for (unsigned column = 0; column < 2; ++column) {
-            hknpBodyCinfo& rbodyCInfo = psystemData->m_bodyCinfos[index++];
-            if (rbodyCInfo.m_shape) {
+            hknpBodyCinfo& body = psystemData->m_bodyCinfos[index++];
+            if (body.m_shape) {
                 NiPoint3A pos(arData.origin);
                 pos.x += x;
                 pos.y += y;
-                rbodyCInfo.m_position = pos.ToHavok();
-                rbodyCInfo.m_orientation(0) = s;
-                rbodyCInfo.m_orientation(1) = 0.0f;
-                rbodyCInfo.m_orientation(2) = 0.0f;
-                rbodyCInfo.m_orientation(3) = c;
+                body.m_position = pos.ToHavok();
+                body.m_orientation(0) = s;
+                body.m_orientation(1) = 0.0f;
+                body.m_orientation(2) = 0.0f;
+                body.m_orientation(3) = c;
             }
             x += arData.fSizeX;
         }

@@ -1034,9 +1034,9 @@ void BSTScatterTableBase_KillTable_PlayerCharacter_2(
 {
     ScatterEntry_Vats* pentry = pTableBase->pTable;
     if (pentry != nullptr) {
-        unsigned int uisize = pTableBase->uiSize;
-        for (; uisize != 0;) {
-            --uisize;
+        unsigned int i = pTableBase->uiSize;
+        for (; i != 0;) {
+            --i;
             if (pentry->pNext != nullptr) {
                 unsigned keyCopy = pentry->key;
                 aFunctor(&keyCopy, &pentry->value);

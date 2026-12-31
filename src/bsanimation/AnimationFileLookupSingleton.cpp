@@ -664,19 +664,19 @@ bool ReadAnimiationFileData(BSResourceNiBinaryStream* arGeneratorDataFile, uint3
         if (*arVersion >= 3)
             BSResourceNiBinaryStream_GetLine(arGeneratorDataFile, aReadFilename, 0x400, 10);
         BSResourceNiBinaryStream_GetLine(arGeneratorDataFile, readData, 0x400, 10);
-        unsigned int uinumFiles = atoi(readData);
+        unsigned int uiNumFiles = atoi(readData);
 
         {
             HeapAllocatorFunctor arFunctor(arFilesInProjectA);
             BSTArrayBase_SetAllocSize(&arFilesInProjectA->base,
                           *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),
-                          arFilesInProjectA->allocator.capacity, uinumFiles, 8);
+                          arFilesInProjectA->allocator.capacity, uiNumFiles, 8);
         }
 
-        bool returnVal = uinumFiles != 0;
-        if (uinumFiles != 0)
+        bool returnVal = uiNumFiles != 0;
+        if (uiNumFiles != 0)
         {
-            int64_t iNumFiles = uinumFiles;
+            int64_t iNumFiles = uiNumFiles;
             do
             {
                 BSResourceNiBinaryStream_GetLine(arGeneratorDataFile, readData, 0x400, 10);

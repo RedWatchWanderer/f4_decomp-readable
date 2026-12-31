@@ -247,17 +247,17 @@ struct BSCoreServicesManager {
 // Submits GetMOTDAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425da280
 uint64_t BSCoreServicesManager::GetMOTDAsync(Fn_t aCallback) {
-    uint64_t uirequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized) {
         AsyncOp asyncProxy = bnet_CMS_ListMessages(iEnv, 1, CallbackBind_t(this, (void(*)())BSPlatform_BSCoreServicesManager_OnGetMOTD));
-        uirequestId = asyncProxy.uiRequestId;
-        if (uirequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_CMS_ListMessages);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_CMS_ListMessages);
         }
     }
-    return uirequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform
@@ -438,17 +438,17 @@ struct BSCoreServicesManager {
 // Submits GetExternalServerStatusAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425da620
 uint64_t BSCoreServicesManager::GetExternalServerStatusAsync(Fn_t aCallback) {
-    uint64_t uRequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized) {
         AsyncOp asyncProxy = bnet_Status_GetExtServerStatus(iEnv, CallbackBind_t(this, (void(*)())BSPlatform_BSCoreServicesManager_OnGetExternalServerStatus));
-        uRequestId = asyncProxy.uiRequestId;
-        if (uRequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uRequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uRequestId, str_bnet_Status_GetExtServerStatus);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Status_GetExtServerStatus);
         }
     }
-    return uRequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform

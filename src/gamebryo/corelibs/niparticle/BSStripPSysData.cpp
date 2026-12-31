@@ -716,7 +716,7 @@ struct Owner_141c7e090 {
     Group_141c7e090* groups;  // b0
 };
 
-// src: reasoned; the address of the +0x78 data of element `element` in group `group`. Name unknown.
+// src: reasoned; the address of the +0x78 data of element `ausPoint` in group `ausParticle`. Name unknown.
 void* BSStripPSysData_GetPointNorms(Owner_141c7e090* owner, unsigned short ausParticle, unsigned short ausPoint)
 {
     return owner->groups[ausParticle].elements[ausPoint].data;

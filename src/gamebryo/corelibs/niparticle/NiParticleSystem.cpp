@@ -253,23 +253,23 @@ struct ChildNode {
 
 // Writes the writer's flag and value, then asks the serializer to visit every child.
 // src: reasoned name
-void NiParticleSystem_SaveBinary(Writer* self, Serializer* kStream)
+void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
 {
     NiParticles_SaveBinary(self);
 
     uint8_t flag = self->flag;
-    Stream* stream = kStream->stream;
+    Stream* stream = serializer->stream;
     stream->count += stream->vtable->write(stream, &flag, 1);
 
     uint32_t value = self->value;
-    stream = kStream->stream;
+    stream = serializer->stream;
     stream->count += stream->vtable->write(stream, &value, 4);
 
     ChildNode* kIter = (ChildNode*)self->children;
     while (kIter != NULL) {
         void*& child = kIter->child;
         kIter = kIter->next;
-        kStream->vtable->visit(kStream, child);
+        serializer->vtable->visit(serializer, child);
     }
 }
 

@@ -2990,10 +2990,10 @@ void BSHash::MakeDirAndFile(char const* apString, BSHash& arDirHash, BSHash& arF
         pfile[1] = 0;
     }
 
-    size_t ilength = strlen(pfile);
-    if (pfile[ilength - 1] == '\\')
+    size_t len = strlen(pfile);
+    if (pfile[len - 1] == '\\')
     {
-        pfile[ilength - 1] = 0;
+        pfile[len - 1] = 0;
     }
 
     unsigned char first = (unsigned char)tolower((unsigned char)pfile[0]);

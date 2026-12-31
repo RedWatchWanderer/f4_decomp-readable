@@ -1630,10 +1630,10 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     }
 
     NiPoint3 origPoint;
-    NiAVObject* pprojectile = GetFireNode(BGSEquipIndex_DEFAULT);
-    if (pprojectile)
+    NiAVObject* pFireNode = GetFireNode(BGSEquipIndex_DEFAULT);
+    if (pFireNode)
     {
-        origPoint = pprojectile->m_kWorld.m_Translate;
+        origPoint = pFireNode->m_kWorld.m_Translate;
     }
     else
     {

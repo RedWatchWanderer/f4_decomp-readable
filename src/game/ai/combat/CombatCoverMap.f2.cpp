@@ -225,29 +225,29 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
 {
     arOffsetArray.Clear();
 
-    const CombatCoverSearchData& searchData = apCoverSearch->SearchData;
+    const CombatCoverSearchData& rSearchData = apCoverSearch->SearchData;
     float fWidth;
     if (arCoverEdgeSegment.TestFlag(2))
         fWidth = arCoverEdgeSegment.fOffsetArray[1] - arCoverEdgeSegment.fOffsetArray[0];
     else
-        fWidth = searchData.fNavmeshRadius * 2.0f;
-    float fwidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
+        fWidth = rSearchData.fNavmeshRadius * 2.0f;
+    float fReservationWidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
 
-    if (searchData.CheckUseEdges(arCoverEdgeSegment))
+    if (rSearchData.CheckUseEdges(arCoverEdgeSegment))
     {
-        float fOffset0 = searchData.GetEdgeOffset(arCoverEdgeSegment, 0);
-        if (arCoverEdgeSegment.TestFlag(0) && CheckOffset(fOffset0, fwidth))
+        float fOffset0 = rSearchData.GetEdgeOffset(arCoverEdgeSegment, 0);
+        if (arCoverEdgeSegment.TestFlag(0) && CheckOffset(fOffset0, fReservationWidth))
             AddCoverOffset(arOffsetArray, fOffset0, 0, true);
 
-        float fOffset1 = searchData.GetEdgeOffset(arCoverEdgeSegment, 1);
-        if (arCoverEdgeSegment.TestFlag(1) && CheckOffset(fOffset1, fwidth))
+        float fOffset1 = rSearchData.GetEdgeOffset(arCoverEdgeSegment, 1);
+        if (arCoverEdgeSegment.TestFlag(1) && CheckOffset(fOffset1, fReservationWidth))
             AddCoverOffset(arOffsetArray, fOffset1, 1, true);
     }
 
-    if (searchData.CheckUseEdgeMiddle(arCoverEdgeSegment))
+    if (rSearchData.CheckUseEdgeMiddle(arCoverEdgeSegment))
     {
         float fedgeLength = arCoverEdgeSegment.fOffsetArray[1] - arCoverEdgeSegment.fOffsetArray[0];
-        float fCount = FloorFloat(fedgeLength / fwidth);
+        float fCount = FloorFloat(fedgeLength / fReservationWidth);
         if (fCount <= real_3f800000)
             fCount = real_3f800000;
         float fStep = fedgeLength / fCount;
@@ -259,7 +259,7 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
         coverSegment.fOffsetArray[1] = arCoverEdgeSegment.fOffsetArray[1];
 
         float fDesired = apCoverSearch->fCurrentCoverOffset;
-        if (!searchData.TestSearchFlag(9))
+        if (!rSearchData.TestSearchFlag(9))
         {
             if (fDesired >= 0.0f)
                 fDesired = ClampFloat(fDesired, arCoverEdgeSegment.fOffsetArray[0], arCoverEdgeSegment.fOffsetArray[1]);
@@ -278,13 +278,13 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
             if (SegmentArray.empty())
             {
                 fOffset = ClampFloat(fOffset, arCoverEdgeSegment.fOffsetArray[0], arCoverEdgeSegment.fOffsetArray[1]);
-                unsigned int uiDir = CalculateCoverDirectionInline(arCoverEdge, searchData, fOffset);
+                unsigned int uiDir = CalculateCoverDirectionInline(arCoverEdge, rSearchData, fOffset);
                 AddCoverOffset(arOffsetArray, fOffset, uiDir, false);
             }
-            else { CombatCoverSegment closestSegment; if (FindClosestFreeSegment(coverSegment, fwidth, fOffset, closestSegment))
+            else { CombatCoverSegment closestSegment; if (FindClosestFreeSegment(coverSegment, fReservationWidth, fOffset, closestSegment))
             {
                 fOffset = ClampFloat(fOffset, closestSegment.fOffsetArray[0], closestSegment.fOffsetArray[1]);
-                unsigned int uiDir = CalculateCoverDirection(arCoverEdge, searchData, fOffset);
+                unsigned int uiDir = CalculateCoverDirection(arCoverEdge, rSearchData, fOffset);
                 AddCoverOffset(arOffsetArray, fOffset, uiDir, false);
             } }
         }
@@ -300,15 +300,15 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
                 float fOffset = ((float)i * fStep + freservationRadius) + arCoverEdgeSegment.fOffsetArray[0];
                 if (SegmentArray.empty())
                 {
-                    unsigned int uiDir = CalculateCoverDirectionInline(arCoverEdge, searchData, fOffset);
+                    unsigned int uiDir = CalculateCoverDirectionInline(arCoverEdge, rSearchData, fOffset);
                     AddCoverOffset(arOffsetArray, fOffset, uiDir, false);
                 }
-                else { CombatCoverSegment closestSegment; if (FindClosestFreeSegment(coverSegment, fwidth, fOffset, closestSegment))
+                else { CombatCoverSegment closestSegment; if (FindClosestFreeSegment(coverSegment, fReservationWidth, fOffset, closestSegment))
                 {
                     fOffset = ClampFloat(fOffset, closestSegment.fOffsetArray[0], closestSegment.fOffsetArray[1]);
                     if (fabsf(fOffset - fLastOffset) > real_38d1b717)
                     {
-                        unsigned int uiDir = CalculateCoverDirectionInline(arCoverEdge, searchData, fOffset);
+                        unsigned int uiDir = CalculateCoverDirectionInline(arCoverEdge, rSearchData, fOffset);
                         AddCoverOffset(arOffsetArray, fOffset, uiDir, false);
                         fLastOffset = fOffset;
                     }

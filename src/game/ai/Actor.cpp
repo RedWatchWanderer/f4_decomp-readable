@@ -3397,12 +3397,12 @@ void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
         }
     }
 
-    Parent* pnode = apObj->unk20();
-    if (pnode != nullptr)
+    Parent* parent = apObj->unk20();
+    if (parent != nullptr)
     {
-        for (uint32_t ui = 0; ui < pnode->childCount; ui++)
+        for (uint32_t ui = 0; ui < parent->childCount; ui++)
         {
-            Child* child = pnode->children[ui];
+            Child* child = parent->children[ui];
             if (child != nullptr)
                 Actor_FadeSkins(target, (NiAVObject*)child, afAlpha);
         }
@@ -27353,21 +27353,21 @@ static inline hkVector4 NiToHk(const NiPoint3& p)
 // src: PC_PDB_2019 0x140d9c8e0
 NiNode* Actor::GetClosestBone(NiPoint3& arImpactLocation, NiPoint3 const& arMovementDirection)
 {
-    NiAVObject* proot = TESObjectREFR::Get3D();
+    NiAVObject* p3D = TESObjectREFR::Get3D();
     float fpickLength = 512.0f;
     NiPoint3 dir = arMovementDirection;
     NiPoint3_UnitizeVector(dir);
     NiPoint3 pos = dir * fpickLength;
     pos *= 0.5f;
     NiPoint3 origin = arImpactLocation - pos;
-    NiAVObject* pclosestObject = Projectile::PickSceneGraph(proot, origin, dir, fpickLength, false);
+    NiAVObject* pclosestObject = Projectile::PickSceneGraph(p3D, origin, dir, fpickLength, false);
     if (pclosestObject) {
         arImpactLocation = dir * fpickLength + origin;
     } else {
         hkSphere hitSphere;
         hitSphere.setPosition(NiToHk(arImpactLocation));
         hitSphere.setRadius(200.0f);
-        pclosestObject = TESHavokUtilities::GetClosestBipedAVObject(proot, hitSphere, false);
+        pclosestObject = TESHavokUtilities::GetClosestBipedAVObject(p3D, hitSphere, false);
         if (pclosestObject) arImpactLocation = pclosestObject->translate;
     }
     return pclosestObject ? pclosestObject->IsNode() : 0;

@@ -6993,13 +6993,13 @@ float Actor::CalculateCachedForwardLength() const
     Object boundMin;
     vtbl->unk498(this, &boundMin);
     float result;
-    float fresult = boundMax.y;
-    if (fresult - boundMin.y > 0.0f) {
-        fresult *= GetScale();
+    float length = boundMax.y;
+    if (length - boundMin.y > 0.0f) {
+        length *= GetScale();
         CachedValues* middleHigh = pCurrentProcess ? pCurrentProcess->pCachedValues : 0;
-        result = fresult;
+        result = length;
         if (middleHigh) {
-            middleHigh->cachedForwardLength = fresult;
+            middleHigh->cachedForwardLength = length;
             middleHigh->flags |= 0x8000;
         }
     } else {

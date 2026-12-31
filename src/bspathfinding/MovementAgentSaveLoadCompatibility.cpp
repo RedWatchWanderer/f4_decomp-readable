@@ -127,7 +127,7 @@ struct Self_14252fb10 {
     virtual uint32_t Read(uint32_t* value);
 };
 
-// Reads one 32-bit value through the object's fifth virtual function and stores it into *out; returns what the read reports.
+// Reads one 32-bit value through the object's fifth virtual function and stores it into *areRetValue; returns what the read reports.
 uint32_t BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper(Self_14252fb10* object, uint32_t* areRetValue)
 {
     uint32_t ivalue;
@@ -146,7 +146,7 @@ struct Source14252fb30 {
     virtual void* GetValue(uint32_t* value);
 };
 
-// Read the source's value into `*value` (through a local) and pass its status back.
+// Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoadScrapper(Source14252fb30* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;

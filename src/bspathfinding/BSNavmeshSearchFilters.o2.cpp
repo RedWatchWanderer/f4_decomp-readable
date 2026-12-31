@@ -287,7 +287,7 @@ extern const float real_3f800000;  // the base factor
 
 float BSPathingAvoidNodeArray_GetCostForPoint(void* source, const void* point);
 
-// Scales *factor by the source's value at the point (+0xC of the record, BSPathingAvoidNodeArray_GetCostForPoint) plus real_3f800000, when the
+// Scales *arfInOutCost by the source's value at the point (+0xC of the record, BSPathingAvoidNodeArray_GetCostForPoint) plus real_3f800000, when the
 // holder has a source; always answers true.
 bool NavmeshSearchAvoidNodeFilter_CanCrossEdge(void** holder, const char* arTraversalData, float* arfInOutCost)
 {

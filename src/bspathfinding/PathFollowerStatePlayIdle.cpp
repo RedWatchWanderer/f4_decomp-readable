@@ -346,7 +346,7 @@ struct Source142567fe0 {
     virtual void* GetValue(uint32_t* value);
 };
 
-// Read the source's value into `*value` (through a local) and pass its status back.
+// Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567fe0* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;

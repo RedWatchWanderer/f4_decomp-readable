@@ -241,20 +241,20 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
     pLastLoadedCell = 0;
     pLastLoadedWorld = 0;
     TESFile* pFoundFile = 0;
-    TESForm* pform = TESForm::GetFormByNumericID(arData.iParentSpaceID);
-    if (pform)
+    TESForm* pParentSpace = TESForm::GetFormByNumericID(arData.iParentSpaceID);
+    if (pParentSpace)
     {
-        const TESFileArray* pArray = pform->SourceFiles.pArray;
+        const TESFileArray* pArray = pParentSpace->SourceFiles.pArray;
         int iFile = (pArray ? pArray->uiSize : 0) - 1;
         for (; iFile >= 0 && !pFoundFile; --iFile)
         {
-            TESFile* pFile = pform->GetFile(iFile)->GetThreadSafeFile(0x4000);
-            int iFormType = pform->cFormType;
+            TESFile* pFile = pParentSpace->GetFile(iFile)->GetThreadSafeFile(0x4000);
+            int iFormType = pParentSpace->cFormType;
             switch (iFormType)
             {
             case 63:   // a cell
             {
-                TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pform);
+                TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pParentSpace);
                 unsigned int uitempoffset = pCell->GetTempDataOffset(pFile);
                 bool bFound;
                 if (uitempoffset)
@@ -270,7 +270,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
             }
             case 74:   // a worldspace
             {
-                TESWorldSpace* pWorld = static_cast<TESWorldSpace*>(pform);
+                TESWorldSpace* pWorld = static_cast<TESWorldSpace*>(pParentSpace);
                 unsigned int uiCellKey = arData.uiCellKey;
                 if (pWorld->FindCellInFile(pFile, (short)(uiCellKey >> 16), (short)uiCellKey)
                     && TESObjectCELL::FindReferenceInFile(pFile, arData.iRefID))

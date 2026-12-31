@@ -3208,16 +3208,16 @@ inline void FreeEntries(TableEntry* entries)
 
 void BSTScatterTableBase_KillTable_TESObjectACTIDefs(HashTable* table, ClearEntry aFunctor, bool abFreeMemory)
 {
-    TableEntry* pentry = table->entries;
-    if (pentry)
+    TableEntry* entry = table->entries;
+    if (entry)
     {
-        for (uint32_t uisize = table->capacity; uisize != 0; ++pentry)
+        for (uint32_t uisize = table->capacity; uisize != 0; ++entry)
         {
             --uisize;
-            if (pentry->next)
+            if (entry->next)
             {
-                aFunctor(pentry, &pentry->value);
-                pentry->next = 0;
+                aFunctor(entry, &entry->value);
+                entry->next = 0;
             }
         }
         if (abFreeMemory)
@@ -3351,17 +3351,17 @@ typedef void (*HashMapEntryVisitor)(HashMapEntry* entry, BGSLocalizedString* val
 
 void BSTScatterTableBase_KillTable_uint_BGSLocalizedString(HashMap* map, HashMapEntryVisitor aFunctor, bool abFreeMemory)
 {
-    HashMapEntry* pentry = map->entries;
-    if (pentry) {
+    HashMapEntry* entries = map->entries;
+    if (entries) {
         uint32_t uisize = map->capacity;
         while (uisize != 0) {
             --uisize;
-            if (pentry->next) {
-                aFunctor(pentry, &pentry->value);
-                pentry->next = 0;
-                BSFixedStringCS_dtor(&pentry->value);
+            if (entries->next) {
+                aFunctor(entries, &entries->value);
+                entries->next = 0;
+                BSFixedStringCS_dtor(&entries->value);
             }
-            ++pentry;
+            ++entries;
         }
         if (abFreeMemory) {
             HashMapEntry* block = map->entries;

@@ -65,8 +65,8 @@ bool EffectSetting_FilterCompare(EffectSetting *, const EffectFilter *, bool, un
 RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilter, bool abAnyFlags,
                           unsigned aiFlagsNotSet, bool abSortByEffectName) {
   RecordList *presult = new RecordList;
-  for (RecordList *pnode = &EffectSettingCollection_Instance; pnode; pnode = pnode->next) {
-    EffectSetting *peffect = pnode->item;
+  for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->next) {
+    EffectSetting *peffect = source->item;
     if (!peffect)
       break;
     if (apFilter && !EffectSetting_FilterCompare(peffect, apFilter, abAnyFlags, aiFlagsNotSet))
@@ -342,11 +342,11 @@ public:
 
 void EffectSettingCollection::ClearData()
 {
-    BSSimpleList<EffectSetting*>* pnode = this;
-    while (pnode && pnode->m_item)
+    BSSimpleList<EffectSetting*>* it = this;
+    while (it && it->m_item)
     {
-        delete pnode->m_item;
-        pnode = pnode->m_pkNext;
+        delete it->m_item;
+        it = it->m_pkNext;
     }
     while (m_pkNext)
     {

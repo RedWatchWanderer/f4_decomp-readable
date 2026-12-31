@@ -6463,10 +6463,10 @@ public:
 void PlayerCharacter::RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex, bool abQueue3DTasks)
 {
     if (TESObjectREFR::Get3D()) {
-        BipedHolder* spbiped = GetBiped(true);
+        BipedHolder* holder = GetBiped(true);
         if (BSTSingletonSDMBase_pinstanceS_VATS && BSTSingletonSDMBase_pinstanceS_VATS->GetMode() == 1)
             BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(false, true, false);
-        BipedAnim* biped = spbiped->pBiped;
+        BipedAnim* biped = holder->pBiped;
         if (biped) {
             BIPED_OBJECT slot = BipedAnim::GetBipedObject(this, arWeapon.pObject, aEquipIndex);
             biped->RemoveBipedWeapon(slot, abQueue3DTasks);

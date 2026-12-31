@@ -320,16 +320,16 @@ bool BSTempEffectSPG::Update(float afTimeDelta)
     {
         KeepVisible();
         float windSpeed = -1.0f;
-        float fwindAngle = -1.0f;
+        float windAngle = -1.0f;
         if ((Sky::GetInstance()->uiFlags & 0x100000) > 0)
         {
             windSpeed = fPrecipWindMult.uValue.f * Sky::GetInstance()->fWindSpeed;
-            fwindAngle = Sky::GetInstance()->fWindAngle;
+            windAngle = Sky::GetInstance()->fWindAngle;
         }
 
         BGSShaderParticleGeometryData::UpdateShaderGeometry(spGeometry, Main_spWorldRoot->pCamera,
             afTimeDelta, static_cast<float>(pSPGData->GetValue(BGSShaderParticleGeometryData::kParticleCount).u),
-            alpha, windSpeed, fwindAngle);
+            alpha, windSpeed, windAngle);
     }
     else
         visible = false;

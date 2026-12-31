@@ -326,7 +326,7 @@ public:
     void GetValueDegree3(float t, float* out, unsigned int dimension, NiBSplineBasisData* basisData, unsigned int handle);
 };
 
-// Evaluates a degree 3 B-spline of `dimension` floats at time t into out.
+// Evaluates a degree 3 B-spline of `uiDimension` floats at time t into out.
 // handle is the offset of this curve's control points in the shared float array.
 void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int uiDimension,
                    NiBSplineBasisData* pkBasisData, unsigned int kControlPointHandle)

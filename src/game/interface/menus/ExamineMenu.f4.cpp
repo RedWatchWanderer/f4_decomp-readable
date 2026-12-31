@@ -5082,22 +5082,22 @@ void ExamineMenu::HighlightWeaponPart()
             BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::kVATSTargetDrawAll, true, true, BSShaderProperty::kVATSTarget);
             VatsEffectControl::ClearTargets();
             VatsEffectControl::Disable(true);
-            NiNode* pnode;
+            NiNode* pSelected;
             if (SlotObjects.base.size && uiSlotObjectIndex < SlotObjects.base.size) {
-                pnode = SlotObjects[uiSlotObjectIndex].first->IsNode();
+                pSelected = SlotObjects[uiSlotObjectIndex].first->IsNode();
             } else {
-                pnode = nullptr;
+                pSelected = nullptr;
             }
             for (uint32_t i = 0; i < SlotObjects.base.size; ++i) {
                 NiNode* pNode = SlotObjects[i].first->IsNode();
-                if (pNode && pNode == pnode) {
-                    RecursiveWeaponTree(pnode);
+                if (pNode && pNode == pSelected) {
+                    RecursiveWeaponTree(pSelected);
                 } else {
                     VatsEffectControl_EffectOccluders.Add(NiPointer<NiAVObject>(SlotObjects[i].first));
-                    RecursiveWeaponTreeReparentedOnly(pNode, pnode, false);
+                    RecursiveWeaponTreeReparentedOnly(pNode, pSelected, false);
                 }
             }
-            RecursiveWeaponTreeReparentedOnly(GetCurrent3D()->IsNode(), pnode, false);
+            RecursiveWeaponTreeReparentedOnly(GetCurrent3D()->IsNode(), pSelected, false);
         }
         _3DModelManager.CenterOnBoundCenter();
     }

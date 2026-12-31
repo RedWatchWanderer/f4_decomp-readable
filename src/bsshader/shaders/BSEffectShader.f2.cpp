@@ -531,8 +531,8 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
     ShaderBufferSlot* vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     float* vertexFallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp.x;
     if (GetFlags() & 4) {
-        if (MaterialTexture* ptexture = apMaterial->GetTexture(0x58)) {
-            Texture* binding = ptexture->GetBinding();
+        if (MaterialTexture* base = apMaterial->GetTexture(0x58)) {
+            Texture* binding = base->GetBinding();
             uint32_t mode = apMaterial->GetBaseAddressMode();
             GetTextureStage().BindTexture(0, binding, binding ? binding->pSRView : 0);
             GetTextureStage().SetAddressMode(0, mode);

@@ -434,7 +434,7 @@ struct BSModsManager {
 // Submits the GetAuthoredContentListAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x142580720
 uint64_t BSModsManager::GetAuthoredContentListAsync(LocalFn aCallback) {
-    uint64_t uirequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
         BSSearchParams searchParams;
         int32_t iMax = uiDefaultNumSearchResults_uValue_str;
@@ -465,14 +465,14 @@ uint64_t BSModsManager::GetAuthoredContentListAsync(LocalFn aCallback) {
             pAccountMgr->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSModsManager_OnGetAuthoredContentList));
-        uirequestId = asyncProxy.uiRequestId;
-        if (uirequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListAuthoredContent);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListAuthoredContent);
         }
     }
-    return uirequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform
@@ -732,7 +732,7 @@ struct BSModsManager {
 // Submits GetSubscribedContentListAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x142580c20
 uint64_t BSModsManager::GetSubscribedContentListAsync(LocalFn aCallback) {
-    uint64_t uirequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
         BSSearchParams searchParams;
         int32_t iMax = uiDefaultNumSearchResults_uValue_str;
@@ -763,14 +763,14 @@ uint64_t BSModsManager::GetSubscribedContentListAsync(LocalFn aCallback) {
             pAccountMgr->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSModsManager_OnGetSubscribedContentList));
-        uirequestId = asyncProxy.uiRequestId;
-        if (uirequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListSubscribed);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListSubscribed);
         }
     }
-    return uirequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform
@@ -1030,7 +1030,7 @@ struct BSModsManager {
 // Submits GetFollowedContentListAsync request and registers its completion callback.
 // src: PC_PDB_2019 0x1425811a0
 uint64_t BSModsManager::GetFollowedContentListAsync(LocalFn aCallback) {
-    uint64_t uirequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     if (pPlatform && pPlatform->bInitialized && pAccountMgr && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountMgr, true)) {
         BSSearchParams searchParams;
         int32_t iMax = uiDefaultNumSearchResults_uValue_str;
@@ -1061,14 +1061,14 @@ uint64_t BSModsManager::GetFollowedContentListAsync(LocalFn aCallback) {
             pAccountMgr->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSModsManager_OnGetFollowedContentList));
-        uirequestId = asyncProxy.uiRequestId;
-        if (uirequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uirequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListFollowed);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListFollowed);
         }
     }
-    return uirequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform
@@ -2311,9 +2311,9 @@ void BSPlatform::BSModsManager::OnGetCategories(
 
     RequestType* prequest = dynamic_cast<RequestType*>(prequestBase);
     if (prequest) {
-        BNetResult eresult = GetBNetResult(aeErrorCode);
+        BNetResult bnetResult = GetBNetResult(aeErrorCode);
         const bnet::UgcListCategoriesResult* rcategories = aspResult.ptr;
-        if (rcategories && eresult == BNET_RESULT_OK) {
+        if (rcategories && bnetResult == BNET_RESULT_OK) {
             categories.Clear(true);
             categories.SetAllocSize(rcategories->count);
 
@@ -2325,7 +2325,7 @@ void BSPlatform::BSModsManager::OnGetCategories(
         }
 
         if (prequest->callback) {
-            prequest->callback(eresult, aOperationId, categories);
+            prequest->callback(bnetResult, aOperationId, categories);
         }
     }
 

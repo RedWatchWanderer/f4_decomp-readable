@@ -2558,8 +2558,8 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
     BSScrapArray<BSFixedStringObject> pluginFiles;
     CreationClubPluginUtility_GetPluginFilesFromManifest(manifestFile, pluginFiles);
     for (BSFixedStringObject* pFile = pluginFiles.begin(), *pEnd = pluginFiles.end(); pFile != pEnd; ++pFile) {
-      TESFile* pfile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pFile->QString());
-      if (pfile && pfile->GetChecked())
+      TESFile* pListFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pFile->QString());
+      if (pListFile && pListFile->GetChecked())
         newObject.SetMember("installed", Value(true));
     }
   } else {

@@ -4909,7 +4909,7 @@ class ResultValue;
 
 ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
 
-// src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
+// src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *arpCombatObject.
 void CombatObjectT_Load_CombatObject_CombatProjectileAimController(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);

@@ -4844,21 +4844,21 @@ void hkBitFieldBase<STORAGE>::assignRange(int startBit, int numBits, int bitVal)
     const int endBit = startBit + numBits;
     const int startWord = startBit >> 5;
     const int endWord = endBit >> 5;
-    const hkUint32 sMask = 0xffffffff << (startBit & 31);
+    const hkUint32 startMask = 0xffffffff << (startBit & 31);
     const hkUint32 endMask = ~(0xffffffff << (endBit & 31));
     const hkUint32 c = hkUint32(-bitVal);
     hkUint32* words = m_storage.m_words.m_data;
 
     if (startWord != endWord)
     {
-        words[startWord] = (words[startWord] & ~sMask) | (c & sMask);
+        words[startWord] = (words[startWord] & ~startMask) | (c & startMask);
         if (endMask)
             words[endWord] = (words[endWord] & ~endMask) | (c & endMask);
         hkString::memSet4(&words[startWord + 1], c, endWord - startWord - 1);
     }
     else
     {
-        const hkUint32 mask = sMask & endMask;
+        const hkUint32 mask = startMask & endMask;
         if (mask)
             words[startWord] = (words[startWord] & ~mask) | (c & mask);
     }

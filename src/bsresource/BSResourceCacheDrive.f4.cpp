@@ -624,9 +624,9 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
   for (OpPtr &op : Ops) {
     if (bCancel)
       break;
-    unsigned uipriority = op->uiPriority;
-    arCtx.ruiCurrentPriority = uipriority;
-    if (uipriority >= arCtx.uiInitialTargetPriority)
+    unsigned priority = op->uiPriority;
+    arCtx.ruiCurrentPriority = priority;
+    if (priority >= arCtx.uiInitialTargetPriority)
       CompleteInitialCaching();
     BSResource_CacheDrive_CacheContext_TestProgress(&arCtx);
     BSResource_MakeDirectoryTree(op->pDestLocation->prefix, op->Path);

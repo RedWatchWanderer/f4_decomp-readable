@@ -2997,8 +2997,8 @@ bool Actor::MovetoHigh() {
       spMovementController->MovementControllerNPC_OnMoveToHigh();
       spMovementController->OnMoveToHigh();
     }
-    TESObjectCELL *pparentCell = pParentCell;
-    if (eOldLevel > 1 && pparentCell && pparentCell->GetFlag(13))
+    TESObjectCELL *pCell = pParentCell;
+    if (eOldLevel > 1 && pCell && pCell->GetFlag(13))
       Repath(true);
     if (HasAnimationGraphManager())
       AddChange(0x10000000);

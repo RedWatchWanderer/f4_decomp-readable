@@ -3450,7 +3450,7 @@ void CombineIntoTriShapes(NiNode *apNode, bool abDetachGeometries) {
             const unsigned count = shape->uiNumTriangles;
             combiner.AddTriShape(shape, false, 0, count, 0, leaf, 0);
         }
-        NiNode *pnode = combiner.DoCombine(0);
+        NiNode *combined = combiner.DoCombine(0);
         {
             const char *rootName = apNode->m_kName.QString();
             ShapeName tmp(rootName);
@@ -3468,7 +3468,7 @@ void CombineIntoTriShapes(NiNode *apNode, bool abDetachGeometries) {
             tmp += suffix.c_str();
             {
                 BSFixedString scombinedName(tmp.c_str());
-                NiObjectNET_SetName(pnode, std::move(scombinedName));
+                NiObjectNET_SetName(combined, std::move(scombinedName));
             }
         }
         NiTransform localTransform;
@@ -3476,17 +3476,17 @@ void CombineIntoTriShapes(NiNode *apNode, bool abDetachGeometries) {
         InvertTransform(apNode->m_kWorld, localTransform);
         for (unsigned row = 0; row < 3; ++row) {
             const NiPoint4 &in = localTransform.m_Rotate.m_pEntry[row];
-            NiPoint4 &out = pnode->m_kLocal.m_Rotate.m_pEntry[row];
+            NiPoint4 &out = combined->m_kLocal.m_Rotate.m_pEntry[row];
             out.v.x = in.v.x;
             out.v.y = in.v.y;
             out.v.z = in.v.z;
             out.v.w = in.v.w;
         }
-        pnode->m_kLocal.m_Translate.x = localTransform.m_Translate.x;
-        pnode->m_kLocal.m_Translate.y = localTransform.m_Translate.y;
-        pnode->m_kLocal.m_Translate.z = localTransform.m_Translate.z;
-        pnode->m_kLocal.m_fScale = localTransform.m_fScale;
-        apNode->AttachChild(pnode, true);
+        combined->m_kLocal.m_Translate.x = localTransform.m_Translate.x;
+        combined->m_kLocal.m_Translate.y = localTransform.m_Translate.y;
+        combined->m_kLocal.m_Translate.z = localTransform.m_Translate.z;
+        combined->m_kLocal.m_fScale = localTransform.m_fScale;
+        apNode->AttachChild(combined, true);
         for (ShapeArena::const_iterator it = ashapes.begin(), end = ashapes.end(); it != end;
              ++it) {
             if (abDetachGeometries) {

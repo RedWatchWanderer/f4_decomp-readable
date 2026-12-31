@@ -2059,10 +2059,10 @@ void BSTScatterTableBase_KillTable_StatsEventList(ScatterTable* table, KillTable
     TableEntry* pTable = table->pTable;
     if (pTable != nullptr)
     {
-        unsigned int uisize = table->uiSize;
-        for (; uisize != 0; ++pTable)
+        unsigned int i = table->uiSize;
+        for (; i != 0; ++pTable)
         {
-            --uisize;
+            --i;
             if (pTable->pNext != nullptr)
             {
                 aFunctor(&pTable->Key, &pTable->pValue);

@@ -433,9 +433,9 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             pref->AttachAllChildRef3D();
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0x16]) {
-            ExtraDependentList* pextra = (ExtraDependentList*)GetExtraData(0x16);
-            if (pextra) {
-                for (BSExtraData* pExtra = pextra->pHead; pExtra; pExtra = pExtra->pNext)
+            ExtraDependentList* pList = (ExtraDependentList*)GetExtraData(0x16);
+            if (pList) {
+                for (BSExtraData* pExtra = pList->pHead; pExtra; pExtra = pExtra->pNext)
                     pExtra->vx05(pref);
             }
         }

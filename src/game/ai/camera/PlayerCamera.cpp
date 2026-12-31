@@ -2283,12 +2283,12 @@ void PlayerCamera::StartDialogueMode(bool abIsResume)
         bAllowAutoVanityMode = false;
         NiPoint3 currentCameraPos;
         currentState.get()->GetTranslation(currentCameraPos);
-        DialogueCameraState* pstate = static_cast<DialogueCameraState*>(CameraStatesA[kDialogue].get());
+        DialogueCameraState* dialogueState = static_cast<DialogueCameraState*>(CameraStatesA[kDialogue].get());
         currentCameraPos += NiTransform_PlayerAdjust;
-        pstate->SetCameraTranslation(currentCameraPos);
+        dialogueState->SetCameraTranslation(currentCameraPos);
         BSPrecomputedVisibility_EnableCameraBufferZone(false);
-        pstate->SetPlayOpening(!abIsResume);
-        DialogueCameraState_SetEnteredFrom1stP(pstate, !IsInThirdPerson());
+        dialogueState->SetPlayOpening(!abIsResume);
+        DialogueCameraState_SetEnteredFrom1stP(dialogueState, !IsInThirdPerson());
 
         TESCameraState* state = currentState.get();
         TESCameraState* next = CameraStatesA[kDialogue].get();

@@ -746,10 +746,10 @@ protected:
 void ArrowProjectile::Handle3DLoaded()
 {
     MissileProjectile::Handle3DLoaded();
-    NiAVObject* pobj = Get3D();
-    if (pobj)
+    NiAVObject* p3D = Get3D();
+    if (p3D)
     {
-        NiAVObject* pObj = BSUtilities::GetObjectByName(pobj, FixedStrings_strArrowQuiver, true, true);
+        NiAVObject* pObj = BSUtilities::GetObjectByName(p3D, FixedStrings_strArrowQuiver, true, true);
         if (pObj)
             pObj->SetAppCulled(true);
     }

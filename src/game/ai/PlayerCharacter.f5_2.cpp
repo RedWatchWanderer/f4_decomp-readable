@@ -1291,12 +1291,12 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         VisitActiveGraph(visithkbJigglerFunctor);
         if (localTargetLoc.pTransitionTel)
         {
-            TESWorldSpace* pworld = localTargetLoc.pTransitionTel->GetTeleportWorldSpace();
-            if (pworld)
+            TESWorldSpace* pTeleportWorldSpace = localTargetLoc.pTransitionTel->GetTeleportWorldSpace();
+            if (pTeleportWorldSpace)
             {
-                tes_2->PreloadWorld(pworld, WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().x), WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().y), false);
-                if (pworld->GetTerrainManager(false))
-                    pworld->GetTerrainManager(false)->Update(localTargetLoc.pTransitionTel->GetTeleportPosition(), BGSTerrainManager::FULL, true);
+                tes_2->PreloadWorld(pTeleportWorldSpace, WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().x), WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().y), false);
+                if (pTeleportWorldSpace->GetTerrainManager(false))
+                    pTeleportWorldSpace->GetTerrainManager(false)->Update(localTargetLoc.pTransitionTel->GetTeleportPosition(), BGSTerrainManager::FULL, true);
             }
             else
             {

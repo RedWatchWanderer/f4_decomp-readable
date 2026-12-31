@@ -245,9 +245,9 @@ bool BSMultiStreamInstanceTriShape::CullGroups(const DirectX::XMFLOAT4* apPlanes
         InstanceGroup* pGroup = static_cast<InstanceGroup**>(instanceAllocator.data)[i];
         if (pGroup) {
             if (!pGroup->bHidden) {
-                bool bvisible = pGroup->Bound.WithinPlanes(planes);
-                pGroup->bVisible = bvisible;
-                uinumVisible += bvisible;
+                bool bVisible = pGroup->Bound.WithinPlanes(planes);
+                pGroup->bVisible = bVisible;
+                uinumVisible += bVisible;
             } else {
                 pGroup->bVisible = false;
             }

@@ -10443,12 +10443,12 @@ struct DataSource {
     virtual int read(uint32_t count, void* out) = 0;
 };
 
-// BSStorage_Read_unsigned_short: read a 16-bit value from the source into *out.
+// BSStorage_Read_unsigned_short: read a 16-bit value from the source into *arkValue.
 int BSStorage_Read_unsigned_short(DataSource* source, uint16_t* arkValue) {
-    uint16_t ucbytes;
-    int eresult = source->read(2, &ucbytes);
+    uint16_t value;
+    int eresult = source->read(2, &value);
     if (eresult == 0)
-        *arkValue = ucbytes;
+        *arkValue = value;
     return eresult;
 }
 
@@ -10466,10 +10466,10 @@ struct IValueSource {
 // return the value it wrote into the local out-parameter.
 int BSStorage_Read_unsigned_int(IValueSource* source, uint32_t* arkValue)
 {
-    uint32_t ucbytes;
-    int eresult = source->ReadValue(4, &ucbytes);
+    uint32_t value;
+    int eresult = source->ReadValue(4, &value);
     if (!eresult) {
-        *arkValue = ucbytes;
+        *arkValue = value;
     }
     return eresult;
 }

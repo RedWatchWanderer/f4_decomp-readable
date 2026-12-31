@@ -10833,10 +10833,10 @@ void BSTScatterTableBase_KillTable_BSISoundCategoryUtils(FadeTable* table, FadeF
     FadeEntry* pEntry = table->pTable;
     if (pEntry != nullptr)
     {
-        unsigned int uisize = table->uiSize;
-        for (; uisize != 0; ++pEntry)
+        unsigned int i = table->uiSize;
+        for (; i != 0; ++pEntry)
         {
-            --uisize;
+            --i;
             if (pEntry->pNext != nullptr)
             {
                 aFunctor(&pEntry->Key, &pEntry->Value);

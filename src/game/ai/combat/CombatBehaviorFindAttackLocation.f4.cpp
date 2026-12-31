@@ -805,17 +805,17 @@ public:
 };
 // src: PC_PDB_2019 0x141107a40
 void CombatBehaviorFindLateralAttackLocation::Enter() {
-  CombatController *pcombatController = CurrentController();
-  ActorRef spattacker(ActorSource(pcombatController->spCachedAttacker, ActorHandle(pcombatController->hAttacker)));
-  pcombatController = CurrentController();
-  ActorRef sptarget(ActorSource(pcombatController->spCachedTarget, ActorHandle(pcombatController->hTarget)));
-  pcombatController = CurrentController();
-  if (pcombatController->pActiveAimController) {
-    const NiPoint3 &aim = pcombatController->pActiveAimController->AimLocation;
+  CombatController *pController = CurrentController();
+  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+  pController = CurrentController();
+  ActorRef sptarget(ActorSource(pController->spCachedTarget, ActorHandle(pController->hTarget)));
+  pController = CurrentController();
+  if (pController->pActiveAimController) {
+    const NiPoint3 &aim = pController->pActiveAimController->AimLocation;
     if (!spattacker.actor->IsMovementAnimationDriven() &&
         spattacker.actor->IsPointInAimCone(aim, DEG_60_CombatBehaviorFindAttackLocation)) {
-      float fmaxRange = pcombatController->pCombatInventory->GetMaxRange();
-      if (!(CombatUtilities_CalculateDistanceSquared_NiPoint3(spattacker.actor, aim) >= fmaxRange * fmaxRange)) {
+      float range = pController->pCombatInventory->GetMaxRange();
+      if (!(CombatUtilities_CalculateDistanceSquared_NiPoint3(spattacker.actor, aim) >= range * range)) {
         const NiPoint3 &start = spattacker.actor->Location;
         BSPathingLocation attackerPathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spattacker.actor);
         NiPoint3 targetVec;
@@ -825,14 +825,14 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
         NiPoint3 leftVector;
         NiPoint3_UnitCross(&targetVec, &leftVector, NiPoint3_UNIT_Z);
         static const float directionWeight = 0.5f;
-        bool bleft = pcombatController->ChooseBestMovementDirection(leftVector, -leftVector, directionWeight);
+        bool bleft = pController->ChooseBestMovementDirection(leftVector, -leftVector, directionWeight);
         const float distance = fCombatFindLateralAttackLocationDistanceMax.uValue.f;
         const CombatFlagsT<int> &flags = CombatFlagsT<int>(0x8000001b);
         for (int i = 0; i < 2; ++i) {
 
           NiPoint3 newLocation = start + distance * (bleft ? leftVector : -leftVector);
           float fspeed = CombatPath_CalculateSpeed_DIRECTION(spattacker.actor, 2, bleft ? 2 : 3);
-          if (CombatController_CheckStraightPath(pcombatController, newLocation, fspeed,
+          if (CombatController_CheckStraightPath(pController, newLocation, fspeed,
                             fCombatFindLateralAttackLocationDistanceMin.uValue.f, flags)) {
             spPath = CombatPathUtilities_CreateStraightPath(spattacker.actor, newLocation, CombatPath_SMALL_RADIUS, 2);
             spPath->Start();

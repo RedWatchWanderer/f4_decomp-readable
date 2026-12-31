@@ -1020,9 +1020,9 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 			{
 				if (pnode->m_kChildren.m_usSize > 0)
 				{
-					NiAVObject* pchild = pnode->m_kChildren.m_pBase[0].m_pObject;
-					if (pchild != 0)
-						pgeom = pchild->IsGeometry();
+					NiAVObject* firstChild = pnode->m_kChildren.m_pBase[0].m_pObject;
+					if (firstChild != 0)
+						pgeom = firstChild->IsGeometry();
 				}
 			}
 			if (pgeom != 0)

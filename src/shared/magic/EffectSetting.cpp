@@ -1076,7 +1076,7 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
     void* item;
     void* mem;
     BSSimpleList* newNode;
-    const BSSimpleList* pnode = arCounterEffects;
+    const BSSimpleList* list = arCounterEffects;
 
     if (counterEffects.m_pkNext != nullptr) {
         do {
@@ -1096,8 +1096,8 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
     counterEffects.m_item = nullptr;
     iNumCounterEffects = 0;
 
-    for (; pnode != nullptr; pnode = pnode->m_pkNext) {
-        item = pnode->m_item;
+    for (; list != nullptr; list = list->m_pkNext) {
+        item = list->m_item;
         if (item == nullptr)
             break;
         if (counterEffects.m_item != nullptr) {

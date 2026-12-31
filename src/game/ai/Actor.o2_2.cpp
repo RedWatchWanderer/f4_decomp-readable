@@ -12709,11 +12709,11 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_7ec0060f(TESForm* apForm,
                 }
             }
         }
-        void* pench = ench->pFormEnchanting;
-        if (!pench && apExtra)
-            pench = ExtraDataList_GetEnchantment(apExtra);
-        if (pench)
-            MagicItem_Preload(pench);
+        void* obj = ench->pFormEnchanting;
+        if (!obj && apExtra)
+            obj = ExtraDataList_GetEnchantment(apExtra);
+        if (obj)
+            MagicItem_Preload(obj);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_7ec0060f

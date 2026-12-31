@@ -1493,9 +1493,9 @@ void TESTopicInfo::GetInfoDisplayText(BSString& aString, bool abFirstOnly)
         aString += "<<Shared>> ";
     }
 
-    for (TESResponse* plist = list->head; plist; plist = plist->next) {
-        aString += plist->GetResponseText();
-        if (plist->next) {
+    for (TESResponse* response = list->head; response; response = response->next) {
+        aString += response->GetResponseText();
+        if (response->next) {
             aString += str_empty_27;
         }
         if (abFirstOnly) {

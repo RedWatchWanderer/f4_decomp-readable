@@ -432,20 +432,20 @@ bool Actor::EquipAmmo(BGSEquipIndex aEquipIndex) {
   else {
     BGSObjectInstanceT<TESObjectWEAP> weapon = GetCurrentItem<TESObjectWEAP, 43>(aEquipIndex);
     if (weapon.pObject) {
-      TESAmmo *pammo = weapon.spInstanceData
+      TESAmmo *pAmmo = weapon.spInstanceData
                            ? static_cast<TESObjectWEAP::InstanceData *>(weapon.spInstanceData)->pAmmo
                            : weapon.GetObject()->weaponData.pAmmo;
-      if (pammo) {
+      if (pAmmo) {
         unsigned int uiequipStackID = 0;
-        if (pammo->data.health > 0) {
-          const BGSInventoryItem *pinvItem = GetInventoryItem(reinterpret_cast<TESBoundObject *>(pammo));
+        if (pAmmo->data.health > 0) {
+          const BGSInventoryItem *pinvItem = GetInventoryItem(reinterpret_cast<TESBoundObject *>(pAmmo));
           if (pinvItem) {
             unsigned int uiiterStackID = 0;
             float fmaxHealth = 0.0f;
             BGSInventoryItem_ForEachStack_lambda_f6564e63(pinvItem, FindMaxHealthStack(fmaxHealth, uiequipStackID, uiiterStackID));
           }
         }
-        BGSObjectInstance ammo(reinterpret_cast<TESForm *>(pammo), 0);
+        BGSObjectInstance ammo(reinterpret_cast<TESForm *>(pAmmo), 0);
         ActorEquipManager *pManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
         bEquipped = pManager->EquipObject(this, ammo, uiequipStackID, 1, GetEquipSlot(aEquipIndex), false, false,
                                           true, false, false);

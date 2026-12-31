@@ -3477,8 +3477,8 @@ float CombatInventory::CalculateModifiedOptimalRange(const CombatInventoryItem* 
     float factorCollisionExtentsOffset = (fActorCollisionExtents - fActorExtents) + fCombatInventoryOptimalRangeCollisionOffset_uValue_str;
     if (fModifiedRange > 0.0f && !(fModifiedRange >= factorCollisionExtentsOffset))
     {
-        float foptimalRange = apItem->GetMinRange();
-        return factorCollisionExtentsOffset >= foptimalRange ? foptimalRange : factorCollisionExtentsOffset;
+        float fMinRange = apItem->GetMinRange();
+        return factorCollisionExtentsOffset >= fMinRange ? fMinRange : factorCollisionExtentsOffset;
     }
     return fModifiedRange;
 }

@@ -287,8 +287,8 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
         {
         if (!Flags.TestBit(0))
         {
-            float ftargetSpeed = CalculateRelativeSpeed(*pactor, *ptarget);
-            ftargetSpeed = (ftargetSpeed > 0.0f) ? ftargetSpeed : 0.0f;
+            float extra = CalculateRelativeSpeed(*pactor, *ptarget);
+            extra = (extra > 0.0f) ? extra : 0.0f;
 
             float distSq = CombatUtilities::CalculateDistanceSquared(pactor, ptarget);
             float pathDist = 0.0f;
@@ -298,7 +298,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             float denom = fCombatFollowTargetMatchSpeedTime_uValue_str;
             float speedA = CombatPath::CalculateSpeed(pactor, apPath->eSpeed);
             float speedB = CombatPath::CalculateSpeed(pactor, CombatPath::SPEED_RUN);
-            float speed = pathDist / denom + ftargetSpeed;
+            float speed = pathDist / denom + extra;
             if (speed <= speedA)
                 speedA = (speed < speedB) ? speedB : speed;
             apPath->SetSpeed(speedA);

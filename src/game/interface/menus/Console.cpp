@@ -449,12 +449,12 @@ bool GetNextWord(const char** arpInput, char* apOutput, const char* apDelimiters
         length = (int)(pend - *arpInput);
     else
         length = (int)strlen(*arpInput);
-    int ilength = length > 0x3ff ? 0x3ff : (length < 0 ? 0 : length);
-    int64_t n = ilength;
+    int count = length > 0x3ff ? 0x3ff : (length < 0 ? 0 : length);
+    int64_t n = count;
     strncpy_s(apOutput, n + 1, *arpInput, n);
     apOutput[n] = 0;
     *arpInput = pend ? pend + 1 : *arpInput + n;
-    return pend || ilength > 0;
+    return pend || count > 0;
 }
 }   // namespace ns_GetNextWord
 

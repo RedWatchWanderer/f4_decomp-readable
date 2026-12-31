@@ -2001,11 +2001,11 @@ TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPack
           pointB.z = pointA.z;
           GenericLocationResults results;
           results.pActor = apActor;
-          PACK_LOC_TYPE etype = pLoc->GetLocType();
-          if (etype == kObject) {
+          PACK_LOC_TYPE type = pLoc->GetLocType();
+          if (type == kObject) {
             results.pObject = PackageLocation_GetLocObject(pLoc);
             results.type = kAnyObject;
-          } else if (etype == kObjectType) {
+          } else if (type == kObjectType) {
             results.type = pLoc->GetLocObjectType();
           }
           float facquireDist = 0;

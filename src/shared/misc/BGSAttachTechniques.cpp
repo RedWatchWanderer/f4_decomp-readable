@@ -1261,9 +1261,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_NiAVObject_BST
 {
     BSTScatterTableEntry* pEntry = pTable;
     if (pEntry) {
-        uint32_t uisize = uiSize;
-        while (uisize) {
-            --uisize;
+        uint32_t uiCount = uiSize;
+        while (uiCount) {
+            --uiCount;
             if (pEntry->pNext) {
                 aFunctor(pEntry->key, pEntry->value);
                 NiAVObject* pObject = pEntry->key.m_pObject;

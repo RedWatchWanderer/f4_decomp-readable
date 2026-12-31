@@ -334,7 +334,7 @@ struct Source {
     virtual void* GetValue(uint32_t* value);
 };
 
-// Read the source's value into `*value` (through a local) and pass its status back.
+// Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;

@@ -223,7 +223,7 @@ struct Object_141c3d110 {
     Data_141c3d110* data;  // 38
 };
 
-// src: reasoned; copies the data +0x138 value into *result when there is data. Name unknown.
+// src: reasoned; copies the data +0x138 value into *arfValue when there is data. Name unknown.
 void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object, unsigned int* arfValue)
 {
     Data_141c3d110* plight = object->data;

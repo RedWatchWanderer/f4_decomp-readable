@@ -1051,8 +1051,8 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount
     kMax.x += afBoundRadius;
     kMax.y += afBoundRadius;
 
-    NiPoint3 center = (kMax - kMin) * 0.5f + kMin;
-    InstanceGroup* pGroup = new InstanceGroup(center, kMax - center, true, uiNumTrianglesPerInstance * auiInstanceCount,
+    NiPoint3 kCenter = (kMax - kMin) * 0.5f + kMin;
+    InstanceGroup* pGroup = new InstanceGroup(kCenter, kMax - kCenter, true, uiNumTrianglesPerInstance * auiInstanceCount,
         auiInstanceCount, apfInstanceData, auiFloatsPerInstance);
 
     BSMultiStreamInstanceTriShape_AddGroupLock.Lock();

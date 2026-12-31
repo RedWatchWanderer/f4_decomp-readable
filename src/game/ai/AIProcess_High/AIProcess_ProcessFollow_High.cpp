@@ -896,12 +896,12 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     if (sppackTarget) {
         pleader = AsActor(sppackTarget);
     }
-    unsigned short emoveMode = ActorState_DoGetMoveMode(apActor);
+    unsigned short emode = ActorState_DoGetMoveMode(apActor);
     if (pleader) {
-        emoveMode = Actor_ModifyMoveModeForFollow(apActor, *pleader, emoveMode, fbaseRadius, fdistFromTargetSq);
-        ActorState_DoSetMoveMode(apActor, emoveMode);
+        emode = Actor_ModifyMoveModeForFollow(apActor, *pleader, emode, fbaseRadius, fdistFromTargetSq);
+        ActorState_DoSetMoveMode(apActor, emode);
     }
-    bool brunning = (emoveMode & 0x80) && (emoveMode & 0xf);
+    bool brunning = (emode & 0x80) && (emode & 0xf);
     bool bwalk = !brunning;
     float fdist = sqrtf(fdistFromTargetSq);
     float fspeed = 0.0f;

@@ -3215,10 +3215,10 @@ void __fastcall BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer(Kill
     KillTableEntry *pTable = table->pTable;
     if (pTable != nullptr)
     {
-        unsigned int uisize = table->uiSize;
-        for (; uisize != 0; ++pTable)
+        unsigned int i = table->uiSize;
+        for (; i != 0; ++pTable)
         {
-            --uisize;
+            --i;
             if (pTable->pNext != nullptr)
             {
                 const ClipGeneratorData *Value = pTable->Value;

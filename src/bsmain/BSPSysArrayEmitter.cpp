@@ -422,10 +422,10 @@ void BSPSysArrayEmitter::SetupArray()
     UpdateData.FadeNodeDepth = 0;
     NiAVObject_Update(node, &UpdateData);
 
-    unsigned int I = node->count;
-    while (I != 0) {
-        --I;
-        NiAVObject* item = node->items[I];
+    unsigned int outer = node->count;
+    while (outer != 0) {
+        --outer;
+        NiAVObject* item = node->items[outer];
         Node* child = BSPSysArrayEmitter_Add(this, item);
         if (child != 0) {
             unsigned int inner = child->count;

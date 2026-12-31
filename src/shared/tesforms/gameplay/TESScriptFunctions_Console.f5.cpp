@@ -240,9 +240,9 @@ public:
 bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
                       TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
                       ScriptLocals *apScriptLocals, float &afReturnValue, unsigned &auiOffset) {
-  NiCamera *pcamera = Main_spWorldRoot->camera;
+  NiCamera *camera = Main_spWorldRoot->camera;
   DECAL_CREATION_DATA data;
-  data.pOrigin = pcamera->position;
+  data.pOrigin = camera->position;
   TESObjectCELL *pcell = 0;
   if (apRefObject) {
     pcell = apRefObject->pParentCell;
@@ -263,7 +263,7 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
           data.iBodyParts |= mask;
         }
       data.iIndex = -1;
-      NiPoint3 direction = pcamera->forward;
+      NiPoint3 direction = camera->forward;
       if (!object->collisionObject && !AsActor(apRefObject))
         direction = -direction;
       NiMatrix3 rot, kzrot;

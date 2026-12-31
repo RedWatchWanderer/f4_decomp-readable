@@ -7259,18 +7259,18 @@ struct List
 
 void* VATSCameraContext_GetNextCamera(List* list, void* apCamera)
 {
-    Node* plist = list->head;
+    Node* node = list->head;
     if (apCamera)
     {
-        while (plist)
+        while (node)
         {
-            Node* current = plist;
-            plist = plist->next;
+            Node* current = node;
+            node = node->next;
             if (current->item == apCamera)
                 break;
         }
     }
-    return plist ? plist->item : 0;
+    return node ? node->item : 0;
 }
 
 // @f4 0x140fec370  shared/tesforms/gameplay/BGSCameraShot.h:182

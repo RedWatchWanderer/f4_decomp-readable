@@ -1537,20 +1537,20 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(
                 found->value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(table, entries);
-                if (pentry) {
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(table, entries);
+                if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (phead == home) {
-                        Fill(pentry, phead->next, aKey, aValue);
-                        phead->next = pentry;
+                        Fill(freeEntry, phead->next, aKey, aValue);
+                        phead->next = freeEntry;
                     } else {
                         while (home->next != phead) {
                             home = home->next;
                         }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
+                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+                        home->next = freeEntry;
                         Fill(phead, table->chainEnd, aKey, aValue);
                     }
                     inserted = true;

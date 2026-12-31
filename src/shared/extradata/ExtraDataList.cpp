@@ -12678,8 +12678,8 @@ void ExtraDataList_SetForcedTarget(ExtraDataList* owner, const TargetHandle& ahR
     } else {
         ExtraForcedTarget* extra = (ExtraForcedTarget*)ExtraDataList_GetExtraData(owner, (char)0x9d);
         if (!extra) {
-            ExtraForcedTarget* pextra = new ExtraForcedTarget(ahRef);
-            ExtraDataList_AddExtra(owner, (TagEntry*)pextra);
+            ExtraForcedTarget* created = new ExtraForcedTarget(ahRef);
+            ExtraDataList_AddExtra(owner, (TagEntry*)created);
         } else {
             extra->hTarget = ahRef;
         }

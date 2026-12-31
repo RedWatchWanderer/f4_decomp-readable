@@ -2873,7 +2873,7 @@ struct BSBatchRenderer {
 
 CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGroup, uint32_t auiPassEnum, PassGroup* apPassGroup)
 {
-    CommandBufferPassesData* pdata = nullptr;
+    CommandBufferPassesData* found = nullptr;
 
     if (auiGroup == 0xFFFFFFFFu) {
         uint16_t passIndex = apPassGroup->usCommandBufferPasses;
@@ -2886,19 +2886,19 @@ CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGro
             unsigned __int64 key = ((unsigned __int64)auiGroup << 32) | auiPassEnum;
             PassesDataEntry* buffer = (PassesDataEntry*)this->CommandBufferPassesA.data;
             uint32_t bufferIndex = (uint32_t)entry >> 16;
-            if (buffer[bufferIndex].uiGroupAndPass != key || (pdata = buffer[bufferIndex].pData) == nullptr) {
+            if (buffer[bufferIndex].uiGroupAndPass != key || (found = buffer[bufferIndex].pData) == nullptr) {
                 do {
                     if ((entry & 0xFFFF) == 0xFFFF)
                         break;
                     entry = map.pTableA[(uint16_t)entry];
                     bufferIndex = (uint32_t)entry >> 16;
                     if (buffer[bufferIndex].uiGroupAndPass == key)
-                        pdata = buffer[bufferIndex].pData;
-                } while (pdata == nullptr);
+                        found = buffer[bufferIndex].pData;
+                } while (found == nullptr);
             }
         }
     }
-    return pdata;
+    return found;
 }
 }   // namespace ns_BSBatchRenderer_GetCommandBufferPasses
 

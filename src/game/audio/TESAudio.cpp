@@ -4887,7 +4887,7 @@ struct Handle {
 void BSSoundCategoryHandle_ctor(Handle* handle, void* object);
 void BSSoundCategoryHandle_FadeTo(Handle* handle, uint8_t kind, uint16_t first, uint16_t second);
 
-// Send (kind, first, second) to `object` through a handle, when there is an object.
+// Send (kind, first, second) to `apCategory` through a handle, when there is an object.
 void TESAudio_DuckingMgmt_FadeCategory(BSISoundCategory* apCategory, uint16_t ausTarget, uint16_t ausTime, bool aExclusive)
 {
     if (apCategory != NULL)
@@ -8189,10 +8189,10 @@ void __fastcall BSTScatterTableBase_KillTable_BSPointerHandle_ChildMarkerSet(Kil
     KillTableEntry *pentry = pThis->pTable;
     if (pentry != nullptr)
     {
-        unsigned int uisize = pThis->uiSize;
-        for (; uisize != 0; ++pentry)
+        unsigned int i = pThis->uiSize;
+        for (; i != 0; ++pentry)
         {
-            --uisize;
+            --i;
             if (pentry->pNext != nullptr)
             {
                 uint32_t key = pentry->key;

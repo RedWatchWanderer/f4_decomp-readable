@@ -10,8 +10,8 @@
 //
 // The geometry pointers live in m_ppkItems and their view-space sort values in
 // m_pfDepths; both arrays are kept in lockstep. This is Hoare partitioning with a
-// median-of-three pivot: the scans move `high` down while it is still greater than
-// the pivot and `low` up while it is still smaller, then the two elements swap.
+// median-of-three pivot: the scans move `j` down while it is still greater than
+// the pivot and `i` up while it is still smaller, then the two elements swap.
 // When the scans meet, the left part is sorted recursively and the right part is
 // handled by looping, so only one of the two halves costs a stack frame. A split
 // that lands on `r` itself would recurse on the whole range, so that case only

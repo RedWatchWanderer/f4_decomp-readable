@@ -538,7 +538,7 @@ bool MovementTweenerArbiter::GetCCTransform(NiTransform& arRetTransform) const
 class MovementTweenerArbiter;
 
 // src: RTTI (slot 3 of MovementTweenerArbiter's vtable); the function's name is not known. Copies the three values at
-// +0x20 into the point it is given and the value at +0x2C into *heading; answers true.
+// +0x20 into the point it is given and the value at +0x2C into *afRetRotationSpeed; answers true.
 bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* arRetSpeedVector, uint32_t* afRetRotationSpeed)
 {
     const uint32_t* fields = reinterpret_cast<const uint32_t*>(object);

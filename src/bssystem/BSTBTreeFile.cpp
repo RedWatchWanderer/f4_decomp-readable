@@ -833,7 +833,7 @@ void BSBTreeFile_MemoryPager_dtor()
 // @f4 0x141b59db0  bssystem/BSTBTreeFile.cpp:690
 void* BSBTreeFile_MemoryPager_AllocatePage(void* a, void* b, void* c, int* done);
 
-// src: reasoned; sets *done, then forwards everything to BSBTreeFile_MemoryPager_AllocatePage. Name unknown.
+// src: reasoned; sets *aruiFresh, then forwards everything to BSBTreeFile_MemoryPager_AllocatePage. Name unknown.
 void* BSBTreeFile_MemoryPager_AcquireRoot(void* a, void* arpPage, void* aruiRootPageIndex, int* aruiFresh)
 {
     *aruiFresh = 1;

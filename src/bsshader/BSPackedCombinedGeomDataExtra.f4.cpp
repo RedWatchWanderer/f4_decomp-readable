@@ -631,7 +631,7 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
     }
 
     uint32_t uitotalSize = uiTotalVerts * uidstVertSize;
-    BSGraphics::TriShape* pdata = BSGraphics::gRenderer.CreateTriShape(uitotalSize, pvb_current, desc, pib_current, uitotalIndexCount);
+    BSGraphics::TriShape* data = BSGraphics::gRenderer.CreateTriShape(uitotalSize, pvb_current, desc, pib_current, uitotalIndexCount);
     arShape.TriangleCount = uiTotalPrims;
     BSMeshCombinerUtility::TryScrapFree(ppos);
     BSMeshCombinerUtility::TryScrapFree(pnbt);
@@ -645,9 +645,9 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
     }
     arShape.radius = b.radius;
     arShape.translate = b.center;
-    BSGraphics::WaitBufferUntilReady(pdata->stream10, false);
-    BSGraphics::WaitBufferUntilReady(pdata->stream08, false);
-    arShape.SetRendererData(pdata);
+    BSGraphics::WaitBufferUntilReady(data->stream10, false);
+    BSGraphics::WaitBufferUntilReady(data->stream08, false);
+    arShape.SetRendererData(data);
     arShape.flags &= ~0x200ULL;
     arShape.RemoveExtraData(BSPackedCombinedGeomDataExtra_TagS);
 }

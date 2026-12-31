@@ -406,13 +406,13 @@ static void cellBounds(CellBounds &result, int x, int y) {
 }
 void TESObjectCELL_GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint3 &arBoundsMax,
                    CellList *arOUTOverlappingCellsA) {
-  TESObjectCELL *pcell = TES_GetCurrentCell(tes_2);
-  if (!pcell)
+  TESObjectCELL *current = TES_GetCurrentCell(tes_2);
+  if (!current)
     return;
   CellBounds query = {arBoundsMin, arBoundsMax};
   const NiPoint3 &lo = query.lo, &hi = query.hi;
-  if (pcell->flags & 1) {
-    append(arOUTOverlappingCellsA, pcell);
+  if (current->flags & 1) {
+    append(arOUTOverlappingCellsA, current);
   } else {
     float mx = (hi.x + lo.x) * 0.5f, my = (hi.y + lo.y) * 0.5f;
     short cx = static_cast<short>(cellCoordinate(mx));
@@ -422,7 +422,7 @@ void TESObjectCELL_GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint
         static_cast<int>(ceilf(sqrtf(dy * dy + dx * dx) / 4096.f)));
     for (short x = cx - radius; x <= cx + radius; ++x) {
       for (short cellY = cy - radius; cellY <= cy + radius; ++cellY) {
-        TESWorldSpace *world = TESObjectCELL_GetWorldSpace(pcell);
+        TESWorldSpace *world = TESObjectCELL_GetWorldSpace(current);
         TESObjectCELL *cell =
             TESWorldSpace_GetCellFromKey(world, (static_cast<unsigned>(x) << 16) |
                                      static_cast<unsigned short>(cellY));

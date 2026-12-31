@@ -886,16 +886,16 @@ int BGSDestructibleObjectForm::GetModelSwapIndex(TESForm* apForm, TESModel* apMo
     if (!pdestruct)
         return -1;
 
-    PointerArray14013A4C0* pdata = pdestruct->array;
-    if (!pdata)
+    PointerArray14013A4C0* array = pdestruct->array;
+    if (!array)
         return -1;
 
-    uint32_t count = pdata->count;
+    uint32_t count = array->count;
     uint32_t i = 0;
     if (!count)
         return -1;
 
-    ArrayEntry14013A4C0** data = pdata->data;
+    ArrayEntry14013A4C0** data = array->data;
     for (; i < count; ++i) {
         ArrayEntry14013A4C0* entry = data[i];
         if (entry->key == apModelSwap)

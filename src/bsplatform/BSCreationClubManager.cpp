@@ -367,7 +367,7 @@ struct BSCreationClubManager {
 
 // Submits the GetAuthoredCreationsListAsync request and registers its completion callback.
 uint64_t BSCreationClubManager::GetAuthoredCreationsListAsync(LocalFn aCallback) {
-    uint64_t uirequestId = (uint64_t)-1;
+    uint64_t uiReqId = (uint64_t)-1;
     if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true)) {
         BSSearchParams searchParams;
         int32_t iMax = (pParent->bEditor ? uiEditorNumSearchResults : uiDefaultNumSearchResults).iValue;
@@ -396,14 +396,14 @@ uint64_t BSCreationClubManager::GetAuthoredCreationsListAsync(LocalFn aCallback)
             pAccountManager->GetSession(),
             browseInfo,
             CallbackBind(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetAuthoredCreationsList));
-        uirequestId = asyncProxy.uiRequestId;
-        if (uirequestId != (uint64_t)-1) {
+        uiReqId = asyncProxy.uiRequestId;
+        if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, pReq);
-            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, str_bnet_Ugc_ListAuthoredContent);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
+            BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, str_bnet_Ugc_ListAuthoredContent);
         }
     }
-    return uirequestId;
+    return uiReqId;
 }
 
 } // namespace BSPlatform
@@ -1457,13 +1457,13 @@ void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* ho
     if (!prequestBase)
         return;
 
-    BSPlatform::BSAsyncRequest<BSPlatform::CompletionCallback>* prequest =
+    BSPlatform::BSAsyncRequest<BSPlatform::CompletionCallback>* request =
         dynamic_cast<BSPlatform::BSAsyncRequest<BSPlatform::CompletionCallback>*>(prequestBase);
-    if (!prequest)
+    if (!request)
         goto done;
 
     BSPlatform::BNetResult eresult = static_cast<BSPlatform::BNetResult>(BSPlatform_GetBNetResult(aeErrorCode));
-    if (!prequest->callback)
+    if (!request->callback)
         goto done;
 
     if (eresult == BSPlatform::BNetResult::Success) {
@@ -1472,12 +1472,12 @@ void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* ho
             char* text = strings->end;
             if (strings->inlineEnd == text)
                 text = strings->inlineData;
-            std_Func_class_operator_call_BSModsManager(&prequest->callback, 0, reinterpret_cast<void*>(aOperationId), text);
+            std_Func_class_operator_call_BSModsManager(&request->callback, 0, reinterpret_cast<void*>(aOperationId), text);
             goto done;
         }
     }
 
-    prequest->callback(eresult, aOperationId, str_empty);
+    request->callback(eresult, aOperationId, str_empty);
 
 done:
     BSPlatform_BSBethesdaPlatform_DeleteRequest(holder->request, reinterpret_cast<void*>(aOperationId));

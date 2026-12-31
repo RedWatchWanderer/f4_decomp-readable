@@ -427,7 +427,7 @@ struct BoundingVolume {
     bool NiSphereBV_operator_eq(BoundingVolume* kABV);
 };
 
-// src: RTTI - NiSphereBV, virtual function slot 9: equal to `other` when it is a sphere with the same bound.
+// src: RTTI - NiSphereBV, virtual function slot 9: equal to `kABV` when it is a sphere with the same bound.
 bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* kABV)
 {
     return kABV->Type() == 0 && NiSphere_operator_eq(&kABV->sphere, &sphere);

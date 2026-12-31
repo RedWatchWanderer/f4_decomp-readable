@@ -891,9 +891,9 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
     return;
   int icursorX = apEvent->iCursorPosX, icursorY = apEvent->iCursorPosY;
   int width = BSGraphics_gState_uiScreenWidth, screenHeightC = BSGraphics_gState_uiScreenHeight;
-  NiCamera *pCamera = Main_spWorldRoot->camera;
+  NiCamera *camera = Main_spWorldRoot->camera;
   NiPoint3 dir, origin;
-  pCamera->WindowPointToRay(icursorX, icursorY, origin, dir,
+  camera->WindowPointToRay(icursorX, icursorY, origin, dir,
                            static_cast<float>(BSGraphics_gState_uiBackBufferWidth),
                            static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
   float best = -FLT_MAX;
@@ -906,28 +906,28 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
     NiPoint3 worldTrans = node->m_kWorld.m_Translate;
     if (icursorY < topEdge) {
       float screenX, screenY, screenZ;
-      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenY > 1.0f) {
         selected = i;
         break;
       }
     } else if (icursorY >= screenHeightC - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
-      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenY < 0.0f) {
         selected = i;
         break;
       }
     } else if (icursorX < static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
-      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenX < 0.0f) {
         selected = i;
         break;
       }
     } else if (icursorX >= width - static_cast<int>(uVATSMouseLimbPickEdgeSwitch.uValue.u)) {
       float screenX, screenY, screenZ;
-      pCamera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
+      camera->WorldPtToScreenPt3(worldTrans, screenX, screenY, screenZ, 0.00001f);
       if (screenX > 1.0f) {
         selected = i;
         break;

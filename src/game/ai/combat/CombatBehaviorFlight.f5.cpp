@@ -766,8 +766,8 @@ void CombatBehaviorHover::Enter()
 
     if (pworld != 0 && CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount <= 1)
     {
-        CombatController* const pcombatController = CombatBehaviorAccessors::GetCombatController();
-        const CombatInventory* const pInventory = pcombatController->pCombatInventory;
+        CombatController* const pCombatController = CombatBehaviorAccessors::GetCombatController();
+        const CombatInventory* const pInventory = pCombatController->pCombatInventory;
         const float fMinDistance = pInventory->fOptimalMinRange - fCombatHoverOptimalRangeBufferDistance_uValue_str;
         const float fMaxDistance = fCombatHoverOptimalRangeBufferDistance_uValue_str + pInventory->fOptimalMaxRange;
 
@@ -790,7 +790,7 @@ void CombatBehaviorHover::Enter()
             if (hoverLocation.z <= fRandomHeight)
                 hoverLocation.z = fRandomHeight;
 
-            if (pcombatController->CheckAim(hoverLocation))
+            if (pCombatController->CheckAim(hoverLocation))
             {
                 BSPathingGoal goal;
                 goal.SetLocation(

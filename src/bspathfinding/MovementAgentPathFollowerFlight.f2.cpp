@@ -687,7 +687,7 @@ static inline float Clamp(float value, float minimum, float maximum) {
 void MovementAgentPathFollowerFlight::ProcessUpdate(
     const MovementPlannerUpdateDataSmallDelta &arUpdateData,
     MovementPlannerAgentReturnDataSmallDelta &arRetData) {
-  const float fspeed = Queries(pMovementState)->GetSpeed(pMovementState);
+  const float speed = Queries(pMovementState)->GetSpeed(pMovementState);
   NiPoint3 movementDirection;
   IMovementState_GetDirectionVector(pMovementState, movementDirection, false);
   const bool lastCurve =
@@ -722,8 +722,8 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
       if (State.ePathFollowerState == ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE_FACING_GOAL_ANGLE &&
           IsAtGoalAngle(targetAngles.z, goalAngleToFace))
         State.ePathFollowerState = ::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
-    } else if (fspeed != 0.0f) {
-      float fspeedDelta = fspeed * arUpdateData.fTimeDelta;
+    } else if (speed != 0.0f) {
+      float fspeedDelta = speed * arUpdateData.fTimeDelta;
       float distance = State.fCurveDistanceTraveled + fspeedDelta;
       State.fCurveDistanceTraveled = distance;
       if (distance >= Curve.QApproximateLength() || !uiCurPathNodeIndex) {
@@ -747,7 +747,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
     }
   }
   arRetData.Translation = WeightedModifier<MovementVector>(
-      MovementVector(movementDirection, IMovementState_NormalizeSpeed(pMovementState, fspeed)),
+      MovementVector(movementDirection, IMovementState_NormalizeSpeed(pMovementState, speed)),
       1.0f);
   bool useBank = true;
   if (IMovementState_CanStrafe(pMovementState) || GetApproachingFaceGoal()) {

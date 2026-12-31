@@ -390,8 +390,8 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                 }
             }
 
-            EffectSetting* peffectSetting = effect->pEffect->pEffectSetting;
-            if (targetActor && peffectSetting && TestBit(peffectSetting->iFormFlags, 22))
+            EffectSetting* setting = effect->pEffect->pEffectSetting;
+            if (targetActor && setting && TestBit(setting->iFormFlags, 22))
             {
                 effect->usUniqueID = ActiveEffect_FindNextUniqueID(effect);
                 if (effect->usUniqueID)

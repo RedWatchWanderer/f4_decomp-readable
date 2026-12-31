@@ -568,13 +568,13 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                 {
                 case 2:
                     {
-                        TESObjectREFR& ruser = arContext.rUser;
-                        Actor* pActor = ruser.cFormType == 0x41 ? static_cast<Actor*>(&ruser) : 0;
+                        TESObjectREFR& rUser = arContext.rUser;
+                        Actor* pActor = rUser.cFormType == 0x41 ? static_cast<Actor*>(&rUser) : 0;
                         if (pActor)
                             pActor->RememberPackageStartLocation();
-                        point = ruser.GetPackageStartLocationCoord();
-                        pCell = ruser.GetPackageStartLocationInteriorCell();
-                        pWorld = ruser.GetPackageStartLocationWorld();
+                        point = rUser.GetPackageStartLocationCoord();
+                        pCell = rUser.GetPackageStartLocationInteriorCell();
+                        pWorld = rUser.GetPackageStartLocationWorld();
                     }
                     break;
                 case 3:

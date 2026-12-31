@@ -550,18 +550,18 @@ void BSTScatterTableBase_Rehash_uint_float(void* table);
 void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInteractionEvent& arInput, hknpCharacterObjectInteractionResult& arOutput)
 {
 	bhkWorld* world = GetWorldImpl();
-	hknpBSWorld* pworld = world->spWorldNP.m_pntr;
+	hknpBSWorld* npWorld = world->spWorldNP.m_pntr;
 	int bodyId = arInput.m_bodyId.m_value;
 
-	pworld->m_threadSafetyCheck.acquireReadAccess();
-	const hknpBody* body = &pworld->m_bodies[bodyId];
-	pworld->m_threadSafetyCheck.releaseReadAccess();
+	npWorld->m_threadSafetyCheck.acquireReadAccess();
+	const hknpBody* body = &npWorld->m_bodies[bodyId];
+	npWorld->m_threadSafetyCheck.releaseReadAccess();
 
 	int motionId = body->m_motionId.m_value;
 
-	pworld->m_threadSafetyCheck.acquireReadAccess();
-	const hknpMotion* motion = &pworld->m_motions[motionId];
-	pworld->m_threadSafetyCheck.releaseReadAccess();
+	npWorld->m_threadSafetyCheck.acquireReadAccess();
+	const hknpMotion* motion = &npWorld->m_motions[motionId];
+	npWorld->m_threadSafetyCheck.releaseReadAccess();
 
 	__m128 inverseInertia = _mm_castsi128_ps(_mm_unpacklo_epi16(_mm_setzero_si128(), _mm_castpd_si128(_mm_load_sd((const double*)motion->m_inverseInertia))));
 	__m128 inverseMass = _mm_shuffle_ps(inverseInertia, inverseInertia, 0xff);
@@ -574,7 +574,7 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 	__m128 impulseLengthSquared = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(impulseSquared, impulseSquared, 85), _mm_shuffle_ps(impulseSquared, impulseSquared, 0)), _mm_shuffle_ps(impulseSquared, impulseSquared, 170));
 	__m128 impulseRsqrt = _mm_rsqrt_ps(impulseLengthSquared);
 	__m128 impulseMagnitude = _mm_andnot_ps(_mm_cmple_ps(impulseLengthSquared, _mm_setzero_ps()), _mm_mul_ps(_mm_mul_ps(_mm_sub_ps(*(__m128*)hkMath::hkSse_floatThree, _mm_mul_ps(_mm_mul_ps(impulseRsqrt, impulseLengthSquared), impulseRsqrt)), _mm_mul_ps(impulseRsqrt, *(__m128*)hkMath::hkSse_floatHalf)), impulseLengthSquared));
-	bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pworld, arInput.m_bodyId);
+	bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(npWorld, arInput.m_bodyId);
 	if (!(_mm_cvtss_f32(objectMass) > 0.0f) || _mm_cvtss_f32(objectMass) >= bhkCharacterController_fMoveLimitMass || pcolObj == nullptr || pcolObj == spSupportBody.m_pObject)
 	{
 		arOutput.m_objectImpulse.m_quad = _mm_setzero_ps();

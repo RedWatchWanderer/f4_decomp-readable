@@ -1359,12 +1359,12 @@ void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor a
     ScatterEntry* entry = table;
     if (entry)
     {
-        uint32_t uisize = size;
-        if (uisize)
+        uint32_t remaining = size;
+        if (remaining)
         {
             do
             {
-                --uisize;
+                --remaining;
                 if (entry->next)
                 {
                     aFunctor(entry->key, entry->value);
@@ -1379,7 +1379,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor a
                     entry->key.~BSFixedString();
                 }
                 ++entry;
-            } while (uisize != 0);
+            } while (remaining != 0);
         }
         if (abFreeMemory)
         {

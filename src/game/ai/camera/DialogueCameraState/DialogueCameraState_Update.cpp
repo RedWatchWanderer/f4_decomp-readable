@@ -554,10 +554,10 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
         {
             if (spDialogueSpeaker)
             {
-                Actor* pspeaker = GetAsActor(spDialogueSpeaker);
-                if (pspeaker && pspeaker != TESObjectREFR_pPlayerRefr)
+                Actor* pSpeakerActor = GetAsActor(spDialogueSpeaker);
+                if (pSpeakerActor && pSpeakerActor != TESObjectREFR_pPlayerRefr)
                 {
-                    AIProcess* pProc = pspeaker->pCurrentProcess;
+                    AIProcess* pProc = pSpeakerActor->pCurrentProcess;
                     if (pProc)
                     {
                         DialogueItem* pGreet = pProc->GetGreetingInfo();

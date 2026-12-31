@@ -135,7 +135,7 @@ struct VisitedObject {
     virtual void Apply();
 };
 
-// Visitor callback: apply slot 6 to `object` when there is one; always continue (returns 1).
+// Visitor callback: apply slot 6 to `apAlias` when there is one; always continue (returns 1).
 int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, VisitedObject* apAlias)
 {
     if (apAlias != NULL)

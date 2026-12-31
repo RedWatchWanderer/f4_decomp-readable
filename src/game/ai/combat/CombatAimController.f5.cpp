@@ -703,10 +703,10 @@ void CombatProjectileAimController::CalculateAimLocation()
     ACTOR_LOS_LOCATION eDefaultLOSLocation = aeLOSLocation;
     if (pCombatController && CombatHandlePtr<Actor>(pCombatController->GetTarget()).pObject == sptarget.pActor)
     {
-        CombatState* pcombatState = pAttacker->pCombatController->pCombatState;
-        aeLOSLocation = pcombatState->bTarget360LOS ? pcombatState->eTargetLOSLocation : eDefaultLOSLocation;
-        bAnticipateTargetLocation = pcombatState->bTargetKnown;
-        pcombatState->GetTargetLastSuspectedLocation(TargetLocation);
+        CombatState* pCombatState = pAttacker->pCombatController->pCombatState;
+        aeLOSLocation = pCombatState->bTarget360LOS ? pCombatState->eTargetLOSLocation : eDefaultLOSLocation;
+        bAnticipateTargetLocation = pCombatState->bTargetKnown;
+        pCombatState->GetTargetLastSuspectedLocation(TargetLocation);
     }
     ACTOR_LOS_LOCATION aeOriginalLOSLocation = aeLOSLocation;
     if (fCombatAimProjectileGroundMinRadius_uValue_str < fProjectileRadius && fBlockedTimeStamp.fTimeStamp == -FLT_MAX)

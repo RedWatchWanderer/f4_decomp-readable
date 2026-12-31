@@ -87,14 +87,14 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
                                               TESForm *apForm,
                                               ContainerItemExtra *apExtra) {
   MemoryScope memory;
-  unsigned char ucindex = 0;
+  unsigned char pos = 0;
   LEVELED_OBJECT *old = leveledLists;
   LEVELED_OBJECT *replacement = 0;
   if (old) {
-    for (; ucindex < count; ++ucindex) {
-      if (old[ucindex].level > asLevel)
+    for (; pos < count; ++pos) {
+      if (old[pos].level > asLevel)
         break;
-      if (!old[ucindex].form) {
+      if (!old[pos].form) {
         replacement = old;
         break;
       }
@@ -102,25 +102,25 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
   }
   if (!replacement)
     replacement = new LEVELED_OBJECT[count + 1];
-  LEVELED_OBJECT *pnew = &replacement[ucindex];
+  LEVELED_OBJECT *pnew = &replacement[pos];
   pnew->form = apForm;
   pnew->level = asLevel;
   pnew->count = asCount;
   pnew->itemExtra = apExtra;
   pnew->chanceNone = acChanceNone;
   if (replacement != old) {
-    if (ucindex)
+    if (pos)
       memcpy_s(replacement, (count + 1) * sizeof(LEVELED_OBJECT), old,
-               ucindex * sizeof(LEVELED_OBJECT));
-    if (ucindex < count)
-      memcpy_s(pnew + 1, (count + 1) * sizeof(LEVELED_OBJECT), old + ucindex,
-               (count - ucindex) * sizeof(LEVELED_OBJECT));
+               pos * sizeof(LEVELED_OBJECT));
+    if (pos < count)
+      memcpy_s(pnew + 1, (count + 1) * sizeof(LEVELED_OBJECT), old + pos,
+               (count - pos) * sizeof(LEVELED_OBJECT));
     for (unsigned i = 0; i < scriptListCount; ++i) {
       unsigned index =
           static_cast<unsigned>((reinterpret_cast<size_t>(scriptAddedLists[i]) -
                                  reinterpret_cast<size_t>(old)) /
                                 sizeof(LEVELED_OBJECT));
-      if (index >= ucindex)
+      if (index >= pos)
         ++index;
       scriptAddedLists[i] = replacement + index;
     }

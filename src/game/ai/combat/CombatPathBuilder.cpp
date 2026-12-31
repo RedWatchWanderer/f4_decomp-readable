@@ -4127,17 +4127,17 @@ uint32_t BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSNavm
     Functor functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.alloc = self;
-    uint32_t iindex = self->array.AddUninitialized(
+    uint32_t result = self->array.AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), index, 0x38u);
     functor.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (iindex != 0xffffffffu) {
+    if (result != 0xffffffffu) {
         void* data = (self->flags & 0x80000000u) ? (char*)self + 8 : self->data;
-        void* element = (char*)data + (size_t)iindex * 0x38u;
+        void* element = (char*)data + (size_t)result * 0x38u;
         if (element)
             BSVirtualPathingNode_ctor_BSNavmeshInfo(element, aP0);
     }
-    return iindex;
+    return result;
 }
 }   // namespace ns_BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSNavmeshInfo
 

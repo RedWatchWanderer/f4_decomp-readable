@@ -1344,12 +1344,12 @@ inline void Manager::Unlink(TextureRequest* request) {
 // src: PC_PDB_2019 0x141cb7410
 void Manager::HandleUpgradeLoadRequest(TextureModifyBatch& arWaitQueue, LocalHeap& arHeap, TextureRequest* apReq) {
     TextureRequest* request = apReq;
-    Texture* ptexture = request->texture;
-    if (ptexture->resourceStream.ptr) {
+    Texture* texture = request->texture;
+    if (texture->resourceStream.ptr) {
         BSResourceNiBinaryStream stream(apReq->texture->resourceStream, true, false);
-        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, ptexture->rendererTexture, &stream);
+        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, texture->rendererTexture, &stream);
         Unlink(request);
-        ptexture->flags &= ~16u;
+        texture->flags &= ~16u;
         ReleaseRequest(apReq);
     } else {
         request->inputBuffer = arHeap.Allocate(request->totalLoadSize);
@@ -2399,14 +2399,14 @@ bool BSTextureStreamer::Manager::RequestPrefetch(const NativeDesc<BSGraphics::Te
     unsigned __int64 uiOffset = 0;
     unsigned int uiSize = 0;
     unsigned int uiChunk = 0;
-    const unsigned int uichunkCount = arDesc.ucChunkCount;
-    while (arDesc.ChunkA[uiChunk].usMipLast < auiMinLOD && uiChunk < uichunkCount)
+    const unsigned int uiChunkCount = arDesc.ucChunkCount;
+    while (arDesc.ChunkA[uiChunk].usMipLast < auiMinLOD && uiChunk < uiChunkCount)
         ++uiChunk;
-    if (uiChunk < uichunkCount)
+    if (uiChunk < uiChunkCount)
     {
         uiOffset = arDesc.ChunkA[uiChunk].uiDataFileOffset;
         uiSize = arDesc.ChunkA[uiChunk].uiSize;
-        for (++uiChunk; uiChunk < uichunkCount; ++uiChunk)
+        for (++uiChunk; uiChunk < uiChunkCount; ++uiChunk)
             uiSize += arDesc.ChunkA[uiChunk].uiSize;
     }
 

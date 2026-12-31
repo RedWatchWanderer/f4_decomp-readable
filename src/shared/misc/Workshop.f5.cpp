@@ -521,9 +521,9 @@ void Workshop::FinishDestroyItem(const ContextData &arContext, RefrPointer &arsp
     RemoveLinkedChild(*arspRefr.m_pObject);
     TESObjectCELL *pCell;
     if (arspRefr->Is3DActive() && (pCell = arspRefr->GetParentCell()) != 0) {
-      bhkWorld *pworld = TESObjectCELL_GetbhkWorld(pCell);
-      if (pworld && pworld->pWorld) {
-        hknpBSWorld *pWorld = pworld->pWorld;
+      bhkWorld *pbhkWorld = TESObjectCELL_GetbhkWorld(pCell);
+      if (pbhkWorld && pbhkWorld->pWorld) {
+        hknpBSWorld *pWorld = pbhkWorld->pWorld;
         WorldLock lock(pWorld);
         hkAabb refrAabb;
         AabbVisitor visit = {refrAabb};

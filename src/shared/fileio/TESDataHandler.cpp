@@ -9080,10 +9080,10 @@ void HashMap::BSTScatterTableBase_KillTable_BSPointerHandle_char(void (*aFunctor
     Entry* pentry = entries;
     if (pentry)
     {
-        uint32_t uisize = capacity;
-        while (uisize)
+        uint32_t remaining = capacity;
+        while (remaining)
         {
-            --uisize;
+            --remaining;
             if (pentry->next)
             {
                 uint32_t key = pentry->key;
@@ -13962,7 +13962,7 @@ struct ListNode {
     void BSSimpleList_TESFile_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_TESFile_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)

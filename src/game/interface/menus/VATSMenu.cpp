@@ -5346,10 +5346,10 @@ uint32_t BSTArray_Add_PotentialVATSTarget(BSTArrayHeapAllocator* array, const Ha
     StackObj20 functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = array;
-    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)array + 0x10, &functor, array->capacity, 0x20);
-    if (iindex != 0xFFFFFFFF)
+    uint32_t result = BSTArrayBase_AddUninitialized((uint8_t*)array + 0x10, &functor, array->capacity, 0x20);
+    if (result != 0xFFFFFFFF)
     {
-        uint64_t index = iindex;
+        uint64_t index = result;
         uint64_t offset = index << 5;
         uint8_t* slot = (uint8_t*)array->data + offset;
         uint32_t handleValue = aP0.value;
@@ -5363,7 +5363,7 @@ uint32_t BSTArray_Add_PotentialVATSTarget(BSTArrayHeapAllocator* array, const Ha
             (&target->flag1c)[0] = 0;
         }
     }
-    return iindex;
+    return result;
 }
 }   // namespace ns_BSTArray_Add_PotentialVATSTarget
 

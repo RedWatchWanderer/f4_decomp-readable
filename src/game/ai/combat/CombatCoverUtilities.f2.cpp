@@ -951,9 +951,9 @@ bool CombatCoverUtilities::FindConnectedCoverLocations(
     float afMaxDistance,
     BSTSmallArray<CombatConnectedCoverLocation, 16>& arConnectedCoverLocationArray)
 {
-    BSNavmeshInfo* pnavmeshInfo = apCoverLocation->CoverEdge.hEdge.pNavmeshInfo;
-    if (pnavmeshInfo && pnavmeshInfo->pNavmesh) {
-        BSNavmesh* pNavmesh = pnavmeshInfo->pNavmesh;
+    BSNavmeshInfo* pNavmeshInfo = apCoverLocation->CoverEdge.hEdge.pNavmeshInfo;
+    if (pNavmeshInfo && pNavmeshInfo->pNavmesh) {
+        BSNavmesh* pNavmesh = pNavmeshInfo->pNavmesh;
         uint16_t usCoverIndex = GetCoverIndex(apCoverLocation->CoverEdge, apCoverLocation->fCoverOffset);
         if (pNavmesh && usCoverIndex != 0xFFFF) {
             // Q14: high height read first, then the smaller of the two by a conditional

@@ -4860,17 +4860,17 @@ void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIn
         return;
 
     BGSCharacterTint::Entries* entries = pTargetNPC->tintEntries;
-    BGSCharacterTint::Entry* pentry;
+    BGSCharacterTint::Entry* tintEntry;
     if (entries)
-        pentry = entries->GetEntryByID(entry->id);
+        tintEntry = entries->GetEntryByID(entry->id);
     else
-        pentry = 0;
+        tintEntry = 0;
 
     unsigned int uicolor = 0xffffffff;
     if (BGSCharacterTint::GetEntryType(entry->slot) == BGSCharacterTint::EntryType_Value
         && afValue > 0.0f) {
-        if (pentry)
-            uicolor = pentry->value;
+        if (tintEntry)
+            uicolor = tintEntry->value;
         else if (entry->flags) {
             size_t index = entry->arrayIndex;
             ValueItem* item = entry->values[index * 3];
@@ -5107,8 +5107,8 @@ unsigned int BGSChargenUtils::GetActiveFacePartCustomizationEntry(unsigned int a
         if (GetFacePartCustomizationTemplateEntry(aGroupIndex, uiIndex, pEntry))
         {
             BGSCharacterTint::Entries* pTints = pTargetNPC->pTintingData;
-            BGSCharacterTint::Entry* pentry = pTints ? pTints->GetEntryByID(pEntry->QID()) : 0;
-            if (pentry && pentry->GetValue() > 0.0f)
+            BGSCharacterTint::Entry* pTintEntry = pTints ? pTints->GetEntryByID(pEntry->QID()) : 0;
+            if (pTintEntry && pTintEntry->GetValue() > 0.0f)
                 uiActiveIndex = uiIndex;
             else if (pEntry->GetDefaultValue() > 0.0f)
                 uiResultIndex = uiIndex;
@@ -5470,16 +5470,16 @@ float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEnt
                         extraEntries = target->pTintingData;
                 }
 
-                TintEntry* pentry = 0;
+                TintEntry* tintEntry = 0;
                 if (extraEntries != 0)
-                    pentry = BGSCharacterTint_Entries_GetEntryByID(extraEntries, entry->id);
+                    tintEntry = BGSCharacterTint_Entries_GetEntryByID(extraEntries, entry->id);
 
-                if (pentry != 0)
+                if (tintEntry != 0)
                 {
                     if ((entry->flags & 1) > 0)
                         fret = real_bf800000;
                     else
-                        fret = (float)pentry->intensity * real_3c23d70a;
+                        fret = (float)tintEntry->intensity * real_3c23d70a;
                 }
                 else
                 {

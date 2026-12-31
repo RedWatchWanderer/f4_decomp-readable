@@ -922,10 +922,10 @@ void GameScript_ObjectBindPolicy_ReadExtraInfo(ObjectBindPolicy *aThis, unsigned
     }
     else if (fragmentKind == '7')
     {
-        unsigned char ucversion = 0;
+        unsigned char terminalVersion = 0;
         if (akStorage->Read(1, &version) == 0)
-            ucversion = version;
-        GameScript_ObjectBindPolicy_ReadTerminalFragmentExtraInfo(aThis, uiformID, ucversion, akHandleReaderWriter, ausHandleVersion, akStorage);
+            terminalVersion = version;
+        GameScript_ObjectBindPolicy_ReadTerminalFragmentExtraInfo(aThis, uiformID, terminalVersion, akHandleReaderWriter, ausHandleVersion, akStorage);
     }
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadExtraInfo
@@ -8790,10 +8790,10 @@ public:
 bool Table::InsertEntry(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
     if (entries) {
         uint32_t mask = cap - 1;
-        Entry* phead = entries + (auiHashValue & mask);
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*phead));
-            phead->next = sentinel;
+        Entry* slot = entries + (auiHashValue & mask);
+        if (!slot->next) {
+            memcpy_s(slot, sizeof(*slot), apEntry, sizeof(*slot));
+            slot->next = sentinel;
             --freeCount;
             return true;
         }
@@ -8809,21 +8809,21 @@ bool Table::InsertEntry(Entry* entries, uint32_t auiHashValue, const Entry* apEn
             --freeCount;
         }
         uint32_t bh;
-        BSCRC32_GenerateCRC_uint64(&bh, phead->key, 0);
+        BSCRC32_GenerateCRC_uint64(&bh, slot->key, 0);
         Entry* head = entries + (bh & (cap - 1));
-        if (phead == head) {
-            memcpy_s(freeSlot, sizeof(*phead), apEntry, sizeof(*phead));
-            freeSlot->next = phead->next;
-            phead->next = freeSlot;
+        if (slot == head) {
+            memcpy_s(freeSlot, sizeof(*slot), apEntry, sizeof(*slot));
+            freeSlot->next = slot->next;
+            slot->next = freeSlot;
         } else {
             Entry* prev = head;
-            while (prev->next != phead) {
+            while (prev->next != slot) {
                 prev = prev->next;
             }
-            memcpy_s(freeSlot, sizeof(*phead), phead, sizeof(*phead));
+            memcpy_s(freeSlot, sizeof(*slot), slot, sizeof(*slot));
             prev->next = freeSlot;
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*phead));
-            phead->next = sentinel;
+            memcpy_s(slot, sizeof(*slot), apEntry, sizeof(*slot));
+            slot->next = sentinel;
         }
         return true;
     }

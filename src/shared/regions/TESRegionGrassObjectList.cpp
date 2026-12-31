@@ -325,7 +325,7 @@ private:
 TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectList* apCopyInto)
 {
     GrassObjectNode* pcurrent = this;
-    TESRegionGrassObjectList* pcopy =
+    TESRegionGrassObjectList* destination =
         apCopyInto ? apCopyInto : new TESRegionGrassObjectList(bOwnsTESRegionGrassObjectMemory);
 
     for (; pcurrent; pcurrent = pcurrent->m_pkNext) {
@@ -334,18 +334,18 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
             break;
         }
 
-        if (pcopy->bOwnsTESRegionGrassObjectMemory) {
+        if (destination->bOwnsTESRegionGrassObjectMemory) {
             TESRegionGrassObject* copy = grassObject->Copy(nullptr);
-            if (copy && !pcopy->FindNode(copy)) {
-                pcopy->AddTailSimple(copy);
+            if (copy && !destination->FindNode(copy)) {
+                destination->AddTailSimple(copy);
             } else {
                 delete copy;
             }
-        } else if (!pcopy->FindNode(grassObject)) {
-            pcopy->AddTailSimple(grassObject);
+        } else if (!destination->FindNode(grassObject)) {
+            destination->AddTailSimple(grassObject);
         }
     }
-    return pcopy;
+    return destination;
 }
 }   // namespace ns_TESRegionGrassObjectList_Copy
 
@@ -537,7 +537,7 @@ struct ListNode {
     void BSSimpleList_TESRegionGrassObject_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)

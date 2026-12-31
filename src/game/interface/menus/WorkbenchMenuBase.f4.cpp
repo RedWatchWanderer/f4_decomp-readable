@@ -822,10 +822,10 @@ UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
 
         case UIMT_SHOW:
         {
-            BSUIMessageData* pdata = static_cast<BSUIMessageData*>(arMessage.QData());
-            if (pdata)
+            BSUIMessageData* pData = static_cast<BSUIMessageData*>(arMessage.QData());
+            if (pData)
             {
-                InitParams* pparams = static_cast<InitParams*>(pdata->pData);
+                InitParams* pparams = static_cast<InitParams*>(pData->pData);
                 if (pparams && pparams->hWorkbenchFurniture != BSUntypedPointerHandle_21_5_hNull)
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pparams->hWorkbenchFurniture, spWorkbenchRef);
             }

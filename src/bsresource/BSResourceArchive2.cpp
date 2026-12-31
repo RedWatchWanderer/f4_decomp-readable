@@ -7494,17 +7494,17 @@ namespace BSBTreeFile
                     if (auiParentIndex)
                     {
                         unsigned int grandparentIndex = auiParentIndex - 1;
-                        InteriorNode* pparent = arCursor.PageA[grandparentIndex].pPage.GetInterior();
-                        unsigned int uiparentPos = arCursor.uiPosA[grandparentIndex];
-                        if (uiparentPos + 1 <= pparent->uiCount &&
+                        InteriorNode* grandparent = arCursor.PageA[grandparentIndex].pPage.GetInterior();
+                        unsigned int grandparentPos = arCursor.uiPosA[grandparentIndex];
+                        if (grandparentPos + 1 <= grandparent->uiCount &&
                             InteriorPolicy::TryOverflowRight(
-                                reinterpret_cast<InteriorNode*>(pparent->ChildPageA[uiparentPos + 1]),
-                                parent, keysplit, splitPage, parentPos, pparent, uiparentPos))
+                                reinterpret_cast<InteriorNode*>(grandparent->ChildPageA[grandparentPos + 1]),
+                                parent, keysplit, splitPage, parentPos, grandparent, grandparentPos))
                             splitPending = false;
-                        if (splitPending && uiparentPos &&
+                        if (splitPending && grandparentPos &&
                             InteriorPolicy::TryOverflowLeft(
-                                reinterpret_cast<InteriorNode*>(pparent->ChildPageA[uiparentPos - 1]),
-                                parent, keysplit, splitPage, parentPos, pparent, uiparentPos))
+                                reinterpret_cast<InteriorNode*>(grandparent->ChildPageA[grandparentPos - 1]),
+                                parent, keysplit, splitPage, parentPos, grandparent, grandparentPos))
                             splitPending = false;
                     }
 

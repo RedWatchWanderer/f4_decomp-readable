@@ -1619,9 +1619,9 @@ extern "C" Node* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat
     }
     float parentCost = apParentNode->fCost;
     unsigned int status = reinterpret_cast<BSNavmesh*>(arNode.pTri)->QNavmeshID();
-    unsigned int uikey = arNode.triId | (status << 16);
+    unsigned int key = arNode.triId | (status << 16);
     float totalCost = cost * afCostMult + parentCost;
-    Node* pnode = ((Search*)self)->AddNode(uikey, arNode, totalCost, 0.0f);
+    Node* pnode = ((Search*)self)->AddNode(key, arNode, totalCost, 0.0f);
     if (pnode) {
         pnode->pParentAStarNode = apParentNode;
         pnode->ParentLink.pTri = arLink.pTri;

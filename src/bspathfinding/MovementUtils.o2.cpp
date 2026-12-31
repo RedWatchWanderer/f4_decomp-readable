@@ -54,7 +54,7 @@ struct Rotation {
 void MovementUtils_ComputeRotationFromDirection(void* object, Rotation* rotation);
 void NiMatrix3_ToEulerAnglesZXY(const Rotation* rotation, float* third, float* first, float* second);
 
-// Builds the object's rotation with MovementUtils_ComputeRotationFromDirection and converts it into the three angles of `angles` (NiMatrix3_ToEulerAnglesZXY).
+// Builds the object's rotation with MovementUtils_ComputeRotationFromDirection and converts it into the three angles of `arOutEuler` (NiMatrix3_ToEulerAnglesZXY).
 void MovementUtils_ComputeEulerAnglesFromDirection(void* arDirection, float* arOutEuler)
 {
     Rotation rotation;

@@ -1363,14 +1363,14 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                                             ? static_cast<hkbBehaviorGraph*>(
                                                   pRootBehavior->getNodeClone(info.m_behaviorTemplate))
                                             : 0;
-                                    const int eventID = plocalBehaviorGraphClone && plocalBehaviorGraphClone->m_eventIdMap
+                                    const int iRootEventId = plocalBehaviorGraphClone && plocalBehaviorGraphClone->m_eventIdMap
                                                                  ? plocalBehaviorGraphClone->m_eventIdMap->getInternal(iEventId)
                                                                  : iEventId;
                                     hkbBehaviorGraphData* pdata = pRootBehavior->m_data;
-                                    if (pdata && pdata->m_stringData && eventID >= 0 &&
-                                        eventID < pdata->m_stringData->m_eventNames.getSize())
+                                    if (pdata && pdata->m_stringData && iRootEventId >= 0 &&
+                                        iRootEventId < pdata->m_stringData->m_eventNames.getSize())
                                         savedActiveTransitionInfo.EventName =
-                                            pdata->m_stringData->m_eventNames[eventID].cString();
+                                            pdata->m_stringData->m_eventNames[iRootEventId].cString();
                                 }
                             }
                         }

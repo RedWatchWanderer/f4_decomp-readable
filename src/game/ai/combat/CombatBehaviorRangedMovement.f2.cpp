@@ -272,10 +272,10 @@ void CombatBehaviorStrafe::Enter() throw() {
   Actor *actor = spattacker.actor;
   Actor *target = sptarget.actor;
   const NiPoint3 &goal = target->data.Location;
-  CombatController *pcombatController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
+  CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
   if (elapsed(timer(CombatBehaviorController_pCurrentThread)) && !Actor_IsMovementAnimationDriven(actor) &&
       Actor_IsPointInAimCone(actor, goal, DEG_60_CombatBehaviorRangedMovement)) {
-    CombatState *state = pcombatController->pCombatState;
+    CombatState *state = controller->pCombatState;
     if (!state->bTargetLost) {
       NiPoint3 targetVec;
       targetVec = actor->data.Location - goal;
@@ -299,7 +299,7 @@ void CombatBehaviorStrafe::Enter() throw() {
                     2);
       BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), -angle, movementVectorArray[1],
                     2);
-      bool bleft = CombatController_ChooseBestMovementDirection(pcombatController, movementVectorArray[1] + displacement,
+      bool bleft = CombatController_ChooseBestMovementDirection(controller, movementVectorArray[1] + displacement,
                                      movementVectorArray[0] + displacement, 0.5f);
 
       for (unsigned n = 0; n < 2; bleft = !bleft, ++n) {
@@ -310,12 +310,12 @@ void CombatBehaviorStrafe::Enter() throw() {
         float radius = smaller(Actor_GetRadius(actor) * 2.0f, maxRadius);
         float fspeed = CombatPath_CalculateSpeed_DIRECTION(actor, 2, bleft ? 2 : 3);
         int flags = lineOfSight ? 0x2b : 0x23;
-        if (!CombatController_CheckStraightPath(pcombatController, newLocation, fspeed, radius, flags))
+        if (!CombatController_CheckStraightPath(controller, newLocation, fspeed, radius, flags))
           continue;
-        if (pcombatController->eStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
+        if (controller->eStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
             square(actor->data.Location - newLocation) < fCombatStrafeCrouchDistanceMax_uValue_str * fCombatStrafeCrouchDistanceMax_uValue_str &&
-            (!lineOfSight || CombatController_CheckAim(pcombatController, newLocation)))
-          CombatController_ChangeStance(pcombatController, COMBAT_STANCE_CROUCH);
+            (!lineOfSight || CombatController_CheckAim(controller, newLocation)))
+          CombatController_ChangeStance(controller, COMBAT_STANCE_CROUCH);
         if (roll(fCombatStrafeShuffleChance_uValue_str) && !Actor_IsStartingAction(actor) && !Actor_GetMobilityCrippled(actor)) {
           CombatMovementAnimation shuffleAnim;
           CombatMovementAnimation_ctor(&shuffleAnim, actor, 29, newLocation - actor->data.Location);
@@ -327,7 +327,7 @@ void CombatBehaviorStrafe::Enter() throw() {
           if (!(minimum > 0))
             minimum = 0;
           if (CombatMovementAnimation_FindAnimation(&shuffleAnim, minimum, movementDistance, 0, DEG_180_CombatBehaviorRangedMovement) &&
-              CombatController_CheckLocation(pcombatController, shuffleAnim.EndLocation, CombatAnimation_GetLength(&shuffleAnim),
+              CombatController_CheckLocation(controller, shuffleAnim.EndLocation, CombatAnimation_GetLength(&shuffleAnim),
                             flags))
             NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatMovementAnimation_Execute(&shuffleAnim)
                                        ? CombatPathUtilities_CreateAnimatedPath(actor, shuffleAnim.EndLocation, 0)

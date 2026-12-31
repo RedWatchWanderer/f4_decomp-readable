@@ -190,7 +190,7 @@ void NiPathController::CalcRefFrame(unsigned int ui1, unsigned int ui2, float fN
 
     NiPoint3 kNormal, kBinormal;
     float fCurvature;
-    // Q14: Declaring fW0, fW1 ahead of fCurvature1 fixes Case B mulss operand order.
+    // Q14: Declaring fA0, fW1 ahead of fCurvature1 fixes Case B mulss operand order.
     float fA0, fW1;
     NiPoint3 kTangent, kNormal1, kTmpTan;
     float fCurvature1;
@@ -218,7 +218,7 @@ void NiPathController::CalcRefFrame(unsigned int ui1, unsigned int ui2, float fN
                                               fCurvature1);
                     kNormal = kNormal * fA0 + kNormal1 * fW1;
                     kNormal.Unitize();
-                    // Q14: Computing fCurvature before kBinormal frees fW0 before col1.x register assignment.
+                    // Q14: Computing fCurvature before kBinormal frees fA0 before col1.x register assignment.
                     fCurvature = fA0 * fCurvature + fW1 * fCurvature1;
                     kBinormal = kTangent.Cross(kNormal);
                 }

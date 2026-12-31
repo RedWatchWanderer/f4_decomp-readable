@@ -343,15 +343,15 @@ static __forceinline void WorldToHavok(hkVector4f &arOut, const NiPoint3 &arPoin
 
 // src: PC_PDB_2019 0x140fa80f0
 bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoint3 &, const NiPoint3 &pos) {
-    bhkWorld *pworld = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
-    if (!pworld)
+    bhkWorld *pWorld = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
+    if (!pWorld)
         return false;
 
-    WorldLock lock(pworld);
+    WorldLock lock(pWorld);
     for (int i = 0; i < arCollector.getNumHits(); ++i) {
         const hknpCollisionResult &hit = arCollector.getHits()[i];
         int eLayer = hit.m_hitBodyInfo.m_shapeCollisionFilterInfo & 0x7f;
-        TESObjectREFR *pRef = TESHavokUtilities_FindBodyIdRef(*pworld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
+        TESObjectREFR *pRef = TESHavokUtilities_FindBodyIdRef(*pWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId);
         TESObjectREFR *pActorRef = (pRef && pRef->AsActor()) ? pRef : 0;
         if (!pActorRef) {
             if (pRef && Projectile_CheckTriggerBox(this, pRef, eLayer))
@@ -367,9 +367,9 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
         if (!pActorRef) {
             Collisions.Add(hit.m_hitBodyInfo.m_bodyId);
             bool bHasLOS = false;
-            const hknpBody &body = pworld->spWorldNP->getBody(hit.m_hitBodyInfo.m_bodyId);
+            const hknpBody &body = pWorld->spWorldNP->getBody(hit.m_hitBodyInfo.m_bodyId);
             if (body.isDynamic() || eLayer == 0x14) {
-                if (ConeProjectile_CheckLOS(this, 0, pworld, hitPos)) {
+                if (ConeProjectile_CheckLOS(this, 0, pWorld, hitPos)) {
                     bHasLOS = true;
                     NiPoint3 direction = hitPos - Origin;
                     direction.Unitize();
@@ -379,20 +379,20 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
                     if (fangle < 90.0f)
                         fangle = 90.0f;
                     float fForce = ((90.0f - fangle) * fConeProjectileForceMult.uValue.f + fConeProjectileForceBase.uValue.f) * Projectile_GetProjectileBase(this)->fForce;
-                    const hknpMotion &motion = pworld->spWorldNP->getMotion(body.m_motionId);
+                    const hknpMotion &motion = pWorld->spWorldNP->getMotion(body.m_motionId);
                     CFilter filter;
                     filter.value = hit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
                     float fMass = motion.getMass().getReal();
                     float fImpulse = TESHavokUtilities_ScaleGameplayImpulseForce(fForce, filter, fMass, true);
                     hkVector4f impulseHk;
                     WorldToHavok(impulseHk, direction * fImpulse * fConeProjectileForceMultLinear.uValue.f);
-                    hknpBSWorld_applyBodyLinearImpulse(pworld->spWorldNP, hit.m_hitBodyInfo.m_bodyId, impulseHk);
+                    hknpBSWorld_applyBodyLinearImpulse(pWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId, impulseHk);
                     WorldToHavok(impulseHk, NiPoint3(BSRandom_Float(-1.0f, 1.0f), BSRandom_Float(-1.0f, 1.0f), BSRandom_Float(-1.0f, 1.0f)) * fImpulse * fConeProjectileForceMultAngular.uValue.f);
-                    hknpBSWorld_applyBodyAngularImpulse(pworld->spWorldNP, hit.m_hitBodyInfo.m_bodyId, impulseHk);
+                    hknpBSWorld_applyBodyAngularImpulse(pWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId, impulseHk);
                 }
             }
             if (pRef && dynamic_cast<TESMagicTargetForm *>(pRef->pObjectReference)) {
-                if (bHasLOS || ConeProjectile_CheckLOS(this, pRef, pworld, hitPos))
+                if (bHasLOS || ConeProjectile_CheckLOS(this, pRef, pWorld, hitPos))
                     Projectile_CastSpell(this, pRef, hitPos, -1.0f, -1.0f);
             }
         } else if (!Projectile_GetImpactData_TESObjectREFR(this, pActorRef)) {
@@ -400,7 +400,7 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
             Projectile_ImpactCreation_ctor(&impactCData, pActorRef, arCollector.getHits()[i], false);
             unsigned uiImpact = AddImpact(impactCData);
             Actor *pActor = pActorRef->AsActor();
-            if (uiImpact != 0xffffffff && pActor && ConeProjectile_CheckLOS(this, pActorRef, pworld, hitPos)) {
+            if (uiImpact != 0xffffffff && pActor && ConeProjectile_CheckLOS(this, pActorRef, pWorld, hitPos)) {
                 Impacts[uiImpact].bSpellCast = true;
                 BGSMaterialType *pmat = Projectile_GetMaterialAtImpact_hknpCollisionResult(this, pActor, hitPos, arCollector.getHits()[i], 0, BGSBodyPartDefs::LIMB_NONE);
                 Projectile_HandleSpellCollision(this, pActor, hitPos, normal, eLayer, pmat ? pmat->materialID : 0);

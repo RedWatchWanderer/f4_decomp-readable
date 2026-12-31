@@ -3852,9 +3852,9 @@ bool CheckCoverSafe(const Actor* apActor, const CombatCoverLocation* apCoverLoca
     } else if (apCoverLocation->Flags.IsFlagSet(1)) {
         const float height = apActor->CanSneak() ? apActor->GetSneakHeight(false) : apActor->GetHeight();
         const unsigned int uiFlags = apCoverLocation->Flags.Flags;
-        const float fheight = (((uiFlags >> 10) & 1) ? fCombatCoverLedgePartialCheckHeightMult_uValue_str : real_3f800000) * height;
+        const float ledgeHeight = (((uiFlags >> 10) & 1) ? fCombatCoverLedgePartialCheckHeightMult_uValue_str : real_3f800000) * height;
         if (!CombatCoverUtilities::CheckLedgeCover(apCoverLocation->CoverEdge, apCoverLocation->QStanceLocation(),
-                arThreatLocation, fheight) != ((unsigned char)(uiFlags >> 10) & 1))
+                arThreatLocation, ledgeHeight) != ((unsigned char)(uiFlags >> 10) & 1))
             bresult = false;
     }
     return bresult;
@@ -4215,13 +4215,13 @@ void Actor::CombatCoverActorUtilities_SetCoverAimAngles(CombatCoverLocation* apC
         } else {
             offset = apCoverLocation->fCoverOffset;
         }
-        float foffset;
+        float delta;
         if (stance.bMirrored) {
-            foffset = offset - apCoverLocation->fAttackOffset;
+            delta = offset - apCoverLocation->fAttackOffset;
         } else {
-            foffset = apCoverLocation->fAttackOffset - offset;
+            delta = apCoverLocation->fAttackOffset - offset;
         }
-        float angle = CombatAIFormulas_Interpolate_4(foffset, -factorRadius, 0.0f, factorRadius, -30.0f, 10.0f, 30.0f);
+        float angle = CombatAIFormulas_Interpolate_4(delta, -factorRadius, 0.0f, factorRadius, -30.0f, 10.0f, 30.0f);
         Actor_SetMaximumAimHeadingAngles(this, stance.bMirrored ? 60.0f : angle, stance.bMirrored ? angle : 60.0f);
     } else {
         Actor_SetMaximumAimHeadingAngles(this, 65.0f, 65.0f);

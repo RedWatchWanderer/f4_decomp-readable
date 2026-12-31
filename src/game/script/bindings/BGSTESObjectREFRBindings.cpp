@@ -19918,11 +19918,11 @@ void IVirtualMachine::PostErrorToLogger(const ScriptErrorContext* aFunctorOrStri
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSStorage_Read_float(char* self, char* arkValue)
 {
-    float ucbytes;
+    float out1;
     char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, float*)>(self))[4](self, 4, &ucbytes);
+    uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, float*)>(self))[4](self, 4, &out1);
     if (eresult == 0) {
-        float value3 = ucbytes;
+        float value3 = out1;
         *reinterpret_cast<float*>(arkValue) = value3;
     }
 }

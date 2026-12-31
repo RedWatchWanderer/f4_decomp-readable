@@ -1735,12 +1735,12 @@ void Script::SetText(const char* newText)
     if (oldText)
         MemoryManager::GetSingleton().Deallocate(oldText, false);
     if (newText) {
-        size_t iSize = strlen(newText);
-        size_t size = iSize + 1;
+        size_t length = strlen(newText);
+        size_t size = length + 1;
         char* copy = (char*)MemoryManager::GetSingleton().Allocate(size, 0, false);
         memset(copy, 0, size);
         text = copy;
-        memcpy(copy, newText, iSize);
+        memcpy(copy, newText, length);
     } else {
         text = 0;
     }
@@ -5067,7 +5067,7 @@ struct ListNode {
     void BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)
@@ -5121,7 +5121,7 @@ struct ListNode {
     void BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)
@@ -5175,7 +5175,7 @@ struct ListNode {
     void BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)
@@ -5229,7 +5229,7 @@ struct ListNode {
     void BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)

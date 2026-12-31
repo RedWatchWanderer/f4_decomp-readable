@@ -179,26 +179,26 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 BSCurrent::ActionArray* ExtraDataList::GetWaterCurrentActionArray(bool abCreate, unsigned int auiCreateSize)
 {
-    ExtraWaterData* pextra = reinterpret_cast<ExtraWaterData*>(ExtraDataList_GetExtraData(this, 0xaau));
+    ExtraWaterData* water = reinterpret_cast<ExtraWaterData*>(ExtraDataList_GetExtraData(this, 0xaau));
 
-    if (abCreate && !pextra)
+    if (abCreate && !water)
     {
         F4_UPDATE_INIT();
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraWaterData), 0u, false);
-        pextra = mem ? ExtraWaterData_ctor(mem, 0) : 0;
-        ExtraDataList_AddExtra(this, reinterpret_cast<BSExtraData*>(pextra));
+        water = mem ? ExtraWaterData_ctor(mem, 0) : 0;
+        ExtraDataList_AddExtra(this, reinterpret_cast<BSExtraData*>(water));
     }
 
-    if (pextra)
+    if (water)
     {
-        if (!pextra->pActionArray && abCreate)
+        if (!water->pActionArray && abCreate)
         {
             F4_UPDATE_INIT();
             void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSCurrent::ActionArray), 0u, false);
-            pextra->pActionArray = mem ? BSCurrent_ActionArray_ctor(mem, auiCreateSize) : 0;
+            water->pActionArray = mem ? BSCurrent_ActionArray_ctor(mem, auiCreateSize) : 0;
         }
     }
-    return pextra ? pextra->pActionArray : 0;
+    return water ? water->pActionArray : 0;
 }
 }   // namespace ns_ExtraDataList_GetWaterCurrentActionArray
 #pragma pop_macro("F4_UPDATE_INIT")

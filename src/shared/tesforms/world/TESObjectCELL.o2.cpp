@@ -2543,9 +2543,9 @@ struct ScatterTable {
 void ScatterTable::BSTScatterTableBase_KillTable_BGSWaterCollisionManager(EntryCallback aFunctor, bool abFreeMemory) {
     TableEntry* entry = entries;
     if (entry) {
-        uint32_t uisize = capacity;
-        while (uisize) {
-            --uisize;
+        uint32_t remaining = capacity;
+        while (remaining) {
+            --remaining;
             if (entry->next) {
                 aFunctor(entry, entry);
                 BGSWaterUpdateI* value = entry->value;
@@ -8733,7 +8733,7 @@ struct ListNode {
     void BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)

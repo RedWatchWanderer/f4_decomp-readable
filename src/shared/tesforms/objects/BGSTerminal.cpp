@@ -753,22 +753,22 @@ public:
 LOCK_LEVEL BGSTerminal::GetHackDifficultyLockLevel(TESObjectREFR* apRef)
 {
     REFR_LOCK* plock = apRef->GetLock();
-    int ilevel = kLockLevel_Unlocked;
+    int difficulty = kLockLevel_Unlocked;
     if (plock != nullptr)
     {
-        ilevel = plock->GetLockLevel(apRef);
+        difficulty = plock->GetLockLevel(apRef);
         if (plock->IsLeveled())
         {
             const unsigned short level = apRef ? apRef->GetCalcLevel(false) : pPlayer_2->GetLevel();
             const int maxDifficulty = kLockLevel_VeryHard;
             const int adjustment = static_cast<int>(static_cast<unsigned int>(
                 fHackLevelMult.uValue.f * level));
-            ilevel += adjustment;
-            if (ilevel > maxDifficulty)
-                ilevel = maxDifficulty;
+            difficulty += adjustment;
+            if (difficulty > maxDifficulty)
+                difficulty = maxDifficulty;
         }
     }
-    return static_cast<LOCK_LEVEL>(ilevel);
+    return static_cast<LOCK_LEVEL>(difficulty);
 }
 }   // namespace ns_BGSTerminal_GetHackDifficultyLockLevel
 

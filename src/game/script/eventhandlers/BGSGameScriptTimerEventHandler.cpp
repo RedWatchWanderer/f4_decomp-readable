@@ -4658,10 +4658,10 @@ public:
 // src: reasoned; reads a 32-bit value through slot 4 and stores it in *result on success; returns the read status. Name unknown.
 int BSStorage_Read_int(BSStorage* stream, unsigned int* arkValue)
 {
-    unsigned int ucbytes;
-    int eresult = stream->Read(4, &ucbytes);
+    unsigned int value;
+    int eresult = stream->Read(4, &value);
     if (eresult == 0) {
-        *arkValue = ucbytes;
+        *arkValue = value;
     }
     return eresult;
 }

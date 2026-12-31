@@ -1131,11 +1131,11 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     ScopedAppCull local(pscene->GetChild(3), true);
     ScopedAppCull grass(Sky::GetSingleton()->GetRoot(), false);
     BSDistantObjectInstanceRenderer_QInstance().SetEnabled(false);
-    NiCamera* pcamera = GetCamera();
+    NiCamera* pCamera = GetCamera();
     NiCamera* ppreviousCamera = BSGraphics::GetCamera();
-    SetCameraData(pcamera);
+    SetCameraData(pCamera);
     BSCullingProcess Culler(0);
-    SetupCuller(Culler, pcamera);
+    SetupCuller(Culler, pCamera);
     GetMapCamera().Update();
     bool bOldLightUpdate = pscene->GetDisableLightUpdate();
     pscene->SetDisableLightUpdate(true);
@@ -1155,7 +1155,7 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     bool bOldMapEnabled = BSGraphics::GetMapEnabled();
     BSGraphics::SetMapEnabled(true);
     GetAccumulator()->SetRenderMode(0x12);
-    GetAccumulator()->SetEyePosition(*pcamera);
+    GetAccumulator()->SetEyePosition(*pCamera);
     BSGraphics::Renderer::GetSingleton().ResetZPrePass();
     AccumulateSceneFunctor accumFunc(this);
     if (TES::GetSingleton()->GetWorldSpace()) {
@@ -1191,9 +1191,9 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     }
     BSPortalGraphEntry* pportalEntry = Main::GetSingleton()->GetCameraPortalGraphEntry();
     if (pportalEntry && pportalEntry->GetGraph())
-        BSShaderUtil::AccumulateSceneArray(pcamera, pportalEntry->GetGraph()->AlwaysRenderArray, Culler, false);
-    BSShaderUtil::AccumulateScene(pcamera, pscene->GetAt(9), Culler, false);
-    BSShaderUtil::AccumulateScene(pcamera, pscene->GetAt(8), Culler, false);
+        BSShaderUtil::AccumulateSceneArray(pCamera, pportalEntry->GetGraph()->AlwaysRenderArray, Culler, false);
+    BSShaderUtil::AccumulateScene(pCamera, pscene->GetAt(9), Culler, false);
+    BSShaderUtil::AccumulateScene(pCamera, pscene->GetAt(8), Culler, false);
     BSGraphics::SetUpdateEnabled(false);
     BSGraphics::GetWorld()->ProcessQueuedLights(&Culler);
     BSGraphics::Renderer::GetSingleton().ResetState();
@@ -1205,7 +1205,7 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
         BSGraphics::RenderTargetManager::GetSingleton().AcquireRenderTarget(normalRenderTarget);
     }
     BSGraphics::RenderTargetManager::GetSingleton().AcquireRenderTarget(iAlbedoTarget);
-    RenderLocalMapScene(pcamera, GetAccumulator(), iAlbedoTarget, normalRenderTarget, depthStencil);
+    RenderLocalMapScene(pCamera, GetAccumulator(), iAlbedoTarget, normalRenderTarget, depthStencil);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(0, 2, BSGraphics::Mode3);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(1, -1, BSGraphics::Mode0);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentDepthStencilTarget(1, BSGraphics::Mode3, 0,
@@ -1223,7 +1223,7 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
         GetAccumulator()->SetRenderMode(0);
         BSShaderUtil::AccumulateScene(GetCamera(), GetOverlay(), Culler, false);
         SetAlphaBlendMode(0);
-        BSShaderUtil::RenderScene(pcamera, GetAccumulator(), false);
+        BSShaderUtil::RenderScene(pCamera, GetAccumulator(), false);
         SetAlphaBlendMode(3);
     }
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentDepthStencilTarget(0, BSGraphics::Mode3, 0,

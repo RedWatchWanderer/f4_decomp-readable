@@ -523,9 +523,9 @@ void BGSProcedureTravel::InitActorAnimPose(BGSProcessContext& arContext)
         InitExecState(&arContext);
     if (HasFlag(array, arContext.rParams->PackageData))
     {
-        Target* ractor = arContext.rParams->rProcessingActor;
-        if (Actor_CanUseMount(ractor))
-            Actor_FindHorsetoRideOnLoad(ractor);
+        Target* target = arContext.rParams->rProcessingActor;
+        if (Actor_CanUseMount(target))
+            Actor_FindHorsetoRideOnLoad(target);
     }
 }
 }   // namespace ns_BGSProcedureTravel_InitActorAnimPose

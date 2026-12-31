@@ -2677,11 +2677,11 @@ namespace {
 void DetachTransitionCell(TESObjectREFR* arLinkedDoor)
 {
     DoorTeleportData* ptel = arLinkedDoor->GetTeleport();
-    TESObjectCELL* pcell = ptel ? ptel->GetCell() : nullptr;
-    if (!pcell)
+    TESObjectCELL* cell = ptel ? ptel->GetCell() : nullptr;
+    if (!cell)
         return;
 
-    TESObject* first = TESObjectCELL_GetFirstRefr_TESObject(pcell, arLinkedDoor->filter, true);
+    TESObject* first = TESObjectCELL_GetFirstRefr_TESObject(cell, arLinkedDoor->filter, true);
     if (!first)
         return;
 

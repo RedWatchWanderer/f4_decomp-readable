@@ -2829,9 +2829,9 @@ BSContainer::ForEachResult NiNode::ForEachChild(const GlowMeshVisitor& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < childCount; ++uicurChild) {
-        NiAVObject* pchild = children[uicurChild];
-        if (pchild)
-            result = aFunctor(pchild);
+        NiAVObject* child = children[uicurChild];
+        if (child)
+            result = aFunctor(child);
     }
     return result;
 }

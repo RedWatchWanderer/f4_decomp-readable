@@ -1790,11 +1790,11 @@ public:
 // src: PC_PDB_2019 0x1400be7d0
 ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
 {
-    BSSimpleList<SayOnceTopicInfos*>* plist = pListofSaidOnceTopicInfos;
-    while (plist && plist->m_item)
+    BSSimpleList<SayOnceTopicInfos*>* pList = pListofSaidOnceTopicInfos;
+    while (pList && pList->m_item)
     {
-        SayOnceTopicInfos* pInfo = plist->m_item;
-        RemoveHead(plist);
+        SayOnceTopicInfos* pInfo = pList->m_item;
+        RemoveHead(pList);
         MemoryManager::GetSingleton().Deallocate(pInfo, false);
     }
 

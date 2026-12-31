@@ -1062,7 +1062,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                 float fheightNavMesh = -FLT_MAX;
                 BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh;
                 unsigned short ustriangle = 0xffff;
-                LOADED_REF_DATA* ploadedData = arActor.pLoadedData;
+                LOADED_REF_DATA* pLoadedData = arActor.pLoadedData;
                 BSPathingLocation pathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(&arActor);
                 FindTriangleForLocationTraversableFilter triFilter(arActor.GetTraversalFlags(), 0.0f, 64.0f);
                 if (pathingLoc.ResolveNavMeshInfo(triFilter) && pathingLoc.HasNavMeshData())
@@ -1083,12 +1083,12 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                 {
                     if (pcon->context.getState() == hknpCharacterState::HKNP_CHARACTER_SWIMMING)
                     {
-                        if (ploadedData->fRelevantWaterHeight == -FLT_MAX)
+                        if (pLoadedData->fRelevantWaterHeight == -FLT_MAX)
                         {
                             if (arActor.pParentCell)
-                                arActor.pParentCell->GetWaterHeight(arActor.data.Location, ploadedData->fRelevantWaterHeight, 0);
+                                arActor.pParentCell->GetWaterHeight(arActor.data.Location, pLoadedData->fRelevantWaterHeight, 0);
                             else
-                                ploadedData->fRelevantWaterHeight = tes->GetWaterHeight(arActor.data.Location);
+                                pLoadedData->fRelevantWaterHeight = tes->GetWaterHeight(arActor.data.Location);
                         }
                         float fWaterHeight = arActor.GetRelevantWaterHeight();
                         if (fWaterHeight == -FLT_MAX)

@@ -385,17 +385,17 @@ CombatCoverLocation* CombatCoverReservation::ReserveCover(const CombatCoverEdgeS
         fWidth = arCoverEdgeSegment.fStart[1] - arCoverEdgeSegment.fStart[0];
     else
         fWidth = searchData.fActorRadius * 2.0f;
-    float fwidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
+    float fReservationWidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
     CombatCoverLocation* pCoverLocation = 0;
     if (SegmentArray.size == 0)
         SegmentArray.Add(CombatCoverSegment(-fCombatCoverReservationRadius_uValue_str, CoverEdge.fLength + fCombatCoverReservationRadius_uValue_str));
     for (unsigned int i = 0; i < SegmentArray.size; ++i) {
         CombatCoverSegment& segment = SegmentArray[i];
         if (!segment.pCoverLocation) {
-            float fHalfWidth = fwidth * 0.5f - fReservationEpsilon;
+            float fHalfWidth = fReservationWidth * 0.5f - fReservationEpsilon;
             if (afCoverOffset - fHalfWidth >= segment.fStart && !(fHalfWidth + afCoverOffset > segment.fEnd)) {
                 pCoverLocation = new CombatCoverLocation(CoverEdge, arCoverEdgeSegment, searchData, afCoverOffset);
-                ReserveCoverSegment(pCoverLocation, i, fwidth);
+                ReserveCoverSegment(pCoverLocation, i, fReservationWidth);
                 break;
             }
         }

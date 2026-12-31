@@ -490,7 +490,7 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoTraversePrefix(const char
 // @f4 0x141b847f0  bsresource/BSResourceLooseFiles.cpp:1543
 int BSResource_LooseFileLocation_DoGetInfo_LocationTraverser(void* object, void* a, void* b, void* c);
 
-// src: reasoned; stores the object in *result when BSResource_LooseFileLocation_DoGetInfo_LocationTraverser succeeds (returns 0). Name unknown.
+// src: reasoned; stores the object in *arpLocation when BSResource_LooseFileLocation_DoGetInfo_LocationTraverser succeeds (returns 0). Name unknown.
 void BSResource_LooseFileLocation_DoGetInfo_Location(void* object, void* apPath, void* arResult, void** arpLocation)
 {
     if (BSResource_LooseFileLocation_DoGetInfo_LocationTraverser(object, apPath, arResult, 0) == 0) {

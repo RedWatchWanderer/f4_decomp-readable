@@ -284,7 +284,7 @@ unsigned int BSWaterShaderMaterial::ComputeCRC32(unsigned int auiUnique, bool aC
         bool bUseSSR;
     } db;
 
-    unsigned int CRC = BSShaderMaterial::ComputeCRC32(auiUnique, aCombining);
+    unsigned int uiBaseCRC = BSShaderMaterial::ComputeCRC32(auiUnique, aCombining);
     db.kShallowColor = kShallowColor;
     db.kDeepColor = kDeepColor;
     db.kVarAmounts = kVarAmounts;
@@ -302,7 +302,7 @@ unsigned int BSWaterShaderMaterial::ComputeCRC32(unsigned int auiUnique, bool aC
     db.bUseSSR = bUseSSR;
 
     unsigned int uiCRC;
-    BSCRC32::GenerateCRC(uiCRC, &db, sizeof(db), CRC);
+    BSCRC32::GenerateCRC(uiCRC, &db, sizeof(db), uiBaseCRC);
     return uiCRC;
 }
 }   // namespace ns_BSWaterShaderMaterial_ComputeCRC32

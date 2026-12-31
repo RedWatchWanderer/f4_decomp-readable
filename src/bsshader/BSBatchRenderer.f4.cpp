@@ -284,15 +284,15 @@ struct TlsGuard {
 void BSBatchRenderer::RenderPassImmediately_Standard(BSRenderPass* apRenderPass, bool abAlphaPass)
 {
     TlsGuard guard;
-    BSShader* pshader = apRenderPass->pShader;
-    if (pshader != BSSkyShader_pInstance && abAlphaPass)
+    BSShader* pShader = apRenderPass->pShader;
+    if (pShader != BSSkyShader_pInstance && abAlphaPass)
     {
         NiAlphaProperty* alpha = apRenderPass->GetAlphaProperty();
-        pshader->SetupGeometryAlphaBlending(alpha, apRenderPass->pShaderProperty);
+        pShader->SetupGeometryAlphaBlending(alpha, apRenderPass->pShaderProperty);
     }
-    pshader->preDraw(apRenderPass);
+    pShader->preDraw(apRenderPass);
     Draw(apRenderPass);
-    pshader->postDraw(apRenderPass);
+    pShader->postDraw(apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Standard
 

@@ -3725,9 +3725,9 @@ inline uint32_t CellKey(int16_t aX, int16_t aY)
 // cells of the 3x3 block around the obstacle whose bounds overlap the obstacle's.  src: PC_PDB_2019 0x14075d420
 void GetCellListForObstacle(const Unknown_ObstaclePtr& apData, Unknown_CellArray& arReturnCellArray)
 {
-    TESObjectCELL* pcell = tes_2->GetCurrentCell();
-    if (pcell) {
-        if (pcell->sCellFlags & 1) {
+    TESObjectCELL* pCurrentCell = tes_2->GetCurrentCell();
+    if (pCurrentCell) {
+        if (pCurrentCell->sCellFlags & 1) {
             Unknown_Functor functor;
             functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             functor.allocator = &arReturnCellArray.allocator;
@@ -3736,7 +3736,7 @@ void GetCellListForObstacle(const Unknown_ObstaclePtr& apData, Unknown_CellArray
             if (index != 0xffffffff) {
                 TESObjectCELL** slot = static_cast<TESObjectCELL**>(arReturnCellArray.allocator.data) + index;
                 if (slot) {
-                    *slot = pcell;
+                    *slot = pCurrentCell;
                 }
             }
         } else {
@@ -3744,7 +3744,7 @@ void GetCellListForObstacle(const Unknown_ObstaclePtr& apData, Unknown_CellArray
             int32_t iCellY = static_cast<int32_t>(Floor(apData->Center.y)) >> 12;
             for (int32_t x = iCellX - 1; x <= iCellX + 1; ++x) {
                 for (int32_t y = iCellY - 1; y <= iCellY + 1; ++y) {
-                    TESWorldSpace* pWorld = pcell->GetWorldSpace();
+                    TESWorldSpace* pWorld = pCurrentCell->GetWorldSpace();
                     TESObjectCELL* pCell = pWorld->GetCellFromKey(CellKey(static_cast<int16_t>(x), static_cast<int16_t>(y)));
                     if (pCell && pCell->cCellState == 8) {
                         NiPoint3 gridcellMin(static_cast<float>(x << 12), static_cast<float>(y << 12), -FLT_MAX);

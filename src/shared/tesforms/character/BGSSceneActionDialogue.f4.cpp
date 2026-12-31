@@ -1278,26 +1278,26 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                     if (!BSTSingletonSDMBase_pinstanceS_ModelLoader->IsReferenceQueued(actor))
                     {
                         TESTopic* topic = pTopic;
-                        TESTopicInfo* pinfo = 0;
+                        TESTopicInfo* topicInfo = 0;
                         if (((uint8_t)(iFlags >> 10) & 1) != 0)
                         {
-                            pinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(static_cast<DIALOGUE_TYPE>(0), pSubtypeKeyword ? static_cast<DIALOGUE_SUBTYPE>(0) : static_cast<DIALOGUE_SUBTYPE>(2), actor, pPlayer_2, 0, 0, pSubtypeKeyword);
-                            if (pinfo)
-                                topic = pinfo->pParentTopic;
+                            topicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(static_cast<DIALOGUE_TYPE>(0), pSubtypeKeyword ? static_cast<DIALOGUE_SUBTYPE>(0) : static_cast<DIALOGUE_SUBTYPE>(2), actor, pPlayer_2, 0, 0, pSubtypeKeyword);
+                            if (topicInfo)
+                                topic = topicInfo->pParentTopic;
                         }
                         else if (topic && topic->uiNumTopicInfos > 0)
                         {
-                            pinfo = topic->GetMatchingInfo(actor, sptarget);
+                            topicInfo = topic->GetMatchingInfo(actor, sptarget);
                         }
 
-                        if (pinfo && pProcess && pProcess->ProcessGreet(actor, topic, pinfo, false, false, false, false))
+                        if (topicInfo && pProcess && pProcess->ProcessGreet(actor, topic, topicInfo, false, false, false, false))
                         {
                             SetDwordBitAt43CMask400000(reinterpret_cast<unsigned int*>(actor), false);
 
-                            BGSKeyword* pkeyword = LinkedRefBroadcastSpeaker_DO_pForm;
-                            if (pkeyword)
+                            BGSKeyword* pKeyword = LinkedRefBroadcastSpeaker_DO_pForm;
+                            if (pKeyword)
                             {
-                                TESObjectREFR* linkedRef = actor->GetLinkedRef(pkeyword);
+                                TESObjectREFR* linkedRef = actor->GetLinkedRef(pKeyword);
                                 DialogueItem* greeting = actor->pCurrentProcess->GetGreetingInfo();
                                 TESObjectREFR* firstLinkedRef = linkedRef;
                                 while (linkedRef && greeting && greeting->pInfo)
@@ -1314,13 +1314,13 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                                             voiceTarget = (sptarget->cFormType == 0x41) ? static_cast<Actor*>((TESObjectREFR*)sptarget) : 0;
                                         linkedRef->VoiceSoundFunction(handle, topic, voiceTarget, greeting->pInfo->GetSoundOutputModel(), 0);
                                     }
-                                    linkedRef = linkedRef->GetLinkedRef(pkeyword);
+                                    linkedRef = linkedRef->GetLinkedRef(pKeyword);
                                     if (linkedRef == firstLinkedRef || !linkedRef)
                                         break;
                                 }
                             }
 
-                            if (pinfo->GetScene() == apParentScene)
+                            if (topicInfo->GetScene() == apParentScene)
                             {
                                 iFlags |= 0x2000;
                                 apParentScene->m_uFlags |= 0x400;

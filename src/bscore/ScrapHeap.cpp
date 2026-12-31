@@ -18,7 +18,7 @@ void ScrapHeap_AllocateAlignImpl(void* a, void* aSize, uint32_t aAlignment)
 // @f4 0x141b13da0  bscore/ScrapHeap.cpp:684
 void ScrapHeap_Deallocate(void* heap, void* memory);
 
-// src: modding community (ScrapHeap::Deallocate is ScrapHeap_Deallocate); frees *pointer from the heap and clears it.
+// src: modding community (ScrapHeap::Deallocate is ScrapHeap_Deallocate); frees *apBlock from the heap and clears it.
 void ScrapHeap_DeallocateAlignImpl(void* heap, void** apBlock)
 {
     ScrapHeap_Deallocate(heap, *apBlock);

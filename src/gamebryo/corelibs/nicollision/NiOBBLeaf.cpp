@@ -378,10 +378,10 @@ int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT,
     const NiOBBRoot& root = *pLeaf0->m_box.m_pRoot;
     NiPoint3 v0;
     v0.x = root.m_velocity.x;
-    const NiPoint3& V1 = pLeaf1->m_box.m_pRoot->m_velocity;
+    const NiPoint3& velocity = pLeaf1->m_box.m_pRoot->m_velocity;
     v0.y = root.m_velocity.y;
     v0.z = root.m_velocity.z;
-    const NiPoint3 v1 = V1;
+    const NiPoint3 v1 = velocity;
     const float dt0 = root.m_fDeltaTime;
     NiPoint3 V = v0 - v1;
     int hit0 = TestMotion(pLeaf0->m_pWorldVertex, pLeaf1->m_pWorldVertex, V, dt0, fT0, p0);
@@ -394,7 +394,7 @@ int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT,
         if (hit1) {
             if (!(fT0 > fT1)) {
                 fT = fT0;
-                CopyPoint(p, V1);
+                CopyPoint(p, velocity);
                 p *= fT0;
                 p += p0;
             } else {
@@ -405,7 +405,7 @@ int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT,
             }
         } else {
             fT = fT0;
-            CopyPoint(p, V1);
+            CopyPoint(p, velocity);
             p *= fT0;
             p += p0;
         }

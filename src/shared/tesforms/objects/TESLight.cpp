@@ -1155,20 +1155,20 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* ap3D, Visit
     uint32_t result = 0;
     if (ap3D)
     {
-        NiNode* pnode = ap3D->IsNode();
-        if (pnode)
+        NiNode* node = ap3D->IsNode();
+        if (node)
         {
-            result = TESLight_lambda_94a5d1d5_operator_call(visitor, pnode);
+            result = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
             if (result == 2)
             {
                 result = 0;
             }
             else
             {
-                uint32_t icount = pnode->children._freeIdx;
+                uint32_t icount = node->children._freeIdx;
                 for (uint32_t i = 0; i < icount && result != 1; ++i)
                 {
-                    NiAVObject* pthing = pnode->children._data[i];
+                    NiAVObject* pthing = node->children._data[i];
                     if (pthing)
                         result = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
                 }

@@ -233,14 +233,14 @@ struct SavedNode {
 };
 
 // Saves the node: base data, the mode byte, then the child link.
-void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* kStream) {
-    NiPSysModifier_SaveBinary(this, kStream);
+void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
+    NiPSysModifier_SaveBinary(this, context);
     {
         uint8_t value = mode;
-        OutputStream* stream = kStream->stream;
+        OutputStream* stream = context->stream;
         stream->position += stream->Write(&value, 1);
     }
-    kStream->WriteObject(child);
+    context->WriteObject(child);
 }
 
 // @f4 0x141c6a120  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:175

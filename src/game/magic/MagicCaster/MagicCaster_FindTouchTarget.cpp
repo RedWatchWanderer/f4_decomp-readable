@@ -175,7 +175,7 @@ private:
 };
 // src: PC_PDB_2019 0x140c634e0
 MagicTarget *MagicCaster::FindTouchTarget() throw() {
-  Actor *pactor = GetCasterAsActor();
+  Actor *caster = GetCasterAsActor();
   MagicTarget *result = 0;
   RefHandle handle = hDesiredTarget;
   NiPointer<TESObjectREFR> spdesiredTarget;
@@ -183,7 +183,7 @@ MagicTarget *MagicCaster::FindTouchTarget() throw() {
       TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdesiredTarget);
   if (spdesiredTarget.ptr)
     result = spdesiredTarget.ptr->GetMagicTarget();
-  else if (pactor && pactor == TESObjectREFR_pPlayerRefr) {
+  else if (caster && caster == TESObjectREFR_pPlayerRefr) {
     Actor *player = pPlayer_2;
     float reach = player->GetReach() * player->GetScale();
     Actor *target = CombatUtilities::GetFacingTarget(pPlayer_2, reach, 0);
@@ -198,7 +198,7 @@ MagicTarget *MagicCaster::FindTouchTarget() throw() {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
           BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles[i], sptargetActor);
       Actor *actor = sptargetActor.ptr;
-      if (actor && actor != pactor && !actor->IsDead(false) && actor->Has3D())
+      if (actor && actor != caster && !actor->IsDead(false) && actor->Has3D())
         CheckPotentialTouchTarget(actor, &pclosestTarget, &fclosestDelta);
     }
     if (pclosestTarget)

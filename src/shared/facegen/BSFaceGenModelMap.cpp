@@ -1596,19 +1596,19 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_B
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
             HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), entry, sizeof(*entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                freeEntry->next = phead->next;
+                phead->next = freeEntry;
             } else {
                 while (pcoll->next != phead)
                     pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
+                memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
+                pcoll->next = freeEntry;
                 memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
                 phead->next = table->chainEnd;
             }

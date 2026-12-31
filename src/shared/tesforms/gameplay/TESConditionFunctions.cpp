@@ -11554,10 +11554,10 @@ bool TESObjectREFR_GetDismembered(const Actor* actor, uint32_t flagIndex);
 bool Script_IsLimbGoneConditionFunction(const Form* const* arData, uint32_t apParam1, const void*, float* afReturnValue)
 {
     memset(afReturnValue, 0, sizeof(*afReturnValue));
-    if (const Form* pactor = *arData)
+    if (const Form* form = *arData)
     {
-        const Actor* actor = pactor->type == 0x41 ? static_cast<const Actor*>(pactor) : 0;
-        if (actor && TESObjectREFR_GetDismembered(static_cast<const Actor*>(pactor), apParam1))
+        const Actor* actor = form->type == 0x41 ? static_cast<const Actor*>(form) : 0;
+        if (actor && TESObjectREFR_GetDismembered(static_cast<const Actor*>(form), apParam1))
             *afReturnValue = 1.0f;
     }
     return true;

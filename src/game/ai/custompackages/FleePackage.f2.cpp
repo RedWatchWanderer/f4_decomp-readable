@@ -371,10 +371,10 @@ NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *apActor,
       direction.unitize();
       result = direction * weight + actloc;
       NiPoint3 fleepoint = result;
-      void *pCell = apActor->cell;
+      void *cell = apActor->cell;
       void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
       void *world = apActor->TESObjectREFR_GetWorldSpace();
-      Pathing_FindPointOnNavMesh(manager, world, pCell, fleepoint, 200.0f, result);
+      Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
       if (fleepoint == result) {
         float weight = fFleeDistanceExterior_uValue_str;
         NiPoint3 reverse = loc - actloc;
@@ -383,7 +383,7 @@ NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *apActor,
         void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
         fleepoint = result;
         void *world = apActor->TESObjectREFR_GetWorldSpace();
-        Pathing_FindPointOnNavMesh(manager, world, pCell, fleepoint, 200.0f, result);
+        Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
       }
     }
   } else {

@@ -642,11 +642,11 @@ bool Tester::Run() {
       if (property.eOP == PropertyIndex)
         index = property.uValue.i;
       else {
-        const unsigned uiindex = rInput.pBridge->FindProperty(property.uValue.c);
-        if (!(uiindex < ~0u))
+        const unsigned found = rInput.pBridge->FindProperty(property.uValue.c);
+        if (!(found < ~0u))
           // A failed property lookup joins the invalid-opcode exit.
           goto invalid;
-        index = uiindex;
+        index = found;
       }
       resultStack.StackA[resultStack.uiCount] =
           rInput.pBridge->Compare(index, rInput.pInstanceMin, items);

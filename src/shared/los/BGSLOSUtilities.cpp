@@ -30,7 +30,7 @@ void BGSLOSUtilities::SetBit(unsigned char* apBuffer, unsigned int auiBit, bool 
 // @f4 0x1407fdea0  shared/los/BGSLOSUtilities.cpp:37
 // name: bit test in byte array
 
-// src: reasoned name (tests bit `index` of a byte array)
+// src: reasoned name (tests bit `auiBit` of a byte array)
 bool IsBitSet(const uint8_t* apBuffer, uint32_t auiBit)
 {
     return (apBuffer[auiBit >> 3] & (1 << (auiBit & 7))) != 0;

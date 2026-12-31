@@ -800,11 +800,11 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
     pTree->iNumBones = static_cast<int>(uiNumBones);
     FlattenedBone* pBoneMem = static_cast<FlattenedBone*>(MemoryManager::Instance().Allocate(sizeof(FlattenedBone) * uiNumBones, 16, true));
     FlattenedBone* pCur = pBoneMem;
-    unsigned int uicount = uiNumBones;
+    unsigned int uiRem = uiNumBones;
     do {
         pCur = new (pCur) FlattenedBone();
         ++pCur;
-    } while (--uicount);
+    } while (--uiRem);
     pTree->pBones = pBoneMem;
 
     {

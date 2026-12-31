@@ -258,7 +258,7 @@ bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const char* object, Counted** out)
 }
 
 // @f4 0x14250ee00  bspathfinding/BSNavmeshInfo.cpp:109
-// Copies the object's pointer at offset 0x40 into *out and answers whether it is set.
+// Copies the object's pointer at offset 0x40 into *aReturnNavMeshPtr and answers whether it is set.
 bool BSNavmeshInfo_GetNavMesh(char* object, void** aReturnNavMeshPtr)
 {
     *aReturnNavMeshPtr = *reinterpret_cast<void**>(object + 0x40);

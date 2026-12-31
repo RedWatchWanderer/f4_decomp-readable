@@ -8258,7 +8258,7 @@ struct ValueList {
 void BSTSmallSharedArray_ForEach_lambda_2f92f184(ValueList* list, FunctionWrapper* arFunctor)
 {
     uint32_t count = list->count;
-    uint64_t* plist = count > 1 ? list->data.values : &list->data.value;
+    uint64_t* values = count > 1 ? list->data.values : &list->data.value;
 
     uint32_t result = 1;
     for (uint32_t uiindex = 0; uiindex < list->count; ++uiindex)
@@ -8266,7 +8266,7 @@ void BSTSmallSharedArray_ForEach_lambda_2f92f184(ValueList* list, FunctionWrappe
         if (result != 1)
             break;
 
-        uint64_t masked = plist[uiindex];
+        uint64_t masked = values[uiindex];
         FunctionState* state = arFunctor->state;
         uint64_t arg = masked & ~1ULL;
         Callable* target = state->target;
@@ -13121,10 +13121,10 @@ void __fastcall BSTScatterTableBase_KillTable_uint64_Object(ScriptObjectTable *t
     ScriptObjectEntry *pentry = table->pTable;
     if (pentry != nullptr)
     {
-        unsigned int uisize = table->uiSize;
-        for (; uisize != 0; ++pentry)
+        unsigned int i = table->uiSize;
+        for (; i != 0; ++pentry)
         {
-            --uisize;
+            --i;
             if (pentry->pNext != nullptr)
             {
                 aFunctor(&pentry->Key, &pentry->Value);

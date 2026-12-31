@@ -528,12 +528,12 @@ void AIProcess::ComputeIsAggroRadiusViolated(Actor *apActor) {
   if (faggroRadius > 0.0f) {
     bool bviolated = false;
     HighProcessData *high = pPlayer_2->pCurrentProcess->pHigh;
-    DetectionEvent *pdetectionEvent = high ? high->detectionEvent : 0;
-    if (pdetectionEvent && AITimer_fTimer - pdetectionEvent->timeStamp < 0.1f) {
-      NiPoint3 offset = pdetectionEvent->location - apActor->position;
+    DetectionEvent *event = high ? high->detectionEvent : 0;
+    if (event && AITimer_fTimer - event->timeStamp < 0.1f) {
+      NiPoint3 offset = event->location - apActor->position;
       if (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z <
           faggroRadius * faggroRadius) {
-        apActor->ForceDetectEvent(*pPlayer_2, kAggroEvent, pdetectionEvent->location);
+        apActor->ForceDetectEvent(*pPlayer_2, kAggroEvent, event->location);
         bviolated = true;
       }
     }

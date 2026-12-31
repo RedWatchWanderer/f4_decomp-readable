@@ -9224,9 +9224,9 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
         else if (!apReservationA || !apReservationA->TryReserve(aTarget, arId, apReservationA))
         {
             bool bFound = false;
-            for (TargetHandle* phandle : apTargetHandle->HandleList)
+            for (TargetHandle* pHandle : apTargetHandle->HandleList)
             {
-                if (phandle->lOwner == -1 && phandle->TryReserve(aTarget, arId, apReservationA))
+                if (pHandle->lOwner == -1 && pHandle->TryReserve(aTarget, arId, apReservationA))
                 {
                     bFound = true;
                     break;
@@ -9381,15 +9381,15 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
 
                 while (beginIter.pNode != endIter.pNode)
                 {
-                    TargetHandle* phandle = beginIter.pNode->pHandle;
-                    if (phandle->Reserved == -1)
+                    TargetHandle* candidate = beginIter.pNode->pHandle;
+                    if (candidate->Reserved == -1)
                     {
                         long oldReserved = -1;
-                        oldReserved = _InterlockedCompareExchange(&phandle->Reserved, aTarget, oldReserved);
+                        oldReserved = _InterlockedCompareExchange(&candidate->Reserved, aTarget, oldReserved);
                         if (oldReserved == aTarget || oldReserved == -1)
                         {
-                            arId = phandle->TargetId;
-                            apReservationA = phandle;
+                            arId = candidate->TargetId;
+                            apReservationA = candidate;
                             goto acquired;
                         }
                     }
@@ -9551,15 +9551,15 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
 
                 while (beginIter.pNode != endIter.pNode)
                 {
-                    TargetHandle* phandle = beginIter.pNode->pHandle;
-                    if (phandle->Reserved == -1)
+                    TargetHandle* candidate = beginIter.pNode->pHandle;
+                    if (candidate->Reserved == -1)
                     {
                         long oldReserved = -1;
-                        oldReserved = _InterlockedCompareExchange(&phandle->Reserved, aTarget, oldReserved);
+                        oldReserved = _InterlockedCompareExchange(&candidate->Reserved, aTarget, oldReserved);
                         if (oldReserved == aTarget || oldReserved == -1)
                         {
-                            arId = phandle->TargetId;
-                            apReservationA = phandle;
+                            arId = candidate->TargetId;
+                            apReservationA = candidate;
                             goto acquired;
                         }
                     }

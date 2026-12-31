@@ -428,12 +428,12 @@ BGSTerrainChunk::BGSTerrainChunk(BGSTerrainNode* apNode, BSStream& arLoadedStrea
         if (spNode->GetName() == chunkname) {
             for (uint32_t i = 0; i < spNode->GetArrayCount(); ++i) {
                 BSGeometry* pGeometry = spNode->GetAt(i)->IsGeometry();
-                BSMultiBoundNode* pnode = spNode->GetAt(i)->IsMultiBoundNode();
-                const BSFixedString& name = pGeometry ? pGeometry->GetName() : pnode->GetName();
+                BSMultiBoundNode* pMultiBound = spNode->GetAt(i)->IsMultiBoundNode();
+                const BSFixedString& name = pGeometry ? pGeometry->GetName() : pMultiBound->GetName();
                 if (name == landname)
                     spLandMesh = pGeometry;
                 else if (name == watername)
-                    spWaterNode = pnode;
+                    spWaterNode = pMultiBound;
             }
         }
     }

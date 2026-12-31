@@ -427,10 +427,10 @@ void LoadingMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
     fFrameTimeDelta = afTimeDelta;
     ImageSpaceEffectModMenu_UsePowerArmorColor = false;
     if (pArtScreen) {
-        const BGSTransform *ptransform = pArtScreen->GetTransform();
-        NiPoint3 rot = ptransform ? ptransform->Data.Rotation : NiPoint3_ZERO;
-        NiPoint3 offset = ptransform ? ptransform->Data.Position : NiPoint3_ZERO;
-        float scale = ptransform ? ptransform->Data.fScale : 1.0f;
+        const BGSTransform *transform = pArtScreen->GetTransform();
+        NiPoint3 rot = transform ? transform->Data.Rotation : NiPoint3_ZERO;
+        NiPoint3 offset = transform ? transform->Data.Position : NiPoint3_ZERO;
+        float scale = transform ? transform->Data.fScale : 1.0f;
         MinZoom = pArtScreen->GetMinZoom();
         MaxZoom = pArtScreen->GetMaxZoom();
         const char *model = pArtScreen->GetModelOverride() ? pArtScreen->GetModelOverride()->GetModel() : "";

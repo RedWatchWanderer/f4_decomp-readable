@@ -439,9 +439,9 @@ void BSLight::ParseObjectAddRadius(SceneObject *apObject, BSCullingProcess* apCu
       if (!pn)
         continue;
       if (!pn->flag(11)) {
-        SceneObject *pchild = pn->AsMultiBoundNode();
-        if (pchild && (!abActiveOnly || pchild->visible()) &&
-            !pchild->multiBound->volume->test(lightBound))
+        SceneObject *boundNode = pn->AsMultiBoundNode();
+        if (boundNode && (!abActiveOnly || boundNode->visible()) &&
+            !boundNode->multiBound->volume->test(lightBound))
           continue;
       }
       for (unsigned J = 0; J < pn->extent; ++J) {

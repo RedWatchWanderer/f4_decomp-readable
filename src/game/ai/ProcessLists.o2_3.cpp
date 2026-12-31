@@ -454,15 +454,15 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 	TESObjectREFR* ref = *aspRef;
 	if (!ref)
 		return BSContainer::Continue;
-	Actor* pRef = ref->formType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
-	if (pRef && pRef != pPlayer_2 && pRef->currentProcess && !pRef->IsDeleted() &&
-	    !pRef->IsDisabled() && !pRef->Check254() && !pRef->Check192(true)) {
-		if (!pRef->IsEscortingPlayer() && !pRef->IsFollowing(pPlayer_2)) {
-			AIProcess* pprocess = pRef->currentProcess;
-			if (!pRef->IsRefreshPending() && pprocess->GetFurnitureIndex() == -1)
-				pprocess->InitActorAnimPose(pRef);
+	Actor* actor = ref->formType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
+	if (actor && actor != pPlayer_2 && actor->currentProcess && !actor->IsDeleted() &&
+	    !actor->IsDisabled() && !actor->Check254() && !actor->Check192(true)) {
+		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer_2)) {
+			AIProcess* pprocess = actor->currentProcess;
+			if (!actor->IsRefreshPending() && pprocess->GetFurnitureIndex() == -1)
+				pprocess->InitActorAnimPose(actor);
 		}
-		pRef->actorFlags &= ~0x10000000;
+		actor->actorFlags &= ~0x10000000;
 	}
 	return BSContainer::Continue;
 }

@@ -1862,8 +1862,8 @@ bool PipboyInventoryMenu::ReadItem(TESBoundObject* apObj, unsigned int aHandleID
 {
     TESObjectBOOK* pBook = static_cast<TESObjectBOOK*>(apObj);
     if (!(pBook->ucFlags & 4)) {
-        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(aHandleID);
-        const ExtraDataList* pextra = pitem ? BGSInventoryItem_GetExtraDataAt(pitem, auiStackID) : 0;
+        const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(aHandleID);
+        const ExtraDataList* pextra = pItem ? BGSInventoryItem_GetExtraDataAt(pItem, auiStackID) : 0;
         BSString booktext;
         pBook->description.GetDescription(booktext, 0);
         Inventory3DManager* pManager = &BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D;

@@ -368,13 +368,13 @@ void BGSScene::RunScene() throw() {
     }
   } else {
     if (!pPlayer_2->GetCurrentScene() && QAllowDialogueCamera()) {
-      BGSScene *pscene = PlayerCharacter_QSceneAllowsDialogueCamera(pPlayer_2);
-      if (!pscene)
+      BGSScene *other = PlayerCharacter_QSceneAllowsDialogueCamera(pPlayer_2);
+      if (!other)
         pPlayer_2->pAllowDialogueCameraScene = this;
-      else if (pscene != this) {
+      else if (other != this) {
         PlayerCharacter *player = pPlayer_2;
         float previous =
-            TESObjectREFR_GetDistanceFromPoint(player, pscene->FindSceneCenterPoint(false));
+            TESObjectREFR_GetDistanceFromPoint(player, other->FindSceneCenterPoint(false));
         float current = TESObjectREFR_GetDistanceFromPoint(player, FindSceneCenterPoint(false));
         if (previous > current)
           pPlayer_2->pAllowDialogueCameraScene = this;

@@ -3333,9 +3333,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiTimeController_CycleType(char* kStream, void* value)
+void NiStreamLoadEnum_NiTimeController_CycleType(char* apThis, void* value)
 {
-	Stream* pStream = *reinterpret_cast<Stream**>(kStream + 0x398);
+	Stream* pStream = *reinterpret_cast<Stream**>(apThis + 0x398);
 	pStream->iPos += pStream->Read(value, 4);
 }
 
@@ -3351,9 +3351,9 @@ struct Virtual7
 	virtual __int64 F6(void* apArg, int aiSize);
 };
 
-void NiStreamSaveEnum_NiTimeController_CycleType(char* kStream, void* value)
+void NiStreamSaveEnum_NiTimeController_CycleType(char* apThis, void* value)
 {
-	Virtual7* pStream = *reinterpret_cast<Virtual7**>(kStream + 0x3a0);
+	Virtual7* pStream = *reinterpret_cast<Virtual7**>(apThis + 0x3a0);
 	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(value, 4);
 }
 

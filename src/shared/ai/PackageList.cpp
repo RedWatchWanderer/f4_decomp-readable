@@ -734,7 +734,7 @@ struct ListNode {
     void BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
 };
 
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
+// BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
 void ListNode::BSSimpleList_TESPackage_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)

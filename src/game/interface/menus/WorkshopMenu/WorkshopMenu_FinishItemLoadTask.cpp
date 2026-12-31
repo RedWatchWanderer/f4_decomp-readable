@@ -220,9 +220,9 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
             BSFadeNode_bMeshLODEnabled = false;
             fadeNode->DetermineMeshLODLevel(0.0f);
         }
-        TESModel *pmodel = ReferenceTable(ref)->GetTESModel(ref);
-        if (pmodel) {
-            BGSModelMaterialSwap *swap = pmodel->methods->asMaterialSwap(pmodel);
+        TESModel *base = ReferenceTable(ref)->GetTESModel(ref);
+        if (base) {
+            BGSModelMaterialSwap *swap = base->methods->asMaterialSwap(base);
             if (swap)
                 swap->SwapMaterials(spnewModel.ptr);
         }

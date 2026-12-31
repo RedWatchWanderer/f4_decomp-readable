@@ -41,33 +41,33 @@ bool ParseChunk_RiffChunkHeader_uchar(RiffChunkHeader& arHeader, unsigned char* 
 void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned int auiFileOffset, RiffMetaData& arResults, unsigned int& aruiBytesParsed)
 {
     unsigned int uicurrIndex = 0;
-    bool bvalid = apRawBuffer != 0;
-    if (bvalid) {
+    bool bOk = apRawBuffer != 0;
+    if (bOk) {
         unsigned int uiFlags = arResults.uiFlags;
         bool bHeaderParsed = ((uiFlags >> 1) & 1) != 0;
         if (!bHeaderParsed) {
-            bvalid = auiBufferSize > 0x3C;
-            if (bvalid) {
+            bOk = auiBufferSize > 0x3C;
+            if (bOk) {
                 unsigned int uiFormType = ((RiffHeader*)apRawBuffer)->uiFormType;
                 uicurrIndex += sizeof(RiffHeader);
-                bvalid = uiFormType == 0x414D5758 || uiFormType == 0x45564157;   // 'XWMA', 'WAVE'
+                bOk = uiFormType == 0x414D5758 || uiFormType == 0x45564157;   // 'XWMA', 'WAVE'
                 uiFlags |= 2;
                 arResults.uiFlags = uiFlags;
             }
         }
-        while (bvalid) {
+        while (bOk) {
             if (uicurrIndex + sizeof(RiffChunkHeader) >= auiBufferSize)
                 break;
             RiffChunkHeader* pHeader = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uicurrIndex);
             uicurrIndex += sizeof(RiffChunkHeader);
-            bvalid = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
+            bOk = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
             uicurrIndex += pHeader->uiSize;
         }
     }
     aruiBytesParsed = uicurrIndex;
     bool bFormatParsed = ((arResults.uiFlags >> 2) & 1) != 0;
     int bValid = 0;   // Q14: int, not bool: the original tests the full 32-bit register after seta
-    if (bvalid && bFormatParsed && arResults.uiSamples > 0) {
+    if (bOk && bFormatParsed && arResults.uiSamples > 0) {
         bValid = 1;
         if (0x161 == arResults.pFormat->wFormatTag)   // WMA audio needs a data chunk
             bValid = arResults.uiDataSize > 0;

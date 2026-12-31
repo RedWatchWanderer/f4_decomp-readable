@@ -410,7 +410,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
                                                bool abInScriptTasklet) const
 {
     MemoryContextScope context(0x12);
-    CallResult eretVal = kCallFailed;
+    CallResult eresult = kCallFailed;
     char serrorStr[1024];
     char serrorText[1024];
 
@@ -423,7 +423,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
             const uint32_t uistackID = apStack->uiStackID;
             if (bLatent) {
                 BSScript_Internal_VirtualMachine_SetWaitingForLatent(&arkVM, uistackID);
-                eretVal = kCallWaiting;
+                eresult = kCallWaiting;
                 bool bstarted = Unk16(knonConstSelf, arkVM, uistackID, kretVal, pframe);
                 if (bstarted) {
                     bstarted = kretVal.IsTrue();
@@ -437,7 +437,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
                     arkVM.unk188(uistackID, *BSScript_Variable_QNoneValue());
                 }
             } else if (Unk16(knonConstSelf, arkVM, uistackID, kretVal, pframe)) {
-                eretVal = kCallDone;
+                eresult = kCallDone;
                 apStack->kReturnValue = kretVal;
             } else {
                 BSsprintf_char_uint64(serrorStr, 1024, str_Unable_to_call_s_no_native_object_bound, BSFixedString_QString(&sName));
@@ -451,7 +451,7 @@ IFunction::CallResult NativeFunctionBase::Call(const BSTSmartPointer<Stack, BSTS
         BSsprintf_char_uint64(serrorStr, 1024, str_Cannot_call_native_function_s_because_th_2, BSFixedString_QString(&sName));
         LogError(apStack, arkErrorLogger, serrorStr, serrorText, 2);
     }
-    return eretVal;
+    return eresult;
 }
 
 }

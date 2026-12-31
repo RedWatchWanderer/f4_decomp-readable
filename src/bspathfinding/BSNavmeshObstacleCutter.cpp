@@ -3907,7 +3907,7 @@ bool __fastcall BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScat
 // @f4 0x142562030  bspathfinding/BSNavmeshCoverEdge.h:99
 uint16_t BSNavmeshCoverEdge_GetVertexPositionIndex(float value);
 
-// Stores BSNavmeshCoverEdge_GetVertexPositionIndex's 16-bit encoding of the value into entry `index` of the object's 16-bit table.
+// Stores BSNavmeshCoverEdge_GetVertexPositionIndex's 16-bit encoding of the value into entry `auiDirection` of the object's 16-bit table.
 void BSNavmeshCoverEdge_SetVertexPosition(uint16_t* table, uint32_t auiDirection, float afPosition)
 {
     table[auiDirection] = BSNavmeshCoverEdge_GetVertexPositionIndex(afPosition);

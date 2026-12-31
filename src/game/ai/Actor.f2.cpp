@@ -3858,13 +3858,13 @@ void Actor::UpdateVoiceTimer(bool abForce)
         if (fVoiceTimer <= 0 || abForce) {
             SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager,this);
             dialogueFlags &= ~128u;
-            TESTopicInfo* pinfo = pPlayer_2->GetChallengeTestInfo();
-            if (!(pPlayer_2->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && pinfo && pinfo->GetSuccessLevel() == 1) {
+            TESTopicInfo* challenge = pPlayer_2->GetChallengeTestInfo();
+            if (!(pPlayer_2->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && challenge && challenge->GetSuccessLevel() == 1) {
                 SmartPtr spspeaker = {0};
                 unsigned handle = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->speaker;
                 ResolveHandle(&handle,spspeaker);
                 PlayerCharacter* player = pPlayer_2;
-                unsigned level = pinfo->GetChallengeLevel();
+                unsigned level = challenge->GetChallengeLevel();
                 SpeakerRef* speaker = spspeaker.ptr;
                 player->RewardExperience(AiFormulas_GetSpeechChallangeXP(level,speaker),false,0,0);
                 fVoiceTimer = fAISpeechChallengeRewardDelay_uValue_str;

@@ -3872,12 +3872,12 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
                     BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
                     if (weapon.pObject) {
                         TESObjectWEAP::InstanceData* pWeaponData = static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr);
-                        TESAmmo* pammo = pWeaponData ? pWeaponData->pAmmo : static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.pAmmo;
-                        if (pammo && pammo == static_cast<void*>(apObj)) {
-                            if (Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT) != pammo) {
-                                BGSObjectInstance kAmmoInstance(reinterpret_cast<TESForm*>(pammo), 0);
+                        TESAmmo* pAmmo = pWeaponData ? pWeaponData->pAmmo : static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.pAmmo;
+                        if (pAmmo && pAmmo == static_cast<void*>(apObj)) {
+                            if (Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT) != pAmmo) {
+                                BGSObjectInstance kAmmoInstance(reinterpret_cast<TESForm*>(pAmmo), 0);
                                 GetEquipManager()->EquipObject(GetPlayer(), kAmmoInstance, 0,
-                                                           GetPlayer()->GetInventoryObjectCount(reinterpret_cast<TESBoundObject*>(pammo)), 0,
+                                                           GetPlayer()->GetInventoryObjectCount(reinterpret_cast<TESBoundObject*>(pAmmo)), 0,
                                                            false, false, true, false, false);
                             }
                         }

@@ -227,20 +227,20 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
             phead->next = sentinel;
             --freeCount;
         } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_TerminalMenu(this, entries);
+            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_TerminalMenu(this, entries);
             uint32_t existingHash;
             BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(Entry), entry, sizeof(Entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                freeSlot->next = phead->next;
+                phead->next = freeSlot;
             } else {
                 while (pcoll->next != phead) {
                     pcoll = pcoll->next;
                 }
-                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->next = pentry;
+                memcpy_s(freeSlot, sizeof(Entry), phead, sizeof(Entry));
+                pcoll->next = freeSlot;
                 memcpy_s(phead, sizeof(Entry), entry, sizeof(Entry));
                 phead->next = sentinel;
             }

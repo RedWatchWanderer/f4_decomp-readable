@@ -631,7 +631,7 @@ struct LocalExtraBendableSplineParams {
     bool ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* arCompare) const;
 };
 
-// src: RTTI - ExtraBendableSplineParams, virtual function slot 1: whether `other` holds different parameters.
+// src: RTTI - ExtraBendableSplineParams, virtual function slot 1: whether `arCompare` holds different parameters.
 bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* arCompare) const
 {
     return startRadius != arCompare->startRadius || endRadius != arCompare->endRadius || waviness != arCompare->waviness ||

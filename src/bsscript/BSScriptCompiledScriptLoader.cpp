@@ -1173,10 +1173,10 @@ void __fastcall BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BS
     KillTableEntry *pentry = table->pTable;
     if (pentry != nullptr)
     {
-        unsigned int uisize = table->uiSize;
-        for (; uisize != 0; ++pentry)
+        unsigned int i = table->uiSize;
+        for (; i != 0; ++pentry)
         {
-            --uisize;
+            --i;
             if (pentry->pNext != nullptr)
             {
                 aFunctor(&pentry->Key, &pentry->Value);
@@ -2565,10 +2565,10 @@ public:
 // Reads 8 bytes through slot 4, storing them only on success.
 int BSStorage_Read_int64(BSStorage* reader, uint64_t* arkValue)
 {
-    uint64_t ucbytes;
-    int eresult = reader->Read(8, &ucbytes);
+    uint64_t value;
+    int eresult = reader->Read(8, &value);
     if (!eresult) {
-        *arkValue = ucbytes;
+        *arkValue = value;
     }
     return eresult;
 }
