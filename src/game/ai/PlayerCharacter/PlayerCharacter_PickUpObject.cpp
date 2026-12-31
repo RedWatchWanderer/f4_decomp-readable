@@ -62,13 +62,6 @@ struct ReferenceMethods {
 static inline const ReferenceMethods *Methods(const TESObjectREFR *ref) {
     return *reinterpret_cast<const ReferenceMethods *const *>(ref);
 }
-struct KeywordMethods {
-    void *destructor;
-    bool (*HasKeyword)(const IKeywordFormBase *, const BGSKeyword *, const void *);
-};
-static inline bool HasKeyword(const IKeywordFormBase *base, const BGSKeyword *keyword) {
-    return (*reinterpret_cast<const KeywordMethods *const *>(base))->HasKeyword(base, keyword, 0);
-}
 class PlayerCharacter : public Actor {
 public:
     virtual void PickUpObject(TESObjectREFR *, int, bool);
@@ -293,7 +286,7 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
             BGSAddToPlayerInventoryEvent event(0, TESObjectREFR_GetCurrentLocation(this), 0, object, kPickup, value);
             BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSAddToPlayerInventoryEvent_uiIndex, &event);
         }
-        bool bfeatureditem = HasKeyword(apObjREFR, FeaturedItem_DO_pForm);
+        bool bfeatureditem = apObjREFR->HasKeyword(FeaturedItem_DO_pForm, 0);
         bool flagged =
             bfeatureditem && ExtraDataList_GetExtraFlag(apObjREFR->spExtraList.pPtr, EXTRA_FLAG_PLAYER_HAS_TAKEN);
         if (bfeatureditem && !flagged && TESObjectREFR_GetOwner(apObjREFR) != Actor_GetNPC(pPlayer_2)) {

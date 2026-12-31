@@ -147,6 +147,12 @@ class TESTopicInfo;
 class TESWorldSpace;
 class TrespassPackage;
 class bhkCharacterController;
+struct ActorMotionFeedbackData;
+struct ActorMotionFeedbackOutput;
+class AlchemyItem;
+class BSFixedString;
+class CombatGroup;
+class PerkEntryVisitor;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState, public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<BSSubGraphActivationUpdate>, public BSTEventSink<bhkCharacterMoveFinishEvent>, public BSTEventSink<bhkNonSupportContactEvent>, public BSTEventSink<bhkCharacterStateChangeEvent>, public IPostAnimationChannelUpdateFunctor, public BSTEventSource<MovementMessageUpdateRequestImmediate>, public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSource<ActorCPMEvent>
 {
 public:
@@ -187,7 +193,115 @@ public:
         BOOL_UNDERWATER,
     };
 
-    // virtual list not emitted: no vftable symbol for Actor in the symbol map
+    virtual void PlayPickUpSound(TESBoundObject *, bool, bool);
+    virtual float GetHeading() const;
+    virtual void SetAvoidanceDisabled(bool);
+    virtual void DrawWeaponMagicHands(bool);
+    virtual void SetPosition(const NiPoint3 &, bool);
+    virtual void KillDying();
+    virtual void Resurrect(bool, bool);
+    virtual bool PutActorInChairBedQuick(TESObjectREFR *, unsigned int);
+    virtual bool PutActorOnMountQuick();
+    virtual void Update(float);
+    virtual void UpdateNoAI(float);
+    virtual void UpdateMotionDrivenState();
+    virtual void UpdateCharacterControllerSimulationSettings(bhkCharacterController &);
+    virtual void PotentiallyFixRagdollState();
+    virtual void UpdateNonRenderSafe(float);
+    virtual bool ShouldHandleEquipNow() const;
+    virtual void SetCrimeGoldValue(TESFaction *, bool, unsigned int);
+    virtual unsigned int ModCrimeGoldValue(TESFaction *, bool, int);
+    virtual void RemoveCrimeGoldValue(TESFaction *, bool, int);
+    virtual unsigned int GetCrimeGoldValue(const TESFaction *) const;
+    virtual void GoToPrison(TESFaction *, bool, bool);
+    virtual void ServePrisonTime();
+    virtual void PayFine(TESFaction *, bool, bool);
+    virtual float GetCurrentEyeLevel() const;
+    virtual void SetInDialoguewithPlayer(bool);
+    virtual bool GetCannibal();
+    virtual void SetCannibal(bool);
+    virtual bool GetVampireFeed();
+    virtual void SetVampireFeed(bool);
+    virtual void InitiateVampireFeedPackage(Actor *, TESObjectREFR *);
+    virtual void InitiateCannibalPackage(Actor *);
+    virtual float GetEyeHeading() const;
+    virtual void GetEyeAngles(float &, float &) const;
+    virtual void GetEyeVector(NiPoint3 &, NiPoint3 &, bool) const;
+    virtual void SetRefraction(bool, float);
+    virtual float GetAcrobatics() const;
+    virtual bool Get3DUpdateFlag(int) const;
+    virtual void *DropObject(void *, const BGSObjectInstance &, BSTSmallArray<unsigned int, 4> *, int, const NiPoint3 *, const NiPoint3 *);   // returns BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >
+    virtual void PickUpObject(TESObjectREFR *, int, bool);
+    virtual void AttachArrow(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &, BGSEquipIndex);
+    virtual void DetachArrow(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &, BGSEquipIndex);
+    virtual bool ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex);
+    virtual unsigned int UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex, unsigned int);
+    virtual bool CalculateCachedOwnerIsInCombatantFaction() const;
+    virtual CombatGroup *GetCombatGroup() const;
+    virtual void SetCombatGroup(CombatGroup *);
+    virtual bool CheckValidTarget(TESObjectREFR &) const;
+    virtual bool InitiateDialogue(Actor *, PackageLocation *, PackageLocation *);
+    virtual void EndDialogue();
+    virtual Actor *SetUpTalkingActivatorActor(Actor *, Actor *&);
+    virtual void InitiateFlee(TESObjectREFR *, bool, bool, bool, TESObjectCELL *, TESObjectREFR *, float, float);
+    virtual void InitiateGetUpPackage();
+    virtual void PutCreatedPackage(TESPackage *, bool, bool, bool);
+    virtual void UpdateAlpha();
+    virtual void SetAlpha(float);
+    virtual float GetAlpha();
+    virtual bool IsInCombat() const;
+    virtual void UpdateCombat();
+    virtual void StopCombat();
+    virtual bool GetUsesAttackPercents();
+    virtual unsigned char GetPowerAttackPercent(int);
+    virtual void WeaponSwingCallBack(BGSEquipIndex);
+    virtual void SetActorStartingPosition();
+    virtual void SetLifeState(int);
+    virtual bool HasBeenAttacked();
+    virtual void SetBeenAttacked(bool);
+    virtual void UseSkill(const ActorValueInfo *, float, TESForm *);
+    virtual bool IsAtPoint(const NiPoint3 &, float, bool, bool);
+    virtual bool IsInFaction(const TESFaction *) const;
+    virtual bool HasPerkEntries(unsigned char) const;
+    virtual void ForEachPerkEntry(unsigned char, PerkEntryVisitor &) const;
+    virtual void ApplyPerksFromBase();
+    virtual void StartPowerAttackCoolDown();
+    virtual bool IsPowerAttackCoolingDown() const;
+    virtual void HandleHealthDamage(Actor *, float);
+    virtual bool QSpeakingDone() const;
+    virtual void SetSpeakingDone(bool);
+    virtual NiPoint3 CalculateLOSLocation(int) const;
+    virtual void CreateMovementController();
+    virtual bool ShouldPivotToFaceCamera() const;
+    virtual BGSKeyword *GetSpeakingAnimArchType();
+    virtual void KillImpl(Actor *, float, bool, bool);
+    virtual void DoReparentWeapon(const TESObjectWEAP *, BGSEquipIndex, bool);
+    virtual bool DrinkPotion(AlchemyItem *, unsigned int);
+    virtual bool CheckCast(MagicItem *, bool, int *);
+    virtual void CheckTempModifiers();
+    virtual void SetLastRiddenMount(void *);   // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > by value
+    virtual void *QLastRiddenMount(void *) const;   // returns BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >
+    virtual bool CalculateCachedOwnerIsUndead() const;
+    virtual bool CalculateCachedOwnerIsNPC() const;
+    virtual bool SetSneaking(bool);
+    virtual void ResetHavokPhysics();
+    virtual bool ShouldDoCharacterUpdate() const;
+    virtual bool GetAnimationCanBeInterpolated() const;
+    virtual const BSFixedString &GetResponseString() const;
+    virtual void ModifyMovementData(float, NiPoint3 &, NiPoint3 &);
+    virtual void UpdateCombatControllerSettings();
+    virtual void UpdateFadeSettings(bhkCharacterController *);
+    virtual bool ComputeMotionFeedbackSpeedAndDirection(const ActorMotionFeedbackData &, float, ActorMotionFeedbackOutput &);
+    virtual bool UpdateFeedbackGraphSpeedAndDirection(const ActorMotionFeedbackOutput &);
+    virtual void UpdateActor3DPosition();
+    virtual void PrecacheData();
+    virtual void WornArmorChanged(const BGSObjectInstance &);
+    virtual void ProcessTracking(float, NiAVObject *);
+    virtual void CreateActorMover();
+    virtual void DestroyActorMover();
+    virtual bool ShouldRespondToActorCollision(const MovementMessageActorCollision &, void *) const;   // const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor,HandleManager> > &
+    virtual float CheckClampDamageModifier(const ActorValueInfo &, float);
+    virtual void ValidateNewPath(const MovementMessageNewPath &);
     // 10 Dec 2026 (RedWatchWanderer): two non-virtual members, out of line, named in the shared map
     float GetEyeLevel() const;              // 0x140d896e0
     bool UseScreenSpaceMovement() const;    // 0x140db0240

@@ -2013,7 +2013,8 @@ namespace Movement
 typedef Movement::MaxSpeeds MovementRates;
 
 void BSPathingLocation_ctor(void*);
-const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& BSPathingLocation_GetCell(const class BSPathingLocation*) throw();
+class BSPathingLocation;
+const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& BSPathingLocation_GetCell(const BSPathingLocation*) throw();
 void BSPathingLocation_dtor(void*);
 float MovementUtils_DenormalizeSpeed(float, const Movement::MaxSpeeds&, bool);
 bool MovementUtils_CanReachGoalAtCurrentSpeed(const NiPoint3&, const NiPoint3&, float, float, const MovementRates&);

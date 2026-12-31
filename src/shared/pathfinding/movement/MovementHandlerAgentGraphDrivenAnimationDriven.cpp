@@ -355,7 +355,7 @@ public:
         void Read(BSPathingStreamRead& arStream)
         {
             uint32_t uiState;
-            arStream.ReadUInt32(uiState);
+            arStream.DoRead(uiState);
             eTransitionState = static_cast<TRANSITION_STATE>(uiState);
         }
 

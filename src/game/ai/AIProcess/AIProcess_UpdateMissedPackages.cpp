@@ -110,31 +110,6 @@ inline Actor* AsActor(TESObjectREFR* ref)
     return ref->cFormType == 65 ? static_cast<Actor*>(ref) : NULL;
 }
 
-// src: reasoned extension for the reference virtuals absent from Actor
-class PackageActor : public Actor
-{
-public:
-    virtual void unresolved_vfunc_74();
-    virtual void unresolved_vfunc_75();
-    virtual void unresolved_vfunc_76();
-    virtual void unresolved_vfunc_77();
-    virtual void unresolved_vfunc_78();
-    virtual void unresolved_vfunc_79();
-    virtual void unresolved_vfunc_80();
-    virtual void unresolved_vfunc_81();
-    virtual void unresolved_vfunc_82();
-    virtual void unresolved_vfunc_83();
-    virtual void unresolved_vfunc_84();
-    virtual void unresolved_vfunc_85();
-    virtual void unresolved_vfunc_86();
-    virtual void unresolved_vfunc_87();
-    virtual void unresolved_vfunc_88();
-    virtual void unresolved_vfunc_89();
-    virtual void unresolved_vfunc_90();
-    virtual void unresolved_vfunc_91();
-    virtual void* GetActiveScene();
-};
-
 template<class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
@@ -432,7 +407,7 @@ static_assert(sizeof(AIProcess) == 0xe8, "AIProcess");
 void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
 {
     AutoMemContext context(static_cast<MEM_CONTEXT>(111), false, NULL, 0);
-    if (apActor && !static_cast<PackageActor*>(apActor)->GetActiveScene()) {
+    if (apActor && !apActor->GetCurrentScene()) {
         BSScrapArray<TESPackage*> missedPacksA;
         Actor_GetMissedPacks(apActor, missedPacksA);
         TESObjectCELL* cell = NULL;

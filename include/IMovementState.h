@@ -10,6 +10,8 @@ class BSPathingLocation;
 class NiMatrix3;
 class NiPoint3;
 class NiTransform;
+class IMovementParameters;
+namespace Movement { struct MaxSpeeds; }
 struct IMovementState : public IMovementInterface
 {
     // src: PC_PDB_2019
@@ -25,39 +27,39 @@ struct IMovementState : public IMovementInterface
     };
 
     // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~IMovementState();   // slot 0 (+0x0)
-    virtual void unresolved_vfunc_1();   // unresolved: slot 1 (+0x8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_2();   // unresolved: slot 2 (+0x10) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_3();   // unresolved: slot 3 (+0x18) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_4();   // unresolved: slot 4 (+0x20) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_5();   // unresolved: slot 5 (+0x28) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_6();   // unresolved: slot 6 (+0x30) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_7();   // unresolved: slot 7 (+0x38) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_8();   // unresolved: slot 8 (+0x40) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_9();   // unresolved: slot 9 (+0x48) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_10();   // unresolved: slot 10 (+0x50) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_11();   // unresolved: slot 11 (+0x58) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_12();   // unresolved: slot 12 (+0x60) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_13();   // unresolved: slot 13 (+0x68) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_14();   // unresolved: slot 14 (+0x70) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_15();   // unresolved: slot 15 (+0x78) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_16();   // unresolved: slot 16 (+0x80) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_17();   // unresolved: slot 17 (+0x88) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_18();   // unresolved: slot 18 (+0x90) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_19();   // unresolved: slot 19 (+0x98) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_20();   // unresolved: slot 20 (+0xa0) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_21();   // unresolved: slot 21 (+0xa8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_22();   // unresolved: slot 22 (+0xb0) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_23();   // unresolved: slot 23 (+0xb8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_24();   // unresolved: slot 24 (+0xc0) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_25();   // unresolved: slot 25 (+0xc8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_26();   // unresolved: slot 26 (+0xd0) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_27();   // unresolved: slot 27 (+0xd8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_28();   // unresolved: slot 28 (+0xe0) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_29();   // unresolved: slot 29 (+0xe8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_30();   // unresolved: slot 30 (+0xf0) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_31();   // unresolved: slot 31 (+0xf8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_32();   // unresolved: slot 32 (+0x100) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
+    virtual ~IMovementState();
+    virtual unsigned int DoGetNumericID() const;
+    virtual void DoGetPathingLocation(BSPathingLocation &) const;
+    virtual void DoGetLocation(NiPoint3 &) const;
+    virtual void DoGetEulerAngles(NiPoint3 &) const;
+    virtual float DoGetMovementSpeed() const;
+    virtual float DoGetAnimationSpeed() const;
+    virtual float DoGetCurrentSpeed() const;
+    virtual void DoGetRotationSpeed(NiPoint3 &) const;
+    virtual void DoGetMovementRotation(NiPoint3 &) const;
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds &) const;
+    virtual float DoGetMovementRadius() const;
+    virtual float DoGetMovementWidth() const;
+    virtual float DoGetMovementLength() const;
+    virtual float DoGetMovementHeight() const;
+    virtual float DoGetMovementPitch() const;
+    virtual float DoGetLookingHeight() const;
+    virtual float DoGetPathingRadius() const;
+    virtual bool DoMakeDefaultMovementParameters(void *) const;   // BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> &
+    virtual const IMovementParameters &DoGetDefaultMovementParameters() const;
+    virtual float DoGetFlightAngleGain() const;
+    virtual int DoGetCharacterState() const;
+    virtual bool DoGetUseVelocityObstacles() const;
+    virtual unsigned int DoGetCollisionFilter() const;
+    virtual bool DoCanRotate() const;
+    virtual bool DoUpdatePathingRequest(void *) const;   // const BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> &
+    virtual void DoGetFaceTargetSource(NiPoint3 &, NiPoint3 &) const;
+    virtual bool DoGetFaceTargetAllowRoll() const;
+    virtual bool DoShouldDecelerateToStop(const float, float &) const;
+    virtual void DoGetMaxAngles(NiPoint3 &) const;
+    virtual void DoGetLookingLocation(NiPoint3 &) const;
+    virtual bool DoGetSprinting() const;
+    virtual bool DoIsHovering() const;
 
 public:
     // src: PC_PDB_2019 (the methods that the source calls)

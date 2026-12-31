@@ -290,33 +290,6 @@ public:
     int8_t eWeaponType;
 };
 
-template <int N> struct ActorVTagA {};
-template <int N> struct ActorVTagB {};
-
-template <int N> struct ActorVPadA : public ActorVPadA<N - 1>
-{
-    virtual void padA(ActorVTagA<N>*);
-};
-template <> struct ActorVPadA<0> : public Actor
-{
-    virtual void padA(ActorVTagA<0>*);
-};
-
-template <int N> struct ActorVPadB : public ActorVPadB<N - 1>
-{
-    virtual void padB(ActorVTagB<N>*);
-};
-template <> struct ActorVPadB<0> : public ActorVPadA<79>
-{
-    virtual void padB(ActorVTagB<0>*);
-};
-
-class ActorWithVTable : public ActorVPadB<79>
-{
-public:
-    virtual bool TestActorFlag(int aiFlag) const;
-};
-
 class TaskQueueInterface
 {
 public:
@@ -472,7 +445,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
             }
             else
             {
-                if (pActor && static_cast<ActorWithVTable*>(pActor)->TestActorFlag(0x800))
+                if (pActor && pActor->Get3DUpdateFlag(0x800))
                 {
                     BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->AddFinalizeDismembermentObject(hActorRef, apObj->spPartClone, bretarget3D, true);
                 }

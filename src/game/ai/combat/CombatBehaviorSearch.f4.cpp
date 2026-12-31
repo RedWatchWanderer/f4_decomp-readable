@@ -1409,7 +1409,7 @@ void CombatBehaviorSearchCenter::Enter()
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     BGSWorldLocation searchCenter;
     {
-        CombatGroup* pcombatGroup = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup;
+        CombatGroup* pcombatGroup = reinterpret_cast<CombatGroup*>(CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup);
         searchCenter.Point.x = pcombatGroup->SearchCenter.Point.x;
         searchCenter.Point.y = pcombatGroup->SearchCenter.Point.y;
         searchCenter.Point.z = pcombatGroup->SearchCenter.Point.z;

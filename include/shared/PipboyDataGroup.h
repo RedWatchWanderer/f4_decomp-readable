@@ -8,6 +8,9 @@ class PipboyDataGroup {
 public:
     PipboyDataGroup(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
     virtual ~PipboyDataGroup();
+    virtual void Populate(bool);
+    virtual void DoClearData();
+    virtual void DoClearSink();
     char groupData[0x90];
 
 public:

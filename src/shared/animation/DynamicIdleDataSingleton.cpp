@@ -145,17 +145,6 @@ namespace ns_DynamicIdleDataSingleton_GetRandomFileName {
 class TESObjectREFRDynamicIdleView : public TESObjectREFR
 {
 public:
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void GetEditorLocation();
-    virtual void GetEditorLocationByPoints();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* auiCRCs, unsigned int auiCount);
 };
 
 extern const char str_empty[];

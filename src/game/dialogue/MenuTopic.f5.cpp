@@ -88,28 +88,8 @@ class TESIdleForm;
 // Scene calls use the primary reference table immediately after the form slots.
 template <class Base> class DialogueMethods : public Base {
 public:
-  virtual void unresolved_vfunc_74();
-  virtual void unresolved_vfunc_75();
-  virtual void unresolved_vfunc_76();
-  virtual void unresolved_vfunc_77();
-  virtual bool IsTalking() const;
-  virtual void unresolved_vfunc_79();
-  virtual void unresolved_vfunc_80();
-  virtual void unresolved_vfunc_81();
-  virtual void unresolved_vfunc_82();
-  virtual void unresolved_vfunc_83();
-  virtual void unresolved_vfunc_84();
-  virtual void unresolved_vfunc_85();
-  virtual void unresolved_vfunc_86();
-  virtual void unresolved_vfunc_87();
-  virtual void unresolved_vfunc_88();
-  virtual void unresolved_vfunc_89();
-  virtual void unresolved_vfunc_90();
-  virtual void unresolved_vfunc_91();
-  virtual BGSScene *GetCurrentScene() const;
-  virtual void SetCurrentScene(BGSScene *apScene);
-  virtual bool UpdateInDialogue(DialogueResponse *response, bool force);
-  bool IsInScene(const BGSScene *scene) const { return GetCurrentScene() == scene; }
+  BGSScene *QScene() const { return reinterpret_cast<BGSScene *>(this->GetCurrentScene()); }
+  bool IsInScene(const ::BGSScene *scene) const { return this->GetCurrentScene() == scene; }
   Actor *AsActor() {
     return this->cFormType == 0x41 ? static_cast<Actor *>(static_cast<TESObjectREFR *>(this)) : 0;
   }
@@ -273,8 +253,8 @@ void MenuTopicManager::UpdateSpeaker() {
   if (!spspeaker)
     return;
   if ((!pactor || pactor->pCurrentProcess) && spspeaker->GetCurrentScene() &&
-      spspeaker->GetCurrentScene()->IsPlayerDialogue()) {
-    BGSScene *pscene = spspeaker->GetCurrentScene();
+      spspeaker->QScene()->IsPlayerDialogue()) {
+    BGSScene *pscene = spspeaker->QScene();
     const ViewCasterData currentVCData = BSTSingletonSDMBase_pinstanceS_ViewCaster->GetViewCasterData();
     RefPtr spdialoguepickref(currentVCData.hDialoguePickRef);
     RefPtr spcurrentpickref(currentVCData.hActivatePickRef);
@@ -284,7 +264,7 @@ void MenuTopicManager::UpdateSpeaker() {
       fButtonShowTimer = 0.0f;
     fMenuStart += appTimer_fDelta;
     if (spcurrentpickref) {
-      if (spcurrentpickref->GetCurrentScene() && spcurrentpickref->GetCurrentScene()->IsPlayerDialogue() &&
+      if (spcurrentpickref->GetCurrentScene() && spcurrentpickref->QScene()->IsPlayerDialogue() &&
           !spcurrentpickref->IsInScene(spspeaker->GetCurrentScene())) {
         if ((!PlayerCharacter::GetSingleton()->GetCurrentScene() && spdialoguepickref) ||
             bUpdate ||
@@ -302,7 +282,7 @@ void MenuTopicManager::UpdateSpeaker() {
                 PlayerCharacter::GetSingleton()->GetCurrentScene() != spcurrentpickref->GetCurrentScene())
               PlayerCharacter::GetSingleton()->SetCurrentScene(spcurrentpickref->GetCurrentScene());
             bool waiting = PlayerCharacter::GetSingleton()->GetCurrentScene() &&
-                           !BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->GetCurrentScene());
+                           !BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->QScene());
             bUpdate = waiting;
             bShowhelpbutton = !waiting;
             bCanSkip = bShowhelpbutton;
@@ -341,7 +321,7 @@ void MenuTopicManager::UpdateSpeaker() {
           boveractor = true;
       if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f &&
           PlayerCharacter::GetSingleton()->GetCurrentScene() &&
-          !PlayerCharacter::GetSingleton()->GetCurrentScene()->TestFlag(9) &&
+          !PlayerCharacter::GetSingleton()->QScene()->TestFlag(9) &&
           !GetUI()->GetMenuOpen(InterfaceStrings_QDialogueMenu())) {
         if (bMenuOpen) {
           DialogueMenuUtils_OpenMenu();
@@ -367,7 +347,7 @@ void MenuTopicManager::UpdateSpeaker() {
       } else if (pscene && !PlayerCharacter::GetSingleton()->GetCurrentScene() && boveractor &&
                  pscene->IsInterruptible() && pscene->TestFlag(2) && !pscene->TestFlag(6)) {
         pscene->sceneFlags &= ~4u;
-        PlayerCharacter::GetSingleton()->SetCurrentScene(pscene);
+        PlayerCharacter::GetSingleton()->SetCurrentScene(reinterpret_cast< ::BGSScene *>(pscene));
         bShowhelpbutton = true;
         bNeedEnterDialogueAction = true;
         BGSScene_SetPlayerWalkAway(pscene, false);
@@ -376,7 +356,7 @@ void MenuTopicManager::UpdateSpeaker() {
           PlayerCharacter::GetSingleton()->GetCurrentScene() && bShowhelpbutton &&
           (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) || !pactor ||
            Actor_Request360LOS(pPlayer_2, pactor, DETECTION_PRIORITY_NORMAL))) {
-        if (!bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->GetCurrentScene())) {
+        if (!bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->QScene())) {
           DialogueMenuUtils_ShowButtons();
           fMenuStart = 0.0f;
           bAllowInput = true;
@@ -389,8 +369,8 @@ void MenuTopicManager::UpdateSpeaker() {
     }
   } else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) &&
              PlayerCharacter::GetSingleton()->GetCurrentScene() &&
-             !PlayerCharacter::GetSingleton()->GetCurrentScene()->IsPlayerDialogue()) {
-    SpeakerShutMenu(spspeaker, spspeaker->GetCurrentScene(), true);
+             !PlayerCharacter::GetSingleton()->QScene()->IsPlayerDialogue()) {
+    SpeakerShutMenu(spspeaker, spspeaker->QScene(), true);
   }
 }
 }   // namespace ns_MenuTopicManager_UpdateSpeaker

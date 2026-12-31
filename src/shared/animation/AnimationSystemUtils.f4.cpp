@@ -240,98 +240,13 @@ namespace AnimationSystemUtils
 
     bool WillEventChangeState(const TESObjectREFR& arObjectToCheck, const BSFixedString& arEventName);
 
-    // The reference's own virtual slots this function reaches. The shared TESObjectREFR carries no slot list yet; in the
-    // reference's table GetBehaviorRootData is slot 151 (the slots before it are named where the symbol map knows them).
-    class TESObjectREFRSlotList : public TESObjectREFR
-    {
-    public:
-        virtual void unresolved_vfunc_74();   // TESObjectREFR::Predestroy
-        virtual void unresolved_vfunc_75();
-        virtual void unresolved_vfunc_76();   // TESObjectREFR::GetEditorLocation
-        virtual void unresolved_vfunc_77();   // TESObjectREFR::GetEditorLocation
-        virtual void unresolved_vfunc_78();
-        virtual void unresolved_vfunc_79();
-        virtual void unresolved_vfunc_80();   // TESObjectREFR::Update3DPosition
-        virtual void unresolved_vfunc_81();   // TESObjectREFR::UpdateSoundCallBack
-        virtual void unresolved_vfunc_82();
-        virtual void unresolved_vfunc_83();
-        virtual void unresolved_vfunc_84();
-        virtual void unresolved_vfunc_85();
-        virtual void unresolved_vfunc_86();
-        virtual void unresolved_vfunc_87();
-        virtual void unresolved_vfunc_88();
-        virtual void unresolved_vfunc_89();
-        virtual void unresolved_vfunc_90();
-        virtual void unresolved_vfunc_91();
-        virtual void unresolved_vfunc_92();
-        virtual void unresolved_vfunc_93();
-        virtual void unresolved_vfunc_94();   // TESObjectREFR::UpdateInDialogue
-        virtual void unresolved_vfunc_95();
-        virtual void unresolved_vfunc_96();
-        virtual void unresolved_vfunc_97();   // TESObjectREFR::StopCurrentDialogue
-        virtual void unresolved_vfunc_98();   // TESObjectREFR::FadeCurrentDialogue
-        virtual void unresolved_vfunc_99();
-        virtual void unresolved_vfunc_100();
-        virtual void unresolved_vfunc_101();  // TESObjectREFR::SetActorCause
-        virtual void unresolved_vfunc_102();
-        virtual void unresolved_vfunc_103();
-        virtual void unresolved_vfunc_104();  // TESObjectREFR::GetActorHeightOrRefBound
-        virtual void unresolved_vfunc_105();
-        virtual void unresolved_vfunc_106();
-        virtual void unresolved_vfunc_107();  // TESObjectREFR::SetStartingPosition
-        virtual void unresolved_vfunc_108();  // TESObjectREFR::UpdateRefLight
-        virtual void unresolved_vfunc_109();  // TESObjectREFR::RemoveItem
-        virtual void unresolved_vfunc_110();
-        virtual void unresolved_vfunc_111();
-        virtual void unresolved_vfunc_112();
-        virtual void unresolved_vfunc_113();
-        virtual void unresolved_vfunc_114();
-        virtual void unresolved_vfunc_115();  // TESObjectREFR::SendContainerChangedEvent
-        virtual void unresolved_vfunc_116();
-        virtual void unresolved_vfunc_117();  // TESObjectREFR::RemoveAllObjectsWorn
-        virtual void unresolved_vfunc_118();  // TESObjectREFR::PostRemoveWornObject
-        virtual void unresolved_vfunc_119();
-        virtual void unresolved_vfunc_120();
-        virtual void unresolved_vfunc_121();
-        virtual void unresolved_vfunc_122();  // TESObjectREFR::AddObjecttoContainer
-        virtual void unresolved_vfunc_123();  // TESObjectREFR::GetLookingAtLocation
-        virtual void unresolved_vfunc_124();  // TESObjectREFR::GetMagicCaster
-        virtual void unresolved_vfunc_125();  // TESObjectREFR::GetMagicTarget
-        virtual void unresolved_vfunc_126();
-        virtual void unresolved_vfunc_127();
-        virtual void unresolved_vfunc_128();
-        virtual void unresolved_vfunc_129();
-        virtual void unresolved_vfunc_130();
-        virtual void unresolved_vfunc_131();
-        virtual void unresolved_vfunc_132();  // TESObjectREFR::DetachHavok
-        virtual void unresolved_vfunc_133();  // TESObjectREFR::InitHavok
-        virtual void unresolved_vfunc_134();  // TESObjectREFR::Load3D
-        virtual void unresolved_vfunc_135();  // TESObjectREFR::Release3DRelatedData
-        virtual void unresolved_vfunc_136();  // TESObjectREFR::Set3D
-        virtual void unresolved_vfunc_137();  // TESObjectREFR::ShouldBackgroundClone
-        virtual void unresolved_vfunc_138();
-        virtual void unresolved_vfunc_139();  // TESObjectREFR::Get3D
-        virtual void unresolved_vfunc_140();  // TESObjectREFR::Get3D
-        virtual void unresolved_vfunc_141();
-        virtual void unresolved_vfunc_142();
-        virtual void unresolved_vfunc_143();
-        virtual void unresolved_vfunc_144();  // TESObjectREFR::GetTESModel
-        virtual void unresolved_vfunc_145();
-        virtual void unresolved_vfunc_146();  // TESObjectREFR::GetPhysicsTransform
-        virtual void unresolved_vfunc_147();  // TESObjectREFR::GetBoundMin
-        virtual void unresolved_vfunc_148();  // TESObjectREFR::GetBoundMax
-        virtual void unresolved_vfunc_149();
-        virtual void unresolved_vfunc_150();
-        virtual bool GetBehaviorRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData>& arBehaviorRoots) const;   // slot 151
-    };
-
     // src: PC_PDB_2019 0x1407ff980
     bool GetClipInfoFromEvent(const TESObjectREFR& arObjectToCheck, const BSFixedString& arEventName, UtilsClipData& arClipData)
     {
         bool bResult = false;
         BSScrapArray<BGSBehaviorRootData> rootDataA;
         rootDataA.Reserve(16);
-        if (static_cast<const TESObjectREFRSlotList&>(arObjectToCheck).GetBehaviorRootData(true, rootDataA))
+        if (arObjectToCheck.GetBehaviorRootData(true, &rootDataA))
         {
             rootDataA.ForEach([&](const BGSBehaviorRootData& arRootData) -> BSContainer::ForEachResult
             {

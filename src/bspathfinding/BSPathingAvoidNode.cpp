@@ -46,9 +46,9 @@ namespace ns_BSPathingAvoidNode_Read {
 
 inline void ReadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
 {
-    arStream.ReadFloat(arPoint.x);
-    arStream.ReadFloat(arPoint.y);
-    arStream.ReadFloat(arPoint.z);
+    arStream.DoRead(arPoint.x);
+    arStream.DoRead(arPoint.y);
+    arStream.DoRead(arPoint.z);
 }
 
 class BSPathingAvoidNode
@@ -72,10 +72,10 @@ void BSPathingAvoidNode::Read(BSPathingStreamRead& arStream)
 {
     ReadPoint(arStream, Point1);
     ReadPoint(arStream, Point2);
-    arStream.ReadFloat(fRadius);
-    arStream.ReadFloat(fCost);
+    arStream.DoRead(fRadius);
+    arStream.DoRead(fCost);
     unsigned int uiType;
-    arStream.ReadUInt32(uiType);
+    arStream.DoRead(uiType);
     eType = (AVOID_NODE_TYPE)uiType;
 }
 }   // namespace ns_BSPathingAvoidNode_Read

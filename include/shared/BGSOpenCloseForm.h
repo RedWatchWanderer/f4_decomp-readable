@@ -19,6 +19,10 @@ public:
     };
 
     virtual ~BGSOpenCloseForm();
+    virtual void HandleOpenStart(TESObjectREFR *, TESObjectREFR *, bool);
+    virtual void HandleCloseStart(TESObjectREFR *, TESObjectREFR *, bool);
+    virtual void HandleOpenFinish(TESObjectREFR *, TESObjectREFR *);
+    virtual void HandleCloseFinish(TESObjectREFR *, TESObjectREFR *);
 
 public:
     // src: PC_PDB_2019 (the methods that the source calls)

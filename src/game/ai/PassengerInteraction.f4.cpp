@@ -607,7 +607,6 @@ public:
     uint32_t uiPad18;
     uint32_t uiPad1C;
 
-    virtual void QueuedSync();
     virtual void GetTargetActorHandle();
     virtual void QInteractMethod();
     virtual void CanInteractionTeleport();

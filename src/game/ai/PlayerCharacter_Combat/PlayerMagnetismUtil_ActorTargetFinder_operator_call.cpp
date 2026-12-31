@@ -468,6 +468,7 @@ protected:
     virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
 public:
     virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
+    virtual bool HasKeywordHelper(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
 
     static SettingT<INISettingCollection> bPrimitivesOn;
     static const unsigned int uiTypeID;
@@ -704,8 +705,8 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const BSTransformDeltaEvent& arEventC, BSTEventSource<BSTransformDeltaEvent>*);
     virtual BSEventNotifyControl ProcessEvent(const BSSubGraphActivationUpdate& arEventC, BSTEventSource<BSSubGraphActivationUpdate>*);
     virtual BSEventNotifyControl ProcessEvent(const BSMovementDataChangedEvent&, BSTEventSource<BSMovementDataChangedEvent>*);
-    virtual bool DoSetSitSleepState(SIT_SLEEP_STATE);
-    virtual SIT_SLEEP_STATE DoGetSitSleepState() const;
+    virtual bool DoSetSitSleepState(int);
+    virtual int DoGetSitSleepState() const;
 public:
     virtual void DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) const;
 protected:

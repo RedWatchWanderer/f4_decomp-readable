@@ -9,6 +9,6 @@ class IPostAnimationChannelUpdateFunctor
 {
 public:
     // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~IPostAnimationChannelUpdateFunctor();   // slot 0 (+0x0)
-    virtual void unresolved_vfunc_1();   // unresolved: slot 1 (+0x8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
+    virtual ~IPostAnimationChannelUpdateFunctor();
+    virtual void DoPostAnimationChannelUpdate();
 };

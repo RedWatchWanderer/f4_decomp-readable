@@ -399,7 +399,7 @@ namespace BSPathingStream {
 
     template <>
     struct Trait<float> {
-        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.ReadFloat(arValue); }
+        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.DoRead(arValue); }
     };
 
     template <>
@@ -440,7 +440,7 @@ public:
 void MovementHandlerAgentAnimationDriven::LoadGame(BSPathingStreamRead& arStream)
 {
     uint32_t uiState;
-    arStream.ReadUInt32(uiState);
+    arStream.DoRead(uiState);
     State.eTransitionState = static_cast<StateData::TRANSITION_STATE>(uiState);
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisDelta);
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisRotationDelta);

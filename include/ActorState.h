@@ -13,17 +13,17 @@ class ActorState : public IMovementState
 {
 public:
     // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~ActorState();   // slot 0 (+0x0)
+    virtual ~ActorState();
+    virtual bool SetWeaponMagicDrawn(bool abTF);
+    virtual bool SetWeaponState(WEAPON_STATE aeState);
+    virtual bool DoSetSitSleepState(int);
+    virtual int DoGetSitSleepState() const;
+    virtual bool SetInIronSightsImpl(bool);
+    virtual void SetReloadingImpl(bool __formal);
+    virtual bool DoGetSprinting() const;
 protected:
-    virtual bool DoGetSprinting() const;   // slot 31 (+0xf8)
 public:
-    virtual bool SetWeaponMagicDrawn(bool abTF);   // slot 33 (+0x108)
-    virtual bool SetWeaponState(WEAPON_STATE aeState);   // slot 34 (+0x110)
-    virtual void unresolved_vfunc_35();   // unresolved: slot 35 (+0x118) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_36();   // unresolved: slot 36 (+0x120) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_37();   // unresolved: slot 37 (+0x128) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
 protected:
-    virtual void SetReloadingImpl(bool __formal);   // slot 38 (+0x130)
 public:
     unsigned int nMoveMode : 14;   // 0x8
     unsigned int nFlyState : 3;

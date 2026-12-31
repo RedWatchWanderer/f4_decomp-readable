@@ -51,137 +51,10 @@ public:
 };
 
 struct RemoveItemData;
-// The reference dispatches removal through slot 109, beyond the base form methods.
-class InventoryReference : public TESObjectREFR {
-public:
-    virtual void ReferenceSlot74();
-    virtual void ReferenceSlot75();
-    virtual void ReferenceSlot76();
-    virtual void ReferenceSlot77();
-    virtual void ReferenceSlot78();
-    virtual void ReferenceSlot79();
-    virtual void ReferenceSlot80();
-    virtual void ReferenceSlot81();
-    virtual void ReferenceSlot82();
-    virtual void ReferenceSlot83();
-    virtual void ReferenceSlot84();
-    virtual void ReferenceSlot85();
-    virtual void ReferenceSlot86();
-    virtual void ReferenceSlot87();
-    virtual void ReferenceSlot88();
-    virtual void ReferenceSlot89();
-    virtual void ReferenceSlot90();
-    virtual void ReferenceSlot91();
-    virtual void ReferenceSlot92();
-    virtual void ReferenceSlot93();
-    virtual void ReferenceSlot94();
-    virtual void ReferenceSlot95();
-    virtual void ReferenceSlot96();
-    virtual void ReferenceSlot97();
-    virtual void ReferenceSlot98();
-    virtual void ReferenceSlot99();
-    virtual void ReferenceSlot100();
-    virtual void ReferenceSlot101();
-    virtual void ReferenceSlot102();
-    virtual void ReferenceSlot103();
-    virtual void ReferenceSlot104();
-    virtual void ReferenceSlot105();
-    virtual void ReferenceSlot106();
-    virtual void ReferenceSlot107();
-    virtual void ReferenceSlot108();
-    virtual ObjectRefHandle RemoveItem(RemoveItemData &arData);
-};
+
 // The player dispatches pickup through slot 236.
-class PlayerCharacter : public InventoryReference {
+class PlayerCharacter : public TESObjectREFR {
 public:
-    virtual void ReferenceSlot110();
-    virtual void ReferenceSlot111();
-    virtual void ReferenceSlot112();
-    virtual void ReferenceSlot113();
-    virtual void ReferenceSlot114();
-    virtual void ReferenceSlot115();
-    virtual void ReferenceSlot116();
-    virtual void ReferenceSlot117();
-    virtual void ReferenceSlot118();
-    virtual void ReferenceSlot119();
-    virtual void ReferenceSlot120();
-    virtual void ReferenceSlot121();
-    virtual void ReferenceSlot122();
-    virtual void ReferenceSlot123();
-    virtual void ReferenceSlot124();
-    virtual void ReferenceSlot125();
-    virtual void ReferenceSlot126();
-    virtual void ReferenceSlot127();
-    virtual void ReferenceSlot128();
-    virtual void ReferenceSlot129();
-    virtual void ReferenceSlot130();
-    virtual void ReferenceSlot131();
-    virtual void ReferenceSlot132();
-    virtual void ReferenceSlot133();
-    virtual void ReferenceSlot134();
-    virtual void ReferenceSlot135();
-    virtual void ReferenceSlot136();
-    virtual void ReferenceSlot137();
-    virtual void ReferenceSlot138();
-    virtual void ReferenceSlot139();
-    virtual void ReferenceSlot140();
-    virtual void ReferenceSlot141();
-    virtual void ReferenceSlot142();
-    virtual void ReferenceSlot143();
-    virtual void ReferenceSlot144();
-    virtual void ReferenceSlot145();
-    virtual void ReferenceSlot146();
-    virtual void ReferenceSlot147();
-    virtual void ReferenceSlot148();
-    virtual void ReferenceSlot149();
-    virtual void ReferenceSlot150();
-    virtual void ReferenceSlot151();
-    virtual void ReferenceSlot152();
-    virtual void ReferenceSlot153();
-    virtual void ReferenceSlot154();
-    virtual void ReferenceSlot155();
-    virtual void ReferenceSlot156();
-    virtual void ReferenceSlot157();
-    virtual void ReferenceSlot158();
-    virtual void ReferenceSlot159();
-    virtual void ReferenceSlot160();
-    virtual void ReferenceSlot161();
-    virtual void ReferenceSlot162();
-    virtual void ReferenceSlot163();
-    virtual void ReferenceSlot164();
-    virtual void ReferenceSlot165();
-    virtual void ReferenceSlot166();
-    virtual void ReferenceSlot167();
-    virtual void ReferenceSlot168();
-    virtual void ReferenceSlot169();
-    virtual void ReferenceSlot170();
-    virtual void ReferenceSlot171();
-    virtual void ReferenceSlot172();
-    virtual void ReferenceSlot173();
-    virtual void ReferenceSlot174();
-    virtual void ReferenceSlot175();
-    virtual void ReferenceSlot176();
-    virtual void ReferenceSlot177();
-    virtual void ReferenceSlot178();
-    virtual void ReferenceSlot179();
-    virtual void ReferenceSlot180();
-    virtual void ReferenceSlot181();
-    virtual void ReferenceSlot182();
-    virtual void ReferenceSlot183();
-    virtual void ReferenceSlot184();
-    virtual void ReferenceSlot185();
-    virtual void ReferenceSlot186();
-    virtual void ReferenceSlot187();
-    virtual void ReferenceSlot188();
-    virtual void ReferenceSlot189();
-    virtual void ReferenceSlot190();
-    virtual void ReferenceSlot191();
-    virtual void ReferenceSlot192();
-    virtual void ReferenceSlot193();
-    virtual void ReferenceSlot194();
-    virtual void ReferenceSlot195();
-    virtual void ReferenceSlot196();
-    virtual void ReferenceSlot197();
     virtual void ReferenceSlot198();
     virtual void ReferenceSlot199();
     virtual void ReferenceSlot200();
@@ -562,7 +435,10 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
                         }
                     }
                     if (bfound)
-                        static_cast<InventoryReference *>(r)->RemoveItem(data);
+                    {
+                        unsigned int uiDropped;   // the handle of a dropped reference, not used here
+                        r->RemoveItem(&uiDropped, &data);
+                    }
                 }
             }
         }
@@ -581,7 +457,8 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
             RemoveItemData data2(pobj, aQuantity, 2, 0);
             if (idx != 0xffffffff)
                 data2.StackDataA.Add(idx);
-            static_cast<InventoryReference *>(destinationRef)->RemoveItem(data2);
+            unsigned int uiDropped;
+            destinationRef->RemoveItem(&uiDropped, &data2);
         }
     } else if (item)
         amountRemainingToTrade = 0;

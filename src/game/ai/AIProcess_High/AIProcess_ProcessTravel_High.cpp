@@ -497,6 +497,7 @@ protected:
     virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
 public:
     virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
+    virtual bool HasKeywordHelper(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
 
     static SettingT<INISettingCollection> bPrimitivesOn;
     static const unsigned int uiTypeID;

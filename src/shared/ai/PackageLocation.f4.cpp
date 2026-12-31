@@ -33,10 +33,6 @@ class TESWorldSpace;
 // The editor query follows three additional reference slots after the form methods.
 class EditorReference : public TESObjectREFR {
 public:
-    virtual void slot74();
-    virtual void slot75();
-    virtual void slot76();
-    virtual bool GetEditorLocation(NiPoint3* point, NiPoint3* angle, TESForm*& pform, void* pPrefCell);
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
@@ -187,7 +183,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         NiPoint3 point = NiPoint3_ZERO;
         NiPoint3 angle = NiPoint3_ZERO;
         TESForm* pform = 0;
-        if (arContext.ref->GetEditorLocation(&point, &angle, pform, 0) && pform) {
+        if (arContext.ref->GetEditorLocation(point, angle, pform, 0) && pform) {
             TESObjectCELL* cell = 0;
             TESWorldSpace* ws = 0;
             if (pform->cFormType == 0x3f)
@@ -247,7 +243,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         NiPoint3 point = NiPoint3_ZERO;
         NiPoint3 angle = NiPoint3_ZERO;
         TESForm* pform = 0;
-        if (arContext.ref->GetEditorLocation(&point, &angle, pform, 0) && pform) {
+        if (arContext.ref->GetEditorLocation(point, angle, pform, 0) && pform) {
             if (pform->cFormType == 0x3f) {
                 result = BGSAIWorldLocationInteriorCell_Allocate((TESObjectCELL*)pform);
             } else {

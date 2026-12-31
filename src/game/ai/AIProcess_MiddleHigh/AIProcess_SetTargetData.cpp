@@ -24,31 +24,6 @@ class MagicItem : public TESForm {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
-// The shared reference and actor layouts stop at the form virtuals.
-// These calls use slots 192 and 254 of the primary table.
-#define DECLARE_SLOT(n) virtual void slot##n();
-#define DECLARE_TEN(prefix) DECLARE_SLOT(prefix##0) DECLARE_SLOT(prefix##1) DECLARE_SLOT(prefix##2) DECLARE_SLOT(prefix##3) DECLARE_SLOT(prefix##4) DECLARE_SLOT(prefix##5) DECLARE_SLOT(prefix##6) DECLARE_SLOT(prefix##7) DECLARE_SLOT(prefix##8) DECLARE_SLOT(prefix##9)
-
-template<class Base> class ReferenceVirtuals : public Base {
-public:
-    DECLARE_SLOT(74) DECLARE_SLOT(75) DECLARE_SLOT(76) DECLARE_SLOT(77) DECLARE_SLOT(78) DECLARE_SLOT(79)
-    DECLARE_TEN(8) DECLARE_TEN(9) DECLARE_TEN(10) DECLARE_TEN(11) DECLARE_TEN(12) DECLARE_TEN(13)
-    DECLARE_TEN(14) DECLARE_TEN(15) DECLARE_TEN(16) DECLARE_TEN(17) DECLARE_TEN(18)
-    DECLARE_SLOT(190) DECLARE_SLOT(191)
-    virtual bool IsDead(bool abNotEssential) const;
-};
-typedef ReferenceVirtuals<TESObjectREFR> TargetReference;
-class TargetActor : public ReferenceVirtuals<Actor> {
-public:
-    DECLARE_SLOT(193) DECLARE_SLOT(194) DECLARE_SLOT(195) DECLARE_SLOT(196)
-    DECLARE_SLOT(197) DECLARE_SLOT(198) DECLARE_SLOT(199)
-    DECLARE_TEN(20) DECLARE_TEN(21) DECLARE_TEN(22) DECLARE_TEN(23) DECLARE_TEN(24)
-    DECLARE_SLOT(250) DECLARE_SLOT(251) DECLARE_SLOT(252) DECLARE_SLOT(253)
-    virtual bool IsInCombatOrBusy() const;
-};
-#undef DECLARE_TEN
-#undef DECLARE_SLOT
-
 class TESObjectCELL {
 public:
   char pad00[0x40];
@@ -235,7 +210,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
     if (PackageTarget_GetTargType(ptarg) == 0) {
       NiPointer<TESObjectREFR> spref(GetReference(ptarg->GetTargReference()));
       TESObjectREFR *ptargetRef = spref;
-      if (ptargetRef && static_cast<TargetReference *>(ptargetRef)->IsDead(true) &&
+      if (ptargetRef && ptargetRef->IsDead(true) &&
           !TESPackage_GetIsCreated(apPackage))
         TESPackage_SetNeverRun(apPackage, ptargetRef, true);
       else
@@ -243,7 +218,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
       return pref;
     } else if (PackageTarget_GetTargType(ptarg) == 3) {
       TESObjectREFR *plinked = TESObjectREFR_GetLinkedRef(apActor, 0);
-      if (plinked && static_cast<TargetReference *>(plinked)->IsDead(true) && !TESPackage_GetIsCreated(apPackage))
+      if (plinked && plinked->IsDead(true) && !TESPackage_GetIsCreated(apPackage))
         TESPackage_SetNeverRun(apPackage, plinked, true);
       else
         pref = plinked;
@@ -307,7 +282,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
             case 17:
             case 19:
             case 20:
-              if (!static_cast<TargetActor *>(apActor)->IsInCombatOrBusy()) {
+              if (!apActor->IsInCombat()) {
                 AIProcess_BuildMultiTargetObjectList(self, apActor, plocationRef, results.eObjectType);
                 self->pMiddleHigh->eAcquireObjectType = results.eObjectType;
                 bsearch = false;

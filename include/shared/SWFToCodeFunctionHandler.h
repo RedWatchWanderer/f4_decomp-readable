@@ -5,6 +5,8 @@
 class SWFToCodeFunctionHandler {
 public:
     virtual ~SWFToCodeFunctionHandler();
+    virtual void Call(void *);   // const Scaleform::GFx::FunctionHandler::Params &
+    virtual void MapCodeObjectFunctions();
     uint8_t pad08[8];
 
 public:

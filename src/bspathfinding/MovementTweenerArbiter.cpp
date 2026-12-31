@@ -925,7 +925,7 @@ namespace BSPathingStream {
 
     template <>
     struct Trait<float> {
-        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.ReadFloat(arValue); }
+        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.DoRead(arValue); }
     };
 
     template <>

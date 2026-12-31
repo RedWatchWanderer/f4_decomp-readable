@@ -23,46 +23,46 @@ class IAnimationGraphManagerHolder
 {
 public:
     // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~IAnimationGraphManagerHolder();   // slot 0 (+0x0)
+    virtual ~IAnimationGraphManagerHolder();
+    virtual bool NotifyAnimationGraphImpl(BSFixedString const & arEventName);
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl(bool __formal);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &) const;
+    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &);
+    virtual bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject *> &) const;
+    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &);
+    virtual bool InitializeAnimationGraphVariables(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const & __formal) const;
+    virtual bool SetupAnimEventSinks(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const & __formal);
+    virtual void DoFailedToLoadGraph() const;
+    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount> > & __formal);
+    virtual void PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> & __formal);
+    virtual void PostChangeAnimationManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const &);
+    virtual bool ShouldUpdateAnimation() const;
+    virtual unsigned int GetGraphVariableCacheSize() const;
+    virtual bool GetGraphVariableImpl(const BSFixedString &, bool &) const;
+    virtual bool GetGraphVariableImpl(const BSFixedString &, int &) const;
+    virtual bool GetGraphVariableImpl(const BSFixedString &, float &) const;
+    virtual bool GetGraphVariableImpl(unsigned int, int &) const;
+    virtual bool GetGraphVariableImpl(unsigned int, bool &) const;
+    virtual bool GetGraphVariableImpl(unsigned int, float &) const;
+    virtual void PreUpdateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const & __formal) const;
+    virtual void PostUpdateAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &) const;
+    virtual void PreLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const & __formal);
+    virtual void PostLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const & __formal);
 protected:
-    virtual bool NotifyAnimationGraphImpl(BSFixedString const & arEventName);   // slot 1 (+0x8)
 private:
-    virtual void ModifyInitialAnimationStateImpl(bool __formal);   // slot 2 (+0x10)
 public:
-    virtual void unresolved_vfunc_3();   // unresolved: slot 3 (+0x18) holds IAnimationGraphManagerHolder::ModifyInitialAnimati (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_4();   // unresolved: slot 4 (+0x20) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_5();   // unresolved: slot 5 (+0x28) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
 private:
-    virtual bool SetupAnimEventSinks(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const & __formal);   // slot 6 (+0x30)
 public:
-    virtual void unresolved_vfunc_7();   // unresolved: slot 7 (+0x38) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
 private:
-    virtual bool InitializeAnimationGraphVariables(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const & __formal) const;   // slot 8 (+0x40)
-    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount> > & __formal);   // slot 9 (+0x48)
-    virtual void DoFailedToLoadGraph() const;   // slot 10 (+0x50)
-    virtual void PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> & __formal);   // slot 11 (+0x58)
-    virtual bool ShouldUpdateAnimation() const;   // slot 12 (+0x60)
-    virtual void PostChangeAnimationManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const &);   // slot 13 (+0x68)
-    virtual unsigned int GetGraphVariableCacheSize() const;   // slot 14 (+0x70)
 public:
-    virtual void unresolved_vfunc_15();   // unresolved: slot 15 (+0x78) holds IAnimationGraphManagerHolder::GetGraphVariableCach (folded code or pure; name and signature are not in the facts)
 private:
     // slots 16-21 (7 Dec 2026, DovaSin): the six GetGraphVariableImpl overloads in the game's order (u,float) (u,bool) (u,int) (str,float)
     // (str,int) (str,bool), from Actor's overrides 0x140dc4340, 0x140dc43a0, 0x140dc4400, 0x140dc42e0, 0x140dc4280, 0x140dc4220.
     // VS2012 lays out an overload group in reverse declaration order, so they are declared last to first. Slot 16 was
     // listed as PostUpdateAnimationGraphManager from the base table, whose entries there are folded bodies.
-    virtual bool GetGraphVariableImpl(BSFixedString const & arVariable, bool & arbOut) const;   // slot 21 (+0xa8)
-    virtual bool GetGraphVariableImpl(BSFixedString const & arVariable, int & ariOut) const;   // slot 20 (+0xa0)
-    virtual bool GetGraphVariableImpl(BSFixedString const & arVariable, float & arfOut) const;   // slot 19 (+0x98)
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, int & arOut) const;   // slot 18 (+0x90)
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool & arOut) const;   // slot 17 (+0x88)
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, float & arOut) const;   // slot 16 (+0x80)
 private:
-    virtual void PreUpdateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const & __formal) const;   // slot 22 (+0xb0)
-    virtual void PostLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const & __formal);   // slot 23 (+0xb8)
-    virtual void PreLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const & __formal);   // slot 24 (+0xc0)
 public:
-    virtual void unresolved_vfunc_25();   // unresolved: slot 25 (+0xc8) holds IAnimationGraphManagerHolder::PostLoadAnimationGra (folded code or pure; name and signature are not in the facts)
 
 public:
     // src: PC_PDB_2019 (the methods that the source calls)

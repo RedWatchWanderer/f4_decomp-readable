@@ -4,6 +4,15 @@
 class IOTask {
 public:
     virtual ~IOTask();
+    virtual bool GetDescription(char *, unsigned int) const;
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel(int, void *);
+    virtual bool Process();
+    virtual void PostProcess();
+    virtual void Requeue(int);
+    virtual void GenerateKey();
+    virtual bool TryCompleteTask();
 
     uint32_t uiState;
     uint8_t pad0C[3];

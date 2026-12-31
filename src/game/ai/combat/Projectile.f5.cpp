@@ -1864,20 +1864,20 @@ class Projectile : public TESObjectREFR {
 public:
     // The reference base ends at slot 73 in the shared declaration.
 #define VF1(n) virtual void vf##n();
-    VF1(74) VF1(75) VF1(76) VF1(77) VF1(78) VF1(79) VF1(80) VF1(81) VF1(82) VF1(83)
-    VF1(84) VF1(85) VF1(86) VF1(87) VF1(88) VF1(89) VF1(90) VF1(91) VF1(92) VF1(93)
-    VF1(94) VF1(95) VF1(96) VF1(97) VF1(98) VF1(99) VF1(100) VF1(101) VF1(102) VF1(103)
-    VF1(104) VF1(105) VF1(106) VF1(107) VF1(108) VF1(109) VF1(110) VF1(111) VF1(112) VF1(113)
-    VF1(114) VF1(115) VF1(116) VF1(117) VF1(118) VF1(119) VF1(120) VF1(121) VF1(122) VF1(123)
-    VF1(124) VF1(125) VF1(126) VF1(127) VF1(128) VF1(129) VF1(130) VF1(131) VF1(132) VF1(133)
-    VF1(134) VF1(135) VF1(136) VF1(137) VF1(138) VF1(139) virtual NiAVObject *Get3D(); VF1(141) VF1(142) VF1(143)
-    VF1(144) VF1(145) VF1(146) VF1(147) VF1(148) VF1(149) VF1(150) VF1(151) VF1(152) VF1(153)
-    VF1(154) VF1(155) VF1(156) VF1(157) VF1(158) VF1(159) VF1(160) VF1(161) VF1(162) VF1(163)
-    VF1(164) VF1(165) VF1(166) VF1(167) VF1(168) VF1(169) VF1(170) VF1(171) VF1(172) VF1(173)
-    VF1(174) VF1(175) VF1(176) VF1(177) VF1(178) VF1(179) VF1(180) VF1(181) VF1(182) VF1(183)
-    VF1(184) VF1(185) VF1(186) VF1(187) VF1(188) VF1(189) VF1(190) VF1(191) VF1(192) VF1(193)
-    VF1(194) VF1(195) VF1(196) VF1(197) virtual bool vf198(); VF1(199) VF1(200) VF1(201) VF1(202) VF1(203)
-    VF1(204) VF1(205) VF1(206) VF1(207) virtual void vf208(); VF1(209) virtual bool vf210();
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+        virtual bool IsGrenadeProjectile(); VF1(199) VF1(200) VF1(201) VF1(202) VF1(203)
+    VF1(204) VF1(205) VF1(206) VF1(207) virtual bool ProcessImpacts(); VF1(209) virtual bool IsMine();
 #undef VF1
     ImpactArray ImpactsA;
     char pad128[0x1a0 - 0x128];
@@ -1920,7 +1920,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                     if (fExplosionTimer > 0.0f) {
                         fBlinkTimer -= afDelta;
                         if (!(fBlinkTimer > 0.0f)) {
-                            NiAVObject *pobj = BSUtilities_GetObjectByName(Get3D(), FixedStrings_strLightOn, true, true);
+                            NiAVObject *pobj = BSUtilities_GetObjectByName(reinterpret_cast<NiAVObject *>(Get3D()), FixedStrings_strLightOn, true, true);
                             if (pobj)
                                 TaskQueueInterface_QueueSetLightState(TaskQueueInterface_pInstance, *this, (pobj->flagsByte & 1) != 0);
                             const float time = fExplosionTimer;
@@ -1931,7 +1931,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                                 fBlinkTimer = (fMinesBlinkSlow.Float() - fMinesBlinkFast.Float()) * (time / limit) + fMinesBlinkFast.Float();
                             Projectile_StartCountdownSound(this);
                         }
-                        if (!vf198() || !pExplosion->Data_pSpawnProjectile || !ImpactsA.size)
+                        if (!IsGrenadeProjectile() || !pExplosion->Data_pSpawnProjectile || !ImpactsA.size)
                             bExplode = false;
                     }
                 }
@@ -1941,8 +1941,8 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
         }
         if (bExplode) {
             NiPoint3 location = this->data.Location;
-            NiMatrix3 &rot = Get3D() ? Get3D()->rotate : NiMatrix3_IDENTITY;
-            Projectile_FindBlastNodes(this, Get3D(), location);
+            NiMatrix3 &rot = Get3D() ? reinterpret_cast<NiAVObject *>(Get3D())->rotate : NiMatrix3_IDENTITY;
+            Projectile_FindBlastNodes(this, reinterpret_cast<NiAVObject *>(Get3D()), location);
             NiPointer<TESObjectREFR> spshooter;
             ObjectHandle shooter = hShooter;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(shooter, spshooter.p);
@@ -1997,7 +1997,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                 NiPointer<TESObjectREFR> sptarget(resolved);
                 BGSTriggerMineExplosionEvent mineEvent(sptarget.p, this);
                 BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSTriggerMineExplosionEvent_uiIndex, &mineEvent);
-                if (ImpactsA.size && vf198()) {
+                if (ImpactsA.size && IsGrenadeProjectile()) {
                     __declspec(align(16)) NiPoint3A n;
                     n.x = ImpactsA.data[0].normal.x;
                     n.y = ImpactsA.data[0].normal.y;
@@ -2009,7 +2009,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
             }
             if (Flag(15)) {
                 if (BSTSingletonSDMBase_pinstanceS_VATS->mode == 1)
-                    vf208();
+                    ProcessImpacts();
                 Projectile_Kill(this);
             }
             if (pExplosion->Data_fDamage > 0.0f && Flag(10)) {
@@ -2033,7 +2033,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                         }
                     }
                 }
-            } else if (vf210()) {
+            } else if (IsMine()) {
                 TESObjectREFR *resolved = 0;
                 ObjectHandle desired = hDesiredTarget;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(desired, resolved);

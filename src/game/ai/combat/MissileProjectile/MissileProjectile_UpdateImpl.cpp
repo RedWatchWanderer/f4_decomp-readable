@@ -271,11 +271,7 @@ inline bool GetFormFlag(const TESForm* apForm, unsigned int auiBit)
 
 class TESObjectREFRSlots : public TESObjectREFR {
 public:
-    VPAD(74) VPAD(75) VPAD(76) VPAD(77) VPAD(78) VPAD(79)
-    VPAD10(8) VPAD10(9) VPAD10(10) VPAD10(11) VPAD10(12) VPAD10(13)
-    virtual NiAVObject* Get3D() const;
-    VPAD(141) VPAD(142) VPAD(143) VPAD(144) VPAD(145) VPAD(146) VPAD(147) VPAD(148) VPAD(149)
-    VPAD10(15) VPAD10(16) VPAD10(17) VPAD10(18) VPAD10(19)
+    VPAD(198) VPAD(199)
     VPAD(200) VPAD(201) VPAD(202) VPAD(203) VPAD(204) VPAD(205) VPAD(206)
 };
 inline NiAVObject* Get3D(const TESObjectREFR* apRef)

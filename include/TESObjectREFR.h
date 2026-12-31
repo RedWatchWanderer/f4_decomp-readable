@@ -106,10 +106,150 @@ class TESWorldSpace;
 class TeleportPath;
 class bhkNPCollisionObjectBase;
 class bhkWorld;
+class ActorCause;
+class BGSAnimationSequencer;
+class BGSDecalGroup;
+class BGSDialogueBranch;
+class BGSScene;
+class BipedAnim;
+class DialogueResponse;
+class Explosion;
+class MagicCaster;
+class MagicTarget;
+class Projectile;
+class TESModel;
+class TESRace;
+class TargetEntry;
+class TrapData;
+class TrapEntry;
+class hkVector4f;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {
 public:
-    // virtual list not emitted: no vftable symbol for TESObjectREFR in the symbol map
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
+    virtual bool GetEditorLocation(NiPoint3 &, NiPoint3 &, TESForm *&, TESForm *);
+    virtual BGSLocation *GetEditorLocation() const;
+    virtual bool IsTalking() const;
+    virtual void ForceEditorLocation(BGSLocation *);
+    virtual void Update3DPosition(bool);
+    virtual void UpdateSoundCallBack(bool);
+    virtual bool SetDialoguewithPlayer(bool, bool, TESTopicInfo *);
+    virtual void AddDynamicIdleCRC(unsigned int);
+    virtual void GetPreviousDynamicIdleCRCS(unsigned int *, unsigned int) const;
+    virtual bool GetFullLODRef() const;
+    virtual void SetFullLODRef(bool);
+    virtual BGSAnimationSequencer *GetSequencer() const;
+    virtual bool QCanUpdateSync() const;
+    virtual bool GetAllowPromoteToPersistent() const;
+    virtual bool DoesFloat() const;
+    virtual TESPackage *CheckForCurrentAliasPackage();
+    virtual BGSScene *GetCurrentScene() const;
+    virtual void SetCurrentScene(BGSScene *);
+    virtual bool UpdateInDialogue(DialogueResponse *, bool);
+    virtual BGSDialogueBranch *GetExclusiveBranch() const;
+    virtual void SetExclusiveBranch(BGSDialogueBranch *);
+    virtual void StopCurrentDialogue(bool);
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause(ActorCause *);
+    virtual ActorCause *GetActorCause() const;
+    virtual float GetActorWidthOrRefDiameter() const;
+    virtual float GetActorHeightOrRefBound() const;
+    virtual NiPoint3 GetStartingAngle();
+    virtual NiPoint3 GetStartingLocation();
+    virtual void SetStartingPosition(const NiPoint3 &);
+    virtual void UpdateRefLight(float);
+    virtual void *RemoveItem(void *, void *);   // returns BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >; TESObjectREFR::RemoveItemData &
+    virtual void AddWornOutfitImpl(BGSOutfit *, bool);
+    virtual bool AddWornItem(TESBoundObject *, void *, int, bool, BGSEquipIndex);   // BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount> by value
+    virtual void DoTrap(TrapEntry *, TargetEntry *);
+    virtual void DoTrap(TrapData &);
+    virtual void SetEquipStateLocked(TESBoundObject *, bool);
+    virtual void SendContainerChangedEvent(const TESObjectREFR *, const TESObjectREFR *, const TESBoundObject *, int, unsigned int, unsigned short) const;
+    virtual void UnequipArmorFromSlot(int, bool);
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject(const BGSObjectInstance &, const BGSEquipSlot *);
+    virtual void Set3DUpdateFlag(int);
+    virtual void ClearAll3DUpdateFlags();
+    virtual float AdjustItemWeight(TESBoundObject &, void *, float, bool *);   // const BGSInventoryItem::Stack &
+    virtual void AddObjecttoContainer(TESBoundObject *, void *, int, TESObjectREFR *, int);   // BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount> by value
+    virtual NiPoint3 GetLookingAtLocation() const;
+    virtual MagicCaster *GetMagicCaster(int);
+    virtual MagicTarget *GetMagicTarget();
+    virtual bool IsChild() const;
+    virtual TESActorBase *GetTemplateActorBase();
+    virtual void SetTemplateActorBase(TESActorBase *);
+    virtual BSFaceGenNiNode *GetFaceNodeSkinned();
+    virtual BSFaceGenNiNode *GetFaceNode();
+    virtual bool ClampToGround();
+    virtual bool DetachHavok(NiAVObject *);
+    virtual void InitHavok();
+    virtual NiAVObject *Load3D(bool);
+    virtual void Release3DRelatedData();
+    virtual void Set3D(NiAVObject *, bool);
+    virtual bool ShouldBackgroundClone() const;
+    virtual bool IsReadyForAttach(const int &) const;
+    virtual NiAVObject *Get3D() const;
+    virtual NiAVObject *Get3D(bool) const;
+    virtual NiAVObject *GetFullyLoaded3D() const;
+    virtual bool Is3rdPersonVisible() const;
+    virtual bool PopulateGraphProjectsToLoad(const NiAVObject *, void *) const;   // BSScrapArray<BSStaticStringT<260> > &
+    virtual TESModel *GetTESModel() const;
+    virtual TESRace *GetVisualsRace() const;
+    virtual void GetPhysicsTransform(NiTransform &) const;
+    virtual NiPoint3 GetBoundMin() const;
+    virtual NiPoint3 GetBoundMax() const;
+    virtual bool GetBehaviorRootNameOverrides(void *) const;   // BSScrapArray<BSFixedString> &
+    virtual bool GetBehaviorRootNameReplacement(BSFixedString &) const;
+    virtual bool GetBehaviorRootData(bool, void *) const;   // BSScrapArray<BGSBehaviorRootData> &
+    virtual void OnHeadInitialized();
+    virtual bool InitNonNPCAnimation(NiNode &);
+    virtual bool CheckAndFixSkinAndBoneOrder(NiNode &);
+    virtual void ModifyAnimationUpdateData(BSAnimationUpdateData &);
+    virtual bool ShouldSaveAnimationOnUnloading() const;
+    virtual bool ShouldSaveAnimationOnSaving() const;
+    virtual bool ShouldPerformRevert() const;
+    virtual void UpdateAnimation(float);
+    virtual void CollectPickNodes();
+    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &GetBiped() const;
+    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &GetBiped(bool) const;
+    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &GetCurrentBiped() const;
+    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &);
+    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex);
+    virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex, bool);
+    virtual void CreateInventoryList(const TESContainer *);
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow(bool);
+    virtual void SetObjectReference(TESBoundObject *);
+    virtual void MoveHavok(bool);
+    virtual void GetLinearVelocity(NiPoint3 &) const;
+    virtual void ApplyMovementDelta(float, const NiPoint3A &, const NiPoint3 &);
+    virtual void SetActionComplete(bool);
+    virtual void SetMovementComplete(bool);
+    virtual void Disable();
+    virtual void ResetInventory(bool);
+    virtual NiAVObject *GetCurrent3D() const;
+    virtual Explosion *IsExplosion();
+    virtual const Explosion *IsExplosion() const;
+    virtual Projectile *IsProjectile();
+    virtual const Projectile *IsProjectile() const;
+    virtual bool OnAddCellPerformQueueReference(TESObjectCELL &) const;
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual bool TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry(bool);
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual TESObjectCELL *GetSaveParentCell() const;
+    virtual void SetParentCell(TESObjectCELL *);
+    virtual bool IsDead(bool) const;
+    virtual bool ProcessInWater(unsigned int, float, float);   // hknpBodyId by value
+    virtual bool ApplyCurrent(float, const hkVector4f &, const hkVector4f &);
+    virtual BGSDecalGroup *GetDecalGroup() const;
+    virtual void InitDefaultWornImpl(bool, bool);
+    virtual bool HasKeywordHelper(const BGSKeyword *, const TBO_InstanceData *) const;
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;   // 0xc0
     LOADED_REF_DATA* pLoadedData;   // 0xf0

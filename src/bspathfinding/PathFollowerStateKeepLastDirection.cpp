@@ -150,7 +150,7 @@ namespace BSPathingStream {
 
     template <>
     struct Trait<float> {
-        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.ReadFloat(arValue); }
+        static bool Read(BSPathingStreamRead& arStream, float& arValue) { return arStream.DoRead(arValue); }
     };
 
     template <>
@@ -179,9 +179,9 @@ public:
 void PathFollowerStateKeepLastDirection::LoadGame(BSPathingStreamRead& arStream, const ICheckEndReachedFunctorMapper& arFunctorMapper)
 {
     BSPathingStream::Trait<NiPoint3A>::Read(arStream, LastDirectionEuler);
-    arStream.ReadFloat(fLastSpeed);
+    arStream.DoRead(fLastSpeed);
     uint32_t uifunctorIndex = 0xffffffff;
-    arStream.ReadUInt32(uifunctorIndex);
+    arStream.DoRead(uifunctorIndex);
     pCheckEndReachedFunctor = arFunctorMapper.GetCheckEndReachedFunctorFromIndex(uifunctorIndex);
 }
 }   // namespace ns_PathFollowerStateKeepLastDirection_LoadGame

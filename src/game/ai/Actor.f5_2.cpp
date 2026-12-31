@@ -921,130 +921,7 @@ class Actor : public TESObjectREFR
 {
 public:
     // primary vtable slots 74..274 (slots before these are TESForm's), from the class layout
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
-    virtual bool IsTalking() const;                 // slot 78 (0x270)
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
-    virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-    virtual void unknown2a8();
-    virtual void unknown2b0();
-    virtual void unknown2b8();
-    virtual void unknown2c0();
-    virtual void unknown2c8();
-    virtual void unknown2d0();
-    virtual void unknown2d8();
-    virtual BGSScene* GetCurrentScene() const;      // slot 92 (0x2e0)
-    virtual void SetCurrentScene(BGSScene* apScene); // slot 93 (0x2e8)
     virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool bFormal); // slot 94 (0x2f0)
-    virtual void unknown2f8();
-    virtual void unknown300();
-    virtual void StopCurrentDialogue(bool bFormal); // slot 97 (0x308)
-    virtual void unknown310();
-    virtual void unknown318();
-    virtual void unknown320();
-    virtual void unknown328();
-    virtual void unknown330();
-    virtual void unknown338();
-    virtual void unknown340();
-    virtual void unknown348();
-    virtual void unknown350();
-    virtual void unknown358();
-    virtual void unknown360();
-    virtual void unknown368();
-    virtual void unknown370();
-    virtual void unknown378();
-    virtual void unknown380();
-    virtual void unknown388();
-    virtual void unknown390();
-    virtual void unknown398();
-    virtual void unknown3a0();
-    virtual void unknown3a8();
-    virtual void unknown3b0();
-    virtual void unknown3b8();
-    virtual void unknown3c0();
-    virtual void unknown3c8();
-    virtual void unknown3d0();
-    virtual void unknown3d8();
-    virtual void unknown3e0();
-    virtual void unknown3e8();
-    virtual void unknown3f0();
-    virtual void unknown3f8();
-    virtual void unknown400();
-    virtual void unknown408();
-    virtual void unknown410();
-    virtual void unknown418();
-    virtual void unknown420();
-    virtual void unknown428();
-    virtual void unknown430();
-    virtual void unknown438();
-    virtual void unknown440();
-    virtual void unknown448();
-    virtual void unknown450();
-    virtual void unknown458();
-    virtual void unknown460();
-    virtual void unknown468();
-    virtual void unknown470();
-    virtual void unknown478();
-    virtual void unknown480();
-    virtual void unknown488();
-    virtual void unknown490();
-    virtual void unknown498();
-    virtual void unknown4a0();
-    virtual void unknown4a8();
-    virtual void unknown4b0();
-    virtual void unknown4b8();
-    virtual void unknown4c0();
-    virtual void unknown4c8();
-    virtual void unknown4d0();
-    virtual void unknown4d8();
-    virtual void unknown4e0();
-    virtual void unknown4e8();
-    virtual void unknown4f0();
-    virtual void unknown4f8();
-    virtual void unknown500();
-    virtual void unknown508();
-    virtual void unknown510();
-    virtual void unknown518();
-    virtual void unknown520();
-    virtual void unknown528();
-    virtual void unknown530();
-    virtual void unknown538();
-    virtual void unknown540();
-    virtual void unknown548();
-    virtual void unknown550();
-    virtual void unknown558();
-    virtual void unknown560();
-    virtual void unknown568();
-    virtual void unknown570();
-    virtual void unknown578();
-    virtual void unknown580();
-    virtual void unknown588();
-    virtual void unknown590();
-    virtual void unknown598();
-    virtual void unknown5a0();
-    virtual void unknown5a8();
-    virtual void unknown5b0();
-    virtual void unknown5b8();
-    virtual void unknown5c0();
-    virtual void unknown5c8();
-    virtual void unknown5d0();
-    virtual void unknown5d8();
-    virtual void unknown5e0();
-    virtual void unknown5e8();
-    virtual void unknown5f0();
-    virtual void unknown5f8();
-    virtual void unknown600();
-    virtual void unknown608();
-    virtual void unknown610();
-    virtual void unknown618();
-    virtual void unknown620();
-    virtual void unknown628();
     virtual void unknown630();
     virtual void unknown638();
     virtual void unknown640();
@@ -1126,6 +1003,7 @@ public:
     bool GetBit(unsigned int uiBitNumber) const { return m_uFlags.GetBit(uiBitNumber); }
     void SetBit(bool bBit, unsigned int uiBitNumber) { m_uFlags.SetBit(bBit, uiBitNumber); }
     int GetCurrentProcessLevel() const { return pCurrentProcess ? pCurrentProcess->QProcessLevel() : 4; }   // Q14: stand-in level accessor (no process counts as the lowest level)
+    BGSScene* QScene() const { return reinterpret_cast<BGSScene*>(GetCurrentScene()); }
     ActorMover* GetCurrentActorMover() const;
     BSSoundHandle PlayASound(const BGSSoundDescriptorForm& sound, bool bFormal);
     float SpeakSoundFunction(const char* pcSoundFile, BSSoundHandle& handle, BGSKeyword* apKeyword, int iLength, bool bFormal, BGSSoundOutput* apOutput, bool bFormal2, bool bFormal3, bool bFormal4);
@@ -1265,7 +1143,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         if (pItem && pItem->pInfo && pItem->pInfo->GetScene())
             goto challenge_done;
 
-        BGSScene* pScene = pPlayer_2->GetCurrentScene();
+        BGSScene* pScene = pPlayer_2->QScene();
         if (!bUsePercent && pScene)
             pScene->uiFlags |= 0x400;
         if (pScene)
@@ -1357,7 +1235,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         ;
     }
 
-    BGSScene* pScene = GetCurrentScene();
+    BGSScene* pScene = QScene();
     if (pScene)
     {
         bool bInDialogue;
@@ -1369,20 +1247,20 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         if (bInDialogue)
         {
             float fNearDistance = fAIInDialogueModeSlowDownPlayerDistance.Float();   // Q14: near distance, read before the scene call (the PDB lists no such local)
-            float fbreakdistance = fAIInDialogueModeWithPlayerDistance.Float() + GetCurrentScene()->fMaxREFDistanceCenter;
+            float fbreakdistance = fAIInDialogueModeWithPlayerDistance.Float() + QScene()->fMaxREFDistanceCenter;
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
 
-            BGSScene* pDistanceScene = GetCurrentScene()->QTemplateScene();
+            BGSScene* pDistanceScene = QScene()->QTemplateScene();
             float fMaxRaw = pDistanceScene->GetMaxDialogueDistanceRaw();
             if (fMaxRaw == 0.0f)
                 fMaxRaw = fAIInDialogueModeWithPlayerDistance.Float();
             if (fMaxRaw > 0.0f)
             {
-                pDistanceScene = GetCurrentScene()->QTemplateScene();
+                pDistanceScene = QScene()->QTemplateScene();
                 fMaxRaw = pDistanceScene->GetMaxDialogueDistanceRaw();
                 if (fMaxRaw == 0.0f)
                     fMaxRaw = fAIInDialogueModeWithPlayerDistance.Float();
-                fbreakdistance = fMaxRaw + GetCurrentScene()->fMaxREFDistanceCenter;
+                fbreakdistance = fMaxRaw + QScene()->fMaxREFDistanceCenter;
             }
 
             if ((pPlayer_2->unknownE00 & 0x20) != 0 && pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) < fNearDistance * fNearDistance && sppickRef == this && !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0xc))
@@ -1392,15 +1270,15 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
 
             if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer > 0.0f)
             {
-                if (GetCurrentScene())
+                if (QScene())
                 {
-                    if (!GetCurrentScene()->QTemplateFlag6())
+                    if (!QScene()->QTemplateFlag6())
                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->UpdateOutofDialogueMenuTimer();
 
                     if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->fNotInMenuTimer <= 0.0f)
                     {
                         StopCurrentDialogue(true);
-                        GetCurrentScene()->SetPlayerWalkAway(true);
+                        QScene()->SetPlayerWalkAway(true);
                         goto menu_done;
                     }
                     else if (sppickRef == this)
@@ -1436,15 +1314,15 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                 }
             }
 
-            if (!GetCurrentScene()->GetBit(9))
+            if (!QScene()->GetBit(9))
             {
                 if (pPlayer_2->GetDistanceSqFromPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->QCenterPoint()) > fbreakdistance * fbreakdistance)
                 {
                     if (!bDialogueDelayMenuExit.uValue.b)
                     {
-                        if (!GetCurrentScene()->QTemplateFlag6())
+                        if (!QScene()->QTemplateFlag6())
                         {
-                            GetCurrentScene()->SetPlayerWalkAway(true);
+                            QScene()->SetPlayerWalkAway(true);
                             goto dialogue_done;
                         }
                     }
@@ -1470,7 +1348,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
             }
             else
             {
-                pMenu->SpeakerShutMenu(this, pPlayer_2->GetCurrentScene(), true);
+                pMenu->SpeakerShutMenu(this, pPlayer_2->QScene(), true);
                 AIProcess* pProcess = pCurrentProcess;   // Q14: the process read once for the test, the first read and the update
                 if (pProcess)
                     pProcess->ModAwarePlayerTimer(pProcess->GetAwarePlayerTimer() - pCurrentProcess->GetAwarePlayerTimer());
@@ -1481,13 +1359,13 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
         }
         else
         {
-            if (pPlayer_2->GetCurrentScene())
-                pPlayer_2->GetCurrentScene()->SetPlayerWalkAway(true);
+            if (pPlayer_2->QScene())
+                pPlayer_2->QScene()->SetPlayerWalkAway(true);
         }
     }
     else
     {
-        BGSScene* pPlayerScene = pPlayer_2->GetCurrentScene();
+        BGSScene* pPlayerScene = pPlayer_2->QScene();
         if (pPlayerScene)
         {
             SetCurrentScene(pPlayer_2->GetCurrentScene());
@@ -1508,7 +1386,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
             PlayListenIdle(0);
     }
 
-    if (GetCurrentScene() && GetCurrentScene()->GetBit(9))
+    if (QScene() && QScene()->GetBit(9))
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SpeakerShutMenu(this, 0, true);
     }
     return bResult;
@@ -1782,54 +1660,24 @@ struct ActorFlags {
 
 class ActorSound : public Actor {
 public:
-    virtual void slot74();
-    virtual void slot75();
-    virtual void slot76();
-    virtual void slot77();
-    virtual void slot78();
-    virtual void slot79();
-    F4_SLOTS10(slot8)
-    virtual void slot90();
-    virtual void slot91();
-    virtual BGSScene* GetCurrentScene() const; // slot 92 (+0x2e0)
-    virtual void slot93();
-    virtual void slot94();
-    virtual void slot95();
-    virtual void slot96();
-    virtual void slot97();
-    virtual void slot98();
-    virtual void slot99();
-    F4_SLOTS10(slot10)
-    F4_SLOTS10(slot11)
-    F4_SLOTS10(slot12)
-    F4_SLOTS10(slot13)
-    F4_SLOTS10(slot14)
-    F4_SLOTS10(slot15)
-    F4_SLOTS10(slot16)
-    F4_SLOTS10(slot17)
-    F4_SLOTS10(slot18)
-    F4_SLOTS10(slot19)
-    F4_SLOTS10(slot20)
-    F4_SLOTS10(slot21)
-    F4_SLOTS10(slot22)
-    F4_SLOTS10(slot23)
-    F4_SLOTS10(slot24)
-    virtual void slot250();
-    virtual void slot251();
-    virtual void slot252();
-    virtual void slot253();
-    virtual bool slot254() const; // +0x7f0
-    virtual void slot255();
-    virtual void slot256();
-    virtual void slot257();
-    virtual void slot258();
-    virtual void slot259();
-    F4_SLOTS10(slot26)
-    virtual void slot270();
-    virtual void slot271();
-    virtual void slot272();
-    virtual void slot273();
-    virtual void slot274(bool abFlag); // +0x890
+    BGSScene* QScene() const { return reinterpret_cast<BGSScene*>(GetCurrentScene()); }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     virtual void UpdateSoundCallBack(bool abEndSceneAction);
 
     // Actor::GetHeadingTarget (a member: the listing passes this in rcx and the result slot in rdx)
@@ -1948,7 +1796,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                     COMMAND_TYPE ecommand = command.GetType();
                     if (command.ShouldRespond()) {
                         if (!AIProcess_GetCommandState(pcommanded->pCurrentProcess)) {
-                            if (!slot254())
+                            if (!IsInCombat())
                                 AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, kCommand, DIALOGUE_SUBTYPE(0x15), pPlayer_2, 0, false, false,
                                               true, false);
                             PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, 0);
@@ -2030,7 +1878,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                 }
             }
             if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen) {
-                BGSScene* pscene = GetCurrentScene();
+                BGSScene* pscene = QScene();
                 if (pscene && TestBit(pscene->m_uFlags, 2)) {
                     BGSScene_EvaluateOutsideActorAction(pscene, this, ACTOR_ACTION_TYPE(2), true);
                     AIProcess_ClearQueueofGreetings(pCurrentProcess);
@@ -2054,7 +1902,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                 AIProcess_SetHelloTimer(pCurrentProcess, fAIHelloTimer_uValue_str);
             uiMoreFlags &= ~1u;
             TESObjectREFR_SetSayToTopic(this, 0);
-            if (!GetCurrentScene())
+            if (!QScene())
                 AIProcess_SetSpeakingTopic(pCurrentProcess, 0);
             bdone = true;
         }
@@ -2086,7 +1934,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                 AIProcess_SetSkipVoiceEndIdleStop(pCurrentProcess, false);
             }
         }
-        slot274(true);
+        SetSpeakingDone(true);
         Flags().Set(0x180);
         if (this == TESObjectREFR_pPlayerRefr)
             PlayerCharacter_SpeakDoneCallback(0, true);
@@ -2094,7 +1942,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
         BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
         AIProcess_ClearSubtitleItem(pCurrentProcess);
         fVoiceTimer = -1.0f;
-        if (!GetCurrentScene())
+        if (!QScene())
             AIProcess_SetSpeakingTopic(pCurrentProcess, 0);
         cSoundCallBackSet = -1;
         if (bgreet) {

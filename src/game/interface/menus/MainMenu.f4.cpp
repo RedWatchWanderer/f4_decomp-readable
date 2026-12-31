@@ -284,8 +284,6 @@ extern BSFixedString MainMenu_LoadSaveListFinishedFS;
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
-    virtual void Unk01();
-    virtual void Unk02();
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
     virtual void Unk04();
     virtual void Unk05();

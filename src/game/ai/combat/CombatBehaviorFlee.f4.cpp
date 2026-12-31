@@ -634,7 +634,7 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* apPath, float afCo
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		BGSWorldLocation attackerWorldLoc = spattacker.pPointer->GetWorldLocation();
-		CombatGroup* pGroup = CombatBehaviorController_pCurrentThread->pTree->pController->pGroup;
+		CombatGroup* pGroup = reinterpret_cast<CombatGroup*>(CombatBehaviorController_pCurrentThread->pTree->pController->pGroup);
 		BSPathingAvoidNode kNode;   // reused by every member below
 		for (uint32_t i = 0; i < pGroup->Members.uiSize; ++i)
 		{

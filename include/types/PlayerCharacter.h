@@ -1,0 +1,17 @@
+// PlayerCharacter: class
+// src: PC_PDB_2019 (the first base and the new virtual functions; the members and the other methods are not declared here)
+#pragma once
+#include "f4_common.h"
+#include "Actor.h"
+
+class TESFaction;
+
+class PlayerCharacter : public Actor
+{
+public:
+    virtual ~PlayerCharacter();
+    virtual void InitiateSpectator(Actor *);
+    virtual unsigned int GetViolentCrimeGoldValue(const TESFaction *) const;
+    virtual unsigned int GetNonViolentCrimeGoldValue(const TESFaction *) const;
+    virtual void ClearAllCrimeGold(TESFaction *);
+};

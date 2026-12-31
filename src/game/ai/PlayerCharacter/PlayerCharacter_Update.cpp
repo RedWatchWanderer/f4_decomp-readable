@@ -267,35 +267,29 @@ extern const hkVector4f g_vectorfConstants_2_m128_f32_0;   // the zero vector of
 
 class PlayerCharacter : public Actor {
 public:
-    VPAD(74) VPAD(75) VPAD(76) VPAD(77) VPAD(78) VPAD(79) VPAD(80)
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);   // slot 81 (+0x288)
-    VPAD(82) VPAD(83) VPAD(84) VPAD(85) VPAD(86) VPAD(87) VPAD(88) VPAD(89) VPAD(90) VPAD(91) VPAD(92) VPAD(93)
-    VPAD(94) VPAD(95) VPAD(96) VPAD(97) VPAD(98) VPAD(99) VPAD(100) VPAD(101) VPAD(102) VPAD(103) VPAD(104) VPAD(105)
-    VPAD(106) VPAD(107) VPAD(108) VPAD(109) VPAD(110) VPAD(111) VPAD(112) VPAD(113) VPAD(114) VPAD(115) VPAD(116) VPAD(117)
-    VPAD(118) VPAD(119) VPAD(120) VPAD(121) VPAD(122) VPAD(123) VPAD(124) VPAD(125) VPAD(126) VPAD(127) VPAD(128) VPAD(129)
-    VPAD(130) VPAD(131) VPAD(132) VPAD(133) VPAD(134) VPAD(135) VPAD(136) VPAD(137) VPAD(138)
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;   // slot 139 (+0x458)
-    VPAD(140) VPAD(141)
-    virtual bool Is3rdPersonVisible() const;   // slot 142 (+0x470)
-    VPAD(143) VPAD(144) VPAD(145) VPAD(146) VPAD(147) VPAD(148) VPAD(149) VPAD(150) VPAD(151) VPAD(152) VPAD(153) VPAD(154)
-    VPAD(155) VPAD(156) VPAD(157) VPAD(158) VPAD(159) VPAD(160) VPAD(161) VPAD(162) VPAD(163) VPAD(164) VPAD(165) VPAD(166)
-    VPAD(167) VPAD(168) VPAD(169) VPAD(170) VPAD(171) VPAD(172) VPAD(173) VPAD(174) VPAD(175) VPAD(176) VPAD(177) VPAD(178)
-    VPAD(179) VPAD(180) VPAD(181) VPAD(182) VPAD(183) VPAD(184) VPAD(185) VPAD(186) VPAD(187) VPAD(188) VPAD(189) VPAD(190)
-    VPAD(191)
-    virtual bool IsDead(bool abNotEssential) const;   // slot 192 (+0x600)
-    VPAD(193) VPAD(194) VPAD(195) VPAD(196) VPAD(197) VPAD(198) VPAD(199) VPAD(200) VPAD(201)
-    virtual void SetPosition(const NiPoint3& arPos, bool abUpdateCharController);   // slot 202 (+0x650)
-    VPAD(203) VPAD(204) VPAD(205) VPAD(206)
+          
+               
+               
+               
+               
+            
+     
+               
+               
+               
+               
+    
+            
+       
     virtual void Update(float afDelta);   // slot 207 (+0x678)
-    VPAD(208) VPAD(209) VPAD(210) VPAD(211) VPAD(212) VPAD(213) VPAD(214) VPAD(215) VPAD(216) VPAD(217) VPAD(218) VPAD(219)
-    VPAD(220) VPAD(221) VPAD(222) VPAD(223) VPAD(224) VPAD(225) VPAD(226) VPAD(227) VPAD(228) VPAD(229) VPAD(230) VPAD(231)
-    VPAD(232) VPAD(233) VPAD(234) VPAD(235) VPAD(236) VPAD(237) VPAD(238) VPAD(239) VPAD(240) VPAD(241) VPAD(242) VPAD(243)
-    VPAD(244) VPAD(245) VPAD(246) VPAD(247) VPAD(248) VPAD(249) VPAD(250) VPAD(251) VPAD(252) VPAD(253) VPAD(254) VPAD(255)
-    VPAD(256) VPAD(257) VPAD(258) VPAD(259) VPAD(260) VPAD(261) VPAD(262) VPAD(263) VPAD(264) VPAD(265) VPAD(266) VPAD(267)
-    VPAD(268) VPAD(269) VPAD(270) VPAD(271) VPAD(272) VPAD(273) VPAD(274) VPAD(275) VPAD(276) VPAD(277) VPAD(278) VPAD(279)
-    VPAD(280) VPAD(281) VPAD(282) VPAD(283) VPAD(284) VPAD(285) VPAD(286) VPAD(287) VPAD(288) VPAD(289) VPAD(290) VPAD(291)
-    VPAD(292) VPAD(293) VPAD(294) VPAD(295) VPAD(296) VPAD(297) VPAD(298) VPAD(299) VPAD(300)
-    virtual void ProcessTracking(float afDelta, NiAVObject* apObj3D);   // slot 301 (+0x968)
+               
+               
+               
+               
+               
+               
+               
+            
 
     void UpdateHighSpeedLoadingFlag();
     bool UpdateDialogueMenuFOV(bool abClose);
@@ -583,13 +577,13 @@ void PlayerCharacter::Update(float afDelta) {
     }
     UpdatePlayerActions();
     AIProcess_CalculateLightValue(pCurrentProcess, this, false);
-    if (IsStandingOnFurniture() && DoGetSitSleepState(this) == 0) {
+    if (IsStandingOnFurniture() && DoGetSitSleepState() == 0) {
         if (PlayerActionObjectsA[7].eNext == 0x10)
             AddPlayerAction(PLAYER_ACTION(7), 0);
     } else {
         RemovePlayerAction(PLAYER_ACTION(7), 0);
     }
-    if (!Actor_IsOnMount(this) && DoGetSitSleepState(this) == 3) {
+    if (!Actor_IsOnMount(this) && DoGetSitSleepState() == 3) {
         NiPointer<TESObjectREFR> spcurrFurniture = ResolveReference(Calls(pCurrentProcess)->AIProcess_GetOccupiedFurniture());
         if (spcurrFurniture) {
             if ((NiPoint2_ZERO.x != BSTSingletonSDMBase_pinstanceS_PlayerControls->MoveInput.x || NiPoint2_ZERO.y != BSTSingletonSDMBase_pinstanceS_PlayerControls->MoveInput.y) &&
@@ -603,7 +597,7 @@ void PlayerCharacter::Update(float afDelta) {
     {
         NiPointer<Actor> spworkstationActor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActorLeavingWorkstation, spworkstationActor);
-        if (spworkstationActor && DoGetSitSleepState(spworkstationActor) == 0) {
+        if (spworkstationActor && spworkstationActor->DoGetSitSleepState() == 0) {
             NiPointer<TESObjectREFR> spworkstation;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hWorkstationBeingLeft, spworkstation);
             Actor_InitiateLeaveWorkstationPackage(spworkstationActor, spworkstation);
@@ -681,7 +675,7 @@ void PlayerCharacter::Update(float afDelta) {
         const NiPoint3& currentPos = data.Location;
         NiPoint3 kOldPosition = currentPos;
         HavokActivateDroppedReference();
-        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoom && !IsInvulnerable(this)) {
+        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoom && !IsInvulnerable()) {
             float fActionPoints = GetAV(this, *ActorValue::QInstance().pACTION_POINTS);
             float fdrainMult = fBowZoomActionPointsDrainMult.uValue.f;
             BGSEntryPoint_HandleEntryPoint(0x1b, this, &weapon, &fdrainMult);

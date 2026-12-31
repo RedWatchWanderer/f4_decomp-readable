@@ -399,11 +399,6 @@ inline bool ActorHasCombatFlag(const Actor* apActor)
 class ActorVTableSlots : public Actor
 {
 public:
-    virtual void Predestroy();
-    virtual void ReservedReferenceSlot();
-    virtual bool GetEditorLocation(NiPoint3&, NiPoint3&, TESForm*&, TESForm*);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool HasActiveDialogue();            // slot 78 (+0x270)
 };
 
 // src: PC_PDB_2019 0x1410231b0
@@ -458,7 +453,7 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
     TESTopicInfo* result = nullptr;
 
     if (!bDisableCombatDialogue.uValue.b && speaker && ActorHasCombatFlag(speaker) &&
-        Actor_GetProcessLevel(speaker) == 0 && (abInterrupt || !static_cast<ActorVTableSlots*>(speaker)->HasActiveDialogue()))
+        Actor_GetProcessLevel(speaker) == 0 && (abInterrupt || !static_cast<ActorVTableSlots*>(speaker)->IsTalking()))
     {
         const CombatDialogueTopicData* topicData = nullptr;
 

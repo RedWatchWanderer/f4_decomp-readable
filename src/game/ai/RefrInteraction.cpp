@@ -363,7 +363,6 @@ public:
 
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 
-    virtual void vr01();
     virtual void vr02();
     virtual METHOD GetMethod() const;                                   // slot 3 (reasoned name)
     virtual void vr04();

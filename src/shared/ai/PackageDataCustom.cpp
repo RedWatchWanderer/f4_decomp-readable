@@ -770,23 +770,6 @@ public:
 class BGSProcedureTreeBranch : public IProcedureTreeItem
 {
 public:
-    virtual void Copy();
-    virtual void InitItem();
-    virtual void Load();
-    virtual void Process();
-    virtual void SetParameterListToPointerMode();
-    virtual void QType();
-    virtual void CreateExecState();
-    virtual void GetSuccessCompletesPackage();
-    virtual void GetCombatProcedure();
-    virtual void Validate();
-    virtual void GetCanSucceed();
-    virtual void GetAllowPreferredSpeed();
-    virtual void ReceiveVisitor();
-    virtual void GetFlagOverrides();
-    virtual void SetFlagOverrides();
-    virtual void CanHaveFlagOverrides();
-    virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 
@@ -1000,23 +983,6 @@ public:
 class BGSProcedureTreeBranch : public IProcedureTreeItem
 {
 public:
-    virtual void Copy();
-    virtual void InitItem();
-    virtual void Load();
-    virtual void Process();
-    virtual void SetParameterListToPointerMode();
-    virtual void QType();
-    virtual void CreateExecState();
-    virtual void GetSuccessCompletesPackage();
-    virtual void GetCombatProcedure();
-    virtual void Validate();
-    virtual void GetCanSucceed();
-    virtual void GetAllowPreferredSpeed();
-    virtual void ReceiveVisitor();
-    virtual void GetFlagOverrides();
-    virtual void SetFlagOverrides();
-    virtual void CanHaveFlagOverrides();
-    virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 
@@ -1450,23 +1416,6 @@ public:
 class BGSProcedureTreeBranch : public IProcedureTreeItem
 {
 public:
-    virtual void Copy();
-    virtual void InitItem();
-    virtual void Load();
-    virtual void Process();
-    virtual void SetParameterListToPointerMode();
-    virtual void QType();
-    virtual void CreateExecState();
-    virtual void GetSuccessCompletesPackage();
-    virtual void GetCombatProcedure();
-    virtual void Validate();
-    virtual void GetCanSucceed();
-    virtual void GetAllowPreferredSpeed();
-    virtual void ReceiveVisitor();
-    virtual void GetFlagOverrides();
-    virtual void SetFlagOverrides();
-    virtual void CanHaveFlagOverrides();
-    virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 

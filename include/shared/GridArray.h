@@ -5,6 +5,14 @@ class GridArray
 {
 public:
     virtual ~GridArray();
+    virtual void DetachAll();
+    virtual void KillAll();
+    virtual bool SetCenter(int, int);
+    virtual void Shift(int, int);
+    virtual void Detach(unsigned int, unsigned int);
+    virtual void ClearItem(unsigned int, unsigned int);
+    virtual void MoveItem(unsigned int, unsigned int, unsigned int, unsigned int);
+    virtual void SwapItem(unsigned int, unsigned int, unsigned int, unsigned int);
 
     int iUnknown08;               // meaning unknown
     int iUnknown0C;               // meaning unknown

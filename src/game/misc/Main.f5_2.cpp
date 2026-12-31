@@ -474,74 +474,7 @@ public:
 class PlayerCharacter : public Actor
 {
 public:
-    virtual void unresolved_vfunc_74();   // slot 74 (+0x250)
-    virtual void unresolved_vfunc_75();   // slot 75 (+0x258)
-    virtual void unresolved_vfunc_76();   // slot 76 (+0x260)
-    virtual void unresolved_vfunc_77();   // slot 77 (+0x268)
-    virtual void unresolved_vfunc_78();   // slot 78 (+0x270)
-    virtual void unresolved_vfunc_79();   // slot 79 (+0x278)
-    virtual void unresolved_vfunc_80();   // slot 80 (+0x280)
-    virtual void unresolved_vfunc_81();   // slot 81 (+0x288)
-    virtual void unresolved_vfunc_82();   // slot 82 (+0x290)
-    virtual void unresolved_vfunc_83();   // slot 83 (+0x298)
-    virtual void unresolved_vfunc_84();   // slot 84 (+0x2a0)
-    virtual void unresolved_vfunc_85();   // slot 85 (+0x2a8)
-    virtual void unresolved_vfunc_86();   // slot 86 (+0x2b0)
-    virtual void unresolved_vfunc_87();   // slot 87 (+0x2b8)
-    virtual void unresolved_vfunc_88();   // slot 88 (+0x2c0)
-    virtual void unresolved_vfunc_89();   // slot 89 (+0x2c8)
-    virtual void unresolved_vfunc_90();   // slot 90 (+0x2d0)
-    virtual void unresolved_vfunc_91();   // slot 91 (+0x2d8)
-    virtual void unresolved_vfunc_92();   // slot 92 (+0x2e0)
-    virtual void unresolved_vfunc_93();   // slot 93 (+0x2e8)
-    virtual void unresolved_vfunc_94();   // slot 94 (+0x2f0)
-    virtual void unresolved_vfunc_95();   // slot 95 (+0x2f8)
-    virtual void unresolved_vfunc_96();   // slot 96 (+0x300)
-    virtual void unresolved_vfunc_97();   // slot 97 (+0x308)
-    virtual void unresolved_vfunc_98();   // slot 98 (+0x310)
-    virtual void unresolved_vfunc_99();   // slot 99 (+0x318)
-    virtual void unresolved_vfunc_100();   // slot 100 (+0x320)
-    virtual void unresolved_vfunc_101();   // slot 101 (+0x328)
-    virtual void unresolved_vfunc_102();   // slot 102 (+0x330)
-    virtual void unresolved_vfunc_103();   // slot 103 (+0x338)
-    virtual void unresolved_vfunc_104();   // slot 104 (+0x340)
-    virtual void unresolved_vfunc_105();   // slot 105 (+0x348)
-    virtual void unresolved_vfunc_106();   // slot 106 (+0x350)
-    virtual void unresolved_vfunc_107();   // slot 107 (+0x358)
-    virtual void unresolved_vfunc_108();   // slot 108 (+0x360)
-    virtual void unresolved_vfunc_109();   // slot 109 (+0x368)
-    virtual void unresolved_vfunc_110();   // slot 110 (+0x370)
-    virtual void unresolved_vfunc_111();   // slot 111 (+0x378)
-    virtual void unresolved_vfunc_112();   // slot 112 (+0x380)
-    virtual void unresolved_vfunc_113();   // slot 113 (+0x388)
-    virtual void unresolved_vfunc_114();   // slot 114 (+0x390)
-    virtual void unresolved_vfunc_115();   // slot 115 (+0x398)
-    virtual void unresolved_vfunc_116();   // slot 116 (+0x3a0)
-    virtual void unresolved_vfunc_117();   // slot 117 (+0x3a8)
-    virtual void unresolved_vfunc_118();   // slot 118 (+0x3b0)
-    virtual void unresolved_vfunc_119();   // slot 119 (+0x3b8)
-    virtual void unresolved_vfunc_120();   // slot 120 (+0x3c0)
-    virtual void unresolved_vfunc_121();   // slot 121 (+0x3c8)
-    virtual void unresolved_vfunc_122();   // slot 122 (+0x3d0)
-    virtual void unresolved_vfunc_123();   // slot 123 (+0x3d8)
-    virtual void unresolved_vfunc_124();   // slot 124 (+0x3e0)
-    virtual void unresolved_vfunc_125();   // slot 125 (+0x3e8)
-    virtual void unresolved_vfunc_126();   // slot 126 (+0x3f0)
-    virtual void unresolved_vfunc_127();   // slot 127 (+0x3f8)
-    virtual void unresolved_vfunc_128();   // slot 128 (+0x400)
-    virtual void unresolved_vfunc_129();   // slot 129 (+0x408)
-    virtual void unresolved_vfunc_130();   // slot 130 (+0x410)
-    virtual void unresolved_vfunc_131();   // slot 131 (+0x418)
-    virtual void unresolved_vfunc_132();   // slot 132 (+0x420)
-    virtual void unresolved_vfunc_133();   // slot 133 (+0x428)
-    virtual void unresolved_vfunc_134();   // slot 134 (+0x430)
-    virtual void unresolved_vfunc_135();   // slot 135 (+0x438)
-    virtual void unresolved_vfunc_136();   // slot 136 (+0x440)
-    virtual void unresolved_vfunc_137();   // slot 137 (+0x448)
-    virtual void unresolved_vfunc_138();   // slot 138 (+0x450)
     // overloads share their slots in reverse order of declaration
-    virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;   // slot 139 (+0x458)
 
     bool GetGraphVariableBool(unsigned int aGraphVarId, bool& arOut) const
     {
@@ -559,7 +492,7 @@ struct AnyActorVisibleFunctor
         ActorHandle handle = arHandle;
         NiPointer<Actor> spActor = GetActorFromHandle(handle);
         rbVisible = spActor && static_cast<PlayerCharacter*>(spActor.pObject)->Get3D() &&
-                    !static_cast<bool>((static_cast<PlayerCharacter*>(spActor.pObject)->Get3D()->uiFlags >> 39) & 1);
+                    !static_cast<bool>((reinterpret_cast<NiAVObject*>(static_cast<PlayerCharacter*>(spActor.pObject)->Get3D())->uiFlags >> 39) & 1);
         return rbVisible ? BSContainer::FER_STOP : BSContainer::FER_CONTINUE;
     }
 
@@ -870,7 +803,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     bool bfirstPersonInWorld = false;
     pPlayer_2->GetGraphVariableBool(0x11, bfirstPersonInWorld);
 
-    bool bUpdateCameraFOV = !(pPlayer_2->Get3D(true)->uiFlags & 1) &&
+    bool bUpdateCameraFOV = !(reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(true))->uiFlags & 1) &&
                             !UI::QInstance()->GetMenuOpen(InterfaceStrings::QMainMenu()) &&
                             !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3);
 
@@ -894,7 +827,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
                  static_cast<bool>((tes_2->pInteriorCell->sCellFlags >> 11) & 1));
 
     bool anyActorsVisible;
-    NiAVObject* pPlayer3D = pPlayer_2->Get3D(false);
+    NiAVObject* pPlayer3D = reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(false));
     if (pPlayer3D && !static_cast<bool>(pPlayer3D->uiFlags & 1) && !static_cast<bool>((pPlayer3D->uiFlags >> 39) & 1)) {
         anyActorsVisible = true;
     } else {
@@ -918,7 +851,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     DrawWorld::SetSunQueryGeom(Main_spSkyRoot);
     DrawWorld::SetWeatherRoot(Main_spWeatherRoot);
     DrawWorld::SetPathingDebugZBiasRoot(Main_pSky->pSun->pSunBaseNode);
-    DrawWorld::Set1stPerson(pPlayer_2->Get3D(true));
+    DrawWorld::Set1stPerson(reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(true)));
     NiNode* pCellRoot = 0;
     if (tes_2->pInteriorCell)
         pCellRoot = tes_2->pInteriorCell->Get3D();

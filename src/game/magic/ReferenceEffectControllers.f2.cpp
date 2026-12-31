@@ -94,10 +94,9 @@ static inline float GetDistance(const NiPoint3& arA, const NiPoint3& arB)
 class WeaponEnchantmentController : public ReferenceEffectController
 {
 public:
-    virtual void HandleEvent(); virtual void GetElapsedTime(); virtual void GetScale(); virtual void SwitchAttachedRoot(); virtual void GetSourcePosition();
-    virtual void GetUseSourcePosition(); virtual void GetNoInitialFlare(); virtual void GetEffectPersists(); virtual void GetGoryVisuals(); virtual void RemoveHitEffect(); virtual void GetTargetReference();
-    virtual void GetHitEffectArt(); virtual void GetHitEffectShader(); virtual void GetManagerHandlesSaveLoad();
-    virtual NiAVObject* GetAttachRoot();
+        
+         
+      
     virtual float GetParticleAttachExtent();
 
     ActorMagicCaster* pCaster;

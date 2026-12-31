@@ -4,12 +4,14 @@
 #pragma once
 #include "f4_common.h"
 
+class BGSKeyword;
+class TBO_InstanceData;
 // shared/formcomponents/ikeywordformbase.h:20  (size 0x8)
 class IKeywordFormBase
 {
 public:
     // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~IKeywordFormBase();   // slot 0 (+0x0)
-    virtual void unresolved_vfunc_1();   // unresolved: slot 1 (+0x8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_2();   // unresolved: slot 2 (+0x10) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword *, const TBO_InstanceData *) const;
+    virtual void CollectAllKeywords(void *, const TBO_InstanceData *) const;   // BSScrapArray<BGSKeyword const *> &
 };

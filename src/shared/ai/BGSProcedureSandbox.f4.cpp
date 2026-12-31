@@ -1693,6 +1693,7 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
 
 // @f4 0x1406f6280  shared/ai/BGSProcedureSandbox.cpp:428
 namespace ns_BGSProcedureSandboxExecState_MoveToNextLocation {
+class IAIWorldLocation;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
 class Actor;
@@ -1815,7 +1816,7 @@ public:
 };
 class AIProcess {
 public:
-  void SetSandboxLocation(const class IAIWorldLocation *apLocation) throw();
+  void SetSandboxLocation(const IAIWorldLocation *apLocation) throw();
 };
 class Actor : public TESObjectREFR {
 public:

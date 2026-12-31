@@ -351,7 +351,7 @@ template <>
 bool BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>, BSScrapArrayAllocator>::Read(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRetObject)
 {
     unsigned int uiptrAsInt;
-    arStream.ReadUInt32(uiptrAsInt);
+    arStream.DoRead(uiptrAsInt);
     BSPathingRequest* pptr = reinterpret_cast<BSPathingRequest*>(uiptrAsInt);
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spObject;
     // Q14: one exit through bResult; two returns give a different register choice in the inlined GetAt
@@ -511,7 +511,7 @@ template <>
 bool BSTPathingSmartPointerMap<BSPathingSolution, BSTSmartPointerPathingFactoryManager<BSPathingSolution, 64>, BSScrapArrayAllocator>::Read(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspRetObject)
 {
     unsigned int uiptrAsInt;
-    arStream.ReadUInt32(uiptrAsInt);
+    arStream.DoRead(uiptrAsInt);
     BSPathingSolution* pptr = reinterpret_cast<BSPathingSolution*>(uiptrAsInt);
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spObject;
     // Q14: one exit through bResult; two returns give a different register choice in the inlined GetAt
@@ -662,7 +662,7 @@ template <>
 bool BSTPathingSmartPointerMap<IMovementPlayIdleResult, IMovementPlayIdleResultDummyFactory, BSScrapArrayAllocator>::Read(BSPathingStreamRead& arStream, BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount>& aspRetObject)
 {
     unsigned int uiptrAsInt;
-    arStream.ReadUInt32(uiptrAsInt);
+    arStream.DoRead(uiptrAsInt);
     IMovementPlayIdleResult* pptr = reinterpret_cast<IMovementPlayIdleResult*>(uiptrAsInt);
     BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> spObject;
     // Q14: one exit through bResult; two returns give a different register choice in the inlined GetAt

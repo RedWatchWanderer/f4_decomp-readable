@@ -5,14 +5,14 @@
 class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
+    virtual operator bool() const;
     virtual void Seek(int offset);
     virtual uint32_t GetPosition() const;
     virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
     virtual uint64_t DoRead(void* buffer, uint64_t bytes);
     virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
+    // src: reasoned (stream slots 1-4)
+    // src: reasoned (reads or writes raw bytes and returns the count)
 
     uint64_t Read(void* buffer, uint64_t bytes)
     {

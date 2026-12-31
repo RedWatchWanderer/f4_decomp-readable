@@ -4,4 +4,5 @@
 class IMovementSetPathFollowing {
 public:
     virtual ~IMovementSetPathFollowing();
+    virtual int StopMoving(int);
 };

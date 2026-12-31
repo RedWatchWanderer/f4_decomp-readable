@@ -237,73 +237,6 @@ public:
 class TESObjectREFRVirtuals : public TESObjectREFR
 {
 public:
-    virtual void VSlot074();
-    virtual void VSlot075();
-    virtual void VSlot076();
-    virtual void VSlot077();
-    virtual void VSlot078();
-    virtual void VSlot079();
-    virtual void VSlot080();
-    virtual void VSlot081();
-    virtual void VSlot082();
-    virtual void VSlot083();
-    virtual void VSlot084();
-    virtual void VSlot085();
-    virtual void VSlot086();
-    virtual void VSlot087();
-    virtual void VSlot088();
-    virtual void VSlot089();
-    virtual void VSlot090();
-    virtual void VSlot091();
-    virtual void VSlot092();
-    virtual void VSlot093();
-    virtual void VSlot094();
-    virtual void VSlot095();
-    virtual void VSlot096();
-    virtual void VSlot097();
-    virtual void VSlot098();
-    virtual void VSlot099();
-    virtual void VSlot100();
-    virtual void VSlot101();
-    virtual void VSlot102();
-    virtual void VSlot103();
-    virtual void VSlot104();
-    virtual void VSlot105();
-    virtual void VSlot106();
-    virtual void VSlot107();
-    virtual void VSlot108();
-    virtual void VSlot109();
-    virtual void VSlot110();
-    virtual void VSlot111();
-    virtual void VSlot112();
-    virtual void VSlot113();
-    virtual void VSlot114();
-    virtual void VSlot115();
-    virtual void VSlot116();
-    virtual void VSlot117();
-    virtual void VSlot118();
-    virtual void VSlot119();
-    virtual void VSlot120();
-    virtual void VSlot121();
-    virtual void AddObjectToContainer(TESBoundObject* apObj, const BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>& arExtra, int aiCount, TESObjectREFR* apOldContainer, unsigned int aeReason);   // slot 122 (+0x3d0)
-    virtual void VSlot123();
-    virtual void VSlot124();
-    virtual void VSlot125();
-    virtual bool IsDead() const;   // slot 126 (+0x3f0)
-    virtual void VSlot127();
-    virtual void VSlot128();
-    virtual void VSlot129();
-    virtual void VSlot130();
-    virtual void VSlot131();
-    virtual void VSlot132();
-    virtual void VSlot133();
-    virtual void VSlot134();
-    virtual void VSlot135();
-    virtual void VSlot136(bool abArg1, bool abArg2);   // slot 136 (+0x440)
-    virtual void VSlot137();
-    virtual void VSlot138();
-    virtual void VSlot139();
-    virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)
 
 };
 
@@ -501,7 +434,7 @@ void MissileProjectile::ProcessStick()
             {
                 TurnOffParticles(false);
                 spprojectile3D->uiFlags |= 0x400;
-                if (!pactor->IsDead() && !Actor_GetEssential(pactor, false))
+                if (!pactor->IsChild() && !Actor_GetEssential(pactor, false))
                 {
                     TESAmmo* pammo = pAmmoSource;
                     // Only playable ammunition is eligible for recovery.
@@ -521,7 +454,7 @@ void MissileProjectile::ProcessStick()
                             {
                                 BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount> spextra;
                                 spextra.pPtr = 0;
-                                pactor->AddObjectToContainer(reinterpret_cast<TESBoundObject*>(pAmmoSource), spextra, 1, 0, 0);
+                                pactor->AddObjecttoContainer(reinterpret_cast<TESBoundObject*>(pAmmoSource), &spextra, 1, 0, 0);
                             }
                         }
                     }
@@ -541,7 +474,7 @@ void MissileProjectile::ProcessStick()
                         childWorldTransf.m_fScale = projectileWorld->m_fScale;
                         NiTransform childLocalTransf;
                         childLocalTransf = invWorldParentTransf * childWorldTransf;
-                        VSlot136(false, true);
+                        Set3D(false, true);
                         TaskQueueInterface_pInstance->QueueNodeAttach(spprojectile3D, rimpact.pClosestBone, true, false);
                         spprojectile3D->m_kLocal.m_Translate = childLocalTransf.m_Translate;
                         spprojectile3D->m_kLocal.m_Rotate = childLocalTransf.m_Rotate;

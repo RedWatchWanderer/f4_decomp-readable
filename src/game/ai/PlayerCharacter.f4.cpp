@@ -4793,31 +4793,31 @@ public:
 class Actor : public TESObjectREFR
 {
 public:
-    virtual void Unk04A(); virtual void Unk04B(); virtual void Unk04C(); virtual void Unk04D(); virtual void Unk04E();
-    virtual void Unk04F(); virtual void Unk050(); virtual void Unk051(); virtual void Unk052(); virtual void Unk053();
-    virtual void Unk054(); virtual void Unk055(); virtual void Unk056(); virtual void Unk057(); virtual void Unk058();
-    virtual void Unk059(); virtual void Unk05A(); virtual void Unk05B(); virtual void Unk05C(); virtual void Unk05D();
-    virtual void Unk05E(); virtual void Unk05F(); virtual void Unk060(); virtual void Unk061(); virtual void Unk062();
-    virtual void Unk063(); virtual void Unk064(); virtual void Unk065(); virtual void Unk066(); virtual void Unk067();
-    virtual void Unk068(); virtual void Unk069(); virtual void Unk06A(); virtual void Unk06B(); virtual void Unk06C();
-    virtual void Unk06D(); virtual void Unk06E(); virtual void Unk06F(); virtual void Unk070(); virtual void Unk071();
-    virtual void Unk072(); virtual void Unk073(); virtual void Unk074(); virtual void Unk075(); virtual void Unk076();
-    virtual void Unk077(); virtual void Unk078(); virtual void Unk079(); virtual void Unk07A(); virtual void Unk07B();
-    virtual void Unk07C(); virtual void Unk07D(); virtual void Unk07E(); virtual void Unk07F(); virtual void Unk080();
-    virtual void Unk081(); virtual void Unk082(); virtual void Unk083(); virtual void Unk084(); virtual void Unk085();
-    virtual void Unk086(); virtual void Unk087(); virtual void Unk088(); virtual void Unk089(); virtual void Unk08A();
-    virtual void Unk08B(); virtual void Unk08C(); virtual void Unk08D(); virtual void Unk08E(); virtual void Unk08F();
-    virtual void Unk090(); virtual void Unk091(); virtual void Unk092(); virtual void Unk093(); virtual void Unk094();
-    virtual void Unk095(); virtual void Unk096(); virtual void Unk097(); virtual void Unk098(); virtual void Unk099();
-    virtual void Unk09A(); virtual void Unk09B(); virtual void Unk09C(); virtual void Unk09D(); virtual void Unk09E();
-    virtual void Unk09F(); virtual void Unk0A0(); virtual void Unk0A1(); virtual void Unk0A2(); virtual void Unk0A3();
-    virtual void Unk0A4(); virtual void Unk0A5(); virtual void Unk0A6(); virtual void Unk0A7(); virtual void Unk0A8();
-    virtual void Unk0A9(); virtual void Unk0AA(); virtual void Unk0AB(); virtual void Unk0AC(); virtual void Unk0AD();
-    virtual void Unk0AE(); virtual void Unk0AF(); virtual void Unk0B0(); virtual void Unk0B1(); virtual void Unk0B2();
-    virtual void Unk0B3(); virtual void Unk0B4(); virtual void Unk0B5(); virtual void Unk0B6(); virtual void Unk0B7();
-    virtual void Unk0B8(); virtual void Unk0B9(); virtual void Unk0BA(); virtual void Unk0BB(); virtual void Unk0BC();
-    virtual void Unk0BD(); virtual void Unk0BE(); virtual void Unk0BF(); virtual void Unk0C0(); virtual void Unk0C1();
-    virtual void Unk0C2(); virtual void Unk0C3(); virtual void Unk0C4(); virtual void Unk0C5(); virtual void Unk0C6();
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        virtual void Unk0C6();
     virtual void Unk0C7(); virtual void Unk0C8(); virtual void Unk0C9(); virtual void Unk0CA(); virtual void Unk0CB();
     virtual void Unk0CC(); virtual void Unk0CD(); virtual void Unk0CE(); virtual void Unk0CF(); virtual void Unk0D0();
     virtual void Unk0D1(); virtual void Unk0D2(); virtual void Unk0D3(); virtual void Unk0D4(); virtual void Unk0D5();

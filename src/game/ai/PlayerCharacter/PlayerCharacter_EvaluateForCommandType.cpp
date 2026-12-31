@@ -4,26 +4,6 @@
 class TESNPC;
 class TESBoundObject : public TESForm {};
 
-// The keyword interface dispatches HasKeyword through slot 1.
-struct KeywordTable {
-    void *destructor;
-    bool (*HasKeyword)(const IKeywordFormBase *, const BGSKeyword *, const void *);
-};
-
-static inline bool HasKeyword(const IKeywordFormBase &form, const BGSKeyword *keyword) {
-    return (*reinterpret_cast<const KeywordTable *const *>(&form))->HasKeyword(&form, keyword, 0);
-}
-
-// The primary reference table dispatches IsDead through slot 192.
-struct ReferenceTable {
-    void *priorMethods[192];
-    bool (*IsDead)(const TESObjectREFR *, bool);
-};
-
-static inline bool IsDead(const TESObjectREFR *ref) {
-    return (*reinterpret_cast<const ReferenceTable *const *>(ref))->IsDead(ref, false);
-}
-
 static inline bool IsDown(const Actor *actor) {
     return actor->nLifeState == 7 || actor->nLifeState == 8;
 }
@@ -114,7 +94,7 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
                 result = playerShouldActivate ? NoCommand : CommandActivate;
                 break;
             }
-            result = HasKeyword(*apTarget, workshopKeyword) ? CommandWorkshop : NoCommand;
+            result = apTarget->HasKeyword(workshopKeyword, 0) ? CommandWorkshop : NoCommand;
             break;
         case Armor:
         case Book:
@@ -136,13 +116,13 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
         case Furniture:
         case Terminal:
             if (workshop) {
-                if (HasKeyword(*apTarget, workshopKeyword))
+                if (apTarget->HasKeyword(workshopKeyword, 0))
                     result = CommandWorkshop;
             } else if (playerShouldActivate)
                 result = NoCommand;
             else {
                 BGSKeyword *keyword = GetPipboyLightOverrideKeyword();
-                result = HasKeyword(*apTarget, keyword) ? CommandArmor : CommandActivate;
+                result = apTarget->HasKeyword(keyword, 0) ? CommandArmor : CommandActivate;
             }
             break;
         case NPC: {
@@ -176,7 +156,7 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
                     }
                 } else if (!apActor || playerShouldActivate)
                     result = NoCommand;
-                else if (IsDead(pact))
+                else if (pact->IsDead(false))
                     result = CommandTake;
                 else if (GetShouldAttackActor(pact, playerCharacter, -1))
                     result = CommandAttack;
@@ -189,7 +169,7 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
         }
         default:
             if (workshop)
-                result = HasKeyword(*apTarget, workshopKeyword) ? CommandWorkshop : NoCommand;
+                result = apTarget->HasKeyword(workshopKeyword, 0) ? CommandWorkshop : NoCommand;
             break;
         }
     }

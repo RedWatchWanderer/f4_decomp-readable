@@ -206,29 +206,10 @@ inline int GetSitSleepState(ActorState* pkState)
 
 class PlayerCharacter : public TESObjectREFR {
 public:
-#define F4_PSLOT(n) virtual void p##n() = 0;
-    F4_PSLOT(74) F4_PSLOT(75) F4_PSLOT(76) F4_PSLOT(77) F4_PSLOT(78) F4_PSLOT(79) F4_PSLOT(80) F4_PSLOT(81)
-    F4_PSLOT(82) F4_PSLOT(83) F4_PSLOT(84) F4_PSLOT(85) F4_PSLOT(86) F4_PSLOT(87) F4_PSLOT(88) F4_PSLOT(89)
-    F4_PSLOT(90) F4_PSLOT(91) F4_PSLOT(92) F4_PSLOT(93) F4_PSLOT(94) F4_PSLOT(95) F4_PSLOT(96) F4_PSLOT(97)
-    F4_PSLOT(98) F4_PSLOT(99) F4_PSLOT(100) F4_PSLOT(101) F4_PSLOT(102) F4_PSLOT(103) F4_PSLOT(104) F4_PSLOT(105)
-    F4_PSLOT(106) F4_PSLOT(107) F4_PSLOT(108) F4_PSLOT(109) F4_PSLOT(110) F4_PSLOT(111) F4_PSLOT(112) F4_PSLOT(113)
-    F4_PSLOT(114) F4_PSLOT(115) F4_PSLOT(116) F4_PSLOT(117) F4_PSLOT(118) F4_PSLOT(119) F4_PSLOT(120) F4_PSLOT(121)
-    F4_PSLOT(122)
-#undef F4_PSLOT
-    virtual NiPoint3* GetLookingAtLocation(NiPoint3* pkOut) = 0;   // slot 123 (+0x3d8)
-#define F4_PSLOT(n) virtual void p##n() = 0;
-    F4_PSLOT(124) F4_PSLOT(125) F4_PSLOT(126) F4_PSLOT(127) F4_PSLOT(128) F4_PSLOT(129) F4_PSLOT(130) F4_PSLOT(131)
-    F4_PSLOT(132) F4_PSLOT(133) F4_PSLOT(134) F4_PSLOT(135) F4_PSLOT(136) F4_PSLOT(137) F4_PSLOT(138) F4_PSLOT(139)
-    F4_PSLOT(140) F4_PSLOT(141) F4_PSLOT(142) F4_PSLOT(143) F4_PSLOT(144) F4_PSLOT(145) F4_PSLOT(146) F4_PSLOT(147)
-    F4_PSLOT(148) F4_PSLOT(149) F4_PSLOT(150) F4_PSLOT(151) F4_PSLOT(152) F4_PSLOT(153) F4_PSLOT(154) F4_PSLOT(155)
-    F4_PSLOT(156) F4_PSLOT(157) F4_PSLOT(158) F4_PSLOT(159) F4_PSLOT(160) F4_PSLOT(161) F4_PSLOT(162) F4_PSLOT(163)
-    F4_PSLOT(164) F4_PSLOT(165) F4_PSLOT(166) F4_PSLOT(167) F4_PSLOT(168) F4_PSLOT(169) F4_PSLOT(170) F4_PSLOT(171)
-    F4_PSLOT(172) F4_PSLOT(173) F4_PSLOT(174) F4_PSLOT(175) F4_PSLOT(176) F4_PSLOT(177) F4_PSLOT(178) F4_PSLOT(179)
-    F4_PSLOT(180) F4_PSLOT(181) F4_PSLOT(182) F4_PSLOT(183) F4_PSLOT(184) F4_PSLOT(185) F4_PSLOT(186) F4_PSLOT(187)
-    F4_PSLOT(188) F4_PSLOT(189) F4_PSLOT(190) F4_PSLOT(191) F4_PSLOT(192) F4_PSLOT(193) F4_PSLOT(194) F4_PSLOT(195)
-    F4_PSLOT(196) F4_PSLOT(197) F4_PSLOT(198)
-#undef F4_PSLOT
-    virtual float GetHeading() = 0;   // slot 199 (+0x638)
+    virtual void PlayPickUpSound(TESBoundObject*, bool, bool) = 0;   // slot 198
+    virtual float GetHeading() const = 0;   // slot 199
+    // GetLookingAtLocation (slot 123) with the place of its result given by the caller: both calls below write to one variable
+    NiPoint3* LookingAt(NiPoint3* pkOut) { return (*reinterpret_cast<NiPoint3* (***)(TESObjectREFR*, NiPoint3*)>(this))[123](this, pkOut); }
 
     void StartDialogueRotation(TESObjectREFR* apRef, bool abForce);
 
@@ -259,14 +240,14 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
         return;
 
     NiPoint3 kLookAt;
-    NiPoint3* pLookAt = this->GetLookingAtLocation(&kLookAt);
+    NiPoint3* pLookAt = this->LookingAt(&kLookAt);
     float fX = pLookAt->x;
     float fY = pLookAt->y;
     float fZ = pLookAt->z;
     fY = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen ? this->data.Location.y : fY;
     fX = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen ? this->data.Location.x : fX;
 
-    NiPoint3* pSpeakerLookAt = ((PlayerCharacter*)pSpeaker)->GetLookingAtLocation(&kLookAt);
+    NiPoint3* pSpeakerLookAt = ((PlayerCharacter*)pSpeaker)->LookingAt(&kLookAt);
     __declspec(align(16)) NiPoint3 speakerToPlayerVec(pSpeakerLookAt->x - fX, pSpeakerLookAt->y - fY, pSpeakerLookAt->z - fZ);
 
     float fLooking = Actor_GetLooking(this);

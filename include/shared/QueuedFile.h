@@ -6,7 +6,19 @@
 class QueuedFile
 {
 public:
-	virtual ~QueuedFile();
+    virtual ~QueuedFile();
+    virtual bool GetDescription(char *, unsigned int) const;
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel(int, void *);
+    virtual bool Process();
+    virtual void PostProcess();
+    virtual void Requeue(int);
+    virtual void GenerateKey();
+    virtual bool TryCompleteTask();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
 
 	void* m_unk08;
 	void* m_unk10;

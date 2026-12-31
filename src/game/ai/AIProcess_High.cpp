@@ -7477,37 +7477,37 @@ protected:
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 public:
-    virtual void V72(); virtual void V73(); virtual void V74(); virtual void V75();
-    virtual void V76(); virtual void V77(); virtual void V78(); virtual void V79();
-    virtual void V80(); virtual void V81(); virtual void V82(); virtual void V83();
-    virtual void V84(); virtual void V85(); virtual void V86(); virtual void V87();
-    virtual void V88(); virtual void V89(); virtual void V90(); virtual void V91();
-    virtual void V92(); virtual void V93(); virtual void V94(); virtual void V95();
-    virtual void V96(); virtual void V97(); virtual void V98(); virtual void V99();
-    virtual void V100(); virtual void V101(); virtual void V102(); virtual void V103();
-    virtual void V104(); virtual void V105(); virtual void V106(); virtual void V107();
-    virtual void V108(); virtual void V109(); virtual void V110(); virtual void V111();
-    virtual void V112(); virtual void V113(); virtual void V114(); virtual void V115();
-    virtual void V116(); virtual void V117(); virtual void V118(); virtual void V119();
-    virtual void V120(); virtual void V121(); virtual void V122(); virtual void V123();
-    virtual void V124(); virtual void V125(); virtual void V126(); virtual void V127();
-    virtual void V128(); virtual void V129(); virtual void V130(); virtual void V131();
-    virtual void V132(); virtual void V133(); virtual void V134(); virtual void V135();
-    virtual void V136(); virtual void V137(); virtual void V138(); virtual void V139();
-    virtual void V140(); virtual void V141(); virtual void V142(); virtual void V143();
-    virtual void V144(); virtual void V145(); virtual void V146(); virtual void V147();
-    virtual void V148(); virtual void V149(); virtual void V150(); virtual void V151();
-    virtual void V152(); virtual void V153(); virtual void V154(); virtual void V155();
-    virtual void V156(); virtual void V157(); virtual void V158(); virtual void V159();
-    virtual void V160(); virtual void V161(); virtual void V162(); virtual void V163();
-    virtual void V164(); virtual void V165(); virtual void V166(); virtual void V167();
-    virtual void V168(); virtual void V169(); virtual void V170(); virtual void V171();
-    virtual void V172(); virtual void V173(); virtual void V174(); virtual void V175();
-    virtual void V176(); virtual void V177(); virtual void V178(); virtual void V179();
-    virtual void V180(); virtual void V181(); virtual void V182(); virtual void V183();
-    virtual void V184(); virtual void V185(); virtual void V186(); virtual void V187();
-    virtual void V188(); virtual void V189(); virtual void V190(); virtual void V191();
-    virtual void V192(); virtual void V193(); virtual void V194(); virtual void V195();
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
     virtual void V196(); virtual void V197(); virtual void V198(); virtual void V199();
     virtual void V200(); virtual void V201(); virtual void V202(); virtual void V203();
     virtual void V204(); virtual void V205(); virtual void V206(); virtual void V207();

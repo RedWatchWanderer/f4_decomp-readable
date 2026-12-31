@@ -24,6 +24,7 @@ class AlchemyItem;
 class BGSKeyword;
 class EffectSetting;
 class ExtraDataList;
+class ActiveEffectList;
 class MagicTarget
 {
 public:
@@ -38,21 +39,21 @@ public:
         MagicTarget::SpellDispelData* pNext;   // 0x18
     };
     // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~MagicTarget();   // slot 0 (+0x0)
-    virtual bool AddTarget(MagicTarget::AddTargetData & arData);   // slot 1 (+0x8)
-    virtual TESObjectREFR * GetTargetStatsObject();   // slot 2 (+0x10)
-    virtual bool MagicTargetIsActor();   // slot 3 (+0x18)
-    virtual void unresolved_vfunc_4();   // unresolved: slot 4 (+0x20) holds MagicTarget::MagicTargetIsActor (folded code or pure; name and signature are not in the facts)
-    virtual void InvalidateCommandedActorEffect(ActiveEffect * __formal);   // slot 5 (+0x28)
-    virtual void unresolved_vfunc_6();   // unresolved: slot 6 (+0x30) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual void unresolved_vfunc_7();   // unresolved: slot 7 (+0x38) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
-    virtual float CheckResistance(MagicItem const *, EffectItem *, TESBoundObject *) const;   // slot 8 (+0x40)
+    virtual ~MagicTarget();
+    virtual bool AddTarget(MagicTarget::AddTargetData & arData);
+    virtual TESObjectREFR * GetTargetStatsObject();
+    virtual bool MagicTargetIsActor();
+    virtual bool IsInvulnerable() const;
+    virtual void InvalidateCommandedActorEffect(ActiveEffect * __formal);
+    virtual bool CanAddActiveEffect() const;
+    virtual ActiveEffectList *GetActiveEffectList();
+    virtual float CheckResistance(MagicItem const *, EffectItem *, TESBoundObject *) const;
+    virtual void EffectAdded(ActiveEffect *);
+    virtual void EffectRemoved(ActiveEffect * __formal);
+    virtual void EffectActiveStatusChanged(ActiveEffect * __formal);
+    virtual bool CheckAbsorb(Actor *, MagicItem *, EffectItem const *);
 protected:
-    virtual void EffectActiveStatusChanged(ActiveEffect * __formal);   // slot 9 (+0x48)
-    virtual void EffectRemoved(ActiveEffect * __formal);   // slot 10 (+0x50)
-    virtual bool CheckAbsorb(Actor *, MagicItem *, EffectItem const *);   // slot 11 (+0x58)
 public:
-    virtual void unresolved_vfunc_12();   // unresolved: slot 12 (+0x60) holds MagicTarget::CheckAbsorb (folded code or pure; name and signature are not in the facts)
     MagicTarget::SpellDispelData* pPostUpdateDispelList;   // 0x8
     unsigned char ucFlags;   // 0x10
     unsigned char pad_0011[0x7];

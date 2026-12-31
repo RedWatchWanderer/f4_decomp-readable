@@ -176,32 +176,8 @@ public:
 
 struct RemoveItemData;
 
-// These calls use primary virtual slots 109, 139 and 178 beyond TESForm's 74 slots.
 template<class Base>
-class MenuReference : public Base {
-public:
-    V16(rA)
-    V16(rB)
-    virtual void rExtraA();
-    virtual void rExtraB();
-    virtual void rCa();
-    virtual ObjectRefHandle RemoveItem(RemoveItemData& arData); // slot 109
-    virtual void rCc();
-    virtual void rCd();
-    V4(rD)
-    V16(rE)
-    V4(rF)
-    virtual void rHa();
-    virtual void rHb();
-    virtual void rHc();
-    virtual NiAVObject* Get3D1(bool abFirstPerson) const; // slot 139: Get3D(bool)
-    V16(rI)
-    V16(rJ)
-    V4(rK)
-    virtual void rLa();
-    virtual void rLb();
-    virtual NiAVObject* Get3D2() const; // slot 178: Get3D()
-};
+class MenuReference : public Base {};
 
 class BGSInventoryList {
 public:
@@ -484,7 +460,8 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 if (bAutoEjectHolotapeOnExit) {
                     RemoveItemData removeData(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer_2);
                     removeData.kStackData.Add(0);
-                    TerminalMenuUtils_spTerminalRef->RemoveItem(removeData);
+                    ObjectRefHandle hDropped;
+                    TerminalMenuUtils_spTerminalRef->RemoveItem(&hDropped, &removeData);
                 }
             }
         }
@@ -539,7 +516,8 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     }
                     if (removeData.pObject) {
                         UIUtils_PlayMenuSound_char("UITerminalHolotapeIn");
-                        pPlayer_2->RemoveItem(removeData);
+                        ObjectRefHandle hDropped;
+                        pPlayer_2->RemoveItem(&hDropped, &removeData);
                         HolotapeMenuItemHandler_SetActiveHolotape(&TerminalMenuUtils_holotapeMenuItemHandler, reinterpret_cast<BGSNote*>(removeData.pObject));
                         bAutoEjectHolotapeOnExit = true;
                         TerminalMenu_SetMode(this, 6);
@@ -581,10 +559,10 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     float fRefractStrength = 0.0f;
                     NiAVObject* pRoot;
                     if (TerminalMenuUtils_spTerminalRef) {
-                        pRoot = TerminalMenuUtils_spTerminalRef->Get3D2();
+                        pRoot = TerminalMenuUtils_spTerminalRef->GetCurrent3D();
                         pCamera = Main_spWorldRoot->pCamera;
                     } else if (!PowerArmor_QActorInPowerArmor(*pPlayer_2)) {
-                        pRoot = pPlayer_2->Get3D1(true);
+                        pRoot = pPlayer_2->Get3D(true);
                         fScreenThickness = fPipboyScreenGlassDepth_uValue_str;
                         fRefractStrength = fPipboyScreenGlassRefractStrength_uValue_str;
                         bFirstPerson = true;
