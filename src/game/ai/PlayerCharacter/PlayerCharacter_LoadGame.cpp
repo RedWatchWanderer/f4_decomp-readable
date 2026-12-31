@@ -834,7 +834,7 @@ public:
     };
 
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    // TESObjectREFR and Actor slots 74-139, not modelled in the shared headers yet
+    // TESObjectREFR and Actor slots 74-139, placeholders
     virtual void unresolved_vfunc_74();
     virtual void unresolved_vfunc_75();
     virtual void unresolved_vfunc_76();

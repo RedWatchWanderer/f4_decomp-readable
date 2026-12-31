@@ -313,8 +313,8 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-// Stand-in: TESObjectREFR with the members used here (its own virtual functions are not in the shared headers;
-// the Unk slots only place GetBehaviorRoots at its vtable slot).
+// Stand-in: TESObjectREFR with the members and the virtual function used here
+// (the Unk slots only place GetBehaviorRoots at its vtable slot).
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:

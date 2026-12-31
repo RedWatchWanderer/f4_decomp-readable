@@ -1351,7 +1351,7 @@ public:
     float a;   // 0xc
 };
 
-// TESObjectREFR with the vtable slots this function calls (the shared header does not model them).
+// TESObjectREFR with the vtable slots this function calls.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:

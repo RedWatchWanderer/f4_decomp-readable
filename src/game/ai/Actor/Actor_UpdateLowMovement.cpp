@@ -18,8 +18,8 @@
 // src: PC_PDB_2019 0x140d7c920 (function name, parameter and local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
-// member names are gaps named by their offset; TESObjectREFR and Actor are private stand-ins (flag-only) because
-// the kit headers carry no virtual list)
+// member names are gaps named by their offset; TESObjectREFR and Actor are private stand-ins (flag-only)
+// with their own virtual functions)
 
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;

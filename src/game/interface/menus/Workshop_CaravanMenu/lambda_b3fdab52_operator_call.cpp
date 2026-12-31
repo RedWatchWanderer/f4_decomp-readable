@@ -178,8 +178,8 @@ public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> ArrayOfForms;  // 20
 };
 
-// src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots); a private stand-in, because the shared
-// header's IKeywordFormBase leaves HasKeyword unresolved
+// src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots); a private stand-in of
+// the shared IKeywordFormBase
 class IKeywordFormBase
 {
 public:

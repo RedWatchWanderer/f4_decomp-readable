@@ -8181,7 +8181,7 @@ public:
                                                    float afTime, NiPoint3 &arProjectileLocation);
 };
 
-// Slots 74..228 are not in the shared Actor header yet; only GetEyeHeading (slot 229) is called here.
+// Slots 74..228 are placeholders; only GetEyeHeading (slot 229) is called here.
 #define V5(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); virtual void v##n##4();
 #define V10(n) V5(n) virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); virtual void v##n##8(); virtual void v##n##9();
 class ActorVirtuals : public Actor {

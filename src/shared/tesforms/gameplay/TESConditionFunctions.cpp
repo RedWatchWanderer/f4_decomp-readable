@@ -9664,7 +9664,7 @@ public:
     static bool GetCannibalConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 };
 
-// The player's class. The shared headers carry TESForm's slots only (TESObjectREFR and Actor have no vtable there yet), so
+// The player's class. Its own table is modelled here:
 // the slots are laid out by number from the executable's PlayerCharacter vtable; slot 223 is the query this function reads
 // (PlayerCharacter's override tests the actor's flags and the current package's type; Actor's returns false).
 class PlayerCharacter

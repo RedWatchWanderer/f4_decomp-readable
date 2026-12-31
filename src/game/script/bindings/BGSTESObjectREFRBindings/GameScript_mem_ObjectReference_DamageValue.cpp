@@ -299,7 +299,7 @@ struct IMovementState
 
 // src: PDB 1.10.155 (class, virtual slots 198 to 272, the methods used with their parameter names, the size,
 // 0x490; the other members are one gap named by their offset). A private copy of the kit's Actor (flag-only):
-// the kit header declares no virtual list, so the game's slots cannot be reached through it.
+// the game's slots are reached through it.
 class Actor : public TESObjectREFR
 {
 public:

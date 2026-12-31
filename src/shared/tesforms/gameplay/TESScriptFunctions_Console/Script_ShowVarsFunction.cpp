@@ -225,8 +225,8 @@ struct __declspec(align(8)) ActiveEffectList
     unsigned char ucIterating;   // 0x18
 };
 
-// The slots of MagicTarget's vtable this function walks through; the shared
-// header leaves slot 7 (the effect list) unresolved.  // src: reasoned
+// The slots of MagicTarget's vtable this function walks through,
+// up to slot 7 (the effect list).  // src: reasoned
 class MagicTargetEffectList
 {
 public:

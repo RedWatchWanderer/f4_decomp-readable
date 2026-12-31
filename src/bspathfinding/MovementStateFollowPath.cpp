@@ -363,8 +363,8 @@ namespace ns_MovementStateFollowPath_DoGetEulerAngles {
 extern BSFixedString IMovementQueryTweener_TypeString;
 
 
-// The wrapped state as this function reads it: IMovementState's slot 4 is DoGetEulerAngles (the shared header leaves it unnamed,
-// and without the NiPoint3& it takes).
+// The wrapped state as this function reads it: IMovementState's slot 4 is DoGetEulerAngles (declared here
+// with the NiPoint3& it takes).
 struct IMovementState {
     virtual void unk00();
     virtual void DoGetNumericID();

@@ -598,7 +598,7 @@ extern const float real_3f800000;
 void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerControlsMovementData& arNormalizedOutputData)
 {
     __declspec(align(16)) NiPoint3A currentOrientation_WS;
-    // IMovementState slot 4 has no signature in the shared declaration.
+    // IMovementState slot 4 (DoGetEulerAngles), called with the aligned point.
     const ActorState& state = *reinterpret_cast<const ActorState*>(reinterpret_cast<const char*>(&arActor) + 0x128);
     typedef void (*GetOrientation)(const ActorState&, NiPoint3A&);
     GetOrientation const* methods = *reinterpret_cast<GetOrientation const* const*>(&state);

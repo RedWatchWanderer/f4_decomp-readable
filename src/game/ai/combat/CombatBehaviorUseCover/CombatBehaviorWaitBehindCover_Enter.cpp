@@ -224,7 +224,7 @@ struct EquippedWeaponLambda
 
 static_assert(sizeof(TESObjectREFR) == 0x110, "refr");
 
-// IMovementState's shared declaration leaves the looking-height slot unresolved.
+// IMovementState with its looking-height slot.
 struct MovementStateVTable
 {
     void (*unresolved[16])();

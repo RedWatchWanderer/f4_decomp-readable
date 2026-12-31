@@ -159,7 +159,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class TESObjectREFR: base TESForm, spExtraList at its offset, the size, 0x110); a private
-// stand-in of the flag-only shared header, which declares no virtuals past TESForm's
+// stand-in of the flag-only shared header
 class TESObjectREFR : public TESForm
 {
 public:

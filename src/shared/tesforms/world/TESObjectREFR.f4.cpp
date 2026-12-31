@@ -3502,7 +3502,7 @@ namespace Template {
 }
 }
 
-// IKeywordFormBase with its second slot typed: the kit header has slot 1 as an unresolved void(); the listing passes a
+// IKeywordFormBase with its second slot typed; the listing passes a
 // keyword and an instance and tests a bool result.
 class KeywordFormBaseSlots {
 public:

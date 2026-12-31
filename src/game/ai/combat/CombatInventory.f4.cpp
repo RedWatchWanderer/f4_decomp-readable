@@ -3069,7 +3069,7 @@ struct ActorSource {
     }
 };
 
-// the TESObjectREFR virtual slots up to the one called here (the kit header does not emit them)
+// the TESObjectREFR virtual slots up to the one called here
 class TESObjectREFRVirtuals : public TESForm {
 public:
     virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void v76(); virtual void v77(); virtual void IsTalking(); virtual void ForceEditorLocation();

@@ -29,7 +29,7 @@
 
 // src: PC_PDB_2019 0x1403df670 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 // The kit ships TESObjectCELL's bases but no TESObjectCELL header: a private stand-in is used (flag-only debt;
-// see the note). TESObjectREFR likewise (the kit header declares no virtual list).
+// see the note). TESObjectREFR likewise.
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no

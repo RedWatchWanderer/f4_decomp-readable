@@ -52,7 +52,7 @@ public:
         NiPointer<TESObjectREFR>& arPtr);
 };
 
-// The shared header does not model TESObjectREFR's vtable yet: Get3D is slot 140 (+0x460).
+// TESObjectREFR's vtable: Get3D is slot 140 (+0x460).
 class TESObjectREFRSlots : public TESObjectREFR
 {
 public:

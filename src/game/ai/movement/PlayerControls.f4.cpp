@@ -1036,7 +1036,7 @@ public:
     virtual void DoGetEulerAngles(NiPoint3& arAngles);
 };
 
-// Actor's own virtual table up to ShouldPivotToFaceCamera; the shared Actor.h declares no virtual functions.
+// Actor's own virtual table up to ShouldPivotToFaceCamera.
 class ActorSlots
 {
 public:

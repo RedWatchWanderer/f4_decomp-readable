@@ -7638,7 +7638,7 @@ TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 // Actor::GetProcessLevel (0x140db8920; not bound in the shared symbol map).
 PROCESS_TYPE Actor_GetProcessLevel(const Actor* apActor);
 
-// TESObjectREFR's vtable slots beyond TESForm (shared TESObjectREFR.h does not emit a vtable), up to IsDead at slot 192 (+0x600).
+// TESObjectREFR's vtable slots beyond TESForm, up to IsDead at slot 192 (+0x600).
 class PatrolRefDeadView : public TESObjectREFR
 {
 public:

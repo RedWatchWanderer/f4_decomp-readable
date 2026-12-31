@@ -470,7 +470,7 @@ void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream& kStream, uint32_t
 
 // @f4 0x141c3fd80  gamebryo/corelibs/nianimation/NiMorphData.cpp:65
 namespace ns_NiMorphData_MorphTarget_SaveBinary {
-// Binary input stream; DoWrite returns the number of bytes read.
+// Binary output stream; DoWrite returns the number of bytes written.
 class NiBinaryStream
 {
 public:
@@ -507,7 +507,7 @@ struct MorphTarget
     char value08[0x8];      // 0x08
 };
 
-// Loads the 0x08 value, then count points into the buffer.
+// Saves the 0x08 value, then the points of the buffer.
 void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream& kStream, uint32_t uiNumVerts)
 {
     NiStream_SaveFixedString(&kStream, value08);

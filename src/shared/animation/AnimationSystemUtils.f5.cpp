@@ -114,7 +114,7 @@ public:
     operator bool() const { return pPointer != 0; }
 };
 
-// view of IAnimationGraphManagerHolder's slot 4, which the shared header leaves unresolved
+// view of IAnimationGraphManagerHolder's slot 4
 class IAnimationGraphManagerHolder {
 public:
     virtual void Slot0();

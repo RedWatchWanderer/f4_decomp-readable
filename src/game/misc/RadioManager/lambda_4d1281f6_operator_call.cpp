@@ -159,7 +159,7 @@ struct SceneChannel {
     ObjectRefHandle syncSource;
 };
 
-// Only the TESForm slots are declared in the current TESObjectREFR header.
+// The virtual table of TESObjectREFR up to Get3D (slot 140).
 struct ReferenceVTable {
     void* reserved[140];
     NiAVObject* (*Get3D)(TESObjectREFR* reference);

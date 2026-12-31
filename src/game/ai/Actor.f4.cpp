@@ -36308,8 +36308,8 @@ template <class TElement> class BSScrapArray;
 template <class T, template <class> class TRef> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-// The kit's holder header is flag-only under Q5, keeps the graph-variable accessor private and places several
-// virtual functions in the wrong slots, so this private stand-in has the PDB's virtual functions in their vtable
+// The kit's holder header is flag-only under Q5, and keeps the graph-variable accessor private,
+// so this private stand-in has the PDB's virtual functions in their vtable
 // order, with the PDB's access labels, and the graph-variable accessor this unit calls. The overloads of
 // GetGraphVariableImpl are declared in reverse, the order in which the compiler gives them the PDB's slots.
 // src: PDB 1.10.155 (class IAnimationGraphManagerHolder: the virtual functions and labels, the accessor and its parameters)

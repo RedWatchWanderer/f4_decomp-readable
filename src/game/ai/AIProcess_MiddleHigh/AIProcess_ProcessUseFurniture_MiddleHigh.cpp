@@ -39,14 +39,14 @@ struct ActorStateHolder
     ActorState ActorState;   // 0x128
 };
 
-// ActorState's sit/sleep query: slot 36 of its vtable, unnamed in the shared header.  // src: PDB 1.10.155
+// ActorState's sit/sleep query: slot 36 of its vtable.  // src: PDB 1.10.155
 struct ActorStateVtbl
 {
     void* reserved[36];
     SIT_SLEEP_STATE (*DoGetSitSleepState)(const ActorState* apState);   // slot 36 (+0x120)
 };
 
-// Actor's slot +0x7c8; the shared header emits no virtual list for Actor.  // src: PDB 1.10.155
+// Actor's slot +0x7c8.  // src: PDB 1.10.155
 struct ActorVtbl
 {
     void* reserved[249];

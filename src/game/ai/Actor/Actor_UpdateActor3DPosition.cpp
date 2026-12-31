@@ -134,7 +134,7 @@ public:
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* apExtraList);   // 0x1400971c0
 
-// TESObjectREFR: the shared header gives the layout but no virtual table, and this function calls Get3D (slot 140 of the
+// TESObjectREFR: a private copy with a virtual table, because this function calls Get3D (slot 140 of the
 // game's table 0x142c87ae8). The members are the shared header's, at their offsets.
 // src: PC_PDB_2019 class layout
 class TESObjectREFR

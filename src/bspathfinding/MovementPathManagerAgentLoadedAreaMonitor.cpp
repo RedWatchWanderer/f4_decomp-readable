@@ -259,7 +259,7 @@ void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(MovementPathManagerAgen
 
 // @f4 0x14253f750  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:233
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame {
-// Saves or loads the monitor's two stored values through the stream (virtual function slot 11).
+// Saves the monitor's path request and path solution to the stream.
 
 class BSPathingStreamWrite
 {

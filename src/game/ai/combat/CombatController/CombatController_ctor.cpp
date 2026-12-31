@@ -227,7 +227,7 @@ public:
     TBO_InstanceData* GetInstanceData() const;
 };
 
-// src: PC_PDB_2019 (IKeywordFormBase; HasKeyword is slot 1, which the shared header leaves unnamed)
+// src: PC_PDB_2019 (IKeywordFormBase; HasKeyword is slot 1)
 class IKeywordFormBase
 {
 public:

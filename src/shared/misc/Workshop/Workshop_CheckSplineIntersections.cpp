@@ -132,7 +132,7 @@ typedef BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> ReferenceAr
 typedef BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32> BodyArena;
 typedef BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32> BodyIdArena;
 
-// Shared TESObjectREFR has no declarations for IsSpline or the primary Get3D slot.
+// IsSpline and the primary Get3D slot of TESObjectREFR.
 bool TESObjectREFR_IsSpline(const TESObjectREFR*);
 static NiAVObject* Get3D(TESObjectREFR& ref)
 {

@@ -282,7 +282,7 @@ public:
     unsigned char unknown011[0x7];
 };
 
-// src: PDB 1.10.155 (bases, the destructor, virtual slots 74 to 140 (overload groups in descending slot order), methods Get3D and SetLocationOnReference with their parameters, the members used at their offsets, the size, 0x110, gaps named by their offset): a private stand-in for the flag-only TESObjectREFR header, which carries no virtual list
+// src: PDB 1.10.155 (bases, the destructor, virtual slots 74 to 140 (overload groups in descending slot order), methods Get3D and SetLocationOnReference with their parameters, the members used at their offsets, the size, 0x110, gaps named by their offset): a private stand-in for the flag-only TESObjectREFR header
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {
 public:
@@ -824,7 +824,7 @@ public:
     unsigned char unknown011[0x7];
 };
 
-// src: PDB 1.10.155 (bases, the destructor, virtual slots 74 to 140 (overload groups in descending slot order), methods Get3D and SetLocationOnReference with their parameters, the members used at their offsets, the size, 0x110, gaps named by their offset): a private stand-in for the flag-only TESObjectREFR header, which carries no virtual list
+// src: PDB 1.10.155 (bases, the destructor, virtual slots 74 to 140 (overload groups in descending slot order), methods Get3D and SetLocationOnReference with their parameters, the members used at their offsets, the size, 0x110, gaps named by their offset): a private stand-in for the flag-only TESObjectREFR header
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {
 public:

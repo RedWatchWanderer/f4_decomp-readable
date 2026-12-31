@@ -83,7 +83,7 @@ class CombatController;
 class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT;
 
-// The shared Actor.h has no ReloadWeapon member and no virtual table, so the class is declared here with the
+// A private Actor: ReloadWeapon in its slot of the virtual table, and the
 // fields this function reads at their PDB offsets.
 class Actor {
 public:

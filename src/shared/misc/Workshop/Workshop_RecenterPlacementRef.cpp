@@ -35,7 +35,7 @@ struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-// TESObjectREFR.h does not model the virtual table: the bases as in that header, the slots after TESForm's up to Get3D
+// A private TESObjectREFR: the bases as in TESObjectREFR.h, the slots after TESForm's up to Get3D
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {
 public:

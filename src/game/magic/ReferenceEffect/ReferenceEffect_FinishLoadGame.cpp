@@ -26,8 +26,8 @@ inline void operator delete(void* apPtr)
 // src: PC_PDB_2019 0x140c7c490 (function name, parameter and the sptarget local)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, parameter and layout names of the
 // stand-in types; template parameter names (T0, I0, ...) are ours; bytes no member names are gaps
-// named by their offset; TESObjectREFR and Actor are private stand-ins (flag-only) because the kit
-// headers carry no virtual list)
+// named by their offset; TESObjectREFR and Actor are private stand-ins (flag-only) of the kit
+// headers with their own virtual functions)
 
 class BGSArtObject;
 class BSFadeNode;

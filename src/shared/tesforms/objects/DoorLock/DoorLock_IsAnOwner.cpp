@@ -68,8 +68,8 @@ public:
 };
 
 // The vtable of a reference as far as this function calls it: slot 127 returns the bound object the reference stands
-// in for, null for a plain reference or an actor (the base object is used then). The shared headers do not list the
-// virtuals of TESObjectREFR yet, so the slots before it are unnamed.
+// in for, null for a plain reference or an actor (the base object is used then). The
+// slots of TESObjectREFR before it are placeholders.
 class TESObjectREFRVirtuals {
 public:
     virtual void Unk00();

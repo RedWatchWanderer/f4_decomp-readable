@@ -5386,7 +5386,7 @@ bool TESQuest_CanLocBeAlias(BGSLocation* apLoc, bool abAllowReserved, bool abAll
 
 // @f4 0x1405dbc10  shared/tesforms/character/TESQuest.cpp:1923
 namespace ns_TESQuest_CanRefBeAlias_TESObjectREFR {
-// TESQuest::CanRefBeAlias. TESObjectREFR and Actor carry the virtual list and members the shared headers do not declare.
+// TESQuest::CanRefBeAlias. TESObjectREFR and Actor carry the virtual list and members used here.
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }

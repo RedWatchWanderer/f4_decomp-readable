@@ -141,7 +141,7 @@ public:
     unsigned char ucUnknown108[0x8];
 };
 
-// Private Actor: the shared header has no virtual list or member functions. Slots 74-206 are placeholders (their
+// Private Actor. Slots 74-206 are placeholders (their
 // names are not needed here); 129, 207 and 208 are named from Actor's vftable in the symbol map.
 class Actor : public TESObjectREFR
 {

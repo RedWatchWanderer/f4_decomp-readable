@@ -230,7 +230,7 @@ namespace BGSInventoryListEvent {
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
 
-// src: include/TESObjectREFR.h (bases and fields; its virtual list is not in the shared header)
+// src: include/TESObjectREFR.h (bases and fields)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {
 public:

@@ -1062,7 +1062,7 @@ public:
 };
 
 
-// The keyword test the shared IKeywordFormBase does not name yet (slot 1).
+// The keyword test of IKeywordFormBase (slot 1).
 struct IKeywordFormBase_vtbl
 {
     void* dtr;
@@ -1086,7 +1086,7 @@ public:
 };
 
 
-// The editor-location slot the shared TESObjectREFR does not name yet (slot 76).
+// The editor-location slot of TESObjectREFR (slot 76).
 struct TESObjectREFR_vtbl
 {
     void* reserved[76];

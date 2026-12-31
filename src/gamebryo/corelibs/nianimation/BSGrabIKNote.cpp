@@ -89,7 +89,7 @@ bool BSGrabIKNote_RegisterStreamables()
 
 // @f4 0x141c484b0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:127
 namespace ns_BSGrabIKNote_SaveBinary {
-// Binary input/output stream the object loader reads from.  src: RTTI
+// Binary output stream the object is written to.  src: RTTI
 class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
@@ -103,13 +103,13 @@ public:
     uint64_t absoluteCurrentPos;
 };
 
-// The engine's object stream; only the input stream is named.  src: RTTI
+// The engine's object stream; only the output stream is named.  src: RTTI
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// An object that loads three 32-bit values after its base class data.  src: reasoned name
+// An object that saves three 32-bit values after its base class data.  src: reasoned name
 struct BSGrabIKNote {
     char base[0x18];
     uint32_t values[3];
@@ -117,7 +117,7 @@ struct BSGrabIKNote {
 
 void BSAnimNote_SaveBinary(BSGrabIKNote* object, NiStream* stream);
 
-// LoadBinary: reads the base class data, then three 32-bit values.  src: reasoned name
+// SaveBinary: writes the base class data, then three 32-bit values.  src: reasoned name
 void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream& arStream)
 {
     BSAnimNote_SaveBinary(object, &arStream);

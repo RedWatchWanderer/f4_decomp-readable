@@ -5455,7 +5455,7 @@ enum ForEachResult
 class TESBoundObject;
 
 
-// IKeywordFormBase.h layout, plus its HasKeyword (slot 1; the shared header leaves the slot unnamed)
+// IKeywordFormBase.h layout, plus its HasKeyword (slot 1)
 class IKeywordFormBase
 {
 public:

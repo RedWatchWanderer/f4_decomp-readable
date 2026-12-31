@@ -44,7 +44,7 @@ struct BSPointerHandleSmartPointer
     T* m_pObject;   // 0x0
 };
 
-// src: PDB 1.10.155 (the Actor virtual table slots this dialogue step calls; the shared header emits no virtual list for Actor)
+// src: PDB 1.10.155 (the Actor virtual table slots this dialogue step calls)
 struct ActorVtbl
 {
     void* reserved[0x290 / 8];

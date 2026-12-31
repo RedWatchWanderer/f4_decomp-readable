@@ -721,8 +721,8 @@ public:
     uint8_t unknown020[0x48];
 };
 
-// src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots); a private stand-in, because the shared
-// header's IKeywordFormBase leaves HasKeyword unresolved
+// src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots); a private stand-in of
+// the shared IKeywordFormBase
 class IKeywordFormBase
 {
 public:

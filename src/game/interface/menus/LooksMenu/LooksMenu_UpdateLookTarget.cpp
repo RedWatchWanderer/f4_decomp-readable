@@ -138,7 +138,7 @@ namespace DirectX
 
 // src: PC_PDB_2019 0x140b422c0 (function name and the local lookAt)
 // src: PDB 1.10.155 (class, member and method names, the layouts of the stand-in types; untouched ranges are gaps named by their offset)
-// The shared TESObjectREFR header declares no primary virtuals, so the stand-in below declares the PDB's slots:
+// The stand-in of TESObjectREFR below declares the PDB's slots:
 // the two the game calls (123 and the 139/140 pair, in reverse declaration order) at their PDB offsets, the rest
 // by offset. Its secondary bases are inside the gap at 0x20.
 

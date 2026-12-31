@@ -34,7 +34,7 @@ inline bool TestFlag(unsigned int auiFlags)
     return ((auiFlags >> Bit) & 1) != 0;
 }
 
-// The keyword test the shared IKeywordFormBase does not name yet (slot 1).
+// The keyword test of IKeywordFormBase (slot 1).
 struct IKeywordFormBase_vtbl
 {
     void* dtr;
