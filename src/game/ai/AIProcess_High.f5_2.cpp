@@ -193,7 +193,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 class Actor : public TESObjectREFR {
 public:
     void* GetVirtual460() { typedef void* (*Fn)(Actor*); return (*(Fn*)(*(char**)this + 0x460))(this); }
-    bool GetVirtual270() { typedef bool (*Fn)(Actor*); return (*(Fn*)(*(char**)this + 0x270))(this); }
+    bool GetVirtual270() { return ((::Actor *)this)->IsTalking(); }
     bool IsInCombat() { typedef bool (*Fn)(Actor*); return (*(Fn*)(*(char**)this + 0x7f0))(this); }
     bool GetVirtual600(bool abArg) { return ((::Actor *)this)->IsDead(abArg); }
 

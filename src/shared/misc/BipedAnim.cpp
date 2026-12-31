@@ -1948,7 +1948,6 @@ void BipedAnim::AddAddonNodes(NiNode* apClonedFrom, NiNode* apNode, BIPED_OBJECT
 
 // @f4 0x1401c2510  shared/misc/BipedAnim.cpp:2845
 namespace ns_BipedAnim_GetLightingProperty {
-typedef uint64_t (*StoredCallback1)();
 extern uint8_t BSLightingShaderProperty_ms_RTTI[];
 
 int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
@@ -1963,7 +1962,7 @@ int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
 
   if (apObj != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x40)))();
+    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObj)->IsGeometry());
 
     if (value2 != 0) {
 

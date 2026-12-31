@@ -27,8 +27,7 @@ int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, BGSBaseAlias* apAli
 uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
 {
     if (apAlias != 0) {
-        char* value1 = *reinterpret_cast<char**>(apAlias);
-        (*reinterpret_cast<void (***)(char*)>(apAlias))[6](apAlias);
+        reinterpret_cast<BGSBaseAlias*>(apAlias)->UpdateFromExternalAlias();
     }
     return BSContainer::Continue;
 }

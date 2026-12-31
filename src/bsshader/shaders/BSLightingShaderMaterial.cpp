@@ -10840,7 +10840,6 @@ void* BSLightingShaderMaterialEnvmap_IsLightingShaderMaterialEnvmap(void* self) 
 
 // @f4 0x14282bff0  bsshader/shaders/BSLightingShaderMaterial.cpp:664
 namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures {
-typedef uint64_t (*MemberCallback_52)(uint64_t, uint32_t, uint64_t, uint32_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -10858,8 +10857,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
 {
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(0, reinterpret_cast<void*>(self + 0x48), true);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), reinterpret_cast<void*>(self + 0x50), false);
-    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(apTextureSet);
-    (*reinterpret_cast<const MemberCallback_52*>(value651 + 0x158))(apTextureSet, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), self + 0x58, 0);
+    reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), reinterpret_cast<void*>(self + 0x58), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(3, reinterpret_cast<void*>(self + 0x68), true);
     const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(self + 0x60);

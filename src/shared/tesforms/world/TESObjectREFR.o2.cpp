@@ -4049,7 +4049,7 @@ extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj
 {
     void* ptri = ((NiAVObject *)obj)->IsGeometry();
     if (ptri != nullptr) {
-        void* r2 = (*(void*(**)(void*))(*(uintptr_t*)ptri + 0x1d8))(ptri);
+        void* r2 = ((BSGeometry *)ptri)->GetSegmentData();
         if (r2 != nullptr) {
             BSGeometrySegmentData_EnableAllSegments(r2);
         }

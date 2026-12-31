@@ -37,6 +37,7 @@
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "shared/GridArray.h"
+#include "types/NiNode.h"
 
 // @f4 0x1400f52e0  shared/fileio/TES.cpp:942
 namespace ns_TES_InitVars {
@@ -4568,12 +4569,7 @@ void TES::SetupTemporaryParticleCache()
     RefObject* particle = found;
     if (particle)
     {
-        long r = _InterlockedDecrement(&particle->refCount);
-        if (!r)
-        {
-            void** vt = (void**)particle->vtable;
-            ((void (__fastcall*)(RefObject*))vt[1])(particle);
-        }
+        ((::NiNode *)particle)->DecRefCount();
     }
 
     etMemContextS = saved.v;

@@ -35,6 +35,7 @@
 #include "shared/QueuedFile.h"
 #include "types/IDDQueueCollection.h"
 #include "types/TESBoundObject.h"
+#include "types/BSCloneReserver.h"
 
 // @f4 0x140d24120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -7163,9 +7164,8 @@ static inline void HeapFree(void* ptr) {
 
 void* NiPointer_BSCloneReserver_scalar_deleting_dtor(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    if (ref != nullptr) {
+        reinterpret_cast<BSCloneReserver*>(ref)->DecRefCount();
     }
     if (flags & 1) {
         HeapFree(self);

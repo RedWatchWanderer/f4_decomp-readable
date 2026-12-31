@@ -2206,9 +2206,7 @@ extern "C" void TESObjectREFR_SayToCallBack(void* apRef, bool abSucceeded)
     if (pform == nullptr) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(pform);
-    typedef void* (*Fn)(void*);
-    void* pref = reinterpret_cast<Fn>(vtbl[0x198 / 8])(pform);
+    void* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
     if (pref == nullptr) {
         return;
     }
@@ -14867,9 +14865,7 @@ struct TESObjectREFR {
 extern "C" void TESObjectREFR_NotifyInventoryItemRemoved(TESObjectREFR* self, Cls_arg2* apObject)
 {
     if (apObject->b1a == 0x2b && apObject->p2e0 != nullptr && self->pLoadedData != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(self);
-        typedef void* (*Fn)(TESObjectREFR*);
-        void* result = reinterpret_cast<Fn>(vtbl[0x460 / 8])(self);
+        void* result = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
         TESObjectREFR_DetachEmbeddedWeapon(self, apObject, result);
     }
 }

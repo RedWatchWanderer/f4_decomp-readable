@@ -466,8 +466,7 @@ static inline Actor* AsActor(TESObjectREFR* apRef)
 
 static inline bool IsDead(TESObjectREFR* apRef, bool abNotEssential)
 {
-    typedef bool (__fastcall *Fn)(TESObjectREFR*, bool);
-    return (*reinterpret_cast<Fn**>(apRef))[0x600 / 8](apRef, abNotEssential);
+    return apRef->IsDead(abNotEssential);
 }
 
 static inline bool IsPlayerTeammate(Actor* apActor)
